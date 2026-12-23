@@ -100,3 +100,32 @@ so a lookup that matches several of them must not pick one.
 - OCI: a bucket is matched on namespace and name, and only among records that have a compartment.
 - AWS: a secret name or KMS alias is matched within the request's account and region.
 - GCP: parents are recorded under exact names; nothing is matched by a partial one.
+
+## OCI deny statements
+
+Confirmed in Oracle's documentation (`Content/Identity/policysyntax/denypolicies.htm`): the
+syntax is that of allow with `deny`; a deny takes precedence over any allow; denying a verb
+leaves the verbs below it (denying `manage` does not block `inspect`, denying `inspect` blocks
+all four); members of the default domain's `Administrators` group are exempt; and the feature is
+off until a tenancy administrator enables it in the Console, permanently.
+
+Choices and what could not be confirmed:
+
+- **Enabling.** There is no documented API to enable deny policies, so MCLE treats them as
+  enabled and enforces every deny statement it stores. A tenancy that has not enabled them would
+  refuse such a statement; MCLE accepts it. The default policy OCI creates on enabling is not
+  added.
+- **Refusals.** The messages for a statement that does not parse (`400 InvalidParameter`) come
+  from a third-party report of a real tenancy, not from Oracle. MCLE checks syntax and verbs, not
+  resource types or permission names, for want of a full catalogue: OCI refuses an unknown
+  resource type, MCLE stores it.
+- **Unknown values.** A variable MCLE cannot resolve, and the operators `in`, `before`, `after`
+  and `between`, leave a condition unknown: an allow grants nothing and a deny applies. OCI would
+  decline a condition whose variable does not apply to the request, so MCLE can deny more than OCI.
+  A tag missing from a known resource is absent, not unknown.
+- **Resource types.** MCLE reads a type off each permission name, which is not always OCI's.
+  Known differences are aliased; a `*-family` MCLE does not know reaches every type. The list of
+  family members used for denies is MCLE's reading of the names, not Oracle's.
+- **Placement.** A deny naming a compartment also applies to a resource MCLE cannot place.
+- A deny on `any-user` or `any-group` with `target.policy.type` also stops policy writes by
+  everyone but administrators, since MCLE does not resolve that variable.

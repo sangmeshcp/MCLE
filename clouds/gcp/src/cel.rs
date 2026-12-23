@@ -5,12 +5,14 @@
 //! string literals, integers, `true`/`false`, `resource.name`, `resource.type`,
 //! `resource.service`, `request.time`, `timestamp('…')`, the string methods `startsWith`,
 //! `endsWith` and `contains`, and the timestamp methods `getFullYear`, `getMonth`, `getDate`,
-//! `getDayOfWeek`, `getHours` and `getMinutes` (UTC). Anything else, `matches()` included, leaves
-//! the expression unknown: an allow binding then grants nothing and a deny rule stays in force.
+//! `getDayOfWeek`, `getHours` and `getMinutes`, in UTC unless the argument is a fixed offset such
+//! as `+05:30`. Anything else, `matches()` and named zones such as `Europe/Berlin` included (MCLE
+//! has no zone database), leaves the expression unknown: an allow binding then grants nothing and
+//! a deny rule stays in force.
 
 use std::collections::BTreeMap;
 use time::format_description::well_known::Rfc3339;
-use time::OffsetDateTime;
+use time::{OffsetDateTime, UtcOffset};
 
 pub struct Env {
     pub resource_name: String,
@@ -279,7 +281,11 @@ fn method(recv: &Val, name: &str, args: &[Val]) -> Option<Val> {
         (Val::Str(s), "endsWith", [Val::Str(p)]) => Some(Val::Bool(s.ends_with(p.as_str()))),
         (Val::Str(s), "contains", [Val::Str(p)]) => Some(Val::Bool(s.contains(p.as_str()))),
         (Val::Time(t), _, [] | [Val::Str(_)]) => {
-            let t = t.to_offset(time::UtcOffset::UTC);
+            let zone = match args {
+                [Val::Str(z)] => offset(z)?,
+                _ => UtcOffset::UTC,
+            };
+            let t = t.checked_to_offset(zone)?;
             Some(Val::Int(match name {
                 "getFullYear" => t.year().into(),
                 "getMonth" => i64::from(u8::from(t.month())) - 1,
@@ -292,6 +298,25 @@ fn method(recv: &Val, name: &str, args: &[Val]) -> Option<Val> {
         }
         _ => None,
     }
+}
+
+/// `UTC` under its usual names, or `[+-]hh:mm` (the sign is optional). Named zones are `None`.
+fn offset(zone: &str) -> Option<UtcOffset> {
+    if matches!(zone, "UTC" | "GMT" | "Etc/UTC" | "Etc/GMT") {
+        return Some(UtcOffset::UTC);
+    }
+    let (sign, rest) = match zone.strip_prefix('-') {
+        Some(rest) => (-1, rest),
+        None => (1, zone.strip_prefix('+').unwrap_or(zone)),
+    };
+    let (h, m) = rest.split_once(':')?;
+    let two = |v: &str| {
+        (v.len() == 2 && v.bytes().all(|b| b.is_ascii_digit()))
+            .then(|| v.parse::<i8>().ok())
+            .flatten()
+    };
+    let (h, m) = (two(h)?, two(m).filter(|m| *m < 60)?);
+    UtcOffset::from_hms(sign * h, sign * m, 0).ok()
 }
 
 /// Whether `expr` evaluates to `true` in `env`.
@@ -342,6 +367,35 @@ mod tests {
     }
 
     #[test]
+    fn time_zones() {
+        let e = env();
+        for holds in [
+            "request.time.getHours() == 10",
+            "request.time.getHours('UTC') == 10",
+            "request.time.getHours('Etc/UTC') == 10",
+            "request.time.getHours('+05:30') == 15 && request.time.getMinutes('+05:30') == 30",
+            "request.time.getHours('02:00') == 12",
+            "request.time.getHours('-11:00') == 23",
+            "request.time.getDate('-11:00') == 3 && request.time.getDayOfWeek('-11:00') == 1",
+            "timestamp('2025-12-31T23:30:00Z').getFullYear('+01:00') == 2026",
+            "timestamp('2025-12-31T23:30:00Z').getMonth('+01:00') == 0",
+        ] {
+            assert_eq!(judge(holds, &e), Some(true), "{holds}");
+        }
+        for unknown in [
+            "request.time.getHours('Europe/Berlin') == 11",
+            "!(request.time.getHours('America/New_York') == 5)",
+            "request.time.getHours('+5') == 15",
+            "request.time.getHours('+05:99') == 15",
+            "request.time.getHours('+99:00') == 15",
+            "request.time.getHours('') == 10",
+            "timestamp('9999-12-31T23:00:00Z').getHours('+02:00') == 1",
+        ] {
+            assert_eq!(judge(unknown, &e), None, "{unknown}");
+        }
+    }
+
+    #[test]
     fn conditions() {
         let e = env();
         assert!(evaluate(
@@ -361,7 +415,7 @@ mod tests {
             &e
         ));
         assert!(evaluate(
-            "request.time.getHours('Europe/Berlin') >= 9 && request.time.getDayOfWeek() in [1, 2, 3, 4, 5]",
+            "request.time.getHours('+01:00') == 11 && request.time.getDayOfWeek() in [1, 2, 3, 4, 5]",
             &e
         ));
         assert!(evaluate(

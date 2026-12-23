@@ -103,6 +103,12 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
   exhausts memory and stops the emulator. Anyone who could reach the port could send one.
 - Datastore allocated IDs, Cloudant sequence numbers and OCI NoSQL row versions are no longer
   reissued after state is imported, and scheduled Service Bus messages can still be cancelled.
+- IAM condition time methods on GCP (`request.time.getHours(…)` and the rest) honour a fixed-offset
+  argument; it was ignored and UTC used. A named zone such as `Europe/Berlin` now leaves the
+  condition unknown (never allows, keeps a deny) rather than being read as UTC.
+- OCI `Deny` statements are enforced; they were stored and ignored. Policy statements that do not
+  parse are now refused with `InvalidParameter`, and `any-group`, several groups in one statement,
+  identity-domain names and `{PERMISSION, …}` lists are understood.
 - A gRPC message nesting `google.protobuf.Any` inside itself could overflow the stack and end the
   process; unpacked `Any`s now count towards the same 100-level limit as other messages.
 - A name or id that two resources hold no longer borrows one of their grants: IBM ids unique only

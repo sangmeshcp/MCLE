@@ -1,16 +1,16 @@
 //! OCI Identity records (compartments, users, groups, memberships, dynamic groups, policies)
 //! and policy evaluation (DESIGN.md §9.3).
 //!
-//! Statements: `Allow <subject> to <verb> <resource-type> in <location> [where …]` with subjects
-//! `group <name>`, `group id <ocid>`, `dynamic-group <name>`, `any-user`; verbs
-//! inspect < read < use < manage; locations `tenancy`, `compartment <name>`,
-//! `compartment id <ocid>` (covering sub-compartments). `where` clauses and dynamic-group
-//! matching rules are evaluated by `conditions` (request, target and tag variables; see
-//! `OciEvaluator::vars`). A permission such as `BUCKET_UPDATE` maps to resource type `buckets` and
-//! the verb its suffix needs. A sandbox with no policies is treated as "IAM not modelled"; members of
-//! the `Administrators` group are always allowed, as in a new tenancy.
+//! Statements (see `statement`): verbs inspect < read < use < manage; locations `tenancy`,
+//! `compartment <name>`, `compartment id <ocid>` (covering sub-compartments). `where` clauses and
+//! dynamic-group matching rules are evaluated by `conditions` (request, target and tag
+//! variables). A permission such as `BUCKET_UPDATE` maps to resource type `buckets` and the verb
+//! its suffix needs. A matching `Deny` beats every `Allow`, and stays in force where MCLE cannot
+//! judge it. A sandbox with no policies is treated as "IAM not modelled"; members of the
+//! `Administrators` group are always allowed and no deny reaches them, as in OCI.
 
 use crate::conditions;
+use crate::statement::{self, Access, Action, Location, Statement, Subject};
 use mcle_engine_crud::CrudEngine;
 use mcle_sdk::{
     AuthzEvaluator, AuthzRequest, CloudId, Decision, Host, PolicySet, SandboxId, Scope, Store,
@@ -30,16 +30,6 @@ pub fn all(host: &Host, sb: &SandboxId, kind: &str) -> Vec<Value> {
         .into_iter()
         .map(|(_, v)| v)
         .collect()
-}
-
-fn verb_rank(v: &str) -> Option<u8> {
-    Some(match v.to_ascii_lowercase().as_str() {
-        "inspect" => 1,
-        "read" => 2,
-        "use" => 3,
-        "manage" => 4,
-        _ => return None,
-    })
 }
 
 /// `(resource type, verb rank)` needed for a permission such as `BUCKET_UPDATE`.
@@ -77,78 +67,79 @@ fn family_contains(family: &str, ty: &str) -> bool {
         }
 }
 
-#[derive(Debug, PartialEq)]
-pub struct Statement {
-    pub subject: Subject,
-    pub verb: u8,
-    pub resource: String,
-    pub location: Location,
-    /// The `where` clause, if any.
-    pub condition: Option<String>,
-}
+/// Types that live in the tenancy, whose records name no compartment.
+const TENANCY_TYPES: &[&str] = &[
+    "users",
+    "groups",
+    "compartments",
+    "policies",
+    "dynamic-groups",
+    "group-memberships",
+    "tenancys",
+    "tag-namespaces",
+    "availability-domains",
+    "fault-domains",
+];
 
-#[derive(Debug, PartialEq)]
-pub enum Subject {
-    Group(String),
-    GroupId(String),
-    DynamicGroup(String),
-    AnyUser,
-}
-
-#[derive(Debug, PartialEq)]
-pub enum Location {
-    Tenancy,
-    Compartment(String),
-    CompartmentId(String),
-}
-
-/// Parses one `Allow …` statement; `None` for anything else (including `Endorse`/`Admit`).
-pub fn parse(stmt: &str) -> Option<Statement> {
-    let words: Vec<&str> = stmt.split_whitespace().collect();
-    let lower: Vec<String> = words.iter().map(|w| w.to_ascii_lowercase()).collect();
-    if lower.first()? != "allow" {
-        return None;
+/// Whether a deny on `resource` reaches permissions of type `ty`. It errs towards reaching: the
+/// type MCLE reads off a permission is not always OCI's name for it, and the members of a
+/// family MCLE does not know cannot be told.
+fn deny_reaches(resource: &str, ty: &str) -> bool {
+    if family_contains(resource, ty) {
+        return true;
     }
-    let to = lower.iter().position(|w| w == "to")?;
-    let subject = match (lower.get(1)?.as_str(), lower.get(2).map(String::as_str)) {
-        ("any-user", _) => Subject::AnyUser,
-        ("group", Some("id")) => Subject::GroupId(words.get(3)?.to_string()),
-        ("group", _) => {
-            Subject::Group(words[2..to].join(" ").trim_matches(['\'', '"']).to_string())
+    let has = |parts: &[&str]| parts.iter().any(|p| ty.contains(p));
+    match resource {
+        "object-family" | "secret-family" | "vault-family" | "key-family" => false,
+        "virtual-network-family" => {
+            !ty.starts_with("api-")
+                && has(&[
+                    "route-table",
+                    "gateway",
+                    "drg",
+                    "vnic",
+                    "private-ip",
+                    "public-ip",
+                    "ipv6",
+                    "dhcp",
+                    "peering",
+                ])
         }
-        ("dynamic-group", _) => {
-            Subject::DynamicGroup(words[2..to].join(" ").trim_matches(['\'', '"']).to_string())
+        "instance-family" => has(&["volume-attachment", "vnic-attachment"]),
+        "volume-family" => has(&["volume"]),
+        "cluster-family" => ty.starts_with("cluster"),
+        "functions-family" => ty.starts_with("fn"),
+        "database-family" | "autonomous-database-family" => has(&["database"]),
+        "dns" => ty.starts_with("dns"),
+        "mysql-family" => ty.starts_with("mysql"),
+        "logging-family" => ty.starts_with("log"),
+        family if family.ends_with("-family") => true,
+        one => {
+            let plain = |t: &str| t.replace('-', "").trim_end_matches('s').to_string();
+            let named = match one {
+                "repos" => "repositorys",
+                "cloudevents-rules" => "cloud-events-rules",
+                "dhcp-options" => "dhcps",
+                "fn-invocation" => "fns",
+                "nosql-rows" => "nosql-rowss",
+                "nosql-indexes" => "nosql-indexs",
+                "volume-backup-policies" => "volume-backup-policys",
+                "tenancies" => "tenancys",
+                other => other,
+            };
+            // Some permissions MCLE reads as types of their own belong to these.
+            plain(named) == plain(ty)
+                || matches!(
+                    (one, ty),
+                    ("instances", "instance-powers")
+                        | ("secrets", "secret-versions")
+                        | (
+                            "network-security-groups",
+                            "network-security-group-update-securitys"
+                        )
+                )
         }
-        _ => return None,
-    };
-    let verb = verb_rank(words.get(to + 1)?)?;
-    let resource = lower.get(to + 2)?.clone();
-    let in_at = lower.iter().position(|w| w == "in")?;
-    let end = lower
-        .iter()
-        .position(|w| w == "where")
-        .unwrap_or(words.len());
-    let location = match lower.get(in_at + 1)?.as_str() {
-        "tenancy" => Location::Tenancy,
-        "compartment" if lower.get(in_at + 2).map(String::as_str) == Some("id") => {
-            Location::CompartmentId(words.get(in_at + 3)?.to_string())
-        }
-        "compartment" => Location::Compartment(
-            words[in_at + 2..end]
-                .join(" ")
-                .trim_matches(['\'', '"'])
-                .to_string(),
-        ),
-        _ => return None,
-    };
-    let condition = (end < words.len()).then(|| words[end + 1..].join(" "));
-    Some(Statement {
-        subject,
-        verb,
-        resource,
-        location,
-        condition,
-    })
+    }
 }
 
 pub struct OciEvaluator {
@@ -444,11 +435,18 @@ impl AuthzEvaluator for OciEvaluator {
             };
         }
         let pvars = |n: &str| self.principal_vars(&sb, req, n);
-        let dynamic: Vec<String> = all(&self.host, &sb, "dynamicGroup")
-            .into_iter()
-            .filter(|d| conditions::evaluate(&s(d, "matchingRule"), &pvars))
-            .map(|d| s(&d, "name"))
-            .collect();
+        // Only instances and resources join dynamic groups. A rule MCLE cannot judge leaves
+        // one out of an allow and in a deny.
+        let dynamic: Vec<(Value, Option<bool>)> = match req.principal.kind.as_str() {
+            "instance" | "resource" => all(&self.host, &sb, "dynamicGroup")
+                .into_iter()
+                .map(|d| {
+                    let joined = conditions::judge(&s(&d, "matchingRule"), &pvars);
+                    (d, joined)
+                })
+                .collect(),
+            _ => Vec::new(),
+        };
         let requested = match &req.scope {
             Scope::Oci { compartment, .. } => compartment.clone(),
             _ => String::new(),
@@ -512,44 +510,99 @@ impl AuthzEvaluator for OciEvaluator {
                 }
             }
         };
-        let mut matched = Vec::new();
-        for p in &policies {
-            for raw in p
-                .get("statements")
-                .and_then(Value::as_array)
-                .into_iter()
-                .flatten()
-                .filter_map(Value::as_str)
-            {
-                let Some(st) = parse(raw) else { continue };
-                let who = match &st.subject {
-                    Subject::AnyUser => true,
-                    Subject::Group(n) => group_names.iter().any(|g| g.eq_ignore_ascii_case(n)),
-                    Subject::GroupId(id) => member_of.contains(id),
-                    Subject::DynamicGroup(n) => dynamic.iter().any(|g| g.eq_ignore_ascii_case(n)),
+        // A tag the known resource or group does not carry is known to be absent.
+        let absent_is_empty = |n: &str| -> Option<Vec<String>> {
+            wvars(n).or_else(|| {
+                let known = if n.starts_with("target.resource.compartment.tag.") {
+                    own.is_some()
+                } else if n.starts_with("target.resource.tag.") {
+                    target.as_ref().is_some_and(|t| !t.records.is_empty())
+                } else {
+                    n.starts_with("request.principal.group.tag.")
                 };
-                // A policy reaches only the compartment it is attached to and those below.
-                let attached = s(p, "compartmentId");
-                let reaches = attached.is_empty()
-                    || attached.starts_with("ocid1.tenancy.")
-                    || ancestry.contains(&attached);
-                let whre = reaches
-                    && match &st.location {
-                        Location::Tenancy => true,
-                        Location::CompartmentId(id) => ancestry.contains(id),
-                        Location::Compartment(n) => self
-                            .named(&comps, &attached, n)
-                            .is_some_and(|id| ancestry.contains(&id)),
-                    };
-                let cond = st
-                    .condition
-                    .as_deref()
-                    .is_none_or(|c| conditions::evaluate(c, &wvars));
-                if who && whre && cond && st.verb >= need && family_contains(&st.resource, &ty) {
-                    matched.push(format!("{}: {raw}", s(p, "name")));
+                known.then(Vec::new)
+            })
+        };
+        // A resource MCLE cannot place may be in any compartment a deny names.
+        let unplaced = target.as_ref().is_some_and(|t| t.compartment.is_none())
+            && !TENANCY_TYPES.contains(&ty.as_str());
+        let statements: Vec<(&Value, &str, Access)> = policies
+            .iter()
+            .flat_map(|p| {
+                p.get("statements")
+                    .and_then(Value::as_array)
+                    .into_iter()
+                    .flatten()
+                    .filter_map(Value::as_str)
+                    .filter_map(move |raw| match statement::parse(raw) {
+                        Ok(Statement::Access(a)) => Some((p, raw, a)),
+                        _ => None,
+                    })
+            })
+            .collect();
+        let applies = |policy: &Value, st: &Access| {
+            let deny = st.deny;
+            let joined = |wanted: &dyn Fn(&Value) -> bool| {
+                dynamic
+                    .iter()
+                    .any(|(d, j)| wanted(d) && (*j == Some(true) || (deny && j.is_none())))
+            };
+            let who = st.subjects.iter().any(|subject| match subject {
+                Subject::AnyUser => true,
+                Subject::AnyGroup => !member_of.is_empty() || joined(&|_| true),
+                Subject::Group(n) => group_names.iter().any(|g| g.eq_ignore_ascii_case(n)),
+                Subject::GroupId(id) => member_of.contains(id),
+                Subject::DynamicGroup(n) => joined(&|d| s(d, "name").eq_ignore_ascii_case(n)),
+                Subject::DynamicGroupId(id) => joined(&|d| s(d, "id") == *id),
+                Subject::Nobody => false,
+            });
+            let covers = match &st.action {
+                Action::Permissions(all) => all.iter().any(|p| p.eq_ignore_ascii_case(&req.action)),
+                // Denying a verb leaves the verbs below it; granting one includes them.
+                Action::Verb { rank, resource } if deny => {
+                    need >= *rank && deny_reaches(resource, &ty)
                 }
+                Action::Verb { rank, resource } => *rank >= need && family_contains(resource, &ty),
+            };
+            if !who || !covers {
+                return false;
             }
+            // A policy reaches only the compartment it is attached to and those below.
+            let attached = s(policy, "compartmentId");
+            let tenancy_wide = attached.is_empty() || attached.starts_with("ocid1.tenancy.");
+            let within = |id: &String| ancestry.contains(id) || (deny && unplaced);
+            let there = (tenancy_wide || within(&attached))
+                && match &st.location {
+                    Location::Tenancy => true,
+                    Location::CompartmentId(id) => within(id),
+                    Location::Compartment(n) => self
+                        .named(&comps, &attached, n)
+                        .is_some_and(|id| within(&id)),
+                };
+            there
+                && st.condition.as_deref().is_none_or(|c| {
+                    if deny {
+                        conditions::judge(c, &absent_is_empty) != Some(false)
+                    } else {
+                        conditions::evaluate(c, &wvars)
+                    }
+                })
+        };
+        let described = |(p, raw, _): &(&Value, &str, Access)| format!("{}: {raw}", s(p, "name"));
+        if let Some(denied) = statements
+            .iter()
+            .find(|(p, _, st)| st.deny && applies(p, st))
+        {
+            return Decision::Deny {
+                reason: format!("explicit deny of {} by a policy statement", req.action),
+                matched: vec![described(denied)],
+            };
         }
+        let matched: Vec<String> = statements
+            .iter()
+            .filter(|(p, _, st)| !st.deny && applies(p, st))
+            .map(described)
+            .collect();
         if matched.is_empty() {
             Decision::Deny {
                 reason: format!("no policy grants {} ({ty}) in {compartment}", req.action),
@@ -567,19 +620,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn parses_statements_and_permissions() {
-        assert_eq!(
-            parse("Allow group Devs to manage object-family in compartment app where request.region = 'iad'").unwrap(),
-            Statement { subject: Subject::Group("Devs".into()), verb: 4, resource: "object-family".into(), location: Location::Compartment("app".into()), condition: Some("request.region = 'iad'".into()) }
-        );
-        assert_eq!(
-            parse("allow any-user to read buckets in tenancy")
-                .unwrap()
-                .location,
-            Location::Tenancy
-        );
-        assert_eq!(parse("Allow group id ocid1.group.oc1..g to use secrets in compartment id ocid1.compartment.oc1..c").unwrap().subject, Subject::GroupId("ocid1.group.oc1..g".into()));
-        assert!(parse("Endorse group X to manage all-resources in tenancy foo").is_none());
+    fn permissions_and_families() {
         assert_eq!(permission_needs("BUCKET_UPDATE"), ("buckets".into(), 3));
         assert_eq!(
             permission_needs("OBJECTSTORAGE_NAMESPACE_READ"),
@@ -588,5 +629,17 @@ mod tests {
         assert!(
             family_contains("object-family", "objects") && !family_contains("buckets", "objects")
         );
+        for (resource, ty, reached) in [
+            ("instances", "instance-powers", true),
+            ("repos", "repositorys", true),
+            ("fn-app", "fn-apps", true),
+            ("virtual-network-family", "route-tables", true),
+            ("virtual-network-family", "api-gateways", false),
+            ("buckets", "objects", false),
+            ("file-systems", "vcns", false),
+            ("no-such-family", "vcns", true),
+        ] {
+            assert_eq!(deny_reaches(resource, ty), reached, "{resource} {ty}");
+        }
     }
 }
