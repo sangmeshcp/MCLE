@@ -447,20 +447,40 @@ impl ConfigEngine {
 /// Matches `name` against a filter where `*` stands for any run of characters and `\`
 /// escapes the next character, as in Azure App Configuration key and label filters.
 pub fn glob(filter: &str, name: &str) -> bool {
-    fn go(f: &[char], n: &[char]) -> bool {
-        match f.split_first() {
-            None => n.is_empty(),
-            Some(('*', rest)) => (0..=n.len()).any(|i| go(rest, &n[i..])),
-            Some(('\\', rest)) => match rest.split_first() {
-                Some((c, rest)) => n.first() == Some(c) && go(rest, &n[1..]),
-                None => n.first() == Some(&'\\') && n.len() == 1,
+    // `None` is `*`; a lone trailing `\` stands for itself.
+    let mut pattern = Vec::new();
+    let mut chars = filter.chars();
+    while let Some(c) = chars.next() {
+        pattern.push(match c {
+            '*' => None,
+            '\\' => Some(chars.next().unwrap_or('\\')),
+            c => Some(c),
+        });
+    }
+    let name: Vec<char> = name.chars().collect();
+    let (mut pi, mut ni, mut star, mut mark) = (0, 0, None, 0);
+    while ni < name.len() {
+        match pattern.get(pi) {
+            Some(None) => {
+                star = Some(pi);
+                mark = ni;
+                pi += 1;
+            }
+            Some(Some(c)) if *c == name[ni] => {
+                pi += 1;
+                ni += 1;
+            }
+            _ => match star {
+                Some(at) => {
+                    pi = at + 1;
+                    mark += 1;
+                    ni = mark;
+                }
+                None => return false,
             },
-            Some((c, rest)) => n.first() == Some(c) && go(rest, &n[1..]),
         }
     }
-    let f: Vec<char> = filter.chars().collect();
-    let n: Vec<char> = name.chars().collect();
-    go(&f, &n)
+    pattern[pi..].iter().all(Option::is_none)
 }
 
 /// Splits a filter on unescaped commas.
@@ -601,5 +621,17 @@ mod tests {
         assert!(glob(r"a\*b", "a*b"));
         assert!(!glob(r"a\*b", "axb"));
         assert_eq!(split_filter(r"a,b\,c"), vec!["a", r"b\,c"]);
+    }
+}
+
+#[cfg(test)]
+mod glob_tests {
+    use super::glob;
+
+    #[test]
+    fn many_stars_do_not_recurse() {
+        assert!(!glob(&"*a".repeat(30_000), &"a".repeat(100)));
+        assert!(glob("a*b\\*c", "axxb*c") && !glob("a*b\\*c", "axxbxc"));
+        assert!(glob("*", "") && glob("a\\", "a\\") && !glob("a", "ab"));
     }
 }

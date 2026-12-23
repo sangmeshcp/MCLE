@@ -180,6 +180,7 @@ impl EventHubs {
             let messages: Vec<Message<Body<Value>>> = match (&outer.body, batch) {
                 (Body::Data(items), true) => items
                     .iter()
+                    .filter(|data| !crate::pad::too_deep(&data.0))
                     .filter_map(|data| {
                         serde_amqp::from_slice::<Deserializable<Message<Body<Value>>>>(&data.0)
                             .ok()

@@ -23,6 +23,8 @@ use tokio::time::Instant;
 
 const PREFIX: &str = "kafka/";
 const MAX_FRAME: i32 = 100 * 1024 * 1024;
+/// Records in one batch; far more than a 1 MB message set of the smallest records holds.
+const MAX_BATCH: i32 = 1_000_000;
 const DEFAULT_RETENTION_SECS: u64 = 7 * 86400;
 const TOPIC_OPERATIONS: i32 = 0b1101_1111_1000;
 const CLUSTER_OPERATIONS: i32 = 0b1_1111_1010_0000;
@@ -526,7 +528,8 @@ impl Broker {
             return INVALID_TOPIC;
         }
         let n = if partitions == -1 { 1 } else { partitions };
-        if n <= 0 {
+        // The log is built with one entry per partition.
+        if n <= 0 || n > 10_000 {
             return INVALID_PARTITIONS;
         }
         let cfg = Config {
@@ -736,6 +739,11 @@ impl Broker {
             return Err(UNKNOWN_TOPIC_OR_PARTITION);
         }
         let mut buf = records.unwrap_or_default();
+        // The decoder reserves room for the records a batch header claims, before reading any.
+        let claimed = RecordBatchDecoder::decode_batch_info(&mut buf.clone());
+        if claimed.is_ok_and(|b| b.iter().any(|b| !(0..=MAX_BATCH).contains(&b.record_count))) {
+            return Err(CORRUPT_MESSAGE);
+        }
         let sets = RecordBatchDecoder::decode_all(&mut buf).map_err(|e| {
             if e.to_string().to_ascii_lowercase().contains("compress") {
                 UNSUPPORTED_COMPRESSION_TYPE

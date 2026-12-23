@@ -254,7 +254,8 @@ pub fn inflate(src: &[u8], size_hint: usize) -> Result<Vec<u8>, String> {
         buf: 0,
         cnt: 0,
     };
-    let mut out = Vec::with_capacity(size_hint);
+    // The hint comes from the archive's header, which the uploader writes.
+    let mut out = Vec::with_capacity(size_hint.min(1 << 20));
     loop {
         let last = s.bits(1)?;
         match s.bits(2)? {

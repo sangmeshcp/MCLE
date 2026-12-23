@@ -51,13 +51,117 @@ fn lock_token(payload: &[u8]) -> Option<&[u8]> {
     payload.get(at + LOCK_MARKER.len()..at + LOCK_MARKER.len() + 16)
 }
 
+/// Values inside one another. The codec decodes and drops them recursively.
+const MAX_DEPTH: usize = 64;
+/// The most payload held while a split transfer is completed, over the largest message size.
+const MAX_SPLIT: usize = 128 << 20;
+
+/// Whether the encoded values in `b` nest past `MAX_DEPTH`. The walk is iterative, and stops
+/// where the codec would fail too.
+pub(crate) fn too_deep(b: &[u8]) -> bool {
+    // The open compounds: items left, and the constructor an array's items share.
+    let mut open: Vec<(u64, Option<u8>)> = Vec::new();
+    let mut at = 0;
+    loop {
+        let shared = open.last().and_then(|(_, c)| *c);
+        let code = match shared {
+            Some(c) => c,
+            None => {
+                let Some(c) = b.get(at) else { return false };
+                at += 1;
+                *c
+            }
+        };
+        let byte = |i: usize| b.get(i).map(|x| u64::from(*x));
+        let word = |i: usize| {
+            let w = b.get(i..i + 4)?;
+            Some(u64::from(u32::from_be_bytes(w.try_into().ok()?)))
+        };
+        let width = match code {
+            0x00 => {
+                open.push((2, None));
+                if open.len() > MAX_DEPTH {
+                    return true;
+                }
+                continue;
+            }
+            0xc0 | 0xc1 | 0xd0 | 0xd1 | 0xe0 | 0xf0 => {
+                let wide = code & 0xf0 == 0xd0 || code == 0xf0;
+                let count = if wide { word(at + 4) } else { byte(at + 1) };
+                let Some(count) = count else { return false };
+                at += if wide { 8 } else { 2 };
+                let mut item = None;
+                if code >= 0xe0 {
+                    let Some(&c) = b.get(at) else { return false };
+                    // Arrays of described values are not used by any client, and would
+                    // hide their nesting from this walk.
+                    if c == 0x00 {
+                        return true;
+                    }
+                    at += 1;
+                    item = Some(c);
+                }
+                if count > 0 {
+                    // Items with no bytes of their own need no walking.
+                    if item.is_some_and(|c| c & 0xf0 == 0x40) {
+                        open.push((1, None));
+                        open.pop();
+                    } else {
+                        open.push((count, item));
+                        if open.len() > MAX_DEPTH {
+                            return true;
+                        }
+                        continue;
+                    }
+                }
+                0
+            }
+            _ => match code >> 4 {
+                0x4 => 0,
+                0x5 => 1,
+                0x6 => 2,
+                0x7 => 4,
+                0x8 => 8,
+                0x9 => 16,
+                0xa => match byte(at) {
+                    Some(n) => 1 + n as usize,
+                    None => return false,
+                },
+                0xb => match word(at) {
+                    Some(n) => 4 + n as usize,
+                    None => return false,
+                },
+                _ => return false,
+            },
+        };
+        at = at.saturating_add(width);
+        if at > b.len() {
+            return false;
+        }
+        while let Some(top) = open.last_mut() {
+            top.0 -= 1;
+            if top.0 > 0 {
+                break;
+            }
+            open.pop();
+        }
+    }
+}
+
 /// Encoded length of the AMQP value at the start of `b`.
 fn value_len(b: &[u8]) -> Option<usize> {
+    value_len_at(b, 0)
+}
+
+fn value_len_at(b: &[u8], depth: usize) -> Option<usize> {
+    if depth > MAX_DEPTH {
+        return None;
+    }
     let c = *b.first()?;
     let n = match c {
         0x00 => {
-            let d = value_len(b.get(1..)?)?;
-            return Some(1 + d + value_len(b.get(1 + d..)?)?);
+            let d = value_len_at(b.get(1..)?, depth + 1)?;
+            return Some(1 + d + value_len_at(b.get(1 + d..)?, depth + 1)?);
         }
         0x40..=0x45 => 1,
         0x50..=0x56 => 2,
@@ -387,6 +491,8 @@ pub struct Padded<S> {
     closing: bool,
     /// The server's channel for each client channel, from the server's `begin` replies.
     channels: std::collections::HashMap<u16, u16>,
+    /// Payload so far of each unfinished transfer, by channel and link handle.
+    split: std::collections::HashMap<(u16, u64), Vec<u8>>,
     reader: Option<Waker>,
 }
 
@@ -405,6 +511,7 @@ impl<S> Padded<S> {
             begins_out: 0,
             closing: false,
             channels: std::collections::HashMap::new(),
+            split: std::collections::HashMap::new(),
             reader: None,
         }
     }
@@ -413,12 +520,53 @@ impl<S> Padded<S> {
         self.begins_in > self.begins_out && !self.closing
     }
 
+    /// Whether an incoming frame body may reach the codec: neither it nor the message it
+    /// completes nests too deeply.
+    fn admit(&mut self, channel: u16, body: &[u8]) -> bool {
+        if performative(body) != Some(0x14) {
+            return !too_deep(body);
+        }
+        let Some(end) = value_len(body) else {
+            return false;
+        };
+        let (head, payload) = body.split_at(end);
+        let field = |i| {
+            let list = head.get(list_start(head)?..)?;
+            field_span(list, i).map(|(a, b)| &list[a..b])
+        };
+        let key = (channel, field(0).and_then(uint).unwrap_or(0));
+        let mut message = self.split.remove(&key).unwrap_or_default();
+        message.extend_from_slice(payload);
+        if too_deep(head) {
+            return false;
+        }
+        if field(5).is_some_and(is_true) {
+            self.split.insert(key, message);
+            return self.split.values().map(Vec::len).sum::<usize>() <= MAX_SPLIT;
+        }
+        !too_deep(&message)
+    }
+
     /// Marks whole incoming units as readable, stopping after a client `begin`.
     fn release(&mut self) {
         while !self.held() {
             let rest = &self.rbuf[self.ready..];
             let Some(n) = unit_len(rest) else { return };
             let doff = usize::from(rest.get(4).copied().unwrap_or(2)) * 4;
+            if n > 8 && !rest.starts_with(b"AMQP") {
+                let channel = u16::from_be_bytes([rest[6], rest[7]]);
+                let body = self.rbuf[self.ready..self.ready + n]
+                    .get(doff..)
+                    .unwrap_or_default()
+                    .to_vec();
+                if !body.is_empty() && !self.admit(channel, &body) {
+                    // Drop the connection before the codec sees the frame.
+                    self.rbuf.truncate(self.ready);
+                    self.eof = true;
+                    return;
+                }
+            }
+            let rest = &self.rbuf[self.ready..];
             if n > 8 && rest.get(5) == Some(&0) {
                 let body = rest.get(doff..n).unwrap_or_default();
                 match performative(body) {
@@ -672,5 +820,29 @@ mod tests {
         assert_eq!(unit_len(b"AMQP\x00"), None);
         assert_eq!(unit_len(&[0, 0, 0, 12, 2, 0, 0, 0, 1, 2, 3, 4]), Some(12));
         assert_eq!(unit_len(&[0, 0, 0, 12, 2, 0, 0, 0]), None);
+    }
+
+    #[test]
+    fn nesting_is_measured_without_recursion() {
+        // list32 of one item, `n` times around a null.
+        let nest = |n: usize| {
+            let mut head = Vec::new();
+            for i in (0..n).rev() {
+                head.push(0xd0);
+                head.extend(((i * 9 + 5) as u32).to_be_bytes());
+                head.extend(1u32.to_be_bytes());
+            }
+            head.push(0x40);
+            head
+        };
+        assert!(!too_deep(&nest(64)));
+        assert!(too_deep(&nest(100_000)));
+        assert!(too_deep(&vec![0x00; 100_000]));
+        assert_eq!(value_len(&vec![0x00; 100_000]), None);
+        // A list, a map and an array side by side.
+        assert!(!too_deep(&[
+            0xc0, 0x04, 0x02, 0x41, 0x52, 0x07, 0xc1, 0x01, 0x00, 0xe0, 0x04, 0x02, 0x52, 0x01,
+            0x02
+        ]));
     }
 }
