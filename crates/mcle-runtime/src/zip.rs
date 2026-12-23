@@ -34,18 +34,23 @@ const MAX_ENTRIES: usize = 50_000;
 /// Prefix of the error for an archive that unpacks to more than the limit.
 pub const TOO_LARGE: &str = "zip unpacks to too much";
 
-pub fn read(b: &[u8]) -> Result<Vec<Entry>, String> {
-    let mut out = Vec::new();
-    each(b, MAX_ANY, |e| {
-        out.push(e);
-        Ok(())
-    })?;
-    Ok(out)
-}
-
 /// Unpacks every entry and keeps none, so an upload can be refused before it is stored.
 pub fn check(b: &[u8], limit: usize) -> Result<(), String> {
-    each(b, limit, |_| Ok(()))
+    each(b, limit, usize::MAX, |_| true, |_| Ok(()))
+}
+
+/// Hands `f` one file at a time, holding no other. Files `wanted` rejects by name are not
+/// unpacked, and ones over `max_file` bytes are passed over.
+pub fn for_each(
+    b: &[u8],
+    max_file: usize,
+    wanted: impl Fn(&str) -> bool,
+    mut f: impl FnMut(Entry),
+) -> Result<(), String> {
+    each(b, MAX_ANY, max_file, wanted, |e| {
+        f(e);
+        Ok(())
+    })
 }
 
 /// Whether an upload is a zip that unpacks past the limit.
@@ -57,6 +62,8 @@ pub fn too_large(b: &[u8], limit: usize) -> bool {
 fn each(
     b: &[u8],
     limit: usize,
+    max_file: usize,
+    wanted: impl Fn(&str) -> bool,
     mut f: impl FnMut(Entry) -> Result<(), String>,
 ) -> Result<(), String> {
     let eocd = (0..b.len().saturating_sub(21))
@@ -88,19 +95,23 @@ fn each(
         let name = String::from_utf8_lossy(b.get(p + 46..p + 46 + nlen).ok_or("truncated zip")?)
             .into_owned();
         p += 46 + nlen + xlen + clen;
+        if !wanted(&name) {
+            continue;
+        }
         let start = local + 30 + u16_at(b, local + 26)? + u16_at(b, local + 28)?;
         let raw = b.get(start..start + csize).ok_or("truncated zip")?;
-        let data = match method {
-            0 if raw.len() > left => return Err(too_large()),
-            0 => raw.to_vec(),
-            8 => inflate(raw, usize_, left).map_err(|e| {
-                if e.starts_with(TOO_LARGE) {
-                    too_large()
-                } else {
-                    e
-                }
-            })?,
+        let cap = left.min(max_file);
+        let unpacked = match method {
+            0 if raw.len() > cap => Err(TOO_LARGE.to_string()),
+            0 => Ok(raw.to_vec()),
+            8 => inflate(raw, usize_, cap),
             m => return Err(format!("unsupported zip compression method {m}")),
+        };
+        let data = match unpacked {
+            Ok(data) => data,
+            Err(e) if e.starts_with(TOO_LARGE) && max_file < left => continue,
+            Err(e) if e.starts_with(TOO_LARGE) => return Err(too_large()),
+            Err(e) => return Err(e),
         };
         let mode = (made_by >> 8 == 3)
             .then_some((attrs >> 16) as u32)
@@ -113,29 +124,36 @@ fn each(
 
 /// Writes the archive below `dir`, refusing entries that would escape it.
 pub fn extract(b: &[u8], dir: &Path) -> Result<(), String> {
-    each(b, MAX_ANY, |e| {
-        let rel = Path::new(&e.name);
-        if rel
-            .components()
-            .any(|c| !matches!(c, Component::Normal(_) | Component::CurDir))
-        {
-            return Err(format!("unsafe path in zip: {}", e.name));
-        }
-        let path = dir.join(rel);
-        if e.name.ends_with('/') {
-            return std::fs::create_dir_all(&path).map_err(|x| x.to_string());
-        }
-        if let Some(parent) = path.parent() {
-            std::fs::create_dir_all(parent).map_err(|x| x.to_string())?;
-        }
-        std::fs::write(&path, &e.data).map_err(|x| x.to_string())?;
-        #[cfg(unix)]
-        if let Some(mode) = e.mode {
-            use std::os::unix::fs::PermissionsExt;
-            let _ = std::fs::set_permissions(&path, std::fs::Permissions::from_mode(mode & 0o777));
-        }
-        Ok(())
-    })
+    each(
+        b,
+        MAX_ANY,
+        usize::MAX,
+        |_| true,
+        |e| {
+            let rel = Path::new(&e.name);
+            if rel
+                .components()
+                .any(|c| !matches!(c, Component::Normal(_) | Component::CurDir))
+            {
+                return Err(format!("unsafe path in zip: {}", e.name));
+            }
+            let path = dir.join(rel);
+            if e.name.ends_with('/') {
+                return std::fs::create_dir_all(&path).map_err(|x| x.to_string());
+            }
+            if let Some(parent) = path.parent() {
+                std::fs::create_dir_all(parent).map_err(|x| x.to_string())?;
+            }
+            std::fs::write(&path, &e.data).map_err(|x| x.to_string())?;
+            #[cfg(unix)]
+            if let Some(mode) = e.mode {
+                use std::os::unix::fs::PermissionsExt;
+                let _ =
+                    std::fs::set_permissions(&path, std::fs::Permissions::from_mode(mode & 0o777));
+            }
+            Ok(())
+        },
+    )
 }
 
 /// Builds an uncompressed archive.
@@ -418,6 +436,14 @@ mod tests {
         let z = super::stored(&[("../x", b"no")]);
         let dir = std::env::temp_dir().join(format!("mcle-zip-test-{}", std::process::id()));
         assert!(extract(&z, &dir).unwrap_err().contains("unsafe path"));
+    }
+
+    #[test]
+    fn for_each_unpacks_only_wanted_files_of_bounded_size() {
+        let z = super::stored(&[("a.js", b"12"), ("big.js", b"12345"), ("c.bin", b"1")]);
+        let mut seen = Vec::new();
+        for_each(&z, 4, |n| n.ends_with(".js"), |e| seen.push(e.name)).unwrap();
+        assert_eq!(seen, ["a.js"]);
     }
 
     #[test]
