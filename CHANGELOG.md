@@ -58,6 +58,8 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 - Function packages are limited by what they unpack to (Lambda 250 MB, Cloud Functions 500 MB,
   Azure 1 GB, others 250 MB; 50,000 files), so a small archive cannot fill memory or disk.
 - AMQP frames that claim more bytes, items or values than they could hold close the connection.
+- Functions started at the same moment no longer fail with `Runtime.ExitError` or
+  `InvalidZipFileException` because one start was still writing files another was reading.
 - A form-encoded AWS request with a very large list index (`Tags.member.4000000000.Key`) no longer
   exhausts memory and stops the emulator. Anyone who could reach the port could send one.
 - Datastore allocated IDs, Cloudant sequence numbers and OCI NoSQL row versions are no longer

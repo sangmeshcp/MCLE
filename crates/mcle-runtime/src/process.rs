@@ -5,6 +5,7 @@ use sha2::{Digest, Sha256};
 use std::collections::{BTreeMap, HashMap};
 use std::path::{Path, PathBuf};
 use std::process::Stdio;
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 use tokio::io::{AsyncBufReadExt, AsyncReadExt, AsyncWriteExt, BufReader};
@@ -71,6 +72,50 @@ fn hex(b: &[u8]) -> String {
     b.iter().map(|x| format!("{x:02x}")).collect()
 }
 
+/// A name no other writer in this or another process is using.
+fn staging(path: &Path) -> PathBuf {
+    static NEXT: AtomicU64 = AtomicU64::new(0);
+    let n = NEXT.fetch_add(1, Ordering::Relaxed);
+    let mut name = path.as_os_str().to_owned();
+    name.push(format!(".tmp{}-{n}", std::process::id()));
+    name.into()
+}
+
+/// Replaces `path` in one step. Runtimes share the shim directory, and an interpreter must
+/// never start on a file another of them is part way through writing.
+fn publish(path: &Path, content: &str) -> std::io::Result<()> {
+    let current = || std::fs::read(path).is_ok_and(|c| c == content.as_bytes());
+    if current() {
+        return Ok(());
+    }
+    let tmp = staging(path);
+    std::fs::write(&tmp, content)?;
+    std::fs::rename(&tmp, path).or_else(|e| {
+        let _ = std::fs::remove_file(&tmp);
+        if current() {
+            Ok(())
+        } else {
+            Err(e)
+        }
+    })
+}
+
+/// Lays out a function's code in `dir`, marked ready once all of it is there.
+fn unpack(inv: &Invocation, dir: &Path) -> Result<(), String> {
+    std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
+    for (path, bytes) in &inv.files {
+        let p = dir.join(path);
+        if let Some(parent) = p.parent() {
+            std::fs::create_dir_all(parent).map_err(|e| e.to_string())?;
+        }
+        std::fs::write(&p, bytes).map_err(|e| e.to_string())?;
+    }
+    if zip::is_zip(&inv.code) {
+        zip::extract(&inv.code, dir)?;
+    }
+    std::fs::write(dir.join(".ready"), b"").map_err(|e| e.to_string())
+}
+
 impl ProcessRuntime {
     fn root(&self) -> Result<PathBuf, String> {
         let mut g = lock(&self.root);
@@ -79,8 +124,8 @@ impl ProcessRuntime {
         }
         let r = std::env::temp_dir().join(format!("mcle-functions-{}", std::process::id()));
         std::fs::create_dir_all(r.join("shims")).map_err(|e| e.to_string())?;
-        std::fs::write(r.join("shims/python.py"), SHIM_PY).map_err(|e| e.to_string())?;
-        std::fs::write(r.join("shims/node.js"), SHIM_NODE).map_err(|e| e.to_string())?;
+        publish(&r.join("shims/python.py"), SHIM_PY).map_err(|e| e.to_string())?;
+        publish(&r.join("shims/node.js"), SHIM_NODE).map_err(|e| e.to_string())?;
         *g = Some(r.clone());
         Ok(r)
     }
@@ -100,22 +145,17 @@ impl ProcessRuntime {
         if dir.join(".ready").exists() {
             return Ok(dir);
         }
-        let tmp = dir.with_extension(format!("tmp{}", std::process::id()));
-        let _ = std::fs::remove_dir_all(&tmp);
-        std::fs::create_dir_all(&tmp).map_err(|e| e.to_string())?;
-        for (path, bytes) in &inv.files {
-            let p = tmp.join(path);
-            if let Some(parent) = p.parent() {
-                std::fs::create_dir_all(parent).map_err(|e| e.to_string())?;
-            }
-            std::fs::write(&p, bytes).map_err(|e| e.to_string())?;
-        }
-        if zip::is_zip(&inv.code) {
-            zip::extract(&inv.code, &tmp)?;
-        }
-        std::fs::write(tmp.join(".ready"), b"").map_err(|e| e.to_string())?;
-        if std::fs::rename(&tmp, &dir).is_err() {
+        // Concurrent cold starts each unpack their own copy; the first rename wins.
+        let tmp = staging(&dir);
+        if let Err(e) = unpack(inv, &tmp) {
             let _ = std::fs::remove_dir_all(&tmp);
+            return Err(e);
+        }
+        if let Err(e) = std::fs::rename(&tmp, &dir) {
+            let _ = std::fs::remove_dir_all(&tmp);
+            if !dir.join(".ready").exists() {
+                return Err(e.to_string());
+            }
         }
         Ok(dir)
     }
