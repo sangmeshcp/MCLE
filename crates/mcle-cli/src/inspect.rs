@@ -81,10 +81,13 @@ pub enum InspectCmd {
         #[arg(long, default_value = "100")]
         limit: usize,
     },
-    /// Mail the emulator accepted. Empty until a mail service exists.
+    /// Email and SMS the emulator accepted. Nothing is ever delivered.
     Mailbox {
         #[command(flatten)]
         common: Common,
+        /// Only messages with a recipient containing this.
+        #[arg(long)]
+        to: Option<String>,
     },
 }
 
@@ -199,9 +202,24 @@ async fn run_inner(cmd: InspectCmd) -> Result<()> {
                 );
             }
         }
-        InspectCmd::Mailbox { common } => {
-            let body = fetch(&common, "/_mcle/mailbox").await?;
-            println!("{body}");
+        InspectCmd::Mailbox { common, to } => {
+            let query = to.map_or_else(String::new, |t| format!("?to={}", encode(&t)));
+            let body = fetch(&common, &format!("/_mcle/mailbox{query}")).await?;
+            if common.json {
+                println!("{body}");
+                return Ok(());
+            }
+            let rows: Vec<Value> = serde_json::from_str(&body).context("reading the response")?;
+            for r in rows {
+                println!(
+                    "{}  {}  {} -> {}  {}",
+                    text(&r, "time"),
+                    text(&r, "channel"),
+                    text(&r, "from"),
+                    r["to"],
+                    r["subject"].as_str().or(r["text"].as_str()).unwrap_or("-"),
+                );
+            }
         }
     }
     Ok(())

@@ -1,0 +1,146 @@
+[service]
+cloud = "azure"
+name = "communication"
+display = "Communication Services and Email Communication Services (control plane)"
+tier = "T2"
+engines = ["crud", "mail"]
+owners = ["@mcle/azure"]
+facade = "custom"
+protocol = "arm"
+case_insensitive_paths = true
+known_gaps = [
+  "Domains are verified as soon as they are created; there are no DNS checks",
+  "Email can be sent from any domain created in the sandbox, whether or not it is linked to the sending resource, and with any sender username",
+  "Sender usernames, suppression lists, SMTP usernames and domain verification operations are not implemented",
+]
+
+[service.api]
+source = "Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.Communication 2025-05-01)"
+format = "openapi"
+spec = "specs/azure/api/communication.json"
+extra_specs = ["specs/azure/api/communication-email.json"]
+version = "2025-05-01"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[crud.resources.service]
+type = "Microsoft.Communication/communicationServices"
+defaults = '{"location":"global","properties":{"provisioningState":"Succeeded","dataLocation":"United States","linkedDomains":[]}}'
+
+[crud.resources.email]
+type = "Microsoft.Communication/emailServices"
+defaults = '{"location":"global","properties":{"provisioningState":"Succeeded","dataLocation":"United States"}}'
+
+[crud.resources.domain]
+type = "Microsoft.Communication/emailServices/domains"
+defaults = '{"location":"global","properties":{"provisioningState":"Succeeded","userEngagementTracking":"Disabled"}}'
+
+[ops.CommunicationServices_CreateOrUpdate]
+crud = "service:upsert"
+level = "L2"
+
+[ops.CommunicationServices_Get]
+crud = "service:read"
+level = "L2"
+
+[ops.CommunicationServices_Update]
+crud = "service:update"
+level = "L2"
+
+[ops.CommunicationServices_Delete]
+crud = "service:delete"
+level = "L2"
+
+[ops.CommunicationServices_ListBySubscription]
+crud = "service:list"
+level = "L2"
+
+[ops.CommunicationServices_ListByResourceGroup]
+crud = "service:list"
+level = "L2"
+
+[ops.EmailServices_CreateOrUpdate]
+crud = "email:upsert"
+level = "L2"
+
+[ops.EmailServices_Get]
+crud = "email:read"
+level = "L2"
+
+[ops.EmailServices_Update]
+crud = "email:update"
+level = "L2"
+
+[ops.EmailServices_Delete]
+crud = "email:delete"
+level = "L2"
+
+[ops.EmailServices_ListBySubscription]
+crud = "email:list"
+level = "L2"
+
+[ops.EmailServices_ListByResourceGroup]
+crud = "email:list"
+level = "L2"
+
+[ops.CommunicationServices_ListKeys]
+custom = true
+level = "L2"
+
+[ops.CommunicationServices_RegenerateKey]
+custom = true
+level = "L2"
+
+[ops.CommunicationServices_CheckNameAvailability]
+custom = true
+level = "L2"
+
+[extra_ops.Domains_CreateOrUpdate]
+method = "PUT"
+path = "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Communication/emailServices/{emailServiceName}/domains/{domainName}"
+iam_action = "Microsoft.Communication/emailServices/domains/write"
+
+[ops.Domains_CreateOrUpdate]
+crud = "domain:upsert"
+level = "L2"
+lro = "create"
+
+[extra_ops.Domains_Get]
+method = "GET"
+path = "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Communication/emailServices/{emailServiceName}/domains/{domainName}"
+iam_action = "Microsoft.Communication/emailServices/domains/read"
+
+[ops.Domains_Get]
+crud = "domain:read"
+level = "L2"
+
+[extra_ops.Domains_Update]
+method = "PATCH"
+path = "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Communication/emailServices/{emailServiceName}/domains/{domainName}"
+iam_action = "Microsoft.Communication/emailServices/domains/write"
+
+[ops.Domains_Update]
+crud = "domain:update"
+level = "L2"
+lro = "update"
+
+[extra_ops.Domains_Delete]
+method = "DELETE"
+path = "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Communication/emailServices/{emailServiceName}/domains/{domainName}"
+iam_action = "Microsoft.Communication/emailServices/domains/delete"
+
+[ops.Domains_Delete]
+crud = "domain:delete"
+level = "L2"
+lro = "delete"
+
+[extra_ops.Domains_ListByEmailServiceResource]
+method = "GET"
+path = "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Communication/emailServices/{emailServiceName}/domains"
+iam_action = "Microsoft.Communication/emailServices/domains/read"
+
+[ops.Domains_ListByEmailServiceResource]
+crud = "domain:list"
+level = "L2"

@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/docker/docker/api/types/container"
-	"github.com/docker/go-connections/nat"
+	"github.com/moby/moby/api/types/container"
+	"github.com/moby/moby/api/types/network"
 	"github.com/testcontainers/testcontainers-go"
 	"github.com/testcontainers/testcontainers-go/wait"
 
@@ -28,7 +28,7 @@ func Start(t testing.TB, image string, args ...string) *mcletest.Client {
 		t.Fatalf("mcletc: %v", err)
 	}
 	p := strconv.Itoa(port)
-	natPort := nat.Port(p + "/tcp")
+	containerPort := network.MustParsePort(p + "/tcp")
 	c, err := testcontainers.GenericContainer(ctx, testcontainers.GenericContainerRequest{
 		ContainerRequest: testcontainers.ContainerRequest{
 			Image:        image,
@@ -36,9 +36,9 @@ func Start(t testing.TB, image string, args ...string) *mcletest.Client {
 			Env:          map[string]string{"MCLE_ENDPOINT": "http://localhost:" + p},
 			ExposedPorts: []string{p + "/tcp"},
 			HostConfigModifier: func(h *container.HostConfig) {
-				h.PortBindings = nat.PortMap{natPort: {{HostPort: p}}}
+				h.PortBindings = network.PortMap{containerPort: {{HostPort: p}}}
 			},
-			WaitingFor: wait.ForHTTP("/_mcle/ready").WithPort(natPort).
+			WaitingFor: wait.ForHTTP("/_mcle/ready").WithPort(p + "/tcp").
 				WithStartupTimeout(time.Minute),
 		},
 		Started: true,

@@ -1223,6 +1223,8 @@ dependencies = [
  "mcle-svc-aws-s3",
  "mcle-svc-aws-s3control",
  "mcle-svc-aws-secretsmanager",
+ "mcle-svc-aws-ses",
+ "mcle-svc-aws-sesv2",
  "mcle-svc-aws-sns",
  "mcle-svc-aws-sqs",
  "mcle-svc-aws-ssm",
@@ -1237,6 +1239,7 @@ dependencies = [
  "mcle-svc-azure-authorization",
  "mcle-svc-azure-blob",
  "mcle-svc-azure-cognitiveservices",
+ "mcle-svc-azure-communication",
  "mcle-svc-azure-compute",
  "mcle-svc-azure-consumption",
  "mcle-svc-azure-containerapps",
@@ -1244,6 +1247,7 @@ dependencies = [
  "mcle-svc-azure-cosmosdata",
  "mcle-svc-azure-cosmosdb",
  "mcle-svc-azure-dns",
+ "mcle-svc-azure-emaildata",
  "mcle-svc-azure-entra",
  "mcle-svc-azure-eventgrid",
  "mcle-svc-azure-eventgriddata",
@@ -1333,6 +1337,7 @@ dependencies = [
  "mcle-svc-oci-core",
  "mcle-svc-oci-database",
  "mcle-svc-oci-dns",
+ "mcle-svc-oci-email",
  "mcle-svc-oci-events",
  "mcle-svc-oci-functions",
  "mcle-svc-oci-identity",
@@ -1383,6 +1388,7 @@ dependencies = [
  "rsa",
  "serde",
  "serde_json",
+ "time",
  "tokio",
  "tracing",
  "tracing-subscriber",
@@ -1396,6 +1402,8 @@ dependencies = [
  "bytes",
  "mcle-core",
  "mcle-engine-crud",
+ "mcle-engine-mail",
+ "mcle-engine-pubsub",
  "mcle-identity",
  "mcle-s3",
  "mcle-sdk",
@@ -1573,6 +1581,18 @@ dependencies = [
 
 [[package]]
 name = "mcle-engine-log"
+version = "0.1.1"
+dependencies = [
+ "base64 0.22.1",
+ "mcle-core",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
+ "time",
+]
+
+[[package]]
+name = "mcle-engine-mail"
 version = "0.1.1"
 dependencies = [
  "base64 0.22.1",
@@ -2283,12 +2303,43 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-aws-ses"
+version = "0.1.1"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "mcle-cloud-aws",
+ "mcle-engine-mail",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-sesv2"
+version = "0.1.1"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "mcle-cloud-aws",
+ "mcle-engine-mail",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-aws-sns"
 version = "0.1.1"
 dependencies = [
  "async-trait",
  "mcle-cloud-aws",
  "mcle-engine-crud",
+ "mcle-engine-mail",
  "mcle-engine-pubsub",
  "mcle-engine-queue",
  "mcle-sdk",
@@ -2504,6 +2555,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-azure-communication"
+version = "0.1.1"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-azure",
+ "mcle-engine-crud",
+ "mcle-engine-mail",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "mcle-svc-azure-compute"
 version = "0.1.1"
 dependencies = [
@@ -2605,6 +2669,19 @@ dependencies = [
  "serde",
  "serde_json",
  "tokio",
+]
+
+[[package]]
+name = "mcle-svc-azure-emaildata"
+version = "0.1.1"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "mcle-cloud-azure",
+ "mcle-engine-mail",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]
@@ -3915,6 +3992,19 @@ dependencies = [
  "serde",
  "serde_json",
  "tokio",
+]
+
+[[package]]
+name = "mcle-svc-oci-email"
+version = "0.1.1"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "mcle-cloud-oci",
+ "mcle-engine-mail",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]

@@ -9,5 +9,5 @@ mod requests;
 mod server;
 pub mod tls;
 
-pub use provision::Provisioner;
+pub use provision::{Provisioner, SnapshotHooks};
 pub use server::{Gateway, GatewayConfig, Plugins, RunningGateway, TlsSettings};

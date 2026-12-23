@@ -1,0 +1,111 @@
+[service]
+cloud = "oci"
+name = "email"
+display = "Email Delivery"
+tier = "T2"
+engines = ["crud", "mail"]
+owners = ["@mcle/oci"]
+facade = "custom"
+protocol = "ociRest"
+known_gaps = [
+  "No email is ever delivered: submissions are captured for `/_mcle/mailbox`",
+  "The SMTP endpoint and SMTP credentials are not served; use the submit operations",
+  "Email domains are not DNS-verified, and DKIM, return paths, IP pools, locks and the email configuration are not implemented",
+  "Permission names, limits (2 MB, 50 recipients) and message id formats are unverified",
+]
+
+[service.api]
+source = "MCLE-authored excerpt (OCI Email Delivery API 20170907 and 20220926)"
+format = "openapi"
+spec = "specs/oci/api/email.json"
+version = "20170907"
+
+[defaults]
+level = "L2"
+plane = "control"
+
+[ops.CreateSender]
+custom = true
+level = "L2"
+
+[ops.GetSender]
+custom = true
+level = "L2"
+
+[ops.ListSenders]
+custom = true
+level = "L2"
+
+[ops.DeleteSender]
+custom = true
+level = "L2"
+
+[ops.UpdateSender]
+custom = true
+level = "L2"
+
+[ops.ChangeSenderCompartment]
+custom = true
+level = "L2"
+
+[ops.CreateEmailDomain]
+custom = true
+level = "L2"
+
+[ops.GetEmailDomain]
+custom = true
+level = "L2"
+
+[ops.ListEmailDomains]
+custom = true
+level = "L2"
+
+[ops.DeleteEmailDomain]
+custom = true
+level = "L2"
+
+[ops.UpdateEmailDomain]
+custom = true
+level = "L2"
+
+[ops.ChangeEmailDomainCompartment]
+custom = true
+level = "L2"
+
+[ops.CreateSuppression]
+custom = true
+level = "L2"
+
+[ops.GetSuppression]
+custom = true
+level = "L2"
+
+[ops.ListSuppressions]
+custom = true
+level = "L2"
+
+[ops.DeleteSuppression]
+custom = true
+level = "L2"
+
+[ops.GetWorkRequest]
+custom = true
+level = "L2"
+
+[ops.ListWorkRequestErrors]
+custom = true
+level = "L2"
+
+[ops.ListWorkRequestLogs]
+custom = true
+level = "L2"
+
+[ops.SubmitEmail]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.SubmitRawEmail]
+custom = true
+level = "L2"
+plane = "data"

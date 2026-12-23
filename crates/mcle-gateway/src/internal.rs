@@ -163,20 +163,15 @@ pub(crate) async fn handle(
         ("GET", ["invocations"]) => {
             crate::inspect::invocations(gw, &sandbox.unwrap_or_default(), &q)
         }
-        // Filled once a mail service exists.
-        ("GET", ["mailbox"]) => json_resp(200, json!([])),
-        ("GET", ["state", "export"]) => {
-            match serde_json::to_value(mcle_persist::export(&*gw.host.state)) {
-                Ok(v) => json_resp(200, v),
-                Err(e) => plain(500, &e.to_string()),
-            }
+        ("GET" | "DELETE", ["mailbox"]) => {
+            crate::inspect::mailbox(gw, &sandbox.unwrap_or_default(), &q, m == "DELETE")
         }
-        ("POST", ["state", "import"]) => match mcle_persist::parse(body) {
-            Ok(snap) => {
-                let n = snap.partitions.len();
-                mcle_persist::import(&*gw.host.state, snap);
-                json_resp(200, json!({"imported_partitions": n}))
-            }
+        ("GET", ["state", "export"]) => match gw.export_snapshot() {
+            Ok(v) => json_resp(200, v),
+            Err(e) => plain(500, &e.to_string()),
+        },
+        ("POST", ["state", "import"]) => match gw.import_snapshot(body) {
+            Ok(n) => json_resp(200, json!({"imported_partitions": n})),
             Err(e) => plain(400, &e.to_string()),
         },
         ("GET", ["lro", id]) => {

@@ -1,0 +1,19 @@
+[package]
+name = "mcle-svc-azure-communication"
+description = "MCLE facade: Azure Communication Services and Email Communication Services (ARM)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+async-trait.workspace = true
+mcle-cloud-azure.workspace = true
+mcle-engine-crud.workspace = true
+mcle-engine-mail.workspace = true
+mcle-sdk.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

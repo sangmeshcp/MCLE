@@ -105,6 +105,22 @@ mcle state export --file seed.json
 mcle start --state-import seed.json
 ```
 
+Named snapshots are kept in `$XDG_DATA_HOME/mcle/snapshots` (default
+`~/.local/share/mcle/snapshots`), readable only by you, so you can return to a known state
+between tests:
+
+```sh
+mcle state save baseline     # from the running instance `default`, or --name / --url
+mcle state load baseline     # replaces all state in that instance
+mcle state list
+```
+
+Names use letters, digits, `-`, `_` and `.`. Saving under an existing name replaces it.
+Snapshots contain secrets and keys in clear text.
+
+To keep state across restarts without saving by hand, use `--state-dir`
+([Persistence](configuration.md#persistence)).
+
 Snapshots are versioned. A snapshot from an older MCLE release loads in newer releases
 ([decision 0006](decisions/0006-persistence-snapshots.md)).
 

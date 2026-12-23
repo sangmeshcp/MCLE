@@ -18,6 +18,8 @@ use std::sync::{Arc, Mutex};
 
 const B64: base64::engine::GeneralPurpose = base64::engine::general_purpose::URL_SAFE_NO_PAD;
 
+const SEQ_NS: &str = "_aux.cloudant-seq";
+
 /// Cloudant (CouchDB) databases. Each account's database names are records of one kvdoc
 /// container; each database's documents are records of their own container keyed by `_id`.
 pub struct Cloudant {
@@ -195,10 +197,15 @@ impl Db {
 }
 
 impl Cloudant {
-    fn next_seq(&self) -> u64 {
+    // The last sequence is kept in state: a restored database must not reissue one, which a
+    // fixed clock would.
+    fn next_seq(&self, sb: &SandboxId) -> u64 {
         let now = (self.host.clock.now().unix_timestamp_nanos() / 1000) as u64;
         let mut s = self.seq.lock().unwrap_or_else(|e| e.into_inner());
-        *s = (*s + 1).max(now);
+        let saved = self.host.state.get(SEQ_NS, sb, "last");
+        let last = (*s).max(saved.and_then(|v| v.as_u64()).unwrap_or(0));
+        *s = (last + 1).max(now);
+        self.host.state.put(SEQ_NS, sb, "last", json!(*s));
         *s
     }
 
@@ -242,7 +249,7 @@ impl Cloudant {
                 "Only reserved document ids may start with underscore.",
             ));
         }
-        let seq = self.next_seq();
+        let seq = self.next_seq(sb);
         let out: Arc<Mutex<String>> = Arc::new(Mutex::new(String::new()));
         let o = out.clone();
         let w = Write {

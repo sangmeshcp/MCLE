@@ -1,5 +1,11 @@
 #![forbid(unsafe_code)]
 
+mod dir;
+mod tracked;
+
+pub use dir::{write_private, Loaded, StateDir};
+pub use tracked::{Frozen, TrackedStore};
+
 use mcle_sdk::host::StatePartition;
 use mcle_sdk::{PersistenceBackend, StateStore};
 use serde::{Deserialize, Serialize};

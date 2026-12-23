@@ -208,3 +208,73 @@ pub(crate) fn invocations(
         false,
     )
 }
+
+/// `GET` lists the captured mail of a sandbox; `DELETE` removes it.
+pub(crate) fn mailbox(
+    gw: &Gateway,
+    sandbox: &SandboxId,
+    q: &[(String, String)],
+    clear: bool,
+) -> Response<Full<Bytes>> {
+    let mut limit = MAX_ROWS;
+    let mut filters = Vec::new();
+    let mut since = None;
+    for (k, v) in q {
+        match k.as_str() {
+            "sandbox" => {}
+            "channel" | "cloud" | "service" | "from" | "to" if !clear => {
+                filters.push((k.as_str(), v.to_ascii_lowercase()))
+            }
+            "since" if !clear => match OffsetDateTime::parse(v, &Rfc3339) {
+                Ok(t) => since = Some(t),
+                Err(_) => return plain(400, &format!("bad since `{v}` (use RFC 3339)")),
+            },
+            "limit" if !clear => match v.parse::<usize>() {
+                Ok(n) => limit = n.min(MAX_ROWS),
+                Err(_) => return plain(400, &format!("bad limit `{v}`")),
+            },
+            _ => return plain(400, &format!("unknown filter `{k}`")),
+        }
+    }
+    // Every mail facade reports the same store, so rows are keyed by message.
+    let mut found = BTreeMap::new();
+    gw.each_inspector(|i| {
+        for row in i.mailbox(sandbox, clear) {
+            let time = row["time"].as_str().unwrap_or_default();
+            let time = OffsetDateTime::parse(time, &Rfc3339).unwrap_or(OffsetDateTime::UNIX_EPOCH);
+            let id = row["id"].as_str().unwrap_or_default().to_string();
+            found.insert((time, id), row);
+        }
+    });
+    if clear {
+        return json_resp(200, json!({"cleared": found.len()}));
+    }
+    let mut rows: Vec<Value> = found
+        .into_iter()
+        .filter(|((time, _), row)| {
+            since.is_none_or(|s| *time >= s)
+                && filters.iter().all(|(k, v)| matches_filter(row, k, v))
+        })
+        .map(|(_, row)| row)
+        .collect();
+    let cut = rows.len().saturating_sub(limit);
+    let truncated = cut > 0 && limit == MAX_ROWS;
+    respond(rows.split_off(cut), truncated)
+}
+
+/// `from` and `to` match any address containing the value; the others match exactly.
+fn matches_filter(row: &Value, key: &str, value: &str) -> bool {
+    let has = |v: &Value| {
+        v.as_str()
+            .is_some_and(|s| s.to_ascii_lowercase().contains(value))
+    };
+    match key {
+        "from" => has(&row["from"]),
+        "to" => ["to", "cc", "bcc"]
+            .iter()
+            .any(|k| row[*k].as_array().is_some_and(|a| a.iter().any(has))),
+        _ => row[key]
+            .as_str()
+            .is_some_and(|s| s.eq_ignore_ascii_case(value)),
+    }
+}

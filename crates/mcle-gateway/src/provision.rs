@@ -11,3 +11,12 @@ pub trait Provisioner: Send + Sync + 'static {
     /// Returns the hooks it skipped.
     async fn init(&self, sandbox: Option<&SandboxId>) -> Result<Vec<String>, String>;
 }
+
+/// Host state outside the state store that snapshots carry, supplied by the host binary.
+pub trait SnapshotHooks: Send + Sync + 'static {
+    /// The `host` field of an exported snapshot.
+    fn export(&self, gateway: &crate::Gateway) -> serde_json::Value;
+
+    /// Applies the `host` field of an imported snapshot; null when it had none.
+    fn restore(&self, gateway: &crate::Gateway, host: &serde_json::Value);
+}

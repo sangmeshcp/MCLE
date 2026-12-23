@@ -9,6 +9,20 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Added
 
+- **Persistence:** `mcle start --state-dir DIR` (`MCLE_STATE_DIR`) keeps state across
+  restarts and crashes, and `mcle state save|load|list <name>` manages named snapshots. See
+  [Persistence](docs/configuration.md#persistence).
+- **Mail engine** (RFC 0011): `GET /_mcle/mailbox` (filters `channel`, `to`, `from`, `since`),
+  `DELETE /_mcle/mailbox` and `mcle inspect mailbox` show the email and SMS your code sent, per
+  sandbox. Nothing is ever delivered: MCLE has no SMTP client and opens no connection for mail.
+- **Amazon SES** (v1 and v2) at L2: identities, `SendEmail`, `SendRawEmail`, templates, the
+  suppression list, the mailbox simulator, and configuration sets whose SNS or EventBridge
+  destinations receive send, delivery, bounce and complaint events.
+- **Azure Communication Services Email** and **OCI Email Delivery** at L2: resources, senders and
+  sending through the official SDKs, with captured messages in the mailbox. See
+  [Email and SMS](docs/services/mail.md).
+- **SNS SMS** at L2: `Publish` to a phone number or an `sms` subscription, SMS attributes and the
+  opt-out operations. Text messages are captured in the mailbox.
 - **Test libraries**, installed from the repository: a pytest plugin (`integrations/python`), a
   Go package (`integrations/go/mcletest`) and `mcle-embed`, which runs the emulator inside a
   Rust test. Their `assert_no_gaps` fails a test whose code called something MCLE does not
@@ -16,6 +30,14 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Changed
 
+- The Go Testcontainers module moves to Testcontainers 0.45, which drops dependencies with known
+  vulnerabilities. It needs Go 1.26 or newer; `mcletest` itself still needs only Go 1.22.
+- Building from source needs Rust 1.90 or newer; the declared 1.80 was already too old for the
+  dependencies.
+- Importing a snapshot moves the ID generator forward, so later IDs cannot repeat ones the
+  snapshot holds. Exported snapshots carry an extra `host` field, which older releases ignore.
+- `mcle state export`, `mcle tf --state` and run artifacts write `state.json` readable only by
+  its owner.
 - **A service MCLE does not have now says so** (RFC 0006). A call signed for, or addressed to,
   an unmodelled service (for example `scheduler`, classic `elb` or
   `managedkafka.googleapis.com`) returns a native not-implemented error and is reported as L0,
@@ -28,6 +50,10 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Fixed
 
+- A form-encoded AWS request with a very large list index (`Tags.member.4000000000.Key`) no longer
+  exhausts memory and stops the emulator. Anyone who could reach the port could send one.
+- Datastore allocated IDs, Cloudant sequence numbers and OCI NoSQL row versions are no longer
+  reissued after state is imported, and scheduled Service Bus messages can still be cancelled.
 - Unrouted requests from AWS query and CBOR clients get an error in their own format.
 - gRPC requests get `grpc-status: 12` (UNIMPLEMENTED) and an L0 report entry, instead of HTTP
   400.

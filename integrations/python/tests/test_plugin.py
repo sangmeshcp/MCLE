@@ -137,6 +137,20 @@ def test_messages_invocations_and_mailbox(mcle_sandbox):
     assert mcle_sandbox.mailbox() == []
 
 
+def test_mailbox_shows_sent_mail(mcle_sandbox):
+    ses = boto3.client("ses")
+    ses.verify_email_identity(EmailAddress="app@example.com")
+    ses.send_email(
+        Source="app@example.com",
+        Destination={"ToAddresses": ["a@example.net"]},
+        Message={"Subject": {"Data": "Reset"}, "Body": {"Text": {"Data": "link"}}},
+    )
+    (mail,) = mcle_sandbox.mailbox()
+    assert (mail["channel"], mail["to"], mail["subject"], mail["text"]) == ("email", ["a@example.net"], "Reset", "link")
+    mcle_sandbox.reset()
+    assert mcle_sandbox.mailbox() == []
+
+
 def test_faults_end_with_the_sandbox(mcle):
     with mcle.sandbox() as sandbox:
         s3 = boto3.client("s3", aws_access_key_id=sandbox.access_key, aws_secret_access_key="t")

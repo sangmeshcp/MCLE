@@ -1,0 +1,36 @@
+[service]
+cloud = "azure"
+name = "emaildata"
+display = "Communication Services Email (data plane)"
+tier = "T2"
+engines = ["mail"]
+owners = ["@mcle/azure"]
+facade = "custom"
+signing_name = "emaildata"
+known_gaps = [
+  "No email is ever delivered: messages are captured for `/_mcle/mailbox`",
+  "The access key and request signature are not checked",
+  "Every recipient is reported as delivered; there are no bounce or delivery events through Event Grid",
+  "A send operation has already succeeded when it is first polled",
+]
+
+[service.api]
+source = "Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Communication Services Email 2025-09-01)"
+format = "openapi"
+spec = "specs/azure/api/emaildata.json"
+version = "2025-09-01"
+
+[defaults]
+level = "L0"
+plane = "data"
+
+[ops.Email_Send]
+custom = true
+level = "L2"
+iam_action = "Microsoft.Communication/EmailServices/write"
+lro = "action"
+
+[ops.Email_GetSendResult]
+custom = true
+level = "L2"
+iam_action = "Microsoft.Communication/CommunicationServices/read"

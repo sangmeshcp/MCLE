@@ -120,6 +120,13 @@ pub trait Inspector: Send + Sync {
         Vec::new()
     }
 
+    /// The mail and text messages captured in `sandbox` (RFC 0011), oldest first, as the rows
+    /// `GET /_mcle/mailbox` reports. With `clear`, they are also removed.
+    fn mailbox(&self, sandbox: &SandboxId, clear: bool) -> Vec<serde_json::Value> {
+        let _ = (sandbox, clear);
+        Vec::new()
+    }
+
     /// Drops captured history (all sandboxes when `None`) after a reset. Resources are not
     /// touched; resetting those is the state store's job.
     fn forget(&self, sandbox: Option<&SandboxId>) {

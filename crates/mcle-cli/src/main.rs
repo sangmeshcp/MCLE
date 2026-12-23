@@ -5,6 +5,7 @@ mod compat;
 mod daemon;
 mod doctor;
 mod inspect;
+mod persist;
 mod provision;
 mod seed;
 mod services;
@@ -196,6 +197,20 @@ enum StateCmd {
         #[arg(long)]
         file: PathBuf,
     },
+    /// Save the state of a running instance as a named snapshot.
+    Save {
+        snapshot: String,
+        #[command(flatten)]
+        target: daemon::TargetArgs,
+    },
+    /// Replace the state of a running instance with a named snapshot.
+    Load {
+        snapshot: String,
+        #[command(flatten)]
+        target: daemon::TargetArgs,
+    },
+    /// List named snapshots.
+    List,
 }
 
 #[derive(Subcommand)]
@@ -313,6 +328,8 @@ struct ServerArgs {
     /// listens on 4566 unless --port is given.
     #[arg(long, env = "MCLE_COMPAT", value_enum)]
     compat: Option<compat::Compat>,
+    #[command(flatten)]
+    persist: persist::PersistArgs,
 }
 
 enum Failure {
@@ -434,7 +451,7 @@ async fn start_server(a: &ServerArgs, default_port: u16) -> Result<RunningGatewa
             ..HostConfig::default()
         },
     };
-    let host = mcle_core::build_host(&opts).map_err(Failure::Config)?;
+    let (host, session) = persist::host(&a.persist, &opts).map_err(Failure::Config)?;
     let sidecars = a.sidecars.clone();
     DbServers::install(DbServers::from_env(|k| {
         if k == "MCLE_SIDECARS" {
@@ -477,10 +494,18 @@ async fn start_server(a: &ServerArgs, default_port: u16) -> Result<RunningGatewa
             }),
         },
     );
-    if let Some(p) = &a.state_import {
+    let ready = session.attach(&a.persist, &gw).map_err(Failure::Config)?;
+    let skip = ready.skip_init();
+    if skip && (a.state_import.is_some() || a.seed_file.is_some() || a.init_dir.is_some()) {
+        eprintln!(
+            "mcle: state restored; skipping --state-import, --seed-file and --init-dir \
+             (--init-on-restore runs them)"
+        );
+    }
+    if let Some(p) = a.state_import.as_ref().filter(|_| !skip) {
         let doc: Value = read_json(p).map_err(|e| Failure::Config(e.to_string()))?;
-        let snap = mcle_persist::parse(doc).map_err(|e| Failure::Config(e.to_string()))?;
-        mcle_persist::import(&*gw.host().state, snap);
+        gw.import_snapshot(doc)
+            .map_err(|e| Failure::Config(e.to_string()))?;
     }
     if let Some(p) = &a.faults {
         let doc: Value = read_json(p).map_err(|e| Failure::Config(e.to_string()))?;
@@ -519,7 +544,7 @@ async fn start_server(a: &ServerArgs, default_port: u16) -> Result<RunningGatewa
         std::fs::write(pf, doc.to_string())
             .map_err(|e| Failure::Config(format!("port file: {e}")))?;
     }
-    if a.seed_file.is_some() || a.init_dir.is_some() {
+    if !skip && (a.seed_file.is_some() || a.init_dir.is_some()) {
         let base_url = format!("http://{}", loopback(running.addr));
         if let Some(p) = &a.seed_file {
             if let Err(e) = seed::apply_seed_file(&base_url, p, None).await {
@@ -535,6 +560,7 @@ async fn start_server(a: &ServerArgs, default_port: u16) -> Result<RunningGatewa
             }
         }
     }
+    ready.start();
     Ok(running)
 }
 
@@ -557,6 +583,7 @@ fn read_json(p: &PathBuf) -> Result<Value> {
 
 async fn stop(running: RunningGateway) {
     running.shutdown().await;
+    persist::flush().await;
     DbServers::global().shutdown().await;
 }
 
@@ -576,6 +603,16 @@ async fn shutdown_signal() {
     #[cfg(not(unix))]
     {
         let _ = tokio::signal::ctrl_c().await;
+    }
+}
+
+fn done(r: Result<()>) -> ExitCode {
+    match r {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(e) => {
+            eprintln!("mcle: {e:#}");
+            ExitCode::FAILURE
+        }
     }
 }
 
@@ -664,9 +701,8 @@ fn write_artifacts(dir: &PathBuf, gw: &Gateway, strict: Option<Strict>) -> Resul
     std::fs::write(dir.join("report.md"), render(&entries, "md", strict))?;
     std::fs::write(dir.join("report.json"), render(&entries, "json", strict))?;
     std::fs::write(dir.join("report.xml"), render(&entries, "junit", strict))?;
-    let snap = mcle_persist::export(&*gw.host().state);
-    std::fs::write(dir.join("state.json"), serde_json::to_vec_pretty(&snap)?)?;
-    Ok(())
+    let snap = gw.export_snapshot()?;
+    persist::write_private(&dir.join("state.json"), &serde_json::to_vec_pretty(&snap)?)
 }
 
 async fn run_child(
@@ -753,12 +789,8 @@ async fn run_child(
 }
 
 fn save_state(path: &std::path::Path, gw: &Gateway) -> Result<()> {
-    if let Some(dir) = path.parent().filter(|d| !d.as_os_str().is_empty()) {
-        std::fs::create_dir_all(dir)?;
-    }
-    let snap = mcle_persist::export(&*gw.host().state);
-    std::fs::write(path, serde_json::to_vec_pretty(&snap)?)?;
-    Ok(())
+    let snap = gw.export_snapshot()?;
+    persist::write_private(path, &serde_json::to_vec_pretty(&snap)?)
 }
 
 async fn run_tf_check(
@@ -1084,7 +1116,7 @@ async fn main() -> ExitCode {
             cmd: StateCmd::Export { url, file },
         } => {
             let r = ok_body(client::get(&format!("{url}/_mcle/state/export")).await).await;
-            match r.and_then(|b| std::fs::write(&file, b).map_err(Into::into)) {
+            match r.and_then(|b| persist::write_private(&file, b.as_bytes())) {
                 Ok(()) => ExitCode::SUCCESS,
                 Err(e) => {
                     eprintln!("mcle: {e}");
@@ -1092,6 +1124,15 @@ async fn main() -> ExitCode {
                 }
             }
         }
+        Cmd::State {
+            cmd: StateCmd::Save { snapshot, target },
+        } => done(persist::save_named(&snapshot, &target).await),
+        Cmd::State {
+            cmd: StateCmd::Load { snapshot, target },
+        } => done(persist::load_named(&snapshot, &target).await),
+        Cmd::State {
+            cmd: StateCmd::List,
+        } => done(persist::list_named()),
         Cmd::Iam {
             cmd: IamCmd::Explain { url, request_id },
         } => {

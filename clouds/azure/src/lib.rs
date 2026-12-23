@@ -41,6 +41,7 @@ const DATA_PLANES: &[(&str, &str)] = &[
     (".ingest.monitor.azure.com", "monitoringestion"),
     (".applicationinsights.azure.com", "appinsightsdata"),
     ("dc.services.visualstudio.com", "appinsightsdata"),
+    (".communication.azure.com", "emaildata"),
 ];
 
 /// Route keys for a data-plane request: its raw `key=value` query pairs (`comp=metadata`) and
@@ -90,7 +91,9 @@ pub fn data_plane(head: &RequestHead) -> Option<&'static str> {
         &head.host
     };
     let host = host.split(':').next().unwrap_or(host).to_ascii_lowercase();
-    // App Configuration connection strings sign with HMAC, which no other Azure API uses.
+    // Email has its own paths, so that an HMAC signature or a plain host reaches it.
+    let email = head.path == "/emails:send" || head.path.starts_with("/emails/operations/");
+    // Otherwise only App Configuration connection strings sign with HMAC.
     let hmac = head
         .header("authorization")
         .is_some_and(|a| a.starts_with("HMAC-SHA256"));
@@ -113,6 +116,7 @@ pub fn data_plane(head: &RequestHead) -> Option<&'static str> {
         .iter()
         .find(|(suffix, _)| host.ends_with(suffix))
         .map(|(_, name)| *name)
+        .or(email.then_some("emaildata"))
         .or(hmac.then_some("appconfig"))
         .or(dotted_version.then_some("vault"))
 }
@@ -148,6 +152,7 @@ static RULES: &[DetectionRule] = &[
     DetectionRule::PathPrefix("/subscriptions"),
     DetectionRule::PathPrefix("/providers/Microsoft."),
     DetectionRule::PathPrefix("/tenants"),
+    DetectionRule::PathPrefix("/emails"),
     DetectionRule::PathPrefix("/v2.1/track"),
     DetectionRule::PathPrefix("/v2/track"),
     // Tenant-scoped Entra paths that azure-identity < 1.26 calls without any Azure header.

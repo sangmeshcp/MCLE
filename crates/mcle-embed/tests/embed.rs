@@ -85,6 +85,28 @@ async fn messages_requests_and_env() {
     mcle.assert_no_gaps(Level::L2);
 }
 
+#[tokio::test]
+async fn mailbox_shows_sent_mail() {
+    let mcle = Mcle::start().unwrap();
+    let headers = [
+        signed(&mcle, "ses"),
+        ("content-type", "application/x-www-form-urlencoded".into()),
+    ];
+    for body in [
+        "Action=VerifyEmailIdentity&EmailAddress=app%40example.com",
+        "Action=SendEmail&Source=app%40example.com\
+         &Destination.ToAddresses.member.1=a%40example.net\
+         &Message.Subject.Data=Reset&Message.Body.Text.Data=link",
+    ] {
+        let (status, _) = send(&mcle, "POST", "/", &headers, body.to_string()).await;
+        assert_eq!(status, 200, "{body}");
+    }
+    let mail = mcle.mailbox().await.unwrap();
+    assert_eq!(mail.len(), 1);
+    assert_eq!(mail[0]["subject"], "Reset");
+    assert_eq!(mail[0]["channel"], "email");
+}
+
 /// The part of running several instances that works: resources, recorded calls, faults and
 /// clocks are separate.
 #[tokio::test]

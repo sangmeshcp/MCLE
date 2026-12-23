@@ -11,6 +11,7 @@ use mcle_core::faults::FaultSet;
 use mcle_core::sandbox::SandboxRegistry;
 use mcle_iam::IamEngine;
 use mcle_sdk::{AuthzEvaluator, CloudAdapter, Host, IamMode, PipelineLayer, ServiceFacade};
+use serde_json::Value;
 use std::collections::BTreeMap;
 use std::net::SocketAddr;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -67,6 +68,7 @@ pub struct Gateway {
     pub(crate) coverage: CoverageRecorder,
     pub(crate) requests: crate::requests::RequestLog,
     pub(crate) provisioner: std::sync::OnceLock<Arc<dyn crate::Provisioner>>,
+    snapshot_hooks: std::sync::OnceLock<Arc<dyn crate::SnapshotHooks>>,
     pub(crate) sandboxes: SandboxRegistry,
     pub(crate) config: GatewayConfig,
     pub(crate) ready: AtomicBool,
@@ -113,6 +115,7 @@ impl Gateway {
             coverage: CoverageRecorder::default(),
             requests: Default::default(),
             provisioner: Default::default(),
+            snapshot_hooks: Default::default(),
             sandboxes: SandboxRegistry::default(),
             config,
             ready: AtomicBool::new(false),
@@ -148,6 +151,40 @@ impl Gateway {
     /// Enables seeding through the management API. Only the first call takes effect.
     pub fn set_provisioner(&self, p: Arc<dyn crate::Provisioner>) {
         let _ = self.provisioner.set(p);
+    }
+
+    /// Adds host state to snapshots. Only the first call takes effect.
+    pub fn set_snapshot_hooks(&self, h: Arc<dyn crate::SnapshotHooks>) {
+        let _ = self.snapshot_hooks.set(h);
+    }
+
+    pub fn sandboxes(&self) -> &SandboxRegistry {
+        &self.sandboxes
+    }
+
+    /// The state as an `mcle-state/v1` document.
+    pub fn export_snapshot(&self) -> Result<Value, mcle_persist::PersistError> {
+        let mut doc = serde_json::to_value(mcle_persist::export(&*self.host.state))
+            .map_err(mcle_persist::PersistError::Json)?;
+        if let Some(h) = self.snapshot_hooks.get() {
+            doc["host"] = h.export(self);
+        }
+        Ok(doc)
+    }
+
+    /// Replaces the state with a snapshot document; returns how many partitions it held.
+    pub fn import_snapshot(&self, mut doc: Value) -> Result<usize, mcle_persist::PersistError> {
+        let host = doc
+            .as_object_mut()
+            .and_then(|o| o.remove("host"))
+            .unwrap_or_default();
+        let snap = mcle_persist::parse(doc)?;
+        let n = snap.partitions.len();
+        mcle_persist::import(&*self.host.state, snap);
+        if let Some(h) = self.snapshot_hooks.get() {
+            h.restore(self, &host);
+        }
+        Ok(n)
     }
 
     /// Records a handled call for the coverage report and `/_mcle/requests`.

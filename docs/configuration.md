@@ -20,6 +20,9 @@ described with each service under [Services](services/index.md).
 | `--clock` | `MCLE_CLOCK` | `real` | `real`, or `fixed:<RFC 3339 time>` to freeze time. |
 | `--lro-delay-ms` | `MCLE_LRO_DELAY_MS` | `0` | How long long-running operations stay in progress, to exercise client polling. |
 | `--state-import` | `MCLE_STATE_IMPORT` | — | Load a state snapshot at startup (see [State snapshots](testing.md#state-snapshots)). |
+| `--state-dir` | `MCLE_STATE_DIR` | — | Keep state in this directory across restarts (see [Persistence](#persistence)). |
+| `--state-interval-ms` | `MCLE_STATE_INTERVAL_MS` | `5000` | Pause between saves to `--state-dir`. Minimum `10`. |
+| `--init-on-restore` | `MCLE_INIT_ON_RESTORE` | off | Run `--state-import`, `--seed-file` and `--init-dir` even when `--state-dir` restored state. |
 | `--faults` | `MCLE_FAULTS` | — | JSON file of fault rules to load at startup (see [Fault injection](testing.md#fault-injection)). |
 | `--log-format` | `MCLE_LOG_FORMAT` | `text` | `text` or `json`. |
 | `--no-tls` | `MCLE_NO_TLS` | off | Serve plain HTTP only. |
@@ -60,6 +63,76 @@ adds Terraform settings ([Terraform](terraform.md)).
 
 The client commands (`mcle env`, `wait`, `healthcheck`, `report`) find a running instance
 through `--url` or `MCLE_ENDPOINT` (default `http://localhost:4700`).
+
+## Persistence
+
+State is kept in memory and lost when MCLE stops, unless you name a directory:
+
+```sh
+mcle start -d --state-dir ~/.mcle-state
+```
+
+MCLE loads the directory at start, saves it at shutdown (`Ctrl-C`, `SIGTERM` or `mcle stop`)
+and, while running, again after each `--state-interval-ms` when something changed. Nothing is
+written while nothing changes. Without the option, persistence adds no cost.
+
+**Crashes.** A save writes a temporary file, forces it to disk and renames it over
+`state.json`, so a killed process leaves a complete file. It loses at most the changes of the
+last interval plus the time one save takes. The save before is kept as `state.json.prev`. If
+`state.json` cannot be read, MCLE warns, moves it to `state.json.corrupt` and loads the
+previous one. If neither can be read, or the file is in a newer format, MCLE does not start,
+so that nothing is overwritten.
+
+**One instance per directory.** A second instance on the same directory fails to start (exit
+code `2`). The operating system releases the lock when the process ends, however it ends. Do
+not share a directory over a network file system that does not support file locks.
+
+**Secrets.** The files hold secret values, keys and object contents unencrypted. Files are
+created with mode `0600`, and directories MCLE creates with mode `0700`. An existing
+directory keeps its own mode. The same applies to named snapshots and exported files.
+
+**Seeds and init hooks.** When the directory restores any resource, `--state-import`,
+`--seed-file` and `--init-dir` (scripts included) are skipped, so that they do not overwrite
+or duplicate what you changed. Pass `--init-on-restore` to run them anyway. They run again
+after a reset left the state empty, and `POST /_mcle/reset?init=1` runs them on request.
+Nothing is saved until they have finished, so a start that fails part way is repeated in full.
+
+**Large states.** A save copies the key index while holding the store's lock, then serializes
+and writes in the background. The whole file is rewritten on every save that has a change, so
+with hundreds of megabytes of state, raise the interval. The file is built in memory before it
+is written.
+
+Measured with a release build on 4 cores, saving every second while a client created and read
+secrets:
+
+| State | Added to the slowest request | Longest lock | One save |
+|---|---|---|---|
+| 100,000 entries, 109 MB | about 20 ms (99th percentile 5 ms, from 2 ms) | 26 ms | 0.3 s |
+| 2,000 entries, 204 MB | about 10 ms (99th percentile unchanged) | 2 ms | 0.5 s |
+
+### What is saved
+
+Resources and their data in every sandbox, long-running operations, the sandbox list with
+access keys, the position of the ID generator (a restored instance never reissues an ID),
+and, with `--clock fixed:`, the current time.
+
+### What is not saved
+
+| Not saved | After a restart |
+|---|---|
+| Fault rules, the IAM mode set through the API, IAM explain history | Pass `--faults` and `--iam` again. |
+| Coverage report, `/_mcle/requests`, `/_mcle/invocations`, dead letters of the event bus | They start empty. |
+| Kafka group membership | Consumers rejoin. Committed offsets are saved. |
+| Service Bus message locks and open AMQP links | Locked messages are delivered again when their lock expires. |
+| Function processes, warm workers, asynchronous invocations in progress | Function code and settings are saved; invocations in progress are lost. |
+| Push deliveries being retried (Pub/Sub, SNS, Event Grid and similar) | Retries in progress are lost. |
+| Lambda event source mapping pollers | They start again on the first Lambda API call in the sandbox. |
+| Cloud Tasks dispatch | It starts again on the first Cloud Tasks API call in the sandbox. |
+| Database and cache sidecars (`--sidecars`) | The containers and the data inside them are removed at shutdown; only the resource records remain. |
+| Signing keys and certificates issued per process (such as IBM IAM tokens) | Clients request new tokens. The CA in `--ca-dir` is kept separately. |
+
+Saved timestamps are not shifted. With the real clock, timeouts and expiries that passed
+while MCLE was stopped take effect at once.
 
 ## HTTPS
 
@@ -175,7 +248,7 @@ on the default sandbox ([Sandboxes](testing.md#sandboxes)).
 | `GET /_mcle/requests` | Recent API calls (see [Inspection](#inspection)). |
 | `GET /_mcle/messages` | Contents of queues, subscriptions and streams, without consuming them. |
 | `GET /_mcle/invocations` | Function calls with payloads, results and errors. |
-| `GET /_mcle/mailbox` | Mail the emulator accepted. Always `[]` until a mail service exists. |
+| `GET /_mcle/mailbox` | Email and SMS the emulator captured and did not send ([Email and SMS](services/mail.md)). `DELETE` clears them. |
 | `GET /_mcle/state/export`, `POST /_mcle/state/import` | Export or import a state snapshot. |
 | `POST /_mcle/sandboxes`, `GET /_mcle/sandboxes`, `DELETE /_mcle/sandboxes/<id>` | Manage sandboxes. |
 | `GET`, `POST`, `PUT`, `DELETE /_mcle/faults` | Read, add, replace or clear fault rules. |
@@ -191,6 +264,8 @@ on the default sandbox ([Sandboxes](testing.md#sandboxes)).
 ```sh
 curl --data-binary @mcle.seed.yaml http://localhost:4700/_mcle/seed
 ```
+
+With `--state-dir`, see [Persistence](#persistence) for when startup seeds run.
 
 `POST /_mcle/reset?init=1` without a sandbox header resets everything, then repeats
 `--state-import`, `--seed-file` and `--init-dir`, including its shell scripts. With the header

@@ -172,6 +172,13 @@ impl Tasks {
         Ok(t)
     }
 
+    /// Dispatches stored tasks that nothing is dispatching, as after a restored snapshot.
+    pub(crate) fn resume(&self, sb: &SandboxId) {
+        for (name, _) in self.tasks.list(sb, "") {
+            self.dispatch_later(sb, &name);
+        }
+    }
+
     /// Removes every task in the queue (purge).
     pub(crate) fn purge(&self, sb: &SandboxId, queue: &str) {
         for (k, _) in self.tasks.list(sb, &format!("{queue}/tasks/")) {

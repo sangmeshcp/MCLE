@@ -52,7 +52,9 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - S3 (`s3`): 69 of 115 operations at L2 or above, 0 at L1
 - S3 Control (`s3control`): 3 of 97 operations at L2 or above, 0 at L1
 - Secrets Manager (`secretsmanager`): 10 of 26 operations at L2 or above, 3 at L1
-- Simple Notification Service (`sns`): 12 of 42 operations at L2 or above, 4 at L1
+- Simple Email Service (`ses`): 19 of 71 operations at L2 or above, 0 at L1
+- Simple Email Service v2 (`sesv2`): 29 of 119 operations at L2 or above, 0 at L1
+- Simple Notification Service (`sns`): 16 of 42 operations at L2 or above, 4 at L1
 - Simple Queue Service (`sqs`): 20 of 23 operations at L2 or above, 0 at L1
 - Systems Manager (Parameter Store) (`ssm`): 13 of 154 operations at L2 or above, 0 at L1
 - Security Token Service (`sts`): 4 of 15 operations at L2 or above, 0 at L1
@@ -69,6 +71,7 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - Authorization (RBAC role assignments and definitions) (`authorization`): 17 of 25 operations at L2 or above, 0 at L1
 - Blob storage (data plane) (`blob`): 17 of 73 operations at L2 or above, 0 at L1
 - Cognitive Services accounts (control plane) (`cognitiveservices`): 15 of 99 operations at L2 or above, 0 at L1
+- Communication Services and Email Communication Services (control plane) (`communication`): 20 of 23 operations at L2 or above, 0 at L1
 - Azure virtual machines and managed disks (control plane) (`compute`): 0 of 38 operations at L2 or above, 22 at L1
 - Consumption budgets (`consumption`): 0 of 29 operations at L2 or above, 4 at L1
 - Container Apps and managed environments (control plane) (`containerapps`): 15 of 35 operations at L2 or above, 0 at L1
@@ -76,6 +79,7 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - Cosmos DB for NoSQL (data plane) (`cosmosdata`): 17 of 17 operations at L2 or above, 0 at L1
 - Azure Cosmos DB accounts, SQL databases and containers (control plane) (`cosmosdb`): 20 of 124 operations at L2 or above, 0 at L1
 - DNS zones and record sets (`dns`): 13 of 14 operations at L2 or above, 0 at L1
+- Communication Services Email (data plane) (`emaildata`): 2 of 2 operations at L2 or above, 0 at L1
 - Entra ID (token and discovery endpoints) (`entra`): 5 of 5 operations at L2 or above, 0 at L1
 - Event Grid (topics and event subscriptions) (`eventgrid`): 28 of 170 operations at L2 or above, 0 at L1
 - Event Grid publishing (data plane) (`eventgriddata`): 1 of 1 operations at L2 or above, 0 at L1
@@ -145,6 +149,7 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - Core Services (Networking, Compute, Block Volume) (`core`): 120 of 120 operations at L2 or above, 0 at L1
 - Database (`database`): 8 of 8 operations at L2 or above, 0 at L1
 - DNS (`dns`): 12 of 12 operations at L2 or above, 0 at L1
+- Email Delivery (`email`): 21 of 21 operations at L2 or above, 0 at L1
 - Events (`events`): 5 of 5 operations at L2 or above, 0 at L1
 - Functions (`functions`): 11 of 14 operations at L2 or above, 3 at L1
 - Identity and Access Management (`identity`): 46 of 46 operations at L2 or above, 0 at L1
