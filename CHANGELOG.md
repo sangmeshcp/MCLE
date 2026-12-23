@@ -103,6 +103,10 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
   exhausts memory and stops the emulator. Anyone who could reach the port could send one.
 - Datastore allocated IDs, Cloudant sequence numbers and OCI NoSQL row versions are no longer
   reissued after state is imported, and scheduled Service Bus messages can still be cancelled.
+- Azure: a globally unique name (storage account, Key Vault, Cosmos DB, namespaces and other types
+  with a public DNS name) can no longer be created twice in one sandbox. Templates or tests that
+  reused one across resource groups or subscriptions now get the conflict Azure would return.
+  Storage checkNameAvailability no longer counts a Cosmos account's name as taken.
 - IAM condition time methods on GCP (`request.time.getHours(…)` and the rest) honour a fixed-offset
   argument; it was ignored and UTC used. A named zone such as `Europe/Berlin` now leaves the
   condition unknown (never allows, keeps a deny) rather than being read as UTC.

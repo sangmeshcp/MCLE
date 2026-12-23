@@ -3,6 +3,7 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+use mcle_cloud_azure::global_names;
 use mcle_cloud_azure::shaper::{adopt, arm_id, delete_descendants};
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
 use mcle_sdk::crud::CrudTarget;
@@ -145,11 +146,8 @@ impl KeyVault {
                         "reason": "AccountNameInvalid",
                         "message": format!("'{wanted}' is not a valid vault name.")})));
                 }
-                let taken = engine
-                    .list(sb, VAULT, "/")
-                    .iter()
-                    .chain(engine.list(sb, DELETED, "/").iter())
-                    .any(|r| r.name.eq_ignore_ascii_case(wanted));
+                let taken =
+                    !global_names::available(engine, sb, "Microsoft.KeyVault/vaults", wanted);
                 Ok(OpOutput::json(if taken {
                     json!({"nameAvailable": false, "reason": "AlreadyExists",
                         "message": format!("The vault name '{wanted}' is already in use.")})

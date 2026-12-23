@@ -3,6 +3,7 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+use mcle_cloud_azure::global_names;
 use mcle_cloud_azure::sas::key;
 use mcle_cloud_azure::shaper::{arm_id, delete_descendants};
 use mcle_engine_config::{ConfigEngine, ConfigError, Precondition, Put, Revision};
@@ -238,12 +239,12 @@ impl AppConfiguration {
         if !valid {
             return json!({"nameAvailable": false, "reason": "Invalid", "message": "The specified name is invalid."});
         }
-        let taken = self
-            .generic
-            .engine()
-            .list(&ctx.sandbox, STORE, "")
-            .iter()
-            .any(|r| Self::store_name(&r.id).eq_ignore_ascii_case(&name));
+        let taken = !global_names::available(
+            self.generic.engine(),
+            &ctx.sandbox,
+            "Microsoft.AppConfiguration/configurationStores",
+            &name,
+        );
         if taken {
             json!({"nameAvailable": false, "reason": "AlreadyExists", "message": "The specified name is already in use."})
         } else {
