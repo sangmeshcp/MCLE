@@ -775,7 +775,7 @@ impl ArmTemplate {
             }
             "createarray" => Value::Array(values.clone()),
             "createobject" => {
-                if !values.chunks_exact(2).remainder().is_empty() {
+                if values.len() % 2 != 0 {
                     return Err(invalid("'createObject' needs pairs"));
                 }
                 let mut o = Map::new();

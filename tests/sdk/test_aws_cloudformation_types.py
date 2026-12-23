@@ -135,7 +135,8 @@ def test_yaml_template_with_the_lambda_family(sandbox):
     config = lam.get_function_configuration(FunctionName="fam-fn")
     assert config["MemorySize"] == 128 and config["Environment"]["Variables"]["PARAM"] == "/fam/greeting"
     assert lam.list_event_source_mappings(FunctionName="fam-fn")["EventSourceMappings"][0]["BatchSize"] == 1
-    assert "events.amazonaws.com" in lam.get_policy(FunctionName="fam-fn")["Policy"]
+    statements = json.loads(lam.get_policy(FunctionName="fam-fn")["Policy"])["Statement"]
+    assert [s["Principal"] for s in statements] == [{"Service": "events.amazonaws.com"}]
     outputs = {o["OutputKey"]: o["OutputValue"] for o in cfn.describe_stacks(StackName="fam")["Stacks"][0]["Outputs"]}
     secret = json.loads(make(url, "secretsmanager").get_secret_value(SecretId=outputs["Secret"])["SecretString"])
     assert secret["user"] == "admin" and len(secret["password"]) == 20 and secret["password"].isalnum()
