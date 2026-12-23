@@ -158,6 +158,26 @@ fn mask_from_query(input: &OpInput, key: &str) -> Option<Vec<Vec<String>>> {
     (!v.is_empty()).then(|| v.into_iter().map(value::field_path).collect())
 }
 
+/// The documented limit on maps inside one another; a field path builds one per segment.
+const MAX_FIELD_DEPTH: usize = 20;
+
+fn check_depth(p: &Plan) -> Result<(), CloudError> {
+    let transforms = p.transforms.iter().filter_map(|t| t["fieldPath"].as_str());
+    let longest = p
+        .mask
+        .iter()
+        .flatten()
+        .map(Vec::len)
+        .chain(transforms.map(|t| value::field_path(t).len()))
+        .max();
+    if longest.is_some_and(|n| n > MAX_FIELD_DEPTH) {
+        return Err(invalid(format!(
+            "A field path is deeper than the maximum of {MAX_FIELD_DEPTH} nested maps."
+        )));
+    }
+    Ok(())
+}
+
 /// What one write does to its document.
 struct Plan {
     rel: String,
@@ -244,6 +264,9 @@ impl Firestore {
         plans: Vec<Plan>,
         atomic: bool,
     ) -> Result<(String, Vec<Result<Value, CloudError>>), CloudError> {
+        for p in &plans {
+            check_depth(p)?;
+        }
         let at = timestamp(self.commit_time());
         if !atomic {
             let mut out = Vec::new();
