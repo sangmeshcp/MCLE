@@ -19,6 +19,7 @@ pub mod identity;
 pub mod ocid;
 pub mod principals;
 pub mod secrets;
+pub mod statement;
 
 pub const DEFAULT_TENANCY: &str = "ocid1.tenancy.oc1..mcle";
 pub const DEFAULT_REGION: &str = "us-ashburn-1";

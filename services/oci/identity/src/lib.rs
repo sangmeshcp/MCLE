@@ -4,7 +4,7 @@
 pub mod gen;
 mod tenancy;
 
-use mcle_cloud_oci::{identity, DEFAULT_TENANCY};
+use mcle_cloud_oci::{identity, statement, DEFAULT_TENANCY};
 use mcle_sdk::error::ErrorKind;
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
@@ -55,6 +55,24 @@ pub(crate) fn not_found(what: &str, id: &str) -> CloudError {
         ),
     )
     .with_code("NotAuthorizedOrNotFound")
+}
+
+/// A statement MCLE could not enforce is refused, never stored.
+fn check_statements(body: &Value) -> Result<(), CloudError> {
+    let Some(statements) = body.get("statements") else {
+        return Ok(());
+    };
+    let refused = |why: String| CloudError::invalid(why).with_code("InvalidParameter");
+    for s in statements
+        .as_array()
+        .ok_or_else(|| refused("statements must be a list".into()))?
+    {
+        let text = s
+            .as_str()
+            .ok_or_else(|| refused("a statement must be a string".into()))?;
+        statement::parse(text).map_err(|e| refused(e.to_string()))?;
+    }
+    Ok(())
 }
 
 pub(crate) fn one(v: Value) -> OpOutput {
@@ -212,6 +230,9 @@ impl ServiceFacade for Identity {
         let id = input.param(id_param).unwrap_or_default().to_string();
         Ok(match name {
             n if n.starts_with("Create") || n == "AddUserToGroup" => {
+                if kind == "policy" {
+                    check_statements(&input.body)?;
+                }
                 one(self.create(ctx, n, &input)?)
             }
             n if n.starts_with("Get") => one(self.get(ctx, kind, &id)?),
@@ -230,6 +251,9 @@ impl ServiceFacade for Identity {
             }
             n if n.starts_with("Update") => {
                 let mut current = self.get(ctx, kind, &id)?;
+                if kind == "policy" {
+                    check_statements(&input.body)?;
+                }
                 if let (Some(dst), Some(src)) = (current.as_object_mut(), input.body.as_object()) {
                     for (k, v) in src {
                         dst.insert(k.clone(), v.clone());
