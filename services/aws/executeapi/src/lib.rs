@@ -5,16 +5,15 @@
 mod auth;
 #[path = "../gen/mod.rs"]
 pub mod gen;
-mod outbound;
 mod rest;
 
 use auth::Refusal;
 use bytes::Bytes;
 use mcle_cloud_aws::apigw::{self, Matched};
-use mcle_cloud_aws::egress;
 use mcle_cloud_aws::http_event::{
     body_field, joined, lower_headers, plain, proxy_response, query_string,
 };
+use mcle_cloud_aws::{egress, outbound};
 use mcle_runtime::{Functions, Origin, Outcome};
 use mcle_sdk::{
     Body, CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext,

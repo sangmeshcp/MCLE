@@ -61,6 +61,88 @@ pub mod op {
     pub const VERIFY_SMS_SANDBOX_PHONE_NUMBER: OpId = OpId(41);
 }
 
+const PERMISSIONS_0: &[Permission] = &[
+    Permission {
+        action: IamAction("sns:CreateTopic"),
+        resource: "{Name}",
+        check: Check::Always,
+        context: &[],
+    },
+    Permission {
+        action: IamAction("iam:PassRole"),
+        resource: "{Attributes.ApplicationSuccessFeedbackRoleArn}",
+        check: Check::IfSent,
+        context: &[("iam:PassedToService", "sns.amazonaws.com")],
+    },
+    Permission {
+        action: IamAction("iam:PassRole"),
+        resource: "{Attributes.ApplicationFailureFeedbackRoleArn}",
+        check: Check::IfSent,
+        context: &[("iam:PassedToService", "sns.amazonaws.com")],
+    },
+    Permission {
+        action: IamAction("iam:PassRole"),
+        resource: "{Attributes.FirehoseSuccessFeedbackRoleArn}",
+        check: Check::IfSent,
+        context: &[("iam:PassedToService", "sns.amazonaws.com")],
+    },
+    Permission {
+        action: IamAction("iam:PassRole"),
+        resource: "{Attributes.FirehoseFailureFeedbackRoleArn}",
+        check: Check::IfSent,
+        context: &[("iam:PassedToService", "sns.amazonaws.com")],
+    },
+    Permission {
+        action: IamAction("iam:PassRole"),
+        resource: "{Attributes.HTTPSuccessFeedbackRoleArn}",
+        check: Check::IfSent,
+        context: &[("iam:PassedToService", "sns.amazonaws.com")],
+    },
+    Permission {
+        action: IamAction("iam:PassRole"),
+        resource: "{Attributes.HTTPFailureFeedbackRoleArn}",
+        check: Check::IfSent,
+        context: &[("iam:PassedToService", "sns.amazonaws.com")],
+    },
+    Permission {
+        action: IamAction("iam:PassRole"),
+        resource: "{Attributes.LambdaSuccessFeedbackRoleArn}",
+        check: Check::IfSent,
+        context: &[("iam:PassedToService", "sns.amazonaws.com")],
+    },
+    Permission {
+        action: IamAction("iam:PassRole"),
+        resource: "{Attributes.LambdaFailureFeedbackRoleArn}",
+        check: Check::IfSent,
+        context: &[("iam:PassedToService", "sns.amazonaws.com")],
+    },
+    Permission {
+        action: IamAction("iam:PassRole"),
+        resource: "{Attributes.SQSSuccessFeedbackRoleArn}",
+        check: Check::IfSent,
+        context: &[("iam:PassedToService", "sns.amazonaws.com")],
+    },
+    Permission {
+        action: IamAction("iam:PassRole"),
+        resource: "{Attributes.SQSFailureFeedbackRoleArn}",
+        check: Check::IfSent,
+        context: &[("iam:PassedToService", "sns.amazonaws.com")],
+    },
+];
+const PERMISSIONS_1: &[Permission] = &[
+    Permission {
+        action: IamAction("sns:Subscribe"),
+        resource: "{TopicArn}",
+        check: Check::Always,
+        context: &[],
+    },
+    Permission {
+        action: IamAction("iam:PassRole"),
+        resource: "{Attributes.SubscriptionRoleArn}",
+        check: Check::IfSent,
+        context: &[("iam:PassedToService", "sns.amazonaws.com")],
+    },
+];
 pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "AddPermission",
@@ -72,6 +154,7 @@ pub static OPS: [OpMeta; 42] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CheckIfPhoneNumberIsOptedOut",
@@ -83,6 +166,7 @@ pub static OPS: [OpMeta; 42] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ConfirmSubscription",
@@ -94,6 +178,7 @@ pub static OPS: [OpMeta; 42] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreatePlatformApplication",
@@ -105,6 +190,7 @@ pub static OPS: [OpMeta; 42] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreatePlatformEndpoint",
@@ -116,6 +202,7 @@ pub static OPS: [OpMeta; 42] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateSMSSandboxPhoneNumber",
@@ -127,6 +214,7 @@ pub static OPS: [OpMeta; 42] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateTopic",
@@ -141,6 +229,7 @@ pub static OPS: [OpMeta; 42] = [
             resource: "topic",
             verb: CrudVerb::Create,
         }),
+        permissions: PERMISSIONS_0,
     },
     OpMeta {
         name: "DeleteEndpoint",
@@ -152,6 +241,7 @@ pub static OPS: [OpMeta; 42] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeletePlatformApplication",
@@ -163,6 +253,7 @@ pub static OPS: [OpMeta; 42] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteSMSSandboxPhoneNumber",
@@ -174,6 +265,7 @@ pub static OPS: [OpMeta; 42] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteTopic",
@@ -188,6 +280,7 @@ pub static OPS: [OpMeta; 42] = [
             resource: "topic",
             verb: CrudVerb::Delete,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "GetDataProtectionPolicy",
@@ -199,6 +292,7 @@ pub static OPS: [OpMeta; 42] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetEndpointAttributes",
@@ -210,6 +304,7 @@ pub static OPS: [OpMeta; 42] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetPlatformApplicationAttributes",
@@ -221,6 +316,7 @@ pub static OPS: [OpMeta; 42] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetSMSAttributes",
@@ -232,6 +328,7 @@ pub static OPS: [OpMeta; 42] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetSMSSandboxAccountStatus",
@@ -243,6 +340,7 @@ pub static OPS: [OpMeta; 42] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetSubscriptionAttributes",
@@ -257,6 +355,7 @@ pub static OPS: [OpMeta; 42] = [
             resource: "subscription",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "GetTopicAttributes",
@@ -271,6 +370,7 @@ pub static OPS: [OpMeta; 42] = [
             resource: "topic",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "ListEndpointsByPlatformApplication",
@@ -282,6 +382,7 @@ pub static OPS: [OpMeta; 42] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListOriginationNumbers",
@@ -293,6 +394,7 @@ pub static OPS: [OpMeta; 42] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListPhoneNumbersOptedOut",
@@ -304,6 +406,7 @@ pub static OPS: [OpMeta; 42] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListPlatformApplications",
@@ -315,6 +418,7 @@ pub static OPS: [OpMeta; 42] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListSMSSandboxPhoneNumbers",
@@ -326,6 +430,7 @@ pub static OPS: [OpMeta; 42] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListSubscriptions",
@@ -340,6 +445,7 @@ pub static OPS: [OpMeta; 42] = [
             resource: "subscription",
             verb: CrudVerb::List,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "ListSubscriptionsByTopic",
@@ -354,11 +460,12 @@ pub static OPS: [OpMeta; 42] = [
             resource: "subscription",
             verb: CrudVerb::List,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "ListTagsForResource",
         iam_action: IamAction("sns:ListTagsForResource"),
-        resource: ResourceExtractor::BodyField("TopicArn"),
+        resource: ResourceExtractor::Template("{ResourceArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -368,6 +475,7 @@ pub static OPS: [OpMeta; 42] = [
             resource: "topic",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "ListTopics",
@@ -382,6 +490,7 @@ pub static OPS: [OpMeta; 42] = [
             resource: "topic",
             verb: CrudVerb::List,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "OptInPhoneNumber",
@@ -393,6 +502,7 @@ pub static OPS: [OpMeta; 42] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Publish",
@@ -404,6 +514,7 @@ pub static OPS: [OpMeta; 42] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PublishBatch",
@@ -415,6 +526,7 @@ pub static OPS: [OpMeta; 42] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutDataProtectionPolicy",
@@ -426,6 +538,7 @@ pub static OPS: [OpMeta; 42] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RemovePermission",
@@ -437,6 +550,7 @@ pub static OPS: [OpMeta; 42] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "SetEndpointAttributes",
@@ -448,6 +562,7 @@ pub static OPS: [OpMeta; 42] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "SetPlatformApplicationAttributes",
@@ -459,6 +574,7 @@ pub static OPS: [OpMeta; 42] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "SetSMSAttributes",
@@ -470,6 +586,7 @@ pub static OPS: [OpMeta; 42] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "SetSubscriptionAttributes",
@@ -484,6 +601,7 @@ pub static OPS: [OpMeta; 42] = [
             resource: "subscription",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "SetTopicAttributes",
@@ -498,6 +616,7 @@ pub static OPS: [OpMeta; 42] = [
             resource: "topic",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "Subscribe",
@@ -512,11 +631,12 @@ pub static OPS: [OpMeta; 42] = [
             resource: "subscription",
             verb: CrudVerb::Create,
         }),
+        permissions: PERMISSIONS_1,
     },
     OpMeta {
         name: "TagResource",
         iam_action: IamAction("sns:TagResource"),
-        resource: ResourceExtractor::BodyField("TopicArn"),
+        resource: ResourceExtractor::Template("{ResourceArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -526,6 +646,7 @@ pub static OPS: [OpMeta; 42] = [
             resource: "topic",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "Unsubscribe",
@@ -540,17 +661,22 @@ pub static OPS: [OpMeta; 42] = [
             resource: "subscription",
             verb: CrudVerb::Delete,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "UntagResource",
         iam_action: IamAction("sns:UntagResource"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("{ResourceArn}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "topic",
+            verb: CrudVerb::Update,
+        }),
+        permissions: &[],
     },
     OpMeta {
         name: "VerifySMSSandboxPhoneNumber",
@@ -562,6 +688,7 @@ pub static OPS: [OpMeta; 42] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 
@@ -741,5 +868,5 @@ pub static ROUTES: RouteTable = RouteTable {
 
 pub static CRUD_RESOURCES: [CrudResource; 2] = [
     CrudResource { type_name: "subscription", hints: &[("arn_output", "SubscriptionArn"), ("arn_template", "{TopicArn}:{name}"), ("defaults", "{\"Attributes\":{\"PendingConfirmation\":\"false\",\"ConfirmationWasAuthenticated\":\"true\",\"RawMessageDelivery\":\"false\"}}"), ("display", "SNS"), ("generate", "Owner={account}"), ("id_field", "SubscriptionArn"), ("id_template", "{uuid}"), ("list_field", "Subscriptions"), ("list_item_fields", "SubscriptionArn,Owner,Protocol,Endpoint,TopicArn"), ("name_output", ""), ("not_found_code", "NotFound"), ("read_map.GetSubscriptionAttributes", "Attributes"), ("redact", "ReturnSubscriptionArn"), ("returns.SetSubscriptionAttributes", "empty"), ("returns.Subscribe", "fields:SubscriptionArn"), ("returns.Unsubscribe", "empty"), ("set_map.SetSubscriptionAttributes", "Attributes"), ("xml.map.Attributes", "1"), ("xml.ns", "http://sns.amazonaws.com/doc/2010-03-31/")] },
-    CrudResource { type_name: "topic", hints: &[("arn_output", "TopicArn"), ("arn_template", "arn:{partition}:sns:{region}:{account}:{name}"), ("default.ListTagsForResource", "{\"Tags\":[]}"), ("defaults", "{\"Attributes\":{\"Policy\":\"{\\\"Version\\\":\\\"2008-10-17\\\",\\\"Id\\\":\\\"__default_policy_ID\\\",\\\"Statement\\\":[]}\",\"DisplayName\":\"\",\"SubscriptionsConfirmed\":\"0\",\"SubscriptionsPending\":\"0\",\"SubscriptionsDeleted\":\"0\",\"EffectiveDeliveryPolicy\":\"{\\\"http\\\":{\\\"defaultHealthyRetryPolicy\\\":{\\\"minDelayTarget\\\":20,\\\"maxDelayTarget\\\":20,\\\"numRetries\\\":3}}}\"}}"), ("display", "SNS"), ("field.ListTagsForResource", "Tags"), ("field.TagResource", "Tags"), ("id_field", "TopicArn"), ("id_field.ListTagsForResource", "ResourceArn"), ("id_field.TagResource", "ResourceArn"), ("list_field", "Topics"), ("list_item_fields", "TopicArn"), ("name_field", "Name"), ("name_output", ""), ("not_found_code", "NotFound"), ("out.ListTagsForResource", "Tags"), ("read_map", "Attributes"), ("redact", "DataProtectionPolicy"), ("returns.DeleteTopic", "empty"), ("returns.SetTopicAttributes", "empty"), ("returns.TagResource", "empty"), ("set_map.SetTopicAttributes", "Attributes"), ("xml.map.Attributes", "1"), ("xml.ns", "http://sns.amazonaws.com/doc/2010-03-31/")] },
+    CrudResource { type_name: "topic", hints: &[("arn_output", "TopicArn"), ("arn_template", "arn:{partition}:sns:{region}:{account}:{name}"), ("default.ListTagsForResource", "{\"Tags\":[]}"), ("defaults", "{\"Attributes\":{\"Policy\":\"{\\\"Version\\\":\\\"2008-10-17\\\",\\\"Id\\\":\\\"__default_policy_ID\\\",\\\"Statement\\\":[]}\",\"DisplayName\":\"\",\"SubscriptionsConfirmed\":\"0\",\"SubscriptionsPending\":\"0\",\"SubscriptionsDeleted\":\"0\",\"EffectiveDeliveryPolicy\":\"{\\\"http\\\":{\\\"defaultHealthyRetryPolicy\\\":{\\\"minDelayTarget\\\":20,\\\"maxDelayTarget\\\":20,\\\"numRetries\\\":3}}}\"}}"), ("display", "SNS"), ("field.ListTagsForResource", "Tags"), ("field.TagResource", "Tags"), ("id_field", "TopicArn"), ("id_field.ListTagsForResource", "ResourceArn"), ("id_field.TagResource", "ResourceArn"), ("id_field.UntagResource", "ResourceArn"), ("list_field", "Topics"), ("list_item_fields", "TopicArn"), ("name_field", "Name"), ("name_output", ""), ("not_found_code", "NotFound"), ("out.ListTagsForResource", "Tags"), ("read_map", "Attributes"), ("redact", "DataProtectionPolicy"), ("returns.DeleteTopic", "empty"), ("returns.SetTopicAttributes", "empty"), ("returns.TagResource", "empty"), ("returns.UntagResource", "empty"), ("set_map.SetTopicAttributes", "Attributes"), ("xml.map.Attributes", "1"), ("xml.ns", "http://sns.amazonaws.com/doc/2010-03-31/")] },
 ];

@@ -1,0 +1,235 @@
+//! Checks the declared `permissions` of operations (RFC 0018). Every path has to exist under
+//! the names the request uses on the wire, since one that does not would never match.
+
+use crate::manifest::{root, ServiceEntry};
+use crate::resolve::{Resolved, ResolvedOp, ResolvedPermission};
+use anyhow::{Context, Result};
+use serde_json::{Map, Value};
+
+/// Placeholders filled from the request itself, not from a member.
+const SPECIAL: [&str; 6] = [
+    "region",
+    "account",
+    "project",
+    "subscription",
+    "host",
+    "copy-source",
+];
+
+pub fn check(entry: &ServiceEntry, resolved: &Resolved) -> Result<Vec<String>> {
+    let declaring: Vec<&ResolvedOp> = resolved
+        .ops
+        .iter()
+        .filter(|o| !o.permissions.is_empty())
+        .collect();
+    if declaring.is_empty() {
+        return Ok(Vec::new());
+    }
+    let api = &entry.toml.service.api;
+    let mut shapes = Map::new();
+    if api.format == "smithy" {
+        for rel in std::iter::once(&api.spec).chain(&api.extra_specs) {
+            let text = std::fs::read_to_string(root().join(rel))
+                .with_context(|| format!("reading spec {rel}"))?;
+            let doc: Value = serde_json::from_str(&text)?;
+            shapes.extend(doc["shapes"].as_object().cloned().unwrap_or_default());
+        }
+    }
+    let mut errors = Vec::new();
+    for op in declaring {
+        let input = input_of(&shapes, &op.name);
+        if op.iam_action.starts_with("none:") {
+            errors.push(format!("{}: `permissions` with no iam_action", op.name));
+        }
+        for p in &op.permissions {
+            if let Err(e) = permission(&shapes, input, &resolved.protocol, p) {
+                errors.push(format!("{}: permission {}: {e}", op.name, p.action));
+            }
+        }
+    }
+    Ok(errors)
+}
+
+fn input_of<'a>(shapes: &'a Map<String, Value>, op: &str) -> Option<&'a str> {
+    let suffix = format!("#{op}");
+    shapes
+        .iter()
+        .find(|(id, s)| id.ends_with(&suffix) && s["type"] == "operation")
+        .and_then(|(_, s)| s["input"]["target"].as_str())
+}
+
+fn permission(
+    shapes: &Map<String, Value>,
+    input: Option<&str>,
+    protocol: &str,
+    p: &ResolvedPermission,
+) -> Result<(), String> {
+    if !matches!(p.action.split_once(':'), Some((s, a)) if !s.is_empty() && !a.is_empty()) {
+        return Err("the action is not `service:Action`".into());
+    }
+    if !["always", "if-sent", "deny-only"].contains(&p.check.as_str()) {
+        return Err(format!("unknown check `{}`", p.check));
+    }
+    let Some(template) = &p.resource else {
+        return Err("needs a `resource`: the operation's is not declared as a template".into());
+    };
+    let mut fan: Option<&str> = None;
+    let mut rest = template.as_str();
+    while let Some(open) = rest.find('{') {
+        let mut depth = 0usize;
+        let close = rest[open..]
+            .char_indices()
+            .find_map(|(i, c)| {
+                match c {
+                    '{' => depth += 1,
+                    '}' => depth -= 1,
+                    _ => {}
+                }
+                (depth == 0).then_some(open + i)
+            })
+            .ok_or_else(|| format!("unbalanced braces in `{template}`"))?;
+        let key = &rest[open + 1..close];
+        rest = &rest[close + 1..];
+        if SPECIAL.contains(&key) {
+            continue;
+        }
+        let fan_end = key.rfind("[]").max(key.rfind("{}")).map_or(0, |at| at + 2);
+        if fan_end > 0 {
+            let this = &key[..fan_end];
+            if fan.is_some_and(|f| f != this) {
+                return Err(format!("`{template}` reads two different lists"));
+            }
+            fan = Some(this);
+        }
+        let input = input.ok_or("paths can only be checked against a smithy spec")?;
+        path(shapes, input, protocol, key)?;
+    }
+    Ok(())
+}
+
+/// The name a member goes by on the wire.
+fn wire<'a>(name: &'a str, member: &'a Value, protocol: &str) -> String {
+    let t = &member["traits"];
+    let named = |k: &str| t[k].as_str().map(str::to_string);
+    let capital = |s: String| {
+        let mut c = s.chars();
+        c.next()
+            .map(|f| f.to_uppercase().chain(c).collect())
+            .unwrap_or_default()
+    };
+    match protocol {
+        "ec2Query" => named("aws.protocols#ec2QueryName")
+            .unwrap_or_else(|| capital(named("smithy.api#xmlName").unwrap_or_else(|| name.into()))),
+        "awsQuery" | "restXml" => named("smithy.api#xmlName").unwrap_or_else(|| name.into()),
+        "restJson1" => named("smithy.api#jsonName")
+            .or_else(|| named("smithy.api#httpQuery"))
+            .unwrap_or_else(|| name.into()),
+        _ => name.into(),
+    }
+}
+
+fn path(shapes: &Map<String, Value>, input: &str, protocol: &str, key: &str) -> Result<(), String> {
+    let mut shape = input;
+    for (depth, segment) in key.split('.').enumerate() {
+        let name_end = segment.find(['[', '{']).unwrap_or(segment.len());
+        let (name, mut markers) = segment.split_at(name_end);
+        if !name.is_empty() && shapes.get(shape).is_some_and(|s| s["type"] == "map") {
+            // A key of a map: the spec cannot say which keys there are.
+            shape = shapes
+                .get(shape)
+                .and_then(|s| s["value"]["target"].as_str())
+                .ok_or_else(|| format!("`{key}`: `{name}` has no value shape"))?;
+        } else if !name.is_empty() {
+            let members = shapes
+                .get(shape)
+                .and_then(|s| s["members"].as_object())
+                .ok_or_else(|| format!("`{key}`: `{name}` is not inside a structure"))?;
+            shape = members
+                .iter()
+                .find(|(n, m)| {
+                    // A REST path label carries the member's own name.
+                    wire(n, m, protocol) == name
+                        || depth == 0
+                            && m["traits"]["smithy.api#httpLabel"].is_object()
+                            && n.as_str() == name
+                })
+                .and_then(|(_, m)| m["target"].as_str())
+                .ok_or_else(|| format!("`{key}`: no member `{name}` on the wire"))?;
+        }
+        while !markers.is_empty() {
+            let kind = shapes.get(shape).and_then(|s| s["type"].as_str());
+            let (member, expected) = match markers.get(..2) {
+                Some("[]") => ("member", "list"),
+                Some("{}") => ("value", "map"),
+                _ => return Err(format!("`{key}`: bad markers")),
+            };
+            // `{}` also steps over the members of a structure used as a tagged union.
+            let tagged = expected == "map" && matches!(kind, Some("structure" | "union"));
+            if kind != Some(expected) && !tagged {
+                return Err(format!("`{key}`: `{segment}` is not a {expected}"));
+            }
+            if protocol == "restXml" {
+                return Err(format!("`{key}`: lists in XML bodies are not supported"));
+            }
+            if tagged {
+                let rest: Vec<&str> = key.split('.').skip(depth + 1).collect();
+                let members = shapes
+                    .get(shape)
+                    .and_then(|s| s["members"].as_object())
+                    .ok_or_else(|| format!("`{key}`: empty structure"))?;
+                // The path after it has to exist under every one of them.
+                return members.values().try_for_each(|m| {
+                    let target = m["target"].as_str().ok_or("a member with no target")?;
+                    match rest.is_empty() {
+                        true => Ok(()),
+                        false => path(shapes, target, protocol, &rest.join(".")),
+                    }
+                });
+            }
+            shape = shapes
+                .get(shape)
+                .and_then(|s| s[member]["target"].as_str())
+                .ok_or_else(|| format!("`{key}`: `{segment}` has no element shape"))?;
+            markers = &markers[2..];
+        }
+    }
+    let leaf = shapes.get(shape).and_then(|s| s["type"].as_str());
+    // A `{}` that ends the path yields the keys themselves.
+    let keys = key.ends_with("{}");
+    match leaf {
+        Some("string" | "enum") => Ok(()),
+        None if shape == "smithy.api#String" => Ok(()),
+        _ if keys => Ok(()),
+        _ => Err(format!("`{key}` is not a string")),
+    }
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    #[test]
+    fn paths_resolve_against_wire_names() {
+        let shapes = json!({
+            "a#In": {"type": "structure", "members": {
+                "Role": {"target": "smithy.api#String", "traits": {"smithy.api#jsonName": "role"}},
+                "Targets": {"target": "a#Targets"},
+                "Items": {"target": "a#Items"},
+                "Count": {"target": "smithy.api#Integer"}
+            }},
+            "a#Targets": {"type": "list", "member": {"target": "a#Target"}},
+            "a#Target": {"type": "structure", "members": {"Arn": {"target": "smithy.api#String"}}},
+            "a#Items": {"type": "map", "value": {"target": "a#Target"}}
+        });
+        let shapes = shapes.as_object().unwrap();
+        let ok = |p| path(shapes, "a#In", "restJson1", p);
+        assert!(ok("role").is_ok() && ok("Targets[].Arn").is_ok());
+        assert!(ok("Items{}").is_ok() && ok("Items{}.Arn").is_ok());
+        assert!(ok("Items.anyKey.Arn").is_ok() && ok("Items.anyKey.Nope").is_err());
+        assert!(ok("Role").is_err() && ok("Targets.Arn").is_err());
+        assert!(ok("Targets[].Nope").is_err() && ok("Count").is_err());
+        assert!(path(shapes, "a#In", "awsJson1_1", "Role").is_ok());
+    }
+}

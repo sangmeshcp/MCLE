@@ -18,9 +18,13 @@ level = "L0"
 plane = "control"
 
 [ops.RegisterScalableTarget]
-resource = "template:passing application-autoscaling.amazonaws.com {RoleARN} for "
+resource = "scope"
 custom = true
 level = "L2"
+permissions = [
+  { action = "application-autoscaling:RegisterScalableTarget" },
+  { action = "iam:PassRole", resource = "{RoleARN}", check = "if-sent", context = { "iam:PassedToService" = "application-autoscaling.amazonaws.com" } },
+]
 
 [ops.DeregisterScalableTarget]
 custom = true

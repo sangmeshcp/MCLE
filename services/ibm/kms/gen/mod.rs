@@ -41,6 +41,7 @@ pub static OPS: [OpMeta; 11] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "create_key_ring",
@@ -52,6 +53,7 @@ pub static OPS: [OpMeta; 11] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "delete_key",
@@ -63,6 +65,7 @@ pub static OPS: [OpMeta; 11] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "delete_key_ring",
@@ -74,6 +77,7 @@ pub static OPS: [OpMeta; 11] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_key",
@@ -85,6 +89,7 @@ pub static OPS: [OpMeta; 11] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_key_metadata",
@@ -96,6 +101,7 @@ pub static OPS: [OpMeta; 11] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "key_action",
@@ -107,6 +113,7 @@ pub static OPS: [OpMeta; 11] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "list_key_registrations",
@@ -118,6 +125,7 @@ pub static OPS: [OpMeta; 11] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "list_key_rings",
@@ -129,6 +137,7 @@ pub static OPS: [OpMeta; 11] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "list_keys",
@@ -140,6 +149,7 @@ pub static OPS: [OpMeta; 11] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "patch_key",
@@ -151,6 +161,7 @@ pub static OPS: [OpMeta; 11] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

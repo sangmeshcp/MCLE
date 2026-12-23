@@ -33,6 +33,7 @@ pub static OPS: [OpMeta; 3] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListWorkRequestErrors",
@@ -44,6 +45,7 @@ pub static OPS: [OpMeta; 3] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListWorkRequestLogs",
@@ -55,6 +57,7 @@ pub static OPS: [OpMeta; 3] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

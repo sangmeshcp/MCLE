@@ -47,6 +47,7 @@ pub static OPS: [OpMeta; 17] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "create_secret_group",
@@ -58,6 +59,7 @@ pub static OPS: [OpMeta; 17] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "create_secret_version",
@@ -69,6 +71,7 @@ pub static OPS: [OpMeta; 17] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "delete_secret",
@@ -80,6 +83,7 @@ pub static OPS: [OpMeta; 17] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "delete_secret_group",
@@ -91,6 +95,7 @@ pub static OPS: [OpMeta; 17] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_secret",
@@ -102,6 +107,7 @@ pub static OPS: [OpMeta; 17] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_secret_by_name_type",
@@ -113,6 +119,7 @@ pub static OPS: [OpMeta; 17] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_secret_group",
@@ -124,6 +131,7 @@ pub static OPS: [OpMeta; 17] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_secret_metadata",
@@ -135,6 +143,7 @@ pub static OPS: [OpMeta; 17] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_secret_version",
@@ -146,6 +155,7 @@ pub static OPS: [OpMeta; 17] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_secret_version_metadata",
@@ -157,6 +167,7 @@ pub static OPS: [OpMeta; 17] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "list_secret_groups",
@@ -168,6 +179,7 @@ pub static OPS: [OpMeta; 17] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "list_secret_versions",
@@ -179,6 +191,7 @@ pub static OPS: [OpMeta; 17] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "list_secrets",
@@ -190,6 +203,7 @@ pub static OPS: [OpMeta; 17] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "update_secret_group",
@@ -201,6 +215,7 @@ pub static OPS: [OpMeta; 17] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "update_secret_metadata",
@@ -212,6 +227,7 @@ pub static OPS: [OpMeta; 17] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "update_secret_version_metadata",
@@ -223,6 +239,7 @@ pub static OPS: [OpMeta; 17] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

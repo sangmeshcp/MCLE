@@ -105,6 +105,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "AppendBlob_AppendBlockFromUrl",
@@ -118,6 +119,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "AppendBlob_Create",
@@ -131,6 +133,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "AppendBlob_Seal",
@@ -144,6 +147,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Blob_AbortCopyFromURL",
@@ -157,6 +161,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Blob_AcquireLease",
@@ -170,6 +175,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Blob_BreakLease",
@@ -183,6 +189,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Blob_ChangeLease",
@@ -196,6 +203,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Blob_CopyFromURL",
@@ -209,6 +217,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Blob_CreateSnapshot",
@@ -222,6 +231,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Blob_Delete",
@@ -235,6 +245,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Blob_DeleteImmutabilityPolicy",
@@ -248,6 +259,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Blob_Download",
@@ -261,6 +273,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Blob_GetAccountInfo",
@@ -274,6 +287,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Blob_GetLayout",
@@ -287,6 +301,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Blob_GetProperties",
@@ -300,6 +315,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Blob_GetTags",
@@ -313,6 +329,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Blob_Query",
@@ -326,6 +343,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Blob_ReleaseLease",
@@ -339,6 +357,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Blob_RenewLease",
@@ -352,6 +371,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Blob_SetExpiry",
@@ -365,6 +385,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Blob_SetHTTPHeaders",
@@ -378,6 +399,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Blob_SetImmutabilityPolicy",
@@ -391,6 +413,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Blob_SetLegalHold",
@@ -404,6 +427,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Blob_SetMetadata",
@@ -417,6 +441,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Blob_SetTags",
@@ -430,6 +455,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Blob_SetTier",
@@ -443,6 +469,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Blob_StartCopyFromURL",
@@ -456,6 +483,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Blob_Undelete",
@@ -469,6 +497,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "BlockBlob_CommitBlockList",
@@ -482,6 +511,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "BlockBlob_GetBlockList",
@@ -495,6 +525,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "BlockBlob_PutBlobFromUrl",
@@ -508,6 +539,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "BlockBlob_StageBlock",
@@ -521,6 +553,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "BlockBlob_StageBlockFromURL",
@@ -534,6 +567,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "BlockBlob_Upload",
@@ -547,6 +581,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Container_AcquireLease",
@@ -558,6 +593,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Container_BreakLease",
@@ -569,6 +605,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Container_ChangeLease",
@@ -580,6 +617,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Container_Create",
@@ -591,6 +629,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Container_CreateSession",
@@ -602,6 +641,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Container_Delete",
@@ -613,6 +653,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Container_FilterBlobs",
@@ -624,6 +665,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Container_GetAccessPolicy",
@@ -635,6 +677,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Container_GetAccountInfo",
@@ -646,6 +689,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Container_GetProperties",
@@ -657,6 +701,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Container_ListBlobFlatSegment",
@@ -668,6 +713,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Container_ListBlobFlatSegment_ApacheArrow",
@@ -679,6 +725,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Container_ListBlobHierarchySegment",
@@ -690,6 +737,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Container_ListBlobHierarchySegment_ApacheArrow",
@@ -701,6 +749,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Container_ReleaseLease",
@@ -712,6 +761,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Container_Rename",
@@ -723,6 +773,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Container_RenewLease",
@@ -734,6 +785,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Container_Restore",
@@ -745,6 +797,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Container_SetAccessPolicy",
@@ -756,6 +809,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Container_SetMetadata",
@@ -767,6 +821,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Container_SubmitBatch",
@@ -778,6 +833,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PageBlob_ClearPages",
@@ -791,6 +847,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PageBlob_CopyIncremental",
@@ -804,6 +861,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PageBlob_Create",
@@ -817,6 +875,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PageBlob_GetPageRanges",
@@ -830,6 +889,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PageBlob_GetPageRangesDiff",
@@ -843,6 +903,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PageBlob_Resize",
@@ -856,6 +917,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PageBlob_UpdateSequenceNumber",
@@ -869,6 +931,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PageBlob_UploadPages",
@@ -882,6 +945,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PageBlob_UploadPagesFromURL",
@@ -895,6 +959,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Service_FilterBlobs",
@@ -906,6 +971,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Service_GetAccountInfo",
@@ -917,6 +983,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Service_GetProperties",
@@ -928,6 +995,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Service_GetStatistics",
@@ -939,6 +1007,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Service_GetUserDelegationKey",
@@ -950,6 +1019,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Service_ListContainersSegment",
@@ -961,6 +1031,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Service_SetProperties",
@@ -972,6 +1043,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Service_SubmitBatch",
@@ -983,6 +1055,7 @@ pub static OPS: [OpMeta; 73] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
 ];
 

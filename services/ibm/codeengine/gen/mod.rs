@@ -60,6 +60,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "create_function",
@@ -71,6 +72,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "create_job",
@@ -82,6 +84,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "create_project",
@@ -93,6 +96,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "delete_app",
@@ -104,6 +108,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "delete_function",
@@ -115,6 +120,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "delete_job",
@@ -126,6 +132,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "delete_project",
@@ -137,6 +144,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_app",
@@ -148,6 +156,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_function",
@@ -159,6 +168,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_job",
@@ -170,6 +180,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_project",
@@ -181,6 +192,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "invoke_function_delete",
@@ -192,6 +204,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "invoke_function_delete_root",
@@ -203,6 +216,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "invoke_function_get",
@@ -214,6 +228,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "invoke_function_get_root",
@@ -225,6 +240,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "invoke_function_patch",
@@ -236,6 +252,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "invoke_function_patch_root",
@@ -247,6 +264,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "invoke_function_post",
@@ -258,6 +276,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "invoke_function_post_root",
@@ -269,6 +288,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "invoke_function_put",
@@ -280,6 +300,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "invoke_function_put_root",
@@ -291,6 +312,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "list_apps",
@@ -302,6 +324,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "list_function_runtimes",
@@ -313,6 +336,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "list_functions",
@@ -324,6 +348,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "list_jobs",
@@ -335,6 +360,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "list_projects",
@@ -346,6 +372,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "update_app",
@@ -357,6 +384,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "update_function",
@@ -368,6 +396,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "update_job",
@@ -379,6 +408,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

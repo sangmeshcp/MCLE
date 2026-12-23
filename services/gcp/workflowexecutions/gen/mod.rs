@@ -43,6 +43,7 @@ pub static OPS: [OpMeta; 10] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.workflows.executions.cancel",
@@ -54,6 +55,7 @@ pub static OPS: [OpMeta; 10] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.workflows.executions.create",
@@ -65,6 +67,7 @@ pub static OPS: [OpMeta; 10] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.workflows.executions.deleteExecutionHistory",
@@ -76,6 +79,7 @@ pub static OPS: [OpMeta; 10] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.workflows.executions.exportData",
@@ -87,6 +91,7 @@ pub static OPS: [OpMeta; 10] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.workflows.executions.get",
@@ -98,6 +103,7 @@ pub static OPS: [OpMeta; 10] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.workflows.executions.list",
@@ -109,6 +115,7 @@ pub static OPS: [OpMeta; 10] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.workflows.executions.stepEntries.get",
@@ -120,6 +127,7 @@ pub static OPS: [OpMeta; 10] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.workflows.executions.stepEntries.list",
@@ -131,6 +139,7 @@ pub static OPS: [OpMeta; 10] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.workflows.triggerPubsubExecution",
@@ -142,6 +151,7 @@ pub static OPS: [OpMeta; 10] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
 ];
 

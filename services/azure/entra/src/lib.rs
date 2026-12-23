@@ -3,7 +3,10 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
-use mcle_cloud_azure::{tokens, DEFAULT_TENANT};
+mod registered;
+
+use mcle_cloud_azure::{apps, tokens, DEFAULT_TENANT};
+use mcle_engine_directory::Directory;
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
     ServiceFacade, ServiceManifest,
@@ -15,10 +18,14 @@ const ASSERTION_TYPE: &str = "urn:ietf:params:oauth:client-assertion-type:jwt-be
 
 pub struct Entra {
     host: Host,
+    dir: Directory,
 }
 
 pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
-    Arc::new(Entra { host: host.clone() })
+    Arc::new(Entra {
+        host: host.clone(),
+        dir: Directory::new(host),
+    })
 }
 
 fn tenant(input: &OpInput) -> String {
@@ -138,6 +145,22 @@ impl ServiceFacade for Entra {
     ) -> Result<OpOutput, CloudError> {
         use gen::op::*;
         let base = &authority(ctx, &input);
+        if op == TOKEN || op == TOKEN_V1 {
+            // A registered application is held to its registration; any other client id still
+            // gets an app-only token for any non-empty secret.
+            let client_id = registered::client_id(&input);
+            if let Some(id) = client_id
+                .as_deref()
+                .filter(|id| apps::registered_elsewhere(&self.host, &ctx.sandbox, id))
+            {
+                return Ok(registered::unknown_client(id));
+            }
+            let app = client_id.and_then(|id| apps::application(&self.host, &ctx.sandbox, &id));
+            if let Some(app) = app {
+                let out = self.registered_grant(ctx, base, &app, &input, op == TOKEN);
+                return Ok(out.unwrap_or_else(|refused| refused));
+            }
+        }
         let tid = tenant(&input);
         let raw_tenant = input.param("tenant").unwrap_or("common");
         let host = base.split("://").nth(1).unwrap_or(base);
@@ -151,6 +174,7 @@ impl ServiceFacade for Entra {
                     "token_endpoint": format!("{base}/{raw_tenant}/oauth2{suffix}/token"),
                     "device_authorization_endpoint": format!("{base}/{raw_tenant}/oauth2{suffix}/devicecode"),
                     "jwks_uri": format!("{base}/{raw_tenant}/discovery{suffix}/keys"),
+                    "userinfo_endpoint": format!("{base}/oidc/userinfo"),
                     "tenant_region_scope": "NA",
                     "token_endpoint_auth_methods_supported": ["client_secret_post", "private_key_jwt", "client_secret_basic"],
                     "response_types_supported": ["code", "id_token", "code id_token", "id_token token"],
@@ -159,6 +183,15 @@ impl ServiceFacade for Entra {
                     "id_token_signing_alg_values_supported": ["RS256"],
                 }))
             }
+            KEYS | KEYS_V1 => OpOutput::json(tokens::jwks()),
+            AUTHORIZE => self.authorize(ctx, &input, false),
+            AUTHORIZE_SUBMIT => self.authorize(ctx, &input, true),
+            DEVICE_CODE => self
+                .device_code(ctx, base, &input)
+                .unwrap_or_else(|refused| refused),
+            DEVICE_LOGIN => self.device_page(ctx, &input, false),
+            DEVICE_LOGIN_SUBMIT => self.device_page(ctx, &input, true),
+            USERINFO => self.user_info(ctx, &input),
             INSTANCE_DISCOVERY => OpOutput::json(json!({
                 "tenant_discovery_endpoint": format!("{base}/{raw_tenant}/v2.0/.well-known/openid-configuration"),
                 "api-version": "1.1",

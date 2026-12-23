@@ -44,6 +44,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "create_resource_instance",
@@ -55,6 +56,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "create_resource_key",
@@ -66,6 +68,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "delete_resource_instance",
@@ -77,6 +80,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "delete_resource_key",
@@ -88,6 +92,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_resource_instance",
@@ -99,6 +104,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_resource_key",
@@ -110,6 +116,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "list_resource_instances",
@@ -121,6 +128,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "list_resource_keys",
@@ -132,6 +140,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "list_resource_keys_for_instance",
@@ -143,6 +152,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "lock_resource_instance",
@@ -154,6 +164,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "unlock_resource_instance",
@@ -165,6 +176,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "update_resource_instance",
@@ -176,6 +188,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "update_resource_key",
@@ -187,6 +200,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

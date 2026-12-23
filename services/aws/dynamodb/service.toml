@@ -23,6 +23,7 @@ name_field = "TableName"
 id_field = "TableName"
 "id_field.ListTagsOfResource" = "ResourceArn"
 "id_field.TagResource" = "ResourceArn"
+"id_field.UntagResource" = "ResourceArn"
 arn_template = "arn:{partition}:dynamodb:{region}:{account}:table/{name}"
 arn_output = "TableArn"
 name_output = "TableName"
@@ -49,6 +50,8 @@ list_pluck = "TableName"
 "out.ListTagsOfResource" = "Tags"
 "returns.TagResource" = "empty"
 "list_upsert.TagResource" = "Tags:Key"
+"returns.UntagResource" = "empty"
+"list_remove.UntagResource" = "Tags:Key:TagKeys"
 not_found_code = "ResourceNotFoundException"
 exists_code = "ResourceInUseException"
 
@@ -88,6 +91,11 @@ resource = "template:{ResourceArn}"
 crud = "table:update"
 level = "L2"
 
+[ops.UntagResource]
+resource = "template:{ResourceArn}"
+crud = "table:update"
+level = "L2"
+
 [ops.PutItem]
 resource = "template:{TableName}"
 custom = true
@@ -122,21 +130,36 @@ level = "L2"
 resource = "template:*"
 custom = true
 level = "L2"
+permissions = [
+  { action = "dynamodb:BatchGetItem", resource = "{RequestItems{}}", check = "if-sent" },
+]
 
 [ops.BatchWriteItem]
 resource = "template:*"
 custom = true
 level = "L2"
+permissions = [
+  { action = "dynamodb:BatchWriteItem", resource = "{RequestItems{}}", check = "if-sent" },
+]
 
 [ops.TransactWriteItems]
 resource = "template:*"
 custom = true
 level = "L2"
+permissions = [
+  { action = "dynamodb:PutItem", resource = "{TransactItems[]{}.TableName}", check = "if-sent" },
+  { action = "dynamodb:UpdateItem", resource = "{TransactItems[]{}.TableName}", check = "if-sent" },
+  { action = "dynamodb:DeleteItem", resource = "{TransactItems[]{}.TableName}", check = "if-sent" },
+  { action = "dynamodb:ConditionCheckItem", resource = "{TransactItems[]{}.TableName}", check = "deny-only" },
+]
 
 [ops.TransactGetItems]
 resource = "template:*"
 custom = true
 level = "L2"
+permissions = [
+  { action = "dynamodb:GetItem", resource = "{TransactItems[].Get.TableName}", check = "if-sent" },
+]
 
 [ops.UpdateTimeToLive]
 resource = "template:{TableName}"

@@ -48,6 +48,7 @@ pub static OPS: [OpMeta; 18] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateQueue",
@@ -59,6 +60,7 @@ pub static OPS: [OpMeta; 18] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteMessage",
@@ -70,6 +72,7 @@ pub static OPS: [OpMeta; 18] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteMessages",
@@ -81,6 +84,7 @@ pub static OPS: [OpMeta; 18] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteQueue",
@@ -92,6 +96,7 @@ pub static OPS: [OpMeta; 18] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetMessages",
@@ -103,6 +108,7 @@ pub static OPS: [OpMeta; 18] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetQueue",
@@ -114,6 +120,7 @@ pub static OPS: [OpMeta; 18] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetStats",
@@ -125,6 +132,7 @@ pub static OPS: [OpMeta; 18] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetWorkRequest",
@@ -136,6 +144,7 @@ pub static OPS: [OpMeta; 18] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListQueues",
@@ -147,6 +156,7 @@ pub static OPS: [OpMeta; 18] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListWorkRequestErrors",
@@ -158,6 +168,7 @@ pub static OPS: [OpMeta; 18] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListWorkRequestLogs",
@@ -169,6 +180,7 @@ pub static OPS: [OpMeta; 18] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListWorkRequests",
@@ -180,6 +192,7 @@ pub static OPS: [OpMeta; 18] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PurgeQueue",
@@ -191,6 +204,7 @@ pub static OPS: [OpMeta; 18] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutMessages",
@@ -202,6 +216,7 @@ pub static OPS: [OpMeta; 18] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateMessage",
@@ -213,6 +228,7 @@ pub static OPS: [OpMeta; 18] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateMessages",
@@ -224,6 +240,7 @@ pub static OPS: [OpMeta; 18] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateQueue",
@@ -235,6 +252,7 @@ pub static OPS: [OpMeta; 18] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

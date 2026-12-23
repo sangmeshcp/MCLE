@@ -38,6 +38,7 @@ pub static OPS: [OpMeta; 8] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetIamInfo",
@@ -49,6 +50,7 @@ pub static OPS: [OpMeta; 8] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetIdentityDocument",
@@ -60,6 +62,7 @@ pub static OPS: [OpMeta; 8] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetInstanceId",
@@ -71,6 +74,7 @@ pub static OPS: [OpMeta; 8] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetRegion",
@@ -82,6 +86,7 @@ pub static OPS: [OpMeta; 8] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetRoleCredentials",
@@ -93,6 +98,7 @@ pub static OPS: [OpMeta; 8] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListRoles",
@@ -104,6 +110,7 @@ pub static OPS: [OpMeta; 8] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutToken",
@@ -115,6 +122,7 @@ pub static OPS: [OpMeta; 8] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

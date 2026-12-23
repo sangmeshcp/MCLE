@@ -1,0 +1,21 @@
+[package]
+name = "mcle-svc-gcp-eventarc"
+description = "MCLE facade: gcp eventarc."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+async-trait.workspace = true
+bytes.workspace = true
+mcle-cloud-gcp.workspace = true
+mcle-engine-crud.workspace = true
+mcle-engine-pubsub.workspace = true
+mcle-sdk.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+
+[lints]
+workspace = true

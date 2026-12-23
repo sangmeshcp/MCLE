@@ -535,3 +535,12 @@ pub struct TagQueueRequest {
     #[serde(rename = "Tags", skip_serializing_if = "Option::is_none")]
     pub tags: Option<std::collections::BTreeMap<String, String>>,
 }
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UntagQueueRequest {
+    #[serde(rename = "QueueUrl", skip_serializing_if = "Option::is_none")]
+    pub queue_url: Option<String>,
+    #[serde(rename = "TagKeys", skip_serializing_if = "Option::is_none")]
+    pub tag_keys: Option<Vec<String>>,
+}

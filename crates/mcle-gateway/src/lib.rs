@@ -5,6 +5,7 @@ mod grpc;
 mod inspect;
 mod internal;
 mod invoker;
+mod permissions;
 mod pipeline;
 mod provision;
 mod requests;

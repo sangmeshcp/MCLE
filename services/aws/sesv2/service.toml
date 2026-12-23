@@ -122,6 +122,10 @@ resource = "template:arn:aws:ses:{region}:{account}:configuration-set/{Configura
 custom = true
 level = "L2"
 resource = "template:arn:aws:ses:{region}:{account}:configuration-set/{ConfigurationSetName}"
+permissions = [
+  { action = "ses:CreateConfigurationSetEventDestination" },
+  { action = "iam:PassRole", resource = "{EventDestination.KinesisFirehoseDestination.IamRoleArn}", check = "if-sent", context = { "iam:PassedToService" = "ses.amazonaws.com" } },
+]
 
 [ops.GetConfigurationSetEventDestinations]
 custom = true
@@ -132,6 +136,10 @@ resource = "template:arn:aws:ses:{region}:{account}:configuration-set/{Configura
 custom = true
 level = "L2"
 resource = "template:arn:aws:ses:{region}:{account}:configuration-set/{ConfigurationSetName}"
+permissions = [
+  { action = "ses:UpdateConfigurationSetEventDestination" },
+  { action = "iam:PassRole", resource = "{EventDestination.KinesisFirehoseDestination.IamRoleArn}", check = "if-sent", context = { "iam:PassedToService" = "ses.amazonaws.com" } },
+]
 
 [ops.DeleteConfigurationSetEventDestination]
 custom = true

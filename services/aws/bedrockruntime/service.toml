@@ -1,0 +1,82 @@
+[service]
+cloud = "aws"
+name = "bedrockruntime"
+display = "Bedrock Runtime"
+tier = "T1"
+engines = ["aigateway"]
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+  "No model runs: without `MCLE_AI_URL` or a scripted rule the answer is a stub that depends only on the request, so nothing about model quality or behaviour can be tested",
+  "Token counts are estimates from the length of the text, and `latencyMs` is always 0",
+  "Streams are built in full before the first byte is sent, so their timing is not incremental",
+  "Images, documents, video, guardrails, reasoning settings, prompt caching and async invocations are rejected",
+  "`InvokeModel` accepts the Anthropic, Amazon Titan and Nova, Meta Llama, Mistral 7B and Cohere embedding bodies; other families only through `Converse`",
+  "A call through an inference profile is judged on the profile and on its foundation model in the request's region only, not in the other regions AWS may route it to",
+]
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/bedrockruntime.json"
+version = "2023-09-30"
+
+[defaults]
+level = "L0"
+plane = "data"
+
+[ops.Converse]
+custom = true
+level = "L2"
+iam_action = "bedrock:InvokeModel"
+resource = "template:model/{modelId}"
+# A call through an inference profile needs the model behind it too.
+permissions = [
+  { action = "bedrock:InvokeModel" },
+  { action = "bedrock:InvokeModel", resource = "foundation-model-of/{modelId}" },
+]
+
+[ops.ConverseStream]
+custom = true
+level = "L2"
+iam_action = "bedrock:InvokeModelWithResponseStream"
+resource = "template:model/{modelId}"
+# A call through an inference profile needs the model behind it too.
+permissions = [
+  { action = "bedrock:InvokeModelWithResponseStream" },
+  { action = "bedrock:InvokeModelWithResponseStream", resource = "foundation-model-of/{modelId}" },
+]
+
+[ops.InvokeModel]
+custom = true
+level = "L2"
+resource = "template:model/{modelId}"
+# A call through an inference profile needs the model behind it too.
+permissions = [
+  { action = "bedrock:InvokeModel" },
+  { action = "bedrock:InvokeModel", resource = "foundation-model-of/{modelId}" },
+]
+
+[ops.InvokeModelWithResponseStream]
+custom = true
+level = "L2"
+resource = "template:model/{modelId}"
+# A call through an inference profile needs the model behind it too.
+permissions = [
+  { action = "bedrock:InvokeModelWithResponseStream" },
+  { action = "bedrock:InvokeModelWithResponseStream", resource = "foundation-model-of/{modelId}" },
+]
+
+[ops.CountTokens]
+custom = true
+level = "L2"
+resource = "template:model/{modelId}"
+# A call through an inference profile needs the model behind it too.
+permissions = [
+  { action = "bedrock:CountTokens" },
+  { action = "bedrock:CountTokens", resource = "foundation-model-of/{modelId}" },
+]
+
+[ops.InvokeModelWithBidirectionalStream]
+iam_action = "bedrock:InvokeModelWithBidirectionalStream"
+resource = "template:model/{modelId}"

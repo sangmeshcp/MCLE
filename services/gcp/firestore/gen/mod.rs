@@ -104,6 +104,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.backupSchedules.delete",
@@ -115,6 +116,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.backupSchedules.get",
@@ -126,6 +128,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.backupSchedules.list",
@@ -137,6 +140,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.backupSchedules.patch",
@@ -148,6 +152,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.bulkDeleteDocuments",
@@ -159,6 +164,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.changeStreams.create",
@@ -170,6 +176,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.changeStreams.delete",
@@ -181,6 +188,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.changeStreams.get",
@@ -192,6 +200,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.changeStreams.list",
@@ -203,6 +212,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.clone",
@@ -214,6 +224,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.collectionGroups.fields.get",
@@ -225,6 +236,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.collectionGroups.fields.list",
@@ -236,6 +248,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.collectionGroups.fields.patch",
@@ -247,6 +260,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.collectionGroups.indexes.create",
@@ -258,6 +272,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.collectionGroups.indexes.delete",
@@ -269,6 +284,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.collectionGroups.indexes.get",
@@ -280,6 +296,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.collectionGroups.indexes.list",
@@ -291,6 +308,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.create",
@@ -302,6 +320,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.delete",
@@ -313,6 +332,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.documents.batchGet",
@@ -324,6 +344,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.documents.batchWrite",
@@ -335,6 +356,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.documents.beginTransaction",
@@ -346,6 +368,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.documents.commit",
@@ -357,6 +380,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.documents.createDocument",
@@ -368,6 +392,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.documents.delete",
@@ -379,6 +404,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.documents.executePipeline",
@@ -390,6 +416,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.documents.get",
@@ -401,6 +428,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.documents.list",
@@ -412,6 +440,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.documents.listCollectionIds",
@@ -425,6 +454,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.documents.listDocuments",
@@ -436,6 +466,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.documents.listen",
@@ -447,6 +478,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.documents.partitionQuery",
@@ -458,6 +490,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.documents.patch",
@@ -469,6 +502,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.documents.rollback",
@@ -480,6 +514,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.documents.runAggregationQuery",
@@ -493,6 +528,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.documents.runQuery",
@@ -506,6 +542,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.documents.write",
@@ -517,6 +554,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.exportDocuments",
@@ -528,6 +566,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.get",
@@ -539,6 +578,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.importDocuments",
@@ -550,6 +590,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.list",
@@ -561,6 +602,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.operations.cancel",
@@ -572,6 +614,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.operations.delete",
@@ -583,6 +626,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.operations.get",
@@ -594,6 +638,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.operations.list",
@@ -605,6 +650,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.patch",
@@ -616,6 +662,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.restore",
@@ -627,6 +674,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.userCreds.create",
@@ -638,6 +686,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.userCreds.delete",
@@ -649,6 +698,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.userCreds.disable",
@@ -660,6 +710,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.userCreds.enable",
@@ -671,6 +722,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.userCreds.get",
@@ -682,6 +734,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.userCreds.list",
@@ -693,6 +746,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.databases.userCreds.resetPassword",
@@ -704,6 +758,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.backups.delete",
@@ -715,6 +770,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.backups.get",
@@ -726,6 +782,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.backups.list",
@@ -737,6 +794,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.get",
@@ -748,6 +806,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.list",
@@ -759,6 +818,7 @@ pub static OPS: [OpMeta; 60] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
 ];
 

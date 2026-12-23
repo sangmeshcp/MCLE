@@ -46,6 +46,8 @@ list_pluck = "QueueUrl"
 "field.TagQueue" = "tags"
 "from.TagQueue" = "Tags"
 "merge.TagQueue" = "1"
+"returns.UntagQueue" = "empty"
+"list_remove.UntagQueue" = "tags::TagKeys"
 not_found_code = "AWS.SimpleQueueService.NonExistentQueue"
 exists_code = "QueueAlreadyExists"
 
@@ -69,6 +71,9 @@ level = "L2"
 crud = "queue:read"
 level = "L2"
 [ops.TagQueue]
+crud = "queue:update"
+level = "L2"
+[ops.UntagQueue]
 crud = "queue:update"
 level = "L2"
 [ops.DeleteQueue]

@@ -16,6 +16,7 @@ hyper-util.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 mcle-core.workspace = true
+mcle-engine-aigateway.workspace = true
 mcle-grpc.workspace = true
 mcle-iam.workspace = true
 mcle-persist.workspace = true

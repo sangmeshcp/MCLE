@@ -52,6 +52,7 @@ pub static OPS: [OpMeta; 22] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateIndex",
@@ -63,6 +64,7 @@ pub static OPS: [OpMeta; 22] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateTable",
@@ -74,6 +76,7 @@ pub static OPS: [OpMeta; 22] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteIndex",
@@ -85,6 +88,7 @@ pub static OPS: [OpMeta; 22] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteRow",
@@ -96,6 +100,7 @@ pub static OPS: [OpMeta; 22] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteTable",
@@ -107,6 +112,7 @@ pub static OPS: [OpMeta; 22] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteWorkRequest",
@@ -118,6 +124,7 @@ pub static OPS: [OpMeta; 22] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetIndex",
@@ -129,6 +136,7 @@ pub static OPS: [OpMeta; 22] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetRow",
@@ -140,6 +148,7 @@ pub static OPS: [OpMeta; 22] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetTable",
@@ -151,6 +160,7 @@ pub static OPS: [OpMeta; 22] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetWorkRequest",
@@ -162,6 +172,7 @@ pub static OPS: [OpMeta; 22] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListIndexes",
@@ -173,6 +184,7 @@ pub static OPS: [OpMeta; 22] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListTableUsage",
@@ -184,6 +196,7 @@ pub static OPS: [OpMeta; 22] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListTables",
@@ -195,6 +208,7 @@ pub static OPS: [OpMeta; 22] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListWorkRequestErrors",
@@ -206,6 +220,7 @@ pub static OPS: [OpMeta; 22] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListWorkRequestLogs",
@@ -217,6 +232,7 @@ pub static OPS: [OpMeta; 22] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListWorkRequests",
@@ -228,6 +244,7 @@ pub static OPS: [OpMeta; 22] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PrepareStatement",
@@ -239,6 +256,7 @@ pub static OPS: [OpMeta; 22] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Query",
@@ -250,6 +268,7 @@ pub static OPS: [OpMeta; 22] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "SummarizeStatement",
@@ -261,6 +280,7 @@ pub static OPS: [OpMeta; 22] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateRow",
@@ -272,6 +292,7 @@ pub static OPS: [OpMeta; 22] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateTable",
@@ -283,6 +304,7 @@ pub static OPS: [OpMeta; 22] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

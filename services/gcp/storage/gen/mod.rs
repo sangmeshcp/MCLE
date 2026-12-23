@@ -120,6 +120,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "anywhereCaches.get",
@@ -131,6 +132,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "anywhereCaches.insert",
@@ -142,6 +144,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "anywhereCaches.list",
@@ -153,6 +156,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "anywhereCaches.resume",
@@ -164,6 +168,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "anywhereCaches.update",
@@ -175,6 +180,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "bucketAccessControls.delete",
@@ -186,6 +192,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "bucketAccessControls.get",
@@ -197,6 +204,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "bucketAccessControls.insert",
@@ -208,6 +216,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "bucketAccessControls.list",
@@ -219,6 +228,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "bucketAccessControls.patch",
@@ -230,6 +240,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "bucketAccessControls.update",
@@ -241,6 +252,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "buckets.delete",
@@ -252,6 +264,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "buckets.get",
@@ -263,6 +276,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "buckets.getIamPolicy",
@@ -274,6 +288,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "buckets.getStorageLayout",
@@ -285,6 +300,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "buckets.insert",
@@ -296,6 +312,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "buckets.list",
@@ -307,6 +324,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "buckets.lockRetentionPolicy",
@@ -318,6 +336,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "buckets.operations.advanceRelocateBucket",
@@ -329,6 +348,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "buckets.operations.cancel",
@@ -340,6 +360,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "buckets.operations.get",
@@ -351,6 +372,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "buckets.operations.list",
@@ -362,6 +384,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "buckets.patch",
@@ -373,6 +396,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "buckets.relocate",
@@ -384,6 +408,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "buckets.restore",
@@ -395,6 +420,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "buckets.setIamPolicy",
@@ -406,6 +432,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "buckets.testIamPermissions",
@@ -417,6 +444,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "buckets.update",
@@ -428,6 +456,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "defaultObjectAccessControls.delete",
@@ -439,6 +468,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "defaultObjectAccessControls.get",
@@ -450,6 +480,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "defaultObjectAccessControls.insert",
@@ -461,6 +492,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "defaultObjectAccessControls.list",
@@ -472,6 +504,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "defaultObjectAccessControls.patch",
@@ -483,6 +516,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "defaultObjectAccessControls.update",
@@ -494,6 +528,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "folders.delete",
@@ -505,6 +540,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "folders.deleteRecursive",
@@ -516,6 +552,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "folders.get",
@@ -527,6 +564,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "folders.insert",
@@ -538,6 +576,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "folders.list",
@@ -549,6 +588,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "folders.rename",
@@ -560,6 +600,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "managedFolders.delete",
@@ -571,6 +612,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "managedFolders.get",
@@ -582,6 +624,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "managedFolders.getIamPolicy",
@@ -593,6 +636,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "managedFolders.insert",
@@ -604,6 +648,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "managedFolders.list",
@@ -615,6 +660,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "managedFolders.setIamPolicy",
@@ -626,6 +672,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "managedFolders.testIamPermissions",
@@ -637,6 +684,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "managedFolders.update",
@@ -648,6 +696,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "notifications.delete",
@@ -659,6 +708,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "notifications.get",
@@ -670,6 +720,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "notifications.insert",
@@ -681,6 +732,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "notifications.list",
@@ -692,6 +744,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "objectAccessControls.delete",
@@ -703,6 +756,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "objectAccessControls.get",
@@ -714,6 +768,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "objectAccessControls.insert",
@@ -725,6 +780,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "objectAccessControls.list",
@@ -736,6 +792,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "objectAccessControls.patch",
@@ -747,6 +804,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "objectAccessControls.update",
@@ -758,6 +816,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "objects.bulkRestore",
@@ -769,6 +828,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "objects.compose",
@@ -780,6 +840,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "objects.copy",
@@ -791,6 +852,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "objects.delete",
@@ -802,6 +864,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "objects.download",
@@ -813,6 +876,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "objects.get",
@@ -824,6 +888,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "objects.getIamPolicy",
@@ -835,6 +900,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "objects.insert",
@@ -846,6 +912,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "objects.insert.media",
@@ -857,6 +924,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "objects.insert.resumable",
@@ -868,6 +936,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "objects.list",
@@ -879,6 +948,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "objects.move",
@@ -890,6 +960,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "objects.patch",
@@ -901,6 +972,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "objects.restore",
@@ -912,6 +984,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "objects.rewrite",
@@ -923,6 +996,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "objects.setIamPolicy",
@@ -934,6 +1008,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "objects.testIamPermissions",
@@ -945,6 +1020,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "objects.update",
@@ -956,6 +1032,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "objects.viewFullContext",
@@ -967,6 +1044,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.hmacKeys.create",
@@ -978,6 +1056,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.hmacKeys.delete",
@@ -989,6 +1068,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.hmacKeys.get",
@@ -1000,6 +1080,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.hmacKeys.list",
@@ -1011,6 +1092,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.hmacKeys.update",
@@ -1022,6 +1104,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.serviceAccount.get",
@@ -1033,6 +1116,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "rapidCaches.disable",
@@ -1044,6 +1128,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "rapidCaches.get",
@@ -1055,6 +1140,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "rapidCaches.insert",
@@ -1066,6 +1152,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "rapidCaches.list",
@@ -1077,6 +1164,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "rapidCaches.update",
@@ -1088,6 +1176,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

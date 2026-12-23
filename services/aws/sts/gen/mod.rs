@@ -45,6 +45,7 @@ pub static OPS: [OpMeta; 15] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "AssumeRoleWithSAML",
@@ -56,6 +57,7 @@ pub static OPS: [OpMeta; 15] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "AssumeRoleWithWebIdentity",
@@ -67,6 +69,7 @@ pub static OPS: [OpMeta; 15] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "AssumeRoot",
@@ -78,6 +81,7 @@ pub static OPS: [OpMeta; 15] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DecodeAuthorizationMessage",
@@ -89,6 +93,7 @@ pub static OPS: [OpMeta; 15] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetAccessKeyInfo",
@@ -100,6 +105,7 @@ pub static OPS: [OpMeta; 15] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetCallerIdentity",
@@ -111,6 +117,7 @@ pub static OPS: [OpMeta; 15] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetCertificate",
@@ -122,6 +129,7 @@ pub static OPS: [OpMeta; 15] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetDelegatedAccessToken",
@@ -133,6 +141,7 @@ pub static OPS: [OpMeta; 15] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetFederationToken",
@@ -144,6 +153,7 @@ pub static OPS: [OpMeta; 15] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetScopedCredentials",
@@ -155,6 +165,7 @@ pub static OPS: [OpMeta; 15] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetSessionToken",
@@ -166,6 +177,7 @@ pub static OPS: [OpMeta; 15] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetTrustBundles",
@@ -177,6 +189,7 @@ pub static OPS: [OpMeta; 15] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetWebIdentityToken",
@@ -188,6 +201,7 @@ pub static OPS: [OpMeta; 15] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "IssueWorkloadIdentityContext",
@@ -199,6 +213,7 @@ pub static OPS: [OpMeta; 15] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

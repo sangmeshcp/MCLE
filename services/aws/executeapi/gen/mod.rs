@@ -44,6 +44,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ExecDeleteRoot",
@@ -55,6 +56,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ExecGetPath",
@@ -66,6 +68,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ExecGetRoot",
@@ -77,6 +80,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ExecHeadPath",
@@ -88,6 +92,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ExecHeadRoot",
@@ -99,6 +104,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ExecOptionsPath",
@@ -110,6 +116,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ExecOptionsRoot",
@@ -121,6 +128,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ExecPatchPath",
@@ -132,6 +140,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ExecPatchRoot",
@@ -143,6 +152,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ExecPostPath",
@@ -154,6 +164,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ExecPostRoot",
@@ -165,6 +176,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ExecPutPath",
@@ -176,6 +188,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ExecPutRoot",
@@ -187,6 +200,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
 ];
 

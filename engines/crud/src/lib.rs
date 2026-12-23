@@ -385,6 +385,7 @@ mod tests {
                 resource: "thing",
                 verb,
             }),
+            permissions: &[],
         }
     }
 

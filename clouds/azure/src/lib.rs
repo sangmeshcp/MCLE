@@ -1,6 +1,7 @@
 #![forbid(unsafe_code)]
 
 pub mod abac;
+pub mod apps;
 pub mod dns;
 pub mod global_names;
 pub mod monitor;
@@ -43,6 +44,7 @@ const DATA_PLANES: &[(&str, &str)] = &[
     (".applicationinsights.azure.com", "appinsightsdata"),
     ("dc.services.visualstudio.com", "appinsightsdata"),
     (".communication.azure.com", "emaildata"),
+    (".openai.azure.com", "openai"),
 ];
 
 /// Route keys for a data-plane request: its raw `key=value` query pairs (`comp=metadata`) and
@@ -117,10 +119,18 @@ pub fn data_plane(head: &RequestHead) -> Option<&'static str> {
         .iter()
         .find(|(suffix, _)| host.ends_with(suffix))
         .map(|(_, name)| *name)
+        // Reached through a plain host or `*.cognitiveservices.azure.com`.
+        .or(head
+            .path
+            .starts_with("/openai/deployments/")
+            .then_some("openai"))
         .or(email.then_some("emaildata"))
         .or(hmac.then_some("appconfig"))
         .or(dotted_version.then_some("vault"))
 }
+
+/// The principal kind of a request that carries an account key instead of a token.
+pub(crate) const API_KEY: &str = "apiKey";
 
 pub struct AzureAdapter {
     host: Host,
@@ -148,6 +158,12 @@ static RULES: &[DetectionRule] = &[
     DetectionRule::PathPrefix("/metadata/identity/"),
     DetectionRule::PathPrefix("/metadata/endpoints"),
     DetectionRule::PathPrefix("/msi/"),
+    DetectionRule::HostContains("graph.microsoft.com"),
+    DetectionRule::PathPrefix("/v1.0/"),
+    DetectionRule::PathPrefix("/oidc/userinfo"),
+    DetectionRule::PathPattern("/*/oauth2/v2.0/authorize"),
+    DetectionRule::PathPattern("/*/oauth2/v2.0/devicecode"),
+    DetectionRule::PathPattern("/*/devicelogin"),
     DetectionRule::PathPrefix("/common/"),
     DetectionRule::PathPrefix("/organizations/"),
     DetectionRule::PathPrefix("/subscriptions"),
@@ -162,6 +178,12 @@ static RULES: &[DetectionRule] = &[
     DetectionRule::PathPattern("/*/v2.0/.well-known/openid-configuration"),
     DetectionRule::PathPattern("/*/oauth2/v2.0/token"),
     DetectionRule::PathPattern("/*/oauth2/token"),
+    DetectionRule::PathPattern("/*/discovery/v2.0/keys"),
+    DetectionRule::PathPattern("/*/discovery/keys"),
+    DetectionRule::HostSuffix(".openai.azure.com"),
+    DetectionRule::PathPattern("/openai/deployments/*/chat/completions"),
+    DetectionRule::PathPattern("/openai/deployments/*/embeddings"),
+    DetectionRule::PathPattern("/openai/deployments/*/completions"),
 ];
 
 pub fn default_code(kind: ErrorKind) -> &'static str {
@@ -245,6 +267,38 @@ impl CloudAdapter for AzureAdapter {
 
     fn detection_rules(&self) -> &'static [DetectionRule] {
         RULES
+    }
+
+    fn sandbox_hint(&self, head: &RequestHead, body: &Value) -> Option<mcle_sdk::SandboxId> {
+        // Calls to the sign-in endpoints carry no credential: the client id of a registered app,
+        // or the code of a device sign-in, says which sandbox they belong to.
+        let query = mcle_sdk::util::parse_query(&head.query);
+        let from_query = query
+            .iter()
+            .find(|(k, _)| k == "client_id")
+            .map(|(_, v)| v.clone());
+        let authorization = head.header("authorization").unwrap_or_default();
+        let basic = authorization.strip_prefix("Basic ").and_then(|v| {
+            let raw = base64::Engine::decode(&base64::engine::general_purpose::STANDARD, v).ok()?;
+            let text = String::from_utf8(raw).ok()?;
+            text.split_once(':').map(|(id, _)| id.to_string())
+        });
+        let bearer_app = bearer(authorization)
+            .and_then(jwt_claims)
+            .and_then(|c| c["appid"].as_str().map(str::to_string));
+        let user_code = body["user_code"]
+            .as_str()
+            .map(|c| format!("device:{}", c.trim().to_ascii_uppercase()));
+        [
+            body["client_id"].as_str().map(str::to_ascii_lowercase),
+            from_query.map(|c| c.to_ascii_lowercase()),
+            basic,
+            bearer_app,
+            user_code,
+        ]
+        .into_iter()
+        .flatten()
+        .find_map(|id| mcle_engine_directory::sandbox_of(&self.host, &id))
     }
 
     fn route_request<'a>(&self, head: &'a RequestHead, _body: &'a Value) -> RouteRequest<'a> {
@@ -345,10 +399,17 @@ impl CloudAdapter for AzureAdapter {
                     claims: c,
                 }
             }
-            None => Principal {
-                cloud: Some(CloudId::AZURE),
-                ..Principal::anonymous()
-            },
+            None => {
+                let mut p = Principal {
+                    cloud: Some(CloudId::AZURE),
+                    ..Principal::anonymous()
+                };
+                // An account key: role assignments do not apply to it.
+                if data_plane(head) == Some("openai") && head.header("api-key").is_some() {
+                    p.kind = API_KEY.into();
+                }
+                p
+            }
         }
     }
 
@@ -429,6 +490,9 @@ impl CloudAdapter for AzureAdapter {
                 "00000000-0000-0000-0000-0000000000c1".into(),
             ),
             ("AZURE_CLIENT_SECRET".into(), "mcle".into()),
+            ("AZURE_OPENAI_ENDPOINT".into(), base_url.into()),
+            // Replaces a real key, so that none is sent to the emulator.
+            ("AZURE_OPENAI_API_KEY".into(), "mcle".into()),
         ]
     }
 }

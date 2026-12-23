@@ -110,6 +110,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.clusters.checkAutopilotCompatibility",
@@ -121,6 +122,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.clusters.completeControlPlaneUpgrade",
@@ -132,6 +134,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.clusters.completeIpRotation",
@@ -143,6 +146,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.clusters.create",
@@ -154,6 +158,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.clusters.delete",
@@ -165,6 +170,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.clusters.fetchClusterUpgradeInfo",
@@ -176,6 +182,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.clusters.get",
@@ -187,6 +194,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.clusters.getJwks",
@@ -198,6 +206,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.clusters.list",
@@ -209,6 +218,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.clusters.nodePools.completeUpgrade",
@@ -220,6 +230,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.clusters.nodePools.create",
@@ -231,6 +242,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.clusters.nodePools.delete",
@@ -242,6 +254,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.clusters.nodePools.fetchNodePoolUpgradeInfo",
@@ -253,6 +266,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.clusters.nodePools.get",
@@ -264,6 +278,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.clusters.nodePools.list",
@@ -275,6 +290,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.clusters.nodePools.rollback",
@@ -286,6 +302,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.clusters.nodePools.setAutoscaling",
@@ -297,6 +314,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.clusters.nodePools.setManagement",
@@ -308,6 +326,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.clusters.nodePools.setSize",
@@ -319,6 +338,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.clusters.nodePools.update",
@@ -330,6 +350,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.clusters.setAddons",
@@ -341,6 +362,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.clusters.setLegacyAbac",
@@ -352,6 +374,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.clusters.setLocations",
@@ -363,6 +386,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.clusters.setLogging",
@@ -374,6 +398,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.clusters.setMaintenancePolicy",
@@ -385,6 +410,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.clusters.setMasterAuth",
@@ -396,6 +422,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.clusters.setMonitoring",
@@ -407,6 +434,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.clusters.setNetworkPolicy",
@@ -418,6 +446,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.clusters.setResourceLabels",
@@ -429,6 +458,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.clusters.startIpRotation",
@@ -440,6 +470,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.clusters.update",
@@ -451,6 +482,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.clusters.updateMaster",
@@ -462,6 +494,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.clusters.well-known.getOpenid-configuration",
@@ -473,6 +506,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.getServerConfig",
@@ -484,6 +518,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.operations.cancel",
@@ -495,6 +530,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.operations.get",
@@ -506,6 +542,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.operations.list",
@@ -517,6 +554,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.zones.clusters.addons",
@@ -530,6 +568,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.zones.clusters.completeControlPlaneUpgrade",
@@ -541,6 +580,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.zones.clusters.completeIpRotation",
@@ -554,6 +594,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.zones.clusters.create",
@@ -565,6 +606,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.zones.clusters.delete",
@@ -578,6 +620,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.zones.clusters.fetchClusterUpgradeInfo",
@@ -589,6 +632,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.zones.clusters.get",
@@ -602,6 +646,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.zones.clusters.legacyAbac",
@@ -615,6 +660,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.zones.clusters.list",
@@ -626,6 +672,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.zones.clusters.locations",
@@ -639,6 +686,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.zones.clusters.logging",
@@ -652,6 +700,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.zones.clusters.master",
@@ -665,6 +714,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.zones.clusters.monitoring",
@@ -678,6 +728,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.zones.clusters.nodePools.autoscaling",
@@ -689,6 +740,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.zones.clusters.nodePools.create",
@@ -702,6 +754,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.zones.clusters.nodePools.delete",
@@ -713,6 +766,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.zones.clusters.nodePools.fetchNodePoolUpgradeInfo",
@@ -724,6 +778,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.zones.clusters.nodePools.get",
@@ -735,6 +790,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.zones.clusters.nodePools.list",
@@ -748,6 +804,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.zones.clusters.nodePools.rollback",
@@ -759,6 +816,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.zones.clusters.nodePools.setManagement",
@@ -770,6 +828,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.zones.clusters.nodePools.setSize",
@@ -781,6 +840,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.zones.clusters.nodePools.update",
@@ -792,6 +852,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.zones.clusters.resourceLabels",
@@ -805,6 +866,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.zones.clusters.setMaintenancePolicy",
@@ -818,6 +880,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.zones.clusters.setMasterAuth",
@@ -831,6 +894,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.zones.clusters.setNetworkPolicy",
@@ -844,6 +908,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.zones.clusters.startIpRotation",
@@ -857,6 +922,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.zones.clusters.update",
@@ -870,6 +936,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.zones.getServerconfig",
@@ -881,6 +948,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.zones.operations.cancel",
@@ -894,6 +962,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.zones.operations.get",
@@ -907,6 +976,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.zones.operations.list",
@@ -918,6 +988,7 @@ pub static OPS: [OpMeta; 71] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

@@ -58,6 +58,10 @@ fn family_contains(family: &str, ty: &str) -> bool {
             }
             "object-family" => matches!(ty, "buckets" | "objects" | "objectstorage-namespaces"),
             "secret-family" => matches!(ty, "secrets" | "secret-bundles"),
+            // OCI names these resource types in the singular.
+            "generative-ai-family" => ty.starts_with("generative-ai-"),
+            "generative-ai-chat" => ty == "generative-ai-chats",
+            "generative-ai-text-embedding" => ty == "generative-ai-text-embeddings",
             "vault-family" | "key-family" => matches!(ty, "vaults" | "keys" | "key-delegate"),
             "virtual-network-family" => {
                 ty.starts_with("vcn") || ty.starts_with("subnet") || ty.contains("security")

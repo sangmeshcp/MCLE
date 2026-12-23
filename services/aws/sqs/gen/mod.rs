@@ -53,6 +53,7 @@ pub static OPS: [OpMeta; 23] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CancelMessageMoveTask",
@@ -64,6 +65,7 @@ pub static OPS: [OpMeta; 23] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ChangeMessageVisibility",
@@ -75,6 +77,7 @@ pub static OPS: [OpMeta; 23] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ChangeMessageVisibilityBatch",
@@ -86,6 +89,7 @@ pub static OPS: [OpMeta; 23] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateQueue",
@@ -100,6 +104,7 @@ pub static OPS: [OpMeta; 23] = [
             resource: "queue",
             verb: CrudVerb::Create,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteMessage",
@@ -111,6 +116,7 @@ pub static OPS: [OpMeta; 23] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteMessageBatch",
@@ -122,6 +128,7 @@ pub static OPS: [OpMeta; 23] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteQueue",
@@ -136,6 +143,7 @@ pub static OPS: [OpMeta; 23] = [
             resource: "queue",
             verb: CrudVerb::Delete,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "GetQueueAttributes",
@@ -150,6 +158,7 @@ pub static OPS: [OpMeta; 23] = [
             resource: "queue",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "GetQueueUrl",
@@ -164,6 +173,7 @@ pub static OPS: [OpMeta; 23] = [
             resource: "queue",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "ListDeadLetterSourceQueues",
@@ -175,6 +185,7 @@ pub static OPS: [OpMeta; 23] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListMessageMoveTasks",
@@ -186,6 +197,7 @@ pub static OPS: [OpMeta; 23] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListQueueTags",
@@ -200,6 +212,7 @@ pub static OPS: [OpMeta; 23] = [
             resource: "queue",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "ListQueues",
@@ -214,6 +227,7 @@ pub static OPS: [OpMeta; 23] = [
             resource: "queue",
             verb: CrudVerb::List,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "PurgeQueue",
@@ -225,6 +239,7 @@ pub static OPS: [OpMeta; 23] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ReceiveMessage",
@@ -236,6 +251,7 @@ pub static OPS: [OpMeta; 23] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RemovePermission",
@@ -247,6 +263,7 @@ pub static OPS: [OpMeta; 23] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "SendMessage",
@@ -258,6 +275,7 @@ pub static OPS: [OpMeta; 23] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "SendMessageBatch",
@@ -269,6 +287,7 @@ pub static OPS: [OpMeta; 23] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "SetQueueAttributes",
@@ -283,6 +302,7 @@ pub static OPS: [OpMeta; 23] = [
             resource: "queue",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "StartMessageMoveTask",
@@ -294,6 +314,7 @@ pub static OPS: [OpMeta; 23] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "TagQueue",
@@ -308,17 +329,22 @@ pub static OPS: [OpMeta; 23] = [
             resource: "queue",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "UntagQueue",
         iam_action: IamAction("sqs:UntagQueue"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::BodyField("QueueUrl"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "queue",
+            verb: CrudVerb::Update,
+        }),
+        permissions: &[],
     },
 ];
 
@@ -421,5 +447,5 @@ pub static ROUTES: RouteTable = RouteTable {
 };
 
 pub static CRUD_RESOURCES: [CrudResource; 1] = [
-    CrudResource { type_name: "queue", hints: &[("arn_output", "QueueArn"), ("arn_template", "arn:{partition}:sqs:{region}:{account}:{name}"), ("created_field", "CreatedTimestamp"), ("default.ListQueueTags", "{\"Tags\":{}}"), ("defaults", "{\"Attributes\":{\"VisibilityTimeout\":\"30\",\"MaximumMessageSize\":\"262144\",\"MessageRetentionPeriod\":\"345600\",\"DelaySeconds\":\"0\",\"ReceiveMessageWaitTimeSeconds\":\"0\",\"SqsManagedSseEnabled\":\"true\",\"ApproximateNumberOfMessages\":\"0\",\"ApproximateNumberOfMessagesNotVisible\":\"0\",\"ApproximateNumberOfMessagesDelayed\":\"0\"},\"tags\":{}}"), ("display", "SQS"), ("exists_code", "QueueAlreadyExists"), ("field.ListQueueTags", "tags"), ("field.SetQueueAttributes", "Attributes"), ("field.TagQueue", "tags"), ("from.TagQueue", "Tags"), ("generate", "QueueUrl={endpoint}/{account}/{name}"), ("id_field", "QueueUrl"), ("id_field.GetQueueUrl", "QueueName"), ("list_field", "QueueUrls"), ("list_pluck", "QueueUrl"), ("merge.SetQueueAttributes", "1"), ("merge.TagQueue", "1"), ("name_field", "QueueName"), ("name_output", ""), ("not_found_code", "AWS.SimpleQueueService.NonExistentQueue"), ("out.ListQueueTags", "Tags"), ("read_map.GetQueueAttributes", "Attributes"), ("returns.CreateQueue", "fields:QueueUrl"), ("returns.DeleteQueue", "empty"), ("returns.GetQueueUrl", "fields:QueueUrl"), ("returns.SetQueueAttributes", "empty"), ("returns.TagQueue", "empty"), ("time_format", "epoch_int"), ("updated_field", "LastModifiedTimestamp")] },
+    CrudResource { type_name: "queue", hints: &[("arn_output", "QueueArn"), ("arn_template", "arn:{partition}:sqs:{region}:{account}:{name}"), ("created_field", "CreatedTimestamp"), ("default.ListQueueTags", "{\"Tags\":{}}"), ("defaults", "{\"Attributes\":{\"VisibilityTimeout\":\"30\",\"MaximumMessageSize\":\"262144\",\"MessageRetentionPeriod\":\"345600\",\"DelaySeconds\":\"0\",\"ReceiveMessageWaitTimeSeconds\":\"0\",\"SqsManagedSseEnabled\":\"true\",\"ApproximateNumberOfMessages\":\"0\",\"ApproximateNumberOfMessagesNotVisible\":\"0\",\"ApproximateNumberOfMessagesDelayed\":\"0\"},\"tags\":{}}"), ("display", "SQS"), ("exists_code", "QueueAlreadyExists"), ("field.ListQueueTags", "tags"), ("field.SetQueueAttributes", "Attributes"), ("field.TagQueue", "tags"), ("from.TagQueue", "Tags"), ("generate", "QueueUrl={endpoint}/{account}/{name}"), ("id_field", "QueueUrl"), ("id_field.GetQueueUrl", "QueueName"), ("list_field", "QueueUrls"), ("list_pluck", "QueueUrl"), ("list_remove.UntagQueue", "tags::TagKeys"), ("merge.SetQueueAttributes", "1"), ("merge.TagQueue", "1"), ("name_field", "QueueName"), ("name_output", ""), ("not_found_code", "AWS.SimpleQueueService.NonExistentQueue"), ("out.ListQueueTags", "Tags"), ("read_map.GetQueueAttributes", "Attributes"), ("returns.CreateQueue", "fields:QueueUrl"), ("returns.DeleteQueue", "empty"), ("returns.GetQueueUrl", "fields:QueueUrl"), ("returns.SetQueueAttributes", "empty"), ("returns.TagQueue", "empty"), ("returns.UntagQueue", "empty"), ("time_format", "epoch_int"), ("updated_field", "LastModifiedTimestamp")] },
 ];

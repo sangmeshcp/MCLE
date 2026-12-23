@@ -82,6 +82,7 @@ pub static OPS: [OpMeta; 48] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "datasets.get",
@@ -93,6 +94,7 @@ pub static OPS: [OpMeta; 48] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "datasets.insert",
@@ -104,6 +106,7 @@ pub static OPS: [OpMeta; 48] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "datasets.list",
@@ -115,6 +118,7 @@ pub static OPS: [OpMeta; 48] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "datasets.patch",
@@ -126,6 +130,7 @@ pub static OPS: [OpMeta; 48] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "datasets.undelete",
@@ -137,6 +142,7 @@ pub static OPS: [OpMeta; 48] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "datasets.update",
@@ -148,6 +154,7 @@ pub static OPS: [OpMeta; 48] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "jobs.cancel",
@@ -159,6 +166,7 @@ pub static OPS: [OpMeta; 48] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "jobs.delete",
@@ -170,6 +178,7 @@ pub static OPS: [OpMeta; 48] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "jobs.get",
@@ -181,6 +190,7 @@ pub static OPS: [OpMeta; 48] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "jobs.getQueryResults",
@@ -192,6 +202,7 @@ pub static OPS: [OpMeta; 48] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "jobs.insert",
@@ -203,6 +214,7 @@ pub static OPS: [OpMeta; 48] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "jobs.insert.media",
@@ -214,6 +226,7 @@ pub static OPS: [OpMeta; 48] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "jobs.list",
@@ -225,6 +238,7 @@ pub static OPS: [OpMeta; 48] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "jobs.query",
@@ -236,6 +250,7 @@ pub static OPS: [OpMeta; 48] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "models.delete",
@@ -247,6 +262,7 @@ pub static OPS: [OpMeta; 48] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "models.get",
@@ -258,6 +274,7 @@ pub static OPS: [OpMeta; 48] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "models.list",
@@ -269,6 +286,7 @@ pub static OPS: [OpMeta; 48] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "models.patch",
@@ -280,6 +298,7 @@ pub static OPS: [OpMeta; 48] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.getServiceAccount",
@@ -291,6 +310,7 @@ pub static OPS: [OpMeta; 48] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.list",
@@ -302,6 +322,7 @@ pub static OPS: [OpMeta; 48] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "routines.delete",
@@ -313,6 +334,7 @@ pub static OPS: [OpMeta; 48] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "routines.get",
@@ -324,6 +346,7 @@ pub static OPS: [OpMeta; 48] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "routines.getIamPolicy",
@@ -335,6 +358,7 @@ pub static OPS: [OpMeta; 48] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "routines.insert",
@@ -346,6 +370,7 @@ pub static OPS: [OpMeta; 48] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "routines.list",
@@ -357,6 +382,7 @@ pub static OPS: [OpMeta; 48] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "routines.setIamPolicy",
@@ -368,6 +394,7 @@ pub static OPS: [OpMeta; 48] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "routines.testIamPermissions",
@@ -379,6 +406,7 @@ pub static OPS: [OpMeta; 48] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "routines.update",
@@ -390,6 +418,7 @@ pub static OPS: [OpMeta; 48] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "rowAccessPolicies.batchDelete",
@@ -401,6 +430,7 @@ pub static OPS: [OpMeta; 48] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "rowAccessPolicies.delete",
@@ -412,6 +442,7 @@ pub static OPS: [OpMeta; 48] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "rowAccessPolicies.get",
@@ -423,6 +454,7 @@ pub static OPS: [OpMeta; 48] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "rowAccessPolicies.getIamPolicy",
@@ -434,6 +466,7 @@ pub static OPS: [OpMeta; 48] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "rowAccessPolicies.insert",
@@ -445,6 +478,7 @@ pub static OPS: [OpMeta; 48] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "rowAccessPolicies.list",
@@ -456,6 +490,7 @@ pub static OPS: [OpMeta; 48] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "rowAccessPolicies.testIamPermissions",
@@ -467,6 +502,7 @@ pub static OPS: [OpMeta; 48] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "rowAccessPolicies.update",
@@ -478,6 +514,7 @@ pub static OPS: [OpMeta; 48] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "tabledata.insertAll",
@@ -489,6 +526,7 @@ pub static OPS: [OpMeta; 48] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "tabledata.list",
@@ -500,6 +538,7 @@ pub static OPS: [OpMeta; 48] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "tables.delete",
@@ -511,6 +550,7 @@ pub static OPS: [OpMeta; 48] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "tables.get",
@@ -522,6 +562,7 @@ pub static OPS: [OpMeta; 48] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "tables.getIamPolicy",
@@ -533,6 +574,7 @@ pub static OPS: [OpMeta; 48] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "tables.insert",
@@ -544,6 +586,7 @@ pub static OPS: [OpMeta; 48] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "tables.list",
@@ -555,6 +598,7 @@ pub static OPS: [OpMeta; 48] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "tables.patch",
@@ -566,6 +610,7 @@ pub static OPS: [OpMeta; 48] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "tables.setIamPolicy",
@@ -577,6 +622,7 @@ pub static OPS: [OpMeta; 48] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "tables.testIamPermissions",
@@ -588,6 +634,7 @@ pub static OPS: [OpMeta; 48] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "tables.update",
@@ -599,6 +646,7 @@ pub static OPS: [OpMeta; 48] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

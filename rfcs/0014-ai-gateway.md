@@ -1,6 +1,7 @@
 # RFC 0014: AI gateway (W2.9)
 
-- Status: draft
+- Status: accepted and implemented (the recommended answer to each open question; see docs/decisions/0056, which
+  also lists where the implementation differs)
 - Author: Sangamesh patil
 - Affects: new `engines/aigateway`; new `services/aws/{bedrock,bedrockruntime}`,
   `services/azure/openai`, `services/gcp/aiplatform`, `services/oci/generativeai`,

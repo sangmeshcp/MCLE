@@ -23,6 +23,9 @@ use serde_json::{json, Map, Value};
 use std::sync::Arc;
 use time::format_description::well_known::Rfc3339;
 
+/// The event bus kind services publish events under for Eventarc triggers: `{"event": …}` with a
+/// CloudEvent in structured form.
+pub const EVENTARC_KIND: &str = "gcp:eventarc:Event";
 pub const DEFAULT_PROJECT: &str = "mcle-project";
 
 /// The vendored protos of `specs/gcp/proto`, compiled by `cargo xtask codegen`.
@@ -55,8 +58,36 @@ pub const MOUNT_PREFIX: &str = "/_gcp/";
 /// Set only by `normalize_head`; the gateway answers 404 when the pinned service is not installed.
 pub const PINNED_SERVICE_HEADER: &str = "x-mcle-pinned-service";
 
+/// The Firebase Auth emulator serves both Identity Platform hosts as path prefixes, which is what
+/// SDKs call when `FIREBASE_AUTH_EMULATOR_HOST` is set.
+fn identity_platform(head: &mut RequestHead) {
+    const TOOLKIT: &str = "identitytoolkit.googleapis.com";
+    let secure = head.host.split(':').next() == Some("securetoken.googleapis.com");
+    if let Some(rest) = head.path.strip_prefix("/identitytoolkit.googleapis.com/") {
+        head.path = format!("/{rest}");
+    } else if let Some(rest) = head.path.strip_prefix("/securetoken.googleapis.com/") {
+        head.path = format!("/securetoken/{rest}");
+    } else if secure {
+        head.path = format!("/securetoken{}", head.path);
+    } else if !head.path.starts_with("/emulator/v1/projects/") {
+        return;
+    }
+    head.host = TOOLKIT.into();
+}
+
+/// Vertex AI clients default to `v1beta1`, whose publisher model methods have the `v1` shape.
+fn publisher_models(mut head: RequestHead) -> RequestHead {
+    if let Some(rest) = head.path.strip_prefix("/v1beta1/projects/") {
+        if rest.contains("/publishers/") && rest.contains("/models/") {
+            head.path = format!("/v1/projects/{rest}");
+        }
+    }
+    head
+}
+
 fn mount(mut head: RequestHead) -> RequestHead {
     head.headers.retain(|(k, _)| k != PINNED_SERVICE_HEADER);
+    identity_platform(&mut head);
     let Some(rest) = head.path.strip_prefix(MOUNT_PREFIX) else {
         return head;
     };
@@ -95,6 +126,13 @@ static RULES: &[DetectionRule] = &[
     DetectionRule::PathPrefix("/v1/token"),
     DetectionRule::PathPrefix("/token"),
     DetectionRule::PathPrefix("/tokeninfo"),
+    DetectionRule::PathPrefix("/oauth2/v3/certs"),
+    DetectionRule::PathPrefix("/identitytoolkit.googleapis.com/"),
+    DetectionRule::PathPrefix("/securetoken.googleapis.com/"),
+    DetectionRule::PathPrefix("/securetoken/v1/"),
+    DetectionRule::PathPrefix("/emulator/v1/projects/"),
+    DetectionRule::PathPrefix("/v1/accounts:"),
+    DetectionRule::PathPrefix("/service_accounts/v1/jwk/"),
 ];
 
 pub fn canonical(kind: ErrorKind) -> (u16, &'static str) {
@@ -203,7 +241,15 @@ impl CloudAdapter for GcpAdapter {
     }
 
     fn normalize_head(&self, head: RequestHead) -> RequestHead {
-        mount(head)
+        publisher_models(mount(head))
+    }
+
+    fn sandbox_hint(&self, head: &RequestHead, _body: &Value) -> Option<mcle_sdk::SandboxId> {
+        // A Firebase API key may be a sandbox's access key; the gateway looks it up.
+        mcle_sdk::util::parse_query(&head.query)
+            .into_iter()
+            .find(|(k, v)| k == "key" && v.starts_with("MCLESBX"))
+            .map(|(_, v)| mcle_sdk::SandboxId(v))
     }
 
     fn route_request<'a>(&self, head: &'a RequestHead, body: &'a Value) -> RouteRequest<'a> {

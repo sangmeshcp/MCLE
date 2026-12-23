@@ -10,6 +10,7 @@ The documentation is also published at <https://sangmeshcp.github.io/MCLE/>.
 | [Releasing](releasing.md) | Cutting a release, publishing to the package registries, account setup |
 | [Getting started](getting-started.md) | Start the emulator and connect each cloud's SDKs and CLIs |
 | [Configuration](configuration.md) | Flags, environment variables, HTTPS, IAM modes, determinism, management API |
+| [Permissions per operation](permissions.md) | Declaring every check an operation needs under `--iam enforce` |
 | [Testing and CI](testing.md) | `mcle run`, coverage reports, sandboxes, fault injection, state snapshots, GitHub Actions |
 | [Terraform](terraform.md) | `mcle tf`, supported providers and versions, the fixture suite |
 | [Coding agents](agents.md) | Instructions to give a coding agent that tests with MCLE |
@@ -24,15 +25,18 @@ The documentation is also published at <https://sangmeshcp.github.io/MCLE/>.
 | [Overview](services/index.md) | Which services serve a data plane, by capability and cloud |
 | [Object storage](services/storage.md) | Versioning, multipart uploads, notifications and lifecycle |
 | [Messaging and streaming](services/messaging.md) | Queues, topics, streams, Kafka and AMQP |
+| [Event connectors](services/connectors.md) | EventBridge Scheduler and other services that move events |
 | [Functions](services/functions.md) | Running function code and its triggers |
 | [Secrets, keys and configuration](services/secrets.md) | Secret versions, real cryptography, configuration values |
 | [Databases](services/databases.md) | Document and key-value databases, relational databases and caches |
 | [Email and SMS](services/mail.md) | Captured mail, the mailbox, SES |
+| [User sign-up and sign-in](services/user-identity.md) | Cognito user pools, tokens and JWKS |
 | [Container registries](services/registry.md) | Pushing and pulling images |
 | [Logs, metrics and traces](services/telemetry.md) | Ingestion, query languages, alarms and OTLP export |
 | [DNS and load balancers](services/networking.md) | The DNS server, load balancer rules and function URLs |
 | [CloudFormation](services/cloudformation.md) | Stacks, change sets, CDK and the supported resource types |
 | [ARM template deployments](services/arm-deployments.md) | Resource group deployments, validate and what-if |
+| [Model APIs](services/ai.md) | Bedrock and other model APIs, answered by a stub or a local server |
 
 ## Reference
 

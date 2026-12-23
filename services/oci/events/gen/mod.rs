@@ -35,6 +35,7 @@ pub static OPS: [OpMeta; 5] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteRule",
@@ -46,6 +47,7 @@ pub static OPS: [OpMeta; 5] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetRule",
@@ -57,6 +59,7 @@ pub static OPS: [OpMeta; 5] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListRules",
@@ -68,6 +71,7 @@ pub static OPS: [OpMeta; 5] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateRule",
@@ -79,6 +83,7 @@ pub static OPS: [OpMeta; 5] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

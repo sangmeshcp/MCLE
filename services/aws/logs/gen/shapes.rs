@@ -1085,6 +1085,15 @@ pub struct TestMetricFilterResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct UntagResourceRequest {
+    #[serde(rename = "resourceArn", skip_serializing_if = "Option::is_none")]
+    pub resource_arn: Option<String>,
+    #[serde(rename = "tagKeys", skip_serializing_if = "Option::is_none")]
+    pub tag_keys: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct UpdateDeliveryConfigurationRequest {
     #[serde(rename = "fieldDelimiter", skip_serializing_if = "Option::is_none")]
     pub field_delimiter: Option<String>,

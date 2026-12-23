@@ -118,6 +118,34 @@ pub mod op {
     pub const UPDATE_LAYER: OpId = OpId(98);
 }
 
+const PERMISSIONS_0: &[Permission] = &[
+    Permission {
+        action: IamAction("lambda:CreateFunction"),
+        resource: "{FunctionName}",
+        check: Check::Always,
+        context: &[],
+    },
+    Permission {
+        action: IamAction("iam:PassRole"),
+        resource: "{Role}",
+        check: Check::IfSent,
+        context: &[("iam:PassedToService", "lambda.amazonaws.com")],
+    },
+];
+const PERMISSIONS_1: &[Permission] = &[
+    Permission {
+        action: IamAction("lambda:UpdateFunctionConfiguration"),
+        resource: "{FunctionName}",
+        check: Check::Always,
+        context: &[],
+    },
+    Permission {
+        action: IamAction("iam:PassRole"),
+        resource: "{Role}",
+        check: Check::IfSent,
+        context: &[("iam:PassedToService", "lambda.amazonaws.com")],
+    },
+];
 pub static OPS: [OpMeta; 99] = [
     OpMeta {
         name: "AddLayerVersionPermission",
@@ -129,6 +157,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "AddPermission",
@@ -140,6 +169,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CancelDurableExecutionJob",
@@ -151,6 +181,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CheckpointDurableExecution",
@@ -162,6 +193,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Token("ClientToken"),
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateAlias",
@@ -173,6 +205,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateCapacityProvider",
@@ -184,6 +217,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateCodeSigningConfig",
@@ -195,6 +229,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateEventSourceMapping",
@@ -206,13 +241,12 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateFunction",
         iam_action: IamAction("lambda:CreateFunction"),
-        resource: ResourceExtractor::Template(
-            "passing lambda.amazonaws.com {Role} for {FunctionName}",
-        ),
+        resource: ResourceExtractor::Template("{FunctionName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -222,6 +256,7 @@ pub static OPS: [OpMeta; 99] = [
             resource: "function",
             verb: CrudVerb::Create,
         }),
+        permissions: PERMISSIONS_0,
     },
     OpMeta {
         name: "CreateFunctionUrlConfig",
@@ -233,6 +268,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateLayer",
@@ -244,6 +280,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteAlias",
@@ -255,6 +292,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteCapacityProvider",
@@ -266,6 +304,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteCodeSigningConfig",
@@ -277,6 +316,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteDurableExecution",
@@ -288,6 +328,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteEventSourceMapping",
@@ -299,6 +340,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteFunction",
@@ -310,6 +352,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteFunctionCodeSigningConfig",
@@ -321,6 +364,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteFunctionConcurrency",
@@ -332,6 +376,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteFunctionEventInvokeConfig",
@@ -343,6 +388,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteFunctionUrlConfig",
@@ -354,6 +400,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteLayer",
@@ -365,6 +412,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteLayerVersion",
@@ -376,6 +424,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteProvisionedConcurrencyConfig",
@@ -387,6 +436,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteResourcePolicy",
@@ -398,6 +448,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetAccountSettings",
@@ -409,6 +460,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetAlias",
@@ -420,6 +472,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetCapacityProvider",
@@ -431,6 +484,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetCodeSigningConfig",
@@ -442,6 +496,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetDurableExecution",
@@ -453,6 +508,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetDurableExecutionHistory",
@@ -464,6 +520,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetDurableExecutionJob",
@@ -475,6 +532,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetDurableExecutionState",
@@ -486,6 +544,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetEventSourceMapping",
@@ -497,6 +556,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetFunction",
@@ -508,6 +568,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetFunctionCodeSigningConfig",
@@ -522,6 +583,7 @@ pub static OPS: [OpMeta; 99] = [
             resource: "function",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "GetFunctionConcurrency",
@@ -533,6 +595,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetFunctionConfiguration",
@@ -544,6 +607,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetFunctionEventInvokeConfig",
@@ -555,6 +619,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetFunctionRecursionConfig",
@@ -569,6 +634,7 @@ pub static OPS: [OpMeta; 99] = [
             resource: "function",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "GetFunctionScalingConfig",
@@ -580,6 +646,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetFunctionUrlConfig",
@@ -591,6 +658,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetLayer",
@@ -602,6 +670,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetLayerVersion",
@@ -613,6 +682,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetLayerVersionByArn",
@@ -624,6 +694,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetLayerVersionPolicy",
@@ -635,6 +706,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetPolicy",
@@ -646,6 +718,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetProvisionedConcurrencyConfig",
@@ -657,6 +730,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetResourcePolicy",
@@ -668,6 +742,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetRuntimeManagementConfig",
@@ -682,6 +757,7 @@ pub static OPS: [OpMeta; 99] = [
             resource: "function",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "Invoke",
@@ -693,6 +769,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "InvokeAsync",
@@ -704,6 +781,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "InvokeWithResponseStream",
@@ -715,6 +793,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListAliases",
@@ -726,6 +805,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListCapacityProviders",
@@ -737,6 +817,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListCodeSigningConfigs",
@@ -748,6 +829,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListDurableExecutionJobs",
@@ -759,6 +841,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListDurableExecutionsByFunction",
@@ -770,6 +853,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListEventSourceMappings",
@@ -781,6 +865,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListFunctionEventInvokeConfigs",
@@ -792,6 +877,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListFunctionUrlConfigs",
@@ -803,6 +889,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListFunctionVersionsByCapacityProvider",
@@ -814,6 +901,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListFunctions",
@@ -828,6 +916,7 @@ pub static OPS: [OpMeta; 99] = [
             resource: "function",
             verb: CrudVerb::List,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "ListFunctionsByCodeSigningConfig",
@@ -839,6 +928,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListLayerVersions",
@@ -850,6 +940,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListLayers",
@@ -861,6 +952,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListProvisionedConcurrencyConfigs",
@@ -872,6 +964,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListTags",
@@ -886,6 +979,7 @@ pub static OPS: [OpMeta; 99] = [
             resource: "function",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "ListVersionsByFunction",
@@ -897,6 +991,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PauseDurableExecution",
@@ -908,6 +1003,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Token("ClientToken"),
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PublishLayerVersion",
@@ -919,6 +1015,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PublishVersion",
@@ -930,6 +1027,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutFunctionCodeSigningConfig",
@@ -941,6 +1039,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutFunctionConcurrency",
@@ -952,6 +1051,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutFunctionEventInvokeConfig",
@@ -963,6 +1063,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutFunctionRecursionConfig",
@@ -974,6 +1075,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutFunctionScalingConfig",
@@ -985,6 +1087,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutProvisionedConcurrencyConfig",
@@ -996,6 +1099,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutResourcePolicy",
@@ -1007,6 +1111,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutRuntimeManagementConfig",
@@ -1018,6 +1123,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RemoveLayerVersionPermission",
@@ -1029,6 +1135,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RemovePermission",
@@ -1040,6 +1147,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ResumeDurableExecution",
@@ -1051,6 +1159,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Token("ClientToken"),
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "SendDurableExecutionCallbackFailure",
@@ -1062,6 +1171,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "SendDurableExecutionCallbackHeartbeat",
@@ -1073,6 +1183,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "SendDurableExecutionCallbackSuccess",
@@ -1084,6 +1195,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "StopDurableExecution",
@@ -1095,6 +1207,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "StopDurableExecutionsByFunction",
@@ -1106,6 +1219,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "TagResource",
@@ -1120,6 +1234,7 @@ pub static OPS: [OpMeta; 99] = [
             resource: "function",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "UntagResource",
@@ -1131,6 +1246,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateAlias",
@@ -1142,6 +1258,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateCapacityProvider",
@@ -1153,6 +1270,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateCodeSigningConfig",
@@ -1164,6 +1282,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateEventSourceMapping",
@@ -1175,6 +1294,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateFunctionCode",
@@ -1186,13 +1306,12 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateFunctionConfiguration",
         iam_action: IamAction("lambda:UpdateFunctionConfiguration"),
-        resource: ResourceExtractor::Template(
-            "passing lambda.amazonaws.com {Role} for {FunctionName}",
-        ),
+        resource: ResourceExtractor::Template("{FunctionName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1202,6 +1321,7 @@ pub static OPS: [OpMeta; 99] = [
             resource: "function",
             verb: CrudVerb::Update,
         }),
+        permissions: PERMISSIONS_1,
     },
     OpMeta {
         name: "UpdateFunctionEventInvokeConfig",
@@ -1213,6 +1333,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateFunctionUrlConfig",
@@ -1224,6 +1345,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateLayer",
@@ -1235,6 +1357,7 @@ pub static OPS: [OpMeta; 99] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

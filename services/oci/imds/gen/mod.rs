@@ -36,6 +36,7 @@ pub static OPS: [OpMeta; 6] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetInstance",
@@ -47,6 +48,7 @@ pub static OPS: [OpMeta; 6] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetIntermediateCertificate",
@@ -58,6 +60,7 @@ pub static OPS: [OpMeta; 6] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetLeafCertificate",
@@ -69,6 +72,7 @@ pub static OPS: [OpMeta; 6] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetLeafKey",
@@ -80,6 +84,7 @@ pub static OPS: [OpMeta; 6] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetRegion",
@@ -91,6 +96,7 @@ pub static OPS: [OpMeta; 6] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

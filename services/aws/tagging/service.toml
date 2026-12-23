@@ -1,0 +1,52 @@
+[service]
+cloud = "aws"
+name = "tagging"
+display = "Resource Groups Tagging API"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+    "Covers S3 buckets, SQS, SNS, Lambda, DynamoDB, Kinesis, Secrets Manager, KMS, Step Functions, EventBridge rules, CloudWatch log groups, Pipes, Data Firehose, MSK and schedule groups; tags on other resources are not listed.",
+    "Compliance reports and tag policies are not modelled.",
+]
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/tagging.json"
+version = "2017-01-26"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.GetResources]
+custom = true
+level = "L2"
+iam_action = "tag:GetResources"
+resource = "scope"
+
+[ops.GetTagKeys]
+custom = true
+level = "L2"
+iam_action = "tag:GetTagKeys"
+resource = "scope"
+
+[ops.GetTagValues]
+custom = true
+level = "L2"
+iam_action = "tag:GetTagValues"
+resource = "scope"
+
+[ops.TagResources]
+custom = true
+level = "L2"
+iam_action = "tag:TagResources"
+resource = "scope"
+
+[ops.UntagResources]
+custom = true
+level = "L2"
+iam_action = "tag:UntagResources"
+resource = "scope"

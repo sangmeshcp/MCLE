@@ -81,6 +81,50 @@ pub mod op {
     pub const UPDATE_TIME_TO_LIVE: OpId = OpId(61);
 }
 
+const PERMISSIONS_0: &[Permission] = &[Permission {
+    action: IamAction("dynamodb:BatchGetItem"),
+    resource: "{RequestItems{}}",
+    check: Check::IfSent,
+    context: &[],
+}];
+const PERMISSIONS_1: &[Permission] = &[Permission {
+    action: IamAction("dynamodb:BatchWriteItem"),
+    resource: "{RequestItems{}}",
+    check: Check::IfSent,
+    context: &[],
+}];
+const PERMISSIONS_2: &[Permission] = &[Permission {
+    action: IamAction("dynamodb:GetItem"),
+    resource: "{TransactItems[].Get.TableName}",
+    check: Check::IfSent,
+    context: &[],
+}];
+const PERMISSIONS_3: &[Permission] = &[
+    Permission {
+        action: IamAction("dynamodb:PutItem"),
+        resource: "{TransactItems[]{}.TableName}",
+        check: Check::IfSent,
+        context: &[],
+    },
+    Permission {
+        action: IamAction("dynamodb:UpdateItem"),
+        resource: "{TransactItems[]{}.TableName}",
+        check: Check::IfSent,
+        context: &[],
+    },
+    Permission {
+        action: IamAction("dynamodb:DeleteItem"),
+        resource: "{TransactItems[]{}.TableName}",
+        check: Check::IfSent,
+        context: &[],
+    },
+    Permission {
+        action: IamAction("dynamodb:ConditionCheckItem"),
+        resource: "{TransactItems[]{}.TableName}",
+        check: Check::DenyOnly,
+        context: &[],
+    },
+];
 pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "BatchExecuteStatement",
@@ -92,6 +136,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "BatchGetItem",
@@ -103,6 +148,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: PERMISSIONS_0,
     },
     OpMeta {
         name: "BatchWriteItem",
@@ -114,6 +160,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: PERMISSIONS_1,
     },
     OpMeta {
         name: "CancelBulkOperation",
@@ -125,6 +172,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateBackup",
@@ -136,6 +184,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateGlobalTable",
@@ -147,6 +196,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateTable",
@@ -161,6 +211,7 @@ pub static OPS: [OpMeta; 62] = [
             resource: "table",
             verb: CrudVerb::Create,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteBackup",
@@ -172,6 +223,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteItem",
@@ -183,6 +235,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteResourcePolicy",
@@ -194,6 +247,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteTable",
@@ -208,6 +262,7 @@ pub static OPS: [OpMeta; 62] = [
             resource: "table",
             verb: CrudVerb::Delete,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeBackup",
@@ -219,6 +274,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeBulkOperation",
@@ -230,6 +286,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeContinuousBackups",
@@ -244,6 +301,7 @@ pub static OPS: [OpMeta; 62] = [
             resource: "table",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeContributorInsights",
@@ -255,6 +313,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeEndpoints",
@@ -266,6 +325,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeExport",
@@ -277,6 +337,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeGlobalTable",
@@ -288,6 +349,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeGlobalTableSettings",
@@ -299,6 +361,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeImport",
@@ -310,6 +373,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeKinesisStreamingDestination",
@@ -321,6 +385,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeLimits",
@@ -332,6 +397,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeTable",
@@ -346,6 +412,7 @@ pub static OPS: [OpMeta; 62] = [
             resource: "table",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeTableReplicaAutoScaling",
@@ -357,6 +424,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeTimeToLive",
@@ -368,6 +436,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DisableKinesisStreamingDestination",
@@ -379,6 +448,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "EnableKinesisStreamingDestination",
@@ -390,6 +460,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ExecuteStatement",
@@ -401,6 +472,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ExecuteTransaction",
@@ -412,6 +484,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::Token("ClientRequestToken"),
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ExportTableToPointInTime",
@@ -423,6 +496,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::Token("ClientToken"),
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetItem",
@@ -434,6 +508,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetResourcePolicy",
@@ -445,6 +520,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ImportTable",
@@ -456,6 +532,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::Token("ClientToken"),
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListBackups",
@@ -467,6 +544,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListBulkOperations",
@@ -478,6 +556,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListContributorInsights",
@@ -489,6 +568,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListExports",
@@ -500,6 +580,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListGlobalTables",
@@ -511,6 +592,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListImports",
@@ -522,6 +604,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListTables",
@@ -536,6 +619,7 @@ pub static OPS: [OpMeta; 62] = [
             resource: "table",
             verb: CrudVerb::List,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "ListTagsOfResource",
@@ -550,6 +634,7 @@ pub static OPS: [OpMeta; 62] = [
             resource: "table",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "PutItem",
@@ -561,6 +646,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutResourcePolicy",
@@ -572,6 +658,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Query",
@@ -583,6 +670,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RestoreTableFromBackup",
@@ -594,6 +682,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RestoreTableToPointInTime",
@@ -605,6 +694,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Scan",
@@ -616,6 +706,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "SearchVectors",
@@ -627,6 +718,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "StartBulkPutItems",
@@ -638,6 +730,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::Token("ClientToken"),
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "TagResource",
@@ -652,6 +745,7 @@ pub static OPS: [OpMeta; 62] = [
             resource: "table",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "TransactGetItems",
@@ -663,6 +757,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: PERMISSIONS_2,
     },
     OpMeta {
         name: "TransactWriteItems",
@@ -674,17 +769,22 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::Token("ClientRequestToken"),
         plane: Plane::Control,
         crud: None,
+        permissions: PERMISSIONS_3,
     },
     OpMeta {
         name: "UntagResource",
         iam_action: IamAction("dynamodb:UntagResource"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("{ResourceArn}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "table",
+            verb: CrudVerb::Update,
+        }),
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateContinuousBackups",
@@ -696,6 +796,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateContributorInsights",
@@ -707,6 +808,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateGlobalTable",
@@ -718,6 +820,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateGlobalTableSettings",
@@ -729,6 +832,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateItem",
@@ -740,6 +844,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateKinesisStreamingDestination",
@@ -751,6 +856,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateTable",
@@ -762,6 +868,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateTableReplicaAutoScaling",
@@ -773,6 +880,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateTimeToLive",
@@ -784,6 +892,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 
@@ -1042,5 +1151,5 @@ pub static ROUTES: RouteTable = RouteTable {
 };
 
 pub static CRUD_RESOURCES: [CrudResource; 1] = [
-    CrudResource { type_name: "table", hints: &[("arn_output", "TableArn"), ("arn_template", "arn:{partition}:dynamodb:{region}:{account}:table/{name}"), ("copy.CreateTable", "BillingModeSummary.BillingMode=BillingMode"), ("created_field", "CreationDateTime"), ("default.DescribeContinuousBackups", "{\"ContinuousBackupsDescription\":{\"ContinuousBackupsStatus\":\"ENABLED\",\"PointInTimeRecoveryDescription\":{\"PointInTimeRecoveryStatus\":\"DISABLED\"}}}"), ("default.DescribeTimeToLive", "{\"TimeToLiveDescription\":{\"TimeToLiveStatus\":\"DISABLED\"}}"), ("defaults", "{\"TableStatus\":\"ACTIVE\",\"ItemCount\":0,\"TableSizeBytes\":0,\"DeletionProtectionEnabled\":false,\"BillingMode\":\"PROVISIONED\",\"Tags\":[],\"WarmThroughput\":{\"ReadUnitsPerSecond\":12000,\"WriteUnitsPerSecond\":4000,\"Status\":\"ACTIVE\"},\"TableClassSummary\":{\"TableClass\":\"STANDARD\"}}"), ("display", "DynamoDB"), ("exists_code", "ResourceInUseException"), ("field.DescribeContinuousBackups", "ContinuousBackupsDescription"), ("field.DescribeTimeToLive", "TimeToLiveDescription"), ("field.ListTagsOfResource", "Tags"), ("generate", "TableId={uuid}"), ("id_field", "TableName"), ("id_field.ListTagsOfResource", "ResourceArn"), ("id_field.TagResource", "ResourceArn"), ("list_field", "TableNames"), ("list_pluck", "TableName"), ("list_upsert.TagResource", "Tags:Key"), ("name_field", "TableName"), ("name_output", "TableName"), ("not_found_code", "ResourceNotFoundException"), ("out.DescribeContinuousBackups", "ContinuousBackupsDescription"), ("out.DescribeTimeToLive", "TimeToLiveDescription"), ("out.ListTagsOfResource", "Tags"), ("redact", "ResourcePolicy"), ("returns", "record"), ("returns.DeleteTable", "record"), ("returns.TagResource", "empty"), ("wrap", "Table"), ("wrap.CreateTable", "TableDescription"), ("wrap.DeleteTable", "TableDescription"), ("wrap.UpdateTable", "TableDescription")] },
+    CrudResource { type_name: "table", hints: &[("arn_output", "TableArn"), ("arn_template", "arn:{partition}:dynamodb:{region}:{account}:table/{name}"), ("copy.CreateTable", "BillingModeSummary.BillingMode=BillingMode"), ("created_field", "CreationDateTime"), ("default.DescribeContinuousBackups", "{\"ContinuousBackupsDescription\":{\"ContinuousBackupsStatus\":\"ENABLED\",\"PointInTimeRecoveryDescription\":{\"PointInTimeRecoveryStatus\":\"DISABLED\"}}}"), ("default.DescribeTimeToLive", "{\"TimeToLiveDescription\":{\"TimeToLiveStatus\":\"DISABLED\"}}"), ("defaults", "{\"TableStatus\":\"ACTIVE\",\"ItemCount\":0,\"TableSizeBytes\":0,\"DeletionProtectionEnabled\":false,\"BillingMode\":\"PROVISIONED\",\"Tags\":[],\"WarmThroughput\":{\"ReadUnitsPerSecond\":12000,\"WriteUnitsPerSecond\":4000,\"Status\":\"ACTIVE\"},\"TableClassSummary\":{\"TableClass\":\"STANDARD\"}}"), ("display", "DynamoDB"), ("exists_code", "ResourceInUseException"), ("field.DescribeContinuousBackups", "ContinuousBackupsDescription"), ("field.DescribeTimeToLive", "TimeToLiveDescription"), ("field.ListTagsOfResource", "Tags"), ("generate", "TableId={uuid}"), ("id_field", "TableName"), ("id_field.ListTagsOfResource", "ResourceArn"), ("id_field.TagResource", "ResourceArn"), ("id_field.UntagResource", "ResourceArn"), ("list_field", "TableNames"), ("list_pluck", "TableName"), ("list_remove.UntagResource", "Tags:Key:TagKeys"), ("list_upsert.TagResource", "Tags:Key"), ("name_field", "TableName"), ("name_output", "TableName"), ("not_found_code", "ResourceNotFoundException"), ("out.DescribeContinuousBackups", "ContinuousBackupsDescription"), ("out.DescribeTimeToLive", "TimeToLiveDescription"), ("out.ListTagsOfResource", "Tags"), ("redact", "ResourcePolicy"), ("returns", "record"), ("returns.DeleteTable", "record"), ("returns.TagResource", "empty"), ("returns.UntagResource", "empty"), ("wrap", "Table"), ("wrap.CreateTable", "TableDescription"), ("wrap.DeleteTable", "TableDescription"), ("wrap.UpdateTable", "TableDescription")] },
 ];

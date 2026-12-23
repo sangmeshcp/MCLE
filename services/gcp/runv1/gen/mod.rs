@@ -117,6 +117,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "namespaces.configurations.get",
@@ -128,6 +129,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "namespaces.configurations.list",
@@ -139,6 +141,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "namespaces.domainmappings.create",
@@ -150,6 +153,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "namespaces.domainmappings.delete",
@@ -161,6 +165,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "namespaces.domainmappings.get",
@@ -172,6 +177,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "namespaces.domainmappings.list",
@@ -183,6 +189,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "namespaces.executions.cancel",
@@ -194,6 +201,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "namespaces.executions.delete",
@@ -205,6 +213,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "namespaces.executions.get",
@@ -216,6 +225,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "namespaces.executions.list",
@@ -227,6 +237,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "namespaces.instances.create",
@@ -238,6 +249,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "namespaces.instances.delete",
@@ -249,6 +261,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "namespaces.instances.get",
@@ -260,6 +273,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "namespaces.instances.list",
@@ -271,6 +285,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "namespaces.instances.replaceInstance",
@@ -282,6 +297,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "namespaces.instances.start",
@@ -293,6 +309,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "namespaces.instances.stop",
@@ -304,6 +321,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "namespaces.jobs.create",
@@ -315,6 +333,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "namespaces.jobs.delete",
@@ -326,6 +345,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "namespaces.jobs.get",
@@ -337,6 +357,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "namespaces.jobs.list",
@@ -348,6 +369,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "namespaces.jobs.replaceJob",
@@ -359,6 +381,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "namespaces.jobs.run",
@@ -370,6 +393,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "namespaces.revisions.delete",
@@ -381,6 +405,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "namespaces.revisions.get",
@@ -392,6 +417,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "namespaces.revisions.list",
@@ -403,6 +429,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "namespaces.routes.get",
@@ -414,6 +441,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "namespaces.routes.list",
@@ -425,6 +453,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "namespaces.services.create",
@@ -436,6 +465,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "namespaces.services.delete",
@@ -447,6 +477,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "namespaces.services.get",
@@ -458,6 +489,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "namespaces.services.list",
@@ -469,6 +501,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "namespaces.services.replaceService",
@@ -480,6 +513,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "namespaces.tasks.get",
@@ -491,6 +525,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "namespaces.tasks.list",
@@ -502,6 +537,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "namespaces.workerpools.create",
@@ -513,6 +549,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "namespaces.workerpools.delete",
@@ -524,6 +561,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "namespaces.workerpools.get",
@@ -535,6 +573,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "namespaces.workerpools.list",
@@ -546,6 +585,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "namespaces.workerpools.replaceWorkerPool",
@@ -557,6 +597,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.authorizeddomains.list",
@@ -568,6 +609,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.authorizeddomains.list",
@@ -579,6 +621,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.configurations.get",
@@ -590,6 +633,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.configurations.list",
@@ -601,6 +645,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.domainmappings.create",
@@ -612,6 +657,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.domainmappings.delete",
@@ -623,6 +669,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.domainmappings.get",
@@ -634,6 +681,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.domainmappings.list",
@@ -645,6 +693,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.instances.getIamPolicy",
@@ -656,6 +705,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.instances.setIamPolicy",
@@ -667,6 +717,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.instances.testIamPermissions",
@@ -678,6 +729,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.jobs.getIamPolicy",
@@ -689,6 +741,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.jobs.setIamPolicy",
@@ -700,6 +753,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.jobs.testIamPermissions",
@@ -711,6 +765,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.list",
@@ -722,6 +777,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.operations.delete",
@@ -733,6 +789,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.operations.get",
@@ -744,6 +801,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.operations.list",
@@ -755,6 +813,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.operations.wait",
@@ -766,6 +825,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.revisions.delete",
@@ -777,6 +837,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.revisions.get",
@@ -788,6 +849,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.revisions.list",
@@ -799,6 +861,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.routes.get",
@@ -810,6 +873,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.routes.list",
@@ -821,6 +885,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.services.create",
@@ -832,6 +897,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.services.delete",
@@ -843,6 +909,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.services.get",
@@ -854,6 +921,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.services.getIamPolicy",
@@ -865,6 +933,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.services.list",
@@ -876,6 +945,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.services.replaceService",
@@ -887,6 +957,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.services.setIamPolicy",
@@ -898,6 +969,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.services.testIamPermissions",
@@ -909,6 +981,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.workerpools.getIamPolicy",
@@ -920,6 +993,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.workerpools.setIamPolicy",
@@ -931,6 +1005,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.workerpools.testIamPermissions",
@@ -942,6 +1017,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

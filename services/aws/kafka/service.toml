@@ -1,0 +1,78 @@
+[service]
+cloud = "aws"
+name = "kafka"
+display = "Amazon MSK"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+    "Clusters are control-plane records: every cluster's brokers are MCLE's one Kafka listener, so clusters share its topics.",
+    "Provisioned clusters only; serverless clusters, client authentication, public access, configurations, monitoring, broker logs and updates are not modelled.",
+    "With `--no-kafka`, GetBootstrapBrokers fails.",
+]
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/kafka.json"
+version = "2018-11-14"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreateCluster]
+custom = true
+level = "L2"
+resource = "template:cluster/{clusterName}/*"
+
+[ops.CreateClusterV2]
+custom = true
+level = "L2"
+resource = "template:cluster/{clusterName}/*"
+
+[ops.DescribeCluster]
+custom = true
+level = "L2"
+resource = "path:ClusterArn"
+
+[ops.DescribeClusterV2]
+custom = true
+level = "L2"
+resource = "path:ClusterArn"
+
+[ops.DeleteCluster]
+custom = true
+level = "L2"
+resource = "path:ClusterArn"
+
+[ops.GetBootstrapBrokers]
+custom = true
+level = "L2"
+resource = "path:ClusterArn"
+
+[ops.ListClusters]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListClustersV2]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.TagResource]
+custom = true
+level = "L2"
+resource = "path:ResourceArn"
+
+[ops.UntagResource]
+custom = true
+level = "L2"
+resource = "path:ResourceArn"
+
+[ops.ListTagsForResource]
+custom = true
+level = "L2"
+resource = "path:ResourceArn"

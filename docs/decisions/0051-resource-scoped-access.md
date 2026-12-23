@@ -30,11 +30,9 @@ confirmed against a live account.
 
 Judged more strictly than AWS, so a narrow grant can be refused:
 
-- An operation on a list (`BatchGetItem`, `TransactWriteItems`, `TerminateInstances`, ECR
+- An operation on a list (`TerminateInstances`, ECR
   `DescribeRepositories`, ELB `DescribeTargetGroups`, ECS `DescribeClusters`) is judged as on all
   of them, and `DeleteObjects` as on every key of the bucket.
-- `CopyObject` and `UploadPartCopy` need `s3:PutObject` on the destination and `s3:GetObject` on
-  every object: the source is named in a header the evaluator does not receive.
 - Organizations and Application Auto Scaling operations, and a few create calls whose ARN holds
   an identifier the service makes up, take only `Resource: "*"`.
 - Condition keys MCLE does not fill in (among them `aws:SourceIp`, `aws:SourceArn`, `s3:prefix`,
@@ -44,24 +42,12 @@ Judged more strictly than AWS, so a narrow grant can be refused:
 Judged only approximately: EC2 operations on more than one kind of resource (`AttachVolume`) are
 judged as unknown.
 
-Some requests need more than one permission: a copy, a DynamoDB transaction (`PutItem`,
-`UpdateItem` and `DeleteItem` for any write transaction, and no `Deny` on `ConditionCheckItem`),
-`kms:ReEncrypt`, and handing a role to a service. The extra ones are carried in the resource
-string (`passing <service> <role> for <resource>`), which request logs and explain output show,
-because the SDK gives an operation one resource. An RFC for a list of permissions per operation
-would remove that.
-
-`iam:PassRole` is checked, with `iam:PassedToService`, for roles named in a top-level parameter.
-**Not checked**, because a manifest cannot reach a nested parameter: EC2 `RunInstances` and launch
-templates (`IamInstanceProfile`), EventBridge `PutTargets` (`Targets[].RoleArn`), S3
-`PutBucketReplication`, EKS `computeConfig.nodeRoleArn` and addon pod identity associations,
-AppConfig environment monitors, Auto Scaling lifecycle hooks given at group creation, RDS
-`AssociatedRoles`, SNS subscription role attributes, WAF rule statements. Nor for
-`iam:AddRoleToInstanceProfile`. CloudFormation (`RoleARN` on stack and change-set operations,
-`cloudformation.amazonaws.com`) and Step Functions (`roleArn` on `CreateStateMachine` and
-`UpdateStateMachine`, `states.amazonaws.com`) are checked. What a stack or a state machine does is
-judged as its role, on the resource each call names. The
-`iam:PassedToService` values were not confirmed against a live account.
+Some requests need more than one permission: a copy, a DynamoDB batch or transaction,
+`kms:ReEncrypt`, and handing a role to a service. Each operation declares them
+([Permissions per operation](../permissions.md)); what is still not checked is recorded in
+[0053](0053-declared-permissions.md). The `iam:PassedToService` values were not confirmed
+against a live account. What a stack or a state machine does is judged as its role, on the
+resource each call names.
 
 ## Azure
 

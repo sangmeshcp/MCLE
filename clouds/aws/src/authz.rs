@@ -47,7 +47,20 @@ fn apply_limits(
     ctx: &BTreeMap<String, String>,
 ) -> Decision {
     let Decision::Allow { mut matched } = d else {
-        return d;
+        // A limit's explicit deny stands even where nothing allowed the action.
+        let denied =
+            limits.iter().find_map(
+                |l| match evaluate_documents(&l.docs, action, resource, ctx) {
+                    Decision::Deny { reason, matched } if reason == "explicit deny" => {
+                        Some(Decision::Deny {
+                            reason: format!("explicit deny in a {}", l.kind),
+                            matched,
+                        })
+                    }
+                    _ => None,
+                },
+            );
+        return denied.unwrap_or(d);
     };
     for l in limits {
         match evaluate_documents(&l.docs, action, resource, ctx) {
@@ -579,50 +592,95 @@ impl AwsEvaluator {
     }
 }
 
-impl AwsEvaluator {
-    /// Every permission the request needs has to hold.
-    fn all_of(
-        &self,
-        req: &AuthzRequest,
-        needs: Vec<crate::compound::Need>,
-        policies: &PolicySet,
-    ) -> Decision {
-        let mut matched = Vec::new();
-        for need in needs {
-            let mut sub = AuthzRequest {
-                action: need.action.clone(),
-                resource: need.resource.clone(),
-                ..req.clone()
-            };
-            if let Some(to) = &need.passed_to {
-                sub.context.insert("iam:PassedToService".into(), to.clone());
-                sub.context.insert("mcle:service".into(), "iam".into());
-                if !self.names_its_role(&sub) {
-                    let role = need.resource.as_deref().unwrap_or_default();
-                    let owner = role.split(':').nth(4).unwrap_or_default();
-                    sub.resource = Some(format!("arn:aws:iam::{owner}:role/*"));
-                }
-            }
-            match self.single(&sub, policies) {
-                Decision::Allow { matched: m } => matched.extend(m),
-                Decision::Deny { reason, matched: m } => {
-                    if need.deny_only && !reason.starts_with("explicit deny") {
-                        continue;
-                    }
-                    // The denial names the role, not the operation that was handing it over.
-                    let reason = match need.passed_to.and(need.resource) {
-                        Some(role) => format!("iam:PassRole on {role}: {reason}"),
-                        None => reason,
-                    };
-                    return Decision::Deny { reason, matched: m };
-                }
-            }
-        }
-        Decision::Allow { matched }
+/// Whether a signed caller names a role outside its own account.
+fn of_another_account(req: &AuthzRequest) -> bool {
+    if req.principal.id.is_empty() || req.principal.kind == "anonymous" {
+        return false;
+    }
+    let own = match (&req.principal.account, &req.scope) {
+        (Some(account), _) => account,
+        (None, Scope::Aws { account, .. }) => account,
+        _ => return false,
+    };
+    let arn = req.resource.as_deref().unwrap_or_default();
+    arn.starts_with("arn:")
+        && arn
+            .split(':')
+            .nth(4)
+            .is_some_and(|a| !a.is_empty() && a != "*" && a != own)
+}
+
+impl AuthzEvaluator for AwsEvaluator {
+    fn cloud(&self) -> CloudId {
+        CloudId::AWS
     }
 
-    /// Services find a role by its account and the name its ARN ends in. Whether that role, if
-    /// there is one, is the one the ARN spells out.
+    fn evaluate(&self, req: &AuthzRequest, policies: &PolicySet) -> Decision {
+        let to = req.principal.claims[crate::targets::PASSED_TO_CLAIM].as_str();
+        let named_to = |r: &AuthzRequest| r.context.contains_key("iam:PassedToService");
+        let d = if req.action == "iam:PassRole" && (to.is_some() || named_to(req)) {
+            let mut req = req.clone();
+            if let Some(to) = to {
+                let key = "iam:PassedToService".to_string();
+                req.context.entry(key).or_insert_with(|| to.into());
+            }
+            self.pass_role(&req, policies)
+        } else {
+            self.single(req, policies)
+        };
+        match d {
+            // A permission only some requests of the operation use: a deny still refuses it.
+            Decision::Deny { reason, .. }
+                if req.context.contains_key("mcle:deny-only")
+                    && !reason.starts_with("explicit deny") =>
+            {
+                Decision::Allow { matched: vec![] }
+            }
+            d => d,
+        }
+    }
+}
+
+impl AwsEvaluator {
+    /// A role handed to a service by a request (a declared permission, RFC 0018).
+    fn pass_role(&self, req: &AuthzRequest, policies: &PolicySet) -> Decision {
+        let named = req.resource.as_deref().unwrap_or_default();
+        // API Gateway passing on the caller's own identity: no role changes hands.
+        if named == "arn:aws:iam::*:user/*"
+            && req.context.get("iam:PassedToService").map(String::as_str)
+                == Some("apigateway.amazonaws.com")
+        {
+            return Decision::Allow { matched: vec![] };
+        }
+        if of_another_account(req) {
+            return Decision::Deny {
+                reason: "cross-account iam:PassRole is not allowed".into(),
+                matched: vec![],
+            };
+        }
+        let mut role = req.clone();
+        // The role is IAM's, whichever service's request carries it.
+        role.context.insert("mcle:service".into(), "iam".into());
+        if req.context.contains_key("mcle:instance-profile") {
+            return self.pass_profile(role, policies);
+        }
+        // Something that is no ARN, or one that is not the stored role's own, could be any role.
+        if !named.starts_with("arn:") || !self.names_its_role(&role) {
+            let owner = named
+                .split(':')
+                .nth(4)
+                .filter(|_| named.starts_with("arn:"));
+            role.resource = Some(match owner {
+                Some(account) => format!("arn:aws:iam::{account}:role/*"),
+                None => "role/*".into(),
+            });
+        }
+        self.single(&role, policies)
+    }
+
+    /// Services find a role by its account and the name its ARN ends in. Whether that role is the
+    /// one the ARN spells out. With no such role yet, only an ARN without a path says which role
+    /// it would be: `role/a/b` would later run as `b`.
     fn names_its_role(&self, req: &AuthzRequest) -> bool {
         let arn = req.resource.as_deref().unwrap_or_default();
         let sb = SandboxId(
@@ -633,26 +691,68 @@ impl AwsEvaluator {
         );
         let account = arn.split(':').nth(4).unwrap_or_default();
         let name = arn.rsplit('/').next().unwrap_or_default();
-        self.crud
-            .get(&sb, "role", &format!("{account}/{name}"))
-            .is_none_or(|role| role.body["Arn"].as_str() == Some(arn))
-    }
-}
-
-impl AuthzEvaluator for AwsEvaluator {
-    fn cloud(&self) -> CloudId {
-        CloudId::AWS
-    }
-
-    fn evaluate(&self, req: &AuthzRequest, policies: &PolicySet) -> Decision {
-        match crate::compound::needs(&req.action, req.resource.as_deref()) {
-            Some(needs) => self.all_of(req, needs, policies),
-            None => self.single(req, policies),
+        match self.crud.get(&sb, "role", &format!("{account}/{name}")) {
+            Some(role) => role.body["Arn"].as_str() == Some(arn),
+            None => arn.splitn(6, ':').nth(5) == Some(&format!("role/{name}")),
         }
     }
-}
 
-impl AwsEvaluator {
+    /// Handing over an instance profile hands over its roles. A profile MCLE does not hold, or
+    /// one without a role, could come to hold any.
+    fn pass_profile(&self, mut role: AuthzRequest, policies: &PolicySet) -> Decision {
+        let sb = SandboxId(
+            role.context
+                .get("mcle:sandbox")
+                .cloned()
+                .unwrap_or_else(|| "default".into()),
+        );
+        let roles = role
+            .resource
+            .as_deref()
+            .and_then(|arn| self.profile_roles(&sb, arn))
+            .unwrap_or_default();
+        if roles.is_empty() {
+            role.resource = Some("role/*".into());
+            return self.single(&role, policies);
+        }
+        let mut matched = Vec::new();
+        for arn in roles {
+            role.resource = Some(arn.clone());
+            match self.single(&role, policies) {
+                Decision::Allow { matched: m } => matched.extend(m),
+                Decision::Deny { reason, matched } => {
+                    return Decision::Deny {
+                        reason: format!("{reason} (role {arn})"),
+                        matched,
+                    }
+                }
+            }
+        }
+        Decision::Allow { matched }
+    }
+
+    /// The role ARNs in the instance profile `arn` names.
+    fn profile_roles(&self, sb: &SandboxId, arn: &str) -> Option<Vec<String>> {
+        let (account, path) = arn
+            .strip_prefix("arn:aws:iam::")?
+            .split_once(":instance-profile/")?;
+        let name = path.rsplit('/').next().unwrap_or(path);
+        let profile = self
+            .crud
+            .get(sb, "instance_profile", &format!("{account}/{name}"))?;
+        // Only the name alone, or the profile's own ARN: another path names no profile.
+        if path != name && profile.body["Arn"].as_str() != Some(arn) {
+            return None;
+        }
+        strings(profile.body.get("_roles"))
+            .into_iter()
+            .map(|r| {
+                let role = self.crud.get(sb, "role", &format!("{account}/{r}"))?;
+                role.body["Arn"].as_str().map(str::to_string)
+            })
+            .collect()
+    }
+
     fn single(&self, req: &AuthzRequest, _policies: &PolicySet) -> Decision {
         let arn = req.principal.id.as_str();
         let (account, region) = match &req.scope {
@@ -730,6 +830,16 @@ impl AwsEvaluator {
             .access_key
             .as_deref()
             .and_then(|k| crate::sessions::lookup(&self.host, k));
+        if session
+            .as_ref()
+            .and_then(|s| s.sandbox.as_ref())
+            .is_some_and(|own| *own != sb.0)
+        {
+            return Decision::Deny {
+                reason: "explicit deny: the credentials were issued in another sandbox".into(),
+                matched: vec![],
+            };
+        }
         if let Some(s) = &session {
             for (k, v) in &s.tags {
                 ctx.insert(format!("aws:PrincipalTag/{k}"), v.clone());
@@ -781,6 +891,19 @@ impl AwsEvaluator {
                     matched: vec![],
                 };
             };
+            let given = session
+                .as_ref()
+                .and_then(|s| s.role_arn.as_deref())
+                .or_else(|| req.principal.claims[crate::targets::ROLE_ARN_CLAIM].as_str())
+                .filter(|a| kind == "role" && a.starts_with("arn:"));
+            if let Some(given) = given {
+                if rec.body["Arn"].as_str().is_some_and(|own| own != given) {
+                    return Decision::Deny {
+                        reason: format!("IAM role {given} does not exist"),
+                        matched: vec![],
+                    };
+                }
+            }
             let principal_arn = rec
                 .body
                 .get("Arn")

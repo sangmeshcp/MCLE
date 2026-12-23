@@ -51,6 +51,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CheckKeyValues",
@@ -62,6 +63,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CheckKeys",
@@ -73,6 +75,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CheckLabels",
@@ -84,6 +87,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CheckRevisions",
@@ -95,6 +99,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CheckSnapshot",
@@ -106,6 +111,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CheckSnapshots",
@@ -117,6 +123,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateSnapshot",
@@ -128,6 +135,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteKeyValue",
@@ -139,6 +147,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteLock",
@@ -150,6 +159,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetKeyValue",
@@ -161,6 +171,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetKeyValues",
@@ -172,6 +183,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetKeys",
@@ -183,6 +195,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetLabels",
@@ -194,6 +207,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetOperationDetails",
@@ -205,6 +219,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetRevisions",
@@ -216,6 +231,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetSnapshot",
@@ -227,6 +243,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetSnapshots",
@@ -238,6 +255,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutKeyValue",
@@ -249,6 +267,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutLock",
@@ -260,6 +279,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateSnapshot",
@@ -271,6 +291,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
 ];
 

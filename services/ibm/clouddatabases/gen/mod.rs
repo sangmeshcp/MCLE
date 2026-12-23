@@ -55,6 +55,7 @@ pub static OPS: [OpMeta; 25] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "complete_connection",
@@ -68,6 +69,7 @@ pub static OPS: [OpMeta; 25] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "create_database_user",
@@ -79,6 +81,7 @@ pub static OPS: [OpMeta; 25] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "delete_allowlist_entry",
@@ -92,6 +95,7 @@ pub static OPS: [OpMeta; 25] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "delete_database_user",
@@ -103,6 +107,7 @@ pub static OPS: [OpMeta; 25] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_allowlist",
@@ -114,6 +119,7 @@ pub static OPS: [OpMeta; 25] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_autoscaling_conditions",
@@ -125,6 +131,7 @@ pub static OPS: [OpMeta; 25] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_backup_info",
@@ -136,6 +143,7 @@ pub static OPS: [OpMeta; 25] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_connection",
@@ -149,6 +157,7 @@ pub static OPS: [OpMeta; 25] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_default_scaling_groups",
@@ -160,6 +169,7 @@ pub static OPS: [OpMeta; 25] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_deployment_info",
@@ -171,6 +181,7 @@ pub static OPS: [OpMeta; 25] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_pitr_data",
@@ -182,6 +193,7 @@ pub static OPS: [OpMeta; 25] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_task",
@@ -193,6 +205,7 @@ pub static OPS: [OpMeta; 25] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "list_deployables",
@@ -204,6 +217,7 @@ pub static OPS: [OpMeta; 25] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "list_deployment_backups",
@@ -215,6 +229,7 @@ pub static OPS: [OpMeta; 25] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "list_deployment_scaling_groups",
@@ -226,6 +241,7 @@ pub static OPS: [OpMeta; 25] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "list_deployment_tasks",
@@ -237,6 +253,7 @@ pub static OPS: [OpMeta; 25] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "list_regions",
@@ -248,6 +265,7 @@ pub static OPS: [OpMeta; 25] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "list_remotes",
@@ -259,6 +277,7 @@ pub static OPS: [OpMeta; 25] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "set_allowlist",
@@ -270,6 +289,7 @@ pub static OPS: [OpMeta; 25] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "set_autoscaling_conditions",
@@ -281,6 +301,7 @@ pub static OPS: [OpMeta; 25] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "set_deployment_scaling_group",
@@ -292,6 +313,7 @@ pub static OPS: [OpMeta; 25] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "start_ondemand_backup",
@@ -303,6 +325,7 @@ pub static OPS: [OpMeta; 25] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "update_database_configuration",
@@ -314,6 +337,7 @@ pub static OPS: [OpMeta; 25] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "update_user",
@@ -325,6 +349,7 @@ pub static OPS: [OpMeta; 25] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

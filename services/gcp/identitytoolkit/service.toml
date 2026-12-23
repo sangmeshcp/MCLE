@@ -1,0 +1,140 @@
+[service]
+cloud = "gcp"
+name = "identitytoolkit"
+display = "Identity Platform (Firebase Authentication)"
+tier = "T1"
+engines = ["directory", "mail"]
+owners = ["@mcle/gcp"]
+facade = "custom"
+signing_name = "identitytoolkit"
+known_gaps = [
+  "Email/password and anonymous users only: phone, federated (`signInWithIdp`), custom-token, email-link and multi-factor sign-in are not served",
+  "Tenants, project configuration, session cookies, account import (`batchCreate`) and `queryAccounts` are not served",
+  "The project of a call that names none is `MCLE_FIREBASE_PROJECT` (default `mcle-project`); the API key does not select it",
+  "Out-of-band links carry a code but there is no action page behind them",
+]
+
+[service.api]
+source = "googleapis/google-api-go-client@85feeeb550c661cefcff29a6d8e8348e12e9240c (identitytoolkit/v1)"
+format = "discovery"
+spec = "specs/gcp/api/identitytoolkit.v1.json"
+version = "v1"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops."accounts.signUp"]
+custom = true
+level = "L2"
+iam_action = "none:unauthenticated"
+
+[ops."accounts.signInWithPassword"]
+custom = true
+level = "L2"
+iam_action = "none:unauthenticated"
+
+[ops."accounts.lookup"]
+custom = true
+level = "L2"
+iam_action = "none:unauthenticated"
+
+[ops."accounts.update"]
+custom = true
+level = "L2"
+iam_action = "none:unauthenticated"
+
+[ops."accounts.delete"]
+custom = true
+level = "L2"
+iam_action = "none:unauthenticated"
+
+[ops."accounts.sendOobCode"]
+custom = true
+level = "L2"
+iam_action = "none:unauthenticated"
+
+[ops."accounts.resetPassword"]
+custom = true
+level = "L2"
+iam_action = "none:unauthenticated"
+
+[ops."projects.accounts"]
+custom = true
+level = "L2"
+iam_action = "firebaseauth.users.create"
+resource = "template:projects/{projectsId}"
+
+[ops."projects.accounts.lookup"]
+custom = true
+level = "L2"
+iam_action = "firebaseauth.users.get"
+resource = "template:projects/{projectsId}"
+
+[ops."projects.accounts.update"]
+custom = true
+level = "L2"
+iam_action = "firebaseauth.users.update"
+resource = "template:projects/{projectsId}"
+
+[ops."projects.accounts.delete"]
+custom = true
+level = "L2"
+iam_action = "firebaseauth.users.delete"
+resource = "template:projects/{projectsId}"
+
+[ops."projects.accounts.batchGet"]
+custom = true
+level = "L2"
+iam_action = "firebaseauth.users.get"
+resource = "template:projects/{projectsId}"
+
+[ops."projects.accounts.batchDelete"]
+custom = true
+level = "L2"
+iam_action = "firebaseauth.users.delete"
+resource = "template:projects/{projectsId}"
+
+[ops."projects.accounts.sendOobCode"]
+custom = true
+level = "L2"
+iam_action = "firebaseauth.users.sendEmail"
+resource = "template:projects/{projectsId}"
+
+[extra_ops.token]
+method = "POST"
+path = "/securetoken/v1/token"
+iam_action = "none:refresh-token"
+
+[ops.token]
+custom = true
+level = "L2"
+
+[extra_ops.jwks]
+method = "GET"
+path = "/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com"
+iam_action = "none:unauthenticated"
+
+[ops.jwks]
+custom = true
+level = "L2"
+
+[extra_ops.emulatorClearAccounts]
+method = "DELETE"
+path = "/emulator/v1/projects/{projectsId}/accounts"
+iam_action = "firebaseauth.users.delete"
+
+[ops.emulatorClearAccounts]
+custom = true
+level = "L2"
+resource = "template:projects/{projectsId}"
+
+[extra_ops.emulatorOobCodes]
+method = "GET"
+path = "/emulator/v1/projects/{projectsId}/oobCodes"
+iam_action = "firebaseauth.users.get"
+
+[ops.emulatorOobCodes]
+custom = true
+level = "L2"
+resource = "template:projects/{projectsId}"

@@ -197,6 +197,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "AssociateDistributionTenantWebACL",
@@ -208,6 +209,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "AssociateDistributionWebACL",
@@ -219,6 +221,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CopyDistribution",
@@ -230,6 +233,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateAnycastIpList",
@@ -241,6 +245,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateCachePolicy",
@@ -252,6 +257,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateCloudFrontOriginAccessIdentity",
@@ -263,6 +269,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateConnectionFunction",
@@ -274,6 +281,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateConnectionGroup",
@@ -285,6 +293,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateContinuousDeploymentPolicy",
@@ -296,6 +305,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateDistribution",
@@ -307,6 +317,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateDistributionTenant",
@@ -318,6 +329,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateDistributionWithTags",
@@ -329,6 +341,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateFieldLevelEncryptionConfig",
@@ -340,6 +353,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateFieldLevelEncryptionProfile",
@@ -351,6 +365,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateFunction",
@@ -362,6 +377,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateInvalidation",
@@ -373,6 +389,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateInvalidationForDistributionTenant",
@@ -384,6 +401,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateKeyGroup",
@@ -395,6 +413,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateKeyValueStore",
@@ -406,6 +425,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateMonitoringSubscription",
@@ -417,6 +437,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateOriginAccessControl",
@@ -428,6 +449,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateOriginRequestPolicy",
@@ -439,6 +461,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreatePublicKey",
@@ -450,6 +473,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateRealtimeLogConfig",
@@ -461,6 +485,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateResponseHeadersPolicy",
@@ -472,6 +497,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateStreamingDistribution",
@@ -483,6 +509,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateStreamingDistributionWithTags",
@@ -494,6 +521,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateTrustStore",
@@ -505,6 +533,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateVpcOrigin",
@@ -516,6 +545,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteAnycastIpList",
@@ -527,6 +557,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteCachePolicy",
@@ -538,6 +569,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteCloudFrontOriginAccessIdentity",
@@ -549,6 +581,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteConnectionFunction",
@@ -560,6 +593,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteConnectionGroup",
@@ -571,6 +605,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteContinuousDeploymentPolicy",
@@ -582,6 +617,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteDistribution",
@@ -593,6 +629,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteDistributionTenant",
@@ -604,6 +641,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteFieldLevelEncryptionConfig",
@@ -615,6 +653,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteFieldLevelEncryptionProfile",
@@ -626,6 +665,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteFunction",
@@ -637,6 +677,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteKeyGroup",
@@ -648,6 +689,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteKeyValueStore",
@@ -659,6 +701,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteMonitoringSubscription",
@@ -670,6 +713,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteOriginAccessControl",
@@ -681,6 +725,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteOriginRequestPolicy",
@@ -692,6 +737,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeletePublicKey",
@@ -703,6 +749,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteRealtimeLogConfig",
@@ -714,6 +761,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteResourcePolicy",
@@ -725,6 +773,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteResponseHeadersPolicy",
@@ -736,6 +785,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteStreamingDistribution",
@@ -747,6 +797,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteTrustStore",
@@ -758,6 +809,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteVpcOrigin",
@@ -769,6 +821,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeConnectionFunction",
@@ -780,6 +833,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeFunction",
@@ -791,6 +845,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeKeyValueStore",
@@ -802,6 +857,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DisassociateDistributionTenantWebACL",
@@ -813,6 +869,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DisassociateDistributionWebACL",
@@ -824,6 +881,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetAnycastIpList",
@@ -835,6 +893,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetCachePolicy",
@@ -846,6 +905,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetCachePolicyConfig",
@@ -857,6 +917,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetCloudFrontOriginAccessIdentity",
@@ -868,6 +929,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetCloudFrontOriginAccessIdentityConfig",
@@ -879,6 +941,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetConnectionFunction",
@@ -890,6 +953,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetConnectionGroup",
@@ -901,6 +965,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetConnectionGroupByRoutingEndpoint",
@@ -912,6 +977,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetContinuousDeploymentPolicy",
@@ -923,6 +989,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetContinuousDeploymentPolicyConfig",
@@ -934,6 +1001,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetDistribution",
@@ -945,6 +1013,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetDistributionConfig",
@@ -956,6 +1025,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetDistributionTenant",
@@ -967,6 +1037,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetDistributionTenantByDomain",
@@ -978,6 +1049,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetFieldLevelEncryption",
@@ -989,6 +1061,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetFieldLevelEncryptionConfig",
@@ -1000,6 +1073,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetFieldLevelEncryptionProfile",
@@ -1011,6 +1085,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetFieldLevelEncryptionProfileConfig",
@@ -1022,6 +1097,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetFunction",
@@ -1033,6 +1109,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetInvalidation",
@@ -1044,6 +1121,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetInvalidationForDistributionTenant",
@@ -1055,6 +1133,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetKeyGroup",
@@ -1066,6 +1145,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetKeyGroupConfig",
@@ -1077,6 +1157,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetManagedCertificateDetails",
@@ -1088,6 +1169,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetMonitoringSubscription",
@@ -1099,6 +1181,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetOriginAccessControl",
@@ -1110,6 +1193,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetOriginAccessControlConfig",
@@ -1121,6 +1205,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetOriginRequestPolicy",
@@ -1132,6 +1217,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetOriginRequestPolicyConfig",
@@ -1143,6 +1229,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetPublicKey",
@@ -1154,6 +1241,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetPublicKeyConfig",
@@ -1165,6 +1253,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetRealtimeLogConfig",
@@ -1176,6 +1265,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetResourcePolicy",
@@ -1187,6 +1277,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetResponseHeadersPolicy",
@@ -1198,6 +1289,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetResponseHeadersPolicyConfig",
@@ -1209,6 +1301,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetStreamingDistribution",
@@ -1220,6 +1313,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetStreamingDistributionConfig",
@@ -1231,6 +1325,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetTrustStore",
@@ -1242,6 +1337,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetVpcOrigin",
@@ -1253,6 +1349,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListAnycastIpLists",
@@ -1264,6 +1361,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListCachePolicies",
@@ -1275,6 +1373,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListCloudFrontOriginAccessIdentities",
@@ -1286,6 +1385,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListConflictingAliases",
@@ -1297,6 +1397,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListConnectionFunctions",
@@ -1308,6 +1409,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListConnectionGroups",
@@ -1319,6 +1421,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListContinuousDeploymentPolicies",
@@ -1330,6 +1433,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListDistributionTenants",
@@ -1341,6 +1445,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListDistributionTenantsByCustomization",
@@ -1352,6 +1457,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListDistributions",
@@ -1363,6 +1469,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListDistributionsByAnycastIpListId",
@@ -1374,6 +1481,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListDistributionsByCachePolicyId",
@@ -1385,6 +1493,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListDistributionsByConnectionFunction",
@@ -1396,6 +1505,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListDistributionsByConnectionMode",
@@ -1407,6 +1517,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListDistributionsByKeyGroup",
@@ -1418,6 +1529,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListDistributionsByOriginRequestPolicyId",
@@ -1429,6 +1541,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListDistributionsByOwnedResource",
@@ -1440,6 +1553,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListDistributionsByRealtimeLogConfig",
@@ -1451,6 +1565,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListDistributionsByResponseHeadersPolicyId",
@@ -1462,6 +1577,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListDistributionsByTrustStore",
@@ -1473,6 +1589,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListDistributionsByVpcOriginId",
@@ -1484,6 +1601,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListDistributionsByWebACLId",
@@ -1495,6 +1613,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListDomainConflicts",
@@ -1506,6 +1625,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListFieldLevelEncryptionConfigs",
@@ -1517,6 +1637,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListFieldLevelEncryptionProfiles",
@@ -1528,6 +1649,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListFunctions",
@@ -1539,6 +1661,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListInvalidations",
@@ -1550,6 +1673,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListInvalidationsForDistributionTenant",
@@ -1561,6 +1685,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListKeyGroups",
@@ -1572,6 +1697,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListKeyValueStores",
@@ -1583,6 +1709,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListOriginAccessControls",
@@ -1594,6 +1721,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListOriginRequestPolicies",
@@ -1605,6 +1733,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListPublicKeys",
@@ -1616,6 +1745,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListRealtimeLogConfigs",
@@ -1627,6 +1757,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListResponseHeadersPolicies",
@@ -1638,6 +1769,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListStreamingDistributions",
@@ -1649,6 +1781,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListTagsForResource",
@@ -1660,6 +1793,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListTrustStores",
@@ -1671,6 +1805,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListVpcOrigins",
@@ -1682,6 +1817,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PublishConnectionFunction",
@@ -1693,6 +1829,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PublishFunction",
@@ -1704,6 +1841,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutResourcePolicy",
@@ -1715,6 +1853,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "TagResource",
@@ -1726,6 +1865,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "TestConnectionFunction",
@@ -1737,6 +1877,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "TestFunction",
@@ -1748,6 +1889,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UntagResource",
@@ -1759,6 +1901,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateAnycastIpList",
@@ -1770,6 +1913,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateCachePolicy",
@@ -1781,6 +1925,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateCloudFrontOriginAccessIdentity",
@@ -1792,6 +1937,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateConnectionFunction",
@@ -1803,6 +1949,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateConnectionGroup",
@@ -1814,6 +1961,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateContinuousDeploymentPolicy",
@@ -1825,6 +1973,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateDistribution",
@@ -1836,6 +1985,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateDistributionTenant",
@@ -1847,6 +1997,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateDistributionWithStagingConfig",
@@ -1858,6 +2009,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateDomainAssociation",
@@ -1869,6 +2021,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateFieldLevelEncryptionConfig",
@@ -1880,6 +2033,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateFieldLevelEncryptionProfile",
@@ -1891,6 +2045,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateFunction",
@@ -1902,6 +2057,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateKeyGroup",
@@ -1913,6 +2069,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateKeyValueStore",
@@ -1924,6 +2081,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateOriginAccessControl",
@@ -1935,6 +2093,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateOriginRequestPolicy",
@@ -1946,6 +2105,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdatePublicKey",
@@ -1957,6 +2117,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateRealtimeLogConfig",
@@ -1968,6 +2129,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateResponseHeadersPolicy",
@@ -1979,6 +2141,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateStreamingDistribution",
@@ -1990,6 +2153,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateTrustStore",
@@ -2001,6 +2165,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateVpcOrigin",
@@ -2012,6 +2177,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "VerifyDnsConfiguration",
@@ -2023,6 +2189,7 @@ pub static OPS: [OpMeta; 167] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

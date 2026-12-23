@@ -43,6 +43,7 @@ pub static OPS: [OpMeta; 13] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateGateway",
@@ -54,6 +55,7 @@ pub static OPS: [OpMeta; 13] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteDeployment",
@@ -65,6 +67,7 @@ pub static OPS: [OpMeta; 13] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteGateway",
@@ -76,6 +79,7 @@ pub static OPS: [OpMeta; 13] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetDeployment",
@@ -87,6 +91,7 @@ pub static OPS: [OpMeta; 13] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetGateway",
@@ -98,6 +103,7 @@ pub static OPS: [OpMeta; 13] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetWorkRequest",
@@ -109,6 +115,7 @@ pub static OPS: [OpMeta; 13] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListDeployments",
@@ -120,6 +127,7 @@ pub static OPS: [OpMeta; 13] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListGateways",
@@ -131,6 +139,7 @@ pub static OPS: [OpMeta; 13] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListWorkRequestErrors",
@@ -142,6 +151,7 @@ pub static OPS: [OpMeta; 13] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListWorkRequestLogs",
@@ -153,6 +163,7 @@ pub static OPS: [OpMeta; 13] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateDeployment",
@@ -164,6 +175,7 @@ pub static OPS: [OpMeta; 13] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateGateway",
@@ -175,6 +187,7 @@ pub static OPS: [OpMeta; 13] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

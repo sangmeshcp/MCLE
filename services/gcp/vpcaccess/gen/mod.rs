@@ -43,6 +43,7 @@ pub static OPS: [OpMeta; 8] = [
             resource: "connector",
             verb: CrudVerb::Create,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.connectors.delete",
@@ -57,6 +58,7 @@ pub static OPS: [OpMeta; 8] = [
             resource: "connector",
             verb: CrudVerb::Delete,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.connectors.get",
@@ -71,6 +73,7 @@ pub static OPS: [OpMeta; 8] = [
             resource: "connector",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.connectors.list",
@@ -85,6 +88,7 @@ pub static OPS: [OpMeta; 8] = [
             resource: "connector",
             verb: CrudVerb::List,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.connectors.patch",
@@ -99,6 +103,7 @@ pub static OPS: [OpMeta; 8] = [
             resource: "connector",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.list",
@@ -110,6 +115,7 @@ pub static OPS: [OpMeta; 8] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.operations.get",
@@ -121,6 +127,7 @@ pub static OPS: [OpMeta; 8] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.operations.list",
@@ -132,6 +139,7 @@ pub static OPS: [OpMeta; 8] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

@@ -39,6 +39,7 @@ pub static OPS: [OpMeta; 9] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteDbSystem",
@@ -50,6 +51,7 @@ pub static OPS: [OpMeta; 9] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetDbSystem",
@@ -61,6 +63,7 @@ pub static OPS: [OpMeta; 9] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListDbSystems",
@@ -72,6 +75,7 @@ pub static OPS: [OpMeta; 9] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListShapes",
@@ -83,6 +87,7 @@ pub static OPS: [OpMeta; 9] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListVersions",
@@ -94,6 +99,7 @@ pub static OPS: [OpMeta; 9] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "StartDbSystem",
@@ -105,6 +111,7 @@ pub static OPS: [OpMeta; 9] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "StopDbSystem",
@@ -116,6 +123,7 @@ pub static OPS: [OpMeta; 9] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateDbSystem",
@@ -127,6 +135,7 @@ pub static OPS: [OpMeta; 9] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

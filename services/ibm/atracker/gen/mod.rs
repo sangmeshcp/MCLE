@@ -40,6 +40,7 @@ pub static OPS: [OpMeta; 10] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "create_target",
@@ -51,6 +52,7 @@ pub static OPS: [OpMeta; 10] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "delete_route",
@@ -62,6 +64,7 @@ pub static OPS: [OpMeta; 10] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "delete_target",
@@ -73,6 +76,7 @@ pub static OPS: [OpMeta; 10] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_route",
@@ -84,6 +88,7 @@ pub static OPS: [OpMeta; 10] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_target",
@@ -95,6 +100,7 @@ pub static OPS: [OpMeta; 10] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "list_routes",
@@ -106,6 +112,7 @@ pub static OPS: [OpMeta; 10] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "list_targets",
@@ -117,6 +124,7 @@ pub static OPS: [OpMeta; 10] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "replace_route",
@@ -128,6 +136,7 @@ pub static OPS: [OpMeta; 10] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "replace_target",
@@ -139,6 +148,7 @@ pub static OPS: [OpMeta; 10] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

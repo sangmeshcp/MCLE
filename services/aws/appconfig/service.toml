@@ -45,6 +45,10 @@ level = "L2"
 custom = true
 resource = "template:application/{ApplicationId}"
 level = "L2"
+permissions = [
+  { action = "appconfig:CreateEnvironment" },
+  { action = "iam:PassRole", resource = "{Monitors[].AlarmRoleArn}", check = "if-sent", context = { "iam:PassedToService" = "appconfig.amazonaws.com" } },
+]
 
 [ops.GetEnvironment]
 custom = true
@@ -55,6 +59,10 @@ level = "L2"
 custom = true
 resource = "template:application/{ApplicationId}/environment/{EnvironmentId}"
 level = "L2"
+permissions = [
+  { action = "appconfig:UpdateEnvironment" },
+  { action = "iam:PassRole", resource = "{Monitors[].AlarmRoleArn}", check = "if-sent", context = { "iam:PassedToService" = "appconfig.amazonaws.com" } },
+]
 
 [ops.DeleteEnvironment]
 custom = true
@@ -68,8 +76,12 @@ level = "L2"
 
 [ops.CreateConfigurationProfile]
 custom = true
-resource = "template:passing appconfig.amazonaws.com {RetrievalRoleArn} for application/{ApplicationId}"
+resource = "template:application/{ApplicationId}"
 level = "L2"
+permissions = [
+  { action = "appconfig:CreateConfigurationProfile" },
+  { action = "iam:PassRole", resource = "{RetrievalRoleArn}", check = "if-sent", context = { "iam:PassedToService" = "appconfig.amazonaws.com" } },
+]
 
 [ops.GetConfigurationProfile]
 custom = true
@@ -78,8 +90,12 @@ level = "L2"
 
 [ops.UpdateConfigurationProfile]
 custom = true
-resource = "template:passing appconfig.amazonaws.com {RetrievalRoleArn} for application/{ApplicationId}/configurationprofile/{ConfigurationProfileId}"
+resource = "template:application/{ApplicationId}/configurationprofile/{ConfigurationProfileId}"
 level = "L2"
+permissions = [
+  { action = "appconfig:UpdateConfigurationProfile" },
+  { action = "iam:PassRole", resource = "{RetrievalRoleArn}", check = "if-sent", context = { "iam:PassedToService" = "appconfig.amazonaws.com" } },
+]
 
 [ops.DeleteConfigurationProfile]
 custom = true

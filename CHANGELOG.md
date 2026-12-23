@@ -7,6 +7,95 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ## [Unreleased]
 
+### Added
+
+- **Amazon Cognito user pools** (RFC 0010): pools, app clients, groups and admin operations;
+  sign-up and confirmation with codes captured in the mailbox; password, SRP, refresh and TOTP
+  sign-in; Lambda triggers; the `/oauth2/*`, `/login` and JWKS endpoints. Tokens are RS256 and
+  work with API Gateway JWT authorizers. See
+  [User sign-up and sign-in](docs/services/user-identity.md).
+- **Amazon Cognito identity pools**: guest and signed-in identities that receive working
+  temporary credentials for the pool's roles.
+- **Identity Platform / Firebase Authentication**: email/password and anonymous accounts, the
+  Admin SDK's user management, and the Auth emulator's routes, so
+  `FIREBASE_AUTH_EMULATOR_HOST` works. ID tokens are signed.
+- **Entra app registrations** through Microsoft Graph: applications and secrets, service
+  principals, app roles, users and groups; authorization code with PKCE, device code and
+  `userinfo`. Registered applications are held to their registration; other client ids behave
+  as before.
+- **Model APIs** (RFC 0014): a deterministic stub, scripted replies
+  (`/_mcle/ai/rules`, or `ai.rules` in a seed file) and captured requests (`/_mcle/ai/calls`).
+  No model runs in MCLE. Stubbed calls show as `ok (stub)` in the coverage report. See
+  [Model APIs](docs/services/ai.md).
+- **Amazon Bedrock** at L2: `Converse`, `InvokeModel` and their streams, `CountTokens`, and the
+  foundation model and inference profile lists.
+- **Azure OpenAI** data plane at L2: chat completions and embeddings, with and without
+  streaming, over the deployments of Cognitive Services accounts. New built-in role
+  `Cognitive Services OpenAI User`.
+- **Vertex AI** publisher models at L2: `generateContent`, `streamGenerateContent`,
+  `countTokens` and `predict` for embeddings. New roles `roles/aiplatform.user` and `admin`.
+- **OCI Generative AI** inference at L2: `Chat` and `EmbedText`.
+- **IBM watsonx.ai** inference at L1: chat, text generation, embeddings and the model list.
+- `MCLE_AI_URL` sends model calls to a local OpenAI-compatible server, on loopback unless
+  `MCLE_AI_ALLOW_REMOTE=1`.
+- An operation can declare several permissions, each judged on its own (RFC 0018). See
+  [Permissions per operation](docs/permissions.md). `/_mcle/iam/explain` lists the further checks
+  under `also`.
+
+### Changed
+
+- Azure access tokens and Google ID tokens are now RS256-signed (they were `alg: none`). Claims
+  are unchanged. Entra serves the keys at `/{tenant}/discovery/v2.0/keys`; Google's are at
+  `/oauth2/v3/certs`. Keys are generated on first use and do not survive a restart.
+
+These are stricter under `--iam enforce`:
+
+- `iam:PassRole` is checked for roles nested in a request: ECS `RunTask` and `StartTask`
+  overrides, EventBridge `PutTargets`, EC2 instance profiles (`RunInstances`, launch templates,
+  profile associations) and the roles named by AppConfig monitors, Auto Scaling lifecycle hooks,
+  EKS, RDS, S3 replication, SES, SNS and WAF. What is still unchecked is listed in
+  [decision 0053](docs/decisions/0053-declared-permissions.md).
+- A role given to a service or named to `sts:AssumeRole` is that role ARN only. A role of the
+  same name at another path, existing or created later, is refused.
+- `CopyObject` and `UploadPartCopy` need `s3:GetObject` on the source named in the request,
+  where any `s3:GetObject` on every object used to do, and no longer refuse a grant that covers
+  only the source.
+- DynamoDB batch and transaction operations are judged on the tables they name, so a grant on
+  those tables is enough.
+- A DynamoDB item operation refuses a table ARN with anything behind the table's name.
+
+### Fixed
+
+- Request logs, explain output and fault rules see the resource of an operation that hands over a
+  role, not a `passing …` string.
+- An S3 key holding `|` is judged as that key.
+- An explicit deny in a permissions boundary or session policy applies where no identity policy
+  allows the action.
+- **EventBridge Scheduler** ([event connectors](docs/services/connectors.md)): schedules and
+  groups that fire on the MCLE clock, with retries, dead-letter queues and universal targets.
+- **EventBridge Pipes**: SQS, Kinesis and DynamoDB Streams sources with filtering, enrichment,
+  input templates and dead-lettering.
+- **EventBridge connections and API destinations**, called by rules and pipes. Requests only go
+  to loopback addresses and MCLE's own endpoints.
+- **Data Firehose**: direct put and Kinesis sources to S3, buffered by size and time on the MCLE
+  clock, with timestamp prefixes, a Lambda transform, error output and GZIP.
+- **Google Eventarc** triggers from Pub/Sub and Cloud Storage to Cloud Functions, delivering
+  CloudEvents as the trigger's service account.
+- **Amazon MSK** (`kafka`) control plane whose bootstrap brokers are MCLE's Kafka listener.
+- **Resource Groups Tagging API** over the tags the services keep.
+- **Untagging** for DynamoDB tables, EventBridge rules, log groups, SNS topics and SQS queues,
+  and tagging and untagging for Secrets Manager. Under `--iam enforce`, SNS tag operations are
+  judged on the topic.
+
+### Fixed
+
+- Under `--iam enforce`, `iam:PassRole` on a role ARN with a path is judged as `role/*` while no
+  such role exists, and passing another account's role is refused.
+- A `CancelUpdateStack` (or ARM deployment cancel) arriving while the stack was writing its state
+  could be lost, or leave a resource behind after the rollback.
+- A stack or deployment restored from a state export taken while a resource was being made could
+  fail with "already exists" and roll back.
+
 ## [0.2.0] - unreleased
 
 ### Added

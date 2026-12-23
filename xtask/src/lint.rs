@@ -23,6 +23,11 @@ pub fn run() -> Result<()> {
                 "{id}: [ops.{k}] does not match any operation in the spec"
             ));
         }
+        errors.extend(
+            crate::permissions::check(&e, &r)?
+                .into_iter()
+                .map(|m| format!("{id}/{m}")),
+        );
         for op in &r.ops {
             n += 1;
             if op.iam_action.trim().is_empty() {

@@ -1,0 +1,17 @@
+[package]
+name = "mcle-svc-aws-tagging"
+description = "MCLE facade: aws tagging (Resource Groups Tagging API)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+async-trait.workspace = true
+mcle-cloud-aws.workspace = true
+mcle-sdk.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

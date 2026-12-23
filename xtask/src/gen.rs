@@ -87,11 +87,26 @@ pub fn render(entry: &ServiceEntry, r: &Resolved) -> Result<String> {
             let n = long.len();
             if !long.contains_key(literal) {
                 writeln!(o, "const NAME_{n}: &str = {literal};")?;
-                long.insert(
-                    literal.to_string(),
-                    format!("ResourceExtractor::Template(NAME_{n})"),
-                );
+                long.insert(literal.to_string(), format!("NAME_{n}"));
             }
+        }
+    }
+    // Permission lists are named outside the array, their long templates outside them.
+    let mut lists = std::collections::BTreeMap::new();
+    for op in r.ops.iter().filter(|op| !op.permissions.is_empty()) {
+        let (mut list, names) = permissions(&op.permissions);
+        for (literal, name) in names {
+            if !long.contains_key(&literal) {
+                writeln!(o, "const {name}: &str = {literal};")?;
+                long.insert(literal.clone(), name.clone());
+            }
+            list = list.replace(&literal, &long[&literal]);
+        }
+        let n = lists.len();
+        let name = format!("PERMISSIONS_{n}");
+        if let std::collections::btree_map::Entry::Vacant(v) = lists.entry(list) {
+            writeln!(o, "const {name}: &[Permission] = {};", v.key())?;
+            v.insert(name);
         }
     }
     writeln!(o, "pub static OPS: [OpMeta; {}] = [", r.ops.len())?;
@@ -120,10 +135,19 @@ pub fn render(entry: &ServiceEntry, r: &Resolved) -> Result<String> {
             ),
             None => "None".into(),
         };
+        let permissions = match op.permissions.is_empty() {
+            true => "&[]",
+            false => &lists[&named(&op.permissions, &long)],
+        };
+        let resource = op
+            .resource
+            .strip_prefix("ResourceExtractor::Template(")
+            .and_then(|r| long.get(r.strip_suffix(')')?))
+            .map(|n| format!("ResourceExtractor::Template({n})"));
         writeln!(
             o,
-            "    OpMeta {{ name: {:?}, iam_action: IamAction({:?}), resource: {}, level: FidelityLevel::{}, lro: LroBehavior::{lro}, emits: &[{}], idempotency: {idem}, plane: Plane::{}, crud: {crud} }},",
-            op.name, op.iam_action, op.resource.strip_prefix("ResourceExtractor::Template(").and_then(|r| long.get(r.strip_suffix(')')?)).unwrap_or(&op.resource), op.level, emits.join(", "), cap(&op.plane)
+            "    OpMeta {{ name: {:?}, iam_action: IamAction({:?}), resource: {}, level: FidelityLevel::{}, lro: LroBehavior::{lro}, emits: &[{}], idempotency: {idem}, plane: Plane::{}, crud: {crud}, permissions: {permissions} }},",
+            op.name, op.iam_action, resource.as_deref().unwrap_or(&op.resource), op.level, emits.join(", "), cap(&op.plane)
         )?;
     }
     writeln!(o, "];\n")?;
@@ -174,6 +198,54 @@ pub fn render(entry: &ServiceEntry, r: &Resolved) -> Result<String> {
     }
     writeln!(o, "];")?;
     Ok(rustfmt(&o))
+}
+
+/// Longer templates make rustfmt give up on the item that holds them.
+const LONG: usize = 60;
+
+/// The list's Rust source, and the names for the templates in it that have to be hoisted.
+fn permissions(of: &[crate::resolve::ResolvedPermission]) -> (String, Vec<(String, String)>) {
+    let mut long = Vec::new();
+    let list: Vec<String> = of
+        .iter()
+        .map(|p| {
+            let check = match p.check.as_str() {
+                "if-sent" => "IfSent",
+                "deny-only" => "DenyOnly",
+                _ => "Always",
+            };
+            let context: Vec<String> = p
+                .context
+                .iter()
+                .map(|(k, v)| format!("({k:?}, {v:?})"))
+                .collect();
+            let resource = format!("{:?}", p.resource.as_deref().unwrap_or("*"));
+            if resource.len() > LONG {
+                let hash = resource.bytes().fold(0xcbf2_9ce4_8422_2325_u64, |h, b| {
+                    (h ^ u64::from(b)).wrapping_mul(0x0100_0000_01b3)
+                });
+                long.push((resource.clone(), format!("TEMPLATE_{hash:016X}")));
+            }
+            format!(
+                "Permission {{ action: IamAction({:?}), resource: {resource}, check: Check::{check}, context: &[{}] }}",
+                p.action,
+                context.join(", ")
+            )
+        })
+        .collect();
+    (format!("&[{}]", list.join(", ")), long)
+}
+
+/// [`permissions`] with the hoisted templates put by name.
+fn named(
+    of: &[crate::resolve::ResolvedPermission],
+    long: &std::collections::BTreeMap<String, String>,
+) -> String {
+    let (mut list, hoisted) = permissions(of);
+    for (literal, _) in hoisted {
+        list = list.replace(&literal, &long[&literal]);
+    }
+    list
 }
 
 pub fn rustfmt(src: &str) -> String {

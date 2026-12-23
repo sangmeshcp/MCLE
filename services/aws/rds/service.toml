@@ -31,9 +31,15 @@ custom = true
 level = "L2"
 
 [ops.CreateDBCluster]
-resource = "template:passing monitoring.rds.amazonaws.com {MonitoringRoleArn} for cluster:{DBClusterIdentifier}"
+resource = "template:cluster:{DBClusterIdentifier}"
 custom = true
 level = "L2"
+permissions = [
+  { action = "rds:CreateDBCluster" },
+  { action = "iam:PassRole", resource = "{MonitoringRoleArn}", check = "if-sent", context = { "iam:PassedToService" = "monitoring.rds.amazonaws.com" } },
+  { action = "iam:PassRole", resource = "arn:aws:iam::{account}:role/{DomainIAMRoleName}", check = "if-sent", context = { "iam:PassedToService" = "rds.amazonaws.com" } },
+  { action = "iam:PassRole", resource = "{AssociatedRoles[].RoleArn}", check = "if-sent", context = { "iam:PassedToService" = "rds.amazonaws.com" } },
+]
 
 [ops.CreateDBClusterParameterGroup]
 resource = "template:cluster-pg:{DBClusterParameterGroupName}"
@@ -46,14 +52,26 @@ custom = true
 level = "L2"
 
 [ops.CreateDBInstance]
-resource = "template:passing monitoring.rds.amazonaws.com {MonitoringRoleArn} for db:{DBInstanceIdentifier}"
+resource = "template:db:{DBInstanceIdentifier}"
 custom = true
 level = "L2"
+permissions = [
+  { action = "rds:CreateDBInstance" },
+  { action = "iam:PassRole", resource = "{MonitoringRoleArn}", check = "if-sent", context = { "iam:PassedToService" = "monitoring.rds.amazonaws.com" } },
+  { action = "iam:PassRole", resource = "arn:aws:iam::{account}:role/{DomainIAMRoleName}", check = "if-sent", context = { "iam:PassedToService" = "rds.amazonaws.com" } },
+  { action = "iam:PassRole", resource = "arn:aws:iam::{account}:instance-profile/{CustomIamInstanceProfile}", check = "if-sent", context = { "iam:PassedToService" = "ec2.amazonaws.com", "mcle:instance-profile" = "true" } },
+]
 
 [ops.CreateDBInstanceReadReplica]
-resource = "template:passing monitoring.rds.amazonaws.com {MonitoringRoleArn} for db:{DBInstanceIdentifier}"
+resource = "template:db:{DBInstanceIdentifier}"
 custom = true
 level = "L2"
+permissions = [
+  { action = "rds:CreateDBInstanceReadReplica" },
+  { action = "iam:PassRole", resource = "{MonitoringRoleArn}", check = "if-sent", context = { "iam:PassedToService" = "monitoring.rds.amazonaws.com" } },
+  { action = "iam:PassRole", resource = "arn:aws:iam::{account}:role/{DomainIAMRoleName}", check = "if-sent", context = { "iam:PassedToService" = "rds.amazonaws.com" } },
+  { action = "iam:PassRole", resource = "arn:aws:iam::{account}:instance-profile/{CustomIamInstanceProfile}", check = "if-sent", context = { "iam:PassedToService" = "ec2.amazonaws.com", "mcle:instance-profile" = "true" } },
+]
 
 [ops.CreateDBParameterGroup]
 resource = "template:pg:{DBParameterGroupName}"
@@ -165,9 +183,14 @@ custom = true
 level = "L2"
 
 [ops.ModifyDBCluster]
-resource = "template:passing monitoring.rds.amazonaws.com {MonitoringRoleArn} for cluster:{DBClusterIdentifier}"
+resource = "template:cluster:{DBClusterIdentifier}"
 custom = true
 level = "L2"
+permissions = [
+  { action = "rds:ModifyDBCluster" },
+  { action = "iam:PassRole", resource = "{MonitoringRoleArn}", check = "if-sent", context = { "iam:PassedToService" = "monitoring.rds.amazonaws.com" } },
+  { action = "iam:PassRole", resource = "arn:aws:iam::{account}:role/{DomainIAMRoleName}", check = "if-sent", context = { "iam:PassedToService" = "rds.amazonaws.com" } },
+]
 
 [ops.ModifyDBClusterParameterGroup]
 resource = "template:cluster-pg:{DBClusterParameterGroupName}"
@@ -175,9 +198,14 @@ custom = true
 level = "L2"
 
 [ops.ModifyDBInstance]
-resource = "template:passing monitoring.rds.amazonaws.com {MonitoringRoleArn} for db:{DBInstanceIdentifier}"
+resource = "template:db:{DBInstanceIdentifier}"
 custom = true
 level = "L2"
+permissions = [
+  { action = "rds:ModifyDBInstance" },
+  { action = "iam:PassRole", resource = "{MonitoringRoleArn}", check = "if-sent", context = { "iam:PassedToService" = "monitoring.rds.amazonaws.com" } },
+  { action = "iam:PassRole", resource = "arn:aws:iam::{account}:role/{DomainIAMRoleName}", check = "if-sent", context = { "iam:PassedToService" = "rds.amazonaws.com" } },
+]
 
 [ops.ModifyDBParameterGroup]
 resource = "template:pg:{DBParameterGroupName}"

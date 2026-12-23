@@ -1,12 +1,19 @@
 [service]
 cloud = "azure"
 name = "entra"
-display = "Entra ID (token and discovery endpoints)"
+display = "Entra ID (tokens, discovery and sign-in)"
 tier = "T0"
-engines = []
+engines = ["directory"]
 owners = ["@mcle/azure"]
 facade = "custom"
 protocol = "rest"
+known_gaps = [
+  "A client id that is not a registered application gets an app-only token for any non-empty secret",
+  "Registered applications use client secrets only: certificates and federated credentials are refused",
+  "No consent, multi-tenant apps, conditional access, MFA, or account lockout; `response_mode` is `query` only",
+  "Redirect URIs match exactly, including the port of a loopback address",
+  "User sign-in grants the OIDC scopes, `User.Read` and `<app>/.default` only",
+]
 
 [service.api]
 source = "MCLE-authored"
@@ -24,6 +31,12 @@ custom = true
 [ops.openidConfigurationV1]
 custom = true
 
+[ops.keys]
+custom = true
+
+[ops.keysV1]
+custom = true
+
 [ops.instanceDiscovery]
 custom = true
 
@@ -31,4 +44,22 @@ custom = true
 custom = true
 
 [ops.tokenV1]
+custom = true
+
+[ops.authorize]
+custom = true
+
+[ops.authorizeSubmit]
+custom = true
+
+[ops.deviceCode]
+custom = true
+
+[ops.deviceLogin]
+custom = true
+
+[ops.deviceLoginSubmit]
+custom = true
+
+[ops.userinfo]
 custom = true

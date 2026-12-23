@@ -87,6 +87,25 @@ fn request_host(input: &OpInput) -> String {
         .to_ascii_lowercase()
 }
 
+/// A binary-mode CloudEvent request in the shape the event runtime takes.
+fn cloud_event(input: &OpInput) -> Bytes {
+    let mut event = serde_json::Map::new();
+    for attribute in ["specversion", "id", "source", "type", "time", "subject"] {
+        if let Some(v) = input.header(&format!("ce-{attribute}")) {
+            event.insert(attribute.into(), json!(v));
+        }
+    }
+    event.insert(
+        "datacontenttype".into(),
+        json!(input.header("content-type")),
+    );
+    event.insert(
+        "data".into(),
+        serde_json::from_slice(&input.raw).unwrap_or(Value::Null),
+    );
+    Bytes::from(json!({ "event": event }).to_string())
+}
+
 /// `us-central1` → `uc`, as in `*-uc.a.run.app`.
 fn region_code(region: &str) -> String {
     region.split('-').filter_map(|p| p.chars().next()).collect()
@@ -309,7 +328,13 @@ impl CloudFunctions {
             ));
         };
         let url = format!("https://{host}{path}");
-        let inv = self.invocation(ctx, &rec, mcle_runtime::http::request(input, &url, &route))?;
+        // An event function takes a CloudEvent sent over HTTP as the event, as the Functions
+        // Framework does.
+        let payload = match input.header("ce-type") {
+            Some(_) if rec.body["eventTrigger"].is_object() => cloud_event(input),
+            _ => mcle_runtime::http::request(input, &url, &route),
+        };
+        let inv = self.invocation(ctx, &rec, payload)?;
         let out = Functions::global()
             .invoke_in(self.origin(&ctx.sandbox), &inv)
             .await;

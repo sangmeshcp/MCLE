@@ -39,6 +39,7 @@ pub static OPS: [OpMeta; 7] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.workloadIdentityPools.getAllowedLocations",
@@ -50,6 +51,7 @@ pub static OPS: [OpMeta; 7] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.serviceAccounts.generateAccessToken",
@@ -63,6 +65,7 @@ pub static OPS: [OpMeta; 7] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.serviceAccounts.generateIdToken",
@@ -76,6 +79,7 @@ pub static OPS: [OpMeta; 7] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.serviceAccounts.getAllowedLocations",
@@ -89,6 +93,7 @@ pub static OPS: [OpMeta; 7] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.serviceAccounts.signBlob",
@@ -102,6 +107,7 @@ pub static OPS: [OpMeta; 7] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.serviceAccounts.signJwt",
@@ -115,6 +121,7 @@ pub static OPS: [OpMeta; 7] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

@@ -27,12 +27,10 @@ SUB = "00000000-0000-0000-0000-000000000000"
 # (boto3 service, operation, arguments, service the report names)
 UNMODELLED = [
     ("appsync", "list_graphql_apis", {}, "appsync"),
-    ("scheduler", "list_schedules", {}, "scheduler"),
-    ("pipes", "list_pipes", {}, "pipes"),
-    ("kafka", "list_clusters", {}, "kafka"),
+    ("glue", "get_databases", {}, "glue"),
     ("opensearch", "list_domain_names", {}, "es"),
     ("athena", "list_work_groups", {}, "athena"),
-    ("bedrock", "list_foundation_models", {}, "bedrock"),
+    ("rekognition", "list_collections", {}, "rekognition"),
     ("efs", "describe_file_systems", {}, "elasticfilesystem"),
     ("elb", "describe_load_balancers", {}, "elb"),
 ]
@@ -76,7 +74,7 @@ def test_document_databases_still_answer_as_rds(mcle):
 STRICT_SCRIPT = """
 import os, urllib.error, urllib.request
 import boto3
-for service, op in [("scheduler", "list_schedules"), ("elb", "describe_load_balancers")]:
+for service, op in [("glue", "get_databases"), ("elb", "describe_load_balancers")]:
     try:
         getattr(boto3.client(service), op)()
     except Exception as e:
@@ -96,7 +94,7 @@ def test_strict_run_fails_on_unmodelled_services(tmp_path):
                           sys.executable, "-c", STRICT_SCRIPT], env=env, capture_output=True, text=True, timeout=120)
     assert run.returncode == 10, run.stdout + run.stderr
     violations = json.loads((tmp_path / "report.json").read_text())["violations"]
-    assert [v.split("/")[1] for v in violations] == ["elb", "scheduler", "managedkafka"]
+    assert [v.split("/")[1] for v in violations] == ["elb", "glue", "managedkafka"]
 
 
 def test_an_unserved_grpc_method_raises_unimplemented(mcle):

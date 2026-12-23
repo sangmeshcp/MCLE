@@ -19,17 +19,29 @@ plane = "control"
 [ops.CreateStack]
 custom = true
 level = "L2"
-resource = "template:passing cloudformation.amazonaws.com {RoleARN} for {StackName}"
+resource = "template:{StackName}"
+permissions = [
+  { action = "cloudformation:CreateStack" },
+  { action = "iam:PassRole", resource = "{RoleARN}", check = "if-sent", context = { "iam:PassedToService" = "cloudformation.amazonaws.com" } },
+]
 
 [ops.UpdateStack]
 custom = true
 level = "L2"
-resource = "template:passing cloudformation.amazonaws.com {RoleARN} for {StackName}"
+resource = "template:{StackName}"
+permissions = [
+  { action = "cloudformation:UpdateStack" },
+  { action = "iam:PassRole", resource = "{RoleARN}", check = "if-sent", context = { "iam:PassedToService" = "cloudformation.amazonaws.com" } },
+]
 
 [ops.DeleteStack]
 custom = true
 level = "L2"
-resource = "template:passing cloudformation.amazonaws.com {RoleARN} for {StackName}"
+resource = "template:{StackName}"
+permissions = [
+  { action = "cloudformation:DeleteStack" },
+  { action = "iam:PassRole", resource = "{RoleARN}", check = "if-sent", context = { "iam:PassedToService" = "cloudformation.amazonaws.com" } },
+]
 
 [ops.DescribeStacks]
 custom = true
@@ -76,7 +88,11 @@ level = "L2"
 [ops.CreateChangeSet]
 custom = true
 level = "L2"
-resource = "template:passing cloudformation.amazonaws.com {RoleARN} for {StackName}"
+resource = "template:{StackName}"
+permissions = [
+  { action = "cloudformation:CreateChangeSet" },
+  { action = "iam:PassRole", resource = "{RoleARN}", check = "if-sent", context = { "iam:PassedToService" = "cloudformation.amazonaws.com" } },
+]
 
 [ops.DescribeChangeSet]
 custom = true
@@ -114,7 +130,11 @@ resource = "body:StackName"
 [ops.ContinueUpdateRollback]
 custom = true
 level = "L2"
-resource = "template:passing cloudformation.amazonaws.com {RoleARN} for {StackName}"
+resource = "template:{StackName}"
+permissions = [
+  { action = "cloudformation:ContinueUpdateRollback" },
+  { action = "iam:PassRole", resource = "{RoleARN}", check = "if-sent", context = { "iam:PassedToService" = "cloudformation.amazonaws.com" } },
+]
 
 [ops.UpdateTerminationProtection]
 custom = true

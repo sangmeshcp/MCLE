@@ -263,9 +263,14 @@ crud = "bucket:read"
 level = "L2"
 
 [ops.PutBucketReplication]
+resource = "path:Bucket"
 iam_action = "s3:PutReplicationConfiguration"
 crud = "bucket:update"
 level = "L2"
+permissions = [
+  { action = "s3:PutReplicationConfiguration" },
+  { action = "iam:PassRole", resource = "{ReplicationConfiguration.Role}", check = "if-sent", context = { "iam:PassedToService" = "s3.amazonaws.com" } },
+]
 
 [ops.DeleteBucketReplication]
 iam_action = "s3:PutReplicationConfiguration"
@@ -338,6 +343,10 @@ resource = "template:{Bucket}/{Key}"
 custom = true
 level = "L2"
 plane = "data"
+permissions = [
+  { action = "s3:PutObject" },
+  { action = "s3:GetObject", resource = "{copy-source}", check = "if-sent" },
+]
 
 [ops.CopyObject]
 path = "/{Bucket}/{Key+}?x-amz-copy-source"
@@ -345,6 +354,10 @@ resource = "template:{Bucket}/{Key}"
 custom = true
 level = "L2"
 plane = "data"
+permissions = [
+  { action = "s3:PutObject" },
+  { action = "s3:GetObject", resource = "{copy-source}", check = "if-sent" },
+]
 
 [ops.GetObject]
 resource = "template:{Bucket}/{Key}"
@@ -421,6 +434,10 @@ resource = "template:{Bucket}/{Key}"
 custom = true
 level = "L2"
 plane = "data"
+permissions = [
+  { action = "s3:PutObject" },
+  { action = "s3:GetObject", resource = "{copy-source}", check = "if-sent" },
+]
 
 [ops.UploadPartCopy]
 path = "/{Bucket}/{Key+}?x-amz-copy-source"
@@ -428,6 +445,10 @@ resource = "template:{Bucket}/{Key}"
 custom = true
 level = "L2"
 plane = "data"
+permissions = [
+  { action = "s3:PutObject" },
+  { action = "s3:GetObject", resource = "{copy-source}", check = "if-sent" },
+]
 
 [ops.CompleteMultipartUpload]
 iam_action = "s3:PutObject"

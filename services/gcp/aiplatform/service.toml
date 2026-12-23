@@ -1,0 +1,45 @@
+[service]
+cloud = "gcp"
+name = "aiplatform"
+display = "Vertex AI (publisher models)"
+tier = "T1"
+engines = ["aigateway"]
+owners = ["@mcle/gcp"]
+facade = "custom"
+known_gaps = [
+  "No model runs: without `MCLE_AI_URL` or a scripted rule the answer is a stub that depends only on the request, so nothing about model quality or behaviour can be tested",
+  "Token counts are estimates from the length of the text",
+  "Streams are built in full before the first byte is sent, so their timing is not incremental",
+  "Only Google publisher models (gemini and text embedding); no tuned models, endpoints, partner models, safety settings, grounding, context caching, batches or media input",
+  "Only the REST API; gRPC clients are not served",
+]
+
+[service.api]
+source = "googleapis/google-api-go-client@f47c67b334d2c724c5e841ed58d9d1eed5d3efc8 (aiplatform/v1, publisher model methods)"
+format = "discovery"
+spec = "specs/gcp/api/aiplatform.v1.json"
+version = "v1"
+
+[defaults]
+level = "L0"
+plane = "data"
+
+[ops."projects.locations.publishers.models.generateContent"]
+custom = true
+level = "L2"
+iam_action = "aiplatform.endpoints.predict"
+
+[ops."projects.locations.publishers.models.streamGenerateContent"]
+custom = true
+level = "L2"
+iam_action = "aiplatform.endpoints.predict"
+
+[ops."projects.locations.publishers.models.predict"]
+custom = true
+level = "L2"
+iam_action = "aiplatform.endpoints.predict"
+
+[ops."projects.locations.publishers.models.countTokens"]
+custom = true
+level = "L2"
+iam_action = "aiplatform.endpoints.predict"

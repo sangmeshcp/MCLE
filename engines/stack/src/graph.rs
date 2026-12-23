@@ -469,10 +469,11 @@ impl StackEngine {
             let stopping =
                 stop_on_failure && (!failed.is_empty() || s.cancel && phase == Phase::Deploy);
             let mut settled = true;
-            while settled && !stopping && calls.len() < PARALLEL {
+            let mut due = Vec::new();
+            while settled && !stopping && calls.len() + due.len() < PARALLEL {
                 settled = false;
                 for slot in &slots {
-                    if calls.len() >= PARALLEL {
+                    if calls.len() + due.len() >= PARALLEL {
                         break;
                     }
                     if started.contains(slot)
@@ -485,16 +486,7 @@ impl StackEngine {
                     match self.prepare(sb, s, slot, template, phase) {
                         Some((provider, call)) => {
                             let Some(r) = read(s, slot) else { continue };
-                            let cx = self.cx(sb, s, r);
-                            let (t, key) = (template.clone(), slot.clone());
-                            let resume = matches!(call, Call::Resume(_));
-                            let after = resume.then_some(std::time::Duration::ZERO);
-                            let handle = calls.spawn(async move {
-                                (key, perform(provider, t, cx, call, after).await)
-                            });
-                            if resume {
-                                waiting.insert(slot.clone(), handle);
-                            }
+                            due.push((slot.clone(), provider, self.cx(sb, s, r), call));
                         }
                         None => {
                             settled = true;
@@ -511,7 +503,8 @@ impl StackEngine {
                     break;
                 }
             }
-            // Calls issued after this write are known to have been issued if it survives.
+            // Recorded as issued before the call is made: state exported or restarted in between
+            // must not take what the call made for someone else's.
             for slot in &started {
                 if let Some(r) = state(s, slot) {
                     if r.action.is_some() {
@@ -521,6 +514,16 @@ impl StackEngine {
             }
             if !self.save(sb, s) {
                 return None;
+            }
+            for (slot, provider, cx, call) in due {
+                let (t, key) = (template.clone(), slot.clone());
+                let resume = matches!(call, Call::Resume(_));
+                let after = resume.then_some(std::time::Duration::ZERO);
+                let handle =
+                    calls.spawn(async move { (key, perform(provider, t, cx, call, after).await) });
+                if resume {
+                    waiting.insert(slot, handle);
+                }
             }
             if stop_on_failure && (!failed.is_empty() || s.cancel && phase == Phase::Deploy) {
                 // Waits could outlast the operation; calls in flight are let finish.
@@ -618,57 +621,58 @@ impl StackEngine {
         let Some(failed) = self.walk(sb, s, slots, template, Phase::Deploy).await else {
             return false;
         };
-        let mut failure = (!failed.is_empty()).then(|| {
-            let names: Vec<&str> = failed
-                .iter()
-                .filter_map(|x| read(s, x).map(|r| r.decl.logical_id.as_str()))
-                .collect();
-            format!(
-                "The following resource(s) failed to {}: [{}]. ",
-                if creating { "create" } else { "update" },
-                names.join(", ")
-            )
-        });
-        if failure.is_none() && s.cancel {
-            failure = Some("User Initiated".into());
-        }
-        if failure.is_none() {
-            match template
-                .outputs(&physicals(s))
-                .and_then(|o| self.exportable(sb, s, o))
-            {
-                Ok(outputs) => s.outputs = outputs,
-                Err(e) => failure = Some(e.message),
-            }
-        }
-        match failure {
-            None if creating => {
-                self.status(sb, s, StackStatus::CreateComplete, "");
-                s.on_failure = None;
-            }
-            None => {
-                let declared: BTreeSet<String> =
-                    decls.iter().map(|d| d.logical_id.clone()).collect();
-                let gone: Vec<String> = s
-                    .resources
-                    .keys()
-                    .filter(|k| !declared.contains(*k))
-                    .cloned()
+        self.conclude(sb, s, |s| {
+            let mut failure = (!failed.is_empty()).then(|| {
+                let names: Vec<&str> = failed
+                    .iter()
+                    .filter_map(|x| read(s, x).map(|r| r.decl.logical_id.as_str()))
                     .collect();
-                for id in gone {
-                    if let Some(mut r) = s.resources.remove(&id) {
-                        r.policy = r.decl.deletion;
-                        s.cleanup.push(r);
-                    }
-                }
-                for r in &mut s.cleanup {
-                    r.reset_call();
-                }
-                self.status(sb, s, StackStatus::UpdateCompleteCleanupInProgress, "");
+                format!(
+                    "The following resource(s) failed to {}: [{}]. ",
+                    if creating { "create" } else { "update" },
+                    names.join(", ")
+                )
+            });
+            if failure.is_none() && s.cancel {
+                failure = Some("User Initiated".into());
             }
-            Some(reason) => self.give_up(sb, s, creating, reason),
-        }
-        self.save(sb, s)
+            if failure.is_none() {
+                match template
+                    .outputs(&physicals(s))
+                    .and_then(|o| self.exportable(sb, s, o))
+                {
+                    Ok(outputs) => s.outputs = outputs,
+                    Err(e) => failure = Some(e.message),
+                }
+            }
+            match failure {
+                None if creating => {
+                    self.status(sb, s, StackStatus::CreateComplete, "");
+                    s.on_failure = None;
+                }
+                None => {
+                    let declared: BTreeSet<String> =
+                        decls.iter().map(|d| d.logical_id.clone()).collect();
+                    let gone: Vec<String> = s
+                        .resources
+                        .keys()
+                        .filter(|k| !declared.contains(*k))
+                        .cloned()
+                        .collect();
+                    for id in gone {
+                        if let Some(mut r) = s.resources.remove(&id) {
+                            r.policy = r.decl.deletion;
+                            s.cleanup.push(r);
+                        }
+                    }
+                    for r in &mut s.cleanup {
+                        r.reset_call();
+                    }
+                    self.status(sb, s, StackStatus::UpdateCompleteCleanupInProgress, "");
+                }
+                Some(reason) => self.give_up(sb, s, creating, reason),
+            }
+        })
     }
 
     /// Checks the export names of new outputs against other stacks and their importers.

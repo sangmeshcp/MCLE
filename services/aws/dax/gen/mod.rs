@@ -40,19 +40,32 @@ pub mod op {
     pub const UPDATE_SUBNET_GROUP: OpId = OpId(20);
 }
 
+const PERMISSIONS_0: &[Permission] = &[
+    Permission {
+        action: IamAction("dax:CreateCluster"),
+        resource: "cache/{ClusterName}",
+        check: Check::Always,
+        context: &[],
+    },
+    Permission {
+        action: IamAction("iam:PassRole"),
+        resource: "{IamRoleArn}",
+        check: Check::IfSent,
+        context: &[("iam:PassedToService", "dax.amazonaws.com")],
+    },
+];
 pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "CreateCluster",
         iam_action: IamAction("dax:CreateCluster"),
-        resource: ResourceExtractor::Template(
-            "passing dax.amazonaws.com {IamRoleArn} for cache/{ClusterName}",
-        ),
+        resource: ResourceExtractor::Template("cache/{ClusterName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: PERMISSIONS_0,
     },
     OpMeta {
         name: "CreateParameterGroup",
@@ -64,6 +77,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateSubnetGroup",
@@ -75,6 +89,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DecreaseReplicationFactor",
@@ -86,6 +101,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteCluster",
@@ -97,6 +113,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteParameterGroup",
@@ -108,6 +125,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteSubnetGroup",
@@ -119,6 +137,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeClusters",
@@ -130,6 +149,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeDefaultParameters",
@@ -141,6 +161,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeEvents",
@@ -152,6 +173,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeParameterGroups",
@@ -163,6 +185,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeParameters",
@@ -174,6 +197,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeSubnetGroups",
@@ -185,6 +209,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "IncreaseReplicationFactor",
@@ -196,6 +221,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListTags",
@@ -207,6 +233,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RebootNode",
@@ -218,6 +245,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "TagResource",
@@ -229,6 +257,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UntagResource",
@@ -240,6 +269,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateCluster",
@@ -251,6 +281,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateParameterGroup",
@@ -262,6 +293,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateSubnetGroup",
@@ -273,6 +305,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

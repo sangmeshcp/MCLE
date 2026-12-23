@@ -14,7 +14,7 @@ use mcle_engine_log::{Config, LogEngine, LogError, NewRecord};
 use mcle_sdk::{Host, SandboxId, WireServer};
 use serde_json::{json, Value};
 use std::sync::atomic::{AtomicI64, Ordering};
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
 use std::time::Duration;
 use time::OffsetDateTime;
 use tokio::io::{AsyncRead, AsyncReadExt, AsyncWrite, AsyncWriteExt};
@@ -44,6 +44,32 @@ const UNSUPPORTED_COMPRESSION_TYPE: i16 = 76;
 
 /// Maps a SASL user name (e.g. a sandbox access key) to a sandbox.
 pub type Resolver = Arc<dyn Fn(&str) -> Option<SandboxId> + Send + Sync>;
+
+/// Where the listener of one host accepts clients.
+#[derive(Clone)]
+pub struct Listening {
+    pub address: String,
+    /// The same port also takes TLS.
+    pub tls: bool,
+}
+
+/// Listeners by the state store of the host they serve, which tells servers in one process
+/// apart.
+static LISTENING: Mutex<Vec<(usize, Listening)>> = Mutex::new(Vec::new());
+
+fn host_key(host: &Host) -> usize {
+    Arc::as_ptr(&host.state).cast::<()>() as usize
+}
+
+/// The listener serving `host`, for control planes that hand out its address.
+pub fn listening(host: &Host) -> Option<Listening> {
+    let key = host_key(host);
+    let all = LISTENING.lock().unwrap_or_else(|p| p.into_inner());
+    all.iter()
+        .rev()
+        .find(|(k, _)| *k == key)
+        .map(|(_, l)| l.clone())
+}
 
 pub struct KafkaServer {
     host: Host,
@@ -114,6 +140,18 @@ impl WireServer for KafkaServer {
 
     async fn serve(&self, listener: std::net::TcpListener) -> Result<(), String> {
         listener.set_nonblocking(true).map_err(|e| e.to_string())?;
+        let local = listener.local_addr().map_err(|e| e.to_string())?;
+        let at = self
+            .advertised
+            .clone()
+            .unwrap_or_else(|| local.ip().to_string());
+        LISTENING.lock().unwrap_or_else(|p| p.into_inner()).push((
+            host_key(&self.host),
+            Listening {
+                address: format!("{at}:{}", local.port()),
+                tls: self.tls.is_some(),
+            },
+        ));
         let l = tokio::net::TcpListener::from_std(listener).map_err(|e| e.to_string())?;
         let broker = Arc::new(Broker {
             logs: LogEngine::new(&self.host),

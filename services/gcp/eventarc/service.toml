@@ -1,0 +1,59 @@
+[service]
+cloud = "gcp"
+name = "eventarc"
+display = "Eventarc"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/gcp"]
+facade = "custom"
+known_gaps = [
+    "Events come from Pub/Sub publishes and Cloud Storage object changes; Firestore, audit log and channel triggers are rejected.",
+    "Destinations are Cloud Functions, named directly or as their Cloud Run service; other destinations are rejected.",
+    "A delivery still being retried when MCLE stops is not repeated after a restart.",
+]
+
+[service.api]
+source = "googleapis/google-api-go-client@1be593613920c8bef887e96e1a82e9a97398628c (eventarc/v1)"
+format = "discovery"
+spec = "specs/gcp/api/eventarc.v1.json"
+version = "v1"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[crud.resources.trigger]
+parent_template = "projects/{projectsId}/locations/{locationsId}"
+collection = "triggers"
+id_query = "triggerId"
+id_param = "triggersId"
+list_field = "triggers"
+lro = "true"
+lro_type = "type.googleapis.com/google.cloud.eventarc.v1.Trigger"
+lro_metadata_type = "type.googleapis.com/google.cloud.eventarc.v1.OperationMetadata"
+create_time = "createTime"
+
+[ops."projects.locations.triggers.create"]
+crud = "trigger:create"
+iam_action = "eventarc.triggers.create"
+level = "L2"
+
+[ops."projects.locations.triggers.get"]
+crud = "trigger:read"
+iam_action = "eventarc.triggers.get"
+level = "L2"
+
+[ops."projects.locations.triggers.list"]
+crud = "trigger:list"
+iam_action = "eventarc.triggers.list"
+level = "L2"
+
+[ops."projects.locations.triggers.patch"]
+crud = "trigger:update"
+iam_action = "eventarc.triggers.update"
+level = "L2"
+
+[ops."projects.locations.triggers.delete"]
+crud = "trigger:delete"
+iam_action = "eventarc.triggers.delete"
+level = "L2"

@@ -246,6 +246,35 @@ pub fn gunzip(data: &[u8], limit: usize) -> Result<Vec<u8>, String> {
     inflate(data.get(p..).ok_or("truncated gzip header")?, limit)
 }
 
+fn crc32(data: &[u8]) -> u32 {
+    let mut table = [0u32; 256];
+    for (n, slot) in table.iter_mut().enumerate() {
+        *slot = (0..8).fold(n as u32, |c, _| (c >> 1) ^ (0xedb8_8320 * (c & 1)));
+    }
+    !data.iter().fold(!0u32, |c, b| {
+        table[((c ^ u32::from(*b)) & 0xff) as usize] ^ (c >> 8)
+    })
+}
+
+/// A gzip member holding `data` in stored blocks: valid for any reader, but no smaller.
+pub fn gzip_stored(data: &[u8]) -> Vec<u8> {
+    let mut out = vec![0x1f, 0x8b, 8, 0, 0, 0, 0, 0, 0, 0xff];
+    let mut chunks = data.chunks(0xffff).peekable();
+    if chunks.peek().is_none() {
+        out.extend([1, 0, 0, 0xff, 0xff]);
+    }
+    while let Some(c) = chunks.next() {
+        let len = c.len() as u16;
+        out.push(u8::from(chunks.peek().is_none()));
+        out.extend(len.to_le_bytes());
+        out.extend((!len).to_le_bytes());
+        out.extend(c);
+    }
+    out.extend(crc32(data).to_le_bytes());
+    out.extend((data.len() as u32).to_le_bytes());
+    out
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -262,6 +291,15 @@ mod tests {
         let stored = [0x01, 0x03, 0x00, 0xfc, 0xff, b'a', b'b', b'c'];
         assert_eq!(inflate(&stored, 10).unwrap(), b"abc");
         assert!(inflate(&stored, 2).is_err());
+    }
+
+    #[test]
+    fn stored_members_read_back() {
+        assert_eq!(crc32(b"123456789"), 0xcbf4_3926);
+        for n in [0, 1, 0xffff, 0x10000, 200_000] {
+            let data = vec![7u8; n];
+            assert_eq!(gunzip(&gzip_stored(&data), n + 1), Ok(data));
+        }
     }
 
     #[test]

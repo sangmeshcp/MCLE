@@ -30,6 +30,28 @@ pub struct Outcome {
 pub struct Explain {
     pub request: AuthzRequest,
     pub outcome: Outcome,
+    /// The other checks of the same request, when it needed several.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub also: Vec<Explain>,
+}
+
+fn judged(request: AuthzRequest, decision: Decision, mode: IamMode) -> Explain {
+    let allow = decision.is_allow();
+    let label = match (mode, allow) {
+        (IamMode::Off, _) => "off",
+        (_, true) => "allow",
+        (IamMode::Enforce, false) => "deny",
+        (_, false) => "would-deny",
+    };
+    Explain {
+        request,
+        outcome: Outcome {
+            decision,
+            blocked: !allow && mode == IamMode::Enforce,
+            label: label.into(),
+        },
+        also: Vec::new(),
+    }
 }
 
 pub trait PolicySource: Send + Sync {
@@ -80,13 +102,63 @@ impl IamEngine {
     }
 
     pub fn authorize(&self, request_id: &str, req: AuthzRequest) -> Outcome {
+        let entry = self.evaluate(req);
+        let outcome = entry.outcome.clone();
+        self.remember(request_id, entry);
+        outcome
+    }
+
+    /// Evaluates every check one request needs and records them together. The answer is the
+    /// first refusal, or else the first check, and its index.
+    ///
+    /// `requests` must not be empty.
+    pub fn authorize_all(&self, request_id: &str, requests: Vec<AuthzRequest>) -> (Outcome, usize) {
+        let mut checks: Vec<Explain> = requests.into_iter().map(|r| self.evaluate(r)).collect();
+        if checks.is_empty() {
+            let refused = Outcome {
+                decision: Decision::Deny {
+                    reason: "nothing was checked".into(),
+                    matched: vec![],
+                },
+                blocked: true,
+                label: "deny".into(),
+            };
+            return (refused, 0);
+        }
+        let at = checks
+            .iter()
+            .position(|c| !c.outcome.decision.is_allow())
+            .unwrap_or(0);
+        let mut entry = checks.remove(at);
+        entry.also = checks;
+        let outcome = entry.outcome.clone();
+        self.remember(request_id, entry);
+        (outcome, at)
+    }
+
+    /// Records a refusal made without asking an evaluator.
+    pub fn refuse(&self, request_id: &str, req: AuthzRequest, reason: String) -> Outcome {
         let mode = self.mode();
-        let outcome = if mode == IamMode::Off {
-            Outcome {
-                decision: Decision::Allow { matched: vec![] },
-                blocked: false,
-                label: "off".into(),
-            }
+        let decision = match mode {
+            IamMode::Off => Decision::Allow { matched: vec![] },
+            _ => Decision::Deny {
+                reason,
+                matched: vec![],
+            },
+        };
+        let entry = judged(req, decision, mode);
+        if !entry.outcome.decision.is_allow() {
+            self.find(&entry);
+        }
+        let outcome = entry.outcome.clone();
+        self.remember(request_id, entry);
+        outcome
+    }
+
+    fn evaluate(&self, req: AuthzRequest) -> Explain {
+        let mode = self.mode();
+        let decision = if mode == IamMode::Off {
+            Decision::Allow { matched: vec![] }
         } else {
             let ev = self
                 .evaluators
@@ -99,30 +171,25 @@ impl IamEngine {
                     policies.policies.extend(s.policies(&req).policies);
                 }
             }
-            let decision = match ev {
+            match ev {
                 Some(e) => e.evaluate(&req, &policies),
                 None => AllowAll(req.cloud.clone()).evaluate(&req, &policies),
-            };
-            let allow = decision.is_allow();
-            Outcome {
-                decision,
-                blocked: !allow && mode == IamMode::Enforce,
-                label: match (allow, mode) {
-                    (true, _) => "allow".into(),
-                    (false, IamMode::Enforce) => "deny".into(),
-                    (false, _) => "would-deny".into(),
-                },
             }
         };
-        let entry = Explain {
-            request: req,
-            outcome: outcome.clone(),
-        };
-        if !outcome.decision.is_allow() {
-            if let Ok(mut f) = self.findings.lock() {
-                f.push(entry.clone());
-            }
+        let entry = judged(req, decision, mode);
+        if !entry.outcome.decision.is_allow() {
+            self.find(&entry);
         }
+        entry
+    }
+
+    fn find(&self, entry: &Explain) {
+        if let Ok(mut f) = self.findings.lock() {
+            f.push(entry.clone());
+        }
+    }
+
+    fn remember(&self, request_id: &str, entry: Explain) {
         if let Ok(mut g) = self.explain.lock() {
             let (order, map) = &mut *g;
             order.push_back(request_id.to_string());
@@ -133,7 +200,6 @@ impl IamEngine {
                 }
             }
         }
-        outcome
     }
 
     pub fn explain(&self, request_id: &str) -> Option<Explain> {
@@ -190,6 +256,38 @@ mod tests {
         e.set_mode(IamMode::Off);
         assert_eq!(e.authorize("r3", req()).label, "off");
         assert_eq!(e.explain("r2").unwrap().outcome.label, "deny");
+    }
+
+    #[test]
+    fn several_checks_are_recorded_together() {
+        struct Only(&'static str);
+        impl AuthzEvaluator for Only {
+            fn cloud(&self) -> CloudId {
+                CloudId::AWS
+            }
+            fn evaluate(&self, r: &AuthzRequest, _p: &PolicySet) -> Decision {
+                match r.action == self.0 {
+                    true => Decision::Allow { matched: vec![] },
+                    false => Decision::Deny {
+                        reason: "implicit".into(),
+                        matched: vec![],
+                    },
+                }
+            }
+        }
+        let e = IamEngine::new(IamMode::Enforce);
+        e.register(Arc::new(Only("s3:GetObject")));
+        let put = AuthzRequest {
+            action: "s3:PutObject".into(),
+            ..req()
+        };
+        let (o, at) = e.authorize_all("r", vec![req(), put]);
+        assert!(o.blocked && at == 1);
+        let explained = e.explain("r").unwrap();
+        assert_eq!(explained.request.action, "s3:PutObject");
+        assert_eq!(explained.also.len(), 1);
+        assert!(explained.also[0].outcome.decision.is_allow());
+        assert!(e.authorize_all("none", vec![]).0.blocked);
     }
 
     #[test]

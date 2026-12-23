@@ -81,6 +81,7 @@ pub static OPS: [OpMeta; 51] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "AddTags",
@@ -92,6 +93,7 @@ pub static OPS: [OpMeta; 51] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "AddTrustStoreRevocations",
@@ -103,6 +105,7 @@ pub static OPS: [OpMeta; 51] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateListener",
@@ -117,6 +120,7 @@ pub static OPS: [OpMeta; 51] = [
             resource: "listener",
             verb: CrudVerb::Create,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "CreateLoadBalancer",
@@ -131,6 +135,7 @@ pub static OPS: [OpMeta; 51] = [
             resource: "load_balancer",
             verb: CrudVerb::Create,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "CreateRule",
@@ -145,6 +150,7 @@ pub static OPS: [OpMeta; 51] = [
             resource: "rule",
             verb: CrudVerb::Create,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "CreateTargetGroup",
@@ -159,6 +165,7 @@ pub static OPS: [OpMeta; 51] = [
             resource: "target_group",
             verb: CrudVerb::Create,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "CreateTrustStore",
@@ -170,6 +177,7 @@ pub static OPS: [OpMeta; 51] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteListener",
@@ -184,6 +192,7 @@ pub static OPS: [OpMeta; 51] = [
             resource: "listener",
             verb: CrudVerb::Delete,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteLoadBalancer",
@@ -198,6 +207,7 @@ pub static OPS: [OpMeta; 51] = [
             resource: "load_balancer",
             verb: CrudVerb::Delete,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteRule",
@@ -212,6 +222,7 @@ pub static OPS: [OpMeta; 51] = [
             resource: "rule",
             verb: CrudVerb::Delete,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteSharedTrustStoreAssociation",
@@ -223,6 +234,7 @@ pub static OPS: [OpMeta; 51] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteTargetGroup",
@@ -237,6 +249,7 @@ pub static OPS: [OpMeta; 51] = [
             resource: "target_group",
             verb: CrudVerb::Delete,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteTrustStore",
@@ -248,6 +261,7 @@ pub static OPS: [OpMeta; 51] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeregisterTargets",
@@ -259,6 +273,7 @@ pub static OPS: [OpMeta; 51] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeAccountLimits",
@@ -270,6 +285,7 @@ pub static OPS: [OpMeta; 51] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeCapacityReservation",
@@ -281,6 +297,7 @@ pub static OPS: [OpMeta; 51] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeListenerAttributes",
@@ -295,6 +312,7 @@ pub static OPS: [OpMeta; 51] = [
             resource: "listener",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeListenerCertificates",
@@ -306,6 +324,7 @@ pub static OPS: [OpMeta; 51] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeListeners",
@@ -320,6 +339,7 @@ pub static OPS: [OpMeta; 51] = [
             resource: "listener",
             verb: CrudVerb::List,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeLoadBalancerAttributes",
@@ -334,6 +354,7 @@ pub static OPS: [OpMeta; 51] = [
             resource: "load_balancer",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeLoadBalancers",
@@ -348,6 +369,7 @@ pub static OPS: [OpMeta; 51] = [
             resource: "load_balancer",
             verb: CrudVerb::List,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeRules",
@@ -362,6 +384,7 @@ pub static OPS: [OpMeta; 51] = [
             resource: "rule",
             verb: CrudVerb::List,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeSSLPolicies",
@@ -373,6 +396,7 @@ pub static OPS: [OpMeta; 51] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeTags",
@@ -384,6 +408,7 @@ pub static OPS: [OpMeta; 51] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeTargetGroupAttributes",
@@ -398,6 +423,7 @@ pub static OPS: [OpMeta; 51] = [
             resource: "target_group",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeTargetGroups",
@@ -412,6 +438,7 @@ pub static OPS: [OpMeta; 51] = [
             resource: "target_group",
             verb: CrudVerb::List,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeTargetHealth",
@@ -423,6 +450,7 @@ pub static OPS: [OpMeta; 51] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeTrustStoreAssociations",
@@ -434,6 +462,7 @@ pub static OPS: [OpMeta; 51] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeTrustStoreRevocations",
@@ -445,6 +474,7 @@ pub static OPS: [OpMeta; 51] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeTrustStores",
@@ -456,6 +486,7 @@ pub static OPS: [OpMeta; 51] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetResourcePolicy",
@@ -467,6 +498,7 @@ pub static OPS: [OpMeta; 51] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetTrustStoreCaCertificatesBundle",
@@ -478,6 +510,7 @@ pub static OPS: [OpMeta; 51] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetTrustStoreRevocationContent",
@@ -489,6 +522,7 @@ pub static OPS: [OpMeta; 51] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ModifyCapacityReservation",
@@ -500,6 +534,7 @@ pub static OPS: [OpMeta; 51] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ModifyIpPools",
@@ -511,6 +546,7 @@ pub static OPS: [OpMeta; 51] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ModifyListener",
@@ -522,6 +558,7 @@ pub static OPS: [OpMeta; 51] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ModifyListenerAttributes",
@@ -533,6 +570,7 @@ pub static OPS: [OpMeta; 51] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ModifyLoadBalancerAttributes",
@@ -547,6 +585,7 @@ pub static OPS: [OpMeta; 51] = [
             resource: "load_balancer",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "ModifyRule",
@@ -558,6 +597,7 @@ pub static OPS: [OpMeta; 51] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ModifyTargetGroup",
@@ -569,6 +609,7 @@ pub static OPS: [OpMeta; 51] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ModifyTargetGroupAttributes",
@@ -583,6 +624,7 @@ pub static OPS: [OpMeta; 51] = [
             resource: "target_group",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "ModifyTrustStore",
@@ -594,6 +636,7 @@ pub static OPS: [OpMeta; 51] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RegisterTargets",
@@ -605,6 +648,7 @@ pub static OPS: [OpMeta; 51] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RemoveListenerCertificates",
@@ -616,6 +660,7 @@ pub static OPS: [OpMeta; 51] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RemoveTags",
@@ -627,6 +672,7 @@ pub static OPS: [OpMeta; 51] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RemoveTrustStoreRevocations",
@@ -638,6 +684,7 @@ pub static OPS: [OpMeta; 51] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "SetIpAddressType",
@@ -649,6 +696,7 @@ pub static OPS: [OpMeta; 51] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "SetRulePriorities",
@@ -660,6 +708,7 @@ pub static OPS: [OpMeta; 51] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "SetSecurityGroups",
@@ -671,6 +720,7 @@ pub static OPS: [OpMeta; 51] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "SetSubnets",
@@ -682,6 +732,7 @@ pub static OPS: [OpMeta; 51] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

@@ -48,6 +48,7 @@ pub static OPS: [OpMeta; 16] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.getCmekConfig",
@@ -59,6 +60,7 @@ pub static OPS: [OpMeta; 16] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.jobs.create",
@@ -73,6 +75,7 @@ pub static OPS: [OpMeta; 16] = [
             resource: "job",
             verb: CrudVerb::Create,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.jobs.delete",
@@ -87,6 +90,7 @@ pub static OPS: [OpMeta; 16] = [
             resource: "job",
             verb: CrudVerb::Delete,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.jobs.get",
@@ -101,6 +105,7 @@ pub static OPS: [OpMeta; 16] = [
             resource: "job",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.jobs.list",
@@ -115,6 +120,7 @@ pub static OPS: [OpMeta; 16] = [
             resource: "job",
             verb: CrudVerb::List,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.jobs.patch",
@@ -129,6 +135,7 @@ pub static OPS: [OpMeta; 16] = [
             resource: "job",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.jobs.pause",
@@ -140,6 +147,7 @@ pub static OPS: [OpMeta; 16] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.jobs.resume",
@@ -151,6 +159,7 @@ pub static OPS: [OpMeta; 16] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.jobs.run",
@@ -162,6 +171,7 @@ pub static OPS: [OpMeta; 16] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.list",
@@ -173,6 +183,7 @@ pub static OPS: [OpMeta; 16] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.operations.cancel",
@@ -184,6 +195,7 @@ pub static OPS: [OpMeta; 16] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.operations.delete",
@@ -195,6 +207,7 @@ pub static OPS: [OpMeta; 16] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.operations.get",
@@ -206,6 +219,7 @@ pub static OPS: [OpMeta; 16] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.operations.list",
@@ -217,6 +231,7 @@ pub static OPS: [OpMeta; 16] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.updateCmekConfig",
@@ -228,6 +243,7 @@ pub static OPS: [OpMeta; 16] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

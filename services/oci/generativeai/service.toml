@@ -1,0 +1,36 @@
+[service]
+cloud = "oci"
+name = "generativeai"
+display = "Generative AI (inference)"
+tier = "T1"
+engines = ["aigateway"]
+owners = ["@mcle/oci"]
+facade = "custom"
+protocol = "ociRest"
+known_gaps = [
+  "No model runs: without `MCLE_AI_URL` or a scripted rule the answer is a stub that depends only on the request, so nothing about model quality or behaviour can be tested",
+  "Token counts are estimates from the length of the text",
+  "Streams are built in full before the first byte is sent, so their timing is not incremental",
+  "Only Chat (GENERIC and COHERE formats, on-demand serving) and EmbedText; no dedicated endpoints, COHEREV2 format, text generation, summarization, reranking or model management",
+  "Compartment policies apply; conditions on the model are not evaluated",
+]
+
+[service.api]
+source = "MCLE-authored excerpt (OCI Generative AI Inference API 20231130)"
+format = "openapi"
+spec = "specs/oci/api/generativeai.json"
+version = "20231130"
+
+[defaults]
+level = "L0"
+plane = "data"
+
+[ops.Chat]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.EmbedText]
+custom = true
+level = "L2"
+resource = "scope"

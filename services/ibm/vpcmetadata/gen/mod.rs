@@ -34,6 +34,7 @@ pub static OPS: [OpMeta; 4] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "create_access_token_v2",
@@ -45,6 +46,7 @@ pub static OPS: [OpMeta; 4] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "create_iam_token",
@@ -56,6 +58,7 @@ pub static OPS: [OpMeta; 4] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "create_iam_token_v2",
@@ -67,6 +70,7 @@ pub static OPS: [OpMeta; 4] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

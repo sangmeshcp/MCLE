@@ -118,7 +118,7 @@ pub fn summarize(entries: &[CoverageEntry]) -> Vec<OpSummary> {
         // The lowest level seen: one unimplemented call makes the op a gap.
         s.level = s.level.min(Some(e.level));
         s.calls += 1;
-        if e.outcome != "ok" {
+        if !matches!(e.outcome.as_str(), "ok" | "ok (stub)") {
             s.errors += 1;
         }
         if e.iam == "deny" || e.iam == "would-deny" {

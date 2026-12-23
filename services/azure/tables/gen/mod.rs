@@ -44,6 +44,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Service_GetStatistics",
@@ -55,6 +56,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Service_SetProperties",
@@ -66,6 +68,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Table_Create",
@@ -77,6 +80,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Table_Delete",
@@ -88,6 +92,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Table_DeleteEntity",
@@ -101,6 +106,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Table_GetAccessPolicy",
@@ -112,6 +118,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Table_InsertEntity",
@@ -125,6 +132,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Table_MergeEntity",
@@ -138,6 +146,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Table_Query",
@@ -149,6 +158,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Table_QueryEntities",
@@ -162,6 +172,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Table_QueryEntityWithPartitionAndRowKey",
@@ -175,6 +186,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Table_SetAccessPolicy",
@@ -186,6 +198,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Table_UpdateEntity",
@@ -199,6 +212,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
 ];
 

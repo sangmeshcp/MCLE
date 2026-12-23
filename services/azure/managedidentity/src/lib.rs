@@ -3,7 +3,7 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
-use mcle_cloud_azure::{tokens, DEFAULT_TENANT};
+use mcle_cloud_azure::{apps, tokens, DEFAULT_TENANT};
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
     ServiceFacade, ServiceManifest,
@@ -73,6 +73,13 @@ impl ServiceFacade for ManagedIdentity {
             .query("client_id")
             .unwrap_or(&self.client_id)
             .to_string();
+        // A registered application is not a managed identity: it gets a token for its secret,
+        // never from here.
+        if apps::application(&self.host, &ctx.sandbox, &client_id).is_some()
+            || apps::registered_elsewhere(&self.host, &ctx.sandbox, &client_id)
+        {
+            return Err(CloudError::invalid("Identity not found").with_code("invalid_request"));
+        }
         let (tok, exp) = tokens::access_token(
             &self.host,
             DEFAULT_TENANT,

@@ -1,12 +1,12 @@
-//! Sends requests to the targets `mcle_cloud_aws::egress` allows. Redirects are returned to
+//! Sends requests to the targets [`crate::egress`] allows. Redirects are returned to
 //! the caller, not followed.
 
+use crate::egress::Target;
 use bytes::Bytes;
 use http_body_util::{BodyExt, Full, Limited};
 use hyper_util::client::legacy::connect::HttpConnector;
 use hyper_util::client::legacy::Client;
 use hyper_util::rt::TokioExecutor;
-use mcle_cloud_aws::egress::Target;
 use std::net::IpAddr;
 use std::sync::OnceLock;
 use std::time::Duration;

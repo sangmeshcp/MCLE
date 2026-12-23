@@ -507,8 +507,8 @@ impl Iam {
         })
     }
 
-    /// The role must exist in the account and let CloudFormation assume it. IAM has already
-    /// decided whether the caller may pass it.
+    /// IAM has already decided whether the caller may pass the role. CloudFormation needs a role
+    /// that exists and trusts it; for other services a role that exists must trust them.
     fn pass_role(&self, ctx: &RequestContext, input: &OpInput) -> Result<(), CloudError> {
         let internal = input
             .headers
@@ -524,9 +524,15 @@ impl Iam {
             CloudError::invalid(format!("Role {arn} is invalid or cannot be assumed"))
                 .with_code("ValidationError")
         };
-        let role = self
-            .load(ctx, "role", required(input, "RoleName")?)
-            .map_err(|_| refused())?;
+        let service = input
+            .body_str("PassedToService")
+            .unwrap_or("cloudformation.amazonaws.com");
+        let strict = service == "cloudformation.amazonaws.com";
+        let role = match self.load(ctx, "role", required(input, "RoleName")?) {
+            Ok(role) => role,
+            Err(_) if !strict => return Ok(()),
+            Err(_) => return Err(refused()),
+        };
         if role.body["Arn"] != arn {
             return Err(refused());
         }
@@ -542,7 +548,7 @@ impl Iam {
             s["Effect"] == "Allow"
                 && many(&s["Principal"]["Service"])
                     .iter()
-                    .any(|p| p == "cloudformation.amazonaws.com")
+                    .any(|p| p == service)
                 && many(&s["Action"]).iter().any(|a| a == "sts:AssumeRole")
         });
         trusted.then_some(()).ok_or_else(refused)

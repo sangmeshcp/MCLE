@@ -45,6 +45,7 @@ static RULES: &[DetectionRule] = &[
     DetectionRule::Header("opc-client-info"),
     DetectionRule::PathPrefix("/n/"),
     DetectionRule::PathPrefix("/20160918/"),
+    DetectionRule::PathPrefix("/20231130/actions/"),
     DetectionRule::PathPrefix("/opc/"),
     DetectionRule::PathPrefix("/v1/x509"),
 ];

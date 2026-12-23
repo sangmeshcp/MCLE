@@ -1,0 +1,40 @@
+[service]
+cloud = "aws"
+name = "bedrock"
+display = "Bedrock"
+tier = "T1"
+engines = ["aigateway"]
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+  "The model and inference profile lists are fixed and shorter than AWS's; every model is available in every region and account",
+  "Guardrails, knowledge bases, agents, custom models, provisioned throughput, batch jobs and invocation logging are not implemented",
+]
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/bedrock.json"
+version = "2023-04-20"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.ListFoundationModels]
+custom = true
+level = "L2"
+
+[ops.GetFoundationModel]
+custom = true
+level = "L2"
+resource = "template:model/{modelIdentifier}"
+
+[ops.ListInferenceProfiles]
+custom = true
+level = "L2"
+
+[ops.GetInferenceProfile]
+custom = true
+level = "L2"
+resource = "template:inference-profile/{inferenceProfileIdentifier}"

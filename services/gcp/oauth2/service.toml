@@ -21,6 +21,9 @@ plane = "control"
 [ops.token]
 custom = true
 
+[ops.certs]
+custom = true
+
 [ops.tokeninfo]
 custom = true
 

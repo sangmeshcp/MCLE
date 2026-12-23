@@ -50,6 +50,7 @@ pub static OPS: [OpMeta; 18] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "locations.global.metricsScopes.listMetricsScopesByMonitoredProject",
@@ -61,6 +62,7 @@ pub static OPS: [OpMeta; 18] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "locations.global.metricsScopes.projects.create",
@@ -72,6 +74,7 @@ pub static OPS: [OpMeta; 18] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "locations.global.metricsScopes.projects.delete",
@@ -83,6 +86,7 @@ pub static OPS: [OpMeta; 18] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "operations.get",
@@ -94,6 +98,7 @@ pub static OPS: [OpMeta; 18] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.dashboards.create",
@@ -108,6 +113,7 @@ pub static OPS: [OpMeta; 18] = [
             resource: "dashboard",
             verb: CrudVerb::Create,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "projects.dashboards.delete",
@@ -122,6 +128,7 @@ pub static OPS: [OpMeta; 18] = [
             resource: "dashboard",
             verb: CrudVerb::Delete,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "projects.dashboards.get",
@@ -136,6 +143,7 @@ pub static OPS: [OpMeta; 18] = [
             resource: "dashboard",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "projects.dashboards.list",
@@ -150,6 +158,7 @@ pub static OPS: [OpMeta; 18] = [
             resource: "dashboard",
             verb: CrudVerb::List,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "projects.dashboards.patch",
@@ -164,6 +173,7 @@ pub static OPS: [OpMeta; 18] = [
             resource: "dashboard",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "projects.location.prometheus.api.v1.label.values",
@@ -175,6 +185,7 @@ pub static OPS: [OpMeta; 18] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.location.prometheus.api.v1.labels",
@@ -186,6 +197,7 @@ pub static OPS: [OpMeta; 18] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.location.prometheus.api.v1.metadata.list",
@@ -197,6 +209,7 @@ pub static OPS: [OpMeta; 18] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.location.prometheus.api.v1.query",
@@ -208,6 +221,7 @@ pub static OPS: [OpMeta; 18] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.location.prometheus.api.v1.query_exemplars",
@@ -219,6 +233,7 @@ pub static OPS: [OpMeta; 18] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.location.prometheus.api.v1.query_range",
@@ -230,6 +245,7 @@ pub static OPS: [OpMeta; 18] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.location.prometheus.api.v1.series",
@@ -241,6 +257,7 @@ pub static OPS: [OpMeta; 18] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "prometheus.api.v2.write",
@@ -252,6 +269,7 @@ pub static OPS: [OpMeta; 18] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

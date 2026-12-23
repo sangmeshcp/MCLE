@@ -112,6 +112,76 @@ pub mod op {
     pub const VALIDATE_TEMPLATE: OpId = OpId(92);
 }
 
+const PERMISSIONS_0: &[Permission] = &[
+    Permission {
+        action: IamAction("cloudformation:ContinueUpdateRollback"),
+        resource: "{StackName}",
+        check: Check::Always,
+        context: &[],
+    },
+    Permission {
+        action: IamAction("iam:PassRole"),
+        resource: "{RoleARN}",
+        check: Check::IfSent,
+        context: &[("iam:PassedToService", "cloudformation.amazonaws.com")],
+    },
+];
+const PERMISSIONS_1: &[Permission] = &[
+    Permission {
+        action: IamAction("cloudformation:CreateChangeSet"),
+        resource: "{StackName}",
+        check: Check::Always,
+        context: &[],
+    },
+    Permission {
+        action: IamAction("iam:PassRole"),
+        resource: "{RoleARN}",
+        check: Check::IfSent,
+        context: &[("iam:PassedToService", "cloudformation.amazonaws.com")],
+    },
+];
+const PERMISSIONS_2: &[Permission] = &[
+    Permission {
+        action: IamAction("cloudformation:CreateStack"),
+        resource: "{StackName}",
+        check: Check::Always,
+        context: &[],
+    },
+    Permission {
+        action: IamAction("iam:PassRole"),
+        resource: "{RoleARN}",
+        check: Check::IfSent,
+        context: &[("iam:PassedToService", "cloudformation.amazonaws.com")],
+    },
+];
+const PERMISSIONS_3: &[Permission] = &[
+    Permission {
+        action: IamAction("cloudformation:DeleteStack"),
+        resource: "{StackName}",
+        check: Check::Always,
+        context: &[],
+    },
+    Permission {
+        action: IamAction("iam:PassRole"),
+        resource: "{RoleARN}",
+        check: Check::IfSent,
+        context: &[("iam:PassedToService", "cloudformation.amazonaws.com")],
+    },
+];
+const PERMISSIONS_4: &[Permission] = &[
+    Permission {
+        action: IamAction("cloudformation:UpdateStack"),
+        resource: "{StackName}",
+        check: Check::Always,
+        context: &[],
+    },
+    Permission {
+        action: IamAction("iam:PassRole"),
+        resource: "{RoleARN}",
+        check: Check::IfSent,
+        context: &[("iam:PassedToService", "cloudformation.amazonaws.com")],
+    },
+];
 pub static OPS: [OpMeta; 93] = [
     OpMeta {
         name: "ActivateOrganizationsAccess",
@@ -123,6 +193,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ActivateType",
@@ -134,6 +205,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "BatchDescribeTypeConfigurations",
@@ -145,6 +217,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CancelUpdateStack",
@@ -156,32 +229,31 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ContinueUpdateRollback",
         iam_action: IamAction("cloudformation:ContinueUpdateRollback"),
-        resource: ResourceExtractor::Template(
-            "passing cloudformation.amazonaws.com {RoleARN} for {StackName}",
-        ),
+        resource: ResourceExtractor::Template("{StackName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: PERMISSIONS_0,
     },
     OpMeta {
         name: "CreateChangeSet",
         iam_action: IamAction("cloudformation:CreateChangeSet"),
-        resource: ResourceExtractor::Template(
-            "passing cloudformation.amazonaws.com {RoleARN} for {StackName}",
-        ),
+        resource: ResourceExtractor::Template("{StackName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: PERMISSIONS_1,
     },
     OpMeta {
         name: "CreateGeneratedTemplate",
@@ -193,19 +265,19 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateStack",
         iam_action: IamAction("cloudformation:CreateStack"),
-        resource: ResourceExtractor::Template(
-            "passing cloudformation.amazonaws.com {RoleARN} for {StackName}",
-        ),
+        resource: ResourceExtractor::Template("{StackName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: PERMISSIONS_2,
     },
     OpMeta {
         name: "CreateStackInstances",
@@ -217,6 +289,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::Token("OperationId"),
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateStackRefactor",
@@ -228,6 +301,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateStackSet",
@@ -239,6 +313,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::Token("ClientRequestToken"),
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CustomResourceResponse",
@@ -250,6 +325,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeactivateOrganizationsAccess",
@@ -261,6 +337,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeactivateType",
@@ -272,6 +349,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteChangeSet",
@@ -283,6 +361,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteGeneratedTemplate",
@@ -294,19 +373,19 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteStack",
         iam_action: IamAction("cloudformation:DeleteStack"),
-        resource: ResourceExtractor::Template(
-            "passing cloudformation.amazonaws.com {RoleARN} for {StackName}",
-        ),
+        resource: ResourceExtractor::Template("{StackName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: PERMISSIONS_3,
     },
     OpMeta {
         name: "DeleteStackInstances",
@@ -318,6 +397,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::Token("OperationId"),
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteStackSet",
@@ -329,6 +409,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeregisterType",
@@ -340,6 +421,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeAccountLimits",
@@ -351,6 +433,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeChangeSet",
@@ -362,6 +445,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeChangeSetHooks",
@@ -373,6 +457,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeEvents",
@@ -384,6 +469,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeGeneratedTemplate",
@@ -395,6 +481,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeOrganizationsAccess",
@@ -406,6 +493,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribePublisher",
@@ -417,6 +505,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeResourceScan",
@@ -428,6 +517,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeStackDriftDetectionStatus",
@@ -439,6 +529,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeStackEvents",
@@ -450,6 +541,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeStackInstance",
@@ -461,6 +553,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeStackRefactor",
@@ -472,6 +565,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeStackResource",
@@ -483,6 +577,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeStackResourceDrifts",
@@ -494,6 +589,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeStackResources",
@@ -505,6 +601,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeStackSet",
@@ -516,6 +613,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeStackSetOperation",
@@ -527,6 +625,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeStacks",
@@ -538,6 +637,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeType",
@@ -549,6 +649,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeTypeRegistration",
@@ -560,6 +661,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DetectStackDrift",
@@ -571,6 +673,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DetectStackResourceDrift",
@@ -582,6 +685,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DetectStackSetDrift",
@@ -593,6 +697,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::Token("OperationId"),
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "EstimateTemplateCost",
@@ -604,6 +709,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ExecuteChangeSet",
@@ -615,6 +721,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ExecuteStackRefactor",
@@ -626,6 +733,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetGeneratedTemplate",
@@ -637,6 +745,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetHookResult",
@@ -648,6 +757,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetStackPolicy",
@@ -659,6 +769,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetTemplate",
@@ -670,6 +781,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetTemplateSummary",
@@ -681,6 +793,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ImportStacksToStackSet",
@@ -692,6 +805,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::Token("OperationId"),
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListChangeSets",
@@ -703,6 +817,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListExports",
@@ -714,6 +829,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListGeneratedTemplates",
@@ -725,6 +841,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListHookResults",
@@ -736,6 +853,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListImports",
@@ -747,6 +865,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListResourceScanRelatedResources",
@@ -758,6 +877,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListResourceScanResources",
@@ -769,6 +889,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListResourceScans",
@@ -780,6 +901,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListStackInstanceResourceDrifts",
@@ -791,6 +913,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListStackInstances",
@@ -802,6 +925,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListStackRefactorActions",
@@ -813,6 +937,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListStackRefactors",
@@ -824,6 +949,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListStackResources",
@@ -835,6 +961,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListStackSetAutoDeploymentTargets",
@@ -846,6 +973,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListStackSetOperationResults",
@@ -857,6 +985,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListStackSetOperations",
@@ -868,6 +997,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListStackSets",
@@ -879,6 +1009,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListStacks",
@@ -890,6 +1021,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListTypeRegistrations",
@@ -901,6 +1033,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListTypeVersions",
@@ -912,6 +1045,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListTypes",
@@ -923,6 +1057,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PublishType",
@@ -934,6 +1069,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RecordHandlerProgress",
@@ -945,6 +1081,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RegisterPublisher",
@@ -956,6 +1093,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RegisterType",
@@ -967,6 +1105,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RemoveAlias",
@@ -978,6 +1117,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RollbackStack",
@@ -989,6 +1129,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "SetAlias",
@@ -1000,6 +1141,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "SetStackPolicy",
@@ -1011,6 +1153,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "SetTypeConfiguration",
@@ -1022,6 +1165,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "SetTypeDefaultVersion",
@@ -1033,6 +1177,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "SignalResource",
@@ -1044,6 +1189,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "StartResourceScan",
@@ -1055,6 +1201,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "StopStackSetOperation",
@@ -1066,6 +1213,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "TestType",
@@ -1077,6 +1225,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateGeneratedTemplate",
@@ -1088,19 +1237,19 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateStack",
         iam_action: IamAction("cloudformation:UpdateStack"),
-        resource: ResourceExtractor::Template(
-            "passing cloudformation.amazonaws.com {RoleARN} for {StackName}",
-        ),
+        resource: ResourceExtractor::Template("{StackName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: PERMISSIONS_4,
     },
     OpMeta {
         name: "UpdateStackInstances",
@@ -1112,6 +1261,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::Token("OperationId"),
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateStackSet",
@@ -1123,6 +1273,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::Token("OperationId"),
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateTerminationProtection",
@@ -1134,6 +1285,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ValidateTemplate",
@@ -1145,6 +1297,7 @@ pub static OPS: [OpMeta; 93] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

@@ -17,12 +17,25 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
 
 pub mod op {
     use mcle_sdk::OpId;
-    pub const TOKEN: OpId = OpId(0);
-    pub const TOKENINFO: OpId = OpId(1);
-    pub const TOKENINFO_POST: OpId = OpId(2);
+    pub const CERTS: OpId = OpId(0);
+    pub const TOKEN: OpId = OpId(1);
+    pub const TOKENINFO: OpId = OpId(2);
+    pub const TOKENINFO_POST: OpId = OpId(3);
 }
 
-pub static OPS: [OpMeta; 3] = [
+pub static OPS: [OpMeta; 4] = [
+    OpMeta {
+        name: "certs",
+        iam_action: IamAction("none:unauthenticated"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
     OpMeta {
         name: "token",
         iam_action: IamAction("none:unauthenticated"),
@@ -33,6 +46,7 @@ pub static OPS: [OpMeta; 3] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "tokeninfo",
@@ -44,6 +58,7 @@ pub static OPS: [OpMeta; 3] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "tokeninfoPost",
@@ -55,6 +70,7 @@ pub static OPS: [OpMeta; 3] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 
@@ -64,13 +80,21 @@ pub static ROUTES: RouteTable = RouteTable {
         Route {
             op: OpId(0),
             matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/oauth2/v3/certs",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(1),
+            matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/token",
                 query: &[],
             },
         },
         Route {
-            op: OpId(1),
+            op: OpId(2),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/tokeninfo",
@@ -78,7 +102,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(2),
+            op: OpId(3),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/tokeninfo",

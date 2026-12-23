@@ -48,6 +48,7 @@ pub static OPS: [OpMeta; 18] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.beginTransaction",
@@ -59,6 +60,7 @@ pub static OPS: [OpMeta; 18] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.commit",
@@ -70,6 +72,7 @@ pub static OPS: [OpMeta; 18] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.export",
@@ -81,6 +84,7 @@ pub static OPS: [OpMeta; 18] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.import",
@@ -92,6 +96,7 @@ pub static OPS: [OpMeta; 18] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.indexes.create",
@@ -103,6 +108,7 @@ pub static OPS: [OpMeta; 18] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.indexes.delete",
@@ -114,6 +120,7 @@ pub static OPS: [OpMeta; 18] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.indexes.get",
@@ -125,6 +132,7 @@ pub static OPS: [OpMeta; 18] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.indexes.list",
@@ -136,6 +144,7 @@ pub static OPS: [OpMeta; 18] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.lookup",
@@ -147,6 +156,7 @@ pub static OPS: [OpMeta; 18] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.operations.cancel",
@@ -158,6 +168,7 @@ pub static OPS: [OpMeta; 18] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.operations.delete",
@@ -169,6 +180,7 @@ pub static OPS: [OpMeta; 18] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.operations.get",
@@ -180,6 +192,7 @@ pub static OPS: [OpMeta; 18] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.operations.list",
@@ -191,6 +204,7 @@ pub static OPS: [OpMeta; 18] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.reserveIds",
@@ -202,6 +216,7 @@ pub static OPS: [OpMeta; 18] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.rollback",
@@ -213,6 +228,7 @@ pub static OPS: [OpMeta; 18] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.runAggregationQuery",
@@ -224,6 +240,7 @@ pub static OPS: [OpMeta; 18] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.runQuery",
@@ -235,6 +252,7 @@ pub static OPS: [OpMeta; 18] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
 ];
 

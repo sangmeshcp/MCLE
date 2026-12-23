@@ -18,6 +18,16 @@ pub struct ResolvedOp {
     pub idempotency: String,
     pub crud: Option<(String, Verb)>,
     pub custom: bool,
+    pub permissions: Vec<ResolvedPermission>,
+}
+
+#[derive(Debug, Clone)]
+pub struct ResolvedPermission {
+    pub action: String,
+    /// `None`: omitted on an operation whose resource is no template.
+    pub resource: Option<String>,
+    pub check: String,
+    pub context: BTreeMap<String, String>,
 }
 
 #[derive(Debug, Clone)]
@@ -124,6 +134,28 @@ fn load_catalog(entry: &ServiceEntry) -> Result<Option<Catalog>> {
         actions,
         operations,
     }))
+}
+
+/// A permission without its own resource is checked on the operation's.
+fn permissions(ov: &crate::manifest::OpOverride) -> Vec<ResolvedPermission> {
+    let own = ov
+        .resource
+        .as_deref()
+        .and_then(|r| match r.split_once(':') {
+            None if r == "scope" => Some(String::new()),
+            Some(("template", t)) => Some(t.to_string()),
+            Some(("path" | "body" | "query", name)) => Some(format!("{{{name}}}")),
+            _ => None,
+        });
+    ov.permissions
+        .iter()
+        .map(|p| ResolvedPermission {
+            action: p.action.clone(),
+            resource: p.resource.clone().or_else(|| own.clone()),
+            check: p.check.clone().unwrap_or_else(|| "always".into()),
+            context: p.context.clone(),
+        })
+        .collect()
 }
 
 fn resource_expr(spec: &str) -> Result<String> {
@@ -269,6 +301,7 @@ pub fn resolve(entry: &ServiceEntry) -> Result<Resolved> {
             idempotency: o.idempotency.clone(),
             crud,
             custom: ov.custom,
+            permissions: permissions(&ov),
         });
     }
     let unknown_overrides = t

@@ -76,6 +76,7 @@ pub static OPS: [OpMeta; 46] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CascadeDeleteTagNamespace",
@@ -87,6 +88,7 @@ pub static OPS: [OpMeta; 46] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateCompartment",
@@ -98,6 +100,7 @@ pub static OPS: [OpMeta; 46] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateDynamicGroup",
@@ -109,6 +112,7 @@ pub static OPS: [OpMeta; 46] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateGroup",
@@ -120,6 +124,7 @@ pub static OPS: [OpMeta; 46] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreatePolicy",
@@ -131,6 +136,7 @@ pub static OPS: [OpMeta; 46] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateTag",
@@ -142,6 +148,7 @@ pub static OPS: [OpMeta; 46] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateTagNamespace",
@@ -153,6 +160,7 @@ pub static OPS: [OpMeta; 46] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateUser",
@@ -164,6 +172,7 @@ pub static OPS: [OpMeta; 46] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteCompartment",
@@ -175,6 +184,7 @@ pub static OPS: [OpMeta; 46] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteDynamicGroup",
@@ -186,6 +196,7 @@ pub static OPS: [OpMeta; 46] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteGroup",
@@ -197,6 +208,7 @@ pub static OPS: [OpMeta; 46] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeletePolicy",
@@ -208,6 +220,7 @@ pub static OPS: [OpMeta; 46] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteTag",
@@ -219,6 +232,7 @@ pub static OPS: [OpMeta; 46] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteTagNamespace",
@@ -230,6 +244,7 @@ pub static OPS: [OpMeta; 46] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteUser",
@@ -241,6 +256,7 @@ pub static OPS: [OpMeta; 46] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetCompartment",
@@ -252,6 +268,7 @@ pub static OPS: [OpMeta; 46] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetDynamicGroup",
@@ -263,6 +280,7 @@ pub static OPS: [OpMeta; 46] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetGroup",
@@ -274,6 +292,7 @@ pub static OPS: [OpMeta; 46] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetPolicy",
@@ -285,6 +304,7 @@ pub static OPS: [OpMeta; 46] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetTag",
@@ -296,6 +316,7 @@ pub static OPS: [OpMeta; 46] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetTagNamespace",
@@ -307,6 +328,7 @@ pub static OPS: [OpMeta; 46] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetTaggingWorkRequest",
@@ -318,6 +340,7 @@ pub static OPS: [OpMeta; 46] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetTenancy",
@@ -329,6 +352,7 @@ pub static OPS: [OpMeta; 46] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetUser",
@@ -340,6 +364,7 @@ pub static OPS: [OpMeta; 46] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetUserGroupMembership",
@@ -351,6 +376,7 @@ pub static OPS: [OpMeta; 46] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListAvailabilityDomains",
@@ -362,6 +388,7 @@ pub static OPS: [OpMeta; 46] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListCompartments",
@@ -373,6 +400,7 @@ pub static OPS: [OpMeta; 46] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListDynamicGroups",
@@ -384,6 +412,7 @@ pub static OPS: [OpMeta; 46] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListFaultDomains",
@@ -395,6 +424,7 @@ pub static OPS: [OpMeta; 46] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListGroups",
@@ -406,6 +436,7 @@ pub static OPS: [OpMeta; 46] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListPolicies",
@@ -417,6 +448,7 @@ pub static OPS: [OpMeta; 46] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListRegionSubscriptions",
@@ -428,6 +460,7 @@ pub static OPS: [OpMeta; 46] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListRegions",
@@ -439,6 +472,7 @@ pub static OPS: [OpMeta; 46] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListTagNamespaces",
@@ -450,6 +484,7 @@ pub static OPS: [OpMeta; 46] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListTags",
@@ -461,6 +496,7 @@ pub static OPS: [OpMeta; 46] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListUserGroupMemberships",
@@ -472,6 +508,7 @@ pub static OPS: [OpMeta; 46] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListUsers",
@@ -483,6 +520,7 @@ pub static OPS: [OpMeta; 46] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RemoveUserFromGroup",
@@ -494,6 +532,7 @@ pub static OPS: [OpMeta; 46] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateCompartment",
@@ -505,6 +544,7 @@ pub static OPS: [OpMeta; 46] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateDynamicGroup",
@@ -516,6 +556,7 @@ pub static OPS: [OpMeta; 46] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateGroup",
@@ -527,6 +568,7 @@ pub static OPS: [OpMeta; 46] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdatePolicy",
@@ -538,6 +580,7 @@ pub static OPS: [OpMeta; 46] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateTag",
@@ -549,6 +592,7 @@ pub static OPS: [OpMeta; 46] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateTagNamespace",
@@ -560,6 +604,7 @@ pub static OPS: [OpMeta; 46] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateUser",
@@ -571,6 +616,7 @@ pub static OPS: [OpMeta; 46] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

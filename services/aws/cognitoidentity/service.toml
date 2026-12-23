@@ -1,0 +1,73 @@
+[service]
+cloud = "aws"
+name = "cognitoidentity"
+display = "Cognito identity pools"
+tier = "T1"
+engines = ["directory"]
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+  "Only Cognito user pools work as login providers; social, OIDC, SAML and developer identities are rejected",
+  "Role mappings, custom role ARNs and the classic (`GetOpenIdToken`) flow are not implemented",
+  "Guest credentials get the whole unauthenticated role: AWS's extra scope-down policy is not applied",
+]
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/cognitoidentity.json"
+version = "2014-06-30"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.DescribeIdentityPool]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-identity:{region}:{account}:identitypool/{IdentityPoolId}"
+
+[ops.UpdateIdentityPool]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-identity:{region}:{account}:identitypool/{IdentityPoolId}"
+
+[ops.DeleteIdentityPool]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-identity:{region}:{account}:identitypool/{IdentityPoolId}"
+
+[ops.GetIdentityPoolRoles]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-identity:{region}:{account}:identitypool/{IdentityPoolId}"
+
+[ops.CreateIdentityPool]
+custom = true
+level = "L2"
+resource = "template:*"
+
+[ops.ListIdentityPools]
+custom = true
+level = "L2"
+resource = "template:*"
+
+[ops.SetIdentityPoolRoles]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-identity:{region}:{account}:identitypool/{IdentityPoolId}"
+permissions = [
+  { action = "cognito-identity:SetIdentityPoolRoles" },
+  { action = "iam:PassRole", resource = "{Roles.authenticated}", check = "if-sent", context = { "iam:PassedToService" = "cognito-identity.amazonaws.com" } },
+  { action = "iam:PassRole", resource = "{Roles.unauthenticated}", check = "if-sent", context = { "iam:PassedToService" = "cognito-identity.amazonaws.com" } },
+]
+
+[ops.GetId]
+custom = true
+level = "L2"
+iam_action = "none:unauthenticated"
+
+[ops.GetCredentialsForIdentity]
+custom = true
+level = "L2"
+iam_action = "none:unauthenticated"

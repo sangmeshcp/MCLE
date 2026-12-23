@@ -138,6 +138,36 @@ pub mod op {
     pub const UPDATE_REPUTATION_ENTITY_POLICY: OpId = OpId(118);
 }
 
+const TEMPLATE_298C526772DAD9A2: &str =
+    "arn:aws:ses:{region}:{account}:configuration-set/{ConfigurationSetName}";
+const PERMISSIONS_0: &[Permission] = &[
+    Permission {
+        action: IamAction("ses:CreateConfigurationSetEventDestination"),
+        resource: TEMPLATE_298C526772DAD9A2,
+        check: Check::Always,
+        context: &[],
+    },
+    Permission {
+        action: IamAction("iam:PassRole"),
+        resource: "{EventDestination.KinesisFirehoseDestination.IamRoleArn}",
+        check: Check::IfSent,
+        context: &[("iam:PassedToService", "ses.amazonaws.com")],
+    },
+];
+const PERMISSIONS_1: &[Permission] = &[
+    Permission {
+        action: IamAction("ses:UpdateConfigurationSetEventDestination"),
+        resource: TEMPLATE_298C526772DAD9A2,
+        check: Check::Always,
+        context: &[],
+    },
+    Permission {
+        action: IamAction("iam:PassRole"),
+        resource: "{EventDestination.KinesisFirehoseDestination.IamRoleArn}",
+        check: Check::IfSent,
+        context: &[("iam:PassedToService", "ses.amazonaws.com")],
+    },
+];
 pub static OPS: [OpMeta; 119] = [
     OpMeta {
         name: "AssociateEmailIdentityCertificate",
@@ -149,6 +179,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "BatchGetMetricData",
@@ -160,6 +191,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CancelExportJob",
@@ -171,32 +203,31 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateConfigurationSet",
         iam_action: IamAction("ses:CreateConfigurationSet"),
-        resource: ResourceExtractor::Template(
-            "arn:aws:ses:{region}:{account}:configuration-set/{ConfigurationSetName}",
-        ),
+        resource: ResourceExtractor::Template(TEMPLATE_298C526772DAD9A2),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateConfigurationSetEventDestination",
         iam_action: IamAction("ses:CreateConfigurationSetEventDestination"),
-        resource: ResourceExtractor::Template(
-            "arn:aws:ses:{region}:{account}:configuration-set/{ConfigurationSetName}",
-        ),
+        resource: ResourceExtractor::Template(TEMPLATE_298C526772DAD9A2),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: PERMISSIONS_0,
     },
     OpMeta {
         name: "CreateContact",
@@ -208,6 +239,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateContactList",
@@ -219,6 +251,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateCustomVerificationEmailTemplate",
@@ -230,6 +263,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateDedicatedIpPool",
@@ -241,6 +275,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateDeliverabilityTestReport",
@@ -252,6 +287,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateEmailIdentity",
@@ -265,6 +301,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateEmailIdentityPolicy",
@@ -276,6 +313,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateEmailTemplate",
@@ -289,6 +327,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateExportJob",
@@ -300,6 +339,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateImportJob",
@@ -311,6 +351,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateMultiRegionEndpoint",
@@ -322,6 +363,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateTenant",
@@ -333,6 +375,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateTenantResourceAssociation",
@@ -344,32 +387,31 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteConfigurationSet",
         iam_action: IamAction("ses:DeleteConfigurationSet"),
-        resource: ResourceExtractor::Template(
-            "arn:aws:ses:{region}:{account}:configuration-set/{ConfigurationSetName}",
-        ),
+        resource: ResourceExtractor::Template(TEMPLATE_298C526772DAD9A2),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteConfigurationSetEventDestination",
         iam_action: IamAction("ses:DeleteConfigurationSetEventDestination"),
-        resource: ResourceExtractor::Template(
-            "arn:aws:ses:{region}:{account}:configuration-set/{ConfigurationSetName}",
-        ),
+        resource: ResourceExtractor::Template(TEMPLATE_298C526772DAD9A2),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteContact",
@@ -381,6 +423,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteContactList",
@@ -392,6 +435,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteCustomVerificationEmailTemplate",
@@ -403,6 +447,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteDedicatedIpPool",
@@ -414,6 +459,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteEmailIdentity",
@@ -427,6 +473,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteEmailIdentityPolicy",
@@ -438,6 +485,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteEmailTemplate",
@@ -451,6 +499,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteMultiRegionEndpoint",
@@ -462,6 +511,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteSuppressedDestination",
@@ -473,6 +523,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteTenant",
@@ -484,6 +535,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteTenantResourceAssociation",
@@ -495,6 +547,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DisassociateEmailIdentityCertificate",
@@ -506,6 +559,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetAccount",
@@ -517,6 +571,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetBlacklistReports",
@@ -528,32 +583,31 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetConfigurationSet",
         iam_action: IamAction("ses:GetConfigurationSet"),
-        resource: ResourceExtractor::Template(
-            "arn:aws:ses:{region}:{account}:configuration-set/{ConfigurationSetName}",
-        ),
+        resource: ResourceExtractor::Template(TEMPLATE_298C526772DAD9A2),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetConfigurationSetEventDestinations",
         iam_action: IamAction("ses:GetConfigurationSetEventDestinations"),
-        resource: ResourceExtractor::Template(
-            "arn:aws:ses:{region}:{account}:configuration-set/{ConfigurationSetName}",
-        ),
+        resource: ResourceExtractor::Template(TEMPLATE_298C526772DAD9A2),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetContact",
@@ -565,6 +619,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetContactList",
@@ -576,6 +631,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetCustomVerificationEmailTemplate",
@@ -587,6 +643,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetDedicatedIp",
@@ -598,6 +655,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetDedicatedIpPool",
@@ -609,6 +667,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetDedicatedIps",
@@ -620,6 +679,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetDeliverabilityDashboardOptions",
@@ -631,6 +691,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetDeliverabilityTestReport",
@@ -642,6 +703,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetDomainDeliverabilityCampaign",
@@ -653,6 +715,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetDomainStatisticsReport",
@@ -664,6 +727,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetEmailAddressInsights",
@@ -675,6 +739,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetEmailIdentity",
@@ -688,6 +753,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetEmailIdentityPolicies",
@@ -699,6 +765,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetEmailTemplate",
@@ -712,6 +779,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetExportJob",
@@ -723,6 +791,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetImportJob",
@@ -734,6 +803,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetMessageInsights",
@@ -745,6 +815,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetMultiRegionEndpoint",
@@ -756,6 +827,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetReputationEntity",
@@ -767,6 +839,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetSuppressedDestination",
@@ -778,6 +851,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetTenant",
@@ -789,6 +863,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListConfigurationSets",
@@ -800,6 +875,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListConfigurationSetsGet",
@@ -811,6 +887,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListContactLists",
@@ -822,6 +899,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListContacts",
@@ -833,6 +911,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListCustomVerificationEmailTemplates",
@@ -844,6 +923,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListDedicatedIpPools",
@@ -855,6 +935,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListDeliverabilityTestReports",
@@ -866,6 +947,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListDomainDeliverabilityCampaigns",
@@ -877,6 +959,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListEmailIdentities",
@@ -888,6 +971,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListEmailIdentitiesGet",
@@ -899,6 +983,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListEmailIdentityCertificates",
@@ -910,6 +995,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListEmailTemplates",
@@ -921,6 +1007,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListExportJobs",
@@ -932,6 +1019,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListImportJobs",
@@ -943,6 +1031,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListMultiRegionEndpoints",
@@ -954,6 +1043,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListRecommendations",
@@ -965,6 +1055,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListReputationEntities",
@@ -976,6 +1067,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListResourceTenants",
@@ -987,6 +1079,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListSuppressedDestinations",
@@ -998,6 +1091,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListTagsForResource",
@@ -1009,6 +1103,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListTenantResources",
@@ -1020,6 +1115,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListTenants",
@@ -1031,6 +1127,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutAccountDedicatedIpWarmupAttributes",
@@ -1042,6 +1139,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutAccountDeliveryAttributes",
@@ -1053,6 +1151,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutAccountDetails",
@@ -1064,6 +1163,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutAccountPricingAttributes",
@@ -1075,6 +1175,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutAccountSendingAttributes",
@@ -1086,6 +1187,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutAccountSuppressionAttributes",
@@ -1097,6 +1199,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutAccountVdmAttributes",
@@ -1108,6 +1211,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutConfigurationSetArchivingOptions",
@@ -1119,6 +1223,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutConfigurationSetDeliveryOptions",
@@ -1130,6 +1235,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutConfigurationSetReputationOptions",
@@ -1141,6 +1247,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutConfigurationSetSendingOptions",
@@ -1152,6 +1259,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutConfigurationSetSuppressionOptions",
@@ -1163,6 +1271,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutConfigurationSetTrackingOptions",
@@ -1174,6 +1283,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutConfigurationSetVdmOptions",
@@ -1185,6 +1295,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutDedicatedIpInPool",
@@ -1196,6 +1307,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutDedicatedIpPoolScalingAttributes",
@@ -1207,6 +1319,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutDedicatedIpWarmupAttributes",
@@ -1218,6 +1331,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutDeliverabilityDashboardOption",
@@ -1229,6 +1343,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutEmailIdentityConfigurationSetAttributes",
@@ -1240,6 +1355,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutEmailIdentityDkimAttributes",
@@ -1251,6 +1367,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutEmailIdentityDkimSigningAttributes",
@@ -1262,6 +1379,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutEmailIdentityFeedbackAttributes",
@@ -1273,6 +1391,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutEmailIdentityMailFromAttributes",
@@ -1284,6 +1403,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutSuppressedDestination",
@@ -1295,6 +1415,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutTenantSuppressionAttributes",
@@ -1306,6 +1427,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "SendBulkEmail",
@@ -1317,6 +1439,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "SendCustomVerificationEmail",
@@ -1328,6 +1451,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "SendEmail",
@@ -1341,6 +1465,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "TagResource",
@@ -1352,6 +1477,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "TestRenderEmailTemplate",
@@ -1365,6 +1491,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UntagResource",
@@ -1376,6 +1503,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateConfigurationSet",
@@ -1387,19 +1515,19 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateConfigurationSetEventDestination",
         iam_action: IamAction("ses:UpdateConfigurationSetEventDestination"),
-        resource: ResourceExtractor::Template(
-            "arn:aws:ses:{region}:{account}:configuration-set/{ConfigurationSetName}",
-        ),
+        resource: ResourceExtractor::Template(TEMPLATE_298C526772DAD9A2),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: PERMISSIONS_1,
     },
     OpMeta {
         name: "UpdateContact",
@@ -1411,6 +1539,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateContactList",
@@ -1422,6 +1551,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateCustomVerificationEmailTemplate",
@@ -1433,6 +1563,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateEmailIdentityPolicy",
@@ -1444,6 +1575,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateEmailTemplate",
@@ -1457,6 +1589,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateReputationEntityCustomerManagedStatus",
@@ -1468,6 +1601,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateReputationEntityPolicy",
@@ -1479,6 +1613,7 @@ pub static OPS: [OpMeta; 119] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

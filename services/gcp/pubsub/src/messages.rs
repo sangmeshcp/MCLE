@@ -307,6 +307,21 @@ impl PubSub {
                 .map_err(engine_err)?;
         }
         self.trigger_functions(ctx, topic, &msg);
+        let event = json!({
+            "id": msg["messageId"],
+            "source": format!("//pubsub.googleapis.com/{topic}"),
+            "type": "google.cloud.pubsub.topic.v1.messagePublished",
+            "time": msg["publishTime"],
+            "data": {"message": msg},
+        });
+        mcle_engine_pubsub::relay::send(
+            &self.host,
+            ctx,
+            &ctx.scope,
+            mcle_cloud_gcp::EVENTARC_KIND,
+            topic,
+            json!({ "event": event }),
+        );
         Ok(id)
     }
 

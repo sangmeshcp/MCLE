@@ -10,7 +10,6 @@ mod expr;
 mod history;
 mod intrinsics;
 mod jsonpath;
-mod sdk;
 mod tasks;
 
 use asl::Diagnostic;
@@ -29,7 +28,7 @@ use std::collections::BTreeMap;
 use std::sync::Arc;
 use std::time::Duration;
 
-pub use sdk::{SdkService, SERVICES};
+pub use mcle_cloud_aws::sdkops::{SdkService, SERVICES};
 
 /// How long `GetActivityTask` holds a request with no task (AWS holds 60 seconds).
 const ACTIVITY_POLL: Duration = Duration::from_secs(5);

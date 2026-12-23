@@ -4,7 +4,9 @@
 pub mod gen;
 
 mod bus;
+mod destinations;
 
+use destinations::Destinations;
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
 use mcle_engine_queue::QueueEngine;
 use mcle_sdk::{
@@ -19,6 +21,7 @@ use std::sync::Arc;
 pub struct Events {
     generic: GenericCrudFacade,
     queues: QueueEngine,
+    destinations: Destinations,
     host: Host,
 }
 
@@ -36,6 +39,7 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
             shaper,
         ),
         queues: QueueEngine::new(host),
+        destinations: Destinations::new(host),
         host: host.clone(),
     });
     let handler = f.clone();
@@ -66,6 +70,13 @@ impl ServiceFacade for Events {
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
+        if destinations::handles(meta.name) {
+            return self
+                .destinations
+                .handle(ctx, meta.name, &input)
+                .await
+                .map(OpOutput::json);
+        }
         if meta.crud.is_none() {
             return self.custom(ctx, meta.name, &input).map(OpOutput::json);
         }

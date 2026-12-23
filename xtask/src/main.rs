@@ -12,6 +12,7 @@ mod lint;
 mod manifest;
 mod markers;
 mod oci;
+mod permissions;
 mod pins;
 mod proto;
 mod published;

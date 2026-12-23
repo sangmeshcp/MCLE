@@ -150,6 +150,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "AttachVnic",
@@ -161,6 +162,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "AttachVolume",
@@ -172,6 +174,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ConnectLocalPeeringGateways",
@@ -183,6 +186,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateDhcpOptions",
@@ -194,6 +198,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateDrg",
@@ -205,6 +210,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateDrgAttachment",
@@ -216,6 +222,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateInternetGateway",
@@ -227,6 +234,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateLocalPeeringGateway",
@@ -238,6 +246,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateNatGateway",
@@ -249,6 +258,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateNetworkSecurityGroup",
@@ -260,6 +270,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreatePublicIp",
@@ -271,6 +282,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateRemotePeeringConnection",
@@ -282,6 +294,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateRouteTable",
@@ -293,6 +306,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateSecurityList",
@@ -304,6 +318,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateServiceGateway",
@@ -315,6 +330,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateSubnet",
@@ -326,6 +342,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateVcn",
@@ -337,6 +354,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateVolume",
@@ -348,6 +366,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateVolumeBackupPolicyAssignment",
@@ -359,6 +378,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteBootVolume",
@@ -370,6 +390,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteDhcpOptions",
@@ -381,6 +402,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteDrg",
@@ -392,6 +414,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteDrgAttachment",
@@ -403,6 +426,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteInternetGateway",
@@ -414,6 +438,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteLocalPeeringGateway",
@@ -425,6 +450,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteNatGateway",
@@ -436,6 +462,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteNetworkSecurityGroup",
@@ -447,6 +474,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeletePublicIp",
@@ -458,6 +486,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteRemotePeeringConnection",
@@ -469,6 +498,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteRouteTable",
@@ -480,6 +510,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteSecurityList",
@@ -491,6 +522,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteServiceGateway",
@@ -502,6 +534,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteSubnet",
@@ -513,6 +546,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteVcn",
@@ -524,6 +558,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteVolume",
@@ -535,6 +570,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteVolumeBackupPolicyAssignment",
@@ -546,6 +582,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DetachVnic",
@@ -557,6 +594,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DetachVolume",
@@ -568,6 +606,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetBootVolume",
@@ -579,6 +618,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetBootVolumeAttachment",
@@ -590,6 +630,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetDhcpOptions",
@@ -601,6 +642,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetDrg",
@@ -612,6 +654,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetDrgAttachment",
@@ -623,6 +666,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetDrgRedundancyStatus",
@@ -634,6 +678,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetImage",
@@ -645,6 +690,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetInstance",
@@ -656,6 +702,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetInternetGateway",
@@ -667,6 +714,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetLocalPeeringGateway",
@@ -678,6 +726,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetNatGateway",
@@ -689,6 +738,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetNetworkSecurityGroup",
@@ -700,6 +750,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetPrivateIp",
@@ -711,6 +762,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetPublicIp",
@@ -722,6 +774,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetPublicIpByIpAddress",
@@ -733,6 +786,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetRemotePeeringConnection",
@@ -744,6 +798,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetRouteTable",
@@ -755,6 +810,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetSecurityList",
@@ -766,6 +822,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetService",
@@ -777,6 +834,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetServiceGateway",
@@ -788,6 +846,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetSubnet",
@@ -799,6 +858,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetVcn",
@@ -810,6 +870,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetVnic",
@@ -821,6 +882,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetVnicAttachment",
@@ -832,6 +894,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetVolume",
@@ -843,6 +906,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetVolumeAttachment",
@@ -854,6 +918,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetVolumeBackupPolicy",
@@ -865,6 +930,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetVolumeBackupPolicyAssetAssignment",
@@ -876,6 +942,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetVolumeBackupPolicyAssignment",
@@ -887,6 +954,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "InstanceAction",
@@ -898,6 +966,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "LaunchInstance",
@@ -909,6 +978,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListBootVolumeAttachments",
@@ -920,6 +990,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListBootVolumes",
@@ -931,6 +1002,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListDhcpOptions",
@@ -942,6 +1014,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListDrgAttachments",
@@ -953,6 +1026,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListDrgs",
@@ -964,6 +1038,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListImages",
@@ -975,6 +1050,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListInstances",
@@ -986,6 +1062,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListInternetGateways",
@@ -997,6 +1074,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListIpv6s",
@@ -1008,6 +1086,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListLocalPeeringGateways",
@@ -1019,6 +1098,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListNatGateways",
@@ -1030,6 +1110,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListNetworkSecurityGroupSecurityRules",
@@ -1041,6 +1122,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListNetworkSecurityGroups",
@@ -1052,6 +1134,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListPrivateIps",
@@ -1063,6 +1146,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListPublicIps",
@@ -1074,6 +1158,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListRemotePeeringConnections",
@@ -1085,6 +1170,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListRouteTables",
@@ -1096,6 +1182,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListSecurityLists",
@@ -1107,6 +1194,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListServiceGateways",
@@ -1118,6 +1206,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListServices",
@@ -1129,6 +1218,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListShapes",
@@ -1140,6 +1230,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListSubnets",
@@ -1151,6 +1242,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListVcns",
@@ -1162,6 +1254,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListVnicAttachments",
@@ -1173,6 +1266,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListVolumeAttachments",
@@ -1184,6 +1278,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListVolumeBackupPolicies",
@@ -1195,6 +1290,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListVolumes",
@@ -1206,6 +1302,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RemoveExportDrgRouteDistribution",
@@ -1217,6 +1314,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RemoveNetworkSecurityGroupSecurityRules",
@@ -1228,6 +1326,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "TerminateInstance",
@@ -1239,6 +1338,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateBootVolume",
@@ -1250,6 +1350,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateDhcpOptions",
@@ -1261,6 +1362,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateDrg",
@@ -1272,6 +1374,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateDrgAttachment",
@@ -1283,6 +1386,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateInstance",
@@ -1294,6 +1398,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateInternetGateway",
@@ -1305,6 +1410,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateLocalPeeringGateway",
@@ -1316,6 +1422,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateNatGateway",
@@ -1327,6 +1434,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateNetworkSecurityGroup",
@@ -1338,6 +1446,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateNetworkSecurityGroupSecurityRules",
@@ -1349,6 +1458,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdatePrivateIp",
@@ -1360,6 +1470,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdatePublicIp",
@@ -1371,6 +1482,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateRemotePeeringConnection",
@@ -1382,6 +1494,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateRouteTable",
@@ -1393,6 +1506,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateSecurityList",
@@ -1404,6 +1518,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateServiceGateway",
@@ -1415,6 +1530,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateSubnet",
@@ -1426,6 +1542,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateVcn",
@@ -1437,6 +1554,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateVnic",
@@ -1448,6 +1566,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateVolume",
@@ -1459,6 +1578,7 @@ pub static OPS: [OpMeta; 120] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

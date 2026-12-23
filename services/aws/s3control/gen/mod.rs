@@ -127,6 +127,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateAccessGrant",
@@ -138,6 +139,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateAccessGrantsInstance",
@@ -149,6 +151,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateAccessGrantsLocation",
@@ -160,6 +163,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateAccessPoint",
@@ -171,6 +175,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateAccessPointForObjectLambda",
@@ -182,6 +187,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateBucket",
@@ -193,6 +199,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateJob",
@@ -204,6 +211,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::Token("ClientRequestToken"),
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateMultiRegionAccessPoint",
@@ -215,6 +223,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::Token("ClientToken"),
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateStorageLensGroup",
@@ -226,6 +235,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteAccessGrant",
@@ -237,6 +247,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteAccessGrantsInstance",
@@ -248,6 +259,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteAccessGrantsInstanceResourcePolicy",
@@ -259,6 +271,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteAccessGrantsLocation",
@@ -270,6 +283,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteAccessPoint",
@@ -281,6 +295,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteAccessPointForObjectLambda",
@@ -292,6 +307,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteAccessPointPolicy",
@@ -303,6 +319,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteAccessPointPolicyForObjectLambda",
@@ -314,6 +331,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteAccessPointScope",
@@ -325,6 +343,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteBucket",
@@ -336,6 +355,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteBucketLifecycleConfiguration",
@@ -347,6 +367,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteBucketPolicy",
@@ -358,6 +379,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteBucketReplication",
@@ -369,6 +391,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteBucketTagging",
@@ -380,6 +403,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteJobTagging",
@@ -391,6 +415,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteMultiRegionAccessPoint",
@@ -402,6 +427,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::Token("ClientToken"),
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeletePublicAccessBlock",
@@ -413,6 +439,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteStorageLensConfiguration",
@@ -424,6 +451,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteStorageLensConfigurationTagging",
@@ -435,6 +463,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteStorageLensGroup",
@@ -446,6 +475,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeJob",
@@ -457,6 +487,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeMultiRegionAccessPointOperation",
@@ -468,6 +499,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DissociateAccessGrantsIdentityCenter",
@@ -479,6 +511,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetAccessGrant",
@@ -490,6 +523,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetAccessGrantsInstance",
@@ -501,6 +535,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetAccessGrantsInstanceForPrefix",
@@ -512,6 +547,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetAccessGrantsInstanceResourcePolicy",
@@ -523,6 +559,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetAccessGrantsLocation",
@@ -534,6 +571,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetAccessPoint",
@@ -545,6 +583,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetAccessPointConfigurationForObjectLambda",
@@ -556,6 +595,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetAccessPointForObjectLambda",
@@ -567,6 +607,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetAccessPointPolicy",
@@ -578,6 +619,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetAccessPointPolicyForObjectLambda",
@@ -589,6 +631,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetAccessPointPolicyStatus",
@@ -600,6 +643,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetAccessPointPolicyStatusForObjectLambda",
@@ -611,6 +655,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetAccessPointScope",
@@ -622,6 +667,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetBucket",
@@ -633,6 +679,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetBucketLifecycleConfiguration",
@@ -644,6 +691,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetBucketPolicy",
@@ -655,6 +703,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetBucketReplication",
@@ -666,6 +715,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetBucketTagging",
@@ -677,6 +727,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetBucketVersioning",
@@ -688,6 +739,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetDataAccess",
@@ -699,6 +751,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetJobTagging",
@@ -710,6 +763,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetMultiRegionAccessPoint",
@@ -721,6 +775,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetMultiRegionAccessPointPolicy",
@@ -732,6 +787,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetMultiRegionAccessPointPolicyStatus",
@@ -743,6 +799,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetMultiRegionAccessPointRoutes",
@@ -754,6 +811,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetPublicAccessBlock",
@@ -765,6 +823,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetStorageLensConfiguration",
@@ -776,6 +835,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetStorageLensConfigurationTagging",
@@ -787,6 +847,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetStorageLensGroup",
@@ -798,6 +859,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListAccessGrants",
@@ -809,6 +871,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListAccessGrantsInstances",
@@ -820,6 +883,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListAccessGrantsLocations",
@@ -831,6 +895,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListAccessPoints",
@@ -842,6 +907,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListAccessPointsForDirectoryBuckets",
@@ -853,6 +919,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListAccessPointsForObjectLambda",
@@ -864,6 +931,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListCallerAccessGrants",
@@ -875,6 +943,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListJobs",
@@ -886,6 +955,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListMultiRegionAccessPoints",
@@ -897,6 +967,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListRegionalBuckets",
@@ -908,6 +979,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListStorageLensConfigurations",
@@ -919,6 +991,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListStorageLensGroups",
@@ -930,6 +1003,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListTagsForResource",
@@ -941,6 +1015,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutAccessGrantsInstanceResourcePolicy",
@@ -952,6 +1027,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutAccessPointConfigurationForObjectLambda",
@@ -963,6 +1039,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutAccessPointPolicy",
@@ -974,6 +1051,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutAccessPointPolicyForObjectLambda",
@@ -985,6 +1063,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutAccessPointScope",
@@ -996,6 +1075,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutBucketLifecycleConfiguration",
@@ -1007,6 +1087,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutBucketPolicy",
@@ -1018,6 +1099,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutBucketReplication",
@@ -1029,6 +1111,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutBucketTagging",
@@ -1040,6 +1123,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutBucketVersioning",
@@ -1051,6 +1135,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutJobTagging",
@@ -1062,6 +1147,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutMultiRegionAccessPointPolicy",
@@ -1073,6 +1159,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::Token("ClientToken"),
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutPublicAccessBlock",
@@ -1084,6 +1171,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutStorageLensConfiguration",
@@ -1095,6 +1183,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutStorageLensConfigurationTagging",
@@ -1106,6 +1195,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "SubmitMultiRegionAccessPointRoutes",
@@ -1117,6 +1207,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "TagResource",
@@ -1128,6 +1219,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UntagResource",
@@ -1139,6 +1231,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateAccessGrantsLocation",
@@ -1150,6 +1243,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateJobPriority",
@@ -1161,6 +1255,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateJobStatus",
@@ -1172,6 +1267,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateStorageLensGroup",
@@ -1183,6 +1279,7 @@ pub static OPS: [OpMeta; 97] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

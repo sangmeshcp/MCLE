@@ -32,6 +32,7 @@ pub static OPS: [OpMeta; 2] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "update_bucket_config",
@@ -43,6 +44,7 @@ pub static OPS: [OpMeta; 2] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

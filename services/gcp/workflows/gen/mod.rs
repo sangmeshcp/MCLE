@@ -43,6 +43,7 @@ pub static OPS: [OpMeta; 11] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.list",
@@ -54,6 +55,7 @@ pub static OPS: [OpMeta; 11] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.operations.delete",
@@ -65,6 +67,7 @@ pub static OPS: [OpMeta; 11] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.operations.get",
@@ -76,6 +79,7 @@ pub static OPS: [OpMeta; 11] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.operations.list",
@@ -87,6 +91,7 @@ pub static OPS: [OpMeta; 11] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.workflows.create",
@@ -101,6 +106,7 @@ pub static OPS: [OpMeta; 11] = [
             resource: "workflow",
             verb: CrudVerb::Create,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.workflows.delete",
@@ -115,6 +121,7 @@ pub static OPS: [OpMeta; 11] = [
             resource: "workflow",
             verb: CrudVerb::Delete,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.workflows.get",
@@ -129,6 +136,7 @@ pub static OPS: [OpMeta; 11] = [
             resource: "workflow",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.workflows.list",
@@ -143,6 +151,7 @@ pub static OPS: [OpMeta; 11] = [
             resource: "workflow",
             verb: CrudVerb::List,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.workflows.listRevisions",
@@ -154,6 +163,7 @@ pub static OPS: [OpMeta; 11] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.workflows.patch",
@@ -168,6 +178,7 @@ pub static OPS: [OpMeta; 11] = [
             resource: "workflow",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
 ];
 

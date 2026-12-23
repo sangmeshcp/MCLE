@@ -1,6 +1,7 @@
 # RFC 0018: Several permissions per operation
 
-- Status: accepted, option A (2026-12-23); not implemented yet
+- Status: implemented, option A (accepted 2026-12-23). Choices made and what is still unchecked:
+  [docs/decisions/0053](../docs/decisions/0053-declared-permissions.md)
 - Author: MCLE maintainers
 - Affects: `mcle-sdk` (`OpMeta`, `OpInput`), `mcle-gateway` (authorization), `mcle-iam`
   (explain records), `xtask` (manifests, codegen, lint), `clouds/aws`, AWS service manifests.

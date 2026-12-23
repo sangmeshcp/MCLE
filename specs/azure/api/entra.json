@@ -18,10 +18,54 @@
         "x-mcle-iam-action": "none:unauthenticated"
       }
     },
+    "/{tenant}/discovery/v2.0/keys": {
+      "get": {
+        "operationId": "keys",
+        "x-mcle-iam-action": "none:unauthenticated"
+      }
+    },
+    "/{tenant}/discovery/keys": {
+      "get": {
+        "operationId": "keysV1",
+        "x-mcle-iam-action": "none:unauthenticated"
+      }
+    },
     "/{tenant}/discovery/instance": {
       "get": {
         "operationId": "instanceDiscovery",
         "x-mcle-iam-action": "none:unauthenticated"
+      }
+    },
+    "/{tenant}/oauth2/v2.0/authorize": {
+      "get": {
+        "operationId": "authorize",
+        "x-mcle-iam-action": "none:unauthenticated"
+      },
+      "post": {
+        "operationId": "authorizeSubmit",
+        "x-mcle-iam-action": "none:unauthenticated"
+      }
+    },
+    "/{tenant}/oauth2/v2.0/devicecode": {
+      "post": {
+        "operationId": "deviceCode",
+        "x-mcle-iam-action": "none:unauthenticated"
+      }
+    },
+    "/{tenant}/devicelogin": {
+      "get": {
+        "operationId": "deviceLogin",
+        "x-mcle-iam-action": "none:unauthenticated"
+      },
+      "post": {
+        "operationId": "deviceLoginSubmit",
+        "x-mcle-iam-action": "none:unauthenticated"
+      }
+    },
+    "/oidc/userinfo": {
+      "get": {
+        "operationId": "userinfo",
+        "x-mcle-iam-action": "none:access-token"
       }
     },
     "/{tenant}/oauth2/v2.0/token": {

@@ -29,8 +29,8 @@ pub trait Api: Send + Sync {
     async fn create_api_destination(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateApiDestinationRequest>,
+    ) -> Result<CreateApiDestinationResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_archive(
@@ -43,8 +43,8 @@ pub trait Api: Send + Sync {
     async fn create_connection(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateConnectionRequest>,
+    ) -> Result<CreateConnectionResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_endpoint(
@@ -78,15 +78,15 @@ pub trait Api: Send + Sync {
     async fn deauthorize_connection(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeauthorizeConnectionRequest>,
+    ) -> Result<DeauthorizeConnectionResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_api_destination(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteApiDestinationRequest>,
+    ) -> Result<DeleteApiDestinationResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_archive(
@@ -99,8 +99,8 @@ pub trait Api: Send + Sync {
     async fn delete_connection(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteConnectionRequest>,
+    ) -> Result<DeleteConnectionResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_endpoint(
@@ -134,8 +134,8 @@ pub trait Api: Send + Sync {
     async fn describe_api_destination(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeApiDestinationRequest>,
+    ) -> Result<DescribeApiDestinationResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_archive(
@@ -148,8 +148,8 @@ pub trait Api: Send + Sync {
     async fn describe_connection(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeConnectionRequest>,
+    ) -> Result<DescribeConnectionResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_endpoint(
@@ -208,11 +208,18 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
-    async fn list_api_destinations(
+    async fn invoke_api_destination(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
     ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_api_destinations(
+        &self,
+        ctx: &RequestContext,
+        req: Request<ListApiDestinationsRequest>,
+    ) -> Result<ListApiDestinationsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_archives(
@@ -225,8 +232,8 @@ pub trait Api: Send + Sync {
     async fn list_connections(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListConnectionsRequest>,
+    ) -> Result<ListConnectionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_endpoints(
@@ -372,15 +379,15 @@ pub trait Api: Send + Sync {
     async fn untag_resource(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UntagResourceRequest>,
+    ) -> Result<UntagResourceResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_api_destination(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateApiDestinationRequest>,
+    ) -> Result<UpdateApiDestinationResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_archive(
@@ -393,8 +400,8 @@ pub trait Api: Send + Sync {
     async fn update_connection(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateConnectionRequest>,
+    ) -> Result<UpdateConnectionResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_endpoint(
@@ -447,7 +454,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.cancel_replay(ctx, Request { body, raw: input }).await?)
         }
         super::op::CREATE_API_DESTINATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateApiDestinationRequest = decode(&input.body)?;
             encode(
                 api.create_api_destination(ctx, Request { body, raw: input })
                     .await?,
@@ -461,7 +468,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_CONNECTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateConnectionRequest = decode(&input.body)?;
             encode(
                 api.create_connection(ctx, Request { body, raw: input })
                     .await?,
@@ -496,14 +503,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DEAUTHORIZE_CONNECTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeauthorizeConnectionRequest = decode(&input.body)?;
             encode(
                 api.deauthorize_connection(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_API_DESTINATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteApiDestinationRequest = decode(&input.body)?;
             encode(
                 api.delete_api_destination(ctx, Request { body, raw: input })
                     .await?,
@@ -517,7 +524,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_CONNECTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteConnectionRequest = decode(&input.body)?;
             encode(
                 api.delete_connection(ctx, Request { body, raw: input })
                     .await?,
@@ -549,7 +556,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.delete_rule(ctx, Request { body, raw: input }).await?)
         }
         super::op::DESCRIBE_API_DESTINATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeApiDestinationRequest = decode(&input.body)?;
             encode(
                 api.describe_api_destination(ctx, Request { body, raw: input })
                     .await?,
@@ -563,7 +570,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_CONNECTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeConnectionRequest = decode(&input.body)?;
             encode(
                 api.describe_connection(ctx, Request { body, raw: input })
                     .await?,
@@ -616,8 +623,15 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.enable_rule(ctx, Request { body, raw: input }).await?)
         }
-        super::op::LIST_API_DESTINATIONS => {
+        super::op::INVOKE_API_DESTINATION => {
             let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.invoke_api_destination(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_API_DESTINATIONS => {
+            let body: ListApiDestinationsRequest = decode(&input.body)?;
             encode(
                 api.list_api_destinations(ctx, Request { body, raw: input })
                     .await?,
@@ -628,7 +642,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.list_archives(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_CONNECTIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListConnectionsRequest = decode(&input.body)?;
             encode(
                 api.list_connections(ctx, Request { body, raw: input })
                     .await?,
@@ -754,14 +768,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UNTAG_RESOURCE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UntagResourceRequest = decode(&input.body)?;
             encode(
                 api.untag_resource(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::UPDATE_API_DESTINATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateApiDestinationRequest = decode(&input.body)?;
             encode(
                 api.update_api_destination(ctx, Request { body, raw: input })
                     .await?,
@@ -775,7 +789,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_CONNECTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateConnectionRequest = decode(&input.body)?;
             encode(
                 api.update_connection(ctx, Request { body, raw: input })
                     .await?,

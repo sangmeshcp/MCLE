@@ -15,7 +15,7 @@
 //! `default.<Op>` (JSON output when unset), `missing.<Op>` (error code when unset),
 //! `from.<Op>` (input member to store, when named differently), `merge.<Op>` (merge maps),
 //! `value.<Op>` (store a JSON constant), `list_upsert.<Op>` (`Field:Key`), `list_remove.<Op>`
-//! (`Field:Key:InputIds`), `returns = "const:{json}"`. Templates also get `{endpoint}`, `{uuid}`.
+//! (`Field:Key:InputIds`; a stored map loses those keys), `returns = "const:{json}"`. Templates also get `{endpoint}`, `{uuid}`.
 //! `not_found_code`, `exists_code`, `display`, `global` (account-wide, e.g. IAM),
 //! `generate` (`Field=template,…` for server-generated members), `internal` (input members
 //! stored as `_<Member>` and never returned). Members starting with `_` are never rendered.
@@ -282,11 +282,15 @@ impl AwsShaper {
             let mut parts = spec.split(':');
             let (field, key, ids) = (parts.next()?, parts.next()?, parts.next()?);
             let remove: Vec<Value> = self.fields(input).remove(ids)?.as_array()?.clone();
-            if let Some(items) = obj
-                .get_mut(&stored(res, ctx, field))
-                .and_then(Value::as_array_mut)
-            {
-                items.retain(|i| !i.get(key).is_some_and(|k| remove.contains(k)));
+            match obj.get_mut(&stored(res, ctx, field)) {
+                Some(Value::Array(items)) => {
+                    items.retain(|i| !i.get(key).is_some_and(|k| remove.contains(k)));
+                }
+                // Tags some services keep as a map; `Key` is empty for them.
+                Some(Value::Object(map)) => {
+                    map.retain(|k, _| !remove.iter().any(|r| r.as_str() == Some(k)));
+                }
+                _ => {}
             }
             return Some(body);
         }

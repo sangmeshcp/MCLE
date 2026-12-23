@@ -36,6 +36,7 @@ pub static OPS: [OpMeta; 6] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "delete_tag",
@@ -47,6 +48,7 @@ pub static OPS: [OpMeta; 6] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "delete_tag_all",
@@ -58,6 +60,7 @@ pub static OPS: [OpMeta; 6] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "detach_tag",
@@ -69,6 +72,7 @@ pub static OPS: [OpMeta; 6] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "list_tags",
@@ -80,6 +84,7 @@ pub static OPS: [OpMeta; 6] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "search",
@@ -91,6 +96,7 @@ pub static OPS: [OpMeta; 6] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

@@ -18,9 +18,14 @@ level = "L0"
 plane = "control"
 
 [ops.CreateCluster]
-resource = "template:passing eks.amazonaws.com {roleArn} for cluster/{name}"
+resource = "template:cluster/{name}"
 custom = true
 level = "L2"
+permissions = [
+  { action = "eks:CreateCluster" },
+  { action = "iam:PassRole", resource = "{roleArn}", check = "if-sent", context = { "iam:PassedToService" = "eks.amazonaws.com" } },
+  { action = "iam:PassRole", resource = "{computeConfig.nodeRoleArn}", check = "if-sent", context = { "iam:PassedToService" = "eks.amazonaws.com" } },
+]
 
 [ops.DescribeCluster]
 resource = "template:cluster/{name}"
@@ -31,6 +36,10 @@ level = "L2"
 resource = "template:cluster/{name}"
 custom = true
 level = "L2"
+permissions = [
+  { action = "eks:UpdateClusterConfig" },
+  { action = "iam:PassRole", resource = "{computeConfig.nodeRoleArn}", check = "if-sent", context = { "iam:PassedToService" = "eks.amazonaws.com" } },
+]
 
 [ops.UpdateClusterVersion]
 resource = "template:cluster/{name}"
@@ -80,9 +89,14 @@ custom = true
 level = "L2"
 
 [ops.CreateAddon]
-resource = "template:passing pods.eks.amazonaws.com {serviceAccountRoleArn} for addon/{clusterName}/{addonName}/*"
+resource = "template:addon/{clusterName}/{addonName}/*"
 custom = true
 level = "L2"
+permissions = [
+  { action = "eks:CreateAddon" },
+  { action = "iam:PassRole", resource = "{serviceAccountRoleArn}", check = "if-sent", context = { "iam:PassedToService" = "pods.eks.amazonaws.com" } },
+  { action = "iam:PassRole", resource = "{podIdentityAssociations[].roleArn}", check = "if-sent", context = { "iam:PassedToService" = "pods.eks.amazonaws.com" } },
+]
 
 [ops.DescribeAddon]
 resource = "template:addon/{clusterName}/{addonName}/*"
@@ -90,9 +104,14 @@ custom = true
 level = "L2"
 
 [ops.UpdateAddon]
-resource = "template:passing pods.eks.amazonaws.com {serviceAccountRoleArn} for addon/{clusterName}/{addonName}/*"
+resource = "template:addon/{clusterName}/{addonName}/*"
 custom = true
 level = "L2"
+permissions = [
+  { action = "eks:UpdateAddon" },
+  { action = "iam:PassRole", resource = "{serviceAccountRoleArn}", check = "if-sent", context = { "iam:PassedToService" = "pods.eks.amazonaws.com" } },
+  { action = "iam:PassRole", resource = "{podIdentityAssociations[].roleArn}", check = "if-sent", context = { "iam:PassedToService" = "pods.eks.amazonaws.com" } },
+]
 
 [ops.DeleteAddon]
 resource = "template:addon/{clusterName}/{addonName}/*"
@@ -145,9 +164,13 @@ custom = true
 level = "L2"
 
 [ops.CreateNodegroup]
-resource = "template:passing eks.amazonaws.com {nodeRole} for nodegroup/{clusterName}/{nodegroupName}/*"
+resource = "template:nodegroup/{clusterName}/{nodegroupName}/*"
 custom = true
 level = "L2"
+permissions = [
+  { action = "eks:CreateNodegroup" },
+  { action = "iam:PassRole", resource = "{nodeRole}", check = "if-sent", context = { "iam:PassedToService" = "eks.amazonaws.com" } },
+]
 
 [ops.DescribeNodegroup]
 resource = "template:nodegroup/{clusterName}/{nodegroupName}/*"
@@ -175,9 +198,13 @@ custom = true
 level = "L2"
 
 [ops.CreateFargateProfile]
-resource = "template:passing eks.amazonaws.com {podExecutionRoleArn} for fargateprofile/{clusterName}/{fargateProfileName}/*"
+resource = "template:fargateprofile/{clusterName}/{fargateProfileName}/*"
 custom = true
 level = "L2"
+permissions = [
+  { action = "eks:CreateFargateProfile" },
+  { action = "iam:PassRole", resource = "{podExecutionRoleArn}", check = "if-sent", context = { "iam:PassedToService" = "eks.amazonaws.com" } },
+]
 
 [ops.DescribeFargateProfile]
 resource = "template:fargateprofile/{clusterName}/{fargateProfileName}/*"
@@ -195,9 +222,14 @@ custom = true
 level = "L2"
 
 [ops.CreatePodIdentityAssociation]
-resource = "template:passing pods.eks.amazonaws.com {roleArn} {targetRoleArn} for cluster/{clusterName}"
+resource = "template:cluster/{clusterName}"
 custom = true
 level = "L2"
+permissions = [
+  { action = "eks:CreatePodIdentityAssociation" },
+  { action = "iam:PassRole", resource = "{roleArn}", check = "if-sent", context = { "iam:PassedToService" = "pods.eks.amazonaws.com" } },
+  { action = "iam:PassRole", resource = "{targetRoleArn}", check = "if-sent", context = { "iam:PassedToService" = "pods.eks.amazonaws.com" } },
+]
 
 [ops.DescribePodIdentityAssociation]
 resource = "template:podidentityassociation/{clusterName}/{associationId}"
@@ -205,9 +237,14 @@ custom = true
 level = "L2"
 
 [ops.UpdatePodIdentityAssociation]
-resource = "template:passing pods.eks.amazonaws.com {roleArn} {targetRoleArn} for podidentityassociation/{clusterName}/{associationId}"
+resource = "template:podidentityassociation/{clusterName}/{associationId}"
 custom = true
 level = "L2"
+permissions = [
+  { action = "eks:UpdatePodIdentityAssociation" },
+  { action = "iam:PassRole", resource = "{roleArn}", check = "if-sent", context = { "iam:PassedToService" = "pods.eks.amazonaws.com" } },
+  { action = "iam:PassRole", resource = "{targetRoleArn}", check = "if-sent", context = { "iam:PassedToService" = "pods.eks.amazonaws.com" } },
+]
 
 [ops.DeletePodIdentityAssociation]
 resource = "template:podidentityassociation/{clusterName}/{associationId}"

@@ -41,6 +41,7 @@ pub static OPS: [OpMeta; 11] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "listServiceAccounts",
@@ -52,6 +53,7 @@ pub static OPS: [OpMeta; 11] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "numericProjectId",
@@ -63,6 +65,7 @@ pub static OPS: [OpMeta; 11] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ping",
@@ -74,6 +77,7 @@ pub static OPS: [OpMeta; 11] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projectId",
@@ -85,6 +89,7 @@ pub static OPS: [OpMeta; 11] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "serviceAccount",
@@ -96,6 +101,7 @@ pub static OPS: [OpMeta; 11] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "serviceAccountEmail",
@@ -107,6 +113,7 @@ pub static OPS: [OpMeta; 11] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "serviceAccountIdentity",
@@ -118,6 +125,7 @@ pub static OPS: [OpMeta; 11] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "serviceAccountScopes",
@@ -129,6 +137,7 @@ pub static OPS: [OpMeta; 11] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "serviceAccountToken",
@@ -140,6 +149,7 @@ pub static OPS: [OpMeta; 11] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "zone",
@@ -151,6 +161,7 @@ pub static OPS: [OpMeta; 11] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

@@ -60,6 +60,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "complete_multipart_upload",
@@ -71,6 +72,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "create_bucket",
@@ -82,6 +84,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "create_multipart_upload",
@@ -93,6 +96,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "delete_bucket",
@@ -104,6 +108,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "delete_bucket_lifecycle",
@@ -115,6 +120,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "delete_object",
@@ -126,6 +132,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "delete_object_tagging",
@@ -137,6 +144,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "delete_objects",
@@ -148,6 +156,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_bucket_lifecycle_configuration",
@@ -159,6 +168,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_bucket_protection_configuration",
@@ -170,6 +180,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_bucket_versioning",
@@ -181,6 +192,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_object",
@@ -192,6 +204,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_object_lock_configuration",
@@ -203,6 +216,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_object_tagging",
@@ -214,6 +228,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "head_bucket",
@@ -225,6 +240,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "head_object",
@@ -236,6 +252,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "list_buckets",
@@ -247,6 +264,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "list_buckets_extended",
@@ -258,6 +276,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "list_multipart_uploads",
@@ -269,6 +288,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "list_object_versions",
@@ -280,6 +300,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "list_objects",
@@ -291,6 +312,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "list_parts",
@@ -302,6 +324,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "put_bucket_lifecycle_configuration",
@@ -313,6 +336,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "put_bucket_protection_configuration",
@@ -324,6 +348,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "put_bucket_versioning",
@@ -335,6 +360,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "put_object",
@@ -346,6 +372,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "put_object_lock_configuration",
@@ -357,6 +384,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "put_object_tagging",
@@ -368,6 +396,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "upload_part",
@@ -379,6 +408,7 @@ pub static OPS: [OpMeta; 30] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
 ];
 

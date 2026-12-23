@@ -57,6 +57,17 @@ lro = "true"
 lro_type = "type.googleapis.com/google.iam.v1.WorkloadIdentityPoolProvider"
 defaults = '{"state": "ACTIVE"}'
 
+# Not a Google API method: other services call it to ask whether their caller may act as an
+# account, so the gateway judges `iam.serviceAccounts.actAs` as it does any request.
+[extra_ops."projects.serviceAccounts.actAs"]
+method = "POST"
+path = "/v1/projects/{projectsId}/serviceAccounts/{serviceAccountsId}:mcleActAs"
+iam_action = "iam.serviceAccounts.actAs"
+
+[ops."projects.serviceAccounts.actAs"]
+custom = true
+level = "L1"
+
 [ops."projects.serviceAccounts.create"]
 custom = true
 level = "L2"

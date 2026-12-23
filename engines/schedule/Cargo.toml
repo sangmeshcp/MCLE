@@ -1,0 +1,13 @@
+[package]
+name = "mcle-engine-schedule"
+description = "MCLE engine: at, rate and cron schedule expressions."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+time.workspace = true
+
+[lints]
+workspace = true

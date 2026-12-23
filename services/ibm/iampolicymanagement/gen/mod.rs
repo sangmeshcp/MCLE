@@ -41,6 +41,7 @@ pub static OPS: [OpMeta; 11] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "create_v2_policy",
@@ -52,6 +53,7 @@ pub static OPS: [OpMeta; 11] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "delete_policy",
@@ -63,6 +65,7 @@ pub static OPS: [OpMeta; 11] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "delete_v2_policy",
@@ -74,6 +77,7 @@ pub static OPS: [OpMeta; 11] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_policy",
@@ -85,6 +89,7 @@ pub static OPS: [OpMeta; 11] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_v2_policy",
@@ -96,6 +101,7 @@ pub static OPS: [OpMeta; 11] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "list_policies",
@@ -107,6 +113,7 @@ pub static OPS: [OpMeta; 11] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "list_roles",
@@ -118,6 +125,7 @@ pub static OPS: [OpMeta; 11] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "list_v2_policies",
@@ -129,6 +137,7 @@ pub static OPS: [OpMeta; 11] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "replace_policy",
@@ -140,6 +149,7 @@ pub static OPS: [OpMeta; 11] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "replace_v2_policy",
@@ -151,6 +161,7 @@ pub static OPS: [OpMeta; 11] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

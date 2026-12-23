@@ -5,6 +5,11 @@ display = "EventBridge"
 tier = "T0"
 engines = ["crud", "pubsub", "queue"]
 owners = ["@mcle/aws"]
+known_gaps = [
+    "API destinations reach only loopback addresses, localhost names and MCLE's own endpoints.",
+    "Connection secrets are kept in MCLE's state, not in Secrets Manager, and no SecretArn is returned.",
+    "Private connectivity and customer KMS keys for connections are rejected.",
+]
 facade = "custom"
 
 [service.api]
@@ -26,6 +31,7 @@ id_field = "Name"
 "id_field.ListTargetsByRule" = "Rule"
 "id_field.ListTagsForResource" = "ResourceARN"
 "id_field.TagResource" = "ResourceARN"
+"id_field.UntagResource" = "ResourceARN"
 arn_template = "arn:{partition}:events:{region}:{account}:rule/{name}"
 arn_output = "Arn"
 name_output = "Name"
@@ -44,12 +50,18 @@ returns = "record"
 "field.ListTagsForResource" = "Tags"
 "out.ListTagsForResource" = "Tags"
 "field.TagResource" = "Tags"
+"returns.UntagResource" = "empty"
+"list_remove.UntagResource" = "Tags:Key:TagKeys"
 not_found_code = "ResourceNotFoundException"
 
 [ops.PutRule]
-resource = "template:passing events.amazonaws.com {RoleArn} for {Name}"
+resource = "template:{Name}"
 crud = "rule:upsert"
 level = "L2"
+permissions = [
+  { action = "events:PutRule" },
+  { action = "iam:PassRole", resource = "{RoleArn}", check = "if-sent", context = { "iam:PassedToService" = "events.amazonaws.com" } },
+]
 [ops.DescribeRule]
 resource = "template:{Name}"
 crud = "rule:read"
@@ -65,6 +77,10 @@ level = "L2"
 resource = "template:{Rule}"
 crud = "rule:update"
 level = "L2"
+permissions = [
+  { action = "events:PutTargets" },
+  { action = "iam:PassRole", resource = "{Targets[].RoleArn}", check = "if-sent", context = { "iam:PassedToService" = "events.amazonaws.com" } },
+]
 [ops.RemoveTargets]
 resource = "template:{Rule}"
 crud = "rule:update"
@@ -81,6 +97,10 @@ level = "L2"
 resource = "template:{ResourceARN}"
 crud = "rule:update"
 level = "L2"
+[ops.UntagResource]
+resource = "template:{ResourceARN}"
+crud = "rule:update"
+level = "L2"
 [ops.PutEvents]
 resource = "template:event-bus/*"
 custom = true
@@ -89,3 +109,69 @@ plane = "data"
 [ops.TestEventPattern]
 custom = true
 level = "L2"
+
+[ops.CreateConnection]
+resource = "template:connection/{Name}/*"
+custom = true
+level = "L2"
+
+[ops.DescribeConnection]
+resource = "template:connection/{Name}/*"
+custom = true
+level = "L2"
+
+[ops.UpdateConnection]
+resource = "template:connection/{Name}/*"
+custom = true
+level = "L2"
+
+[ops.DeleteConnection]
+resource = "template:connection/{Name}/*"
+custom = true
+level = "L2"
+
+[ops.DeauthorizeConnection]
+resource = "template:connection/{Name}/*"
+custom = true
+level = "L2"
+
+[ops.ListConnections]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.CreateApiDestination]
+resource = "template:api-destination/{Name}/*"
+custom = true
+level = "L2"
+
+[ops.DescribeApiDestination]
+resource = "template:api-destination/{Name}/*"
+custom = true
+level = "L2"
+
+[ops.UpdateApiDestination]
+resource = "template:api-destination/{Name}/*"
+custom = true
+level = "L2"
+
+[ops.DeleteApiDestination]
+resource = "template:api-destination/{Name}/*"
+custom = true
+level = "L2"
+
+[ops.ListApiDestinations]
+resource = "scope"
+custom = true
+level = "L2"
+
+[extra_ops.InvokeApiDestination]
+method = "POST"
+path = "/_mcle/events/invoke-api-destination"
+iam_action = "events:InvokeApiDestination"
+
+[ops.InvokeApiDestination]
+custom = true
+level = "L1"
+plane = "data"
+resource = "body:ApiDestinationArn"

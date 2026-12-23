@@ -87,6 +87,7 @@ pub static OPS: [OpMeta; 47] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.aclPolicies.delete",
@@ -98,6 +99,7 @@ pub static OPS: [OpMeta; 47] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.aclPolicies.get",
@@ -109,6 +111,7 @@ pub static OPS: [OpMeta; 47] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.aclPolicies.list",
@@ -120,6 +123,7 @@ pub static OPS: [OpMeta; 47] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.aclPolicies.patch",
@@ -131,6 +135,7 @@ pub static OPS: [OpMeta; 47] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.aclPolicies.revisions.get",
@@ -142,6 +147,7 @@ pub static OPS: [OpMeta; 47] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.aclPolicies.revisions.list",
@@ -153,6 +159,7 @@ pub static OPS: [OpMeta; 47] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.backupCollections.backups.delete",
@@ -164,6 +171,7 @@ pub static OPS: [OpMeta; 47] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.backupCollections.backups.export",
@@ -175,6 +183,7 @@ pub static OPS: [OpMeta; 47] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.backupCollections.backups.get",
@@ -186,6 +195,7 @@ pub static OPS: [OpMeta; 47] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.backupCollections.backups.list",
@@ -197,6 +207,7 @@ pub static OPS: [OpMeta; 47] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.backupCollections.get",
@@ -208,6 +219,7 @@ pub static OPS: [OpMeta; 47] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.backupCollections.list",
@@ -219,6 +231,7 @@ pub static OPS: [OpMeta; 47] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.clusters.addTokenAuthUser",
@@ -230,6 +243,7 @@ pub static OPS: [OpMeta; 47] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.clusters.backup",
@@ -241,6 +255,7 @@ pub static OPS: [OpMeta; 47] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.clusters.create",
@@ -252,6 +267,7 @@ pub static OPS: [OpMeta; 47] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.clusters.delete",
@@ -263,6 +279,7 @@ pub static OPS: [OpMeta; 47] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.clusters.get",
@@ -274,6 +291,7 @@ pub static OPS: [OpMeta; 47] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.clusters.getCertificateAuthority",
@@ -285,6 +303,7 @@ pub static OPS: [OpMeta; 47] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.clusters.list",
@@ -296,6 +315,7 @@ pub static OPS: [OpMeta; 47] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.clusters.patch",
@@ -307,6 +327,7 @@ pub static OPS: [OpMeta; 47] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.clusters.rescheduleClusterMaintenance",
@@ -318,6 +339,7 @@ pub static OPS: [OpMeta; 47] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.clusters.tokenAuthUsers.addAuthToken",
@@ -329,6 +351,7 @@ pub static OPS: [OpMeta; 47] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.clusters.tokenAuthUsers.authTokens.delete",
@@ -340,6 +363,7 @@ pub static OPS: [OpMeta; 47] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.clusters.tokenAuthUsers.authTokens.get",
@@ -351,6 +375,7 @@ pub static OPS: [OpMeta; 47] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.clusters.tokenAuthUsers.authTokens.list",
@@ -362,6 +387,7 @@ pub static OPS: [OpMeta; 47] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.clusters.tokenAuthUsers.delete",
@@ -373,6 +399,7 @@ pub static OPS: [OpMeta; 47] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.clusters.tokenAuthUsers.get",
@@ -384,6 +411,7 @@ pub static OPS: [OpMeta; 47] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.clusters.tokenAuthUsers.list",
@@ -395,6 +423,7 @@ pub static OPS: [OpMeta; 47] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.get",
@@ -406,6 +435,7 @@ pub static OPS: [OpMeta; 47] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.getSharedRegionalCertificateAuthority",
@@ -417,6 +447,7 @@ pub static OPS: [OpMeta; 47] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.instances.create",
@@ -431,6 +462,7 @@ pub static OPS: [OpMeta; 47] = [
             resource: "instance",
             verb: CrudVerb::Create,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.instances.delete",
@@ -445,6 +477,7 @@ pub static OPS: [OpMeta; 47] = [
             resource: "instance",
             verb: CrudVerb::Delete,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.instances.export",
@@ -456,6 +489,7 @@ pub static OPS: [OpMeta; 47] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.instances.failover",
@@ -467,6 +501,7 @@ pub static OPS: [OpMeta; 47] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.instances.get",
@@ -481,6 +516,7 @@ pub static OPS: [OpMeta; 47] = [
             resource: "instance",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.instances.getAuthString",
@@ -492,6 +528,7 @@ pub static OPS: [OpMeta; 47] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.instances.import",
@@ -503,6 +540,7 @@ pub static OPS: [OpMeta; 47] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.instances.list",
@@ -517,6 +555,7 @@ pub static OPS: [OpMeta; 47] = [
             resource: "instance",
             verb: CrudVerb::List,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.instances.patch",
@@ -531,6 +570,7 @@ pub static OPS: [OpMeta; 47] = [
             resource: "instance",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.instances.rescheduleMaintenance",
@@ -542,6 +582,7 @@ pub static OPS: [OpMeta; 47] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.instances.upgrade",
@@ -553,6 +594,7 @@ pub static OPS: [OpMeta; 47] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.list",
@@ -564,6 +606,7 @@ pub static OPS: [OpMeta; 47] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.operations.cancel",
@@ -575,6 +618,7 @@ pub static OPS: [OpMeta; 47] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.operations.delete",
@@ -586,6 +630,7 @@ pub static OPS: [OpMeta; 47] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.operations.get",
@@ -597,6 +642,7 @@ pub static OPS: [OpMeta; 47] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.operations.list",
@@ -608,6 +654,7 @@ pub static OPS: [OpMeta; 47] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

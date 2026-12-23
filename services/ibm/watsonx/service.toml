@@ -1,0 +1,63 @@
+[service]
+cloud = "ibm"
+name = "watsonx"
+display = "watsonx.ai (inference)"
+tier = "T1"
+engines = ["aigateway"]
+owners = ["@mcle/ibm"]
+facade = "custom"
+protocol = "ibmRest"
+signing_name = "ml"
+known_gaps = [
+  "No model runs: without `MCLE_AI_URL` or a scripted rule the answer is a stub that depends only on the request, so nothing about model quality or behaviour can be tested",
+  "Token counts are estimates from the length of the text",
+  "Streams are built in full before the first byte is sent, so their timing is not incremental",
+  "Only chat, text generation, embeddings and a static model list; no deployments, prompt templates, tuning, reranking, moderations or project management",
+  "Any project or space ID is accepted; IAM judges a project as the service instance",
+  "L1: the `ibm-watsonx-ai` client caps `ibm-cos-sdk` below the version MCLE's COS tests require, so it is not part of the SDK test suite",
+]
+
+[service.api]
+source = "MCLE-authored excerpt (IBM watsonx.ai API v1)"
+format = "openapi"
+spec = "specs/ibm/api/watsonx.json"
+version = "1"
+
+[defaults]
+level = "L0"
+plane = "data"
+
+[ops.text_chat]
+custom = true
+level = "L1"
+resource = "template:projects/{project_id}/spaces/{space_id}"
+
+[ops.text_chat_stream]
+custom = true
+level = "L1"
+resource = "template:projects/{project_id}/spaces/{space_id}"
+
+[ops.text_generation]
+custom = true
+level = "L1"
+resource = "template:projects/{project_id}/spaces/{space_id}"
+
+[ops.text_generation_stream]
+custom = true
+level = "L1"
+resource = "template:projects/{project_id}/spaces/{space_id}"
+
+[ops.text_embeddings]
+custom = true
+level = "L1"
+resource = "template:projects/{project_id}/spaces/{space_id}"
+
+[ops.list_foundation_model_specs]
+custom = true
+level = "L1"
+
+# The `ibm-watsonx-ai` client looks its space up before it calls a model.
+[ops.get_space]
+custom = true
+level = "L1"
+resource = "template:projects/{project_id}/spaces/{space_id}"

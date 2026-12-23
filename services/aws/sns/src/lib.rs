@@ -86,7 +86,10 @@ impl ServiceFacade for Sns {
         if meta.crud.is_none()
             || matches!(
                 meta.name,
-                "ListSubscriptionsByTopic" | "ListTagsForResource" | "TagResource"
+                "ListSubscriptionsByTopic"
+                    | "ListTagsForResource"
+                    | "TagResource"
+                    | "UntagResource"
             )
         {
             return self.custom(ctx, meta.name, &input);

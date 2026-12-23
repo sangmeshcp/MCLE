@@ -45,6 +45,7 @@ pub static OPS: [OpMeta; 15] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "create_profile",
@@ -56,6 +57,7 @@ pub static OPS: [OpMeta; 15] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "create_service_id",
@@ -67,6 +69,7 @@ pub static OPS: [OpMeta; 15] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "delete_api_key",
@@ -78,6 +81,7 @@ pub static OPS: [OpMeta; 15] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "delete_profile",
@@ -89,6 +93,7 @@ pub static OPS: [OpMeta; 15] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "delete_service_id",
@@ -100,6 +105,7 @@ pub static OPS: [OpMeta; 15] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_api_key",
@@ -111,6 +117,7 @@ pub static OPS: [OpMeta; 15] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_profile",
@@ -122,6 +129,7 @@ pub static OPS: [OpMeta; 15] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_service_id",
@@ -133,6 +141,7 @@ pub static OPS: [OpMeta; 15] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_token",
@@ -144,6 +153,7 @@ pub static OPS: [OpMeta; 15] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "list_api_keys",
@@ -155,6 +165,7 @@ pub static OPS: [OpMeta; 15] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "list_profiles",
@@ -166,6 +177,7 @@ pub static OPS: [OpMeta; 15] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "list_service_ids",
@@ -177,6 +189,7 @@ pub static OPS: [OpMeta; 15] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "update_profile",
@@ -188,6 +201,7 @@ pub static OPS: [OpMeta; 15] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "update_service_id",
@@ -199,6 +213,7 @@ pub static OPS: [OpMeta; 15] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

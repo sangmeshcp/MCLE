@@ -4,6 +4,7 @@
   "x-mcle-excerpt": "MCLE-authored: oauth2.googleapis.com has no discovery document. Paths and grant types follow Google's OAuth 2.0 for server-to-server applications and the requests google-auth makes (token_uri in service-account and authorized_user files).",
   "paths": {
     "/token": { "post": { "operationId": "token", "x-mcle-iam-action": "none:unauthenticated" } },
+    "/oauth2/v3/certs": { "get": { "operationId": "certs", "x-mcle-iam-action": "none:unauthenticated" } },
     "/tokeninfo": {
       "get": { "operationId": "tokeninfo", "x-mcle-iam-action": "none:unauthenticated" },
       "post": { "operationId": "tokeninfoPost", "x-mcle-iam-action": "none:unauthenticated" }

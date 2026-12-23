@@ -1,4 +1,4 @@
-//! Entra ID access tokens (unsigned JWTs; Azure SDKs do not validate access tokens).
+//! Entra ID access tokens: RS256 JWTs whose key is served at the tenant's `discovery/keys`.
 
 use mcle_sdk::Host;
 use serde_json::{json, Value};
@@ -45,10 +45,27 @@ pub fn access_token(
     if let (Some(c), Some(e)) = (claims.as_object_mut(), extra.as_object()) {
         c.extend(e.clone());
     }
-    (
-        mcle_identity::issue_unsigned_jwt(&claims),
-        now + LIFETIME_SECS,
-    )
+    (sign(&claims), now + LIFETIME_SECS)
+}
+
+/// Every tenant and sandbox shares one key: access tokens here carry no sandbox, and a
+/// verifier fetches the keys without naming one.
+fn signer() -> Option<std::sync::Arc<mcle_identity::RsaSigner>> {
+    mcle_identity::shared_signer("azure-entra")
+}
+
+pub fn sign(claims: &Value) -> String {
+    signer().map(|k| k.sign(claims)).unwrap_or_default()
+}
+
+/// The JWK set that verifies [`sign`]ed tokens.
+pub fn jwks() -> Value {
+    signer().map_or_else(|| json!({"keys": []}), |k| k.jwks())
+}
+
+/// Claims of a token [`sign`] produced; expiry and audience are the caller's to check.
+pub fn verify(token: &str) -> Option<Value> {
+    signer()?.verify(token)
 }
 
 #[cfg(test)]

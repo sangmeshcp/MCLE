@@ -317,6 +317,22 @@ pub async fn apply_seed_value(base_url: &str, doc: &Value, sandbox: Option<&str>
         }
     }
 
+    // Scripted model replies (RFC 0014).
+    if let Some(rules) = doc.pointer("/ai/rules") {
+        expect_ok(
+            "ai rules",
+            send(
+                sandbox,
+                "POST",
+                &format!("{base}/_mcle/ai/rules"),
+                &[],
+                serde_json::to_vec(rules)?,
+            )
+            .await,
+        )
+        .await?;
+    }
+
     // 2. Generic HTTP requests (works for any cloud, IAM, functions, topics, etc.)
     if let Some(reqs) = doc.get("requests").and_then(Value::as_array) {
         for (idx, r) in reqs.iter().enumerate() {

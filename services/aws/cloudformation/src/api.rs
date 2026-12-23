@@ -2,6 +2,7 @@
 
 use crate::template::{self, Parameter};
 use crate::types::{self, list, text};
+use mcle_cloud_aws::targets;
 use mcle_engine_stack::{
     ChangeAction, ChangeSet, NewStack, OnFailure, ResourceState, Stack, StackEngine, StackError,
     StackStatus, Update,
@@ -364,6 +365,19 @@ impl<'a> Request<'a> {
         }
     }
 
+    fn passed_role(&self, arn: &str) -> Principal {
+        let (account, region) = aws_scope(&self.ctx.scope);
+        let mut principal = targets::session_principal(
+            arn,
+            "cloudformation",
+            "AWSCloudFormation",
+            account.to_string(),
+            region.to_string(),
+        );
+        principal.cloud = self.ctx.principal.cloud.clone();
+        principal
+    }
+
     /// The principal resources are created as: the caller, or the role it may pass.
     async fn principal(&self, current: Option<&Stack>) -> Result<(Principal, Value), CloudError> {
         let previous = current
@@ -377,26 +391,15 @@ impl<'a> Request<'a> {
                 "iam",
                 "PassRole",
                 Vec::new(),
-                json!({"RoleArn": arn, "RoleName": name}),
+                json!({"RoleArn": arn, "RoleName": name,
+                    "PassedToService": "cloudformation.amazonaws.com"}),
             )
             .await?;
         }
         let Some(arn) = given.or(previous) else {
             return Ok((self.ctx.principal.clone(), Value::Null));
         };
-        let (account, region) = aws_scope(&self.ctx.scope);
-        let name = arn.rsplit('/').next().unwrap_or_default();
-        Ok((
-            Principal {
-                cloud: self.ctx.principal.cloud.clone(),
-                id: format!("arn:aws:sts::{account}:assumed-role/{name}/AWSCloudFormation"),
-                kind: "assumed-role".into(),
-                account: Some(account.to_string()),
-                region: Some(region.to_string()),
-                ..Default::default()
-            },
-            json!(arn),
-        ))
+        Ok((self.passed_role(&arn), json!(arn)))
     }
 
     async fn submission(&self, current: Option<&Stack>) -> Result<Submission, CloudError> {
@@ -1168,18 +1171,7 @@ impl<'a> Request<'a> {
         let role = str_of(&set.extra, "RoleARN");
         // The role was passed when the change set was made; otherwise the executor acts.
         let principal = match role {
-            Some(arn) => {
-                let (account, region) = aws_scope(&self.ctx.scope);
-                let name = arn.rsplit('/').next().unwrap_or_default();
-                Principal {
-                    cloud: self.ctx.principal.cloud.clone(),
-                    id: format!("arn:aws:sts::{account}:assumed-role/{name}/AWSCloudFormation"),
-                    kind: "assumed-role".into(),
-                    account: Some(account.to_string()),
-                    region: Some(region.to_string()),
-                    ..Default::default()
-                }
-            }
+            Some(arn) => self.passed_role(arn),
             None => self.ctx.principal.clone(),
         };
         let on_failure = if flag(&self.body, "DisableRollback") {

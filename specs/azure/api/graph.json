@@ -1,0 +1,158 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Microsoft Graph applications, service principals, users and groups",
+    "version": "1.0"
+  },
+  "x-mcle-excerpt": "MCLE-authored from the Microsoft Graph v1.0 REST reference (microsoftgraph/msgraph-metadata is MIT; its document is not vendored). x-mcle-iam-action is the application permission the call needs.",
+  "paths": {
+    "/v1.0/applications": {
+      "post": {
+        "operationId": "applications.create",
+        "x-mcle-iam-action": "graph:Application.ReadWrite.All"
+      },
+      "get": {
+        "operationId": "applications.list",
+        "x-mcle-iam-action": "graph:Application.Read.All"
+      }
+    },
+    "/v1.0/applications/{id}": {
+      "get": {
+        "operationId": "applications.get",
+        "x-mcle-iam-action": "graph:Application.Read.All"
+      },
+      "patch": {
+        "operationId": "applications.update",
+        "x-mcle-iam-action": "graph:Application.ReadWrite.All"
+      },
+      "delete": {
+        "operationId": "applications.delete",
+        "x-mcle-iam-action": "graph:Application.ReadWrite.All"
+      }
+    },
+    "/v1.0/applications/{id}/addPassword": {
+      "post": {
+        "operationId": "applications.addPassword",
+        "x-mcle-iam-action": "graph:Application.ReadWrite.All"
+      }
+    },
+    "/v1.0/applications/{id}/removePassword": {
+      "post": {
+        "operationId": "applications.removePassword",
+        "x-mcle-iam-action": "graph:Application.ReadWrite.All"
+      }
+    },
+    "/v1.0/servicePrincipals": {
+      "post": {
+        "operationId": "servicePrincipals.create",
+        "x-mcle-iam-action": "graph:Application.ReadWrite.All"
+      },
+      "get": {
+        "operationId": "servicePrincipals.list",
+        "x-mcle-iam-action": "graph:Application.Read.All"
+      }
+    },
+    "/v1.0/servicePrincipals/{id}": {
+      "get": {
+        "operationId": "servicePrincipals.get",
+        "x-mcle-iam-action": "graph:Application.Read.All"
+      },
+      "patch": {
+        "operationId": "servicePrincipals.update",
+        "x-mcle-iam-action": "graph:Application.ReadWrite.All"
+      },
+      "delete": {
+        "operationId": "servicePrincipals.delete",
+        "x-mcle-iam-action": "graph:Application.ReadWrite.All"
+      }
+    },
+    "/v1.0/servicePrincipals/{id}/appRoleAssignments": {
+      "post": {
+        "operationId": "appRoleAssignments.create",
+        "x-mcle-iam-action": "graph:AppRoleAssignment.ReadWrite.All"
+      },
+      "get": {
+        "operationId": "appRoleAssignments.list",
+        "x-mcle-iam-action": "graph:Application.Read.All"
+      }
+    },
+    "/v1.0/servicePrincipals/{id}/appRoleAssignments/{assignmentId}": {
+      "delete": {
+        "operationId": "appRoleAssignments.delete",
+        "x-mcle-iam-action": "graph:AppRoleAssignment.ReadWrite.All"
+      }
+    },
+    "/v1.0/users": {
+      "post": {
+        "operationId": "users.create",
+        "x-mcle-iam-action": "graph:User.ReadWrite.All"
+      },
+      "get": {
+        "operationId": "users.list",
+        "x-mcle-iam-action": "graph:User.Read.All"
+      }
+    },
+    "/v1.0/users/{id}": {
+      "get": {
+        "operationId": "users.get",
+        "x-mcle-iam-action": "graph:User.Read.All"
+      },
+      "patch": {
+        "operationId": "users.update",
+        "x-mcle-iam-action": "graph:User.ReadWrite.All"
+      },
+      "delete": {
+        "operationId": "users.delete",
+        "x-mcle-iam-action": "graph:User.ReadWrite.All"
+      }
+    },
+    "/v1.0/groups": {
+      "post": {
+        "operationId": "groups.create",
+        "x-mcle-iam-action": "graph:Group.ReadWrite.All"
+      },
+      "get": {
+        "operationId": "groups.list",
+        "x-mcle-iam-action": "graph:Group.Read.All"
+      }
+    },
+    "/v1.0/groups/{id}": {
+      "get": {
+        "operationId": "groups.get",
+        "x-mcle-iam-action": "graph:Group.Read.All"
+      },
+      "patch": {
+        "operationId": "groups.update",
+        "x-mcle-iam-action": "graph:Group.ReadWrite.All"
+      },
+      "delete": {
+        "operationId": "groups.delete",
+        "x-mcle-iam-action": "graph:Group.ReadWrite.All"
+      }
+    },
+    "/v1.0/groups/{id}/members": {
+      "get": {
+        "operationId": "members.list",
+        "x-mcle-iam-action": "graph:Group.Read.All"
+      }
+    },
+    "/v1.0/groups/{id}/members/$ref": {
+      "post": {
+        "operationId": "members.add",
+        "x-mcle-iam-action": "graph:Group.ReadWrite.All"
+      }
+    },
+    "/v1.0/groups/{id}/members/{memberId}/$ref": {
+      "delete": {
+        "operationId": "members.remove",
+        "x-mcle-iam-action": "graph:Group.ReadWrite.All"
+      }
+    },
+    "/v1.0/me": {
+      "get": {
+        "operationId": "me",
+        "x-mcle-iam-action": "none:access-token"
+      }
+    }
+  }
+}

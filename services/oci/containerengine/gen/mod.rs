@@ -46,6 +46,7 @@ pub static OPS: [OpMeta; 16] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateKubeconfig",
@@ -57,6 +58,7 @@ pub static OPS: [OpMeta; 16] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateNodePool",
@@ -68,6 +70,7 @@ pub static OPS: [OpMeta; 16] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteCluster",
@@ -79,6 +82,7 @@ pub static OPS: [OpMeta; 16] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteNodePool",
@@ -90,6 +94,7 @@ pub static OPS: [OpMeta; 16] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetCluster",
@@ -101,6 +106,7 @@ pub static OPS: [OpMeta; 16] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetClusterOptions",
@@ -112,6 +118,7 @@ pub static OPS: [OpMeta; 16] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetNodePool",
@@ -123,6 +130,7 @@ pub static OPS: [OpMeta; 16] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetNodePoolOptions",
@@ -134,6 +142,7 @@ pub static OPS: [OpMeta; 16] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetWorkRequest",
@@ -145,6 +154,7 @@ pub static OPS: [OpMeta; 16] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListClusters",
@@ -156,6 +166,7 @@ pub static OPS: [OpMeta; 16] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListNodePools",
@@ -167,6 +178,7 @@ pub static OPS: [OpMeta; 16] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListWorkRequestErrors",
@@ -178,6 +190,7 @@ pub static OPS: [OpMeta; 16] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListWorkRequestLogs",
@@ -189,6 +202,7 @@ pub static OPS: [OpMeta; 16] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateCluster",
@@ -200,6 +214,7 @@ pub static OPS: [OpMeta; 16] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateNodePool",
@@ -211,6 +226,7 @@ pub static OPS: [OpMeta; 16] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

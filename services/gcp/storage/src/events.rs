@@ -113,6 +113,7 @@ impl Objects {
         resource: &Value,
         extra: &[(&str, String)],
     ) {
+        self.eventarc(ctx, b, event, name, resource);
         for n in &b.notifications {
             let types = n["event_types"].as_array();
             if types.is_some_and(|t| !t.is_empty() && !t.iter().any(|t| t == event)) {
@@ -170,5 +171,39 @@ impl Objects {
                 json!({"topic": topic, "message": {"data": data, "attributes": attrs}}),
             );
         }
+    }
+
+    /// The same change as a CloudEvent, for Eventarc triggers on the bucket.
+    fn eventarc(
+        &self,
+        ctx: &RequestContext,
+        b: &Bucket,
+        event: &str,
+        name: &str,
+        resource: &Value,
+    ) {
+        let kind = match event {
+            "OBJECT_FINALIZE" => "finalized",
+            "OBJECT_DELETE" => "deleted",
+            "OBJECT_ARCHIVE" => "archived",
+            "OBJECT_METADATA_UPDATE" => "metadataUpdated",
+            _ => return,
+        };
+        let event = json!({
+            "id": self.host().ids.uuid().to_string(),
+            "source": format!("//storage.googleapis.com/projects/_/buckets/{}", b.name),
+            "type": format!("google.cloud.storage.object.v1.{kind}"),
+            "subject": format!("objects/{name}"),
+            "time": ts(self.clock_now()),
+            "data": resource,
+        });
+        relay::send(
+            self.host(),
+            ctx,
+            &ctx.scope,
+            mcle_cloud_gcp::EVENTARC_KIND,
+            &b.name,
+            json!({ "event": event }),
+        );
     }
 }

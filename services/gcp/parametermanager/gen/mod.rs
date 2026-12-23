@@ -58,6 +58,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.list",
@@ -69,6 +70,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.parameters.create",
@@ -80,6 +82,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.parameters.delete",
@@ -91,6 +94,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.parameters.get",
@@ -102,6 +106,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.parameters.list",
@@ -113,6 +118,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.parameters.patch",
@@ -124,6 +130,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.parameters.versions.create",
@@ -135,6 +142,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.parameters.versions.delete",
@@ -146,6 +154,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.parameters.versions.get",
@@ -157,6 +166,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.parameters.versions.list",
@@ -168,6 +178,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.parameters.versions.patch",
@@ -179,6 +190,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.parameters.versions.render",
@@ -190,6 +202,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.templates.create",
@@ -201,6 +214,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.templates.delete",
@@ -212,6 +226,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.templates.get",
@@ -223,6 +238,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.templates.list",
@@ -234,6 +250,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.templates.patch",
@@ -245,6 +262,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.templates.versions.create",
@@ -256,6 +274,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.templates.versions.delete",
@@ -267,6 +286,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.templates.versions.get",
@@ -278,6 +298,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.templates.versions.list",
@@ -289,6 +310,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.templates.versions.patch",
@@ -300,6 +322,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.templates.versions.render",
@@ -311,6 +334,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

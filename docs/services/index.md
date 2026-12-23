@@ -21,6 +21,7 @@ differ only in each cloud's shapes and errors.
 | [Container registries](registry.md) | ECR | — | Artifact Registry | Container Registry | Container Registry |
 | [Logs, metrics and traces](telemetry.md) | CloudWatch, CloudWatch Logs | Azure Monitor, Log Analytics, Application Insights | Cloud Logging, Monitoring, Trace | Logging, Monitoring | Cloud Logs, Cloud Monitoring |
 | Template deployments | [CloudFormation](cloudformation.md) | [ARM](arm-deployments.md) | — | — | — |
+| Model APIs | [Bedrock](ai.md) | [Azure OpenAI](ai.md#azure-openai) | [Vertex AI](ai.md#vertex-ai) | [Generative AI](ai.md#oci-generative-ai) | [watsonx.ai](ai.md#ibm-watsonxai) |
 | [DNS and load balancers](networking.md) | Route 53, Application Load Balancer | DNS, Private DNS | Cloud DNS | DNS | DNS Services |
 | [Email and SMS](mail.md) | SES, SNS SMS | Communication Services Email | — | Email Delivery | — |
 

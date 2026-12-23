@@ -43,11 +43,11 @@ pub fn member(subject: &str) -> String {
     }
 }
 
-/// Unsigned OIDC ID token for `subject`, as returned by the token, metadata and
+/// Signed OIDC ID token for `subject`, as returned by the token, metadata and
 /// IAM Credentials endpoints.
 pub fn id_token(host: &Host, subject: &str, audience: &str) -> String {
     let now = host.clock.now().unix_timestamp();
-    mcle_identity::issue_unsigned_jwt(&serde_json::json!({
+    sign(&serde_json::json!({
         "iss": "https://accounts.google.com",
         "aud": audience,
         "azp": subject,
@@ -57,6 +57,19 @@ pub fn id_token(host: &Host, subject: &str, audience: &str) -> String {
         "iat": now,
         "exp": now + LIFETIME_SECS,
     }))
+}
+
+fn signer() -> Option<std::sync::Arc<mcle_identity::RsaSigner>> {
+    mcle_identity::shared_signer("google-oauth")
+}
+
+fn sign(claims: &serde_json::Value) -> String {
+    signer().map(|k| k.sign(claims)).unwrap_or_default()
+}
+
+/// The JWK set that verifies [`id_token`]s, served as `/oauth2/v3/certs`.
+pub fn jwks() -> serde_json::Value {
+    signer().map_or_else(|| serde_json::json!({"keys": []}), |k| k.jwks())
 }
 
 /// OAuth 2.0 token response body.

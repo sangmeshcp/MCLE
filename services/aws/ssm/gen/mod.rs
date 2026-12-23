@@ -187,6 +187,7 @@ pub static OPS: [OpMeta; 154] = [
             resource: "parameter",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "AssociateOpsItemRelatedItem",
@@ -198,6 +199,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CancelCommand",
@@ -209,6 +211,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CancelMaintenanceWindowExecution",
@@ -220,6 +223,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateActivation",
@@ -231,6 +235,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateAssociation",
@@ -242,6 +247,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateAssociationBatch",
@@ -253,6 +259,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateCloudConnector",
@@ -264,6 +271,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateDocument",
@@ -275,6 +283,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateMaintenanceWindow",
@@ -286,6 +295,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::Token("ClientToken"),
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateOpsItem",
@@ -297,6 +307,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateOpsMetadata",
@@ -308,6 +319,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreatePatchBaseline",
@@ -319,6 +331,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::Token("ClientToken"),
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateResourceDataSync",
@@ -330,6 +343,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteActivation",
@@ -341,6 +355,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteAssociation",
@@ -352,6 +367,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteCloudConnector",
@@ -363,6 +379,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteDocument",
@@ -374,6 +391,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteInventory",
@@ -385,6 +403,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::Token("ClientToken"),
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteMaintenanceWindow",
@@ -396,6 +415,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteOpsItem",
@@ -407,6 +427,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteOpsMetadata",
@@ -418,6 +439,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteParameter",
@@ -429,6 +451,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteParameters",
@@ -440,6 +463,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeletePatchBaseline",
@@ -451,6 +475,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteResourceDataSync",
@@ -462,6 +487,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteResourcePolicy",
@@ -473,6 +499,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeregisterDefaultHostManagementConfiguration",
@@ -484,6 +511,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeregisterManagedInstance",
@@ -495,6 +523,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeregisterPatchBaselineForPatchGroup",
@@ -506,6 +535,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeregisterTargetFromMaintenanceWindow",
@@ -517,6 +547,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeregisterTaskFromMaintenanceWindow",
@@ -528,6 +559,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeActivations",
@@ -539,6 +571,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeAssociation",
@@ -550,6 +583,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeAssociationExecutionTargets",
@@ -561,6 +595,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeAssociationExecutions",
@@ -572,6 +607,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeAutomationExecutions",
@@ -583,6 +619,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeAutomationStepExecutions",
@@ -594,6 +631,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeAvailablePatches",
@@ -605,6 +643,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeDocument",
@@ -616,6 +655,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeDocumentPermission",
@@ -627,6 +667,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeEffectiveInstanceAssociations",
@@ -638,6 +679,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeEffectivePatchesForPatchBaseline",
@@ -649,6 +691,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeInstanceAssociationsStatus",
@@ -660,6 +703,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeInstanceInformation",
@@ -671,6 +715,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeInstancePatchStates",
@@ -682,6 +727,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeInstancePatchStatesForPatchGroup",
@@ -693,6 +739,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeInstancePatches",
@@ -704,6 +751,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeInstanceProperties",
@@ -715,6 +763,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeInventoryDeletions",
@@ -726,6 +775,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeMaintenanceWindowExecutionTaskInvocations",
@@ -737,6 +787,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeMaintenanceWindowExecutionTasks",
@@ -748,6 +799,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeMaintenanceWindowExecutions",
@@ -759,6 +811,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeMaintenanceWindowSchedule",
@@ -770,6 +823,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeMaintenanceWindowTargets",
@@ -781,6 +835,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeMaintenanceWindowTasks",
@@ -792,6 +847,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeMaintenanceWindows",
@@ -803,6 +859,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeMaintenanceWindowsForTarget",
@@ -814,6 +871,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeOpsItems",
@@ -825,6 +883,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeParameters",
@@ -836,6 +895,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribePatchBaselines",
@@ -847,6 +907,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribePatchGroupState",
@@ -858,6 +919,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribePatchGroups",
@@ -869,6 +931,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribePatchProperties",
@@ -880,6 +943,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeSessions",
@@ -891,6 +955,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DisassociateOpsItemRelatedItem",
@@ -902,6 +967,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetAccessToken",
@@ -913,6 +979,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetAutomationExecution",
@@ -924,6 +991,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetCalendarState",
@@ -935,6 +1003,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetCloudConnector",
@@ -946,6 +1015,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetCommandInvocation",
@@ -957,6 +1027,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetConnectionStatus",
@@ -968,6 +1039,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetDefaultPatchBaseline",
@@ -979,6 +1051,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetDeployablePatchSnapshotForInstance",
@@ -990,6 +1063,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetDocument",
@@ -1001,6 +1075,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetExecutionPreview",
@@ -1012,6 +1087,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetInventory",
@@ -1023,6 +1099,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetInventorySchema",
@@ -1034,6 +1111,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetMaintenanceWindow",
@@ -1045,6 +1123,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetMaintenanceWindowExecution",
@@ -1056,6 +1135,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetMaintenanceWindowExecutionTask",
@@ -1067,6 +1147,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetMaintenanceWindowExecutionTaskInvocation",
@@ -1078,6 +1159,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetMaintenanceWindowTask",
@@ -1089,6 +1171,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetOpsItem",
@@ -1100,6 +1183,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetOpsMetadata",
@@ -1111,6 +1195,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetOpsSummary",
@@ -1122,6 +1207,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetParameter",
@@ -1133,6 +1219,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetParameterHistory",
@@ -1144,6 +1231,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetParameters",
@@ -1155,6 +1243,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetParametersByPath",
@@ -1166,6 +1255,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetPatchBaseline",
@@ -1177,6 +1267,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetPatchBaselineForPatchGroup",
@@ -1188,6 +1279,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetResourcePolicies",
@@ -1199,6 +1291,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetServiceSetting",
@@ -1210,6 +1303,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "LabelParameterVersion",
@@ -1221,6 +1315,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListAssociationVersions",
@@ -1232,6 +1327,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListAssociations",
@@ -1243,6 +1339,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListCloudConnectors",
@@ -1254,6 +1351,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListCommandInvocations",
@@ -1265,6 +1363,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListCommands",
@@ -1276,6 +1375,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListComplianceItems",
@@ -1287,6 +1387,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListComplianceSummaries",
@@ -1298,6 +1399,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListDocumentMetadataHistory",
@@ -1309,6 +1411,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListDocumentVersions",
@@ -1320,6 +1423,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListDocuments",
@@ -1331,6 +1435,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListInventoryEntries",
@@ -1342,6 +1447,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListNodes",
@@ -1353,6 +1459,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListNodesSummary",
@@ -1364,6 +1471,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListOpsItemEvents",
@@ -1375,6 +1483,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListOpsItemRelatedItems",
@@ -1386,6 +1495,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListOpsMetadata",
@@ -1397,6 +1507,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListResourceComplianceSummaries",
@@ -1408,6 +1519,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListResourceDataSync",
@@ -1419,6 +1531,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListTagsForResource",
@@ -1433,6 +1546,7 @@ pub static OPS: [OpMeta; 154] = [
             resource: "parameter",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "ModifyDocumentPermission",
@@ -1444,6 +1558,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutComplianceItems",
@@ -1455,6 +1570,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutInventory",
@@ -1466,6 +1582,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutParameter",
@@ -1477,6 +1594,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutResourcePolicy",
@@ -1488,6 +1606,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RegisterDefaultHostManagementConfiguration",
@@ -1499,6 +1618,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RegisterDefaultPatchBaseline",
@@ -1510,6 +1630,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RegisterPatchBaselineForPatchGroup",
@@ -1521,6 +1642,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RegisterTargetWithMaintenanceWindow",
@@ -1532,6 +1654,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::Token("ClientToken"),
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RegisterTaskWithMaintenanceWindow",
@@ -1543,6 +1666,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::Token("ClientToken"),
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RemoveTagsFromResource",
@@ -1554,6 +1678,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ResetServiceSetting",
@@ -1565,6 +1690,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ResumeSession",
@@ -1576,6 +1702,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "SendAutomationSignal",
@@ -1587,6 +1714,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "SendCommand",
@@ -1598,6 +1726,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "StartAccessRequest",
@@ -1609,6 +1738,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "StartAssociationsOnce",
@@ -1620,6 +1750,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "StartAutomationExecution",
@@ -1631,6 +1762,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "StartChangeRequestExecution",
@@ -1642,6 +1774,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "StartExecutionPreview",
@@ -1653,6 +1786,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "StartSession",
@@ -1664,6 +1798,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "StopAutomationExecution",
@@ -1675,6 +1810,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "TerminateSession",
@@ -1686,6 +1822,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UnlabelParameterVersion",
@@ -1697,6 +1834,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateAssociation",
@@ -1708,6 +1846,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateAssociationStatus",
@@ -1719,6 +1858,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateCloudConnector",
@@ -1730,6 +1870,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateDocument",
@@ -1741,6 +1882,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateDocumentDefaultVersion",
@@ -1752,6 +1894,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateDocumentMetadata",
@@ -1763,6 +1906,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateMaintenanceWindow",
@@ -1774,6 +1918,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateMaintenanceWindowTarget",
@@ -1785,6 +1930,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateMaintenanceWindowTask",
@@ -1796,6 +1942,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateManagedInstanceRole",
@@ -1807,6 +1954,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateOpsItem",
@@ -1818,6 +1966,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateOpsMetadata",
@@ -1829,6 +1978,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdatePatchBaseline",
@@ -1840,6 +1990,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateResourceDataSync",
@@ -1851,6 +2002,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateServiceSetting",
@@ -1862,6 +2014,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ValidateCloudConnector",
@@ -1873,6 +2026,7 @@ pub static OPS: [OpMeta; 154] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

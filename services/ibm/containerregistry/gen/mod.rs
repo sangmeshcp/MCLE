@@ -42,6 +42,7 @@ pub static OPS: [OpMeta; 12] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "create_namespace",
@@ -53,6 +54,7 @@ pub static OPS: [OpMeta; 12] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "delete_image",
@@ -64,6 +66,7 @@ pub static OPS: [OpMeta; 12] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "delete_image_tag",
@@ -75,6 +78,7 @@ pub static OPS: [OpMeta; 12] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "delete_namespace",
@@ -86,6 +90,7 @@ pub static OPS: [OpMeta; 12] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_image_manifest",
@@ -97,6 +102,7 @@ pub static OPS: [OpMeta; 12] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "inspect_image",
@@ -108,6 +114,7 @@ pub static OPS: [OpMeta; 12] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "list_image_digests",
@@ -119,6 +126,7 @@ pub static OPS: [OpMeta; 12] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "list_images",
@@ -130,6 +138,7 @@ pub static OPS: [OpMeta; 12] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "list_namespace_details",
@@ -141,6 +150,7 @@ pub static OPS: [OpMeta; 12] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "list_namespaces",
@@ -152,6 +162,7 @@ pub static OPS: [OpMeta; 12] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "tag_image",
@@ -163,6 +174,7 @@ pub static OPS: [OpMeta; 12] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

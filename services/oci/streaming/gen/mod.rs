@@ -49,6 +49,7 @@ pub static OPS: [OpMeta; 19] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ConsumerHeartbeat",
@@ -60,6 +61,7 @@ pub static OPS: [OpMeta; 19] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateCursor",
@@ -71,6 +73,7 @@ pub static OPS: [OpMeta; 19] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateGroupCursor",
@@ -82,6 +85,7 @@ pub static OPS: [OpMeta; 19] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateStream",
@@ -93,6 +97,7 @@ pub static OPS: [OpMeta; 19] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateStreamPool",
@@ -104,6 +109,7 @@ pub static OPS: [OpMeta; 19] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteStream",
@@ -115,6 +121,7 @@ pub static OPS: [OpMeta; 19] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteStreamPool",
@@ -126,6 +133,7 @@ pub static OPS: [OpMeta; 19] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetGroup",
@@ -137,6 +145,7 @@ pub static OPS: [OpMeta; 19] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetMessages",
@@ -148,6 +157,7 @@ pub static OPS: [OpMeta; 19] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetStream",
@@ -159,6 +169,7 @@ pub static OPS: [OpMeta; 19] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetStreamPool",
@@ -170,6 +181,7 @@ pub static OPS: [OpMeta; 19] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetWorkRequest",
@@ -181,6 +193,7 @@ pub static OPS: [OpMeta; 19] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListStreamPools",
@@ -192,6 +205,7 @@ pub static OPS: [OpMeta; 19] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListStreams",
@@ -203,6 +217,7 @@ pub static OPS: [OpMeta; 19] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutMessages",
@@ -214,6 +229,7 @@ pub static OPS: [OpMeta; 19] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateGroup",
@@ -225,6 +241,7 @@ pub static OPS: [OpMeta; 19] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateStream",
@@ -236,6 +253,7 @@ pub static OPS: [OpMeta; 19] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateStreamPool",
@@ -247,6 +265,7 @@ pub static OPS: [OpMeta; 19] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

@@ -110,6 +110,7 @@ impl ServiceFacade for OAuth2 {
         match op {
             TOKEN => Ok(self.token(&input)),
             TOKENINFO | TOKENINFO_POST => Ok(self.tokeninfo(&input)),
+            CERTS => Ok(OpOutput::json(tokens::jwks())),
             _ => Err(CloudError::not_implemented(&ctx.service, &ctx.op)),
         }
     }

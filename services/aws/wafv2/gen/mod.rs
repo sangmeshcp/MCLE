@@ -83,6 +83,88 @@ pub mod op {
     pub const UPDATE_WEB_ACL: OpId = OpId(63);
 }
 
+const TEMPLATE_2FEE1872606FE35D: &str = "{Rules[].Statement.ManagedRuleGroupStatement.ManagedRuleGroupConfigs[].AWSManagedRulesAISecurityRuleSet.BedrockGuardrails.ProtectRequestOnly.RoleArn}";
+const TEMPLATE_81CD1A515D5B4E9F: &str = "{Rules[].Statement.ManagedRuleGroupStatement.ManagedRuleGroupConfigs[].AWSManagedRulesAISecurityRuleSet.BedrockGuardrails.ProtectRequestAndResponse.RoleArn}";
+const PERMISSIONS_0: &[Permission] = &[
+    Permission {
+        action: IamAction("wafv2:CreateRuleGroup"),
+        resource: "{Scope}/rulegroup/{Name}/*",
+        check: Check::Always,
+        context: &[],
+    },
+    Permission {
+        action: IamAction("iam:PassRole"),
+        resource: TEMPLATE_2FEE1872606FE35D,
+        check: Check::IfSent,
+        context: &[("iam:PassedToService", "wafv2.amazonaws.com")],
+    },
+    Permission {
+        action: IamAction("iam:PassRole"),
+        resource: TEMPLATE_81CD1A515D5B4E9F,
+        check: Check::IfSent,
+        context: &[("iam:PassedToService", "wafv2.amazonaws.com")],
+    },
+];
+const PERMISSIONS_1: &[Permission] = &[
+    Permission {
+        action: IamAction("wafv2:CreateWebACL"),
+        resource: "{Scope}/webacl/{Name}/*",
+        check: Check::Always,
+        context: &[],
+    },
+    Permission {
+        action: IamAction("iam:PassRole"),
+        resource: TEMPLATE_2FEE1872606FE35D,
+        check: Check::IfSent,
+        context: &[("iam:PassedToService", "wafv2.amazonaws.com")],
+    },
+    Permission {
+        action: IamAction("iam:PassRole"),
+        resource: TEMPLATE_81CD1A515D5B4E9F,
+        check: Check::IfSent,
+        context: &[("iam:PassedToService", "wafv2.amazonaws.com")],
+    },
+];
+const PERMISSIONS_2: &[Permission] = &[
+    Permission {
+        action: IamAction("wafv2:UpdateRuleGroup"),
+        resource: "{Scope}/rulegroup/{Name}/{Id}",
+        check: Check::Always,
+        context: &[],
+    },
+    Permission {
+        action: IamAction("iam:PassRole"),
+        resource: TEMPLATE_2FEE1872606FE35D,
+        check: Check::IfSent,
+        context: &[("iam:PassedToService", "wafv2.amazonaws.com")],
+    },
+    Permission {
+        action: IamAction("iam:PassRole"),
+        resource: TEMPLATE_81CD1A515D5B4E9F,
+        check: Check::IfSent,
+        context: &[("iam:PassedToService", "wafv2.amazonaws.com")],
+    },
+];
+const PERMISSIONS_3: &[Permission] = &[
+    Permission {
+        action: IamAction("wafv2:UpdateWebACL"),
+        resource: "{Scope}/webacl/{Name}/{Id}",
+        check: Check::Always,
+        context: &[],
+    },
+    Permission {
+        action: IamAction("iam:PassRole"),
+        resource: TEMPLATE_2FEE1872606FE35D,
+        check: Check::IfSent,
+        context: &[("iam:PassedToService", "wafv2.amazonaws.com")],
+    },
+    Permission {
+        action: IamAction("iam:PassRole"),
+        resource: TEMPLATE_81CD1A515D5B4E9F,
+        check: Check::IfSent,
+        context: &[("iam:PassedToService", "wafv2.amazonaws.com")],
+    },
+];
 pub static OPS: [OpMeta; 64] = [
     OpMeta {
         name: "AssociateWebACL",
@@ -94,6 +176,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CheckCapacity",
@@ -105,6 +188,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateAPIKey",
@@ -116,6 +200,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateIPSet",
@@ -127,6 +212,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateRegexPatternSet",
@@ -138,6 +224,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateRuleGroup",
@@ -149,6 +236,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: PERMISSIONS_0,
     },
     OpMeta {
         name: "CreateWebACL",
@@ -160,6 +248,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: PERMISSIONS_1,
     },
     OpMeta {
         name: "DeleteAPIKey",
@@ -171,6 +260,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteFirewallManagerRuleGroups",
@@ -182,6 +272,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteIPSet",
@@ -193,6 +284,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteLoggingConfiguration",
@@ -204,6 +296,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeletePermissionPolicy",
@@ -215,6 +308,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteRegexPatternSet",
@@ -226,6 +320,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteRuleGroup",
@@ -237,6 +332,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteWebACL",
@@ -248,6 +344,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeAllManagedProducts",
@@ -259,6 +356,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeManagedProductsByVendor",
@@ -270,6 +368,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeManagedRuleGroup",
@@ -281,6 +380,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DisassociateWebACL",
@@ -292,6 +392,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GenerateMobileSdkReleaseUrl",
@@ -303,6 +404,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetDecryptedAPIKey",
@@ -314,6 +416,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetEvent",
@@ -325,6 +428,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetEventActor",
@@ -336,6 +440,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetIPSet",
@@ -347,6 +452,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetLoggingConfiguration",
@@ -358,6 +464,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetManagedRuleSet",
@@ -369,6 +476,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetMobileSdkRelease",
@@ -380,6 +488,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetPermissionPolicy",
@@ -391,6 +500,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetRateBasedStatementManagedKeys",
@@ -402,6 +512,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetRegexPatternSet",
@@ -413,6 +524,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetRevenueStatistics",
@@ -424,6 +536,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetRevenueStatisticsSummary",
@@ -435,6 +548,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetRevenueStatisticsTimeSeries",
@@ -446,6 +560,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetRuleGroup",
@@ -457,6 +572,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetSampledRequests",
@@ -468,6 +584,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetTopPathStatisticsByTraffic",
@@ -479,6 +596,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetWebACL",
@@ -490,6 +608,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetWebACLForResource",
@@ -501,6 +620,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListAPIKeys",
@@ -512,6 +632,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListAvailableManagedRuleGroupVersions",
@@ -523,6 +644,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListAvailableManagedRuleGroups",
@@ -534,6 +656,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListEventActors",
@@ -545,6 +668,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListEvents",
@@ -556,6 +680,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListEventsByWebACL",
@@ -567,6 +692,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListIPSets",
@@ -578,6 +704,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListLoggingConfigurations",
@@ -589,6 +716,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListManagedRuleSets",
@@ -600,6 +728,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListMobileSdkReleases",
@@ -611,6 +740,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListRegexPatternSets",
@@ -622,6 +752,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListResourcesForWebACL",
@@ -633,6 +764,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListRuleGroups",
@@ -644,6 +776,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListSettlementRecords",
@@ -655,6 +788,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListTagsForResource",
@@ -666,6 +800,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListWebACLs",
@@ -677,6 +812,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutLoggingConfiguration",
@@ -688,6 +824,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutManagedRuleSetVersions",
@@ -699,6 +836,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutPermissionPolicy",
@@ -710,6 +848,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "TagResource",
@@ -721,6 +860,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UntagResource",
@@ -732,6 +872,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateIPSet",
@@ -743,6 +884,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateManagedRuleSetVersionExpiryDate",
@@ -754,6 +896,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateRegexPatternSet",
@@ -765,6 +908,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateRuleGroup",
@@ -776,6 +920,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: PERMISSIONS_2,
     },
     OpMeta {
         name: "UpdateWebACL",
@@ -787,6 +932,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: PERMISSIONS_3,
     },
 ];
 
