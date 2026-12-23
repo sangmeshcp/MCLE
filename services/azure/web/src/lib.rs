@@ -5,6 +5,7 @@ mod functions;
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+use mcle_cloud_azure::global_names;
 use mcle_cloud_azure::sas::key;
 use mcle_cloud_azure::shaper::{arm_id, delete_descendants, merge};
 use mcle_engine_crud::{CrudEngine, GenericCrudFacade, NoShaper};
@@ -412,12 +413,12 @@ impl Web {
         }
         if name == "CheckNameAvailability" {
             let wanted = input.body["name"].as_str().unwrap_or_default();
-            let taken = self
-                .generic
-                .engine()
-                .list(&ctx.sandbox, SITE, "/")
-                .iter()
-                .any(|r| r.name.eq_ignore_ascii_case(wanted));
+            let taken = !global_names::available(
+                self.generic.engine(),
+                &ctx.sandbox,
+                "Microsoft.Web/sites",
+                wanted,
+            );
             return Ok(OpOutput::json(if taken {
                 json!({"nameAvailable": false, "reason": "AlreadyExists",
                     "message": format!("Hostname '{wanted}' already exists. Please select a different name.")})

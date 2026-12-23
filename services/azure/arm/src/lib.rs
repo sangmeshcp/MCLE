@@ -3,6 +3,7 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+use mcle_cloud_azure::global_names;
 use mcle_cloud_azure::{lro_headers, DEFAULT_SUBSCRIPTION, DEFAULT_TENANT};
 use mcle_engine_crud::CrudEngine;
 use mcle_sdk::error::ErrorKind;
@@ -424,6 +425,14 @@ impl Arm {
                 );
                 body.insert("type".into(), Value::String(pp.type_name()));
                 body.entry("tags").or_insert_with(|| json!({}));
+                let previous = self.engine.get(&ctx.sandbox, RES, &key);
+                global_names::claim(
+                    &self.engine,
+                    &ctx.sandbox,
+                    body["id"].as_str().unwrap_or_default(),
+                    &Value::Object(body.clone()),
+                    previous.as_ref().map(|r| &r.body),
+                )?;
                 self.put(ctx, RES, target, body)
             }
             RESOURCES_GET => {

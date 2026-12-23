@@ -2,6 +2,7 @@
 
 pub mod abac;
 pub mod dns;
+pub mod global_names;
 pub mod monitor;
 pub mod rbac;
 pub mod sas;

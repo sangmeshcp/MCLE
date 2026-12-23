@@ -95,8 +95,9 @@ so a lookup that matches several of them must not pick one.
 
 - IBM: a key ring id is unique only within its instance. With two holders the instance, resource
   group and region are unknown, and a create takes nothing from an existing record.
-- Azure: MCLE does not keep account names unique across resource groups. An allow has to cover
-  every candidate; a deny assignment on any one applies.
+- Azure: creates refuse a globally unique name (below), so this is left to names Azure does not
+  keep unique across the world, such as Event Grid topics. An allow has to cover every candidate;
+  a deny assignment on any one applies.
 - OCI: a bucket is matched on namespace and name, and only among records that have a compartment.
 - AWS: a secret name or KMS alias is matched within the request's account and region.
 - GCP: parents are recorded under exact names; nothing is matched by a partial one.
@@ -129,3 +130,22 @@ Choices and what could not be confirmed:
 - **Placement.** A deny naming a compartment also applies to a resource MCLE cannot place.
 - A deny on `any-user` or `any-group` with `target.policy.type` also stops policy writes by
   everyone but administrators, since MCLE does not resolve that variable.
+
+## Azure names that are unique worldwide
+
+A sandbox refuses a second holder of a name for storage accounts, Key Vault vaults, Cosmos DB and
+App Configuration accounts, Service Bus and Event Hubs namespaces (one domain, so one set of
+names), SQL and PostgreSQL flexible servers, Redis, web and function apps, API Management services
+and Cognitive Services custom subdomains. Soft-deleted vaults and API Management services keep
+their names, as do the subdomains of soft-deleted Cognitive Services accounts.
+
+- The error codes were not confirmed against a real subscription, apart from
+  `VaultAlreadyExists`, and are from memory: `StorageAccountAlreadyTaken`, `NameUnavailable`,
+  `NameAlreadyExists`, `ServerNameAlreadyExists`, `NameNotAvailable`, `ServiceAlreadyExists`,
+  `CustomDomainInUse`, `BadRequest` (Cosmos) and `Conflict` (namespaces, web apps).
+- checkNameAvailability agrees where MCLE implements it (storage, Key Vault, App Configuration,
+  web, Cosmos `CheckNameExists`). The SQL, Redis, Service Bus, PostgreSQL and API Management
+  ones remain unimplemented.
+- Two creates of one name at the same moment can both succeed: the check and the write are not one
+  step.
+- Names unique only within a region (Event Grid topics and domains) are not checked.

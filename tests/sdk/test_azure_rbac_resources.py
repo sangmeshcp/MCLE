@@ -150,22 +150,32 @@ def test_data_actions_follow_the_assignment_scope(https, monkeypatch):
         assert peek("storeb", "q1") == 403
 
 
-def test_a_vault_name_in_two_groups_needs_a_grant_covering_both(https, monkeypatch):
-    """Azure keeps vault names unique and MCLE does not; the data plane says only the name."""
+def test_a_topic_name_in_two_regions_needs_a_grant_covering_both(https, monkeypatch):
+    """Event Grid topic names are unique only per region, and MCLE's data plane takes the name."""
     http, url, bundle = https
     _, _, resources = clients(url, monkeypatch, bundle, "admin-app")
-    groups = ["scoped", "scoped-too"]
-    for group in groups:
-        resources.resource_groups.create_or_update(group, {"location": "eastus"})
+    groups = {"scoped": "eastus", "scoped-too": "westus"}
+    for group, region in groups.items():
+        resources.resource_groups.create_or_update(group, {"location": region})
         resources.resources.begin_create_or_update(
-            group, "Microsoft.KeyVault", "", "vaults", "twin", api_version="2023-07-01", parameters={
-                "location": "eastus", "properties": {"tenantId": str(uuid.UUID(int=1)), "accessPolicies": [],
-                                                     "sku": {"family": "A", "name": "standard"}}}).result()
+            group, "Microsoft.EventGrid", "", "topics", "twin", api_version="2022-06-15",
+            parameters={"location": region}).result()
+    _, admin, _ = clients(url, monkeypatch, bundle, "admin-app")
+    ROLES["topic-sender"] = str(uuid.UUID(int=8))
+    admin.role_definitions.create_or_update(f"/subscriptions/{SUB}", ROLES["topic-sender"], {
+        "role_name": "topic-sender", "assignable_scopes": [f"/subscriptions/{SUB}"],
+        "permissions": [{"data_actions": ["Microsoft.EventGrid/topics/events/send/action"]}]})
     on_one = [principal(https, monkeypatch,
-                        f"/subscriptions/{SUB}/resourceGroups/{g}/providers/Microsoft.KeyVault/vaults/twin",
-                        "Key Vault Secrets User")[0] for g in groups]
-    on_both, _ = principal(https, monkeypatch, f"/subscriptions/{SUB}", "Key Vault Secrets User")
+                        f"/subscriptions/{SUB}/resourceGroups/{g}/providers/Microsoft.EventGrid/topics/twin",
+                        "topic-sender")[0] for g in groups]
+    on_both, _ = principal(https, monkeypatch, f"/subscriptions/{SUB}", "topic-sender")
+
+    def send(cred):
+        return requests.post(f"{url}/api/events", verify=bundle, json=[], headers={
+            "Host": "twin.eastus-1.eventgrid.azure.net",
+            "Authorization": f"Bearer {cred.get_token(ARM).token}"}).status_code
     with Enforced(http):
         for cred in on_one:
-            assert status(https, cred, "twin.vault.azure.net", "/secrets/s1?api-version=7.4") == 403
-        assert status(https, on_both, "twin.vault.azure.net", "/secrets/s1?api-version=7.4") != 403
+            assert send(cred) == 403
+        assert send(on_both) != 403
+

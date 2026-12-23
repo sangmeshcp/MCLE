@@ -3,6 +3,7 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+use mcle_cloud_azure::global_names;
 use mcle_cloud_azure::sas::key;
 use mcle_cloud_azure::shaper::{arm_id, delete_descendants};
 use mcle_engine_crud::{CrudEngine, GenericCrudFacade, NoShaper};
@@ -240,11 +241,12 @@ impl Storage {
                     "reason": "AccountNameInvalid",
                     "message": format!("{wanted} is not a valid storage account name. Storage account name must be between 3 and 24 characters in length and use numbers and lower-case letters only.")})));
             }
-            let taken = self
-                .engine()
-                .list(sb, ACCOUNT, "/")
-                .iter()
-                .any(|r| r.name.eq_ignore_ascii_case(wanted));
+            let taken = !global_names::available(
+                self.engine(),
+                sb,
+                "Microsoft.Storage/storageAccounts",
+                wanted,
+            );
             return Ok(OpOutput::json(if taken {
                 json!({"nameAvailable": false, "reason": "AlreadyExists",
                     "message": format!("The storage account named {wanted} is already taken.")})
