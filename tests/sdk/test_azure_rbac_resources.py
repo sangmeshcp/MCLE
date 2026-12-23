@@ -148,3 +148,24 @@ def test_data_actions_follow_the_assignment_scope(https, monkeypatch):
         assert peek("storea", "q1") != 403
         assert peek("storea", "q2") == 403
         assert peek("storeb", "q1") == 403
+
+
+def test_a_vault_name_in_two_groups_needs_a_grant_covering_both(https, monkeypatch):
+    """Azure keeps vault names unique and MCLE does not; the data plane says only the name."""
+    http, url, bundle = https
+    _, _, resources = clients(url, monkeypatch, bundle, "admin-app")
+    groups = ["scoped", "scoped-too"]
+    for group in groups:
+        resources.resource_groups.create_or_update(group, {"location": "eastus"})
+        resources.resources.begin_create_or_update(
+            group, "Microsoft.KeyVault", "", "vaults", "twin", api_version="2023-07-01", parameters={
+                "location": "eastus", "properties": {"tenantId": str(uuid.UUID(int=1)), "accessPolicies": [],
+                                                     "sku": {"family": "A", "name": "standard"}}}).result()
+    on_one = [principal(https, monkeypatch,
+                        f"/subscriptions/{SUB}/resourceGroups/{g}/providers/Microsoft.KeyVault/vaults/twin",
+                        "Key Vault Secrets User")[0] for g in groups]
+    on_both, _ = principal(https, monkeypatch, f"/subscriptions/{SUB}", "Key Vault Secrets User")
+    with Enforced(http):
+        for cred in on_one:
+            assert status(https, cred, "twin.vault.azure.net", "/secrets/s1?api-version=7.4") == 403
+        assert status(https, on_both, "twin.vault.azure.net", "/secrets/s1?api-version=7.4") != 403
