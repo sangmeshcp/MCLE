@@ -73,6 +73,7 @@ nav:
   - Home: index.md
   - Guides:
       - Installation: installation.md
+      - Releasing: releasing.md
       - Getting started: getting-started.md
       - Configuration: configuration.md
       - Identity: identity.md

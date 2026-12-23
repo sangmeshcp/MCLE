@@ -43,6 +43,7 @@ jobs:
       - run: >-
           shellcheck install.sh integrations/mcle-ci.sh integrations/test/*.sh
           integrations/buildkite/hooks/* packaging/homebrew/generate.sh
+          packaging/npm/publish.sh packaging/npm/publish_test.sh packaging/go/tag.sh
 
   install:
     strategy:
@@ -186,6 +187,13 @@ jobs:
           venv/bin/pip install --no-index --find-links wheels mcle
           venv/bin/mcle --version
           venv/bin/mcle run -- true
+      - name: mcle-testing builds and passes the registry's checks
+        run: |
+          venv/bin/pip install build twine
+          venv/bin/python packaging/pypi/build_testing.py --tag "$MCLE_TAG" --out testing
+          venv/bin/twine check --strict wheels/* testing/*
+      - name: npm publishing order and skipping
+        run: sh packaging/npm/publish_test.sh
       - name: npm packages install and run
         run: |
           node packaging/npm/build.mjs --tag "$MCLE_TAG" --dist rel --out npm

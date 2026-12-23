@@ -23,7 +23,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          sparse-checkout: Cargo.toml
+          sparse-checkout: |
+            Cargo.toml
+            integrations/go/testcontainers/go.mod
           sparse-checkout-cone-mode: false
       - name: Tag must be v<workspace version> or v<workspace version>-rc.N
         run: |
@@ -32,6 +34,15 @@ jobs:
             echo "::error::tag $GITHUB_REF_NAME does not match workspace version $base (expected v$base or v$base-rc.N)"
             exit 1
           fi
+      # Users of the testcontainers module get this requirement, not the `replace` beside it.
+      - name: A stable release's Go modules must require each other at that version
+        if: startsWith(github.ref, 'refs/tags/v') && !contains(github.ref_name, '-')
+        run: |
+          grep -q "github.com/sangmeshcp/MCLE/integrations/go $GITHUB_REF_NAME\$" \
+            integrations/go/testcontainers/go.mod || {
+              echo "::error::integrations/go/testcontainers/go.mod must require integrations/go $GITHUB_REF_NAME"
+              exit 1
+            }
 
   linux:
     needs: tag
@@ -231,3 +242,185 @@ jobs:
           "$bin" --version
           "$bin" start --port 0 --port-file p.json & sleep 1
           curl -sf "http://localhost:$(python3 -c 'import json;print(json.load(open("p.json"))["http"])')/_mcle/ready"
+
+  # Everything below copies the verified GitHub release to package registries. None of it can
+  # undo the release, and each job can be run again: what is already published is skipped.
+  packages:
+    needs: [publish, verify, verify-macos]
+    if: startsWith(github.ref, 'refs/tags/v') && (vars.PUBLISH_PYPI == 'true' || vars.PUBLISH_NPM == 'true')
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: v${{ needs.publish.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - name: Download the release
+        run: |
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir rel \
+            --pattern SHA256SUMS --pattern '*.tar.gz'
+      - name: Build the wheels
+        run: |
+          pip install build twine
+          python packaging/pypi/build_wheels.py --tag "$TAG" --dist rel --out pypi/mcle
+          python packaging/pypi/build_testing.py --tag "$TAG" --out pypi/mcle-testing
+          twine check --strict pypi/*/*
+      - name: Build the npm packages
+        run: |
+          node packaging/npm/build.mjs --tag "$TAG" --dist rel --out staged
+          mkdir npm
+          for d in staged/*; do npm pack "./$d" --pack-destination npm; done
+      - uses: actions/upload-artifact@v7
+        with:
+          name: registry-packages
+          path: |
+            pypi/
+            npm/
+
+  pypi:
+    needs: [publish, packages]
+    if: vars.PUBLISH_PYPI == 'true'
+    # PyPI allows one pending publisher per environment, so each project has its own.
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - project: mcle
+            environment: pypi
+          - project: mcle-testing
+            environment: pypi-testing
+    runs-on: ubuntu-latest
+    environment: ${{ matrix.environment }}
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: registry-packages
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: pypi/${{ matrix.project }}
+          skip-existing: true
+
+  npm:
+    needs: [publish, packages]
+    if: vars.PUBLISH_NPM == 'true'
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: packaging/npm
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - uses: actions/download-artifact@v8
+        with:
+          name: registry-packages
+      - run: sh packaging/npm/publish.sh npm
+
+  install-pypi:
+    needs: [publish, pypi]
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      VERSION: ${{ needs.publish.outputs.version }}
+    steps:
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install from PyPI
+        run: |
+          v=${VERSION/-rc./rc}
+          python -m venv venv
+          for i in $(seq 1 20); do
+            venv/bin/pip install --no-cache-dir "mcle==$v" "mcle-testing==$v" && break
+            [ "$i" -lt 20 ] || { echo "::error::PyPI does not serve $v after 10 minutes"; exit 1; }
+            sleep 30
+          done
+          venv/bin/mcle --version | grep -F "${VERSION%%-*}"
+          venv/bin/python -c 'import mcle_testing'
+
+  install-npm:
+    needs: [publish, npm]
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      VERSION: ${{ needs.publish.outputs.version }}
+    steps:
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - name: Install from npm
+        run: |
+          for i in $(seq 1 20); do
+            npm install --no-save --prefer-online "mcle@$VERSION" && break
+            [ "$i" -lt 20 ] || { echo "::error::npm does not serve $VERSION after 10 minutes"; exit 1; }
+            sleep 30
+          done
+          npx --no-install mcle --version | grep -F "${VERSION%%-*}"
+
+  # Stable releases only: the testcontainers module requires the stable version of the other.
+  go-tags:
+    needs: [publish, verify, verify-macos]
+    if: startsWith(github.ref, 'refs/tags/v') && !contains(github.ref_name, '-')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: packaging/go
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.publish.outputs.version }}
+        run: sh packaging/go/tag.sh "$VERSION" "$GITHUB_SHA"
+
+  install-go:
+    needs: [publish, go-tags]
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      VERSION: v${{ needs.publish.outputs.version }}
+    steps:
+      - uses: actions/setup-go@v6
+        with:
+          go-version: stable
+          cache: false
+      - name: go get both modules and build against them
+        run: |
+          go mod init example.test/install
+          cat >main_test.go <<'GO'
+          package install
+
+          import (
+          	_ "github.com/sangmeshcp/MCLE/integrations/go/mcletest"
+          	_ "github.com/sangmeshcp/MCLE/integrations/go/testcontainers"
+          )
+          GO
+          for i in $(seq 1 20); do
+            go get "github.com/sangmeshcp/MCLE/integrations/go@$VERSION" \
+              "github.com/sangmeshcp/MCLE/integrations/go/testcontainers@$VERSION" && break
+            [ "$i" -lt 20 ] || { echo "::error::Go cannot fetch $VERSION after 10 minutes"; exit 1; }
+            sleep 30
+          done
+          go mod tidy
+          go test ./...
+
