@@ -53,6 +53,8 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 - **A request can no longer crash the emulator by nesting too deeply.** Deeply nested or very
   long expressions, filters, queries and documents are refused with the service's validation
   error, at the cloud's documented limits where it has them.
+- A few bytes claiming a huge Kafka array, record or header count no longer stop the emulator:
+  every request is checked against its own size before it is decoded (`kafka-protocol` 0.19).
 - A form-encoded AWS request with a very large list index (`Tags.member.4000000000.Key`) no longer
   exhausts memory and stops the emulator. Anyone who could reach the port could send one.
 - Datastore allocated IDs, Cloudant sequence numbers and OCI NoSQL row versions are no longer

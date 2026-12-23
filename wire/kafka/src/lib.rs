@@ -1,5 +1,6 @@
 //! Kafka protocol server over the log engine. Topics are logs keyed `kafka/{topic}`.
 
+mod check;
 mod group;
 
 use bytes::{Bytes, BytesMut};
@@ -23,8 +24,6 @@ use tokio::time::Instant;
 
 const PREFIX: &str = "kafka/";
 const MAX_FRAME: i32 = 100 * 1024 * 1024;
-/// Records in one batch; far more than a 1 MB message set of the smallest records holds.
-const MAX_BATCH: i32 = 1_000_000;
 const DEFAULT_RETENTION_SECS: u64 = 7 * 86400;
 const TOPIC_OPERATIONS: i32 = 0b1101_1111_1000;
 const CLUSTER_OPERATIONS: i32 = 0b1_1111_1010_0000;
@@ -290,8 +289,12 @@ impl Broker {
             if !(0..=MAX_FRAME).contains(&len) {
                 return Ok(());
             }
-            let mut buf = vec![0u8; len as usize];
-            s.read_exact(&mut buf).await?;
+            // Grown as bytes arrive, so a claimed length alone reserves little.
+            let mut buf = Vec::new();
+            (&mut s).take(len as u64).read_to_end(&mut buf).await?;
+            if buf.len() != len as usize {
+                return Ok(());
+            }
             if sess.raw_sasl {
                 sess.raw_sasl = false;
                 if self.authenticate(sess, &buf).is_err() {
@@ -330,6 +333,7 @@ impl Broker {
         if version < min || version > max {
             return Err(bad());
         }
+        check::request(k, version, &b).map_err(|_| bad())?;
         RequestHeader::decode(&mut b, k.request_header_version(version)).map_err(|_| bad())?;
         let req = RequestKind::decode(k, &mut b, version).map_err(|_| bad())?;
         let Some(resp) = self.dispatch(sess, req, version).await else {
@@ -552,13 +556,16 @@ impl Broker {
     // delegation tokens are not served.
     fn metadata(&self, sess: &Session, r: MetadataRequest, version: i16) -> MetadataResponse {
         let sb = &sess.sb;
-        let names = match r.topics {
+        let mut names: Vec<String> = match r.topics {
             Some(ts) if !(version == 0 && ts.is_empty()) => ts
                 .into_iter()
                 .filter_map(|t| t.name.map(|n| n.0.to_string()))
                 .collect(),
             _ => self.topics(sb),
         };
+        // A name asked for twice is answered once, so repeats cannot multiply the response.
+        let mut seen = std::collections::HashSet::new();
+        names.retain(|n| seen.insert(n.clone()));
         let mut out = MetadataResponse::default();
         let mut b = MetadataResponseBroker::default();
         b.node_id = BrokerId(0);
@@ -739,18 +746,11 @@ impl Broker {
             return Err(UNKNOWN_TOPIC_OR_PARTITION);
         }
         let mut buf = records.unwrap_or_default();
-        // The decoder reserves room for the records a batch header claims, before reading any.
-        let claimed = RecordBatchDecoder::decode_batch_info(&mut buf.clone());
-        if claimed.is_ok_and(|b| b.iter().any(|b| !(0..=MAX_BATCH).contains(&b.record_count))) {
-            return Err(CORRUPT_MESSAGE);
-        }
-        let sets = RecordBatchDecoder::decode_all(&mut buf).map_err(|e| {
-            if e.to_string().to_ascii_lowercase().contains("compress") {
-                UNSUPPORTED_COMPRESSION_TYPE
-            } else {
-                CORRUPT_MESSAGE
-            }
+        check::batches(&buf).map_err(|e| match e {
+            check::BadBatch::Compressed => UNSUPPORTED_COMPRESSION_TYPE,
+            check::BadBatch::Corrupt => CORRUPT_MESSAGE,
         })?;
+        let sets = RecordBatchDecoder::decode_all(&mut buf).map_err(|_| CORRUPT_MESSAGE)?;
         let batch: Vec<NewRecord> = sets
             .into_iter()
             .flat_map(|s| s.records)
