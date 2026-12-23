@@ -7,6 +7,7 @@
 //! MCLE can't resolve (tags, custom security attributes) makes its comparison unknown, which
 //! neither `NOT` nor anything else turns into a yes or a no.
 
+use mcle_sdk::util::glob_match;
 use time::format_description::well_known::Rfc3339;
 use time::OffsetDateTime;
 
@@ -198,32 +199,11 @@ pub fn evaluate(cond: &str, env: &Env) -> Option<bool> {
 
 /// `*` and `?` wildcards.
 fn like(pattern: &str, value: &str, ignore_case: bool) -> bool {
-    let (p, v): (Vec<char>, Vec<char>) = if ignore_case {
-        (
-            pattern.to_lowercase().chars().collect(),
-            value.to_lowercase().chars().collect(),
-        )
+    if ignore_case {
+        glob_match(&pattern.to_lowercase(), &value.to_lowercase())
     } else {
-        (pattern.chars().collect(), value.chars().collect())
-    };
-    let (mut pi, mut vi, mut star, mut mark) = (0, 0, None, 0);
-    while vi < v.len() {
-        if pi < p.len() && (p[pi] == '?' || p[pi] == v[vi]) {
-            pi += 1;
-            vi += 1;
-        } else if pi < p.len() && p[pi] == '*' {
-            star = Some(pi);
-            mark = vi;
-            pi += 1;
-        } else if let Some(s) = star {
-            pi = s + 1;
-            mark += 1;
-            vi = mark;
-        } else {
-            return false;
-        }
+        glob_match(pattern, value)
     }
-    p[pi..].iter().all(|&c| c == '*')
 }
 
 /// The value of `Resource[Microsoft.Storage/…/containers:name]` and friends.

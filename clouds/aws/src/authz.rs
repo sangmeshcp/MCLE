@@ -12,6 +12,7 @@
 //! the strength of it and a `Deny` that could apply does.
 
 use mcle_engine_crud::CrudEngine;
+use mcle_sdk::util::glob_match;
 use mcle_sdk::{
     AuthzEvaluator, AuthzRequest, CloudId, Decision, Host, PolicySet, SandboxId, Scope,
 };
@@ -84,34 +85,13 @@ pub fn managed_policy(name: &str) -> Option<Value> {
     })
 }
 
-/// Case-insensitive glob with `*` and `?`.
+/// `*` and `?` wildcards.
 fn glob(pattern: &str, value: &str, case_insensitive: bool) -> bool {
-    let (p, v): (Vec<char>, Vec<char>) = if case_insensitive {
-        (
-            pattern.to_lowercase().chars().collect(),
-            value.to_lowercase().chars().collect(),
-        )
+    if case_insensitive {
+        glob_match(&pattern.to_lowercase(), &value.to_lowercase())
     } else {
-        (pattern.chars().collect(), value.chars().collect())
-    };
-    let (mut pi, mut vi, mut star, mut mark) = (0, 0, None, 0);
-    while vi < v.len() {
-        if pi < p.len() && (p[pi] == '?' || p[pi] == v[vi]) {
-            pi += 1;
-            vi += 1;
-        } else if pi < p.len() && p[pi] == '*' {
-            star = Some(pi);
-            mark = vi;
-            pi += 1;
-        } else if let Some(s) = star {
-            pi = s + 1;
-            mark += 1;
-            vi = mark;
-        } else {
-            return false;
-        }
+        glob_match(pattern, value)
     }
-    p[pi..].iter().all(|c| *c == '*')
 }
 
 fn strings(v: Option<&Value>) -> Vec<&str> {
@@ -124,13 +104,22 @@ fn strings(v: Option<&Value>) -> Vec<&str> {
 
 /// Whether some string matches both globs.
 fn overlaps(a: &[u8], b: &[u8]) -> bool {
-    match (a.first(), b.first()) {
-        (None, None) => true,
-        (Some(b'*'), _) => overlaps(&a[1..], b) || (!b.is_empty() && overlaps(a, &b[1..])),
-        (_, Some(b'*')) => overlaps(a, &b[1..]) || (!a.is_empty() && overlaps(&a[1..], b)),
-        (Some(&x), Some(&y)) => (x == y || x == b'?' || y == b'?') && overlaps(&a[1..], &b[1..]),
-        _ => false,
+    // `next[j]` says whether `a[i + 1..]` and `b[j..]` overlap, `row[j]` the same for `a[i..]`.
+    let mut next = vec![false; b.len() + 1];
+    for i in (0..=a.len()).rev() {
+        let mut row = vec![false; b.len() + 1];
+        for j in (0..=b.len()).rev() {
+            row[j] = match (a.get(i), b.get(j)) {
+                (None, None) => true,
+                (Some(b'*'), y) => next[j] || (y.is_some() && row[j + 1]),
+                (x, Some(b'*')) => row[j + 1] || (x.is_some() && next[j]),
+                (Some(&x), Some(&y)) => (x == y || x == b'?' || y == b'?') && next[j + 1],
+                _ => false,
+            };
+        }
+        next = row;
     }
+    next[0]
 }
 
 /// The ARNs a request's resource goes by: a log group is written with and without `:*`.
@@ -794,6 +783,22 @@ impl AwsEvaluator {
 #[allow(clippy::unwrap_used, clippy::expect_used)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn many_stars_take_milliseconds() {
+        let started = std::time::Instant::now();
+        let (stars, long) = ("*a".repeat(200) + "*b", "a".repeat(10_000));
+        assert!(!overlaps(stars.as_bytes(), long.as_bytes()));
+        assert!(overlaps(stars.as_bytes(), (long + "b").as_bytes()));
+        assert!(started.elapsed() < std::time::Duration::from_secs(5));
+    }
+
+    #[test]
+    fn globs_overlap_when_one_string_fits_both() {
+        let both = |a: &str, b: &str| overlaps(a.as_bytes(), b.as_bytes());
+        assert!(both("a*c", "*b*") && both("a?", "*b") && both("*", ""));
+        assert!(!both("a*c", "*b") && !both("a?", "b*") && !both("?", ""));
+    }
 
     fn eval(doc: Value, action: &str, resource: Option<&str>) -> bool {
         let ctx: BTreeMap<String, String> =

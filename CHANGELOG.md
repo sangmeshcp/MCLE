@@ -35,6 +35,8 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Fixed
 
+- IAM wildcard matching takes time linear in pattern times value (it was exponential on patterns
+  with many stars), and a `*` in the matched value no longer uses up the pattern's `*`.
 - **AWS `iam:PassRole` is now checked** where a role is handed to a service (Lambda, API Gateway,
   ECS, EKS, EventBridge rules, CloudWatch Logs, RDS monitoring and more), on the role's ARN and
   with `iam:PassedToService`. DynamoDB transactions need the item actions AWS needs, and
