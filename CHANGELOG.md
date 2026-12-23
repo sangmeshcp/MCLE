@@ -35,6 +35,9 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Fixed
 
+- IAM condition time methods on GCP (`request.time.getHours(…)` and the rest) honour a fixed-offset
+  argument; it was ignored and UTC used. A named zone such as `Europe/Berlin` now leaves the
+  condition unknown (never allows, keeps a deny) rather than being read as UTC.
 - OCI `Deny` statements are enforced; they were stored and ignored. Policy statements that do not
   parse are now refused with `InvalidParameter`, and `any-group`, several groups in one statement,
   identity-domain names and `{PERMISSION, …}` lists are understood.
