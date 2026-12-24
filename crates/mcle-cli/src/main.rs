@@ -314,6 +314,10 @@ struct ServerArgs {
     /// managed database instances, and container-image functions. Off by default.
     #[arg(long, env = "MCLE_SIDECARS")]
     sidecars: Option<String>,
+    /// Run a real Kubernetes (k3s) for every EKS, AKS, GKE, OKE and IKS cluster. It runs as a
+    /// privileged container, so it needs `--sidecars` and is off by default.
+    #[arg(long, env = "MCLE_KUBERNETES", value_parser = clap::builder::BoolishValueParser::new())]
+    kubernetes: bool,
     /// OTLP/HTTP collector (`http://localhost:4318`) to export ingested logs, metrics and
     /// traces to. Off by default.
     #[arg(long, env = "MCLE_OTLP_ENDPOINT")]
@@ -464,14 +468,17 @@ async fn start_server(a: &ServerArgs, default_port: u16) -> Result<RunningGatewa
             }
         }),
     );
-    let functions = Functions::from_env(|k| {
-        if k == "MCLE_SIDECARS" {
-            a.sidecars.clone()
-        } else {
-            std::env::var(k).ok()
-        }
+    let functions = Functions::from_env(|k| match k {
+        "MCLE_SIDECARS" => a.sidecars.clone(),
+        "MCLE_KUBERNETES" => a.kubernetes.then(|| "1".to_string()),
+        _ => std::env::var(k).ok(),
     })
     .map_err(Failure::Config)?;
+    if a.kubernetes && functions.containers().is_none() {
+        return Err(Failure::Config(
+            "--kubernetes needs --sidecars <docker|podman> (MCLE_SIDECARS)".into(),
+        ));
+    }
     Functions::install(&host, functions);
     DbServers::of(&host)
         .reap_orphans()

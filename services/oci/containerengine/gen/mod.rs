@@ -10,7 +10,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     name: "containerengine",
     display: "Kubernetes Engine",
     tier: Tier::T1,
-    engines: &["crud"],
+    engines: &["crud", "compute"],
     protocol: "ociRest",
     signing_name: "",
 };

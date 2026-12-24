@@ -92,6 +92,7 @@ nav:
       - User sign-up and sign-in: services/user-identity.md
       - Functions: services/functions.md
       - Containers: services/containers.md
+      - Kubernetes: services/kubernetes.md
       - Secrets, keys and configuration: services/secrets.md
       - Databases: services/databases.md
       - Container registries: services/registry.md

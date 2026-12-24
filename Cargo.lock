@@ -1371,6 +1371,7 @@ dependencies = [
  "mcle-svc-ibm-clouddatabases",
  "mcle-svc-ibm-codeengine",
  "mcle-svc-ibm-containerregistry",
+ "mcle-svc-ibm-containers",
  "mcle-svc-ibm-cos",
  "mcle-svc-ibm-cosconfig",
  "mcle-svc-ibm-dnssvcs",
@@ -2312,12 +2313,15 @@ name = "mcle-svc-aws-eks"
 version = "0.2.0"
 dependencies = [
  "async-trait",
+ "base64 0.22.1",
  "mcle-cloud-aws",
+ "mcle-engine-compute",
  "mcle-engine-crud",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
  "serde_json",
+ "time",
  "tokio",
 ]
 
@@ -3028,6 +3032,7 @@ dependencies = [
  "async-trait",
  "base64 0.22.1",
  "mcle-cloud-azure",
+ "mcle-engine-compute",
  "mcle-engine-crud",
  "mcle-sdk",
  "mcle-testkit",
@@ -3661,6 +3666,7 @@ version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-gcp",
+ "mcle-engine-compute",
  "mcle-engine-crud",
  "mcle-sdk",
  "mcle-testkit",
@@ -4203,6 +4209,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-ibm-containers"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "mcle-cloud-ibm",
+ "mcle-engine-compute",
+ "mcle-runtime",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-ibm-cos"
 version = "0.2.0"
 dependencies = [
@@ -4524,11 +4546,14 @@ name = "mcle-svc-oci-containerengine"
 version = "0.2.0"
 dependencies = [
  "async-trait",
+ "base64 0.22.1",
  "mcle-cloud-oci",
+ "mcle-engine-compute",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
  "serde_json",
+ "time",
  "tokio",
 ]
 

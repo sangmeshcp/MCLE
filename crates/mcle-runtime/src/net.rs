@@ -43,6 +43,7 @@ pub struct ContainerHost {
     backend: CliBackend,
     egress: bool,
     pull_never: bool,
+    kubernetes: bool,
     served: RwLock<Option<(SocketAddr, String)>>,
     net: tokio::sync::Mutex<Option<Net>>,
     state: Arc<State>,
@@ -60,8 +61,14 @@ impl Drop for Starting<'_> {
 }
 
 impl ContainerHost {
-    pub(crate) fn new(backend: CliBackend, egress: bool, pull_never: bool) -> Self {
+    pub(crate) fn new(
+        backend: CliBackend,
+        egress: bool,
+        pull_never: bool,
+        kubernetes: bool,
+    ) -> Self {
         ContainerHost {
+            kubernetes,
             backend,
             egress,
             pull_never,
@@ -79,6 +86,17 @@ impl ContainerHost {
 
     pub fn pull_never(&self) -> bool {
         self.pull_never
+    }
+
+    /// Whether `--kubernetes` allows the privileged cluster containers.
+    pub fn kubernetes(&self) -> bool {
+        self.kubernetes
+    }
+
+    /// Where the gateway serves, once it does.
+    pub fn gateway(&self) -> Option<SocketAddr> {
+        let served = self.served.read().ok()?;
+        served.as_ref().map(|(to, _)| *to)
     }
 
     /// Whether MCLE is stopping, after which nothing may be started.
@@ -103,6 +121,11 @@ impl ContainerHost {
         if let Some(entry) = lock(&self.state.live).get_mut(id) {
             entry.1 = Some(ip);
         }
+    }
+
+    /// Whether a registered container is still listed: a reset or a stop takes it off.
+    pub fn holds(&self, id: &str) -> bool {
+        lock(&self.state.live).contains_key(id)
     }
 
     /// Takes a container off the list; false if a reset or a stop already has it.

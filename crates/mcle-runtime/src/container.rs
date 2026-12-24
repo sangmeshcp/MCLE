@@ -407,6 +407,12 @@ impl CliBackend {
             .ok_or_else(|| format!("no published port for {port} in `{}`", mapped.trim()))
     }
 
+    /// `None` when the CLI could not be asked.
+    pub async fn inspect_running(&self, id: &str) -> Option<bool> {
+        let out = self.inspect(id, "{{.State.Running}}").await.ok()?;
+        Some(out == "true")
+    }
+
     async fn inspect(&self, id: &str, format: &str) -> Result<String, String> {
         let args = ["inspect", "-f", format, id].map(String::from);
         run(&self.cli, &args).await.map(|s| s.trim().to_string())

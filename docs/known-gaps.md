@@ -16,7 +16,7 @@ This page cannot list everything that is missing:
 | Azure | 43 | 2186 | 1399 | 84 |
 | Google Cloud | 41 | 2931 | 2294 | 81 |
 | Oracle Cloud | 29 | 499 | 1 | 8 |
-| IBM Cloud | 27 | 450 | 0 | 37 |
+| IBM Cloud | 28 | 457 | 0 | 44 |
 
 ## AWS
 
@@ -129,6 +129,12 @@ This page cannot list everything that is missing:
 ### Elastic Kubernetes Service (`aws/eks`)
 
 **L0** (29): `ActivateCertificateAuthority`, `AssociateEncryptionConfig`, `AssociateIdentityProviderConfig`, `CancelUpdate`, `CreateCapability`, `CreateCertificateAuthority`, `CreateEksAnywhereSubscription`, `DeleteCapability`, `DeleteCertificateAuthority`, `DeleteEksAnywhereSubscription`, `DeregisterCluster`, `DescribeAddonConfiguration`, `DescribeCapability`, `DescribeCertificateAuthority`, `DescribeClusterVersions`, `DescribeEksAnywhereSubscription`, `DescribeIdentityProviderConfig`, `DescribeInsight`, `DescribeInsightsRefresh`, `DisassociateIdentityProviderConfig`, `ListCapabilities`, `ListCertificateAuthorities`, `ListEksAnywhereSubscriptions`, `ListIdentityProviderConfigs`, `ListInsights`, `RegisterCluster`, `StartInsightsRefresh`, `UpdateCapability`, `UpdateEksAnywhereSubscription`
+
+**Known differences**
+
+- With `--kubernetes`, clusters run k3s 1.37 whatever version was asked for, without node pools of their own, and their contents are not kept across state export and import
+- Access entries, `aws-auth`, IRSA and pod identity do not reach the running cluster: every token MCLE accepts is an administrator
+- Presigned tokens are not cryptographically bound to the cluster name: MCLE verifies no signatures
 
 ### ElastiCache (`aws/elasticache`)
 
@@ -384,6 +390,12 @@ This page cannot list everything that is missing:
 
 **L0** (50): `AgentPools_AbortLatestOperation`, `AgentPools_DeleteMachines`, `AgentPools_GetAvailableAgentPoolVersions`, `AgentPools_GetUpgradeProfile`, `AgentPools_UpgradeNodeImageVersion`, `IdentityBindings_CreateOrUpdate`, `IdentityBindings_Delete`, `IdentityBindings_Get`, `IdentityBindings_ListByManagedCluster`, `Machines_Get`, `Machines_List`, `ManagedClusters_AbortLatestOperation`, `ManagedClusters_GetAccessProfile`, `ManagedClusters_GetCommandResult`, `ManagedClusters_GetMeshRevisionProfile`, `ManagedClusters_GetMeshUpgradeProfile`, `ManagedClusters_GetUpgradeProfile`, `ManagedClusters_ListKubernetesVersions`, `ManagedClusters_ListMeshRevisionProfiles`, `ManagedClusters_ListMeshUpgradeProfiles`, `ManagedClusters_ListOutboundNetworkDependenciesEndpoints`, `ManagedClusters_ResetAADProfile`, `ManagedClusters_ResetServicePrincipalProfile`, `ManagedClusters_RotateClusterCertificates`, `ManagedClusters_RotateServiceAccountSigningKeys`, `ManagedClusters_RunCommand`, `ManagedNamespaces_CreateOrUpdate`, `ManagedNamespaces_Delete`, `ManagedNamespaces_Get`, `ManagedNamespaces_ListByManagedCluster`, `ManagedNamespaces_ListCredential`, `ManagedNamespaces_Update`, `Operations_List`, `PrivateEndpointConnections_Delete`, `PrivateEndpointConnections_Get`, `PrivateEndpointConnections_List`, `PrivateEndpointConnections_Update`, `PrivateLinkResources_List`, `ResolvePrivateLinkServiceId_POST`, `Snapshots_CreateOrUpdate`, `Snapshots_Delete`, `Snapshots_Get`, `Snapshots_List`, `Snapshots_ListByResourceGroup`, `Snapshots_UpdateTags`, `TrustedAccessRoleBindings_CreateOrUpdate`, `TrustedAccessRoleBindings_Delete`, `TrustedAccessRoleBindings_Get`, `TrustedAccessRoleBindings_List`, `TrustedAccessRoles_List`
 
+**Known differences**
+
+- With `--kubernetes`, clusters run k3s 1.37 whatever version was asked for, without node pools of their own, and their contents are not kept across state export and import
+- Only certificate kubeconfigs: Microsoft Entra ID, `kubelogin` and monitoring-user credentials are not emulated; user and admin credentials are both the administrator's
+- Stop and Start change `powerState` only; a running cluster keeps running
+
 ### Azure Cosmos DB accounts, SQL databases and containers (control plane) (`azure/cosmosdb`)
 
 **L0** (104): `CassandraResources_CreateUpdateCassandraKeyspace`, `CassandraResources_CreateUpdateCassandraTable`, `CassandraResources_DeleteCassandraKeyspace`, `CassandraResources_DeleteCassandraTable`, `CassandraResources_GetCassandraKeyspace`, `CassandraResources_GetCassandraKeyspaceThroughput`, `CassandraResources_GetCassandraTable`, `CassandraResources_GetCassandraTableThroughput`, `CassandraResources_ListCassandraKeyspaces`, `CassandraResources_ListCassandraTables`, `CassandraResources_MigrateCassandraKeyspaceToAutoscale`, `CassandraResources_MigrateCassandraKeyspaceToManualThroughput`, `CassandraResources_MigrateCassandraTableToAutoscale`, `CassandraResources_MigrateCassandraTableToManualThroughput`, `CassandraResources_UpdateCassandraKeyspaceThroughput`, `CassandraResources_UpdateCassandraTableThroughput`, `CollectionPartitionRegion_ListMetrics`, `CollectionPartition_ListMetrics`, `CollectionPartition_ListUsages`, `CollectionRegion_ListMetrics`, `Collection_ListMetricDefinitions`, `Collection_ListMetrics`, `Collection_ListUsages`, `DatabaseAccountRegion_ListMetrics`, `DatabaseAccounts_FailoverPriorityChange`, `DatabaseAccounts_ListMetricDefinitions`, `DatabaseAccounts_ListMetrics`, `DatabaseAccounts_ListUsages`, `DatabaseAccounts_OfflineRegion`, `DatabaseAccounts_OnlineRegion`, `Database_ListMetricDefinitions`, `Database_ListMetrics`, `Database_ListUsages`, `GremlinResources_CreateUpdateGremlinDatabase`, `GremlinResources_CreateUpdateGremlinGraph`, `GremlinResources_DeleteGremlinDatabase`, `GremlinResources_DeleteGremlinGraph`, `GremlinResources_GetGremlinDatabase`, `GremlinResources_GetGremlinDatabaseThroughput`, `GremlinResources_GetGremlinGraph`, `GremlinResources_GetGremlinGraphThroughput`, `GremlinResources_ListGremlinDatabases`, `GremlinResources_ListGremlinGraphs`, `GremlinResources_MigrateGremlinDatabaseToAutoscale`, `GremlinResources_MigrateGremlinDatabaseToManualThroughput`, `GremlinResources_MigrateGremlinGraphToAutoscale`, `GremlinResources_MigrateGremlinGraphToManualThroughput`, `GremlinResources_UpdateGremlinDatabaseThroughput`, `GremlinResources_UpdateGremlinGraphThroughput`, `Locations_Get`, `Locations_List`, `MongoDBResources_CreateUpdateMongoDBCollection`, `MongoDBResources_CreateUpdateMongoDBDatabase`, `MongoDBResources_DeleteMongoDBCollection`, `MongoDBResources_DeleteMongoDBDatabase`, `MongoDBResources_GetMongoDBCollection`, `MongoDBResources_GetMongoDBCollectionThroughput`, `MongoDBResources_GetMongoDBDatabase`, `MongoDBResources_GetMongoDBDatabaseThroughput`, `MongoDBResources_ListMongoDBCollections`, `MongoDBResources_ListMongoDBDatabases`, `MongoDBResources_MigrateMongoDBCollectionToAutoscale`, `MongoDBResources_MigrateMongoDBCollectionToManualThroughput`, `MongoDBResources_MigrateMongoDBDatabaseToAutoscale`, `MongoDBResources_MigrateMongoDBDatabaseToManualThroughput`, `MongoDBResources_UpdateMongoDBCollectionThroughput`, `MongoDBResources_UpdateMongoDBDatabaseThroughput`, `Operations_List`, `PartitionKeyRangeIdRegion_ListMetrics`, `PartitionKeyRangeId_ListMetrics`, `PercentileSourceTarget_ListMetrics`, `PercentileTarget_ListMetrics`, `Percentile_ListMetrics`, `SqlResources_CreateUpdateClientEncryptionKey`, `SqlResources_CreateUpdateSqlStoredProcedure`, `SqlResources_CreateUpdateSqlTrigger`, `SqlResources_CreateUpdateSqlUserDefinedFunction`, `SqlResources_DeleteSqlStoredProcedure`, `SqlResources_DeleteSqlTrigger`, `SqlResources_DeleteSqlUserDefinedFunction`, `SqlResources_GetClientEncryptionKey`, `SqlResources_GetSqlContainerThroughput`, `SqlResources_GetSqlDatabaseThroughput`, `SqlResources_GetSqlStoredProcedure`, `SqlResources_GetSqlTrigger`, `SqlResources_GetSqlUserDefinedFunction`, `SqlResources_ListClientEncryptionKeys`, `SqlResources_ListSqlStoredProcedures`, `SqlResources_ListSqlTriggers`, `SqlResources_ListSqlUserDefinedFunctions`, `SqlResources_MigrateSqlContainerToAutoscale`, `SqlResources_MigrateSqlContainerToManualThroughput`, `SqlResources_MigrateSqlDatabaseToAutoscale`, `SqlResources_MigrateSqlDatabaseToManualThroughput`, `SqlResources_UpdateSqlContainerThroughput`, `SqlResources_UpdateSqlDatabaseThroughput`, `TableResources_CreateUpdateTable`, `TableResources_DeleteTable`, `TableResources_GetTable`, `TableResources_GetTableThroughput`, `TableResources_ListTables`, `TableResources_MigrateTableToAutoscale`, `TableResources_MigrateTableToManualThroughput`, `TableResources_UpdateTableThroughput`
@@ -579,6 +591,11 @@ This page cannot list everything that is missing:
 
 **L0** (55): `projects.aggregated.usableSubnetworks.list`, `projects.locations.clusters.checkAutopilotCompatibility`, `projects.locations.clusters.completeControlPlaneUpgrade`, `projects.locations.clusters.completeIpRotation`, `projects.locations.clusters.fetchClusterUpgradeInfo`, `projects.locations.clusters.getJwks`, `projects.locations.clusters.nodePools.completeUpgrade`, `projects.locations.clusters.nodePools.fetchNodePoolUpgradeInfo`, `projects.locations.clusters.nodePools.rollback`, `projects.locations.clusters.nodePools.setAutoscaling`, `projects.locations.clusters.setAddons`, `projects.locations.clusters.setLegacyAbac`, `projects.locations.clusters.setLocations`, `projects.locations.clusters.setLogging`, `projects.locations.clusters.setMaintenancePolicy`, `projects.locations.clusters.setMasterAuth`, `projects.locations.clusters.setMonitoring`, `projects.locations.clusters.setNetworkPolicy`, `projects.locations.clusters.startIpRotation`, `projects.locations.clusters.updateMaster`, `projects.locations.clusters.well-known.getOpenid-configuration`, `projects.locations.operations.cancel`, `projects.zones.clusters.addons`, `projects.zones.clusters.completeControlPlaneUpgrade`, `projects.zones.clusters.completeIpRotation`, `projects.zones.clusters.create`, `projects.zones.clusters.delete`, `projects.zones.clusters.fetchClusterUpgradeInfo`, `projects.zones.clusters.get`, `projects.zones.clusters.legacyAbac`, `projects.zones.clusters.list`, `projects.zones.clusters.locations`, `projects.zones.clusters.logging`, `projects.zones.clusters.master`, `projects.zones.clusters.monitoring`, `projects.zones.clusters.nodePools.autoscaling`, `projects.zones.clusters.nodePools.create`, `projects.zones.clusters.nodePools.delete`, `projects.zones.clusters.nodePools.fetchNodePoolUpgradeInfo`, `projects.zones.clusters.nodePools.get`, `projects.zones.clusters.nodePools.list`, `projects.zones.clusters.nodePools.rollback`, `projects.zones.clusters.nodePools.setManagement`, `projects.zones.clusters.nodePools.setSize`, `projects.zones.clusters.nodePools.update`, `projects.zones.clusters.resourceLabels`, `projects.zones.clusters.setMaintenancePolicy`, `projects.zones.clusters.setMasterAuth`, `projects.zones.clusters.setNetworkPolicy`, `projects.zones.clusters.startIpRotation`, `projects.zones.clusters.update`, `projects.zones.getServerconfig`, `projects.zones.operations.cancel`, `projects.zones.operations.get`, `projects.zones.operations.list`
 
+**Known differences**
+
+- With `--kubernetes`, clusters run k3s 1.37 whatever version was asked for, without node pools of their own, and their contents are not kept across state export and import
+- Any access token MCLE accepts for the cluster is an administrator; Kubernetes RBAC is not derived from IAM
+
 ### Datastore (Firestore in Datastore mode) (`gcp/datastore`)
 
 **L0** (10): `projects.export`, `projects.import`, `projects.indexes.create`, `projects.indexes.delete`, `projects.indexes.get`, `projects.indexes.list`, `projects.operations.cancel`, `projects.operations.delete`, `projects.operations.get`, `projects.operations.list`
@@ -740,6 +757,13 @@ This page cannot list everything that is missing:
 
 **L1** (1): `UpdateContainerRepository`
 
+### Kubernetes Engine (`oci/containerengine`)
+
+**Known differences**
+
+- With `--kubernetes`, clusters run k3s 1.37 whatever version was asked for, without node pools of their own, and their contents are not kept across state export and import
+- A `generate-token` token is accepted if its request may read the cluster, and is an administrator
+
 ### Email Delivery (`oci/email`)
 
 **Known differences**
@@ -796,6 +820,16 @@ This page cannot list everything that is missing:
 - Backups are records only: nothing is copied and nothing can be restored from them
 - Tasks finish at once
 - `delete_database_user` removes the user from the API but not the login on a running database server, and `update_database_configuration` changes no server setting
+
+### Kubernetes Service (`ibm/containers`)
+
+**L1** (7): `create_cluster`, `get_cluster`, `get_kubeconfig`, `get_rbac_status`, `get_vpc_cluster`, `list_clusters`, `remove_cluster`
+
+**Known differences**
+
+- With `--kubernetes`, clusters run k3s 1.37 whatever version was asked for, without node pools of their own, and their contents are not kept across state export and import
+- No worker pools, add-ons, ALBs or classic clusters; IBM's OIDC auth provider is not emulated, so a kubeconfig without `admin` holds the caller's IAM token, which expires
+- Without `--kubernetes`, clusters are records and `applyRBACAndGetKubeconfig` returns 501
 
 ### Cloud Object Storage (`ibm/cos`)
 

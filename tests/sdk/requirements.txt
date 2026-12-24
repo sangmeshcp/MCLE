@@ -93,3 +93,4 @@ openai
 google-genai
 google-cloud-bigtable
 google-cloud-spanner
+kubernetes

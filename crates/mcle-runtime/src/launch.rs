@@ -110,6 +110,17 @@ impl Containers {
             Some("aws") => true,
             Some(v) => return Err(format!("bad MCLE_RUNTIME_IMAGES `{v}` (aws or none)")),
         };
+        let kubernetes = match set("MCLE_KUBERNETES").as_deref() {
+            None | Some("0" | "false") => false,
+            Some("1" | "true") => true,
+            Some(v) => return Err(format!("bad MCLE_KUBERNETES `{v}` (use 1 or 0)")),
+        };
+        if kubernetes {
+            tracing::warn!(
+                "--kubernetes runs a privileged container for each cluster: whoever administers \
+                 a cluster can take control of this machine"
+            );
+        }
         let images = AWS_IMAGES
             .iter()
             .filter_map(|(r, _)| Some((r.to_string(), set(&image_variable(r))?)))
@@ -119,7 +130,7 @@ impl Containers {
             .unwrap_or(60);
         let backend = CliBackend::new(cli, std::process::id().to_string());
         Ok(Some(Containers {
-            host: Arc::new(ContainerHost::new(backend, egress, pull_never)),
+            host: Arc::new(ContainerHost::new(backend, egress, pull_never, kubernetes)),
             aws_images,
             images,
             start_timeout: Duration::from_secs(start_timeout.clamp(1, 3600)),

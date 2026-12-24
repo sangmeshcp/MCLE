@@ -8,6 +8,7 @@
 //! takes its containers with it.
 
 pub mod app;
+pub mod cluster;
 pub mod ingress;
 
 use bytes::Bytes;
@@ -167,6 +168,22 @@ pub trait ComputeEngine {
         spec: WorkloadSpec,
     ) -> Result<String, CloudError>;
     async fn delete(&self, sb: &SandboxId, key: &str);
+    /// Starts a Kubernetes cluster under `key`; does nothing if it is already running.
+    fn create_cluster(
+        &self,
+        sb: &SandboxId,
+        key: &str,
+        data: serde_json::Value,
+        owner: Arc<dyn cluster::ClusterOwner>,
+    );
+    fn cluster_status(&self, sb: &SandboxId, key: &str) -> Option<cluster::ClusterStatus>;
+    /// The administrator credentials of a cluster that is ready.
+    fn cluster_credentials(
+        &self,
+        sb: &SandboxId,
+        key: &str,
+    ) -> Result<cluster::Credentials, CloudError>;
+    fn delete_cluster(&self, sb: &SandboxId, key: &str);
 }
 
 struct Live {
@@ -203,6 +220,7 @@ struct Shared {
     work: Mutex<HashMap<Key, Work>>,
     /// Names other services reach a workload's port by, such as a target group.
     published: Mutex<HashMap<Key, (String, u16)>>,
+    clusters: Mutex<HashMap<Key, cluster::Cluster>>,
     generation: AtomicU64,
     turn: AtomicU64,
 }
@@ -307,6 +325,7 @@ impl Compute {
                     ids: host.ids.clone(),
                     work: Mutex::default(),
                     published: Mutex::default(),
+                    clusters: Mutex::default(),
                     generation: AtomicU64::new(0),
                     turn: AtomicU64::new(0),
                 }),
@@ -523,6 +542,32 @@ impl ComputeEngine for Compute {
                 l.cancel.send_replace(true);
             }
         }
+    }
+
+    fn create_cluster(
+        &self,
+        sb: &SandboxId,
+        key: &str,
+        data: serde_json::Value,
+        owner: Arc<dyn cluster::ClusterOwner>,
+    ) {
+        cluster::create(&self.shared, sb, key, data, owner);
+    }
+
+    fn cluster_status(&self, sb: &SandboxId, key: &str) -> Option<cluster::ClusterStatus> {
+        cluster::status(&self.shared, sb, key)
+    }
+
+    fn cluster_credentials(
+        &self,
+        sb: &SandboxId,
+        key: &str,
+    ) -> Result<cluster::Credentials, CloudError> {
+        cluster::credentials(&self.shared, sb, key)
+    }
+
+    fn delete_cluster(&self, sb: &SandboxId, key: &str) {
+        cluster::delete(&self.shared, sb, key);
     }
 }
 

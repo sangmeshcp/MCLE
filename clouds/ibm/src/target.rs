@@ -37,6 +37,9 @@ fn kinds(service: &str, kind: &str) -> &'static [&'static str] {
     }
 }
 
+/// The record kind of Kubernetes Service clusters, keyed by cluster id.
+pub const CLUSTER_KIND: &str = "containers.cluster";
+
 /// The policy `resourceType` of an action on a single resource, where IBM's name is known.
 fn type_of(service: &str, kind: &str) -> Option<&'static str> {
     Some(match (service, kind) {
@@ -72,6 +75,23 @@ pub fn of(host: &Host, sb: &SandboxId, req: &AuthzRequest) -> Target {
             found.next().is_none().then_some(first.1)
         })
     };
+    // A request names a cluster by its id or its name, and policies by its id.
+    if service == "containers-kubernetes" {
+        if let Some(named) = req.resource.as_deref().filter(|_| !create) {
+            let cluster = record(CLUSTER_KIND, named).or_else(|| {
+                let all = store.list(sb, &format!("{CLUSTER_KIND}/")).into_iter();
+                all.map(|(_, v)| v).find(|c| c["name"] == named)
+            });
+            if let Some(c) = cluster {
+                t.instance = text(&c, "id");
+                t.resource = text(&c, "id");
+                t.resource_type = Some("cluster".into());
+                t.resource_group = text(&c, "resourceGroup");
+                t.region = text(&c, "region");
+                return t;
+            }
+        }
+    }
     let scope = req.scope.to_string();
     match req.resource.as_deref().filter(|r| *r != scope) {
         // A new resource goes where the request says.

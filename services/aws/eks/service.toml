@@ -3,9 +3,14 @@ cloud = "aws"
 name = "eks"
 display = "Elastic Kubernetes Service"
 tier = "T1"
-engines = ["crud"]
+engines = ["crud", "compute"]
 owners = ["@mcle/aws"]
 facade = "custom"
+known_gaps = [
+  "With `--kubernetes`, clusters run k3s 1.37 whatever version was asked for, without node pools of their own, and their contents are not kept across state export and import",
+  "Access entries, `aws-auth`, IRSA and pod identity do not reach the running cluster: every token MCLE accepts is an administrator",
+  "Presigned tokens are not cryptographically bound to the cluster name: MCLE verifies no signatures",
+]
 
 [service.api]
 source = "aws/api-models-aws@a9108237cbd60de04f78683a4b17bc8908a259d6"

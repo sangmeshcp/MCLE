@@ -525,6 +525,14 @@ fn role_permissions(role: &str) -> Option<&'static [&'static str]> {
             "run.services.getIamPolicy",
         ],
         "roles/run.invoker" => &["run.routes.invoke"],
+        "roles/container.admin" => &["container.*"],
+        "roles/container.viewer" => &[
+            "container.clusters.get",
+            "container.clusters.list",
+            "container.operations.get",
+            "container.operations.list",
+        ],
+        "roles/container.clusterViewer" => &["container.clusters.get", "container.clusters.list"],
         _ => return None,
     })
 }

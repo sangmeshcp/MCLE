@@ -3,9 +3,13 @@ cloud = "oci"
 name = "containerengine"
 display = "Kubernetes Engine"
 tier = "T1"
-engines = ["crud"]
+engines = ["crud", "compute"]
 owners = ["@mcle/oci"]
 facade = "custom"
+known_gaps = [
+  "With `--kubernetes`, clusters run k3s 1.37 whatever version was asked for, without node pools of their own, and their contents are not kept across state export and import",
+  "A `generate-token` token is accepted if its request may read the cluster, and is an administrator",
+]
 protocol = "ociRest"
 
 [service.api]

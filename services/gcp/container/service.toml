@@ -3,9 +3,13 @@ cloud = "gcp"
 name = "container"
 display = "Google Kubernetes Engine"
 tier = "T1"
-engines = ["crud"]
+engines = ["crud", "compute"]
 owners = ["@mcle/gcp"]
 facade = "custom"
+known_gaps = [
+  "With `--kubernetes`, clusters run k3s 1.37 whatever version was asked for, without node pools of their own, and their contents are not kept across state export and import",
+  "Any access token MCLE accepts for the cluster is an administrator; Kubernetes RBAC is not derived from IAM",
+]
 
 [service.api]
 source = "googleapis/google-api-go-client@630c9a7a1cf641faa51c4fc59c4117752d54ef04 (container/v1)"

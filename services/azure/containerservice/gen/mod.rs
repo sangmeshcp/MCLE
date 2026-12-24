@@ -10,7 +10,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     name: "containerservice",
     display: "Azure Kubernetes Service clusters (control plane)",
     tier: Tier::T1,
-    engines: &["crud"],
+    engines: &["crud", "compute"],
     protocol: "arm",
     signing_name: "",
 };

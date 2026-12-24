@@ -9,6 +9,12 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Added
 
+- **Kubernetes** (RFC 0009, opt-in with `--sidecars` and `--kubernetes`): each EKS, AKS, GKE,
+  OKE and IBM Cloud Kubernetes Service cluster runs a real k3s, with that cloud's way of getting
+  credentials and tokens. **This runs privileged containers**; without the flag nothing changes.
+  IBM Cloud Kubernetes Service is a new service. New IAM roles `roles/container.*` for Google.
+  See [Kubernetes](docs/services/kubernetes.md) and
+  [decision 0066](docs/decisions/0066-kubernetes.md).
 - **Container workloads** (RFC 0009, opt-in with `--sidecars`): Amazon ECS tasks and services
   (`awslogs`, task role credentials, `iam:PassRole`, ALB target groups), Cloud Run services and
   jobs, Azure Container Apps, IBM Code Engine apps and job runs, and two new services, Azure

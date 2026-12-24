@@ -3,11 +3,13 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod kubernetes;
+
 use mcle_engine_crud::CrudEngine;
 use mcle_sdk::crud::{CrudRecord, CrudTarget};
 use mcle_sdk::{
     error::ErrorKind, CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput,
-    RequestContext, RouteTable, Scope, ServiceFacade, ServiceManifest,
+    RequestContext, RouteTable, SandboxId, Scope, ServiceFacade, ServiceManifest,
 };
 use serde_json::{json, Map, Value};
 use std::sync::Arc;
@@ -276,7 +278,8 @@ impl Eks {
             }
         }
         self.insert(ctx, CLUSTER, &[name], body.clone())?;
-        Ok(json!({ "cluster": public(body) }))
+        self.start_cluster(ctx, name);
+        Ok(json!({ "cluster": self.observed(ctx, name, public(body)) }))
     }
 
     fn update_cluster_config(
@@ -374,6 +377,7 @@ impl Eks {
             }
         }
         self.engine.delete(&ctx.sandbox, CLUSTER, &rec.id);
+        self.stop_cluster(ctx, name);
         let mut c = public(rec.body);
         c["status"] = json!("DELETING");
         Ok(json!({ "cluster": c }))
@@ -963,7 +967,8 @@ impl Eks {
         match op {
             "CreateCluster" => return self.create_cluster(ctx, &input.body),
             "DescribeCluster" => {
-                return Ok(json!({ "cluster": public(self.cluster(ctx, &cluster)?.body) }))
+                let body = public(self.cluster(ctx, &cluster)?.body);
+                return Ok(json!({ "cluster": self.observed(ctx, &cluster, body) }));
             }
             "UpdateClusterConfig" => return self.update_cluster_config(ctx, &cluster, &input.body),
             "UpdateClusterVersion" => {
@@ -1073,6 +1078,9 @@ fn access_policies() -> Value {
 impl ServiceFacade for Eks {
     fn manifest(&self) -> &'static ServiceManifest {
         &gen::MANIFEST
+    }
+    fn restored(&self, sandboxes: &[SandboxId]) {
+        self.resume_clusters(sandboxes);
     }
     fn routes(&self) -> &'static RouteTable {
         &gen::ROUTES
