@@ -7,7 +7,7 @@ use base64::Engine as _;
 use crypto_bigint::modular::{FixedMontyForm, FixedMontyParams};
 use crypto_bigint::{Odd, U3072};
 use mcle_engine_directory::SrpVerifier;
-use ring::rand::{SecureRandom, SystemRandom};
+use ring::rand::{self, SystemRandom};
 use ring::{digest, hmac};
 
 const N_HEX: &str = concat!(
@@ -97,15 +97,13 @@ fn power(base: &U3072, exp: &U3072, p: &FixedMontyParams<{ U3072::LIMBS }>) -> U
     FixedMontyForm::new(base, p).pow(exp).retrieve()
 }
 
-fn random(n: usize) -> Option<Vec<u8>> {
-    let mut b = vec![0u8; n];
-    SystemRandom::new().fill(&mut b).ok()?;
-    Some(b)
+fn random<T: rand::RandomlyConstructable>() -> Option<T> {
+    Some(rand::generate(&SystemRandom::new()).ok()?.expose())
 }
 
 /// What the engine keeps for `password`. `pool_name` is the part of the pool id after `_`.
 pub fn verifier(pool_name: &str, username: &str, password: &str) -> Option<SrpVerifier> {
-    let salt = random(16)?;
+    let salt = random::<[u8; 16]>()?;
     let p = params()?;
     let v = power(
         &U3072::from_u8(2),
@@ -139,7 +137,7 @@ pub fn challenge(verifier: &SrpVerifier, client_public: &str) -> Option<Challeng
     }
     let v = int(&unhex(&verifier.verifier)?)?;
     let k = int(&sha(&[&pad(n.to_be_bytes().as_ref()), &pad(&[2])]))?;
-    let b = int(&random(128)?)?;
+    let b = int(&random::<[u8; 128]>()?)?;
     let public = (FixedMontyForm::new(&k, &p) * FixedMontyForm::new(&v, &p)
         + FixedMontyForm::new(&U3072::from_u8(2), &p).pow(&b))
     .retrieve();
@@ -191,7 +189,7 @@ mod tests {
 
     #[test]
     fn rejects_client_values_that_are_zero_modulo_n() {
-        let v = verifier("pool", "user", "Passw0rd!").unwrap();
+        let v = verifier("pool", "user", &hex(&random::<[u8; 16]>().unwrap())).unwrap();
         let double: String = {
             let n = unhex(N_HEX).unwrap();
             let mut carry = 0;

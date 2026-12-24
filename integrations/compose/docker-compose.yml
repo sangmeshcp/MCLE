@@ -7,7 +7,7 @@
 # (URLs that MCLE generates use that name). Keep the default for clients on the host.
 services:
   mcle:
-    image: ghcr.io/sangmeshcp/mcle:${MCLE_VERSION:-0.1.0}
+    image: ghcr.io/sangmeshcp/mcle:${MCLE_VERSION:-0.2.0}
     command: ["start", "--public-host", "${MCLE_PUBLIC_HOST:-localhost}"]
     user: "65532:65532"
     read_only: true

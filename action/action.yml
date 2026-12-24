@@ -2,7 +2,7 @@ name: setup-mcle
 description: Install MCLE, start it in the background and export the client settings to later steps.
 inputs:
   version:
-    description: Release tag to install, such as v0.1.0, or latest.
+    description: Release tag to install, such as v0.2.0, or latest.
     default: latest
   port:
     description: HTTP port. 0 picks free ports, the wire protocols included.

@@ -1,7 +1,7 @@
 #!/bin/sh
 # Installs a prebuilt mcle binary from GitHub Releases.
 #
-#   sh install.sh [--version v0.1.0] [--dir ~/.local/bin]
+#   sh install.sh [--version v0.2.0] [--dir ~/.local/bin]
 #
 # MCLE_BASE_URL overrides the release download location (for a mirror); it must hold
 # <tag>/SHA256SUMS and <tag>/<archive>, and needs --version.

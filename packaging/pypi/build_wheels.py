@@ -75,7 +75,7 @@ def wheel(out, version, platform, files):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--tag", required=True, help="release tag, such as v0.1.0")
+    p.add_argument("--tag", required=True, help="release tag, such as v0.2.0")
     p.add_argument("--dist", required=True, type=Path, help="release archives and SHA256SUMS")
     p.add_argument("--out", required=True, type=Path)
     args = p.parse_args()

@@ -33,7 +33,7 @@ concurrency:
 
 env:
   # The release the checks install. Keep in step with the chart and compose defaults.
-  MCLE_TAG: v0.1.0
+  MCLE_TAG: v0.2.0
 
 jobs:
   shellcheck:

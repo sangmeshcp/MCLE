@@ -2,12 +2,18 @@
 
 use super::*;
 
+/// A new password that every policy here accepts.
+fn password() -> String {
+    let random: [u8; 8] = ring::rand::generate(&SystemRandom::new()).unwrap().expose();
+    format!("aA1!{:x}", u64::from_be_bytes(random))
+}
+
 fn user(name: &str) -> User {
     User {
         id: format!("id-{name}"),
         username: name.into(),
         attributes: BTreeMap::new(),
-        password: Some(PasswordHash::new("Passw0rd!").unwrap()),
+        password: Some(PasswordHash::new(&password()).unwrap()),
         srp: None,
         status: UserStatus::Confirmed,
         password_expires: None,
@@ -38,17 +44,19 @@ fn advance(host: &Host, secs: u64) {
 #[test]
 fn passwords_are_salted_and_state_is_reported_only_to_their_owner() {
     let (_, d, sb) = setup();
+    let own = password();
     let mut u = user("a");
+    u.password = Some(PasswordHash::new(&own).unwrap());
     u.status = UserStatus::Unconfirmed;
     d.create_user(&sb, "p", &u).unwrap();
     assert_eq!(d.create_user(&sb, "p", &u), Err(DirectoryError::UserExists));
     assert_ne!(
-        user("b").password.unwrap().hash,
-        user("b").password.unwrap().hash
+        PasswordHash::new(&own).unwrap().hash,
+        PasswordHash::new(&own).unwrap().hash
     );
-    let check = |pw| d.check_password(&sb, "p", "a", pw).map(|_| ());
-    assert_eq!(check("wrong"), Err(DirectoryError::BadCredential));
-    assert_eq!(check("Passw0rd!"), Err(DirectoryError::NotConfirmed));
+    let check = |pw: &str| d.check_password(&sb, "p", "a", pw).map(|_| ());
+    assert_eq!(check(&password()), Err(DirectoryError::BadCredential));
+    assert_eq!(check(&own), Err(DirectoryError::NotConfirmed));
 }
 
 #[test]
@@ -135,6 +143,7 @@ fn deleting_a_pool_removes_its_contents_and_index() {
     d.delete_pool(&sb2, "p").unwrap();
     assert!(d.users(&sb2, "p").is_empty());
     assert_eq!(sandbox_of(&host, "p"), None);
-    assert!(pool.policy.check("Passw0rd!").is_ok());
-    assert!(pool.policy.check("password").is_err());
+    let good = password();
+    assert!(pool.policy.check(&good).is_ok());
+    assert!(pool.policy.check(&good.to_lowercase()).is_err());
 }

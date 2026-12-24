@@ -423,7 +423,9 @@ impl Cognito {
 
     fn temporary_password(&self, pool: &Pool) -> Result<String> {
         let mut p = random_secret()?;
-        p.truncate(pool.policy.min_length.clamp(12, 32));
+        while p.len() < pool.policy.min_length {
+            p.push_str(&random_secret()?);
+        }
         Ok(format!("{p}aA1!"))
     }
 
