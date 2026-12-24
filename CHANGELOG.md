@@ -7,6 +7,7 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ## [Unreleased]
 
+<<<<<<< HEAD
 ### Added
 
 - **Amazon Cognito user pools** (RFC 0010): pools, app clients, groups and admin operations;
@@ -93,6 +94,9 @@ These are stricter under `--iam enforce`:
   fail with "already exists" and roll back.
 
 ## [0.2.0] - unreleased
+=======
+## [0.2.0] - 2026-12-24
+>>>>>>> origin/main
 
 ### Added
 
