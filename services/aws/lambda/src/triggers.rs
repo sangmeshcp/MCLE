@@ -2,6 +2,7 @@
 //! services over the relay.
 
 use crate::{invalid, not_found, now_iso, parse_name, scope, Lambda};
+use mcle_cloud_aws::targets::{self, Call};
 use mcle_runtime::Functions;
 use mcle_sdk::{CloudError, OpInput, OpOutput, RequestContext, SandboxId};
 use serde_json::{json, Value};
@@ -221,43 +222,45 @@ async fn poll(me: Weak<Lambda>, sb: SandboxId, id: String, generation: u64) {
         };
         let key = esm["_queue"].as_str().unwrap_or_default().to_string();
         let batch = esm["BatchSize"].as_u64().unwrap_or(10).clamp(1, 10_000) as usize;
-        let msgs = lam
-            .queues
-            .receive(&sb, &key, batch, None)
-            .unwrap_or_default();
-        if msgs.is_empty() {
+        // Only a queue with something to read costs a call, so an idle mapping leaves no trace.
+        if !lam.queues.stats(&sb, &key).is_ok_and(|s| s.visible > 0) {
             drop(lam);
             tokio::time::sleep(Duration::from_millis(100)).await;
             continue;
         }
-        let source = esm["EventSourceArn"].as_str().unwrap_or_default();
-        let region = source.split(':').nth(3).unwrap_or_default();
-        let records: Vec<Value> = msgs
+        let source = esm["EventSourceArn"]
+            .as_str()
+            .unwrap_or_default()
+            .to_string();
+        let region = source.split(':').nth(3).unwrap_or_default().to_string();
+        let records = match lam.read_batch(&sb, &id, &esm, batch).await {
+            Ok(records) => records,
+            Err(e) => {
+                if lam.pollers.current(generation) {
+                    lam.record_result(&sb, &id, &format!("PROBLEM: {}", e.message));
+                }
+                drop(lam);
+                tokio::time::sleep(Duration::from_secs(1)).await;
+                continue;
+            }
+        };
+        if records.is_empty() {
+            drop(lam);
+            tokio::time::sleep(Duration::from_millis(100)).await;
+            continue;
+        }
+        let receipts: Vec<(String, String)> = records
             .iter()
-            .map(|m| {
-                json!({
-                    "messageId": m.id,
-                    "receiptHandle": m.receipt,
-                    "body": m.body,
-                    "attributes": {
-                        "ApproximateReceiveCount": m.receives.to_string(),
-                        "SentTimestamp": (m.sent.unix_timestamp_nanos() / 1_000_000).to_string(),
-                        "SenderId": m.meta["sender"].as_str().unwrap_or("000000000000"),
-                        "ApproximateFirstReceiveTimestamp": m.first_received.map(|t| (t.unix_timestamp_nanos() / 1_000_000).to_string()).unwrap_or_default(),
-                    },
-                    "messageAttributes": m.meta["attributes"].as_object().cloned().unwrap_or_default(),
-                    "md5OfBody": mcle_cloud_aws::md5::hex(m.body.as_bytes()),
-                    "eventSource": "aws:sqs",
-                    "eventSourceARN": source,
-                    "awsRegion": region,
-                })
+            .map(|r| {
+                let of = |k: &str| r[k].as_str().unwrap_or_default().to_string();
+                (of("messageId"), of("receiptHandle"))
             })
             .collect();
         let ctx = esm_context(&esm, &sb, &lam.host);
         let out = match lam.prepare(
             &ctx,
             esm["FunctionArn"].as_str().unwrap_or_default(),
-            json!({"Records": records}),
+            json!({ "Records": records }),
         ) {
             Some(inv) => Some(Functions::global().invoke_in(lam.origin(&sb), &inv).await),
             None => None,
@@ -286,13 +289,138 @@ async fn poll(me: Weak<Lambda>, sb: SandboxId, id: String, generation: u64) {
         } else {
             HashSet::new()
         };
-        for m in &msgs {
-            if !failed.contains(&m.id) {
-                if let Some(r) = &m.receipt {
-                    let _ = lam.queues.delete(&sb, &key, r);
-                }
+        let done: Vec<&str> = receipts
+            .iter()
+            .filter(|(id, _)| !failed.contains(id))
+            .map(|(_, receipt)| receipt.as_str())
+            .collect();
+        let result = match lam.delete_batch(&sb, &id, &esm, &done).await {
+            Ok(()) => "OK".to_string(),
+            Err(e) => format!("PROBLEM: {}", e.message),
+        };
+        if lam.pollers.current(generation) {
+            lam.record_result(&sb, &id, &result);
+        }
+    }
+}
+
+impl Lambda {
+    fn record_result(&self, sb: &SandboxId, id: &str, result: &str) {
+        let Some(mut esm) = self.host.state.get(ESM_NS, sb, id) else {
+            return;
+        };
+        if esm["LastProcessingResult"] != result {
+            esm["LastProcessingResult"] = json!(result);
+            self.host.state.put(ESM_NS, sb, id, esm);
+        }
+    }
+
+    /// Calls SQS on the queue of `esm` as the execution role of its function.
+    async fn queue_call(
+        &self,
+        sb: &SandboxId,
+        id: &str,
+        esm: &Value,
+        op: &str,
+        mut body: Value,
+    ) -> Result<Value, CloudError> {
+        let source = esm["EventSourceArn"].as_str().unwrap_or_default();
+        let (name, q) = parse_name(esm["FunctionArn"].as_str().unwrap_or_default());
+        let ctx = esm_context(esm, sb, &self.host);
+        let rec = self.record(&ctx, &name)?;
+        let (cfg, _) = self.resolve(&rec, q.as_deref())?;
+        let role = cfg["Role"].as_str().unwrap_or_default();
+        let parts: Vec<&str> = source.split(':').collect();
+        let part = |i: usize| parts.get(i).copied().unwrap_or_default();
+        let base = self.host.config().public_base_url;
+        body["QueueUrl"] = json!(format!(
+            "{}/{}/{}",
+            base.trim_end_matches('/'),
+            part(4),
+            part(5)
+        ));
+        let who = targets::As {
+            sandbox: sb,
+            principal: targets::role_principal(role, "lambda", &name, source),
+            origin: targets::resource_id(&format!(
+                "arn:aws:lambda:{}:{}:event-source-mapping:{id}",
+                part(3),
+                part(4)
+            )),
+            depth: 1,
+        };
+        targets::invoke(&self.host, who, source, Call::new("sqs", op, body))
+            .await
+            .map(|out| targets::response_json(&out))
+    }
+
+    /// Up to `size` messages of the queue, as the records of an event.
+    async fn read_batch(
+        &self,
+        sb: &SandboxId,
+        id: &str,
+        esm: &Value,
+        size: usize,
+    ) -> Result<Vec<Value>, CloudError> {
+        let source = esm["EventSourceArn"].as_str().unwrap_or_default();
+        let region = source.split(':').nth(3).unwrap_or_default();
+        let mut records = Vec::new();
+        while records.len() < size {
+            let body = json!({
+                "MaxNumberOfMessages": (size - records.len()).min(10),
+                "AttributeNames": ["All"],
+                "MessageAttributeNames": ["All"],
+            });
+            let out = match self.queue_call(sb, id, esm, "ReceiveMessage", body).await {
+                Ok(out) => out,
+                // What is already received is delivered.
+                Err(_) if !records.is_empty() => break,
+                Err(e) => return Err(e),
+            };
+            let Some(messages) = out["Messages"].as_array().filter(|m| !m.is_empty()) else {
+                break;
+            };
+            for m in messages {
+                let attributes: serde_json::Map<String, Value> = m["MessageAttributes"]
+                    .as_object()
+                    .into_iter()
+                    .flatten()
+                    .map(|(k, v)| (k.clone(), targets::recase(v, false)))
+                    .collect();
+                records.push(json!({
+                    "messageId": m["MessageId"],
+                    "receiptHandle": m["ReceiptHandle"],
+                    "body": m["Body"],
+                    "attributes": m["Attributes"],
+                    "messageAttributes": attributes,
+                    "md5OfBody": m["MD5OfBody"],
+                    "eventSource": "aws:sqs",
+                    "eventSourceARN": source,
+                    "awsRegion": region,
+                }));
             }
         }
+        Ok(records)
+    }
+
+    async fn delete_batch(
+        &self,
+        sb: &SandboxId,
+        id: &str,
+        esm: &Value,
+        receipts: &[&str],
+    ) -> Result<(), CloudError> {
+        for chunk in receipts.chunks(10) {
+            let entries: Vec<Value> = chunk
+                .iter()
+                .enumerate()
+                .map(|(i, r)| json!({"Id": i.to_string(), "ReceiptHandle": r}))
+                .collect();
+            let body = json!({ "Entries": entries });
+            self.queue_call(sb, id, esm, "DeleteMessageBatch", body)
+                .await?;
+        }
+        Ok(())
     }
 }
 

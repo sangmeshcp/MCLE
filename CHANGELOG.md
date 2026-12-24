@@ -81,6 +81,8 @@ These are stricter under `--iam enforce`:
 
 ### Fixed
 
+- A Lambda SQS event source mapping now reads its queue as the function's execution role instead
+  of anonymously, so `--iam enforce` applies to it. `LastProcessingResult` reports a failure.
 - AWS tag calls made with the ARN of another region or account now fail as not found instead of
   changing the local resource of the same name.
 - Request logs, explain output and fault rules see the resource of an operation that hands over a
