@@ -28,7 +28,7 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - Auto Scaling (`autoscaling`): 38 of 68 operations at L2 or above, 0 at L1
 - Bedrock (`bedrock`): 4 of 133 operations at L2 or above, 0 at L1
 - Bedrock Runtime (`bedrockruntime`): 5 of 11 operations at L2 or above, 0 at L1
-- CloudFormation (`cloudformation`): 23 of 93 operations at L2 or above, 0 at L1
+- CloudFormation (`cloudformation`): 23 of 96 operations at L2 or above, 0 at L1
 - CloudFront (`cloudfront`): 55 of 167 operations at L2 or above, 0 at L1
 - CloudWatch (`cloudwatch`): 15 of 59 operations at L2 or above, 0 at L1
 - Cognito identity pools (`cognitoidentity`): 9 of 23 operations at L2 or above, 0 at L1
@@ -62,7 +62,7 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - EventBridge Scheduler (`scheduler`): 12 of 12 operations at L2 or above, 0 at L1
 - Secrets Manager (`secretsmanager`): 15 of 26 operations at L2 or above, 0 at L1
 - Simple Email Service (`ses`): 19 of 71 operations at L2 or above, 0 at L1
-- Simple Email Service v2 (`sesv2`): 29 of 119 operations at L2 or above, 0 at L1
+- Simple Email Service v2 (`sesv2`): 29 of 124 operations at L2 or above, 0 at L1
 - Step Functions (`sfn`): 27 of 37 operations at L2 or above, 0 at L1
 - Simple Notification Service (`sns`): 21 of 42 operations at L2 or above, 0 at L1
 - Simple Queue Service (`sqs`): 21 of 23 operations at L2 or above, 0 at L1

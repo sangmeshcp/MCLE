@@ -36,80 +36,83 @@ pub mod op {
     pub const DELETE_STACK: OpId = OpId(16);
     pub const DELETE_STACK_INSTANCES: OpId = OpId(17);
     pub const DELETE_STACK_SET: OpId = OpId(18);
-    pub const DEREGISTER_TYPE: OpId = OpId(19);
-    pub const DESCRIBE_ACCOUNT_LIMITS: OpId = OpId(20);
-    pub const DESCRIBE_CHANGE_SET: OpId = OpId(21);
-    pub const DESCRIBE_CHANGE_SET_HOOKS: OpId = OpId(22);
-    pub const DESCRIBE_EVENTS: OpId = OpId(23);
-    pub const DESCRIBE_GENERATED_TEMPLATE: OpId = OpId(24);
-    pub const DESCRIBE_ORGANIZATIONS_ACCESS: OpId = OpId(25);
-    pub const DESCRIBE_PUBLISHER: OpId = OpId(26);
-    pub const DESCRIBE_RESOURCE_SCAN: OpId = OpId(27);
-    pub const DESCRIBE_STACK_DRIFT_DETECTION_STATUS: OpId = OpId(28);
-    pub const DESCRIBE_STACK_EVENTS: OpId = OpId(29);
-    pub const DESCRIBE_STACK_INSTANCE: OpId = OpId(30);
-    pub const DESCRIBE_STACK_REFACTOR: OpId = OpId(31);
-    pub const DESCRIBE_STACK_RESOURCE: OpId = OpId(32);
-    pub const DESCRIBE_STACK_RESOURCE_DRIFTS: OpId = OpId(33);
-    pub const DESCRIBE_STACK_RESOURCES: OpId = OpId(34);
-    pub const DESCRIBE_STACK_SET: OpId = OpId(35);
-    pub const DESCRIBE_STACK_SET_OPERATION: OpId = OpId(36);
-    pub const DESCRIBE_STACKS: OpId = OpId(37);
-    pub const DESCRIBE_TYPE: OpId = OpId(38);
-    pub const DESCRIBE_TYPE_REGISTRATION: OpId = OpId(39);
-    pub const DETECT_STACK_DRIFT: OpId = OpId(40);
-    pub const DETECT_STACK_RESOURCE_DRIFT: OpId = OpId(41);
-    pub const DETECT_STACK_SET_DRIFT: OpId = OpId(42);
-    pub const ESTIMATE_TEMPLATE_COST: OpId = OpId(43);
-    pub const EXECUTE_CHANGE_SET: OpId = OpId(44);
-    pub const EXECUTE_STACK_REFACTOR: OpId = OpId(45);
-    pub const GET_GENERATED_TEMPLATE: OpId = OpId(46);
-    pub const GET_HOOK_RESULT: OpId = OpId(47);
-    pub const GET_STACK_POLICY: OpId = OpId(48);
-    pub const GET_TEMPLATE: OpId = OpId(49);
-    pub const GET_TEMPLATE_SUMMARY: OpId = OpId(50);
-    pub const IMPORT_STACKS_TO_STACK_SET: OpId = OpId(51);
-    pub const LIST_CHANGE_SETS: OpId = OpId(52);
-    pub const LIST_EXPORTS: OpId = OpId(53);
-    pub const LIST_GENERATED_TEMPLATES: OpId = OpId(54);
-    pub const LIST_HOOK_RESULTS: OpId = OpId(55);
-    pub const LIST_IMPORTS: OpId = OpId(56);
-    pub const LIST_RESOURCE_SCAN_RELATED_RESOURCES: OpId = OpId(57);
-    pub const LIST_RESOURCE_SCAN_RESOURCES: OpId = OpId(58);
-    pub const LIST_RESOURCE_SCANS: OpId = OpId(59);
-    pub const LIST_STACK_INSTANCE_RESOURCE_DRIFTS: OpId = OpId(60);
-    pub const LIST_STACK_INSTANCES: OpId = OpId(61);
-    pub const LIST_STACK_REFACTOR_ACTIONS: OpId = OpId(62);
-    pub const LIST_STACK_REFACTORS: OpId = OpId(63);
-    pub const LIST_STACK_RESOURCES: OpId = OpId(64);
-    pub const LIST_STACK_SET_AUTO_DEPLOYMENT_TARGETS: OpId = OpId(65);
-    pub const LIST_STACK_SET_OPERATION_RESULTS: OpId = OpId(66);
-    pub const LIST_STACK_SET_OPERATIONS: OpId = OpId(67);
-    pub const LIST_STACK_SETS: OpId = OpId(68);
-    pub const LIST_STACKS: OpId = OpId(69);
-    pub const LIST_TYPE_REGISTRATIONS: OpId = OpId(70);
-    pub const LIST_TYPE_VERSIONS: OpId = OpId(71);
-    pub const LIST_TYPES: OpId = OpId(72);
-    pub const PUBLISH_TYPE: OpId = OpId(73);
-    pub const RECORD_HANDLER_PROGRESS: OpId = OpId(74);
-    pub const REGISTER_PUBLISHER: OpId = OpId(75);
-    pub const REGISTER_TYPE: OpId = OpId(76);
-    pub const REMOVE_ALIAS: OpId = OpId(77);
-    pub const ROLLBACK_STACK: OpId = OpId(78);
-    pub const SET_ALIAS: OpId = OpId(79);
-    pub const SET_STACK_POLICY: OpId = OpId(80);
-    pub const SET_TYPE_CONFIGURATION: OpId = OpId(81);
-    pub const SET_TYPE_DEFAULT_VERSION: OpId = OpId(82);
-    pub const SIGNAL_RESOURCE: OpId = OpId(83);
-    pub const START_RESOURCE_SCAN: OpId = OpId(84);
-    pub const STOP_STACK_SET_OPERATION: OpId = OpId(85);
-    pub const TEST_TYPE: OpId = OpId(86);
-    pub const UPDATE_GENERATED_TEMPLATE: OpId = OpId(87);
-    pub const UPDATE_STACK: OpId = OpId(88);
-    pub const UPDATE_STACK_INSTANCES: OpId = OpId(89);
-    pub const UPDATE_STACK_SET: OpId = OpId(90);
-    pub const UPDATE_TERMINATION_PROTECTION: OpId = OpId(91);
-    pub const VALIDATE_TEMPLATE: OpId = OpId(92);
+    pub const DELETE_TYPE_POLICY: OpId = OpId(19);
+    pub const DEREGISTER_TYPE: OpId = OpId(20);
+    pub const DESCRIBE_ACCOUNT_LIMITS: OpId = OpId(21);
+    pub const DESCRIBE_CHANGE_SET: OpId = OpId(22);
+    pub const DESCRIBE_CHANGE_SET_HOOKS: OpId = OpId(23);
+    pub const DESCRIBE_EVENTS: OpId = OpId(24);
+    pub const DESCRIBE_GENERATED_TEMPLATE: OpId = OpId(25);
+    pub const DESCRIBE_ORGANIZATIONS_ACCESS: OpId = OpId(26);
+    pub const DESCRIBE_PUBLISHER: OpId = OpId(27);
+    pub const DESCRIBE_RESOURCE_SCAN: OpId = OpId(28);
+    pub const DESCRIBE_STACK_DRIFT_DETECTION_STATUS: OpId = OpId(29);
+    pub const DESCRIBE_STACK_EVENTS: OpId = OpId(30);
+    pub const DESCRIBE_STACK_INSTANCE: OpId = OpId(31);
+    pub const DESCRIBE_STACK_REFACTOR: OpId = OpId(32);
+    pub const DESCRIBE_STACK_RESOURCE: OpId = OpId(33);
+    pub const DESCRIBE_STACK_RESOURCE_DRIFTS: OpId = OpId(34);
+    pub const DESCRIBE_STACK_RESOURCES: OpId = OpId(35);
+    pub const DESCRIBE_STACK_SET: OpId = OpId(36);
+    pub const DESCRIBE_STACK_SET_OPERATION: OpId = OpId(37);
+    pub const DESCRIBE_STACKS: OpId = OpId(38);
+    pub const DESCRIBE_TYPE: OpId = OpId(39);
+    pub const DESCRIBE_TYPE_REGISTRATION: OpId = OpId(40);
+    pub const DETECT_STACK_DRIFT: OpId = OpId(41);
+    pub const DETECT_STACK_RESOURCE_DRIFT: OpId = OpId(42);
+    pub const DETECT_STACK_SET_DRIFT: OpId = OpId(43);
+    pub const ESTIMATE_TEMPLATE_COST: OpId = OpId(44);
+    pub const EXECUTE_CHANGE_SET: OpId = OpId(45);
+    pub const EXECUTE_STACK_REFACTOR: OpId = OpId(46);
+    pub const GET_GENERATED_TEMPLATE: OpId = OpId(47);
+    pub const GET_HOOK_RESULT: OpId = OpId(48);
+    pub const GET_STACK_POLICY: OpId = OpId(49);
+    pub const GET_TEMPLATE: OpId = OpId(50);
+    pub const GET_TEMPLATE_SUMMARY: OpId = OpId(51);
+    pub const GET_TYPE_POLICY: OpId = OpId(52);
+    pub const IMPORT_STACKS_TO_STACK_SET: OpId = OpId(53);
+    pub const LIST_CHANGE_SETS: OpId = OpId(54);
+    pub const LIST_EXPORTS: OpId = OpId(55);
+    pub const LIST_GENERATED_TEMPLATES: OpId = OpId(56);
+    pub const LIST_HOOK_RESULTS: OpId = OpId(57);
+    pub const LIST_IMPORTS: OpId = OpId(58);
+    pub const LIST_RESOURCE_SCAN_RELATED_RESOURCES: OpId = OpId(59);
+    pub const LIST_RESOURCE_SCAN_RESOURCES: OpId = OpId(60);
+    pub const LIST_RESOURCE_SCANS: OpId = OpId(61);
+    pub const LIST_STACK_INSTANCE_RESOURCE_DRIFTS: OpId = OpId(62);
+    pub const LIST_STACK_INSTANCES: OpId = OpId(63);
+    pub const LIST_STACK_REFACTOR_ACTIONS: OpId = OpId(64);
+    pub const LIST_STACK_REFACTORS: OpId = OpId(65);
+    pub const LIST_STACK_RESOURCES: OpId = OpId(66);
+    pub const LIST_STACK_SET_AUTO_DEPLOYMENT_TARGETS: OpId = OpId(67);
+    pub const LIST_STACK_SET_OPERATION_RESULTS: OpId = OpId(68);
+    pub const LIST_STACK_SET_OPERATIONS: OpId = OpId(69);
+    pub const LIST_STACK_SETS: OpId = OpId(70);
+    pub const LIST_STACKS: OpId = OpId(71);
+    pub const LIST_TYPE_REGISTRATIONS: OpId = OpId(72);
+    pub const LIST_TYPE_VERSIONS: OpId = OpId(73);
+    pub const LIST_TYPES: OpId = OpId(74);
+    pub const PUBLISH_TYPE: OpId = OpId(75);
+    pub const PUT_TYPE_POLICY: OpId = OpId(76);
+    pub const RECORD_HANDLER_PROGRESS: OpId = OpId(77);
+    pub const REGISTER_PUBLISHER: OpId = OpId(78);
+    pub const REGISTER_TYPE: OpId = OpId(79);
+    pub const REMOVE_ALIAS: OpId = OpId(80);
+    pub const ROLLBACK_STACK: OpId = OpId(81);
+    pub const SET_ALIAS: OpId = OpId(82);
+    pub const SET_STACK_POLICY: OpId = OpId(83);
+    pub const SET_TYPE_CONFIGURATION: OpId = OpId(84);
+    pub const SET_TYPE_DEFAULT_VERSION: OpId = OpId(85);
+    pub const SIGNAL_RESOURCE: OpId = OpId(86);
+    pub const START_RESOURCE_SCAN: OpId = OpId(87);
+    pub const STOP_STACK_SET_OPERATION: OpId = OpId(88);
+    pub const TEST_TYPE: OpId = OpId(89);
+    pub const UPDATE_GENERATED_TEMPLATE: OpId = OpId(90);
+    pub const UPDATE_STACK: OpId = OpId(91);
+    pub const UPDATE_STACK_INSTANCES: OpId = OpId(92);
+    pub const UPDATE_STACK_SET: OpId = OpId(93);
+    pub const UPDATE_TERMINATION_PROTECTION: OpId = OpId(94);
+    pub const VALIDATE_TEMPLATE: OpId = OpId(95);
 }
 
 const PERMISSIONS_0: &[Permission] = &[
@@ -182,7 +185,7 @@ const PERMISSIONS_4: &[Permission] = &[
         context: &[("iam:PassedToService", "cloudformation.amazonaws.com")],
     },
 ];
-pub static OPS: [OpMeta; 93] = [
+pub static OPS: [OpMeta; 96] = [
     OpMeta {
         name: "ActivateOrganizationsAccess",
         iam_action: IamAction("cloudformation:ActivateOrganizationsAccess"),
@@ -407,6 +410,18 @@ pub static OPS: [OpMeta; 93] = [
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "DeleteTypePolicy",
+        iam_action: IamAction("cloudformation:DeleteTypePolicy"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
         permissions: &[],
@@ -796,6 +811,18 @@ pub static OPS: [OpMeta; 93] = [
         permissions: &[],
     },
     OpMeta {
+        name: "GetTypePolicy",
+        iam_action: IamAction("cloudformation:GetTypePolicy"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "ImportStacksToStackSet",
         iam_action: IamAction("cloudformation:ImportStacksToStackSet"),
         resource: ResourceExtractor::Scope,
@@ -1062,6 +1089,18 @@ pub static OPS: [OpMeta; 93] = [
     OpMeta {
         name: "PublishType",
         iam_action: IamAction("cloudformation:PublishType"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "PutTypePolicy",
+        iam_action: IamAction("cloudformation:PutTypePolicy"),
         resource: ResourceExtractor::Scope,
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
@@ -1386,298 +1425,310 @@ pub static ROUTES: RouteTable = RouteTable {
         },
         Route {
             op: OpId(19),
-            matcher: RouteMatch::QueryAction("DeregisterType"),
+            matcher: RouteMatch::QueryAction("DeleteTypePolicy"),
         },
         Route {
             op: OpId(20),
-            matcher: RouteMatch::QueryAction("DescribeAccountLimits"),
+            matcher: RouteMatch::QueryAction("DeregisterType"),
         },
         Route {
             op: OpId(21),
-            matcher: RouteMatch::QueryAction("DescribeChangeSet"),
+            matcher: RouteMatch::QueryAction("DescribeAccountLimits"),
         },
         Route {
             op: OpId(22),
-            matcher: RouteMatch::QueryAction("DescribeChangeSetHooks"),
+            matcher: RouteMatch::QueryAction("DescribeChangeSet"),
         },
         Route {
             op: OpId(23),
-            matcher: RouteMatch::QueryAction("DescribeEvents"),
+            matcher: RouteMatch::QueryAction("DescribeChangeSetHooks"),
         },
         Route {
             op: OpId(24),
-            matcher: RouteMatch::QueryAction("DescribeGeneratedTemplate"),
+            matcher: RouteMatch::QueryAction("DescribeEvents"),
         },
         Route {
             op: OpId(25),
-            matcher: RouteMatch::QueryAction("DescribeOrganizationsAccess"),
+            matcher: RouteMatch::QueryAction("DescribeGeneratedTemplate"),
         },
         Route {
             op: OpId(26),
-            matcher: RouteMatch::QueryAction("DescribePublisher"),
+            matcher: RouteMatch::QueryAction("DescribeOrganizationsAccess"),
         },
         Route {
             op: OpId(27),
-            matcher: RouteMatch::QueryAction("DescribeResourceScan"),
+            matcher: RouteMatch::QueryAction("DescribePublisher"),
         },
         Route {
             op: OpId(28),
-            matcher: RouteMatch::QueryAction("DescribeStackDriftDetectionStatus"),
+            matcher: RouteMatch::QueryAction("DescribeResourceScan"),
         },
         Route {
             op: OpId(29),
-            matcher: RouteMatch::QueryAction("DescribeStackEvents"),
+            matcher: RouteMatch::QueryAction("DescribeStackDriftDetectionStatus"),
         },
         Route {
             op: OpId(30),
-            matcher: RouteMatch::QueryAction("DescribeStackInstance"),
+            matcher: RouteMatch::QueryAction("DescribeStackEvents"),
         },
         Route {
             op: OpId(31),
-            matcher: RouteMatch::QueryAction("DescribeStackRefactor"),
+            matcher: RouteMatch::QueryAction("DescribeStackInstance"),
         },
         Route {
             op: OpId(32),
-            matcher: RouteMatch::QueryAction("DescribeStackResource"),
+            matcher: RouteMatch::QueryAction("DescribeStackRefactor"),
         },
         Route {
             op: OpId(33),
-            matcher: RouteMatch::QueryAction("DescribeStackResourceDrifts"),
+            matcher: RouteMatch::QueryAction("DescribeStackResource"),
         },
         Route {
             op: OpId(34),
-            matcher: RouteMatch::QueryAction("DescribeStackResources"),
+            matcher: RouteMatch::QueryAction("DescribeStackResourceDrifts"),
         },
         Route {
             op: OpId(35),
-            matcher: RouteMatch::QueryAction("DescribeStackSet"),
+            matcher: RouteMatch::QueryAction("DescribeStackResources"),
         },
         Route {
             op: OpId(36),
-            matcher: RouteMatch::QueryAction("DescribeStackSetOperation"),
+            matcher: RouteMatch::QueryAction("DescribeStackSet"),
         },
         Route {
             op: OpId(37),
-            matcher: RouteMatch::QueryAction("DescribeStacks"),
+            matcher: RouteMatch::QueryAction("DescribeStackSetOperation"),
         },
         Route {
             op: OpId(38),
-            matcher: RouteMatch::QueryAction("DescribeType"),
+            matcher: RouteMatch::QueryAction("DescribeStacks"),
         },
         Route {
             op: OpId(39),
-            matcher: RouteMatch::QueryAction("DescribeTypeRegistration"),
+            matcher: RouteMatch::QueryAction("DescribeType"),
         },
         Route {
             op: OpId(40),
-            matcher: RouteMatch::QueryAction("DetectStackDrift"),
+            matcher: RouteMatch::QueryAction("DescribeTypeRegistration"),
         },
         Route {
             op: OpId(41),
-            matcher: RouteMatch::QueryAction("DetectStackResourceDrift"),
+            matcher: RouteMatch::QueryAction("DetectStackDrift"),
         },
         Route {
             op: OpId(42),
-            matcher: RouteMatch::QueryAction("DetectStackSetDrift"),
+            matcher: RouteMatch::QueryAction("DetectStackResourceDrift"),
         },
         Route {
             op: OpId(43),
-            matcher: RouteMatch::QueryAction("EstimateTemplateCost"),
+            matcher: RouteMatch::QueryAction("DetectStackSetDrift"),
         },
         Route {
             op: OpId(44),
-            matcher: RouteMatch::QueryAction("ExecuteChangeSet"),
+            matcher: RouteMatch::QueryAction("EstimateTemplateCost"),
         },
         Route {
             op: OpId(45),
-            matcher: RouteMatch::QueryAction("ExecuteStackRefactor"),
+            matcher: RouteMatch::QueryAction("ExecuteChangeSet"),
         },
         Route {
             op: OpId(46),
-            matcher: RouteMatch::QueryAction("GetGeneratedTemplate"),
+            matcher: RouteMatch::QueryAction("ExecuteStackRefactor"),
         },
         Route {
             op: OpId(47),
-            matcher: RouteMatch::QueryAction("GetHookResult"),
+            matcher: RouteMatch::QueryAction("GetGeneratedTemplate"),
         },
         Route {
             op: OpId(48),
-            matcher: RouteMatch::QueryAction("GetStackPolicy"),
+            matcher: RouteMatch::QueryAction("GetHookResult"),
         },
         Route {
             op: OpId(49),
-            matcher: RouteMatch::QueryAction("GetTemplate"),
+            matcher: RouteMatch::QueryAction("GetStackPolicy"),
         },
         Route {
             op: OpId(50),
-            matcher: RouteMatch::QueryAction("GetTemplateSummary"),
+            matcher: RouteMatch::QueryAction("GetTemplate"),
         },
         Route {
             op: OpId(51),
-            matcher: RouteMatch::QueryAction("ImportStacksToStackSet"),
+            matcher: RouteMatch::QueryAction("GetTemplateSummary"),
         },
         Route {
             op: OpId(52),
-            matcher: RouteMatch::QueryAction("ListChangeSets"),
+            matcher: RouteMatch::QueryAction("GetTypePolicy"),
         },
         Route {
             op: OpId(53),
-            matcher: RouteMatch::QueryAction("ListExports"),
+            matcher: RouteMatch::QueryAction("ImportStacksToStackSet"),
         },
         Route {
             op: OpId(54),
-            matcher: RouteMatch::QueryAction("ListGeneratedTemplates"),
+            matcher: RouteMatch::QueryAction("ListChangeSets"),
         },
         Route {
             op: OpId(55),
-            matcher: RouteMatch::QueryAction("ListHookResults"),
+            matcher: RouteMatch::QueryAction("ListExports"),
         },
         Route {
             op: OpId(56),
-            matcher: RouteMatch::QueryAction("ListImports"),
+            matcher: RouteMatch::QueryAction("ListGeneratedTemplates"),
         },
         Route {
             op: OpId(57),
-            matcher: RouteMatch::QueryAction("ListResourceScanRelatedResources"),
+            matcher: RouteMatch::QueryAction("ListHookResults"),
         },
         Route {
             op: OpId(58),
-            matcher: RouteMatch::QueryAction("ListResourceScanResources"),
+            matcher: RouteMatch::QueryAction("ListImports"),
         },
         Route {
             op: OpId(59),
-            matcher: RouteMatch::QueryAction("ListResourceScans"),
+            matcher: RouteMatch::QueryAction("ListResourceScanRelatedResources"),
         },
         Route {
             op: OpId(60),
-            matcher: RouteMatch::QueryAction("ListStackInstanceResourceDrifts"),
+            matcher: RouteMatch::QueryAction("ListResourceScanResources"),
         },
         Route {
             op: OpId(61),
-            matcher: RouteMatch::QueryAction("ListStackInstances"),
+            matcher: RouteMatch::QueryAction("ListResourceScans"),
         },
         Route {
             op: OpId(62),
-            matcher: RouteMatch::QueryAction("ListStackRefactorActions"),
+            matcher: RouteMatch::QueryAction("ListStackInstanceResourceDrifts"),
         },
         Route {
             op: OpId(63),
-            matcher: RouteMatch::QueryAction("ListStackRefactors"),
+            matcher: RouteMatch::QueryAction("ListStackInstances"),
         },
         Route {
             op: OpId(64),
-            matcher: RouteMatch::QueryAction("ListStackResources"),
+            matcher: RouteMatch::QueryAction("ListStackRefactorActions"),
         },
         Route {
             op: OpId(65),
-            matcher: RouteMatch::QueryAction("ListStackSetAutoDeploymentTargets"),
+            matcher: RouteMatch::QueryAction("ListStackRefactors"),
         },
         Route {
             op: OpId(66),
-            matcher: RouteMatch::QueryAction("ListStackSetOperationResults"),
+            matcher: RouteMatch::QueryAction("ListStackResources"),
         },
         Route {
             op: OpId(67),
-            matcher: RouteMatch::QueryAction("ListStackSetOperations"),
+            matcher: RouteMatch::QueryAction("ListStackSetAutoDeploymentTargets"),
         },
         Route {
             op: OpId(68),
-            matcher: RouteMatch::QueryAction("ListStackSets"),
+            matcher: RouteMatch::QueryAction("ListStackSetOperationResults"),
         },
         Route {
             op: OpId(69),
-            matcher: RouteMatch::QueryAction("ListStacks"),
+            matcher: RouteMatch::QueryAction("ListStackSetOperations"),
         },
         Route {
             op: OpId(70),
-            matcher: RouteMatch::QueryAction("ListTypeRegistrations"),
+            matcher: RouteMatch::QueryAction("ListStackSets"),
         },
         Route {
             op: OpId(71),
-            matcher: RouteMatch::QueryAction("ListTypeVersions"),
+            matcher: RouteMatch::QueryAction("ListStacks"),
         },
         Route {
             op: OpId(72),
-            matcher: RouteMatch::QueryAction("ListTypes"),
+            matcher: RouteMatch::QueryAction("ListTypeRegistrations"),
         },
         Route {
             op: OpId(73),
-            matcher: RouteMatch::QueryAction("PublishType"),
+            matcher: RouteMatch::QueryAction("ListTypeVersions"),
         },
         Route {
             op: OpId(74),
-            matcher: RouteMatch::QueryAction("RecordHandlerProgress"),
+            matcher: RouteMatch::QueryAction("ListTypes"),
         },
         Route {
             op: OpId(75),
-            matcher: RouteMatch::QueryAction("RegisterPublisher"),
+            matcher: RouteMatch::QueryAction("PublishType"),
         },
         Route {
             op: OpId(76),
-            matcher: RouteMatch::QueryAction("RegisterType"),
+            matcher: RouteMatch::QueryAction("PutTypePolicy"),
         },
         Route {
             op: OpId(77),
-            matcher: RouteMatch::QueryAction("RemoveAlias"),
+            matcher: RouteMatch::QueryAction("RecordHandlerProgress"),
         },
         Route {
             op: OpId(78),
-            matcher: RouteMatch::QueryAction("RollbackStack"),
+            matcher: RouteMatch::QueryAction("RegisterPublisher"),
         },
         Route {
             op: OpId(79),
-            matcher: RouteMatch::QueryAction("SetAlias"),
+            matcher: RouteMatch::QueryAction("RegisterType"),
         },
         Route {
             op: OpId(80),
-            matcher: RouteMatch::QueryAction("SetStackPolicy"),
+            matcher: RouteMatch::QueryAction("RemoveAlias"),
         },
         Route {
             op: OpId(81),
-            matcher: RouteMatch::QueryAction("SetTypeConfiguration"),
+            matcher: RouteMatch::QueryAction("RollbackStack"),
         },
         Route {
             op: OpId(82),
-            matcher: RouteMatch::QueryAction("SetTypeDefaultVersion"),
+            matcher: RouteMatch::QueryAction("SetAlias"),
         },
         Route {
             op: OpId(83),
-            matcher: RouteMatch::QueryAction("SignalResource"),
+            matcher: RouteMatch::QueryAction("SetStackPolicy"),
         },
         Route {
             op: OpId(84),
-            matcher: RouteMatch::QueryAction("StartResourceScan"),
+            matcher: RouteMatch::QueryAction("SetTypeConfiguration"),
         },
         Route {
             op: OpId(85),
-            matcher: RouteMatch::QueryAction("StopStackSetOperation"),
+            matcher: RouteMatch::QueryAction("SetTypeDefaultVersion"),
         },
         Route {
             op: OpId(86),
-            matcher: RouteMatch::QueryAction("TestType"),
+            matcher: RouteMatch::QueryAction("SignalResource"),
         },
         Route {
             op: OpId(87),
-            matcher: RouteMatch::QueryAction("UpdateGeneratedTemplate"),
+            matcher: RouteMatch::QueryAction("StartResourceScan"),
         },
         Route {
             op: OpId(88),
-            matcher: RouteMatch::QueryAction("UpdateStack"),
+            matcher: RouteMatch::QueryAction("StopStackSetOperation"),
         },
         Route {
             op: OpId(89),
-            matcher: RouteMatch::QueryAction("UpdateStackInstances"),
+            matcher: RouteMatch::QueryAction("TestType"),
         },
         Route {
             op: OpId(90),
-            matcher: RouteMatch::QueryAction("UpdateStackSet"),
+            matcher: RouteMatch::QueryAction("UpdateGeneratedTemplate"),
         },
         Route {
             op: OpId(91),
-            matcher: RouteMatch::QueryAction("UpdateTerminationProtection"),
+            matcher: RouteMatch::QueryAction("UpdateStack"),
         },
         Route {
             op: OpId(92),
+            matcher: RouteMatch::QueryAction("UpdateStackInstances"),
+        },
+        Route {
+            op: OpId(93),
+            matcher: RouteMatch::QueryAction("UpdateStackSet"),
+        },
+        Route {
+            op: OpId(94),
+            matcher: RouteMatch::QueryAction("UpdateTerminationProtection"),
+        },
+        Route {
+            op: OpId(95),
             matcher: RouteMatch::QueryAction("ValidateTemplate"),
         },
     ],

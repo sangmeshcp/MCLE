@@ -82,6 +82,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn create_dns_setup_url(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn create_email_identity(
         &self,
         ctx: &RequestContext,
@@ -369,6 +376,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn get_health(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn get_import_job(
         &self,
         ctx: &RequestContext,
@@ -384,6 +398,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_multi_region_endpoint(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_recommendation(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -510,6 +531,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_multi_region_endpoints(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_recommendation_events(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -831,6 +859,13 @@ pub trait Api: Send + Sync {
     ) -> Result<UpdateEmailTemplateResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn update_recommendation(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn update_reputation_entity_customer_managed_status(
         &self,
         ctx: &RequestContext,
@@ -936,6 +971,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.create_deliverability_test_report(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_DNS_SETUP_URL => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_dns_setup_url(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -1214,6 +1256,10 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::GET_HEALTH => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.get_health(ctx, Request { body, raw: input }).await?)
+        }
         super::op::GET_IMPORT_JOB => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -1232,6 +1278,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.get_multi_region_endpoint(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_RECOMMENDATION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_recommendation(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -1352,6 +1405,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.list_multi_region_endpoints(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_RECOMMENDATION_EVENTS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_recommendation_events(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -1661,6 +1721,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: UpdateEmailTemplateRequest = decode(&input.body)?;
             encode(
                 api.update_email_template(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_RECOMMENDATION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_recommendation(ctx, Request { body, raw: input })
                     .await?,
             )
         }

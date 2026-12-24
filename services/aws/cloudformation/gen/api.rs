@@ -145,6 +145,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn delete_type_policy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn deregister_type(
         &self,
         ctx: &RequestContext,
@@ -369,6 +376,13 @@ pub trait Api: Send + Sync {
     ) -> Result<GetTemplateSummaryOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn get_type_policy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn import_stacks_to_stack_set(
         &self,
         ctx: &RequestContext,
@@ -524,6 +538,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn publish_type(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn put_type_policy(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -811,6 +832,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::DELETE_TYPE_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_type_policy(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::DEREGISTER_TYPE => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -1029,6 +1057,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::GET_TYPE_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_type_policy(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::IMPORT_STACKS_TO_STACK_SET => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -1174,6 +1209,13 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::PUBLISH_TYPE => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.publish_type(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::PUT_TYPE_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.put_type_policy(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::RECORD_HANDLER_PROGRESS => {
             let body: serde_json::Value = decode(&input.body)?;

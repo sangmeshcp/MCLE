@@ -134,6 +134,8 @@ pub struct CreateConfigurationSetRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub configuration_set_name: Option<String>,
+    #[serde(rename = "ContactListOptions", skip_serializing_if = "Option::is_none")]
+    pub contact_list_options: Option<serde_json::Value>,
     #[serde(rename = "DeliveryOptions", skip_serializing_if = "Option::is_none")]
     pub delivery_options: Option<Box<DeliveryOptions>>,
     #[serde(
@@ -561,6 +563,8 @@ pub struct GetConfigurationSetResponse {
         skip_serializing_if = "Option::is_none"
     )]
     pub configuration_set_name: Option<String>,
+    #[serde(rename = "ContactListOptions", skip_serializing_if = "Option::is_none")]
+    pub contact_list_options: Option<serde_json::Value>,
     #[serde(rename = "DeliveryOptions", skip_serializing_if = "Option::is_none")]
     pub delivery_options: Option<Box<DeliveryOptions>>,
     #[serde(
@@ -663,6 +667,8 @@ pub struct GetSuppressedDestinationResponse {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct GuardianAttributes {
+    #[serde(rename = "ActionMode", skip_serializing_if = "Option::is_none")]
+    pub action_mode: Option<String>,
     #[serde(
         rename = "OptimizedSharedDelivery",
         skip_serializing_if = "Option::is_none"
@@ -865,6 +871,22 @@ pub struct MessageTag {
     pub name: Option<String>,
     #[serde(rename = "Value", skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MessageThreading {
+    #[serde(rename = "ReplyRuleSetArn", skip_serializing_if = "Option::is_none")]
+    pub reply_rule_set_arn: Option<String>,
+    #[serde(rename = "ReplyToDisplayName", skip_serializing_if = "Option::is_none")]
+    pub reply_to_display_name: Option<String>,
+    #[serde(
+        rename = "ReplyToLocalPartPrefix",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub reply_to_local_part_prefix: Option<String>,
+    #[serde(rename = "Status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1195,6 +1217,8 @@ pub struct TrackingOptions {
     pub custom_redirect_domain: Option<String>,
     #[serde(rename = "HttpsPolicy", skip_serializing_if = "Option::is_none")]
     pub https_policy: Option<String>,
+    #[serde(rename = "MessageThreading", skip_serializing_if = "Option::is_none")]
+    pub message_threading: Option<Box<MessageThreading>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
