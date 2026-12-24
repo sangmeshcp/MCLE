@@ -1,4 +1,4 @@
-//! Keeps the release pinned in install snippets in one place.
+//! Keeps the release pinned in install snippets, and the test libraries' versions, in step.
 
 use crate::manifest::root;
 use anyhow::{bail, Context, Result};
@@ -6,6 +6,48 @@ use std::path::{Path, PathBuf};
 
 /// The release the documentation and connectors install. It must already be published.
 const DOC_RELEASE: &str = "v0.1.0";
+
+/// The test libraries other than the Python one, and what precedes each one's version. Publishing
+/// stamps the release's version on the Python package; these carry its placeholder until they
+/// are published too.
+const LIBRARY_VERSIONS: &[(&str, &str)] = &[
+    ("integrations/java/pom.xml", "<version>"),
+    ("integrations/java/mcle-testing/pom.xml", "<version>"),
+    (
+        "integrations/java/mcle-testing-testcontainers/pom.xml",
+        "<version>",
+    ),
+    ("integrations/dotnet/Directory.Build.props", "<Version>"),
+    ("integrations/node/package.json", "\"version\": \""),
+    (
+        "integrations/node/testcontainers/package.json",
+        "\"version\": \"",
+    ),
+    (
+        "integrations/node/testcontainers/package.json",
+        "\"mcle-testing\": \"",
+    ),
+];
+
+/// The text after the first `marker`, up to the closing quote or tag.
+fn version_after<'a>(text: &'a str, marker: &str) -> Option<&'a str> {
+    let (_, rest) = text.split_once(marker)?;
+    rest.split(['"', '<']).next()
+}
+
+fn check_library_versions() -> Result<()> {
+    let read =
+        |file: &str| std::fs::read_to_string(root().join(file)).with_context(|| file.to_string());
+    let python = read("integrations/python/pyproject.toml")?;
+    let want = version_after(&python, "\nversion = \"").context("no version in pyproject.toml")?;
+    for &(file, marker) in LIBRARY_VERSIONS {
+        let got = version_after(&read(file)?, marker).map(str::to_string);
+        if got.as_deref() != Some(want) {
+            bail!("{file}: version {got:?} differs from integrations/python ({want})");
+        }
+    }
+    Ok(())
+}
 
 /// Text that precedes a pinned release, and whether it takes the tag (`v0.1.0`) or the
 /// version (`0.1.0`).
@@ -60,8 +102,13 @@ fn pinned_versions(text: &str) -> Vec<(usize, String, bool)> {
 fn collect(dir: &Path, wanted: &[&str], out: &mut Vec<PathBuf>) -> Result<()> {
     for entry in std::fs::read_dir(dir).with_context(|| dir.display().to_string())? {
         let path = entry?.path();
-        // Decision records name the releases they were written about.
-        if path.is_dir() && !path.ends_with("decisions") {
+        // Decision records name the releases they were written about. The others hold what
+        // package managers and builds put there.
+        if path.is_dir()
+            && !["decisions", "node_modules", "target"]
+                .iter()
+                .any(|d| path.ends_with(d))
+        {
             collect(&path, wanted, out)?;
         } else if path
             .extension()
@@ -75,6 +122,7 @@ fn collect(dir: &Path, wanted: &[&str], out: &mut Vec<PathBuf>) -> Result<()> {
 }
 
 pub fn run() -> Result<()> {
+    check_library_versions()?;
     let mut files = vec![
         root().join("README.md"),
         root().join("install.sh"),
@@ -113,6 +161,15 @@ pub fn run() -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn reads_library_versions() {
+        let pom = "<modelVersion>4.0.0</modelVersion><version>0.1.0</version>";
+        assert_eq!(version_after(pom, "<version>"), Some("0.1.0"));
+        let json = "{ \"version\": \"0.2.0\" }";
+        assert_eq!(version_after(json, "\"version\": \""), Some("0.2.0"));
+        assert_eq!(version_after(json, "<Version>"), None);
+    }
 
     #[test]
     fn finds_tags_and_versions() {
