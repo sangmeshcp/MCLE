@@ -3,6 +3,7 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+use mcle_cloud_azure::global_names;
 use mcle_cloud_azure::shaper::{arm_id, delete_descendants, seed_child};
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
 use mcle_engine_dbserver::{DbServers, Engine, Spec};
@@ -130,6 +131,26 @@ impl ServiceFacade for Sql {
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
         let id = arm_id(&input.path);
         let db = id.rsplit_once('/').map(|(d, _)| d).unwrap_or_default();
+        if meta.name == "Servers_CheckNameAvailability" {
+            let name = input.body["name"].as_str().unwrap_or_default();
+            let lower = !name.chars().any(|c| c.is_ascii_uppercase());
+            let mut out = json!({"name": name, "available": true});
+            if !(lower && global_names::valid_label(name, 1, 63, false)) {
+                out["available"] = json!(false);
+                out["reason"] = json!("Invalid");
+                out["message"] = json!(format!("'{name}' is not a valid server name."));
+            } else if !global_names::available(
+                self.generic.engine(),
+                &ctx.sandbox,
+                "Microsoft.Sql/servers",
+                name,
+            ) {
+                out["available"] = json!(false);
+                out["reason"] = json!("AlreadyExists");
+                out["message"] = json!(format!("The server name '{name}' is already in use."));
+            }
+            return Ok(OpOutput::json(out));
+        }
         match meta.name {
             "Databases_Pause" => return Ok(OpOutput::json(self.set_status(ctx, db, "Paused")?)),
             "Databases_Resume" => return Ok(OpOutput::json(self.set_status(ctx, db, "Online")?)),

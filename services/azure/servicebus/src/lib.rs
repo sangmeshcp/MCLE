@@ -3,6 +3,7 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+use mcle_cloud_azure::global_names;
 use mcle_cloud_azure::sas::{list_keys, segment_after};
 use mcle_cloud_azure::shaper::{arm_id, delete_descendants, seed_child};
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
@@ -62,6 +63,23 @@ impl ServiceFacade for ServiceBus {
         let id = arm_id(&input.path);
         let engine = self.generic.engine();
         let sb = &ctx.sandbox;
+        if meta.name == "Namespaces_CheckNameAvailability" {
+            let name = input.body["name"].as_str().unwrap_or_default();
+            let valid = global_names::valid_label(name, 6, 50, true)
+                && !name.ends_with("-sb")
+                && !name.ends_with("-mgmt");
+            let kind = "Microsoft.ServiceBus/namespaces";
+            let (reason, message) = if !valid {
+                ("InvalidName", "The namespace name is not valid.")
+            } else if !global_names::available(engine, sb, kind, name) {
+                ("NameInUse", "The namespace name is already in use.")
+            } else {
+                ("None", "")
+            };
+            return Ok(OpOutput::json(json!({
+                "nameAvailable": reason == "None", "reason": reason, "message": message,
+            })));
+        }
         if meta.name.ends_with("_ListKeys") {
             let rule_id = match id.rsplit_once('/') {
                 Some((head, tail)) if tail.eq_ignore_ascii_case("listkeys") => head,

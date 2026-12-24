@@ -3,6 +3,7 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+use mcle_cloud_azure::global_names;
 use mcle_cloud_azure::shaper::{arm_id, arm_type, delete_descendants};
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
 use mcle_engine_dbserver::{DbServers, Engine, Spec};
@@ -150,6 +151,25 @@ impl ServiceFacade for PostgreSql {
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
         let id = arm_id(&input.path);
         let server = id.rsplit_once('/').map(|(s, _)| s).unwrap_or_default();
+        if meta.name.starts_with("NameAvailability_") {
+            let name = input.body["name"].as_str().unwrap_or_default();
+            let lower = !name.chars().any(|c| c.is_ascii_uppercase());
+            let kind = "Microsoft.DBforPostgreSQL/flexibleServers";
+            let mut out = json!({"name": name, "type": kind, "nameAvailable": true});
+            let refused = if !(lower && global_names::valid_label(name, 3, 63, false)) {
+                Some(("Invalid", "The server name is not valid."))
+            } else if !global_names::available(self.generic.engine(), &ctx.sandbox, kind, name) {
+                Some(("AlreadyExists", "Specified server name is already used."))
+            } else {
+                None
+            };
+            if let Some((reason, message)) = refused {
+                out["nameAvailable"] = json!(false);
+                out["reason"] = json!(reason);
+                out["message"] = json!(message);
+            }
+            return Ok(OpOutput::json(out));
+        }
         let state = match meta.name {
             "Configurations_Get" => return Ok(OpOutput::json(self.configuration(ctx, &id)?)),
             "Servers_Start" | "Servers_Restart" => Some("Ready"),

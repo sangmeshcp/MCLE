@@ -79,3 +79,7 @@ level = "L2"
 [ops.PatchSchedules_ListByRedisResource]
 crud = "patch_schedule:list"
 level = "L2"
+
+[ops.Redis_CheckNameAvailability]
+custom = true
+level = "L2"

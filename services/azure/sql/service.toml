@@ -79,7 +79,8 @@ level = "L2"
 crud = "server:list"
 level = "L2"
 [ops.Servers_CheckNameAvailability]
-level = "L0"
+custom = true
+level = "L2"
 [ops.Servers_ImportDatabase]
 level = "L0"
 [ops.Servers_RefreshStatus]

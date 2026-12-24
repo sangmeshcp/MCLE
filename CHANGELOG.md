@@ -83,6 +83,8 @@ These are stricter under `--iam enforce`:
 
 ### Fixed
 
+- Azure name availability checks now answer for SQL servers, Redis, Service Bus, PostgreSQL
+  flexible servers and API Management.
 - ECR `DescribeRepositories` now honours `repositoryNames` and returns
   `RepositoryNotFoundException` for an unknown one.
 - A Lambda SQS event source mapping now reads its queue as the function's execution role instead

@@ -43,8 +43,8 @@ pub trait Api: Send + Sync {
     async fn api_management_service_check_name_availability(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ApiManagementServiceCheckNameAvailabilityParameters>,
+    ) -> Result<ApiManagementServiceNameAvailabilityResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn api_management_service_create_or_update(
@@ -484,7 +484,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::API_MANAGEMENT_SERVICE_CHECK_NAME_AVAILABILITY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ApiManagementServiceCheckNameAvailabilityParameters = decode(&input.body)?;
             encode(
                 api.api_management_service_check_name_availability(
                     ctx,

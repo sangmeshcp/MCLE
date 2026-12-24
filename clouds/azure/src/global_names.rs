@@ -160,6 +160,16 @@ fn held(engine: &CrudEngine, sb: &SandboxId, ns: &Namespace, name: &str, own: &s
         })
 }
 
+/// Whether `name` is a DNS label of `min` to `max` characters: letters, digits and inner
+/// hyphens. `letter_first` also refuses a leading digit.
+pub fn valid_label(name: &str, min: usize, max: usize, letter_first: bool) -> bool {
+    (min..=max).contains(&name.len())
+        && name.chars().all(|c| c.is_ascii_alphanumeric() || c == '-')
+        && !name.starts_with('-')
+        && !name.ends_with('-')
+        && !(letter_first && name.starts_with(|c: char| c.is_ascii_digit()))
+}
+
 /// What checkNameAvailability answers for a resource of type `kind`.
 pub fn available(engine: &CrudEngine, sb: &SandboxId, kind: &str, name: &str) -> bool {
     namespace(kind).is_none_or(|ns| !held(engine, sb, ns, name, ""))

@@ -3,10 +3,12 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+use mcle_cloud_azure::global_names;
 use mcle_cloud_azure::sas::key;
 use mcle_cloud_azure::shaper::{arm_id, delete_descendants};
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
 use mcle_engine_dbserver::{DbServers, Engine, Spec};
+use mcle_sdk::error::ErrorKind;
 use mcle_sdk::{
     Body, CloudAdapter, CloudError, CrudVerb, Host, OpId, OpInput, OpMeta, OpOutput,
     RequestContext, RouteTable, ServiceFacade, ServiceManifest,
@@ -63,6 +65,23 @@ impl ServiceFacade for Redis {
         let id = arm_id(&input.path);
         let engine = self.generic.engine();
         let sb = &ctx.sandbox;
+        if meta.name == "Redis_CheckNameAvailability" {
+            let name = input.body["name"].as_str().unwrap_or_default();
+            if !global_names::valid_label(name, 1, 63, false) || name.contains("--") {
+                return Err(CloudError::invalid(format!(
+                    "The name '{name}' is not a valid cache name."
+                ))
+                .with_code("InvalidRequestBody"));
+            }
+            if !global_names::available(engine, sb, "Microsoft.Cache/redis", name) {
+                return Err(CloudError::new(
+                    ErrorKind::Conflict,
+                    format!("The name '{name}' is not available."),
+                )
+                .with_code("NameNotAvailable"));
+            }
+            return Ok(OpOutput::empty(200));
+        }
         if meta.name == "Redis_ListKeys" {
             let cache = match id.rsplit_once('/') {
                 Some((head, tail)) if tail.eq_ignore_ascii_case("listkeys") => head,
