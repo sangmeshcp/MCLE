@@ -11,9 +11,10 @@ Helpers that run MCLE from a test suite and assert on what the code under test d
 | Node.js | Client and Jest, Vitest and `node:test` hooks | `integrations/node` |
 | Rust | `mcle-embed`, the emulator inside the test process | `crates/mcle-embed` |
 
-The Python and Go libraries are published from MCLE 0.2.0. The Java, .NET and Node.js
-libraries are not published yet, and `mcle-embed` is used from this repository. Release v0.1.0 does not have the management API they rely on. Before 0.2.0, or to
-use unreleased changes, install them from a clone with a binary built from the same checkout
+The Go library is published with each MCLE release, from 0.2.0. The Python, Java, .NET and
+Node.js libraries are not in their package registries yet, and `mcle-embed` is used from this
+repository. All of them need MCLE 0.2.0 or later. To use an unpublished library or unreleased
+changes, install from a clone with a binary built from the same checkout
 (`cargo build -p mcle-cli`).
 
 ## What they do

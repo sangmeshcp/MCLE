@@ -157,7 +157,7 @@ jobs:
           command: |
             curl -fsSLo /tmp/tf.zip https://releases.hashicorp.com/terraform/1.10.5/terraform_1.10.5_linux_amd64.zip
             sudo unzip -o /tmp/tf.zip terraform -d /usr/local/bin
-            curl -fsSL https://github.com/sangmeshcp/MCLE/releases/download/v0.1.0/mcle-0.1.0-x86_64-unknown-linux-musl.tar.gz \
+            curl -fsSL https://github.com/sangmeshcp/MCLE/releases/download/v0.2.0/mcle-0.2.0-x86_64-unknown-linux-musl.tar.gz \
               | sudo tar -xz --strip-components=1 -C /usr/local/bin --wildcards '*/mcle'
       - run:
           name: Apply, check for drift, destroy

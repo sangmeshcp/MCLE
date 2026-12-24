@@ -1,7 +1,7 @@
 # GitLab CI templates for MCLE. Include this file and `extends:` one of the hidden jobs.
 
 variables:
-  MCLE_VERSION: "0.1.0"
+  MCLE_VERSION: "0.2.0"
   # Git ref of the MCLE repository that .mcle-binary downloads its scripts from.
   MCLE_REF: main
 

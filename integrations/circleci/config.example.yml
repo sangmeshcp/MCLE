@@ -8,7 +8,7 @@ jobs:
   secondary-image:
     docker:
       - image: cimg/python:3.12
-      - image: ghcr.io/sangmeshcp/mcle:0.1.0
+      - image: ghcr.io/sangmeshcp/mcle:0.2.0
     steps:
       - checkout
       - run:
@@ -34,7 +34,7 @@ jobs:
           name: Test against MCLE
           command: |
             curl -fsSL https://raw.githubusercontent.com/sangmeshcp/MCLE/main/install.sh |
-              sh -s -- --version v0.1.0 --dir /tmp/mcle-bin
+              sh -s -- --version v0.2.0 --dir /tmp/mcle-bin
             /tmp/mcle-bin/mcle run --strict=L1 --artifacts-dir mcle-report -- pytest tests/
       - store_artifacts:
           path: mcle-report

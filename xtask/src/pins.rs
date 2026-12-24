@@ -5,7 +5,7 @@ use anyhow::{bail, Context, Result};
 use std::path::{Path, PathBuf};
 
 /// The release the documentation and connectors install. It must already be published.
-const DOC_RELEASE: &str = "v0.1.0";
+const DOC_RELEASE: &str = "v0.2.0";
 
 /// The test libraries other than the Python one, and what precedes each one's version. Publishing
 /// stamps the release's version on the Python package; these carry its placeholder until they
