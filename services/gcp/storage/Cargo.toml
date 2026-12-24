@@ -15,6 +15,7 @@ mcle-engine-crud.workspace = true
 mcle-engine-object.workspace = true
 mcle-engine-pubsub.workspace = true
 mcle-sdk.workspace = true
+mcle-wire-gzip.workspace = true
 async-trait.workspace = true
 
 

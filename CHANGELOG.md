@@ -84,6 +84,9 @@ These are stricter under `--iam enforce`:
 - Request logs, explain output and fault rules see the resource of an operation that hands over a
   role, not a `passing …` string.
 - An S3 key holding `|` is judged as that key.
+- Google Cloud REST requests with a gzip body are accepted. The Google clients for Java compress
+  JSON bodies and Cloud Storage uploads, so they could not create a bucket.
+- Google Cloud REST honours `X-HTTP-Method-Override`, which the Java clients use to send `PATCH`.
 - An explicit deny in a permissions boundary or session policy applies where no identity policy
   allows the action.
 - Passing another account's role is refused.

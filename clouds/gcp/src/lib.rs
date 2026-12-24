@@ -45,6 +45,9 @@ pub struct GcpAdapter {
 }
 
 /// Authorization evaluators this cloud contributes (see `mcle-bundle`).
+/// Largest JSON body accepted once decompressed.
+const MAX_INFLATED: usize = 64 << 20;
+
 pub fn evaluators(host: &Host) -> Vec<Arc<dyn mcle_sdk::AuthzEvaluator>> {
     vec![Arc::new(iam::GcpEvaluator::new(host))]
 }
@@ -80,6 +83,20 @@ fn publisher_models(mut head: RequestHead) -> RequestHead {
     if let Some(rest) = head.path.strip_prefix("/v1beta1/projects/") {
         if rest.contains("/publishers/") && rest.contains("/models/") {
             head.path = format!("/v1/projects/{rest}");
+        }
+    }
+    head
+}
+
+/// Java's HTTP client cannot send `PATCH`, so Google's Java clients send a `POST` naming it.
+fn method_override(mut head: RequestHead) -> RequestHead {
+    if head.method == "POST" && !opaque_body(&head) {
+        let named = head.header("x-http-method-override").unwrap_or_default();
+        if let Some(m) = ["PATCH", "PUT", "DELETE"]
+            .into_iter()
+            .find(|m| named.eq_ignore_ascii_case(m))
+        {
+            head.method = m.into();
         }
     }
     head
@@ -241,7 +258,7 @@ impl CloudAdapter for GcpAdapter {
     }
 
     fn normalize_head(&self, head: RequestHead) -> RequestHead {
-        publisher_models(mount(head))
+        method_override(publisher_models(mount(head)))
     }
 
     fn sandbox_hint(&self, head: &RequestHead, _body: &Value) -> Option<mcle_sdk::SandboxId> {
@@ -268,6 +285,18 @@ impl CloudAdapter for GcpAdapter {
         if raw.is_empty() || head.path.starts_with("/upload/") || opaque_body(head) {
             return Ok(Value::Null);
         }
+        let inflated;
+        let raw: &[u8] = if head
+            .header("content-encoding")
+            .is_some_and(|e| e.eq_ignore_ascii_case("gzip"))
+        {
+            inflated = mcle_wire_gzip::gunzip(raw, MAX_INFLATED).map_err(|e| {
+                CloudError::invalid(format!("The request body could not be decompressed: {e}"))
+            })?;
+            &inflated
+        } else {
+            raw
+        };
         if head
             .header("content-type")
             .unwrap_or("")
