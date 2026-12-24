@@ -1355,6 +1355,7 @@ dependencies = [
  "mcle-svc-gcp-secretmanager",
  "mcle-svc-gcp-servicenetworking",
  "mcle-svc-gcp-serviceusage",
+ "mcle-svc-gcp-spanner",
  "mcle-svc-gcp-sql",
  "mcle-svc-gcp-storage",
  "mcle-svc-gcp-sts",
@@ -1510,6 +1511,7 @@ dependencies = [
  "base64 0.22.1",
  "bytes",
  "mcle-core",
+ "mcle-engine-crud",
  "mcle-engine-dbserver",
  "mcle-engine-telemetry",
  "mcle-engine-workflow",
@@ -3926,6 +3928,23 @@ dependencies = [
  "serde",
  "serde_json",
  "tokio",
+]
+
+[[package]]
+name = "mcle-svc-gcp-spanner"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-gcp",
+ "mcle-engine-crud",
+ "mcle-engine-dbserver",
+ "mcle-engine-upstream",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tracing",
 ]
 
 [[package]]

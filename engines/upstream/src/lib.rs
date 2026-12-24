@@ -59,6 +59,17 @@ fn error_of(status: Status) -> CloudError {
     error
 }
 
+/// The error of a `google.rpc.Status` received as data, such as a long-running operation's.
+pub fn status_error(code: i64, message: &str) -> CloudError {
+    let code = u8::try_from(code).ok().and_then(Code::from_number);
+    error_of(Status::new(code.unwrap_or(Code::Unknown), message))
+}
+
+/// Waits between looks at an operation that a server has not finished.
+pub async fn sleep(d: Duration) {
+    tokio::time::sleep(d).await;
+}
+
 /// Replaces `from` at the start of every string in `value` that is `from` or continues it with
 /// `/`. Maps resource names between what a client calls them and what the server does.
 pub fn rename(value: &mut Value, from: &str, to: &str) {

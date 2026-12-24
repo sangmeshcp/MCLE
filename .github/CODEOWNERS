@@ -131,6 +131,7 @@
 /services/gcp/secretmanager/ @mcle/gcp
 /services/gcp/servicenetworking/ @mcle/gcp
 /services/gcp/serviceusage/ @mcle/gcp
+/services/gcp/spanner/ @mcle/gcp
 /services/gcp/sql/ @mcle/gcp
 /services/gcp/storage/ @mcle/gcp
 /services/gcp/sts/ @mcle/gcp

@@ -1,7 +1,8 @@
 //! `google.bigtable.v2.Bigtable`: each call is forwarded to the emulator, under the name the
 //! table has there.
 
-use crate::{gen, invalid, not_found, Bigtable};
+use crate::{gen, invalid, Bigtable};
+use mcle_cloud_gcp::emulator::not_found;
 use mcle_engine_upstream::rename;
 use mcle_sdk::{CloudError, MessageSink, MessageSource, OpId, RequestContext, StreamOp};
 use serde_json::{json, Value};
@@ -58,7 +59,8 @@ impl Bigtable {
             .unwrap_or_default()
             .to_string();
         let table = self
-            .store
+            .records
+            .0
             .get(&ctx.sandbox, crate::admin::TABLE, &name)
             .ok_or_else(|| not_found("Table", &name))?;
         let endpoint = self.endpoint().await?;

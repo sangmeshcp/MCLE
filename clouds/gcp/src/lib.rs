@@ -463,6 +463,7 @@ impl CloudAdapter for GcpAdapter {
             ("FIRESTORE_EMULATOR_HOST".into(), hostport.clone()),
             ("DATASTORE_EMULATOR_HOST".into(), hostport.clone()),
             ("BIGTABLE_EMULATOR_HOST".into(), hostport.clone()),
+            ("SPANNER_EMULATOR_HOST".into(), hostport.clone()),
             // The Go Storage client in gRPC mode reads this one.
             ("STORAGE_EMULATOR_HOST_GRPC".into(), hostport),
             (

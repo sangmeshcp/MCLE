@@ -229,7 +229,7 @@ jobs:
       - run: cargo build -p mcle-cli
       - run: cargo test -p mcle-engine-dbserver
       - run: pip install -r tests/sdk/requirements.txt
-      - run: pytest tests/sdk/test_dbserver.py tests/sdk/test_gcp_bigtable.py -q
+      - run: pytest tests/sdk/test_dbserver.py tests/sdk/test_gcp_bigtable.py tests/sdk/test_gcp_spanner.py -q
 
   # Terraform fixtures (DESIGN.md §19.1 P1 exit). Providers come from the public registry.
   terraform:

@@ -1,10 +1,11 @@
 //! Instance, cluster and table administration: MCLE's own records, mirrored onto the emulator
 //! for the tables it has to hold.
 
-use crate::{invalid, not_found, Bigtable};
-use mcle_cloud_gcp::{emulator, iam, ts};
+use crate::{invalid, Bigtable};
+use mcle_cloud_gcp::emulator::{self, exists, not_found, update_mask as mask};
+use mcle_cloud_gcp::{iam, ts};
 use mcle_engine_dbserver::Endpoint;
-use mcle_sdk::crud::{CrudRecord, CrudTarget};
+use mcle_sdk::crud::CrudRecord;
 use mcle_sdk::error::ErrorKind;
 use mcle_sdk::{CloudError, OpInput, OpOutput, RequestContext, SandboxId};
 use serde_json::{json, Map, Value};
@@ -43,82 +44,11 @@ fn param<'a>(input: &'a OpInput, name: &str) -> &'a str {
     input.param(name).unwrap_or_default()
 }
 
-fn exists(what: &str, name: &str) -> CloudError {
-    CloudError::new(
-        ErrorKind::AlreadyExists,
-        format!("{what} {name} already exists."),
-    )
-}
-
-/// The fields an update mask names, in the lower camel case of JSON.
-fn mask(input: &OpInput) -> Vec<String> {
-    let sent = input
-        .query("updateMask")
-        .or_else(|| input.query("update_mask"))
-        .or_else(|| input.body["updateMask"].as_str())
-        .unwrap_or_default();
-    sent.split(',')
-        .filter(|p| !p.is_empty())
-        .map(|p| {
-            let mut out = String::new();
-            let mut upper = false;
-            for c in p.chars() {
-                if c == '_' {
-                    upper = true;
-                } else {
-                    out.push(if upper { c.to_ascii_uppercase() } else { c });
-                    upper = false;
-                }
-            }
-            out
-        })
-        .collect()
-}
-
 fn empty() -> OpOutput {
     OpOutput::json(json!({}))
 }
 
 impl Bigtable {
-    fn record(
-        &self,
-        sb: &SandboxId,
-        kind: &str,
-        what: &str,
-        name: &str,
-    ) -> Result<CrudRecord, CloudError> {
-        self.store
-            .get(sb, kind, name)
-            .ok_or_else(|| not_found(what, name))
-    }
-
-    fn insert(
-        &self,
-        sb: &SandboxId,
-        kind: &str,
-        what: &str,
-        parent: &str,
-        name: &str,
-        body: Value,
-    ) -> Result<Value, CloudError> {
-        let target = CrudTarget {
-            id: name.to_string(),
-            name: name.rsplit('/').next().unwrap_or(name).to_string(),
-            parent: parent.to_string(),
-        };
-        self.store
-            .create(sb, kind, &target, body)?
-            .map(|r| r.body)
-            .ok_or_else(|| exists(what, name))
-    }
-
-    /// The records of `kind` directly under `parent`.
-    fn children(&self, sb: &SandboxId, kind: &str, parent: &str) -> Vec<CrudRecord> {
-        let mut found = self.store.list(sb, kind, parent);
-        found.retain(|r| r.parent == parent);
-        found
-    }
-
     /// A finished long-running operation, kept so that it can be read again.
     fn operation(
         &self,
@@ -134,7 +64,8 @@ impl Bigtable {
         meta["@type"] = json!(format!("{TYPES}.{}", metadata.0));
         let body = json!({"name": name, "done": true, "metadata": meta, "response": done});
         let parent = format!("operations/{resource}");
-        self.insert(&ctx.sandbox, OPERATION, "Operation", &parent, &name, body)
+        self.records
+            .insert(&ctx.sandbox, OPERATION, "Operation", &parent, &name, body)
             .map(OpOutput::json)
     }
 
@@ -168,7 +99,7 @@ impl Bigtable {
 
     /// The name `instance` has on the emulator.
     fn engine_instance(&self, sb: &SandboxId, instance: &str) -> Result<String, CloudError> {
-        let record = self.record(sb, ENGINE, "Instance", instance)?;
+        let record = self.records.get(sb, ENGINE, "Instance", instance)?;
         let id = record.body["id"].as_str().unwrap_or_default().to_string();
         let project = instance.split('/').nth(1).unwrap_or_default();
         Ok(format!("projects/{project}/instances/{id}"))
@@ -229,7 +160,7 @@ impl Bigtable {
             .iter()
             .filter(|((sb, name), engine)| {
                 let instance = name.rsplit_once("/tables/").map_or("", |(i, _)| i);
-                self.store.get(sb, TABLE, name).is_none()
+                self.records.0.get(sb, TABLE, name).is_none()
                     || self
                         .engine_instance(sb, instance)
                         .map_or(true, |now| !engine.starts_with(&now))
@@ -267,7 +198,7 @@ impl Bigtable {
                 true => (TABLE, "Table"),
                 false => (INSTANCE, "Instance"),
             };
-            self.record(sb, kind, what, &resource)?;
+            self.records.get(sb, kind, what, &resource)?;
             return iam::serve_policy_op(&self.host, ctx, op, &resource, input)
                 .unwrap_or_else(|| Err(CloudError::not_implemented("bigtable", op)));
         }
@@ -302,11 +233,15 @@ impl Bigtable {
                     "labels": sent["labels"].as_object().cloned().unwrap_or_default(),
                     "createTime": self.now(),
                 });
-                let record = self.insert(sb, INSTANCE, "Instance", &parent, &name, record)?;
+                let record = self
+                    .records
+                    .insert(sb, INSTANCE, "Instance", &parent, &name, record)?;
                 let engine = json!({ "id": emulator::engine_id(&self.host) });
-                self.insert(sb, ENGINE, "Instance", &parent, &name, engine)?;
+                self.records
+                    .insert(sb, ENGINE, "Instance", &parent, &name, engine)?;
                 for (cname, cluster) in built {
-                    self.insert(sb, CLUSTER, "Cluster", &name, &cname, cluster)?;
+                    self.records
+                        .insert(sb, CLUSTER, "Cluster", &name, &cname, cluster)?;
                 }
                 let meta = json!({"requestTime": self.now(), "finishTime": self.now()});
                 self.operation(
@@ -317,10 +252,11 @@ impl Bigtable {
                 )?
             }
             "projects.instances.get" => {
-                OpOutput::json(self.record(sb, INSTANCE, "Instance", &instance)?.body)
+                OpOutput::json(self.records.get(sb, INSTANCE, "Instance", &instance)?.body)
             }
             "projects.instances.list" => {
                 let all: Vec<Value> = self
+                    .records
                     .children(sb, INSTANCE, &project)
                     .into_iter()
                     .map(|r| r.body)
@@ -329,7 +265,7 @@ impl Bigtable {
             }
             "projects.instances.update" | "projects.instances.partialUpdateInstance" => {
                 let partial = op.ends_with("partialUpdateInstance");
-                let rec = self.record(sb, INSTANCE, "Instance", &instance)?;
+                let rec = self.records.get(sb, INSTANCE, "Instance", &instance)?;
                 let fields = match partial {
                     true => mask(input),
                     false => ["displayName", "type", "labels"]
@@ -351,7 +287,7 @@ impl Bigtable {
                         other => return Err(invalid(format!("cannot update {other:?}"))),
                     }
                 }
-                let record = self.store.replace(sb, rec, updated)?.body;
+                let record = self.records.0.replace(sb, rec, updated)?.body;
                 if partial {
                     let meta = json!({"requestTime": self.now(), "finishTime": self.now()});
                     self.operation(
@@ -365,8 +301,8 @@ impl Bigtable {
                 }
             }
             "projects.instances.delete" => {
-                self.record(sb, INSTANCE, "Instance", &instance)?;
-                let tables = self.children(sb, TABLE, &instance);
+                self.records.get(sb, INSTANCE, "Instance", &instance)?;
+                let tables = self.records.children(sb, TABLE, &instance);
                 if tables
                     .iter()
                     .any(|t| t.body["deletionProtection"] == json!(true))
@@ -378,26 +314,28 @@ impl Bigtable {
                     .with_code("FAILED_PRECONDITION"));
                 }
                 for t in tables {
-                    self.store.delete(sb, TABLE, &t.id);
+                    self.records.0.delete(sb, TABLE, &t.id);
                 }
-                for c in self.children(sb, CLUSTER, &instance) {
-                    self.store.delete(sb, CLUSTER, &c.id);
+                for c in self.records.children(sb, CLUSTER, &instance) {
+                    self.records.0.delete(sb, CLUSTER, &c.id);
                 }
-                self.store.delete(sb, ENGINE, &instance);
-                self.store.delete(sb, INSTANCE, &instance);
+                self.records.0.delete(sb, ENGINE, &instance);
+                self.records.0.delete(sb, INSTANCE, &instance);
                 // Its tables are no longer recorded, so they are dropped from the emulator.
                 self.sweep().await;
                 empty()
             }
             "projects.instances.clusters.create" => {
-                self.record(sb, INSTANCE, "Instance", &instance)?;
+                self.records.get(sb, INSTANCE, "Instance", &instance)?;
                 let id = input.query("clusterId").unwrap_or_default();
                 if !valid_id(id, 6..=30) {
                     return Err(invalid(format!("Invalid cluster_id {id:?}.")));
                 }
                 let name = format!("{instance}/clusters/{id}");
                 let record = self.cluster(&name, body)?;
-                let record = self.insert(sb, CLUSTER, "Cluster", &instance, &name, record)?;
+                let record = self
+                    .records
+                    .insert(sb, CLUSTER, "Cluster", &instance, &name, record)?;
                 let meta = json!({"requestTime": self.now(), "finishTime": self.now()});
                 self.operation(
                     ctx,
@@ -407,17 +345,18 @@ impl Bigtable {
                 )?
             }
             "projects.instances.clusters.get" => {
-                OpOutput::json(self.record(sb, CLUSTER, "Cluster", &cluster)?.body)
+                OpOutput::json(self.records.get(sb, CLUSTER, "Cluster", &cluster)?.body)
             }
             "projects.instances.clusters.list" => {
                 // `-` asks for the clusters of every instance in the project.
                 let all = match param(input, "instancesId") {
                     "-" => self
-                        .store
+                        .records
+                        .0
                         .list(sb, CLUSTER, &format!("{project}/instances/")),
                     _ => {
-                        self.record(sb, INSTANCE, "Instance", &instance)?;
-                        self.children(sb, CLUSTER, &instance)
+                        self.records.get(sb, INSTANCE, "Instance", &instance)?;
+                        self.records.children(sb, CLUSTER, &instance)
                     }
                 };
                 let all: Vec<Value> = all.into_iter().map(|r| r.body).collect();
@@ -425,7 +364,7 @@ impl Bigtable {
             }
             "projects.instances.clusters.update"
             | "projects.instances.clusters.partialUpdateCluster" => {
-                let rec = self.record(sb, CLUSTER, "Cluster", &cluster)?;
+                let rec = self.records.get(sb, CLUSTER, "Cluster", &cluster)?;
                 let mut updated = rec.body.clone();
                 if let Some(n) = body["serveNodes"].as_i64().filter(|n| *n > 0) {
                     updated["serveNodes"] = json!(n);
@@ -433,7 +372,7 @@ impl Bigtable {
                 if body["clusterConfig"].is_object() {
                     updated["clusterConfig"] = body["clusterConfig"].clone();
                 }
-                let record = self.store.replace(sb, rec, updated)?.body;
+                let record = self.records.0.replace(sb, rec, updated)?.body;
                 let meta = json!({"requestTime": self.now(), "finishTime": self.now()});
                 let kind = if op.ends_with("partialUpdateCluster") {
                     "PartialUpdateClusterMetadata"
@@ -443,25 +382,26 @@ impl Bigtable {
                 self.operation(ctx, &cluster, ("Cluster", &record), (kind, meta))?
             }
             "projects.instances.clusters.delete" => {
-                self.record(sb, CLUSTER, "Cluster", &cluster)?;
-                if self.children(sb, CLUSTER, &instance).len() == 1 {
+                self.records.get(sb, CLUSTER, "Cluster", &cluster)?;
+                if self.records.children(sb, CLUSTER, &instance).len() == 1 {
                     return Err(invalid("An instance must keep at least one cluster.")
                         .with_code("FAILED_PRECONDITION"));
                 }
-                self.store.delete(sb, CLUSTER, &cluster);
+                self.records.0.delete(sb, CLUSTER, &cluster);
                 empty()
             }
             "projects.instances.tables.create" => self.create_table(ctx, &instance, body).await?,
             "projects.instances.tables.get" => {
-                let mut t = self.record(sb, TABLE, "Table", &table)?.body;
+                let mut t = self.records.get(sb, TABLE, "Table", &table)?.body;
                 if input.query("view") == Some("NAME_ONLY") {
                     t = json!({"name": table});
                 }
                 OpOutput::json(t)
             }
             "projects.instances.tables.list" => {
-                self.record(sb, INSTANCE, "Instance", &instance)?;
+                self.records.get(sb, INSTANCE, "Instance", &instance)?;
                 let all: Vec<Value> = self
+                    .records
                     .children(sb, TABLE, &instance)
                     .into_iter()
                     .map(|r| json!({"name": r.id}))
@@ -469,7 +409,7 @@ impl Bigtable {
                 OpOutput::json(json!({ "tables": all }))
             }
             "projects.instances.tables.patch" => {
-                let rec = self.record(sb, TABLE, "Table", &table)?;
+                let rec = self.records.get(sb, TABLE, "Table", &table)?;
                 let fields = mask(input);
                 if fields != ["deletionProtection"] {
                     return Err(invalid("only deletion_protection can be updated"));
@@ -477,7 +417,7 @@ impl Bigtable {
                 let mut updated = rec.body.clone();
                 updated["deletionProtection"] =
                     json!(body["deletionProtection"].as_bool().unwrap_or(false));
-                let record = self.store.replace(sb, rec, updated)?.body;
+                let record = self.records.0.replace(sb, rec, updated)?.body;
                 let meta = json!({"name": table, "startTime": self.now(), "endTime": self.now()});
                 self.operation(
                     ctx,
@@ -487,14 +427,14 @@ impl Bigtable {
                 )?
             }
             "projects.instances.tables.delete" => {
-                let rec = self.record(sb, TABLE, "Table", &table)?;
+                let rec = self.records.get(sb, TABLE, "Table", &table)?;
                 if rec.body["deletionProtection"] == json!(true) {
                     return Err(
                         invalid(format!("Table {table} has deletion protection enabled."))
                             .with_code("FAILED_PRECONDITION"),
                     );
                 }
-                self.store.delete(sb, TABLE, &table);
+                self.records.0.delete(sb, TABLE, &table);
                 self.sweep().await;
                 empty()
             }
@@ -502,7 +442,7 @@ impl Bigtable {
                 self.modify_families(ctx, &table, body).await?
             }
             "projects.instances.tables.dropRowRange" => {
-                let rec = self.record(sb, TABLE, "Table", &table)?;
+                let rec = self.records.get(sb, TABLE, "Table", &table)?;
                 if body["rowKeyPrefix"].as_str().is_none_or(str::is_empty)
                     && body["deleteAllDataFromTable"] != json!(true)
                 {
@@ -523,13 +463,13 @@ impl Bigtable {
                 empty()
             }
             "projects.instances.tables.generateConsistencyToken" => {
-                self.record(sb, TABLE, "Table", &table)?;
+                self.records.get(sb, TABLE, "Table", &table)?;
                 OpOutput::json(
                     json!({"consistencyToken": format!("mcle-{}", self.host.ids.hex(16))}),
                 )
             }
             "projects.instances.tables.checkConsistency" => {
-                self.record(sb, TABLE, "Table", &table)?;
+                self.records.get(sb, TABLE, "Table", &table)?;
                 // One copy of the data, so a read sees every write.
                 OpOutput::json(json!({"consistent": true}))
             }
@@ -539,7 +479,7 @@ impl Bigtable {
                     true => name.to_string(),
                     false => format!("operations/{name}"),
                 };
-                OpOutput::json(self.record(sb, OPERATION, "Operation", &name)?.body)
+                OpOutput::json(self.records.get(sb, OPERATION, "Operation", &name)?.body)
             }
             "projects.locations.list" => {
                 let zones = [
@@ -565,7 +505,7 @@ impl Bigtable {
         body: &Value,
     ) -> Result<OpOutput, CloudError> {
         let sb = &ctx.sandbox;
-        self.record(sb, INSTANCE, "Instance", instance)?;
+        self.records.get(sb, INSTANCE, "Instance", instance)?;
         let id = body["tableId"].as_str().unwrap_or_default();
         if !valid_name(id, 50) {
             return Err(invalid(format!("Invalid table_id {id:?}.")));
@@ -579,7 +519,7 @@ impl Bigtable {
         if families.len() > MAX_FAMILIES {
             return Err(invalid("Too many column families."));
         }
-        if self.store.get(sb, TABLE, &name).is_some() {
+        if self.records.0.get(sb, TABLE, &name).is_some() {
             return Err(exists("Table", &name));
         }
         let mut record = json!({"name": name, "columnFamilies": families, "granularity": "MILLIS"});
@@ -606,7 +546,8 @@ impl Bigtable {
             let engine = format!("{engine_instance}/tables/{id}");
             self.tracked().insert((sb.clone(), name.clone()), engine);
         }
-        self.insert(sb, TABLE, "Table", instance, &name, record)
+        self.records
+            .insert(sb, TABLE, "Table", instance, &name, record)
             .map(OpOutput::json)
     }
 
@@ -617,7 +558,7 @@ impl Bigtable {
         body: &Value,
     ) -> Result<OpOutput, CloudError> {
         let sb = &ctx.sandbox;
-        let rec = self.record(sb, TABLE, "Table", table)?;
+        let rec = self.records.get(sb, TABLE, "Table", table)?;
         let mut families = rec.body["columnFamilies"]
             .as_object()
             .cloned()
@@ -667,7 +608,9 @@ impl Bigtable {
         }
         let mut updated = rec.body.clone();
         updated["columnFamilies"] = Value::Object(families);
-        Ok(OpOutput::json(self.store.replace(sb, rec, updated)?.body))
+        Ok(OpOutput::json(
+            self.records.0.replace(sb, rec, updated)?.body,
+        ))
     }
 }
 

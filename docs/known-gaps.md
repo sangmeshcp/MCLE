@@ -14,7 +14,7 @@ This page cannot list everything that is missing:
 |---|---|---|---|---|
 | AWS | 51 | 4234 | 2953 | 4 |
 | Azure | 42 | 2154 | 1399 | 82 |
-| Google Cloud | 40 | 2817 | 2255 | 39 |
+| Google Cloud | 41 | 2918 | 2317 | 78 |
 | Oracle Cloud | 28 | 487 | 1 | 8 |
 | IBM Cloud | 27 | 446 | 0 | 37 |
 
@@ -649,6 +649,21 @@ This page cannot list everything that is missing:
 ### Service Usage (`gcp/serviceusage`)
 
 **L0** (4): `operations.cancel`, `operations.delete`, `operations.get`, `operations.list`
+
+### Spanner (`gcp/spanner`)
+
+**L1** (39): `projects.instanceConfigs.get`, `projects.instanceConfigs.list`, `projects.instances.create`, `projects.instances.databases.create`, `projects.instances.databases.dropDatabase`, `projects.instances.databases.get`, `projects.instances.databases.getDdl`, `projects.instances.databases.getIamPolicy`, `projects.instances.databases.list`, `projects.instances.databases.operations.get`, `projects.instances.databases.sessions.batchCreate`, `projects.instances.databases.sessions.batchWrite`, `projects.instances.databases.sessions.beginPartitionedDml`, `projects.instances.databases.sessions.beginReadWrite`, `projects.instances.databases.sessions.beginTransaction`, `projects.instances.databases.sessions.commit`, `projects.instances.databases.sessions.create`, `projects.instances.databases.sessions.delete`, `projects.instances.databases.sessions.executeBatchDml`, `projects.instances.databases.sessions.executeSql`, `projects.instances.databases.sessions.executeStreamingSql`, `projects.instances.databases.sessions.get`, `projects.instances.databases.sessions.list`, `projects.instances.databases.sessions.partitionQuery`, `projects.instances.databases.sessions.partitionRead`, `projects.instances.databases.sessions.read`, `projects.instances.databases.sessions.rollback`, `projects.instances.databases.sessions.streamingRead`, `projects.instances.databases.setIamPolicy`, `projects.instances.databases.testIamPermissions`, `projects.instances.databases.updateDdl`, `projects.instances.delete`, `projects.instances.get`, `projects.instances.getIamPolicy`, `projects.instances.list`, `projects.instances.operations.get`, `projects.instances.patch`, `projects.instances.setIamPolicy`, `projects.instances.testIamPermissions`
+
+**L0** (62): `projects.instanceConfigOperations.list`, `projects.instanceConfigs.create`, `projects.instanceConfigs.delete`, `projects.instanceConfigs.operations.cancel`, `projects.instanceConfigs.operations.delete`, `projects.instanceConfigs.operations.get`, `projects.instanceConfigs.operations.list`, `projects.instanceConfigs.patch`, `projects.instanceConfigs.ssdCaches.operations.cancel`, `projects.instanceConfigs.ssdCaches.operations.delete`, `projects.instanceConfigs.ssdCaches.operations.get`, `projects.instanceConfigs.ssdCaches.operations.list`, `projects.instances.backupOperations.list`, `projects.instances.backups.copy`, `projects.instances.backups.create`, `projects.instances.backups.delete`, `projects.instances.backups.get`, `projects.instances.backups.getIamPolicy`, `projects.instances.backups.list`, `projects.instances.backups.operations.cancel`, `projects.instances.backups.operations.delete`, `projects.instances.backups.operations.get`, `projects.instances.backups.operations.list`, `projects.instances.backups.patch`, `projects.instances.backups.setIamPolicy`, `projects.instances.backups.testIamPermissions`, `projects.instances.databaseOperations.list`, `projects.instances.databases.addSplitPoints`, `projects.instances.databases.backupSchedules.create`, `projects.instances.databases.backupSchedules.delete`, `projects.instances.databases.backupSchedules.get`, `projects.instances.databases.backupSchedules.getIamPolicy`, `projects.instances.databases.backupSchedules.list`, `projects.instances.databases.backupSchedules.patch`, `projects.instances.databases.backupSchedules.setIamPolicy`, `projects.instances.databases.backupSchedules.testIamPermissions`, `projects.instances.databases.changequorum`, `projects.instances.databases.databaseRoles.list`, `projects.instances.databases.databaseRoles.testIamPermissions`, `projects.instances.databases.getScans`, `projects.instances.databases.operations.cancel`, `projects.instances.databases.operations.delete`, `projects.instances.databases.operations.list`, `projects.instances.databases.patch`, `projects.instances.databases.restore`, `projects.instances.databases.sessions.adaptMessage`, `projects.instances.databases.sessions.adapter`, `projects.instances.instancePartitionOperations.list`, `projects.instances.instancePartitions.create`, `projects.instances.instancePartitions.delete`, `projects.instances.instancePartitions.get`, `projects.instances.instancePartitions.list`, `projects.instances.instancePartitions.operations.cancel`, `projects.instances.instancePartitions.operations.delete`, `projects.instances.instancePartitions.operations.get`, `projects.instances.instancePartitions.operations.list`, `projects.instances.instancePartitions.patch`, `projects.instances.move`, `projects.instances.operations.cancel`, `projects.instances.operations.delete`, `projects.instances.operations.list`, `scans.list`
+
+**Known differences**
+
+- Data operations need the Spanner emulator (`--sidecars` or `MCLE_EXTERNAL_SPANNER_URL`); without one they answer `UNIMPLEMENTED`
+- Rows are held by the emulator in memory and are lost when it or MCLE restarts; the schema is replayed from the recorded DDL
+- Without an emulator DDL is recorded as sent, without being checked
+- The emulator runs one read-write transaction at a time and has no query plans, backups or IAM of its own
+- Backups, instance partitions, database roles and instance configuration changes are not implemented
+- IAM conditions see a session's full name, so match a database with `resource.name.startsWith`
 
 ### Cloud SQL (`gcp/sql`)
 

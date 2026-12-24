@@ -135,6 +135,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("gcp", "secretmanager", "gcp-secretmanager"),
     ("gcp", "servicenetworking", "gcp-servicenetworking"),
     ("gcp", "serviceusage", "gcp-serviceusage"),
+    ("gcp", "spanner", "gcp-spanner"),
     ("gcp", "sql", "gcp-sql"),
     ("gcp", "storage", "gcp-storage"),
     ("gcp", "sts", "gcp-sts"),
@@ -564,6 +565,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "gcp-serviceusage")]
         p.services
             .push(mcle_svc_gcp_serviceusage::facade(host, &*adapter));
+        #[cfg(feature = "gcp-spanner")]
+        p.services
+            .push(mcle_svc_gcp_spanner::facade(host, &*adapter));
         #[cfg(feature = "gcp-sql")]
         p.services.push(mcle_svc_gcp_sql::facade(host, &*adapter));
         #[cfg(feature = "gcp-storage")]

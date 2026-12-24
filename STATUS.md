@@ -137,6 +137,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Secret Manager](#gcp-secretmanager) | T0 | custom | 45 | 15 | 1 | 29 | 0 | 45/45 |
 | gcp | [Service Networking](#gcp-servicenetworking) | T1 | custom | 29 | 24 | 0 | 5 | 0 | 29/29 |
 | gcp | [Service Usage](#gcp-serviceusage) | T1 | custom | 10 | 4 | 0 | 6 | 0 | 10/10 |
+| gcp | [Spanner](#gcp-spanner) | T1 | custom | 101 | 62 | 39 | 0 | 0 | 101/101 |
 | gcp | [Cloud SQL](#gcp-sql) | T0 | custom | 92 | 71 | 0 | 21 | 0 | 92/92 |
 | gcp | [Cloud Storage](#gcp-storage) | T0 | custom | 90 | 65 | 0 | 25 | 0 | 90/90 |
 | gcp | [Security Token Service (workload identity federation)](#gcp-sts) | T0 | custom | 5 | 4 | 0 | 1 | 0 | 5/5 |
@@ -10084,6 +10085,114 @@ Service Usage — `mcle-svc-gcp-serviceusage` — spec `specs/gcp/api/serviceusa
 | `services.enable` | L2 | ✔ | `serviceusage.services.enable` | custom | action | control |
 | `services.get` | L2 | ✔ | `serviceusage.services.get` | custom | none | control |
 | `services.list` | L2 | ✔ | `serviceusage.services.list` | custom | none | control |
+
+### gcp-spanner
+
+Spanner — `mcle-svc-gcp-spanner` — spec `specs/gcp/api/spanner.v1.json` (discovery, googleapis/google-api-go-client@630c9a7a1cf641faa51c4fc59c4117752d54ef04 (spanner/v1) @ v1), protocol `gcpRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `projects.instanceConfigOperations.list` | L0 | — | `spanner.instanceConfigOperations.list` | — | none | control |
+| `projects.instanceConfigs.create` | L0 | — | `spanner.instanceConfigs.create` | — | create | control |
+| `projects.instanceConfigs.delete` | L0 | — | `spanner.instanceConfigs.delete` | — | none | control |
+| `projects.instanceConfigs.get` | L1 | ✔ | `spanner.instanceConfigs.get` | custom | none | control |
+| `projects.instanceConfigs.list` | L1 | ✔ | `spanner.instanceConfigs.list` | custom | none | control |
+| `projects.instanceConfigs.operations.cancel` | L0 | — | `spanner.operations.cancel` | — | none | control |
+| `projects.instanceConfigs.operations.delete` | L0 | — | `spanner.operations.delete` | — | none | control |
+| `projects.instanceConfigs.operations.get` | L0 | — | `spanner.operations.get` | — | action | control |
+| `projects.instanceConfigs.operations.list` | L0 | — | `spanner.operations.list` | — | none | control |
+| `projects.instanceConfigs.patch` | L0 | — | `spanner.instanceConfigs.update` | — | update | control |
+| `projects.instanceConfigs.ssdCaches.operations.cancel` | L0 | — | `spanner.operations.cancel` | — | none | control |
+| `projects.instanceConfigs.ssdCaches.operations.delete` | L0 | — | `spanner.operations.delete` | — | none | control |
+| `projects.instanceConfigs.ssdCaches.operations.get` | L0 | — | `spanner.operations.get` | — | action | control |
+| `projects.instanceConfigs.ssdCaches.operations.list` | L0 | — | `spanner.operations.list` | — | none | control |
+| `projects.instances.backupOperations.list` | L0 | — | `spanner.backupOperations.list` | — | none | control |
+| `projects.instances.backups.copy` | L0 | — | `spanner.backups.copy` | — | action | control |
+| `projects.instances.backups.create` | L0 | — | `spanner.backups.create` | — | create | control |
+| `projects.instances.backups.delete` | L0 | — | `spanner.backups.delete` | — | none | control |
+| `projects.instances.backups.get` | L0 | — | `spanner.backups.get` | — | none | control |
+| `projects.instances.backups.getIamPolicy` | L0 | — | `spanner.backups.getIamPolicy` | — | none | control |
+| `projects.instances.backups.list` | L0 | — | `spanner.backups.list` | — | none | control |
+| `projects.instances.backups.operations.cancel` | L0 | — | `spanner.operations.cancel` | — | none | control |
+| `projects.instances.backups.operations.delete` | L0 | — | `spanner.operations.delete` | — | none | control |
+| `projects.instances.backups.operations.get` | L0 | — | `spanner.operations.get` | — | action | control |
+| `projects.instances.backups.operations.list` | L0 | — | `spanner.operations.list` | — | none | control |
+| `projects.instances.backups.patch` | L0 | — | `spanner.backups.update` | — | none | control |
+| `projects.instances.backups.setIamPolicy` | L0 | — | `spanner.backups.setIamPolicy` | — | none | control |
+| `projects.instances.backups.testIamPermissions` | L0 | — | `spanner.backups.testIamPermissions` | — | none | control |
+| `projects.instances.create` | L1 | ✔ | `spanner.instances.create` | custom | create | control |
+| `projects.instances.databaseOperations.list` | L0 | — | `spanner.databaseOperations.list` | — | none | control |
+| `projects.instances.databases.addSplitPoints` | L0 | — | `spanner.databases.addSplitPoints` | — | none | control |
+| `projects.instances.databases.backupSchedules.create` | L0 | — | `spanner.backupSchedules.create` | — | none | control |
+| `projects.instances.databases.backupSchedules.delete` | L0 | — | `spanner.backupSchedules.delete` | — | none | control |
+| `projects.instances.databases.backupSchedules.get` | L0 | — | `spanner.backupSchedules.get` | — | none | control |
+| `projects.instances.databases.backupSchedules.getIamPolicy` | L0 | — | `spanner.backupSchedules.getIamPolicy` | — | none | control |
+| `projects.instances.databases.backupSchedules.list` | L0 | — | `spanner.backupSchedules.list` | — | none | control |
+| `projects.instances.databases.backupSchedules.patch` | L0 | — | `spanner.backupSchedules.update` | — | none | control |
+| `projects.instances.databases.backupSchedules.setIamPolicy` | L0 | — | `spanner.backupSchedules.setIamPolicy` | — | none | control |
+| `projects.instances.databases.backupSchedules.testIamPermissions` | L0 | — | `spanner.backupSchedules.testIamPermissions` | — | none | control |
+| `projects.instances.databases.changequorum` | L0 | — | `spanner.databases.changequorum` | — | action | control |
+| `projects.instances.databases.create` | L1 | ✔ | `spanner.databases.create` | custom | create | control |
+| `projects.instances.databases.databaseRoles.list` | L0 | — | `spanner.databaseRoles.list` | — | none | control |
+| `projects.instances.databases.databaseRoles.testIamPermissions` | L0 | — | `spanner.databaseRoles.testIamPermissions` | — | none | control |
+| `projects.instances.databases.dropDatabase` | L1 | ✔ | `spanner.databases.drop` | custom | none | control |
+| `projects.instances.databases.get` | L1 | ✔ | `spanner.databases.get` | custom | none | control |
+| `projects.instances.databases.getDdl` | L1 | ✔ | `spanner.databases.getDdl` | custom | none | control |
+| `projects.instances.databases.getIamPolicy` | L1 | ✔ | `spanner.databases.getIamPolicy` | custom | none | control |
+| `projects.instances.databases.getScans` | L0 | — | `spanner.databases.getScans` | — | none | control |
+| `projects.instances.databases.list` | L1 | ✔ | `spanner.databases.list` | custom | none | control |
+| `projects.instances.databases.operations.cancel` | L0 | — | `spanner.operations.cancel` | — | none | control |
+| `projects.instances.databases.operations.delete` | L0 | — | `spanner.operations.delete` | — | none | control |
+| `projects.instances.databases.operations.get` | L1 | ✔ | `spanner.databaseOperations.get` | custom | action | control |
+| `projects.instances.databases.operations.list` | L0 | — | `spanner.operations.list` | — | none | control |
+| `projects.instances.databases.patch` | L0 | — | `spanner.databases.update` | — | update | control |
+| `projects.instances.databases.restore` | L0 | — | `spanner.databases.restore` | — | action | control |
+| `projects.instances.databases.sessions.adaptMessage` | L0 | — | `spanner.sessions.adaptMessage` | — | none | control |
+| `projects.instances.databases.sessions.adapter` | L0 | — | `spanner.sessions.adapter` | — | none | control |
+| `projects.instances.databases.sessions.batchCreate` | L1 | ✔ | `spanner.sessions.create` | custom | none | data |
+| `projects.instances.databases.sessions.batchWrite` | L1 | ✔ | `spanner.databases.write` | custom | none | data |
+| `projects.instances.databases.sessions.beginPartitionedDml` | L1 | ✔ | `spanner.databases.beginPartitionedDmlTransaction` | custom | none | data |
+| `projects.instances.databases.sessions.beginReadWrite` | L1 | ✔ | `spanner.databases.beginOrRollbackReadWriteTransaction` | custom | none | data |
+| `projects.instances.databases.sessions.beginTransaction` | L1 | ✔ | `spanner.databases.beginReadOnlyTransaction` | custom | none | data |
+| `projects.instances.databases.sessions.commit` | L1 | ✔ | `spanner.databases.write` | custom | none | data |
+| `projects.instances.databases.sessions.create` | L1 | ✔ | `spanner.sessions.create` | custom | none | data |
+| `projects.instances.databases.sessions.delete` | L1 | ✔ | `spanner.sessions.delete` | custom | none | data |
+| `projects.instances.databases.sessions.executeBatchDml` | L1 | ✔ | `spanner.databases.write` | custom | none | data |
+| `projects.instances.databases.sessions.executeSql` | L1 | ✔ | `spanner.databases.select` | custom | none | data |
+| `projects.instances.databases.sessions.executeStreamingSql` | L1 | ✔ | `spanner.databases.select` | custom | none | data |
+| `projects.instances.databases.sessions.get` | L1 | ✔ | `spanner.sessions.get` | custom | none | data |
+| `projects.instances.databases.sessions.list` | L1 | ✔ | `spanner.sessions.list` | custom | none | data |
+| `projects.instances.databases.sessions.partitionQuery` | L1 | ✔ | `spanner.databases.partitionQuery` | custom | none | data |
+| `projects.instances.databases.sessions.partitionRead` | L1 | ✔ | `spanner.databases.partitionRead` | custom | none | data |
+| `projects.instances.databases.sessions.read` | L1 | ✔ | `spanner.databases.read` | custom | none | data |
+| `projects.instances.databases.sessions.rollback` | L1 | ✔ | `spanner.databases.beginOrRollbackReadWriteTransaction` | custom | none | data |
+| `projects.instances.databases.sessions.streamingRead` | L1 | ✔ | `spanner.databases.read` | custom | none | data |
+| `projects.instances.databases.setIamPolicy` | L1 | ✔ | `spanner.databases.setIamPolicy` | custom | none | control |
+| `projects.instances.databases.testIamPermissions` | L1 | ✔ | `none:testIamPermissions` | custom | none | control |
+| `projects.instances.databases.updateDdl` | L1 | ✔ | `spanner.databases.updateDdl` | custom | action | control |
+| `projects.instances.delete` | L1 | ✔ | `spanner.instances.delete` | custom | none | control |
+| `projects.instances.get` | L1 | ✔ | `spanner.instances.get` | custom | none | control |
+| `projects.instances.getIamPolicy` | L1 | ✔ | `spanner.instances.getIamPolicy` | custom | none | control |
+| `projects.instances.instancePartitionOperations.list` | L0 | — | `spanner.instancePartitionOperations.list` | — | none | control |
+| `projects.instances.instancePartitions.create` | L0 | — | `spanner.instancePartitions.create` | — | create | control |
+| `projects.instances.instancePartitions.delete` | L0 | — | `spanner.instancePartitions.delete` | — | none | control |
+| `projects.instances.instancePartitions.get` | L0 | — | `spanner.instancePartitions.get` | — | none | control |
+| `projects.instances.instancePartitions.list` | L0 | — | `spanner.instancePartitions.list` | — | none | control |
+| `projects.instances.instancePartitions.operations.cancel` | L0 | — | `spanner.operations.cancel` | — | none | control |
+| `projects.instances.instancePartitions.operations.delete` | L0 | — | `spanner.operations.delete` | — | none | control |
+| `projects.instances.instancePartitions.operations.get` | L0 | — | `spanner.operations.get` | — | action | control |
+| `projects.instances.instancePartitions.operations.list` | L0 | — | `spanner.operations.list` | — | none | control |
+| `projects.instances.instancePartitions.patch` | L0 | — | `spanner.instancePartitions.update` | — | update | control |
+| `projects.instances.list` | L1 | ✔ | `spanner.instances.list` | custom | none | control |
+| `projects.instances.move` | L0 | — | `spanner.instances.move` | — | action | control |
+| `projects.instances.operations.cancel` | L0 | — | `spanner.operations.cancel` | — | none | control |
+| `projects.instances.operations.delete` | L0 | — | `spanner.operations.delete` | — | none | control |
+| `projects.instances.operations.get` | L1 | ✔ | `spanner.instanceOperations.get` | custom | action | control |
+| `projects.instances.operations.list` | L0 | — | `spanner.operations.list` | — | none | control |
+| `projects.instances.patch` | L1 | ✔ | `spanner.instances.update` | custom | update | control |
+| `projects.instances.setIamPolicy` | L1 | ✔ | `spanner.instances.setIamPolicy` | custom | none | control |
+| `projects.instances.testIamPermissions` | L1 | ✔ | `none:testIamPermissions` | custom | none | control |
+| `scans.list` | L0 | — | `spanner.scans.list` | — | none | control |
 
 ### gcp-sql
 

@@ -6,7 +6,7 @@ pub mod gen;
 mod admin;
 mod data;
 
-use mcle_cloud_gcp::emulator;
+use mcle_cloud_gcp::emulator::{self, Records};
 use mcle_engine_crud::CrudEngine;
 use mcle_engine_dbserver::{DbServers, Endpoint, Engine, Spec};
 use mcle_engine_upstream::Grpc;
@@ -22,7 +22,7 @@ use std::sync::{Arc, Mutex, OnceLock};
 /// Bigtable: administration is MCLE's own state, rows live in Google's emulator.
 pub struct Bigtable {
     host: Host,
-    store: CrudEngine,
+    records: Records,
     descriptors: Option<&'static GrpcDescriptors>,
     grpc: OnceLock<Result<Grpc, String>>,
     /// The tables created on the emulator: what a client calls each, and what the emulator does.
@@ -32,15 +32,11 @@ pub struct Bigtable {
 pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
     Arc::new(Bigtable {
         host: host.clone(),
-        store: CrudEngine::new(host),
+        records: Records(CrudEngine::new(host)),
         descriptors: adapter.grpc(),
         grpc: OnceLock::new(),
         tracked: Mutex::default(),
     })
-}
-
-fn not_found(what: &str, name: &str) -> CloudError {
-    CloudError::new(ErrorKind::NotFound, format!("{what} {name} was not found."))
 }
 
 fn invalid(message: impl Into<String>) -> CloudError {

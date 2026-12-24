@@ -10,6 +10,7 @@ bytes.workspace = true
 serde.workspace = true
 base64.workspace = true
 serde_json.workspace = true
+mcle-engine-crud.workspace = true
 mcle-engine-dbserver.workspace = true
 mcle-engine-workflow.workspace = true
 saphyr-parser.workspace = true
