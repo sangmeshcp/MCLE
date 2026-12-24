@@ -70,10 +70,17 @@ pub struct Served {
     pub body: Bytes,
 }
 
-/// Where the output of containers goes.
+/// What a facade is told about its workload's instances.
 #[async_trait::async_trait]
-pub trait LogSink: Send + Sync + 'static {
-    async fn write(&self, instance: &str, container: &str, lines: Vec<String>);
+pub trait Observer: Send + Sync + 'static {
+    async fn log(&self, instance: &str, container: &str, lines: Vec<String>) {
+        let _ = (instance, container, lines);
+    }
+
+    /// An instance of the current revision stopped, by itself or through [`Compute::stop`].
+    async fn stopped(&self, status: &InstanceStatus) {
+        let _ = status;
+    }
 }
 
 #[derive(Clone, Default)]
@@ -87,7 +94,7 @@ pub struct WorkloadSpec {
     pub served: Vec<Served>,
     /// Applying another revision replaces the running instances.
     pub revision: String,
-    pub logs: Option<Arc<dyn LogSink>>,
+    pub observer: Option<Arc<dyn Observer>>,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -628,15 +635,13 @@ async fn supervise(shared: Weak<Shared>, k: Key, generation: u64) {
     }
 }
 
-/// Records how an instance ended.
-fn ended(s: &Shared, k: &Key, generation: u64, id: &str, exit: Exit) {
+/// Records how an instance ended; `None` when its workload has been replaced or removed.
+fn ended(s: &Shared, k: &Key, generation: u64, id: &str, exit: Exit) -> Option<InstanceStatus> {
     let mut work = lock(&s.work);
-    let Some(w) = work.get_mut(k).filter(|w| w.generation == generation) else {
-        return;
-    };
-    let Some(at) = w.live.iter().position(|l| l.status.id == id) else {
-        return;
-    };
+    let w = work
+        .get_mut(k)
+        .filter(|w| w.generation == generation && marked(s, k, generation))?;
+    let at = w.live.iter().position(|l| l.status.id == id)?;
     let live = w.live.remove(at);
     let mut status = live.status;
     status.phase = Phase::Stopped;
@@ -669,10 +674,11 @@ fn ended(s: &Shared, k: &Key, generation: u64, id: &str, exit: Exit) {
             _ => w.failed += 1,
         }
     }
-    w.history.push_back(status);
+    w.history.push_back(status.clone());
     while w.history.len() > HISTORY {
         w.history.pop_front();
     }
+    Some(status)
 }
 
 #[derive(Default)]
@@ -724,7 +730,11 @@ async fn instance(
     for task in helpers.into_iter().chain(logs) {
         task.abort();
     }
-    ended(&s, &k, generation, &id, exit);
+    if let Some(status) = ended(&s, &k, generation, &id, exit) {
+        if let Some(observer) = &spec.observer {
+            observer.stopped(&status).await;
+        }
+    }
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -807,7 +817,7 @@ async fn run_instance(
         host.set_address(&first, ip);
         address.send_replace(Some(ip));
     }
-    if let Some(sink) = &spec.logs {
+    if let Some(sink) = &spec.observer {
         for (cid, c) in started.iter().zip(&spec.containers) {
             logs.push(follow(host, cid, id, &c.name, sink.clone()));
         }
@@ -876,7 +886,7 @@ fn follow(
     container: &str,
     instance: &str,
     name: &str,
-    sink: Arc<dyn LogSink>,
+    sink: Arc<dyn Observer>,
 ) -> tokio::task::JoinHandle<()> {
     let child = host.backend().follow(container);
     let (instance, name) = (instance.to_string(), name.to_string());
@@ -916,7 +926,7 @@ fn follow(
                     Err(_) => break,
                 }
             }
-            sink.write(&instance, &name, lines).await;
+            sink.log(&instance, &name, lines).await;
         }
     })
 }
@@ -958,10 +968,7 @@ async fn answer(mut stream: TcpStream, path: &str, body: &[u8]) -> std::io::Resu
         head.extend_from_slice(chunk.get(..n).unwrap_or_default());
     }
     let line = String::from_utf8_lossy(&head);
-    let found = line
-        .split_whitespace()
-        .take(2)
-        .eq(["GET", path]);
+    let found = line.split_whitespace().take(2).eq(["GET", path]);
     let (status, body) = if found {
         ("200 OK", body)
     } else {

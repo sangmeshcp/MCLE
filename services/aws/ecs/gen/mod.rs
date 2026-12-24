@@ -10,7 +10,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     name: "ecs",
     display: "Elastic Container Service",
     tier: Tier::T0,
-    engines: &["crud"],
+    engines: &["crud", "compute"],
     protocol: "awsJson1_1",
     signing_name: "ecs",
 };
@@ -77,37 +77,62 @@ pub mod op {
     pub const LIST_TASK_DEFINITION_FAMILIES: OpId = OpId(57);
     pub const LIST_TASK_DEFINITIONS: OpId = OpId(58);
     pub const LIST_TASKS: OpId = OpId(59);
-    pub const PUT_ACCOUNT_SETTING: OpId = OpId(60);
-    pub const PUT_ACCOUNT_SETTING_DEFAULT: OpId = OpId(61);
-    pub const PUT_ATTRIBUTES: OpId = OpId(62);
-    pub const PUT_CLUSTER_CAPACITY_PROVIDERS: OpId = OpId(63);
-    pub const REGISTER_CONTAINER_INSTANCE: OpId = OpId(64);
-    pub const REGISTER_DAEMON_TASK_DEFINITION: OpId = OpId(65);
-    pub const REGISTER_TASK_DEFINITION: OpId = OpId(66);
-    pub const RUN_TASK: OpId = OpId(67);
-    pub const START_TASK: OpId = OpId(68);
-    pub const STOP_SERVICE_DEPLOYMENT: OpId = OpId(69);
-    pub const STOP_TASK: OpId = OpId(70);
-    pub const SUBMIT_ATTACHMENT_STATE_CHANGES: OpId = OpId(71);
-    pub const SUBMIT_CONTAINER_STATE_CHANGE: OpId = OpId(72);
-    pub const SUBMIT_TASK_STATE_CHANGE: OpId = OpId(73);
-    pub const TAG_RESOURCE: OpId = OpId(74);
-    pub const UNTAG_RESOURCE: OpId = OpId(75);
-    pub const UPDATE_CAPACITY_PROVIDER: OpId = OpId(76);
-    pub const UPDATE_CLUSTER: OpId = OpId(77);
-    pub const UPDATE_CLUSTER_SETTINGS: OpId = OpId(78);
-    pub const UPDATE_CONTAINER_AGENT: OpId = OpId(79);
-    pub const UPDATE_CONTAINER_INSTANCES_STATE: OpId = OpId(80);
-    pub const UPDATE_DAEMON: OpId = OpId(81);
-    pub const UPDATE_EXPRESS_GATEWAY_SERVICE: OpId = OpId(82);
-    pub const UPDATE_GATEWAY: OpId = OpId(83);
-    pub const UPDATE_SERVICE: OpId = OpId(84);
-    pub const UPDATE_SERVICE_PRIMARY_TASK_SET: OpId = OpId(85);
-    pub const UPDATE_TASK_PROTECTION: OpId = OpId(86);
-    pub const UPDATE_TASK_SET: OpId = OpId(87);
+    pub const MCLE_CHECK_PASS_ROLE: OpId = OpId(60);
+    pub const PUT_ACCOUNT_SETTING: OpId = OpId(61);
+    pub const PUT_ACCOUNT_SETTING_DEFAULT: OpId = OpId(62);
+    pub const PUT_ATTRIBUTES: OpId = OpId(63);
+    pub const PUT_CLUSTER_CAPACITY_PROVIDERS: OpId = OpId(64);
+    pub const REGISTER_CONTAINER_INSTANCE: OpId = OpId(65);
+    pub const REGISTER_DAEMON_TASK_DEFINITION: OpId = OpId(66);
+    pub const REGISTER_TASK_DEFINITION: OpId = OpId(67);
+    pub const RUN_TASK: OpId = OpId(68);
+    pub const START_TASK: OpId = OpId(69);
+    pub const STOP_SERVICE_DEPLOYMENT: OpId = OpId(70);
+    pub const STOP_TASK: OpId = OpId(71);
+    pub const SUBMIT_ATTACHMENT_STATE_CHANGES: OpId = OpId(72);
+    pub const SUBMIT_CONTAINER_STATE_CHANGE: OpId = OpId(73);
+    pub const SUBMIT_TASK_STATE_CHANGE: OpId = OpId(74);
+    pub const TAG_RESOURCE: OpId = OpId(75);
+    pub const UNTAG_RESOURCE: OpId = OpId(76);
+    pub const UPDATE_CAPACITY_PROVIDER: OpId = OpId(77);
+    pub const UPDATE_CLUSTER: OpId = OpId(78);
+    pub const UPDATE_CLUSTER_SETTINGS: OpId = OpId(79);
+    pub const UPDATE_CONTAINER_AGENT: OpId = OpId(80);
+    pub const UPDATE_CONTAINER_INSTANCES_STATE: OpId = OpId(81);
+    pub const UPDATE_DAEMON: OpId = OpId(82);
+    pub const UPDATE_EXPRESS_GATEWAY_SERVICE: OpId = OpId(83);
+    pub const UPDATE_GATEWAY: OpId = OpId(84);
+    pub const UPDATE_SERVICE: OpId = OpId(85);
+    pub const UPDATE_SERVICE_PRIMARY_TASK_SET: OpId = OpId(86);
+    pub const UPDATE_TASK_PROTECTION: OpId = OpId(87);
+    pub const UPDATE_TASK_SET: OpId = OpId(88);
 }
 
-const PERMISSIONS_0: &[Permission] = &[
+const PERMISSIONS_0: &[Permission] = &[Permission {
+    action: IamAction("ecs:CreateService"),
+    resource: "service/{cluster}/{serviceName}",
+    check: Check::Always,
+    context: &[],
+}];
+const PERMISSIONS_1: &[Permission] = &[Permission {
+    action: IamAction("ecs:DescribeServices"),
+    resource: "service/{cluster}/{services[]}",
+    check: Check::Always,
+    context: &[],
+}];
+const PERMISSIONS_2: &[Permission] = &[Permission {
+    action: IamAction("ecs:DescribeTasks"),
+    resource: "task/{cluster}/{tasks[]}",
+    check: Check::Always,
+    context: &[],
+}];
+const PERMISSIONS_3: &[Permission] = &[Permission {
+    action: IamAction("iam:PassRole"),
+    resource: "{RoleArn}",
+    check: Check::Always,
+    context: &[("iam:PassedToService", "ecs-tasks.amazonaws.com")],
+}];
+const PERMISSIONS_4: &[Permission] = &[
     Permission {
         action: IamAction("ecs:RegisterTaskDefinition"),
         resource: "task-definition/{family}:*",
@@ -127,7 +152,7 @@ const PERMISSIONS_0: &[Permission] = &[
         context: &[("iam:PassedToService", "ecs-tasks.amazonaws.com")],
     },
 ];
-const PERMISSIONS_1: &[Permission] = &[
+const PERMISSIONS_5: &[Permission] = &[
     Permission {
         action: IamAction("ecs:RunTask"),
         resource: "task-definition/{taskDefinition}",
@@ -147,7 +172,7 @@ const PERMISSIONS_1: &[Permission] = &[
         context: &[("iam:PassedToService", "ecs-tasks.amazonaws.com")],
     },
 ];
-const PERMISSIONS_2: &[Permission] = &[
+const PERMISSIONS_6: &[Permission] = &[
     Permission {
         action: IamAction("ecs:StartTask"),
         resource: "task-definition/{taskDefinition}",
@@ -167,7 +192,7 @@ const PERMISSIONS_2: &[Permission] = &[
         context: &[("iam:PassedToService", "ecs-tasks.amazonaws.com")],
     },
 ];
-pub static OPS: [OpMeta; 88] = [
+pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "AssociateGatewayWithCluster",
         iam_action: IamAction("ecs:AssociateGatewayWithCluster"),
@@ -258,14 +283,14 @@ pub static OPS: [OpMeta; 88] = [
     OpMeta {
         name: "CreateService",
         iam_action: IamAction("ecs:CreateService"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("service/{cluster}/{serviceName}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
-        permissions: &[],
+        permissions: PERMISSIONS_0,
     },
     OpMeta {
         name: "CreateTaskSet",
@@ -381,8 +406,8 @@ pub static OPS: [OpMeta; 88] = [
     OpMeta {
         name: "DeleteService",
         iam_action: IamAction("ecs:DeleteService"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("service/{cluster}/{service}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -603,14 +628,14 @@ pub static OPS: [OpMeta; 88] = [
     OpMeta {
         name: "DescribeServices",
         iam_action: IamAction("ecs:DescribeServices"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("service/{cluster}/*"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
-        permissions: &[],
+        permissions: PERMISSIONS_1,
     },
     OpMeta {
         name: "DescribeTaskDefinition",
@@ -642,14 +667,14 @@ pub static OPS: [OpMeta; 88] = [
     OpMeta {
         name: "DescribeTasks",
         iam_action: IamAction("ecs:DescribeTasks"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("task/{cluster}/*"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
-        permissions: &[],
+        permissions: PERMISSIONS_2,
     },
     OpMeta {
         name: "DisassociateGatewayFromCluster",
@@ -835,7 +860,7 @@ pub static OPS: [OpMeta; 88] = [
         name: "ListServices",
         iam_action: IamAction("ecs:ListServices"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -901,13 +926,25 @@ pub static OPS: [OpMeta; 88] = [
         name: "ListTasks",
         iam_action: IamAction("ecs:ListTasks"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
         permissions: &[],
+    },
+    OpMeta {
+        name: "McleCheckPassRole",
+        iam_action: IamAction("iam:PassRole"),
+        resource: ResourceExtractor::Template("{RoleArn}"),
+        level: FidelityLevel::L1,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: PERMISSIONS_3,
     },
     OpMeta {
         name: "PutAccountSetting",
@@ -994,19 +1031,19 @@ pub static OPS: [OpMeta; 88] = [
             resource: "task_definition",
             verb: CrudVerb::Create,
         }),
-        permissions: PERMISSIONS_0,
+        permissions: PERMISSIONS_4,
     },
     OpMeta {
         name: "RunTask",
         iam_action: IamAction("ecs:RunTask"),
         resource: ResourceExtractor::Template("task-definition/{taskDefinition}"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Token("clientToken"),
         plane: Plane::Control,
         crud: None,
-        permissions: PERMISSIONS_1,
+        permissions: PERMISSIONS_5,
     },
     OpMeta {
         name: "StartTask",
@@ -1018,7 +1055,7 @@ pub static OPS: [OpMeta; 88] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
-        permissions: PERMISSIONS_2,
+        permissions: PERMISSIONS_6,
     },
     OpMeta {
         name: "StopServiceDeployment",
@@ -1035,8 +1072,8 @@ pub static OPS: [OpMeta; 88] = [
     OpMeta {
         name: "StopTask",
         iam_action: IamAction("ecs:StopTask"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("task/{cluster}/{task}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1206,8 +1243,8 @@ pub static OPS: [OpMeta; 88] = [
     OpMeta {
         name: "UpdateService",
         iam_action: IamAction("ecs:UpdateService"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("service/{cluster}/{service}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1550,136 +1587,144 @@ pub static ROUTES: RouteTable = RouteTable {
         },
         Route {
             op: OpId(60),
-            matcher: RouteMatch::Target("AmazonEC2ContainerServiceV20141113.PutAccountSetting"),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/_mcle-ecs/check-pass-role",
+                query: &[],
+            },
         },
         Route {
             op: OpId(61),
+            matcher: RouteMatch::Target("AmazonEC2ContainerServiceV20141113.PutAccountSetting"),
+        },
+        Route {
+            op: OpId(62),
             matcher: RouteMatch::Target(
                 "AmazonEC2ContainerServiceV20141113.PutAccountSettingDefault",
             ),
         },
         Route {
-            op: OpId(62),
+            op: OpId(63),
             matcher: RouteMatch::Target("AmazonEC2ContainerServiceV20141113.PutAttributes"),
         },
         Route {
-            op: OpId(63),
+            op: OpId(64),
             matcher: RouteMatch::Target(
                 "AmazonEC2ContainerServiceV20141113.PutClusterCapacityProviders",
             ),
         },
         Route {
-            op: OpId(64),
+            op: OpId(65),
             matcher: RouteMatch::Target(
                 "AmazonEC2ContainerServiceV20141113.RegisterContainerInstance",
             ),
         },
         Route {
-            op: OpId(65),
+            op: OpId(66),
             matcher: RouteMatch::Target(
                 "AmazonEC2ContainerServiceV20141113.RegisterDaemonTaskDefinition",
             ),
         },
         Route {
-            op: OpId(66),
+            op: OpId(67),
             matcher: RouteMatch::Target(
                 "AmazonEC2ContainerServiceV20141113.RegisterTaskDefinition",
             ),
         },
         Route {
-            op: OpId(67),
+            op: OpId(68),
             matcher: RouteMatch::Target("AmazonEC2ContainerServiceV20141113.RunTask"),
         },
         Route {
-            op: OpId(68),
+            op: OpId(69),
             matcher: RouteMatch::Target("AmazonEC2ContainerServiceV20141113.StartTask"),
         },
         Route {
-            op: OpId(69),
+            op: OpId(70),
             matcher: RouteMatch::Target("AmazonEC2ContainerServiceV20141113.StopServiceDeployment"),
         },
         Route {
-            op: OpId(70),
+            op: OpId(71),
             matcher: RouteMatch::Target("AmazonEC2ContainerServiceV20141113.StopTask"),
         },
         Route {
-            op: OpId(71),
+            op: OpId(72),
             matcher: RouteMatch::Target(
                 "AmazonEC2ContainerServiceV20141113.SubmitAttachmentStateChanges",
             ),
         },
         Route {
-            op: OpId(72),
+            op: OpId(73),
             matcher: RouteMatch::Target(
                 "AmazonEC2ContainerServiceV20141113.SubmitContainerStateChange",
             ),
         },
         Route {
-            op: OpId(73),
+            op: OpId(74),
             matcher: RouteMatch::Target("AmazonEC2ContainerServiceV20141113.SubmitTaskStateChange"),
         },
         Route {
-            op: OpId(74),
+            op: OpId(75),
             matcher: RouteMatch::Target("AmazonEC2ContainerServiceV20141113.TagResource"),
         },
         Route {
-            op: OpId(75),
+            op: OpId(76),
             matcher: RouteMatch::Target("AmazonEC2ContainerServiceV20141113.UntagResource"),
         },
         Route {
-            op: OpId(76),
+            op: OpId(77),
             matcher: RouteMatch::Target(
                 "AmazonEC2ContainerServiceV20141113.UpdateCapacityProvider",
             ),
         },
         Route {
-            op: OpId(77),
+            op: OpId(78),
             matcher: RouteMatch::Target("AmazonEC2ContainerServiceV20141113.UpdateCluster"),
         },
         Route {
-            op: OpId(78),
+            op: OpId(79),
             matcher: RouteMatch::Target("AmazonEC2ContainerServiceV20141113.UpdateClusterSettings"),
         },
         Route {
-            op: OpId(79),
+            op: OpId(80),
             matcher: RouteMatch::Target("AmazonEC2ContainerServiceV20141113.UpdateContainerAgent"),
         },
         Route {
-            op: OpId(80),
+            op: OpId(81),
             matcher: RouteMatch::Target(
                 "AmazonEC2ContainerServiceV20141113.UpdateContainerInstancesState",
             ),
         },
         Route {
-            op: OpId(81),
+            op: OpId(82),
             matcher: RouteMatch::Target("AmazonEC2ContainerServiceV20141113.UpdateDaemon"),
         },
         Route {
-            op: OpId(82),
+            op: OpId(83),
             matcher: RouteMatch::Target(
                 "AmazonEC2ContainerServiceV20141113.UpdateExpressGatewayService",
             ),
         },
         Route {
-            op: OpId(83),
+            op: OpId(84),
             matcher: RouteMatch::Target("AmazonEC2ContainerServiceV20141113.UpdateGateway"),
         },
         Route {
-            op: OpId(84),
+            op: OpId(85),
             matcher: RouteMatch::Target("AmazonEC2ContainerServiceV20141113.UpdateService"),
         },
         Route {
-            op: OpId(85),
+            op: OpId(86),
             matcher: RouteMatch::Target(
                 "AmazonEC2ContainerServiceV20141113.UpdateServicePrimaryTaskSet",
             ),
         },
         Route {
-            op: OpId(86),
+            op: OpId(87),
             matcher: RouteMatch::Target("AmazonEC2ContainerServiceV20141113.UpdateTaskProtection"),
         },
         Route {
-            op: OpId(87),
+            op: OpId(88),
             matcher: RouteMatch::Target("AmazonEC2ContainerServiceV20141113.UpdateTaskSet"),
         },
     ],

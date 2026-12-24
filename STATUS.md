@@ -30,7 +30,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [DynamoDB Streams](#aws-dynamodbstreams) | T0 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
 | aws | [EC2](#aws-ec2) | T0 | custom | 869 | 793 | 0 | 76 | 0 | 869/869 |
 | aws | [Elastic Container Registry](#aws-ecr) | T0 | custom | 62 | 40 | 0 | 22 | 0 | 62/62 |
-| aws | [Elastic Container Service](#aws-ecs) | T0 | generic | 88 | 79 | 0 | 9 | 0 | 88/88 |
+| aws | [Elastic Container Service](#aws-ecs) | T0 | custom | 89 | 70 | 1 | 18 | 0 | 89/89 |
 | aws | [Elastic Kubernetes Service](#aws-eks) | T1 | custom | 70 | 29 | 0 | 41 | 0 | 70/70 |
 | aws | [ElastiCache](#aws-elasticache) | T0 | custom | 77 | 41 | 0 | 36 | 0 | 77/77 |
 | aws | [Elastic Load Balancing v2](#aws-elbv2) | T0 | custom | 51 | 28 | 0 | 23 | 0 | 51/51 |
@@ -2456,7 +2456,7 @@ Elastic Container Service — `mcle-svc-aws-ecs` — spec `specs/aws/api/ecs.jso
 | `CreateDaemon` | L0 | — | `ecs:CreateDaemon` | — | none | control |
 | `CreateExpressGatewayService` | L0 | — | `ecs:CreateExpressGatewayService` | — | none | control |
 | `CreateGateway` | L0 | — | `ecs:CreateGateway` | — | none | control |
-| `CreateService` | L0 | — | `ecs:CreateService` | — | none | control |
+| `CreateService` | L2 | ✔ | `ecs:CreateService` | custom | none | control |
 | `CreateTaskSet` | L0 | — | `ecs:CreateTaskSet` | — | none | control |
 | `DeleteAccountSetting` | L0 | — | `ecs:DeleteAccountSetting` | — | none | control |
 | `DeleteAttributes` | L0 | — | `ecs:DeleteAttributes` | — | none | control |
@@ -2466,7 +2466,7 @@ Elastic Container Service — `mcle-svc-aws-ecs` — spec `specs/aws/api/ecs.jso
 | `DeleteDaemonTaskDefinition` | L0 | — | `ecs:DeleteDaemonTaskDefinition` | — | none | control |
 | `DeleteExpressGatewayService` | L0 | — | `ecs:DeleteExpressGatewayService` | — | none | control |
 | `DeleteGateway` | L0 | — | `ecs:DeleteGateway` | — | none | control |
-| `DeleteService` | L0 | — | `ecs:DeleteService` | — | none | control |
+| `DeleteService` | L2 | ✔ | `ecs:DeleteService` | custom | none | control |
 | `DeleteTaskDefinitions` | L0 | — | `ecs:DeleteTaskDefinitions` | — | none | control |
 | `DeleteTaskSet` | L0 | — | `ecs:DeleteTaskSet` | — | none | control |
 | `DeregisterContainerInstance` | L0 | — | `ecs:DeregisterContainerInstance` | — | none | control |
@@ -2484,10 +2484,10 @@ Elastic Container Service — `mcle-svc-aws-ecs` — spec `specs/aws/api/ecs.jso
 | `DescribeGatewayRoute` | L0 | — | `ecs:DescribeGatewayRoute` | — | none | control |
 | `DescribeServiceDeployments` | L0 | — | `ecs:DescribeServiceDeployments` | — | none | control |
 | `DescribeServiceRevisions` | L0 | — | `ecs:DescribeServiceRevisions` | — | none | control |
-| `DescribeServices` | L0 | — | `ecs:DescribeServices` | — | none | control |
+| `DescribeServices` | L2 | ✔ | `ecs:DescribeServices` | custom | none | control |
 | `DescribeTaskDefinition` | L2 | ✔ | `ecs:DescribeTaskDefinition` | task_definition:Read | none | control |
 | `DescribeTaskSets` | L0 | — | `ecs:DescribeTaskSets` | — | none | control |
-| `DescribeTasks` | L0 | — | `ecs:DescribeTasks` | — | none | control |
+| `DescribeTasks` | L2 | ✔ | `ecs:DescribeTasks` | custom | none | control |
 | `DisassociateGatewayFromCluster` | L0 | — | `ecs:DisassociateGatewayFromCluster` | — | none | control |
 | `DiscoverPollEndpoint` | L0 | — | `ecs:DiscoverPollEndpoint` | — | none | control |
 | `ExecuteCommand` | L0 | — | `ecs:ExecuteCommand` | — | none | control |
@@ -2503,12 +2503,13 @@ Elastic Container Service — `mcle-svc-aws-ecs` — spec `specs/aws/api/ecs.jso
 | `ListGatewayRoutes` | L0 | — | `ecs:ListGatewayRoutes` | — | none | control |
 | `ListGateways` | L0 | — | `ecs:ListGateways` | — | none | control |
 | `ListServiceDeployments` | L0 | — | `ecs:ListServiceDeployments` | — | none | control |
-| `ListServices` | L0 | — | `ecs:ListServices` | — | none | control |
+| `ListServices` | L2 | ✔ | `ecs:ListServices` | custom | none | control |
 | `ListServicesByNamespace` | L0 | — | `ecs:ListServicesByNamespace` | — | none | control |
 | `ListTagsForResource` | L2 | ✔ | `ecs:ListTagsForResource` | cluster:Read | none | control |
 | `ListTaskDefinitionFamilies` | L0 | — | `ecs:ListTaskDefinitionFamilies` | — | none | control |
 | `ListTaskDefinitions` | L2 | ✔ | `ecs:ListTaskDefinitions` | task_definition:List | none | control |
-| `ListTasks` | L0 | — | `ecs:ListTasks` | — | none | control |
+| `ListTasks` | L2 | ✔ | `ecs:ListTasks` | custom | none | control |
+| `McleCheckPassRole` | L1 | ✔ | `iam:PassRole` | custom | none | control |
 | `PutAccountSetting` | L0 | — | `ecs:PutAccountSetting` | — | none | control |
 | `PutAccountSettingDefault` | L0 | — | `ecs:PutAccountSettingDefault` | — | none | control |
 | `PutAttributes` | L0 | — | `ecs:PutAttributes` | — | none | control |
@@ -2516,10 +2517,10 @@ Elastic Container Service — `mcle-svc-aws-ecs` — spec `specs/aws/api/ecs.jso
 | `RegisterContainerInstance` | L0 | — | `ecs:RegisterContainerInstance` | — | none | control |
 | `RegisterDaemonTaskDefinition` | L0 | — | `ecs:RegisterDaemonTaskDefinition` | — | none | control |
 | `RegisterTaskDefinition` | L2 | ✔ | `ecs:RegisterTaskDefinition` | task_definition:Create | none | control |
-| `RunTask` | L0 | — | `ecs:RunTask` | — | none | control |
+| `RunTask` | L2 | ✔ | `ecs:RunTask` | custom | none | control |
 | `StartTask` | L0 | — | `ecs:StartTask` | — | none | control |
 | `StopServiceDeployment` | L0 | — | `ecs:StopServiceDeployment` | — | none | control |
-| `StopTask` | L0 | — | `ecs:StopTask` | — | none | control |
+| `StopTask` | L2 | ✔ | `ecs:StopTask` | custom | none | control |
 | `SubmitAttachmentStateChanges` | L0 | — | `ecs:SubmitAttachmentStateChanges` | — | none | control |
 | `SubmitContainerStateChange` | L0 | — | `ecs:SubmitContainerStateChange` | — | none | control |
 | `SubmitTaskStateChange` | L0 | — | `ecs:SubmitTaskStateChange` | — | none | control |
@@ -2533,7 +2534,7 @@ Elastic Container Service — `mcle-svc-aws-ecs` — spec `specs/aws/api/ecs.jso
 | `UpdateDaemon` | L0 | — | `ecs:UpdateDaemon` | — | none | control |
 | `UpdateExpressGatewayService` | L0 | — | `ecs:UpdateExpressGatewayService` | — | none | control |
 | `UpdateGateway` | L0 | — | `ecs:UpdateGateway` | — | none | control |
-| `UpdateService` | L0 | — | `ecs:UpdateService` | — | none | control |
+| `UpdateService` | L2 | ✔ | `ecs:UpdateService` | custom | none | control |
 | `UpdateServicePrimaryTaskSet` | L0 | — | `ecs:UpdateServicePrimaryTaskSet` | — | none | control |
 | `UpdateTaskProtection` | L0 | — | `ecs:UpdateTaskProtection` | — | none | control |
 | `UpdateTaskSet` | L0 | — | `ecs:UpdateTaskSet` | — | none | control |

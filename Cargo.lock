@@ -2295,12 +2295,14 @@ version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-aws",
+ "mcle-engine-compute",
  "mcle-engine-crud",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
  "serde_json",
  "tokio",
+ "tracing",
 ]
 
 [[package]]
@@ -2408,6 +2410,7 @@ dependencies = [
  "async-trait",
  "bytes",
  "mcle-cloud-aws",
+ "mcle-engine-compute",
  "mcle-engine-crud",
  "mcle-runtime",
  "mcle-sdk",

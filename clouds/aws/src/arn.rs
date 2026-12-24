@@ -41,6 +41,42 @@ pub fn resource_arn(action: &str, scope: &Scope, named: &str) -> Option<String> 
     })
 }
 
+/// Services and tasks are `kind/cluster/name`, and each part of a request may be a name or an
+/// ARN; a request that names no cluster means `default`. A task definition without a revision
+/// stands for any revision of its family.
+fn ecs(account: &str, region: &str, named: &str) -> Option<String> {
+    let base = |rest: String| format!("arn:aws:ecs:{region}:{account}:{rest}");
+    let (kind, rest) = named.split_once('/')?;
+    match kind {
+        "service" | "task" => {
+            // An ARN of the service or task itself names its cluster.
+            if let Some(arn) = rest
+                .rfind("arn:")
+                .and_then(|i| rest.get(i..))
+                .filter(|a| a.contains(&format!(":{kind}/")))
+            {
+                return Some(arn.to_string());
+            }
+            let cluster = match rest.split_once("cluster/") {
+                Some((_, after)) => after.split('/').next(),
+                None if rest.starts_with("arn:") => None,
+                None => rest.split('/').next(),
+            };
+            let name = rest.rsplit('/').next()?;
+            let cluster = match cluster {
+                None => return None,
+                Some("*" | "") => "default",
+                Some(c) => c,
+            };
+            Some(base(format!("{kind}/{cluster}/{name}")))
+        }
+        "task-definition" if !rest.starts_with("arn:") && !rest.contains([':', '*']) => {
+            Some(base(format!("task-definition/{rest}:*")))
+        }
+        _ => None,
+    }
+}
+
 fn one(service: &str, account: &str, region: &str, named: &str) -> String {
     // A sender may be sent as `Display Name <address>`; the identity is the address.
     let sender;
@@ -59,6 +95,11 @@ fn one(service: &str, account: &str, region: &str, named: &str) -> String {
             Some(m) => format!("arn:aws:bedrock:{region}::foundation-model/{}", m.id),
             None => one(service, account, region, &format!("model/{model}")),
         };
+    }
+    if service == "ecs" {
+        if let Some(arn) = ecs(account, region, named) {
+            return arn;
+        }
     }
     // The parameter may itself be an ARN, behind the `kind/` the template put in front of it.
     // An S3 key can contain anything, so S3 is never read that way.

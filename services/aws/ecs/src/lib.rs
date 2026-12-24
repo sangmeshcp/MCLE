@@ -3,11 +3,14 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod spec;
+mod tasks;
+
 use mcle_engine_crud::{CrudEngine, GenericCrudFacade, NoShaper};
 use mcle_sdk::crud::{CrudRecord, CrudTarget};
 use mcle_sdk::{
     Body, CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext,
-    RouteTable, Scope, ServiceFacade, ServiceManifest,
+    RouteTable, SandboxId, Scope, ServiceFacade, ServiceManifest,
 };
 use serde_json::{json, Map, Value};
 use std::sync::Arc;
@@ -25,7 +28,7 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
     let shaper = adapter
         .crud_shaper(gen::MANIFEST.protocol)
         .unwrap_or_else(|| Arc::new(NoShaper));
-    Arc::new(Ecs {
+    Arc::new(Facade(Arc::new(Ecs {
         generic: GenericCrudFacade::new(
             host,
             &gen::MANIFEST,
@@ -35,8 +38,11 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
             shaper,
         ),
         host: host.clone(),
-    })
+    })))
 }
+
+/// Resumed tasks run in the background, so the facade shares its state.
+struct Facade(Arc<Ecs>);
 
 fn scope(ctx: &RequestContext) -> (String, String) {
     match &ctx.scope {
@@ -295,7 +301,7 @@ impl Ecs {
 }
 
 #[async_trait::async_trait]
-impl ServiceFacade for Ecs {
+impl ServiceFacade for Facade {
     fn manifest(&self) -> &'static ServiceManifest {
         &gen::MANIFEST
     }
@@ -306,27 +312,49 @@ impl ServiceFacade for Ecs {
         &gen::OPS
     }
 
+    fn restored(&self, sandboxes: &[SandboxId]) {
+        if let Ok(rt) = tokio::runtime::Handle::try_current() {
+            rt.spawn(self.0.clone().resume(sandboxes.to_vec()));
+        }
+    }
+
     async fn dispatch(
         &self,
         ctx: &RequestContext,
         op: OpId,
         input: OpInput,
     ) -> Result<OpOutput, CloudError> {
+        let ecs = &self.0;
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
         match meta.name {
-            "DescribeClusters" => self.describe_clusters(ctx, meta, input).await,
-            "TagResource" => self.tag(ctx, meta, input).await,
-            "DeleteCluster" => self.delete_cluster(ctx, meta, input).await,
-            "RegisterTaskDefinition" => self.register(ctx, &input),
+            "DescribeClusters" => ecs.describe_clusters(ctx, meta, input).await,
+            "TagResource" => ecs.tag(ctx, meta, input).await,
+            "DeleteCluster" => {
+                let cluster = input.body["cluster"].as_str().unwrap_or_default();
+                ecs.check_cluster_empty(ctx, cluster)?;
+                ecs.delete_cluster(ctx, meta, input).await
+            }
+            "RegisterTaskDefinition" => ecs.register(ctx, &input),
             "DescribeTaskDefinition" => {
                 let reference = input.body["taskDefinition"].as_str().unwrap_or_default();
-                Ok(OpOutput::json(view(&self.resolve(ctx, reference)?)))
+                Ok(OpOutput::json(view(&ecs.resolve(ctx, reference)?)))
             }
-            "DeregisterTaskDefinition" => self.deregister(ctx, &input),
-            "ListTaskDefinitions" => Ok(self.list(ctx, &input)),
-            _ => self.generic.dispatch(ctx, op, input).await,
+            "DeregisterTaskDefinition" => ecs.deregister(ctx, &input),
+            "ListTaskDefinitions" => Ok(ecs.list(ctx, &input)),
+            "RunTask" => ecs.run_task(ctx, &input).await,
+            "StopTask" => ecs.stop_task(ctx, &input),
+            "DescribeTasks" => ecs.describe_tasks(ctx, &input),
+            "ListTasks" => ecs.list_tasks(ctx, &input),
+            "CreateService" => ecs.create_service(ctx, &input).await,
+            "UpdateService" => ecs.update_service(ctx, &input).await,
+            "DeleteService" => ecs.delete_service(ctx, &input).await,
+            "DescribeServices" => ecs.describe_services(ctx, &input),
+            "ListServices" => ecs.list_services(ctx, &input),
+            // The gateway has judged `iam:PassRole` by now.
+            "McleCheckPassRole" => Ok(OpOutput::json(json!({}))),
+            _ => ecs.generic.dispatch(ctx, op, input).await,
         }
     }
 }
