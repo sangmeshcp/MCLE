@@ -1,0 +1,71 @@
+{
+  "name": "mcle-testing",
+  "version": "0.1.0",
+  "description": "Test client and Jest, Vitest and node:test hooks for the MCLE multi-cloud emulator",
+  "homepage": "https://github.com/sangmeshcp/MCLE",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sangmeshcp/MCLE.git",
+    "directory": "integrations/node"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "aws",
+    "azure",
+    "gcp",
+    "oci",
+    "ibm-cloud",
+    "emulator",
+    "testing",
+    "jest",
+    "vitest"
+  ],
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "types": "./dist/cjs/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepare": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs && node --test test/*.test.mjs && npm run test:consumers",
+    "test:consumers": "tsc -p test/consumers && node test/consumers/esm.mjs && node test/consumers/cjs.cjs && vitest run --dir test/consumers && jest"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "roots": [
+      "<rootDir>/test/consumers"
+    ],
+    "testMatch": [
+      "**/*.jest.js"
+    ],
+    "transform": {}
+  },
+  "devDependencies": {
+    "@aws-sdk/client-lambda": "^3.1197.0",
+    "@aws-sdk/client-ses": "^3.1197.0",
+    "@aws-sdk/client-sqs": "^3.1197.0",
+    "@google-cloud/storage": "^7.22.0",
+    "@types/node": "^22.20.8",
+    "jest": "^30.5.2",
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

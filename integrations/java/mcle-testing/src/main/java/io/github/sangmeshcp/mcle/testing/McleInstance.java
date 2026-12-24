@@ -36,7 +36,8 @@ public final class McleInstance implements AutoCloseable {
             "exec 3<&0",
             "{",
             "  cat <&3",
-            "  kill \"$pid\"",
+            // mcle has already gone when it failed to start: leave its log for the caller to read.
+            "  kill \"$pid\" || sleep 5",
             "  n=0",
             "  while kill -0 \"$pid\"; do",
             "    n=$((n + 1))",
