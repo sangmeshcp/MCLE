@@ -142,15 +142,15 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Serverless VPC Access](#gcp-vpcaccess) | T1 | custom | 8 | 3 | 0 | 5 | 0 | 8/8 |
 | gcp | [Workflow Executions](#gcp-workflowexecutions) | T1 | custom | 10 | 6 | 0 | 4 | 0 | 10/10 |
 | gcp | [Workflows](#gcp-workflows) | T1 | custom | 11 | 6 | 0 | 5 | 0 | 11/11 |
-| ibm | [App Configuration](#ibm-appconfiguration) | T0 | custom | 29 | 0 | 28 | 1 | 0 | 29/29 |
+| ibm | [App Configuration](#ibm-appconfiguration) | T0 | custom | 29 | 0 | 0 | 29 | 0 | 29/29 |
 | ibm | [Activity Tracker Event Routing](#ibm-atracker) | T1 | custom | 10 | 0 | 10 | 0 | 0 | 10/10 |
 | ibm | [Context Based Restrictions](#ibm-cbr) | T1 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
 | ibm | [Cloudant](#ibm-cloudant) | T0 | custom | 24 | 0 | 0 | 24 | 0 | 24/24 |
-| ibm | [Cloud Databases](#ibm-clouddatabases) | T0 | custom | 25 | 0 | 25 | 0 | 0 | 25/25 |
+| ibm | [Cloud Databases](#ibm-clouddatabases) | T0 | custom | 25 | 0 | 2 | 23 | 0 | 25/25 |
 | ibm | [Code Engine](#ibm-codeengine) | T0 | custom | 30 | 0 | 0 | 30 | 0 | 30/30 |
 | ibm | [Container Registry](#ibm-containerregistry) | T0 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
 | ibm | [Cloud Object Storage](#ibm-cos) | T0 | custom | 30 | 0 | 4 | 26 | 0 | 30/30 |
-| ibm | [Cloud Object Storage Resource Configuration](#ibm-cosconfig) | T0 | custom | 2 | 0 | 2 | 0 | 0 | 2/2 |
+| ibm | [Cloud Object Storage Resource Configuration](#ibm-cosconfig) | T0 | custom | 2 | 0 | 1 | 1 | 0 | 2/2 |
 | ibm | [DNS Services](#ibm-dnssvcs) | T0 | custom | 14 | 0 | 0 | 14 | 0 | 14/14 |
 | ibm | [Event Notifications](#ibm-eventnotifications) | T0 | custom | 22 | 0 | 0 | 22 | 0 | 22/22 |
 | ibm | [Global Catalog](#ibm-globalcatalog) | T1 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
@@ -10251,35 +10251,35 @@ App Configuration — `mcle-svc-ibm-appconfiguration` — spec `specs/ibm/api/ap
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `create_collection` | L1 | ✔ | `apprapp.collections.create` | custom | none | control |
-| `create_environment` | L1 | ✔ | `apprapp.environments.create` | custom | none | control |
-| `create_feature` | L1 | ✔ | `apprapp.features.create` | custom | none | control |
-| `create_property` | L1 | ✔ | `apprapp.properties.create` | custom | none | control |
-| `create_segment` | L1 | ✔ | `apprapp.segments.create` | custom | none | control |
-| `delete_collection` | L1 | ✔ | `apprapp.collections.delete` | custom | none | control |
-| `delete_environment` | L1 | ✔ | `apprapp.environments.delete` | custom | none | control |
-| `delete_feature` | L1 | ✔ | `apprapp.features.delete` | custom | none | control |
-| `delete_property` | L1 | ✔ | `apprapp.properties.delete` | custom | none | control |
-| `delete_segment` | L1 | ✔ | `apprapp.segments.delete` | custom | none | control |
-| `get_collection` | L1 | ✔ | `apprapp.collections.read` | custom | none | control |
+| `create_collection` | L2 | ✔ | `apprapp.collections.create` | custom | none | control |
+| `create_environment` | L2 | ✔ | `apprapp.environments.create` | custom | none | control |
+| `create_feature` | L2 | ✔ | `apprapp.features.create` | custom | none | control |
+| `create_property` | L2 | ✔ | `apprapp.properties.create` | custom | none | control |
+| `create_segment` | L2 | ✔ | `apprapp.segments.create` | custom | none | control |
+| `delete_collection` | L2 | ✔ | `apprapp.collections.delete` | custom | none | control |
+| `delete_environment` | L2 | ✔ | `apprapp.environments.delete` | custom | none | control |
+| `delete_feature` | L2 | ✔ | `apprapp.features.delete` | custom | none | control |
+| `delete_property` | L2 | ✔ | `apprapp.properties.delete` | custom | none | control |
+| `delete_segment` | L2 | ✔ | `apprapp.segments.delete` | custom | none | control |
+| `get_collection` | L2 | ✔ | `apprapp.collections.read` | custom | none | control |
 | `get_config` | L2 | ✔ | `apprapp.config.read` | custom | none | data |
-| `get_environment` | L1 | ✔ | `apprapp.environments.read` | custom | none | control |
-| `get_feature` | L1 | ✔ | `apprapp.features.read` | custom | none | control |
-| `get_property` | L1 | ✔ | `apprapp.properties.read` | custom | none | control |
-| `get_segment` | L1 | ✔ | `apprapp.segments.read` | custom | none | control |
-| `list_collections` | L1 | ✔ | `apprapp.collections.list` | custom | none | control |
-| `list_environments` | L1 | ✔ | `apprapp.environments.list` | custom | none | control |
-| `list_features` | L1 | ✔ | `apprapp.features.list` | custom | none | control |
-| `list_properties` | L1 | ✔ | `apprapp.properties.list` | custom | none | control |
-| `list_segments` | L1 | ✔ | `apprapp.segments.list` | custom | none | control |
-| `toggle_feature` | L1 | ✔ | `apprapp.features.toggle` | custom | none | control |
-| `update_collection` | L1 | ✔ | `apprapp.collections.update` | custom | none | control |
-| `update_environment` | L1 | ✔ | `apprapp.environments.update` | custom | none | control |
-| `update_feature` | L1 | ✔ | `apprapp.features.update` | custom | none | control |
-| `update_feature_values` | L1 | ✔ | `apprapp.features.update` | custom | none | control |
-| `update_property` | L1 | ✔ | `apprapp.properties.update` | custom | none | control |
-| `update_property_values` | L1 | ✔ | `apprapp.properties.update` | custom | none | control |
-| `update_segment` | L1 | ✔ | `apprapp.segments.update` | custom | none | control |
+| `get_environment` | L2 | ✔ | `apprapp.environments.read` | custom | none | control |
+| `get_feature` | L2 | ✔ | `apprapp.features.read` | custom | none | control |
+| `get_property` | L2 | ✔ | `apprapp.properties.read` | custom | none | control |
+| `get_segment` | L2 | ✔ | `apprapp.segments.read` | custom | none | control |
+| `list_collections` | L2 | ✔ | `apprapp.collections.list` | custom | none | control |
+| `list_environments` | L2 | ✔ | `apprapp.environments.list` | custom | none | control |
+| `list_features` | L2 | ✔ | `apprapp.features.list` | custom | none | control |
+| `list_properties` | L2 | ✔ | `apprapp.properties.list` | custom | none | control |
+| `list_segments` | L2 | ✔ | `apprapp.segments.list` | custom | none | control |
+| `toggle_feature` | L2 | ✔ | `apprapp.features.toggle` | custom | none | control |
+| `update_collection` | L2 | ✔ | `apprapp.collections.update` | custom | none | control |
+| `update_environment` | L2 | ✔ | `apprapp.environments.update` | custom | none | control |
+| `update_feature` | L2 | ✔ | `apprapp.features.update` | custom | none | control |
+| `update_feature_values` | L2 | ✔ | `apprapp.features.update` | custom | none | control |
+| `update_property` | L2 | ✔ | `apprapp.properties.update` | custom | none | control |
+| `update_property_values` | L2 | ✔ | `apprapp.properties.update` | custom | none | control |
+| `update_segment` | L2 | ✔ | `apprapp.segments.update` | custom | none | control |
 
 ### ibm-atracker
 
@@ -10353,31 +10353,31 @@ Cloud Databases — `mcle-svc-ibm-clouddatabases` — spec `specs/ibm/api/cloudd
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `add_allowlist_entry` | L1 | ✔ | `databases.allowlist.update` | custom | none | control |
-| `complete_connection` | L1 | ✔ | `databases.connection.read` | custom | none | control |
-| `create_database_user` | L1 | ✔ | `databases.users.create` | custom | none | control |
-| `delete_allowlist_entry` | L1 | ✔ | `databases.allowlist.update` | custom | none | control |
+| `add_allowlist_entry` | L2 | ✔ | `databases.allowlist.update` | custom | none | control |
+| `complete_connection` | L2 | ✔ | `databases.connection.read` | custom | none | control |
+| `create_database_user` | L2 | ✔ | `databases.users.create` | custom | none | control |
+| `delete_allowlist_entry` | L2 | ✔ | `databases.allowlist.update` | custom | none | control |
 | `delete_database_user` | L1 | ✔ | `databases.users.delete` | custom | none | control |
-| `get_allowlist` | L1 | ✔ | `databases.allowlist.read` | custom | none | control |
-| `get_autoscaling_conditions` | L1 | ✔ | `databases.autoscaling.read` | custom | none | control |
-| `get_backup_info` | L1 | ✔ | `databases.backups.read` | custom | none | control |
-| `get_connection` | L1 | ✔ | `databases.connection.read` | custom | none | control |
-| `get_default_scaling_groups` | L1 | ✔ | `databases.groups.read` | custom | none | control |
-| `get_deployment_info` | L1 | ✔ | `databases.deployment.read` | custom | none | control |
-| `get_pitr_data` | L1 | ✔ | `databases.deployment.read` | custom | none | control |
-| `get_task` | L1 | ✔ | `databases.tasks.read` | custom | none | control |
-| `list_deployables` | L1 | ✔ | `databases.deployables.read` | custom | none | control |
-| `list_deployment_backups` | L1 | ✔ | `databases.backups.read` | custom | none | control |
-| `list_deployment_scaling_groups` | L1 | ✔ | `databases.groups.read` | custom | none | control |
-| `list_deployment_tasks` | L1 | ✔ | `databases.tasks.read` | custom | none | control |
-| `list_regions` | L1 | ✔ | `databases.regions.read` | custom | none | control |
-| `list_remotes` | L1 | ✔ | `databases.deployment.read` | custom | none | control |
-| `set_allowlist` | L1 | ✔ | `databases.allowlist.update` | custom | none | control |
-| `set_autoscaling_conditions` | L1 | ✔ | `databases.autoscaling.update` | custom | none | control |
-| `set_deployment_scaling_group` | L1 | ✔ | `databases.groups.update` | custom | none | control |
-| `start_ondemand_backup` | L1 | ✔ | `databases.backups.create` | custom | none | control |
+| `get_allowlist` | L2 | ✔ | `databases.allowlist.read` | custom | none | control |
+| `get_autoscaling_conditions` | L2 | ✔ | `databases.autoscaling.read` | custom | none | control |
+| `get_backup_info` | L2 | ✔ | `databases.backups.read` | custom | none | control |
+| `get_connection` | L2 | ✔ | `databases.connection.read` | custom | none | control |
+| `get_default_scaling_groups` | L2 | ✔ | `databases.groups.read` | custom | none | control |
+| `get_deployment_info` | L2 | ✔ | `databases.deployment.read` | custom | none | control |
+| `get_pitr_data` | L2 | ✔ | `databases.deployment.read` | custom | none | control |
+| `get_task` | L2 | ✔ | `databases.tasks.read` | custom | none | control |
+| `list_deployables` | L2 | ✔ | `databases.deployables.read` | custom | none | control |
+| `list_deployment_backups` | L2 | ✔ | `databases.backups.read` | custom | none | control |
+| `list_deployment_scaling_groups` | L2 | ✔ | `databases.groups.read` | custom | none | control |
+| `list_deployment_tasks` | L2 | ✔ | `databases.tasks.read` | custom | none | control |
+| `list_regions` | L2 | ✔ | `databases.regions.read` | custom | none | control |
+| `list_remotes` | L2 | ✔ | `databases.deployment.read` | custom | none | control |
+| `set_allowlist` | L2 | ✔ | `databases.allowlist.update` | custom | none | control |
+| `set_autoscaling_conditions` | L2 | ✔ | `databases.autoscaling.update` | custom | none | control |
+| `set_deployment_scaling_group` | L2 | ✔ | `databases.groups.update` | custom | none | control |
+| `start_ondemand_backup` | L2 | ✔ | `databases.backups.create` | custom | none | control |
 | `update_database_configuration` | L1 | ✔ | `databases.configuration.update` | custom | none | control |
-| `update_user` | L1 | ✔ | `databases.users.update` | custom | none | control |
+| `update_user` | L2 | ✔ | `databases.users.update` | custom | none | control |
 
 ### ibm-codeengine
 
@@ -10478,7 +10478,7 @@ Cloud Object Storage Resource Configuration — `mcle-svc-ibm-cosconfig` — spe
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `get_bucket_config` | L1 | ✔ | `cloud-object-storage.bucket.get_bucket_config` | custom | none | control |
+| `get_bucket_config` | L2 | ✔ | `cloud-object-storage.bucket.get_bucket_config` | custom | none | control |
 | `update_bucket_config` | L1 | ✔ | `cloud-object-storage.bucket.put_bucket_config` | custom | none | control |
 
 ### ibm-dnssvcs

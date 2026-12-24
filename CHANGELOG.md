@@ -10,6 +10,11 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 ### Added
 
 - MCLE logs a licence warning before it starts a SQL Server container.
+- **IBM Cloud Databases** (23 operations), **App Configuration** administration (28 operations)
+  and the COS resource configuration's `get_bucket_config` are L2, tested with IBM's Go SDKs.
+  Bucket object and byte counts, previously zero, are now reported, and MongoDB, Elasticsearch,
+  etcd and RabbitMQ deployments answer with their own connection strings. See
+  [decision 0062](docs/decisions/0062-ibm-test-clients.md).
 - **Cloud Storage over gRPC**: `google.storage.v2.Storage`, sharing state, IAM, faults,
   notifications and coverage with the JSON API, including resumable and bidirectional streams.
   `mcle env` sets `STORAGE_EMULATOR_HOST_GRPC` for the Go client. See
@@ -114,6 +119,12 @@ These are stricter under `--iam enforce`:
 
 ### Fixed
 
+- **IBM Cloud Databases** validates requests as the service does: database user passwords need
+  at least 15 characters with a letter and a number, and default scaling groups moved to
+  `/v5/ibm/deployables/{type}/groups`.
+- IBM IAM policies naming a `databases-for-…` service, a deployment addressed by CRN, one App
+  Configuration property or a toggled feature now apply, and Viewer and Reader grant `get_…` and
+  `list_…` actions such as reading a bucket's configuration.
 - `mcle stop` no longer needs the `kill` command, so it works in minimal images.
 - Deleting an Azure blob container, storage account or resource group through the control plane
   now deletes its blobs, which used to reappear in a container of the same name.

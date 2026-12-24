@@ -24,6 +24,7 @@ client:
 | Client | Floor |
 |---|---|
 | Official SDKs | Pinned in [`tests/sdk/requirements-floor.txt`](../tests/sdk/requirements-floor.txt) |
+| IBM Go SDKs (Cloud Databases, App Configuration, COS resource configuration) | One pinned release each, in `tests/sdk/go/go.mod` |
 | Terraform providers | The previous major version (see [Terraform](terraform.md#supported-providers)) |
 
 Floors are raised only on purpose, in a reviewed pull request, and the change is listed in the

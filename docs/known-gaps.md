@@ -16,7 +16,7 @@ This page cannot list everything that is missing:
 | Azure | 42 | 2154 | 1399 | 82 |
 | Google Cloud | 39 | 2727 | 2201 | 21 |
 | Oracle Cloud | 28 | 487 | 1 | 8 |
-| IBM Cloud | 27 | 446 | 0 | 89 |
+| IBM Cloud | 27 | 446 | 0 | 37 |
 
 ## AWS
 
@@ -720,7 +720,10 @@ This page cannot list everything that is missing:
 
 ### App Configuration (`ibm/appconfiguration`)
 
-**L1** (28): `create_collection`, `create_environment`, `create_feature`, `create_property`, `create_segment`, `delete_collection`, `delete_environment`, `delete_feature`, `delete_property`, `delete_segment`, `get_collection`, `get_environment`, `get_feature`, `get_property`, `get_segment`, `list_collections`, `list_environments`, `list_features`, `list_properties`, `list_segments`, `toggle_feature`, `update_collection`, `update_environment`, `update_feature`, `update_feature_values`, `update_property`, `update_property_values`, `update_segment`
+**Known differences**
+
+- Progressive and guarded rollouts are refused; workflow approvals, snapshots, integrations and metrics are not implemented
+- Any instance GUID is accepted, whether or not the resource controller created it
 
 ### Activity Tracker Event Routing (`ibm/atracker`)
 
@@ -728,7 +731,14 @@ This page cannot list everything that is missing:
 
 ### Cloud Databases (`ibm/clouddatabases`)
 
-**L1** (25): `add_allowlist_entry`, `complete_connection`, `create_database_user`, `delete_allowlist_entry`, `delete_database_user`, `get_allowlist`, `get_autoscaling_conditions`, `get_backup_info`, `get_connection`, `get_default_scaling_groups`, `get_deployment_info`, `get_pitr_data`, `get_task`, `list_deployables`, `list_deployment_backups`, `list_deployment_scaling_groups`, `list_deployment_tasks`, `list_regions`, `list_remotes`, `set_allowlist`, `set_autoscaling_conditions`, `set_deployment_scaling_group`, `start_ondemand_backup`, `update_database_configuration`, `update_user`
+**L1** (2): `delete_database_user`, `update_database_configuration`
+
+**Known differences**
+
+- Allowlists, scaling groups and autoscaling conditions are stored and returned; they do not restrict connections or resize a database server
+- Backups are records only: nothing is copied and nothing can be restored from them
+- Tasks finish at once
+- `delete_database_user` removes the user from the API but not the login on a running database server, and `update_database_configuration` changes no server setting
 
 ### Cloud Object Storage (`ibm/cos`)
 
@@ -736,7 +746,11 @@ This page cannot list everything that is missing:
 
 ### Cloud Object Storage Resource Configuration (`ibm/cosconfig`)
 
-**L1** (2): `get_bucket_config`, `update_bucket_config`
+**L1** (1): `update_bucket_config`
+
+**Known differences**
+
+- `hard_quota` and `firewall` are stored and returned but not enforced by the COS S3 API
 
 ### IAM Policy Management (`ibm/iampolicymanagement`)
 

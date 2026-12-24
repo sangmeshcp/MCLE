@@ -89,17 +89,24 @@ pub fn of(host: &Host, sb: &SandboxId, req: &AuthzRequest) -> Target {
                 t.region = Some(region.clone());
             }
         }
+        // `deployments/{crn}/users/…`: a CRN holds a `/` of its own, so it is not split.
+        Some(r) if r.starts_with("deployments/crn:") => {
+            t.instance = Some(crn_instance(&r["deployments/".len()..]).to_string());
+        }
         // `instances/{guid}/environments/{id}`: the path names the instance.
         Some(r)
             if ["instances/", "projects/", "deployments/"]
                 .iter()
                 .any(|p| r.starts_with(p)) =>
         {
-            let segs: Vec<&str> = r.split('/').collect();
+            let segs: Vec<&str> = r.trim_end_matches("/toggle").split('/').collect();
             t.instance = segs.get(1).map(|i| crn_instance(i).to_string());
             if segs.len() >= 4 && segs.len().is_multiple_of(2) {
                 let collection = segs[segs.len() - 2];
-                t.resource_type = Some(collection.trim_end_matches('s').to_string());
+                t.resource_type = Some(match collection {
+                    "properties" => "property".to_string(),
+                    c => c.trim_end_matches('s').to_string(),
+                });
                 t.resource = segs.last().map(|s| s.to_string());
             }
         }
@@ -130,6 +137,11 @@ pub fn of(host: &Host, sb: &SandboxId, req: &AuthzRequest) -> Target {
         .as_deref()
         .and_then(|i| record(records::RESOURCE_INSTANCE.key, i))
     {
+        // Cloud Databases actions are `databases.…`; policies name the deployment's own
+        // service, such as `databases-for-postgresql`.
+        if t.service == "databases" {
+            t.service = text(&i, "resource_id").unwrap_or_else(|| t.service.clone());
+        }
         t.resource_group = t.resource_group.or_else(|| text(&i, "resource_group_id"));
         t.region = t.region.or_else(|| text(&i, "region_id"));
     }

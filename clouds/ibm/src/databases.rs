@@ -147,9 +147,18 @@ pub fn connection(
             })
             .collect::<String>()
     };
-    let (name, scheme, path, query) = match engine(service) {
-        Some(Engine::Mysql) => ("mysql", "mysql", format!("/{DATABASE}"), ""),
-        Some(Engine::Redis) => ("rediss", "redis", "/0".to_string(), ""),
+    let (name, scheme, path, query) = match (engine(service), service) {
+        (Some(Engine::Mysql), _) => ("mysql", "mysql", format!("/{DATABASE}"), ""),
+        (Some(Engine::Redis), _) => ("rediss", "redis", "/0".to_string(), ""),
+        (_, "databases-for-mongodb") => (
+            "mongodb",
+            "mongodb",
+            format!("/{DATABASE}"),
+            "?authSource=admin",
+        ),
+        (_, "databases-for-elasticsearch") => ("https", "https", "/".to_string(), ""),
+        (_, "databases-for-etcd") => ("grpc", "https", "/".to_string(), ""),
+        (_, "messages-for-rabbitmq") => ("amqps", "amqps", String::new(), ""),
         _ => (
             "postgres",
             "postgres",
@@ -169,11 +178,14 @@ pub fn connection(
         "scheme": scheme,
         "hosts": [{"hostname": host, "port": port}],
         "path": path,
-        "query_options": if query.is_empty() { json!({}) } else { json!({"sslmode": "disable"}) },
+        "query_options": match query.trim_start_matches('?').split_once('=') {
+            Some((k, v)) => json!({ k: v }),
+            None => json!({}),
+        },
         "authentication": {"method": "direct", "username": user, "password": secret.unwrap_or_default()},
         "certificate": {"name": "", "certificate_base64": ""},
     });
-    if name != "rediss" {
+    if matches!(name, "postgres" | "mysql" | "mongodb") {
         conn["database"] = json!(DATABASE);
     }
     let cli = match name {
@@ -188,6 +200,15 @@ pub fn connection(
             "composed": [format!("MYSQL_PWD={password} mysql -u {user} -h {host} -P {port} {DATABASE}")],
             "environment": {"MYSQL_PWD": secret.unwrap_or_default()},
             "arguments": [["-u", user, "-h", host, "-P", port.to_string(), DATABASE]],
+        }),
+        "mongodb" => json!({
+            "type": "cli", "bin": "mongosh",
+            "composed": [format!("mongosh '{composed}'")],
+            "environment": {}, "arguments": [[composed]],
+        }),
+        "https" | "grpc" | "amqps" => json!({
+            "type": "cli", "bin": if name == "grpc" { "etcdctl" } else if name == "amqps" { "rabbitmqadmin" } else { "curl" },
+            "composed": [composed], "environment": {}, "arguments": [[composed]],
         }),
         _ => json!({
             "type": "cli", "bin": "redis-cli",

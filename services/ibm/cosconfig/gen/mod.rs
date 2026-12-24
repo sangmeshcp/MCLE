@@ -10,7 +10,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     name: "cosconfig",
     display: "Cloud Object Storage Resource Configuration",
     tier: Tier::T0,
-    engines: &["crud"],
+    engines: &["crud", "object"],
     protocol: "ibmRest",
     signing_name: "cos-config",
 };
@@ -26,7 +26,7 @@ pub static OPS: [OpMeta; 2] = [
         name: "get_bucket_config",
         iam_action: IamAction("cloud-object-storage.bucket.get_bucket_config"),
         resource: ResourceExtractor::PathParam("bucket"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,

@@ -5,7 +5,7 @@
 //! caller belongs to, one of its roles grants the action, and every attribute of one of its
 //! resources holds (see `target`). A policy with an attribute, operator, tag or time condition
 //! that cannot be judged grants nothing, and the denial names it. Roles: Viewer/Reader grant read
-//! verbs (`retrieve`, `list`, `read`, `get`), Operator/Editor/Writer add write verbs (not on
+//! verbs (`retrieve`, `list`, `read`, `get`, `get_…`, `list_…`), Operator/Editor/Writer add write verbs (not on
 //! access policies or identities), Administrator/Manager grant everything. A sandbox with no
 //! policies allows all. Context-based restriction rules (`cbr`) are checked first and apply
 //! either way.
@@ -42,7 +42,9 @@ pub fn apikey_owner(host: &Host, apikey: &str) -> Option<String> {
 fn role_grants(role_crn: &str, action: &str) -> bool {
     let role = role_crn.rsplit(':').next().unwrap_or_default();
     let verb = action.rsplit('.').next().unwrap_or_default();
-    let read = matches!(verb, "retrieve" | "list" | "read" | "get" | "view");
+    let read = matches!(verb, "retrieve" | "list" | "read" | "get" | "view")
+        || verb.starts_with("get_")
+        || verb.starts_with("list_");
     match role {
         "Administrator" | "Manager" => true,
         "Editor" | "Operator" | "Writer" => {
@@ -215,6 +217,14 @@ mod tests {
         let viewer = "crn:v1:bluemix:public:iam::::role:Viewer";
         assert!(role_grants(viewer, "resource-controller.instance.retrieve"));
         assert!(!role_grants(viewer, "resource-controller.instance.create"));
+        assert!(role_grants(
+            viewer,
+            "cloud-object-storage.bucket.get_bucket_config"
+        ));
+        assert!(!role_grants(
+            viewer,
+            "cloud-object-storage.bucket.put_bucket_config"
+        ));
         assert!(role_grants(
             "crn:v1:bluemix:public:iam::::role:Editor",
             "resource-controller.instance.create"
