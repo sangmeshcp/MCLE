@@ -67,19 +67,20 @@ def test_container_lifecycle(mcle):
     assert list(call(box.list_blobs)) == []
 
 
-@pytest.mark.parametrize("delete", ["container", "account"])
+@pytest.mark.parametrize("delete", ["container", "account", "group"])
 def test_deleting_through_the_control_plane_deletes_the_blobs(mcle, delete):
     kw = dict(base_url=mcle, authentication_policy=_Bearer())
-    ResourceManagementClient(_UnusedCredential(), SUB, **kw).resource_groups.create_or_update(
-        RG, {"location": "eastus"})
+    groups = ResourceManagementClient(_UnusedCredential(), SUB, **kw).resource_groups
     storage = StorageManagementClient(_UnusedCredential(), SUB, **kw)
     account = f"blobp{uuid.uuid4().hex[:10]}"
+    group = f"rg-{account}"
 
     def make():
+        groups.create_or_update(group, {"location": "eastus"})
         storage.storage_accounts.begin_create(
-            RG, account, {"location": "eastus", "kind": "StorageV2", "sku": {"name": "Standard_LRS"}}).result()
-        storage.blob_containers.create(RG, account, "box", {})
-        listed = storage.storage_accounts.list_keys(RG, account)
+            group, account, {"location": "eastus", "kind": "StorageV2", "sku": {"name": "Standard_LRS"}}).result()
+        storage.blob_containers.create(group, account, "box", {})
+        listed = storage.storage_accounts.list_keys(group, account)
         key = (listed.keys_property if hasattr(listed, "keys_property") else listed.keys)[0].value
         service = BlobServiceClient(
             f"http://{account}.blob.core.windows.net", AzureNamedKeyCredential(account, key))
@@ -88,9 +89,11 @@ def test_deleting_through_the_control_plane_deletes_the_blobs(mcle, delete):
     box = make()
     box.get_blob_client("kept").upload_blob(b"old", proxies={"http": mcle})
     if delete == "container":
-        storage.blob_containers.delete(RG, account, "box")
+        storage.blob_containers.delete(group, account, "box")
+    elif delete == "account":
+        storage.storage_accounts.delete(group, account)
     else:
-        storage.storage_accounts.delete(RG, account)
+        groups.begin_delete(group).result()
     box = make()
     assert list(box.list_blobs(proxies={"http": mcle})) == []
     with pytest.raises(ResourceNotFoundError):

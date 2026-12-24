@@ -1,6 +1,10 @@
 //! What the storage data planes and the `storage` control plane share: service properties,
 //! stored access policies and where blobs are kept.
 
+use mcle_engine_crud::CrudEngine;
+use mcle_engine_object::ObjectEngine;
+use mcle_sdk::SandboxId;
+
 const PROPERTY_SECTIONS: [&str; 7] = [
     "Logging",
     "HourMetrics",
@@ -71,6 +75,33 @@ pub fn blob_bucket(account: &str, container: &str) -> String {
         account.to_ascii_lowercase(),
         container.to_ascii_lowercase()
     )
+}
+
+/// Removes the blobs of the containers at or under `id` (a container, an account or a resource
+/// group), which would otherwise reappear in a container of the same name. Call it before the
+/// containers' records are deleted.
+pub fn purge_blobs(engine: &CrudEngine, objects: &ObjectEngine, sb: &SandboxId, id: &str) {
+    let id = id.to_ascii_lowercase();
+    let mut containers: Vec<String> = engine
+        .list_all_with_id_prefix(sb, &format!("{id}/"))
+        .into_iter()
+        .map(|r| r.id)
+        .collect();
+    containers.push(id);
+    for container in containers {
+        let parts: Vec<&str> = container.split('/').collect();
+        let [.., "storageaccounts", account, "blobservices", "default", "containers", name] =
+            parts[..]
+        else {
+            continue;
+        };
+        objects.purge(sb, &blob_bucket(account, name));
+        // Blobs stored before the object engine.
+        let legacy = format!("blob:{account}/{name}/");
+        for r in engine.list(sb, "blob", &legacy) {
+            engine.delete(sb, "blob", &r.id);
+        }
+    }
 }
 
 /// Stored access policies an entity may have.

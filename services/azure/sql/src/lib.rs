@@ -64,7 +64,7 @@ fn unsupported_database_options(body: &Value) -> Result<(), CloudError> {
     let mode = p["createMode"].as_str().unwrap_or("Default");
     let option = if !mode.eq_ignore_ascii_case("Default") {
         "createMode"
-    } else if !p["elasticPoolId"].is_null() {
+    } else if p["elasticPoolId"].as_str().is_some_and(|id| !id.is_empty()) {
         "elasticPoolId"
     } else {
         return Ok(());

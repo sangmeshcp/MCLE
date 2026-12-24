@@ -341,34 +341,6 @@ impl Storage {
             }
         }
     }
-
-    /// Removes the blobs of the containers at or under `id`, a container or a whole account,
-    /// which would otherwise reappear in a container of the same name.
-    fn purge_blobs(&self, sb: &SandboxId, id: &str) {
-        let id = id.to_ascii_lowercase();
-        let mut containers: Vec<String> = self
-            .engine()
-            .list_all_with_id_prefix(sb, &format!("{id}/"))
-            .into_iter()
-            .map(|r| r.id)
-            .collect();
-        containers.push(id);
-        for container in containers {
-            let parts: Vec<&str> = container.split('/').collect();
-            let [.., "storageaccounts", account, "blobservices", "default", "containers", name] =
-                parts[..]
-            else {
-                continue;
-            };
-            self.objects
-                .purge(sb, &storage_props::blob_bucket(account, name));
-            // Blobs stored before the object engine.
-            let legacy = format!("blob:{account}/{name}/");
-            for r in self.engine().list(sb, "blob", &legacy) {
-                self.engine().delete(sb, "blob", &r.id);
-            }
-        }
-    }
 }
 
 #[async_trait::async_trait]
@@ -442,7 +414,7 @@ impl ServiceFacade for Storage {
                 }
             }
             (_, CrudVerb::Delete) => {
-                self.purge_blobs(sb, &id);
+                storage_props::purge_blobs(engine, &self.objects, sb, &id);
                 delete_descendants(engine, sb, &id);
             }
             _ => {}

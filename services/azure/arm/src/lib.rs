@@ -10,8 +10,10 @@ mod template;
 pub mod types;
 
 use mcle_cloud_azure::global_names;
+use mcle_cloud_azure::storage_props;
 use mcle_cloud_azure::{lro_headers, DEFAULT_SUBSCRIPTION, DEFAULT_TENANT};
 use mcle_engine_crud::CrudEngine;
+use mcle_engine_object::ObjectEngine;
 use mcle_engine_stack::StackEngine;
 use mcle_sdk::{
     CloudAdapter, CloudError, CloudId, CrudRecord, CrudTarget, Host, LroBehavior, LroState, OpId,
@@ -44,6 +46,7 @@ static PROVIDERS: &[&str] = &[
 
 pub struct Arm {
     engine: CrudEngine,
+    objects: ObjectEngine,
     host: Host,
     deployments: Arc<StackEngine>,
 }
@@ -51,6 +54,7 @@ pub struct Arm {
 pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
     Arc::new(Arm {
         engine: CrudEngine::new(host),
+        objects: ObjectEngine::new(host),
         host: host.clone(),
         deployments: deployments::engine(host),
     })
@@ -596,6 +600,7 @@ impl ServiceFacade for Arm {
                             .delete(sb, RG, &key)
                             .ok_or_else(|| Self::rg_not_found(rg))?;
                         self.forget_deployments(sb, &key);
+                        storage_props::purge_blobs(&self.engine, &self.objects, sb, &key);
                         for r in self.engine.list_all_with_id_prefix(sb, &format!("{key}/")) {
                             self.engine.delete(sb, &r.resource_type, &r.id);
                         }

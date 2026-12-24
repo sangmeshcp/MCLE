@@ -10,7 +10,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     name: "arm",
     display: "Resource Manager (generic ARM)",
     tier: Tier::T0,
-    engines: &["crud", "stack"],
+    engines: &["crud", "object", "stack"],
     protocol: "arm",
     signing_name: "",
 };

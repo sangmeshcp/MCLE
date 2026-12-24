@@ -26,7 +26,9 @@ def test_databases(mcle):
         group, server, "app", {"location": "eastus", "sku": {"name": "S0"}, "tags": {"a": "1"}}).result()
     assert made.status == "Online" and made.current_service_objective_name == "S0" and made.database_id
     again = client.databases.begin_create_or_update(
-        group, server, "app", {"location": "eastus", "sku": {"name": "S1"}}).result()
+        group, server, "app",
+        # Terraform sends an empty pool id for a database outside any pool.
+        Database(location="eastus", sku={"name": "S1"}, elastic_pool_id="")).result()
     assert again.database_id == made.database_id and again.creation_date == made.creation_date
     assert client.databases.get(group, server, "APP").current_service_objective_name == "S1"
     changed = client.databases.begin_update(group, server, "app", {"tags": {"b": "2"}}).result()
