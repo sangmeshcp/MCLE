@@ -199,11 +199,7 @@ impl Objects {
     }
 
     pub fn bucket_key(account: &str, container: &str) -> String {
-        format!(
-            "azure/{}/{}",
-            account.to_ascii_lowercase(),
-            container.to_ascii_lowercase()
-        )
+        mcle_cloud_azure::storage_props::blob_bucket(account, container)
     }
 
     /// The container's versioning, from the account's `blobServices/default` properties.

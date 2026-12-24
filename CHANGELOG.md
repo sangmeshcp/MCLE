@@ -113,6 +113,8 @@ These are stricter under `--iam enforce`:
 
 ### Fixed
 
+- Deleting an Azure blob container or storage account through the control plane now deletes its
+  blobs, which used to reappear in a container of the same name.
 - SNS answers `AuthorizationError`, not `AccessDenied`, when IAM denies a request.
 - Azure Event Grid: putting an existing topic or event subscription again answers 201, which the
   SDKs require.

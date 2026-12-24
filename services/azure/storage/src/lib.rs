@@ -6,7 +6,9 @@ pub mod gen;
 use mcle_cloud_azure::global_names;
 use mcle_cloud_azure::sas::key;
 use mcle_cloud_azure::shaper::{arm_id, delete_descendants};
+use mcle_cloud_azure::storage_props;
 use mcle_engine_crud::{CrudEngine, GenericCrudFacade, NoShaper};
+use mcle_engine_object::ObjectEngine;
 use mcle_sdk::crud::CrudTarget;
 use mcle_sdk::{
     Body, CloudAdapter, CloudError, CrudVerb, Host, OpId, OpInput, OpMeta, OpOutput,
@@ -25,6 +27,7 @@ const ROTATION: &str = "key_rotation";
 /// have one `default` set of properties.
 pub struct Storage {
     generic: GenericCrudFacade,
+    objects: ObjectEngine,
     host: Host,
 }
 
@@ -41,6 +44,7 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
             &gen::CRUD_RESOURCES,
             shaper,
         ),
+        objects: ObjectEngine::new(host),
         host: host.clone(),
     })
 }
@@ -337,6 +341,34 @@ impl Storage {
             }
         }
     }
+
+    /// Removes the blobs of the containers at or under `id`, a container or a whole account,
+    /// which would otherwise reappear in a container of the same name.
+    fn purge_blobs(&self, sb: &SandboxId, id: &str) {
+        let id = id.to_ascii_lowercase();
+        let mut containers: Vec<String> = self
+            .engine()
+            .list_all_with_id_prefix(sb, &format!("{id}/"))
+            .into_iter()
+            .map(|r| r.id)
+            .collect();
+        containers.push(id);
+        for container in containers {
+            let parts: Vec<&str> = container.split('/').collect();
+            let [.., "storageaccounts", account, "blobservices", "default", "containers", name] =
+                parts[..]
+            else {
+                continue;
+            };
+            self.objects
+                .purge(sb, &storage_props::blob_bucket(account, name));
+            // Blobs stored before the object engine.
+            let legacy = format!("blob:{account}/{name}/");
+            for r in self.engine().list(sb, "blob", &legacy) {
+                self.engine().delete(sb, "blob", &r.id);
+            }
+        }
+    }
 }
 
 #[async_trait::async_trait]
@@ -409,7 +441,10 @@ impl ServiceFacade for Storage {
                     out.body = Body::Json(engine.replace(sb, rec, body)?.body);
                 }
             }
-            (_, CrudVerb::Delete) => delete_descendants(engine, sb, &id),
+            (_, CrudVerb::Delete) => {
+                self.purge_blobs(sb, &id);
+                delete_descendants(engine, sb, &id);
+            }
             _ => {}
         }
         Ok(out)

@@ -1,5 +1,5 @@
-//! Service properties and stored access policies, the XML documents the Blob, Queue and Table
-//! services keep per account or per entity.
+//! What the storage data planes and the `storage` control plane share: service properties,
+//! stored access policies and where blobs are kept.
 
 const PROPERTY_SECTIONS: [&str; 7] = [
     "Logging",
@@ -62,6 +62,15 @@ pub fn merge_properties(previous: &str, update: &str) -> String {
     }
     out.push_str("</StorageServiceProperties>");
     out
+}
+
+/// The object-store bucket holding a blob container's blobs.
+pub fn blob_bucket(account: &str, container: &str) -> String {
+    format!(
+        "azure/{}/{}",
+        account.to_ascii_lowercase(),
+        container.to_ascii_lowercase()
+    )
 }
 
 /// Stored access policies an entity may have.

@@ -65,3 +65,33 @@ def test_container_lifecycle(mcle):
         call(box.get_container_properties)
     call(box.create_container)
     assert list(call(box.list_blobs)) == []
+
+
+@pytest.mark.parametrize("delete", ["container", "account"])
+def test_deleting_through_the_control_plane_deletes_the_blobs(mcle, delete):
+    kw = dict(base_url=mcle, authentication_policy=_Bearer())
+    ResourceManagementClient(_UnusedCredential(), SUB, **kw).resource_groups.create_or_update(
+        RG, {"location": "eastus"})
+    storage = StorageManagementClient(_UnusedCredential(), SUB, **kw)
+    account = f"blobp{uuid.uuid4().hex[:10]}"
+
+    def make():
+        storage.storage_accounts.begin_create(
+            RG, account, {"location": "eastus", "kind": "StorageV2", "sku": {"name": "Standard_LRS"}}).result()
+        storage.blob_containers.create(RG, account, "box", {})
+        listed = storage.storage_accounts.list_keys(RG, account)
+        key = (listed.keys_property if hasattr(listed, "keys_property") else listed.keys)[0].value
+        service = BlobServiceClient(
+            f"http://{account}.blob.core.windows.net", AzureNamedKeyCredential(account, key))
+        return service.get_container_client("box")
+
+    box = make()
+    box.get_blob_client("kept").upload_blob(b"old", proxies={"http": mcle})
+    if delete == "container":
+        storage.blob_containers.delete(RG, account, "box")
+    else:
+        storage.storage_accounts.delete(RG, account)
+    box = make()
+    assert list(box.list_blobs(proxies={"http": mcle})) == []
+    with pytest.raises(ResourceNotFoundError):
+        box.get_blob_client("kept").download_blob(proxies={"http": mcle})

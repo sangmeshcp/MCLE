@@ -10,7 +10,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     name: "storage",
     display: "Storage accounts and blob containers (control plane)",
     tier: Tier::T0,
-    engines: &["crud"],
+    engines: &["crud", "object"],
     protocol: "arm",
     signing_name: "",
 };
