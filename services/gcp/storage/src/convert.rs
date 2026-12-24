@@ -64,7 +64,11 @@ pub(crate) fn project(parent: &str) -> Result<Option<&str>, CloudError> {
     let p = parent
         .strip_prefix("projects/")
         .filter(|p| !p.is_empty() && !p.contains('/'))
-        .ok_or_else(|| invalid(format!("`{parent}` is not a project (projects/{{project}})")))?;
+        .ok_or_else(|| {
+            invalid(format!(
+                "`{parent}` is not a project (projects/{{project}})"
+            ))
+        })?;
     Ok((p != "_").then_some(p))
 }
 
@@ -189,10 +193,7 @@ pub(crate) fn object_from_proto(o: &Value) -> Result<Map<String, Value>, CloudEr
 }
 
 /// An `UpdateObject` as a JSON API patch of the object now holding `current_metadata`.
-pub(crate) fn object_patch(
-    request: &Value,
-    current_metadata: &Value,
-) -> Result<Value, CloudError> {
+pub(crate) fn object_patch(request: &Value, current_metadata: &Value) -> Result<Value, CloudError> {
     let object = &request["object"];
     let paths: Vec<String> = text(request, "updateMask")
         .split(',')
@@ -221,11 +222,7 @@ pub(crate) fn object_patch(
                 metadata.insert(key.into(), object["metadata"][key].clone());
             }
             ("metadata", None) => {
-                for k in current_metadata
-                    .as_object()
-                    .into_iter()
-                    .flat_map(Map::keys)
-                {
+                for k in current_metadata.as_object().into_iter().flat_map(Map::keys) {
                     metadata.insert(k.clone(), Value::Null);
                 }
                 for (k, v) in object["metadata"].as_object().into_iter().flatten() {
@@ -308,7 +305,12 @@ fn lifecycle_from_proto(l: &Value) -> Value {
                 let v = match is_date(proto) {
                     true => {
                         let n = |k: &str| v[k].as_i64().unwrap_or(0);
-                        json!(format!("{:04}-{:02}-{:02}", n("year"), n("month"), n("day")))
+                        json!(format!(
+                            "{:04}-{:02}-{:02}",
+                            n("year"),
+                            n("month"),
+                            n("day")
+                        ))
                     }
                     false => v.clone(),
                 };
@@ -446,8 +448,7 @@ fn bucket_field(bucket: &Value, field: &str) -> Result<(&'static str, Value), Cl
             )
         }
         "iamConfig" => {
-            let ubla =
-                json!({"enabled": v["uniformBucketLevelAccess"]["enabled"] == json!(true)});
+            let ubla = json!({"enabled": v["uniformBucketLevelAccess"]["enabled"] == json!(true)});
             out.insert("uniformBucketLevelAccess".into(), ubla.clone());
             out.insert("bucketPolicyOnly".into(), ubla);
             out.insert(
@@ -515,7 +516,12 @@ pub(crate) fn bucket_patch(request: &Value, current_labels: &Value) -> Result<Va
         .collect();
     fields.dedup();
     if fields.contains(&"*") {
-        fields = bucket.as_object().into_iter().flat_map(Map::keys).map(String::as_str).collect();
+        fields = bucket
+            .as_object()
+            .into_iter()
+            .flat_map(Map::keys)
+            .map(String::as_str)
+            .collect();
         fields.retain(|f| {
             !matches!(
                 *f,
@@ -525,7 +531,10 @@ pub(crate) fn bucket_patch(request: &Value, current_labels: &Value) -> Result<Va
     }
     let mut patch = Map::new();
     for field in fields {
-        if matches!(field, "location" | "hierarchicalNamespace" | "customPlacementConfig") {
+        if matches!(
+            field,
+            "location" | "hierarchicalNamespace" | "customPlacementConfig"
+        ) {
             return Err(invalid(format!("`{field}` cannot be changed")));
         }
         let (name, mut value) = bucket_field(bucket, field)?;

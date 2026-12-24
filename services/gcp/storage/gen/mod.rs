@@ -115,7 +115,7 @@ const TEMPLATE_8CE3DE721E297D60: &str =
 const PERMISSIONS_0: &[Permission] = &[
     Permission {
         action: IamAction("storage.objects.create"),
-        resource: "*",
+        resource: NAME_0,
         check: Check::Always,
         context: &[],
     },

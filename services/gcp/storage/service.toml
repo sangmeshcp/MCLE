@@ -120,6 +120,7 @@ plane = "data"
 
 [ops."objects.compose"]
 iam_action = "storage.objects.create"
+resource = "template:projects/_/buckets/{destinationBucket}/objects/{destinationObject}"
 permissions = [
   { action = "storage.objects.create" },
   { action = "storage.objects.get", resource = "projects/_/buckets/{destinationBucket}/objects/{sourceObjects[].name}" },

@@ -377,8 +377,10 @@ impl Storage {
             })
             .await?;
         match out.status {
-            304 => Err(invalid("At least one of the pre-conditions you specified did not hold.")
-                .with_code("FAILED_PRECONDITION")),
+            304 => Err(
+                invalid("At least one of the pre-conditions you specified did not hold.")
+                    .with_code("FAILED_PRECONDITION"),
+            ),
             _ => Ok(out),
         }
     }
@@ -429,8 +431,8 @@ impl Storage {
         match method {
             "GetBucket" => {
                 let bucket = bucket_name(text(m, "name"))?;
-                let call = Rest::new("GET", bucket_path(bucket))
-                    .with(conditions(m, &METAGENERATION)?);
+                let call =
+                    Rest::new("GET", bucket_path(bucket)).with(conditions(m, &METAGENERATION)?);
                 let b = self.rest_json(ctx, call).await?;
                 Ok(convert::pruned(convert::bucket_to_proto(&b), m))
             }
@@ -502,14 +504,14 @@ impl Storage {
             }
             "DeleteBucket" => {
                 let bucket = bucket_name(text(m, "name"))?;
-                let call = Rest::new("DELETE", bucket_path(bucket))
-                    .with(conditions(m, &METAGENERATION)?);
-                self.rest(ctx, call).await.map_err(|e| {
-                    match e.kind == ErrorKind::Conflict {
+                let call =
+                    Rest::new("DELETE", bucket_path(bucket)).with(conditions(m, &METAGENERATION)?);
+                self.rest(ctx, call)
+                    .await
+                    .map_err(|e| match e.kind == ErrorKind::Conflict {
                         true => e.with_code("FAILED_PRECONDITION"),
                         false => e,
-                    }
-                })?;
+                    })?;
                 Ok(json!({}))
             }
             "GetIamPolicy" | "SetIamPolicy" | "TestIamPermissions" => {
@@ -706,9 +708,9 @@ impl Storage {
                 if source_generation != 0 {
                     query.push(("sourceGeneration".into(), source_generation.to_string()));
                 }
-                let call = Rest::new("POST", path)
-                    .with(query)
-                    .body(Value::Object(convert::object_from_proto(&m["destination"])?));
+                let call = Rest::new("POST", path).with(query).body(Value::Object(
+                    convert::object_from_proto(&m["destination"])?,
+                ));
                 let out = self.rest_json(ctx, call).await?;
                 Ok(json!({
                     "totalBytesRewritten": out["totalBytesRewritten"],
@@ -948,7 +950,10 @@ impl Storage {
         output: &mut dyn MessageSink,
     ) -> Result<(), CloudError> {
         let spec = &first["readObjectSpec"];
-        refuse(spec, &["commonObjectRequestParams", "routingToken", "readMask"])?;
+        refuse(
+            spec,
+            &["commonObjectRequestParams", "routingToken", "readMask"],
+        )?;
         let bucket = bucket_name(text(spec, "bucket"))?;
         let name = text(spec, "object");
         let call = Rest::new("GET", object_path(bucket, name)?)
@@ -956,9 +961,9 @@ impl Storage {
             .with(conditions(spec, &PRECONDITIONS)?);
         let found = self.rest_json(ctx, call).await?;
         let b = self.object_bucket(ctx, bucket)?;
-        let (version, view) =
-            self.objects
-                .resource(ctx, &b, name, found["generation"].as_str())?;
+        let (version, view) = self
+            .objects
+            .resource(ctx, &b, name, found["generation"].as_str())?;
         let mut head = json!({
             "metadata": convert::object_to_proto(&view),
             "readHandle": {"handle": B64.encode(&version.id)},

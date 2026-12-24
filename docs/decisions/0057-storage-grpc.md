@@ -21,6 +21,14 @@ operation, and there is one implementation of each. Consequences:
   `RestoreObject`, `LockBucketRetentionPolicy`. A request option that is not supported is
   refused the same way, and never ignored.
 
+## Permissions for copies
+
+`objects.copy`, `rewrite` and `compose` declare their permissions (RFC 0018): create on the
+destination object and get on each source, for both transports. `xtask` now checks declared paths
+against Discovery specs and accepts Google's `service.resource.verb` permission names.
+
+`objects.insert` is still judged on the bucket, over both transports.
+
 ## Uploads
 
 - A resumable upload is a JSON API resumable session; its `upload_id` is

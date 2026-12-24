@@ -506,7 +506,7 @@ impl ServiceFacade for Storage {
     }
 
     fn stream_ops(&self) -> &'static [StreamOp] {
-        &grpc::STREAMS
+        grpc::STREAMS
     }
 
     async fn dispatch_stream(

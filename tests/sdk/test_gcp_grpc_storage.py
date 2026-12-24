@@ -481,7 +481,8 @@ def test_iam_enforce_judges_the_full_name():
             "title": "one bucket", "expression": f"resource.name.startsWith('{path(prefix)}')"}}
         requests.post(f"{url}/v1/projects/{P}:setIamPolicy", json={"policy": {"version": 3, "bindings": [
             grant("roles/storage.objectViewer", "grpc-iam-a/"),
-            grant("roles/storage.objectCreator", "grpc-iam-b")]}}).raise_for_status()
+            grant("roles/storage.objectCreator", "grpc-iam-b"),
+            grant("roles/storage.objectCreator", "grpc-iam-a/objects/made")]}}).raise_for_status()
 
         assert read(c, "grpc-iam-a", "o")[0] == b"x"
         assert c.get_object(bucket=path("grpc-iam-a"), object_="o").size == 1
@@ -511,6 +512,12 @@ def test_iam_enforce_judges_the_full_name():
         with pytest.raises(ex.PermissionDenied):
             c.compose_object(request=s2.ComposeObjectRequest(
                 destination={"bucket": path("grpc-iam-b"), "name": "j"}, source_objects=[{"name": "new"}]))
+        compose = lambda *sources: c.compose_object(request=s2.ComposeObjectRequest(
+            destination={"bucket": path("grpc-iam-a"), "name": "made"},
+            source_objects=[{"name": s} for s in sources]))
+        assert compose("o", "o").size == 2
+        with pytest.raises(ex.PermissionDenied):
+            compose("o", "secret")
         assert c.query_write_status(upload_id=upload).persisted_size == 0
 
         # The same over the JSON API: copy and rewrite read their source.
