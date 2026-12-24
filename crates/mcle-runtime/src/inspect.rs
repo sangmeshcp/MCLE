@@ -99,7 +99,11 @@ impl Functions {
             .collect()
     }
 
+    /// Forgets the calls of one service, on a reset. Containers of the sandbox go with them.
     pub fn forget_history(&self, cloud: &CloudId, service: &str, sandbox: Option<&SandboxId>) {
+        if let Some(c) = &self.containers {
+            c.forget(sandbox);
+        }
         self.history.lock().retain(|(o, _)| {
             o.cloud != *cloud || o.service != service || sandbox.is_some_and(|s| o.sandbox != *s)
         });

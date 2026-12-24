@@ -1,15 +1,16 @@
 # Functions
 
 Function code runs as local processes: Python and Node.js handlers, and `provided.*`
-runtimes with a `bootstrap` executable. No container engine is needed.
+runtimes with a `bootstrap` executable. No container engine is needed for these. Container
+images, and other Lambda runtimes, run in [containers](#containers) when you turn them on.
 
 | Cloud | Deploy | Invoke |
 |---|---|---|
-| AWS Lambda | `ZipFile` or an S3 object; versions and aliases | `Invoke` (sync, async, dry run), [function URLs](networking.md#load-balancers-and-function-urls), [load balancer targets](networking.md#load-balancers-and-function-urls), SQS event source mappings, SNS, S3 notifications, EventBridge rules |
+| AWS Lambda | `ZipFile`, an S3 object or a container image; versions and aliases | `Invoke` (sync, async, dry run), [function URLs](networking.md#load-balancers-and-function-urls), [load balancer targets](networking.md#load-balancers-and-function-urls), SQS event source mappings, SNS, S3 notifications, EventBridge rules |
 | Google Cloud Functions | Upload URL or a Cloud Storage object | The function's `run.app` and `cloudfunctions.net` URLs; Pub/Sub event triggers (CloudEvents) |
 | Azure Functions | Kudu zip deploy or OneDeploy | HTTP triggers on `<app>.azurewebsites.net/api/<route>` |
 | IBM Code Engine | Inline code or a zip | The function's `codeengine.appdomain.cloud` URL |
-| OCI Functions | Image reference (not run), or a pre-built function with a `data:` URL as its source | `InvokeFunction` runs `data:` URL sources; for images it returns the request body |
+| OCI Functions | A container image, or a pre-built function with a `data:` URL as its source | `InvokeFunction` runs `data:` URL sources, and images with [containers](#containers) on |
 
 A Lambda SQS event source mapping receives and deletes messages as the function's execution
 role, so under `--iam enforce` the role needs `sqs:ReceiveMessage` and `sqs:DeleteMessage` on the
@@ -20,6 +21,67 @@ To reach a function's own hostname, route it to MCLE (for example with `mcle tf`
 the [DNS server](networking.md#dns)), or send the request to MCLE with the hostname in the
 `Host` header.
 
+## Containers
+
+`mcle start --sidecars docker` (or `podman`, or `MCLE_SIDECARS`) lets functions run in
+containers, beside the [database servers](databases.md). It is off by default, and without it
+MCLE runs no container command.
+
+> **Not yet proven on a real engine.** These paths are tested against a stand-in CLI. The
+> Docker CI job holds tests with real images, but treat this as experimental until that job has
+> passed. Only rootful Docker or Podman on Linux is expected to work.
+
+- **Lambda image functions** (`PackageType: Image`) run your image, with its `ImageConfig`.
+  The image needs a runtime interface client, as on AWS.
+- **OCI image functions** run your image over the Fn contract (a Unix socket).
+- **Names.** An ECR or OCIR image name is pulled from [MCLE's registry](registry.md), so push
+  there first. Any other name is used as the engine knows it.
+- **Without `--sidecars`**, invoking a Lambda image function fails with a `501` that names the
+  flag. An OCI image that was pushed to MCLE's registry does the same; a reference that was
+  never pushed still returns the request body, as before.
+- Cloud Functions, Azure Functions and Code Engine functions deploy code, not images, and stay
+  processes. A Code Engine code bundle in a registry is not run.
+
+### Images and pulls
+
+Image functions never receive your machine's registry credentials: MCLE pulls with a
+configuration of its own. For a private image, pull it yourself first. `MCLE_IMAGE_PULL=never`
+forbids pulls from outside (images in MCLE's own registry are still read from it).
+
+### Zip runtimes without an interpreter
+
+Java, .NET, Ruby and Go (`go1.x`) zip functions, and Python or Node.js when the host has no
+interpreter, run in an image **that you choose**. Nothing is used by default:
+
+- `MCLE_RUNTIME_IMAGES=aws` enables AWS's Lambda base images
+  (`public.ecr.aws/lambda/<language>:<version>`). Their repository is Apache-2.0; the licences
+  of everything inside them, and ECR Public's terms, have not been reviewed (decision
+  [0059](../decisions/0059-engine-image-licences.md)).
+- `MCLE_RUNTIME_IMAGE_<RUNTIME>` names the image for one runtime, for example
+  `MCLE_RUNTIME_IMAGE_JAVA21=public.ecr.aws/lambda/java:21`.
+
+With `--functions auto`, runtimes the host can run stay processes. `--functions container`
+runs every Lambda zip function in an image.
+
+### What a container may do
+
+- All capabilities are dropped and new privileges forbidden. Memory is the function's size,
+  with one CPU (two above 1,769 MB) and 1,024 processes.
+- The only mounts are the function's code, read-only, or the socket directory of an Fn
+  function. The engine's socket is never mounted.
+- **No internet.** Containers join an internal network of MCLE's own and reach only MCLE.
+  `MCLE_CONTAINER_EGRESS=1` allows the internet. MCLE listens on that network's gateway
+  address, never beyond the machine. If it cannot, invocations fail and say why.
+- Endpoint variables that name MCLE (`AWS_ENDPOINT_URL`) are rewritten to that address.
+  Database sidecar addresses on `127.0.0.1` are not reachable from a function.
+- Environment values are handed over in a private file, never on a command line. A value with
+  a line break cannot be passed.
+- Containers and the network carry the label `mcle.sidecar`. They are removed on delete,
+  reset and stop, and at the next start after a crash. Nothing without the label is touched.
+
+Running MCLE itself in a container with the engine's socket mounted gives it, and anyone who
+can call it, the same power over the host that the socket gives.
+
 ## Settings
 
 Lambda, Cloud Functions, Azure Functions and Code Engine functions run their code as local
@@ -27,7 +89,13 @@ processes. See [0030](../decisions/0030-functions-runtime.md).
 
 | Environment variable | Default | Description |
 |---|---|---|
-| `MCLE_FUNCTIONS` | `auto` | `auto` or `process` runs function code; `mock` returns each payload unchanged. |
+| `MCLE_FUNCTIONS` | `auto` | `auto` runs function code; `process` never uses containers; `container` runs Lambda zips in images; `mock` returns each payload unchanged. |
+| `MCLE_SIDECARS` | off | Container CLI (`--sidecars`). |
+| `MCLE_CONTAINER_EGRESS` | `0` | `1` lets function containers reach the internet. |
+| `MCLE_IMAGE_PULL` | `missing` | `never` forbids pulls from outside. |
+| `MCLE_RUNTIME_IMAGES` | `none` | `aws` enables AWS's Lambda base images for zip runtimes. |
+| `MCLE_RUNTIME_IMAGE_<RUNTIME>` | unset | Image for one runtime. |
+| `MCLE_SIDECAR_TIMEOUT` | `60` | Seconds a function container has to start (databases default to 300). |
 | `MCLE_PYTHON` | `python3` | Interpreter for Python runtimes. |
 | `MCLE_NODE` | `node` | Interpreter for Node.js runtimes. |
 

@@ -1634,6 +1634,7 @@ dependencies = [
 name = "mcle-engine-dbserver"
 version = "0.2.0"
 dependencies = [
+ "mcle-runtime",
  "mcle-sdk",
  "tokio",
  "tracing",
@@ -1917,6 +1918,7 @@ dependencies = [
  "sha2 0.10.9",
  "time",
  "tokio",
+ "tracing",
 ]
 
 [[package]]
@@ -2469,6 +2471,7 @@ dependencies = [
  "mcle-engine-object",
  "mcle-engine-pubsub",
  "mcle-engine-queue",
+ "mcle-engine-registry",
  "mcle-runtime",
  "mcle-sdk",
  "mcle-testkit",
@@ -4506,6 +4509,7 @@ dependencies = [
  "base64 0.22.1",
  "bytes",
  "mcle-cloud-oci",
+ "mcle-engine-registry",
  "mcle-runtime",
  "mcle-sdk",
  "mcle-testkit",

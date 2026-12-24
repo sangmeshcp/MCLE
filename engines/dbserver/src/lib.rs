@@ -4,6 +4,8 @@
 //! a Docker-compatible CLI (`MCLE_SIDECARS`), or an instance the user already runs
 //! (`MCLE_EXTERNAL_<ENGINE>_URL`). With neither, facades keep their placeholder endpoints.
 
+use mcle_runtime::container::{self, remove, run, CliBackend};
+use mcle_sdk::traits::{ContainerSpec, ImageRef, PortMap};
 use mcle_sdk::Host;
 use std::collections::{BTreeSet, HashMap};
 use std::path::PathBuf;
@@ -11,7 +13,6 @@ use std::sync::{Arc, Mutex};
 use std::time::Duration;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::TcpStream;
-use tokio::process::Command;
 use tokio::sync::OnceCell;
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
@@ -172,10 +173,7 @@ impl DbServers {
     }
 
     pub fn from_env(get: impl Fn(&str) -> Option<String>) -> DbServers {
-        let cli = get("MCLE_SIDECARS")
-            .map(|s| s.trim().to_string())
-            .filter(|s| !s.is_empty() && s != "off" && s != "none")
-            .map(PathBuf::from);
+        let cli = container::cli_setting(get("MCLE_SIDECARS"));
         let mut external = HashMap::new();
         let mut images = HashMap::new();
         for e in Engine::ALL {
@@ -382,31 +380,7 @@ impl DbServers {
     /// the container CLI cannot list containers.
     pub async fn reap_orphans(&self) -> Result<(), String> {
         let Some(cli) = &self.cli else { return Ok(()) };
-        let out = run(
-            cli,
-            &[
-                "ps",
-                "-a",
-                "--filter",
-                "label=mcle.sidecar=1",
-                "--format",
-                "{{.ID}} {{.Label \"mcle.owner\"}}",
-            ]
-            .map(String::from),
-        )
-        .await?;
-        let stale: Vec<String> = out
-            .lines()
-            .filter_map(|l| {
-                let (id, owner) = l.split_once(' ').unwrap_or((l, ""));
-                (owner != self.owner && !alive(owner)).then(|| id.to_string())
-            })
-            .filter(|id| !id.is_empty())
-            .collect();
-        if !stale.is_empty() {
-            remove(cli, &stale).await;
-        }
-        Ok(())
+        container::reap(cli, &self.owner).await
     }
 
     fn lock(&self) -> std::sync::MutexGuard<'_, HashMap<String, Slot>> {
@@ -422,12 +396,12 @@ impl DbServers {
         let port = spec.engine.port();
         let address = if spec.standard_port { reserve()? } else { None };
         let host = format!("127.0.0.{}", address.unwrap_or(1));
-        let publish = if spec.standard_port {
-            format!("{host}:{port}:{port}")
-        } else {
-            format!("{host}::{port}")
+        let publish = PortMap {
+            container: port,
+            host_ip: host.clone(),
+            host_port: spec.standard_port.then_some(port),
         };
-        let started = self.launch(cli, key, spec, &plan, &host, &publish).await;
+        let started = self.launch(cli, key, spec, &plan, &host, publish).await;
         if started.is_err() {
             free(address);
         }
@@ -455,34 +429,25 @@ impl DbServers {
         spec: &Spec,
         plan: &Plan,
         host: &str,
-        publish: &str,
+        publish: PortMap,
     ) -> Result<(String, u16), String> {
-        let mut args: Vec<String> = vec![
-            "run".into(),
-            "-d".into(),
-            "--label".into(),
-            "mcle.sidecar=1".into(),
-            "--label".into(),
-            format!("mcle.owner={}", self.owner),
-            "--label".into(),
-            format!("mcle.key={key}"),
-            "-p".into(),
-            publish.to_string(),
-        ];
-        for (k, v) in &plan.env {
-            args.push("-e".into());
-            args.push(format!("{k}={v}"));
-        }
-        args.push(plan.image.clone());
-        args.extend(plan.args.iter().cloned());
+        let container = ContainerSpec {
+            image: ImageRef {
+                reference: plan.image.clone(),
+                auth: None,
+            },
+            command: plan.args.clone(),
+            env: plan.env.iter().cloned().collect(),
+            labels: [("mcle.key".to_string(), key.to_string())].into(),
+            ports: vec![publish],
+            ..Default::default()
+        };
         if let Some(notice) = licence_notice(spec.engine, &plan.image) {
             tracing::warn!("{notice}");
         }
-        let out = run(cli, &args).await?;
-        let id = out.lines().last().unwrap_or_default().trim().to_string();
-        if id.is_empty() {
-            return Err(format!("{} run printed no container id", cli.display()));
-        }
+        let id = CliBackend::new(cli, self.owner.as_str())
+            .start_with_env_arguments(&container)
+            .await?;
         match self.wait(cli, &id, spec, plan, host).await {
             Ok(host_port) => Ok((id, host_port)),
             Err(e) => {
@@ -501,12 +466,8 @@ impl DbServers {
         host: &str,
     ) -> Result<u16, String> {
         let port = spec.engine.port();
-        let mapped = run(cli, &["port".into(), id.into(), format!("{port}/tcp")]).await?;
-        let host_port = mapped
-            .lines()
-            .filter_map(|l| l.trim().rsplit(':').next()?.parse::<u16>().ok())
-            .next()
-            .ok_or_else(|| format!("no published port for {port} in `{}`", mapped.trim()))?;
+        let backend = CliBackend::new(cli, self.owner.as_str());
+        let host_port = backend.port(id, port).await?;
         let deadline = tokio::time::Instant::now() + self.timeout;
         let mut checks = 0u32;
         loop {
@@ -534,16 +495,7 @@ impl DbServers {
                 .await
                 .unwrap_or_default();
                 if state.trim() == "false" {
-                    let logs = Command::new(cli)
-                        .args(["logs", "--tail", "20", id])
-                        .output()
-                        .await
-                        .map(|o| {
-                            let mut s = String::from_utf8_lossy(&o.stdout).into_owned();
-                            s.push_str(&String::from_utf8_lossy(&o.stderr));
-                            s
-                        })
-                        .unwrap_or_default();
+                    let logs = backend.output(id, 20).await.unwrap_or_default();
                     return Err(format!(
                         "{} container {} exited: {}",
                         spec.engine.name(),
@@ -752,44 +704,6 @@ fn now_nanos() -> u64 {
         .duration_since(std::time::UNIX_EPOCH)
         .map(|d| d.as_nanos() as u64)
         .unwrap_or_default()
-}
-
-async fn run(cli: &PathBuf, args: &[String]) -> Result<String, String> {
-    let out = Command::new(cli)
-        .args(args)
-        .stdin(std::process::Stdio::null())
-        .output()
-        .await
-        .map_err(|e| format!("cannot run {}: {e}", cli.display()))?;
-    if !out.status.success() {
-        return Err(format!(
-            "{} {} failed: {}",
-            cli.display(),
-            args.first().map(String::as_str).unwrap_or_default(),
-            String::from_utf8_lossy(&out.stderr).trim()
-        ));
-    }
-    Ok(String::from_utf8_lossy(&out.stdout).into_owned())
-}
-
-async fn remove(cli: &PathBuf, ids: &[String]) {
-    let mut args = vec!["rm".to_string(), "-f".to_string(), "-v".to_string()];
-    args.extend(ids.iter().cloned());
-    if let Err(e) = run(cli, &args).await {
-        tracing::warn!("removing sidecars: {e}");
-    }
-}
-
-fn alive(pid: &str) -> bool {
-    let Ok(pid) = pid.parse::<u32>() else {
-        return false;
-    };
-    if cfg!(target_os = "linux") {
-        std::path::Path::new(&format!("/proc/{pid}")).exists()
-    } else {
-        // Without a portable liveness check, only containers this process owns are reaped.
-        true
-    }
 }
 
 /// Whether the server answers its own protocol; a published port accepts connections before

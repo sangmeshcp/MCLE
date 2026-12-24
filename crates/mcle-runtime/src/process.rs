@@ -1,8 +1,10 @@
-//! Process mode: handlers run under host interpreters, driven over the Lambda Runtime API.
+//! Warm workers driven over the Lambda Runtime API: pooling, timeouts, error documents and log
+//! capture. A [`Launcher`] starts the code; [`ProcessLauncher`] runs it under host interpreters.
 
 use bytes::Bytes;
 use sha2::{Digest, Sha256};
 use std::collections::{BTreeMap, HashMap};
+use std::net::IpAddr;
 use std::path::{Path, PathBuf};
 use std::process::Stdio;
 use std::sync::atomic::{AtomicU64, Ordering};
@@ -10,32 +12,137 @@ use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 use tokio::io::{AsyncBufReadExt, AsyncReadExt, AsyncWriteExt, BufReader};
 use tokio::net::{TcpListener, TcpStream};
-use tokio::sync::{mpsc, oneshot, watch};
+use tokio::sync::{mpsc, oneshot, watch, Notify};
+
+/// A stream the runtime's output is read from.
+pub(crate) type Output = Box<dyn tokio::io::AsyncRead + Unpin + Send>;
+
+/// The running code of one worker.
+#[async_trait::async_trait]
+pub(crate) trait Child: Send {
+    /// The exit status, once the code has gone.
+    async fn wait(&mut self) -> i32;
+    async fn kill(&mut self);
+}
+
+/// How invocations reach the code.
+pub(crate) enum Transport {
+    /// The code polls the Runtime API here; connections from other peers are dropped.
+    RuntimeApi {
+        api: TcpListener,
+        peer: Option<IpAddr>,
+    },
+    /// The code serves Fn's HTTP-over-Unix-socket contract in this directory.
+    #[cfg(unix)]
+    Fn { dir: PathBuf },
+}
+
+pub(crate) struct Launched {
+    pub transport: Transport,
+    /// How long the code has to report that it is ready, which no invocation is charged for.
+    pub start_timeout: Option<Duration>,
+    pub output: Vec<Output>,
+    pub child: Box<dyn Child>,
+}
+
+#[async_trait::async_trait]
+pub(crate) trait Launcher: Send + Sync {
+    /// Starts user code that polls the Runtime API.
+    async fn launch(&self, inv: &Invocation) -> Result<Launched, FnError>;
+    /// How long output may trail a response.
+    fn log_delay(&self) -> Duration {
+        Duration::from_millis(15)
+    }
+}
+
+pub(crate) struct ProcessLauncher<'a>(pub &'a ProcessRuntime);
+
+struct Process(tokio::process::Child);
+
+#[async_trait::async_trait]
+impl Child for Process {
+    async fn wait(&mut self) -> i32 {
+        let status = self.0.wait().await;
+        status.ok().and_then(|s| s.code()).unwrap_or(-1)
+    }
+    async fn kill(&mut self) {
+        let _ = self.0.kill().await;
+    }
+}
+
+#[async_trait::async_trait]
+impl Launcher for ProcessLauncher<'_> {
+    async fn launch(&self, inv: &Invocation) -> Result<Launched, FnError> {
+        let dir = self.0.code_dir(inv).map_err(|e| {
+            FnError::new(
+                "InvalidZipFileException",
+                format!("Could not unzip uploaded file: {e}"),
+            )
+        })?;
+        let mut cmd = self.0.command(inv, &dir)?;
+        let listener = TcpListener::bind("127.0.0.1:0")
+            .await
+            .map_err(|e| FnError::internal(e.to_string()))?;
+        let addr = listener
+            .local_addr()
+            .map_err(|e| FnError::internal(e.to_string()))?;
+        cmd.env("AWS_LAMBDA_RUNTIME_API", addr.to_string());
+        let mut child = cmd.spawn().map_err(|e| {
+            FnError::new(
+                "Runtime.InvalidRuntime",
+                format!("Could not start {}: {e}", inv.runtime),
+            )
+        })?;
+        let output = [
+            child.stdout.take().map(|s| Box::new(s) as Output),
+            child.stderr.take().map(|s| Box::new(s) as Output),
+        ]
+        .into_iter()
+        .flatten()
+        .collect();
+        Ok(Launched {
+            transport: Transport::RuntimeApi {
+                api: listener,
+                peer: None,
+            },
+            start_timeout: None,
+            output,
+            child: Box::new(Process(child)),
+        })
+    }
+}
 
 use crate::{zip, FnError, Invocation, Outcome};
 
 const SHIM_PY: &str = include_str!("shims/python.py");
 const SHIM_NODE: &str = include_str!("shims/node.js");
 const LOG_CAP: usize = 1 << 20;
+/// What a runtime may send in one request; Lambda's responses are at most 6 MB. User code
+/// writes these lengths, so none of them sizes an allocation unchecked.
+const MAX_BODY: usize = 32 << 20;
+const MAX_HEAD: u64 = 64 << 10;
 
-struct Job {
-    id: String,
-    payload: Bytes,
-    deadline_ms: u128,
+pub(crate) struct Job {
+    pub(crate) id: String,
+    pub(crate) payload: Bytes,
+    pub(crate) deadline_ms: u128,
     arn: String,
     client_context: Option<String>,
-    reply: oneshot::Sender<Result<Bytes, Bytes>>,
+    pub(crate) content_type: Option<String>,
+    pub(crate) reply: Reply,
 }
 
 #[derive(Default)]
-struct Shared {
+pub(crate) struct Shared {
+    /// Signalled once the runtime has asked for work or failed to start.
+    pub(crate) ready: Notify,
     current: Mutex<Option<(String, Reply)>>,
     init_error: Mutex<Option<Bytes>>,
-    logs: Mutex<String>,
+    pub(crate) logs: Mutex<String>,
 }
 
 /// Where an invocation's response or error body is sent.
-type Reply = oneshot::Sender<Result<Bytes, Bytes>>;
+pub(crate) type Reply = oneshot::Sender<Result<Bytes, Bytes>>;
 /// A pool's configuration digest and its warm workers.
 type Pool = (String, Vec<Arc<Worker>>);
 
@@ -64,7 +171,7 @@ pub struct ProcessRuntime {
     pools: Mutex<HashMap<String, Pool>>,
 }
 
-fn lock<T>(m: &Mutex<T>) -> std::sync::MutexGuard<'_, T> {
+pub(crate) fn lock<T>(m: &Mutex<T>) -> std::sync::MutexGuard<'_, T> {
     m.lock().unwrap_or_else(|p| p.into_inner())
 }
 
@@ -130,7 +237,7 @@ impl ProcessRuntime {
         Ok(r)
     }
 
-    fn code_dir(&self, inv: &Invocation) -> Result<PathBuf, String> {
+    pub(crate) fn code_dir(&self, inv: &Invocation) -> Result<PathBuf, String> {
         let mut h = Sha256::new();
         h.update((inv.code.len() as u64).to_le_bytes());
         h.update(&inv.code);
@@ -202,48 +309,29 @@ impl ProcessRuntime {
         Ok(cmd)
     }
 
-    async fn spawn(&self, inv: &Invocation) -> Result<Arc<Worker>, FnError> {
-        let dir = self.code_dir(inv).map_err(|e| {
-            FnError::new(
-                "InvalidZipFileException",
-                format!("Could not unzip uploaded file: {e}"),
-            )
-        })?;
-        let mut cmd = self.command(inv, &dir)?;
-        let listener = TcpListener::bind("127.0.0.1:0")
-            .await
-            .map_err(|e| FnError::internal(e.to_string()))?;
-        let addr = listener
-            .local_addr()
-            .map_err(|e| FnError::internal(e.to_string()))?;
-        cmd.env("AWS_LAMBDA_RUNTIME_API", addr.to_string());
-        let mut child = cmd.spawn().map_err(|e| {
-            FnError::new(
-                "Runtime.InvalidRuntime",
-                format!("Could not start {}: {e}", inv.runtime),
-            )
-        })?;
+    async fn spawn(launcher: &dyn Launcher, inv: &Invocation) -> Result<Arc<Worker>, FnError> {
+        let Launched {
+            transport,
+            start_timeout,
+            output,
+            mut child,
+        } = launcher.launch(inv).await?;
         let shared = Arc::new(Shared::default());
-        for out in [
-            child
-                .stdout
-                .take()
-                .map(|s| Box::new(s) as Box<dyn tokio::io::AsyncRead + Unpin + Send>),
-            child
-                .stderr
-                .take()
-                .map(|s| Box::new(s) as Box<dyn tokio::io::AsyncRead + Unpin + Send>),
-        ]
-        .into_iter()
-        .flatten()
-        {
+        for out in output {
             let sh = shared.clone();
             tokio::spawn(async move {
-                let mut lines = BufReader::new(out).lines();
-                while let Ok(Some(line)) = lines.next_line().await {
+                let mut lines = BufReader::new(out);
+                let mut line = Vec::new();
+                loop {
+                    line.clear();
+                    let mut part = (&mut lines).take(MAX_HEAD);
+                    if !matches!(part.read_until(b'\n', &mut line).await, Ok(n) if n > 0) {
+                        break;
+                    }
+                    let text = String::from_utf8_lossy(&line);
                     let mut l = lock(&sh.logs);
                     if l.len() < LOG_CAP {
-                        l.push_str(&line);
+                        l.push_str(text.trim_end_matches(['\n', '\r']));
                         l.push('\n');
                     }
                 }
@@ -253,18 +341,45 @@ impl ProcessRuntime {
         let (kill_tx, kill_rx) = oneshot::channel::<()>();
         tokio::spawn(async move {
             tokio::select! {
-                s = child.wait() => { let _ = exit_tx.send(Some(s.ok().and_then(|s| s.code()).unwrap_or(-1))); }
-                _ = kill_rx => { let _ = child.kill().await; let _ = exit_tx.send(Some(-9)); }
+                code = child.wait() => { let _ = exit_tx.send(Some(code)); }
+                _ = kill_rx => { child.kill().await; let _ = exit_tx.send(Some(-9)); }
             }
         });
         let (jobs, rx) = mpsc::channel::<Job>(1);
         let rx = Arc::new(tokio::sync::Mutex::new(rx));
         let sh = shared.clone();
-        let server = tokio::spawn(async move {
-            while let Ok((sock, _)) = listener.accept().await {
-                tokio::spawn(serve(sock, rx.clone(), sh.clone()));
+        let server = match transport {
+            Transport::RuntimeApi { api, peer } => tokio::spawn(async move {
+                while let Ok((sock, from)) = api.accept().await {
+                    if peer.is_none_or(|p| p == from.ip()) {
+                        tokio::spawn(serve(sock, rx.clone(), sh.clone()));
+                    }
+                }
+            }),
+            #[cfg(unix)]
+            Transport::Fn { dir } => tokio::spawn(crate::fnproto::serve(dir, rx, sh)),
+        };
+        if let Some(limit) = start_timeout {
+            let mut gone = exited.clone();
+            tokio::select! {
+                _ = shared.ready.notified() => {}
+                _ = async { let _ = gone.wait_for(|s| s.is_some()).await.map(|_| ()); } => {}
+                _ = tokio::time::sleep(limit) => {
+                    server.abort();
+                    let _ = kill_tx.send(());
+                    tokio::time::sleep(Duration::from_millis(100)).await;
+                    let logs = lock(&shared.logs).clone();
+                    let tail: String = logs.lines().rev().take(20).collect::<Vec<_>>().into_iter().rev().collect::<Vec<_>>().join("\n");
+                    return Err(FnError::new(
+                        "Runtime.InitError",
+                        format!(
+                            "The container did not ask for an invocation within {}s: it cannot reach MCLE on the container network, or the image has no runtime interface client. {tail}",
+                            limit.as_secs()
+                        ),
+                    ));
+                }
             }
-        });
+        }
         Ok(Arc::new(Worker {
             jobs,
             shared,
@@ -319,12 +434,16 @@ impl ProcessRuntime {
     }
 
     pub async fn invoke(&self, inv: &Invocation) -> Outcome {
+        self.invoke_with(&ProcessLauncher(self), inv).await
+    }
+
+    pub(crate) async fn invoke_with(&self, launcher: &dyn Launcher, inv: &Invocation) -> Outcome {
         let digest = config_digest(inv);
         let id = inv.request_id.clone();
         let start = Instant::now();
         let worker = match self.take_idle(inv, &digest) {
             Some(w) => w,
-            None => match self.spawn(inv).await {
+            None => match Self::spawn(launcher, inv).await {
                 Ok(w) => w,
                 Err(e) => return Outcome::failed(id, e, String::new(), start),
             },
@@ -342,6 +461,7 @@ impl ProcessRuntime {
             deadline_ms: deadline,
             arn: inv.arn.clone(),
             client_context: inv.client_context.clone(),
+            content_type: inv.image.as_ref().and_then(|i| i.content_type()),
             reply,
         };
         if worker.jobs.send(job).await.is_err() {
@@ -365,7 +485,7 @@ impl ProcessRuntime {
             }
             _ = async { let _ = exited.wait_for(|s| s.is_some()).await.map(|_| ()); } => None,
         };
-        tokio::time::sleep(Duration::from_millis(15)).await;
+        tokio::time::sleep(launcher.log_delay()).await;
         let logs = take_logs(&worker, log_start);
         match result {
             Some(Ok(body)) => {
@@ -428,6 +548,9 @@ fn config_digest(inv: &Invocation) -> String {
     h.update(inv.runtime.as_bytes());
     h.update(inv.handler.as_bytes());
     h.update(inv.flavor.as_str().as_bytes());
+    if let Some(image) = &inv.image {
+        h.update(image.digest_input(inv.memory_mb));
+    }
     for (k, v) in &inv.env {
         h.update(k.as_bytes());
         h.update([0]);
@@ -444,35 +567,45 @@ struct Req {
     body: Vec<u8>,
 }
 
-async fn read_req<R: tokio::io::AsyncBufRead + Unpin>(r: &mut R) -> Option<Req> {
+pub(crate) async fn read_line<R: tokio::io::AsyncBufRead + Unpin>(r: &mut R) -> Option<String> {
     let mut line = String::new();
-    if r.read_line(&mut line).await.ok()? == 0 {
-        return None;
-    }
-    let mut parts = line.split_whitespace();
-    let method = parts.next()?.to_string();
-    let path = parts.next()?.to_string();
+    let n = r.take(MAX_HEAD).read_line(&mut line).await.ok()?;
+    (n > 0 && line.ends_with('\n')).then_some(line)
+}
+
+/// The header lines of a message, names in lower case.
+pub(crate) async fn read_headers<R: tokio::io::AsyncBufRead + Unpin>(
+    r: &mut R,
+) -> Option<Vec<(String, String)>> {
     let mut headers = Vec::new();
     loop {
-        let mut h = String::new();
-        if r.read_line(&mut h).await.ok()? == 0 {
-            return None;
-        }
+        let h = read_line(r).await?;
         let h = h.trim_end();
         if h.is_empty() {
-            break;
+            return Some(headers);
+        }
+        if headers.len() == 200 {
+            return None;
         }
         if let Some((k, v)) = h.split_once(':') {
             headers.push((k.trim().to_ascii_lowercase(), v.trim().to_string()));
         }
     }
+}
+
+pub(crate) async fn read_body<R: tokio::io::AsyncBufRead + Unpin>(
+    r: &mut R,
+    headers: &[(String, String)],
+) -> Option<Vec<u8>> {
     let get = |k: &str| headers.iter().find(|(n, _)| n == k).map(|(_, v)| v.clone());
     let mut body = Vec::new();
     if get("transfer-encoding").is_some_and(|v| v.eq_ignore_ascii_case("chunked")) {
         loop {
-            let mut sz = String::new();
-            r.read_line(&mut sz).await.ok()?;
+            let sz = read_line(r).await?;
             let n = usize::from_str_radix(sz.trim().split(';').next()?, 16).ok()?;
+            if n > MAX_BODY - body.len() {
+                return None;
+            }
             let mut chunk = vec![0; n + 2];
             r.read_exact(&mut chunk).await.ok()?;
             if n == 0 {
@@ -481,9 +614,22 @@ async fn read_req<R: tokio::io::AsyncBufRead + Unpin>(r: &mut R) -> Option<Req> 
             body.extend_from_slice(&chunk[..n]);
         }
     } else if let Some(n) = get("content-length").and_then(|v| v.parse::<usize>().ok()) {
+        if n > MAX_BODY {
+            return None;
+        }
         body.resize(n, 0);
         r.read_exact(&mut body).await.ok()?;
     }
+    Some(body)
+}
+
+async fn read_req<R: tokio::io::AsyncBufRead + Unpin>(r: &mut R) -> Option<Req> {
+    let line = read_line(r).await?;
+    let mut parts = line.split_whitespace();
+    let method = parts.next()?.to_string();
+    let path = parts.next()?.to_string();
+    let headers = read_headers(r).await?;
+    let body = read_body(r, &headers).await?;
     Some(Req {
         method,
         path,
@@ -517,6 +663,7 @@ async fn serve(
         let accepted = [("Content-Type", "application/json".to_string())];
         let ok = match (req.method.as_str(), path) {
             ("GET", "/invocation/next") => {
+                sh.ready.notify_one();
                 let job = jobs.lock().await.recv().await;
                 let Some(job) = job else { return };
                 let mut headers = vec![
@@ -540,6 +687,7 @@ async fn serve(
                 respond(conn.get_mut(), 200, &headers, &payload).await
             }
             ("POST", "/init/error") => {
+                sh.ready.notify_one();
                 *lock(&sh.init_error) = Some(Bytes::from(req.body));
                 respond(conn.get_mut(), 202, &accepted, br#"{"status":"OK"}"#).await
             }
