@@ -304,6 +304,20 @@ impl ProcessRuntime {
         lock(&self.pools).retain(|k, _| !k.starts_with(prefix));
     }
 
+    /// Kills the warm workers and waits for them to exit, so that none outlives the runtime
+    /// that would reap it.
+    pub async fn stop(&self) {
+        let workers: Vec<Arc<Worker>> = lock(&self.pools).drain().flat_map(|(_, p)| p.1).collect();
+        for w in workers {
+            if let Some(kill) = lock(&w.kill).take() {
+                let _ = kill.send(());
+            }
+            let mut exited = w.exited.clone();
+            let gone = exited.wait_for(|s| s.is_some());
+            let _ = tokio::time::timeout(Duration::from_secs(1), gone).await;
+        }
+    }
+
     pub async fn invoke(&self, inv: &Invocation) -> Outcome {
         let digest = config_digest(inv);
         let id = inv.request_id.clone();

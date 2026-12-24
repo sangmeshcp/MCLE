@@ -561,7 +561,7 @@ impl ServiceFacade for Sql {
             ctx.sandbox.0,
             Self::project(&input)
         );
-        let servers = DbServers::global();
+        let servers = DbServers::of(&self.host);
         let out = self.handle(ctx, meta.name, &input)?;
         match op {
             "instances.insert" => {

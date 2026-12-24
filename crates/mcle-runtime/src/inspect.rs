@@ -1,5 +1,5 @@
-//! Finished calls, kept in memory for `/_mcle/invocations`. Like [`Functions`] the history is
-//! process-wide. Function environment variables are never captured, and credentials are redacted.
+//! Finished calls, kept in memory for `/_mcle/invocations`. Like [`Functions`] the history
+//! belongs to one instance. Function environment variables are never captured, and credentials are redacted.
 
 use crate::redact::Redactor;
 use crate::{Functions, Invocation, Outcome};

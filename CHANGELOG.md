@@ -125,6 +125,9 @@ These are stricter under `--iam enforce`:
 - IBM IAM policies naming a `databases-for-…` service, a deployment addressed by CRN, one App
   Configuration property or a toggled feature now apply, and Viewer and Reader grant `get_…` and
   `list_…` actions such as reading a bucket's configuration.
+- Several embedded instances in one process (`mcle-embed`) no longer share function invocation
+  history, warm workers, function URL and trigger targets, or database sidecars (RFC 0016).
+  Stopping an instance stops its workers, removes its sidecar containers and frees its memory.
 - `mcle stop` no longer needs the `kill` command, so it works in minimal images.
 - Deleting an Azure blob container, storage account or resource group through the control plane
   now deletes its blobs, which used to reappear in a container of the same name.

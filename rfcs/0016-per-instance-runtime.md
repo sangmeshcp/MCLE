@@ -1,6 +1,6 @@
 # RFC 0016: Function host and database sidecars per instance
 
-- Status: accepted 2026-12-24
+- Status: accepted 2026-12-24; implemented (additions: [decision 0060](../docs/decisions/0060-per-instance-runtime.md))
 - Author: MCLE maintainers
 - Affects: `mcle-sdk` (`Host`), `mcle-runtime`, `engines/dbserver`, the compute and database
   facades, `mcle-cli`, `mcle-embed`

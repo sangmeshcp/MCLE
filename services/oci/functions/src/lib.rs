@@ -190,13 +190,14 @@ impl Functions {
 
             if detached {
                 let origin = self.origin(&ctx.sandbox);
+                let functions = RuntimeFunctions::of(&self.host);
                 tokio::spawn(async move {
-                    let _ = RuntimeFunctions::global().invoke_in(origin, &inv).await;
+                    let _ = functions.invoke_in(origin, &inv).await;
                 });
                 return Ok(OpOutput::empty(202).with_header("fn-call-id", call));
             }
 
-            let out = RuntimeFunctions::global()
+            let out = RuntimeFunctions::of(&self.host)
                 .invoke_in(self.origin(&ctx.sandbox), &inv)
                 .await;
             if let Some(err) = out.error {
@@ -299,7 +300,7 @@ impl Functions {
             }
             "UpdateFunction" | "DeleteFunction" => {
                 if let Some(fid) = input.param("functionId") {
-                    RuntimeFunctions::global().evict(&pool_key(ctx, fid));
+                    RuntimeFunctions::of(&self.host).evict(&pool_key(ctx, fid));
                 }
             }
             "DeleteApplication" => {
@@ -356,7 +357,7 @@ impl Functions {
 
 impl Inspector for Functions {
     fn invocations(&self, sb: &SandboxId) -> Vec<(String, InspectedInvocation)> {
-        mcle_runtime::Functions::global()
+        mcle_runtime::Functions::of(&self.host)
             .history(&CloudId::OCI, "functions", sb)
             .into_iter()
             .map(|i| (i.function.clone(), i))
@@ -364,6 +365,6 @@ impl Inspector for Functions {
     }
 
     fn forget(&self, sb: Option<&SandboxId>) {
-        mcle_runtime::Functions::global().forget_history(&CloudId::OCI, "functions", sb);
+        mcle_runtime::Functions::of(&self.host).forget_history(&CloudId::OCI, "functions", sb);
     }
 }

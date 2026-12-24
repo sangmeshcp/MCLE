@@ -461,7 +461,7 @@ impl CodeEngine {
 
 impl Inspector for CodeEngine {
     fn invocations(&self, sb: &SandboxId) -> Vec<(String, InspectedInvocation)> {
-        mcle_runtime::Functions::global()
+        mcle_runtime::Functions::of(&self.host)
             .history(&CloudId::IBM, "codeengine", sb)
             .into_iter()
             .map(|i| {
@@ -478,6 +478,6 @@ impl Inspector for CodeEngine {
     }
 
     fn forget(&self, sb: Option<&SandboxId>) {
-        mcle_runtime::Functions::global().forget_history(&CloudId::IBM, "codeengine", sb);
+        mcle_runtime::Functions::of(&self.host).forget_history(&CloudId::IBM, "codeengine", sb);
     }
 }

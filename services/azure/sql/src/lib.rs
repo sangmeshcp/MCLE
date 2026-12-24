@@ -215,7 +215,7 @@ impl ServiceFacade for Sql {
                     o.remove("administratorLoginPassword");
                 }
                 p["fullyQualifiedDomainName"] = json!(format!("{name}.database.windows.net"));
-                if let Some(ep) = DbServers::global()
+                if let Some(ep) = DbServers::of(&self.host)
                     .ensure(&server_key(ctx, &id), &spec)
                     .await
                     .map_err(CloudError::internal)?
@@ -229,7 +229,9 @@ impl ServiceFacade for Sql {
             }
             (SERVER, CrudVerb::Delete) => {
                 delete_descendants(engine, sb, &id);
-                DbServers::global().release(&server_key(ctx, &id)).await;
+                DbServers::of(&self.host)
+                    .release(&server_key(ctx, &id))
+                    .await;
             }
             (DB, CrudVerb::Upsert | CrudVerb::Update) => {
                 let Some(rec) = engine.get(sb, DB, &id.to_ascii_lowercase()) else {
@@ -263,7 +265,7 @@ impl ServiceFacade for Sql {
                 let server = id.rsplitn(3, '/').nth(2).unwrap_or_default();
                 let name = id.rsplit('/').next().unwrap_or_default();
                 if previous.is_none() && !name.eq_ignore_ascii_case("master") {
-                    DbServers::global()
+                    DbServers::of(&self.host)
                         .create_database(&server_key(ctx, server), name)
                         .await
                         .map_err(CloudError::internal)?;

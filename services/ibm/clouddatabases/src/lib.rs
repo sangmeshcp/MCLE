@@ -299,7 +299,7 @@ impl CloudDatabases {
         user: &str,
         password: Option<&str>,
     ) -> Result<Value, CloudError> {
-        let ep = databases::ensure(ctx, inst).await?;
+        let ep = databases::ensure(self.records.host(), ctx, inst).await?;
         let (host, port, user, secret) = match &ep {
             Some(ep) if ep.external => (
                 ep.host.clone(),
@@ -402,8 +402,8 @@ impl CloudDatabases {
                 {
                     return Err(records::conflict(format!("User {name} already exists.")));
                 }
-                if let Some(ep) = databases::ensure(ctx, &inst).await? {
-                    databases::login(ctx, &inst, &ep, name, password).await?;
+                if let Some(ep) = databases::ensure(self.records.host(), ctx, &inst).await? {
+                    databases::login(self.records.host(), ctx, &inst, &ep, name, password).await?;
                 }
                 let name = name.to_string();
                 self.update_state(ctx, &inst, kind, |s| {
@@ -430,8 +430,8 @@ impl CloudDatabases {
                 }
                 if let Some(p) = password {
                     check_password(p)?;
-                    if let Some(ep) = databases::ensure(ctx, &inst).await? {
-                        databases::login(ctx, &inst, &ep, &name, p).await?;
+                    if let Some(ep) = databases::ensure(self.records.host(), ctx, &inst).await? {
+                        databases::login(self.records.host(), ctx, &inst, &ep, &name, p).await?;
                     }
                 }
                 self.task(ctx, &inst, "Updating user.")

@@ -125,7 +125,7 @@ impl AzureFunctions {
             &site.id.to_ascii_lowercase(),
             json!({"zip": B64.encode(&input.raw), "deployment": status}),
         );
-        Functions::global().evict(&format!(
+        Functions::of(&self.host).evict(&format!(
             "{}|{}",
             ctx.sandbox.0,
             site.id.to_ascii_lowercase()
@@ -211,7 +211,7 @@ impl AzureFunctions {
             ),
             client_context: None,
         };
-        let out = Functions::global()
+        let out = Functions::of(&self.host)
             .invoke_in(self.origin(&ctx.sandbox), &inv)
             .await;
         Ok(mcle_runtime::http::response(&out))
@@ -296,7 +296,7 @@ impl AzureFunctions {
 
 impl Inspector for AzureFunctions {
     fn invocations(&self, sb: &SandboxId) -> Vec<(String, InspectedInvocation)> {
-        mcle_runtime::Functions::global()
+        mcle_runtime::Functions::of(&self.host)
             .history(&CloudId::AZURE, "functions", sb)
             .into_iter()
             .map(|i| {
@@ -313,6 +313,6 @@ impl Inspector for AzureFunctions {
     }
 
     fn forget(&self, sb: Option<&SandboxId>) {
-        mcle_runtime::Functions::global().forget_history(&CloudId::AZURE, "functions", sb);
+        mcle_runtime::Functions::of(&self.host).forget_history(&CloudId::AZURE, "functions", sb);
     }
 }

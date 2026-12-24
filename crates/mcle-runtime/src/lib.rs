@@ -8,10 +8,10 @@ pub mod zip;
 
 use bytes::Bytes;
 use mcle_sdk::traits::FunctionSpec;
-use mcle_sdk::{CloudError, FunctionRuntime, RequestContext};
+use mcle_sdk::{CloudError, FunctionRuntime, Host, RequestContext};
 use serde_json::json;
 use std::collections::{BTreeMap, HashMap};
-use std::sync::{Arc, OnceLock, RwLock};
+use std::sync::{Arc, RwLock};
 use std::time::{Duration, Instant};
 
 pub use inspect::Origin;
@@ -189,7 +189,7 @@ impl Outcome {
 /// the reference is whatever the kind names functions by (an ARN, a URL ID).
 pub type TargetResolver = dyn Fn(&RequestContext, &str, Bytes) -> Option<Invocation> + Send + Sync;
 
-/// The process-wide function host every compute facade invokes through.
+/// The function host every compute facade of one instance invokes through.
 pub struct Functions {
     pub mode: FunctionsMode,
     pub mock: MockRuntime,
@@ -199,9 +199,9 @@ pub struct Functions {
 }
 
 impl Functions {
-    pub fn global() -> &'static Functions {
-        static F: OnceLock<Functions> = OnceLock::new();
-        F.get_or_init(|| {
+    /// The function host of `host`'s instance, configured from the environment on first use.
+    pub fn of(host: &Host) -> Arc<Functions> {
+        host.extension(|| {
             let mode = std::env::var("MCLE_FUNCTIONS")
                 .ok()
                 .and_then(|m| FunctionsMode::parse(&m))
@@ -259,6 +259,14 @@ impl Functions {
     /// Stops warm workers after a function's code or configuration changes or it is deleted.
     pub fn evict(&self, prefix: &str) {
         self.process.evict(prefix);
+    }
+
+    /// Stops all warm workers and drops the target resolvers, when the instance stops.
+    pub async fn shutdown(&self) {
+        if let Ok(mut t) = self.targets.write() {
+            t.clear();
+        }
+        self.process.stop().await;
     }
 }
 

@@ -2,7 +2,7 @@
 //! provisions them) and the Cloud Databases API.
 
 use mcle_engine_dbserver::{DbServers, Endpoint, Engine, Spec};
-use mcle_sdk::{CloudError, RequestContext};
+use mcle_sdk::{CloudError, Host, RequestContext};
 use serde_json::{json, Value};
 
 /// The database every deployment is created with.
@@ -63,6 +63,7 @@ pub fn admin_password(instance: &Value) -> String {
 
 /// The instance's server: started on first use when sidecars are on, or the external one.
 pub async fn ensure(
+    host: &Host,
     ctx: &RequestContext,
     instance: &Value,
 ) -> Result<Option<Endpoint>, CloudError> {
@@ -70,7 +71,7 @@ pub async fn ensure(
     let Some(engine) = engine(service) else {
         return Ok(None);
     };
-    let servers = DbServers::global();
+    let servers = DbServers::of(host);
     if !servers.active(engine) {
         return Ok(None);
     }
@@ -89,9 +90,9 @@ pub async fn ensure(
         .map_err(CloudError::internal)
 }
 
-pub async fn release(ctx: &RequestContext, instance: &Value) {
+pub async fn release(host: &Host, ctx: &RequestContext, instance: &Value) {
     if engine(instance["resource_id"].as_str().unwrap_or_default()).is_some() {
-        DbServers::global()
+        DbServers::of(host)
             .release(&key(ctx, instance["guid"].as_str().unwrap_or_default()))
             .await;
     }
@@ -100,6 +101,7 @@ pub async fn release(ctx: &RequestContext, instance: &Value) {
 /// Creates (or resets) a login on the instance's server; the credentials to use are
 /// returned, which for a user-supplied server are its own.
 pub async fn login(
+    host: &Host,
     ctx: &RequestContext,
     instance: &Value,
     ep: &Endpoint,
@@ -112,7 +114,7 @@ pub async fn login(
     if engine(instance["resource_id"].as_str().unwrap_or_default()) == Some(Engine::Redis) {
         return Ok((String::new(), ep.password.clone()));
     }
-    DbServers::global()
+    DbServers::of(host)
         .create_user(
             &key(ctx, instance["guid"].as_str().unwrap_or_default()),
             user,
