@@ -1396,6 +1396,15 @@ license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
 status = "vendored"
 
 [[spec]]
+path = "specs/aws/api/memorydb.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/memorydb/service/2021-01-01/memorydb-2021-01-01.json"
+format = "smithy"
+ref = "81e275e7532ce51dbbd1af7b0c15491dc4d39b16"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
 path = "specs/aws/api/opensearch.json"
 source = "https://github.com/aws/api-models-aws/blob/{ref}/models/opensearch/service/2021-01-01/opensearch-2021-01-01.json"
 format = "smithy"

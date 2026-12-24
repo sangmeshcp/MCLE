@@ -1263,6 +1263,7 @@ dependencies = [
  "mcle-svc-aws-kms",
  "mcle-svc-aws-lambda",
  "mcle-svc-aws-logs",
+ "mcle-svc-aws-memorydb",
  "mcle-svc-aws-opensearch",
  "mcle-svc-aws-opensearchdata",
  "mcle-svc-aws-organizations",
@@ -2538,6 +2539,22 @@ dependencies = [
  "mcle-testkit",
  "serde",
  "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-memorydb"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-engine-crud",
+ "mcle-engine-dbserver",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
  "tokio",
 ]
 

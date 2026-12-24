@@ -39,6 +39,7 @@
 /services/aws/kms/ @mcle/aws
 /services/aws/lambda/ @mcle/aws
 /services/aws/logs/ @mcle/aws
+/services/aws/memorydb/ @mcle/aws
 /services/aws/opensearch/ @mcle/aws
 /services/aws/opensearchdata/ @mcle/aws
 /services/aws/organizations/ @mcle/aws

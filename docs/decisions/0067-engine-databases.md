@@ -32,6 +32,16 @@ Decision [0059](0059-engine-image-licences.md) found images for these three. The
   restricted: the access policy is what AWS judges such a request by.
 - A path that may reach several indices is judged with `*` in place of the index.
 
+### MemoryDB
+
+- A cluster is one node with every hash slot, told the address clients reach it on, so cluster
+  clients work unchanged. The image is `valkey/valkey:7.2-alpine` (BSD-3-Clause) for every
+  version: a node's announced port can be changed at run time only from 7.0.
+- The logins of the cluster's ACL are set on the node over the Redis protocol, not on a command
+  line, with passwords as SHA-256 hashes. A login of MCLE's own, with a random password, makes
+  the changes; the name `mcle-admin` is reserved.
+- User-supplied servers keep their own logins.
+
 ### Other clouds
 
 - OCI Search with OpenSearch uses an MCLE-authored excerpt, like the other OCI APIs. Its data

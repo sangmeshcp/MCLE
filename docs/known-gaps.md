@@ -12,7 +12,7 @@ This page cannot list everything that is missing:
 
 | Cloud | Services | Operations | L0 | L1 |
 |---|---|---|---|---|
-| AWS | 54 | 4348 | 3030 | 5 |
+| AWS | 55 | 4393 | 3049 | 5 |
 | Azure | 43 | 2186 | 1399 | 84 |
 | Google Cloud | 41 | 2931 | 2294 | 81 |
 | Oracle Cloud | 30 | 506 | 1 | 8 |
@@ -203,6 +203,17 @@ This page cannot list everything that is missing:
 ### CloudWatch Logs (`aws/logs`)
 
 **L0** (79): `AssociateKmsKey`, `AssociateSourceToS3TableIntegration`, `CancelExportTask`, `CancelImportTask`, `CreateExportTask`, `CreateImportTask`, `CreateLogAnomalyDetector`, `CreateLookupTable`, `CreateScheduledQuery`, `DeleteAccountPolicy`, `DeleteDataProtectionPolicy`, `DeleteDestination`, `DeleteIndexPolicy`, `DeleteIntegration`, `DeleteLogAnomalyDetector`, `DeleteLookupTable`, `DeleteQueryDefinition`, `DeleteResourcePolicy`, `DeleteScheduledQuery`, `DeleteSyslogConfiguration`, `DeleteTransformer`, `DescribeAccountPolicies`, `DescribeConfigurationTemplates`, `DescribeDestinations`, `DescribeExportTasks`, `DescribeFieldIndexes`, `DescribeImportTaskBatches`, `DescribeImportTasks`, `DescribeIndexPolicies`, `DescribeLookupTables`, `DescribeQueries`, `DescribeQueryDefinitions`, `DescribeResourcePolicies`, `DisassociateKmsKey`, `DisassociateSourceFromS3TableIntegration`, `GetDataProtectionPolicy`, `GetIntegration`, `GetLogAnomalyDetector`, `GetLogFields`, `GetLogGroupFields`, `GetLogObject`, `GetLogRecord`, `GetLookupTable`, `GetQueryResults`, `GetScheduledQuery`, `GetScheduledQueryHistory`, `GetStorageTierPolicy`, `GetTransformer`, `ListAggregateLogGroupSummaries`, `ListAnomalies`, `ListIntegrations`, `ListLogAnomalyDetectors`, `ListLogGroups`, `ListLogGroupsForQuery`, `ListScheduledQueries`, `ListSourcesForS3TableIntegration`, `ListSyslogConfigurations`, `PutAccountPolicy`, `PutBearerTokenAuthentication`, `PutDataProtectionPolicy`, `PutDestination`, `PutDestinationPolicy`, `PutIndexPolicy`, `PutIntegration`, `PutLogGroupDeletionProtection`, `PutQueryDefinition`, `PutResourcePolicy`, `PutStorageTierPolicy`, `PutSyslogConfiguration`, `PutTransformer`, `StartLiveTail`, `StartQuery`, `StopQuery`, `TestTransformer`, `UntagLogGroup`, `UpdateAnomaly`, `UpdateLogAnomalyDetector`, `UpdateLookupTable`, `UpdateScheduledQuery`
+
+### MemoryDB (`aws/memorydb`)
+
+**L0** (19): `BatchUpdateCluster`, `CopySnapshot`, `CreateMultiRegionCluster`, `CreateSnapshot`, `DeleteMultiRegionCluster`, `DeleteSnapshot`, `DescribeEvents`, `DescribeMultiRegionClusters`, `DescribeMultiRegionParameterGroups`, `DescribeMultiRegionParameters`, `DescribeReservedNodes`, `DescribeReservedNodesOfferings`, `DescribeServiceUpdates`, `DescribeSnapshots`, `FailoverShard`, `ListAllowedMultiRegionClusterUpdates`, `ListAllowedNodeTypeUpdates`, `PurchaseReservedNodesOffering`, `UpdateMultiRegionCluster`
+
+**Known differences**
+
+- With --sidecars a cluster is one Valkey or Redis node serving every slot, whatever shards and replicas were asked for, without TLS even when TLSEnabled is reported, and without MemoryDB's durable log
+- An IAM-authenticated user connects with any token: MCLE does not check it
+- Parameter groups, node types, maintenance, snapshots and engine version changes of a running cluster are recorded and not applied
+- Snapshots, multi-Region clusters, reserved nodes, service updates and failover are not implemented
 
 ### OpenSearch Service (`aws/opensearch`)
 

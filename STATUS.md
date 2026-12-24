@@ -45,6 +45,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [Key Management Service](#aws-kms) | T0 | custom | 56 | 17 | 0 | 39 | 0 | 56/56 |
 | aws | [Lambda](#aws-lambda) | T0 | custom | 99 | 53 | 0 | 46 | 0 | 99/99 |
 | aws | [CloudWatch Logs](#aws-logs) | T0 | custom | 118 | 79 | 0 | 39 | 0 | 118/118 |
+| aws | [MemoryDB](#aws-memorydb) | T2 | custom | 45 | 19 | 0 | 26 | 0 | 45/45 |
 | aws | [OpenSearch Service](#aws-opensearch) | T2 | custom | 103 | 91 | 0 | 12 | 0 | 103/103 |
 | aws | [OpenSearch Service domain endpoints](#aws-opensearchdata) | T2 | custom | 7 | 0 | 0 | 7 | 0 | 7/7 |
 | aws | [Organizations](#aws-organizations) | T0 | custom | 64 | 27 | 0 | 37 | 0 | 64/64 |
@@ -3558,6 +3559,58 @@ CloudWatch Logs — `mcle-svc-aws-logs` — spec `specs/aws/api/logs.json` (smit
 | `UpdateLogAnomalyDetector` | L0 | — | `logs:UpdateLogAnomalyDetector` | — | none | control |
 | `UpdateLookupTable` | L0 | — | `logs:UpdateLookupTable` | — | none | control |
 | `UpdateScheduledQuery` | L0 | — | `logs:UpdateScheduledQuery` | — | none | control |
+
+### aws-memorydb
+
+MemoryDB — `mcle-svc-aws-memorydb` — spec `specs/aws/api/memorydb.json` (smithy, aws/api-models-aws@81e275e7532ce51dbbd1af7b0c15491dc4d39b16 @ 2021-01-01), protocol `rpcv2Cbor`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `BatchUpdateCluster` | L0 | — | `memorydb:BatchUpdateCluster` | — | none | control |
+| `CopySnapshot` | L0 | — | `memorydb:CopySnapshot` | — | none | control |
+| `CreateACL` | L2 | ✔ | `memorydb:CreateACL` | custom | none | control |
+| `CreateCluster` | L2 | ✔ | `memorydb:CreateCluster` | custom | none | control |
+| `CreateMultiRegionCluster` | L0 | — | `memorydb:CreateMultiRegionCluster` | — | none | control |
+| `CreateParameterGroup` | L2 | ✔ | `memorydb:CreateParameterGroup` | custom | none | control |
+| `CreateSnapshot` | L0 | — | `memorydb:CreateSnapshot` | — | none | control |
+| `CreateSubnetGroup` | L2 | ✔ | `memorydb:CreateSubnetGroup` | custom | none | control |
+| `CreateUser` | L2 | ✔ | `memorydb:CreateUser` | custom | none | control |
+| `DeleteACL` | L2 | ✔ | `memorydb:DeleteACL` | custom | none | control |
+| `DeleteCluster` | L2 | ✔ | `memorydb:DeleteCluster` | custom | none | control |
+| `DeleteMultiRegionCluster` | L0 | — | `memorydb:DeleteMultiRegionCluster` | — | none | control |
+| `DeleteParameterGroup` | L2 | ✔ | `memorydb:DeleteParameterGroup` | custom | none | control |
+| `DeleteSnapshot` | L0 | — | `memorydb:DeleteSnapshot` | — | none | control |
+| `DeleteSubnetGroup` | L2 | ✔ | `memorydb:DeleteSubnetGroup` | custom | none | control |
+| `DeleteUser` | L2 | ✔ | `memorydb:DeleteUser` | custom | none | control |
+| `DescribeACLs` | L2 | ✔ | `memorydb:DescribeACLs` | custom | none | control |
+| `DescribeClusters` | L2 | ✔ | `memorydb:DescribeClusters` | custom | none | control |
+| `DescribeEngineVersions` | L2 | ✔ | `memorydb:DescribeEngineVersions` | custom | none | control |
+| `DescribeEvents` | L0 | — | `memorydb:DescribeEvents` | — | none | control |
+| `DescribeMultiRegionClusters` | L0 | — | `memorydb:DescribeMultiRegionClusters` | — | none | control |
+| `DescribeMultiRegionParameterGroups` | L0 | — | `memorydb:DescribeMultiRegionParameterGroups` | — | none | control |
+| `DescribeMultiRegionParameters` | L0 | — | `memorydb:DescribeMultiRegionParameters` | — | none | control |
+| `DescribeParameterGroups` | L2 | ✔ | `memorydb:DescribeParameterGroups` | custom | none | control |
+| `DescribeParameters` | L2 | ✔ | `memorydb:DescribeParameters` | custom | none | control |
+| `DescribeReservedNodes` | L0 | — | `memorydb:DescribeReservedNodes` | — | none | control |
+| `DescribeReservedNodesOfferings` | L0 | — | `memorydb:DescribeReservedNodesOfferings` | — | none | control |
+| `DescribeServiceUpdates` | L0 | — | `memorydb:DescribeServiceUpdates` | — | none | control |
+| `DescribeSnapshots` | L0 | — | `memorydb:DescribeSnapshots` | — | none | control |
+| `DescribeSubnetGroups` | L2 | ✔ | `memorydb:DescribeSubnetGroups` | custom | none | control |
+| `DescribeUsers` | L2 | ✔ | `memorydb:DescribeUsers` | custom | none | control |
+| `FailoverShard` | L0 | — | `memorydb:FailoverShard` | — | none | control |
+| `ListAllowedMultiRegionClusterUpdates` | L0 | — | `memorydb:ListAllowedMultiRegionClusterUpdates` | — | none | control |
+| `ListAllowedNodeTypeUpdates` | L0 | — | `memorydb:ListAllowedNodeTypeUpdates` | — | none | control |
+| `ListTags` | L2 | ✔ | `memorydb:ListTags` | custom | none | control |
+| `PurchaseReservedNodesOffering` | L0 | — | `memorydb:PurchaseReservedNodesOffering` | — | none | control |
+| `ResetParameterGroup` | L2 | ✔ | `memorydb:ResetParameterGroup` | custom | none | control |
+| `TagResource` | L2 | ✔ | `memorydb:TagResource` | custom | none | control |
+| `UntagResource` | L2 | ✔ | `memorydb:UntagResource` | custom | none | control |
+| `UpdateACL` | L2 | ✔ | `memorydb:UpdateACL` | custom | none | control |
+| `UpdateCluster` | L2 | ✔ | `memorydb:UpdateCluster` | custom | none | control |
+| `UpdateMultiRegionCluster` | L0 | — | `memorydb:UpdateMultiRegionCluster` | — | none | control |
+| `UpdateParameterGroup` | L2 | ✔ | `memorydb:UpdateParameterGroup` | custom | none | control |
+| `UpdateSubnetGroup` | L2 | ✔ | `memorydb:UpdateSubnetGroup` | custom | none | control |
+| `UpdateUser` | L2 | ✔ | `memorydb:UpdateUser` | custom | none | control |
 
 ### aws-opensearch
 

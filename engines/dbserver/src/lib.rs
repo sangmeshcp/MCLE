@@ -89,6 +89,9 @@ pub struct Spec {
     pub database: String,
     /// Serve on the engine's standard port, for APIs that report only a host name.
     pub standard_port: bool,
+    /// Redis and Valkey: a cluster of one node that serves every hash slot, for APIs whose
+    /// clients speak the cluster protocol.
+    pub cluster_mode: bool,
 }
 
 impl Spec {
@@ -100,7 +103,12 @@ impl Spec {
             password: String::new(),
             database: String::new(),
             standard_port: false,
+            cluster_mode: false,
         }
+    }
+    pub fn cluster_mode(mut self) -> Self {
+        self.cluster_mode = true;
+        self
     }
     pub fn standard_port(mut self) -> Self {
         self.standard_port = true;
@@ -143,9 +151,152 @@ struct Running {
     engine: Engine,
     /// SQL Server's sa password, used to run setup statements.
     admin: String,
+    /// The password of the login [`DbServers::set_redis_users`] keeps for itself.
+    redis_admin: std::sync::OnceLock<String>,
 }
 
 type Slot = Arc<OnceCell<Running>>;
+
+/// A login on a Redis or Valkey server.
+#[derive(Clone, Debug)]
+pub struct RedisUser {
+    pub name: String,
+    /// Hex SHA-256 of each password; empty for a login that needs none.
+    pub password_hashes: Vec<String>,
+    /// The words of the access string, such as `~app:*` and `+get`.
+    pub access: Vec<String>,
+}
+
+const ADMIN_LOGIN: &str = "mcle-admin";
+
+/// 128 bits from the standard library's per-instance random hasher keys.
+fn random_hex() -> String {
+    use std::hash::{BuildHasher, Hasher};
+    let word = || {
+        std::collections::hash_map::RandomState::new()
+            .build_hasher()
+            .finish()
+    };
+    format!("{:016x}{:016x}", word(), word())
+}
+
+/// The longest reply line, bulk string or array MCLE accepts from a server.
+const RESP_LIMIT: usize = 64 * 1024;
+
+/// A connection speaking the Redis protocol, for the few commands MCLE sends itself.
+struct Resp(tokio::io::BufReader<TcpStream>);
+
+impl Resp {
+    async fn connect(host: &str, port: u16) -> Result<Resp, String> {
+        let stream = TcpStream::connect((host, port))
+            .await
+            .map_err(|e| format!("cannot reach the server: {e}"))?;
+        Ok(Resp(tokio::io::BufReader::new(stream)))
+    }
+
+    /// Sends one command and returns the strings of its reply. Errors name the command but
+    /// none of its arguments, which may be credentials.
+    async fn call(&mut self, args: &[&str]) -> Result<Vec<String>, String> {
+        let what = args.iter().take(2).copied().collect::<Vec<_>>().join(" ");
+        let what = if args.first() == Some(&"AUTH") {
+            "AUTH".to_string()
+        } else {
+            what
+        };
+        let mut out = format!("*{}\r\n", args.len()).into_bytes();
+        for a in args {
+            out.extend_from_slice(format!("${}\r\n{a}\r\n", a.len()).as_bytes());
+        }
+        let exchange = async {
+            self.0.write_all(&out).await.map_err(|e| e.to_string())?;
+            let mut replies = Vec::new();
+            let mut pending = 1usize;
+            while pending > 0 {
+                pending -= 1;
+                let line = self.line().await?;
+                let (kind, rest) = line.split_at_checked(1).ok_or("empty reply")?;
+                let size = || {
+                    rest.parse::<usize>()
+                        .ok()
+                        .filter(|n| *n <= RESP_LIMIT)
+                        .ok_or("reply too large")
+                };
+                match kind {
+                    "+" | ":" => replies.push(rest.to_string()),
+                    "-" => {
+                        // A server may quote what it was sent.
+                        let code = rest.split_whitespace().next().unwrap_or("ERR");
+                        return Err(format!("the server refused {what} ({code})"));
+                    }
+                    "$" => {
+                        let mut body = vec![0; size()? + 2];
+                        self.0
+                            .read_exact(&mut body)
+                            .await
+                            .map_err(|e| e.to_string())?;
+                        body.truncate(body.len() - 2);
+                        replies.push(String::from_utf8_lossy(&body).into_owned());
+                    }
+                    "*" => {
+                        pending = pending.saturating_add(size()?);
+                        if pending > RESP_LIMIT {
+                            return Err("reply too large".into());
+                        }
+                    }
+                    _ => return Err("unexpected reply".into()),
+                }
+            }
+            Ok(replies)
+        };
+        tokio::time::timeout(Duration::from_secs(10), exchange)
+            .await
+            .map_err(|_| format!("the server did not answer {what}"))?
+    }
+
+    async fn line(&mut self) -> Result<String, String> {
+        let mut line = Vec::new();
+        loop {
+            let b = self.0.read_u8().await.map_err(|e| e.to_string())?;
+            if b == b'\n' {
+                break;
+            }
+            if line.len() >= RESP_LIMIT {
+                return Err("reply too large".into());
+            }
+            line.push(b);
+        }
+        if line.last() == Some(&b'\r') {
+            line.pop();
+        }
+        Ok(String::from_utf8_lossy(&line).into_owned())
+    }
+}
+
+/// Gives a node started with `--cluster-enabled` every hash slot, announced at the address
+/// clients reach it on.
+async fn join_cluster(host: &str, port: u16, password: &str) -> Result<(), String> {
+    let mut conn = Resp::connect(host, port).await?;
+    if !password.is_empty() {
+        conn.call(&["AUTH", password]).await?;
+    }
+    let number = port.to_string();
+    conn.call(&["CONFIG", "SET", "cluster-announce-ip", host])
+        .await?;
+    conn.call(&["CONFIG", "SET", "cluster-announce-port", &number])
+        .await?;
+    let slots: Vec<String> = (0..16384).map(|n| n.to_string()).collect();
+    let mut args = vec!["CLUSTER", "ADDSLOTS"];
+    args.extend(slots.iter().map(String::as_str));
+    conn.call(&args).await?;
+    for _ in 0..100 {
+        let info = conn.call(&["CLUSTER", "INFO"]).await?;
+        if info.iter().any(|i| i.contains("cluster_state:ok")) {
+            return Ok(());
+        }
+        tokio::time::sleep(Duration::from_millis(100)).await;
+    }
+    Err("the node did not form a cluster".into())
+}
 
 /// What the user must know before a container with a proprietary licence, or with terms of its
 /// own, starts.
@@ -177,6 +328,8 @@ pub struct DbServers {
     live: Mutex<HashMap<String, Slot>>,
     /// Who an external server that only one owner may use serves.
     claims: Mutex<HashMap<Engine, String>>,
+    /// One change of a server's logins at a time.
+    logins: tokio::sync::Mutex<()>,
 }
 
 impl DbServers {
@@ -235,6 +388,7 @@ impl DbServers {
             owner: std::process::id().to_string(),
             live: Mutex::new(HashMap::new()),
             claims: Mutex::new(HashMap::new()),
+            logins: Default::default(),
         }
     }
 
@@ -436,6 +590,86 @@ impl DbServers {
         run(cli, &args).await.map(|_| ())
     }
 
+    /// Makes the logins of the Redis or Valkey server started for `key` exactly `users`. The
+    /// `default` login stays open to everyone when `open`, and is off otherwise. Passwords are
+    /// given and sent as SHA-256 hashes. Does nothing for user-supplied servers or when no
+    /// server was started.
+    pub async fn set_redis_users(
+        &self,
+        key: &str,
+        users: &[RedisUser],
+        open: bool,
+    ) -> Result<(), String> {
+        if users.iter().any(|u| u.name == ADMIN_LOGIN) {
+            return Err(format!("{ADMIN_LOGIN} is MCLE's own login"));
+        }
+        let _one = self.logins.lock().await;
+        let Some(slot) = self.lock().get(key).cloned() else {
+            return Ok(());
+        };
+        let Some(srv) = slot.get() else { return Ok(()) };
+        if srv.container.is_none() || srv.engine != Engine::Redis {
+            return Ok(());
+        }
+        let mut conn = Resp::connect(&srv.endpoint.host, srv.endpoint.port).await?;
+        match srv.redis_admin.get() {
+            Some(secret) => {
+                conn.call(&["AUTH", ADMIN_LOGIN, secret]).await?;
+            }
+            None => {
+                let secret = random_hex();
+                let password = format!(">{secret}");
+                conn.call(&[
+                    "ACL",
+                    "SETUSER",
+                    ADMIN_LOGIN,
+                    "reset",
+                    "on",
+                    &password,
+                    "~*",
+                    "&*",
+                    "+@all",
+                ])
+                .await?;
+                let _ = srv.redis_admin.set(secret.clone());
+                conn.call(&["AUTH", ADMIN_LOGIN, &secret]).await?;
+            }
+        }
+        for name in conn.call(&["ACL", "USERS"]).await? {
+            let kept =
+                name == "default" || name == ADMIN_LOGIN || users.iter().any(|u| u.name == name);
+            if !kept {
+                conn.call(&["ACL", "DELUSER", &name]).await?;
+            }
+        }
+        for user in users {
+            let hashes: Vec<String> = user
+                .password_hashes
+                .iter()
+                .map(|h| format!("#{h}"))
+                .collect();
+            let mut args = vec!["ACL", "SETUSER", &user.name, "reset", "on"];
+            if hashes.is_empty() {
+                args.push("nopass");
+            }
+            args.extend(hashes.iter().map(String::as_str));
+            args.extend(user.access.iter().map(String::as_str));
+            conn.call(&args).await?;
+        }
+        let default: &[&str] = if open {
+            &["on", "nopass", "~*", "&*", "+@all"]
+        } else {
+            &[]
+        };
+        if !users.iter().any(|u| u.name == "default") {
+            // Also turns off the server's own password login.
+            let mut args = vec!["ACL", "SETUSER", "default", "reset"];
+            args.extend(default);
+            conn.call(&args).await?;
+        }
+        Ok(())
+    }
+
     /// Stops the server for `key`, if one was started.
     pub async fn release(&self, key: &str) {
         let slot = self.lock().remove(key);
@@ -499,6 +733,7 @@ impl DbServers {
             address,
             engine: spec.engine,
             admin: plan.admin.clone(),
+            redis_admin: Default::default(),
             endpoint: Endpoint {
                 host,
                 port: host_port,
@@ -536,7 +771,15 @@ impl DbServers {
         let id = CliBackend::new(cli, self.owner.as_str())
             .start_with_env_arguments(&container)
             .await?;
-        match self.wait(cli, &id, spec, plan, host).await {
+        let ready = match self.wait(cli, &id, spec, plan, host).await {
+            Ok(port) if spec.cluster_mode && spec.engine == Engine::Redis => {
+                join_cluster(host, port, &plan.password)
+                    .await
+                    .map(|()| port)
+            }
+            ready => ready,
+        };
+        match ready {
             Ok(host_port) => Ok((id, host_port)),
             Err(e) => {
                 remove(cli, std::slice::from_ref(&id)).await;
@@ -775,6 +1018,9 @@ fn plan(spec: &Spec, image: Option<&str>) -> Plan {
         Engine::Redis => {
             if !password.is_empty() {
                 args = vec!["--requirepass".into(), password.clone()];
+            }
+            if spec.cluster_mode {
+                args.extend(["--cluster-enabled".into(), "yes".into()]);
             }
             match major {
                 Some(m) if m < 7 => "redis:6.2-alpine".to_string(),

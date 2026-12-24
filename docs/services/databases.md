@@ -260,6 +260,20 @@ Google Cloud and Azure have no managed OpenSearch of their own, and MCLE emulate
 them. IBM Cloud Databases for Elasticsearch stays control plane only: MCLE does not serve
 Elasticsearch with OpenSearch.
 
+## Amazon MemoryDB
+
+Clusters, subnet groups, parameter groups, ACLs, users and tags work with the AWS CLI, SDKs and
+Terraform. Without a server a cluster is `available` at once with placeholder endpoints. With
+`--sidecars` each cluster is one Valkey 7.2 node in cluster mode that serves every slot, so
+cluster clients connect to `ClusterEndpoint` as they are used to, without TLS (turn TLS off in
+the client even though `TLSEnabled` is reported). The users of the cluster's ACL are the
+node's logins: passwords, access strings and changes to them apply to the running node, and
+`open-access` lets anyone in. MCLE keeps password hashes only. An `iam` user connects with any
+token. Every engine version runs Valkey 7.2.
+
+With `MCLE_EXTERNAL_REDIS_URL` every cluster points at your server, whose logins MCLE leaves
+alone; a cluster client needs that server to run in cluster mode.
+
 ## Bigtable, Spanner and BigQuery
 
 MCLE keeps instances, clusters, tables, datasets and databases itself, so administration works

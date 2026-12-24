@@ -233,6 +233,8 @@ jobs:
       # OpenSearch domains (decision 0067): one single-node container.
       - run: pytest tests/sdk/test_aws_opensearch.py -q -k real
         timeout-minutes: 8
+      - run: pytest tests/sdk/test_aws_memorydb.py -q -k real
+        timeout-minutes: 8
       # Function containers (RFC 0009): images, zip runtimes and the Fn contract.
       - run: pytest tests/sdk/test_containers.py -q
       # Container workloads of every cloud (RFC 0009).

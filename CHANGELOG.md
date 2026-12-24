@@ -14,6 +14,8 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
   OpenSearch through MCLE, judged under `--iam enforce`. See
   [Databases](docs/services/databases.md) and
   [decision 0067](docs/decisions/0067-engine-databases.md).
+- **Amazon MemoryDB**: clusters, subnet and parameter groups, ACLs and users, with a Valkey node
+  in cluster mode per cluster behind `--sidecars` whose logins are the cluster's ACL.
 - **OCI Search with OpenSearch**: clusters, versions and work requests, with a real OpenSearch
   behind `--sidecars`.
 - **Azure Functions host** (RFC 0009, with `--sidecars`): Java, .NET, PowerShell and
