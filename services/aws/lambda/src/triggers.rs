@@ -228,11 +228,6 @@ async fn poll(me: Weak<Lambda>, sb: SandboxId, id: String, generation: u64) {
             tokio::time::sleep(Duration::from_millis(100)).await;
             continue;
         }
-        let source = esm["EventSourceArn"]
-            .as_str()
-            .unwrap_or_default()
-            .to_string();
-        let region = source.split(':').nth(3).unwrap_or_default().to_string();
         let records = match lam.read_batch(&sb, &id, &esm, batch).await {
             Ok(records) => records,
             Err(e) => {
