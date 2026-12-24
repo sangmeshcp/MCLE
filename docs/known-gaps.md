@@ -14,7 +14,7 @@ This page cannot list everything that is missing:
 |---|---|---|---|---|
 | AWS | 51 | 4234 | 2953 | 4 |
 | Azure | 42 | 2154 | 1399 | 82 |
-| Google Cloud | 41 | 2918 | 2317 | 78 |
+| Google Cloud | 41 | 2920 | 2307 | 81 |
 | Oracle Cloud | 28 | 487 | 1 | 8 |
 | IBM Cloud | 27 | 446 | 0 | 37 |
 
@@ -505,7 +505,19 @@ This page cannot list everything that is missing:
 
 ### BigQuery (`gcp/bigquery`)
 
-**L0** (36): `datasets.undelete`, `jobs.cancel`, `jobs.delete`, `jobs.get`, `jobs.getQueryResults`, `jobs.insert`, `jobs.insert.media`, `jobs.list`, `jobs.query`, `models.delete`, `models.get`, `models.list`, `models.patch`, `projects.getServiceAccount`, `projects.list`, `routines.delete`, `routines.get`, `routines.getIamPolicy`, `routines.insert`, `routines.list`, `routines.setIamPolicy`, `routines.testIamPermissions`, `routines.update`, `rowAccessPolicies.batchDelete`, `rowAccessPolicies.delete`, `rowAccessPolicies.get`, `rowAccessPolicies.getIamPolicy`, `rowAccessPolicies.insert`, `rowAccessPolicies.list`, `rowAccessPolicies.testIamPermissions`, `rowAccessPolicies.update`, `tabledata.insertAll`, `tabledata.list`, `tables.getIamPolicy`, `tables.setIamPolicy`, `tables.testIamPermissions`
+**L1** (3): `tables.getIamPolicy`, `tables.setIamPolicy`, `tables.testIamPermissions`
+
+**L0** (26): `datasets.undelete`, `jobs.cancel`, `jobs.delete`, `jobs.insert.media`, `models.delete`, `models.get`, `models.list`, `models.patch`, `projects.getServiceAccount`, `projects.list`, `routines.delete`, `routines.get`, `routines.getIamPolicy`, `routines.insert`, `routines.list`, `routines.setIamPolicy`, `routines.testIamPermissions`, `routines.update`, `rowAccessPolicies.batchDelete`, `rowAccessPolicies.delete`, `rowAccessPolicies.get`, `rowAccessPolicies.getIamPolicy`, `rowAccessPolicies.insert`, `rowAccessPolicies.list`, `rowAccessPolicies.testIamPermissions`, `rowAccessPolicies.update`
+
+**Known differences**
+
+- Queries and rows need the BigQuery emulator (`--sidecars` or `MCLE_EXTERNAL_BIGQUERY_URL`); without one they answer `UNIMPLEMENTED`
+- The emulator is goccy/bigquery-emulator: its SQL, types and error messages differ from BigQuery's
+- Rows are lost when the emulator or MCLE restarts
+- Tables made by SQL DDL can be queried but are not listed, and a changed schema does not change the stored table
+- Only query jobs: load, copy and extract jobs, the Storage API and job cancellation are not implemented
+- A query needs `bigquery.tables.getData` on the project, not only on the tables it names
+- `numRows` and `numBytes` of a table stay 0
 
 ### Bigtable (`gcp/bigtable`)
 

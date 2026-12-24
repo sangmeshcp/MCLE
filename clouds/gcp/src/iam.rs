@@ -263,6 +263,27 @@ fn role_permissions(role: &str) -> Option<&'static [&'static str]> {
             "bigtable.clusters.get",
             "bigtable.clusters.list",
         ],
+        "roles/bigquery.admin" => &["bigquery.*"],
+        "roles/bigquery.dataEditor" => &[
+            "bigquery.datasets.create",
+            "bigquery.datasets.get",
+            "bigquery.tables.*",
+        ],
+        "roles/bigquery.dataViewer" => &[
+            "bigquery.datasets.get",
+            "bigquery.tables.get",
+            "bigquery.tables.list",
+            "bigquery.tables.getData",
+        ],
+        "roles/bigquery.jobUser" => &["bigquery.jobs.create", "bigquery.jobs.get"],
+        "roles/bigquery.user" => &[
+            "bigquery.jobs.create",
+            "bigquery.jobs.get",
+            "bigquery.jobs.list",
+            "bigquery.datasets.create",
+            "bigquery.datasets.get",
+            "bigquery.tables.list",
+        ],
         "roles/spanner.admin" => &["spanner.*"],
         "roles/spanner.databaseAdmin" => &[
             "spanner.databases.*",

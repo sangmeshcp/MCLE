@@ -457,6 +457,7 @@ impl CloudAdapter for GcpAdapter {
             ("GOOGLE_CLOUD_PROJECT".into(), DEFAULT_PROJECT.into()),
             ("CLOUDSDK_CORE_PROJECT".into(), DEFAULT_PROJECT.into()),
             ("STORAGE_EMULATOR_HOST".into(), base_url.into()),
+            ("BIGQUERY_EMULATOR_HOST".into(), base_url.into()),
             ("GCE_METADATA_HOST".into(), hostport.clone()),
             ("GCE_METADATA_IP".into(), hostport.clone()),
             ("PUBSUB_EMULATOR_HOST".into(), hostport.clone()),

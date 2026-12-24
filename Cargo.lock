@@ -3450,11 +3450,14 @@ dependencies = [
  "async-trait",
  "mcle-cloud-gcp",
  "mcle-engine-crud",
+ "mcle-engine-dbserver",
+ "mcle-engine-upstream",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
  "serde_json",
  "tokio",
+ "tracing",
 ]
 
 [[package]]
