@@ -359,10 +359,12 @@ impl Registry {
             .get(http::header::AUTHORIZATION)
             .and_then(|v| v.to_str().ok())
             .map(str::to_string);
+        // HTTP/2 names the host in the request target instead of a header.
         let authority = req
-            .headers()
-            .get(http::header::HOST)
-            .and_then(|v| v.to_str().ok())
+            .uri()
+            .authority()
+            .map(http::uri::Authority::as_str)
+            .or_else(|| req.headers().get(http::header::HOST)?.to_str().ok())
             .unwrap_or("localhost")
             .to_string();
         let method = req.method().clone();

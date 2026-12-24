@@ -132,6 +132,8 @@ These are stricter under `--iam enforce`:
 
 ### Fixed
 
+- **Container registry**: `docker push` and `docker pull` failed over HTTPS with HTTP/2, which
+  Docker tries first, because the client was sent to `https://localhost/token` without the port.
 - **IBM Cloud Databases** validates requests as the service does: database user passwords need
   at least 15 characters with a letter and a number, and default scaling groups moved to
   `/v5/ibm/deployables/{type}/groups`.

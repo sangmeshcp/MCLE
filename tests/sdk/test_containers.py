@@ -192,7 +192,9 @@ LABELLED = ["ps", "-aq", "--filter", "label=mcle.sidecar=1"]
 
 
 def engine(*args, **kw):
-    return subprocess.run([REAL, *args], check=True, capture_output=True, text=True, **kw).stdout
+    out = subprocess.run([REAL, *args], capture_output=True, text=True, **kw)
+    assert out.returncode == 0, f"{args[0]}: {out.stderr}"
+    return out.stdout
 
 
 @pytest.fixture(scope="module")
@@ -220,9 +222,10 @@ def build_and_push(tmp_path, registry, repo, files):
 
 
 def invoke(lam, name, event):
-    out = lam.invoke(FunctionName=name, Payload=json.dumps(event))
+    out = lam.invoke(FunctionName=name, Payload=json.dumps(event), LogType="Tail")
     body = json.loads(out["Payload"].read())
-    assert "FunctionError" not in out, body
+    log = base64.b64decode(out.get("LogResult", "")).decode("utf-8", "replace")
+    assert "FunctionError" not in out, f"{body}\n{log}"
     return body
 
 
