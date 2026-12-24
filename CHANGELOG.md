@@ -113,6 +113,8 @@ These are stricter under `--iam enforce`:
 
 ### Fixed
 
+- Azure Event Grid: putting an existing topic or event subscription again answers 201, which the
+  SDKs require.
 - Cloud Storage `buckets.delete` honours `ifMetagenerationMatch` and `ifMetagenerationNotMatch`.
 - Unsigned Google requests under `/v1/organizations` and `/v1/folders` (and their `v2`, `v3`
   forms) are no longer treated as S3 requests.

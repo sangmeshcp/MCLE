@@ -176,3 +176,17 @@ def test_topic_names_are_unique_per_region(mcle, mgmt):
     # Publishing to the regional host reaches that region's topic.
     publisher(mcle, west, mgmt.topics.list_shared_access_keys("rg-eg2", "regional").key1).send(
         [EventGridEvent(subject="s", event_type="t", data={}, data_version="1.0")])
+
+
+def test_putting_an_existing_topic_and_subscription_again(mcle, mgmt):
+    ResourceManagementClient(_UnusedCredential(), SUB, base_url=mcle, authentication_policy=_Bearer()) \
+        .resource_groups.create_or_update("rg-eg", {"location": "eastus"})
+    first = mgmt.topics.begin_create_or_update("rg-eg", "again", {"location": "eastus"}).result()
+    second = mgmt.topics.begin_create_or_update("rg-eg", "again", {"location": "eastus", "tags": {"a": "1"}}).result()
+    assert second.id == first.id and second.tags == {"a": "1"}
+    info = {"destination": {"endpoint_type": "WebHook", "properties": {"endpointUrl": "http://localhost:9/hook"}}}
+    for _ in range(2):
+        sub = mgmt.topic_event_subscriptions.begin_create_or_update("rg-eg", "again", "hook", info).result()
+        assert sub.name == "hook"
+    assert mgmt.topic_event_subscriptions.get("rg-eg", "again", "hook").name == "hook"
+    assert mgmt.topic_event_subscriptions.begin_update("rg-eg", "again", "hook", {"labels": ["b"]}).result().labels == ["b"]

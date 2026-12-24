@@ -6,6 +6,8 @@
 //! - `no_tags`: the resource has no `tags` member.
 //! - `no_location`: the resource has no `location` member.
 //! - `create_status`: status of a creating PUT when the API only declares 200.
+//! - `update_status`: status of a PUT or PATCH of an existing resource when the API does not
+//!   declare 200.
 //! - `delete_status`: status of a DELETE when the API does not declare 200.
 //! - `async`: writes answer 202 with `Azure-AsyncOperation`, for APIs that only declare 202.
 
@@ -272,7 +274,11 @@ impl CrudShaper for AzureShaper {
                 out.status = match (created, res.hint("create_status")) {
                     (true, Some(s)) => s.parse().unwrap_or(201),
                     (true, None) => 201,
-                    (false, _) => 200,
+                    (false, _) => res
+                        .hint("update_status")
+                        .filter(|_| behavior != LroBehavior::None)
+                        .and_then(|s| s.parse().ok())
+                        .unwrap_or(200),
                 };
                 out
             }
