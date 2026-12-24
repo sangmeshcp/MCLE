@@ -9269,7 +9269,7 @@ Service Usage — `mcle-svc-gcp-serviceusage` — spec `specs/gcp/api/serviceusa
 
 ### gcp-sql
 
-Cloud SQL — `mcle-svc-gcp-sql` — spec `specs/gcp/api/sqladmin.v1beta4.json` (discovery, googleapis/google-api-go-client@630c9a7a1cf641faa51c4fc59c4117752d54ef04 (sqladmin/v1beta4) @ v1beta4), protocol `gcpRest`
+Cloud SQL — `mcle-svc-gcp-sql` — spec `specs/gcp/api/sqladmin.v1beta4.json` (discovery, googleapis/google-api-go-client@e0f566e061fdf8ff5063e01b4aee31e142d91ab1 (sqladmin/v1beta4) @ v1beta4), protocol `gcpRest`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
