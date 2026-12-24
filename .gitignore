@@ -33,3 +33,9 @@ __pycache__/
 node_modules/
 /integrations/python/build/
 *.egg-info/
+
+# Test libraries
+/integrations/java/**/target/
+/integrations/dotnet/**/bin/
+/integrations/dotnet/**/obj/
+/integrations/node/**/dist/
