@@ -61,3 +61,4 @@ choice is not obvious from the code or DESIGN.md, or when a `[VERIFY]` item is c
 | [0056](0056-ai-gateway.md) | AI gateway: stub marking, streaming and the model catalog |
 | [0055](0055-event-connectors.md) | Event connectors: time zones, shared calls, egress |
 | [0057](0057-storage-grpc.md) | Cloud Storage gRPC: mapping onto the JSON API operations |
+| [0059](0059-engine-image-licences.md) | Engine and runtime image licences (proposed) |
