@@ -6,9 +6,10 @@
 ## Context
 
 [RFC 0009](../../rfcs/0009-container-runtime.md) item 7 runs one `rancher/k3s` container per
-EKS, AKS, GKE, OKE and IKS cluster behind `--kubernetes`. It is tested against a stand-in CLI;
-the real-engine tests (`tests/sdk/test_kubernetes_real.py`) run in the `sidecars` CI job and
-have not been run yet.
+EKS, AKS, GKE, OKE and IKS cluster behind `--kubernetes`. It is tested against a stand-in CLI,
+and on Docker in the `sidecars` CI job (`tests/sdk/test_kubernetes_real.py`): k3s starts on the
+internal network, each cloud's credentials work with the official Kubernetes client, and a pod
+runs.
 
 ## Departures from the RFC
 
@@ -40,9 +41,6 @@ image. Verdict: use.
 
 ## To verify
 
-- [VERIFY] The real-engine run: k3s boot on an internal network with the added default route,
-  the webhook from the container to the gateway address, and each cloud's kubeconfig with the
-  official Kubernetes client.
 - [VERIFY] `aws eks get-token`, `oci ce cluster generate-token` and the GKE auth plugin from
   their own command lines. Tests build the same tokens with the SDKs.
 - [VERIFY] The IBM CLI and Terraform provider against the kubeconfig zip.

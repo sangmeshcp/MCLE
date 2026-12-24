@@ -9,7 +9,6 @@ use mcle_runtime::{
 };
 use mcle_sdk::traits::{ImageRef, RegistryAuth};
 use serde_json::{json, Value};
-use std::os::unix::fs::PermissionsExt;
 use std::path::PathBuf;
 use std::time::Duration;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
@@ -22,8 +21,10 @@ impl Fake {
     fn new() -> Fake {
         let dir = container::scratch("mcle-fake-cli").unwrap();
         let cli = dir.join("docker");
-        std::fs::write(&cli, include_str!("fake_cli.py")).unwrap();
-        std::fs::set_permissions(&cli, std::fs::Permissions::from_mode(0o755)).unwrap();
+        // A copy could fail to run with "Text file busy": another test may start a process
+        // while the copy is open for writing.
+        let script = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fake_cli.py");
+        std::os::unix::fs::symlink(script, &cli).unwrap();
         Fake { dir }
     }
 
