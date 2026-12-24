@@ -57,6 +57,11 @@ def run(args):
             image = a
         i += 1
     record({"env": env})
+    if "noentry" in image:
+        # As the real CLIs do: the container exists, and only then does starting it fail.
+        with open(os.path.join(HERE, "failed"), "w") as f:
+            f.write(next(a for a in args if a.startswith("mcle.start=")))
+        sys.exit("exec: no such file or directory")
     cid = f"c{os.getpid()}"
     child_env = dict(env, PATH=os.environ.get("PATH", ""), FAKE_IMAGE=image,
                      FAKE_VOLUMES=json.dumps(volumes), FAKE_ARGS=json.dumps(rest))
@@ -111,6 +116,8 @@ def cli(args):
         while alive(args[1]):
             time.sleep(0.02)
         print(0)
+    elif command == "ps" and "-q" in args:
+        print("cfailed" if args[-1] == "label=" + read("failed", "none") else "")
     elif command == "ps":
         print(read("ps"), end="")
     elif command == "rm":

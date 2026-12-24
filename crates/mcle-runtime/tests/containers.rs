@@ -129,6 +129,15 @@ fn message(o: &Outcome) -> String {
 }
 
 #[tokio::test]
+async fn a_start_that_fails_leaves_no_container() {
+    let fake = Fake::new();
+    let f = fake.functions(&[]);
+    let out = f.invoke(&image("f", "noentry:1")).await;
+    assert!(out.error.is_some());
+    assert_eq!(fake.calls("rm"), ["rm -f -v cfailed"]);
+}
+
+#[tokio::test]
 async fn an_image_runs_hardened_with_no_value_on_the_command_line() {
     let fake = Fake::new();
     let functions = fake.functions(&[]);

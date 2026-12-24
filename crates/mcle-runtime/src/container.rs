@@ -12,6 +12,8 @@ use tokio::process::Command;
 pub const LABEL: &str = "mcle.sidecar";
 /// The process that created a container.
 pub const OWNER: &str = "mcle.owner";
+/// Unique to one start, so that a failed one can be cleaned up.
+const START: &str = "mcle.start";
 /// Networks carry their owner in their name, which every CLI lists the same way.
 pub const NETWORK_PREFIX: &str = "mcle-fn-";
 
@@ -273,7 +275,21 @@ impl CliBackend {
     }
 
     async fn created(&self, args: &[String]) -> Result<String, String> {
-        let out = run(&self.cli, args).await?;
+        static NEXT: AtomicU64 = AtomicU64::new(0);
+        let start = format!(
+            "{START}={}-{}",
+            self.owner,
+            NEXT.fetch_add(1, Ordering::Relaxed)
+        );
+        let mut args = args.to_vec();
+        args.splice(2..2, ["--label".to_string(), start.clone()]);
+        let out = match run(&self.cli, &args).await {
+            Ok(out) => out,
+            Err(e) => {
+                self.discard(&start).await;
+                return Err(e);
+            }
+        };
         let id = out.lines().last().unwrap_or_default().trim().to_string();
         if id.is_empty() || id.starts_with('-') {
             return Err(format!(
@@ -282,6 +298,18 @@ impl CliBackend {
             ));
         }
         Ok(id)
+    }
+
+    /// Removes what a failed `run` left: it creates the container before it can find that the
+    /// entrypoint is missing or a port is taken.
+    async fn discard(&self, start: &str) {
+        let args = ["ps", "-a", "-q", "--filter", &format!("label={start}")].map(String::from);
+        if let Ok(out) = run(&self.cli, &args).await {
+            let ids: Vec<String> = out.split_whitespace().map(String::from).collect();
+            if !ids.is_empty() {
+                remove(&self.cli, &ids).await;
+            }
+        }
     }
 
     /// Starts a container and returns its id. The environment goes in a file only this user can
