@@ -3,6 +3,7 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+use mcle_cloud_azure::storage_props::{merge_properties, signed_identifiers};
 use mcle_engine_crud::CrudEngine;
 use mcle_engine_queue::{Config, Message, NewMessage, QueueEngine, QueueError};
 use mcle_sdk::inspect::{Container, ContainerKind, InspectedMessage};
@@ -16,6 +17,8 @@ use std::sync::Arc;
 use time::OffsetDateTime;
 
 const VERSION: &str = "2025-11-05";
+const PROPERTIES: &str = "azure-queue-service-properties";
+const DEFAULT_PROPERTIES: &str = "<?xml version=\"1.0\" encoding=\"utf-8\"?><StorageServiceProperties><Logging><Version>1.0</Version><Delete>false</Delete><Read>false</Read><Write>false</Write><RetentionPolicy><Enabled>false</Enabled></RetentionPolicy></Logging><Cors /></StorageServiceProperties>";
 /// Seven days, the default message time-to-live.
 const TTL: i64 = 604_800;
 
@@ -239,9 +242,35 @@ impl Queues {
         match op {
             "Service_ListQueuesSegment" => return Ok(self.list(sb, &account, input)),
             "Service_GetProperties" => {
-                return Ok(xml(200, "<StorageServiceProperties><Logging><Version>1.0</Version><Delete>false</Delete><Read>false</Read><Write>false</Write><RetentionPolicy><Enabled>false</Enabled></RetentionPolicy></Logging><Cors /></StorageServiceProperties>".into()));
+                let stored = self
+                    .host
+                    .state
+                    .get(PROPERTIES, sb, &account.to_ascii_lowercase());
+                let body = stored.as_ref().and_then(Value::as_str);
+                let mut out = OpOutput::empty(200);
+                out.body = Body::Text {
+                    content_type: "application/xml".into(),
+                    data: body.unwrap_or(DEFAULT_PROPERTIES).into(),
+                };
+                return Ok(out);
             }
-            "Service_SetProperties" => return Ok(OpOutput::empty(202)),
+            "Service_SetProperties" => {
+                let update = String::from_utf8_lossy(&input.raw);
+                if !update.contains("<StorageServiceProperties") {
+                    return Ok(error(
+                        method,
+                        400,
+                        "InvalidXmlDocument",
+                        "XML specified is not syntactically valid.",
+                    ));
+                }
+                let id = account.to_ascii_lowercase();
+                let stored = self.host.state.get(PROPERTIES, sb, &id);
+                let previous = stored.as_ref().and_then(Value::as_str);
+                let merged = merge_properties(previous.unwrap_or(DEFAULT_PROPERTIES), &update);
+                self.host.state.put(PROPERTIES, sb, &id, json!(merged));
+                return Ok(OpOutput::empty(202));
+            }
             "Service_GetStatistics" => {
                 return Ok(xml(200, "<StorageServiceStats><GeoReplication><Status>live</Status><LastSyncTime /></GeoReplication></StorageServiceStats>".into()));
             }
@@ -326,11 +355,14 @@ impl Queues {
             }
             "Queue_SetAccessPolicy" => {
                 let body = String::from_utf8_lossy(&input.raw);
-                let inner = body
-                    .split_once("<SignedIdentifiers>")
-                    .and_then(|(_, r)| r.split_once("</SignedIdentifiers>"))
-                    .map(|(i, _)| i.to_string())
-                    .unwrap_or_default();
+                let Some(inner) = signed_identifiers(&body) else {
+                    return Ok(error(
+                        method,
+                        400,
+                        "InvalidXmlDocument",
+                        "XML specified is not syntactically valid.",
+                    ));
+                };
                 self.queues
                     .configure(sb, &k, |c| c.meta["acl"] = json!(inner))
                     .map_err(internal)?;

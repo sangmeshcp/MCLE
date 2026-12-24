@@ -8,6 +8,7 @@ pub mod monitor;
 pub mod rbac;
 pub mod sas;
 pub mod shaper;
+pub mod storage_props;
 pub mod tokens;
 
 use bytes::Bytes;

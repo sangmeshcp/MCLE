@@ -61,6 +61,8 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Changed
 
+- Azure Queue and Table service properties and stored access policies are now kept (up to five
+  policies) instead of being ignored.
 - SNS topics behave as in AWS: creating one again returns it (or fails if its attributes or
   tags differ), names are validated, deleting a missing topic succeeds, `ListTopics` pages at
   100 and subscription counts are real. Secrets Manager rejects a malformed resource policy and

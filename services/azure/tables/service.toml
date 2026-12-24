@@ -68,10 +68,12 @@ custom = true
 level = "L2"
 
 [ops.Service_SetProperties]
+level = "L2"
 iam_action = "Microsoft.Storage/storageAccounts/tableServices/write"
 custom = true
 
 [ops.Service_GetProperties]
+level = "L2"
 iam_action = "Microsoft.Storage/storageAccounts/tableServices/read"
 custom = true
 
@@ -80,9 +82,11 @@ iam_action = "Microsoft.Storage/storageAccounts/tableServices/read"
 custom = true
 
 [ops.Table_GetAccessPolicy]
+level = "L2"
 iam_action = "Microsoft.Storage/storageAccounts/tableServices/tables/read"
 custom = true
 
 [ops.Table_SetAccessPolicy]
+level = "L2"
 iam_action = "Microsoft.Storage/storageAccounts/tableServices/tables/write"
 custom = true
