@@ -13,6 +13,8 @@ struct Namespace {
     property: Option<&'static str>,
     /// The soft-deleted type that keeps the name, and the property naming what was deleted.
     deleted: Option<(&'static str, &'static str)>,
+    /// The name is a label under a regional domain, so each region has its own.
+    regional: bool,
     code: &'static str,
     message: &'static str,
 }
@@ -26,12 +28,21 @@ const fn plain(
         types,
         property: None,
         deleted: None,
+        regional: false,
         code,
         message,
     }
 }
 
 const NAMESPACES: &[Namespace] = &[
+    Namespace {
+        regional: true,
+        ..plain(
+            &["Microsoft.EventGrid/topics", "Microsoft.EventGrid/domains"],
+            "Conflict",
+            "The name '{}' is already in use in this region.",
+        )
+    },
     plain(
         &["Microsoft.Storage/storageAccounts"],
         "StorageAccountAlreadyTaken",
@@ -131,8 +142,25 @@ fn deleted_from(property: &str, id: &str, body: &Value) -> Vec<String> {
     segments(body["properties"][property].as_str().unwrap_or(id))
 }
 
-/// Whether a resource other than `own` holds `name` in `ns`.
-fn held(engine: &CrudEngine, sb: &SandboxId, ns: &Namespace, name: &str, own: &str) -> bool {
+/// `East US` and `eastus` are one region.
+fn region(body: &Value) -> String {
+    body["location"]
+        .as_str()
+        .unwrap_or_default()
+        .replace(' ', "")
+        .to_ascii_lowercase()
+}
+
+/// Whether a resource other than `own` holds `name` in `ns`, and in `location` when the
+/// namespace is regional.
+fn held(
+    engine: &CrudEngine,
+    sb: &SandboxId,
+    ns: &Namespace,
+    name: &str,
+    own: &str,
+    location: &str,
+) -> bool {
     let own = segments(own);
     engine
         .list_all_with_id_prefix(sb, "/subscriptions/")
@@ -156,6 +184,7 @@ fn held(engine: &CrudEngine, sb: &SandboxId, ns: &Namespace, name: &str, own: &s
                 }
             };
             holder != own
+                && (!ns.regional || region(&r.body) == location)
                 && claimed(ns, &r.id, &r.body).is_some_and(|n| n.eq_ignore_ascii_case(name))
         })
 }
@@ -172,7 +201,7 @@ pub fn valid_label(name: &str, min: usize, max: usize, letter_first: bool) -> bo
 
 /// What checkNameAvailability answers for a resource of type `kind`.
 pub fn available(engine: &CrudEngine, sb: &SandboxId, kind: &str, name: &str) -> bool {
-    namespace(kind).is_none_or(|ns| !held(engine, sb, ns, name, ""))
+    namespace(kind).is_none_or(|ns| !held(engine, sb, ns, name, "", ""))
 }
 
 /// Refuses a write by which the resource at `id` would take a name another holds.
@@ -193,7 +222,7 @@ pub fn claim(
     let kept = previous
         .and_then(|p| claimed(ns, id, p))
         .is_some_and(|p| p.eq_ignore_ascii_case(name));
-    if kept || !held(engine, sb, ns, name, id) {
+    if kept || !held(engine, sb, ns, name, id, &region(body)) {
         return Ok(());
     }
     let message = ns.message.replace("{}", name);

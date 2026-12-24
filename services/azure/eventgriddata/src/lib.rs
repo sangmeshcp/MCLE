@@ -178,19 +178,25 @@ pub fn passes(filter: &Value, ev: &Value) -> bool {
 }
 
 impl EventGridData {
-    fn topic(&self, sb: &SandboxId, name: &str) -> Option<CrudRecord> {
+    fn topic(&self, sb: &SandboxId, name: &str, region: Option<&str>) -> Option<CrudRecord> {
         let suffix = format!("/topics/{}", name.to_ascii_lowercase());
-        self.crud
-            .list(sb, "eg_topic", "")
-            .into_iter()
-            .find(|r| r.id.to_ascii_lowercase().ends_with(&suffix))
+        self.crud.list(sb, "eg_topic", "").into_iter().find(|r| {
+            r.id.to_ascii_lowercase().ends_with(&suffix)
+                && region.is_none_or(|region| {
+                    let at = r.body["location"].as_str().unwrap_or_default();
+                    at.replace(' ', "").eq_ignore_ascii_case(region)
+                })
+        })
     }
 
     fn publish(&self, ctx: &RequestContext, input: &OpInput) -> Result<OpOutput, CloudError> {
         let sb = &ctx.sandbox;
         let host = header(input, "host").unwrap_or_default();
-        let name = host.split('.').next().unwrap_or_default();
-        let topic = self.topic(sb, name).ok_or_else(|| {
+        let mut labels = host.split('.');
+        let name = labels.next().unwrap_or_default();
+        // `<region>-1`, as in the topic's endpoint.
+        let region = labels.next().and_then(|l| l.strip_suffix("-1"));
+        let topic = self.topic(sb, name, region).ok_or_else(|| {
             CloudError::not_found(format!("The topic {name} could not be found."))
                 .with_code("NotFound")
         })?;

@@ -83,6 +83,8 @@ These are stricter under `--iam enforce`:
 
 ### Fixed
 
+- Event Grid topic names are unique per region: a second topic of the same name in a region is
+  refused, and publishing reaches the topic of the region in the host name.
 - Azure name availability checks now answer for SQL servers, Redis, Service Bus, PostgreSQL
   flexible servers and API Management.
 - ECR `DescribeRepositories` now honours `repositoryNames` and returns

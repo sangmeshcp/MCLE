@@ -10,8 +10,8 @@ import urllib.request
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 import pytest
-from azure.core.credentials import AzureKeyCredential
 from azure.core.exceptions import HttpResponseError
+from azure.core.credentials import AzureKeyCredential
 from azure.core.messaging import CloudEvent
 from azure.core.pipeline.policies import SansIOHTTPPolicy
 from azure.eventgrid import EventGridEvent, EventGridPublisherClient
@@ -161,3 +161,18 @@ def test_cloud_events_to_storage_queues(mcle, mgmt, hook):
 
     with pytest.raises(HttpResponseError):
         pub.send(EventGridEvent(subject="/s", event_type="t", data={}, data_version="1"))
+
+
+def test_topic_names_are_unique_per_region(mcle, mgmt):
+    ResourceManagementClient(_UnusedCredential(), SUB, base_url=mcle, authentication_policy=_Bearer()) \
+        .resource_groups.create_or_update("rg-eg2", {"location": "eastus"})
+    mgmt.topics.begin_create_or_update("rg-eg", "regional", {"location": "eastus"}).result()
+    west = mgmt.topics.begin_create_or_update("rg-eg2", "regional", {"location": "westus"}).result()
+    assert west.endpoint == "https://regional.westus-1.eventgrid.azure.net/api/events"
+    with pytest.raises(HttpResponseError) as e:
+        mgmt.topics.begin_create_or_update("rg-eg2", "regional2", {"location": "westus"}).result()
+        mgmt.topics.begin_create_or_update("rg-eg", "regional2", {"location": "West US"}).result()
+    assert e.value.status_code == 409
+    # Publishing to the regional host reaches that region's topic.
+    publisher(mcle, west, mgmt.topics.list_shared_access_keys("rg-eg2", "regional").key1).send(
+        [EventGridEvent(subject="s", event_type="t", data={}, data_version="1.0")])
