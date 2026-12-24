@@ -13,7 +13,6 @@ use mcle_sdk::{
 use serde_json::{json, Map, Value};
 use std::sync::Arc;
 
-static KINDS: [Kind; 1] = [SECRET];
 
 /// Key Management records this service checks secrets against.
 static VAULT: Kind = Kind::new("Vault", "Vaults", "vaultId", "vault", "ACTIVE");

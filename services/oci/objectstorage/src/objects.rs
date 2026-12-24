@@ -263,7 +263,7 @@ impl Objects {
             ..Default::default()
         };
         let items = self.engine.list(&ctx.sandbox, &b.key(), &q).items;
-        let bytes = items.iter().map(|i| i.version.size() as u64).sum();
+        let bytes = items.iter().map(|i| i.version.size()).sum();
         (items.len(), bytes)
     }
 
