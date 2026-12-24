@@ -32,9 +32,12 @@ mcle-bundle = { path = "crates/mcle-bundle", default-features = false }
 mcle-engine-crud = { path = "engines/crud" }
 mcle-engine-object = { path = "engines/object" }
 mcle-engine-pubsub = { path = "engines/pubsub" }
+mcle-engine-schedule = { path = "engines/schedule" }
 mcle-engine-workflow = { path = "engines/workflow" }
 mcle-engine-log = { path = "engines/log" }
 mcle-engine-mail = { path = "engines/mail" }
+mcle-engine-directory = { path = "engines/directory" }
+mcle-engine-aigateway = { path = "engines/aigateway" }
 mcle-wire-amqp = { path = "wire/amqp" }
 mcle-wire-gzip = { path = "wire/gzip" }
 mcle-wire-dns = { path = "wire/dns" }
@@ -76,6 +79,8 @@ saphyr-parser = "0.4"
 p256 = { version = "0.14", default-features = false, features = ["ecdsa", "pkcs8", "std"] }
 quick-xml = "0.42"
 ring = "0.17"
+# SRP-6a modular exponentiation (RFC 0010).
+crypto-bigint = "0.7"
 rcgen = { version = "0.14", default-features = false, features = ["ring", "pem", "crypto"] }
 rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"] }
 tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12", "logging"] }
@@ -96,6 +101,14 @@ unsafe_code = "forbid"
 [workspace.lints.clippy]
 unwrap_used = "warn"
 expect_used = "warn"
+
+# RSA key generation is unusably slow unoptimised.
+[profile.dev.package.rsa]
+opt-level = 3
+[profile.dev.package.crypto-bigint]
+opt-level = 3
+[profile.dev.package.crypto-primes]
+opt-level = 3
 
 [profile.release]
 lto = "thin"

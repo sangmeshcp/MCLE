@@ -1,8 +1,10 @@
 use crate::Events;
+use mcle_cloud_aws::targets::{self, TargetParams};
 use mcle_engine_pubsub::filter;
 use mcle_engine_queue::NewMessage;
 use mcle_sdk::{CloudError, OpInput, RequestContext, Scope};
 use serde_json::{json, Value};
+use std::time::Duration;
 use time::format_description::well_known::Rfc3339;
 use time::OffsetDateTime;
 
@@ -201,12 +203,16 @@ impl Events {
         Ok(json!({"FailedEntryCount": failures, "Entries": results}))
     }
 
-    /// SQS queues and Lambda functions are delivered to; other target types are accepted and
+    /// SQS queues, Lambda functions and API destinations are delivered to; other target types are accepted and
     /// not invoked.
     fn deliver(&self, ctx: &RequestContext, t: &Value, event: &Value, rule: &str, id: &str) {
         let Some(arn) = t["Arn"].as_str() else {
             return;
         };
+        if mcle_cloud_aws::targets::target_kind(arn) == Some("apidestination") {
+            self.deliver_to_destination(ctx, t, payload(t, event, rule), rule);
+            return;
+        }
         let p: Vec<&str> = arn.split(':').collect();
         if p.len() >= 7 && p[2] == "lambda" {
             let body = payload(t, event, rule);
@@ -248,6 +254,57 @@ impl Events {
                 id: None,
             },
         );
+    }
+}
+
+impl Events {
+    /// Calls an API destination as the target's role, trying three times before the target's
+    /// dead-letter queue.
+    fn deliver_to_destination(&self, ctx: &RequestContext, t: &Value, body: String, rule: &str) {
+        let (Ok(rt), Some(arn), Some(role)) = (
+            tokio::runtime::Handle::try_current(),
+            t["Arn"].as_str().map(str::to_string),
+            t["RoleArn"].as_str().map(str::to_string),
+        ) else {
+            return;
+        };
+        let (host, sandbox, target) = (self.host.clone(), ctx.sandbox.clone(), t.clone());
+        let source = rule_arn(ctx, rule);
+        rt.spawn(async move {
+            let base = host.config().public_base_url;
+            let params = TargetParams {
+                http: target["HttpParameters"].clone(),
+                ..Default::default()
+            };
+            let run = |arn: String, call| {
+                let who = targets::As {
+                    sandbox: &sandbox,
+                    principal: targets::role_principal(&role, "events", "events", &source),
+                    origin: targets::resource_id(&source),
+                    depth: 1,
+                };
+                let host = &host;
+                async move { targets::invoke(host, who, &arn, call).await }
+            };
+            for attempt in 0..3u32 {
+                if attempt > 0 {
+                    tokio::time::sleep(Duration::from_millis(500 << attempt)).await;
+                }
+                let Ok(call) = targets::target_call(&base, &arn, &body, &params) else {
+                    return;
+                };
+                if run(arn.clone(), call).await.is_ok() {
+                    return;
+                }
+            }
+            let Some(queue) = target["DeadLetterConfig"]["Arn"].as_str() else {
+                return;
+            };
+            if let Ok(call) = targets::target_call(&base, queue, &body, &TargetParams::default()) {
+                // Nothing more can be done for a queue that refuses it.
+                let _ = run(queue.to_string(), call).await;
+            }
+        });
     }
 }
 

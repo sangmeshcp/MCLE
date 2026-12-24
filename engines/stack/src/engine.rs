@@ -43,7 +43,7 @@ pub struct StackEngine {
     /// The run driving each stack, by sandbox and stack id.
     running: Mutex<Runs>,
     runs: std::sync::atomic::AtomicU64,
-    /// Serialises checking a stack's status and starting the next operation on it.
+    /// Serialises every read-then-write of a stack record.
     gate: Mutex<()>,
 }
 
@@ -140,6 +140,12 @@ impl StackEngine {
 
     /// Writes a stack this caller owns; `false` when something else wrote it since.
     pub(crate) fn save(&self, sb: &SandboxId, s: &mut Stack) -> bool {
+        let _g = lock(&self.gate);
+        self.save_locked(sb, s)
+    }
+
+    /// `save` for a caller already holding the gate, as `cancel` does while it writes.
+    fn save_locked(&self, sb: &SandboxId, s: &mut Stack) -> bool {
         let stacks: Store<Stack> = store(&self.host, STACKS);
         let key = self.key(&s.id);
         let Some(stored) = stacks.get(sb, &key) else {
@@ -167,6 +173,20 @@ impl StackEngine {
             s.settings = settings;
             let _ = self.put_new(sb, &s);
         }
+    }
+
+    /// Ends a deployment: `decide` sets the status the run arrived at. No cancel can be
+    /// accepted between `decide` seeing whether there was one and that status being stored.
+    pub(crate) fn conclude(
+        &self,
+        sb: &SandboxId,
+        s: &mut Stack,
+        decide: impl FnOnce(&mut Stack),
+    ) -> bool {
+        let _g = lock(&self.gate);
+        s.cancel |= self.get(sb, &s.id).is_some_and(|x| x.cancel);
+        decide(s);
+        self.save_locked(sb, s)
     }
 
     pub(crate) fn event(

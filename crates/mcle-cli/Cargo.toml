@@ -24,6 +24,7 @@ serde_json.workspace = true
 async-trait.workspace = true
 mcle-bundle = { workspace = true, default-features = true }
 mcle-core.workspace = true
+mcle-engine-aigateway.workspace = true
 mcle-engine-dbserver.workspace = true
 mcle-engine-telemetry.workspace = true
 mcle-gateway.workspace = true

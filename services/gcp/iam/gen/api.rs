@@ -866,6 +866,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn projects_service_accounts_act_as(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn projects_service_accounts_create(
         &self,
         ctx: &RequestContext,
@@ -1545,6 +1552,10 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::PROJECTS_ROLES_UNDELETE => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.projects_roles_undelete(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::PROJECTS_SERVICE_ACCOUNTS_ACT_AS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.projects_service_accounts_act_as(ctx, Request { body, raw: input }).await?)
         }
         super::op::PROJECTS_SERVICE_ACCOUNTS_CREATE => {
             let body: CreateServiceAccountRequest = decode(&input.body)?;

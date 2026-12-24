@@ -26,6 +26,12 @@ pub struct Session {
     /// Session tags, which become `aws:PrincipalTag/<key>`.
     #[serde(default)]
     pub tags: Vec<(String, String)>,
+    /// The only sandbox the credentials work in, where the issuer binds them to one.
+    #[serde(default)]
+    pub sandbox: Option<String>,
+    /// The role ARN the session was asked for. A role of that name at another path is not it.
+    #[serde(default)]
+    pub role_arn: Option<String>,
 }
 
 fn store(host: &Host) -> Store<Session> {
@@ -51,6 +57,8 @@ pub fn mint(host: &Host, account: &str, arn: &str, user_id: &str, duration_secs:
         policy: None,
         policy_arns: vec![],
         tags: vec![],
+        sandbox: None,
+        role_arn: None,
     };
     save(host, &s);
     s

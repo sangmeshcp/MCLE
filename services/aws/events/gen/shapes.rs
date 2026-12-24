@@ -4,6 +4,35 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ApiDestination {
+    #[serde(rename = "ApiDestinationArn", skip_serializing_if = "Option::is_none")]
+    pub api_destination_arn: Option<String>,
+    #[serde(
+        rename = "ApiDestinationState",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub api_destination_state: Option<String>,
+    #[serde(rename = "ConnectionArn", skip_serializing_if = "Option::is_none")]
+    pub connection_arn: Option<String>,
+    #[serde(rename = "CreationTime", skip_serializing_if = "Option::is_none")]
+    pub creation_time: Option<serde_json::Value>,
+    #[serde(rename = "HttpMethod", skip_serializing_if = "Option::is_none")]
+    pub http_method: Option<String>,
+    #[serde(rename = "InvocationEndpoint", skip_serializing_if = "Option::is_none")]
+    pub invocation_endpoint: Option<String>,
+    #[serde(
+        rename = "InvocationRateLimitPerSecond",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub invocation_rate_limit_per_second: Option<i64>,
+    #[serde(rename = "LastModifiedTime", skip_serializing_if = "Option::is_none")]
+    pub last_modified_time: Option<serde_json::Value>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct AppSyncParameters {
     #[serde(rename = "GraphQLOperation", skip_serializing_if = "Option::is_none")]
     pub graph_ql_operation: Option<String>,
@@ -60,9 +89,358 @@ pub struct CapacityProviderStrategyItem {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct Connection {
+    #[serde(rename = "AuthorizationType", skip_serializing_if = "Option::is_none")]
+    pub authorization_type: Option<String>,
+    #[serde(rename = "ConnectionArn", skip_serializing_if = "Option::is_none")]
+    pub connection_arn: Option<String>,
+    #[serde(rename = "ConnectionState", skip_serializing_if = "Option::is_none")]
+    pub connection_state: Option<String>,
+    #[serde(rename = "CreationTime", skip_serializing_if = "Option::is_none")]
+    pub creation_time: Option<serde_json::Value>,
+    #[serde(rename = "LastAuthorizedTime", skip_serializing_if = "Option::is_none")]
+    pub last_authorized_time: Option<serde_json::Value>,
+    #[serde(rename = "LastModifiedTime", skip_serializing_if = "Option::is_none")]
+    pub last_modified_time: Option<serde_json::Value>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "StateReason", skip_serializing_if = "Option::is_none")]
+    pub state_reason: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ConnectionApiKeyAuthResponseParameters {
+    #[serde(rename = "ApiKeyName", skip_serializing_if = "Option::is_none")]
+    pub api_key_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ConnectionAuthResponseParameters {
+    #[serde(
+        rename = "ApiKeyAuthParameters",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub api_key_auth_parameters: Option<Box<ConnectionApiKeyAuthResponseParameters>>,
+    #[serde(
+        rename = "BasicAuthParameters",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub basic_auth_parameters: Option<Box<ConnectionBasicAuthResponseParameters>>,
+    #[serde(
+        rename = "ConnectivityParameters",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub connectivity_parameters: Option<Box<DescribeConnectionConnectivityParameters>>,
+    #[serde(
+        rename = "InvocationHttpParameters",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub invocation_http_parameters: Option<Box<ConnectionHttpParameters>>,
+    #[serde(rename = "OAuthParameters", skip_serializing_if = "Option::is_none")]
+    pub o_auth_parameters: Option<Box<ConnectionOAuthResponseParameters>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ConnectionBasicAuthResponseParameters {
+    #[serde(rename = "Username", skip_serializing_if = "Option::is_none")]
+    pub username: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ConnectionBodyParameter {
+    #[serde(rename = "IsValueSecret", skip_serializing_if = "Option::is_none")]
+    pub is_value_secret: Option<bool>,
+    #[serde(rename = "Key", skip_serializing_if = "Option::is_none")]
+    pub key: Option<String>,
+    #[serde(rename = "Value", skip_serializing_if = "Option::is_none")]
+    pub value: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ConnectionHeaderParameter {
+    #[serde(rename = "IsValueSecret", skip_serializing_if = "Option::is_none")]
+    pub is_value_secret: Option<bool>,
+    #[serde(rename = "Key", skip_serializing_if = "Option::is_none")]
+    pub key: Option<String>,
+    #[serde(rename = "Value", skip_serializing_if = "Option::is_none")]
+    pub value: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ConnectionHttpParameters {
+    #[serde(rename = "BodyParameters", skip_serializing_if = "Option::is_none")]
+    pub body_parameters: Option<Vec<ConnectionBodyParameter>>,
+    #[serde(rename = "HeaderParameters", skip_serializing_if = "Option::is_none")]
+    pub header_parameters: Option<Vec<ConnectionHeaderParameter>>,
+    #[serde(
+        rename = "QueryStringParameters",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub query_string_parameters: Option<Vec<ConnectionQueryStringParameter>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ConnectionOAuthClientResponseParameters {
+    #[serde(rename = "ClientID", skip_serializing_if = "Option::is_none")]
+    pub client_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ConnectionOAuthResponseParameters {
+    #[serde(
+        rename = "AuthorizationEndpoint",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub authorization_endpoint: Option<String>,
+    #[serde(rename = "ClientParameters", skip_serializing_if = "Option::is_none")]
+    pub client_parameters: Option<Box<ConnectionOAuthClientResponseParameters>>,
+    #[serde(rename = "HttpMethod", skip_serializing_if = "Option::is_none")]
+    pub http_method: Option<String>,
+    #[serde(
+        rename = "OAuthHttpParameters",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub o_auth_http_parameters: Option<Box<ConnectionHttpParameters>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ConnectionQueryStringParameter {
+    #[serde(rename = "IsValueSecret", skip_serializing_if = "Option::is_none")]
+    pub is_value_secret: Option<bool>,
+    #[serde(rename = "Key", skip_serializing_if = "Option::is_none")]
+    pub key: Option<String>,
+    #[serde(rename = "Value", skip_serializing_if = "Option::is_none")]
+    pub value: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ConnectivityResourceConfigurationArn {
+    #[serde(
+        rename = "ResourceConfigurationArn",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub resource_configuration_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ConnectivityResourceParameters {
+    #[serde(rename = "ResourceParameters", skip_serializing_if = "Option::is_none")]
+    pub resource_parameters: Option<Box<ConnectivityResourceConfigurationArn>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateApiDestinationRequest {
+    #[serde(rename = "ConnectionArn", skip_serializing_if = "Option::is_none")]
+    pub connection_arn: Option<String>,
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "HttpMethod", skip_serializing_if = "Option::is_none")]
+    pub http_method: Option<String>,
+    #[serde(rename = "InvocationEndpoint", skip_serializing_if = "Option::is_none")]
+    pub invocation_endpoint: Option<String>,
+    #[serde(
+        rename = "InvocationRateLimitPerSecond",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub invocation_rate_limit_per_second: Option<i64>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateApiDestinationResponse {
+    #[serde(rename = "ApiDestinationArn", skip_serializing_if = "Option::is_none")]
+    pub api_destination_arn: Option<String>,
+    #[serde(
+        rename = "ApiDestinationState",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub api_destination_state: Option<String>,
+    #[serde(rename = "CreationTime", skip_serializing_if = "Option::is_none")]
+    pub creation_time: Option<serde_json::Value>,
+    #[serde(rename = "LastModifiedTime", skip_serializing_if = "Option::is_none")]
+    pub last_modified_time: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateConnectionApiKeyAuthRequestParameters {
+    #[serde(rename = "ApiKeyName", skip_serializing_if = "Option::is_none")]
+    pub api_key_name: Option<String>,
+    #[serde(rename = "ApiKeyValue", skip_serializing_if = "Option::is_none")]
+    pub api_key_value: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateConnectionAuthRequestParameters {
+    #[serde(
+        rename = "ApiKeyAuthParameters",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub api_key_auth_parameters: Option<Box<CreateConnectionApiKeyAuthRequestParameters>>,
+    #[serde(
+        rename = "BasicAuthParameters",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub basic_auth_parameters: Option<Box<CreateConnectionBasicAuthRequestParameters>>,
+    #[serde(
+        rename = "ConnectivityParameters",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub connectivity_parameters: Option<Box<ConnectivityResourceParameters>>,
+    #[serde(
+        rename = "InvocationHttpParameters",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub invocation_http_parameters: Option<Box<ConnectionHttpParameters>>,
+    #[serde(rename = "OAuthParameters", skip_serializing_if = "Option::is_none")]
+    pub o_auth_parameters: Option<Box<CreateConnectionOAuthRequestParameters>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateConnectionBasicAuthRequestParameters {
+    #[serde(rename = "Password", skip_serializing_if = "Option::is_none")]
+    pub password: Option<String>,
+    #[serde(rename = "Username", skip_serializing_if = "Option::is_none")]
+    pub username: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateConnectionOAuthClientRequestParameters {
+    #[serde(rename = "ClientID", skip_serializing_if = "Option::is_none")]
+    pub client_id: Option<String>,
+    #[serde(rename = "ClientSecret", skip_serializing_if = "Option::is_none")]
+    pub client_secret: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateConnectionOAuthRequestParameters {
+    #[serde(
+        rename = "AuthorizationEndpoint",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub authorization_endpoint: Option<String>,
+    #[serde(rename = "ClientParameters", skip_serializing_if = "Option::is_none")]
+    pub client_parameters: Option<Box<CreateConnectionOAuthClientRequestParameters>>,
+    #[serde(rename = "HttpMethod", skip_serializing_if = "Option::is_none")]
+    pub http_method: Option<String>,
+    #[serde(
+        rename = "OAuthHttpParameters",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub o_auth_http_parameters: Option<Box<ConnectionHttpParameters>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateConnectionRequest {
+    #[serde(rename = "AuthParameters", skip_serializing_if = "Option::is_none")]
+    pub auth_parameters: Option<Box<CreateConnectionAuthRequestParameters>>,
+    #[serde(rename = "AuthorizationType", skip_serializing_if = "Option::is_none")]
+    pub authorization_type: Option<String>,
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(
+        rename = "InvocationConnectivityParameters",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub invocation_connectivity_parameters: Option<Box<ConnectivityResourceParameters>>,
+    #[serde(rename = "KmsKeyIdentifier", skip_serializing_if = "Option::is_none")]
+    pub kms_key_identifier: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateConnectionResponse {
+    #[serde(rename = "ConnectionArn", skip_serializing_if = "Option::is_none")]
+    pub connection_arn: Option<String>,
+    #[serde(rename = "ConnectionState", skip_serializing_if = "Option::is_none")]
+    pub connection_state: Option<String>,
+    #[serde(rename = "CreationTime", skip_serializing_if = "Option::is_none")]
+    pub creation_time: Option<serde_json::Value>,
+    #[serde(rename = "LastModifiedTime", skip_serializing_if = "Option::is_none")]
+    pub last_modified_time: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DeadLetterConfig {
     #[serde(rename = "Arn", skip_serializing_if = "Option::is_none")]
     pub arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeauthorizeConnectionRequest {
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeauthorizeConnectionResponse {
+    #[serde(rename = "ConnectionArn", skip_serializing_if = "Option::is_none")]
+    pub connection_arn: Option<String>,
+    #[serde(rename = "ConnectionState", skip_serializing_if = "Option::is_none")]
+    pub connection_state: Option<String>,
+    #[serde(rename = "CreationTime", skip_serializing_if = "Option::is_none")]
+    pub creation_time: Option<serde_json::Value>,
+    #[serde(rename = "LastAuthorizedTime", skip_serializing_if = "Option::is_none")]
+    pub last_authorized_time: Option<serde_json::Value>,
+    #[serde(rename = "LastModifiedTime", skip_serializing_if = "Option::is_none")]
+    pub last_modified_time: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteApiDestinationRequest {
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteApiDestinationResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteConnectionRequest {
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteConnectionResponse {
+    #[serde(rename = "ConnectionArn", skip_serializing_if = "Option::is_none")]
+    pub connection_arn: Option<String>,
+    #[serde(rename = "ConnectionState", skip_serializing_if = "Option::is_none")]
+    pub connection_state: Option<String>,
+    #[serde(rename = "CreationTime", skip_serializing_if = "Option::is_none")]
+    pub creation_time: Option<serde_json::Value>,
+    #[serde(rename = "LastAuthorizedTime", skip_serializing_if = "Option::is_none")]
+    pub last_authorized_time: Option<serde_json::Value>,
+    #[serde(rename = "LastModifiedTime", skip_serializing_if = "Option::is_none")]
+    pub last_modified_time: Option<serde_json::Value>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -74,6 +452,107 @@ pub struct DeleteRuleRequest {
     pub force: Option<bool>,
     #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeApiDestinationRequest {
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeApiDestinationResponse {
+    #[serde(rename = "ApiDestinationArn", skip_serializing_if = "Option::is_none")]
+    pub api_destination_arn: Option<String>,
+    #[serde(
+        rename = "ApiDestinationState",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub api_destination_state: Option<String>,
+    #[serde(rename = "ConnectionArn", skip_serializing_if = "Option::is_none")]
+    pub connection_arn: Option<String>,
+    #[serde(rename = "CreationTime", skip_serializing_if = "Option::is_none")]
+    pub creation_time: Option<serde_json::Value>,
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "HttpMethod", skip_serializing_if = "Option::is_none")]
+    pub http_method: Option<String>,
+    #[serde(rename = "InvocationEndpoint", skip_serializing_if = "Option::is_none")]
+    pub invocation_endpoint: Option<String>,
+    #[serde(
+        rename = "InvocationRateLimitPerSecond",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub invocation_rate_limit_per_second: Option<i64>,
+    #[serde(rename = "LastModifiedTime", skip_serializing_if = "Option::is_none")]
+    pub last_modified_time: Option<serde_json::Value>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeConnectionConnectivityParameters {
+    #[serde(rename = "ResourceParameters", skip_serializing_if = "Option::is_none")]
+    pub resource_parameters: Option<Box<DescribeConnectionResourceParameters>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeConnectionRequest {
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeConnectionResourceParameters {
+    #[serde(
+        rename = "ResourceAssociationArn",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub resource_association_arn: Option<String>,
+    #[serde(
+        rename = "ResourceConfigurationArn",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub resource_configuration_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeConnectionResponse {
+    #[serde(rename = "AuthParameters", skip_serializing_if = "Option::is_none")]
+    pub auth_parameters: Option<Box<ConnectionAuthResponseParameters>>,
+    #[serde(rename = "AuthorizationType", skip_serializing_if = "Option::is_none")]
+    pub authorization_type: Option<String>,
+    #[serde(rename = "ConnectionArn", skip_serializing_if = "Option::is_none")]
+    pub connection_arn: Option<String>,
+    #[serde(rename = "ConnectionState", skip_serializing_if = "Option::is_none")]
+    pub connection_state: Option<String>,
+    #[serde(rename = "CreationTime", skip_serializing_if = "Option::is_none")]
+    pub creation_time: Option<serde_json::Value>,
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(
+        rename = "InvocationConnectivityParameters",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub invocation_connectivity_parameters: Option<Box<DescribeConnectionConnectivityParameters>>,
+    #[serde(rename = "KmsKeyIdentifier", skip_serializing_if = "Option::is_none")]
+    pub kms_key_identifier: Option<String>,
+    #[serde(rename = "LastAuthorizedTime", skip_serializing_if = "Option::is_none")]
+    pub last_authorized_time: Option<serde_json::Value>,
+    #[serde(rename = "LastModifiedTime", skip_serializing_if = "Option::is_none")]
+    pub last_modified_time: Option<serde_json::Value>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "SecretArn", skip_serializing_if = "Option::is_none")]
+    pub secret_arn: Option<String>,
+    #[serde(rename = "StateReason", skip_serializing_if = "Option::is_none")]
+    pub state_reason: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -189,6 +668,50 @@ pub struct InputTransformer {
 pub struct KinesisParameters {
     #[serde(rename = "PartitionKeyPath", skip_serializing_if = "Option::is_none")]
     pub partition_key_path: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListApiDestinationsRequest {
+    #[serde(rename = "ConnectionArn", skip_serializing_if = "Option::is_none")]
+    pub connection_arn: Option<String>,
+    #[serde(rename = "Limit", skip_serializing_if = "Option::is_none")]
+    pub limit: Option<i64>,
+    #[serde(rename = "NamePrefix", skip_serializing_if = "Option::is_none")]
+    pub name_prefix: Option<String>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListApiDestinationsResponse {
+    #[serde(rename = "ApiDestinations", skip_serializing_if = "Option::is_none")]
+    pub api_destinations: Option<Vec<ApiDestination>>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListConnectionsRequest {
+    #[serde(rename = "ConnectionState", skip_serializing_if = "Option::is_none")]
+    pub connection_state: Option<String>,
+    #[serde(rename = "Limit", skip_serializing_if = "Option::is_none")]
+    pub limit: Option<i64>,
+    #[serde(rename = "NamePrefix", skip_serializing_if = "Option::is_none")]
+    pub name_prefix: Option<String>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListConnectionsResponse {
+    #[serde(rename = "Connections", skip_serializing_if = "Option::is_none")]
+    pub connections: Option<Vec<Connection>>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -600,4 +1123,161 @@ pub struct TestEventPatternRequest {
 pub struct TestEventPatternResponse {
     #[serde(rename = "Result", skip_serializing_if = "Option::is_none")]
     pub result: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UntagResourceRequest {
+    #[serde(rename = "ResourceARN", skip_serializing_if = "Option::is_none")]
+    pub resource_arn: Option<String>,
+    #[serde(rename = "TagKeys", skip_serializing_if = "Option::is_none")]
+    pub tag_keys: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UntagResourceResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateApiDestinationRequest {
+    #[serde(rename = "ConnectionArn", skip_serializing_if = "Option::is_none")]
+    pub connection_arn: Option<String>,
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "HttpMethod", skip_serializing_if = "Option::is_none")]
+    pub http_method: Option<String>,
+    #[serde(rename = "InvocationEndpoint", skip_serializing_if = "Option::is_none")]
+    pub invocation_endpoint: Option<String>,
+    #[serde(
+        rename = "InvocationRateLimitPerSecond",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub invocation_rate_limit_per_second: Option<i64>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateApiDestinationResponse {
+    #[serde(rename = "ApiDestinationArn", skip_serializing_if = "Option::is_none")]
+    pub api_destination_arn: Option<String>,
+    #[serde(
+        rename = "ApiDestinationState",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub api_destination_state: Option<String>,
+    #[serde(rename = "CreationTime", skip_serializing_if = "Option::is_none")]
+    pub creation_time: Option<serde_json::Value>,
+    #[serde(rename = "LastModifiedTime", skip_serializing_if = "Option::is_none")]
+    pub last_modified_time: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateConnectionApiKeyAuthRequestParameters {
+    #[serde(rename = "ApiKeyName", skip_serializing_if = "Option::is_none")]
+    pub api_key_name: Option<String>,
+    #[serde(rename = "ApiKeyValue", skip_serializing_if = "Option::is_none")]
+    pub api_key_value: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateConnectionAuthRequestParameters {
+    #[serde(
+        rename = "ApiKeyAuthParameters",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub api_key_auth_parameters: Option<Box<UpdateConnectionApiKeyAuthRequestParameters>>,
+    #[serde(
+        rename = "BasicAuthParameters",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub basic_auth_parameters: Option<Box<UpdateConnectionBasicAuthRequestParameters>>,
+    #[serde(
+        rename = "ConnectivityParameters",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub connectivity_parameters: Option<Box<ConnectivityResourceParameters>>,
+    #[serde(
+        rename = "InvocationHttpParameters",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub invocation_http_parameters: Option<Box<ConnectionHttpParameters>>,
+    #[serde(rename = "OAuthParameters", skip_serializing_if = "Option::is_none")]
+    pub o_auth_parameters: Option<Box<UpdateConnectionOAuthRequestParameters>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateConnectionBasicAuthRequestParameters {
+    #[serde(rename = "Password", skip_serializing_if = "Option::is_none")]
+    pub password: Option<String>,
+    #[serde(rename = "Username", skip_serializing_if = "Option::is_none")]
+    pub username: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateConnectionOAuthClientRequestParameters {
+    #[serde(rename = "ClientID", skip_serializing_if = "Option::is_none")]
+    pub client_id: Option<String>,
+    #[serde(rename = "ClientSecret", skip_serializing_if = "Option::is_none")]
+    pub client_secret: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateConnectionOAuthRequestParameters {
+    #[serde(
+        rename = "AuthorizationEndpoint",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub authorization_endpoint: Option<String>,
+    #[serde(rename = "ClientParameters", skip_serializing_if = "Option::is_none")]
+    pub client_parameters: Option<Box<UpdateConnectionOAuthClientRequestParameters>>,
+    #[serde(rename = "HttpMethod", skip_serializing_if = "Option::is_none")]
+    pub http_method: Option<String>,
+    #[serde(
+        rename = "OAuthHttpParameters",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub o_auth_http_parameters: Option<Box<ConnectionHttpParameters>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateConnectionRequest {
+    #[serde(rename = "AuthParameters", skip_serializing_if = "Option::is_none")]
+    pub auth_parameters: Option<Box<UpdateConnectionAuthRequestParameters>>,
+    #[serde(rename = "AuthorizationType", skip_serializing_if = "Option::is_none")]
+    pub authorization_type: Option<String>,
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(
+        rename = "InvocationConnectivityParameters",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub invocation_connectivity_parameters: Option<Box<ConnectivityResourceParameters>>,
+    #[serde(rename = "KmsKeyIdentifier", skip_serializing_if = "Option::is_none")]
+    pub kms_key_identifier: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateConnectionResponse {
+    #[serde(rename = "ConnectionArn", skip_serializing_if = "Option::is_none")]
+    pub connection_arn: Option<String>,
+    #[serde(rename = "ConnectionState", skip_serializing_if = "Option::is_none")]
+    pub connection_state: Option<String>,
+    #[serde(rename = "CreationTime", skip_serializing_if = "Option::is_none")]
+    pub creation_time: Option<serde_json::Value>,
+    #[serde(rename = "LastAuthorizedTime", skip_serializing_if = "Option::is_none")]
+    pub last_authorized_time: Option<serde_json::Value>,
+    #[serde(rename = "LastModifiedTime", skip_serializing_if = "Option::is_none")]
+    pub last_modified_time: Option<serde_json::Value>,
 }

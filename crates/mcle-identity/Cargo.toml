@@ -8,6 +8,7 @@ publish.workspace = true
 [dependencies]
 base64.workspace = true
 ring.workspace = true
+rsa.workspace = true
 serde_json.workspace = true
 
 [lints]

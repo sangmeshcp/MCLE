@@ -1,0 +1,26 @@
+[package]
+name = "mcle-svc-aws-cognitoidp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+async-trait.workspace = true
+base64.workspace = true
+bytes.workspace = true
+crypto-bigint.workspace = true
+mcle-engine-directory.workspace = true
+mcle-engine-mail.workspace = true
+mcle-identity.workspace = true
+mcle-sdk.workspace = true
+ring.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+mcle-testkit.workspace = true
+tokio.workspace = true
+
+[lints]
+workspace = true

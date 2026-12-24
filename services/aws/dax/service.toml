@@ -18,9 +18,13 @@ level = "L0"
 plane = "control"
 
 [ops.CreateCluster]
-resource = "template:passing dax.amazonaws.com {IamRoleArn} for cache/{ClusterName}"
+resource = "template:cache/{ClusterName}"
 custom = true
 level = "L2"
+permissions = [
+  { action = "dax:CreateCluster" },
+  { action = "iam:PassRole", resource = "{IamRoleArn}", check = "if-sent", context = { "iam:PassedToService" = "dax.amazonaws.com" } },
+]
 
 [ops.CreateParameterGroup]
 resource = "template:*"

@@ -113,6 +113,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "AssociateVPCWithHostedZone",
@@ -124,6 +125,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ChangeCidrCollection",
@@ -135,6 +137,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ChangeResourceRecordSets",
@@ -146,6 +149,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ChangeTagsForResource",
@@ -157,6 +161,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateCidrCollection",
@@ -168,6 +173,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateHealthCheck",
@@ -179,6 +185,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateHealthCheckSource",
@@ -190,6 +197,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::Token("CallerReference"),
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateHostedZone",
@@ -201,6 +209,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateKeySigningKey",
@@ -212,6 +221,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateQueryLoggingConfig",
@@ -223,6 +233,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateResourceRecordSetProtections",
@@ -234,6 +245,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateReusableDelegationSet",
@@ -245,6 +257,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateTrafficPolicy",
@@ -256,6 +269,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateTrafficPolicyInstance",
@@ -267,6 +281,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateTrafficPolicyVersion",
@@ -278,6 +293,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateVPCAssociationAuthorization",
@@ -289,6 +305,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeactivateKeySigningKey",
@@ -300,6 +317,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteCidrCollection",
@@ -311,6 +329,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteHealthCheck",
@@ -322,6 +341,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteHealthCheckSource",
@@ -333,6 +353,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteHostedZone",
@@ -344,6 +365,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteKeySigningKey",
@@ -355,6 +377,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteQueryLoggingConfig",
@@ -366,6 +389,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteResourceRecordSetProtections",
@@ -377,6 +401,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteReusableDelegationSet",
@@ -388,6 +413,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteTrafficPolicy",
@@ -399,6 +425,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteTrafficPolicyInstance",
@@ -410,6 +437,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteVPCAssociationAuthorization",
@@ -421,6 +449,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DisableHostedZoneDNSSEC",
@@ -432,6 +461,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DisassociateVPCFromHostedZone",
@@ -443,6 +473,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "EnableHostedZoneDNSSEC",
@@ -454,6 +485,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetAccountLimit",
@@ -465,6 +497,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetChange",
@@ -476,6 +509,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetCheckerIpRanges",
@@ -487,6 +521,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetDNSSEC",
@@ -498,6 +533,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetGeoLocation",
@@ -509,6 +545,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetHealthCheck",
@@ -520,6 +557,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetHealthCheckCount",
@@ -531,6 +569,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetHealthCheckLastFailureReason",
@@ -542,6 +581,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetHealthCheckSource",
@@ -553,6 +593,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetHealthCheckStatus",
@@ -564,6 +605,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetHostedZone",
@@ -575,6 +617,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetHostedZoneChangeBatch",
@@ -586,6 +629,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetHostedZoneCount",
@@ -597,6 +641,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetHostedZoneLimit",
@@ -608,6 +653,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetQueryLoggingConfig",
@@ -619,6 +665,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetReusableDelegationSet",
@@ -630,6 +677,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetReusableDelegationSetLimit",
@@ -641,6 +689,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetTrafficPolicy",
@@ -652,6 +701,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetTrafficPolicyInstance",
@@ -663,6 +713,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetTrafficPolicyInstanceCount",
@@ -674,6 +725,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListCidrBlocks",
@@ -685,6 +737,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListCidrCollections",
@@ -696,6 +749,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListCidrLocations",
@@ -707,6 +761,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListGeoLocations",
@@ -718,6 +773,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListHealthCheckSources",
@@ -729,6 +785,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListHealthChecks",
@@ -740,6 +797,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListHealthChecksBySource",
@@ -751,6 +809,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListHostedZoneChangeBatches",
@@ -762,6 +821,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListHostedZones",
@@ -773,6 +833,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListHostedZonesByName",
@@ -784,6 +845,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListHostedZonesByVPC",
@@ -795,6 +857,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListQueryLoggingConfigs",
@@ -806,6 +869,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListResourceRecordSetChanges",
@@ -817,6 +881,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListResourceRecordSetProtections",
@@ -828,6 +893,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListResourceRecordSets",
@@ -839,6 +905,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListReusableDelegationSets",
@@ -850,6 +917,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListTagsForResource",
@@ -861,6 +929,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListTagsForResources",
@@ -872,6 +941,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListTrafficPolicies",
@@ -883,6 +953,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListTrafficPolicyInstances",
@@ -894,6 +965,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListTrafficPolicyInstancesByHostedZone",
@@ -905,6 +977,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListTrafficPolicyInstancesByPolicy",
@@ -916,6 +989,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListTrafficPolicyVersions",
@@ -927,6 +1001,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListVPCAssociationAuthorizations",
@@ -938,6 +1013,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "TestDNSAnswer",
@@ -949,6 +1025,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateHealthCheck",
@@ -960,6 +1037,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateHostedZoneComment",
@@ -971,6 +1049,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateHostedZoneFeatures",
@@ -982,6 +1061,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateHostedZoneTier",
@@ -993,6 +1073,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateTrafficPolicyComment",
@@ -1004,6 +1085,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateTrafficPolicyInstance",
@@ -1015,6 +1097,7 @@ pub static OPS: [OpMeta; 83] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

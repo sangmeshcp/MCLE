@@ -383,6 +383,19 @@ impl Sns {
                 self.generic.engine().replace(&ctx.sandbox, rec, body)?;
                 json!({})
             }
+            "UntagResource" => {
+                let rec = self.tagged_topic(ctx, &input.body)?;
+                let keys = input.body["TagKeys"]
+                    .as_array()
+                    .cloned()
+                    .unwrap_or_default();
+                let mut tags = tag_list(&rec.body["Tags"]);
+                tags.retain(|t| !keys.contains(&t["Key"]));
+                let mut body = rec.body.clone();
+                body["Tags"] = json!(tags);
+                self.generic.engine().replace(&ctx.sandbox, rec, body)?;
+                json!({})
+            }
             "ConfirmSubscription" => {
                 let topic = input.body_str("TopicArn").unwrap_or_default();
                 let token = input.body_str("Token").unwrap_or_default();

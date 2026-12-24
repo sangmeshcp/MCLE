@@ -1,4 +1,4 @@
-# verifies(L2): gcp/oauth2: token, tokeninfo
+# verifies(L2): gcp/oauth2: token, tokeninfo, certs
 # verifies(L2): gcp/metadata: ping, projectId, serviceAccountEmail, serviceAccountToken, serviceAccount
 # verifies(L2): gcp/sts: token
 # verifies(L2): gcp/iamcredentials: projects.serviceAccounts.generateAccessToken
@@ -8,6 +8,7 @@ import os
 import subprocess
 import sys
 
+import jwt
 import pytest
 import requests
 from cryptography.hazmat.primitives import serialization
@@ -105,3 +106,16 @@ def test_oauth_errors_use_oauth_envelope(mcle):
     assert r.status_code == 400
     assert r.json()["error"] == "unsupported_grant_type"
     assert requests.get(f"{mcle}/tokeninfo", params={"access_token": "nope"}).json()["error"] == "invalid_token"
+
+
+def test_id_token_verifies_with_served_certs(mcle):
+    url = f"{mcle}/computeMetadata/v1/instance/service-accounts/default/identity"
+    token = requests.get(url, params={"audience": "https://svc.example"}, headers={"Metadata-Flavor": "Google"}).text
+    header = jwt.get_unverified_header(token)
+    assert header["alg"] == "RS256"
+    jwks = requests.get(f"{mcle}/oauth2/v3/certs").json()
+    key = jwt.PyJWKSet.from_dict(jwks)[header["kid"]].key
+    claims = jwt.decode(token, key, algorithms=["RS256"], audience="https://svc.example")
+    assert claims["email"] == "mcle-default@mcle-project.iam.gserviceaccount.com"
+    with pytest.raises(jwt.InvalidAudienceError):
+        jwt.decode(token, key, algorithms=["RS256"], audience="https://other.example")

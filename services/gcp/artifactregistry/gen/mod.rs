@@ -120,6 +120,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.get",
@@ -131,6 +132,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.getProjectConfig",
@@ -142,6 +144,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.getVpcscConfig",
@@ -153,6 +156,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.list",
@@ -164,6 +168,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.operations.cancel",
@@ -175,6 +180,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.operations.get",
@@ -186,6 +192,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.aptArtifacts.import",
@@ -197,6 +204,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.aptArtifacts.upload",
@@ -208,6 +216,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.aptArtifacts.upload.media",
@@ -219,6 +228,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.attachments.create",
@@ -230,6 +240,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.attachments.delete",
@@ -241,6 +252,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.attachments.get",
@@ -252,6 +264,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.attachments.list",
@@ -263,6 +276,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.checkPrewarmedArtifact",
@@ -274,6 +288,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.create",
@@ -288,6 +303,7 @@ pub static OPS: [OpMeta; 76] = [
             resource: "repository",
             verb: CrudVerb::Create,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.delete",
@@ -302,6 +318,7 @@ pub static OPS: [OpMeta; 76] = [
             resource: "repository",
             verb: CrudVerb::Delete,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.dockerImages.get",
@@ -313,6 +330,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.dockerImages.list",
@@ -324,6 +342,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.exportArtifact",
@@ -335,6 +354,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.files.delete",
@@ -346,6 +366,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.files.download",
@@ -357,6 +378,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.files.get",
@@ -368,6 +390,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.files.list",
@@ -379,6 +402,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.files.patch",
@@ -390,6 +414,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.files.upload",
@@ -401,6 +426,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.files.upload.media",
@@ -412,6 +438,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.genericArtifacts.upload",
@@ -423,6 +450,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.genericArtifacts.upload.media",
@@ -434,6 +462,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.get",
@@ -448,6 +477,7 @@ pub static OPS: [OpMeta; 76] = [
             resource: "repository",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.getIamPolicy",
@@ -459,6 +489,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.goModules.upload",
@@ -470,6 +501,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.goModules.upload.media",
@@ -481,6 +513,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.googetArtifacts.import",
@@ -492,6 +525,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.googetArtifacts.upload",
@@ -503,6 +537,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.googetArtifacts.upload.media",
@@ -514,6 +549,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.kfpArtifacts.upload",
@@ -525,6 +561,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.kfpArtifacts.upload.media",
@@ -536,6 +573,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.list",
@@ -550,6 +588,7 @@ pub static OPS: [OpMeta; 76] = [
             resource: "repository",
             verb: CrudVerb::List,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.mavenArtifacts.get",
@@ -561,6 +600,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.mavenArtifacts.list",
@@ -572,6 +612,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.npmPackages.get",
@@ -583,6 +624,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.npmPackages.list",
@@ -594,6 +636,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.packages.delete",
@@ -605,6 +648,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.packages.get",
@@ -616,6 +660,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.packages.list",
@@ -627,6 +672,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.packages.patch",
@@ -638,6 +684,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.packages.tags.create",
@@ -649,6 +696,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.packages.tags.delete",
@@ -660,6 +708,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.packages.tags.get",
@@ -671,6 +720,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.packages.tags.list",
@@ -682,6 +732,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.packages.tags.patch",
@@ -693,6 +744,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.packages.versions.batchDelete",
@@ -704,6 +756,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.packages.versions.delete",
@@ -715,6 +768,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.packages.versions.get",
@@ -726,6 +780,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.packages.versions.list",
@@ -737,6 +792,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.packages.versions.patch",
@@ -748,6 +804,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.patch",
@@ -762,6 +819,7 @@ pub static OPS: [OpMeta; 76] = [
             resource: "repository",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.prewarmArtifact",
@@ -773,6 +831,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.prewarmedArtifacts.list",
@@ -784,6 +843,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.pythonPackages.get",
@@ -795,6 +855,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.pythonPackages.list",
@@ -806,6 +867,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.removePrewarmedArtifact",
@@ -817,6 +879,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.rules.create",
@@ -828,6 +891,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.rules.delete",
@@ -839,6 +903,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.rules.get",
@@ -850,6 +915,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.rules.list",
@@ -861,6 +927,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.rules.patch",
@@ -872,6 +939,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.setIamPolicy",
@@ -883,6 +951,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.testIamPermissions",
@@ -894,6 +963,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.yumArtifacts.import",
@@ -905,6 +975,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.yumArtifacts.upload",
@@ -916,6 +987,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.repositories.yumArtifacts.upload.media",
@@ -927,6 +999,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.updateProjectConfig",
@@ -938,6 +1011,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.updateVpcscConfig",
@@ -949,6 +1023,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.updateProjectSettings",
@@ -960,6 +1035,7 @@ pub static OPS: [OpMeta; 76] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

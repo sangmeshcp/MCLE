@@ -11,6 +11,7 @@ use mcle_engine_object::{
 use mcle_sdk::error::ErrorKind;
 use mcle_sdk::{Body, CloudError, Host, OpInput, OpOutput, RequestContext};
 use serde_json::{json, Map, Value};
+use std::borrow::Cow;
 use time::OffsetDateTime;
 
 const B64: base64::engine::GeneralPurpose = base64::engine::general_purpose::STANDARD;
@@ -29,6 +30,8 @@ pub const OBJECT_FIELDS: [&str; 10] = [
     "eventBasedHold",
 ];
 const MAX_COMPOSE: usize = 32;
+/// Largest compressed upload accepted once decompressed.
+const MAX_INFLATED: usize = 512 << 20;
 
 pub fn error(kind: ErrorKind, status: u16, msg: impl Into<String>) -> CloudError {
     CloudError::new(kind, msg).with_status(status)
@@ -72,6 +75,24 @@ fn header<'a>(input: &'a OpInput, name: &str) -> Option<&'a str> {
         .iter()
         .find(|(k, _)| k.eq_ignore_ascii_case(name))
         .map(|(_, v)| v.as_str())
+}
+
+/// The request with its body decompressed. Google's Java client compresses multipart uploads and
+/// the metadata that starts a resumable one; the object itself is what was compressed. For a
+/// plain media upload the header describes the object, so the body is kept.
+fn decompressed(input: &OpInput) -> Result<Cow<'_, OpInput>, CloudError> {
+    let gzip =
+        header(input, "content-encoding").is_some_and(|e| e.trim().eq_ignore_ascii_case("gzip"));
+    let wrapped = input.query("uploadType") == Some("resumable")
+        || header(input, "content-type").is_some_and(|t| t.starts_with("multipart/related"));
+    if !gzip || !wrapped || !input.path.starts_with("/upload/") || input.raw.is_empty() {
+        return Ok(Cow::Borrowed(input));
+    }
+    let raw = mcle_wire_gzip::gunzip(&input.raw, MAX_INFLATED)
+        .map_err(|e| invalid(format!("The request body could not be decompressed: {e}")))?;
+    let mut input = input.clone();
+    input.raw = raw.into();
+    Ok(Cow::Owned(input))
 }
 
 /// The JSON part and the media part of a `multipart/related` upload.
@@ -600,6 +621,7 @@ impl Objects {
         b: &Bucket,
         input: &OpInput,
     ) -> Result<OpOutput, CloudError> {
+        let input = &*decompressed(input)?;
         let (meta, data, media_type) = match multipart(input) {
             Some(parts) => parts,
             None if !input.path.starts_with("/upload/") => (input.body.clone(), Vec::new(), None),

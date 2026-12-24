@@ -39,11 +39,13 @@ not_found_code = "NotFound"
 defaults = '{"Attributes":{"Policy":"{\"Version\":\"2008-10-17\",\"Id\":\"__default_policy_ID\",\"Statement\":[]}","DisplayName":"","SubscriptionsConfirmed":"0","SubscriptionsPending":"0","SubscriptionsDeleted":"0","EffectiveDeliveryPolicy":"{\"http\":{\"defaultHealthyRetryPolicy\":{\"minDelayTarget\":20,\"maxDelayTarget\":20,\"numRetries\":3}}}"}}'
 "id_field.ListTagsForResource" = "ResourceArn"
 "id_field.TagResource" = "ResourceArn"
+"id_field.UntagResource" = "ResourceArn"
 "field.ListTagsForResource" = "Tags"
 "out.ListTagsForResource" = "Tags"
 "default.ListTagsForResource" = '{"Tags":[]}'
 "field.TagResource" = "Tags"
 "returns.TagResource" = "empty"
+"returns.UntagResource" = "empty"
 
 
 [crud.resources.subscription]
@@ -65,7 +67,21 @@ list_item_fields = "SubscriptionArn,Owner,Protocol,Endpoint,TopicArn"
 "set_map.SetSubscriptionAttributes" = "Attributes"
 not_found_code = "NotFound"
 [ops.CreateTopic]
+resource = "body:Name"
 crud = "topic:create"
+permissions = [
+  { action = "sns:CreateTopic" },
+  { action = "iam:PassRole", resource = "{Attributes.ApplicationSuccessFeedbackRoleArn}", check = "if-sent", context = { "iam:PassedToService" = "sns.amazonaws.com" } },
+  { action = "iam:PassRole", resource = "{Attributes.ApplicationFailureFeedbackRoleArn}", check = "if-sent", context = { "iam:PassedToService" = "sns.amazonaws.com" } },
+  { action = "iam:PassRole", resource = "{Attributes.FirehoseSuccessFeedbackRoleArn}", check = "if-sent", context = { "iam:PassedToService" = "sns.amazonaws.com" } },
+  { action = "iam:PassRole", resource = "{Attributes.FirehoseFailureFeedbackRoleArn}", check = "if-sent", context = { "iam:PassedToService" = "sns.amazonaws.com" } },
+  { action = "iam:PassRole", resource = "{Attributes.HTTPSuccessFeedbackRoleArn}", check = "if-sent", context = { "iam:PassedToService" = "sns.amazonaws.com" } },
+  { action = "iam:PassRole", resource = "{Attributes.HTTPFailureFeedbackRoleArn}", check = "if-sent", context = { "iam:PassedToService" = "sns.amazonaws.com" } },
+  { action = "iam:PassRole", resource = "{Attributes.LambdaSuccessFeedbackRoleArn}", check = "if-sent", context = { "iam:PassedToService" = "sns.amazonaws.com" } },
+  { action = "iam:PassRole", resource = "{Attributes.LambdaFailureFeedbackRoleArn}", check = "if-sent", context = { "iam:PassedToService" = "sns.amazonaws.com" } },
+  { action = "iam:PassRole", resource = "{Attributes.SQSSuccessFeedbackRoleArn}", check = "if-sent", context = { "iam:PassedToService" = "sns.amazonaws.com" } },
+  { action = "iam:PassRole", resource = "{Attributes.SQSFailureFeedbackRoleArn}", check = "if-sent", context = { "iam:PassedToService" = "sns.amazonaws.com" } },
+]
 
 [ops.GetTopicAttributes]
 resource = "template:{TopicArn}"
@@ -84,17 +100,28 @@ crud = "topic:update"
 level = "L2"
 
 [ops.ListTagsForResource]
+resource = "template:{ResourceArn}"
 crud = "topic:read"
 level = "L2"
 
 [ops.TagResource]
+resource = "template:{ResourceArn}"
 crud = "topic:update"
 level = "L2"
+[ops.UntagResource]
+resource = "template:{ResourceArn}"
+crud = "topic:update"
+level = "L2"
+
 
 [ops.Subscribe]
 resource = "template:{TopicArn}"
 crud = "subscription:create"
 level = "L2"
+permissions = [
+  { action = "sns:Subscribe" },
+  { action = "iam:PassRole", resource = "{Attributes.SubscriptionRoleArn}", check = "if-sent", context = { "iam:PassedToService" = "sns.amazonaws.com" } },
+]
 [ops.GetSubscriptionAttributes]
 crud = "subscription:read"
 level = "L2"

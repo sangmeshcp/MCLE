@@ -644,6 +644,96 @@ async fn cancel_and_delete_during_an_operation() {
     assert!(r.world.live().is_empty(), "{:?}", r.world.live());
 }
 
+/// Looks, while creating, at what the store already says about the resource.
+struct Recorded {
+    engine: std::sync::Weak<StackEngine>,
+    unrecorded: Arc<Mutex<Vec<String>>>,
+}
+
+#[async_trait::async_trait]
+impl ResourceProvider for Recorded {
+    fn validate(&self, _: &Value) -> Result<(), StackError> {
+        Ok(())
+    }
+    fn impact(&self, _: &Value, _: &Value) -> Impact {
+        Impact::InPlace
+    }
+    async fn create(&self, cx: &StackCx, props: Value) -> Result<Progress, StackError> {
+        let engine = self.engine.upgrade().unwrap();
+        let stored = engine.get(&cx.sandbox, &cx.stack_id).unwrap();
+        if !stored.resources[&cx.logical_id].issued {
+            self.unrecorded.lock().unwrap().push(cx.logical_id.clone());
+        }
+        Ok(Progress::Done(physical(cx, &props)))
+    }
+    async fn update(
+        &self,
+        _: &StackCx,
+        current: &Physical,
+        _: Value,
+        _: Value,
+    ) -> Result<Progress, StackError> {
+        Ok(Progress::Done(current.clone()))
+    }
+    async fn delete(
+        &self,
+        _: &StackCx,
+        current: &Physical,
+        _: Value,
+    ) -> Result<Progress, StackError> {
+        Ok(Progress::Done(current.clone()))
+    }
+}
+
+/// A state export or restart between a call and the next write must find the call recorded,
+/// or repeating it fails on what it made the first time.
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+async fn a_call_is_recorded_as_issued_before_it_is_made() {
+    for _ in 0..200 {
+        let r = rig();
+        let unrecorded = Arc::new(Mutex::new(Vec::new()));
+        r.engine.register(
+            "Recorded",
+            Arc::new(Recorded {
+                engine: Arc::downgrade(&r.engine),
+                unrecorded: unrecorded.clone(),
+            }),
+        );
+        let thing = json!({"type": "Recorded", "props": {"name": "1"}});
+        let s = r
+            .create(
+                "s",
+                json!({"resources": {"a": thing, "b": thing, "c": thing}}),
+            )
+            .await;
+        assert_eq!(s.status, StackStatus::CreateComplete);
+        assert_eq!(*unrecorded.lock().unwrap(), Vec::<String>::new());
+    }
+}
+
+/// A cancel is written beside the run's own writes: it must neither be lost nor take the run's
+/// place, whenever it arrives.
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+async fn an_accepted_cancel_always_rolls_back() {
+    for i in 0..400u32 {
+        let r = rig();
+        r.create("s", chain("1", "1", "1")).await;
+        let mut next = chain("1", "1", "1");
+        next["resources"]["d"] = json!({"props": {"name": "1", "wait": true}});
+        r.engine.update(&r.sb, "stack/s", up(next)).unwrap();
+        let until = std::time::Instant::now() + Duration::from_micros(u64::from(i % 80) * 100);
+        while std::time::Instant::now() < until {
+            std::hint::spin_loop();
+        }
+        let cancelled = r.engine.cancel(&r.sb, "stack/s").is_ok();
+        let s = r.settled("s").await;
+        if cancelled {
+            assert_eq!(s.status, StackStatus::UpdateRollbackComplete, "run {i}");
+            assert_eq!(r.world.live(), ["a-1", "b-1", "c-1"], "run {i}");
+        }
+    }
+}
+
 #[tokio::test]
 async fn stacks_cannot_multiply_past_the_quota() {
     let r = rig();

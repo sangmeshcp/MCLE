@@ -56,3 +56,7 @@ choice is not obvious from the code or DESIGN.md, or when a `[VERIFY]` item is c
 | [0049](0049-mail.md) | Mail engine limits and behaviour |
 | [0050](0050-gcp-permission-names.md) | Google Cloud permission names |
 | [0051](0051-resource-scoped-access.md) | Resource-scoped access in AWS, Azure, OCI and IBM Cloud |
+| [0053](0053-declared-permissions.md) | Several permissions per operation: choices and what is not checked |
+| [0054](0054-user-identity.md) | End-user identity: what is not confirmed against live clouds |
+| [0056](0056-ai-gateway.md) | AI gateway: stub marking, streaming and the model catalog |
+| [0055](0055-event-connectors.md) | Event connectors: time zones, shared calls, egress |

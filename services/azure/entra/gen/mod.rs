@@ -8,23 +8,91 @@ pub mod shapes;
 pub static MANIFEST: ServiceManifest = ServiceManifest {
     cloud: CloudId::AZURE,
     name: "entra",
-    display: "Entra ID (token and discovery endpoints)",
+    display: "Entra ID (tokens, discovery and sign-in)",
     tier: Tier::T0,
-    engines: &[],
+    engines: &["directory"],
     protocol: "rest",
     signing_name: "",
 };
 
 pub mod op {
     use mcle_sdk::OpId;
-    pub const INSTANCE_DISCOVERY: OpId = OpId(0);
-    pub const OPENID_CONFIGURATION: OpId = OpId(1);
-    pub const OPENID_CONFIGURATION_V1: OpId = OpId(2);
-    pub const TOKEN: OpId = OpId(3);
-    pub const TOKEN_V1: OpId = OpId(4);
+    pub const AUTHORIZE: OpId = OpId(0);
+    pub const AUTHORIZE_SUBMIT: OpId = OpId(1);
+    pub const DEVICE_CODE: OpId = OpId(2);
+    pub const DEVICE_LOGIN: OpId = OpId(3);
+    pub const DEVICE_LOGIN_SUBMIT: OpId = OpId(4);
+    pub const INSTANCE_DISCOVERY: OpId = OpId(5);
+    pub const KEYS: OpId = OpId(6);
+    pub const KEYS_V1: OpId = OpId(7);
+    pub const OPENID_CONFIGURATION: OpId = OpId(8);
+    pub const OPENID_CONFIGURATION_V1: OpId = OpId(9);
+    pub const TOKEN: OpId = OpId(10);
+    pub const TOKEN_V1: OpId = OpId(11);
+    pub const USERINFO: OpId = OpId(12);
 }
 
-pub static OPS: [OpMeta; 5] = [
+pub static OPS: [OpMeta; 13] = [
+    OpMeta {
+        name: "authorize",
+        iam_action: IamAction("none:unauthenticated"),
+        resource: ResourceExtractor::PathParam("tenant"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "authorizeSubmit",
+        iam_action: IamAction("none:unauthenticated"),
+        resource: ResourceExtractor::PathParam("tenant"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "deviceCode",
+        iam_action: IamAction("none:unauthenticated"),
+        resource: ResourceExtractor::PathParam("tenant"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "deviceLogin",
+        iam_action: IamAction("none:unauthenticated"),
+        resource: ResourceExtractor::PathParam("tenant"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "deviceLoginSubmit",
+        iam_action: IamAction("none:unauthenticated"),
+        resource: ResourceExtractor::PathParam("tenant"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
     OpMeta {
         name: "instanceDiscovery",
         iam_action: IamAction("none:unauthenticated"),
@@ -35,6 +103,31 @@ pub static OPS: [OpMeta; 5] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "keys",
+        iam_action: IamAction("none:unauthenticated"),
+        resource: ResourceExtractor::PathParam("tenant"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "keysV1",
+        iam_action: IamAction("none:unauthenticated"),
+        resource: ResourceExtractor::PathParam("tenant"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "openidConfiguration",
@@ -46,6 +139,7 @@ pub static OPS: [OpMeta; 5] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "openidConfigurationV1",
@@ -57,6 +151,7 @@ pub static OPS: [OpMeta; 5] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "token",
@@ -68,6 +163,7 @@ pub static OPS: [OpMeta; 5] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "tokenV1",
@@ -79,6 +175,19 @@ pub static OPS: [OpMeta; 5] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "userinfo",
+        iam_action: IamAction("none:access-token"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
     },
 ];
 
@@ -89,31 +198,31 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(0),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/{tenant}/discovery/instance",
+                path: "/{tenant}/oauth2/v2.0/authorize",
                 query: &[],
             },
         },
         Route {
             op: OpId(1),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/{tenant}/v2.0/.well-known/openid-configuration",
+                method: "POST",
+                path: "/{tenant}/oauth2/v2.0/authorize",
                 query: &[],
             },
         },
         Route {
             op: OpId(2),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/{tenant}/.well-known/openid-configuration",
+                method: "POST",
+                path: "/{tenant}/oauth2/v2.0/devicecode",
                 query: &[],
             },
         },
         Route {
             op: OpId(3),
             matcher: RouteMatch::Rest {
-                method: "POST",
-                path: "/{tenant}/oauth2/v2.0/token",
+                method: "GET",
+                path: "/{tenant}/devicelogin",
                 query: &[],
             },
         },
@@ -121,7 +230,71 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(4),
             matcher: RouteMatch::Rest {
                 method: "POST",
+                path: "/{tenant}/devicelogin",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(5),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/{tenant}/discovery/instance",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(6),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/{tenant}/discovery/v2.0/keys",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(7),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/{tenant}/discovery/keys",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(8),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/{tenant}/v2.0/.well-known/openid-configuration",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(9),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/{tenant}/.well-known/openid-configuration",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(10),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/{tenant}/oauth2/v2.0/token",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(11),
+            matcher: RouteMatch::Rest {
+                method: "POST",
                 path: "/{tenant}/oauth2/token",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(12),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/oidc/userinfo",
                 query: &[],
             },
         },

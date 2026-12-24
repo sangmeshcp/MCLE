@@ -42,6 +42,7 @@ pub static OPS: [OpMeta; 12] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteRRSet",
@@ -53,6 +54,7 @@ pub static OPS: [OpMeta; 12] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteZone",
@@ -64,6 +66,7 @@ pub static OPS: [OpMeta; 12] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetRRSet",
@@ -75,6 +78,7 @@ pub static OPS: [OpMeta; 12] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetZone",
@@ -86,6 +90,7 @@ pub static OPS: [OpMeta; 12] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetZoneRecords",
@@ -97,6 +102,7 @@ pub static OPS: [OpMeta; 12] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListZones",
@@ -108,6 +114,7 @@ pub static OPS: [OpMeta; 12] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PatchRRSet",
@@ -119,6 +126,7 @@ pub static OPS: [OpMeta; 12] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PatchZoneRecords",
@@ -130,6 +138,7 @@ pub static OPS: [OpMeta; 12] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateRRSet",
@@ -141,6 +150,7 @@ pub static OPS: [OpMeta; 12] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateZone",
@@ -152,6 +162,7 @@ pub static OPS: [OpMeta; 12] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateZoneRecords",
@@ -163,6 +174,7 @@ pub static OPS: [OpMeta; 12] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

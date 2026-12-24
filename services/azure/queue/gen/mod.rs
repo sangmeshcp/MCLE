@@ -48,6 +48,7 @@ pub static OPS: [OpMeta; 16] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "MessageId_Update",
@@ -61,6 +62,7 @@ pub static OPS: [OpMeta; 16] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Messages_Clear",
@@ -74,6 +76,7 @@ pub static OPS: [OpMeta; 16] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Messages_Dequeue",
@@ -87,6 +90,7 @@ pub static OPS: [OpMeta; 16] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Messages_Enqueue",
@@ -100,6 +104,7 @@ pub static OPS: [OpMeta; 16] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Messages_Peek",
@@ -113,6 +118,7 @@ pub static OPS: [OpMeta; 16] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Queue_Create",
@@ -124,6 +130,7 @@ pub static OPS: [OpMeta; 16] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Queue_Delete",
@@ -135,6 +142,7 @@ pub static OPS: [OpMeta; 16] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Queue_GetAccessPolicy",
@@ -146,6 +154,7 @@ pub static OPS: [OpMeta; 16] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Queue_GetProperties",
@@ -157,6 +166,7 @@ pub static OPS: [OpMeta; 16] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Queue_SetAccessPolicy",
@@ -168,6 +178,7 @@ pub static OPS: [OpMeta; 16] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Queue_SetMetadata",
@@ -179,6 +190,7 @@ pub static OPS: [OpMeta; 16] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Service_GetProperties",
@@ -190,6 +202,7 @@ pub static OPS: [OpMeta; 16] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Service_GetStatistics",
@@ -201,6 +214,7 @@ pub static OPS: [OpMeta; 16] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Service_ListQueuesSegment",
@@ -212,6 +226,7 @@ pub static OPS: [OpMeta; 16] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Service_SetProperties",
@@ -223,6 +238,7 @@ pub static OPS: [OpMeta; 16] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
 ];
 

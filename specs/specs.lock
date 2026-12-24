@@ -2622,3 +2622,141 @@ ref = "1be593613920c8bef887e96e1a82e9a97398628c"
 license = "BSD-3-Clause"
 license_file = "specs/LICENSES/google-api-go-client.BSD-3-Clause.txt"
 status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/cognitoidp.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/cognito-identity-provider/service/2016-04-18/cognito-identity-provider-2016-04-18.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/cognitoidentity.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/cognito-identity/service/2014-06-30/cognito-identity-2014-06-30.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/api/identitytoolkit.v1.json"
+source = "https://github.com/googleapis/google-api-go-client/blob/{ref}/identitytoolkit/v1/identitytoolkit-api.json"
+format = "discovery"
+ref = "85feeeb550c661cefcff29a6d8e8348e12e9240c"
+license = "BSD-3-Clause"
+license_file = "specs/LICENSES/google-api-go-client.BSD-3-Clause.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/graph.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+
+[[spec]]
+path = "specs/aws/api/bedrock.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/bedrock/service/2023-04-20/bedrock-2023-04-20.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/bedrockruntime.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/bedrock-runtime/service/2023-09-30/bedrock-runtime-2023-09-30.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/openai.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/cognitiveservices/data-plane/OpenAIInference/stable/2024-10-21/inference.json"
+format = "openapi"
+ref = "e0c51ff53af29d0f8ed42a23b5b955f2c1836150"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/api/aiplatform.v1.json"
+source = "https://github.com/googleapis/google-api-go-client/blob/{ref}/aiplatform/v1/aiplatform-api.json"
+format = "discovery"
+ref = "f47c67b334d2c724c5e841ed58d9d1eed5d3efc8"
+license = "BSD-3-Clause"
+license_file = "specs/LICENSES/google-api-go-client.BSD-3-Clause.txt"
+status = "excerpt"
+
+[[spec]]
+path = "specs/oci/api/generativeai.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+
+[[spec]]
+path = "specs/ibm/api/watsonx.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+
+[[spec]]
+path = "specs/aws/api/scheduler.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/scheduler/service/2021-06-30/scheduler-2021-06-30.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/pipes.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/pipes/service/2015-10-07/pipes-2015-10-07.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/firehose.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/firehose/service/2015-08-04/firehose-2015-08-04.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/api/eventarc.v1.json"
+source = "https://github.com/googleapis/google-api-go-client/blob/{ref}/eventarc/v1/eventarc-api.json"
+format = "discovery"
+ref = "1be593613920c8bef887e96e1a82e9a97398628c"
+license = "BSD-3-Clause"
+license_file = "specs/LICENSES/google-api-go-client.BSD-3-Clause.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/kafka.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/kafka/service/2018-11-14/kafka-2018-11-14.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/tagging.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/resource-groups-tagging-api/service/2017-01-26/resource-groups-tagging-api-2017-01-26.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"

@@ -38,6 +38,7 @@ pub static OPS: [OpMeta; 8] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteAutonomousDatabase",
@@ -49,6 +50,7 @@ pub static OPS: [OpMeta; 8] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GenerateAutonomousDatabaseWallet",
@@ -60,6 +62,7 @@ pub static OPS: [OpMeta; 8] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetAutonomousDatabase",
@@ -71,6 +74,7 @@ pub static OPS: [OpMeta; 8] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListAutonomousDatabases",
@@ -82,6 +86,7 @@ pub static OPS: [OpMeta; 8] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "StartAutonomousDatabase",
@@ -93,6 +98,7 @@ pub static OPS: [OpMeta; 8] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "StopAutonomousDatabase",
@@ -104,6 +110,7 @@ pub static OPS: [OpMeta; 8] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateAutonomousDatabase",
@@ -115,6 +122,7 @@ pub static OPS: [OpMeta; 8] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

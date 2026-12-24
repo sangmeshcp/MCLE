@@ -78,6 +78,29 @@ pub struct CrudBinding {
     pub verb: CrudVerb,
 }
 
+/// One permission an operation needs (RFC 0018).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Permission {
+    pub action: IamAction,
+    /// Template over the request. `{a.b}` reaches into the body, `{a[].b}` yields one check per
+    /// element, `{a{}}` one per key of an object; the special keys of `resource` work, and
+    /// `{copy-source}`. Empty: no resource.
+    pub resource: &'static str,
+    pub check: Check,
+    /// Context added for this check only, as `(key, value)`.
+    pub context: &'static [(&'static str, &'static str)],
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Check {
+    /// Always; a value the request lacks becomes `*`.
+    Always,
+    /// Only if the request sends every value the template names.
+    IfSent,
+    /// As `IfSent`, and only an explicit deny refuses.
+    DenyOnly,
+}
+
 #[derive(Clone, Copy, Debug)]
 pub struct OpMeta {
     pub name: &'static str,
@@ -89,4 +112,7 @@ pub struct OpMeta {
     pub idempotency: Idempotency,
     pub plane: Plane,
     pub crud: Option<CrudBinding>,
+    /// Empty: check `iam_action` on `resource`. Otherwise check exactly these; `iam_action` and
+    /// `resource` still name the operation in logs, coverage and faults.
+    pub permissions: &'static [Permission],
 }

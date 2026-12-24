@@ -134,6 +134,34 @@ pub mod op {
     pub const WRITE_GET_OBJECT_RESPONSE: OpId = OpId(114);
 }
 
+const PERMISSIONS_0: &[Permission] = &[
+    Permission {
+        action: IamAction("s3:PutObject"),
+        resource: "{Bucket}/{Key}",
+        check: Check::Always,
+        context: &[],
+    },
+    Permission {
+        action: IamAction("s3:GetObject"),
+        resource: "{copy-source}",
+        check: Check::IfSent,
+        context: &[],
+    },
+];
+const PERMISSIONS_1: &[Permission] = &[
+    Permission {
+        action: IamAction("s3:PutReplicationConfiguration"),
+        resource: "{Bucket}",
+        check: Check::Always,
+        context: &[],
+    },
+    Permission {
+        action: IamAction("iam:PassRole"),
+        resource: "{ReplicationConfiguration.Role}",
+        check: Check::IfSent,
+        context: &[("iam:PassedToService", "s3.amazonaws.com")],
+    },
+];
 pub static OPS: [OpMeta; 115] = [
     OpMeta {
         name: "AbortMultipartUpload",
@@ -145,6 +173,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CompleteMultipartUpload",
@@ -156,6 +185,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CopyObject",
@@ -167,6 +197,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: PERMISSIONS_0,
     },
     OpMeta {
         name: "CreateBucket",
@@ -181,6 +212,7 @@ pub static OPS: [OpMeta; 115] = [
             resource: "bucket",
             verb: CrudVerb::Create,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "CreateBucketMetadataConfiguration",
@@ -192,6 +224,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateBucketMetadataTableConfiguration",
@@ -203,6 +236,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateMultipartUpload",
@@ -214,6 +248,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateSession",
@@ -225,6 +260,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteBucket",
@@ -239,6 +275,7 @@ pub static OPS: [OpMeta; 115] = [
             resource: "bucket",
             verb: CrudVerb::Delete,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteBucketAnalyticsConfiguration",
@@ -250,6 +287,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteBucketCors",
@@ -264,6 +302,7 @@ pub static OPS: [OpMeta; 115] = [
             resource: "bucket",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteBucketEncryption",
@@ -278,6 +317,7 @@ pub static OPS: [OpMeta; 115] = [
             resource: "bucket",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteBucketIntelligentTieringConfiguration",
@@ -289,6 +329,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteBucketInventoryConfiguration",
@@ -300,6 +341,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteBucketLifecycle",
@@ -314,6 +356,7 @@ pub static OPS: [OpMeta; 115] = [
             resource: "bucket",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteBucketMetadataConfiguration",
@@ -325,6 +368,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteBucketMetadataTableConfiguration",
@@ -336,6 +380,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteBucketMetricsConfiguration",
@@ -347,6 +392,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteBucketOwnershipControls",
@@ -361,6 +407,7 @@ pub static OPS: [OpMeta; 115] = [
             resource: "bucket",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteBucketPolicy",
@@ -375,6 +422,7 @@ pub static OPS: [OpMeta; 115] = [
             resource: "bucket",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteBucketReplication",
@@ -389,6 +437,7 @@ pub static OPS: [OpMeta; 115] = [
             resource: "bucket",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteBucketTagging",
@@ -403,6 +452,7 @@ pub static OPS: [OpMeta; 115] = [
             resource: "bucket",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteBucketWebsite",
@@ -417,6 +467,7 @@ pub static OPS: [OpMeta; 115] = [
             resource: "bucket",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteObject",
@@ -428,6 +479,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteObjectAnnotation",
@@ -439,6 +491,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteObjectTagging",
@@ -450,6 +503,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteObjects",
@@ -461,6 +515,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeletePublicAccessBlock",
@@ -475,6 +530,7 @@ pub static OPS: [OpMeta; 115] = [
             resource: "bucket",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "GetBucketAbac",
@@ -486,6 +542,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetBucketAccelerateConfiguration",
@@ -500,6 +557,7 @@ pub static OPS: [OpMeta; 115] = [
             resource: "bucket",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "GetBucketAcl",
@@ -514,6 +572,7 @@ pub static OPS: [OpMeta; 115] = [
             resource: "bucket",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "GetBucketAnalyticsConfiguration",
@@ -525,6 +584,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetBucketCors",
@@ -539,6 +599,7 @@ pub static OPS: [OpMeta; 115] = [
             resource: "bucket",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "GetBucketDefaultStorageClass",
@@ -550,6 +611,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetBucketEncryption",
@@ -564,6 +626,7 @@ pub static OPS: [OpMeta; 115] = [
             resource: "bucket",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "GetBucketIntelligentTieringConfiguration",
@@ -575,6 +638,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetBucketInventoryConfiguration",
@@ -586,6 +650,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetBucketLifecycleConfiguration",
@@ -600,6 +665,7 @@ pub static OPS: [OpMeta; 115] = [
             resource: "bucket",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "GetBucketLocation",
@@ -614,6 +680,7 @@ pub static OPS: [OpMeta; 115] = [
             resource: "bucket",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "GetBucketLogging",
@@ -628,6 +695,7 @@ pub static OPS: [OpMeta; 115] = [
             resource: "bucket",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "GetBucketMetadataConfiguration",
@@ -639,6 +707,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetBucketMetadataTableConfiguration",
@@ -650,6 +719,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetBucketMetricsConfiguration",
@@ -661,6 +731,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetBucketNotificationConfiguration",
@@ -675,6 +746,7 @@ pub static OPS: [OpMeta; 115] = [
             resource: "bucket",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "GetBucketOwnershipControls",
@@ -689,6 +761,7 @@ pub static OPS: [OpMeta; 115] = [
             resource: "bucket",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "GetBucketPolicy",
@@ -703,6 +776,7 @@ pub static OPS: [OpMeta; 115] = [
             resource: "bucket",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "GetBucketPolicyStatus",
@@ -714,6 +788,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetBucketReplication",
@@ -728,6 +803,7 @@ pub static OPS: [OpMeta; 115] = [
             resource: "bucket",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "GetBucketRequestPayment",
@@ -742,6 +818,7 @@ pub static OPS: [OpMeta; 115] = [
             resource: "bucket",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "GetBucketTagging",
@@ -756,6 +833,7 @@ pub static OPS: [OpMeta; 115] = [
             resource: "bucket",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "GetBucketVersioning",
@@ -770,6 +848,7 @@ pub static OPS: [OpMeta; 115] = [
             resource: "bucket",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "GetBucketWebsite",
@@ -784,6 +863,7 @@ pub static OPS: [OpMeta; 115] = [
             resource: "bucket",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "GetObject",
@@ -795,6 +875,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetObjectAcl",
@@ -806,6 +887,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetObjectAnnotation",
@@ -817,6 +899,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetObjectAttributes",
@@ -828,6 +911,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetObjectLegalHold",
@@ -839,6 +923,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetObjectLockConfiguration",
@@ -853,6 +938,7 @@ pub static OPS: [OpMeta; 115] = [
             resource: "bucket",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "GetObjectRetention",
@@ -864,6 +950,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetObjectTagging",
@@ -875,6 +962,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetObjectTorrent",
@@ -886,6 +974,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetPart",
@@ -897,6 +986,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetPublicAccessBlock",
@@ -911,6 +1001,7 @@ pub static OPS: [OpMeta; 115] = [
             resource: "bucket",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "HeadBucket",
@@ -925,6 +1016,7 @@ pub static OPS: [OpMeta; 115] = [
             resource: "bucket",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "HeadObject",
@@ -936,6 +1028,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListBucketAnalyticsConfigurations",
@@ -947,6 +1040,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListBucketIntelligentTieringConfigurations",
@@ -958,6 +1052,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListBucketInventoryConfigurations",
@@ -969,6 +1064,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListBucketMetricsConfigurations",
@@ -980,6 +1076,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListBuckets",
@@ -994,6 +1091,7 @@ pub static OPS: [OpMeta; 115] = [
             resource: "bucket",
             verb: CrudVerb::List,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "ListDirectoryBuckets",
@@ -1005,6 +1103,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListMultipartUploads",
@@ -1016,6 +1115,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListObjectAnnotations",
@@ -1027,6 +1127,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListObjectVersions",
@@ -1038,6 +1139,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListObjects",
@@ -1049,6 +1151,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListObjectsV2",
@@ -1060,6 +1163,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListParts",
@@ -1071,6 +1175,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutBucketAbac",
@@ -1082,6 +1187,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutBucketAccelerateConfiguration",
@@ -1096,6 +1202,7 @@ pub static OPS: [OpMeta; 115] = [
             resource: "bucket",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "PutBucketAcl",
@@ -1110,6 +1217,7 @@ pub static OPS: [OpMeta; 115] = [
             resource: "bucket",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "PutBucketAnalyticsConfiguration",
@@ -1121,6 +1229,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutBucketCors",
@@ -1135,6 +1244,7 @@ pub static OPS: [OpMeta; 115] = [
             resource: "bucket",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "PutBucketDefaultStorageClass",
@@ -1146,6 +1256,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutBucketEncryption",
@@ -1160,6 +1271,7 @@ pub static OPS: [OpMeta; 115] = [
             resource: "bucket",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "PutBucketIntelligentTieringConfiguration",
@@ -1171,6 +1283,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutBucketInventoryConfiguration",
@@ -1182,6 +1295,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutBucketLifecycleConfiguration",
@@ -1196,6 +1310,7 @@ pub static OPS: [OpMeta; 115] = [
             resource: "bucket",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "PutBucketLogging",
@@ -1210,6 +1325,7 @@ pub static OPS: [OpMeta; 115] = [
             resource: "bucket",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "PutBucketMetricsConfiguration",
@@ -1221,6 +1337,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutBucketNotificationConfiguration",
@@ -1235,6 +1352,7 @@ pub static OPS: [OpMeta; 115] = [
             resource: "bucket",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "PutBucketOwnershipControls",
@@ -1249,6 +1367,7 @@ pub static OPS: [OpMeta; 115] = [
             resource: "bucket",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "PutBucketPolicy",
@@ -1263,6 +1382,7 @@ pub static OPS: [OpMeta; 115] = [
             resource: "bucket",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "PutBucketReplication",
@@ -1277,6 +1397,7 @@ pub static OPS: [OpMeta; 115] = [
             resource: "bucket",
             verb: CrudVerb::Update,
         }),
+        permissions: PERMISSIONS_1,
     },
     OpMeta {
         name: "PutBucketRequestPayment",
@@ -1291,6 +1412,7 @@ pub static OPS: [OpMeta; 115] = [
             resource: "bucket",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "PutBucketTagging",
@@ -1305,6 +1427,7 @@ pub static OPS: [OpMeta; 115] = [
             resource: "bucket",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "PutBucketVersioning",
@@ -1319,6 +1442,7 @@ pub static OPS: [OpMeta; 115] = [
             resource: "bucket",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "PutBucketWebsite",
@@ -1333,6 +1457,7 @@ pub static OPS: [OpMeta; 115] = [
             resource: "bucket",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "PutObject",
@@ -1344,6 +1469,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: PERMISSIONS_0,
     },
     OpMeta {
         name: "PutObjectAcl",
@@ -1355,6 +1481,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutObjectAnnotation",
@@ -1366,6 +1493,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutObjectLegalHold",
@@ -1377,6 +1505,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutObjectLockConfiguration",
@@ -1391,6 +1520,7 @@ pub static OPS: [OpMeta; 115] = [
             resource: "bucket",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "PutObjectRetention",
@@ -1402,6 +1532,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutObjectTagging",
@@ -1413,6 +1544,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutPublicAccessBlock",
@@ -1427,6 +1559,7 @@ pub static OPS: [OpMeta; 115] = [
             resource: "bucket",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "RenameObject",
@@ -1438,6 +1571,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::Token("ClientToken"),
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RestoreObject",
@@ -1449,6 +1583,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "SelectObjectContent",
@@ -1460,6 +1595,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateBucketMetadataAnnotationTableConfiguration",
@@ -1471,6 +1607,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateBucketMetadataInventoryTableConfiguration",
@@ -1482,6 +1619,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateBucketMetadataJournalTableConfiguration",
@@ -1493,6 +1631,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateObjectEncryption",
@@ -1504,6 +1643,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UploadPart",
@@ -1515,6 +1655,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: PERMISSIONS_0,
     },
     OpMeta {
         name: "UploadPartCopy",
@@ -1526,6 +1667,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: PERMISSIONS_0,
     },
     OpMeta {
         name: "WriteGetObjectResponse",
@@ -1537,6 +1679,7 @@ pub static OPS: [OpMeta; 115] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

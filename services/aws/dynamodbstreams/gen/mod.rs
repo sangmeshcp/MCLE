@@ -34,6 +34,7 @@ pub static OPS: [OpMeta; 4] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetRecords",
@@ -45,6 +46,7 @@ pub static OPS: [OpMeta; 4] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetShardIterator",
@@ -56,6 +58,7 @@ pub static OPS: [OpMeta; 4] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListStreams",
@@ -67,6 +70,7 @@ pub static OPS: [OpMeta; 4] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
 ];
 

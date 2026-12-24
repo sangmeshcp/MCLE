@@ -37,6 +37,7 @@ pub static OPS: [OpMeta; 7] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "delete_resource_group",
@@ -48,6 +49,7 @@ pub static OPS: [OpMeta; 7] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_quota_definition",
@@ -59,6 +61,7 @@ pub static OPS: [OpMeta; 7] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_resource_group",
@@ -70,6 +73,7 @@ pub static OPS: [OpMeta; 7] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "list_quota_definitions",
@@ -81,6 +85,7 @@ pub static OPS: [OpMeta; 7] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "list_resource_groups",
@@ -92,6 +97,7 @@ pub static OPS: [OpMeta; 7] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "update_resource_group",
@@ -103,6 +109,7 @@ pub static OPS: [OpMeta; 7] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

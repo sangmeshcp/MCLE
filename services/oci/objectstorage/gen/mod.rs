@@ -54,6 +54,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CommitMultipartUpload",
@@ -65,6 +66,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateBucket",
@@ -79,6 +81,7 @@ pub static OPS: [OpMeta; 24] = [
             resource: "bucket",
             verb: CrudVerb::Create,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "CreateMultipartUpload",
@@ -90,6 +93,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteBucket",
@@ -104,6 +108,7 @@ pub static OPS: [OpMeta; 24] = [
             resource: "bucket",
             verb: CrudVerb::Delete,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteObject",
@@ -115,6 +120,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteObjectLifecyclePolicy",
@@ -126,6 +132,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetBucket",
@@ -140,6 +147,7 @@ pub static OPS: [OpMeta; 24] = [
             resource: "bucket",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "GetNamespace",
@@ -151,6 +159,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetObject",
@@ -162,6 +171,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetObjectLifecyclePolicy",
@@ -173,6 +183,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "HeadBucket",
@@ -184,6 +195,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "HeadObject",
@@ -195,6 +207,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListBuckets",
@@ -209,6 +222,7 @@ pub static OPS: [OpMeta; 24] = [
             resource: "bucket",
             verb: CrudVerb::List,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "ListMultipartUploadParts",
@@ -220,6 +234,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListMultipartUploads",
@@ -231,6 +246,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListObjectVersions",
@@ -242,6 +258,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListObjects",
@@ -253,6 +270,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListRetentionRules",
@@ -264,6 +282,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutObject",
@@ -275,6 +294,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutObjectLifecyclePolicy",
@@ -286,6 +306,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RenameObject",
@@ -297,6 +318,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateBucket",
@@ -311,6 +333,7 @@ pub static OPS: [OpMeta; 24] = [
             resource: "bucket",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "UploadPart",
@@ -322,6 +345,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
 ];
 

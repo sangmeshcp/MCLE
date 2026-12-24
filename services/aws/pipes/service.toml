@@ -1,0 +1,74 @@
+[service]
+cloud = "aws"
+name = "pipes"
+display = "EventBridge Pipes"
+tier = "T1"
+engines = ["queue", "log", "kvdoc", "pubsub"]
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+    "Sources are SQS, Kinesis and DynamoDB Streams; broker and Kafka sources are rejected.",
+    "Enrichment is a Lambda function or an express state machine; API destinations and API Gateway are rejected.",
+    "Log configuration, customer KMS keys, partial-batch bisection and a parallelization factor above 1 are rejected.",
+    "Records in a batch in flight when state is exported are delivered again after import (at-least-once).",
+]
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/pipes.json"
+version = "2015-10-07"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreatePipe]
+custom = true
+level = "L2"
+resource = "template:pipe/{Name}"
+
+[ops.DescribePipe]
+custom = true
+level = "L2"
+resource = "template:pipe/{Name}"
+
+[ops.UpdatePipe]
+custom = true
+level = "L2"
+resource = "template:pipe/{Name}"
+
+[ops.DeletePipe]
+custom = true
+level = "L2"
+resource = "template:pipe/{Name}"
+
+[ops.StartPipe]
+custom = true
+level = "L2"
+resource = "template:pipe/{Name}"
+
+[ops.StopPipe]
+custom = true
+level = "L2"
+resource = "template:pipe/{Name}"
+
+[ops.ListPipes]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.TagResource]
+custom = true
+level = "L2"
+resource = "path:resourceArn"
+
+[ops.UntagResource]
+custom = true
+level = "L2"
+resource = "path:resourceArn"
+
+[ops.ListTagsForResource]
+custom = true
+level = "L2"
+resource = "path:resourceArn"

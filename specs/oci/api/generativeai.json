@@ -1,0 +1,22 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "OCI Generative AI Inference API (excerpt)",
+  "version": "20231130"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: Oracle's published API spec has no open-source licence (docs/decisions/0003). Operation ids, paths and permission names follow the OCI API reference (docs.oracle.com/iaas/api/#/en/generative-ai-inference/20231130/) and the OCI SDK.",
+ "paths": {
+  "/20231130/actions/chat": {
+   "post": {
+    "operationId": "Chat",
+    "x-mcle-iam-action": "GENERATIVE_AI_CHAT_USE"
+   }
+  },
+  "/20231130/actions/embedText": {
+   "post": {
+    "operationId": "EmbedText",
+    "x-mcle-iam-action": "GENERATIVE_AI_TEXT_EMBEDDING_USE"
+   }
+  }
+ }
+}

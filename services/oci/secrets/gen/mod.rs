@@ -33,6 +33,7 @@ pub static OPS: [OpMeta; 3] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetSecretBundleByName",
@@ -44,6 +45,7 @@ pub static OPS: [OpMeta; 3] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListSecretBundleVersions",
@@ -55,6 +57,7 @@ pub static OPS: [OpMeta; 3] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
 ];
 

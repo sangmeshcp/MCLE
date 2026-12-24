@@ -3,6 +3,7 @@
 pytest
 requests
 cryptography
+PyJWT==2.15.1
 boto3==1.42.1
 azure-mgmt-resource==24.0.0
 azure-core==1.38.0
@@ -90,3 +91,5 @@ google-cloud-vpc-access==1.10.0
 azure-mgmt-postgresqlflexibleservers==2.0.0
 azure-communication-email==1.0.0
 azure-mgmt-communication==2.2.0
+openai==2.9.0
+google-genai==1.47.0

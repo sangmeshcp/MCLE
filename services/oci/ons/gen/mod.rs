@@ -41,6 +41,7 @@ pub static OPS: [OpMeta; 11] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateTopic",
@@ -52,6 +53,7 @@ pub static OPS: [OpMeta; 11] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteSubscription",
@@ -63,6 +65,7 @@ pub static OPS: [OpMeta; 11] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteTopic",
@@ -74,6 +77,7 @@ pub static OPS: [OpMeta; 11] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetSubscription",
@@ -85,6 +89,7 @@ pub static OPS: [OpMeta; 11] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetTopic",
@@ -96,6 +101,7 @@ pub static OPS: [OpMeta; 11] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListSubscriptions",
@@ -107,6 +113,7 @@ pub static OPS: [OpMeta; 11] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListTopics",
@@ -118,6 +125,7 @@ pub static OPS: [OpMeta; 11] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PublishMessage",
@@ -129,6 +137,7 @@ pub static OPS: [OpMeta; 11] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateSubscription",
@@ -140,6 +149,7 @@ pub static OPS: [OpMeta; 11] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateTopic",
@@ -151,6 +161,7 @@ pub static OPS: [OpMeta; 11] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

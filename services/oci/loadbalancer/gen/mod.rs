@@ -73,6 +73,7 @@ pub static OPS: [OpMeta; 43] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateBackendSet",
@@ -84,6 +85,7 @@ pub static OPS: [OpMeta; 43] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateCertificate",
@@ -95,6 +97,7 @@ pub static OPS: [OpMeta; 43] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateHostname",
@@ -106,6 +109,7 @@ pub static OPS: [OpMeta; 43] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateListener",
@@ -117,6 +121,7 @@ pub static OPS: [OpMeta; 43] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateLoadBalancer",
@@ -128,6 +133,7 @@ pub static OPS: [OpMeta; 43] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreatePathRouteSet",
@@ -139,6 +145,7 @@ pub static OPS: [OpMeta; 43] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateRuleSet",
@@ -150,6 +157,7 @@ pub static OPS: [OpMeta; 43] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteBackend",
@@ -161,6 +169,7 @@ pub static OPS: [OpMeta; 43] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteBackendSet",
@@ -172,6 +181,7 @@ pub static OPS: [OpMeta; 43] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteCertificate",
@@ -183,6 +193,7 @@ pub static OPS: [OpMeta; 43] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteHostname",
@@ -194,6 +205,7 @@ pub static OPS: [OpMeta; 43] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteListener",
@@ -205,6 +217,7 @@ pub static OPS: [OpMeta; 43] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteLoadBalancer",
@@ -216,6 +229,7 @@ pub static OPS: [OpMeta; 43] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeletePathRouteSet",
@@ -227,6 +241,7 @@ pub static OPS: [OpMeta; 43] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteRuleSet",
@@ -238,6 +253,7 @@ pub static OPS: [OpMeta; 43] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetBackend",
@@ -249,6 +265,7 @@ pub static OPS: [OpMeta; 43] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetBackendSet",
@@ -260,6 +277,7 @@ pub static OPS: [OpMeta; 43] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetBackendSetHealth",
@@ -271,6 +289,7 @@ pub static OPS: [OpMeta; 43] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetHostname",
@@ -282,6 +301,7 @@ pub static OPS: [OpMeta; 43] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetLoadBalancer",
@@ -293,6 +313,7 @@ pub static OPS: [OpMeta; 43] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetLoadBalancerHealth",
@@ -304,6 +325,7 @@ pub static OPS: [OpMeta; 43] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetPathRouteSet",
@@ -315,6 +337,7 @@ pub static OPS: [OpMeta; 43] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetRuleSet",
@@ -326,6 +349,7 @@ pub static OPS: [OpMeta; 43] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetWorkRequest",
@@ -337,6 +361,7 @@ pub static OPS: [OpMeta; 43] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListBackendSets",
@@ -348,6 +373,7 @@ pub static OPS: [OpMeta; 43] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListBackends",
@@ -359,6 +385,7 @@ pub static OPS: [OpMeta; 43] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListCertificates",
@@ -370,6 +397,7 @@ pub static OPS: [OpMeta; 43] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListHostnames",
@@ -381,6 +409,7 @@ pub static OPS: [OpMeta; 43] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListLoadBalancers",
@@ -392,6 +421,7 @@ pub static OPS: [OpMeta; 43] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListPathRouteSets",
@@ -403,6 +433,7 @@ pub static OPS: [OpMeta; 43] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListPolicies",
@@ -414,6 +445,7 @@ pub static OPS: [OpMeta; 43] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListProtocols",
@@ -425,6 +457,7 @@ pub static OPS: [OpMeta; 43] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListRuleSets",
@@ -436,6 +469,7 @@ pub static OPS: [OpMeta; 43] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListShapes",
@@ -447,6 +481,7 @@ pub static OPS: [OpMeta; 43] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListWorkRequests",
@@ -458,6 +493,7 @@ pub static OPS: [OpMeta; 43] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateBackend",
@@ -469,6 +505,7 @@ pub static OPS: [OpMeta; 43] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateBackendSet",
@@ -480,6 +517,7 @@ pub static OPS: [OpMeta; 43] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateHostname",
@@ -491,6 +529,7 @@ pub static OPS: [OpMeta; 43] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateListener",
@@ -502,6 +541,7 @@ pub static OPS: [OpMeta; 43] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateLoadBalancer",
@@ -513,6 +553,7 @@ pub static OPS: [OpMeta; 43] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdatePathRouteSet",
@@ -524,6 +565,7 @@ pub static OPS: [OpMeta; 43] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateRuleSet",
@@ -535,6 +577,7 @@ pub static OPS: [OpMeta; 43] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

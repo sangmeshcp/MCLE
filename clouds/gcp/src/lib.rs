@@ -23,6 +23,9 @@ use serde_json::{json, Map, Value};
 use std::sync::Arc;
 use time::format_description::well_known::Rfc3339;
 
+/// The event bus kind services publish events under for Eventarc triggers: `{"event": …}` with a
+/// CloudEvent in structured form.
+pub const EVENTARC_KIND: &str = "gcp:eventarc:Event";
 pub const DEFAULT_PROJECT: &str = "mcle-project";
 
 /// The vendored protos of `specs/gcp/proto`, compiled by `cargo xtask codegen`.
@@ -42,6 +45,9 @@ pub struct GcpAdapter {
 }
 
 /// Authorization evaluators this cloud contributes (see `mcle-bundle`).
+/// Largest JSON body accepted once decompressed.
+const MAX_INFLATED: usize = 64 << 20;
+
 pub fn evaluators(host: &Host) -> Vec<Arc<dyn mcle_sdk::AuthzEvaluator>> {
     vec![Arc::new(iam::GcpEvaluator::new(host))]
 }
@@ -55,8 +61,50 @@ pub const MOUNT_PREFIX: &str = "/_gcp/";
 /// Set only by `normalize_head`; the gateway answers 404 when the pinned service is not installed.
 pub const PINNED_SERVICE_HEADER: &str = "x-mcle-pinned-service";
 
+/// The Firebase Auth emulator serves both Identity Platform hosts as path prefixes, which is what
+/// SDKs call when `FIREBASE_AUTH_EMULATOR_HOST` is set.
+fn identity_platform(head: &mut RequestHead) {
+    const TOOLKIT: &str = "identitytoolkit.googleapis.com";
+    let secure = head.host.split(':').next() == Some("securetoken.googleapis.com");
+    if let Some(rest) = head.path.strip_prefix("/identitytoolkit.googleapis.com/") {
+        head.path = format!("/{rest}");
+    } else if let Some(rest) = head.path.strip_prefix("/securetoken.googleapis.com/") {
+        head.path = format!("/securetoken/{rest}");
+    } else if secure {
+        head.path = format!("/securetoken{}", head.path);
+    } else if !head.path.starts_with("/emulator/v1/projects/") {
+        return;
+    }
+    head.host = TOOLKIT.into();
+}
+
+/// Vertex AI clients default to `v1beta1`, whose publisher model methods have the `v1` shape.
+fn publisher_models(mut head: RequestHead) -> RequestHead {
+    if let Some(rest) = head.path.strip_prefix("/v1beta1/projects/") {
+        if rest.contains("/publishers/") && rest.contains("/models/") {
+            head.path = format!("/v1/projects/{rest}");
+        }
+    }
+    head
+}
+
+/// Java's HTTP client cannot send `PATCH`, so Google's Java clients send a `POST` naming it.
+fn method_override(mut head: RequestHead) -> RequestHead {
+    if head.method == "POST" && !opaque_body(&head) {
+        let named = head.header("x-http-method-override").unwrap_or_default();
+        if let Some(m) = ["PATCH", "PUT", "DELETE"]
+            .into_iter()
+            .find(|m| named.eq_ignore_ascii_case(m))
+        {
+            head.method = m.into();
+        }
+    }
+    head
+}
+
 fn mount(mut head: RequestHead) -> RequestHead {
     head.headers.retain(|(k, _)| k != PINNED_SERVICE_HEADER);
+    identity_platform(&mut head);
     let Some(rest) = head.path.strip_prefix(MOUNT_PREFIX) else {
         return head;
     };
@@ -95,6 +143,13 @@ static RULES: &[DetectionRule] = &[
     DetectionRule::PathPrefix("/v1/token"),
     DetectionRule::PathPrefix("/token"),
     DetectionRule::PathPrefix("/tokeninfo"),
+    DetectionRule::PathPrefix("/oauth2/v3/certs"),
+    DetectionRule::PathPrefix("/identitytoolkit.googleapis.com/"),
+    DetectionRule::PathPrefix("/securetoken.googleapis.com/"),
+    DetectionRule::PathPrefix("/securetoken/v1/"),
+    DetectionRule::PathPrefix("/emulator/v1/projects/"),
+    DetectionRule::PathPrefix("/v1/accounts:"),
+    DetectionRule::PathPrefix("/service_accounts/v1/jwk/"),
 ];
 
 pub fn canonical(kind: ErrorKind) -> (u16, &'static str) {
@@ -203,7 +258,15 @@ impl CloudAdapter for GcpAdapter {
     }
 
     fn normalize_head(&self, head: RequestHead) -> RequestHead {
-        mount(head)
+        method_override(publisher_models(mount(head)))
+    }
+
+    fn sandbox_hint(&self, head: &RequestHead, _body: &Value) -> Option<mcle_sdk::SandboxId> {
+        // A Firebase API key may be a sandbox's access key; the gateway looks it up.
+        mcle_sdk::util::parse_query(&head.query)
+            .into_iter()
+            .find(|(k, v)| k == "key" && v.starts_with("MCLESBX"))
+            .map(|(_, v)| mcle_sdk::SandboxId(v))
     }
 
     fn route_request<'a>(&self, head: &'a RequestHead, body: &'a Value) -> RouteRequest<'a> {
@@ -222,6 +285,18 @@ impl CloudAdapter for GcpAdapter {
         if raw.is_empty() || head.path.starts_with("/upload/") || opaque_body(head) {
             return Ok(Value::Null);
         }
+        let inflated;
+        let raw: &[u8] = if head
+            .header("content-encoding")
+            .is_some_and(|e| e.eq_ignore_ascii_case("gzip"))
+        {
+            inflated = mcle_wire_gzip::gunzip(raw, MAX_INFLATED).map_err(|e| {
+                CloudError::invalid(format!("The request body could not be decompressed: {e}"))
+            })?;
+            &inflated
+        } else {
+            raw
+        };
         if head
             .header("content-type")
             .unwrap_or("")

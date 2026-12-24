@@ -40,6 +40,7 @@ pub static OPS: [OpMeta; 10] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CancelSecretVersionDeletion",
@@ -51,6 +52,7 @@ pub static OPS: [OpMeta; 10] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateSecret",
@@ -62,6 +64,7 @@ pub static OPS: [OpMeta; 10] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetSecret",
@@ -73,6 +76,7 @@ pub static OPS: [OpMeta; 10] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetSecretVersion",
@@ -84,6 +88,7 @@ pub static OPS: [OpMeta; 10] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListSecretVersions",
@@ -95,6 +100,7 @@ pub static OPS: [OpMeta; 10] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListSecrets",
@@ -106,6 +112,7 @@ pub static OPS: [OpMeta; 10] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ScheduleSecretDeletion",
@@ -117,6 +124,7 @@ pub static OPS: [OpMeta; 10] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ScheduleSecretVersionDeletion",
@@ -128,6 +136,7 @@ pub static OPS: [OpMeta; 10] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateSecret",
@@ -139,6 +148,7 @@ pub static OPS: [OpMeta; 10] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

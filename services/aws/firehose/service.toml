@@ -1,0 +1,76 @@
+[service]
+cloud = "aws"
+name = "firehose"
+display = "Data Firehose"
+tier = "T1"
+engines = ["log"]
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+    "Sources are direct put and a Kinesis stream; the only destination is S3.",
+    "Format conversion, dynamic partitioning, S3 backup, customer KMS keys, CloudWatch logging, custom time zones and compression other than GZIP are rejected.",
+    "GZIP objects are written with stored blocks: any reader opens them, but they are not smaller.",
+    "Buffered records are flushed on the MCLE clock; a write in flight when state is exported may be repeated after import.",
+]
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/firehose.json"
+version = "2015-08-04"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreateDeliveryStream]
+custom = true
+level = "L2"
+resource = "template:deliverystream/{DeliveryStreamName}"
+
+[ops.DescribeDeliveryStream]
+custom = true
+level = "L2"
+resource = "template:deliverystream/{DeliveryStreamName}"
+
+[ops.DeleteDeliveryStream]
+custom = true
+level = "L2"
+resource = "template:deliverystream/{DeliveryStreamName}"
+
+[ops.UpdateDestination]
+custom = true
+level = "L2"
+resource = "template:deliverystream/{DeliveryStreamName}"
+
+[ops.ListDeliveryStreams]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.PutRecord]
+custom = true
+level = "L2"
+resource = "template:deliverystream/{DeliveryStreamName}"
+plane = "data"
+
+[ops.PutRecordBatch]
+custom = true
+level = "L2"
+resource = "template:deliverystream/{DeliveryStreamName}"
+plane = "data"
+
+[ops.TagDeliveryStream]
+custom = true
+level = "L2"
+resource = "template:deliverystream/{DeliveryStreamName}"
+
+[ops.UntagDeliveryStream]
+custom = true
+level = "L2"
+resource = "template:deliverystream/{DeliveryStreamName}"
+
+[ops.ListTagsForDeliveryStream]
+custom = true
+level = "L2"
+resource = "template:deliverystream/{DeliveryStreamName}"

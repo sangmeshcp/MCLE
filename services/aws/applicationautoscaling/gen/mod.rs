@@ -33,6 +33,23 @@ pub mod op {
     pub const UNTAG_RESOURCE: OpId = OpId(13);
 }
 
+const PERMISSIONS_0: &[Permission] = &[
+    Permission {
+        action: IamAction("application-autoscaling:RegisterScalableTarget"),
+        resource: "",
+        check: Check::Always,
+        context: &[],
+    },
+    Permission {
+        action: IamAction("iam:PassRole"),
+        resource: "{RoleARN}",
+        check: Check::IfSent,
+        context: &[(
+            "iam:PassedToService",
+            "application-autoscaling.amazonaws.com",
+        )],
+    },
+];
 pub static OPS: [OpMeta; 14] = [
     OpMeta {
         name: "DeleteScalingPolicy",
@@ -44,6 +61,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteScheduledAction",
@@ -55,6 +73,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeregisterScalableTarget",
@@ -66,6 +85,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeScalableTargets",
@@ -77,6 +97,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeScalingActivities",
@@ -88,6 +109,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeScalingPolicies",
@@ -99,6 +121,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeScheduledActions",
@@ -110,6 +133,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetPredictiveScalingForecast",
@@ -121,6 +145,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListTagsForResource",
@@ -132,6 +157,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutScalingPolicy",
@@ -143,6 +169,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutScheduledAction",
@@ -154,19 +181,19 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RegisterScalableTarget",
         iam_action: IamAction("application-autoscaling:RegisterScalableTarget"),
-        resource: ResourceExtractor::Template(
-            "passing application-autoscaling.amazonaws.com {RoleARN} for ",
-        ),
+        resource: ResourceExtractor::Scope,
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: PERMISSIONS_0,
     },
     OpMeta {
         name: "TagResource",
@@ -178,6 +205,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UntagResource",
@@ -189,6 +217,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

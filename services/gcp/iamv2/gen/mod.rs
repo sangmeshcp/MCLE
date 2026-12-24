@@ -37,6 +37,7 @@ pub static OPS: [OpMeta; 6] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "policies.delete",
@@ -48,6 +49,7 @@ pub static OPS: [OpMeta; 6] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "policies.get",
@@ -59,6 +61,7 @@ pub static OPS: [OpMeta; 6] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "policies.listPolicies",
@@ -70,6 +73,7 @@ pub static OPS: [OpMeta; 6] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "policies.operations.get",
@@ -81,6 +85,7 @@ pub static OPS: [OpMeta; 6] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "policies.update",
@@ -92,6 +97,7 @@ pub static OPS: [OpMeta; 6] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

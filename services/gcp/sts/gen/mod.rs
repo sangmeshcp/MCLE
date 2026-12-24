@@ -39,6 +39,7 @@ pub static OPS: [OpMeta; 5] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "organizations.locations.workloadIdentityPools.well-known.getOpenid-configuration",
@@ -50,6 +51,7 @@ pub static OPS: [OpMeta; 5] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.workloadIdentityPools.openid.getJwks",
@@ -61,6 +63,7 @@ pub static OPS: [OpMeta; 5] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.workloadIdentityPools.well-known.getOpenid-configuration",
@@ -72,6 +75,7 @@ pub static OPS: [OpMeta; 5] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "token",
@@ -83,6 +87,7 @@ pub static OPS: [OpMeta; 5] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

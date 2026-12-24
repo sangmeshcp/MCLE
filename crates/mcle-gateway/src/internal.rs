@@ -166,6 +166,13 @@ pub(crate) async fn handle(
         ("GET" | "DELETE", ["mailbox"]) => {
             crate::inspect::mailbox(gw, &sandbox.unwrap_or_default(), &q, m == "DELETE")
         }
+        (_, ["ai", rest @ ..]) => {
+            let sb = sandbox.unwrap_or_default();
+            match mcle_engine_aigateway::admin(&gw.host, m, rest, &sb, &raw) {
+                Some((status, v)) => json_resp(status, v),
+                None => plain(404, "no such endpoint"),
+            }
+        }
         ("GET", ["state", "export"]) => match gw.export_snapshot() {
             Ok(v) => json_resp(200, v),
             Err(e) => plain(500, &e.to_string()),

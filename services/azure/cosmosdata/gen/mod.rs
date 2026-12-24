@@ -49,6 +49,7 @@ pub static OPS: [OpMeta; 17] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateDatabase",
@@ -60,6 +61,7 @@ pub static OPS: [OpMeta; 17] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateDocument",
@@ -73,6 +75,7 @@ pub static OPS: [OpMeta; 17] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteCollection",
@@ -86,6 +89,7 @@ pub static OPS: [OpMeta; 17] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteDatabase",
@@ -97,6 +101,7 @@ pub static OPS: [OpMeta; 17] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteDocument",
@@ -110,6 +115,7 @@ pub static OPS: [OpMeta; 17] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetCollection",
@@ -121,6 +127,7 @@ pub static OPS: [OpMeta; 17] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetDatabase",
@@ -132,6 +139,7 @@ pub static OPS: [OpMeta; 17] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetDatabaseAccount",
@@ -143,6 +151,7 @@ pub static OPS: [OpMeta; 17] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetDocument",
@@ -156,6 +165,7 @@ pub static OPS: [OpMeta; 17] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListCollections",
@@ -167,6 +177,7 @@ pub static OPS: [OpMeta; 17] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListDatabases",
@@ -178,6 +189,7 @@ pub static OPS: [OpMeta; 17] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListDocuments",
@@ -191,6 +203,7 @@ pub static OPS: [OpMeta; 17] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListPartitionKeyRanges",
@@ -202,6 +215,7 @@ pub static OPS: [OpMeta; 17] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PatchDocument",
@@ -215,6 +229,7 @@ pub static OPS: [OpMeta; 17] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ReplaceCollection",
@@ -228,6 +243,7 @@ pub static OPS: [OpMeta; 17] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ReplaceDocument",
@@ -241,6 +257,7 @@ pub static OPS: [OpMeta; 17] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
 ];
 

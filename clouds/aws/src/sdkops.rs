@@ -1,5 +1,9 @@
-//! `aws-sdk:` integrations: the operations other MCLE services serve. A test keeps these
-//! lists in step with the services.
+//! The operations other MCLE services serve, for `aws-sdk:` integrations (Step Functions) and
+//! universal targets (EventBridge Scheduler). A test keeps these lists in step with the services.
+
+use crate::targets::{lambda_call, recase, Call};
+use bytes::Bytes;
+use serde_json::Value;
 
 pub struct SdkService {
     /// The name in the resource ARN.
@@ -224,3 +228,87 @@ pub static SERVICES: &[SdkService] = &[
         ],
     },
 ];
+
+/// Query-protocol facades receive scalars as strings.
+fn stringify(v: &Value) -> Value {
+    match v {
+        Value::Number(n) => Value::String(n.to_string()),
+        Value::Bool(b) => Value::String(b.to_string()),
+        Value::Array(a) => Value::Array(a.iter().map(stringify).collect()),
+        Value::Object(o) => {
+            Value::Object(o.iter().map(|(k, v)| (k.clone(), stringify(v))).collect())
+        }
+        v => v.clone(),
+    }
+}
+
+/// A member a service takes as a string may be given as JSON.
+fn as_json_string(params: &mut Value, key: &str) {
+    if let Some(v) = params.get_mut(key) {
+        if !v.is_string() && !v.is_null() {
+            *v = Value::String(v.to_string());
+        }
+    }
+}
+
+fn required(params: &Value, key: &str) -> Result<String, String> {
+    params[key]
+        .as_str()
+        .map(str::to_string)
+        .ok_or_else(|| format!("The field \"{key}\" is required but was missing"))
+}
+
+/// The call for `api` of `service` with the parameters an SDK would send.
+pub fn call(service: &SdkService, api: &str, mut params: Value) -> Result<Call, String> {
+    Ok(match service.service {
+        "lambda" if api == "Invoke" => {
+            let mut c = lambda_call(&required(&params, "FunctionName")?, &params["Payload"]);
+            if let Some(q) = params["Qualifier"].as_str() {
+                c.query.push(("Qualifier".into(), q.into()));
+            }
+            if let Some(kind) = params["InvocationType"].as_str() {
+                c.headers
+                    .push(("x-amz-invocation-type".into(), kind.into()));
+            }
+            c
+        }
+        "lambda" | "s3" => {
+            let (bucket, key) = (required(&params, "Bucket")?, required(&params, "Key")?);
+            let mut c = Call::new("s3", api, Value::Null);
+            c.path.push(("Bucket".into(), bucket));
+            c.path.push(("Key".into(), key));
+            if let Some(body) = params.get("Body") {
+                let text = body
+                    .as_str()
+                    .map_or_else(|| body.to_string(), str::to_string);
+                c.raw = Bytes::from(text);
+            }
+            if let Some(t) = params["ContentType"].as_str() {
+                c.headers.push(("content-type".into(), t.into()));
+            }
+            c
+        }
+        "sns" => {
+            if api == "Publish" {
+                as_json_string(&mut params, "Message");
+            }
+            Call::new("sns", api, stringify(&params))
+        }
+        "sfn" => {
+            as_json_string(&mut params, "Input");
+            as_json_string(&mut params, "Output");
+            Call::new("sfn", api, recase(&params, false))
+        }
+        s => {
+            if api == "SendMessage" {
+                as_json_string(&mut params, "MessageBody");
+            }
+            if api == "PutEvents" {
+                for e in params["Entries"].as_array_mut().into_iter().flatten() {
+                    as_json_string(e, "Detail");
+                }
+            }
+            Call::new(s, api, params)
+        }
+    })
+}

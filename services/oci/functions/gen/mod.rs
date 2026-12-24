@@ -44,6 +44,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateFunction",
@@ -55,6 +56,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteApplication",
@@ -66,6 +68,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteFunction",
@@ -77,6 +80,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetApplication",
@@ -88,6 +92,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetFunction",
@@ -99,6 +104,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetWorkRequest",
@@ -110,6 +116,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "InvokeFunction",
@@ -121,6 +128,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListApplications",
@@ -132,6 +140,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListFunctions",
@@ -143,6 +152,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListWorkRequestErrors",
@@ -154,6 +164,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListWorkRequestLogs",
@@ -165,6 +176,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateApplication",
@@ -176,6 +188,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateFunction",
@@ -187,6 +200,7 @@ pub static OPS: [OpMeta; 14] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

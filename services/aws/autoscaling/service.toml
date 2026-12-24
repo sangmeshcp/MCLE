@@ -33,9 +33,14 @@ custom = true
 level = "L2"
 
 [ops.CreateAutoScalingGroup]
-resource = "template:passing autoscaling.amazonaws.com {ServiceLinkedRoleARN} for autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
+resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
 custom = true
 level = "L2"
+permissions = [
+  { action = "autoscaling:CreateAutoScalingGroup" },
+  { action = "iam:PassRole", resource = "{ServiceLinkedRoleARN}", check = "if-sent", context = { "iam:PassedToService" = "autoscaling.amazonaws.com" } },
+  { action = "iam:PassRole", resource = "{LifecycleHookSpecificationList[].RoleARN}", check = "if-sent", context = { "iam:PassedToService" = "autoscaling.amazonaws.com" } },
+]
 
 [ops.CreateOrUpdateTags]
 custom = true
@@ -157,9 +162,13 @@ custom = true
 level = "L2"
 
 [ops.PutLifecycleHook]
-resource = "template:passing autoscaling.amazonaws.com {RoleARN} for autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
+resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
 custom = true
 level = "L2"
+permissions = [
+  { action = "autoscaling:PutLifecycleHook" },
+  { action = "iam:PassRole", resource = "{RoleARN}", check = "if-sent", context = { "iam:PassedToService" = "autoscaling.amazonaws.com" } },
+]
 
 [ops.PutNotificationConfiguration]
 resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
@@ -197,6 +206,10 @@ custom = true
 level = "L2"
 
 [ops.UpdateAutoScalingGroup]
-resource = "template:passing autoscaling.amazonaws.com {ServiceLinkedRoleARN} for autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
+resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
 custom = true
 level = "L2"
+permissions = [
+  { action = "autoscaling:UpdateAutoScalingGroup" },
+  { action = "iam:PassRole", resource = "{ServiceLinkedRoleARN}", check = "if-sent", context = { "iam:PassedToService" = "autoscaling.amazonaws.com" } },
+]

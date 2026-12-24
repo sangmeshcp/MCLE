@@ -43,6 +43,7 @@ pub static OPS: [OpMeta; 13] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateLogGroup",
@@ -54,6 +55,7 @@ pub static OPS: [OpMeta; 13] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteLog",
@@ -65,6 +67,7 @@ pub static OPS: [OpMeta; 13] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteLogGroup",
@@ -76,6 +79,7 @@ pub static OPS: [OpMeta; 13] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetLog",
@@ -87,6 +91,7 @@ pub static OPS: [OpMeta; 13] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetLogGroup",
@@ -98,6 +103,7 @@ pub static OPS: [OpMeta; 13] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetWorkRequest",
@@ -109,6 +115,7 @@ pub static OPS: [OpMeta; 13] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListLogGroups",
@@ -120,6 +127,7 @@ pub static OPS: [OpMeta; 13] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListLogs",
@@ -131,6 +139,7 @@ pub static OPS: [OpMeta; 13] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListWorkRequestErrors",
@@ -142,6 +151,7 @@ pub static OPS: [OpMeta; 13] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListWorkRequestLogs",
@@ -153,6 +163,7 @@ pub static OPS: [OpMeta; 13] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateLog",
@@ -164,6 +175,7 @@ pub static OPS: [OpMeta; 13] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateLogGroup",
@@ -175,6 +187,7 @@ pub static OPS: [OpMeta; 13] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

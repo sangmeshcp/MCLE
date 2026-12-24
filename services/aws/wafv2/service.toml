@@ -21,6 +21,11 @@ plane = "control"
 resource = "template:{Scope}/webacl/{Name}/*"
 custom = true
 level = "L2"
+permissions = [
+  { action = "wafv2:CreateWebACL" },
+  { action = "iam:PassRole", resource = "{Rules[].Statement.ManagedRuleGroupStatement.ManagedRuleGroupConfigs[].AWSManagedRulesAISecurityRuleSet.BedrockGuardrails.ProtectRequestOnly.RoleArn}", check = "if-sent", context = { "iam:PassedToService" = "wafv2.amazonaws.com" } },
+  { action = "iam:PassRole", resource = "{Rules[].Statement.ManagedRuleGroupStatement.ManagedRuleGroupConfigs[].AWSManagedRulesAISecurityRuleSet.BedrockGuardrails.ProtectRequestAndResponse.RoleArn}", check = "if-sent", context = { "iam:PassedToService" = "wafv2.amazonaws.com" } },
+]
 [ops.GetWebACL]
 resource = "template:{Scope}/webacl/{Name}/{Id}"
 custom = true
@@ -29,6 +34,11 @@ level = "L2"
 resource = "template:{Scope}/webacl/{Name}/{Id}"
 custom = true
 level = "L2"
+permissions = [
+  { action = "wafv2:UpdateWebACL" },
+  { action = "iam:PassRole", resource = "{Rules[].Statement.ManagedRuleGroupStatement.ManagedRuleGroupConfigs[].AWSManagedRulesAISecurityRuleSet.BedrockGuardrails.ProtectRequestOnly.RoleArn}", check = "if-sent", context = { "iam:PassedToService" = "wafv2.amazonaws.com" } },
+  { action = "iam:PassRole", resource = "{Rules[].Statement.ManagedRuleGroupStatement.ManagedRuleGroupConfigs[].AWSManagedRulesAISecurityRuleSet.BedrockGuardrails.ProtectRequestAndResponse.RoleArn}", check = "if-sent", context = { "iam:PassedToService" = "wafv2.amazonaws.com" } },
+]
 [ops.DeleteWebACL]
 resource = "template:{Scope}/webacl/{Name}/{Id}"
 custom = true
@@ -78,6 +88,11 @@ level = "L2"
 resource = "template:{Scope}/rulegroup/{Name}/*"
 custom = true
 level = "L2"
+permissions = [
+  { action = "wafv2:CreateRuleGroup" },
+  { action = "iam:PassRole", resource = "{Rules[].Statement.ManagedRuleGroupStatement.ManagedRuleGroupConfigs[].AWSManagedRulesAISecurityRuleSet.BedrockGuardrails.ProtectRequestOnly.RoleArn}", check = "if-sent", context = { "iam:PassedToService" = "wafv2.amazonaws.com" } },
+  { action = "iam:PassRole", resource = "{Rules[].Statement.ManagedRuleGroupStatement.ManagedRuleGroupConfigs[].AWSManagedRulesAISecurityRuleSet.BedrockGuardrails.ProtectRequestAndResponse.RoleArn}", check = "if-sent", context = { "iam:PassedToService" = "wafv2.amazonaws.com" } },
+]
 [ops.GetRuleGroup]
 resource = "template:{Scope}/rulegroup/{Name}/{Id}"
 custom = true
@@ -86,6 +101,11 @@ level = "L2"
 resource = "template:{Scope}/rulegroup/{Name}/{Id}"
 custom = true
 level = "L2"
+permissions = [
+  { action = "wafv2:UpdateRuleGroup" },
+  { action = "iam:PassRole", resource = "{Rules[].Statement.ManagedRuleGroupStatement.ManagedRuleGroupConfigs[].AWSManagedRulesAISecurityRuleSet.BedrockGuardrails.ProtectRequestOnly.RoleArn}", check = "if-sent", context = { "iam:PassedToService" = "wafv2.amazonaws.com" } },
+  { action = "iam:PassRole", resource = "{Rules[].Statement.ManagedRuleGroupStatement.ManagedRuleGroupConfigs[].AWSManagedRulesAISecurityRuleSet.BedrockGuardrails.ProtectRequestAndResponse.RoleArn}", check = "if-sent", context = { "iam:PassedToService" = "wafv2.amazonaws.com" } },
+]
 [ops.DeleteRuleGroup]
 resource = "template:{Scope}/rulegroup/{Name}/{Id}"
 custom = true

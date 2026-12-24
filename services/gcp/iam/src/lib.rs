@@ -280,6 +280,10 @@ impl ServiceFacade for Iam {
             }
         }
         Ok(OpOutput::json(match op {
+            "actAs" => {
+                self.find(ctx, &input)?;
+                json!({})
+            }
             "create" => {
                 let project = input.param("projectsId").unwrap_or_default();
                 let account_id = input.body_str("accountId").unwrap_or_default();

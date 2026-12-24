@@ -2,6 +2,7 @@
 """Handing a role to a service needs iam:PassRole on that role, and requests AWS asks more than one
 permission for need each of them."""
 import json
+import time
 import uuid
 
 import boto3
@@ -218,3 +219,141 @@ def test_a_copy_header_does_not_change_what_a_subresource_request_is(url):
     s3.put_object_tagging(Bucket=bucket, Key="k", Tagging={"TagSet": [{"Key": "a", "Value": "b"}]})
     assert s3.get_object(Bucket=bucket, Key="k")["Body"].read() == b"mine"
     assert s3.get_object_tagging(Bucket=bucket, Key="k")["TagSet"] == [{"Key": "a", "Value": "b"}]
+
+
+def admin_role(iam, name, service, path="/"):
+    return iam.create_role(RoleName=name, Path=path, AssumeRolePolicyDocument=json.dumps({
+        "Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Principal": {"Service": service},
+                                               "Action": "sts:AssumeRole"}]}))["Role"]["Arn"]
+
+
+def allow_everything(iam, name):
+    iam.put_role_policy(RoleName=name, PolicyName="p", PolicyDocument=json.dumps({
+        "Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Action": "*", "Resource": "*"}]}))
+
+
+def run(sfn, machine):
+    execution = sfn.start_execution(stateMachineArn=machine)["executionArn"]
+    for _ in range(100):
+        status = sfn.describe_execution(executionArn=execution)["status"]
+        if status != "RUNNING":
+            return status
+        time.sleep(0.1)
+    return "RUNNING"
+
+
+@pytest.mark.parametrize("created_at,status", [("/other/", "FAILED"), ("/team/", "SUCCEEDED")])
+def test_a_service_runs_only_as_the_role_it_was_given(url, created_at, status):
+    """The role does not exist yet when it is passed; whatever is created later under its name at
+    another path is not the role that was passed."""
+    name = f"later{uuid.uuid4().hex[:8]}"
+    passed = f"{ROLE}team/{name}"
+    mine = client(url, "stepfunctions", **user(url, "sts:GetCallerIdentity", "*", extra=[
+        {"Effect": "Allow", "Action": "states:CreateStateMachine", "Resource": "*"},
+        {"Effect": "Allow", "Action": "iam:PassRole", "Resource": ROLE + "team/*"}]))
+    machine = mine.create_state_machine(name=name, roleArn=passed, definition=json.dumps({
+        "StartAt": "A", "States": {"A": {"Type": "Task", "Resource": "arn:aws:states:::aws-sdk:sqs:listQueues",
+                                         "Parameters": {}, "End": True}}}))["stateMachineArn"]
+    iam = client(url, "iam")
+    admin_role(iam, name, "states.amazonaws.com", created_at)
+    allow_everything(iam, name)
+    assert run(client(url, "stepfunctions"), machine) == status
+
+
+@pytest.mark.parametrize("created_at,made", [("/other/", False), ("/team/", True)])
+def test_a_stack_is_created_only_as_the_role_it_was_given(url, created_at, made):
+    """A role replaced by one of the same name at another path is not the role that was passed."""
+    name = f"cfn{uuid.uuid4().hex[:8]}"
+    iam = client(url, "iam")
+    admin_role(iam, name, "cloudformation.amazonaws.com", "/team/")
+    allow_everything(iam, name)
+    mine = client(url, "cloudformation", **user(url, "sts:GetCallerIdentity", "*", extra=[
+        {"Effect": "Allow", "Action": "cloudformation:CreateChangeSet", "Resource": "*"},
+        {"Effect": "Allow", "Action": "iam:PassRole", "Resource": ROLE + "team/*"}]))
+    mine.create_change_set(StackName=name, ChangeSetName="c", ChangeSetType="CREATE", RoleARN=f"{ROLE}team/{name}",
+                           TemplateBody=json.dumps({"Resources": {"Q": {"Type": "AWS::SQS::Queue",
+                                                                        "Properties": {"QueueName": name}}}}))
+    if created_at != "/team/":
+        iam.delete_role_policy(RoleName=name, PolicyName="p")
+        iam.delete_role(RoleName=name)
+        admin_role(iam, name, "cloudformation.amazonaws.com", created_at)
+        allow_everything(iam, name)
+    root = client(url, "cloudformation")
+    root.execute_change_set(StackName=name, ChangeSetName="c")
+    for _ in range(100):
+        status = root.describe_stacks(StackName=name)["Stacks"][0]["StackStatus"]
+        if not status.endswith("IN_PROGRESS"):
+            break
+        time.sleep(0.1)
+    assert (status == "CREATE_COMPLETE") == made, status
+    assert bool(client(url, "sqs").list_queues(QueueNamePrefix=name).get("QueueUrls")) == made
+
+
+@pytest.mark.parametrize("exists_at", [None, "/other/"])
+def test_an_assumed_session_is_of_the_role_that_was_named(url, exists_at):
+    name = f"sts{uuid.uuid4().hex[:8]}"
+    iam = client(url, "iam")
+    trust = json.dumps({"Version": "2012-10-17", "Statement": [{
+        "Effect": "Allow", "Principal": {"AWS": "*"}, "Action": "sts:AssumeRole"}]})
+    if exists_at:
+        iam.create_role(RoleName=name, Path=exists_at, AssumeRolePolicyDocument=trust)
+        allow_everything(iam, name)
+    mine = client(url, "sts", **user(url, "sts:GetCallerIdentity", "*", extra=[
+        {"Effect": "Allow", "Action": "sts:AssumeRole", "Resource": ROLE + "team/*"}]))
+    try:
+        k = mine.assume_role(RoleArn=f"{ROLE}team/{name}", RoleSessionName="session")["Credentials"]
+    except ClientError:
+        return
+    if not exists_at:
+        iam.create_role(RoleName=name, Path="/other/", AssumeRolePolicyDocument=trust)
+        allow_everything(iam, name)
+    keys = {"aws_access_key_id": k["AccessKeyId"], "aws_secret_access_key": k["SecretAccessKey"],
+            "aws_session_token": k["SessionToken"]}
+    assert not allowed(lambda: client(url, "sqs", **keys).list_queues())
+
+
+@pytest.mark.parametrize("replaced_at,works", [("/other/", False), ("/team/", True)])
+def test_credentials_of_a_role_session_stay_of_that_role(url, replaced_at, works):
+    """A session, and one made from it, do not pass to a role that replaces theirs at another path."""
+    name = f"held{uuid.uuid4().hex[:8]}"
+    iam = client(url, "iam")
+    trust = json.dumps({"Version": "2012-10-17", "Statement": [{
+        "Effect": "Allow", "Principal": {"AWS": "*"}, "Action": "sts:AssumeRole"}]})
+    arn_ = iam.create_role(RoleName=name, Path="/team/", AssumeRolePolicyDocument=trust)["Role"]["Arn"]
+    allow_everything(iam, name)
+
+    def keys(c):
+        return {"aws_access_key_id": c["AccessKeyId"], "aws_secret_access_key": c["SecretAccessKey"],
+                "aws_session_token": c["SessionToken"]}
+
+    first = keys(client(url, "sts").assume_role(RoleArn=arn_, RoleSessionName="session")["Credentials"])
+    second = keys(client(url, "sts", **first).get_session_token()["Credentials"])
+    iam.delete_role_policy(RoleName=name, PolicyName="p")
+    iam.delete_role(RoleName=name)
+    iam.create_role(RoleName=name, Path=replaced_at, AssumeRolePolicyDocument=trust)
+    allow_everything(iam, name)
+    for held in (first, second):
+        assert allowed(lambda: client(url, "sqs", **held).list_queues()) == works
+
+
+def test_identity_pool_credentials_stay_of_the_pool_role(url):
+    name = f"pooled{uuid.uuid4().hex[:8]}"
+    iam = client(url, "iam")
+    trust = json.dumps({"Version": "2012-10-17", "Statement": [{
+        "Effect": "Allow", "Principal": {"Federated": "cognito-identity.amazonaws.com"},
+        "Action": "sts:AssumeRoleWithWebIdentity"}]})
+    role = iam.create_role(RoleName=name, Path="/team/", AssumeRolePolicyDocument=trust)["Role"]["Arn"]
+    allow_everything(iam, name)
+    identity = client(url, "cognito-identity")
+    pool = identity.create_identity_pool(IdentityPoolName=name, AllowUnauthenticatedIdentities=True)["IdentityPoolId"]
+    identity.set_identity_pool_roles(IdentityPoolId=pool, Roles={"unauthenticated": role})
+    who = identity.get_id(IdentityPoolId=pool)["IdentityId"]
+    k = identity.get_credentials_for_identity(IdentityId=who)["Credentials"]
+    held = {"aws_access_key_id": k["AccessKeyId"], "aws_secret_access_key": k["SecretKey"],
+            "aws_session_token": k["SessionToken"]}
+    assert allowed(lambda: client(url, "sqs", **held).list_queues())
+    iam.delete_role_policy(RoleName=name, PolicyName="p")
+    iam.delete_role(RoleName=name)
+    iam.create_role(RoleName=name, Path="/other/", AssumeRolePolicyDocument=trust)
+    allow_everything(iam, name)
+    assert not allowed(lambda: client(url, "sqs", **held).list_queues())

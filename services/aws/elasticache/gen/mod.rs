@@ -107,6 +107,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "AuthorizeCacheSecurityGroupIngress",
@@ -118,6 +119,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "BatchApplyUpdateAction",
@@ -129,6 +131,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "BatchStopUpdateAction",
@@ -140,6 +143,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CompleteMigration",
@@ -151,6 +155,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CopyServerlessCacheSnapshot",
@@ -162,6 +167,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CopySnapshot",
@@ -173,6 +179,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateCacheCluster",
@@ -184,6 +191,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateCacheParameterGroup",
@@ -195,6 +203,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateCacheSecurityGroup",
@@ -206,6 +215,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateCacheSubnetGroup",
@@ -217,6 +227,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateGlobalReplicationGroup",
@@ -228,6 +239,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateReplicationGroup",
@@ -239,6 +251,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateServerlessCache",
@@ -250,6 +263,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateServerlessCacheSnapshot",
@@ -261,6 +275,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateSnapshot",
@@ -272,6 +287,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateUser",
@@ -283,6 +299,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateUserGroup",
@@ -294,6 +311,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DecreaseNodeGroupsInGlobalReplicationGroup",
@@ -305,6 +323,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DecreaseReplicaCount",
@@ -316,6 +335,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteCacheCluster",
@@ -327,6 +347,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteCacheParameterGroup",
@@ -338,6 +359,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteCacheSecurityGroup",
@@ -349,6 +371,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteCacheSubnetGroup",
@@ -360,6 +383,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteGlobalReplicationGroup",
@@ -371,6 +395,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteReplicationGroup",
@@ -382,6 +407,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteServerlessCache",
@@ -393,6 +419,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteServerlessCacheSnapshot",
@@ -404,6 +431,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteSnapshot",
@@ -415,6 +443,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteUser",
@@ -426,6 +455,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteUserGroup",
@@ -437,6 +467,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeCacheClusters",
@@ -448,6 +479,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeCacheEngineVersions",
@@ -459,6 +491,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeCacheParameterGroups",
@@ -470,6 +503,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeCacheParameters",
@@ -481,6 +515,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeCacheSecurityGroups",
@@ -492,6 +527,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeCacheSubnetGroups",
@@ -503,6 +539,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeEngineDefaultParameters",
@@ -514,6 +551,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeEvents",
@@ -525,6 +563,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeGlobalReplicationGroups",
@@ -536,6 +575,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeReplicationGroups",
@@ -547,6 +587,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeReservedCacheNodes",
@@ -558,6 +599,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeReservedCacheNodesOfferings",
@@ -569,6 +611,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeServerlessCacheSnapshots",
@@ -580,6 +623,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeServerlessCaches",
@@ -591,6 +635,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeServiceUpdates",
@@ -602,6 +647,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeSnapshots",
@@ -613,6 +659,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeUpdateActions",
@@ -624,6 +671,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeUserGroups",
@@ -635,6 +683,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeUsers",
@@ -646,6 +695,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DisassociateGlobalReplicationGroup",
@@ -657,6 +707,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ExportServerlessCacheSnapshot",
@@ -668,6 +719,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "FailoverGlobalReplicationGroup",
@@ -679,6 +731,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "IncreaseNodeGroupsInGlobalReplicationGroup",
@@ -690,6 +743,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "IncreaseReplicaCount",
@@ -701,6 +755,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListAllowedNodeTypeModifications",
@@ -712,6 +767,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListTagsForResource",
@@ -723,6 +779,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ModifyCacheCluster",
@@ -734,6 +791,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ModifyCacheParameterGroup",
@@ -745,6 +803,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ModifyCacheSubnetGroup",
@@ -756,6 +815,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ModifyGlobalReplicationGroup",
@@ -767,6 +827,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ModifyReplicationGroup",
@@ -778,6 +839,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ModifyReplicationGroupShardConfiguration",
@@ -789,6 +851,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ModifyServerlessCache",
@@ -800,6 +863,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ModifyUser",
@@ -811,6 +875,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ModifyUserGroup",
@@ -822,6 +887,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PrepareMigration",
@@ -833,6 +899,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PurchaseReservedCacheNodesOffering",
@@ -844,6 +911,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RebalanceSlotsInGlobalReplicationGroup",
@@ -855,6 +923,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RebootCacheCluster",
@@ -866,6 +935,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RemoveTagsFromResource",
@@ -877,6 +947,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ResetCacheParameterGroup",
@@ -888,6 +959,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RevokeCacheSecurityGroupIngress",
@@ -899,6 +971,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "StartMigration",
@@ -910,6 +983,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "StopMigration",
@@ -921,6 +995,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "TestFailover",
@@ -932,6 +1007,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "TestMigration",
@@ -943,6 +1019,7 @@ pub static OPS: [OpMeta; 77] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

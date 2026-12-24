@@ -106,6 +106,18 @@ const BUILT_IN: &[BuiltIn] = &[
         &[],
         &["Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read"],
     ),
+    (
+        "Cognitive Services OpenAI User",
+        "5e0bd9bd-7b93-4f28-af87-19fc36ad61bd",
+        &["Microsoft.CognitiveServices/*/read"],
+        &[],
+        &[
+            "Microsoft.CognitiveServices/accounts/OpenAI/*/read",
+            "Microsoft.CognitiveServices/accounts/OpenAI/deployments/chat/completions/action",
+            "Microsoft.CognitiveServices/accounts/OpenAI/deployments/completions/action",
+            "Microsoft.CognitiveServices/accounts/OpenAI/deployments/embeddings/action",
+        ],
+    ),
 ];
 
 pub fn assignments(host: &Host) -> Store<Value> {
@@ -293,10 +305,18 @@ impl AuthzEvaluator for AzureEvaluator {
                 .cloned()
                 .unwrap_or_else(|| "default".into()),
         );
+        if let Some(needed) = req.action.strip_prefix(crate::apps::ACTION_PREFIX) {
+            return crate::apps::evaluate(&self.host, &sb, &req.principal, needed);
+        }
         let service = req.context.get("mcle:service").map(String::as_str);
         if req.principal.kind == "anonymous" && matches!(service, Some("blob" | "queue")) {
             return Decision::Allow {
                 matched: vec!["shared key or SAS (RBAC does not apply)".into()],
+            };
+        }
+        if req.principal.kind == crate::API_KEY {
+            return Decision::Allow {
+                matched: vec!["account key (RBAC does not apply)".into()],
             };
         }
         // Every resource a data-plane address can mean: MCLE does not keep account names
@@ -439,6 +459,7 @@ impl AzureEvaluator {
             "documents" => ("microsoft.documentdb/databaseaccounts", ""),
             "azconfig" => ("microsoft.appconfiguration/configurationstores", ""),
             "communication" => ("microsoft.communication/communicationservices", ""),
+            "openai" | "cognitiveservices" => ("microsoft.cognitiveservices/accounts", ""),
             _ if domain.contains(".eventgrid.") => ("microsoft.eventgrid/topics", ""),
             _ => return Vec::new(),
         };
@@ -456,9 +477,16 @@ impl AzureEvaluator {
             CrudEngine::new(&self.host)
                 .list_all_with_id_prefix(sb, "/")
                 .into_iter()
-                .map(|r| arm_id(&r.id))
-                .filter(|id| id.to_ascii_lowercase().ends_with(&suffix))
-                .map(|base| base + &tail),
+                .filter(|r| {
+                    let id = r.id.to_ascii_lowercase();
+                    // A Cognitive Services host is named by the account's custom subdomain.
+                    id.ends_with(&suffix)
+                        || (provider == "microsoft.cognitiveservices/accounts"
+                            && r.body["properties"]["customSubDomainName"]
+                                .as_str()
+                                .is_some_and(|d| d.eq_ignore_ascii_case(account)))
+                })
+                .map(|r| arm_id(&r.id) + &tail),
         )
     }
 

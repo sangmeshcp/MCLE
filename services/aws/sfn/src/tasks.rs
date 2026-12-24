@@ -1,12 +1,11 @@
 //! What a Task's resource ARN means, and the internal calls that carry it out.
 
-use crate::sdk::{SdkService, SERVICES};
-use bytes::Bytes;
-use mcle_engine_workflow::{TaskCtx, TaskPoll, TaskRunner, WorkflowError};
-use mcle_sdk::{
-    Body, CallTarget, CloudError, CloudId, Host, InternalCall, OpOutput, Principal, ResourceId,
-    Scope,
+use mcle_cloud_aws::sdkops::SERVICES;
+use mcle_cloud_aws::targets::{
+    self, recase, response_bytes as raw_of, response_json as json_of, Call,
 };
+use mcle_engine_workflow::{TaskCtx, TaskPoll, TaskRunner, WorkflowError};
+use mcle_sdk::{CloudError, Host, OpOutput, Principal, ResourceId};
 use serde_json::{json, Map, Value};
 
 /// The task descriptor the engine carries, or why the resource is refused.
@@ -108,29 +107,9 @@ fn invalid_parameters(cause: impl Into<String>) -> WorkflowError {
     fail("States.Runtime", cause)
 }
 
-/// The account and region of an ARN.
-fn location(arn: &str) -> (String, String) {
-    let mut p = arn.split(':').skip(3);
-    let region = p.next().unwrap_or_default().to_string();
-    let account = p.next().unwrap_or_default().to_string();
-    (account, region)
-}
-
 /// The principal tasks of an execution act as.
 pub fn role_principal(role: &str, session: &str, arn: &str) -> Principal {
-    let (account, region) = location(arn);
-    let role_account = role.split(':').nth(4).filter(|a| !a.is_empty());
-    let account = role_account.map_or(account, str::to_string);
-    let name = role.rsplit('/').next().unwrap_or(role);
-    Principal {
-        cloud: Some(CloudId::AWS),
-        id: format!("arn:aws:sts::{account}:assumed-role/{name}/{session}"),
-        kind: "assumed-role".into(),
-        access_key: None,
-        account: Some(account),
-        region: Some(region),
-        claims: json!({ "service": "states" }),
-    }
+    targets::role_principal(role, "states", session, arn)
 }
 
 /// The name of an error a service answered, and its cause.
@@ -166,132 +145,8 @@ fn task_error(prefix: &str, e: &CloudError) -> WorkflowError {
     )
 }
 
-fn json_of(out: &OpOutput) -> Value {
-    match &out.body {
-        Body::Json(v) => v.clone(),
-        Body::Bytes { data, .. } => serde_json::from_slice(data).unwrap_or(Value::Null),
-        Body::Text { data, .. } => serde_json::from_str(data).unwrap_or(Value::Null),
-        Body::Empty => json!({}),
-    }
-}
-
-fn raw_of(out: &OpOutput) -> Bytes {
-    match &out.body {
-        Body::Json(v) => Bytes::from(v.to_string()),
-        Body::Bytes { data, .. } => data.clone(),
-        Body::Text { data, .. } => Bytes::from(data.clone()),
-        Body::Empty => Bytes::new(),
-    }
-}
-
-fn recase(v: &Value, upper: bool) -> Value {
-    match v {
-        Value::Object(o) => Value::Object(
-            o.iter()
-                .map(|(k, v)| {
-                    let mut c = k.chars();
-                    let k = c.next().map_or_else(String::new, |f| {
-                        let f = match upper {
-                            true => f.to_ascii_uppercase(),
-                            false => f.to_ascii_lowercase(),
-                        };
-                        format!("{f}{}", c.as_str())
-                    });
-                    (k, v.clone())
-                })
-                .collect(),
-        ),
-        v => v.clone(),
-    }
-}
-
-/// Query-protocol facades receive scalars as strings.
-fn stringify(v: &Value) -> Value {
-    match v {
-        Value::Number(n) => Value::String(n.to_string()),
-        Value::Bool(b) => Value::String(b.to_string()),
-        Value::Array(a) => Value::Array(a.iter().map(stringify).collect()),
-        Value::Object(o) => {
-            Value::Object(o.iter().map(|(k, v)| (k.clone(), stringify(v))).collect())
-        }
-        v => v.clone(),
-    }
-}
-
-/// A member a service takes as a string may be given as JSON.
-fn as_json_string(params: &mut Value, key: &str) {
-    if let Some(v) = params.get_mut(key) {
-        if !v.is_string() && !v.is_null() {
-            *v = Value::String(v.to_string());
-        }
-    }
-}
-
-struct Call {
-    service: &'static str,
-    op: String,
-    path: Vec<(String, String)>,
-    query: Vec<(String, String)>,
-    headers: Vec<(String, String)>,
-    body: Value,
-    raw: Bytes,
-}
-
-impl Call {
-    fn new(service: &'static str, op: &str, body: Value) -> Self {
-        Call {
-            service,
-            op: op.to_string(),
-            path: Vec::new(),
-            query: Vec::new(),
-            headers: Vec::new(),
-            body,
-            raw: Bytes::new(),
-        }
-    }
-}
-
-fn required(params: &Value, key: &str) -> Result<String, WorkflowError> {
-    params[key].as_str().map(str::to_string).ok_or_else(|| {
-        invalid_parameters(format!("The field \"{key}\" is required but was missing"))
-    })
-}
-
-fn lambda_call(function: &str, payload: Value) -> Call {
-    let raw = Bytes::from(payload.to_string());
-    let mut c = Call::new("lambda", "Invoke", payload);
-    c.path.push(("FunctionName".into(), function.into()));
-    c.raw = raw;
-    c
-}
-
-/// REST operations take members in the path, query and body.
-fn rest_call(service: &SdkService, api: &str, p: &Value) -> Result<Call, WorkflowError> {
-    match (service.service, api) {
-        ("lambda", "Invoke") => {
-            let mut c = lambda_call(&required(p, "FunctionName")?, p["Payload"].clone());
-            if let Some(q) = p["Qualifier"].as_str() {
-                c.query.push(("Qualifier".into(), q.into()));
-            }
-            Ok(c)
-        }
-        _ => {
-            let (bucket, key) = (required(p, "Bucket")?, required(p, "Key")?);
-            let mut c = Call::new("s3", api, Value::Null);
-            c.path.push(("Bucket".into(), bucket));
-            c.path.push(("Key".into(), key));
-            if let Some(body) = p.get("Body") {
-                let text = body
-                    .as_str()
-                    .map_or_else(|| body.to_string(), str::to_string);
-                c.raw = Bytes::from(text);
-            }
-            if let Some(t) = p["ContentType"].as_str() {
-                c.headers.push(("content-type".into(), t.into()));
-            }
-            Ok(c)
-        }
-    }
+fn required_params(c: Result<Call, String>) -> Result<Call, WorkflowError> {
+    c.map_err(invalid_parameters)
 }
 
 impl Runner {
@@ -300,29 +155,13 @@ impl Runner {
         x: &TaskCtx,
         c: Call,
     ) -> Result<Result<OpOutput, CloudError>, WorkflowError> {
-        let (account, region) = location(&x.exec.id);
-        let call = InternalCall {
-            cloud: CloudId::AWS,
-            target: CallTarget::Op {
-                service: c.service.into(),
-                op: c.op,
-                path_params: c.path,
-            },
-            sandbox: x.sandbox.clone(),
+        let who = targets::As {
+            sandbox: &x.sandbox,
             principal: role_principal(&x.exec.role, &x.exec.name, &x.exec.id),
-            scope: Scope::Aws { account, region },
-            query: c.query,
-            headers: c.headers,
-            body: c.body,
-            raw: c.raw,
             origin: origin(&x.exec.id),
             depth: x.exec.depth.saturating_add(1),
         };
-        let invoker = self
-            .host
-            .invoker()
-            .map_err(|e| invalid_parameters(e.message))?;
-        Ok(invoker.call(call).await)
+        Ok(targets::invoke(&self.host, who, &x.exec.id, c).await)
     }
 
     async fn invoke_lambda(
@@ -365,14 +204,14 @@ impl Runner {
         let token = pattern == "token";
         if task["family"] == "lambda" {
             let (payload, _) = self
-                .invoke_lambda(x, lambda_call(text("resource"), input))
+                .invoke_lambda(x, targets::lambda_call(text("resource"), &input))
                 .await?;
             return Ok(TaskPoll::Done(Ok(payload)));
         }
         if !input.is_object() {
             return Err(invalid_parameters("Parameters must be a JSON object"));
         }
-        let mut params = input;
+        let params = input;
         let sdk = task["sdk"] == true;
         let service = text("service");
         let entry = SERVICES.iter().find(|s| match sdk {
@@ -400,11 +239,7 @@ impl Runner {
 
         if entry.service == "lambda" {
             // The optimized integration answers with the invocation's metadata.
-            let mut call = rest_call(entry, "Invoke", &params)?;
-            if let Some(kind) = params["InvocationType"].as_str() {
-                call.headers
-                    .push(("x-amz-invocation-type".into(), kind.into()));
-            }
+            let call = required_params(mcle_cloud_aws::sdkops::call(entry, "Invoke", params))?;
             let (payload, out) = self.invoke_lambda(x, call).await?;
             let version = out
                 .headers
@@ -417,31 +252,7 @@ impl Runner {
             return Ok(self.answered(token, sdk, result));
         }
 
-        let call = match entry.service {
-            "s3" => rest_call(entry, api, &params)?,
-            "sns" => {
-                if api == "Publish" {
-                    as_json_string(&mut params, "Message");
-                }
-                Call::new("sns", api, stringify(&params))
-            }
-            "sfn" => {
-                as_json_string(&mut params, "Input");
-                as_json_string(&mut params, "Output");
-                Call::new("sfn", api, recase(&params, false))
-            }
-            s => {
-                if api == "SendMessage" {
-                    as_json_string(&mut params, "MessageBody");
-                }
-                if api == "PutEvents" {
-                    for e in params["Entries"].as_array_mut().into_iter().flatten() {
-                        as_json_string(e, "Detail");
-                    }
-                }
-                Call::new(s, api, params.clone())
-            }
-        };
+        let call = required_params(mcle_cloud_aws::sdkops::call(entry, api, params))?;
         let out = match self.call(x, call).await? {
             Ok(o) => o,
             Err(e) => return Err(task_error(prefix, &e)),
@@ -540,18 +351,7 @@ impl Runner {
 }
 
 pub fn origin(execution_arn: &str) -> ResourceId {
-    let (account, region) = location(execution_arn);
-    ResourceId::Arn {
-        partition: "aws".into(),
-        service: "states".into(),
-        region,
-        account,
-        resource: execution_arn
-            .splitn(6, ':')
-            .nth(5)
-            .unwrap_or_default()
-            .into(),
-    }
+    targets::resource_id(execution_arn)
 }
 
 #[async_trait::async_trait]

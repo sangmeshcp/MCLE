@@ -110,6 +110,7 @@ const fn op(name: &'static str, resource: ResourceExtractor) -> OpMeta {
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     }
 }
 

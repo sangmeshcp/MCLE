@@ -59,6 +59,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "create_environment",
@@ -70,6 +71,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "create_feature",
@@ -81,6 +83,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "create_property",
@@ -92,6 +95,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "create_segment",
@@ -103,6 +107,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "delete_collection",
@@ -114,6 +119,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "delete_environment",
@@ -125,6 +131,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "delete_feature",
@@ -138,6 +145,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "delete_property",
@@ -151,6 +159,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "delete_segment",
@@ -162,6 +171,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_collection",
@@ -173,6 +183,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_config",
@@ -184,6 +195,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_environment",
@@ -195,6 +207,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_feature",
@@ -208,6 +221,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_property",
@@ -221,6 +235,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_segment",
@@ -232,6 +247,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "list_collections",
@@ -243,6 +259,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "list_environments",
@@ -254,6 +271,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "list_features",
@@ -265,6 +283,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "list_properties",
@@ -276,6 +295,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "list_segments",
@@ -287,6 +307,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "toggle_feature",
@@ -300,6 +321,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "update_collection",
@@ -311,6 +333,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "update_environment",
@@ -322,6 +345,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "update_feature",
@@ -335,6 +359,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "update_feature_values",
@@ -348,6 +373,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "update_property",
@@ -361,6 +387,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "update_property_values",
@@ -374,6 +401,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "update_segment",
@@ -385,6 +413,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

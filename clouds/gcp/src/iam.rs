@@ -196,6 +196,8 @@ fn role_permissions(role: &str) -> Option<&'static [&'static str]> {
     Some(match role {
         "roles/owner" | "roles/editor" => &["*"],
         "roles/viewer" => &["*.get", "*.list", "*.getIamPolicy"],
+        "roles/aiplatform.admin" => &["aiplatform.*"],
+        "roles/aiplatform.user" => &["aiplatform.endpoints.predict"],
         "roles/secretmanager.admin" => &["secretmanager.*"],
         "roles/secretmanager.secretAccessor" => &["secretmanager.versions.access"],
         "roles/secretmanager.viewer" => &[

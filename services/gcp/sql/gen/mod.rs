@@ -131,6 +131,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.backupRuns.get",
@@ -144,6 +145,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.backupRuns.insert",
@@ -155,6 +157,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.backupRuns.list",
@@ -166,6 +169,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.backups.createBackup",
@@ -177,6 +181,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.backups.deleteBackup",
@@ -188,6 +193,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.backups.getBackup",
@@ -199,6 +205,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.backups.listBackups",
@@ -210,6 +217,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.backups.updateBackup",
@@ -221,6 +229,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.blueGreenDeployments.create",
@@ -232,6 +241,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.blueGreenDeployments.delete",
@@ -243,6 +253,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.blueGreenDeployments.get",
@@ -254,6 +265,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.blueGreenDeployments.list",
@@ -265,6 +277,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.blueGreenDeployments.switchover",
@@ -276,6 +289,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.connect.generateEphemeral",
@@ -287,6 +301,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.connect.get",
@@ -298,6 +313,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.connect.resolve",
@@ -309,6 +325,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.customerManagedCertificates.delete",
@@ -320,6 +337,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.customerManagedCertificates.list",
@@ -331,6 +349,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.customerManagedCertificates.update",
@@ -342,6 +361,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.databases.delete",
@@ -353,6 +373,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.databases.get",
@@ -364,6 +385,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.databases.insert",
@@ -375,6 +397,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.databases.list",
@@ -386,6 +409,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.databases.patch",
@@ -397,6 +421,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.databases.update",
@@ -408,6 +433,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.flags.list",
@@ -419,6 +445,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.instances.ListEntraIdCertificates",
@@ -430,6 +457,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.instances.ListServerCertificates",
@@ -441,6 +469,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.instances.RotateEntraIdCertificate",
@@ -452,6 +481,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.instances.RotateServerCertificate",
@@ -463,6 +493,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.instances.acquireSsrsLease",
@@ -474,6 +505,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.instances.addEntraIdCertificate",
@@ -485,6 +517,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.instances.addServerCa",
@@ -496,6 +529,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.instances.addServerCertificate",
@@ -507,6 +541,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.instances.clone",
@@ -518,6 +553,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.instances.delete",
@@ -529,6 +565,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.instances.demote",
@@ -540,6 +577,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.instances.demoteMaster",
@@ -551,6 +589,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.instances.executeSql",
@@ -562,6 +601,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.instances.executeSqlReadOnly",
@@ -573,6 +613,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.instances.export",
@@ -584,6 +625,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.instances.failover",
@@ -595,6 +637,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.instances.get",
@@ -606,6 +649,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.instances.import",
@@ -617,6 +661,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.instances.insert",
@@ -628,6 +673,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.instances.list",
@@ -639,6 +685,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.instances.listServerCas",
@@ -650,6 +697,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.instances.patch",
@@ -661,6 +709,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.instances.pointInTimeRestore",
@@ -672,6 +721,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.instances.preCheckMajorVersionUpgrade",
@@ -683,6 +733,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.instances.promoteReplica",
@@ -694,6 +745,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.instances.reencrypt",
@@ -705,6 +757,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.instances.releaseSsrsLease",
@@ -716,6 +769,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.instances.resetSslConfig",
@@ -727,6 +781,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.instances.restart",
@@ -738,6 +793,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.instances.restoreBackup",
@@ -749,6 +805,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.instances.rotateServerCa",
@@ -760,6 +817,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.instances.start",
@@ -771,6 +829,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.instances.startReplica",
@@ -782,6 +841,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.instances.stop",
@@ -793,6 +853,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.instances.stopReplica",
@@ -804,6 +865,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.instances.switchover",
@@ -815,6 +877,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.instances.truncateLog",
@@ -826,6 +889,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.instances.update",
@@ -837,6 +901,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.operations.cancel",
@@ -848,6 +913,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.operations.get",
@@ -859,6 +925,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.operations.list",
@@ -870,6 +937,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.projects.instances.getDiskShrinkConfig",
@@ -881,6 +949,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.projects.instances.getLatestRecoveryTime",
@@ -892,6 +961,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.projects.instances.performDiskShrink",
@@ -903,6 +973,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.projects.instances.reconcileNetworking",
@@ -914,6 +985,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.projects.instances.rescheduleMaintenance",
@@ -925,6 +997,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.projects.instances.resetReplicaSize",
@@ -936,6 +1009,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.projects.instances.startExternalSync",
@@ -947,6 +1021,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.projects.instances.verifyExternalSyncSettings",
@@ -958,6 +1033,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.sslCerts.createEphemeral",
@@ -969,6 +1045,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.sslCerts.delete",
@@ -980,6 +1057,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.sslCerts.get",
@@ -991,6 +1069,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.sslCerts.insert",
@@ -1002,6 +1081,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.sslCerts.list",
@@ -1013,6 +1093,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.tiers.list",
@@ -1024,6 +1105,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.users.delete",
@@ -1035,6 +1117,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.users.get",
@@ -1048,6 +1131,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.users.insert",
@@ -1059,6 +1143,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.users.list",
@@ -1070,6 +1155,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.users.update",
@@ -1081,6 +1167,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.workloadCaptures.list",
@@ -1092,6 +1179,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.workloadCaptures.start",
@@ -1103,6 +1191,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.workloadCaptures.startReplay",
@@ -1114,6 +1203,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.workloadCaptures.stop",
@@ -1125,6 +1215,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sql.workloadCaptures.stopReplay",
@@ -1136,6 +1227,7 @@ pub static OPS: [OpMeta; 92] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

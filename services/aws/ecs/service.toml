@@ -75,9 +75,14 @@ resource = "template:{resourceArn}"
 crud = "cluster:update"
 level = "L2"
 [ops.RegisterTaskDefinition]
-resource = "template:passing ecs-tasks.amazonaws.com {taskRoleArn} {executionRoleArn} for task-definition/{family}:*"
+resource = "template:task-definition/{family}:*"
 crud = "task_definition:create"
 level = "L2"
+permissions = [
+  { action = "ecs:RegisterTaskDefinition" },
+  { action = "iam:PassRole", resource = "{taskRoleArn}", check = "if-sent", context = { "iam:PassedToService" = "ecs-tasks.amazonaws.com" } },
+  { action = "iam:PassRole", resource = "{executionRoleArn}", check = "if-sent", context = { "iam:PassedToService" = "ecs-tasks.amazonaws.com" } },
+]
 [ops.DescribeTaskDefinition]
 resource = "template:task-definition/{taskDefinition}"
 crud = "task_definition:read"
@@ -89,3 +94,19 @@ level = "L2"
 [ops.ListTaskDefinitions]
 crud = "task_definition:list"
 level = "L2"
+
+[ops.RunTask]
+resource = "template:task-definition/{taskDefinition}"
+permissions = [
+  { action = "ecs:RunTask" },
+  { action = "iam:PassRole", resource = "{overrides.taskRoleArn}", check = "if-sent", context = { "iam:PassedToService" = "ecs-tasks.amazonaws.com" } },
+  { action = "iam:PassRole", resource = "{overrides.executionRoleArn}", check = "if-sent", context = { "iam:PassedToService" = "ecs-tasks.amazonaws.com" } },
+]
+
+[ops.StartTask]
+resource = "template:task-definition/{taskDefinition}"
+permissions = [
+  { action = "ecs:StartTask" },
+  { action = "iam:PassRole", resource = "{overrides.taskRoleArn}", check = "if-sent", context = { "iam:PassedToService" = "ecs-tasks.amazonaws.com" } },
+  { action = "iam:PassRole", resource = "{overrides.executionRoleArn}", check = "if-sent", context = { "iam:PassedToService" = "ecs-tasks.amazonaws.com" } },
+]

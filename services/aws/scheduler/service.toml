@@ -1,0 +1,84 @@
+[service]
+cloud = "aws"
+name = "scheduler"
+display = "EventBridge Scheduler"
+tier = "T1"
+engines = ["schedule"]
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+    "Only the UTC time zone is supported: MCLE carries no time zone database.",
+    "A flexible time window is stored but the target is invoked at the start of it.",
+    "ECS and SageMaker pipeline targets and customer KMS keys are rejected.",
+    "A delivery on the wire when state is exported runs again after import (at-least-once).",
+]
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/scheduler.json"
+version = "2021-06-30"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreateSchedule]
+custom = true
+level = "L2"
+resource = "template:schedule/{GroupName}/{Name}"
+
+[ops.UpdateSchedule]
+custom = true
+level = "L2"
+resource = "template:schedule/{GroupName}/{Name}"
+
+[ops.GetSchedule]
+custom = true
+level = "L2"
+resource = "template:schedule/{groupName}/{Name}"
+
+[ops.DeleteSchedule]
+custom = true
+level = "L2"
+resource = "template:schedule/{groupName}/{Name}"
+
+[ops.ListSchedules]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.CreateScheduleGroup]
+custom = true
+level = "L2"
+resource = "template:schedule-group/{Name}"
+
+[ops.GetScheduleGroup]
+custom = true
+level = "L2"
+resource = "template:schedule-group/{Name}"
+
+[ops.DeleteScheduleGroup]
+custom = true
+level = "L2"
+resource = "template:schedule-group/{Name}"
+
+[ops.ListScheduleGroups]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.TagResource]
+custom = true
+level = "L2"
+resource = "path:ResourceArn"
+
+[ops.UntagResource]
+custom = true
+level = "L2"
+resource = "path:ResourceArn"
+
+[ops.ListTagsForResource]
+custom = true
+level = "L2"
+resource = "path:ResourceArn"

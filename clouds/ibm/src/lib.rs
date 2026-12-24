@@ -65,6 +65,8 @@ static RULES: &[DetectionRule] = &[
     DetectionRule::PathPrefix("/logs/v1/"),
     DetectionRule::PathPrefix("/v1/query"),
     DetectionRule::PathPrefix("/prometheus/"),
+    DetectionRule::PathPrefix("/ml/v1/"),
+    DetectionRule::PathPrefix("/v2/spaces/"),
 ];
 
 /// The service a request's host names, e.g. `kms` for `us-south.kms.cloud.ibm.com` and

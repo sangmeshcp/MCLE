@@ -38,6 +38,7 @@ pub static OPS: [OpMeta; 8] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Labels",
@@ -49,6 +50,7 @@ pub static OPS: [OpMeta; 8] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "QueryGet",
@@ -60,6 +62,7 @@ pub static OPS: [OpMeta; 8] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "QueryPost",
@@ -71,6 +74,7 @@ pub static OPS: [OpMeta; 8] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "QueryRangeGet",
@@ -82,6 +86,7 @@ pub static OPS: [OpMeta; 8] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "QueryRangePost",
@@ -93,6 +98,7 @@ pub static OPS: [OpMeta; 8] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RemoteWrite",
@@ -104,6 +110,7 @@ pub static OPS: [OpMeta; 8] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Series",
@@ -115,6 +122,7 @@ pub static OPS: [OpMeta; 8] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
 ];
 

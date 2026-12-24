@@ -1,0 +1,18 @@
+[package]
+name = "mcle-svc-aws-kafka"
+description = "MCLE facade: aws kafka (Amazon MSK)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+async-trait.workspace = true
+mcle-sdk.workspace = true
+mcle-wire-kafka.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+time.workspace = true
+
+[lints]
+workspace = true

@@ -1,8 +1,9 @@
-# verifies(L2): azure/entra: openidConfiguration, openidConfigurationV1, instanceDiscovery, token, tokenV1
+# verifies(L2): azure/entra: openidConfiguration, openidConfigurationV1, instanceDiscovery, token, tokenV1, keys, keysV1
 # verifies(L2): azure/managedidentity: imdsToken, appServiceToken
 import base64
 import json
 
+import jwt
 import pytest
 import requests
 from azure.identity import ClientAssertionCredential, ClientSecretCredential, ManagedIdentityCredential
@@ -73,8 +74,30 @@ def test_v1_endpoints(mcle):
     oidc = requests.get(f"{mcle}/{TENANT}/.well-known/openid-configuration", headers=h).json()
     assert oidc["issuer"] == f"https://sts.windows.net/{TENANT}/"
     assert oidc["token_endpoint"].endswith(f"/{TENANT}/oauth2/token")
+    assert oidc["jwks_uri"].endswith(f"/{TENANT}/discovery/keys")
+    assert requests.get(oidc["jwks_uri"]).json()["keys"][0]["alg"] == "RS256"
     r = requests.post(oidc["token_endpoint"], headers=h, data={
         "grant_type": "client_credentials", "client_id": "app-3", "client_secret": "x",
         "resource": "https://vault.azure.net"}).json()
     assert r["resource"] == "https://vault.azure.net" and int(r["expires_on"]) > 0
     assert claims(r["access_token"])["appid"] == "app-3"
+
+
+def test_access_token_verifies_with_discovered_keys(https, mcle_https):
+    url, bundle = mcle_https
+    oidc = requests.get(f"{url}/{TENANT}/v2.0/.well-known/openid-configuration",
+                        headers={"x-client-sku": "MSAL.Python"}).json()
+    jwks = requests.get(oidc["jwks_uri"]).json()
+    cred = ClientSecretCredential(TENANT, "app-4", "s3cret", authority=url, disable_instance_discovery=True)
+    token = cred.get_token(ARM).token
+    header = jwt.get_unverified_header(token)
+    assert header["alg"] == "RS256"
+    key = jwt.PyJWKSet.from_dict(jwks)[header["kid"]].key
+    c = jwt.decode(token, key, algorithms=["RS256"], audience="https://management.azure.com")
+    assert c["appid"] == "app-4"
+    with pytest.raises(jwt.InvalidAudienceError):
+        jwt.decode(token, key, algorithms=["RS256"], audience="https://vault.azure.net")
+    head, body, sig = token.split(".")
+    other = ("B" if sig[0] == "A" else "A") + sig[1:]
+    with pytest.raises(jwt.InvalidSignatureError):
+        jwt.decode(f"{head}.{body}.{other}", key, algorithms=["RS256"], audience="https://management.azure.com")

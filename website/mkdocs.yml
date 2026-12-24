@@ -76,6 +76,7 @@ nav:
       - Releasing: releasing.md
       - Getting started: getting-started.md
       - Configuration: configuration.md
+      - Permissions: permissions.md
       - Identity: identity.md
       - Testing and CI: testing.md
       - Test libraries: test-libraries.md
@@ -86,7 +87,9 @@ nav:
       - services/index.md
       - Object storage: services/storage.md
       - Messaging and streaming: services/messaging.md
+      - Event connectors: services/connectors.md
       - Email and SMS: services/mail.md
+      - User sign-up and sign-in: services/user-identity.md
       - Functions: services/functions.md
       - Secrets, keys and configuration: services/secrets.md
       - Databases: services/databases.md
@@ -95,6 +98,7 @@ nav:
       - DNS and load balancers: services/networking.md
       - CloudFormation: services/cloudformation.md
       - ARM template deployments: services/arm-deployments.md
+      - Model APIs: services/ai.md
   - Reference:
       - Compatibility: compatibility.md
       - Service status: reference/status.md

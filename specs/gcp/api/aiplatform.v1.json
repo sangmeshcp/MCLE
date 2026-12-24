@@ -1,0 +1,2901 @@
+{
+ "kind": "discovery#restDescription",
+ "discoveryVersion": "v1",
+ "id": "aiplatform:v1",
+ "name": "aiplatform",
+ "version": "v1",
+ "protocol": "rest",
+ "rootUrl": "https://aiplatform.googleapis.com/",
+ "servicePath": "",
+ "basePath": "",
+ "x-mcle-excerpt": "The publisher model methods of the upstream discovery document and the schemas they use, without descriptions",
+ "resources": {
+  "projects": {
+   "resources": {
+    "locations": {
+     "resources": {
+      "publishers": {
+       "resources": {
+        "models": {
+         "methods": {
+          "countTokens": {
+           "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/publishers/{publishersId}/models/{modelsId}:countTokens",
+           "httpMethod": "POST",
+           "id": "aiplatform.projects.locations.publishers.models.countTokens",
+           "parameterOrder": [
+            "endpoint"
+           ],
+           "parameters": {
+            "endpoint": {
+             "location": "path",
+             "pattern": "^projects/[^/]+/locations/[^/]+/publishers/[^/]+/models/[^/]+$",
+             "required": true,
+             "type": "string"
+            }
+           },
+           "path": "v1/{+endpoint}:countTokens",
+           "request": {
+            "$ref": "GoogleCloudAiplatformV1CountTokensRequest"
+           },
+           "response": {
+            "$ref": "GoogleCloudAiplatformV1CountTokensResponse"
+           },
+           "scopes": [
+            "https://www.googleapis.com/auth/cloud-platform"
+           ]
+          },
+          "generateContent": {
+           "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/publishers/{publishersId}/models/{modelsId}:generateContent",
+           "httpMethod": "POST",
+           "id": "aiplatform.projects.locations.publishers.models.generateContent",
+           "parameterOrder": [
+            "model"
+           ],
+           "parameters": {
+            "model": {
+             "location": "path",
+             "pattern": "^projects/[^/]+/locations/[^/]+/publishers/[^/]+/models/[^/]+$",
+             "required": true,
+             "type": "string"
+            }
+           },
+           "path": "v1/{+model}:generateContent",
+           "request": {
+            "$ref": "GoogleCloudAiplatformV1GenerateContentRequest"
+           },
+           "response": {
+            "$ref": "GoogleCloudAiplatformV1GenerateContentResponse"
+           },
+           "scopes": [
+            "https://www.googleapis.com/auth/aiplatform",
+            "https://www.googleapis.com/auth/cloud-platform",
+            "https://www.googleapis.com/auth/cloud-platform.read-only"
+           ]
+          },
+          "predict": {
+           "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/publishers/{publishersId}/models/{modelsId}:predict",
+           "httpMethod": "POST",
+           "id": "aiplatform.projects.locations.publishers.models.predict",
+           "parameterOrder": [
+            "endpoint"
+           ],
+           "parameters": {
+            "endpoint": {
+             "location": "path",
+             "pattern": "^projects/[^/]+/locations/[^/]+/publishers/[^/]+/models/[^/]+$",
+             "required": true,
+             "type": "string"
+            }
+           },
+           "path": "v1/{+endpoint}:predict",
+           "request": {
+            "$ref": "GoogleCloudAiplatformV1PredictRequest"
+           },
+           "response": {
+            "$ref": "GoogleCloudAiplatformV1PredictResponse"
+           },
+           "scopes": [
+            "https://www.googleapis.com/auth/aiplatform",
+            "https://www.googleapis.com/auth/cloud-platform",
+            "https://www.googleapis.com/auth/cloud-platform.read-only"
+           ]
+          },
+          "streamGenerateContent": {
+           "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/publishers/{publishersId}/models/{modelsId}:streamGenerateContent",
+           "httpMethod": "POST",
+           "id": "aiplatform.projects.locations.publishers.models.streamGenerateContent",
+           "parameterOrder": [
+            "model"
+           ],
+           "parameters": {
+            "model": {
+             "location": "path",
+             "pattern": "^projects/[^/]+/locations/[^/]+/publishers/[^/]+/models/[^/]+$",
+             "required": true,
+             "type": "string"
+            }
+           },
+           "path": "v1/{+model}:streamGenerateContent",
+           "request": {
+            "$ref": "GoogleCloudAiplatformV1GenerateContentRequest"
+           },
+           "response": {
+            "$ref": "GoogleCloudAiplatformV1GenerateContentResponse"
+           },
+           "scopes": [
+            "https://www.googleapis.com/auth/aiplatform",
+            "https://www.googleapis.com/auth/cloud-platform",
+            "https://www.googleapis.com/auth/cloud-platform.read-only"
+           ]
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "schemas": {
+  "GoogleCloudAiplatformV1ApiAuth": {
+   "id": "GoogleCloudAiplatformV1ApiAuth",
+   "properties": {
+    "apiKeyConfig": {
+     "$ref": "GoogleCloudAiplatformV1ApiAuthApiKeyConfig"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1ApiAuthApiKeyConfig": {
+   "id": "GoogleCloudAiplatformV1ApiAuthApiKeyConfig",
+   "properties": {
+    "apiKeySecretVersion": {
+     "type": "string"
+    },
+    "apiKeyString": {
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1AudioResponseFormat": {
+   "id": "GoogleCloudAiplatformV1AudioResponseFormat",
+   "properties": {
+    "bitRate": {
+     "format": "int32",
+     "type": "integer"
+    },
+    "delivery": {
+     "enum": [
+      "DELIVERY_UNSPECIFIED",
+      "INLINE",
+      "URI"
+     ],
+     "type": "string"
+    },
+    "mimeType": {
+     "enum": [
+      "MIME_TYPE_UNSPECIFIED",
+      "AUDIO_MP3",
+      "AUDIO_OGG_OPUS",
+      "AUDIO_L16",
+      "AUDIO_WAV",
+      "AUDIO_ALAW",
+      "AUDIO_MULAW"
+     ],
+     "type": "string"
+    },
+    "sampleRate": {
+     "format": "int32",
+     "type": "integer"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1AudioTranscription": {
+   "id": "GoogleCloudAiplatformV1AudioTranscription",
+   "properties": {
+    "speakerLabel": {
+     "type": "string"
+    },
+    "text": {
+     "type": "string"
+    },
+    "words": {
+     "items": {
+      "$ref": "GoogleCloudAiplatformV1AudioTranscriptionWordInfo"
+     },
+     "type": "array"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1AudioTranscriptionConfig": {
+   "id": "GoogleCloudAiplatformV1AudioTranscriptionConfig",
+   "properties": {
+    "adaptationPhrases": {
+     "deprecated": true,
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "customVocabulary": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "diarization": {
+     "type": "boolean"
+    },
+    "languageAuto": {
+     "$ref": "GoogleCloudAiplatformV1AudioTranscriptionConfigLanguageAuto",
+     "deprecated": true
+    },
+    "languageCodes": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "languageHints": {
+     "$ref": "GoogleCloudAiplatformV1AudioTranscriptionConfigLanguageHints",
+     "deprecated": true
+    },
+    "mode": {
+     "enum": [
+      "MODE_UNSPECIFIED",
+      "VERBATIM",
+      "SMART"
+     ],
+     "type": "string"
+    },
+    "sourceText": {
+     "type": "string"
+    },
+    "wordTimestamp": {
+     "type": "boolean"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1AudioTranscriptionConfigLanguageAuto": {
+   "deprecated": true,
+   "id": "GoogleCloudAiplatformV1AudioTranscriptionConfigLanguageAuto",
+   "properties": {},
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1AudioTranscriptionConfigLanguageHints": {
+   "deprecated": true,
+   "id": "GoogleCloudAiplatformV1AudioTranscriptionConfigLanguageHints",
+   "properties": {
+    "languageCodes": {
+     "deprecated": true,
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1AudioTranscriptionWordInfo": {
+   "id": "GoogleCloudAiplatformV1AudioTranscriptionWordInfo",
+   "properties": {
+    "endOffset": {
+     "format": "google-duration",
+     "type": "string"
+    },
+    "startOffset": {
+     "format": "google-duration",
+     "type": "string"
+    },
+    "word": {
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1AuthConfig": {
+   "id": "GoogleCloudAiplatformV1AuthConfig",
+   "properties": {
+    "apiKeyConfig": {
+     "$ref": "GoogleCloudAiplatformV1AuthConfigApiKeyConfig"
+    },
+    "authType": {
+     "enum": [
+      "AUTH_TYPE_UNSPECIFIED",
+      "NO_AUTH",
+      "API_KEY_AUTH",
+      "HTTP_BASIC_AUTH",
+      "GOOGLE_SERVICE_ACCOUNT_AUTH",
+      "OAUTH",
+      "OIDC_AUTH"
+     ],
+     "type": "string"
+    },
+    "googleServiceAccountConfig": {
+     "$ref": "GoogleCloudAiplatformV1AuthConfigGoogleServiceAccountConfig"
+    },
+    "httpBasicAuthConfig": {
+     "$ref": "GoogleCloudAiplatformV1AuthConfigHttpBasicAuthConfig"
+    },
+    "oauthConfig": {
+     "$ref": "GoogleCloudAiplatformV1AuthConfigOauthConfig"
+    },
+    "oidcConfig": {
+     "$ref": "GoogleCloudAiplatformV1AuthConfigOidcConfig"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1AuthConfigApiKeyConfig": {
+   "id": "GoogleCloudAiplatformV1AuthConfigApiKeyConfig",
+   "properties": {
+    "apiKeySecret": {
+     "type": "string"
+    },
+    "apiKeyString": {
+     "type": "string"
+    },
+    "httpElementLocation": {
+     "enum": [
+      "HTTP_IN_UNSPECIFIED",
+      "HTTP_IN_QUERY",
+      "HTTP_IN_HEADER",
+      "HTTP_IN_PATH",
+      "HTTP_IN_BODY",
+      "HTTP_IN_COOKIE"
+     ],
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1AuthConfigGoogleServiceAccountConfig": {
+   "id": "GoogleCloudAiplatformV1AuthConfigGoogleServiceAccountConfig",
+   "properties": {
+    "serviceAccount": {
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1AuthConfigHttpBasicAuthConfig": {
+   "id": "GoogleCloudAiplatformV1AuthConfigHttpBasicAuthConfig",
+   "properties": {
+    "credentialSecret": {
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1AuthConfigOauthConfig": {
+   "id": "GoogleCloudAiplatformV1AuthConfigOauthConfig",
+   "properties": {
+    "accessToken": {
+     "type": "string"
+    },
+    "serviceAccount": {
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1AuthConfigOidcConfig": {
+   "id": "GoogleCloudAiplatformV1AuthConfigOidcConfig",
+   "properties": {
+    "idToken": {
+     "type": "string"
+    },
+    "serviceAccount": {
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1Blob": {
+   "id": "GoogleCloudAiplatformV1Blob",
+   "properties": {
+    "data": {
+     "format": "byte",
+     "type": "string"
+    },
+    "displayName": {
+     "type": "string"
+    },
+    "mimeType": {
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1Candidate": {
+   "id": "GoogleCloudAiplatformV1Candidate",
+   "properties": {
+    "avgLogprobs": {
+     "format": "double",
+     "readOnly": true,
+     "type": "number"
+    },
+    "citationMetadata": {
+     "$ref": "GoogleCloudAiplatformV1CitationMetadata",
+     "readOnly": true
+    },
+    "content": {
+     "$ref": "GoogleCloudAiplatformV1Content",
+     "readOnly": true
+    },
+    "continuationToken": {
+     "format": "byte",
+     "readOnly": true,
+     "type": "string"
+    },
+    "finishMessage": {
+     "readOnly": true,
+     "type": "string"
+    },
+    "finishReason": {
+     "enum": [
+      "FINISH_REASON_UNSPECIFIED",
+      "STOP",
+      "MAX_TOKENS",
+      "SAFETY",
+      "RECITATION",
+      "OTHER",
+      "BLOCKLIST",
+      "PROHIBITED_CONTENT",
+      "SPII",
+      "MALFORMED_FUNCTION_CALL",
+      "MODEL_ARMOR",
+      "IMAGE_SAFETY",
+      "IMAGE_PROHIBITED_CONTENT",
+      "IMAGE_RECITATION",
+      "IMAGE_OTHER",
+      "UNEXPECTED_TOOL_CALL",
+      "NO_IMAGE",
+      "MALFORMED_RESPONSE",
+      "CONTINUATION",
+      "TOO_MANY_TOOL_CALLS"
+     ],
+     "readOnly": true,
+     "type": "string"
+    },
+    "groundingMetadata": {
+     "$ref": "GoogleCloudAiplatformV1GroundingMetadata",
+     "readOnly": true
+    },
+    "index": {
+     "format": "int32",
+     "readOnly": true,
+     "type": "integer"
+    },
+    "logprobsResult": {
+     "$ref": "GoogleCloudAiplatformV1LogprobsResult",
+     "readOnly": true
+    },
+    "safetyRatings": {
+     "items": {
+      "$ref": "GoogleCloudAiplatformV1SafetyRating"
+     },
+     "readOnly": true,
+     "type": "array"
+    },
+    "urlContextMetadata": {
+     "$ref": "GoogleCloudAiplatformV1UrlContextMetadata",
+     "readOnly": true
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1Citation": {
+   "id": "GoogleCloudAiplatformV1Citation",
+   "properties": {
+    "endIndex": {
+     "format": "int32",
+     "readOnly": true,
+     "type": "integer"
+    },
+    "license": {
+     "readOnly": true,
+     "type": "string"
+    },
+    "publicationDate": {
+     "$ref": "GoogleTypeDate",
+     "readOnly": true
+    },
+    "startIndex": {
+     "format": "int32",
+     "readOnly": true,
+     "type": "integer"
+    },
+    "title": {
+     "readOnly": true,
+     "type": "string"
+    },
+    "uri": {
+     "readOnly": true,
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1CitationMetadata": {
+   "id": "GoogleCloudAiplatformV1CitationMetadata",
+   "properties": {
+    "citations": {
+     "items": {
+      "$ref": "GoogleCloudAiplatformV1Citation"
+     },
+     "readOnly": true,
+     "type": "array"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1CodeExecutionResult": {
+   "id": "GoogleCloudAiplatformV1CodeExecutionResult",
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "outcome": {
+     "enum": [
+      "OUTCOME_UNSPECIFIED",
+      "OUTCOME_OK",
+      "OUTCOME_FAILED",
+      "OUTCOME_DEADLINE_EXCEEDED"
+     ],
+     "type": "string"
+    },
+    "output": {
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1Content": {
+   "id": "GoogleCloudAiplatformV1Content",
+   "properties": {
+    "parts": {
+     "items": {
+      "$ref": "GoogleCloudAiplatformV1Part"
+     },
+     "type": "array"
+    },
+    "role": {
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1CountTokensRequest": {
+   "id": "GoogleCloudAiplatformV1CountTokensRequest",
+   "properties": {
+    "contents": {
+     "items": {
+      "$ref": "GoogleCloudAiplatformV1Content"
+     },
+     "type": "array"
+    },
+    "generationConfig": {
+     "$ref": "GoogleCloudAiplatformV1GenerationConfig"
+    },
+    "instances": {
+     "items": {
+      "type": "any"
+     },
+     "type": "array"
+    },
+    "model": {
+     "type": "string"
+    },
+    "systemInstruction": {
+     "$ref": "GoogleCloudAiplatformV1Content"
+    },
+    "tools": {
+     "items": {
+      "$ref": "GoogleCloudAiplatformV1Tool"
+     },
+     "type": "array"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1CountTokensResponse": {
+   "id": "GoogleCloudAiplatformV1CountTokensResponse",
+   "properties": {
+    "promptTokensDetails": {
+     "items": {
+      "$ref": "GoogleCloudAiplatformV1ModalityTokenCount"
+     },
+     "readOnly": true,
+     "type": "array"
+    },
+    "totalBillableCharacters": {
+     "format": "int32",
+     "type": "integer"
+    },
+    "totalTokens": {
+     "format": "int32",
+     "type": "integer"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1DynamicRetrievalConfig": {
+   "id": "GoogleCloudAiplatformV1DynamicRetrievalConfig",
+   "properties": {
+    "dynamicThreshold": {
+     "format": "float",
+     "type": "number"
+    },
+    "mode": {
+     "enum": [
+      "MODE_UNSPECIFIED",
+      "MODE_DYNAMIC"
+     ],
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1EnterpriseWebSearch": {
+   "id": "GoogleCloudAiplatformV1EnterpriseWebSearch",
+   "properties": {
+    "blockingConfidence": {
+     "enum": [
+      "PHISH_BLOCK_THRESHOLD_UNSPECIFIED",
+      "BLOCK_LOW_AND_ABOVE",
+      "BLOCK_MEDIUM_AND_ABOVE",
+      "BLOCK_HIGH_AND_ABOVE",
+      "BLOCK_HIGHER_AND_ABOVE",
+      "BLOCK_VERY_HIGH_AND_ABOVE",
+      "BLOCK_ONLY_EXTREMELY_HIGH"
+     ],
+     "type": "string"
+    },
+    "excludeDomains": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1ExecutableCode": {
+   "id": "GoogleCloudAiplatformV1ExecutableCode",
+   "properties": {
+    "code": {
+     "type": "string"
+    },
+    "id": {
+     "type": "string"
+    },
+    "language": {
+     "enum": [
+      "LANGUAGE_UNSPECIFIED",
+      "PYTHON"
+     ],
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1ExternalApi": {
+   "id": "GoogleCloudAiplatformV1ExternalApi",
+   "properties": {
+    "apiAuth": {
+     "$ref": "GoogleCloudAiplatformV1ApiAuth",
+     "deprecated": true
+    },
+    "apiSpec": {
+     "enum": [
+      "API_SPEC_UNSPECIFIED",
+      "SIMPLE_SEARCH",
+      "ELASTIC_SEARCH"
+     ],
+     "type": "string"
+    },
+    "authConfig": {
+     "$ref": "GoogleCloudAiplatformV1AuthConfig"
+    },
+    "elasticSearchParams": {
+     "$ref": "GoogleCloudAiplatformV1ExternalApiElasticSearchParams"
+    },
+    "endpoint": {
+     "type": "string"
+    },
+    "simpleSearchParams": {
+     "$ref": "GoogleCloudAiplatformV1ExternalApiSimpleSearchParams"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1ExternalApiElasticSearchParams": {
+   "id": "GoogleCloudAiplatformV1ExternalApiElasticSearchParams",
+   "properties": {
+    "index": {
+     "type": "string"
+    },
+    "numHits": {
+     "format": "int32",
+     "type": "integer"
+    },
+    "searchTemplate": {
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1ExternalApiSimpleSearchParams": {
+   "id": "GoogleCloudAiplatformV1ExternalApiSimpleSearchParams",
+   "properties": {},
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1FileData": {
+   "id": "GoogleCloudAiplatformV1FileData",
+   "properties": {
+    "displayName": {
+     "type": "string"
+    },
+    "fileUri": {
+     "type": "string"
+    },
+    "mimeType": {
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1FunctionCall": {
+   "id": "GoogleCloudAiplatformV1FunctionCall",
+   "properties": {
+    "args": {
+     "additionalProperties": {
+      "type": "any"
+     },
+     "type": "object"
+    },
+    "id": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "partialArgs": {
+     "items": {
+      "$ref": "GoogleCloudAiplatformV1PartialArg"
+     },
+     "type": "array"
+    },
+    "willContinue": {
+     "type": "boolean"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1FunctionCallingConfig": {
+   "id": "GoogleCloudAiplatformV1FunctionCallingConfig",
+   "properties": {
+    "allowedFunctionNames": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "mode": {
+     "enum": [
+      "MODE_UNSPECIFIED",
+      "AUTO",
+      "ANY",
+      "NONE",
+      "VALIDATED"
+     ],
+     "type": "string"
+    },
+    "streamFunctionCallArguments": {
+     "type": "boolean"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1FunctionDeclaration": {
+   "id": "GoogleCloudAiplatformV1FunctionDeclaration",
+   "properties": {
+    "behavior": {
+     "enum": [
+      "UNSPECIFIED",
+      "BLOCKING",
+      "NON_BLOCKING"
+     ],
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "parameters": {
+     "$ref": "GoogleCloudAiplatformV1Schema"
+    },
+    "parametersJsonSchema": {
+     "type": "any"
+    },
+    "response": {
+     "$ref": "GoogleCloudAiplatformV1Schema"
+    },
+    "responseJsonSchema": {
+     "type": "any"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1FunctionResponse": {
+   "id": "GoogleCloudAiplatformV1FunctionResponse",
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "parts": {
+     "items": {
+      "$ref": "GoogleCloudAiplatformV1FunctionResponsePart"
+     },
+     "type": "array"
+    },
+    "response": {
+     "additionalProperties": {
+      "type": "any"
+     },
+     "type": "object"
+    },
+    "scheduling": {
+     "enum": [
+      "SCHEDULING_UNSPECIFIED",
+      "SILENT",
+      "WHEN_IDLE",
+      "INTERRUPT"
+     ],
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1FunctionResponseBlob": {
+   "id": "GoogleCloudAiplatformV1FunctionResponseBlob",
+   "properties": {
+    "data": {
+     "format": "byte",
+     "type": "string"
+    },
+    "displayName": {
+     "type": "string"
+    },
+    "mimeType": {
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1FunctionResponseFileData": {
+   "id": "GoogleCloudAiplatformV1FunctionResponseFileData",
+   "properties": {
+    "displayName": {
+     "type": "string"
+    },
+    "fileUri": {
+     "type": "string"
+    },
+    "mimeType": {
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1FunctionResponsePart": {
+   "id": "GoogleCloudAiplatformV1FunctionResponsePart",
+   "properties": {
+    "fileData": {
+     "$ref": "GoogleCloudAiplatformV1FunctionResponseFileData"
+    },
+    "inlineData": {
+     "$ref": "GoogleCloudAiplatformV1FunctionResponseBlob"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1GenerateContentRequest": {
+   "id": "GoogleCloudAiplatformV1GenerateContentRequest",
+   "properties": {
+    "cachedContent": {
+     "type": "string"
+    },
+    "contents": {
+     "items": {
+      "$ref": "GoogleCloudAiplatformV1Content"
+     },
+     "type": "array"
+    },
+    "continuationToken": {
+     "format": "byte",
+     "type": "string"
+    },
+    "generationConfig": {
+     "$ref": "GoogleCloudAiplatformV1GenerationConfig"
+    },
+    "labels": {
+     "additionalProperties": {
+      "type": "string"
+     },
+     "type": "object"
+    },
+    "modelArmorConfig": {
+     "$ref": "GoogleCloudAiplatformV1ModelArmorConfig"
+    },
+    "outputConfig": {
+     "$ref": "GoogleCloudAiplatformV1GenerateContentRequestOutputConfig"
+    },
+    "safetySettings": {
+     "items": {
+      "$ref": "GoogleCloudAiplatformV1SafetySetting"
+     },
+     "type": "array"
+    },
+    "systemInstruction": {
+     "$ref": "GoogleCloudAiplatformV1Content"
+    },
+    "toolConfig": {
+     "$ref": "GoogleCloudAiplatformV1ToolConfig"
+    },
+    "tools": {
+     "items": {
+      "$ref": "GoogleCloudAiplatformV1Tool"
+     },
+     "type": "array"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1GenerateContentRequestOutputConfig": {
+   "id": "GoogleCloudAiplatformV1GenerateContentRequestOutputConfig",
+   "properties": {
+    "outputUriPrefix": {
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1GenerateContentResponse": {
+   "id": "GoogleCloudAiplatformV1GenerateContentResponse",
+   "properties": {
+    "candidates": {
+     "items": {
+      "$ref": "GoogleCloudAiplatformV1Candidate"
+     },
+     "readOnly": true,
+     "type": "array"
+    },
+    "createTime": {
+     "format": "google-datetime",
+     "readOnly": true,
+     "type": "string"
+    },
+    "modelVersion": {
+     "readOnly": true,
+     "type": "string"
+    },
+    "promptFeedback": {
+     "$ref": "GoogleCloudAiplatformV1GenerateContentResponsePromptFeedback",
+     "readOnly": true
+    },
+    "responseId": {
+     "readOnly": true,
+     "type": "string"
+    },
+    "usageMetadata": {
+     "$ref": "GoogleCloudAiplatformV1GenerateContentResponseUsageMetadata"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1GenerateContentResponsePromptFeedback": {
+   "id": "GoogleCloudAiplatformV1GenerateContentResponsePromptFeedback",
+   "properties": {
+    "blockReason": {
+     "enum": [
+      "BLOCKED_REASON_UNSPECIFIED",
+      "SAFETY",
+      "OTHER",
+      "BLOCKLIST",
+      "PROHIBITED_CONTENT",
+      "MODEL_ARMOR",
+      "IMAGE_SAFETY",
+      "JAILBREAK"
+     ],
+     "readOnly": true,
+     "type": "string"
+    },
+    "blockReasonMessage": {
+     "readOnly": true,
+     "type": "string"
+    },
+    "safetyRatings": {
+     "items": {
+      "$ref": "GoogleCloudAiplatformV1SafetyRating"
+     },
+     "readOnly": true,
+     "type": "array"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1GenerateContentResponseUsageMetadata": {
+   "id": "GoogleCloudAiplatformV1GenerateContentResponseUsageMetadata",
+   "properties": {
+    "cacheTokensDetails": {
+     "items": {
+      "$ref": "GoogleCloudAiplatformV1ModalityTokenCount"
+     },
+     "readOnly": true,
+     "type": "array"
+    },
+    "cachedContentTokenCount": {
+     "format": "int32",
+     "readOnly": true,
+     "type": "integer"
+    },
+    "candidatesTokenCount": {
+     "format": "int32",
+     "type": "integer"
+    },
+    "candidatesTokensDetails": {
+     "items": {
+      "$ref": "GoogleCloudAiplatformV1ModalityTokenCount"
+     },
+     "readOnly": true,
+     "type": "array"
+    },
+    "promptTokenCount": {
+     "format": "int32",
+     "type": "integer"
+    },
+    "promptTokensDetails": {
+     "items": {
+      "$ref": "GoogleCloudAiplatformV1ModalityTokenCount"
+     },
+     "readOnly": true,
+     "type": "array"
+    },
+    "thoughtsTokenCount": {
+     "format": "int32",
+     "readOnly": true,
+     "type": "integer"
+    },
+    "toolUsePromptTokenCount": {
+     "format": "int32",
+     "readOnly": true,
+     "type": "integer"
+    },
+    "toolUsePromptTokensDetails": {
+     "items": {
+      "$ref": "GoogleCloudAiplatformV1ModalityTokenCount"
+     },
+     "readOnly": true,
+     "type": "array"
+    },
+    "totalTokenCount": {
+     "format": "int32",
+     "type": "integer"
+    },
+    "trafficType": {
+     "enum": [
+      "TRAFFIC_TYPE_UNSPECIFIED",
+      "ON_DEMAND",
+      "ON_DEMAND_PRIORITY",
+      "ON_DEMAND_FLEX",
+      "ON_DEMAND_OFFPEAK",
+      "PROVISIONED_THROUGHPUT"
+     ],
+     "readOnly": true,
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1GenerationConfig": {
+   "id": "GoogleCloudAiplatformV1GenerationConfig",
+   "properties": {
+    "audioTimestamp": {
+     "type": "boolean"
+    },
+    "audioTranscriptionConfig": {
+     "$ref": "GoogleCloudAiplatformV1AudioTranscriptionConfig"
+    },
+    "candidateCount": {
+     "format": "int32",
+     "type": "integer"
+    },
+    "enableAffectiveDialog": {
+     "type": "boolean"
+    },
+    "frequencyPenalty": {
+     "format": "float",
+     "type": "number"
+    },
+    "imageConfig": {
+     "$ref": "GoogleCloudAiplatformV1ImageConfig",
+     "deprecated": true
+    },
+    "logprobs": {
+     "format": "int32",
+     "type": "integer"
+    },
+    "maxOutputTokens": {
+     "format": "int32",
+     "type": "integer"
+    },
+    "mediaResolution": {
+     "enum": [
+      "MEDIA_RESOLUTION_UNSPECIFIED",
+      "MEDIA_RESOLUTION_LOW",
+      "MEDIA_RESOLUTION_MEDIUM",
+      "MEDIA_RESOLUTION_HIGH"
+     ],
+     "type": "string"
+    },
+    "presencePenalty": {
+     "format": "float",
+     "type": "number"
+    },
+    "responseFormat": {
+     "items": {
+      "$ref": "GoogleCloudAiplatformV1ResponseFormat"
+     },
+     "type": "array"
+    },
+    "responseJsonSchema": {
+     "deprecated": true,
+     "type": "any"
+    },
+    "responseLogprobs": {
+     "type": "boolean"
+    },
+    "responseMimeType": {
+     "deprecated": true,
+     "type": "string"
+    },
+    "responseModalities": {
+     "items": {
+      "enum": [
+       "MODALITY_UNSPECIFIED",
+       "TEXT",
+       "IMAGE",
+       "AUDIO",
+       "VIDEO"
+      ],
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "responseSchema": {
+     "$ref": "GoogleCloudAiplatformV1Schema",
+     "deprecated": true
+    },
+    "routingConfig": {
+     "$ref": "GoogleCloudAiplatformV1GenerationConfigRoutingConfig"
+    },
+    "seed": {
+     "format": "int32",
+     "type": "integer"
+    },
+    "speechConfig": {
+     "$ref": "GoogleCloudAiplatformV1SpeechConfig"
+    },
+    "stopSequences": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "temperature": {
+     "format": "float",
+     "type": "number"
+    },
+    "thinkingConfig": {
+     "$ref": "GoogleCloudAiplatformV1GenerationConfigThinkingConfig"
+    },
+    "topK": {
+     "format": "float",
+     "type": "number"
+    },
+    "topP": {
+     "format": "float",
+     "type": "number"
+    },
+    "translationConfig": {
+     "$ref": "GoogleCloudAiplatformV1TranslationConfig"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1GenerationConfigRoutingConfig": {
+   "id": "GoogleCloudAiplatformV1GenerationConfigRoutingConfig",
+   "properties": {
+    "autoMode": {
+     "$ref": "GoogleCloudAiplatformV1GenerationConfigRoutingConfigAutoRoutingMode"
+    },
+    "manualMode": {
+     "$ref": "GoogleCloudAiplatformV1GenerationConfigRoutingConfigManualRoutingMode"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1GenerationConfigRoutingConfigAutoRoutingMode": {
+   "id": "GoogleCloudAiplatformV1GenerationConfigRoutingConfigAutoRoutingMode",
+   "properties": {
+    "modelRoutingPreference": {
+     "enum": [
+      "UNKNOWN",
+      "PRIORITIZE_QUALITY",
+      "BALANCED",
+      "PRIORITIZE_COST"
+     ],
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1GenerationConfigRoutingConfigManualRoutingMode": {
+   "id": "GoogleCloudAiplatformV1GenerationConfigRoutingConfigManualRoutingMode",
+   "properties": {
+    "modelName": {
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1GenerationConfigThinkingConfig": {
+   "id": "GoogleCloudAiplatformV1GenerationConfigThinkingConfig",
+   "properties": {
+    "includeThoughts": {
+     "type": "boolean"
+    },
+    "thinkingBudget": {
+     "format": "int32",
+     "type": "integer"
+    },
+    "thinkingLevel": {
+     "enum": [
+      "THINKING_LEVEL_UNSPECIFIED",
+      "LOW",
+      "MEDIUM",
+      "HIGH",
+      "MINIMAL",
+      "XHIGH"
+     ],
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1GoogleMaps": {
+   "id": "GoogleCloudAiplatformV1GoogleMaps",
+   "properties": {
+    "enableWidget": {
+     "deprecated": true,
+     "type": "boolean"
+    },
+    "groundingTypes": {
+     "$ref": "GoogleCloudAiplatformV1GoogleMapsGroundingTypes"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1GoogleMapsGroundingTypes": {
+   "id": "GoogleCloudAiplatformV1GoogleMapsGroundingTypes",
+   "properties": {
+    "places": {
+     "$ref": "GoogleCloudAiplatformV1GoogleMapsPlaces"
+    },
+    "routing": {
+     "$ref": "GoogleCloudAiplatformV1GoogleMapsRouting"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1GoogleMapsPlaces": {
+   "id": "GoogleCloudAiplatformV1GoogleMapsPlaces",
+   "properties": {},
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1GoogleMapsRouting": {
+   "id": "GoogleCloudAiplatformV1GoogleMapsRouting",
+   "properties": {},
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1GoogleSearchRetrieval": {
+   "id": "GoogleCloudAiplatformV1GoogleSearchRetrieval",
+   "properties": {
+    "dynamicRetrievalConfig": {
+     "$ref": "GoogleCloudAiplatformV1DynamicRetrievalConfig"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1GroundingChunk": {
+   "id": "GoogleCloudAiplatformV1GroundingChunk",
+   "properties": {
+    "image": {
+     "$ref": "GoogleCloudAiplatformV1GroundingChunkImage"
+    },
+    "maps": {
+     "$ref": "GoogleCloudAiplatformV1GroundingChunkMaps"
+    },
+    "retrievedContext": {
+     "$ref": "GoogleCloudAiplatformV1GroundingChunkRetrievedContext"
+    },
+    "web": {
+     "$ref": "GoogleCloudAiplatformV1GroundingChunkWeb"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1GroundingChunkImage": {
+   "id": "GoogleCloudAiplatformV1GroundingChunkImage",
+   "properties": {
+    "domain": {
+     "type": "string"
+    },
+    "imageUri": {
+     "type": "string"
+    },
+    "sourceUri": {
+     "type": "string"
+    },
+    "title": {
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1GroundingChunkMaps": {
+   "id": "GoogleCloudAiplatformV1GroundingChunkMaps",
+   "properties": {
+    "placeAnswerSources": {
+     "$ref": "GoogleCloudAiplatformV1GroundingChunkMapsPlaceAnswerSources"
+    },
+    "placeId": {
+     "type": "string"
+    },
+    "route": {
+     "$ref": "GoogleCloudAiplatformV1GroundingChunkMapsRoute",
+     "readOnly": true
+    },
+    "text": {
+     "type": "string"
+    },
+    "title": {
+     "type": "string"
+    },
+    "uri": {
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1GroundingChunkMapsPlaceAnswerSources": {
+   "id": "GoogleCloudAiplatformV1GroundingChunkMapsPlaceAnswerSources",
+   "properties": {
+    "reviewSnippets": {
+     "items": {
+      "$ref": "GoogleCloudAiplatformV1GroundingChunkMapsPlaceAnswerSourcesReviewSnippet"
+     },
+     "type": "array"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1GroundingChunkMapsPlaceAnswerSourcesReviewSnippet": {
+   "id": "GoogleCloudAiplatformV1GroundingChunkMapsPlaceAnswerSourcesReviewSnippet",
+   "properties": {
+    "googleMapsUri": {
+     "type": "string"
+    },
+    "reviewId": {
+     "type": "string"
+    },
+    "title": {
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1GroundingChunkMapsRoute": {
+   "id": "GoogleCloudAiplatformV1GroundingChunkMapsRoute",
+   "properties": {
+    "distanceMeters": {
+     "format": "int32",
+     "type": "integer"
+    },
+    "duration": {
+     "format": "google-duration",
+     "type": "string"
+    },
+    "encodedPolyline": {
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1GroundingChunkRetrievedContext": {
+   "id": "GoogleCloudAiplatformV1GroundingChunkRetrievedContext",
+   "properties": {
+    "documentName": {
+     "readOnly": true,
+     "type": "string"
+    },
+    "ragChunk": {
+     "$ref": "GoogleCloudAiplatformV1RagChunk"
+    },
+    "text": {
+     "type": "string"
+    },
+    "title": {
+     "type": "string"
+    },
+    "uri": {
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1GroundingChunkWeb": {
+   "id": "GoogleCloudAiplatformV1GroundingChunkWeb",
+   "properties": {
+    "domain": {
+     "type": "string"
+    },
+    "title": {
+     "type": "string"
+    },
+    "uri": {
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1GroundingMetadata": {
+   "id": "GoogleCloudAiplatformV1GroundingMetadata",
+   "properties": {
+    "googleMapsWidgetContextToken": {
+     "deprecated": true,
+     "readOnly": true,
+     "type": "string"
+    },
+    "groundingChunks": {
+     "items": {
+      "$ref": "GoogleCloudAiplatformV1GroundingChunk"
+     },
+     "type": "array"
+    },
+    "groundingSupports": {
+     "items": {
+      "$ref": "GoogleCloudAiplatformV1GroundingSupport"
+     },
+     "type": "array"
+    },
+    "imageSearchQueries": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "retrievalMetadata": {
+     "$ref": "GoogleCloudAiplatformV1RetrievalMetadata",
+     "readOnly": true
+    },
+    "retrievalQueries": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "searchEntryPoint": {
+     "$ref": "GoogleCloudAiplatformV1SearchEntryPoint"
+    },
+    "sourceFlaggingUris": {
+     "items": {
+      "$ref": "GoogleCloudAiplatformV1GroundingMetadataSourceFlaggingUri"
+     },
+     "readOnly": true,
+     "type": "array"
+    },
+    "webSearchQueries": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1GroundingMetadataSourceFlaggingUri": {
+   "id": "GoogleCloudAiplatformV1GroundingMetadataSourceFlaggingUri",
+   "properties": {
+    "flagContentUri": {
+     "type": "string"
+    },
+    "sourceId": {
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1GroundingSupport": {
+   "id": "GoogleCloudAiplatformV1GroundingSupport",
+   "properties": {
+    "confidenceScores": {
+     "items": {
+      "format": "float",
+      "type": "number"
+     },
+     "type": "array"
+    },
+    "groundingChunkIndices": {
+     "items": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "type": "array"
+    },
+    "renderedParts": {
+     "items": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "type": "array"
+    },
+    "segment": {
+     "$ref": "GoogleCloudAiplatformV1Segment"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1ImageConfig": {
+   "id": "GoogleCloudAiplatformV1ImageConfig",
+   "properties": {
+    "aspectRatio": {
+     "type": "string"
+    },
+    "imageOutputOptions": {
+     "$ref": "GoogleCloudAiplatformV1ImageConfigImageOutputOptions"
+    },
+    "imageSize": {
+     "type": "string"
+    },
+    "personGeneration": {
+     "enum": [
+      "PERSON_GENERATION_UNSPECIFIED",
+      "ALLOW_ALL",
+      "ALLOW_ADULT",
+      "ALLOW_NONE"
+     ],
+     "type": "string"
+    },
+    "prominentPeople": {
+     "enum": [
+      "PROMINENT_PEOPLE_UNSPECIFIED",
+      "ALLOW_PROMINENT_PEOPLE",
+      "BLOCK_PROMINENT_PEOPLE"
+     ],
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1ImageConfigImageOutputOptions": {
+   "id": "GoogleCloudAiplatformV1ImageConfigImageOutputOptions",
+   "properties": {
+    "compressionQuality": {
+     "format": "int32",
+     "type": "integer"
+    },
+    "mimeType": {
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1ImageResponseFormat": {
+   "id": "GoogleCloudAiplatformV1ImageResponseFormat",
+   "properties": {
+    "aspectRatio": {
+     "enum": [
+      "ASPECT_RATIO_UNSPECIFIED",
+      "ASPECT_RATIO_ONE_BY_ONE",
+      "ASPECT_RATIO_TWO_BY_THREE",
+      "ASPECT_RATIO_THREE_BY_TWO",
+      "ASPECT_RATIO_THREE_BY_FOUR",
+      "ASPECT_RATIO_FOUR_BY_THREE",
+      "ASPECT_RATIO_FOUR_BY_FIVE",
+      "ASPECT_RATIO_FIVE_BY_FOUR",
+      "ASPECT_RATIO_NINE_BY_SIXTEEN",
+      "ASPECT_RATIO_SIXTEEN_BY_NINE",
+      "ASPECT_RATIO_TWENTY_ONE_BY_NINE",
+      "ASPECT_RATIO_ONE_BY_EIGHT",
+      "ASPECT_RATIO_EIGHT_BY_ONE",
+      "ASPECT_RATIO_ONE_BY_FOUR",
+      "ASPECT_RATIO_FOUR_BY_ONE"
+     ],
+     "type": "string"
+    },
+    "delivery": {
+     "enum": [
+      "DELIVERY_UNSPECIFIED",
+      "INLINE",
+      "URI"
+     ],
+     "type": "string"
+    },
+    "imageSize": {
+     "enum": [
+      "IMAGE_SIZE_UNSPECIFIED",
+      "IMAGE_SIZE_FIVE_TWELVE",
+      "IMAGE_SIZE_ONE_K",
+      "IMAGE_SIZE_TWO_K",
+      "IMAGE_SIZE_FOUR_K"
+     ],
+     "type": "string"
+    },
+    "mimeType": {
+     "enum": [
+      "MIME_TYPE_UNSPECIFIED",
+      "IMAGE_JPEG"
+     ],
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1LogprobsResult": {
+   "id": "GoogleCloudAiplatformV1LogprobsResult",
+   "properties": {
+    "chosenCandidates": {
+     "items": {
+      "$ref": "GoogleCloudAiplatformV1LogprobsResultCandidate"
+     },
+     "type": "array"
+    },
+    "topCandidates": {
+     "items": {
+      "$ref": "GoogleCloudAiplatformV1LogprobsResultTopCandidates"
+     },
+     "type": "array"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1LogprobsResultCandidate": {
+   "id": "GoogleCloudAiplatformV1LogprobsResultCandidate",
+   "properties": {
+    "logProbability": {
+     "format": "float",
+     "type": "number"
+    },
+    "token": {
+     "type": "string"
+    },
+    "tokenId": {
+     "format": "int32",
+     "type": "integer"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1LogprobsResultTopCandidates": {
+   "id": "GoogleCloudAiplatformV1LogprobsResultTopCandidates",
+   "properties": {
+    "candidates": {
+     "items": {
+      "$ref": "GoogleCloudAiplatformV1LogprobsResultCandidate"
+     },
+     "type": "array"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1ModalityTokenCount": {
+   "id": "GoogleCloudAiplatformV1ModalityTokenCount",
+   "properties": {
+    "modality": {
+     "enum": [
+      "MODALITY_UNSPECIFIED",
+      "TEXT",
+      "IMAGE",
+      "VIDEO",
+      "AUDIO",
+      "DOCUMENT"
+     ],
+     "type": "string"
+    },
+    "tokenCount": {
+     "format": "int32",
+     "type": "integer"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1ModelArmorConfig": {
+   "id": "GoogleCloudAiplatformV1ModelArmorConfig",
+   "properties": {
+    "promptTemplateName": {
+     "type": "string"
+    },
+    "responseTemplateName": {
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1MultiSpeakerVoiceConfig": {
+   "id": "GoogleCloudAiplatformV1MultiSpeakerVoiceConfig",
+   "properties": {
+    "speakerVoiceConfigs": {
+     "items": {
+      "$ref": "GoogleCloudAiplatformV1SpeakerVoiceConfig"
+     },
+     "type": "array"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1Part": {
+   "id": "GoogleCloudAiplatformV1Part",
+   "properties": {
+    "audioTranscription": {
+     "$ref": "GoogleCloudAiplatformV1AudioTranscription"
+    },
+    "codeExecutionResult": {
+     "$ref": "GoogleCloudAiplatformV1CodeExecutionResult"
+    },
+    "executableCode": {
+     "$ref": "GoogleCloudAiplatformV1ExecutableCode"
+    },
+    "fileData": {
+     "$ref": "GoogleCloudAiplatformV1FileData"
+    },
+    "functionCall": {
+     "$ref": "GoogleCloudAiplatformV1FunctionCall"
+    },
+    "functionResponse": {
+     "$ref": "GoogleCloudAiplatformV1FunctionResponse"
+    },
+    "inlineData": {
+     "$ref": "GoogleCloudAiplatformV1Blob"
+    },
+    "mediaResolution": {
+     "$ref": "GoogleCloudAiplatformV1PartMediaResolution"
+    },
+    "speechMetadata": {
+     "$ref": "GoogleCloudAiplatformV1SpeechMetadata"
+    },
+    "text": {
+     "type": "string"
+    },
+    "thought": {
+     "type": "boolean"
+    },
+    "thoughtSignature": {
+     "format": "byte",
+     "type": "string"
+    },
+    "toolCall": {
+     "$ref": "GoogleCloudAiplatformV1PartToolCall"
+    },
+    "toolResponse": {
+     "$ref": "GoogleCloudAiplatformV1PartToolResponse"
+    },
+    "videoMetadata": {
+     "$ref": "GoogleCloudAiplatformV1VideoMetadata"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1PartMediaResolution": {
+   "id": "GoogleCloudAiplatformV1PartMediaResolution",
+   "properties": {
+    "level": {
+     "enum": [
+      "MEDIA_RESOLUTION_UNSPECIFIED",
+      "MEDIA_RESOLUTION_LOW",
+      "MEDIA_RESOLUTION_MEDIUM",
+      "MEDIA_RESOLUTION_HIGH",
+      "MEDIA_RESOLUTION_ULTRA_HIGH"
+     ],
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1PartToolCall": {
+   "id": "GoogleCloudAiplatformV1PartToolCall",
+   "properties": {
+    "args": {
+     "additionalProperties": {
+      "type": "any"
+     },
+     "type": "object"
+    },
+    "id": {
+     "type": "string"
+    },
+    "toolType": {
+     "enum": [
+      "TOOL_TYPE_UNSPECIFIED",
+      "GOOGLE_SEARCH_WEB",
+      "GOOGLE_SEARCH_IMAGE",
+      "URL_CONTEXT",
+      "GOOGLE_MAPS",
+      "MEDIA_PROCESSING"
+     ],
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1PartToolResponse": {
+   "id": "GoogleCloudAiplatformV1PartToolResponse",
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "response": {
+     "additionalProperties": {
+      "type": "any"
+     },
+     "type": "object"
+    },
+    "toolType": {
+     "enum": [
+      "TOOL_TYPE_UNSPECIFIED",
+      "GOOGLE_SEARCH_WEB",
+      "GOOGLE_SEARCH_IMAGE",
+      "URL_CONTEXT",
+      "GOOGLE_MAPS",
+      "MEDIA_PROCESSING"
+     ],
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1PartialArg": {
+   "id": "GoogleCloudAiplatformV1PartialArg",
+   "properties": {
+    "boolValue": {
+     "type": "boolean"
+    },
+    "jsonPath": {
+     "type": "string"
+    },
+    "nullValue": {
+     "enum": [
+      "NULL_VALUE"
+     ],
+     "type": "string"
+    },
+    "numberValue": {
+     "format": "double",
+     "type": "number"
+    },
+    "stringValue": {
+     "type": "string"
+    },
+    "willContinue": {
+     "type": "boolean"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1PrebuiltVoiceConfig": {
+   "id": "GoogleCloudAiplatformV1PrebuiltVoiceConfig",
+   "properties": {
+    "voiceName": {
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1PredictRequest": {
+   "id": "GoogleCloudAiplatformV1PredictRequest",
+   "properties": {
+    "instances": {
+     "items": {
+      "type": "any"
+     },
+     "type": "array"
+    },
+    "labels": {
+     "additionalProperties": {
+      "type": "string"
+     },
+     "type": "object"
+    },
+    "parameters": {
+     "type": "any"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1PredictResponse": {
+   "id": "GoogleCloudAiplatformV1PredictResponse",
+   "properties": {
+    "deployedModelId": {
+     "type": "string"
+    },
+    "metadata": {
+     "readOnly": true,
+     "type": "any"
+    },
+    "model": {
+     "readOnly": true,
+     "type": "string"
+    },
+    "modelDisplayName": {
+     "readOnly": true,
+     "type": "string"
+    },
+    "modelVersionId": {
+     "readOnly": true,
+     "type": "string"
+    },
+    "predictions": {
+     "items": {
+      "type": "any"
+     },
+     "type": "array"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1RagChunk": {
+   "id": "GoogleCloudAiplatformV1RagChunk",
+   "properties": {
+    "chunkId": {
+     "type": "string"
+    },
+    "fileId": {
+     "type": "string"
+    },
+    "pageSpan": {
+     "$ref": "GoogleCloudAiplatformV1RagChunkPageSpan"
+    },
+    "text": {
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1RagChunkPageSpan": {
+   "id": "GoogleCloudAiplatformV1RagChunkPageSpan",
+   "properties": {
+    "firstPage": {
+     "format": "int32",
+     "type": "integer"
+    },
+    "lastPage": {
+     "format": "int32",
+     "type": "integer"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1RagRetrievalConfig": {
+   "id": "GoogleCloudAiplatformV1RagRetrievalConfig",
+   "properties": {
+    "filter": {
+     "$ref": "GoogleCloudAiplatformV1RagRetrievalConfigFilter"
+    },
+    "ranking": {
+     "$ref": "GoogleCloudAiplatformV1RagRetrievalConfigRanking"
+    },
+    "topK": {
+     "format": "int32",
+     "type": "integer"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1RagRetrievalConfigFilter": {
+   "id": "GoogleCloudAiplatformV1RagRetrievalConfigFilter",
+   "properties": {
+    "metadataFilter": {
+     "type": "string"
+    },
+    "vectorDistanceThreshold": {
+     "format": "double",
+     "type": "number"
+    },
+    "vectorSimilarityThreshold": {
+     "format": "double",
+     "type": "number"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1RagRetrievalConfigRanking": {
+   "id": "GoogleCloudAiplatformV1RagRetrievalConfigRanking",
+   "properties": {
+    "llmRanker": {
+     "$ref": "GoogleCloudAiplatformV1RagRetrievalConfigRankingLlmRanker"
+    },
+    "rankService": {
+     "$ref": "GoogleCloudAiplatformV1RagRetrievalConfigRankingRankService"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1RagRetrievalConfigRankingLlmRanker": {
+   "id": "GoogleCloudAiplatformV1RagRetrievalConfigRankingLlmRanker",
+   "properties": {
+    "modelName": {
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1RagRetrievalConfigRankingRankService": {
+   "id": "GoogleCloudAiplatformV1RagRetrievalConfigRankingRankService",
+   "properties": {
+    "modelName": {
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1ReplicatedVoiceConfig": {
+   "id": "GoogleCloudAiplatformV1ReplicatedVoiceConfig",
+   "properties": {
+    "mimeType": {
+     "type": "string"
+    },
+    "voiceSampleAudio": {
+     "format": "byte",
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1ResponseFormat": {
+   "id": "GoogleCloudAiplatformV1ResponseFormat",
+   "properties": {
+    "audio": {
+     "$ref": "GoogleCloudAiplatformV1AudioResponseFormat"
+    },
+    "image": {
+     "$ref": "GoogleCloudAiplatformV1ImageResponseFormat"
+    },
+    "text": {
+     "$ref": "GoogleCloudAiplatformV1TextResponseFormat"
+    },
+    "video": {
+     "$ref": "GoogleCloudAiplatformV1VideoResponseFormat"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1Retrieval": {
+   "id": "GoogleCloudAiplatformV1Retrieval",
+   "properties": {
+    "disableAttribution": {
+     "deprecated": true,
+     "type": "boolean"
+    },
+    "externalApi": {
+     "$ref": "GoogleCloudAiplatformV1ExternalApi"
+    },
+    "vertexAiSearch": {
+     "$ref": "GoogleCloudAiplatformV1VertexAISearch"
+    },
+    "vertexRagStore": {
+     "$ref": "GoogleCloudAiplatformV1VertexRagStore"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1RetrievalConfig": {
+   "id": "GoogleCloudAiplatformV1RetrievalConfig",
+   "properties": {
+    "languageCode": {
+     "type": "string"
+    },
+    "latLng": {
+     "$ref": "GoogleTypeLatLng"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1RetrievalMetadata": {
+   "id": "GoogleCloudAiplatformV1RetrievalMetadata",
+   "properties": {
+    "googleSearchDynamicRetrievalScore": {
+     "format": "float",
+     "type": "number"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1SafetyRating": {
+   "id": "GoogleCloudAiplatformV1SafetyRating",
+   "properties": {
+    "blocked": {
+     "readOnly": true,
+     "type": "boolean"
+    },
+    "category": {
+     "enum": [
+      "HARM_CATEGORY_UNSPECIFIED",
+      "HARM_CATEGORY_HATE_SPEECH",
+      "HARM_CATEGORY_DANGEROUS_CONTENT",
+      "HARM_CATEGORY_HARASSMENT",
+      "HARM_CATEGORY_SEXUALLY_EXPLICIT",
+      "HARM_CATEGORY_CIVIC_INTEGRITY",
+      "HARM_CATEGORY_IMAGE_HATE",
+      "HARM_CATEGORY_IMAGE_DANGEROUS_CONTENT",
+      "HARM_CATEGORY_IMAGE_HARASSMENT",
+      "HARM_CATEGORY_IMAGE_SEXUALLY_EXPLICIT",
+      "HARM_CATEGORY_JAILBREAK"
+     ],
+     "enumDeprecated": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "readOnly": true,
+     "type": "string"
+    },
+    "overwrittenThreshold": {
+     "enum": [
+      "HARM_BLOCK_THRESHOLD_UNSPECIFIED",
+      "BLOCK_LOW_AND_ABOVE",
+      "BLOCK_MEDIUM_AND_ABOVE",
+      "BLOCK_ONLY_HIGH",
+      "BLOCK_NONE",
+      "OFF"
+     ],
+     "readOnly": true,
+     "type": "string"
+    },
+    "probability": {
+     "enum": [
+      "HARM_PROBABILITY_UNSPECIFIED",
+      "NEGLIGIBLE",
+      "LOW",
+      "MEDIUM",
+      "HIGH"
+     ],
+     "readOnly": true,
+     "type": "string"
+    },
+    "probabilityScore": {
+     "format": "float",
+     "readOnly": true,
+     "type": "number"
+    },
+    "severity": {
+     "enum": [
+      "HARM_SEVERITY_UNSPECIFIED",
+      "HARM_SEVERITY_NEGLIGIBLE",
+      "HARM_SEVERITY_LOW",
+      "HARM_SEVERITY_MEDIUM",
+      "HARM_SEVERITY_HIGH"
+     ],
+     "readOnly": true,
+     "type": "string"
+    },
+    "severityScore": {
+     "format": "float",
+     "readOnly": true,
+     "type": "number"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1SafetySetting": {
+   "id": "GoogleCloudAiplatformV1SafetySetting",
+   "properties": {
+    "category": {
+     "enum": [
+      "HARM_CATEGORY_UNSPECIFIED",
+      "HARM_CATEGORY_HATE_SPEECH",
+      "HARM_CATEGORY_DANGEROUS_CONTENT",
+      "HARM_CATEGORY_HARASSMENT",
+      "HARM_CATEGORY_SEXUALLY_EXPLICIT",
+      "HARM_CATEGORY_CIVIC_INTEGRITY",
+      "HARM_CATEGORY_IMAGE_HATE",
+      "HARM_CATEGORY_IMAGE_DANGEROUS_CONTENT",
+      "HARM_CATEGORY_IMAGE_HARASSMENT",
+      "HARM_CATEGORY_IMAGE_SEXUALLY_EXPLICIT",
+      "HARM_CATEGORY_JAILBREAK"
+     ],
+     "enumDeprecated": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "type": "string"
+    },
+    "method": {
+     "enum": [
+      "HARM_BLOCK_METHOD_UNSPECIFIED",
+      "SEVERITY",
+      "PROBABILITY"
+     ],
+     "type": "string"
+    },
+    "threshold": {
+     "enum": [
+      "HARM_BLOCK_THRESHOLD_UNSPECIFIED",
+      "BLOCK_LOW_AND_ABOVE",
+      "BLOCK_MEDIUM_AND_ABOVE",
+      "BLOCK_ONLY_HIGH",
+      "BLOCK_NONE",
+      "OFF"
+     ],
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1Schema": {
+   "id": "GoogleCloudAiplatformV1Schema",
+   "properties": {
+    "additionalProperties": {
+     "type": "any"
+    },
+    "anyOf": {
+     "items": {
+      "$ref": "GoogleCloudAiplatformV1Schema"
+     },
+     "type": "array"
+    },
+    "default": {
+     "type": "any"
+    },
+    "defs": {
+     "additionalProperties": {
+      "$ref": "GoogleCloudAiplatformV1Schema"
+     },
+     "type": "object"
+    },
+    "enum": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "example": {
+     "type": "any"
+    },
+    "format": {
+     "type": "string"
+    },
+    "items": {
+     "$ref": "GoogleCloudAiplatformV1Schema"
+    },
+    "maxItems": {
+     "format": "int64",
+     "type": "string"
+    },
+    "maxLength": {
+     "format": "int64",
+     "type": "string"
+    },
+    "maxProperties": {
+     "format": "int64",
+     "type": "string"
+    },
+    "maximum": {
+     "format": "double",
+     "type": "number"
+    },
+    "minItems": {
+     "format": "int64",
+     "type": "string"
+    },
+    "minLength": {
+     "format": "int64",
+     "type": "string"
+    },
+    "minProperties": {
+     "format": "int64",
+     "type": "string"
+    },
+    "minimum": {
+     "format": "double",
+     "type": "number"
+    },
+    "nullable": {
+     "type": "boolean"
+    },
+    "pattern": {
+     "type": "string"
+    },
+    "properties": {
+     "additionalProperties": {
+      "$ref": "GoogleCloudAiplatformV1Schema"
+     },
+     "type": "object"
+    },
+    "propertyOrdering": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "ref": {
+     "type": "string"
+    },
+    "required": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "title": {
+     "type": "string"
+    },
+    "type": {
+     "enum": [
+      "TYPE_UNSPECIFIED",
+      "STRING",
+      "NUMBER",
+      "INTEGER",
+      "BOOLEAN",
+      "ARRAY",
+      "OBJECT",
+      "NULL"
+     ],
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1SearchEntryPoint": {
+   "id": "GoogleCloudAiplatformV1SearchEntryPoint",
+   "properties": {
+    "renderedContent": {
+     "type": "string"
+    },
+    "sdkBlob": {
+     "format": "byte",
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1Segment": {
+   "id": "GoogleCloudAiplatformV1Segment",
+   "properties": {
+    "endIndex": {
+     "format": "int32",
+     "readOnly": true,
+     "type": "integer"
+    },
+    "partIndex": {
+     "format": "int32",
+     "readOnly": true,
+     "type": "integer"
+    },
+    "startIndex": {
+     "format": "int32",
+     "readOnly": true,
+     "type": "integer"
+    },
+    "text": {
+     "readOnly": true,
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1SpeakerVoiceConfig": {
+   "id": "GoogleCloudAiplatformV1SpeakerVoiceConfig",
+   "properties": {
+    "speaker": {
+     "type": "string"
+    },
+    "voiceConfig": {
+     "$ref": "GoogleCloudAiplatformV1VoiceConfig"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1SpeechConfig": {
+   "id": "GoogleCloudAiplatformV1SpeechConfig",
+   "properties": {
+    "languageCode": {
+     "type": "string"
+    },
+    "multiSpeakerVoiceConfig": {
+     "$ref": "GoogleCloudAiplatformV1MultiSpeakerVoiceConfig"
+    },
+    "textNormalization": {
+     "enum": [
+      "TEXT_NORMALIZATION_UNSPECIFIED",
+      "AUTO",
+      "ENABLED",
+      "DISABLED"
+     ],
+     "type": "string"
+    },
+    "voiceConfig": {
+     "$ref": "GoogleCloudAiplatformV1VoiceConfig"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1SpeechMetadata": {
+   "id": "GoogleCloudAiplatformV1SpeechMetadata",
+   "properties": {
+    "speaker": {
+     "type": "string"
+    },
+    "style": {
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1TextResponseFormat": {
+   "id": "GoogleCloudAiplatformV1TextResponseFormat",
+   "properties": {
+    "mimeType": {
+     "enum": [
+      "MIME_TYPE_UNSPECIFIED",
+      "APPLICATION_JSON",
+      "TEXT_PLAIN"
+     ],
+     "type": "string"
+    },
+    "schema": {
+     "type": "any"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1Tool": {
+   "id": "GoogleCloudAiplatformV1Tool",
+   "properties": {
+    "codeExecution": {
+     "$ref": "GoogleCloudAiplatformV1ToolCodeExecution"
+    },
+    "computerUse": {
+     "$ref": "GoogleCloudAiplatformV1ToolComputerUse"
+    },
+    "enterpriseWebSearch": {
+     "$ref": "GoogleCloudAiplatformV1EnterpriseWebSearch"
+    },
+    "exaAiSearch": {
+     "$ref": "GoogleCloudAiplatformV1ToolExaAiSearch"
+    },
+    "functionDeclarations": {
+     "items": {
+      "$ref": "GoogleCloudAiplatformV1FunctionDeclaration"
+     },
+     "type": "array"
+    },
+    "googleMaps": {
+     "$ref": "GoogleCloudAiplatformV1GoogleMaps"
+    },
+    "googleSearch": {
+     "$ref": "GoogleCloudAiplatformV1ToolGoogleSearch"
+    },
+    "googleSearchRetrieval": {
+     "$ref": "GoogleCloudAiplatformV1GoogleSearchRetrieval",
+     "deprecated": true
+    },
+    "parallelAiSearch": {
+     "$ref": "GoogleCloudAiplatformV1ToolParallelAiSearch"
+    },
+    "retrieval": {
+     "$ref": "GoogleCloudAiplatformV1Retrieval"
+    },
+    "urlContext": {
+     "$ref": "GoogleCloudAiplatformV1UrlContext"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1ToolCodeExecution": {
+   "id": "GoogleCloudAiplatformV1ToolCodeExecution",
+   "properties": {},
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1ToolComputerUse": {
+   "id": "GoogleCloudAiplatformV1ToolComputerUse",
+   "properties": {
+    "disabledSafetyPolicies": {
+     "items": {
+      "enum": [
+       "SAFETY_POLICY_UNSPECIFIED",
+       "FINANCIAL_TRANSACTIONS",
+       "SENSITIVE_DATA_MODIFICATION",
+       "COMMUNICATION_TOOL",
+       "ACCOUNT_CREATION",
+       "DATA_MODIFICATION",
+       "USER_CONSENT_MANAGEMENT",
+       "LEGAL_TERMS_AND_AGREEMENTS"
+      ],
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "enablePromptInjectionDetection": {
+     "type": "boolean"
+    },
+    "environment": {
+     "enum": [
+      "ENVIRONMENT_UNSPECIFIED",
+      "ENVIRONMENT_BROWSER",
+      "ENVIRONMENT_MOBILE",
+      "ENVIRONMENT_DESKTOP"
+     ],
+     "type": "string"
+    },
+    "excludedPredefinedFunctions": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1ToolConfig": {
+   "id": "GoogleCloudAiplatformV1ToolConfig",
+   "properties": {
+    "functionCallingConfig": {
+     "$ref": "GoogleCloudAiplatformV1FunctionCallingConfig"
+    },
+    "includeServerSideToolInvocations": {
+     "type": "boolean"
+    },
+    "retrievalConfig": {
+     "$ref": "GoogleCloudAiplatformV1RetrievalConfig"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1ToolExaAiSearch": {
+   "id": "GoogleCloudAiplatformV1ToolExaAiSearch",
+   "properties": {
+    "apiKey": {
+     "type": "string"
+    },
+    "customConfigs": {
+     "additionalProperties": {
+      "type": "any"
+     },
+     "type": "object"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1ToolGoogleSearch": {
+   "id": "GoogleCloudAiplatformV1ToolGoogleSearch",
+   "properties": {
+    "blockingConfidence": {
+     "enum": [
+      "PHISH_BLOCK_THRESHOLD_UNSPECIFIED",
+      "BLOCK_LOW_AND_ABOVE",
+      "BLOCK_MEDIUM_AND_ABOVE",
+      "BLOCK_HIGH_AND_ABOVE",
+      "BLOCK_HIGHER_AND_ABOVE",
+      "BLOCK_VERY_HIGH_AND_ABOVE",
+      "BLOCK_ONLY_EXTREMELY_HIGH"
+     ],
+     "type": "string"
+    },
+    "excludeDomains": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "searchTypes": {
+     "$ref": "GoogleCloudAiplatformV1ToolGoogleSearchSearchTypes"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1ToolGoogleSearchImageSearch": {
+   "id": "GoogleCloudAiplatformV1ToolGoogleSearchImageSearch",
+   "properties": {},
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1ToolGoogleSearchSearchTypes": {
+   "id": "GoogleCloudAiplatformV1ToolGoogleSearchSearchTypes",
+   "properties": {
+    "imageSearch": {
+     "$ref": "GoogleCloudAiplatformV1ToolGoogleSearchImageSearch"
+    },
+    "webSearch": {
+     "$ref": "GoogleCloudAiplatformV1ToolGoogleSearchWebSearch"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1ToolGoogleSearchWebSearch": {
+   "id": "GoogleCloudAiplatformV1ToolGoogleSearchWebSearch",
+   "properties": {},
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1ToolParallelAiSearch": {
+   "id": "GoogleCloudAiplatformV1ToolParallelAiSearch",
+   "properties": {
+    "apiKey": {
+     "type": "string"
+    },
+    "customConfigs": {
+     "additionalProperties": {
+      "type": "any"
+     },
+     "type": "object"
+    },
+    "enableDataRetention": {
+     "deprecated": true,
+     "type": "boolean"
+    },
+    "enableZeroDataRetention": {
+     "type": "boolean"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1TranslationConfig": {
+   "id": "GoogleCloudAiplatformV1TranslationConfig",
+   "properties": {
+    "echoTargetLanguage": {
+     "type": "boolean"
+    },
+    "targetLanguageCode": {
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1UrlContext": {
+   "id": "GoogleCloudAiplatformV1UrlContext",
+   "properties": {},
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1UrlContextMetadata": {
+   "id": "GoogleCloudAiplatformV1UrlContextMetadata",
+   "properties": {
+    "urlMetadata": {
+     "items": {
+      "$ref": "GoogleCloudAiplatformV1UrlMetadata"
+     },
+     "readOnly": true,
+     "type": "array"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1UrlMetadata": {
+   "id": "GoogleCloudAiplatformV1UrlMetadata",
+   "properties": {
+    "retrievedUrl": {
+     "type": "string"
+    },
+    "urlRetrievalStatus": {
+     "enum": [
+      "URL_RETRIEVAL_STATUS_UNSPECIFIED",
+      "URL_RETRIEVAL_STATUS_SUCCESS",
+      "URL_RETRIEVAL_STATUS_ERROR"
+     ],
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1VertexAISearch": {
+   "id": "GoogleCloudAiplatformV1VertexAISearch",
+   "properties": {
+    "dataStoreSpecs": {
+     "items": {
+      "$ref": "GoogleCloudAiplatformV1VertexAISearchDataStoreSpec"
+     },
+     "type": "array"
+    },
+    "datastore": {
+     "type": "string"
+    },
+    "engine": {
+     "type": "string"
+    },
+    "filter": {
+     "type": "string"
+    },
+    "maxResults": {
+     "format": "int32",
+     "type": "integer"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1VertexAISearchDataStoreSpec": {
+   "id": "GoogleCloudAiplatformV1VertexAISearchDataStoreSpec",
+   "properties": {
+    "dataStore": {
+     "type": "string"
+    },
+    "filter": {
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1VertexRagStore": {
+   "id": "GoogleCloudAiplatformV1VertexRagStore",
+   "properties": {
+    "ragResources": {
+     "items": {
+      "$ref": "GoogleCloudAiplatformV1VertexRagStoreRagResource"
+     },
+     "type": "array"
+    },
+    "ragRetrievalConfig": {
+     "$ref": "GoogleCloudAiplatformV1RagRetrievalConfig"
+    },
+    "similarityTopK": {
+     "deprecated": true,
+     "format": "int32",
+     "type": "integer"
+    },
+    "vectorDistanceThreshold": {
+     "deprecated": true,
+     "format": "double",
+     "type": "number"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1VertexRagStoreRagResource": {
+   "id": "GoogleCloudAiplatformV1VertexRagStoreRagResource",
+   "properties": {
+    "ragCorpus": {
+     "type": "string"
+    },
+    "ragFileIds": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1VideoMetadata": {
+   "id": "GoogleCloudAiplatformV1VideoMetadata",
+   "properties": {
+    "endOffset": {
+     "format": "google-duration",
+     "type": "string"
+    },
+    "fps": {
+     "format": "double",
+     "type": "number"
+    },
+    "startOffset": {
+     "format": "google-duration",
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1VideoResponseFormat": {
+   "id": "GoogleCloudAiplatformV1VideoResponseFormat",
+   "properties": {
+    "aspectRatio": {
+     "enum": [
+      "ASPECT_RATIO_UNSPECIFIED",
+      "ASPECT_RATIO_SIXTEEN_BY_NINE",
+      "ASPECT_RATIO_NINE_BY_SIXTEEN"
+     ],
+     "type": "string"
+    },
+    "delivery": {
+     "enum": [
+      "DELIVERY_UNSPECIFIED",
+      "INLINE",
+      "URI"
+     ],
+     "type": "string"
+    },
+    "duration": {
+     "format": "google-duration",
+     "type": "string"
+    },
+    "gcsUri": {
+     "type": "string"
+    },
+    "resolution": {
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleCloudAiplatformV1VoiceConfig": {
+   "id": "GoogleCloudAiplatformV1VoiceConfig",
+   "properties": {
+    "prebuiltVoiceConfig": {
+     "$ref": "GoogleCloudAiplatformV1PrebuiltVoiceConfig"
+    },
+    "replicatedVoiceConfig": {
+     "$ref": "GoogleCloudAiplatformV1ReplicatedVoiceConfig"
+    },
+    "voice": {
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleTypeDate": {
+   "id": "GoogleTypeDate",
+   "properties": {
+    "day": {
+     "format": "int32",
+     "type": "integer"
+    },
+    "month": {
+     "format": "int32",
+     "type": "integer"
+    },
+    "year": {
+     "format": "int32",
+     "type": "integer"
+    }
+   },
+   "type": "object"
+  },
+  "GoogleTypeLatLng": {
+   "id": "GoogleTypeLatLng",
+   "properties": {
+    "latitude": {
+     "format": "double",
+     "type": "number"
+    },
+    "longitude": {
+     "format": "double",
+     "type": "number"
+    }
+   },
+   "type": "object"
+  }
+ }
+}

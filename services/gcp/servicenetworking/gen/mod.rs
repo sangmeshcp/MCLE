@@ -62,6 +62,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "operations.delete",
@@ -73,6 +74,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "operations.get",
@@ -84,6 +86,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "operations.list",
@@ -95,6 +98,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "services.addSubnetwork",
@@ -106,6 +110,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "services.connections.create",
@@ -117,6 +122,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "services.connections.deleteConnection",
@@ -128,6 +134,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "services.connections.list",
@@ -139,6 +146,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "services.connections.patch",
@@ -150,6 +158,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "services.disableVpcServiceControls",
@@ -161,6 +170,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "services.dnsRecordSets.add",
@@ -172,6 +182,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "services.dnsRecordSets.get",
@@ -183,6 +194,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "services.dnsRecordSets.list",
@@ -194,6 +206,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "services.dnsRecordSets.remove",
@@ -205,6 +218,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "services.dnsRecordSets.update",
@@ -216,6 +230,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "services.dnsZones.add",
@@ -227,6 +242,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "services.dnsZones.remove",
@@ -238,6 +254,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "services.enableVpcServiceControls",
@@ -249,6 +266,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "services.projects.global.networks.dnsZones.get",
@@ -260,6 +278,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "services.projects.global.networks.dnsZones.list",
@@ -271,6 +290,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "services.projects.global.networks.get",
@@ -282,6 +302,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "services.projects.global.networks.getVpcServiceControls",
@@ -293,6 +314,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "services.projects.global.networks.peeredDnsDomains.create",
@@ -304,6 +326,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "services.projects.global.networks.peeredDnsDomains.delete",
@@ -315,6 +338,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "services.projects.global.networks.peeredDnsDomains.list",
@@ -326,6 +350,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "services.projects.global.networks.updateConsumerConfig",
@@ -337,6 +362,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "services.roles.add",
@@ -348,6 +374,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "services.searchRange",
@@ -359,6 +386,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "services.validate",
@@ -370,6 +398,7 @@ pub static OPS: [OpMeta; 29] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

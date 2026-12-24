@@ -40,6 +40,7 @@ pub static OPS: [OpMeta; 10] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Functions_InvokeGet",
@@ -51,6 +52,7 @@ pub static OPS: [OpMeta; 10] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Functions_InvokePatch",
@@ -62,6 +64,7 @@ pub static OPS: [OpMeta; 10] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Functions_InvokePost",
@@ -73,6 +76,7 @@ pub static OPS: [OpMeta; 10] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Functions_InvokePut",
@@ -84,6 +88,7 @@ pub static OPS: [OpMeta; 10] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Host_GetStatus",
@@ -95,6 +100,7 @@ pub static OPS: [OpMeta; 10] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Kudu_GetDeployment",
@@ -106,6 +112,7 @@ pub static OPS: [OpMeta; 10] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Kudu_GetLatestDeployment",
@@ -117,6 +124,7 @@ pub static OPS: [OpMeta; 10] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Kudu_Publish",
@@ -128,6 +136,7 @@ pub static OPS: [OpMeta; 10] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Kudu_ZipDeploy",
@@ -139,6 +148,7 @@ pub static OPS: [OpMeta; 10] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
 ];
 

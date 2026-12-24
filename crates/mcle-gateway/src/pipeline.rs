@@ -1,3 +1,4 @@
+use crate::permissions;
 use crate::server::Gateway;
 use bytes::Bytes;
 use http::request::Parts;
@@ -9,7 +10,7 @@ use mcle_core::sandbox::ACCESS_KEY_PREFIX;
 use mcle_sdk::io::RequestHead;
 use mcle_sdk::util::parse_query;
 use mcle_sdk::{
-    AuthzRequest, Body, CloudAdapter, CloudError, FidelityLevel, MessageSink, MessageSource,
+    AuthzRequest, Body, Check, CloudAdapter, CloudError, FidelityLevel, MessageSink, MessageSource,
     OpInput, OpMeta, OpOutput, Plane, RequestContext, ResourceExtractor, SandboxId, Scope,
     ServiceFacade, DEPTH_HEADER,
 };
@@ -327,7 +328,19 @@ pub(crate) async fn execute_for(
         .retain(|(k, _)| k != "x-mcle-pinned-service" && k != DEPTH_HEADER);
     let head = adapter.normalize_head(head);
     let principal = adapter.principal(&head);
-    let sandbox = resolve_sandbox(gw, &head, principal.access_key.as_deref());
+    let mut sandbox = resolve_sandbox(gw, &head, principal.access_key.as_deref());
+    let parsed = adapter.parse_body(&head, &raw);
+    if principal.access_key.is_none() && head.header("x-mcle-sandbox").is_none() {
+        let body = parsed.as_ref().ok().unwrap_or(&serde_json::Value::Null);
+        if let Some(hinted) = adapter.sandbox_hint(&head, body) {
+            // A hint may name the sandbox by its access key.
+            sandbox = if hinted.0.starts_with(ACCESS_KEY_PREFIX) {
+                gw.sandboxes.by_access_key(&hinted.0).unwrap_or(sandbox)
+            } else {
+                hinted
+            };
+        }
+    }
     let api_version = adapter.api_version(&head);
     let base_ctx = |service: &str, op: &str, scope: Scope, protocol: &str| RequestContext {
         request_id: request_id.clone(),
@@ -348,7 +361,7 @@ pub(crate) async fn execute_for(
             result,
         }))
     };
-    let body = match adapter.parse_body(&head, &raw) {
+    let body = match parsed {
         Ok(b) => b,
         Err(e) => return done(base_ctx("", "", fallback_scope(&*adapter), ""), Err(e)),
     };
@@ -423,7 +436,7 @@ pub(crate) async fn invoke(
     let resource = resource_of(meta, &input, &ctx.scope);
     tracing::debug!(cloud = %ctx.cloud, service = %ctx.service, op = meta.name, sandbox = %ctx.sandbox, "dispatch");
 
-    let (iam, denied) = authorize(gw, ctx, meta, resource.as_deref(), &source_ip);
+    let (iam, denied) = authorize(gw, ctx, meta, &input, resource.as_deref(), &source_ip);
     let mut fault_label = None;
     let mut injected_error = false;
     let result = match denied {
@@ -444,6 +457,9 @@ pub(crate) async fn invoke(
             }
         }
     };
+    let stubbed = result
+        .as_ref()
+        .is_ok_and(|o| o.headers.iter().any(|(k, _)| k == STUB_HEADER));
     record(
         gw,
         Recorded {
@@ -453,6 +469,7 @@ pub(crate) async fn invoke(
             iam,
             fault: fault_label,
             injected_error,
+            stubbed,
             via,
         },
         match &result {
@@ -470,29 +487,72 @@ pub(crate) fn authorize(
     gw: &Gateway,
     ctx: &RequestContext,
     meta: &'static OpMeta,
+    input: &OpInput,
     resource: Option<&str>,
     source_ip: &str,
 ) -> (String, Option<CloudError>) {
     if meta.iam_action.0.is_empty() || meta.iam_action.0.starts_with("none:") {
         return ("n/a".into(), None);
     }
-    let outcome = gw.iam.authorize(
-        &ctx.request_id,
+    let request = |action: &str, resource: Option<String>, extra: &[(&str, &str)]| {
+        let mut context: std::collections::BTreeMap<String, String> = [
+            ("mcle:sandbox".to_string(), ctx.sandbox.0.clone()),
+            ("mcle:service".to_string(), ctx.service.clone()),
+            ("mcle:source-ip".to_string(), source_ip.to_string()),
+        ]
+        .into_iter()
+        .collect();
+        context.extend(extra.iter().map(|(k, v)| (k.to_string(), v.to_string())));
         AuthzRequest {
             cloud: ctx.cloud.clone(),
             principal: ctx.principal.clone(),
-            action: meta.iam_action.0.to_string(),
-            resource: resource.map(str::to_string),
+            action: action.to_string(),
+            resource,
             scope: ctx.scope.clone(),
-            context: [
-                ("mcle:sandbox".to_string(), ctx.sandbox.0.clone()),
-                ("mcle:service".to_string(), ctx.service.clone()),
-                ("mcle:source-ip".to_string(), source_ip.to_string()),
-            ]
-            .into_iter()
-            .collect(),
-        },
-    );
+            context,
+        }
+    };
+    let own = || {
+        request(
+            meta.iam_action.0,
+            resource.map(str::to_string),
+            Default::default(),
+        )
+    };
+    let (outcome, refused) = if meta.permissions.is_empty() {
+        let own = own();
+        (gw.iam.authorize(&ctx.request_id, own.clone()), own)
+    } else {
+        match permissions::needed(meta.permissions, input, &ctx.scope) {
+            Ok(needed) => {
+                let mut requests: Vec<AuthzRequest> = needed
+                    .iter()
+                    .map(|n| {
+                        let p = n.permission;
+                        let mut r = request(p.action.0, n.resource.clone(), p.context);
+                        if p.check == Check::DenyOnly {
+                            r.context.insert("mcle:deny-only".into(), "true".into());
+                        }
+                        r
+                    })
+                    .collect();
+                // Checks that only a deny can fail prove nothing by themselves.
+                if needed.iter().all(|n| n.permission.check == Check::DenyOnly) {
+                    requests.insert(0, own());
+                }
+                let (outcome, at) = gw.iam.authorize_all(&ctx.request_id, requests.clone());
+                (outcome, requests.swap_remove(at))
+            }
+            Err(permissions::TooMany) => {
+                let own = own();
+                let reason = format!(
+                    "the request names more than {} resources",
+                    permissions::MAX_RESOURCES
+                );
+                (gw.iam.refuse(&ctx.request_id, own.clone(), reason), own)
+            }
+        }
+    };
     if !outcome.blocked {
         return (outcome.label, None);
     }
@@ -500,19 +560,28 @@ pub(crate) fn authorize(
         mcle_sdk::Decision::Deny { reason, .. } => reason.clone(),
         _ => String::new(),
     };
-    let resource = resource.unwrap_or("*");
+    let (action, resource) = (&refused.action, refused.resource.as_deref().unwrap_or("*"));
     let error = CloudError::access_denied(format!(
-        "User: {} is not authorized to perform: {} on resource: {resource}",
-        ctx.principal.id, meta.iam_action.0,
+        "User: {} is not authorized to perform: {action} on resource: {resource}",
+        ctx.principal.id,
     ))
     .with_details(serde_json::json!({"iamDenied": {
         "principal": ctx.principal.id,
-        "action": meta.iam_action.0,
+        "action": action,
         "resource": resource,
         "reason": reason,
         "requestId": ctx.request_id,
     }}));
     (outcome.label, Some(error))
+}
+
+/// The declared checks of a request, to hold a stream to what it opened with.
+fn checks_of(
+    meta: &'static OpMeta,
+    input: &OpInput,
+    scope: &Scope,
+) -> Option<Vec<permissions::Needed>> {
+    permissions::needed(meta.permissions, input, scope).ok()
 }
 
 pub(crate) fn check_fault(
@@ -537,8 +606,12 @@ pub(crate) struct Recorded<'a> {
     pub iam: String,
     pub fault: Option<String>,
     pub injected_error: bool,
+    pub stubbed: bool,
     pub via: Option<String>,
 }
+
+/// A facade sets this on an answer that MCLE made up, such as a model reply (RFC 0014).
+const STUB_HEADER: &str = "x-mcle-stub";
 
 /// Adds one call to coverage and the request log. `result` is the success status or the error.
 pub(crate) fn record(
@@ -548,6 +621,7 @@ pub(crate) fn record(
     started: std::time::Instant,
 ) {
     let (status, outcome_label) = match result {
+        Ok(status) if r.stubbed => (status, "ok (stub)".to_string()),
         Ok(status) => (status, "ok".to_string()),
         Err(e) => (
             e.http_status,
@@ -626,11 +700,14 @@ impl MessageSink for FaultedSink<'_> {
     }
 }
 
-/// Messages that must keep naming the resource the stream was authorized for.
+/// Messages that must keep naming what the stream was authorized for.
 struct PinnedSource<'a> {
     meta: &'static OpMeta,
     scope: &'a Scope,
     resource: Option<&'a str>,
+    headers: &'a [(String, String)],
+    /// The declared checks the opening message passed.
+    checked: Option<Vec<permissions::Needed>>,
     first: Option<serde_json::Value>,
     inner: &'a mut dyn MessageSource,
 }
@@ -653,6 +730,20 @@ impl MessageSource for PinnedSource<'_> {
             Ok(m) => m,
             Err(e) => return Some(Err(e)),
         };
+        if let Some(checked) = &self.checked {
+            let input = OpInput {
+                body: message.clone(),
+                headers: self.headers.to_vec(),
+                ..OpInput::default()
+            };
+            let new = checks_of(self.meta, &input, self.scope)
+                .is_none_or(|needed| needed.iter().any(|n| !checked.contains(n)));
+            if new {
+                return Some(Err(CloudError::invalid(
+                    "a stream cannot come to need another permission",
+                )));
+            }
+        }
         match message_resource(self.meta, &message, self.scope) {
             Some(named) if self.resource.is_some_and(|r| r != named) => {
                 Some(Err(CloudError::invalid(format!(
@@ -739,7 +830,11 @@ pub(crate) async fn stream(
     ctx.scope = adapter.scope(&head, &ctx.principal, &body);
     let resource = message_resource(meta, &first, &ctx.scope);
     let ip = source_ip(&head, peer);
-    let (iam, denied) = authorize(gw, &ctx, meta, resource.as_deref(), &ip);
+    let opening = OpInput {
+        path_params: Vec::new(),
+        ..body.clone()
+    };
+    let (iam, denied) = authorize(gw, &ctx, meta, &opening, resource.as_deref(), &ip);
     let mut fault = None;
     let mut injected_error = false;
     let result = 'run: {
@@ -766,6 +861,11 @@ pub(crate) async fn stream(
             meta,
             scope: &scope,
             resource: resource.as_deref(),
+            headers: &opening.headers,
+            checked: match meta.permissions.is_empty() {
+                true => None,
+                false => checks_of(meta, &opening, &scope),
+            },
             first: Some(first),
             inner: input,
         };
@@ -797,6 +897,7 @@ pub(crate) async fn stream(
             iam,
             fault,
             injected_error,
+            stubbed: false,
             via: None,
         },
         result.as_ref().map(|()| 200),

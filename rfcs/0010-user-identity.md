@@ -1,6 +1,6 @@
 # RFC 0010: End-user identity (Cognito, Identity Platform / Firebase Auth, Entra apps)
 
-- Status: draft
+- Status: accepted and implemented; differences are recorded in docs/decisions/0054
 - Author: Sangamesh patil
 - Affects: new `engines/directory` and its `mcle-sdk` trait, `mcle-identity` (RS256 signer),
   `mcle-sdk` (`CloudAdapter` sandbox hint), `clouds/{aws,gcp,azure}`, new and existing facades.

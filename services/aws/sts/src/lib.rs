@@ -3,6 +3,7 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+use mcle_cloud_aws::targets;
 use mcle_cloud_aws::{query, sessions};
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
@@ -84,7 +85,17 @@ fn list(v: &Value) -> Vec<Value> {
 }
 
 impl Sts {
-    fn assume(&self, input: &OpInput, web_identity: bool) -> Result<Value, CloudError> {
+    fn caller_session(&self, ctx: &RequestContext) -> Option<sessions::Session> {
+        let key = ctx.principal.access_key.as_deref()?;
+        sessions::lookup(&self.host, key)
+    }
+
+    fn assume(
+        &self,
+        ctx: &RequestContext,
+        input: &OpInput,
+        web_identity: bool,
+    ) -> Result<Value, CloudError> {
         let role_arn = input
             .body_str("RoleArn")
             .ok_or_else(|| validation("RoleArn is required"))?;
@@ -130,6 +141,8 @@ impl Sts {
         let arn = format!("arn:aws:sts::{acct}:assumed-role/{role}/{session}");
         let user_id = format!("{role_id}:{session}");
         let mut s = sessions::mint(&self.host, &acct, &arn, &user_id, duration(input)?);
+        s.role_arn = Some(role_arn.to_string());
+        s.sandbox = self.caller_session(ctx).and_then(|c| c.sandbox);
         s.policy = input.body_str("Policy").map(str::to_string);
         s.policy_arns = list(&input.body["PolicyArns"])
             .iter()
@@ -193,21 +206,29 @@ impl ServiceFacade for Sts {
                     .unwrap_or_else(|| acct.clone());
                 json!({"UserId": user_id, "Account": acct, "Arn": ctx.principal.id})
             }
-            ASSUME_ROLE => self.assume(&input, false)?,
-            ASSUME_ROLE_WITH_WEB_IDENTITY => self.assume(&input, true)?,
+            ASSUME_ROLE => self.assume(ctx, &input, false)?,
+            ASSUME_ROLE_WITH_WEB_IDENTITY => self.assume(ctx, &input, true)?,
             GET_SESSION_TOKEN => {
                 let acct = account(ctx);
                 let user_id = ctx.principal.claims["user_id"]
                     .as_str()
                     .unwrap_or(&acct)
                     .to_string();
-                let s = sessions::mint(
+                let mut s = sessions::mint(
                     &self.host,
                     &acct,
                     &ctx.principal.id,
                     &user_id,
                     duration(&input)?,
                 );
+                // The new credentials are held to whatever the calling ones were.
+                let caller = self.caller_session(ctx);
+                s.sandbox = caller.as_ref().and_then(|c| c.sandbox.clone());
+                s.role_arn = caller.and_then(|c| c.role_arn).or_else(|| {
+                    let given = &ctx.principal.claims[targets::ROLE_ARN_CLAIM];
+                    given.as_str().map(str::to_string)
+                });
+                sessions::save(&self.host, &s);
                 json!({"Credentials": credentials(&s)})
             }
             _ => return Err(CloudError::not_implemented(&ctx.service, &ctx.op)),

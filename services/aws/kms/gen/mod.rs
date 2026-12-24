@@ -75,6 +75,20 @@ pub mod op {
     pub const VERIFY_MAC: OpId = OpId(55);
 }
 
+const PERMISSIONS_0: &[Permission] = &[
+    Permission {
+        action: IamAction("kms:ReEncryptFrom"),
+        resource: "{SourceKeyId}",
+        check: Check::Always,
+        context: &[],
+    },
+    Permission {
+        action: IamAction("kms:ReEncryptTo"),
+        resource: "{DestinationKeyId}",
+        check: Check::Always,
+        context: &[],
+    },
+];
 pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "CancelKeyDeletion",
@@ -86,6 +100,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ConnectCustomKeyStore",
@@ -97,6 +112,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateAlias",
@@ -111,6 +127,7 @@ pub static OPS: [OpMeta; 56] = [
             resource: "alias",
             verb: CrudVerb::Create,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "CreateCustomKeyStore",
@@ -122,6 +139,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateGrant",
@@ -133,6 +151,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateKey",
@@ -147,6 +166,7 @@ pub static OPS: [OpMeta; 56] = [
             resource: "key",
             verb: CrudVerb::Create,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "Decapsulate",
@@ -158,6 +178,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Decrypt",
@@ -169,6 +190,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteAlias",
@@ -183,6 +205,7 @@ pub static OPS: [OpMeta; 56] = [
             resource: "alias",
             verb: CrudVerb::Delete,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteCustomKeyStore",
@@ -194,6 +217,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteImportedKeyMaterial",
@@ -205,6 +229,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeriveSharedSecret",
@@ -216,6 +241,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeCustomKeyStores",
@@ -227,6 +253,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeKey",
@@ -241,6 +268,7 @@ pub static OPS: [OpMeta; 56] = [
             resource: "key",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "DisableKey",
@@ -252,6 +280,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DisableKeyRotation",
@@ -263,6 +292,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DisconnectCustomKeyStore",
@@ -274,6 +304,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "EnableKey",
@@ -285,6 +316,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "EnableKeyRotation",
@@ -296,6 +328,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Encapsulate",
@@ -307,6 +340,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Encrypt",
@@ -318,6 +352,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GenerateDataKey",
@@ -329,6 +364,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GenerateDataKeyPair",
@@ -340,6 +376,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GenerateDataKeyPairWithoutPlaintext",
@@ -351,6 +388,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GenerateDataKeyWithoutPlaintext",
@@ -362,6 +400,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GenerateMac",
@@ -373,6 +412,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GenerateRandom",
@@ -384,6 +424,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetKeyLastUsage",
@@ -395,6 +436,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetKeyPolicy",
@@ -409,6 +451,7 @@ pub static OPS: [OpMeta; 56] = [
             resource: "key",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "GetKeyRotationStatus",
@@ -420,6 +463,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetParametersForImport",
@@ -431,6 +475,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetPublicKey",
@@ -442,6 +487,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ImportKeyMaterial",
@@ -453,6 +499,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListAliases",
@@ -467,6 +514,7 @@ pub static OPS: [OpMeta; 56] = [
             resource: "alias",
             verb: CrudVerb::List,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "ListGrants",
@@ -478,6 +526,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListKeyPolicies",
@@ -489,6 +538,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListKeyRotations",
@@ -500,6 +550,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListKeys",
@@ -514,6 +565,7 @@ pub static OPS: [OpMeta; 56] = [
             resource: "key",
             verb: CrudVerb::List,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "ListResourceTags",
@@ -528,6 +580,7 @@ pub static OPS: [OpMeta; 56] = [
             resource: "key",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "ListRetirableGrants",
@@ -539,6 +592,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutKeyPolicy",
@@ -553,17 +607,19 @@ pub static OPS: [OpMeta; 56] = [
             resource: "key",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "ReEncrypt",
         iam_action: IamAction("kms:ReEncrypt"),
-        resource: ResourceExtractor::Template("{SourceKeyId} to {DestinationKeyId}"),
+        resource: ResourceExtractor::Template("{DestinationKeyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: PERMISSIONS_0,
     },
     OpMeta {
         name: "ReplicateKey",
@@ -575,6 +631,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RetireGrant",
@@ -586,6 +643,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RevokeGrant",
@@ -597,6 +655,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RotateKeyOnDemand",
@@ -608,6 +667,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ScheduleKeyDeletion",
@@ -619,6 +679,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Sign",
@@ -630,6 +691,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "TagResource",
@@ -644,6 +706,7 @@ pub static OPS: [OpMeta; 56] = [
             resource: "key",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "UntagResource",
@@ -655,6 +718,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateAlias",
@@ -669,6 +733,7 @@ pub static OPS: [OpMeta; 56] = [
             resource: "alias",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateCustomKeyStore",
@@ -680,6 +745,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateKeyDescription",
@@ -694,6 +760,7 @@ pub static OPS: [OpMeta; 56] = [
             resource: "key",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "UpdatePrimaryRegion",
@@ -705,6 +772,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Verify",
@@ -716,6 +784,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "VerifyMac",
@@ -727,6 +796,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

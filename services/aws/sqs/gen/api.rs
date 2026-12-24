@@ -169,7 +169,7 @@ pub trait Api: Send + Sync {
     async fn untag_queue(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<UntagQueueRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -331,7 +331,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.tag_queue(ctx, Request { body, raw: input }).await?)
         }
         super::op::UNTAG_QUEUE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UntagQueueRequest = decode(&input.body)?;
             encode(api.untag_queue(ctx, Request { body, raw: input }).await?)
         }
         _ => Err(CloudError::internal("unknown op id")),

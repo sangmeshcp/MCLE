@@ -1,10 +1,10 @@
 //! JWT and Lambda (`REQUEST`) authorizers.
 
-use crate::outbound;
 use crate::{function_payload, Request};
 use mcle_cloud_aws::apigw::Matched;
 use mcle_cloud_aws::authz::evaluate_documents;
 use mcle_cloud_aws::egress;
+use mcle_cloud_aws::outbound;
 use mcle_identity::oidc;
 use mcle_sdk::Decision;
 use serde_json::{json, Map, Value};

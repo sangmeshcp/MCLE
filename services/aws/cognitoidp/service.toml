@@ -1,0 +1,416 @@
+[service]
+cloud = "aws"
+name = "cognitoidp"
+display = "Cognito user pools"
+tier = "T1"
+engines = ["directory", "mail"]
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+  "Tokens are signed with keys generated per run; they stop verifying after a restart",
+  "Issuers are on MCLE's own base URL unless `MCLE_EXACT_ISSUERS=1`",
+  "MFA is TOTP only; SMS and email MFA, devices, passkeys, custom authentication and external identity providers are rejected",
+  "Lambda triggers are invoked as the account, so the function's resource-based permission for `cognito-idp.amazonaws.com` is not checked",
+  "There is no sign-in lockout or rate limit",
+  "Messages are captured for `/_mcle/mailbox`; nothing is delivered",
+  "The hosted sign-in page is a plain form: no sign-up, password reset or MFA there, and only the authorization code flow",
+]
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/cognitoidp.json"
+version = "2016-04-18"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[extra_ops.Jwks]
+method = "GET"
+path = "/{poolId}/.well-known/jwks.json"
+iam_action = "none:unauthenticated"
+
+[ops.Jwks]
+custom = true
+level = "L2"
+
+[extra_ops.OpenidConfiguration]
+method = "GET"
+path = "/{poolId}/.well-known/openid-configuration"
+iam_action = "none:unauthenticated"
+
+[ops.OpenidConfiguration]
+custom = true
+level = "L2"
+
+[extra_ops.Authorize]
+method = "GET"
+path = "/oauth2/authorize"
+iam_action = "none:unauthenticated"
+
+[ops.Authorize]
+custom = true
+level = "L2"
+
+[extra_ops.Token]
+method = "POST"
+path = "/oauth2/token"
+iam_action = "none:unauthenticated"
+
+[ops.Token]
+custom = true
+level = "L2"
+
+[extra_ops.UserInfo]
+method = "GET"
+path = "/oauth2/userInfo"
+iam_action = "none:unauthenticated"
+
+[ops.UserInfo]
+custom = true
+level = "L2"
+
+[extra_ops.Revoke]
+method = "POST"
+path = "/oauth2/revoke"
+iam_action = "none:unauthenticated"
+
+[ops.Revoke]
+custom = true
+level = "L2"
+
+[extra_ops.LoginPage]
+method = "GET"
+path = "/login"
+iam_action = "none:unauthenticated"
+
+[ops.LoginPage]
+custom = true
+level = "L2"
+
+[extra_ops.Login]
+method = "POST"
+path = "/login"
+iam_action = "none:unauthenticated"
+
+[ops.Login]
+custom = true
+level = "L2"
+
+[extra_ops.Logout]
+method = "GET"
+path = "/logout"
+iam_action = "none:unauthenticated"
+
+[ops.Logout]
+custom = true
+level = "L2"
+
+[ops.DescribeUserPool]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.UpdateUserPool]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.DeleteUserPool]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.CreateUserPoolClient]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.DescribeUserPoolClient]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.UpdateUserPoolClient]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.DeleteUserPoolClient]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.ListUserPoolClients]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.CreateUserPoolDomain]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.DeleteUserPoolDomain]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.CreateResourceServer]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.DescribeResourceServer]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.UpdateResourceServer]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.DeleteResourceServer]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.ListResourceServers]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.CreateGroup]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+permissions = [
+  { action = "cognito-idp:CreateGroup" },
+  { action = "iam:PassRole", resource = "{RoleArn}", check = "if-sent", context = { "iam:PassedToService" = "cognito-identity.amazonaws.com" } },
+]
+
+[ops.GetGroup]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.UpdateGroup]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+permissions = [
+  { action = "cognito-idp:UpdateGroup" },
+  { action = "iam:PassRole", resource = "{RoleArn}", check = "if-sent", context = { "iam:PassedToService" = "cognito-identity.amazonaws.com" } },
+]
+
+[ops.DeleteGroup]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.ListGroups]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.ListUsersInGroup]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.AdminAddUserToGroup]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.AdminRemoveUserFromGroup]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.AdminListGroupsForUser]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.AdminCreateUser]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.AdminGetUser]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.AdminDeleteUser]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.AdminSetUserPassword]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.AdminConfirmSignUp]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.AdminEnableUser]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.AdminDisableUser]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.AdminResetUserPassword]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.AdminUpdateUserAttributes]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.AdminDeleteUserAttributes]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.AdminUserGlobalSignOut]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.AdminInitiateAuth]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.AdminRespondToAuthChallenge]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.AdminSetUserMFAPreference]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.ListUsers]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.SetUserPoolMfaConfig]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.GetUserPoolMfaConfig]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.CreateUserPool]
+custom = true
+level = "L2"
+resource = "template:*"
+
+[ops.ListUserPools]
+custom = true
+level = "L2"
+resource = "template:*"
+
+[ops.DescribeUserPoolDomain]
+custom = true
+level = "L2"
+resource = "template:*"
+
+[ops.SignUp]
+custom = true
+level = "L2"
+iam_action = "none:unauthenticated"
+
+[ops.ConfirmSignUp]
+custom = true
+level = "L2"
+iam_action = "none:unauthenticated"
+
+[ops.ResendConfirmationCode]
+custom = true
+level = "L2"
+iam_action = "none:unauthenticated"
+
+[ops.ForgotPassword]
+custom = true
+level = "L2"
+iam_action = "none:unauthenticated"
+
+[ops.ConfirmForgotPassword]
+custom = true
+level = "L2"
+iam_action = "none:unauthenticated"
+
+[ops.InitiateAuth]
+custom = true
+level = "L2"
+iam_action = "none:unauthenticated"
+
+[ops.RespondToAuthChallenge]
+custom = true
+level = "L2"
+iam_action = "none:unauthenticated"
+
+[ops.RevokeToken]
+custom = true
+level = "L2"
+iam_action = "none:unauthenticated"
+
+[ops.GetUser]
+custom = true
+level = "L2"
+iam_action = "none:access-token"
+
+[ops.ChangePassword]
+custom = true
+level = "L2"
+iam_action = "none:access-token"
+
+[ops.UpdateUserAttributes]
+custom = true
+level = "L2"
+iam_action = "none:access-token"
+
+[ops.DeleteUser]
+custom = true
+level = "L2"
+iam_action = "none:access-token"
+
+[ops.GlobalSignOut]
+custom = true
+level = "L2"
+iam_action = "none:access-token"
+
+[ops.AssociateSoftwareToken]
+custom = true
+level = "L2"
+iam_action = "none:access-token"
+
+[ops.VerifySoftwareToken]
+custom = true
+level = "L2"
+iam_action = "none:access-token"
+
+[ops.SetUserMFAPreference]
+custom = true
+level = "L2"
+iam_action = "none:access-token"

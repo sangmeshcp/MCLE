@@ -22,7 +22,11 @@ plane = "control"
 custom = true
 level = "L2"
 iam_action = "apigateway:POST"
-resource = "template:passing apigateway.amazonaws.com {credentialsArn} for arn:aws:apigateway:{region}::/apis"
+resource = "template:arn:aws:apigateway:{region}::/apis"
+permissions = [
+  { action = "apigateway:POST" },
+  { action = "iam:PassRole", resource = "{credentialsArn}", check = "if-sent", context = { "iam:PassedToService" = "apigateway.amazonaws.com" } },
+]
 
 [ops.GetApis]
 custom = true
@@ -40,7 +44,11 @@ resource = "template:arn:aws:apigateway:{region}::/apis/{ApiId}"
 custom = true
 level = "L2"
 iam_action = "apigateway:PATCH"
-resource = "template:passing apigateway.amazonaws.com {credentialsArn} for arn:aws:apigateway:{region}::/apis/{ApiId}"
+resource = "template:arn:aws:apigateway:{region}::/apis/{ApiId}"
+permissions = [
+  { action = "apigateway:PATCH" },
+  { action = "iam:PassRole", resource = "{credentialsArn}", check = "if-sent", context = { "iam:PassedToService" = "apigateway.amazonaws.com" } },
+]
 
 [ops.DeleteApi]
 custom = true
@@ -88,7 +96,11 @@ resource = "template:arn:aws:apigateway:{region}::/apis/{ApiId}/routes/{RouteId}
 custom = true
 level = "L2"
 iam_action = "apigateway:POST"
-resource = "template:passing apigateway.amazonaws.com {credentialsArn} for arn:aws:apigateway:{region}::/apis/{ApiId}/integrations"
+resource = "template:arn:aws:apigateway:{region}::/apis/{ApiId}/integrations"
+permissions = [
+  { action = "apigateway:POST" },
+  { action = "iam:PassRole", resource = "{credentialsArn}", check = "if-sent", context = { "iam:PassedToService" = "apigateway.amazonaws.com" } },
+]
 
 [ops.GetIntegrations]
 custom = true
@@ -106,7 +118,11 @@ resource = "template:arn:aws:apigateway:{region}::/apis/{ApiId}/integrations/{In
 custom = true
 level = "L2"
 iam_action = "apigateway:PATCH"
-resource = "template:passing apigateway.amazonaws.com {credentialsArn} for arn:aws:apigateway:{region}::/apis/{ApiId}/integrations/{IntegrationId}"
+resource = "template:arn:aws:apigateway:{region}::/apis/{ApiId}/integrations/{IntegrationId}"
+permissions = [
+  { action = "apigateway:PATCH" },
+  { action = "iam:PassRole", resource = "{credentialsArn}", check = "if-sent", context = { "iam:PassedToService" = "apigateway.amazonaws.com" } },
+]
 
 [ops.DeleteIntegration]
 custom = true
@@ -178,7 +194,11 @@ resource = "template:arn:aws:apigateway:{region}::/apis/{ApiId}/deployments/{Dep
 custom = true
 level = "L2"
 iam_action = "apigateway:POST"
-resource = "template:passing apigateway.amazonaws.com {authorizerCredentialsArn} for arn:aws:apigateway:{region}::/apis/{ApiId}/authorizers"
+resource = "template:arn:aws:apigateway:{region}::/apis/{ApiId}/authorizers"
+permissions = [
+  { action = "apigateway:POST" },
+  { action = "iam:PassRole", resource = "{authorizerCredentialsArn}", check = "if-sent", context = { "iam:PassedToService" = "apigateway.amazonaws.com" } },
+]
 
 [ops.GetAuthorizers]
 custom = true
@@ -196,7 +216,11 @@ resource = "template:arn:aws:apigateway:{region}::/apis/{ApiId}/authorizers/{Aut
 custom = true
 level = "L2"
 iam_action = "apigateway:PATCH"
-resource = "template:passing apigateway.amazonaws.com {authorizerCredentialsArn} for arn:aws:apigateway:{region}::/apis/{ApiId}/authorizers/{AuthorizerId}"
+resource = "template:arn:aws:apigateway:{region}::/apis/{ApiId}/authorizers/{AuthorizerId}"
+permissions = [
+  { action = "apigateway:PATCH" },
+  { action = "iam:PassRole", resource = "{authorizerCredentialsArn}", check = "if-sent", context = { "iam:PassedToService" = "apigateway.amazonaws.com" } },
+]
 
 [ops.DeleteAuthorizer]
 custom = true

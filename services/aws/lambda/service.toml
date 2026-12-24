@@ -49,9 +49,13 @@ not_found_code = "ResourceNotFoundException"
 exists_code = "ResourceConflictException"
 
 [ops.CreateFunction]
-resource = "template:passing lambda.amazonaws.com {Role} for {FunctionName}"
+resource = "template:{FunctionName}"
 crud = "function:create"
 level = "L2"
+permissions = [
+  { action = "lambda:CreateFunction" },
+  { action = "iam:PassRole", resource = "{Role}", check = "if-sent", context = { "iam:PassedToService" = "lambda.amazonaws.com" } },
+]
 
 [ops.GetFunction]
 custom = true
@@ -66,9 +70,13 @@ crud = "function:list"
 level = "L2"
 
 [ops.UpdateFunctionConfiguration]
-resource = "template:passing lambda.amazonaws.com {Role} for {FunctionName}"
+resource = "template:{FunctionName}"
 crud = "function:update"
 level = "L2"
+permissions = [
+  { action = "lambda:UpdateFunctionConfiguration" },
+  { action = "iam:PassRole", resource = "{Role}", check = "if-sent", context = { "iam:PassedToService" = "lambda.amazonaws.com" } },
+]
 
 [ops.DeleteFunction]
 custom = true

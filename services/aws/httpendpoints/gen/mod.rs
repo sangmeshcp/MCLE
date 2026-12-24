@@ -42,6 +42,7 @@ pub static OPS: [OpMeta; 12] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "HttpDeleteRoot",
@@ -53,6 +54,7 @@ pub static OPS: [OpMeta; 12] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "HttpGetPath",
@@ -64,6 +66,7 @@ pub static OPS: [OpMeta; 12] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "HttpGetRoot",
@@ -75,6 +78,7 @@ pub static OPS: [OpMeta; 12] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "HttpHeadPath",
@@ -86,6 +90,7 @@ pub static OPS: [OpMeta; 12] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "HttpHeadRoot",
@@ -97,6 +102,7 @@ pub static OPS: [OpMeta; 12] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "HttpPatchPath",
@@ -108,6 +114,7 @@ pub static OPS: [OpMeta; 12] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "HttpPatchRoot",
@@ -119,6 +126,7 @@ pub static OPS: [OpMeta; 12] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "HttpPostPath",
@@ -130,6 +138,7 @@ pub static OPS: [OpMeta; 12] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "HttpPostRoot",
@@ -141,6 +150,7 @@ pub static OPS: [OpMeta; 12] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "HttpPutPath",
@@ -152,6 +162,7 @@ pub static OPS: [OpMeta; 12] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "HttpPutRoot",
@@ -163,6 +174,7 @@ pub static OPS: [OpMeta; 12] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
 ];
 

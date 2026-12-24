@@ -161,6 +161,13 @@ pub trait CloudAdapter: Send + Sync + 'static {
         serde_json::from_slice(raw).or(Ok(Value::Null))
     }
     fn principal(&self, head: &RequestHead) -> Principal;
+    /// The sandbox named by the request itself, for a call that carries no credential: the one
+    /// in which the public identifier it names (a client id) was registered. Ignored when the
+    /// request names a sandbox another way.
+    fn sandbox_hint(&self, head: &RequestHead, body: &Value) -> Option<SandboxId> {
+        let _ = (head, body);
+        None
+    }
     fn scope(&self, head: &RequestHead, principal: &Principal, input: &OpInput) -> Scope;
     fn request_id_header(&self) -> &'static str;
     /// Wire protocol of a request to a service whose manifest declares `manifest_protocol`.

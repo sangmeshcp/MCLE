@@ -102,6 +102,21 @@ pub struct OpOverride {
     /// Replaces the spec's REST path template for this op. Keys after a `?` are required as well as
     /// the spec's query keys; the AWS adapter offers the name of `x-amz-copy-source` as one.
     pub path: Option<String>,
+    /// Checked instead of `iam_action` on `resource` (RFC 0018).
+    #[serde(default)]
+    pub permissions: Vec<PermissionToml>,
+}
+
+#[derive(Debug, Deserialize, Clone)]
+#[serde(deny_unknown_fields)]
+pub struct PermissionToml {
+    pub action: String,
+    /// Omitted: the operation's own resource.
+    pub resource: Option<String>,
+    #[serde(default)]
+    pub check: Option<String>,
+    #[serde(default)]
+    pub context: BTreeMap<String, String>,
 }
 
 #[derive(Debug, Clone)]

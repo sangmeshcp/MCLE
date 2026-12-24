@@ -3,21 +3,28 @@
 pub mod apigw;
 mod arn;
 pub mod authz;
+pub mod bedrock;
 pub mod cbor;
-mod compound;
 pub mod egress;
+pub mod eventstream;
 pub mod http_event;
 pub mod keys;
 pub mod orgs;
+pub mod outbound;
 pub mod query;
+pub mod sdkops;
 pub mod ses;
 pub mod sessions;
 pub mod shaper;
+pub mod streams;
+pub mod targets;
 pub mod template;
 pub mod xml;
 
 pub use mcle_s3::{chunked, md5};
 
+use base64::engine::general_purpose::STANDARD;
+use base64::Engine as _;
 use bytes::Bytes;
 use mcle_identity::parse_sigv4;
 use mcle_sdk::error::ErrorKind;
@@ -26,7 +33,7 @@ use mcle_sdk::traits::{DetectionRule, RouteRequest};
 use mcle_sdk::util::parse_query;
 use mcle_sdk::{
     Body, CloudAdapter, CloudError, CloudId, CrudShaper, Host, OpInput, OpOutput, Principal,
-    RequestContext, Scope,
+    RequestContext, SandboxId, Scope,
 };
 use serde_json::{json, Value};
 use std::sync::Arc;
@@ -98,17 +105,10 @@ fn iam_denial(err: &CloudError, protocol: &str, ctx: &RequestContext) -> Option<
     } else {
         format!(" because {reason}")
     };
-    let (mut action, mut resource) = (s("action"), compound::base(s("action"), s("resource")));
-    let mut why = why;
-    if let Some((role, inner)) = reason
-        .strip_prefix("iam:PassRole on ")
-        .and_then(|r| r.split_once(": "))
-    {
-        (action, resource) = ("iam:PassRole", role);
-        why = match inner.strip_prefix("explicit deny") {
-            Some(r) => format!(" with an explicit deny{r}"),
-            None => format!(" because {inner}"),
-        };
+    let (action, mut resource) = (s("action"), s("resource"));
+    // What is no ARN was judged as any role.
+    if action == "iam:PassRole" && !resource.starts_with("arn:") {
+        resource = "role/*";
     }
     let code = match protocol {
         "awsQuery" | "restXml" | "ec2Query" => "AccessDenied",
@@ -261,6 +261,8 @@ impl CloudAdapter for AwsAdapter {
                         policy: None,
                         policy_arns: vec![],
                         tags: vec![],
+                        sandbox: None,
+                        role_arn: None,
                     })
                 });
                 let account = numeric_account(&s.access_key)
@@ -315,6 +317,10 @@ impl CloudAdapter for AwsAdapter {
                 p
             }
         }
+    }
+
+    fn sandbox_hint(&self, head: &RequestHead, body: &Value) -> Option<SandboxId> {
+        identity_sandbox(&self.host, head, body)
     }
 
     fn scope(&self, _head: &RequestHead, p: &Principal, _input: &OpInput) -> Scope {
@@ -625,6 +631,43 @@ fn virtual_bucket(host: &str, signed_s3: bool) -> Option<(String, String)> {
 }
 
 /// RPC protocols are told apart by their headers; REST services keep their manifest protocol.
+/// The sandbox of the Cognito pool, client or identity an unsigned request names.
+fn identity_sandbox(host: &Host, head: &RequestHead, body: &Value) -> Option<SandboxId> {
+    let registered = |id: &str| mcle_engine_directory::sandbox_of(host, id);
+    let named = ["ClientId", "client_id", "IdentityPoolId", "IdentityId"]
+        .iter()
+        .find_map(|k| registered(body.get(*k)?.as_str()?));
+    if named.is_some() {
+        return named;
+    }
+    if let Some(token) = body.get("AccessToken").and_then(Value::as_str) {
+        let claims = mcle_identity::jwt_claims(token)?;
+        return registered(claims["iss"].as_str()?.rsplit('/').next()?);
+    }
+    if let Some((pool, _)) = head
+        .path
+        .trim_start_matches('/')
+        .split_once("/.well-known/")
+    {
+        return registered(pool);
+    }
+    let from_query = parse_query(&head.query)
+        .into_iter()
+        .find(|(k, _)| k == "client_id")
+        .and_then(|(_, v)| registered(&v));
+    if from_query.is_some() {
+        return from_query;
+    }
+    // HTTP Basic on the token endpoint, or the bearer token on userInfo.
+    let auth = head.header("authorization")?;
+    if let Some(basic) = auth.strip_prefix("Basic ") {
+        let text = String::from_utf8(STANDARD.decode(basic.trim()).ok()?).ok()?;
+        return registered(text.split_once(':')?.0);
+    }
+    let claims = mcle_identity::jwt_claims(mcle_identity::bearer(auth)?)?;
+    registered(claims["iss"].as_str()?.rsplit('/').next()?)
+}
+
 fn request_protocol<'a>(head: &RequestHead, manifest: &'a str) -> &'a str {
     if manifest.is_empty() {
         return unrouted_protocol(head);

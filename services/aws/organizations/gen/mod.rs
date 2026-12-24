@@ -94,6 +94,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "AttachPolicy",
@@ -105,6 +106,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CancelHandshake",
@@ -116,6 +118,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CloseAccount",
@@ -127,6 +130,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateAccount",
@@ -138,6 +142,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateGovCloudAccount",
@@ -149,6 +154,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateOrganization",
@@ -160,6 +166,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateOrganizationalUnit",
@@ -171,6 +178,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreatePolicy",
@@ -182,6 +190,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeclineHandshake",
@@ -193,6 +202,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteOrganization",
@@ -204,6 +214,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteOrganizationalUnit",
@@ -215,6 +226,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeletePolicy",
@@ -226,6 +238,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteResourcePolicy",
@@ -237,6 +250,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeregisterDelegatedAdministrator",
@@ -248,6 +262,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeAccount",
@@ -259,6 +274,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeCreateAccountStatus",
@@ -270,6 +286,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeEffectivePolicy",
@@ -281,6 +298,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeHandshake",
@@ -292,6 +310,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeOrganization",
@@ -303,6 +322,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeOrganizationalUnit",
@@ -314,6 +334,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribePolicy",
@@ -325,6 +346,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeResourcePolicy",
@@ -336,6 +358,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeResponsibilityTransfer",
@@ -347,6 +370,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DetachPolicy",
@@ -358,6 +382,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DisableAWSServiceAccess",
@@ -369,6 +394,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DisablePolicyType",
@@ -380,6 +406,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "EnableAWSServiceAccess",
@@ -391,6 +418,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "EnableAllFeatures",
@@ -402,6 +430,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "EnablePolicyType",
@@ -413,6 +442,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "InviteAccountToOrganization",
@@ -424,6 +454,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "InviteOrganizationToTransferResponsibility",
@@ -435,6 +466,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "LeaveOrganization",
@@ -446,6 +478,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListAWSServiceAccessForOrganization",
@@ -457,6 +490,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListAccounts",
@@ -468,6 +502,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListAccountsForParent",
@@ -479,6 +514,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListAccountsWithInvalidEffectivePolicy",
@@ -490,6 +526,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListChildren",
@@ -501,6 +538,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListCreateAccountStatus",
@@ -512,6 +550,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListDelegatedAdministrators",
@@ -523,6 +562,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListDelegatedServicesForAccount",
@@ -534,6 +574,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListEffectivePolicyValidationErrors",
@@ -545,6 +586,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListHandshakesForAccount",
@@ -556,6 +598,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListHandshakesForOrganization",
@@ -567,6 +610,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListInboundResponsibilityTransfers",
@@ -578,6 +622,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListOrganizationalUnitsForParent",
@@ -589,6 +634,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListOutboundResponsibilityTransfers",
@@ -600,6 +646,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListParents",
@@ -611,6 +658,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListPolicies",
@@ -622,6 +670,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListPoliciesForTarget",
@@ -633,6 +682,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListRoots",
@@ -644,6 +694,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListTagsForResource",
@@ -655,6 +706,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListTargetsForPolicy",
@@ -666,6 +718,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "MoveAccount",
@@ -677,6 +730,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutResourcePolicy",
@@ -688,6 +742,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RegisterDelegatedAdministrator",
@@ -699,6 +754,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RemoveAccountFromOrganization",
@@ -710,6 +766,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ResendOneTimePasscode",
@@ -721,6 +778,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "TagResource",
@@ -732,6 +790,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "TerminateResponsibilityTransfer",
@@ -743,6 +802,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UntagResource",
@@ -754,6 +814,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateOrganizationalUnit",
@@ -765,6 +826,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdatePolicy",
@@ -776,6 +838,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateResponsibilityTransfer",
@@ -787,6 +850,7 @@ pub static OPS: [OpMeta; 64] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

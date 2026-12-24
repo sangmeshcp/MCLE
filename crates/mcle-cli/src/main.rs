@@ -464,6 +464,11 @@ async fn start_server(a: &ServerArgs, default_port: u16) -> Result<RunningGatewa
         .reap_orphans()
         .await
         .map_err(|e| Failure::Config(format!("--sidecars: {e}")))?;
+    // Refused here, not on the first model call, so that a mistake is seen at once.
+    let ai = mcle_engine_aigateway::Config::from_env().map_err(Failure::Config)?;
+    if let Some(url) = ai.url.as_ref().filter(|u| !u.is_loopback()) {
+        tracing::warn!("MCLE_AI_URL: prompts are sent to {} without TLS", url.host);
+    }
     if let Some(ep) = a.otlp_endpoint.as_deref().filter(|e| !e.is_empty()) {
         mcle_engine_telemetry::otlp::install(ep)
             .map_err(|e| Failure::Config(format!("--otlp-endpoint: {e}")))?;

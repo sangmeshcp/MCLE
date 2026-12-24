@@ -40,6 +40,7 @@ pub static OPS: [OpMeta; 10] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "operations.delete",
@@ -51,6 +52,7 @@ pub static OPS: [OpMeta; 10] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "operations.get",
@@ -62,6 +64,7 @@ pub static OPS: [OpMeta; 10] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "operations.list",
@@ -73,6 +76,7 @@ pub static OPS: [OpMeta; 10] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "services.batchEnable",
@@ -84,6 +88,7 @@ pub static OPS: [OpMeta; 10] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "services.batchGet",
@@ -95,6 +100,7 @@ pub static OPS: [OpMeta; 10] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "services.disable",
@@ -106,6 +112,7 @@ pub static OPS: [OpMeta; 10] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "services.enable",
@@ -117,6 +124,7 @@ pub static OPS: [OpMeta; 10] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "services.get",
@@ -128,6 +136,7 @@ pub static OPS: [OpMeta; 10] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "services.list",
@@ -139,6 +148,7 @@ pub static OPS: [OpMeta; 10] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

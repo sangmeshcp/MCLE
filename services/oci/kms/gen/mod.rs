@@ -57,6 +57,7 @@ pub static OPS: [OpMeta; 27] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CancelKeyVersionDeletion",
@@ -68,6 +69,7 @@ pub static OPS: [OpMeta; 27] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CancelVaultDeletion",
@@ -79,6 +81,7 @@ pub static OPS: [OpMeta; 27] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateKey",
@@ -90,6 +93,7 @@ pub static OPS: [OpMeta; 27] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateKeyVersion",
@@ -101,6 +105,7 @@ pub static OPS: [OpMeta; 27] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateVault",
@@ -112,6 +117,7 @@ pub static OPS: [OpMeta; 27] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Decrypt",
@@ -123,6 +129,7 @@ pub static OPS: [OpMeta; 27] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DisableKey",
@@ -134,6 +141,7 @@ pub static OPS: [OpMeta; 27] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "EnableKey",
@@ -145,6 +153,7 @@ pub static OPS: [OpMeta; 27] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Encrypt",
@@ -156,6 +165,7 @@ pub static OPS: [OpMeta; 27] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GenerateDataEncryptionKey",
@@ -167,6 +177,7 @@ pub static OPS: [OpMeta; 27] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetKey",
@@ -178,6 +189,7 @@ pub static OPS: [OpMeta; 27] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetKeyVersion",
@@ -189,6 +201,7 @@ pub static OPS: [OpMeta; 27] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetVault",
@@ -200,6 +213,7 @@ pub static OPS: [OpMeta; 27] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetWrappingKey",
@@ -211,6 +225,7 @@ pub static OPS: [OpMeta; 27] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ImportKey",
@@ -222,6 +237,7 @@ pub static OPS: [OpMeta; 27] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ImportKeyVersion",
@@ -233,6 +249,7 @@ pub static OPS: [OpMeta; 27] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListKeyVersions",
@@ -244,6 +261,7 @@ pub static OPS: [OpMeta; 27] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListKeys",
@@ -255,6 +273,7 @@ pub static OPS: [OpMeta; 27] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListVaults",
@@ -266,6 +285,7 @@ pub static OPS: [OpMeta; 27] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ScheduleKeyDeletion",
@@ -277,6 +297,7 @@ pub static OPS: [OpMeta; 27] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ScheduleKeyVersionDeletion",
@@ -288,6 +309,7 @@ pub static OPS: [OpMeta; 27] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ScheduleVaultDeletion",
@@ -299,6 +321,7 @@ pub static OPS: [OpMeta; 27] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Sign",
@@ -310,6 +333,7 @@ pub static OPS: [OpMeta; 27] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateKey",
@@ -321,6 +345,7 @@ pub static OPS: [OpMeta; 27] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateVault",
@@ -332,6 +357,7 @@ pub static OPS: [OpMeta; 27] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Verify",
@@ -343,6 +369,7 @@ pub static OPS: [OpMeta; 27] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

@@ -1,6 +1,7 @@
 pytest
 requests
 cryptography
+PyJWT
 boto3
 azure-mgmt-resource
 azure-core
@@ -87,3 +88,5 @@ google-cloud-vpc-access
 azure-mgmt-postgresqlflexibleservers
 azure-communication-email
 azure-mgmt-communication
+openai
+google-genai

@@ -32,6 +32,7 @@ pub static OPS: [OpMeta; 2] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "StartConfigurationSession",
@@ -43,6 +44,7 @@ pub static OPS: [OpMeta; 2] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
 ];
 

@@ -89,6 +89,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateResourceMetricsConfiguration",
@@ -100,6 +101,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteAlarmMuteRule",
@@ -111,6 +113,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteAlarms",
@@ -122,6 +125,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteAnomalyDetector",
@@ -133,6 +137,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteDashboards",
@@ -144,6 +149,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteInsightRules",
@@ -155,6 +161,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteMetricDataQueryDefinition",
@@ -166,6 +173,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteMetricStream",
@@ -177,6 +185,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteResourceMetricsConfiguration",
@@ -188,6 +197,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeAlarmContributors",
@@ -199,6 +209,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeAlarmHistory",
@@ -210,6 +221,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeAlarms",
@@ -224,6 +236,7 @@ pub static OPS: [OpMeta; 59] = [
             resource: "alarm",
             verb: CrudVerb::List,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeAlarmsForMetric",
@@ -235,6 +248,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeAnomalyDetectors",
@@ -246,6 +260,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeInsightRules",
@@ -257,6 +272,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DisableAlarmActions",
@@ -268,6 +284,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DisableInsightRules",
@@ -279,6 +296,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DisassociateDatasetKmsKey",
@@ -290,6 +308,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "EnableAlarmActions",
@@ -301,6 +320,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "EnableInsightRules",
@@ -312,6 +332,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetAlarmMuteRule",
@@ -323,6 +344,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetDashboard",
@@ -334,6 +356,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetDataset",
@@ -345,6 +368,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetInsightRuleReport",
@@ -356,6 +380,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetMetricData",
@@ -367,6 +392,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetMetricDataQueryDefinition",
@@ -378,6 +404,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetMetricStatistics",
@@ -389,6 +416,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetMetricStream",
@@ -400,6 +428,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetMetricWidgetImage",
@@ -411,6 +440,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetOTelEnrichment",
@@ -422,6 +452,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetResourceMetricsConfiguration",
@@ -433,6 +464,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListAlarmMuteRules",
@@ -444,6 +476,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListDashboards",
@@ -455,6 +488,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListManagedInsightRules",
@@ -466,6 +500,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListMetricDataQueryDefinitions",
@@ -477,6 +512,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListMetricStreams",
@@ -488,6 +524,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListMetrics",
@@ -499,6 +536,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListTagsForResource",
@@ -513,6 +551,7 @@ pub static OPS: [OpMeta; 59] = [
             resource: "alarm",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "PutAlarmMuteRule",
@@ -524,6 +563,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutAnomalyDetector",
@@ -535,6 +575,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutCompositeAlarm",
@@ -546,6 +587,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutDashboard",
@@ -557,6 +599,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutInsightRule",
@@ -568,6 +611,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutLogAlarm",
@@ -579,6 +623,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutManagedInsightRules",
@@ -590,6 +635,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutMetricAlarm",
@@ -604,6 +650,7 @@ pub static OPS: [OpMeta; 59] = [
             resource: "alarm",
             verb: CrudVerb::Upsert,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "PutMetricData",
@@ -615,6 +662,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutMetricDataQueryDefinition",
@@ -626,6 +674,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutMetricStream",
@@ -637,6 +686,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "SetAlarmState",
@@ -648,6 +698,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "StartMetricStreams",
@@ -659,6 +710,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "StartOTelEnrichment",
@@ -670,6 +722,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "StopMetricStreams",
@@ -681,6 +734,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "StopOTelEnrichment",
@@ -692,6 +746,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "TagResource",
@@ -706,6 +761,7 @@ pub static OPS: [OpMeta; 59] = [
             resource: "alarm",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "UntagResource",
@@ -720,6 +776,7 @@ pub static OPS: [OpMeta; 59] = [
             resource: "alarm",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateOTelEnrichment",
@@ -731,6 +788,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateResourceMetricsConfiguration",
@@ -742,6 +800,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

@@ -1,0 +1,52 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "IBM watsonx.ai API (excerpt)",
+  "version": "1"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: operation ids, paths and body members follow the IBM Cloud API reference (cloud.ibm.com/apidocs/watsonx-ai) and the ibm-watsonx-ai SDK. IAM action names are MCLE's own under the Watson Machine Learning service name (pm-20).",
+ "paths": {
+  "/ml/v1/text/chat": {
+   "post": {
+    "operationId": "text_chat",
+    "x-mcle-iam-action": "pm-20.text.chat"
+   }
+  },
+  "/ml/v1/text/chat_stream": {
+   "post": {
+    "operationId": "text_chat_stream",
+    "x-mcle-iam-action": "pm-20.text.chat"
+   }
+  },
+  "/ml/v1/text/generation": {
+   "post": {
+    "operationId": "text_generation",
+    "x-mcle-iam-action": "pm-20.text.generate"
+   }
+  },
+  "/ml/v1/text/generation_stream": {
+   "post": {
+    "operationId": "text_generation_stream",
+    "x-mcle-iam-action": "pm-20.text.generate"
+   }
+  },
+  "/ml/v1/text/embeddings": {
+   "post": {
+    "operationId": "text_embeddings",
+    "x-mcle-iam-action": "pm-20.text.embed"
+   }
+  },
+  "/ml/v1/foundation_model_specs": {
+   "get": {
+    "operationId": "list_foundation_model_specs",
+    "x-mcle-iam-action": "none:unauthenticated"
+   }
+  },
+  "/v2/spaces/{space_id}": {
+   "get": {
+    "operationId": "get_space",
+    "x-mcle-iam-action": "pm-20.space.read"
+   }
+  }
+ }
+}

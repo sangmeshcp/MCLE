@@ -51,6 +51,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ChangeSenderCompartment",
@@ -62,6 +63,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateEmailDomain",
@@ -73,6 +75,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateSender",
@@ -84,6 +87,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateSuppression",
@@ -95,6 +99,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteEmailDomain",
@@ -106,6 +111,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteSender",
@@ -117,6 +123,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteSuppression",
@@ -128,6 +135,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetEmailDomain",
@@ -139,6 +147,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetSender",
@@ -150,6 +159,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetSuppression",
@@ -161,6 +171,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetWorkRequest",
@@ -172,6 +183,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListEmailDomains",
@@ -183,6 +195,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListSenders",
@@ -194,6 +207,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListSuppressions",
@@ -205,6 +219,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListWorkRequestErrors",
@@ -216,6 +231,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListWorkRequestLogs",
@@ -227,6 +243,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "SubmitEmail",
@@ -238,6 +255,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "SubmitRawEmail",
@@ -249,6 +267,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateEmailDomain",
@@ -260,6 +279,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateSender",
@@ -271,6 +291,7 @@ pub static OPS: [OpMeta; 21] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

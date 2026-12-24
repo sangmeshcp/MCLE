@@ -535,6 +535,11 @@ level = "L2"
 resource = "template:*"
 custom = true
 level = "L2"
+permissions = [
+  { action = "ec2:RunInstances" },
+  { action = "iam:PassRole", resource = "{IamInstanceProfile.Arn}", check = "if-sent", context = { "iam:PassedToService" = "ec2.amazonaws.com", "mcle:instance-profile" = "true" } },
+  { action = "iam:PassRole", resource = "arn:aws:iam::{account}:instance-profile/{IamInstanceProfile.Name}", check = "if-sent", context = { "iam:PassedToService" = "ec2.amazonaws.com", "mcle:instance-profile" = "true" } },
+]
 
 [ops.DescribeInstances]
 custom = true
@@ -565,11 +570,21 @@ level = "L2"
 resource = "template:*"
 custom = true
 level = "L2"
+permissions = [
+  { action = "ec2:CreateLaunchTemplate" },
+  { action = "iam:PassRole", resource = "{LaunchTemplateData.IamInstanceProfile.Arn}", check = "if-sent", context = { "iam:PassedToService" = "ec2.amazonaws.com", "mcle:instance-profile" = "true" } },
+  { action = "iam:PassRole", resource = "arn:aws:iam::{account}:instance-profile/{LaunchTemplateData.IamInstanceProfile.Name}", check = "if-sent", context = { "iam:PassedToService" = "ec2.amazonaws.com", "mcle:instance-profile" = "true" } },
+]
 
 [ops.CreateLaunchTemplateVersion]
 resource = "template:*"
 custom = true
 level = "L2"
+permissions = [
+  { action = "ec2:CreateLaunchTemplateVersion" },
+  { action = "iam:PassRole", resource = "{LaunchTemplateData.IamInstanceProfile.Arn}", check = "if-sent", context = { "iam:PassedToService" = "ec2.amazonaws.com", "mcle:instance-profile" = "true" } },
+  { action = "iam:PassRole", resource = "arn:aws:iam::{account}:instance-profile/{LaunchTemplateData.IamInstanceProfile.Name}", check = "if-sent", context = { "iam:PassedToService" = "ec2.amazonaws.com", "mcle:instance-profile" = "true" } },
+]
 
 [ops.ModifyLaunchTemplate]
 resource = "template:launch-template/{LaunchTemplateId}"
@@ -664,3 +679,19 @@ level = "L2"
 resource = "template:transit-gateway-route-table/{TransitGatewayRouteTableId}"
 custom = true
 level = "L2"
+
+[ops.AssociateIamInstanceProfile]
+resource = "template:*"
+permissions = [
+  { action = "ec2:AssociateIamInstanceProfile" },
+  { action = "iam:PassRole", resource = "{IamInstanceProfile.Arn}", check = "if-sent", context = { "iam:PassedToService" = "ec2.amazonaws.com", "mcle:instance-profile" = "true" } },
+  { action = "iam:PassRole", resource = "arn:aws:iam::{account}:instance-profile/{IamInstanceProfile.Name}", check = "if-sent", context = { "iam:PassedToService" = "ec2.amazonaws.com", "mcle:instance-profile" = "true" } },
+]
+
+[ops.ReplaceIamInstanceProfileAssociation]
+resource = "template:*"
+permissions = [
+  { action = "ec2:ReplaceIamInstanceProfileAssociation" },
+  { action = "iam:PassRole", resource = "{IamInstanceProfile.Arn}", check = "if-sent", context = { "iam:PassedToService" = "ec2.amazonaws.com", "mcle:instance-profile" = "true" } },
+  { action = "iam:PassRole", resource = "arn:aws:iam::{account}:instance-profile/{IamInstanceProfile.Name}", check = "if-sent", context = { "iam:PassedToService" = "ec2.amazonaws.com", "mcle:instance-profile" = "true" } },
+]

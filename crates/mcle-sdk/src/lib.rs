@@ -32,8 +32,8 @@ pub use io::{Body, OpInput, OpOutput};
 pub use lro::{LroOperation, LroState};
 pub use manifest::{ServiceManifest, Tier};
 pub use meta::{
-    CrudBinding, CrudVerb, FidelityLevel, IamAction, Idempotency, LroBehavior, OpMeta, Plane,
-    ResourceExtractor,
+    Check, CrudBinding, CrudVerb, FidelityLevel, IamAction, Idempotency, LroBehavior, OpMeta,
+    Permission, Plane, ResourceExtractor,
 };
 pub use resource_id::ResourceId;
 pub use route::{OpId, Route, RouteMatch, RouteTable};

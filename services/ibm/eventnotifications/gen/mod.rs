@@ -52,6 +52,7 @@ pub static OPS: [OpMeta; 22] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "create_sources",
@@ -63,6 +64,7 @@ pub static OPS: [OpMeta; 22] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "create_subscription",
@@ -74,6 +76,7 @@ pub static OPS: [OpMeta; 22] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "create_topic",
@@ -85,6 +88,7 @@ pub static OPS: [OpMeta; 22] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "delete_destination",
@@ -96,6 +100,7 @@ pub static OPS: [OpMeta; 22] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "delete_source",
@@ -107,6 +112,7 @@ pub static OPS: [OpMeta; 22] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "delete_subscription",
@@ -118,6 +124,7 @@ pub static OPS: [OpMeta; 22] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "delete_topic",
@@ -129,6 +136,7 @@ pub static OPS: [OpMeta; 22] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_destination",
@@ -140,6 +148,7 @@ pub static OPS: [OpMeta; 22] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_source",
@@ -151,6 +160,7 @@ pub static OPS: [OpMeta; 22] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_subscription",
@@ -162,6 +172,7 @@ pub static OPS: [OpMeta; 22] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_topic",
@@ -173,6 +184,7 @@ pub static OPS: [OpMeta; 22] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "list_destinations",
@@ -184,6 +196,7 @@ pub static OPS: [OpMeta; 22] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "list_sources",
@@ -195,6 +208,7 @@ pub static OPS: [OpMeta; 22] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "list_subscriptions",
@@ -206,6 +220,7 @@ pub static OPS: [OpMeta; 22] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "list_topics",
@@ -217,6 +232,7 @@ pub static OPS: [OpMeta; 22] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "replace_topic",
@@ -228,6 +244,7 @@ pub static OPS: [OpMeta; 22] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "send_notifications",
@@ -239,6 +256,7 @@ pub static OPS: [OpMeta; 22] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "test_destination",
@@ -250,6 +268,7 @@ pub static OPS: [OpMeta; 22] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "update_destination",
@@ -261,6 +280,7 @@ pub static OPS: [OpMeta; 22] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "update_source",
@@ -272,6 +292,7 @@ pub static OPS: [OpMeta; 22] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "update_subscription",
@@ -283,6 +304,7 @@ pub static OPS: [OpMeta; 22] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

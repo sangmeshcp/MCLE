@@ -95,6 +95,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "BackupKey",
@@ -106,6 +107,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "BackupSecret",
@@ -117,6 +119,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateCertificate",
@@ -128,6 +131,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateKey",
@@ -139,6 +143,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteCertificate",
@@ -150,6 +155,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteCertificateContacts",
@@ -161,6 +167,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteCertificateIssuer",
@@ -172,6 +179,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteCertificateOperation",
@@ -183,6 +191,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteKey",
@@ -194,6 +203,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteSecret",
@@ -205,6 +215,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetCertificate",
@@ -216,6 +227,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetCertificateContacts",
@@ -227,6 +239,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetCertificateIssuer",
@@ -238,6 +251,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetCertificateIssuers",
@@ -249,6 +263,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetCertificateOperation",
@@ -260,6 +275,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetCertificatePolicy",
@@ -271,6 +287,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetCertificateVersions",
@@ -282,6 +299,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetCertificates",
@@ -293,6 +311,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetCurrentKey",
@@ -304,6 +323,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetCurrentSecret",
@@ -315,6 +335,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetDeletedCertificate",
@@ -326,6 +347,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetDeletedCertificates",
@@ -337,6 +359,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetDeletedKey",
@@ -348,6 +371,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetDeletedKeys",
@@ -359,6 +383,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetDeletedSecret",
@@ -370,6 +395,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetDeletedSecrets",
@@ -381,6 +407,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetKey",
@@ -392,6 +419,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetKeyRotationPolicy",
@@ -403,6 +431,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetKeyVersions",
@@ -414,6 +443,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetKeys",
@@ -425,6 +455,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetRandomBytes",
@@ -436,6 +467,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetSecret",
@@ -447,6 +479,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetSecretVersions",
@@ -458,6 +491,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetSecrets",
@@ -469,6 +503,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ImportCertificate",
@@ -480,6 +515,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ImportKey",
@@ -491,6 +527,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "MergeCertificate",
@@ -502,6 +539,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PurgeDeletedCertificate",
@@ -513,6 +551,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PurgeDeletedKey",
@@ -524,6 +563,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PurgeDeletedSecret",
@@ -535,6 +575,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RecoverDeletedCertificate",
@@ -546,6 +587,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RecoverDeletedKey",
@@ -557,6 +599,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RecoverDeletedSecret",
@@ -568,6 +611,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RestoreCertificate",
@@ -579,6 +623,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RestoreKey",
@@ -590,6 +635,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RestoreSecret",
@@ -601,6 +647,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RotateKey",
@@ -612,6 +659,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "SetCertificateContacts",
@@ -623,6 +671,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "SetCertificateIssuer",
@@ -634,6 +683,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "SetSecret",
@@ -645,6 +695,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateCertificate",
@@ -656,6 +707,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateCertificateIssuer",
@@ -667,6 +719,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateCertificateOperation",
@@ -678,6 +731,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateCertificatePolicy",
@@ -689,6 +743,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateKey",
@@ -700,6 +755,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateKeyRotationPolicy",
@@ -711,6 +767,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateSecret",
@@ -722,6 +779,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "decrypt",
@@ -733,6 +791,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "encrypt",
@@ -744,6 +803,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "release",
@@ -755,6 +815,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "sign",
@@ -766,6 +827,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "unwrapKey",
@@ -777,6 +839,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "verify",
@@ -788,6 +851,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "wrapKey",
@@ -799,6 +863,7 @@ pub static OPS: [OpMeta; 65] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
 ];
 

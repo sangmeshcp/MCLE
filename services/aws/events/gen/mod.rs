@@ -45,38 +45,67 @@ pub mod op {
     pub const DESCRIBE_RULE: OpId = OpId(25);
     pub const DISABLE_RULE: OpId = OpId(26);
     pub const ENABLE_RULE: OpId = OpId(27);
-    pub const LIST_API_DESTINATIONS: OpId = OpId(28);
-    pub const LIST_ARCHIVES: OpId = OpId(29);
-    pub const LIST_CONNECTIONS: OpId = OpId(30);
-    pub const LIST_ENDPOINTS: OpId = OpId(31);
-    pub const LIST_EVENT_BUSES: OpId = OpId(32);
-    pub const LIST_EVENT_SOURCES: OpId = OpId(33);
-    pub const LIST_PARTNER_EVENT_SOURCE_ACCOUNTS: OpId = OpId(34);
-    pub const LIST_PARTNER_EVENT_SOURCES: OpId = OpId(35);
-    pub const LIST_REPLAYS: OpId = OpId(36);
-    pub const LIST_RULE_NAMES_BY_TARGET: OpId = OpId(37);
-    pub const LIST_RULES: OpId = OpId(38);
-    pub const LIST_TAGS_FOR_RESOURCE: OpId = OpId(39);
-    pub const LIST_TARGETS_BY_RULE: OpId = OpId(40);
-    pub const PUT_EVENTS: OpId = OpId(41);
-    pub const PUT_PARTNER_EVENTS: OpId = OpId(42);
-    pub const PUT_PERMISSION: OpId = OpId(43);
-    pub const PUT_RULE: OpId = OpId(44);
-    pub const PUT_TARGETS: OpId = OpId(45);
-    pub const REMOVE_PERMISSION: OpId = OpId(46);
-    pub const REMOVE_TARGETS: OpId = OpId(47);
-    pub const START_REPLAY: OpId = OpId(48);
-    pub const TAG_RESOURCE: OpId = OpId(49);
-    pub const TEST_EVENT_PATTERN: OpId = OpId(50);
-    pub const UNTAG_RESOURCE: OpId = OpId(51);
-    pub const UPDATE_API_DESTINATION: OpId = OpId(52);
-    pub const UPDATE_ARCHIVE: OpId = OpId(53);
-    pub const UPDATE_CONNECTION: OpId = OpId(54);
-    pub const UPDATE_ENDPOINT: OpId = OpId(55);
-    pub const UPDATE_EVENT_BUS: OpId = OpId(56);
+    pub const INVOKE_API_DESTINATION: OpId = OpId(28);
+    pub const LIST_API_DESTINATIONS: OpId = OpId(29);
+    pub const LIST_ARCHIVES: OpId = OpId(30);
+    pub const LIST_CONNECTIONS: OpId = OpId(31);
+    pub const LIST_ENDPOINTS: OpId = OpId(32);
+    pub const LIST_EVENT_BUSES: OpId = OpId(33);
+    pub const LIST_EVENT_SOURCES: OpId = OpId(34);
+    pub const LIST_PARTNER_EVENT_SOURCE_ACCOUNTS: OpId = OpId(35);
+    pub const LIST_PARTNER_EVENT_SOURCES: OpId = OpId(36);
+    pub const LIST_REPLAYS: OpId = OpId(37);
+    pub const LIST_RULE_NAMES_BY_TARGET: OpId = OpId(38);
+    pub const LIST_RULES: OpId = OpId(39);
+    pub const LIST_TAGS_FOR_RESOURCE: OpId = OpId(40);
+    pub const LIST_TARGETS_BY_RULE: OpId = OpId(41);
+    pub const PUT_EVENTS: OpId = OpId(42);
+    pub const PUT_PARTNER_EVENTS: OpId = OpId(43);
+    pub const PUT_PERMISSION: OpId = OpId(44);
+    pub const PUT_RULE: OpId = OpId(45);
+    pub const PUT_TARGETS: OpId = OpId(46);
+    pub const REMOVE_PERMISSION: OpId = OpId(47);
+    pub const REMOVE_TARGETS: OpId = OpId(48);
+    pub const START_REPLAY: OpId = OpId(49);
+    pub const TAG_RESOURCE: OpId = OpId(50);
+    pub const TEST_EVENT_PATTERN: OpId = OpId(51);
+    pub const UNTAG_RESOURCE: OpId = OpId(52);
+    pub const UPDATE_API_DESTINATION: OpId = OpId(53);
+    pub const UPDATE_ARCHIVE: OpId = OpId(54);
+    pub const UPDATE_CONNECTION: OpId = OpId(55);
+    pub const UPDATE_ENDPOINT: OpId = OpId(56);
+    pub const UPDATE_EVENT_BUS: OpId = OpId(57);
 }
 
-pub static OPS: [OpMeta; 57] = [
+const PERMISSIONS_0: &[Permission] = &[
+    Permission {
+        action: IamAction("events:PutRule"),
+        resource: "{Name}",
+        check: Check::Always,
+        context: &[],
+    },
+    Permission {
+        action: IamAction("iam:PassRole"),
+        resource: "{RoleArn}",
+        check: Check::IfSent,
+        context: &[("iam:PassedToService", "events.amazonaws.com")],
+    },
+];
+const PERMISSIONS_1: &[Permission] = &[
+    Permission {
+        action: IamAction("events:PutTargets"),
+        resource: "{Rule}",
+        check: Check::Always,
+        context: &[],
+    },
+    Permission {
+        action: IamAction("iam:PassRole"),
+        resource: "{Targets[].RoleArn}",
+        check: Check::IfSent,
+        context: &[("iam:PassedToService", "events.amazonaws.com")],
+    },
+];
+pub static OPS: [OpMeta; 58] = [
     OpMeta {
         name: "ActivateEventSource",
         iam_action: IamAction("events:ActivateEventSource"),
@@ -87,6 +116,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CancelReplay",
@@ -98,17 +128,19 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateApiDestination",
         iam_action: IamAction("events:CreateApiDestination"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("api-destination/{Name}/*"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateArchive",
@@ -120,17 +152,19 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateConnection",
         iam_action: IamAction("events:CreateConnection"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("connection/{Name}/*"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateEndpoint",
@@ -142,6 +176,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateEventBus",
@@ -153,6 +188,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreatePartnerEventSource",
@@ -164,6 +200,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeactivateEventSource",
@@ -175,28 +212,31 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeauthorizeConnection",
         iam_action: IamAction("events:DeauthorizeConnection"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("connection/{Name}/*"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteApiDestination",
         iam_action: IamAction("events:DeleteApiDestination"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("api-destination/{Name}/*"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteArchive",
@@ -208,17 +248,19 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteConnection",
         iam_action: IamAction("events:DeleteConnection"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("connection/{Name}/*"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteEndpoint",
@@ -230,6 +272,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteEventBus",
@@ -241,6 +284,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeletePartnerEventSource",
@@ -252,6 +296,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteRule",
@@ -266,17 +311,19 @@ pub static OPS: [OpMeta; 57] = [
             resource: "rule",
             verb: CrudVerb::Delete,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeApiDestination",
         iam_action: IamAction("events:DescribeApiDestination"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("api-destination/{Name}/*"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeArchive",
@@ -288,17 +335,19 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeConnection",
         iam_action: IamAction("events:DescribeConnection"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("connection/{Name}/*"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeEndpoint",
@@ -310,6 +359,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeEventBus",
@@ -321,6 +371,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeEventSource",
@@ -332,6 +383,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribePartnerEventSource",
@@ -343,6 +395,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeReplay",
@@ -354,6 +407,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeRule",
@@ -368,6 +422,7 @@ pub static OPS: [OpMeta; 57] = [
             resource: "rule",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "DisableRule",
@@ -379,6 +434,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "EnableRule",
@@ -390,17 +446,31 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "InvokeApiDestination",
+        iam_action: IamAction("events:InvokeApiDestination"),
+        resource: ResourceExtractor::BodyField("ApiDestinationArn"),
+        level: FidelityLevel::L1,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Data,
+        crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListApiDestinations",
         iam_action: IamAction("events:ListApiDestinations"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListArchives",
@@ -412,17 +482,19 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListConnections",
         iam_action: IamAction("events:ListConnections"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListEndpoints",
@@ -434,6 +506,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListEventBuses",
@@ -445,6 +518,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListEventSources",
@@ -456,6 +530,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListPartnerEventSourceAccounts",
@@ -467,6 +542,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListPartnerEventSources",
@@ -478,6 +554,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListReplays",
@@ -489,6 +566,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListRuleNamesByTarget",
@@ -500,6 +578,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListRules",
@@ -514,6 +593,7 @@ pub static OPS: [OpMeta; 57] = [
             resource: "rule",
             verb: CrudVerb::List,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "ListTagsForResource",
@@ -528,6 +608,7 @@ pub static OPS: [OpMeta; 57] = [
             resource: "rule",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "ListTargetsByRule",
@@ -542,6 +623,7 @@ pub static OPS: [OpMeta; 57] = [
             resource: "rule",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "PutEvents",
@@ -553,6 +635,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutPartnerEvents",
@@ -564,6 +647,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutPermission",
@@ -575,11 +659,12 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutRule",
         iam_action: IamAction("events:PutRule"),
-        resource: ResourceExtractor::Template("passing events.amazonaws.com {RoleArn} for {Name}"),
+        resource: ResourceExtractor::Template("{Name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -589,6 +674,7 @@ pub static OPS: [OpMeta; 57] = [
             resource: "rule",
             verb: CrudVerb::Upsert,
         }),
+        permissions: PERMISSIONS_0,
     },
     OpMeta {
         name: "PutTargets",
@@ -603,6 +689,7 @@ pub static OPS: [OpMeta; 57] = [
             resource: "rule",
             verb: CrudVerb::Update,
         }),
+        permissions: PERMISSIONS_1,
     },
     OpMeta {
         name: "RemovePermission",
@@ -614,6 +701,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RemoveTargets",
@@ -628,6 +716,7 @@ pub static OPS: [OpMeta; 57] = [
             resource: "rule",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "StartReplay",
@@ -639,6 +728,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "TagResource",
@@ -653,6 +743,7 @@ pub static OPS: [OpMeta; 57] = [
             resource: "rule",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "TestEventPattern",
@@ -664,28 +755,34 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UntagResource",
         iam_action: IamAction("events:UntagResource"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("{ResourceARN}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "rule",
+            verb: CrudVerb::Update,
+        }),
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateApiDestination",
         iam_action: IamAction("events:UpdateApiDestination"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("api-destination/{Name}/*"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateArchive",
@@ -697,17 +794,19 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateConnection",
         iam_action: IamAction("events:UpdateConnection"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("connection/{Name}/*"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateEndpoint",
@@ -719,6 +818,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateEventBus",
@@ -730,6 +830,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 
@@ -850,118 +951,126 @@ pub static ROUTES: RouteTable = RouteTable {
         },
         Route {
             op: OpId(28),
-            matcher: RouteMatch::Target("AWSEvents.ListApiDestinations"),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/_mcle/events/invoke-api-destination",
+                query: &[],
+            },
         },
         Route {
             op: OpId(29),
-            matcher: RouteMatch::Target("AWSEvents.ListArchives"),
+            matcher: RouteMatch::Target("AWSEvents.ListApiDestinations"),
         },
         Route {
             op: OpId(30),
-            matcher: RouteMatch::Target("AWSEvents.ListConnections"),
+            matcher: RouteMatch::Target("AWSEvents.ListArchives"),
         },
         Route {
             op: OpId(31),
-            matcher: RouteMatch::Target("AWSEvents.ListEndpoints"),
+            matcher: RouteMatch::Target("AWSEvents.ListConnections"),
         },
         Route {
             op: OpId(32),
-            matcher: RouteMatch::Target("AWSEvents.ListEventBuses"),
+            matcher: RouteMatch::Target("AWSEvents.ListEndpoints"),
         },
         Route {
             op: OpId(33),
-            matcher: RouteMatch::Target("AWSEvents.ListEventSources"),
+            matcher: RouteMatch::Target("AWSEvents.ListEventBuses"),
         },
         Route {
             op: OpId(34),
-            matcher: RouteMatch::Target("AWSEvents.ListPartnerEventSourceAccounts"),
+            matcher: RouteMatch::Target("AWSEvents.ListEventSources"),
         },
         Route {
             op: OpId(35),
-            matcher: RouteMatch::Target("AWSEvents.ListPartnerEventSources"),
+            matcher: RouteMatch::Target("AWSEvents.ListPartnerEventSourceAccounts"),
         },
         Route {
             op: OpId(36),
-            matcher: RouteMatch::Target("AWSEvents.ListReplays"),
+            matcher: RouteMatch::Target("AWSEvents.ListPartnerEventSources"),
         },
         Route {
             op: OpId(37),
-            matcher: RouteMatch::Target("AWSEvents.ListRuleNamesByTarget"),
+            matcher: RouteMatch::Target("AWSEvents.ListReplays"),
         },
         Route {
             op: OpId(38),
-            matcher: RouteMatch::Target("AWSEvents.ListRules"),
+            matcher: RouteMatch::Target("AWSEvents.ListRuleNamesByTarget"),
         },
         Route {
             op: OpId(39),
-            matcher: RouteMatch::Target("AWSEvents.ListTagsForResource"),
+            matcher: RouteMatch::Target("AWSEvents.ListRules"),
         },
         Route {
             op: OpId(40),
-            matcher: RouteMatch::Target("AWSEvents.ListTargetsByRule"),
+            matcher: RouteMatch::Target("AWSEvents.ListTagsForResource"),
         },
         Route {
             op: OpId(41),
-            matcher: RouteMatch::Target("AWSEvents.PutEvents"),
+            matcher: RouteMatch::Target("AWSEvents.ListTargetsByRule"),
         },
         Route {
             op: OpId(42),
-            matcher: RouteMatch::Target("AWSEvents.PutPartnerEvents"),
+            matcher: RouteMatch::Target("AWSEvents.PutEvents"),
         },
         Route {
             op: OpId(43),
-            matcher: RouteMatch::Target("AWSEvents.PutPermission"),
+            matcher: RouteMatch::Target("AWSEvents.PutPartnerEvents"),
         },
         Route {
             op: OpId(44),
-            matcher: RouteMatch::Target("AWSEvents.PutRule"),
+            matcher: RouteMatch::Target("AWSEvents.PutPermission"),
         },
         Route {
             op: OpId(45),
-            matcher: RouteMatch::Target("AWSEvents.PutTargets"),
+            matcher: RouteMatch::Target("AWSEvents.PutRule"),
         },
         Route {
             op: OpId(46),
-            matcher: RouteMatch::Target("AWSEvents.RemovePermission"),
+            matcher: RouteMatch::Target("AWSEvents.PutTargets"),
         },
         Route {
             op: OpId(47),
-            matcher: RouteMatch::Target("AWSEvents.RemoveTargets"),
+            matcher: RouteMatch::Target("AWSEvents.RemovePermission"),
         },
         Route {
             op: OpId(48),
-            matcher: RouteMatch::Target("AWSEvents.StartReplay"),
+            matcher: RouteMatch::Target("AWSEvents.RemoveTargets"),
         },
         Route {
             op: OpId(49),
-            matcher: RouteMatch::Target("AWSEvents.TagResource"),
+            matcher: RouteMatch::Target("AWSEvents.StartReplay"),
         },
         Route {
             op: OpId(50),
-            matcher: RouteMatch::Target("AWSEvents.TestEventPattern"),
+            matcher: RouteMatch::Target("AWSEvents.TagResource"),
         },
         Route {
             op: OpId(51),
-            matcher: RouteMatch::Target("AWSEvents.UntagResource"),
+            matcher: RouteMatch::Target("AWSEvents.TestEventPattern"),
         },
         Route {
             op: OpId(52),
-            matcher: RouteMatch::Target("AWSEvents.UpdateApiDestination"),
+            matcher: RouteMatch::Target("AWSEvents.UntagResource"),
         },
         Route {
             op: OpId(53),
-            matcher: RouteMatch::Target("AWSEvents.UpdateArchive"),
+            matcher: RouteMatch::Target("AWSEvents.UpdateApiDestination"),
         },
         Route {
             op: OpId(54),
-            matcher: RouteMatch::Target("AWSEvents.UpdateConnection"),
+            matcher: RouteMatch::Target("AWSEvents.UpdateArchive"),
         },
         Route {
             op: OpId(55),
-            matcher: RouteMatch::Target("AWSEvents.UpdateEndpoint"),
+            matcher: RouteMatch::Target("AWSEvents.UpdateConnection"),
         },
         Route {
             op: OpId(56),
+            matcher: RouteMatch::Target("AWSEvents.UpdateEndpoint"),
+        },
+        Route {
+            op: OpId(57),
             matcher: RouteMatch::Target("AWSEvents.UpdateEventBus"),
         },
     ],
@@ -989,8 +1098,10 @@ pub static CRUD_RESOURCES: [CrudResource; 1] = [CrudResource {
         ("id_field.PutTargets", "Rule"),
         ("id_field.RemoveTargets", "Rule"),
         ("id_field.TagResource", "ResourceARN"),
+        ("id_field.UntagResource", "ResourceARN"),
         ("list_field", "Rules"),
         ("list_remove.RemoveTargets", "Targets:Id:Ids"),
+        ("list_remove.UntagResource", "Tags:Key:TagKeys"),
         ("list_upsert.PutTargets", "Targets:Id"),
         ("name_field", "Name"),
         ("name_output", "Name"),
@@ -1009,5 +1120,6 @@ pub static CRUD_RESOURCES: [CrudResource; 1] = [CrudResource {
             "const:{\"FailedEntryCount\":0,\"FailedEntries\":[]}",
         ),
         ("returns.TagResource", "empty"),
+        ("returns.UntagResource", "empty"),
     ],
 }];

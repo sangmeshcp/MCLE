@@ -51,6 +51,15 @@ fn one(service: &str, account: &str, region: &str, named: &str) -> String {
             named = &sender;
         }
     }
+    // The second check on a model call: the foundation model an inference profile routes to,
+    // which is what the request names otherwise.
+    if let ("bedrock", Some(model)) = (service, named.strip_prefix("foundation-model-of/")) {
+        let id = model.rsplit('/').next().unwrap_or(model);
+        return match crate::bedrock::profile(id) {
+            Some(m) => format!("arn:aws:bedrock:{region}::foundation-model/{}", m.id),
+            None => one(service, account, region, &format!("model/{model}")),
+        };
+    }
     // The parameter may itself be an ARN, behind the `kind/` the template put in front of it.
     // An S3 key can contain anything, so S3 is never read that way.
     if service != "s3" {
@@ -72,6 +81,14 @@ fn one(service: &str, account: &str, region: &str, named: &str) -> String {
         "iam" => format!("arn:aws:iam::{account}:{name}"),
         "route53" => format!("arn:aws:route53:::{name}"),
         "cloudfront" => format!("arn:aws:cloudfront::{account}:{name}"),
+        "bedrock" => match name.strip_prefix("model/") {
+            Some(id) if crate::bedrock::is_profile_id(id) => {
+                regional(format!("inference-profile/{id}"))
+            }
+            // A foundation model's ARN has no account.
+            Some(id) => format!("arn:aws:bedrock:{region}::foundation-model/{id}"),
+            None => regional(name.to_string()),
+        },
         "dynamodb" => regional(format!("table/{name}")),
         "kinesis" => regional(format!("stream/{name}")),
         "ecr" => regional(format!("repository/{name}")),
@@ -81,7 +98,15 @@ fn one(service: &str, account: &str, region: &str, named: &str) -> String {
         "lambda" => regional(format!("function:{name}")),
         "logs" if name.starts_with("delivery") => regional(name.to_string()),
         "logs" => regional(format!("log-group:{name}")),
-        "events" if name.starts_with("event-bus/") => regional(name.to_string()),
+        // A schedule named without its group is in the default one.
+        "scheduler" => regional(name.replacen("schedule/*/", "schedule/default/", 1)),
+        "events"
+            if ["event-bus/", "connection/", "api-destination/"]
+                .iter()
+                .any(|k| name.starts_with(k)) =>
+        {
+            regional(name.to_string())
+        }
         "events" => regional(format!("rule/{name}")),
         "kms" if name.starts_with("alias/") => regional(name.to_string()),
         "kms" => regional(format!("key/{name}")),
@@ -149,6 +174,42 @@ mod tests {
                 "arn:aws:s3:::b/arn:aws:s3:::other/k",
             ),
             ("sqs:SendMessage", "http://h/1/q", "arn:aws:sqs:r:1:q"),
+            (
+                "bedrock:InvokeModel",
+                "model/a.b-v1:0",
+                "arn:aws:bedrock:r::foundation-model/a.b-v1:0",
+            ),
+            (
+                "bedrock:InvokeModel",
+                "model/us.a.b-v1:0",
+                "arn:aws:bedrock:r:1:inference-profile/us.a.b-v1:0",
+            ),
+            (
+                "bedrock:InvokeModel",
+                "model/arn:aws:bedrock:r::foundation-model/a.b",
+                "arn:aws:bedrock:r::foundation-model/a.b",
+            ),
+            ("s3:PutObject", "b/a|*c", "arn:aws:s3:::b/a|*c"),
+            (
+                "bedrock:InvokeModel",
+                "foundation-model-of/us.anthropic.claude-3-haiku-20240307-v1:0",
+                "arn:aws:bedrock:r::foundation-model/anthropic.claude-3-haiku-20240307-v1:0",
+            ),
+            (
+                "bedrock:InvokeModel",
+                "foundation-model-of/arn:aws:bedrock:r:1:inference-profile/eu.amazon.nova-lite-v1:0",
+                "arn:aws:bedrock:r::foundation-model/amazon.nova-lite-v1:0",
+            ),
+            (
+                "bedrock:InvokeModel",
+                "foundation-model-of/a.b",
+                "arn:aws:bedrock:r::foundation-model/a.b",
+            ),
+            (
+                "scheduler:GetSchedule",
+                "schedule/*/n",
+                "arn:aws:scheduler:r:1:schedule/default/n",
+            ),
             ("dynamodb:BatchGetItem", "*", "arn:aws:dynamodb:r:1:table/*"),
         ] {
             assert_eq!(of(action, named), arn, "{action} {named}");

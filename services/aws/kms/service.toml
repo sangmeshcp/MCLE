@@ -200,9 +200,13 @@ custom = true
 level = "L2"
 
 [ops.ReEncrypt]
-resource = "template:{SourceKeyId} to {DestinationKeyId}"
+resource = "template:{DestinationKeyId}"
 custom = true
 level = "L2"
+permissions = [
+  { action = "kms:ReEncryptFrom", resource = "{SourceKeyId}" },
+  { action = "kms:ReEncryptTo", resource = "{DestinationKeyId}" },
+]
 
 [ops.GenerateDataKeyPairWithoutPlaintext]
 resource = "template:{KeyId}"

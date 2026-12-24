@@ -1,0 +1,113 @@
+[service]
+cloud = "azure"
+name = "graph"
+display = "Microsoft Graph (app registrations, users and groups)"
+tier = "T1"
+engines = ["directory"]
+owners = ["@mcle/azure"]
+facade = "custom"
+protocol = "rest"
+known_gaps = [
+  "A deleted application's client id is treated as unregistered again",
+  "v1.0 applications, service principals, users, groups and app role assignments only: no owners, `beta`, batching, delta or `$count`",
+  "Lists take `$top`, `$skiptoken`, `$select` and one `$filter=<property> eq '<value>'`",
+  "Application permissions judged: Application, User and Group Read/ReadWrite.All, Directory.Read.All and AppRoleAssignment.ReadWrite.All; delegated tokens are refused under enforce",
+  "A user cannot be required to change their password at next sign-in",
+]
+
+[service.api]
+source = "MCLE-authored"
+format = "openapi"
+spec = "specs/azure/api/graph.json"
+version = "v1.0"
+
+[defaults]
+level = "L2"
+plane = "control"
+
+[ops."applications.create"]
+custom = true
+
+[ops."applications.list"]
+custom = true
+
+[ops."applications.get"]
+custom = true
+
+[ops."applications.update"]
+custom = true
+
+[ops."applications.delete"]
+custom = true
+
+[ops."applications.addPassword"]
+custom = true
+
+[ops."applications.removePassword"]
+custom = true
+
+[ops."servicePrincipals.create"]
+custom = true
+
+[ops."servicePrincipals.list"]
+custom = true
+
+[ops."servicePrincipals.get"]
+custom = true
+
+[ops."servicePrincipals.update"]
+custom = true
+
+[ops."servicePrincipals.delete"]
+custom = true
+
+[ops."appRoleAssignments.create"]
+custom = true
+
+[ops."appRoleAssignments.list"]
+custom = true
+
+[ops."appRoleAssignments.delete"]
+custom = true
+
+[ops."users.create"]
+custom = true
+
+[ops."users.list"]
+custom = true
+
+[ops."users.get"]
+custom = true
+
+[ops."users.update"]
+custom = true
+
+[ops."users.delete"]
+custom = true
+
+[ops."groups.create"]
+custom = true
+
+[ops."groups.list"]
+custom = true
+
+[ops."groups.get"]
+custom = true
+
+[ops."groups.update"]
+custom = true
+
+[ops."groups.delete"]
+custom = true
+
+[ops."members.list"]
+custom = true
+
+[ops."members.add"]
+custom = true
+
+[ops."members.remove"]
+custom = true
+
+[ops.me]
+custom = true

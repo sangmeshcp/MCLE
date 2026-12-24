@@ -106,7 +106,11 @@ resource = "template:arn:aws:apigateway:{region}::/restapis/{restApiId}/resource
 custom = true
 level = "L2"
 iam_action = "apigateway:PUT"
-resource = "template:passing apigateway.amazonaws.com {credentials} for arn:aws:apigateway:{region}::/restapis/{restApiId}/resources/{resourceId}/methods/{httpMethod}/integration"
+resource = "template:arn:aws:apigateway:{region}::/restapis/{restApiId}/resources/{resourceId}/methods/{httpMethod}/integration"
+permissions = [
+  { action = "apigateway:PUT" },
+  { action = "iam:PassRole", resource = "{credentials}", check = "if-sent", context = { "iam:PassedToService" = "apigateway.amazonaws.com" } },
+]
 
 [ops.GetIntegration]
 custom = true
@@ -238,7 +242,11 @@ resource = "template:arn:aws:apigateway:{region}::/restapis/{restApiId}/stages/{
 custom = true
 level = "L2"
 iam_action = "apigateway:POST"
-resource = "template:passing apigateway.amazonaws.com {authorizerCredentials} for arn:aws:apigateway:{region}::/restapis/{restApiId}/authorizers"
+resource = "template:arn:aws:apigateway:{region}::/restapis/{restApiId}/authorizers"
+permissions = [
+  { action = "apigateway:POST" },
+  { action = "iam:PassRole", resource = "{authorizerCredentials}", check = "if-sent", context = { "iam:PassedToService" = "apigateway.amazonaws.com" } },
+]
 
 [ops.GetAuthorizer]
 custom = true

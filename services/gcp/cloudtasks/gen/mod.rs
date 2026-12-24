@@ -60,6 +60,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.getCmekConfig",
@@ -71,6 +72,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.list",
@@ -82,6 +84,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.operations.get",
@@ -93,6 +96,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.queues.create",
@@ -107,6 +111,7 @@ pub static OPS: [OpMeta; 24] = [
             resource: "queue",
             verb: CrudVerb::Create,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.queues.delete",
@@ -121,6 +126,7 @@ pub static OPS: [OpMeta; 24] = [
             resource: "queue",
             verb: CrudVerb::Delete,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.queues.get",
@@ -135,6 +141,7 @@ pub static OPS: [OpMeta; 24] = [
             resource: "queue",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.queues.getIamPolicy",
@@ -146,6 +153,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.queues.list",
@@ -160,6 +168,7 @@ pub static OPS: [OpMeta; 24] = [
             resource: "queue",
             verb: CrudVerb::List,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.queues.patch",
@@ -174,6 +183,7 @@ pub static OPS: [OpMeta; 24] = [
             resource: "queue",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.queues.pause",
@@ -185,6 +195,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.queues.purge",
@@ -196,6 +207,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.queues.resume",
@@ -207,6 +219,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.queues.setIamPolicy",
@@ -218,6 +231,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.queues.tasks.batchCreate",
@@ -229,6 +243,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.queues.tasks.batchDelete",
@@ -240,6 +255,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.queues.tasks.buffer",
@@ -251,6 +267,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.queues.tasks.create",
@@ -262,6 +279,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.queues.tasks.delete",
@@ -273,6 +291,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.queues.tasks.get",
@@ -284,6 +303,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.queues.tasks.list",
@@ -295,6 +315,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.queues.tasks.run",
@@ -306,6 +327,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.queues.testIamPermissions",
@@ -317,6 +339,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.locations.updateCmekConfig",
@@ -328,6 +351,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

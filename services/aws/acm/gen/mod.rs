@@ -88,6 +88,7 @@ pub static OPS: [OpMeta; 55] = [
             resource: "certificate",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "CreateAcmeDomainValidation",
@@ -99,6 +100,7 @@ pub static OPS: [OpMeta; 55] = [
         idempotency: Idempotency::Token("IdempotencyToken"),
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateAcmeEndpoint",
@@ -110,6 +112,7 @@ pub static OPS: [OpMeta; 55] = [
         idempotency: Idempotency::Token("IdempotencyToken"),
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateAcmeExternalAccountBinding",
@@ -121,6 +124,7 @@ pub static OPS: [OpMeta; 55] = [
         idempotency: Idempotency::Token("IdempotencyToken"),
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteAcmeDomainValidation",
@@ -132,6 +136,7 @@ pub static OPS: [OpMeta; 55] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteAcmeEndpoint",
@@ -143,6 +148,7 @@ pub static OPS: [OpMeta; 55] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteAcmeExternalAccountBinding",
@@ -154,6 +160,7 @@ pub static OPS: [OpMeta; 55] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteCertificate",
@@ -168,6 +175,7 @@ pub static OPS: [OpMeta; 55] = [
             resource: "certificate",
             verb: CrudVerb::Delete,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteMemberCertificate",
@@ -179,6 +187,7 @@ pub static OPS: [OpMeta; 55] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteMemberCertificateAuthority",
@@ -190,6 +199,7 @@ pub static OPS: [OpMeta; 55] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeAcmeAccount",
@@ -201,6 +211,7 @@ pub static OPS: [OpMeta; 55] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeAcmeDomainValidation",
@@ -212,6 +223,7 @@ pub static OPS: [OpMeta; 55] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeAcmeEndpoint",
@@ -223,6 +235,7 @@ pub static OPS: [OpMeta; 55] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeAcmeExternalAccountBinding",
@@ -234,6 +247,7 @@ pub static OPS: [OpMeta; 55] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeCertificate",
@@ -248,6 +262,7 @@ pub static OPS: [OpMeta; 55] = [
             resource: "certificate",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "ExportCertificate",
@@ -259,6 +274,7 @@ pub static OPS: [OpMeta; 55] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetAccountConfiguration",
@@ -270,6 +286,7 @@ pub static OPS: [OpMeta; 55] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetAcmeExternalAccountBindingCredentials",
@@ -281,6 +298,7 @@ pub static OPS: [OpMeta; 55] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetCertificate",
@@ -295,6 +313,7 @@ pub static OPS: [OpMeta; 55] = [
             resource: "certificate",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "GetInventoryConfiguration",
@@ -306,6 +325,7 @@ pub static OPS: [OpMeta; 55] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetInventoryInsights",
@@ -317,6 +337,7 @@ pub static OPS: [OpMeta; 55] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ImportCertificate",
@@ -331,6 +352,7 @@ pub static OPS: [OpMeta; 55] = [
             resource: "certificate",
             verb: CrudVerb::Create,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "ListAcmeAccounts",
@@ -342,6 +364,7 @@ pub static OPS: [OpMeta; 55] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListAcmeDomainValidations",
@@ -353,6 +376,7 @@ pub static OPS: [OpMeta; 55] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListAcmeEndpoints",
@@ -364,6 +388,7 @@ pub static OPS: [OpMeta; 55] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListAcmeExternalAccountBindings",
@@ -375,6 +400,7 @@ pub static OPS: [OpMeta; 55] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListCertificateDomainValidations",
@@ -386,6 +412,7 @@ pub static OPS: [OpMeta; 55] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListCertificates",
@@ -400,6 +427,7 @@ pub static OPS: [OpMeta; 55] = [
             resource: "certificate",
             verb: CrudVerb::List,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "ListInventoryFindings",
@@ -411,6 +439,7 @@ pub static OPS: [OpMeta; 55] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListInventoryRelatedResources",
@@ -422,6 +451,7 @@ pub static OPS: [OpMeta; 55] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListInventoryUsages",
@@ -433,6 +463,7 @@ pub static OPS: [OpMeta; 55] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListTagsForCertificate",
@@ -447,6 +478,7 @@ pub static OPS: [OpMeta; 55] = [
             resource: "certificate",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "ListTagsForResource",
@@ -458,6 +490,7 @@ pub static OPS: [OpMeta; 55] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutAccountConfiguration",
@@ -469,6 +502,7 @@ pub static OPS: [OpMeta; 55] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutInventoryConfiguration",
@@ -480,6 +514,7 @@ pub static OPS: [OpMeta; 55] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RemoveTagsFromCertificate",
@@ -494,6 +529,7 @@ pub static OPS: [OpMeta; 55] = [
             resource: "certificate",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "RenewCertificate",
@@ -505,6 +541,7 @@ pub static OPS: [OpMeta; 55] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RenewMemberCertificate",
@@ -516,6 +553,7 @@ pub static OPS: [OpMeta; 55] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RequestCertificate",
@@ -530,6 +568,7 @@ pub static OPS: [OpMeta; 55] = [
             resource: "certificate",
             verb: CrudVerb::Create,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "ResendValidationEmail",
@@ -541,6 +580,7 @@ pub static OPS: [OpMeta; 55] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RestoreMemberCertificateAuthority",
@@ -552,6 +592,7 @@ pub static OPS: [OpMeta; 55] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RevokeAcmeAccount",
@@ -563,6 +604,7 @@ pub static OPS: [OpMeta; 55] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RevokeAcmeExternalAccountBinding",
@@ -574,6 +616,7 @@ pub static OPS: [OpMeta; 55] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RevokeCertificate",
@@ -585,6 +628,7 @@ pub static OPS: [OpMeta; 55] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RevokeMemberCertificate",
@@ -596,6 +640,7 @@ pub static OPS: [OpMeta; 55] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RevokeMemberIssuedCertificate",
@@ -607,6 +652,7 @@ pub static OPS: [OpMeta; 55] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "SearchCertificates",
@@ -618,6 +664,7 @@ pub static OPS: [OpMeta; 55] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "SearchInventory",
@@ -629,6 +676,7 @@ pub static OPS: [OpMeta; 55] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "TagResource",
@@ -640,6 +688,7 @@ pub static OPS: [OpMeta; 55] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UntagResource",
@@ -651,6 +700,7 @@ pub static OPS: [OpMeta; 55] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateAcmeDomainValidation",
@@ -662,6 +712,7 @@ pub static OPS: [OpMeta; 55] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateAcmeEndpoint",
@@ -673,6 +724,7 @@ pub static OPS: [OpMeta; 55] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateCertificateOptions",
@@ -687,6 +739,7 @@ pub static OPS: [OpMeta; 55] = [
             resource: "certificate",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateMemberCertificateAuthority",
@@ -698,6 +751,7 @@ pub static OPS: [OpMeta; 55] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateMemberCertificateOptions",
@@ -709,6 +763,7 @@ pub static OPS: [OpMeta; 55] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

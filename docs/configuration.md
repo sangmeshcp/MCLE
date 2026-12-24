@@ -36,6 +36,7 @@ described with each service under [Services](services/index.md).
 | `--dns-port` | `MCLE_DNS_PORT` | `5353` (`start`); a free port (`run`, `tf`, `--port 0`) | UDP and TCP port for the DNS server. `0` picks a free port. |
 | `--no-dns` | `MCLE_NO_DNS` | off | Do not serve DNS. |
 | `--otlp-endpoint` | `MCLE_OTLP_ENDPOINT` | — | Export ingested logs, metrics and traces over OTLP/HTTP (JSON) to this `http://` collector (see [Logs, metrics and alarms](services/telemetry.md#logs-metrics-and-alarms)). |
+| — | `MCLE_AI_URL` | — | Local OpenAI-compatible server for model calls, with `MCLE_AI_MODEL_MAP`, `MCLE_AI_API_KEY`, `MCLE_AI_ALLOW_REMOTE` and `MCLE_AI_CAPTURE` (see [Model APIs](services/ai.md#a-local-server)). |
 
 ## Background instances
 
@@ -77,8 +78,8 @@ and, while running, again after each `--state-interval-ms` when something change
 written while nothing changes. Without the option, persistence adds no cost.
 
 **Crashes.** A save writes a temporary file, forces it to disk and renames it over
-`state.json`, so a killed process leaves a complete file. It loses at most the changes of the
-last interval plus the time one save takes. The save before is kept as `state.json.prev`. If
+`state.json`, so a killed process leaves a complete file. It loses at most the changes made
+since the last finished save began: one interval plus the time of up to two saves. The save before is kept as `state.json.prev`. If
 `state.json` cannot be read, MCLE warns, moves it to `state.json.corrupt` and loads the
 previous one. If neither can be read, or the file is in a newer format, MCLE does not start,
 so that nothing is overwritten.
@@ -178,6 +179,9 @@ curl "http://localhost:4700/_mcle/iam/explain?request_id=<id>"
 
 `mcle iam mode enforce` switches the mode of a running instance.
 
+An operation that needs several permissions (a copy, a batch, handing a role to a service) is
+judged on each: see [Permissions per operation](permissions.md).
+
 In `enforce` mode each cloud denies a request with its own error:
 
 | Cloud | Status | Error |
@@ -257,6 +261,8 @@ on the default sandbox ([Sandboxes](testing.md#sandboxes)).
 | `GET /_mcle/state/export`, `POST /_mcle/state/import` | Export or import a state snapshot. |
 | `POST /_mcle/sandboxes`, `GET /_mcle/sandboxes`, `DELETE /_mcle/sandboxes/<id>` | Manage sandboxes. |
 | `GET`, `POST`, `PUT`, `DELETE /_mcle/faults` | Read, add, replace or clear fault rules. |
+| `GET`, `POST`, `DELETE /_mcle/ai/rules` | Scripted model replies ([Model APIs](services/ai.md)). |
+| `GET`, `DELETE /_mcle/ai/calls` | The model requests captured for assertions. |
 | `GET /_mcle/report?format=md\|json\|junit` | Coverage report. |
 | `GET /_mcle/lro`, `GET /_mcle/lro/<id>` | Long-running operations. |
 | `GET /_mcle/iam/explain?request_id=<id>` | The IAM decision for a request. |

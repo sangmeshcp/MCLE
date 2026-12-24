@@ -1,0 +1,61 @@
+[service]
+cloud = "azure"
+name = "openai"
+display = "Azure OpenAI (data plane)"
+tier = "T1"
+engines = ["aigateway", "crud"]
+owners = ["@mcle/azure"]
+facade = "custom"
+signing_name = "openai"
+known_gaps = [
+  "No model runs: without `MCLE_AI_URL` or a scripted rule the answer is a stub that depends only on the request, so nothing about model quality or behaviour can be tested",
+  "Token counts are estimates from the length of the text",
+  "Streams are built in full before the first byte is sent, so their timing is not incremental",
+  "Any `api-key` is accepted and passes `--iam enforce`; only Entra ID tokens are judged against role assignments",
+  "Only chat completions and embeddings; images, audio, files, assistants, batches, the v1 and Responses APIs and content filter results are not implemented",
+  "A request to a host that names no Cognitive Services account takes the deployment name as the model",
+]
+
+[service.api]
+source = "Azure/azure-rest-api-specs@e0c51ff53af29d0f8ed42a23b5b955f2c1836150 (Azure OpenAI inference 2024-10-21)"
+format = "openapi"
+spec = "specs/azure/api/openai.json"
+version = "2024-10-21"
+
+[defaults]
+level = "L0"
+plane = "data"
+
+[ops.ChatCompletions_Create]
+custom = true
+level = "L2"
+path = "/openai/deployments/{deployment-id}/chat/completions"
+iam_action = "Microsoft.CognitiveServices/accounts/OpenAI/deployments/chat/completions/action"
+resource = "template:{host}/deployments/{deployment-id}"
+
+[ops.embeddings_create]
+custom = true
+level = "L2"
+path = "/openai/deployments/{deployment-id}/embeddings"
+iam_action = "Microsoft.CognitiveServices/accounts/OpenAI/deployments/embeddings/action"
+resource = "template:{host}/deployments/{deployment-id}"
+
+[ops.Completions_Create]
+path = "/openai/deployments/{deployment-id}/completions"
+iam_action = "Microsoft.CognitiveServices/accounts/OpenAI/deployments/completions/action"
+resource = "template:{host}/deployments/{deployment-id}"
+
+[ops.ImageGenerations_Create]
+path = "/openai/deployments/{deployment-id}/images/generations"
+iam_action = "Microsoft.CognitiveServices/accounts/OpenAI/images/generations/action"
+resource = "template:{host}/deployments/{deployment-id}"
+
+[ops.Transcriptions_Create]
+path = "/openai/deployments/{deployment-id}/audio/transcriptions"
+iam_action = "Microsoft.CognitiveServices/accounts/OpenAI/deployments/audio/action"
+resource = "template:{host}/deployments/{deployment-id}"
+
+[ops.Translations_Create]
+path = "/openai/deployments/{deployment-id}/audio/translations"
+iam_action = "Microsoft.CognitiveServices/accounts/OpenAI/deployments/audio/action"
+resource = "template:{host}/deployments/{deployment-id}"

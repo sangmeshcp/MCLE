@@ -32,6 +32,7 @@ pub static OPS: [OpMeta; 2] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.traces.spans.createSpan",
@@ -45,6 +46,7 @@ pub static OPS: [OpMeta; 2] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
 ];
 

@@ -87,6 +87,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "AcknowledgeQueueRecords",
@@ -98,6 +99,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "AddTagsToStream",
@@ -109,6 +111,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateChannel",
@@ -120,6 +123,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateQueue",
@@ -131,6 +135,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateStream",
@@ -142,6 +147,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DecreaseStreamRetentionPeriod",
@@ -153,6 +159,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteChannel",
@@ -164,6 +171,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteQueue",
@@ -175,6 +183,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteResourcePolicy",
@@ -186,6 +195,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteStream",
@@ -197,6 +207,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeregisterStreamConsumer",
@@ -208,6 +219,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeAccountSettings",
@@ -219,6 +231,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeChannel",
@@ -230,6 +243,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeLimits",
@@ -241,6 +255,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeQueue",
@@ -252,6 +267,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeStream",
@@ -263,6 +279,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeStreamConsumer",
@@ -274,6 +291,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeStreamSummary",
@@ -285,6 +303,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DisableEnhancedMonitoring",
@@ -296,6 +315,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "EnableEnhancedMonitoring",
@@ -307,6 +327,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetRecords",
@@ -318,6 +339,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetResourcePolicy",
@@ -329,6 +351,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetShardIterator",
@@ -340,6 +363,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "IncreaseStreamRetentionPeriod",
@@ -351,6 +375,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListChannels",
@@ -362,6 +387,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListQueues",
@@ -373,6 +399,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListShards",
@@ -384,6 +411,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListStreamConsumers",
@@ -395,6 +423,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListStreams",
@@ -406,6 +435,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListTagsForResource",
@@ -417,6 +447,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListTagsForStream",
@@ -428,6 +459,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "MergeShards",
@@ -439,6 +471,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutRecord",
@@ -450,6 +483,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutRecords",
@@ -461,6 +495,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "PutResourcePolicy",
@@ -472,6 +507,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ReceiveDeadLetterQueueRecords",
@@ -483,6 +519,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ReceiveQueueRecords",
@@ -494,6 +531,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RegisterStreamConsumer",
@@ -505,6 +543,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RemoveTagsFromStream",
@@ -516,6 +555,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RestoreDeadLetterQueueRecords",
@@ -527,6 +567,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "SplitShard",
@@ -538,6 +579,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "StartStreamEncryption",
@@ -549,6 +591,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "StopStreamEncryption",
@@ -560,6 +603,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "SubscribeToShard",
@@ -571,6 +615,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "TagResource",
@@ -582,6 +627,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UntagResource",
@@ -593,6 +639,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateAccountSettings",
@@ -604,6 +651,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateChannel",
@@ -615,6 +663,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateDeadLetterQueueRecordsVisibility",
@@ -626,6 +675,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateMaxRecordSize",
@@ -637,6 +687,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateQueue",
@@ -648,6 +699,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateQueueRecordsVisibility",
@@ -659,6 +711,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateShardCount",
@@ -670,6 +723,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateStreamMode",
@@ -681,6 +735,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateStreamRecordDistributionStrategy",
@@ -692,6 +747,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateStreamWarmThroughput",
@@ -703,6 +759,7 @@ pub static OPS: [OpMeta; 57] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

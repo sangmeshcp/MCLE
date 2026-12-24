@@ -37,6 +37,7 @@ pub static OPS: [OpMeta; 7] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Metadata_Post",
@@ -48,6 +49,7 @@ pub static OPS: [OpMeta; 7] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Query_Batch",
@@ -59,6 +61,7 @@ pub static OPS: [OpMeta; 7] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Query_Execute",
@@ -70,6 +73,7 @@ pub static OPS: [OpMeta; 7] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Query_ExecuteWithResourceId",
@@ -81,6 +85,7 @@ pub static OPS: [OpMeta; 7] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Query_Get",
@@ -92,6 +97,7 @@ pub static OPS: [OpMeta; 7] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "Query_GetWithResourceId",
@@ -103,6 +109,7 @@ pub static OPS: [OpMeta; 7] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
 ];
 

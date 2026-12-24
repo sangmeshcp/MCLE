@@ -95,6 +95,14 @@ fn parse(text: &str) -> Result<Value> {
                     }
                 }
             }
+            "ai" => {
+                let known = value
+                    .as_object()
+                    .is_some_and(|o| o.iter().all(|(k, v)| k == "rules" && v.is_array()));
+                if !known {
+                    bail!("`ai` takes a `rules` list only");
+                }
+            }
             "requests" => {
                 let Some(requests) = value.as_array() else {
                     bail!("`requests` must be a list");
@@ -126,6 +134,7 @@ mod tests {
             "{}",
             r#"{"azure": {}}"#,
             r#"{"aws": {"tables": []}}"#,
+            r#"{"ai": {"models": []}}"#,
             r#"{"requests": [{"path": "/_mcle/reset"}]}"#,
         ] {
             assert!(parse(bad).is_err(), "{bad}");

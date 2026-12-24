@@ -54,6 +54,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "delete_document",
@@ -65,6 +66,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "delete_index",
@@ -76,6 +78,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_all_dbs",
@@ -87,6 +90,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_all_docs",
@@ -98,6 +102,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_changes",
@@ -109,6 +114,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_database_information",
@@ -120,6 +126,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_document",
@@ -131,6 +138,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_indexes_information",
@@ -142,6 +150,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_server_information",
@@ -153,6 +162,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "get_uuids",
@@ -164,6 +174,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "head_database",
@@ -175,6 +186,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "head_document",
@@ -186,6 +198,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "post_all_docs",
@@ -197,6 +210,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "post_bulk_docs",
@@ -208,6 +222,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "post_bulk_get",
@@ -219,6 +234,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "post_changes",
@@ -230,6 +246,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "post_dbs_info",
@@ -241,6 +258,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "post_document",
@@ -252,6 +270,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "post_explain",
@@ -263,6 +282,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "post_find",
@@ -274,6 +294,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "post_index",
@@ -285,6 +306,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "put_database",
@@ -296,6 +318,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "put_document",
@@ -307,6 +330,7 @@ pub static OPS: [OpMeta; 24] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
 ];
 

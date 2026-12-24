@@ -12,7 +12,56 @@ pub struct Request<T> {
 
 #[async_trait::async_trait]
 pub trait Api: Send + Sync {
+    async fn authorize(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn authorize_submit(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn device_code(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn device_login(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn device_login_submit(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn instance_discovery(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn keys(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn keys_v1(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -47,6 +96,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn userinfo(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
 }
 
 /// Decodes the JSON body into the op's input type, calls `api`, and encodes the output.
@@ -71,12 +127,46 @@ pub async fn dispatch<A: Api + ?Sized>(
             .map_err(|e| CloudError::internal(e.to_string()))
     }
     match op {
+        super::op::AUTHORIZE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.authorize(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::AUTHORIZE_SUBMIT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.authorize_submit(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DEVICE_CODE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.device_code(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::DEVICE_LOGIN => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.device_login(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::DEVICE_LOGIN_SUBMIT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.device_login_submit(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::INSTANCE_DISCOVERY => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.instance_discovery(ctx, Request { body, raw: input })
                     .await?,
             )
+        }
+        super::op::KEYS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.keys(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::KEYS_V1 => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.keys_v1(ctx, Request { body, raw: input }).await?)
         }
         super::op::OPENID_CONFIGURATION => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -99,6 +189,10 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::TOKEN_V1 => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.token_v1(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::USERINFO => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.userinfo(ctx, Request { body, raw: input }).await?)
         }
         _ => Err(CloudError::internal("unknown op id")),
     }

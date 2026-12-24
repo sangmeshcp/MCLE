@@ -95,6 +95,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "organizations.timeSeries.list",
@@ -106,6 +107,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.alertPolicies.create",
@@ -120,6 +122,7 @@ pub static OPS: [OpMeta; 56] = [
             resource: "alert_policy",
             verb: CrudVerb::Create,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "projects.alertPolicies.delete",
@@ -136,6 +139,7 @@ pub static OPS: [OpMeta; 56] = [
             resource: "alert_policy",
             verb: CrudVerb::Delete,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "projects.alertPolicies.get",
@@ -152,6 +156,7 @@ pub static OPS: [OpMeta; 56] = [
             resource: "alert_policy",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "projects.alertPolicies.list",
@@ -166,6 +171,7 @@ pub static OPS: [OpMeta; 56] = [
             resource: "alert_policy",
             verb: CrudVerb::List,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "projects.alertPolicies.patch",
@@ -182,6 +188,7 @@ pub static OPS: [OpMeta; 56] = [
             resource: "alert_policy",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "projects.alerts.get",
@@ -193,6 +200,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.alerts.list",
@@ -204,6 +212,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.collectdTimeSeries.create",
@@ -215,6 +224,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.groups.create",
@@ -226,6 +236,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.groups.delete",
@@ -237,6 +248,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.groups.get",
@@ -248,6 +260,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.groups.list",
@@ -259,6 +272,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.groups.members.list",
@@ -270,6 +284,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.groups.update",
@@ -281,6 +296,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.metricDescriptors.create",
@@ -292,6 +308,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.metricDescriptors.delete",
@@ -303,6 +320,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.metricDescriptors.get",
@@ -314,6 +332,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.metricDescriptors.list",
@@ -325,6 +344,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.monitoredResourceDescriptors.get",
@@ -336,6 +356,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.monitoredResourceDescriptors.list",
@@ -347,6 +368,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.notificationChannelDescriptors.get",
@@ -358,6 +380,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.notificationChannelDescriptors.list",
@@ -369,6 +392,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.notificationChannels.create",
@@ -383,6 +407,7 @@ pub static OPS: [OpMeta; 56] = [
             resource: "notification_channel",
             verb: CrudVerb::Create,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "projects.notificationChannels.delete",
@@ -397,6 +422,7 @@ pub static OPS: [OpMeta; 56] = [
             resource: "notification_channel",
             verb: CrudVerb::Delete,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "projects.notificationChannels.get",
@@ -411,6 +437,7 @@ pub static OPS: [OpMeta; 56] = [
             resource: "notification_channel",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "projects.notificationChannels.getVerificationCode",
@@ -422,6 +449,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.notificationChannels.list",
@@ -436,6 +464,7 @@ pub static OPS: [OpMeta; 56] = [
             resource: "notification_channel",
             verb: CrudVerb::List,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "projects.notificationChannels.patch",
@@ -450,6 +479,7 @@ pub static OPS: [OpMeta; 56] = [
             resource: "notification_channel",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "projects.notificationChannels.sendVerificationCode",
@@ -461,6 +491,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.notificationChannels.verify",
@@ -472,6 +503,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.snoozes.create",
@@ -483,6 +515,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.snoozes.get",
@@ -494,6 +527,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.snoozes.list",
@@ -505,6 +539,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.snoozes.patch",
@@ -516,6 +551,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.timeSeries.create",
@@ -527,6 +563,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.timeSeries.createService",
@@ -538,6 +575,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.timeSeries.list",
@@ -549,6 +587,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.timeSeries.query",
@@ -560,6 +599,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.uptimeCheckConfigs.create",
@@ -571,6 +611,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.uptimeCheckConfigs.delete",
@@ -582,6 +623,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.uptimeCheckConfigs.get",
@@ -593,6 +635,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.uptimeCheckConfigs.list",
@@ -604,6 +647,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "projects.uptimeCheckConfigs.patch",
@@ -615,6 +659,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "services.create",
@@ -626,6 +671,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "services.delete",
@@ -637,6 +683,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "services.get",
@@ -648,6 +695,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "services.list",
@@ -659,6 +707,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "services.patch",
@@ -670,6 +719,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "services.serviceLevelObjectives.create",
@@ -681,6 +731,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "services.serviceLevelObjectives.delete",
@@ -692,6 +743,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "services.serviceLevelObjectives.get",
@@ -703,6 +755,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "services.serviceLevelObjectives.list",
@@ -714,6 +767,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "services.serviceLevelObjectives.patch",
@@ -725,6 +779,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "uptimeCheckIps.list",
@@ -736,6 +791,7 @@ pub static OPS: [OpMeta; 56] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

@@ -39,6 +39,7 @@ pub static OPS: [OpMeta; 9] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteContainerImage",
@@ -50,6 +51,7 @@ pub static OPS: [OpMeta; 9] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteContainerRepository",
@@ -61,6 +63,7 @@ pub static OPS: [OpMeta; 9] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetContainerImage",
@@ -72,6 +75,7 @@ pub static OPS: [OpMeta; 9] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetContainerRepository",
@@ -83,6 +87,7 @@ pub static OPS: [OpMeta; 9] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListContainerImages",
@@ -94,6 +99,7 @@ pub static OPS: [OpMeta; 9] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListContainerRepositories",
@@ -105,6 +111,7 @@ pub static OPS: [OpMeta; 9] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RemoveContainerVersion",
@@ -116,6 +123,7 @@ pub static OPS: [OpMeta; 9] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateContainerRepository",
@@ -127,6 +135,7 @@ pub static OPS: [OpMeta; 9] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 

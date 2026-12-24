@@ -56,6 +56,7 @@ pub static OPS: [OpMeta; 26] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "BatchGetSecretValue",
@@ -67,6 +68,7 @@ pub static OPS: [OpMeta; 26] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CancelRotateSecret",
@@ -78,6 +80,7 @@ pub static OPS: [OpMeta; 26] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "CreateSecret",
@@ -92,6 +95,7 @@ pub static OPS: [OpMeta; 26] = [
             resource: "secret",
             verb: CrudVerb::Create,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteResourcePolicy",
@@ -106,6 +110,7 @@ pub static OPS: [OpMeta; 26] = [
             resource: "secret",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "DeleteSecret",
@@ -117,6 +122,7 @@ pub static OPS: [OpMeta; 26] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "DescribeSecret",
@@ -131,6 +137,7 @@ pub static OPS: [OpMeta; 26] = [
             resource: "secret",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "DisassociateCrossAccountReplica",
@@ -142,6 +149,7 @@ pub static OPS: [OpMeta; 26] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetRandomPassword",
@@ -153,6 +161,7 @@ pub static OPS: [OpMeta; 26] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "GetResourcePolicy",
@@ -167,6 +176,7 @@ pub static OPS: [OpMeta; 26] = [
             resource: "secret",
             verb: CrudVerb::Read,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "GetSecretValue",
@@ -178,6 +188,7 @@ pub static OPS: [OpMeta; 26] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListResourcePolicies",
@@ -189,6 +200,7 @@ pub static OPS: [OpMeta; 26] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListSecretVersionIds",
@@ -200,6 +212,7 @@ pub static OPS: [OpMeta; 26] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ListSecrets",
@@ -214,6 +227,7 @@ pub static OPS: [OpMeta; 26] = [
             resource: "secret",
             verb: CrudVerb::List,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "PutResourcePolicy",
@@ -228,6 +242,7 @@ pub static OPS: [OpMeta; 26] = [
             resource: "secret",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "PutSecretValue",
@@ -239,6 +254,7 @@ pub static OPS: [OpMeta; 26] = [
         idempotency: Idempotency::Token("ClientRequestToken"),
         plane: Plane::Data,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RemoveRegionsFromReplication",
@@ -250,6 +266,7 @@ pub static OPS: [OpMeta; 26] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ReplicateSecretToRegions",
@@ -261,6 +278,7 @@ pub static OPS: [OpMeta; 26] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RestoreSecret",
@@ -272,6 +290,7 @@ pub static OPS: [OpMeta; 26] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "RotateSecret",
@@ -283,6 +302,7 @@ pub static OPS: [OpMeta; 26] = [
         idempotency: Idempotency::Token("ClientRequestToken"),
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "StopReplicationToReplica",
@@ -294,28 +314,37 @@ pub static OPS: [OpMeta; 26] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "TagResource",
         iam_action: IamAction("secretsmanager:TagResource"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("{SecretId}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "secret",
+            verb: CrudVerb::Update,
+        }),
+        permissions: &[],
     },
     OpMeta {
         name: "UntagResource",
         iam_action: IamAction("secretsmanager:UntagResource"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("{SecretId}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "secret",
+            verb: CrudVerb::Update,
+        }),
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateSecret",
@@ -330,6 +359,7 @@ pub static OPS: [OpMeta; 26] = [
             resource: "secret",
             verb: CrudVerb::Update,
         }),
+        permissions: &[],
     },
     OpMeta {
         name: "UpdateSecretVersionStage",
@@ -341,6 +371,7 @@ pub static OPS: [OpMeta; 26] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
     OpMeta {
         name: "ValidateResourcePolicy",
@@ -352,6 +383,7 @@ pub static OPS: [OpMeta; 26] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+        permissions: &[],
     },
 ];
 
@@ -482,6 +514,8 @@ pub static CRUD_RESOURCES: [CrudResource; 1] = [CrudResource {
         ("field.PutResourcePolicy", "ResourcePolicy"),
         ("id_field", "SecretId"),
         ("list_field", "SecretList"),
+        ("list_remove.UntagResource", "Tags:Key:TagKeys"),
+        ("list_upsert.TagResource", "Tags:Key"),
         ("name_field", "Name"),
         ("name_output", "Name"),
         ("out.GetResourcePolicy", "ResourcePolicy"),
@@ -489,6 +523,8 @@ pub static CRUD_RESOURCES: [CrudResource; 1] = [CrudResource {
             "redact",
             "SecretString,SecretBinary,ClientRequestToken,ForceOverwriteReplicaSecret",
         ),
+        ("returns.TagResource", "empty"),
+        ("returns.UntagResource", "empty"),
         ("unset.DeleteResourcePolicy", "1"),
         ("updated_field", "LastChangedDate"),
     ],

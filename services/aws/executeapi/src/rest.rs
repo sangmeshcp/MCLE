@@ -1,11 +1,11 @@
 //! REST API invocations: Lambda proxy, HTTP proxy and MOCK integrations.
 
-use crate::{auth, backend_response, function_payload, message, outbound, refusal};
+use crate::{auth, backend_response, function_payload, message, refusal};
 use crate::{ExecuteApi, Request, HOPS, HOP_BY_HOP, MAX_HOPS};
 use base64::Engine as _;
 use mcle_cloud_aws::apigw::{self, Matched, KEYS_NS, PLANS_NS};
-use mcle_cloud_aws::egress;
 use mcle_cloud_aws::http_event::{plain, proxy_response, query_string};
+use mcle_cloud_aws::{egress, outbound};
 use mcle_sdk::{Body, OpOutput};
 use serde_json::{json, Map, Value};
 use std::time::Duration;

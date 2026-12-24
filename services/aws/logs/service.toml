@@ -23,6 +23,7 @@ name_field = "logGroupName"
 id_field = "logGroupName"
 "id_field.ListTagsForResource" = "resourceArn"
 "id_field.TagResource" = "resourceArn"
+"id_field.UntagResource" = "resourceArn"
 arn_template = "arn:{partition}:logs:{region}:{account}:log-group:{name}"
 arn_output = "logGroupArn"
 name_output = "logGroupName"
@@ -42,6 +43,8 @@ returns = "empty"
 "out.ListTagsLogGroup" = "tags"
 "field.TagResource" = "tags"
 "merge.TagResource" = "1"
+"returns.UntagResource" = "empty"
+"list_remove.UntagResource" = "tags::tagKeys"
 "field.TagLogGroup" = "tags"
 "merge.TagLogGroup" = "1"
 not_found_code = "ResourceNotFoundException"
@@ -78,6 +81,10 @@ level = "L2"
 resource = "template:{resourceArn}"
 crud = "log_group:update"
 level = "L2"
+[ops.UntagResource]
+resource = "template:{resourceArn}"
+crud = "log_group:update"
+level = "L2"
 [ops.TagLogGroup]
 resource = "template:{logGroupName}"
 crud = "log_group:update"
@@ -95,9 +102,13 @@ resource = "template:{logGroupName}"
 custom = true
 level = "L2"
 [ops.PutSubscriptionFilter]
-resource = "template:passing logs.amazonaws.com {roleArn} for {logGroupName}"
+resource = "template:{logGroupName}"
 custom = true
 level = "L2"
+permissions = [
+  { action = "logs:PutSubscriptionFilter" },
+  { action = "iam:PassRole", resource = "{roleArn}", check = "if-sent", context = { "iam:PassedToService" = "logs.amazonaws.com" } },
+]
 [ops.DescribeSubscriptionFilters]
 resource = "template:{logGroupName}"
 custom = true
@@ -154,9 +165,13 @@ custom = true
 level = "L2"
 
 [ops.PutDeliveryDestination]
-resource = "template:passing delivery.logs.amazonaws.com {roleArn} for delivery-destination:{name}"
+resource = "template:delivery-destination:{name}"
 custom = true
 level = "L2"
+permissions = [
+  { action = "logs:PutDeliveryDestination" },
+  { action = "iam:PassRole", resource = "{roleArn}", check = "if-sent", context = { "iam:PassedToService" = "delivery.logs.amazonaws.com" } },
+]
 
 [ops.GetDeliveryDestination]
 resource = "template:delivery-destination:{name}"

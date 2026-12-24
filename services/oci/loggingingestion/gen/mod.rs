@@ -30,6 +30,7 @@ pub static OPS: [OpMeta; 1] = [OpMeta {
     idempotency: Idempotency::None,
     plane: Plane::Data,
     crud: None,
+    permissions: &[],
 }];
 
 pub static ROUTES: RouteTable = RouteTable {

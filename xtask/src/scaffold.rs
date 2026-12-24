@@ -60,7 +60,7 @@ pub fn run(cloud: &str, service: &str, tier: &str, format: Option<&str>) -> Resu
         dir.join("service.toml"),
         format!(
             "[service]\ncloud = \"{cloud}\"\nname = \"{service}\"\ndisplay = \"{service}\"\ntier = \"{tier}\"\nengines = [\"crud\"]\nowners = [\"@mcle/{cloud}\"]\nfacade = \"generic\"\n{protocol}\n[service.api]\nsource = \"TODO: upstream repo\"\nformat = \"{format}\"\nspec = \"{spec_rel}\"\nversion = \"TODO\"\n\n[defaults]\nlevel = \"L1\"\nplane = \"control\"
-"
+\n# An operation that needs more than its iam_action on its resource lists every check\n# (docs/permissions.md):\n# [ops.Create]\n# resource = \"template:{{Name}}\"\n# permissions = [\n#   {{ action = \"svc:Create\" }},\n#   {{ action = \"iam:PassRole\", resource = \"{{RoleArn}}\", check = \"if-sent\", context = {{ \"iam:PassedToService\" = \"svc.amazonaws.com\" }} }},\n# ]\n"
         ),
     )?;
     std::fs::write(
