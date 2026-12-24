@@ -9,6 +9,13 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Added
 
+- **Bigtable**, **Spanner** and **BigQuery queries**: MCLE keeps instances, tables, databases
+  and datasets itself and forwards rows and queries to their emulators, started with
+  `--sidecars` or named by `MCLE_EXTERNAL_BIGTABLE_URL`, `..._SPANNER_URL` or
+  `..._BIGQUERY_URL`. `mcle env` sets the three `*_EMULATOR_HOST` variables. The Bigtable
+  sidecar is Google's Cloud CLI emulators image, under Google's terms. See
+  [Databases](docs/services/databases.md#bigtable-spanner-and-bigquery) and
+  [decision 0063](docs/decisions/0063-google-data-engines.md).
 - MCLE logs a licence warning before it starts a SQL Server container.
 - **IBM Cloud Databases** (23 operations), **App Configuration** administration (28 operations)
   and the COS resource configuration's `get_bucket_config` are L2, tested with IBM's Go SDKs.

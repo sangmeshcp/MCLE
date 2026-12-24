@@ -1,6 +1,6 @@
 # Databases
 
-Key-value and document databases are emulated in process. Relational databases and caches run as sidecar containers or point at a server you provide.
+Key-value and document databases are emulated in process. Relational databases and caches run as sidecar containers or point at a server you provide. So do Bigtable, Spanner and BigQuery queries, on emulators.
 
 ## DynamoDB
 
@@ -208,3 +208,55 @@ mcle start --sidecars docker
   scaling groups, autoscaling, allowlists, configuration, backups and tasks; changes finish at once.
 
 Sidecars need a container runtime and are never started in CI paths unless enabled.
+
+## Bigtable, Spanner and BigQuery
+
+MCLE keeps instances, clusters, tables, datasets and databases itself, so administration works
+without a container. Rows and queries need an emulator. Without one they answer
+`UNIMPLEMENTED` with a message naming `--sidecars`. Clients talk to MCLE, which authorises and
+records each call, applies faults and forwards it.
+
+| Service | Client variable, set by `mcle env` | Sidecar image | External emulator |
+|---|---|---|---|
+| Bigtable | `BIGTABLE_EMULATOR_HOST` | `gcr.io/google.com/cloudsdktool/google-cloud-cli:596.0.2-emulators` | `MCLE_EXTERNAL_BIGTABLE_URL` |
+| Spanner | `SPANNER_EMULATOR_HOST` | `gcr.io/cloud-spanner-emulator/emulator:1.5.63` | `MCLE_EXTERNAL_SPANNER_URL` |
+| BigQuery | `BIGQUERY_EMULATOR_HOST` | `ghcr.io/goccy/bigquery-emulator:0.8.1` | `MCLE_EXTERNAL_BIGQUERY_URL` |
+
+The external URL is `http://host:port` (Spanner's gRPC port, BigQuery's REST port).
+
+**The Bigtable image is Google's Cloud CLI emulators image, and the terms of its contents are
+Google's** ([Service Terms](https://cloud.google.com/terms/service-terms)). MCLE logs this
+before it starts the container. If you do not accept them, set
+`MCLE_EXTERNAL_BIGTABLE_URL` to a `cbtemulator` built from the Apache-2.0 source in
+[google-cloud-go](https://github.com/googleapis/google-cloud-go).
+
+BigQuery's client libraries need credentials. With the variables from `mcle env` they get a
+token from MCLE, or pass `AnonymousCredentials` and `api_endpoint` as in the tests.
+
+**Sandboxes.** Bigtable and Spanner sandboxes share an emulator, and each instance gets a
+random name there, so they do not see each other's rows. BigQuery with `--sidecars` starts one
+emulator per sandbox and project. An external BigQuery emulator serves one project (the one it
+was started with) of one sandbox; other callers are refused.
+
+**What is lost.** All three emulators keep rows in memory: they are gone when the emulator or
+MCLE restarts, and on reset or delete. Spanner's recorded DDL is replayed on the next
+connection. BigQuery's datasets and tables are created again from MCLE's records. Bigtable's
+tables are created again, empty. After a reset of an external BigQuery emulator, datasets made
+by SQL and stored query results stay on it until it restarts.
+
+**IAM.** `--iam enforce` judges data calls on full names:
+`projects/P/instances/I/tables/T`, a Spanner session under
+`projects/P/instances/I/databases/D` (bindings on the database, instance or project apply), and
+BigQuery tables. A BigQuery query needs `bigquery.jobs.create` and `bigquery.tables.getData`
+on the project, because MCLE does not parse which tables it names. A statement other than a
+single `SELECT` or `WITH`, or a job with a destination table, also needs
+`tables.updateData`, `create` and `delete`.
+
+**What is not real.** No persistence, replication, autoscaling, backups or performance
+behaviour. The Spanner emulator runs one read-write transaction at a time (others are aborted
+and retried), has no query plans, and MCLE does not send `RetryInfo` with `ABORTED`, so clients
+back off on their own schedule. The BigQuery emulator is a community project with its own SQL
+engine: check results that matter against BigQuery. MCLE implements query jobs only, not load,
+copy or extract jobs or the Storage API. See [known gaps](../known-gaps.md) and decisions
+[0059](../decisions/0059-engine-image-licences.md) and
+[0063](../decisions/0063-google-data-engines.md).

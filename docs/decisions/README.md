@@ -65,3 +65,4 @@ choice is not obvious from the code or DESIGN.md, or when a `[VERIFY]` item is c
 | [0059](0059-engine-image-licences.md) | Engine and runtime image licences |
 | [0060](0060-per-instance-runtime.md) | Per-instance function host and sidecars |
 | [0062](0062-ibm-test-clients.md) | IBM's own clients as test dependencies |
+| [0063](0063-google-data-engines.md) | Bigtable, Spanner and BigQuery on emulators |
