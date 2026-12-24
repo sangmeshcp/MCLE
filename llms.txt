@@ -148,7 +148,7 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - Memorystore for Redis (`redis`): 6 of 47 operations at L2 or above, 0 at L1
 - Cloud Run (`run`): 8 of 60 operations at L2 or above, 0 at L1
 - Cloud Run Admin API v1 (`runv1`): 3 of 76 operations at L2 or above, 0 at L1
-- Secret Manager (`secretmanager`): 28 of 45 operations at L2 or above, 2 at L1
+- Secret Manager (`secretmanager`): 30 of 45 operations at L2 or above, 0 at L1
 - Service Networking (`servicenetworking`): 5 of 29 operations at L2 or above, 0 at L1
 - Service Usage (`serviceusage`): 6 of 10 operations at L2 or above, 0 at L1
 - Cloud SQL (`sql`): 21 of 92 operations at L2 or above, 0 at L1

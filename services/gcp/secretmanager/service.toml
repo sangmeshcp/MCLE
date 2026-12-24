@@ -184,8 +184,8 @@ custom = true
 level = "L2"
 resource = "template:projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}"
 
-[ops.projects.secrets.create]
+[ops."projects.secrets.create"]
 level = "L2"
 
-[ops.projects.secrets.list]
+[ops."projects.secrets.list"]
 level = "L2"
