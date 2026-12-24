@@ -22,15 +22,24 @@ pub enum Engine {
     SqlServer,
     Redis,
     Memcached,
+    /// Google's Bigtable emulator, serving gRPC.
+    Bigtable,
+    /// Google's Spanner emulator, serving gRPC.
+    Spanner,
+    /// The goccy BigQuery emulator, serving the REST API.
+    Bigquery,
 }
 
 impl Engine {
-    pub const ALL: [Engine; 5] = [
+    pub const ALL: [Engine; 8] = [
         Engine::Postgres,
         Engine::Mysql,
         Engine::SqlServer,
         Engine::Redis,
         Engine::Memcached,
+        Engine::Bigtable,
+        Engine::Spanner,
+        Engine::Bigquery,
     ];
 
     pub fn name(self) -> &'static str {
@@ -40,6 +49,9 @@ impl Engine {
             Engine::SqlServer => "sqlserver",
             Engine::Redis => "redis",
             Engine::Memcached => "memcached",
+            Engine::Bigtable => "bigtable",
+            Engine::Spanner => "spanner",
+            Engine::Bigquery => "bigquery",
         }
     }
 
@@ -50,6 +62,9 @@ impl Engine {
             Engine::SqlServer => 1433,
             Engine::Redis => 6379,
             Engine::Memcached => 11211,
+            Engine::Bigtable => 8086,
+            Engine::Spanner => 9010,
+            Engine::Bigquery => 9050,
         }
     }
 
@@ -127,15 +142,21 @@ struct Running {
 
 type Slot = Arc<OnceCell<Running>>;
 
-/// What the user must know before a container with a proprietary licence starts.
+/// What the user must know before a container with a proprietary licence, or with terms of its
+/// own, starts.
 pub fn licence_notice(engine: Engine, image: &str) -> Option<String> {
-    (engine == Engine::SqlServer).then(|| {
-        format!(
+    match engine {
+        Engine::SqlServer => Some(format!(
             "starting {image}: Microsoft's SQL Server licence applies, and MCLE accepts it for \
              you (ACCEPT_EULA=Y). The Developer edition is for development and testing only. \
              Terms: https://hub.docker.com/_/microsoft-mssql-server"
-        )
-    })
+        )),
+        Engine::Bigtable => Some(format!(
+            "starting {image}: this is Google's Cloud CLI emulators image, and the terms of \
+             its contents are Google's: https://cloud.google.com/terms/service-terms"
+        )),
+        _ => None,
+    }
 }
 
 /// Loopback addresses held by standard-port servers. They belong to the machine, so every
@@ -275,7 +296,7 @@ impl DbServers {
                 args.extend([id.clone()]);
                 args.extend(sqlcmd(&srv.admin, &sql));
             }
-            Engine::Redis | Engine::Memcached => return Ok(()),
+            _ => return Ok(()),
         }
         run(cli, &args).await.map(|_| ())
     }
@@ -343,7 +364,7 @@ impl DbServers {
                 args.push(id.clone());
                 args.extend(sqlcmd(&srv.admin, &sql));
             }
-            Engine::Redis | Engine::Memcached => return Ok(()),
+            _ => return Ok(()),
         }
         run(cli, &args).await.map(|_| ())
     }
@@ -687,6 +708,25 @@ fn plan(spec: &Spec, image: Option<&str>) -> Plan {
             password.clear();
             "memcached:1.6-alpine".to_string()
         }
+        Engine::Bigtable => {
+            args = [
+                "gcloud",
+                "beta",
+                "emulators",
+                "bigtable",
+                "start",
+                "--host-port=0.0.0.0:8086",
+            ]
+            .map(String::from)
+            .to_vec();
+            "gcr.io/google.com/cloudsdktool/google-cloud-cli:596.0.2-emulators".to_string()
+        }
+        Engine::Spanner => "gcr.io/cloud-spanner-emulator/emulator:1.5.63".to_string(),
+        Engine::Bigquery => {
+            // The one project this server holds.
+            args = vec![format!("--project={}", spec.database)];
+            "ghcr.io/goccy/bigquery-emulator:0.8.1".to_string()
+        }
     };
     Plan {
         image: image.map(str::to_string).unwrap_or(default_image),
@@ -743,6 +783,21 @@ async fn probe(engine: Engine, host: &str, port: u16) -> bool {
                 s.write_all(b"version\r\n").await.ok()?;
                 let n = s.read(&mut buf).await.ok()?;
                 buf[..n].starts_with(b"VERSION").then_some(())
+            }
+            Engine::Bigtable | Engine::Spanner => {
+                // The HTTP/2 preface and empty SETTINGS; a server answers with its SETTINGS.
+                s.write_all(b"PRI * HTTP/2.0\r\n\r\nSM\r\n\r\n\0\0\0\x04\0\0\0\0\0")
+                    .await
+                    .ok()?;
+                let n = s.read(&mut buf).await.ok()?;
+                (n >= 4 && buf[3] == 0x04).then_some(())
+            }
+            Engine::Bigquery => {
+                s.write_all(b"GET / HTTP/1.1\r\nHost: emulator\r\nConnection: close\r\n\r\n")
+                    .await
+                    .ok()?;
+                let n = s.read(&mut buf).await.ok()?;
+                buf[..n].starts_with(b"HTTP/").then_some(())
             }
         }
     };
@@ -818,11 +873,12 @@ mod tests {
     use super::*;
 
     #[test]
-    fn only_sql_server_needs_a_licence_notice() {
+    fn only_restricted_images_need_a_licence_notice() {
         for e in Engine::ALL {
             let notice = licence_notice(e, "registry/image:1");
-            assert_eq!(notice.is_some(), e == Engine::SqlServer);
-            assert!(notice.is_none_or(|n| n.contains("registry/image:1") && n.contains("licence")));
+            let restricted = matches!(e, Engine::SqlServer | Engine::Bigtable);
+            assert_eq!(notice.is_some(), restricted);
+            assert!(notice.is_none_or(|n| n.contains("registry/image:1")));
         }
     }
 
@@ -867,6 +923,9 @@ mod tests {
         assert_eq!(img(Engine::Redis, "6.2.6"), "redis:6.2-alpine");
         assert_eq!(img(Engine::Redis, "7.1"), "valkey/valkey:7.2-alpine");
         assert_eq!(img(Engine::Redis, "8"), "valkey/valkey:8.0-alpine");
+        assert!(img(Engine::Bigtable, "").ends_with("-emulators"));
+        let p = plan(&Spec::new(Engine::Bigquery).database("p"), None);
+        assert_eq!(p.args, ["--project=p"]);
         let p = plan(
             &Spec::new(Engine::Redis).password("tok"),
             Some("my/redis:1"),

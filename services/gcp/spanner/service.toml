@@ -1,0 +1,282 @@
+[service]
+cloud = "gcp"
+name = "spanner"
+display = "Spanner"
+tier = "T1"
+engines = ["crud", "dbserver", "upstream"]
+owners = ["@mcle/gcp"]
+facade = "custom"
+known_gaps = [
+    "Data operations need the Spanner emulator (`--sidecars` or `MCLE_EXTERNAL_SPANNER_URL`); without one they answer `UNIMPLEMENTED`",
+    "Rows are held by the emulator in memory and are lost when it or MCLE restarts; the schema is replayed from the recorded DDL",
+    "Without an emulator DDL is recorded as sent, without being checked",
+    "The emulator runs one read-write transaction at a time and has no query plans, backups or IAM of its own",
+    "Backups, instance partitions, database roles and instance configuration changes are not implemented",
+    "IAM conditions see a session's full name, so match a database with `resource.name.startsWith`",
+]
+
+[service.api]
+source = "googleapis/google-api-go-client@630c9a7a1cf641faa51c4fc59c4117752d54ef04 (spanner/v1)"
+format = "discovery"
+spec = "specs/gcp/api/spanner.v1.json"
+version = "v1"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops."projects.instanceConfigs.get"]
+iam_action = "spanner.instanceConfigs.get"
+custom = true
+level = "L1"
+
+[ops."projects.instanceConfigs.list"]
+iam_action = "spanner.instanceConfigs.list"
+custom = true
+level = "L1"
+
+[ops."projects.instances.create"]
+iam_action = "spanner.instances.create"
+custom = true
+level = "L1"
+
+[ops."projects.instances.get"]
+iam_action = "spanner.instances.get"
+custom = true
+level = "L1"
+
+[ops."projects.instances.list"]
+iam_action = "spanner.instances.list"
+custom = true
+level = "L1"
+
+[ops."projects.instances.patch"]
+iam_action = "spanner.instances.update"
+custom = true
+level = "L1"
+
+[ops."projects.instances.delete"]
+iam_action = "spanner.instances.delete"
+custom = true
+level = "L1"
+
+[ops."projects.instances.getIamPolicy"]
+iam_action = "spanner.instances.getIamPolicy"
+custom = true
+level = "L1"
+
+[ops."projects.instances.setIamPolicy"]
+iam_action = "spanner.instances.setIamPolicy"
+custom = true
+level = "L1"
+
+[ops."projects.instances.testIamPermissions"]
+iam_action = "none:testIamPermissions"
+custom = true
+level = "L1"
+
+[ops."projects.instances.databases.create"]
+iam_action = "spanner.databases.create"
+custom = true
+level = "L1"
+
+[ops."projects.instances.databases.get"]
+iam_action = "spanner.databases.get"
+custom = true
+level = "L1"
+
+[ops."projects.instances.databases.list"]
+iam_action = "spanner.databases.list"
+custom = true
+level = "L1"
+
+[ops."projects.instances.databases.getDdl"]
+iam_action = "spanner.databases.getDdl"
+custom = true
+level = "L1"
+
+[ops."projects.instances.databases.updateDdl"]
+iam_action = "spanner.databases.updateDdl"
+custom = true
+level = "L1"
+
+[ops."projects.instances.databases.dropDatabase"]
+iam_action = "spanner.databases.drop"
+custom = true
+level = "L1"
+
+[ops."projects.instances.databases.getIamPolicy"]
+iam_action = "spanner.databases.getIamPolicy"
+custom = true
+level = "L1"
+
+[ops."projects.instances.databases.setIamPolicy"]
+iam_action = "spanner.databases.setIamPolicy"
+custom = true
+level = "L1"
+
+[ops."projects.instances.databases.testIamPermissions"]
+iam_action = "none:testIamPermissions"
+custom = true
+level = "L1"
+
+[ops."projects.instances.operations.get"]
+iam_action = "spanner.instanceOperations.get"
+custom = true
+level = "L1"
+
+[ops."projects.instances.databases.operations.get"]
+iam_action = "spanner.databaseOperations.get"
+custom = true
+level = "L1"
+
+[ops."projects.instances.databases.sessions.create"]
+iam_action = "spanner.sessions.create"
+custom = true
+level = "L1"
+plane = "data"
+path = "/v1/{database+}/sessions"
+resource = "template:{database}"
+
+[ops."projects.instances.databases.sessions.batchCreate"]
+iam_action = "spanner.sessions.create"
+custom = true
+level = "L1"
+plane = "data"
+path = "/v1/{database+}/sessions:batchCreate"
+resource = "template:{database}"
+
+[ops."projects.instances.databases.sessions.list"]
+iam_action = "spanner.sessions.list"
+custom = true
+level = "L1"
+plane = "data"
+path = "/v1/{database+}/sessions"
+resource = "template:{database}"
+
+[ops."projects.instances.databases.sessions.get"]
+iam_action = "spanner.sessions.get"
+custom = true
+level = "L1"
+plane = "data"
+path = "/v1/{session+}"
+resource = "template:{session}"
+
+[ops."projects.instances.databases.sessions.delete"]
+iam_action = "spanner.sessions.delete"
+custom = true
+level = "L1"
+plane = "data"
+path = "/v1/{session+}"
+resource = "template:{session}"
+
+[ops."projects.instances.databases.sessions.executeSql"]
+iam_action = "spanner.databases.select"
+custom = true
+level = "L1"
+plane = "data"
+path = "/v1/{session+}:executeSql"
+resource = "template:{session}"
+
+[ops."projects.instances.databases.sessions.executeStreamingSql"]
+iam_action = "spanner.databases.select"
+custom = true
+level = "L1"
+plane = "data"
+path = "/v1/{session+}:executeStreamingSql"
+resource = "template:{session}"
+
+[ops."projects.instances.databases.sessions.executeBatchDml"]
+iam_action = "spanner.databases.write"
+custom = true
+level = "L1"
+plane = "data"
+path = "/v1/{session+}:executeBatchDml"
+resource = "template:{session}"
+
+[ops."projects.instances.databases.sessions.read"]
+iam_action = "spanner.databases.read"
+custom = true
+level = "L1"
+plane = "data"
+path = "/v1/{session+}:read"
+resource = "template:{session}"
+
+[ops."projects.instances.databases.sessions.streamingRead"]
+iam_action = "spanner.databases.read"
+custom = true
+level = "L1"
+plane = "data"
+path = "/v1/{session+}:streamingRead"
+resource = "template:{session}"
+
+[ops."projects.instances.databases.sessions.beginTransaction"]
+iam_action = "spanner.databases.beginReadOnlyTransaction"
+custom = true
+level = "L1"
+plane = "data"
+path = "/v1/{session+}:beginTransaction"
+resource = "template:{session}"
+
+[ops."projects.instances.databases.sessions.commit"]
+iam_action = "spanner.databases.write"
+custom = true
+level = "L1"
+plane = "data"
+path = "/v1/{session+}:commit"
+resource = "template:{session}"
+
+[ops."projects.instances.databases.sessions.rollback"]
+iam_action = "spanner.databases.beginOrRollbackReadWriteTransaction"
+custom = true
+level = "L1"
+plane = "data"
+path = "/v1/{session+}:rollback"
+resource = "template:{session}"
+
+[ops."projects.instances.databases.sessions.partitionQuery"]
+iam_action = "spanner.databases.partitionQuery"
+custom = true
+level = "L1"
+plane = "data"
+path = "/v1/{session+}:partitionQuery"
+resource = "template:{session}"
+
+[ops."projects.instances.databases.sessions.partitionRead"]
+iam_action = "spanner.databases.partitionRead"
+custom = true
+level = "L1"
+plane = "data"
+path = "/v1/{session+}:partitionRead"
+resource = "template:{session}"
+
+[ops."projects.instances.databases.sessions.batchWrite"]
+iam_action = "spanner.databases.write"
+custom = true
+level = "L1"
+plane = "data"
+path = "/v1/{session+}:batchWrite"
+resource = "template:{session}"
+
+# Checked by the facade, through the Invoker, when a call begins a transaction that writes.
+[extra_ops."projects.instances.databases.sessions.beginReadWrite"]
+method = "GRPC"
+path = "/mcle.spanner/beginReadWrite"
+iam_action = "spanner.databases.beginOrRollbackReadWriteTransaction"
+
+[ops."projects.instances.databases.sessions.beginReadWrite"]
+custom = true
+level = "L1"
+plane = "data"
+resource = "body:session"
+
+[extra_ops."projects.instances.databases.sessions.beginPartitionedDml"]
+method = "GRPC"
+path = "/mcle.spanner/beginPartitionedDml"
+iam_action = "spanner.databases.beginPartitionedDmlTransaction"
+
+[ops."projects.instances.databases.sessions.beginPartitionedDml"]
+custom = true
+level = "L1"
+plane = "data"
+resource = "body:session"

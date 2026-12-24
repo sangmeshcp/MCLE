@@ -94,3 +94,5 @@ azure-communication-email==1.0.0
 azure-mgmt-communication==2.2.0
 openai==2.9.0
 google-genai==1.47.0
+google-cloud-bigtable==2.27.0
+google-cloud-spanner==3.50.0

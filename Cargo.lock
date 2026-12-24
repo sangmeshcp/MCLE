@@ -1325,6 +1325,7 @@ dependencies = [
  "mcle-svc-gcp-aiplatform",
  "mcle-svc-gcp-artifactregistry",
  "mcle-svc-gcp-bigquery",
+ "mcle-svc-gcp-bigtable",
  "mcle-svc-gcp-cloudfunctions",
  "mcle-svc-gcp-cloudkms",
  "mcle-svc-gcp-cloudresourcemanager",
@@ -1355,6 +1356,7 @@ dependencies = [
  "mcle-svc-gcp-secretmanager",
  "mcle-svc-gcp-servicenetworking",
  "mcle-svc-gcp-serviceusage",
+ "mcle-svc-gcp-spanner",
  "mcle-svc-gcp-sql",
  "mcle-svc-gcp-storage",
  "mcle-svc-gcp-sts",
@@ -1510,6 +1512,8 @@ dependencies = [
  "base64 0.22.1",
  "bytes",
  "mcle-core",
+ "mcle-engine-crud",
+ "mcle-engine-dbserver",
  "mcle-engine-telemetry",
  "mcle-engine-workflow",
  "mcle-identity",
@@ -1816,6 +1820,21 @@ dependencies = [
  "time",
  "tokio",
  "tracing",
+]
+
+[[package]]
+name = "mcle-engine-upstream"
+version = "0.2.0"
+dependencies = [
+ "bytes",
+ "http",
+ "http-body-util",
+ "hyper",
+ "hyper-util",
+ "mcle-grpc",
+ "mcle-sdk",
+ "serde_json",
+ "tokio",
 ]
 
 [[package]]
@@ -3449,11 +3468,31 @@ dependencies = [
  "async-trait",
  "mcle-cloud-gcp",
  "mcle-engine-crud",
+ "mcle-engine-dbserver",
+ "mcle-engine-upstream",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
  "serde_json",
  "tokio",
+ "tracing",
+]
+
+[[package]]
+name = "mcle-svc-gcp-bigtable"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-gcp",
+ "mcle-engine-crud",
+ "mcle-engine-dbserver",
+ "mcle-engine-upstream",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tracing",
 ]
 
 [[package]]
@@ -3909,6 +3948,23 @@ dependencies = [
  "serde",
  "serde_json",
  "tokio",
+]
+
+[[package]]
+name = "mcle-svc-gcp-spanner"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-gcp",
+ "mcle-engine-crud",
+ "mcle-engine-dbserver",
+ "mcle-engine-upstream",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tracing",
 ]
 
 [[package]]

@@ -3,15 +3,19 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod query;
+
+use mcle_cloud_gcp::iam;
 use mcle_engine_crud::CrudEngine;
 use mcle_sdk::crud::{CrudRecord, CrudTarget};
 use mcle_sdk::error::ErrorKind;
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
-    ServiceFacade, ServiceManifest,
+    SandboxId, ServiceFacade, ServiceManifest,
 };
 use serde_json::{json, Value};
-use std::sync::Arc;
+use std::collections::HashMap;
+use std::sync::{Arc, Mutex};
 
 const DATASET: &str = "bq_dataset";
 const TABLE: &str = "bq_table";
@@ -29,10 +33,18 @@ const READ_ONLY: [&str; 9] = [
     "location",
 ];
 
-/// BigQuery datasets and tables (metadata only; no query engine).
+/// What emulators hold, and which sandbox and project an external one serves.
+#[derive(Default)]
+struct Mirrors {
+    held: HashMap<(SandboxId, String), query::Mirror>,
+    claim: Option<(SandboxId, String)>,
+}
+
+/// BigQuery: datasets and tables are MCLE's own; queries and rows live in an emulator.
 pub struct BigQuery {
     engine: CrudEngine,
     host: Host,
+    mirrors: Mutex<Mirrors>,
 }
 
 pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
@@ -40,6 +52,7 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
     Arc::new(BigQuery {
         engine: CrudEngine::new(host),
         host: host.clone(),
+        mirrors: Mutex::default(),
     })
 }
 
@@ -130,6 +143,14 @@ impl BigQuery {
         let ds_key = format!("{project}:{ds}");
         let ds_what = format!("Dataset {project}:{ds}");
         let now = self.millis();
+        if op.ends_with("IamPolicy") || op.ends_with(".testIamPermissions") {
+            let tbl = input.param("tablesId").unwrap_or_default();
+            let key = format!("{ds_key}.{tbl}");
+            self.get(ctx, TABLE, &key, &format!("Table {key}"))?;
+            let resource = iam::resource_name(input);
+            return iam::serve_policy_op(&self.host, ctx, op, &resource, input)
+                .unwrap_or_else(|| Err(CloudError::not_implemented("bigquery", op)));
+        }
         Ok(OpOutput::json(match op {
             "datasets.insert" => {
                 let id = input.body["datasetReference"]["datasetId"]
@@ -304,6 +325,17 @@ impl ServiceFacade for BigQuery {
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
-        self.handle(ctx, meta.name, &input)
+        self.sweep().await;
+        if meta.name.starts_with("jobs.") || meta.name.starts_with("tabledata.") {
+            return self.query_op(ctx, meta.name, &input).await;
+        }
+        let out = self.handle(ctx, meta.name, &input)?;
+        if matches!(meta.name, "datasets.delete" | "tables.delete") {
+            let project = input.param("projectsId").unwrap_or_default();
+            let ds = input.param("datasetsId").unwrap_or_default();
+            self.unmirror(ctx, project, ds, input.param("tablesId"))
+                .await;
+        }
+        Ok(out)
     }
 }

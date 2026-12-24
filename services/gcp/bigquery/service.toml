@@ -3,9 +3,18 @@ cloud = "gcp"
 name = "bigquery"
 display = "BigQuery"
 tier = "T1"
-engines = ["crud"]
+engines = ["crud", "dbserver", "upstream"]
 owners = ["@mcle/gcp"]
 facade = "custom"
+known_gaps = [
+    "Queries and rows need the BigQuery emulator (`--sidecars` or `MCLE_EXTERNAL_BIGQUERY_URL`); without one they answer `UNIMPLEMENTED`",
+    "The emulator is goccy/bigquery-emulator: its SQL, types and error messages differ from BigQuery's",
+    "Rows are lost when the emulator or MCLE restarts",
+    "Tables made by SQL DDL can be queried but are not listed, and a changed schema does not change the stored table",
+    "Only query jobs: load, copy and extract jobs, the Storage API and job cancellation are not implemented",
+    "A query needs `bigquery.tables.getData` on the project, not only on the tables it names",
+    "`numRows` and `numBytes` of a table stay 0",
+]
 
 [service.api]
 source = "googleapis/google-api-go-client@630c9a7a1cf641faa51c4fc59c4117752d54ef04 (bigquery/v2)"
@@ -67,3 +76,97 @@ level = "L2"
 [ops."tables.delete"]
 custom = true
 level = "L2"
+
+[ops."jobs.query"]
+iam_action = "bigquery.jobs.create"
+custom = true
+level = "L2"
+plane = "data"
+resource = "template:projects/{projectsId}"
+
+[ops."jobs.insert"]
+iam_action = "bigquery.jobs.create"
+custom = true
+level = "L2"
+plane = "data"
+resource = "template:projects/{projectsId}"
+
+[ops."jobs.get"]
+iam_action = "bigquery.jobs.get"
+custom = true
+level = "L2"
+plane = "data"
+resource = "template:projects/{projectsId}"
+
+[ops."jobs.list"]
+iam_action = "bigquery.jobs.list"
+custom = true
+level = "L2"
+plane = "data"
+resource = "template:projects/{projectsId}"
+
+[ops."jobs.getQueryResults"]
+iam_action = "bigquery.jobs.get"
+custom = true
+level = "L2"
+plane = "data"
+resource = "template:projects/{projectsId}"
+
+[ops."tabledata.insertAll"]
+iam_action = "bigquery.tables.updateData"
+custom = true
+level = "L2"
+plane = "data"
+resource = "template:projects/{projectsId}/datasets/{datasetsId}/tables/{tablesId}"
+
+[ops."tabledata.list"]
+iam_action = "bigquery.tables.getData"
+custom = true
+level = "L2"
+plane = "data"
+resource = "template:projects/{projectsId}/datasets/{datasetsId}/tables/{tablesId}"
+
+# Checked by the facade, through the Invoker, when a statement can change data.
+[extra_ops."jobs.queryWrite"]
+method = "POST"
+path = "/mcle/bigquery/projects/{projectsId}/queryWrite"
+iam_action = "bigquery.tables.updateData"
+
+[ops."jobs.queryWrite"]
+iam_action = "bigquery.tables.updateData"
+custom = true
+level = "L2"
+plane = "data"
+resource = "template:projects/{projectsId}"
+permissions = [
+  { action = "bigquery.tables.updateData", resource = "projects/{projectsId}" },
+  { action = "bigquery.tables.create", resource = "projects/{projectsId}" },
+  { action = "bigquery.tables.delete", resource = "projects/{projectsId}" },
+]
+
+[ops."tables.getIamPolicy"]
+iam_action = "bigquery.tables.getIamPolicy"
+custom = true
+level = "L1"
+
+[ops."tables.setIamPolicy"]
+iam_action = "bigquery.tables.setIamPolicy"
+custom = true
+level = "L1"
+
+[ops."tables.testIamPermissions"]
+iam_action = "none:testIamPermissions"
+custom = true
+level = "L1"
+
+[extra_ops."jobs.queryRead"]
+method = "POST"
+path = "/mcle/bigquery/projects/{projectsId}/queryRead"
+iam_action = "bigquery.tables.getData"
+
+[ops."jobs.queryRead"]
+iam_action = "bigquery.tables.getData"
+custom = true
+level = "L2"
+plane = "data"
+resource = "template:projects/{projectsId}"

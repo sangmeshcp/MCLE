@@ -91,3 +91,5 @@ azure-communication-email
 azure-mgmt-communication
 openai
 google-genai
+google-cloud-bigtable
+google-cloud-spanner

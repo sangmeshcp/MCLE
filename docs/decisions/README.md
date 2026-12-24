@@ -66,4 +66,5 @@ choice is not obvious from the code or DESIGN.md, or when a `[VERIFY]` item is c
 | [0060](0060-per-instance-runtime.md) | Per-instance function host and sidecars |
 | [0061](0061-websocket-upgrades.md) | WebSocket upgrades and API Gateway WebSocket APIs |
 | [0062](0062-ibm-test-clients.md) | IBM's own clients as test dependencies |
+| [0063](0063-google-data-engines.md) | Bigtable, Spanner and BigQuery on emulators |
 | [0064](0064-function-containers.md) | Function containers: where RFC 0009 was departed from |

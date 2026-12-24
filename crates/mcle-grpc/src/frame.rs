@@ -37,6 +37,7 @@ pub struct MessageReader<B> {
     body: B,
     buf: BytesMut,
     encoding: Encoding,
+    trailers: Option<HeaderMap>,
 }
 
 impl<B> MessageReader<B>
@@ -49,7 +50,13 @@ where
             body,
             buf: BytesMut::new(),
             encoding,
+            trailers: None,
         }
+    }
+
+    /// The trailers, once the body has ended with them: a server's status.
+    pub fn trailers(&self) -> Option<&HeaderMap> {
+        self.trailers.as_ref()
     }
 
     /// The next message, or `None` when the client has finished sending. Cancel-safe: a partly
@@ -61,11 +68,10 @@ where
             }
             let frame = std::future::poll_fn(|cx| Pin::new(&mut self.body).poll_frame(cx)).await;
             match frame {
-                Some(Ok(f)) => {
-                    if let Ok(data) = f.into_data() {
-                        self.buf.extend_from_slice(&data);
-                    }
-                }
+                Some(Ok(f)) => match f.into_data() {
+                    Ok(data) => self.buf.extend_from_slice(&data),
+                    Err(f) => self.trailers = f.into_trailers().ok().or(self.trailers.take()),
+                },
                 Some(Err(e)) => return Err(Status::new(Code::Cancelled, e.to_string())),
                 None if self.buf.is_empty() => return Ok(None),
                 None => return Err(Status::new(Code::Internal, "truncated gRPC message")),
@@ -101,7 +107,7 @@ where
 }
 
 /// An uncompressed message with its five-byte prefix.
-fn framed(message: &[u8]) -> Bytes {
+pub fn framed(message: &[u8]) -> Bytes {
     let mut out = Vec::with_capacity(message.len() + 5);
     out.push(0);
     out.extend_from_slice(

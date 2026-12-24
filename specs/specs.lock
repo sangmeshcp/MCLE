@@ -2778,3 +2778,264 @@ ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
 license = "Apache-2.0"
 license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
 status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/bigtable/admin/v2/bigtable_instance_admin.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/bigtable/admin/v2/bigtable_instance_admin.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/bigtable/admin/v2/bigtable_table_admin.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/bigtable/admin/v2/bigtable_table_admin.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/bigtable/admin/v2/common.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/bigtable/admin/v2/common.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/bigtable/admin/v2/instance.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/bigtable/admin/v2/instance.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/bigtable/admin/v2/table.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/bigtable/admin/v2/table.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/bigtable/admin/v2/types.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/bigtable/admin/v2/types.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/bigtable/v2/bigtable.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/bigtable/v2/bigtable.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/bigtable/v2/data.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/bigtable/v2/data.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/bigtable/v2/feature_flags.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/bigtable/v2/feature_flags.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/bigtable/v2/request_stats.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/bigtable/v2/request_stats.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/bigtable/v2/session.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/bigtable/v2/session.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/bigtable/v2/types.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/bigtable/v2/types.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/api/bigtableadmin.v2.json"
+source = "https://github.com/googleapis/google-api-go-client/blob/{ref}/bigtableadmin/v2/bigtableadmin-api.json"
+format = "discovery"
+ref = "630c9a7a1cf641faa51c4fc59c4117752d54ef04"
+license = "BSD-3-Clause"
+license_file = "specs/LICENSES/google-api-go-client.BSD-3-Clause.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/spanner/admin/database/v1/backup.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/spanner/admin/database/v1/backup.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/spanner/admin/database/v1/backup_schedule.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/spanner/admin/database/v1/backup_schedule.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/spanner/admin/database/v1/common.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/spanner/admin/database/v1/common.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/spanner/admin/database/v1/spanner_database_admin.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/spanner/admin/database/v1/spanner_database_admin.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/spanner/admin/instance/v1/common.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/spanner/admin/instance/v1/common.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/spanner/admin/instance/v1/spanner_instance_admin.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/spanner/admin/instance/v1/spanner_instance_admin.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/spanner/v1/commit_response.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/spanner/v1/commit_response.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/spanner/v1/keys.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/spanner/v1/keys.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/spanner/v1/location.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/spanner/v1/location.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/spanner/v1/mutation.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/spanner/v1/mutation.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/spanner/v1/query_plan.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/spanner/v1/query_plan.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/spanner/v1/result_set.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/spanner/v1/result_set.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/spanner/v1/spanner.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/spanner/v1/spanner.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/spanner/v1/transaction.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/spanner/v1/transaction.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/spanner/v1/type.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/spanner/v1/type.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/api/spanner.v1.json"
+source = "https://github.com/googleapis/google-api-go-client/blob/{ref}/spanner/v1/spanner-api.json"
+format = "discovery"
+ref = "630c9a7a1cf641faa51c4fc59c4117752d54ef04"
+license = "BSD-3-Clause"
+license_file = "specs/LICENSES/google-api-go-client.BSD-3-Clause.txt"
+status = "vendored"

@@ -9,6 +9,13 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Added
 
+- **Bigtable**, **Spanner** and **BigQuery queries**: MCLE keeps instances, tables, databases
+  and datasets itself and forwards rows and queries to their emulators, started with
+  `--sidecars` or named by `MCLE_EXTERNAL_BIGTABLE_URL`, `..._SPANNER_URL` or
+  `..._BIGQUERY_URL`. `mcle env` sets the three `*_EMULATOR_HOST` variables. The Bigtable
+  sidecar is Google's Cloud CLI emulators image, under Google's terms. See
+  [Databases](docs/services/databases.md#bigtable-spanner-and-bigquery) and
+  [decision 0063](docs/decisions/0063-google-data-engines.md).
 - **Functions in containers** (RFC 0009, opt-in with `--sidecars`): Lambda and OCI image
   functions run, pulled from MCLE's registry for ECR and OCIR names, with dropped capabilities,
   resource limits and no internet access. Lambda zip runtimes the host cannot run use images
