@@ -407,6 +407,17 @@ impl SecretsManager {
                     }
                 }
             }
+            "PutResourcePolicy"
+                if !input
+                    .body_str("ResourcePolicy")
+                    .and_then(|p| serde_json::from_str::<Value>(p).ok())
+                    .is_some_and(|d| d["Statement"].is_array() || d["Statement"].is_object()) =>
+            {
+                return Err(
+                    CloudError::invalid("This resource policy contains a syntax error.")
+                        .with_code("MalformedPolicyDocumentException"),
+                );
+            }
             "UpdateSecret"
             | "TagResource"
             | "UntagResource"
@@ -450,6 +461,11 @@ impl SecretsManager {
                 if !map.is_empty() {
                     v["VersionIdsToStages"] = Value::Object(map);
                 }
+            }
+            "GetResourcePolicy" => {
+                let rec = self.record(ctx, input.body_str("SecretId").unwrap_or_default())?;
+                v["ARN"] = rec.body["ARN"].clone();
+                v["Name"] = rec.body["Name"].clone();
             }
             "ListSecrets" => {
                 let planned = input.body["IncludePlannedDeletion"]

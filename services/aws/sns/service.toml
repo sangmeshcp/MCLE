@@ -67,6 +67,7 @@ list_item_fields = "SubscriptionArn,Owner,Protocol,Endpoint,TopicArn"
 "set_map.SetSubscriptionAttributes" = "Attributes"
 not_found_code = "NotFound"
 [ops.CreateTopic]
+level = "L2"
 resource = "body:Name"
 crud = "topic:create"
 permissions = [
@@ -84,13 +85,16 @@ permissions = [
 ]
 
 [ops.GetTopicAttributes]
+level = "L2"
 resource = "template:{TopicArn}"
 crud = "topic:read"
 
 [ops.ListTopics]
+level = "L2"
 crud = "topic:list"
 
 [ops.DeleteTopic]
+level = "L2"
 resource = "template:{TopicArn}"
 crud = "topic:delete"
 

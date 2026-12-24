@@ -5,6 +5,7 @@ pub mod gen;
 
 mod publish;
 mod sms;
+mod topics;
 
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
 use mcle_engine_mail::MailEngine;
@@ -93,6 +94,9 @@ impl ServiceFacade for Sns {
             )
         {
             return self.custom(ctx, meta.name, &input);
+        }
+        if let Some(out) = self.topic_op(ctx, meta.name, &input)? {
+            return Ok(out);
         }
         self.before_crud(ctx, meta.name, &input)?;
         let keep = input.clone();

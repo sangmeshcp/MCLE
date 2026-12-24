@@ -2107,7 +2107,7 @@ pub static OPS: [OpMeta; 211] = [
         name: "PassRole",
         iam_action: IamAction("iam:PassRole"),
         resource: ResourceExtractor::BodyField("RoleArn"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,

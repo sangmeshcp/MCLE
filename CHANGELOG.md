@@ -61,6 +61,10 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Changed
 
+- SNS topics behave as in AWS: creating one again returns it (or fails if its attributes or
+  tags differ), names are validated, deleting a missing topic succeeds, `ListTopics` pages at
+  100 and subscription counts are real. Secrets Manager rejects a malformed resource policy and
+  `GetResourcePolicy` returns the secret's ARN and name.
 - `POST /_mcle/clock/advance` with a non-zero `ms` now answers `409` when the instance uses the
   real clock, instead of `200` without advancing. `{"ms": 0}` still reads the time.
 - Azure access tokens and Google ID tokens are now RS256-signed (they were `alg: none`). Claims
