@@ -1817,6 +1817,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-engine-upstream"
+version = "0.2.0"
+dependencies = [
+ "bytes",
+ "http",
+ "http-body-util",
+ "hyper",
+ "hyper-util",
+ "mcle-grpc",
+ "mcle-sdk",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-engine-workflow"
 version = "0.2.0"
 dependencies = [

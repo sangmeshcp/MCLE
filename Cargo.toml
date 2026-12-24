@@ -51,6 +51,7 @@ mcle-engine-config = { path = "engines/config" }
 mcle-engine-dns = { path = "engines/dns" }
 mcle-engine-kvdoc = { path = "engines/kvdoc" }
 mcle-engine-dbserver = { path = "engines/dbserver" }
+mcle-engine-upstream = { path = "engines/upstream" }
 mcle-engine-telemetry = { path = "engines/telemetry" }
 mcle-engine-registry = { path = "engines/registry" }
 mcle-engine-stack = { path = "engines/stack" }
