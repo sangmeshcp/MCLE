@@ -11,6 +11,7 @@ use crate::manifest::ServiceManifest;
 use crate::meta::OpMeta;
 use crate::route::{OpId, RouteTable};
 use crate::scope::Scope;
+use crate::upgrade::Upgrade;
 use crate::SandboxId;
 use bytes::Bytes;
 use serde_json::Value;
@@ -57,6 +58,18 @@ pub trait ServiceFacade: Send + Sync + 'static {
         op: OpId,
         input: OpInput,
     ) -> Result<OpOutput, CloudError>;
+    /// Accepts a WebSocket upgrade on an operation (RFC 0015). Called after the request has
+    /// passed the same authorization and faults as any other. An error refuses the upgrade
+    /// with its HTTP status.
+    async fn upgrade(
+        &self,
+        ctx: &RequestContext,
+        op: OpId,
+        input: OpInput,
+    ) -> Result<Upgrade, CloudError> {
+        let _ = (op, input);
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     fn stream_ops(&self) -> &'static [StreamOp] {
         &[]
     }
