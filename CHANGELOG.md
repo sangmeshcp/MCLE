@@ -81,6 +81,8 @@ These are stricter under `--iam enforce`:
 
 ### Fixed
 
+- AWS tag calls made with the ARN of another region or account now fail as not found instead of
+  changing the local resource of the same name.
 - Request logs, explain output and fault rules see the resource of an operation that hands over a
   role, not a `passing …` string.
 - An S3 key holding `|` is judged as that key.

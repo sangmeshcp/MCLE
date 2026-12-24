@@ -298,6 +298,9 @@ impl SesV2 {
 
     /// The identity or configuration set an ARN names, for the tag operations.
     fn tagged(&self, ctx: &RequestContext, arn: &str) -> Result<Vec<Value>, CloudError> {
+        if mcle_cloud_aws::foreign_arn(&ctx.scope, arn) {
+            return Err(invalid(API, format!("Unsupported resource ARN <{arn}>.")));
+        }
         if let Some((_, name)) = arn.split_once(":identity/") {
             return Ok(tags(&self.identity(ctx, name)?));
         }

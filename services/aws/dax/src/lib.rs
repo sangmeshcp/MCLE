@@ -590,7 +590,7 @@ impl Dax {
             .rsplit_once("cache/")
             .map(|(_, n)| n)
             .unwrap_or_default();
-        if name.is_empty() {
+        if name.is_empty() || mcle_cloud_aws::foreign_arn(&ctx.scope, arn) {
             return Err(fault(
                 "InvalidARNFault",
                 format!("Invalid resource ARN {arn}."),
