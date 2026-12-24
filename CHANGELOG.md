@@ -9,6 +9,15 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Added
 
+- **Container workloads** (RFC 0009, opt-in with `--sidecars`): Amazon ECS tasks and services
+  (`awslogs`, task role credentials, `iam:PassRole`, ALB target groups), Cloud Run services and
+  jobs, Azure Container Apps, IBM Code Engine apps and job runs, and two new services, Azure
+  Container Instances and OCI Container Instances. Apps and services answer on their own
+  hostnames. Privileged settings and host access are refused. Tested against a stand-in
+  container CLI only. Without `--sidecars`, `RunTask` and creating a service that must run now
+  fail with `501` naming the flag, and ECS `CreateService` and Cloud Run jobs are new. See
+  [Containers](docs/services/containers.md) and
+  [decision 0065](docs/decisions/0065-container-workloads.md).
 - **Bigtable**, **Spanner** and **BigQuery queries**: MCLE keeps instances, tables, databases
   and datasets itself and forwards rows and queries to their emulators, started with
   `--sidecars` or named by `MCLE_EXTERNAL_BIGTABLE_URL`, `..._SPANNER_URL` or
