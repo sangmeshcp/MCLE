@@ -99,7 +99,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Queue storage (data plane)](#azure-queue) | T0 | custom | 16 | 0 | 1 | 15 | 0 | 16/16 |
 | azure | [Azure Cache for Redis (control plane)](#azure-redis) | T0 | custom | 41 | 25 | 0 | 16 | 0 | 41/41 |
 | azure | [Service Bus (namespaces, queues, topics, subscriptions)](#azure-servicebus) | T0 | custom | 70 | 29 | 0 | 41 | 0 | 70/70 |
-| azure | [Azure SQL servers, databases and their policies](#azure-sql) | T0 | custom | 49 | 17 | 25 | 7 | 0 | 49/49 |
+| azure | [Azure SQL servers, databases and their policies](#azure-sql) | T0 | custom | 49 | 17 | 20 | 12 | 0 | 49/49 |
 | azure | [Storage accounts and blob containers (control plane)](#azure-storage) | T0 | custom | 116 | 86 | 1 | 29 | 0 | 116/116 |
 | azure | [Table storage (data plane)](#azure-tables) | T0 | custom | 14 | 0 | 1 | 13 | 0 | 14/14 |
 | azure | [Azure App Service web and function apps (control plane)](#azure-web) | T1 | custom | 459 | 418 | 0 | 41 | 0 | 459/459 |
@@ -6584,19 +6584,19 @@ Azure SQL servers, databases and their policies — `mcle-svc-azure-sql` — spe
 | `DatabaseSecurityAlertPolicies_CreateOrUpdate` | L1 | ✔ | `Microsoft.Sql/servers/databases/securityAlertPolicies/write` | security_alert_policy:Upsert | none | control |
 | `DatabaseSecurityAlertPolicies_Get` | L1 | ✔ | `Microsoft.Sql/servers/databases/securityAlertPolicies/read` | security_alert_policy:Read | none | control |
 | `DatabaseSecurityAlertPolicies_ListByDatabase` | L1 | ✔ | `Microsoft.Sql/servers/databases/securityAlertPolicies/read` | security_alert_policy:List | none | control |
-| `Databases_CreateOrUpdate` | L1 | ✔ | `Microsoft.Sql/servers/databases/write` | database:Upsert | create | control |
-| `Databases_Delete` | L1 | ✔ | `Microsoft.Sql/servers/databases/delete` | database:Delete | delete | control |
+| `Databases_CreateOrUpdate` | L2 | ✔ | `Microsoft.Sql/servers/databases/write` | database:Upsert | create | control |
+| `Databases_Delete` | L2 | ✔ | `Microsoft.Sql/servers/databases/delete` | database:Delete | delete | control |
 | `Databases_Export` | L0 | — | `Microsoft.Sql/servers/databases/export/action` | — | action | control |
 | `Databases_Failover` | L0 | — | `Microsoft.Sql/servers/databases/failover/action` | — | action | control |
-| `Databases_Get` | L1 | ✔ | `Microsoft.Sql/servers/databases/read` | database:Read | none | control |
+| `Databases_Get` | L2 | ✔ | `Microsoft.Sql/servers/databases/read` | database:Read | none | control |
 | `Databases_Import` | L0 | — | `Microsoft.Sql/servers/databases/import/action` | — | action | control |
 | `Databases_ListByElasticPool` | L0 | — | `Microsoft.Sql/servers/elasticPools/databases/read` | — | none | control |
-| `Databases_ListByServer` | L1 | ✔ | `Microsoft.Sql/servers/databases/read` | database:List | none | control |
+| `Databases_ListByServer` | L2 | ✔ | `Microsoft.Sql/servers/databases/read` | database:List | none | control |
 | `Databases_ListInaccessibleByServer` | L0 | — | `Microsoft.Sql/servers/inaccessibleDatabases/read` | — | none | control |
 | `Databases_Pause` | L1 | ✔ | `Microsoft.Sql/servers/databases/pause/action` | custom | action | control |
 | `Databases_Rename` | L0 | — | `Microsoft.Sql/servers/databases/move/action` | — | none | control |
 | `Databases_Resume` | L1 | ✔ | `Microsoft.Sql/servers/databases/resume/action` | custom | action | control |
-| `Databases_Update` | L1 | ✔ | `Microsoft.Sql/servers/databases/write` | database:Update | update | control |
+| `Databases_Update` | L2 | ✔ | `Microsoft.Sql/servers/databases/write` | database:Update | update | control |
 | `Databases_UpgradeDataWarehouse` | L0 | — | `Microsoft.Sql/servers/databases/upgradeDataWarehouse/action` | — | action | control |
 | `GeoBackupPolicies_CreateOrUpdate` | L1 | ✔ | `Microsoft.Sql/servers/databases/geoBackupPolicies/write` | geo_backup_policy:Upsert | none | control |
 | `GeoBackupPolicies_Get` | L1 | ✔ | `Microsoft.Sql/servers/databases/geoBackupPolicies/read` | geo_backup_policy:Read | none | control |

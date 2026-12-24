@@ -11,3 +11,6 @@ stay at L1:
 | `azure/appinsightsdata` `Track_V2` | Accepts envelopes; the breeze protocol's per-item validation and partial success are not implemented. |
 | `azure/arm` `Providers_Get`, `Providers_Register` | Every namespace is reported as registered. The real service answers `InvalidResourceNamespace` for unknown ones; MCLE's generic resource store accepts any namespace, so refusing it here would contradict it. |
 | `azure/arm` `Metadata_Endpoints`, `Subscriptions_Get`, `Subscriptions_List` | One fixed subscription, and any id is accepted by `Get`. No client for subscriptions is in the test requirements. |
+| `azure/sql` `Databases_Pause`, `Databases_Resume` | Only the status changes: a paused database is not refused by the data plane, and the real service pauses only data warehouses on request. |
+| `azure/sql` `LongTermRetentionPolicies_*`, `BackupShortTermRetentionPolicies_*`, `GeoBackupPolicies_*`, `DatabaseSecurityAlertPolicies_*`, `TransparentDataEncryptions_*` | Stored and returned. MCLE takes no backups, detects no threats and encrypts nothing, so the settings have nothing to act on. |
+| `azure/sql` `ReplicationLinks_Get`, `ReplicationLinks_ListByDatabase` | No replication link can be created (the write operations are L0), so these only ever answer empty. |

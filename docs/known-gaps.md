@@ -13,7 +13,7 @@ This page cannot list everything that is missing:
 | Cloud | Services | Operations | L0 | L1 |
 |---|---|---|---|---|
 | AWS | 51 | 4226 | 2945 | 4 |
-| Azure | 42 | 2154 | 1399 | 87 |
+| Azure | 42 | 2154 | 1399 | 82 |
 | Google Cloud | 39 | 2726 | 2200 | 45 |
 | Oracle Cloud | 28 | 487 | 1 | 15 |
 | IBM Cloud | 27 | 446 | 0 | 96 |
@@ -469,7 +469,7 @@ This page cannot list everything that is missing:
 
 ### Azure SQL servers, databases and their policies (`azure/sql`)
 
-**L1** (25): `BackupShortTermRetentionPolicies_CreateOrUpdate`, `BackupShortTermRetentionPolicies_Get`, `BackupShortTermRetentionPolicies_ListByDatabase`, `BackupShortTermRetentionPolicies_Update`, `DatabaseSecurityAlertPolicies_CreateOrUpdate`, `DatabaseSecurityAlertPolicies_Get`, `DatabaseSecurityAlertPolicies_ListByDatabase`, `Databases_CreateOrUpdate`, `Databases_Delete`, `Databases_Get`, `Databases_ListByServer`, `Databases_Pause`, `Databases_Resume`, `Databases_Update`, `GeoBackupPolicies_CreateOrUpdate`, `GeoBackupPolicies_Get`, `GeoBackupPolicies_List`, `LongTermRetentionPolicies_CreateOrUpdate`, `LongTermRetentionPolicies_Get`, `LongTermRetentionPolicies_ListByDatabase`, `ReplicationLinks_Get`, `ReplicationLinks_ListByDatabase`, `TransparentDataEncryptions_CreateOrUpdate`, `TransparentDataEncryptions_Get`, `TransparentDataEncryptions_ListByDatabase`
+**L1** (20): `BackupShortTermRetentionPolicies_CreateOrUpdate`, `BackupShortTermRetentionPolicies_Get`, `BackupShortTermRetentionPolicies_ListByDatabase`, `BackupShortTermRetentionPolicies_Update`, `DatabaseSecurityAlertPolicies_CreateOrUpdate`, `DatabaseSecurityAlertPolicies_Get`, `DatabaseSecurityAlertPolicies_ListByDatabase`, `Databases_Pause`, `Databases_Resume`, `GeoBackupPolicies_CreateOrUpdate`, `GeoBackupPolicies_Get`, `GeoBackupPolicies_List`, `LongTermRetentionPolicies_CreateOrUpdate`, `LongTermRetentionPolicies_Get`, `LongTermRetentionPolicies_ListByDatabase`, `ReplicationLinks_Get`, `ReplicationLinks_ListByDatabase`, `TransparentDataEncryptions_CreateOrUpdate`, `TransparentDataEncryptions_Get`, `TransparentDataEncryptions_ListByDatabase`
 
 **L0** (17): `Databases_Export`, `Databases_Failover`, `Databases_Import`, `Databases_ListByElasticPool`, `Databases_ListInaccessibleByServer`, `Databases_Rename`, `Databases_UpgradeDataWarehouse`, `ReplicationLinks_CreateOrUpdate`, `ReplicationLinks_Delete`, `ReplicationLinks_Failover`, `ReplicationLinks_FailoverAllowDataLoss`, `ReplicationLinks_ListByServer`, `ReplicationLinks_Update`, `Servers_ImportDatabase`, `Servers_RefreshStatus`, `TransparentDataEncryptions_Resume`, `TransparentDataEncryptions_Suspend`
 

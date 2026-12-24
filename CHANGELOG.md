@@ -61,6 +61,8 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Changed
 
+- Azure SQL databases now need an existing server, keep their `databaseId` across updates, and
+  refuse `createMode` and `elasticPoolId`.
 - Azure resource and resource group lists honour `$filter` (`eq` terms on name, location, resource
   type, group and tags) and `$top`; other filters are refused instead of ignored.
 - Azure Queue and Table service properties and stored access policies are now kept (up to five

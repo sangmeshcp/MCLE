@@ -111,7 +111,7 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - Queue storage (data plane) (`queue`): 15 of 16 operations at L2 or above, 1 at L1
 - Azure Cache for Redis (control plane) (`redis`): 16 of 41 operations at L2 or above, 0 at L1
 - Service Bus (namespaces, queues, topics, subscriptions) (`servicebus`): 41 of 70 operations at L2 or above, 0 at L1
-- Azure SQL servers, databases and their policies (`sql`): 7 of 49 operations at L2 or above, 25 at L1
+- Azure SQL servers, databases and their policies (`sql`): 12 of 49 operations at L2 or above, 20 at L1
 - Storage accounts and blob containers (control plane) (`storage`): 29 of 116 operations at L2 or above, 1 at L1
 - Table storage (data plane) (`tables`): 13 of 14 operations at L2 or above, 1 at L1
 - Azure App Service web and function apps (control plane) (`web`): 41 of 459 operations at L2 or above, 0 at L1
