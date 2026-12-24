@@ -12,6 +12,8 @@ use tokio::process::Command;
 pub const LABEL: &str = "mcle.sidecar";
 /// The process that created a container.
 pub const OWNER: &str = "mcle.owner";
+/// Networks carry their owner in their name, which every CLI lists the same way.
+pub const NETWORK_PREFIX: &str = "mcle-fn-";
 
 /// The CLI `--sidecars` or `MCLE_SIDECARS` names, unless it says off.
 pub fn cli_setting(value: Option<String>) -> Option<PathBuf> {
@@ -90,7 +92,37 @@ pub async fn reap(cli: &Path, owner: &str) -> Result<(), String> {
     if !gone.is_empty() {
         remove(cli, &gone).await;
     }
+    reap_networks(cli, owner).await;
     Ok(())
+}
+
+async fn reap_networks(cli: &Path, owner: &str) {
+    let filter = format!("label={LABEL}=1");
+    let args = [
+        "network",
+        "ls",
+        "--filter",
+        &filter,
+        "--format",
+        "{{.Name}}",
+    ]
+    .map(String::from);
+    let names = match run(cli, &args).await {
+        Ok(names) => names,
+        Err(e) => return tracing::warn!("listing networks: {e}"),
+    };
+    for name in names.lines() {
+        let by = name
+            .strip_prefix(NETWORK_PREFIX)
+            .and_then(|r| r.split_once('-'))
+            .map(|(pid, _)| pid);
+        if by.is_some_and(|by| by != owner && !alive(by)) {
+            let args = ["network", "rm", name].map(String::from);
+            if let Err(e) = run(cli, &args).await {
+                tracing::warn!("removing a network: {e}");
+            }
+        }
+    }
 }
 
 /// A private directory of this process, for files a container or the CLI reads.
@@ -180,7 +212,7 @@ impl CliBackend {
         ]
     }
 
-    fn run_args(&self, spec: &ContainerSpec, env: &[String]) -> Result<Vec<String>, String> {
+    fn run_args(&self, spec: &ContainerSpec, options: &[String]) -> Result<Vec<String>, String> {
         if !valid_image(&spec.image.reference) {
             return Err(format!(
                 "`{}` is not an image reference",
@@ -233,7 +265,7 @@ impl CliBackend {
         if let Some(first) = spec.entrypoint.first() {
             args.push(format!("--entrypoint={first}"));
         }
-        args.extend(env.iter().cloned());
+        args.extend(options.iter().cloned());
         args.push(spec.image.reference.clone());
         args.extend(spec.entrypoint.iter().skip(1).cloned());
         args.extend(spec.command.iter().cloned());
@@ -255,20 +287,35 @@ impl CliBackend {
     /// Starts a container and returns its id. The environment goes in a file only this user can
     /// read, so that no value is on a command line.
     pub async fn start(&self, spec: &ContainerSpec) -> Result<String, String> {
+        self.start_env_file(spec, &[]).await
+    }
+
+    async fn start_env_file(
+        &self,
+        spec: &ContainerSpec,
+        options: &[String],
+    ) -> Result<String, String> {
+        let mut options = options.to_vec();
         if spec.env.is_empty() {
-            return self.created(&self.run_args(spec, &[])?).await;
+            return self.created(&self.run_args(spec, &options)?).await;
         }
         let content = env_file(spec)?;
         let dir = scratch("mcle-env").map_err(|e| e.to_string())?;
         let file = dir.join("env");
         let started = async {
             write_private(&file, content.as_bytes()).map_err(|e| e.to_string())?;
-            let env = [format!("--env-file={}", file.display())];
-            self.created(&self.run_args(spec, &env)?).await
+            options.push(format!("--env-file={}", file.display()));
+            self.created(&self.run_args(spec, &options)?).await
         }
         .await;
         let _ = std::fs::remove_dir_all(&dir);
         started
+    }
+
+    /// As [`CliBackend::start`], for an image the daemon must already have: `run` pulls nothing.
+    pub async fn start_local(&self, spec: &ContainerSpec) -> Result<String, String> {
+        self.start_env_file(spec, &["--pull=never".to_string()])
+            .await
     }
 
     /// As [`CliBackend::start`], with the environment on the command line, where other users of

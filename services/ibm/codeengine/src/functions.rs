@@ -228,6 +228,8 @@ impl CodeEngine {
             timeout: Duration::from_secs(f["scale_max_execution_time"].as_u64().unwrap_or(60)),
             payload: Bytes::from(params(input).to_string()),
             client_context: None,
+            memory_mb: 0,
+            image: None,
         };
         let out = Functions::of(&self.host)
             .invoke_in(self.origin(&ctx.sandbox), &inv)

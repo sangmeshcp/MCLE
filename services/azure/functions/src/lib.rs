@@ -210,6 +210,8 @@ impl AzureFunctions {
                 route,
             ),
             client_context: None,
+            memory_mb: 0,
+            image: None,
         };
         let out = Functions::of(&self.host)
             .invoke_in(self.origin(&ctx.sandbox), &inv)

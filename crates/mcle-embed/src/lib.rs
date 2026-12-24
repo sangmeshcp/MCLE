@@ -180,10 +180,15 @@ async fn listen(cfg: Builder) -> Result<mcle_gateway::RunningGateway, String> {
             ..GatewayConfig::default()
         },
     );
-    gateway
+    let running = gateway
         .serve(SocketAddr::from((Ipv4Addr::LOCALHOST, 0)))
         .await
-        .map_err(|e| e.to_string())
+        .map_err(|e| e.to_string())?;
+    Functions::of(running.gateway.host()).serving(
+        running.addr,
+        &running.gateway.host().config().public_base_url,
+    );
+    Ok(running)
 }
 
 /// A running emulator, stopped when dropped. It is also the [`Client`] for the whole instance.

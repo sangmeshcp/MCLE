@@ -230,6 +230,8 @@ jobs:
       - run: cargo test -p mcle-engine-dbserver
       - run: pip install -r tests/sdk/requirements.txt
       - run: pytest tests/sdk/test_dbserver.py -q
+      # Function containers (RFC 0009): images, zip runtimes and the Fn contract.
+      - run: pytest tests/sdk/test_containers.py -q
 
   # Terraform fixtures (DESIGN.md §19.1 P1 exit). Providers come from the public registry.
   terraform:

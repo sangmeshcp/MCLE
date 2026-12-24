@@ -18,6 +18,7 @@ use mcle_core::coverage::{render, violations, Strict};
 use mcle_core::CoreOptions;
 use mcle_engine_dbserver::DbServers;
 use mcle_gateway::{Gateway, GatewayConfig, RunningGateway, TlsSettings};
+use mcle_runtime::Functions;
 use mcle_sdk::host::HostConfig;
 use mcle_sdk::{IamMode, SandboxId, WireServer};
 use serde_json::{json, Value};
@@ -310,7 +311,7 @@ struct ServerArgs {
     #[arg(long, env = "MCLE_NO_DNS")]
     no_dns: bool,
     /// Container CLI (`docker`, `podman` or a path) that runs database and cache servers for
-    /// managed database instances. Off by default.
+    /// managed database instances, and container-image functions. Off by default.
     #[arg(long, env = "MCLE_SIDECARS")]
     sidecars: Option<String>,
     /// OTLP/HTTP collector (`http://localhost:4318`) to export ingested logs, metrics and
@@ -463,7 +464,20 @@ async fn start_server(a: &ServerArgs, default_port: u16) -> Result<RunningGatewa
             }
         }),
     );
+    let functions = Functions::from_env(|k| {
+        if k == "MCLE_SIDECARS" {
+            a.sidecars.clone()
+        } else {
+            std::env::var(k).ok()
+        }
+    })
+    .map_err(Failure::Config)?;
+    Functions::install(&host, functions);
     DbServers::of(&host)
+        .reap_orphans()
+        .await
+        .map_err(|e| Failure::Config(format!("--sidecars: {e}")))?;
+    Functions::of(&host)
         .reap_orphans()
         .await
         .map_err(|e| Failure::Config(format!("--sidecars: {e}")))?;
@@ -526,6 +540,7 @@ async fn start_server(a: &ServerArgs, default_port: u16) -> Result<RunningGatewa
         .serve(SocketAddr::new(a.bind, port))
         .await
         .map_err(|e| Failure::Bind(format!("cannot bind {}:{port}: {e}", a.bind)))?;
+    Functions::of(gw.host()).serving(running.addr, &gw.host().config().public_base_url);
     if !a.no_kafka {
         start_kafka(a, &gw, default_port)?;
     }
@@ -591,8 +606,10 @@ fn read_json(p: &PathBuf) -> Result<Value> {
 
 async fn stop(running: RunningGateway) {
     let servers = DbServers::of(running.gateway.host());
+    let functions = Functions::of(running.gateway.host());
     running.shutdown().await;
     persist::flush().await;
+    functions.shutdown().await;
     servers.shutdown().await;
 }
 
