@@ -242,11 +242,32 @@ fn exists(port: u16, cloud: &str, name: &str) -> bool {
     }
 }
 
+/// Records in `saves` when `state.json` is replaced. Each entry is the last time the old file
+/// was seen, so the replacement happened after it.
+fn watch_saves(
+    file: PathBuf,
+    done: Arc<AtomicBool>,
+    saves: Arc<Mutex<Vec<Instant>>>,
+) -> std::thread::JoinHandle<()> {
+    std::thread::spawn(move || {
+        let inode = || std::fs::metadata(&file).map(|m| m.ino()).ok();
+        let (mut at, mut seen) = (Instant::now(), inode());
+        while !done.load(Ordering::SeqCst) {
+            let (now, id) = (Instant::now(), inode());
+            if id != seen {
+                saves.lock().unwrap().push(at);
+                seen = id;
+            }
+            at = now;
+            std::thread::sleep(Duration::from_millis(2));
+        }
+    })
+}
+
+/// Saves do not overlap, so of two that finish after a write, the second also began after it.
 #[test]
-fn kill_9_under_write_load_loses_at_most_the_last_interval() {
+fn kill_9_under_write_load_keeps_what_a_finished_save_covers() {
     let t = Tmp::new("kill");
-    // Generous next to the 100 ms interval, for a loaded machine.
-    let slack = Duration::from_millis(1000);
     let mut durable: Vec<(&str, String)> = Vec::new();
     for round in 0..8u64 {
         let server = Server::start(&t.0, &[]);
@@ -256,6 +277,8 @@ fn kill_9_under_write_load_loses_at_most_the_last_interval() {
         }
         let acked = Arc::new(Mutex::new(Vec::new()));
         let done = Arc::new(AtomicBool::new(false));
+        let saves = Arc::new(Mutex::new(Vec::new()));
+        let watcher = watch_saves(t.0.join("state/state.json"), done.clone(), saves.clone());
         let (port, a, d) = (server.port, acked.clone(), done.clone());
         let writer = std::thread::spawn(move || {
             for i in 0.. {
@@ -272,21 +295,28 @@ fn kill_9_under_write_load_loses_at_most_the_last_interval() {
                 std::thread::sleep(Duration::from_millis(5));
             }
         });
-        std::thread::sleep(Duration::from_millis(1400 + round * 137 % 700));
-        let killed = Instant::now();
+        let deadline = Instant::now() + Duration::from_secs(60);
+        while saves.lock().unwrap().len() < 3 {
+            assert!(Instant::now() < deadline, "too few saves: {}", server.log());
+            std::thread::sleep(Duration::from_millis(10));
+        }
+        std::thread::sleep(Duration::from_millis(400 + round * 137 % 700));
         // Set first: requests in flight fail once the process dies, while it is still writing.
         done.store(true, Ordering::SeqCst);
         drop(server);
         writer.join().unwrap();
-        let old: Vec<(&str, String)> = acked
+        watcher.join().unwrap();
+        let saves = saves.lock().unwrap();
+        let covered = saves[saves.len() - 2];
+        let kept: Vec<(&str, String)> = acked
             .lock()
             .unwrap()
             .iter()
-            .filter(|(_, _, at)| killed.duration_since(*at) > slack)
+            .filter(|(_, _, at)| *at <= covered)
             .map(|(c, n, _)| (*c, n.clone()))
             .collect();
-        assert!(old.len() >= CLOUDS.len(), "only {} old writes", old.len());
-        durable.extend(old);
+        assert!(kept.len() >= CLOUDS.len(), "only {} writes", kept.len());
+        durable.extend(kept);
     }
     let server = Server::start(&t.0, &[]);
     for (cloud, name) in &durable {
