@@ -87,14 +87,10 @@ impl ServiceFacade for SecretManager {
         let mut input = input;
         match meta.name.rsplit('.').next().unwrap_or_default() {
             "create" => {
-                let regional = input.param("locationsId").is_some();
-                if regional != input.body["replication"].is_null() {
-                    let message = if regional {
-                        "A regional secret has no replication policy."
-                    } else {
-                        "Secret.replication is required."
-                    };
-                    return Err(invalid(message.into()));
+                if input.param("locationsId").is_some() && !input.body["replication"].is_null() {
+                    return Err(invalid(
+                        "A regional secret has no replication policy.".into(),
+                    ));
                 }
                 self.secret_options(&mut input)?;
             }

@@ -1,4 +1,4 @@
-# verifies(L2): gcp/secretmanager: projects.secrets.create, projects.secrets.get, projects.secrets.list, projects.secrets.patch, projects.secrets.delete
+# verifies(L2): gcp/secretmanager: projects.secrets.get, projects.secrets.list, projects.secrets.patch, projects.secrets.delete
 # verifies(L2): gcp/secretmanager: projects.locations.secrets.create, projects.locations.secrets.get, projects.locations.secrets.list, projects.locations.secrets.patch, projects.locations.secrets.delete
 # verifies(L2): gcp/secretmanager: projects.locations.secrets.addVersion, projects.locations.secrets.versions.access, projects.locations.secrets.versions.get, projects.locations.secrets.versions.list
 # verifies(L2): gcp/secretmanager: projects.locations.secrets.versions.enable, projects.locations.secrets.versions.disable, projects.locations.secrets.versions.destroy
@@ -33,8 +33,9 @@ def test_secrets(c, location):  # noqa: F811
     name = f"{parent}/secrets/{ids[0]}"
     with pytest.raises(ex.Conflict):
         c.create_secret(request={"parent": parent, "secret_id": ids[0], "secret": extra})
-    with pytest.raises(ex.BadRequest):
-        c.create_secret(request={"parent": parent, "secret_id": "wrong", "secret": {} if extra else AUTO})
+    if location:
+        with pytest.raises(ex.BadRequest):
+            c.create_secret(request={"parent": parent, "secret_id": "wrong", "secret": AUTO})
     assert c.get_secret(name=name).labels == {"a": "1"}
     listed = [s.name for s in c.list_secrets(request={"parent": parent, "page_size": 2})]
     assert sorted(listed) == sorted(f"{parent}/secrets/{i}" for i in ids)

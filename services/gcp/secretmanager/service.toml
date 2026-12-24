@@ -185,7 +185,7 @@ level = "L2"
 resource = "template:projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}"
 
 [ops."projects.secrets.create"]
-level = "L2"
+level = "L1"
 
 [ops."projects.secrets.list"]
 level = "L2"

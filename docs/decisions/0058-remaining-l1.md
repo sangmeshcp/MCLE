@@ -18,6 +18,7 @@ stay at L1:
 | `gcp/iam` `projects.locations.workloadIdentityPools.*` | Pools and providers are stored and returned. Their trust settings are not validated or used to exchange tokens, and deletion is immediate. |
 | `gcp/iam` `projects.serviceAccounts.actAs` | A permission rather than a public REST method; `iam.serviceAccounts.actAs` itself is enforced where services take a service account. |
 | `gcp/cloudscheduler` `projects.locations.jobs.run` | Returns the job; nothing executes job targets. |
+| `gcp/secretmanager` `projects.secrets.create` | Accepts a secret without `replication`, which the real service requires; existing callers rely on it, so requiring it is the owner's call. |
 
 Not yet reviewed: the L1 operations of the T0 IBM services (`appconfiguration`, `clouddatabases`,
 `cos`, `cosconfig`, `logs`, `monitoring`, `iampolicymanagement`) and OCI services (`objectstorage`,

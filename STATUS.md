@@ -133,7 +133,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Memorystore for Redis](#gcp-redis) | T0 | custom | 47 | 41 | 0 | 6 | 0 | 47/47 |
 | gcp | [Cloud Run](#gcp-run) | T0 | custom | 60 | 52 | 0 | 8 | 0 | 60/60 |
 | gcp | [Cloud Run Admin API v1](#gcp-runv1) | T0 | custom | 76 | 73 | 0 | 3 | 0 | 76/76 |
-| gcp | [Secret Manager](#gcp-secretmanager) | T0 | custom | 45 | 15 | 0 | 30 | 0 | 45/45 |
+| gcp | [Secret Manager](#gcp-secretmanager) | T0 | custom | 45 | 15 | 1 | 29 | 0 | 45/45 |
 | gcp | [Service Networking](#gcp-servicenetworking) | T1 | custom | 29 | 24 | 0 | 5 | 0 | 29/29 |
 | gcp | [Service Usage](#gcp-serviceusage) | T1 | custom | 10 | 4 | 0 | 6 | 0 | 10/10 |
 | gcp | [Cloud SQL](#gcp-sql) | T0 | custom | 92 | 71 | 0 | 21 | 0 | 92/92 |
@@ -9909,7 +9909,7 @@ Secret Manager — `mcle-svc-gcp-secretmanager` — spec `specs/gcp/api/secretma
 | `projects.locations.secrets.versions.get` | L2 | ✔ | `secretmanager.versions.get` | custom | none | control |
 | `projects.locations.secrets.versions.list` | L2 | ✔ | `secretmanager.versions.list` | custom | none | control |
 | `projects.secrets.addVersion` | L2 | ✔ | `secretmanager.versions.add` | custom | none | data |
-| `projects.secrets.create` | L2 | ✔ | `secretmanager.secrets.create` | secret:Create | none | control |
+| `projects.secrets.create` | L1 | ✔ | `secretmanager.secrets.create` | secret:Create | none | control |
 | `projects.secrets.delete` | L2 | ✔ | `secretmanager.secrets.delete` | secret:Delete | none | control |
 | `projects.secrets.enableManagedRotation` | L0 | — | `secretmanager.secrets.enableManagedRotation` | — | none | control |
 | `projects.secrets.get` | L2 | ✔ | `secretmanager.secrets.get` | secret:Read | none | control |

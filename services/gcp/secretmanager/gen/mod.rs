@@ -435,7 +435,7 @@ pub static OPS: [OpMeta; 45] = [
         name: "projects.secrets.create",
         iam_action: IamAction("secretmanager.secrets.create"),
         resource: ResourceExtractor::Template("projects/{projectsId}"),
-        level: FidelityLevel::L2,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,

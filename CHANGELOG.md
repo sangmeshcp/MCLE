@@ -61,8 +61,8 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Changed
 
-- Secret Manager secrets now expire at `expireTime`/`ttl`; `replication` is required for global
-  secrets and refused for regional ones; `rotation`, `topics`, list filters and a patch without
+- Secret Manager secrets now expire at `expireTime`/`ttl`; `replication` is refused for regional
+  secrets; `rotation`, `topics`, list filters and a patch without
   `updateMask` are refused instead of ignored.
 - Azure SQL databases now need an existing server, keep their `databaseId` across updates, and
   refuse `createMode` and `elasticPoolId`.

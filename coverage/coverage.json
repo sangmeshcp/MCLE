@@ -8837,7 +8837,7 @@
     {"cloud": "gcp", "service": "secretmanager", "operation": "projects.locations.secrets.versions.get", "level": "L2"},
     {"cloud": "gcp", "service": "secretmanager", "operation": "projects.locations.secrets.versions.list", "level": "L2"},
     {"cloud": "gcp", "service": "secretmanager", "operation": "projects.secrets.addVersion", "level": "L2"},
-    {"cloud": "gcp", "service": "secretmanager", "operation": "projects.secrets.create", "level": "L2"},
+    {"cloud": "gcp", "service": "secretmanager", "operation": "projects.secrets.create", "level": "L1"},
     {"cloud": "gcp", "service": "secretmanager", "operation": "projects.secrets.delete", "level": "L2"},
     {"cloud": "gcp", "service": "secretmanager", "operation": "projects.secrets.enableManagedRotation", "level": "L0"},
     {"cloud": "gcp", "service": "secretmanager", "operation": "projects.secrets.get", "level": "L2"},
