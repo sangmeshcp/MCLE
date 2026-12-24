@@ -3,7 +3,7 @@
 #   install_test.sh [tag]
 set -eu
 
-tag=${1:-v0.1.0}
+tag=${1:-v0.2.0}
 base=${tag#v}
 base=${base%%-*}
 root=$(cd "$(dirname "$0")/../.." && pwd)

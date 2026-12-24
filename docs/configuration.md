@@ -78,8 +78,8 @@ and, while running, again after each `--state-interval-ms` when something change
 written while nothing changes. Without the option, persistence adds no cost.
 
 **Crashes.** A save writes a temporary file, forces it to disk and renames it over
-`state.json`, so a killed process leaves a complete file. It loses at most the changes of the
-last interval plus the time one save takes. The save before is kept as `state.json.prev`. If
+`state.json`, so a killed process leaves a complete file. It loses at most the changes made
+since the last finished save began: one interval plus the time of up to two saves. The save before is kept as `state.json.prev`. If
 `state.json` cannot be read, MCLE warns, moves it to `state.json.corrupt` and loads the
 previous one. If neither can be read, or the file is in a newer format, MCLE does not start,
 so that nothing is overwritten.
