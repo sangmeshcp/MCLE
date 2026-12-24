@@ -252,6 +252,12 @@ pub struct Functions {
     history: inspect::History,
 }
 
+fn mode_of(setting: Option<String>) -> FunctionsMode {
+    setting
+        .and_then(|m| FunctionsMode::parse(&m))
+        .unwrap_or(FunctionsMode::Auto)
+}
+
 /// Where an invocation runs.
 enum Route<'a> {
     Process,
@@ -268,8 +274,7 @@ impl Functions {
             // containers instead.
             Functions::from_env(get).unwrap_or_else(|e| {
                 tracing::warn!("function containers are off: {e}");
-                Functions::from_env(|k| get(k).filter(|_| k == "MCLE_FUNCTIONS"))
-                    .unwrap_or_else(|_| Functions::process_only(FunctionsMode::Auto))
+                Functions::process_only(mode_of(get("MCLE_FUNCTIONS")))
             })
         })
     }
@@ -285,10 +290,7 @@ impl Functions {
     }
 
     pub fn from_env(get: impl Fn(&str) -> Option<String>) -> Result<Functions, String> {
-        let mode = get("MCLE_FUNCTIONS")
-            .and_then(|m| FunctionsMode::parse(&m))
-            .unwrap_or(FunctionsMode::Auto);
-        let mut f = Functions::process_only(mode);
+        let mut f = Functions::process_only(mode_of(get("MCLE_FUNCTIONS")));
         f.containers = Containers::from_env(get)?;
         Ok(f)
     }

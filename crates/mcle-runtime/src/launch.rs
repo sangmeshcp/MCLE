@@ -9,7 +9,7 @@ use crate::process::{lock, Child, Launched, Launcher, Output, ProcessRuntime, Tr
 use crate::{FnError, FunctionImage, ImageProtocol, Invocation};
 use mcle_sdk::traits::{ContainerSpec, ImageRef, Limits, Mount, Network, RegistryAuth};
 use mcle_sdk::SandboxId;
-use std::collections::{BTreeMap, HashMap, HashSet};
+use std::collections::{BTreeMap, HashMap};
 use std::net::{IpAddr, Ipv4Addr, SocketAddr};
 use std::path::{Path, PathBuf};
 use std::process::Stdio;
@@ -95,14 +95,17 @@ struct Net {
 
 #[derive(Default)]
 struct State {
-    /// Running containers and the pool key each was started for.
-    live: Mutex<HashMap<String, String>>,
-    peers: Mutex<HashSet<IpAddr>>,
+    /// Running containers: the pool key each was started for, and its address once known.
+    live: Mutex<HashMap<String, (String, Option<IpAddr>)>>,
 }
 
 impl State {
     fn take(&self, id: &str) -> bool {
         lock(&self.live).remove(id).is_some()
+    }
+
+    fn allows(&self, peer: IpAddr) -> bool {
+        lock(&self.live).values().any(|(_, ip)| *ip == Some(peer))
     }
 }
 
@@ -194,7 +197,7 @@ impl Containers {
             let mut live = lock(&self.state.live);
             let ids: Vec<String> = live
                 .iter()
-                .filter(|(_, key)| prefix.as_deref().is_none_or(|p| key.starts_with(p)))
+                .filter(|(_, (key, _))| prefix.as_deref().is_none_or(|p| key.starts_with(p)))
                 .map(|(id, _)| id.clone())
                 .collect();
             for id in &ids {
@@ -242,9 +245,18 @@ impl Containers {
         if let Some(n) = &*slot {
             return Ok((n.name.clone(), n.gateway, n.proxy));
         }
+        // A stop takes the network under this lock, after it has set the flag.
+        if self.closed.load(Ordering::SeqCst) {
+            return Err("MCLE is stopping".into());
+        }
         static NEXT: AtomicU64 = AtomicU64::new(0);
+        // The time keeps a reused process ID off a network an earlier run left behind.
+        let started = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_secs())
+            .unwrap_or_default();
         let name = format!(
-            "{}{}-{}",
+            "{}{}-{started:x}-{}",
             container::NETWORK_PREFIX,
             self.backend.owner(),
             NEXT.fetch_add(1, Ordering::Relaxed)
@@ -416,7 +428,7 @@ async fn forward(listener: TcpListener, to: SocketAddr, state: Arc<State>) {
         let state = state.clone();
         tokio::spawn(async move {
             for _ in 0..100 {
-                if lock(&state.peers).contains(&peer.ip()) {
+                if state.allows(peer.ip()) {
                     if let Ok(mut gateway) = TcpStream::connect(to).await {
                         let _ = tokio::io::copy_bidirectional(&mut from, &mut gateway).await;
                     }
@@ -440,7 +452,6 @@ struct Running {
 
 impl Running {
     async fn remove(&mut self) {
-        lock(&self.state.peers).remove(&self.ip);
         // Not listed means a reset or a stop is already removing it.
         if self.state.take(&self.id) {
             container::remove(self.backend.cli(), std::slice::from_ref(&self.id)).await;
@@ -614,7 +625,7 @@ impl Launcher for ContainerLauncher<'_> {
                 return Err(failed(format!("{e}{hint}")));
             }
         };
-        lock(&c.state.live).insert(id.clone(), inv.function.clone());
+        lock(&c.state.live).insert(id.clone(), (inv.function.clone(), None));
         let mut running = Running {
             id: id.clone(),
             ip: Ipv4Addr::UNSPECIFIED.into(),
@@ -631,7 +642,9 @@ impl Launcher for ContainerLauncher<'_> {
         match c.backend.address(&id).await {
             Ok(ip) => {
                 running.ip = ip;
-                lock(&c.state.peers).insert(ip);
+                if let Some(entry) = lock(&c.state.live).get_mut(&id) {
+                    entry.1 = Some(ip);
+                }
             }
             Err(e) => {
                 let logs = c.backend.output(&id, 20).await.unwrap_or_default();
@@ -639,14 +652,20 @@ impl Launcher for ContainerLauncher<'_> {
                 return Err(failed(format!("{e}. {}", logs.trim())));
             }
         }
-        let mut logs = Command::new(c.backend.cli())
+        let followed = Command::new(c.backend.cli())
             .args(["logs", "-f", &id])
             .stdin(Stdio::null())
             .stdout(Stdio::piped())
             .stderr(Stdio::piped())
             .kill_on_drop(true)
-            .spawn()
-            .map_err(|e| failed(e.to_string()))?;
+            .spawn();
+        let mut logs = match followed {
+            Ok(logs) => logs,
+            Err(e) => {
+                running.remove().await;
+                return Err(failed(e.to_string()));
+            }
+        };
         let output = [
             logs.stdout.take().map(|s| Box::new(s) as Output),
             logs.stderr.take().map(|s| Box::new(s) as Output),

@@ -162,6 +162,11 @@ def fn():
     listener = os.environ["FN_LISTENER"].removeprefix("unix:")
     volumes = json.loads(os.environ["FAKE_VOLUMES"])
     path = os.path.join(volumes[os.path.dirname(listener)], os.path.basename(listener))
+    if "escape" in os.environ["FAKE_IMAGE"]:
+        # A socket of the host, outside the directory the function was given.
+        os.symlink(os.path.join(HERE, "host.sock"), path)
+        time.sleep(60)
+        return
     server = socket.socket(socket.AF_UNIX)
     server.bind(path + ".real")
     server.listen()

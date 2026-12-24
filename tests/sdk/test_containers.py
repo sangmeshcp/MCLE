@@ -9,6 +9,7 @@ import os
 import shutil
 import subprocess
 import sys
+import time
 import urllib.parse
 import urllib.request
 import uuid
@@ -91,10 +92,28 @@ def test_lambda_image_function_runs_and_reaches_the_emulator(fake):
     pull = next(c["pull_config"] for c in calls() if "pull_config" in c)
     assert list(pull["auths"]) == [f"127.0.0.1:{port}"]
 
+    def removals():
+        return [line for line in commands(calls) if line.startswith("rm -f -v c")]
+
+    def wait_removals(n):
+        deadline = time.time() + 10
+        while len(removals()) < n:
+            assert time.time() < deadline, commands(calls)
+            time.sleep(0.05)
+
+    lam.delete_function(FunctionName=name)
+    wait_removals(1)
+    # Reset removes them too.
+    image_function(lam, f"{registry}/{name}:1", name)
+    lam.invoke(FunctionName=name)
+    urllib.request.urlopen(urllib.request.Request(f"{url}/_mcle/reset", method="POST"))
+    wait_removals(2)
     # SIGTERM is what `mcle stop` sends.
+    image_function(lam, f"{registry}/{name}:1", name)
+    lam.invoke(FunctionName=name)
     next(server, None)
+    wait_removals(3)
     lines = commands(calls)
-    assert any(line.startswith("rm -f -v c") for line in lines), lines
     assert any(line.startswith("network rm mcle-fn-") for line in lines), lines
 
 

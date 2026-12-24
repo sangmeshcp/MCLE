@@ -379,6 +379,25 @@ async fn fn_images_are_called_over_their_socket() {
 }
 
 #[tokio::test]
+async fn an_fn_socket_that_links_out_of_its_directory_is_not_called() {
+    let fake = Fake::new();
+    let host = std::os::unix::net::UnixListener::bind(fake.dir.join("host.sock")).unwrap();
+    host.set_nonblocking(true).unwrap();
+    let functions = fake.functions(&[]);
+    let mut inv = image("f", "escape:1");
+    inv.image.as_mut().unwrap().protocol = ImageProtocol::Fn {
+        content_type: "text/plain".into(),
+    };
+    let out = functions.invoke(&inv).await;
+    assert!(
+        message(&out).contains("link out of its directory"),
+        "{out:?}"
+    );
+    assert!(host.accept().is_err(), "the host's socket was called");
+    functions.shutdown().await;
+}
+
+#[tokio::test]
 async fn zip_runtimes_run_in_the_images_the_user_enabled() {
     let fake = Fake::new();
     let off = fake.functions(&[]);
