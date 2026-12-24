@@ -1,4 +1,8 @@
 """Regressions for small bugs in core services, driven through boto3."""
+import json
+import urllib.error
+import urllib.request
+
 import boto3
 import pytest
 from botocore.exceptions import ClientError
@@ -69,3 +73,16 @@ def test_describe_repositories_by_name(sandbox):
     assert len(ecr.describe_repositories()["repositories"]) == 3
     assert refused(lambda: ecr.describe_repositories(
         repositoryNames=["one", "absent"])) == "RepositoryNotFoundException"
+
+
+# The clock endpoint refuses to move the real clock.
+def test_advancing_the_real_clock_is_an_error(mcle):
+    def advance(ms):
+        req = urllib.request.Request(f"{mcle}/_mcle/clock/advance", method="POST",
+                                     data=json.dumps({"ms": ms}).encode())
+        return json.load(urllib.request.urlopen(req))
+
+    assert advance(0)["now"] > 0
+    with pytest.raises(urllib.error.HTTPError) as e:
+        advance(3_600_000)
+    assert e.value.code == 409 and "did not move" in e.value.read().decode()

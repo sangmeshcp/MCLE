@@ -41,4 +41,5 @@ endpoint variables each SDK reads; see [Getting started](../getting-started.md).
 
 Lifecycle rules run against the emulator clock each time the bucket is used. To test them,
 start with `--clock fixed:<time>` and move time forward with `POST /_mcle/clock/advance`.
+With the real clock that call is refused with `409`; `{"ms": 0}` reads the current time on either.
 See [0027](../decisions/0027-object-events-lifecycle.md).

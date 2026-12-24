@@ -59,6 +59,8 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Changed
 
+- `POST /_mcle/clock/advance` with a non-zero `ms` now answers `409` when the instance uses the
+  real clock, instead of `200` without advancing. `{"ms": 0}` still reads the time.
 - Azure access tokens and Google ID tokens are now RS256-signed (they were `alg: none`). Claims
   are unchanged. Entra serves the keys at `/{tenant}/discovery/v2.0/keys`; Google's are at
   `/oauth2/v3/certs`. Keys are generated on first use and do not survive a restart.
