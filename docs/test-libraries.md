@@ -186,11 +186,6 @@ clouds' clients send `mcle.headers()`.
 
 `mcle-testing-testcontainers` has `McleContainer`, for an image built from the repository.
 
-!!! note "Google's Java API client and gzip"
-    MCLE does not accept gzip-compressed JSON request bodies on the Google Cloud REST APIs yet,
-    which clients built on `google-api-client`, such as `google-cloud-storage`, send. The `gax`
-    REST transport, used here with Secret Manager, does not compress.
-
 ## .NET
 
 .NET 8, Linux or macOS. Not on NuGet yet; from a clone, reference the project:

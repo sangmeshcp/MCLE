@@ -123,6 +123,14 @@ class McleTest {
     }
 
     @Test
+    void googleCloudStorage() {
+        try (McleSandbox mcle = instance.sandbox()) {
+            assertEquals("hello v", Buckets.roundTrip(mcle, "java-bucket"));
+            mcle.assertNoGaps(Level.L2);
+        }
+    }
+
+    @Test
     void parallelSandboxes() {
         ExecutorService pool = Executors.newFixedThreadPool(4);
         try {
