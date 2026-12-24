@@ -56,3 +56,16 @@ def test_tag_calls_ignore_no_region_or_account(sandbox):
     assert ddb.list_tags_of_resource(ResourceArn=table)["Tags"] == []
     ddb.tag_resource(ResourceArn=table, Tags=[{"Key": "a", "Value": "b"}])
     assert ddb.list_tags_of_resource(ResourceArn=table)["Tags"] == [{"Key": "a", "Value": "b"}]
+
+
+# verifies(L2): ecr:DescribeRepositories
+def test_describe_repositories_by_name(sandbox):
+    url, _ = sandbox
+    ecr = client(url, "ecr")
+    for name in ("one", "two", "three"):
+        ecr.create_repository(repositoryName=name)
+    named = ecr.describe_repositories(repositoryNames=["three", "one"])["repositories"]
+    assert sorted(r["repositoryName"] for r in named) == ["one", "three"]
+    assert len(ecr.describe_repositories()["repositories"]) == 3
+    assert refused(lambda: ecr.describe_repositories(
+        repositoryNames=["one", "absent"])) == "RepositoryNotFoundException"

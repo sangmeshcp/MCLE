@@ -81,6 +81,8 @@ These are stricter under `--iam enforce`:
 
 ### Fixed
 
+- ECR `DescribeRepositories` now honours `repositoryNames` and returns
+  `RepositoryNotFoundException` for an unknown one.
 - A Lambda SQS event source mapping now reads its queue as the function's execution role instead
   of anonymously, so `--iam enforce` applies to it. `LastProcessingResult` reports a failure.
 - AWS tag calls made with the ARN of another region or account now fail as not found instead of
