@@ -134,7 +134,7 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - Cloud DNS (`dns`): 14 of 51 operations at L2 or above, 0 at L1
 - Eventarc (`eventarc`): 5 of 66 operations at L2 or above, 0 at L1
 - Firestore (Native mode) (`firestore`): 16 of 60 operations at L2 or above, 0 at L1
-- IAM (service accounts and keys) (`iam`): 12 of 147 operations at L2 or above, 22 at L1
+- IAM (service accounts and keys) (`iam`): 20 of 147 operations at L2 or above, 14 at L1
 - IAM Service Account Credentials (`iamcredentials`): 2 of 7 operations at L2 or above, 0 at L1
 - IAM v2 (deny policies) (`iamv2`): 6 of 6 operations at L2 or above, 0 at L1
 - Identity Platform (Firebase Authentication) (`identitytoolkit`): 18 of 45 operations at L2 or above, 0 at L1
@@ -148,7 +148,7 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - Memorystore for Redis (`redis`): 6 of 47 operations at L2 or above, 0 at L1
 - Cloud Run (`run`): 8 of 60 operations at L2 or above, 0 at L1
 - Cloud Run Admin API v1 (`runv1`): 3 of 76 operations at L2 or above, 0 at L1
-- Secret Manager (`secretmanager`): 13 of 45 operations at L2 or above, 17 at L1
+- Secret Manager (`secretmanager`): 28 of 45 operations at L2 or above, 2 at L1
 - Service Networking (`servicenetworking`): 5 of 29 operations at L2 or above, 0 at L1
 - Service Usage (`serviceusage`): 6 of 10 operations at L2 or above, 0 at L1
 - Cloud SQL (`sql`): 21 of 92 operations at L2 or above, 0 at L1

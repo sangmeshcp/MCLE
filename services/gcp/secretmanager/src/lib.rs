@@ -84,6 +84,45 @@ impl ServiceFacade for SecretManager {
             return self.version_op(ctx, meta.name, &input);
         }
         let deleting = meta.name.ends_with("secrets.delete");
+        let mut input = input;
+        match meta.name.rsplit('.').next().unwrap_or_default() {
+            "create" => {
+                let regional = input.param("locationsId").is_some();
+                if regional != input.body["replication"].is_null() {
+                    let message = if regional {
+                        "A regional secret has no replication policy."
+                    } else {
+                        "Secret.replication is required."
+                    };
+                    return Err(invalid(message.into()));
+                }
+                self.secret_options(&mut input)?;
+            }
+            "patch" => {
+                if input.query("updateMask").is_none_or(str::is_empty) {
+                    return Err(invalid("updateMask is required.".into()));
+                }
+                self.expire(&ctx.sandbox, &secret_name(&input));
+                self.secret_options(&mut input)?;
+            }
+            "list" => {
+                if input.query("filter").is_some_and(|f| !f.is_empty()) {
+                    return Err(invalid("MCLE does not support filtering secrets.".into()));
+                }
+                let p = |k| input.param(k).unwrap_or_default();
+                let (ty, parent) = match input.param("locationsId") {
+                    Some(l) => (
+                        "location_secret",
+                        format!("projects/{}/locations/{l}", p("projectsId")),
+                    ),
+                    None => ("secret", format!("projects/{}", p("projectsId"))),
+                };
+                for r in self.generic.engine().list(&ctx.sandbox, ty, &parent) {
+                    self.expire(&ctx.sandbox, &r.id);
+                }
+            }
+            _ => self.expire(&ctx.sandbox, &secret_name(&input)),
+        }
         let out = self.generic.serve(ctx, meta, input.clone()).await?;
         if deleting && out.status < 300 {
             let secret = secret_name(&input);
@@ -108,6 +147,10 @@ fn secret_name(input: &OpInput) -> String {
 
 fn err(kind: ErrorKind, code: &str, msg: String) -> CloudError {
     CloudError::new(kind, msg).with_code(code)
+}
+
+fn invalid(msg: String) -> CloudError {
+    err(ErrorKind::InvalidArgument, "INVALID_ARGUMENT", msg)
 }
 
 fn not_found(what: &str) -> CloudError {
@@ -221,6 +264,52 @@ impl SecretManager {
         }
     }
 
+    /// Refuses the options that would need a scheduler or notifications, and turns `ttl` into
+    /// the `expireTime` the real service reports.
+    fn secret_options(&self, input: &mut OpInput) -> Result<(), CloudError> {
+        for option in ["rotation", "topics"] {
+            if !input.body[option].is_null() {
+                return Err(invalid(format!("MCLE does not support Secret.{option}.")));
+            }
+        }
+        if !input.body["ttl"].is_null() {
+            let ttl = seconds(&input.body["ttl"])
+                .filter(|s| (1..=3_153_600_000).contains(s))
+                .ok_or_else(|| invalid("Secret.ttl is not a valid duration.".into()))?;
+            let at = self.host.clock.now() + time::Duration::seconds(ttl);
+            if let Some(body) = input.body.as_object_mut() {
+                body.remove("ttl");
+                body.insert("expireTime".into(), json!(mcle_cloud_gcp::ts(at)));
+            }
+            let mask = input.query.iter_mut().find(|(k, _)| k == "updateMask");
+            if let Some((_, mask)) = mask {
+                *mask = mask.replace("ttl", "expireTime");
+            }
+        } else if !input.body["expireTime"].is_null()
+            && old_time(&input.body["expireTime"]).is_none()
+        {
+            return Err(invalid(
+                "Secret.expireTime is not a valid timestamp.".into(),
+            ));
+        }
+        Ok(())
+    }
+
+    /// Deletes a secret whose `expireTime` has passed, as the real service does.
+    fn expire(&self, sb: &mcle_sdk::SandboxId, secret: &str) {
+        for ty in ["secret", "location_secret"] {
+            let crud = self.generic.engine();
+            let expired = crud.get(sb, ty, secret).is_some_and(|r| {
+                old_time(&r.body["expireTime"]).is_some_and(|t| t <= self.host.clock.now())
+            });
+            if expired {
+                crud.delete(sb, ty, secret);
+                self.migrate(sb, secret);
+                self.versions.purge(sb, secret);
+            }
+        }
+    }
+
     fn view(&self, secret: &str, v: &Version) -> Value {
         let mut out = json!({
             "name": format!("{secret}/versions/{}", v.id),
@@ -271,6 +360,7 @@ impl SecretManager {
         } else {
             "secret"
         };
+        self.expire(sb, &secret);
         let Some(rec) = self.generic.engine().get(sb, secret_ty, &secret) else {
             return Err(not_found(&format!("Secret [{secret}]")));
         };

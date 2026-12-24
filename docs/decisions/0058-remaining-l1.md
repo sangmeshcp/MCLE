@@ -14,3 +14,6 @@ stay at L1:
 | `azure/sql` `Databases_Pause`, `Databases_Resume` | Only the status changes: a paused database is not refused by the data plane, and the real service pauses only data warehouses on request. |
 | `azure/sql` `LongTermRetentionPolicies_*`, `BackupShortTermRetentionPolicies_*`, `GeoBackupPolicies_*`, `DatabaseSecurityAlertPolicies_*`, `TransparentDataEncryptions_*` | Stored and returned. MCLE takes no backups, detects no threats and encrypts nothing, so the settings have nothing to act on. |
 | `azure/sql` `ReplicationLinks_Get`, `ReplicationLinks_ListByDatabase` | No replication link can be created (the write operations are L0), so these only ever answer empty. |
+| `gcp/iam` `projects.roles.delete`, `organizations.roles.delete` | The role is removed at once; the real service soft-deletes it for seven days, and `undelete` is not implemented. |
+| `gcp/iam` `projects.locations.workloadIdentityPools.*` | Pools and providers are stored and returned. Their trust settings are not validated or used to exchange tokens, and deletion is immediate. |
+| `gcp/iam` `projects.serviceAccounts.actAs` | A permission rather than a public REST method; `iam.serviceAccounts.actAs` itself is enforced where services take a service account. |

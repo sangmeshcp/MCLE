@@ -119,7 +119,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Cloud DNS](#gcp-dns) | T0 | custom | 51 | 37 | 0 | 14 | 0 | 51/51 |
 | gcp | [Eventarc](#gcp-eventarc) | T1 | custom | 66 | 61 | 0 | 5 | 0 | 66/66 |
 | gcp | [Firestore (Native mode)](#gcp-firestore) | T0 | custom | 60 | 44 | 0 | 16 | 0 | 60/60 |
-| gcp | [IAM (service accounts and keys)](#gcp-iam) | T0 | custom | 147 | 113 | 22 | 12 | 0 | 147/147 |
+| gcp | [IAM (service accounts and keys)](#gcp-iam) | T0 | custom | 147 | 113 | 14 | 20 | 0 | 147/147 |
 | gcp | [IAM Service Account Credentials](#gcp-iamcredentials) | T0 | custom | 7 | 5 | 0 | 2 | 0 | 7/7 |
 | gcp | [IAM v2 (deny policies)](#gcp-iamv2) | T0 | custom | 6 | 0 | 0 | 6 | 0 | 6/6 |
 | gcp | [Identity Platform (Firebase Authentication)](#gcp-identitytoolkit) | T1 | custom | 45 | 27 | 0 | 18 | 0 | 45/45 |
@@ -133,7 +133,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Memorystore for Redis](#gcp-redis) | T0 | custom | 47 | 41 | 0 | 6 | 0 | 47/47 |
 | gcp | [Cloud Run](#gcp-run) | T0 | custom | 60 | 52 | 0 | 8 | 0 | 60/60 |
 | gcp | [Cloud Run Admin API v1](#gcp-runv1) | T0 | custom | 76 | 73 | 0 | 3 | 0 | 76/76 |
-| gcp | [Secret Manager](#gcp-secretmanager) | T0 | custom | 45 | 15 | 17 | 13 | 0 | 45/45 |
+| gcp | [Secret Manager](#gcp-secretmanager) | T0 | custom | 45 | 15 | 2 | 28 | 0 | 45/45 |
 | gcp | [Service Networking](#gcp-servicenetworking) | T1 | custom | 29 | 24 | 0 | 5 | 0 | 29/29 |
 | gcp | [Service Usage](#gcp-serviceusage) | T1 | custom | 10 | 4 | 0 | 6 | 0 | 10/10 |
 | gcp | [Cloud SQL](#gcp-sql) | T0 | custom | 92 | 71 | 0 | 21 | 0 | 92/92 |
@@ -9032,11 +9032,11 @@ IAM (service accounts and keys) — `mcle-svc-gcp-iam` — spec `specs/gcp/api/i
 | `organizations.locations.workloadIdentityPools.get` | L0 | — | `iam.workloadIdentityPools.get` | — | none | control |
 | `organizations.locations.workloadIdentityPools.list` | L0 | — | `iam.workloadIdentityPools.list` | — | none | control |
 | `organizations.locations.workloadIdentityPools.patch` | L0 | — | `iam.workloadIdentityPools.update` | — | update | control |
-| `organizations.roles.create` | L1 | ✔ | `iam.roles.create` | organization_role:Create | none | control |
+| `organizations.roles.create` | L2 | ✔ | `iam.roles.create` | organization_role:Create | none | control |
 | `organizations.roles.delete` | L1 | ✔ | `iam.roles.delete` | organization_role:Delete | none | control |
-| `organizations.roles.get` | L1 | ✔ | `iam.roles.get` | organization_role:Read | none | control |
-| `organizations.roles.list` | L1 | ✔ | `iam.roles.list` | organization_role:List | none | control |
-| `organizations.roles.patch` | L1 | ✔ | `iam.roles.update` | organization_role:Update | none | control |
+| `organizations.roles.get` | L2 | ✔ | `iam.roles.get` | organization_role:Read | none | control |
+| `organizations.roles.list` | L2 | ✔ | `iam.roles.list` | organization_role:List | none | control |
+| `organizations.roles.patch` | L2 | ✔ | `iam.roles.update` | organization_role:Update | none | control |
 | `organizations.roles.undelete` | L0 | — | `iam.roles.undelete` | — | none | control |
 | `permissions.queryTestablePermissions` | L0 | — | `iam.permissions.queryTestablePermissions` | — | none | control |
 | `projects.locations.oauthClients.create` | L0 | — | `iam.oauthClients.create` | — | none | control |
@@ -9096,11 +9096,11 @@ IAM (service accounts and keys) — `mcle-svc-gcp-iam` — spec `specs/gcp/api/i
 | `projects.locations.workloadIdentityPools.setIamPolicy` | L0 | — | `iam.workloadIdentityPools.setIamPolicy` | — | none | control |
 | `projects.locations.workloadIdentityPools.testIamPermissions` | L0 | — | `iam.workloadIdentityPools.testIamPermissions` | — | none | control |
 | `projects.locations.workloadIdentityPools.undelete` | L0 | — | `iam.workloadIdentityPools.undelete` | — | action | control |
-| `projects.roles.create` | L1 | ✔ | `iam.roles.create` | project_role:Create | none | control |
+| `projects.roles.create` | L2 | ✔ | `iam.roles.create` | project_role:Create | none | control |
 | `projects.roles.delete` | L1 | ✔ | `iam.roles.delete` | project_role:Delete | none | control |
-| `projects.roles.get` | L1 | ✔ | `iam.roles.get` | project_role:Read | none | control |
-| `projects.roles.list` | L1 | ✔ | `iam.roles.list` | project_role:List | none | control |
-| `projects.roles.patch` | L1 | ✔ | `iam.roles.update` | project_role:Update | none | control |
+| `projects.roles.get` | L2 | ✔ | `iam.roles.get` | project_role:Read | none | control |
+| `projects.roles.list` | L2 | ✔ | `iam.roles.list` | project_role:List | none | control |
+| `projects.roles.patch` | L2 | ✔ | `iam.roles.update` | project_role:Update | none | control |
 | `projects.roles.undelete` | L0 | — | `iam.roles.undelete` | — | none | control |
 | `projects.serviceAccounts.actAs` | L1 | ✔ | `iam.serviceAccounts.actAs` | custom | none | control |
 | `projects.serviceAccounts.create` | L2 | ✔ | `iam.serviceAccounts.create` | custom | none | control |
@@ -9891,31 +9891,31 @@ Secret Manager — `mcle-svc-gcp-secretmanager` — spec `specs/gcp/api/secretma
 | `projects.locations.operations.cancel` | L0 | — | `secretmanager.operations.cancel` | — | none | control |
 | `projects.locations.operations.get` | L0 | — | `secretmanager.operations.get` | — | action | control |
 | `projects.locations.operations.list` | L0 | — | `secretmanager.operations.list` | — | none | control |
-| `projects.locations.secrets.addVersion` | L1 | ✔ | `secretmanager.versions.add` | custom | none | data |
-| `projects.locations.secrets.create` | L1 | ✔ | `secretmanager.secrets.create` | location_secret:Create | none | control |
-| `projects.locations.secrets.delete` | L1 | ✔ | `secretmanager.secrets.delete` | location_secret:Delete | none | control |
+| `projects.locations.secrets.addVersion` | L2 | ✔ | `secretmanager.versions.add` | custom | none | data |
+| `projects.locations.secrets.create` | L2 | ✔ | `secretmanager.secrets.create` | location_secret:Create | none | control |
+| `projects.locations.secrets.delete` | L2 | ✔ | `secretmanager.secrets.delete` | location_secret:Delete | none | control |
 | `projects.locations.secrets.enableManagedRotation` | L0 | — | `secretmanager.secrets.enableManagedRotation` | — | none | control |
-| `projects.locations.secrets.get` | L1 | ✔ | `secretmanager.secrets.get` | location_secret:Read | none | control |
+| `projects.locations.secrets.get` | L2 | ✔ | `secretmanager.secrets.get` | location_secret:Read | none | control |
 | `projects.locations.secrets.getIamPolicy` | L2 | ✔ | `secretmanager.secrets.getIamPolicy` | custom | none | control |
-| `projects.locations.secrets.list` | L1 | ✔ | `secretmanager.secrets.list` | location_secret:List | none | control |
-| `projects.locations.secrets.patch` | L1 | ✔ | `secretmanager.secrets.update` | location_secret:Update | none | control |
+| `projects.locations.secrets.list` | L2 | ✔ | `secretmanager.secrets.list` | location_secret:List | none | control |
+| `projects.locations.secrets.patch` | L2 | ✔ | `secretmanager.secrets.update` | location_secret:Update | none | control |
 | `projects.locations.secrets.rotateSecret` | L0 | — | `secretmanager.secrets.rotateSecret` | — | none | control |
 | `projects.locations.secrets.setIamPolicy` | L2 | ✔ | `secretmanager.secrets.setIamPolicy` | custom | none | control |
 | `projects.locations.secrets.testIamPermissions` | L2 | ✔ | `none:testIamPermissions` | custom | none | control |
-| `projects.locations.secrets.versions.access` | L1 | ✔ | `secretmanager.versions.access` | custom | none | data |
-| `projects.locations.secrets.versions.destroy` | L1 | ✔ | `secretmanager.versions.destroy` | custom | none | control |
-| `projects.locations.secrets.versions.disable` | L1 | ✔ | `secretmanager.versions.disable` | custom | none | control |
-| `projects.locations.secrets.versions.enable` | L1 | ✔ | `secretmanager.versions.enable` | custom | none | control |
-| `projects.locations.secrets.versions.get` | L1 | ✔ | `secretmanager.versions.get` | custom | none | control |
-| `projects.locations.secrets.versions.list` | L1 | ✔ | `secretmanager.versions.list` | custom | none | control |
+| `projects.locations.secrets.versions.access` | L2 | ✔ | `secretmanager.versions.access` | custom | none | data |
+| `projects.locations.secrets.versions.destroy` | L2 | ✔ | `secretmanager.versions.destroy` | custom | none | control |
+| `projects.locations.secrets.versions.disable` | L2 | ✔ | `secretmanager.versions.disable` | custom | none | control |
+| `projects.locations.secrets.versions.enable` | L2 | ✔ | `secretmanager.versions.enable` | custom | none | control |
+| `projects.locations.secrets.versions.get` | L2 | ✔ | `secretmanager.versions.get` | custom | none | control |
+| `projects.locations.secrets.versions.list` | L2 | ✔ | `secretmanager.versions.list` | custom | none | control |
 | `projects.secrets.addVersion` | L2 | ✔ | `secretmanager.versions.add` | custom | none | data |
 | `projects.secrets.create` | L1 | ✔ | `secretmanager.secrets.create` | secret:Create | none | control |
-| `projects.secrets.delete` | L1 | ✔ | `secretmanager.secrets.delete` | secret:Delete | none | control |
+| `projects.secrets.delete` | L2 | ✔ | `secretmanager.secrets.delete` | secret:Delete | none | control |
 | `projects.secrets.enableManagedRotation` | L0 | — | `secretmanager.secrets.enableManagedRotation` | — | none | control |
-| `projects.secrets.get` | L1 | ✔ | `secretmanager.secrets.get` | secret:Read | none | control |
+| `projects.secrets.get` | L2 | ✔ | `secretmanager.secrets.get` | secret:Read | none | control |
 | `projects.secrets.getIamPolicy` | L2 | ✔ | `secretmanager.secrets.getIamPolicy` | custom | none | control |
 | `projects.secrets.list` | L1 | ✔ | `secretmanager.secrets.list` | secret:List | none | control |
-| `projects.secrets.patch` | L1 | ✔ | `secretmanager.secrets.update` | secret:Update | none | control |
+| `projects.secrets.patch` | L2 | ✔ | `secretmanager.secrets.update` | secret:Update | none | control |
 | `projects.secrets.rotateSecret` | L0 | — | `secretmanager.secrets.rotateSecret` | — | none | control |
 | `projects.secrets.setIamPolicy` | L2 | ✔ | `secretmanager.secrets.setIamPolicy` | custom | none | control |
 | `projects.secrets.testIamPermissions` | L2 | ✔ | `none:testIamPermissions` | custom | none | control |
