@@ -91,6 +91,10 @@ sha2 = "0.10"
 thiserror = "2"
 time = { version = "0.3", features = ["serde", "formatting", "parsing", "macros"] }
 tokio = { version = "1", features = ["full"] }
+# mcle-gateway only (RFC 0015): the framing of upgraded connections.
+tokio-tungstenite = { version = "0.30", default-features = false, features = ["handshake"] }
+# For the Sink and Stream of the above; it depends on this itself.
+futures-util = { version = "0.3", default-features = false, features = ["sink"] }
 toml = "0.8"
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }

@@ -12,7 +12,7 @@ This page cannot list everything that is missing:
 
 | Cloud | Services | Operations | L0 | L1 |
 |---|---|---|---|---|
-| AWS | 51 | 4234 | 2953 | 4 |
+| AWS | 52 | 4237 | 2948 | 4 |
 | Azure | 42 | 2154 | 1399 | 82 |
 | Google Cloud | 39 | 2727 | 2201 | 21 |
 | Oracle Cloud | 28 | 487 | 1 | 8 |
@@ -28,9 +28,9 @@ This page cannot list everything that is missing:
 
 **L0** (66): `CreateBasePathMapping`, `CreateDocumentationPart`, `CreateDocumentationVersion`, `CreateDomainName`, `CreateDomainNameAccessAssociation`, `CreateModel`, `CreateRequestValidator`, `CreateVpcLink`, `DeleteBasePathMapping`, `DeleteClientCertificate`, `DeleteDocumentationPart`, `DeleteDocumentationVersion`, `DeleteDomainName`, `DeleteDomainNameAccessAssociation`, `DeleteGatewayResponse`, `DeleteModel`, `DeleteRequestValidator`, `DeleteVpcLink`, `FlushStageAuthorizersCache`, `FlushStageCache`, `GenerateClientCertificate`, `GetAccount`, `GetBasePathMapping`, `GetBasePathMappings`, `GetClientCertificate`, `GetClientCertificates`, `GetDocumentationPart`, `GetDocumentationParts`, `GetDocumentationVersion`, `GetDocumentationVersions`, `GetDomainName`, `GetDomainNameAccessAssociations`, `GetDomainNames`, `GetExport`, `GetGatewayResponse`, `GetGatewayResponses`, `GetModel`, `GetModelTemplate`, `GetModels`, `GetRequestValidator`, `GetRequestValidators`, `GetSdk`, `GetSdkType`, `GetSdkTypes`, `GetUsage`, `GetVpcLink`, `GetVpcLinks`, `ImportApiKeys`, `ImportDocumentationParts`, `ImportRestApi`, `PutGatewayResponse`, `PutRestApi`, `RejectDomainNameAccessAssociation`, `TestInvokeAuthorizer`, `TestInvokeMethod`, `UpdateAccount`, `UpdateBasePathMapping`, `UpdateClientCertificate`, `UpdateDocumentationPart`, `UpdateDocumentationVersion`, `UpdateDomainName`, `UpdateGatewayResponse`, `UpdateModel`, `UpdateRequestValidator`, `UpdateUsage`, `UpdateVpcLink`
 
-### API Gateway HTTP APIs (`aws/apigatewayv2`)
+### API Gateway HTTP and WebSocket APIs (`aws/apigatewayv2`)
 
-**L0** (69): `CreateApiMapping`, `CreateDomainName`, `CreateIntegrationResponse`, `CreateModel`, `CreatePortal`, `CreatePortalProduct`, `CreateProductPage`, `CreateProductRestEndpointPage`, `CreateRouteResponse`, `CreateRoutingRule`, `CreateVpcLink`, `DeleteAccessLogSettings`, `DeleteApiMapping`, `DeleteDomainName`, `DeleteIntegrationResponse`, `DeleteModel`, `DeletePortal`, `DeletePortalProduct`, `DeletePortalProductSharingPolicy`, `DeleteProductPage`, `DeleteProductRestEndpointPage`, `DeleteRouteRequestParameter`, `DeleteRouteResponse`, `DeleteRouteSettings`, `DeleteRoutingRule`, `DeleteVpcLink`, `DisablePortal`, `ExportApi`, `GetApiMapping`, `GetApiMappings`, `GetDomainName`, `GetDomainNames`, `GetIntegrationResponse`, `GetIntegrationResponses`, `GetModel`, `GetModelTemplate`, `GetModels`, `GetPortal`, `GetPortalProduct`, `GetPortalProductSharingPolicy`, `GetProductPage`, `GetProductRestEndpointPage`, `GetRouteResponse`, `GetRouteResponses`, `GetRoutingRule`, `GetVpcLink`, `GetVpcLinks`, `ImportApi`, `ListPortalProducts`, `ListPortals`, `ListProductPages`, `ListProductRestEndpointPages`, `ListRoutingRules`, `PreviewPortal`, `PublishPortal`, `PutPortalProductSharingPolicy`, `PutRoutingRule`, `ReimportApi`, `ResetAuthorizersCache`, `UpdateApiMapping`, `UpdateDomainName`, `UpdateIntegrationResponse`, `UpdateModel`, `UpdatePortal`, `UpdatePortalProduct`, `UpdateProductPage`, `UpdateProductRestEndpointPage`, `UpdateRouteResponse`, `UpdateVpcLink`
+**L0** (64): `CreateApiMapping`, `CreateDomainName`, `CreateIntegrationResponse`, `CreateModel`, `CreatePortal`, `CreatePortalProduct`, `CreateProductPage`, `CreateProductRestEndpointPage`, `CreateRoutingRule`, `CreateVpcLink`, `DeleteAccessLogSettings`, `DeleteApiMapping`, `DeleteDomainName`, `DeleteIntegrationResponse`, `DeleteModel`, `DeletePortal`, `DeletePortalProduct`, `DeletePortalProductSharingPolicy`, `DeleteProductPage`, `DeleteProductRestEndpointPage`, `DeleteRouteRequestParameter`, `DeleteRouteSettings`, `DeleteRoutingRule`, `DeleteVpcLink`, `DisablePortal`, `ExportApi`, `GetApiMapping`, `GetApiMappings`, `GetDomainName`, `GetDomainNames`, `GetIntegrationResponse`, `GetIntegrationResponses`, `GetModel`, `GetModelTemplate`, `GetModels`, `GetPortal`, `GetPortalProduct`, `GetPortalProductSharingPolicy`, `GetProductPage`, `GetProductRestEndpointPage`, `GetRoutingRule`, `GetVpcLink`, `GetVpcLinks`, `ImportApi`, `ListPortalProducts`, `ListPortals`, `ListProductPages`, `ListProductRestEndpointPages`, `ListRoutingRules`, `PreviewPortal`, `PublishPortal`, `PutPortalProductSharingPolicy`, `PutRoutingRule`, `ReimportApi`, `ResetAuthorizersCache`, `UpdateApiMapping`, `UpdateDomainName`, `UpdateIntegrationResponse`, `UpdateModel`, `UpdatePortal`, `UpdatePortalProduct`, `UpdateProductPage`, `UpdateProductRestEndpointPage`, `UpdateVpcLink`
 
 ### AppConfig (`aws/appconfig`)
 
@@ -145,6 +145,15 @@ This page cannot list everything that is missing:
 - API destinations reach only loopback addresses, localhost names and MCLE's own endpoints.
 - Connection secrets are kept in MCLE's state, not in Secrets Manager, and no SecretArn is returned.
 - Private connectivity and customer KMS keys for connections are rejected.
+
+### API Gateway invoke URLs (`aws/executeapi`)
+
+**Known differences**
+
+- WebSocket: AWS_IAM on $connect reads the Authorization header; a presigned URL counts as unsigned.
+- WebSocket: a MOCK integration answers only a status; integration responses and mapping templates are not supported.
+- WebSocket: the messages of one connection are handled one at a time, message rate quotas are not enforced, and posted messages are sent as one frame.
+- WebSocket: connections are kept in memory and are not part of snapshots; HTTP/2 extended CONNECT is not supported.
 
 ### Data Firehose (`aws/firehose`)
 

@@ -12,7 +12,8 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 |---|---|---|---|---|---|---|---|---|---|
 | aws | [Certificate Manager](#aws-acm) | T1 | custom | 55 | 45 | 0 | 10 | 0 | 55/55 |
 | aws | [API Gateway REST APIs](#aws-apigateway) | T1 | custom | 124 | 66 | 0 | 58 | 0 | 124/124 |
-| aws | [API Gateway HTTP APIs](#aws-apigatewayv2) | T1 | custom | 103 | 69 | 0 | 34 | 0 | 103/103 |
+| aws | [API Gateway WebSocket connections](#aws-apigatewaymanagementapi) | T1 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
+| aws | [API Gateway HTTP and WebSocket APIs](#aws-apigatewayv2) | T1 | custom | 103 | 64 | 0 | 39 | 0 | 103/103 |
 | aws | [AppConfig](#aws-appconfig) | T0 | custom | 56 | 25 | 0 | 31 | 0 | 56/56 |
 | aws | [AppConfig Data](#aws-appconfigdata) | T0 | custom | 2 | 0 | 0 | 2 | 0 | 2/2 |
 | aws | [Application Auto Scaling](#aws-applicationautoscaling) | T1 | custom | 14 | 1 | 1 | 12 | 0 | 14/14 |
@@ -399,9 +400,19 @@ API Gateway REST APIs — `mcle-svc-aws-apigateway` — spec `specs/aws/api/apig
 | `UpdateUsagePlan` | L2 | ✔ | `apigateway:PATCH` | custom | none | control |
 | `UpdateVpcLink` | L0 | — | `apigateway:UpdateVpcLink` | — | none | control |
 
+### aws-apigatewaymanagementapi
+
+API Gateway WebSocket connections — `mcle-svc-aws-apigatewaymanagementapi` — spec `specs/aws/api/apigatewaymanagementapi.json` (smithy, aws/api-models-aws@79d181d32e98412be91ee2ce97236ea94581ca07 @ 2018-11-29), protocol `restJson1`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `DeleteConnection` | L2 | ✔ | `execute-api:ManageConnections` | custom | none | data |
+| `GetConnection` | L2 | ✔ | `execute-api:ManageConnections` | custom | none | data |
+| `PostToConnection` | L2 | ✔ | `execute-api:ManageConnections` | custom | none | data |
+
 ### aws-apigatewayv2
 
-API Gateway HTTP APIs — `mcle-svc-aws-apigatewayv2` — spec `specs/aws/api/apigatewayv2.json` (smithy, aws/api-models-aws@79d181d32e98412be91ee2ce97236ea94581ca07 @ 2018-11-29), protocol `restJson1`
+API Gateway HTTP and WebSocket APIs — `mcle-svc-aws-apigatewayv2` — spec `specs/aws/api/apigatewayv2.json` (smithy, aws/api-models-aws@79d181d32e98412be91ee2ce97236ea94581ca07 @ 2018-11-29), protocol `restJson1`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -418,7 +429,7 @@ API Gateway HTTP APIs — `mcle-svc-aws-apigatewayv2` — spec `specs/aws/api/ap
 | `CreateProductPage` | L0 | — | `apigateway:CreateProductPage` | — | none | control |
 | `CreateProductRestEndpointPage` | L0 | — | `apigateway:CreateProductRestEndpointPage` | — | none | control |
 | `CreateRoute` | L2 | ✔ | `apigateway:POST` | custom | none | control |
-| `CreateRouteResponse` | L0 | — | `apigateway:CreateRouteResponse` | — | none | control |
+| `CreateRouteResponse` | L2 | ✔ | `apigateway:POST` | custom | none | control |
 | `CreateRoutingRule` | L0 | — | `apigateway:CreateRoutingRule` | — | none | control |
 | `CreateStage` | L2 | ✔ | `apigateway:POST` | custom | none | control |
 | `CreateVpcLink` | L0 | — | `apigateway:CreateVpcLink` | — | none | control |
@@ -439,7 +450,7 @@ API Gateway HTTP APIs — `mcle-svc-aws-apigatewayv2` — spec `specs/aws/api/ap
 | `DeleteProductRestEndpointPage` | L0 | — | `apigateway:DeleteProductRestEndpointPage` | — | none | control |
 | `DeleteRoute` | L2 | ✔ | `apigateway:DELETE` | custom | none | control |
 | `DeleteRouteRequestParameter` | L0 | — | `apigateway:DeleteRouteRequestParameter` | — | none | control |
-| `DeleteRouteResponse` | L0 | — | `apigateway:DeleteRouteResponse` | — | none | control |
+| `DeleteRouteResponse` | L2 | ✔ | `apigateway:DELETE` | custom | none | control |
 | `DeleteRouteSettings` | L0 | — | `apigateway:DeleteRouteSettings` | — | none | control |
 | `DeleteRoutingRule` | L0 | — | `apigateway:DeleteRoutingRule` | — | none | control |
 | `DeleteStage` | L2 | ✔ | `apigateway:DELETE` | custom | none | control |
@@ -469,8 +480,8 @@ API Gateway HTTP APIs — `mcle-svc-aws-apigatewayv2` — spec `specs/aws/api/ap
 | `GetProductPage` | L0 | — | `apigateway:GetProductPage` | — | none | control |
 | `GetProductRestEndpointPage` | L0 | — | `apigateway:GetProductRestEndpointPage` | — | none | control |
 | `GetRoute` | L2 | ✔ | `apigateway:GET` | custom | none | control |
-| `GetRouteResponse` | L0 | — | `apigateway:GetRouteResponse` | — | none | control |
-| `GetRouteResponses` | L0 | — | `apigateway:GetRouteResponses` | — | none | control |
+| `GetRouteResponse` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetRouteResponses` | L2 | ✔ | `apigateway:GET` | custom | none | control |
 | `GetRoutes` | L2 | ✔ | `apigateway:GET` | custom | none | control |
 | `GetRoutingRule` | L0 | — | `apigateway:GetRoutingRule` | — | none | control |
 | `GetStage` | L2 | ✔ | `apigateway:GET` | custom | none | control |
@@ -505,7 +516,7 @@ API Gateway HTTP APIs — `mcle-svc-aws-apigatewayv2` — spec `specs/aws/api/ap
 | `UpdateProductPage` | L0 | — | `apigateway:UpdateProductPage` | — | none | control |
 | `UpdateProductRestEndpointPage` | L0 | — | `apigateway:UpdateProductRestEndpointPage` | — | none | control |
 | `UpdateRoute` | L2 | ✔ | `apigateway:PATCH` | custom | none | control |
-| `UpdateRouteResponse` | L0 | — | `apigateway:UpdateRouteResponse` | — | none | control |
+| `UpdateRouteResponse` | L2 | ✔ | `apigateway:PATCH` | custom | none | control |
 | `UpdateStage` | L2 | ✔ | `apigateway:PATCH` | custom | none | control |
 | `UpdateVpcLink` | L0 | — | `apigateway:UpdateVpcLink` | — | none | control |
 

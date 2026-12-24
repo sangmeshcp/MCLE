@@ -39,7 +39,7 @@ types answer 502, and `AWS_IAM` auth on function URLs is not enforced. See
 
 ## API Gateway (AWS)
 
-HTTP APIs (`apigatewayv2`) and REST APIs (`apigateway`) are served on their invoke URL. Send the API's host name in `Host`,
+HTTP APIs and WebSocket APIs (`apigatewayv2`) and REST APIs (`apigateway`) are served on their invoke URL. Send the API's host name in `Host`,
 or use `<api-id>.execute-api.localhost`, which `curl` and browsers resolve to loopback (not
 every C library does):
 
@@ -78,6 +78,37 @@ Also rejected on REST APIs: private endpoints, `AWS` and `HTTP` non-proxy integr
 `AWS_IAM` and Cognito authorization, models and request validators, usage plan quotas and
 throttling, stage caching, canaries and tracing.
 
+### WebSocket APIs
+
+`ApiEndpoint` is a `ws://` URL; connect to `<ApiEndpoint>/<stage>`, or with `wss://` on the same
+port. A stage serves its deployment's snapshot.
+
+| Supported | Behaviour |
+|---|---|
+| Routes | `$connect`, `$disconnect`, `$default` and custom routes chosen by the route selection expression (`$request.body.<property>`, or text with `${request.body.<property>}` parts). A message no route takes is answered `Forbidden`. |
+| Route responses | A route with a `$default` route response sends the integration's response body back. |
+| Integrations | `AWS_PROXY` to Lambda (with the connection id in `requestContext`), `HTTP_PROXY` and `MOCK`. |
+| `$connect` | `AWS_IAM` or a Lambda `REQUEST` authorizer. A refusal answers the client with the authorizer's or integration's HTTP status. |
+| Management API | `apigatewaymanagementapi`: PostToConnection, GetConnection and DeleteConnection; `GoneException` once a connection is closed. |
+| Limits | 32 KB a frame, 128 KB a message, closed after 10 minutes idle or 2 hours, 1024 connections for the emulator. Idle time and lifetime follow the emulator's clock. |
+
+The management endpoint is `<endpoint>/_aws-exec/<api-id>.execute-api.<region>.amazonaws.com/<stage>`,
+which needs no DNS (inside a function, `<endpoint>` is `AWS_ENDPOINT_URL`):
+
+```python
+api = boto3.client("apigatewaymanagementapi",
+                   endpoint_url=f"http://127.0.0.1:4700/_aws-exec/{api_id}.execute-api.us-east-1.amazonaws.com/prod")
+api.post_to_connection(ConnectionId=connection_id, Data=b"hello")
+```
+
+With `--iam enforce`, `AWS_IAM` routes need `execute-api:Invoke` on
+`arn:aws:execute-api:<region>:<account>:<api-id>/<stage>/$connect`, and the management API needs
+`execute-api:ManageConnections` on `.../<api-id>/<stage>/<METHOD>/@connections/<id>`. Each route's
+function needs the Lambda permission for `.../<api-id>/<stage>/<routeKey>`; without it the client is
+sent `Internal server error`, and `$disconnect` does not run. A reset
+closes the sandbox's connections, and connections do not survive a restart. Gaps are listed in
+[Known gaps](../known-gaps.md).
+
 ### Limits
 
 - **No egress.** HTTP proxy integrations reach only loopback addresses, `localhost` names and
@@ -89,7 +120,7 @@ throttling, stage caching, canaries and tracing.
   `apigateway.amazonaws.com` invoke it from the API's `execute-api` ARN, else requests get 500.
   Invocations are not otherwise authorized; `AWS_IAM` route authorization is rejected.
 - Authorizer results are not cached.
-- Rejected with an error on HTTP APIs: WebSocket APIs, VPC links, TLS settings, parameter mappings, mapping
+- Rejected with an error on HTTP APIs: VPC links, TLS settings, parameter mappings, mapping
   templates, AWS service integrations, API keys, route throttling and access logs.
 - Not implemented (501): import and export, models, custom domain names and VPC link calls.
 - Requests that carry neither a sandbox header nor a sandbox key use the default sandbox.

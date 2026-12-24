@@ -6,6 +6,7 @@
 /xtask/                 @mcle/core
 /services/aws/acm/ @mcle/aws
 /services/aws/apigateway/ @mcle/aws
+/services/aws/apigatewaymanagementapi/ @mcle/aws
 /services/aws/apigatewayv2/ @mcle/aws
 /services/aws/appconfig/ @mcle/aws
 /services/aws/appconfigdata/ @mcle/aws

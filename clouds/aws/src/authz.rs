@@ -752,7 +752,32 @@ impl AwsEvaluator {
             .collect()
     }
 
-    fn single(&self, req: &AuthzRequest, _policies: &PolicySet) -> Decision {
+    /// `execute-api:Invoke` on a route of an API of account `owner`.
+    fn may_connect(
+        &self,
+        req: &AuthzRequest,
+        owner: &str,
+        arn: String,
+        policies: &PolicySet,
+    ) -> Decision {
+        let deny = |reason: &str| Decision::Deny {
+            reason: reason.into(),
+            matched: vec![],
+        };
+        if req.principal.kind == "anonymous" {
+            return deny("the request is not signed");
+        }
+        if req.principal.account.as_deref() != Some(owner) {
+            return deny("cross-account access to a WebSocket API is not allowed");
+        }
+        let mut own = req.clone();
+        own.resource = Some(arn);
+        own.context
+            .insert("mcle:service".into(), "execute-api".into());
+        self.single(&own, policies)
+    }
+
+    fn single(&self, req: &AuthzRequest, policies: &PolicySet) -> Decision {
         let arn = req.principal.id.as_str();
         let (account, region) = match &req.scope {
             Scope::Aws { account, region } => (account.clone(), region.clone()),
@@ -767,12 +792,22 @@ impl AwsEvaluator {
                     .cloned()
                     .unwrap_or_else(|| "default".into()),
             );
-            return crate::apigw::invoke_permission(
-                &self.host,
-                &self.crud,
-                &sb,
-                req.resource.as_deref().unwrap_or_default(),
-            );
+            let resource = req.resource.as_deref().unwrap_or_default();
+            let mut matched = Vec::new();
+            // A WebSocket `$connect` under AWS_IAM also needs the caller's own permission.
+            if let Some((owner, arn)) = crate::apigw::iam_connect(&self.host, &sb, resource) {
+                match self.may_connect(req, &owner, arn, policies) {
+                    Decision::Allow { matched: m } => matched = m,
+                    deny => return deny,
+                }
+            }
+            return match crate::apigw::invoke_permission(&self.host, &self.crud, &sb, resource) {
+                Decision::Allow { matched: m } => {
+                    matched.extend(m);
+                    Decision::Allow { matched }
+                }
+                deny => deny,
+            };
         }
         // Unauthenticated callers (the default test credentials) are not restricted.
         if arn.is_empty() || req.principal.kind == "anonymous" {
