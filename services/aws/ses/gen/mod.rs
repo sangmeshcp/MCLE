@@ -310,9 +310,7 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "DeleteTemplate",
         iam_action: IamAction("ses:DeleteTemplate"),
-        resource: ResourceExtractor::Template(
-            "arn:aws:ses:{region}:{account}:template/{TemplateName}",
-        ),
+        resource: ResourceExtractor::Scope,
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -494,9 +492,7 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "GetTemplate",
         iam_action: IamAction("ses:GetTemplate"),
-        resource: ResourceExtractor::Template(
-            "arn:aws:ses:{region}:{account}:template/{TemplateName}",
-        ),
+        resource: ResourceExtractor::Scope,
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -796,9 +792,7 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "TestRenderTemplate",
         iam_action: IamAction("ses:TestRenderTemplate"),
-        resource: ResourceExtractor::Template(
-            "arn:aws:ses:{region}:{account}:template/{TemplateName}",
-        ),
+        resource: ResourceExtractor::Scope,
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

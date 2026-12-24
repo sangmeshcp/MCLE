@@ -83,6 +83,8 @@ These are stricter under `--iam enforce`:
 
 ### Fixed
 
+- Under `--iam enforce`, the SES v1 template operations now need `Resource: "*"`, as in AWS,
+  including `GetTemplate`, `DeleteTemplate` and `TestRenderTemplate`.
 - Event Grid topic names are unique per region: a second topic of the same name in a region is
   refused, and publishing reaches the topic of the region in the host name.
 - Azure name availability checks now answer for SQL servers, Redis, Service Bus, PostgreSQL
