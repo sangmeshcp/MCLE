@@ -404,7 +404,11 @@ impl Registry {
             .get("token")
             .and_then(|t| mcle_engine_registry::token_sandbox(t));
         let Some(sb) = self.sandbox(auth.as_deref()).or(presigned) else {
-            let scheme = if secure { "https" } else { "http" };
+            let scheme = if secure && !loopback(&authority) {
+                "https"
+            } else {
+                "http"
+            };
             return json_reply(
                 StatusCode::UNAUTHORIZED,
                 &json!({"errors": [{"code": "UNAUTHORIZED", "message": "authentication required", "detail": {}}]}),
@@ -608,6 +612,20 @@ impl Registry {
     }
 }
 
+/// Whether `authority` names this machine. Docker accepts any certificate from such a registry
+/// but not from its token endpoint, which this port also serves without TLS.
+fn loopback(authority: &str) -> bool {
+    let host = authority
+        .rsplit_once(':')
+        .filter(|(_, port)| port.bytes().all(|b| b.is_ascii_digit()))
+        .map_or(authority, |(host, _)| host);
+    host == "localhost"
+        || host
+            .trim_matches(['[', ']'])
+            .parse::<std::net::IpAddr>()
+            .is_ok_and(|ip| ip.is_loopback())
+}
+
 /// The access a request needs, as a token scope: `repository:<name>:<actions>`.
 fn scope(path: &str, method: &Method) -> String {
     let actions = match *method {
@@ -679,6 +697,26 @@ mod tests {
             Some(Target::Referrers("a", "sha256:00"))
         );
         assert_eq!(target("/v3/a"), None);
+    }
+
+    #[test]
+    fn loopback_names() {
+        for yes in [
+            "localhost",
+            "localhost:5000",
+            "127.0.0.1:5000",
+            "[::1]:5000",
+        ] {
+            assert!(loopback(yes), "{yes}");
+        }
+        for no in [
+            "localhost.example.com:5000",
+            "10.0.0.1:5000",
+            "example.com",
+            "",
+        ] {
+            assert!(!loopback(no), "{no}");
+        }
     }
 
     #[test]

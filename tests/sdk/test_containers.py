@@ -323,7 +323,9 @@ def test_real_dotnet_zip(containers, tmp_path):
     (tmp_path / "f.csproj").write_text(
         '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net8.0</TargetFramework>'
         "<GenerateRuntimeConfigurationFiles>true</GenerateRuntimeConfigurationFiles>"
-        "</PropertyGroup></Project>")
+        # As AWS's templates do: its runtime loads this assembly from the function's own files.
+        '</PropertyGroup><ItemGroup><PackageReference Include="Amazon.Lambda.Core" Version="3.*" />'
+        "</ItemGroup></Project>")
     (tmp_path / "F.cs").write_text(
         "public class F { public System.IO.Stream Echo(System.IO.Stream s) => s; }")
     subprocess.run(["dotnet", "publish", "-c", "Release", "-o", "out"], cwd=tmp_path, check=True)

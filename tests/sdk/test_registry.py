@@ -58,11 +58,12 @@ def oras_login(ecr, registry, tmp_path):
 
 @pytest.mark.skipif(not shutil.which("curl"), reason="needs curl for HTTP/2")
 def test_http2_clients_are_sent_to_this_registry_for_a_token(registry):
-    # Docker tries TLS first and then speaks HTTP/2, which has no Host header.
+    # Docker tries TLS first and then speaks HTTP/2, which has no Host header. It does not
+    # accept MCLE's certificate for the token, so a registry on this machine names plain HTTP.
     out = subprocess.run(["curl", "-sik", "--noproxy", "*", "--http2", f"https://{registry}/v2/"],
                          check=True, capture_output=True, text=True).stdout
     assert out.startswith("HTTP/2 401"), out
-    assert f'realm="https://{registry}/token",service="{registry}"' in out
+    assert f'realm="http://{registry}/token",service="{registry}"' in out
 
 
 def test_oras_push_pull_catalog_and_referrers(registry, tmp_path):
