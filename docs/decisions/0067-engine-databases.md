@@ -32,6 +32,15 @@ Decision [0059](0059-engine-image-licences.md) found images for these three. The
   restricted: the access policy is what AWS judges such a request by.
 - A path that may reach several indices is judged with `*` in place of the index.
 
+### Other clouds
+
+- OCI Search with OpenSearch uses an MCLE-authored excerpt, like the other OCI APIs. Its data
+  plane is the server itself, without a password, because the security plugin is off.
+- Azure and Google Cloud offer no managed OpenSearch of their own. Azure's Elastic offering is
+  Elastic's Elasticsearch, which 0059 excludes.
+- IBM Cloud Databases for Elasticsearch is unchanged (control plane): serving it with
+  OpenSearch is the owner's open question from 0059.
+
 ### Lifecycle
 
 `dbserver` gained `release_when`, which stops a server once its record is gone (reset, expired

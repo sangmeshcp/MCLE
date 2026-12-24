@@ -245,6 +245,21 @@ curl http://localhost:4700/_aws-es/us-east-1/logs/_cluster/health
 
 See [0067](../decisions/0067-engine-databases.md).
 
+## OCI Search with OpenSearch
+
+Clusters are created, listed, updated and deleted through the OCI API and SDKs, with work
+requests and the list of software versions. Without a server a cluster is `ACTIVE` at once with
+placeholder private endpoints. With `--sidecars` (or `MCLE_EXTERNAL_OPENSEARCH_URL`) a cluster
+is `CREATING` until its OpenSearch answers, and `opensearchPrivateIp` and `opensearchFqdn` name
+it: on Linux a loopback address of its own on port 9200, `host:port` in `opensearchFqdn`
+otherwise. As with a cluster's private endpoint in OCI, clients connect to it directly, over
+plain HTTP and, here, without a password. Software 2.x runs 2.19.9 and 3.x runs 3.10.1. IAM
+policies name `opensearch-clusters` or the `opensearch-family`.
+
+Google Cloud and Azure have no managed OpenSearch of their own, and MCLE emulates none for
+them. IBM Cloud Databases for Elasticsearch stays control plane only: MCLE does not serve
+Elasticsearch with OpenSearch.
+
 ## Bigtable, Spanner and BigQuery
 
 MCLE keeps instances, clusters, tables, datasets and databases itself, so administration works

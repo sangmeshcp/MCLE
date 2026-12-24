@@ -15,7 +15,7 @@ This page cannot list everything that is missing:
 | AWS | 54 | 4348 | 3030 | 5 |
 | Azure | 43 | 2186 | 1399 | 84 |
 | Google Cloud | 41 | 2931 | 2294 | 81 |
-| Oracle Cloud | 29 | 499 | 1 | 8 |
+| Oracle Cloud | 30 | 506 | 1 | 8 |
 | IBM Cloud | 28 | 457 | 0 | 44 |
 
 ## AWS
@@ -810,6 +810,14 @@ This page cannot list everything that is missing:
 **L1** (1): `ListRetentionRules`
 
 **L0** (1): `HeadBucket`
+
+### Search with OpenSearch (`oci/opensearch`)
+
+**Known differences**
+
+- A cluster is one OpenSearch node with its security plugin off, reached without a password: node counts, shapes, storage, security settings and OpenSearch Dashboards are recorded and not applied
+- Software version 2.x runs OpenSearch 2.19.9 and 3.x runs 3.10.1
+- Resize, upgrade, backups, pipelines, cross-cluster connections and compartment moves are not implemented
 
 ### Work Requests (`oci/workrequests`)
 

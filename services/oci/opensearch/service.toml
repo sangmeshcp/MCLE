@@ -1,0 +1,45 @@
+[service]
+cloud = "oci"
+name = "opensearch"
+display = "Search with OpenSearch"
+tier = "T2"
+engines = ["crud", "dbserver"]
+owners = ["@mcle/oci"]
+facade = "custom"
+protocol = "ociRest"
+known_gaps = [
+  "A cluster is one OpenSearch node with its security plugin off, reached without a password: node counts, shapes, storage, security settings and OpenSearch Dashboards are recorded and not applied",
+  "Software version 2.x runs OpenSearch 2.19.9 and 3.x runs 3.10.1",
+  "Resize, upgrade, backups, pipelines, cross-cluster connections and compartment moves are not implemented",
+]
+
+[service.api]
+source = "MCLE-authored excerpt (OCI Search Service with OpenSearch API 20180828)"
+format = "openapi"
+spec = "specs/oci/api/opensearch.json"
+version = "20180828"
+
+[defaults]
+level = "L2"
+plane = "control"
+
+[ops.CreateOpensearchCluster]
+custom = true
+
+[ops.ListOpensearchClusters]
+custom = true
+
+[ops.GetOpensearchCluster]
+custom = true
+
+[ops.UpdateOpensearchCluster]
+custom = true
+
+[ops.DeleteOpensearchCluster]
+custom = true
+
+[ops.ListOpensearchVersions]
+custom = true
+
+[ops.GetWorkRequest]
+custom = true

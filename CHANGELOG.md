@@ -14,6 +14,8 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
   OpenSearch through MCLE, judged under `--iam enforce`. See
   [Databases](docs/services/databases.md) and
   [decision 0067](docs/decisions/0067-engine-databases.md).
+- **OCI Search with OpenSearch**: clusters, versions and work requests, with a real OpenSearch
+  behind `--sidecars`.
 - **Azure Functions host** (RFC 0009, with `--sidecars`): Java, .NET, PowerShell and
   custom-handler apps run in a host image you name in `MCLE_RUNTIME_IMAGE_AZURE_<WORKER>`. Not
   yet run with a real image. See [Functions](docs/services/functions.md).

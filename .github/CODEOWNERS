@@ -194,6 +194,7 @@
 /services/oci/nosql/ @mcle/oci
 /services/oci/objectstorage/ @mcle/oci
 /services/oci/ons/ @mcle/oci
+/services/oci/opensearch/ @mcle/oci
 /services/oci/queue/ @mcle/oci
 /services/oci/secrets/ @mcle/oci
 /services/oci/streaming/ @mcle/oci

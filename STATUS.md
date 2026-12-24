@@ -200,6 +200,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | oci | [NoSQL Database](#oci-nosql) | T0 | custom | 22 | 0 | 0 | 22 | 0 | 22/22 |
 | oci | [Object Storage](#oci-objectstorage) | T0 | custom | 24 | 1 | 1 | 22 | 0 | 24/24 |
 | oci | [Notifications](#oci-ons) | T0 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
+| oci | [Search with OpenSearch](#oci-opensearch) | T2 | custom | 7 | 0 | 0 | 7 | 0 | 7/7 |
 | oci | [Queue](#oci-queue) | T0 | custom | 18 | 0 | 0 | 18 | 0 | 18/18 |
 | oci | [Vault Secret Retrieval](#oci-secrets) | T0 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
 | oci | [Streaming](#oci-streaming) | T0 | custom | 19 | 0 | 0 | 19 | 0 | 19/19 |
@@ -11911,6 +11912,20 @@ Notifications — `mcle-svc-oci-ons` — spec `specs/oci/api/ons.json` (openapi,
 | `PublishMessage` | L2 | ✔ | `ONS_TOPIC_PUBLISH` | custom | none | data |
 | `UpdateSubscription` | L2 | ✔ | `ONS_SUBSCRIPTION_UPDATE` | custom | none | control |
 | `UpdateTopic` | L2 | ✔ | `ONS_TOPIC_UPDATE` | custom | none | control |
+
+### oci-opensearch
+
+Search with OpenSearch — `mcle-svc-oci-opensearch` — spec `specs/oci/api/opensearch.json` (openapi, MCLE-authored excerpt (OCI Search Service with OpenSearch API 20180828) @ 20180828), protocol `ociRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CreateOpensearchCluster` | L2 | ✔ | `OPENSEARCH_CLUSTER_CREATE` | custom | none | control |
+| `DeleteOpensearchCluster` | L2 | ✔ | `OPENSEARCH_CLUSTER_DELETE` | custom | none | control |
+| `GetOpensearchCluster` | L2 | ✔ | `OPENSEARCH_CLUSTER_READ` | custom | none | control |
+| `GetWorkRequest` | L2 | ✔ | `OPENSEARCH_WORK_REQUEST_READ` | custom | none | control |
+| `ListOpensearchClusters` | L2 | ✔ | `OPENSEARCH_CLUSTER_INSPECT` | custom | none | control |
+| `ListOpensearchVersions` | L2 | ✔ | `OPENSEARCH_CLUSTER_INSPECT` | custom | none | control |
+| `UpdateOpensearchCluster` | L2 | ✔ | `OPENSEARCH_CLUSTER_UPDATE` | custom | none | control |
 
 ### oci-queue
 
