@@ -125,6 +125,17 @@ struct Running {
 
 type Slot = Arc<OnceCell<Running>>;
 
+/// What the user must know before a container with a proprietary licence starts.
+pub fn licence_notice(engine: Engine, image: &str) -> Option<String> {
+    (engine == Engine::SqlServer).then(|| {
+        format!(
+            "starting {image}: Microsoft's SQL Server licence applies, and MCLE accepts it for \
+             you (ACCEPT_EULA=Y). The Developer edition is for development and testing only. \
+             Terms: https://hub.docker.com/_/microsoft-mssql-server"
+        )
+    })
+}
+
 static GLOBAL: OnceLock<DbServers> = OnceLock::new();
 
 pub struct DbServers {
@@ -484,6 +495,9 @@ impl DbServers {
         }
         args.push(plan.image.clone());
         args.extend(plan.args.iter().cloned());
+        if let Some(notice) = licence_notice(spec.engine, &plan.image) {
+            tracing::warn!("{notice}");
+        }
         let out = run(cli, &args).await?;
         let id = out.lines().last().unwrap_or_default().trim().to_string();
         if id.is_empty() {
@@ -886,6 +900,15 @@ pub fn parse_url(url: &str, engine: Engine) -> Option<Endpoint> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn only_sql_server_needs_a_licence_notice() {
+        for e in Engine::ALL {
+            let notice = licence_notice(e, "registry/image:1");
+            assert_eq!(notice.is_some(), e == Engine::SqlServer);
+            assert!(notice.is_none_or(|n| n.contains("registry/image:1") && n.contains("licence")));
+        }
+    }
 
     #[test]
     fn urls() {

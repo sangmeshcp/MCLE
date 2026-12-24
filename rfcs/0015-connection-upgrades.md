@@ -1,6 +1,6 @@
 # RFC 0015: Connection upgrades for data-plane facades
 
-- Status: draft
+- Status: accepted 2026-12-24
 - Author: MCLE
 - Affects: `mcle-sdk` (`ServiceFacade`, new types), `mcle-gateway` (server and pipeline), AWS API Gateway WebSocket APIs
 

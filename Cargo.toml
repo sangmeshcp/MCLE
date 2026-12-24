@@ -74,6 +74,7 @@ proptest = "1"
 prost = "0.14"
 prost-reflect = { version = "0.16", features = ["serde"] }
 protox = "0.10"
+rustix = { version = "1", features = ["process"] }
 rsa = { version = "0.10", features = ["pkcs1v15", "hazmat"] }
 saphyr-parser = "0.4"
 p256 = { version = "0.14", default-features = false, features = ["ecdsa", "pkcs8", "std"] }

@@ -1,6 +1,6 @@
 # RFC 0009: Real containers and Kubernetes (opt-in)
 
-- Status: draft
+- Status: accepted 2026-12-24, with the recommended answers to the open questions; built after RFC 0016
 - Author: Sangamesh patil
 - Affects: `mcle-sdk` (`ContainerSpec`, `ExecutionBackend`, new compute engine trait,
   `HostConfig`), `mcle-runtime`, `engines/dbserver`, new `engines/compute`, `mcle-cli`, compute

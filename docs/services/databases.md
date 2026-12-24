@@ -188,6 +188,12 @@ mcle start --sidecars docker
   host name. On other systems they share `127.0.0.1`, which supports one server per engine.
 - The administrator login and password given at creation are the server's superuser. For
   SQL Server, MCLE creates that login with `sysadmin`; the `sa` password is generated.
+- **SQL Server licence.** Before it starts a SQL Server container, MCLE logs a warning:
+  Microsoft's licence applies, and MCLE accepts it for you by setting `ACCEPT_EULA=Y`. The
+  Developer edition it runs is for development and testing, not production. If you do not
+  accept the licence, do not create SQL Server databases with
+  `--sidecars` on; use
+  `MCLE_EXTERNAL_SQLSERVER_URL` with a server of your own.
 - Databases created through the API (Azure PostgreSQL and SQL databases, Cloud SQL databases)
   are created on the server. Cloud SQL users are created as superusers.
 - Connect without TLS. Redis `sslPort` values are returned but serve plain TCP.

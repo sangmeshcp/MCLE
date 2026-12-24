@@ -9,6 +9,7 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Added
 
+- MCLE logs a licence warning before it starts a SQL Server container.
 - **Cloud Storage over gRPC**: `google.storage.v2.Storage`, sharing state, IAM, faults,
   notifications and coverage with the JSON API, including resumable and bidirectional streams.
   `mcle env` sets `STORAGE_EMULATOR_HOST_GRPC` for the Go client. See
@@ -113,6 +114,7 @@ These are stricter under `--iam enforce`:
 
 ### Fixed
 
+- `mcle stop` no longer needs the `kill` command, so it works in minimal images.
 - Deleting an Azure blob container, storage account or resource group through the control plane
   now deletes its blobs, which used to reappear in a container of the same name.
 - SNS answers `AuthorizationError`, not `AccessDenied`, when IAM denies a request.

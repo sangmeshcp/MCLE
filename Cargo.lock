@@ -1447,6 +1447,7 @@ dependencies = [
  "mcle-wire-kafka",
  "mcle-wire-oci-distribution",
  "rsa",
+ "rustix",
  "serde",
  "serde_json",
  "time",
