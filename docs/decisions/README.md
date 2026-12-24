@@ -58,11 +58,13 @@ choice is not obvious from the code or DESIGN.md, or when a `[VERIFY]` item is c
 | [0051](0051-resource-scoped-access.md) | Resource-scoped access in AWS, Azure, OCI and IBM Cloud |
 | [0053](0053-declared-permissions.md) | Several permissions per operation: choices and what is not checked |
 | [0054](0054-user-identity.md) | End-user identity: what is not confirmed against live clouds |
-| [0056](0056-ai-gateway.md) | AI gateway: stub marking, streaming and the model catalog |
-| [0058](0058-remaining-l1.md) | Operations of core services left at L1 |
 | [0055](0055-event-connectors.md) | Event connectors: time zones, shared calls, egress |
+| [0056](0056-ai-gateway.md) | AI gateway: stub marking, streaming and the model catalog |
 | [0057](0057-storage-grpc.md) | Cloud Storage gRPC: mapping onto the JSON API operations |
+| [0058](0058-remaining-l1.md) | Operations of core services left at L1 |
 | [0059](0059-engine-image-licences.md) | Engine and runtime image licences |
 | [0060](0060-per-instance-runtime.md) | Per-instance function host and sidecars |
+| [0061](0061-websocket-upgrades.md) | WebSocket upgrades and API Gateway WebSocket APIs |
 | [0062](0062-ibm-test-clients.md) | IBM's own clients as test dependencies |
 | [0063](0063-google-data-engines.md) | Bigtable, Spanner and BigQuery on emulators |
+| [0064](0064-function-containers.md) | Function containers: where RFC 0009 was departed from |

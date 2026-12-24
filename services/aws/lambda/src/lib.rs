@@ -9,10 +9,11 @@ use base64::{engine::general_purpose::STANDARD as B64, Engine as _};
 use bytes::Bytes;
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
 use mcle_engine_object::ObjectEngine;
-use mcle_runtime::{Flavor, Functions, Invocation, Outcome};
+use mcle_runtime::{Flavor, FunctionImage, Functions, ImageProtocol, Invocation, Outcome};
 use mcle_sdk::error::ErrorKind;
 use mcle_sdk::inspect::InspectedInvocation;
 use mcle_sdk::io::Body;
+use mcle_sdk::traits::{ImageRef, RegistryAuth};
 use mcle_sdk::{
     CloudAdapter, CloudError, CrudRecord, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext,
     RouteTable, Scope, ServiceFacade, ServiceManifest,
@@ -110,6 +111,48 @@ pub(crate) fn now_iso(host: &Host) -> String {
         t.minute(),
         t.second()
     )
+}
+
+/// The image a function runs from. An ECR name, or this emulator's own registry, stands for
+/// MCLE's registry, so nothing is asked of the real ECR.
+fn function_image(ctx: &RequestContext, cfg: &Value) -> FunctionImage {
+    let uri = cfg["_ImageUri"].as_str().unwrap_or_default();
+    let local = uri.split_once('/').and_then(|(host, path)| {
+        let labels: Vec<&str> = host.split('.').collect();
+        let ecr = matches!(labels[..], [_, "dkr", "ecr", _, "amazonaws", "com", ..]);
+        (ecr || mcle_engine_registry::is_endpoint(host))
+            .then(|| mcle_engine_registry::local_pull(&ctx.sandbox, path))
+            .flatten()
+    });
+    let image = match local {
+        Some((reference, token)) => ImageRef {
+            reference,
+            auth: Some(RegistryAuth {
+                username: token.clone(),
+                password: token,
+            }),
+        },
+        None => ImageRef {
+            reference: uri.to_string(),
+            auth: None,
+        },
+    };
+    let config = &cfg["ImageConfig"];
+    let strings = |k: &str| -> Vec<String> {
+        config[k]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter_map(|v| v.as_str().map(str::to_string))
+            .collect()
+    };
+    FunctionImage {
+        image,
+        entrypoint: strings("EntryPoint"),
+        command: strings("Command"),
+        working_dir: config["WorkingDirectory"].as_str().map(str::to_string),
+        protocol: ImageProtocol::RuntimeApi,
+    }
 }
 
 impl Lambda {
@@ -376,6 +419,9 @@ impl Lambda {
             return Ok(OpOutput::empty(204));
         }
         let inv = self.invocation(ctx, &rec, &cfg, &version, input);
+        if let Some(why) = Functions::of(&self.host).image_unavailable(&inv) {
+            return Err(CloudError::new(ErrorKind::NotImplemented, why));
+        }
         if kind == "Event" {
             let origin = self.origin(&ctx.sandbox);
             let functions = Functions::of(&self.host);
@@ -463,7 +509,7 @@ impl Lambda {
                 );
             }
         }
-        let image = cfg["PackageType"] == "Image";
+        let image = (cfg["PackageType"] == "Image").then(|| function_image(ctx, cfg));
         Invocation {
             function: format!("{}|{account}/{name}:{version}", ctx.sandbox.0),
             arn: rec.body["FunctionArn"]
@@ -477,7 +523,7 @@ impl Lambda {
                 })
                 .unwrap_or_default(),
             request_id: self.host.ids.uuid().to_string(),
-            runtime: if image {
+            runtime: if image.is_some() {
                 "image".into()
             } else {
                 runtime.to_string()
@@ -497,6 +543,8 @@ impl Lambda {
                 input.raw.clone()
             },
             client_context: input.header("x-amz-client-context").map(str::to_string),
+            memory_mb: u32::try_from(cfg["MemorySize"].as_u64().unwrap_or(128)).unwrap_or(u32::MAX),
+            image,
         }
     }
 

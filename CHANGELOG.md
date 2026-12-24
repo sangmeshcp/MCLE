@@ -16,6 +16,19 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
   sidecar is Google's Cloud CLI emulators image, under Google's terms. See
   [Databases](docs/services/databases.md#bigtable-spanner-and-bigquery) and
   [decision 0063](docs/decisions/0063-google-data-engines.md).
+- **Functions in containers** (RFC 0009, opt-in with `--sidecars`): Lambda and OCI image
+  functions run, pulled from MCLE's registry for ECR and OCIR names, with dropped capabilities,
+  resource limits and no internet access. Lambda zip runtimes the host cannot run use images
+  you enable (`MCLE_RUNTIME_IMAGES=aws` or `MCLE_RUNTIME_IMAGE_<RUNTIME>`). Tested against a
+  stand-in container CLI only. Without `--sidecars`, invoking a Lambda image function now fails
+  with `501` naming the flag, and so does an OCI image pushed to MCLE's registry. See
+  [Functions](docs/services/functions.md#containers) and
+  [decision 0064](docs/decisions/0064-function-containers.md).
+- **API Gateway WebSocket APIs** (RFC 0015): `$connect`, `$disconnect`, `$default` and custom
+  routes, route responses, `AWS_IAM` and Lambda authorizers on `$connect`, and the
+  `apigatewaymanagementapi` service. See
+  [Networking](docs/services/networking.md) and
+  [decision 0061](docs/decisions/0061-websocket-upgrades.md).
 - MCLE logs a licence warning before it starts a SQL Server container.
 - **IBM Cloud Databases** (23 operations), **App Configuration** administration (28 operations)
   and the COS resource configuration's `get_bucket_config` are L2, tested with IBM's Go SDKs.
@@ -126,6 +139,8 @@ These are stricter under `--iam enforce`:
 
 ### Fixed
 
+- **Container registry**: `docker push` and `docker pull` failed over HTTPS with HTTP/2, which
+  Docker tries first, because the client was sent to `https://localhost/token` without the port.
 - **IBM Cloud Databases** validates requests as the service does: database user passwords need
   at least 15 characters with a letter and a number, and default scaling groups moved to
   `/v5/ibm/deployables/{type}/groups`.

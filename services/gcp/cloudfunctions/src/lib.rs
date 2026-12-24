@@ -299,6 +299,8 @@ impl CloudFunctions {
             ),
             payload,
             client_context: None,
+            memory_mb: 0,
+            image: None,
         })
     }
 

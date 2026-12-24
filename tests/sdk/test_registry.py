@@ -11,6 +11,8 @@ import base64
 import hashlib
 import json
 import os
+import shutil
+import subprocess
 import urllib.error
 import urllib.request
 
@@ -52,6 +54,15 @@ def oras_login(ecr, registry, tmp_path):
     c.login(username=user, password=password, hostname=registry,
             config_path=str(tmp_path / "docker.json"))
     return c, token
+
+
+@pytest.mark.skipif(not shutil.which("curl"), reason="needs curl for HTTP/2")
+def test_http2_clients_are_sent_to_this_registry_for_a_token(registry):
+    # Docker tries TLS first and then speaks HTTP/2, which has no Host header.
+    out = subprocess.run(["curl", "-sik", "--noproxy", "*", "--http2", f"https://{registry}/v2/"],
+                         check=True, capture_output=True, text=True).stdout
+    assert out.startswith("HTTP/2 401"), out
+    assert f'realm="https://{registry}/token",service="{registry}"' in out
 
 
 def test_oras_push_pull_catalog_and_referrers(registry, tmp_path):

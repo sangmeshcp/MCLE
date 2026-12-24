@@ -21,7 +21,8 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 
 - Certificate Manager (`acm`): 10 of 55 operations at L2 or above, 0 at L1
 - API Gateway REST APIs (`apigateway`): 58 of 124 operations at L2 or above, 0 at L1
-- API Gateway HTTP APIs (`apigatewayv2`): 34 of 103 operations at L2 or above, 0 at L1
+- API Gateway WebSocket connections (`apigatewaymanagementapi`): 3 of 3 operations at L2 or above, 0 at L1
+- API Gateway HTTP and WebSocket APIs (`apigatewayv2`): 39 of 103 operations at L2 or above, 0 at L1
 - AppConfig (`appconfig`): 31 of 56 operations at L2 or above, 0 at L1
 - AppConfig Data (`appconfigdata`): 2 of 2 operations at L2 or above, 0 at L1
 - Application Auto Scaling (`applicationautoscaling`): 12 of 14 operations at L2 or above, 1 at L1

@@ -6,6 +6,8 @@
 
 use crate::authz::evaluate_documents;
 use mcle_engine_crud::CrudEngine;
+use mcle_sdk::io::RequestHead;
+use mcle_sdk::util::percent_decode;
 use mcle_sdk::{Decision, Host, SandboxId};
 use serde_json::{json, Map, Value};
 use std::collections::BTreeMap;
@@ -16,6 +18,10 @@ pub const KEYS_NS: &str = "apigw-keys";
 pub const PLANS_NS: &str = "apigw-plans";
 /// Manifest name of the facade serving invoke URLs.
 pub const DATA_SERVICE: &str = "executeapi";
+/// Query parameters [`management_head`] adds, naming the API and stage a management request
+/// was sent to.
+pub const API_PARAM: &str = "mcle-api-id";
+pub const STAGE_PARAM: &str = "mcle-stage";
 /// Path prefix the adapter moves an invoke host under.
 pub const PREFIX: &str = "/_aws-exec/";
 pub const INTERNAL_ERROR: &str = r#"{"message":"Internal Server Error"}"#;
@@ -126,6 +132,15 @@ impl Matched {
         )
     }
 
+    pub fn websocket(&self) -> bool {
+        is_websocket(&self.api)
+    }
+
+    /// The ARN of a WebSocket route, as authorizers receive it.
+    pub fn route_arn(&self) -> String {
+        format!("{}/{}/{}", self.arn(), self.stage_name, self.route_key)
+    }
+
     /// The ARN of this request's method, as authorizers receive it.
     pub fn method_arn(&self, method: &str) -> String {
         format!("{}/{}/{method}{}", self.arn(), self.stage_name, self.path)
@@ -134,7 +149,9 @@ impl Matched {
     /// The `(function ARN, source ARN)` pairs this request would invoke.
     pub fn functions(&self, method: &str) -> Vec<(String, String)> {
         let mut out = vec![];
-        let resource = if self.route_path.is_empty() {
+        let resource = if self.websocket() {
+            format!("/{}", self.route_key)
+        } else if self.route_path.is_empty() {
             "/$default".to_string()
         } else {
             format!("/{method}{}", self.route_path)
@@ -354,6 +371,129 @@ pub fn resolve_rest(
     })
 }
 
+/// Whether this is the `api` member of a WebSocket API.
+pub fn is_websocket(api: &Value) -> bool {
+    api["protocolType"] == "WEBSOCKET"
+}
+
+/// A route of a WebSocket API's deployed stage, with its integration and authorizer. Without a
+/// route of that key only `route` and `integration` are null. `None` when the stage does not
+/// exist or has nothing deployed.
+pub fn websocket_match(
+    account: &str,
+    region: &str,
+    api_id: &str,
+    doc: &Value,
+    stage_name: &str,
+    route_key: &str,
+) -> Option<Matched> {
+    let stage = doc["stages"].get(stage_name)?;
+    let config = doc["deployments"]
+        .get(stage["deploymentId"].as_str()?)?
+        .get("config")?;
+    let route = config["routes"]
+        .as_object()?
+        .values()
+        .find(|r| r["routeKey"] == route_key)
+        .cloned()
+        .unwrap_or(Value::Null);
+    let integration = route["target"]
+        .as_str()
+        .and_then(|t| t.strip_prefix("integrations/"))
+        .and_then(|i| config["integrations"].get(i))
+        .cloned()
+        .unwrap_or(Value::Null);
+    let authorizer = route["authorizerId"]
+        .as_str()
+        .filter(|_| route["authorizationType"] == "CUSTOM")
+        .and_then(|a| config["authorizers"].get(a))
+        .cloned();
+    Some(Matched {
+        account: account.to_string(),
+        region: region.to_string(),
+        api_id: api_id.to_string(),
+        api: doc["api"].clone(),
+        stage_name: stage_name.to_string(),
+        stage: stage.clone(),
+        path: String::new(),
+        route_key: route_key.to_string(),
+        route_path: String::new(),
+        route,
+        integration,
+        authorizer,
+        params: Map::new(),
+    })
+}
+
+/// The route of the WebSocket API that a data-plane resource (`"GET host /stage"` for
+/// `$connect`, `"POST host /stage/routeKey"` for another route) addresses.
+fn websocket_route(host: &Host, sb: &SandboxId, resource: &str) -> Option<Matched> {
+    let mut p = resource.splitn(3, ' ');
+    let (_, api_host, path) = (p.next()?, p.next()?, p.next()?);
+    let api_id = api_host.split('.').next()?;
+    let (account, region, doc) = find_api(host, sb, api_id)?;
+    if !is_websocket(&doc["api"]) {
+        return None;
+    }
+    let path = path.trim_start_matches('/');
+    let (stage, route_key) = match path.split_once('/') {
+        Some((stage, key)) if !key.trim_matches('/').is_empty() => (stage, key),
+        _ => (path.trim_end_matches('/'), "$connect"),
+    };
+    websocket_match(&account, &region, api_id, &doc, stage, route_key)
+}
+
+/// The account and ARN a caller needs `execute-api:Invoke` on to open this connection, when
+/// the API's `$connect` route uses `AWS_IAM` authorization.
+pub fn iam_connect(host: &Host, sb: &SandboxId, resource: &str) -> Option<(String, String)> {
+    let m = websocket_route(host, sb, resource).filter(|m| m.route_key == "$connect")?;
+    (m.route["authorizationType"] == "AWS_IAM").then(|| (m.account.clone(), m.route_arn()))
+}
+
+/// Turns `.../<api host>/<stage>/@connections/<id>` into the management API's own path, naming
+/// the API and stage in the query. Drops any such parameter the client sent.
+pub fn management_head(mut head: RequestHead, signed_for: Option<&str>) -> RequestHead {
+    let id_of = |rest: &str| {
+        let parts: Vec<&str> = rest.split('/').collect();
+        let [api_host, stage, "@connections" | "%40connections", id] = parts.as_slice() else {
+            return None;
+        };
+        let name = |s: &str| {
+            !s.is_empty()
+                && s.bytes()
+                    .all(|b| b.is_ascii_alphanumeric() || b"-_".contains(&b))
+        };
+        let api = api_host.split('.').next()?;
+        (name(api) && name(stage) && !id.is_empty())
+            .then(|| (api.to_string(), stage.to_string(), id.to_string()))
+    };
+    let managed = head.path.starts_with("/@connections/");
+    let invoked = head
+        .path
+        .strip_prefix(PREFIX)
+        .filter(|_| signed_for == Some("execute-api"))
+        .and_then(id_of);
+    if !managed && invoked.is_none() {
+        return head;
+    }
+    let mut query: Vec<String> = head
+        .query
+        .split('&')
+        .filter(|kv| {
+            let name = percent_decode(kv.split('=').next().unwrap_or_default());
+            !kv.is_empty() && name != API_PARAM && name != STAGE_PARAM
+        })
+        .map(str::to_string)
+        .collect();
+    if let Some((api, stage, id)) = invoked {
+        head.path = format!("/@connections/{id}");
+        query.insert(0, format!("{STAGE_PARAM}={stage}"));
+        query.insert(0, format!("{API_PARAM}={api}"));
+    }
+    head.query = query.join("&");
+    head
+}
+
 /// Whether the resource policy of the function lets `apigateway.amazonaws.com` invoke it from
 /// `source_arn`. A function that does not exist is left to the integration to report.
 fn permits(crud: &CrudEngine, sb: &SandboxId, arn: &str, source_arn: &str) -> Option<String> {
@@ -412,7 +552,12 @@ pub fn invoke_permission(
     let Some((account, region, doc)) = find_api(host, sb, api_id) else {
         return allow;
     };
-    let Some(m) = resolve(&account, &region, api_id, &doc, method, path) else {
+    let matched = if is_websocket(&doc["api"]) {
+        websocket_route(host, sb, resource)
+    } else {
+        resolve(&account, &region, api_id, &doc, method, path)
+    };
+    let Some(m) = matched else {
         return allow;
     };
     for (arn, source) in m.functions(method) {
@@ -448,6 +593,30 @@ mod tests {
     use super::*;
 
     #[test]
+    fn a_deny_in_the_resource_policy_wins() {
+        let host = mcle_core::build_host(&Default::default()).unwrap();
+        let crud = CrudEngine::new(&host);
+        let sb = SandboxId("default".into());
+        let arn = "arn:aws:lambda:us-east-1:000000000000:function:f";
+        let source = "arn:aws:execute-api:us-east-1:000000000000:api/prod/$default";
+        let allow = json!({"Effect": "Allow", "Principal": {"Service": "apigateway.amazonaws.com"},
+                           "Action": "lambda:InvokeFunction", "Resource": arn});
+        let mut deny = allow.clone();
+        deny["Effect"] = json!("Deny");
+        deny["Condition"] = json!({"ArnLike": {"AWS:SourceArn": source}});
+        let target = mcle_sdk::crud::CrudTarget {
+            name: "f".into(),
+            id: "f".into(),
+            parent: String::new(),
+        };
+        let body = json!({"FunctionArn": arn, "_policy": [allow, deny]});
+        crud.create(&sb, "function", &target, body).unwrap();
+        assert!(permits(&crud, &sb, arn, source).is_some());
+        let sibling = source.replace("$default", "other");
+        assert!(permits(&crud, &sb, arn, &sibling).is_none());
+    }
+
+    #[test]
     fn hosts() {
         assert_eq!(
             api_host("Abc123.execute-api.us-east-1.amazonaws.com:443").as_deref(),
@@ -458,6 +627,35 @@ mod tests {
         assert!(api_host("execute-api.us-east-1.amazonaws.com").is_none());
         assert!(api_host("abc.execute-api.example.com").is_none());
         assert!(api_host("apigateway.us-east-1.amazonaws.com").is_none());
+    }
+
+    #[test]
+    fn management_paths() {
+        let head = |path: &str, query: &str| RequestHead {
+            path: path.into(),
+            query: query.into(),
+            ..Default::default()
+        };
+        let sent = head(
+            "/_aws-exec/a1.execute-api.localhost/prod/@connections/x%3D",
+            "mcle-api-id=evil&a=1&mcle%2Dstage=evil",
+        );
+        let got = management_head(sent.clone(), Some("execute-api"));
+        assert_eq!(got.path, "/@connections/x%3D");
+        assert_eq!(got.query, "mcle-api-id=a1&mcle-stage=prod&a=1");
+        assert_eq!(management_head(sent.clone(), None).path, sent.path);
+        let direct = management_head(head("/@connections/x", "mcle-api-id=a1"), None);
+        assert_eq!(direct.query, "");
+        for path in [
+            "/_aws-exec/a1.execute-api.localhost/@connections/x",
+            "/_aws-exec/a1.execute-api.localhost/a/b/@connections/x",
+            "/_aws-exec/a1.execute-api.localhost/a&b/@connections/x",
+        ] {
+            assert_eq!(
+                management_head(head(path, ""), Some("execute-api")).path,
+                path
+            );
+        }
     }
 
     #[test]

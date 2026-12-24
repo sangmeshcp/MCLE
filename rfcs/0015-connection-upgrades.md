@@ -1,6 +1,6 @@
 # RFC 0015: Connection upgrades for data-plane facades
 
-- Status: accepted 2026-12-24
+- Status: accepted 2026-12-24 (implemented; additions recorded in decision 0061)
 - Author: MCLE
 - Affects: `mcle-sdk` (`ServiceFacade`, new types), `mcle-gateway` (server and pipeline), AWS API Gateway WebSocket APIs
 
@@ -42,7 +42,7 @@ expressions, `$connect`, `$disconnect` and `$default` routes, Lambda proxy event
 connection id, `REQUEST` authorizers on `$connect`, and an `apigatewaymanagementapi` facade
 (its spec is already vendored).
 
-The WebSocket framing crate is a new dependency and needs approval under DESIGN §20.
+The WebSocket framing crate is `tokio-tungstenite`, approved for `mcle-gateway` only (DESIGN §20).
 
 ## Alternatives
 
