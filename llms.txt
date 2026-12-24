@@ -54,6 +54,9 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - Key Management Service (`kms`): 39 of 56 operations at L2 or above, 0 at L1
 - Lambda (`lambda`): 46 of 99 operations at L2 or above, 0 at L1
 - CloudWatch Logs (`logs`): 39 of 118 operations at L2 or above, 0 at L1
+- MemoryDB (`memorydb`): 26 of 45 operations at L2 or above, 0 at L1
+- OpenSearch Service (`opensearch`): 12 of 103 operations at L2 or above, 0 at L1
+- OpenSearch Service domain endpoints (`opensearchdata`): 7 of 7 operations at L2 or above, 0 at L1
 - Organizations (`organizations`): 37 of 64 operations at L2 or above, 0 at L1
 - EventBridge Pipes (`pipes`): 10 of 10 operations at L2 or above, 0 at L1
 - RDS (`rds`): 39 of 193 operations at L2 or above, 2 at L1
@@ -107,6 +110,7 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - Managed identity (IMDS and App Service) (`managedidentity`): 2 of 2 operations at L2 or above, 0 at L1
 - Azure Monitor Logs Ingestion (data plane) (`monitoringestion`): 1 of 1 operations at L2 or above, 0 at L1
 - Managed identities (user-assigned identities, federated credentials) (`msi`): 10 of 12 operations at L2 or above, 0 at L1
+- Azure Database for MySQL flexible servers (`mysql`): 23 of 64 operations at L2 or above, 0 at L1
 - Azure OpenAI (data plane) (`openai`): 2 of 6 operations at L2 or above, 0 at L1
 - Azure Database for PostgreSQL flexible servers (control plane) (`postgresql`): 27 of 74 operations at L2 or above, 0 at L1
 - Private DNS zones, record sets and virtual network links (`privatedns`): 17 of 17 operations at L2 or above, 0 at L1
@@ -188,6 +192,7 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - NoSQL Database (`nosql`): 22 of 22 operations at L2 or above, 0 at L1
 - Object Storage (`objectstorage`): 22 of 24 operations at L2 or above, 1 at L1
 - Notifications (`ons`): 11 of 11 operations at L2 or above, 0 at L1
+- Search with OpenSearch (`opensearch`): 7 of 7 operations at L2 or above, 0 at L1
 - Queue (`queue`): 18 of 18 operations at L2 or above, 0 at L1
 - Vault Secret Retrieval (`secrets`): 3 of 3 operations at L2 or above, 0 at L1
 - Streaming (`streaming`): 19 of 19 operations at L2 or above, 0 at L1

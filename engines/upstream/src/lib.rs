@@ -239,12 +239,26 @@ impl Replies<'_> {
 
 /// One HTTP/1.1 request, the response body read up to `limit` bytes.
 pub async fn http(
-    (host, port): (&str, u16),
+    server: (&str, u16),
     method: &str,
     target: &str,
     body: Bytes,
     limit: usize,
 ) -> Result<(u16, Bytes), CloudError> {
+    let headers = [("content-type".to_string(), "application/json".to_string())];
+    let (status, _, bytes) = forward(server, method, target, &headers, body, limit).await?;
+    Ok((status, bytes))
+}
+
+/// [`http`] with the request's headers given and the response's returned.
+pub async fn forward(
+    (host, port): (&str, u16),
+    method: &str,
+    target: &str,
+    headers: &[(String, String)],
+    body: Bytes,
+    limit: usize,
+) -> Result<(u16, HeaderMap, Bytes), CloudError> {
     let lost = |e: String| unreachable_server(host, port, e);
     let stream = tokio::time::timeout(CONNECT_TIMEOUT, TcpStream::connect((host, port)))
         .await
@@ -254,24 +268,28 @@ pub async fn http(
         .await
         .map_err(|e| lost(e.to_string()))?;
     tokio::spawn(connection);
-    let request = Request::builder()
+    let mut request = Request::builder()
         .method(method)
         .uri(target)
-        .header("host", format!("{host}:{port}"))
-        .header("content-type", "application/json")
+        .header("host", format!("{host}:{port}"));
+    for (name, value) in headers {
+        request = request.header(name.as_str(), value.as_str());
+    }
+    let request = request
         .body(Full::new(body))
-        .map_err(|e| CloudError::internal(e.to_string()))?;
+        // The message is fixed: a header value may be a credential.
+        .map_err(|_| lost("the request could not be written".into()))?;
     let response = sender
         .send_request(request)
         .await
         .map_err(|e| lost(e.to_string()))?;
-    let status = response.status().as_u16();
-    let bytes = Limited::new(response.into_body(), limit)
+    let (parts, body) = response.into_parts();
+    let bytes = Limited::new(body, limit)
         .collect()
         .await
         .map_err(|e| lost(e.to_string()))?
         .to_bytes();
-    Ok((status, bytes))
+    Ok((parts.status.as_u16(), parts.headers, bytes))
 }
 
 #[cfg(test)]

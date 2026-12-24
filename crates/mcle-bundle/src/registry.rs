@@ -47,6 +47,9 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("aws", "kms", "aws-kms"),
     ("aws", "lambda", "aws-lambda"),
     ("aws", "logs", "aws-logs"),
+    ("aws", "memorydb", "aws-memorydb"),
+    ("aws", "opensearch", "aws-opensearch"),
+    ("aws", "opensearchdata", "aws-opensearchdata"),
     ("aws", "organizations", "aws-organizations"),
     ("aws", "pipes", "aws-pipes"),
     ("aws", "rds", "aws-rds"),
@@ -97,6 +100,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("azure", "managedidentity", "azure-managedidentity"),
     ("azure", "monitoringestion", "azure-monitoringestion"),
     ("azure", "msi", "azure-msi"),
+    ("azure", "mysql", "azure-mysql"),
     ("azure", "openai", "azure-openai"),
     ("azure", "postgresql", "azure-postgresql"),
     ("azure", "privatedns", "azure-privatedns"),
@@ -200,6 +204,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("oci", "nosql", "oci-nosql"),
     ("oci", "objectstorage", "oci-objectstorage"),
     ("oci", "ons", "oci-ons"),
+    ("oci", "opensearch", "oci-opensearch"),
     ("oci", "queue", "oci-queue"),
     ("oci", "secrets", "oci-secrets"),
     ("oci", "streaming", "oci-streaming"),
@@ -309,6 +314,15 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
             .push(mcle_svc_aws_lambda::facade(host, &*adapter));
         #[cfg(feature = "aws-logs")]
         p.services.push(mcle_svc_aws_logs::facade(host, &*adapter));
+        #[cfg(feature = "aws-memorydb")]
+        p.services
+            .push(mcle_svc_aws_memorydb::facade(host, &*adapter));
+        #[cfg(feature = "aws-opensearch")]
+        p.services
+            .push(mcle_svc_aws_opensearch::facade(host, &*adapter));
+        #[cfg(feature = "aws-opensearchdata")]
+        p.services
+            .push(mcle_svc_aws_opensearchdata::facade(host, &*adapter));
         #[cfg(feature = "aws-organizations")]
         p.services
             .push(mcle_svc_aws_organizations::facade(host, &*adapter));
@@ -451,6 +465,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
             .push(mcle_svc_azure_monitoringestion::facade(host, &*adapter));
         #[cfg(feature = "azure-msi")]
         p.services.push(mcle_svc_azure_msi::facade(host, &*adapter));
+        #[cfg(feature = "azure-mysql")]
+        p.services
+            .push(mcle_svc_azure_mysql::facade(host, &*adapter));
         #[cfg(feature = "azure-openai")]
         p.services
             .push(mcle_svc_azure_openai::facade(host, &*adapter));
@@ -754,6 +771,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
             .push(mcle_svc_oci_objectstorage::facade(host, &*adapter));
         #[cfg(feature = "oci-ons")]
         p.services.push(mcle_svc_oci_ons::facade(host, &*adapter));
+        #[cfg(feature = "oci-opensearch")]
+        p.services
+            .push(mcle_svc_oci_opensearch::facade(host, &*adapter));
         #[cfg(feature = "oci-queue")]
         p.services.push(mcle_svc_oci_queue::facade(host, &*adapter));
         #[cfg(feature = "oci-secrets")]

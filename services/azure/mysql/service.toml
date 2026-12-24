@@ -1,0 +1,143 @@
+[service]
+cloud = "azure"
+name = "mysql"
+display = "Azure Database for MySQL flexible servers"
+tier = "T1"
+engines = ["crud", "dbserver"]
+owners = ["@mcle/azure"]
+facade = "custom"
+protocol = "arm"
+case_insensitive_paths = true
+known_gaps = [
+  "Firewall rules and server parameters are recorded, not enforced on or applied to the MySQL server",
+  "Changing the administrator password of an existing server does not change it on the running MySQL server",
+  "A state snapshot holds no passwords, so servers loaded from one get no MySQL server until they are created again",
+  "Charsets and collations of databases are recorded, not applied; replicas, backups, failover and Microsoft Entra administrators are not modelled",
+]
+
+[service.api]
+source = "Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.DBforMySQL 2024-12-30)"
+format = "openapi"
+spec = "specs/azure/api/mysql-flexible.json"
+version = "2024-12-30"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[crud.resources.server]
+type = "Microsoft.DBforMySQL/flexibleServers"
+async = "true"
+defaults = '{"properties":{"state":"Ready","replicationRole":"None","replicaCapacity":10,"storage":{"storageSizeGB":32,"iops":396,"autoGrow":"Enabled"},"backup":{"backupRetentionDays":7,"geoRedundantBackup":"Disabled"},"highAvailability":{"mode":"Disabled","state":"NotEnabled"},"network":{"publicNetworkAccess":"Enabled"},"dataEncryption":{"type":"SystemManaged"},"maintenanceWindow":{"customWindow":"Disabled","dayOfWeek":0,"startHour":0,"startMinute":0}}}'
+
+[crud.resources.database]
+type = "Microsoft.DBforMySQL/flexibleServers/databases"
+async = "true"
+no_tags = "true"
+no_location = "true"
+defaults = '{"properties":{"charset":"utf8mb4","collation":"utf8mb4_0900_ai_ci"}}'
+
+[crud.resources.firewall_rule]
+type = "Microsoft.DBforMySQL/flexibleServers/firewallRules"
+async = "true"
+no_tags = "true"
+no_location = "true"
+
+[crud.resources.configuration]
+type = "Microsoft.DBforMySQL/flexibleServers/configurations"
+async = "true"
+no_tags = "true"
+no_location = "true"
+defaults = '{"properties":{"source":"user-override","isConfigPendingRestart":"False","isDynamicConfig":"True","isReadOnly":"False"}}'
+
+[ops.Servers_Create]
+crud = "server:upsert"
+level = "L2"
+
+[ops.Servers_Get]
+crud = "server:read"
+level = "L2"
+
+[ops.Servers_Update]
+crud = "server:update"
+level = "L2"
+
+[ops.Servers_Delete]
+crud = "server:delete"
+level = "L2"
+
+[ops.Servers_List]
+crud = "server:list"
+level = "L2"
+
+[ops.Servers_ListByResourceGroup]
+crud = "server:list"
+level = "L2"
+
+[ops.Servers_Start]
+custom = true
+level = "L2"
+
+[ops.Servers_Stop]
+custom = true
+level = "L2"
+
+[ops.Servers_Restart]
+custom = true
+level = "L2"
+
+[ops.Databases_CreateOrUpdate]
+crud = "database:upsert"
+level = "L2"
+
+[ops.Databases_Get]
+crud = "database:read"
+level = "L2"
+
+[ops.Databases_Delete]
+crud = "database:delete"
+level = "L2"
+
+[ops.Databases_ListByServer]
+crud = "database:list"
+level = "L2"
+
+[ops.FirewallRules_CreateOrUpdate]
+crud = "firewall_rule:upsert"
+level = "L2"
+
+[ops.FirewallRules_Get]
+crud = "firewall_rule:read"
+level = "L2"
+
+[ops.FirewallRules_Delete]
+crud = "firewall_rule:delete"
+level = "L2"
+
+[ops.FirewallRules_ListByServer]
+crud = "firewall_rule:list"
+level = "L2"
+
+[ops.Configurations_CreateOrUpdate]
+crud = "configuration:upsert"
+level = "L2"
+
+[ops.Configurations_Get]
+custom = true
+level = "L2"
+
+[ops.Configurations_Update]
+crud = "configuration:upsert"
+level = "L2"
+
+[ops.Configurations_ListByServer]
+crud = "configuration:list"
+level = "L2"
+
+[ops.CheckNameAvailability_Execute]
+custom = true
+level = "L2"
+
+[ops.CheckNameAvailabilityWithoutLocation_Execute]
+custom = true
+level = "L2"

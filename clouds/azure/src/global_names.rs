@@ -86,6 +86,11 @@ const NAMESPACES: &[Namespace] = &[
         "The server name '{}' already exists.",
     ),
     plain(
+        &["Microsoft.DBforMySQL/flexibleServers"],
+        "ServerNameAlreadyExists",
+        "The server name '{}' already exists.",
+    ),
+    plain(
         &["Microsoft.Cache/redis"],
         "NameNotAvailable",
         "The name '{}' is not available.",

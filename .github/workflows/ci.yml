@@ -230,6 +230,13 @@ jobs:
       - run: cargo test -p mcle-engine-dbserver
       - run: pip install -r tests/sdk/requirements.txt
       - run: pytest tests/sdk/test_dbserver.py tests/sdk/test_gcp_bigtable.py tests/sdk/test_gcp_spanner.py tests/sdk/test_gcp_bigquery_queries.py -q
+      # OpenSearch domains (decision 0067): one single-node container.
+      - run: pytest tests/sdk/test_aws_opensearch.py -q -k real
+        timeout-minutes: 8
+      - run: pytest tests/sdk/test_aws_memorydb.py -q -k real
+        timeout-minutes: 8
+      - run: pytest tests/sdk/test_azure_mysql.py -q -k real
+        timeout-minutes: 8
       # Function containers (RFC 0009): images, zip runtimes and the Fn contract.
       - run: pytest tests/sdk/test_containers.py -q
       # Container workloads of every cloud (RFC 0009).

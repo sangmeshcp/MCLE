@@ -556,6 +556,7 @@ impl AwsEvaluator {
                     };
                     (arn, "key", "Arn", &["Policy"], "Tags")
                 }
+                crate::es::DATA_SERVICE => return self.domain_target(sb, account, resource),
                 "secretsmanager" => {
                     // So is a secret name.
                     let here = |arn: &str| {
@@ -777,6 +778,70 @@ impl AwsEvaluator {
         self.single(&own, policies)
     }
 
+    /// The domain and path a domain endpoint request names, as
+    /// `arn:aws:es:<region>:<account>:domain/<name>/<path>`.
+    fn domain_target(&self, sb: &SandboxId, account: &str, resource: &str) -> Option<Target> {
+        let (head, path) = resource.split_once(":domain/")?;
+        let region = head.split(':').nth(3)?;
+        let (name, path) = path.split_once('/')?;
+        let record = crate::es::find(&self.crud, sb, account, region, name)?.body;
+        let domain = record["ARN"].as_str()?;
+        Some(Target {
+            arn: format!("{domain}/{}", crate::es::judged_path(path)),
+            account: domain.split(':').nth(4).unwrap_or(account).to_string(),
+            policy: record.get("AccessPolicies").and_then(parse_doc),
+            tags: tag_pairs(record.get("TagList")),
+        })
+    }
+
+    fn unsigned_domain_request(&self, req: &AuthzRequest) -> Decision {
+        let sb = SandboxId(
+            req.context
+                .get("mcle:sandbox")
+                .cloned()
+                .unwrap_or_else(|| "default".into()),
+        );
+        let account = match &req.scope {
+            Scope::Aws { account, .. } => account.as_str(),
+            _ => "",
+        };
+        let resource = req.resource.as_deref().unwrap_or_default();
+        let denied = |reason: &str| Decision::Deny {
+            reason: reason.into(),
+            matched: vec![],
+        };
+        let Some(target) = self.domain_target(&sb, account, resource) else {
+            // The endpoint answers that there is no such domain.
+            return Decision::Allow { matched: vec![] };
+        };
+        let Some(doc) = &target.policy else {
+            return denied("the domain has no access policy that allows unsigned requests");
+        };
+        // No name and no account: only a statement for everyone names this caller.
+        let nobody = Caller {
+            arn: "",
+            account: "",
+        };
+        let (deny, allows) = evaluate_resource_policy(
+            &format!("{}#policy", target.arn),
+            doc,
+            &nobody,
+            &req.action,
+            Some(&target.arn),
+            &req.context,
+        );
+        match deny {
+            Some(at) => Decision::Deny {
+                reason: "explicit deny in a resource-based policy".into(),
+                matched: vec![at],
+            },
+            None if allows.is_empty() => {
+                denied("the domain access policy does not allow unsigned requests")
+            }
+            None => Decision::Allow { matched: allows },
+        }
+    }
+
     fn single(&self, req: &AuthzRequest, policies: &PolicySet) -> Decision {
         let arn = req.principal.id.as_str();
         let (account, region) = match &req.scope {
@@ -808,6 +873,13 @@ impl AwsEvaluator {
                 }
                 deny => deny,
             };
+        }
+        // A domain endpoint is public: an unsigned request gets what the access policy grants
+        // everyone.
+        if req.context.get("mcle:service").map(String::as_str) == Some(crate::es::DATA_SERVICE)
+            && (arn.is_empty() || req.principal.kind == "anonymous")
+        {
+            return self.unsigned_domain_request(req);
         }
         // Unauthenticated callers (the default test credentials) are not restricted.
         if arn.is_empty() || req.principal.kind == "anonymous" {

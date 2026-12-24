@@ -9,6 +9,19 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Added
 
+- **Amazon OpenSearch Service**: domains, access policies, tags and versions; with
+  `--sidecars` or `MCLE_EXTERNAL_OPENSEARCH_URL` each domain's endpoint reaches a real
+  OpenSearch through MCLE, judged under `--iam enforce`. See
+  [Databases](docs/services/databases.md) and
+  [decision 0067](docs/decisions/0067-engine-databases.md).
+- **Azure Database for MySQL Flexible Server**: servers, databases, firewall rules,
+  configurations and start, stop and restart, on a real MySQL behind `--sidecars`.
+- Database containers get their environment, passwords included, from a private file, no longer
+  from the container CLI's command line.
+- **Amazon MemoryDB**: clusters, subnet and parameter groups, ACLs and users, with a Valkey node
+  in cluster mode per cluster behind `--sidecars` whose logins are the cluster's ACL.
+- **OCI Search with OpenSearch**: clusters, versions and work requests, with a real OpenSearch
+  behind `--sidecars`.
 - **Azure Functions host** (RFC 0009, with `--sidecars`): Java, .NET, PowerShell and
   custom-handler apps run in a host image you name in `MCLE_RUNTIME_IMAGE_AZURE_<WORKER>`. Not
   yet run with a real image. See [Functions](docs/services/functions.md).

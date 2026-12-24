@@ -1,6 +1,6 @@
 # Databases
 
-Key-value and document databases are emulated in process. Relational databases and caches run as sidecar containers or point at a server you provide. So do Bigtable, Spanner and BigQuery queries, on emulators.
+Key-value and document databases are emulated in process. Relational databases and caches run as sidecar containers or point at a server you provide. So do OpenSearch domains, and Bigtable, Spanner and BigQuery queries, on emulators.
 
 ## DynamoDB
 
@@ -208,6 +208,85 @@ mcle start --sidecars docker
   scaling groups, autoscaling, allowlists, configuration, backups and tasks; changes finish at once.
 
 Sidecars need a container runtime and are never started in CI paths unless enabled.
+
+## Amazon OpenSearch Service
+
+Domains are created, described, updated, tagged and deleted through the OpenSearch Service API
+(`aws opensearch`, the SDKs). Without a server, a domain keeps its configuration and reports a
+placeholder endpoint. With one, `Endpoint` is the domain's own endpoint on MCLE, and requests to
+it are forwarded to a real OpenSearch.
+
+```sh
+mcle start --sidecars docker
+aws --endpoint-url http://localhost:4700 opensearch create-domain --domain-name logs
+# When Processing is false:
+curl http://localhost:4700/_aws-es/us-east-1/logs/_cluster/health
+```
+
+- With `--sidecars`, each domain gets one container: `opensearchproject/opensearch:3.10.1` for
+  `OpenSearch_3.x` and `2.19.9` for `OpenSearch_2.x` (Apache-2.0; pulled by your runtime, never
+  shipped with MCLE). It runs as a single node with a 512 MB heap and needs about 1 GB of
+  memory; single-node discovery needs no `vm.max_map_count` change. The security plugin is off:
+  MCLE is what checks callers, and the container's port is published on loopback only.
+- `MCLE_EXTERNAL_OPENSEARCH_URL=http://user:password@host:9200` uses a server of yours instead.
+  It must speak plain HTTP, and serves the first domain that uses it until MCLE stops.
+- The endpoint is reached by its host name (`search-<domain>-<id>.<region>.es.localhost:4700`,
+  where your resolver knows `*.localhost`) or by the path `/_aws-es/<region>/<domain>/`, which
+  needs no DNS (`url_prefix` in opensearch-py).
+- Under `--iam enforce` a request needs `es:ESHttpGet`, `es:ESHttpPost` and so on, on
+  `arn:aws:es:<region>:<account>:domain/<domain>/<path>`, from the caller's identity policies or
+  the domain access policy; an explicit deny in either wins. Unsigned requests get only what the
+  access policy grants to everyone. A path naming several indices (a list, a wildcard, `_all`)
+  is denied if any of them could be. As in AWS, indices named only in a request body are not
+  judged.
+- `Elasticsearch_x.y` and `OpenSearch_1.x` domains can be created but get no server: their
+  endpoint answers `501`.
+- Signatures are not verified, and fine-grained access control is not emulated.
+
+See [0067](../decisions/0067-engine-databases.md).
+
+## OCI Search with OpenSearch
+
+Clusters are created, listed, updated and deleted through the OCI API and SDKs, with work
+requests and the list of software versions. Without a server a cluster is `ACTIVE` at once with
+placeholder private endpoints. With `--sidecars` (or `MCLE_EXTERNAL_OPENSEARCH_URL`) a cluster
+is `CREATING` until its OpenSearch answers, and `opensearchPrivateIp` and `opensearchFqdn` name
+it: on Linux a loopback address of its own on port 9200, `host:port` in `opensearchFqdn`
+otherwise. As with a cluster's private endpoint in OCI, clients connect to it directly, over
+plain HTTP and, here, without a password. Software 2.x runs 2.19.9 and 3.x runs 3.10.1. IAM
+policies name `opensearch-clusters` or the `opensearch-family`.
+
+Google Cloud and Azure have no managed OpenSearch of their own, and MCLE emulates none for
+them. IBM Cloud Databases for Elasticsearch stays control plane only: MCLE does not serve
+Elasticsearch with OpenSearch.
+
+## Amazon MemoryDB
+
+Clusters, subnet groups, parameter groups, ACLs, users and tags work with the AWS CLI, SDKs and
+Terraform. Without a server a cluster is `available` at once with placeholder endpoints. With
+`--sidecars` each cluster is one Valkey 7.2 node in cluster mode that serves every slot, so
+cluster clients connect to `ClusterEndpoint` as they are used to, without TLS (turn TLS off in
+the client even though `TLSEnabled` is reported). The users of the cluster's ACL are the
+node's logins: passwords, access strings and changes to them apply to the running node, and
+`open-access` lets anyone in. MCLE keeps password hashes only. An `iam` user connects with any
+token. Every engine version runs Valkey 7.2.
+
+With `MCLE_EXTERNAL_REDIS_URL` every cluster points at your server, whose logins MCLE leaves
+alone; a cluster client needs that server to run in cluster mode.
+
+## Azure Database for MySQL Flexible Server
+
+Servers, databases, firewall rules, server parameters, name availability and start, stop and
+restart work with the Azure SDKs, CLI and Terraform; writes are long-running operations. Without
+a server backend a server is `Ready` at once with a `*.mysql.database.azure.com` name that
+resolves to nothing. With `--sidecars` each server is a MySQL of its own (5.7, 8.0 or 8.4 by
+`version`), `fullyQualifiedDomainName` names it on port 3306 (a loopback address of its own on
+Linux), and databases are created and dropped on it. Stop stops the container and keeps its
+data; delete and `/_mcle/reset` remove it. With `MCLE_EXTERNAL_MYSQL_URL` every server points at
+your MySQL, which MCLE does not stop.
+
+Firewall rules and parameters are recorded and not applied, and a new administrator password
+does not reach a running server.
 
 ## Bigtable, Spanner and BigQuery
 

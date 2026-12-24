@@ -12,10 +12,10 @@ This page cannot list everything that is missing:
 
 | Cloud | Services | Operations | L0 | L1 |
 |---|---|---|---|---|
-| AWS | 52 | 4238 | 2939 | 5 |
-| Azure | 43 | 2186 | 1399 | 84 |
+| AWS | 55 | 4393 | 3049 | 5 |
+| Azure | 44 | 2250 | 1440 | 84 |
 | Google Cloud | 41 | 2931 | 2294 | 81 |
-| Oracle Cloud | 29 | 499 | 1 | 8 |
+| Oracle Cloud | 30 | 506 | 1 | 8 |
 | IBM Cloud | 28 | 457 | 0 | 44 |
 
 ## AWS
@@ -203,6 +203,29 @@ This page cannot list everything that is missing:
 ### CloudWatch Logs (`aws/logs`)
 
 **L0** (79): `AssociateKmsKey`, `AssociateSourceToS3TableIntegration`, `CancelExportTask`, `CancelImportTask`, `CreateExportTask`, `CreateImportTask`, `CreateLogAnomalyDetector`, `CreateLookupTable`, `CreateScheduledQuery`, `DeleteAccountPolicy`, `DeleteDataProtectionPolicy`, `DeleteDestination`, `DeleteIndexPolicy`, `DeleteIntegration`, `DeleteLogAnomalyDetector`, `DeleteLookupTable`, `DeleteQueryDefinition`, `DeleteResourcePolicy`, `DeleteScheduledQuery`, `DeleteSyslogConfiguration`, `DeleteTransformer`, `DescribeAccountPolicies`, `DescribeConfigurationTemplates`, `DescribeDestinations`, `DescribeExportTasks`, `DescribeFieldIndexes`, `DescribeImportTaskBatches`, `DescribeImportTasks`, `DescribeIndexPolicies`, `DescribeLookupTables`, `DescribeQueries`, `DescribeQueryDefinitions`, `DescribeResourcePolicies`, `DisassociateKmsKey`, `DisassociateSourceFromS3TableIntegration`, `GetDataProtectionPolicy`, `GetIntegration`, `GetLogAnomalyDetector`, `GetLogFields`, `GetLogGroupFields`, `GetLogObject`, `GetLogRecord`, `GetLookupTable`, `GetQueryResults`, `GetScheduledQuery`, `GetScheduledQueryHistory`, `GetStorageTierPolicy`, `GetTransformer`, `ListAggregateLogGroupSummaries`, `ListAnomalies`, `ListIntegrations`, `ListLogAnomalyDetectors`, `ListLogGroups`, `ListLogGroupsForQuery`, `ListScheduledQueries`, `ListSourcesForS3TableIntegration`, `ListSyslogConfigurations`, `PutAccountPolicy`, `PutBearerTokenAuthentication`, `PutDataProtectionPolicy`, `PutDestination`, `PutDestinationPolicy`, `PutIndexPolicy`, `PutIntegration`, `PutLogGroupDeletionProtection`, `PutQueryDefinition`, `PutResourcePolicy`, `PutStorageTierPolicy`, `PutSyslogConfiguration`, `PutTransformer`, `StartLiveTail`, `StartQuery`, `StopQuery`, `TestTransformer`, `UntagLogGroup`, `UpdateAnomaly`, `UpdateLogAnomalyDetector`, `UpdateLookupTable`, `UpdateScheduledQuery`
+
+### MemoryDB (`aws/memorydb`)
+
+**L0** (19): `BatchUpdateCluster`, `CopySnapshot`, `CreateMultiRegionCluster`, `CreateSnapshot`, `DeleteMultiRegionCluster`, `DeleteSnapshot`, `DescribeEvents`, `DescribeMultiRegionClusters`, `DescribeMultiRegionParameterGroups`, `DescribeMultiRegionParameters`, `DescribeReservedNodes`, `DescribeReservedNodesOfferings`, `DescribeServiceUpdates`, `DescribeSnapshots`, `FailoverShard`, `ListAllowedMultiRegionClusterUpdates`, `ListAllowedNodeTypeUpdates`, `PurchaseReservedNodesOffering`, `UpdateMultiRegionCluster`
+
+**Known differences**
+
+- With --sidecars a cluster is one Valkey or Redis node serving every slot, whatever shards and replicas were asked for, without TLS even when TLSEnabled is reported, and without MemoryDB's durable log
+- An IAM-authenticated user connects with any token: MCLE does not check it
+- Parameter groups, node types, maintenance, snapshots and engine version changes of a running cluster are recorded and not applied
+- Snapshots, multi-Region clusters, reserved nodes, service updates and failover are not implemented
+
+### OpenSearch Service (`aws/opensearch`)
+
+**L0** (91): `AcceptInboundConnection`, `AddDataSource`, `AddDirectQueryDataSource`, `AddReplicationPeer`, `AssociatePackage`, `AssociatePackages`, `AttachDataSource`, `AuthorizeVpcEndpointAccess`, `CancelDomainConfigChange`, `CancelServiceSoftwareUpdate`, `CompareDomainConfiguration`, `CreateApplication`, `CreateIndex`, `CreateOutboundConnection`, `CreatePackage`, `CreateVpcEndpoint`, `DeleteApplication`, `DeleteDataSource`, `DeleteDirectQueryDataSource`, `DeleteInboundConnection`, `DeleteIndex`, `DeleteOutboundConnection`, `DeletePackage`, `DeleteVpcEndpoint`, `DeregisterCapability`, `DescribeDataSourceAttachment`, `DescribeDomainAutoTunes`, `DescribeDomainChangeProgress`, `DescribeDomainHealth`, `DescribeDomainNodes`, `DescribeDomainReplication`, `DescribeDryRunProgress`, `DescribeInboundConnections`, `DescribeInsightDetails`, `DescribeInstanceTypeLimits`, `DescribeOutboundConnections`, `DescribePackages`, `DescribeReservedInstanceOfferings`, `DescribeReservedInstances`, `DescribeVpcEndpoints`, `DetachDataSource`, `DissociatePackage`, `DissociatePackages`, `FailoverReplication`, `GetApplication`, `GetCapability`, `GetDataSource`, `GetDefaultApplicationSetting`, `GetDirectQueryDataSource`, `GetDomainMaintenanceStatus`, `GetIndex`, `GetMigration`, `GetPackageVersionHistory`, `GetUpgradeHistory`, `GetUpgradeStatus`, `InsightFeedback`, `ListApplications`, `ListDataSourceAttachments`, `ListDataSources`, `ListDirectQueryDataSources`, `ListDomainMaintenances`, `ListDomainsForPackage`, `ListInsights`, `ListInstanceTypeDetails`, `ListMigrations`, `ListPackagesForDomain`, `ListScheduledActions`, `ListVpcEndpointAccess`, `ListVpcEndpoints`, `ListVpcEndpointsForDomain`, `PurchaseReservedInstanceOffering`, `PutDefaultApplicationSetting`, `RegisterCapability`, `RejectInboundConnection`, `RemoveReplicationPeer`, `RevokeVpcEndpointAccess`, `RollbackServiceSoftwareUpdate`, `StartDomainMaintenance`, `StartMigration`, `StartServiceSoftwareUpdate`, `SwitchoverReplication`, `UpdateApplication`, `UpdateClone`, `UpdateDataSource`, `UpdateDirectQueryDataSource`, `UpdateIndex`, `UpdatePackage`, `UpdatePackageScope`, `UpdateScheduledAction`, `UpdateVpcEndpoint`, `UpgradeDomain`
+
+**Known differences**
+
+- A domain is one OpenSearch node with its security plugin off, on 3.10.1 for OpenSearch 3.x and 2.19.9 for 2.x: the minor version asked for, instance types, storage, zones and fine-grained access control are recorded and not applied
+- Elasticsearch and OpenSearch 1.x domains get no server: their endpoint answers UNIMPLEMENTED
+- The access policy and identity policies judge the request's path: indices named only in a request body are not judged, and the IpAddress condition operators grant nothing
+- The server listens on a loopback port that any local process can reach without MCLE
+- UpgradeDomain, packages, VPC endpoints, cross-cluster connections, data sources and snapshots are not implemented
 
 ### Organizations (`aws/organizations`)
 
@@ -472,6 +495,17 @@ This page cannot list everything that is missing:
 ### Managed identities (user-assigned identities, federated credentials) (`azure/msi`)
 
 **L0** (2): `Operations_List`, `SystemAssignedIdentities_GetByScope`
+
+### Azure Database for MySQL flexible servers (`azure/mysql`)
+
+**L0** (41): `AdvancedThreatProtectionSettings_Get`, `AdvancedThreatProtectionSettings_List`, `AdvancedThreatProtectionSettings_Update`, `AdvancedThreatProtectionSettings_UpdatePut`, `AzureADAdministrators_CreateOrUpdate`, `AzureADAdministrators_Delete`, `AzureADAdministrators_Get`, `AzureADAdministrators_ListByServer`, `BackupAndExport_Create`, `BackupAndExport_ValidateBackup`, `Backups_Get`, `Backups_ListByServer`, `Backups_Put`, `CheckVirtualNetworkSubnetUsage_Execute`, `Configurations_BatchUpdate`, `GetPrivateDnsZoneSuffix_Execute`, `LocationBasedCapabilities_List`, `LocationBasedCapabilitySet_Get`, `LocationBasedCapabilitySet_List`, `LogFiles_ListByServer`, `LongRunningBackup_Create`, `LongRunningBackups_Get`, `LongRunningBackups_List`, `Maintenances_List`, `Maintenances_Read`, `Maintenances_Update`, `OperationProgress_Get`, `OperationResults_Get`, `Operations_List`, `PrivateEndpointConnections_CreateOrUpdate`, `PrivateEndpointConnections_Delete`, `PrivateEndpointConnections_Get`, `PrivateEndpointConnections_ListByServer`, `PrivateLinkResources_Get`, `PrivateLinkResources_ListByServer`, `Replicas_ListByServer`, `ServersMigration_CutoverMigration`, `Servers_DetachVNet`, `Servers_Failover`, `Servers_ResetGtid`, `Servers_ValidateEstimateHighAvailability`
+
+**Known differences**
+
+- Firewall rules and server parameters are recorded, not enforced on or applied to the MySQL server
+- Changing the administrator password of an existing server does not change it on the running MySQL server
+- A state snapshot holds no passwords, so servers loaded from one get no MySQL server until they are created again
+- Charsets and collations of databases are recorded, not applied; replicas, backups, failover and Microsoft Entra administrators are not modelled
 
 ### Azure OpenAI (data plane) (`azure/openai`)
 
@@ -798,6 +832,14 @@ This page cannot list everything that is missing:
 **L1** (1): `ListRetentionRules`
 
 **L0** (1): `HeadBucket`
+
+### Search with OpenSearch (`oci/opensearch`)
+
+**Known differences**
+
+- A cluster is one OpenSearch node with its security plugin off, reached without a password: node counts, shapes, storage, security settings and OpenSearch Dashboards are recorded and not applied
+- Software version 2.x runs OpenSearch 2.19.9 and 3.x runs 3.10.1
+- Resize, upgrade, backups, pipelines, cross-cluster connections and compartment moves are not implemented
 
 ### Work Requests (`oci/workrequests`)
 

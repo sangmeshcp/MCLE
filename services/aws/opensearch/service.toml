@@ -1,0 +1,93 @@
+[service]
+cloud = "aws"
+name = "opensearch"
+display = "OpenSearch Service"
+tier = "T2"
+engines = ["crud", "dbserver"]
+owners = ["@mcle/aws"]
+facade = "custom"
+signing_name = "es"
+known_gaps = [
+  "A domain is one OpenSearch node with its security plugin off, on 3.10.1 for OpenSearch 3.x and 2.19.9 for 2.x: the minor version asked for, instance types, storage, zones and fine-grained access control are recorded and not applied",
+  "Elasticsearch and OpenSearch 1.x domains get no server: their endpoint answers UNIMPLEMENTED",
+  "The access policy and identity policies judge the request's path: indices named only in a request body are not judged, and the IpAddress condition operators grant nothing",
+  "The server listens on a loopback port that any local process can reach without MCLE",
+  "UpgradeDomain, packages, VPC endpoints, cross-cluster connections, data sources and snapshots are not implemented",
+]
+
+[service.api]
+source = "aws/api-models-aws@81e275e7532ce51dbbd1af7b0c15491dc4d39b16"
+format = "smithy"
+spec = "specs/aws/api/opensearch.json"
+version = "2021-01-01"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreateDomain]
+custom = true
+level = "L2"
+resource = "template:arn:aws:es:{region}:{account}:domain/{DomainName}"
+permissions = [
+  { action = "es:CreateDomain" },
+  { action = "iam:PassRole", resource = "{CognitoOptions.RoleArn}", check = "if-sent", context = { "iam:PassedToService" = "es.amazonaws.com" } },
+]
+
+[ops.DescribeDomain]
+custom = true
+level = "L2"
+resource = "template:arn:aws:es:{region}:{account}:domain/{DomainName}"
+
+[ops.DescribeDomains]
+custom = true
+level = "L2"
+permissions = [
+  { action = "es:DescribeDomains", resource = "arn:aws:es:{region}:{account}:domain/{DomainNames[]}" },
+]
+
+[ops.DescribeDomainConfig]
+custom = true
+level = "L2"
+resource = "template:arn:aws:es:{region}:{account}:domain/{DomainName}"
+
+[ops.UpdateDomainConfig]
+custom = true
+level = "L2"
+resource = "template:arn:aws:es:{region}:{account}:domain/{DomainName}"
+permissions = [
+  { action = "es:UpdateDomainConfig" },
+  { action = "iam:PassRole", resource = "{CognitoOptions.RoleArn}", check = "if-sent", context = { "iam:PassedToService" = "es.amazonaws.com" } },
+]
+
+[ops.DeleteDomain]
+custom = true
+level = "L2"
+resource = "template:arn:aws:es:{region}:{account}:domain/{DomainName}"
+
+[ops.ListDomainNames]
+custom = true
+level = "L2"
+
+[ops.AddTags]
+custom = true
+level = "L2"
+resource = "template:{ARN}"
+
+[ops.RemoveTags]
+custom = true
+level = "L2"
+resource = "template:{ARN}"
+
+[ops.ListTags]
+custom = true
+level = "L2"
+resource = "template:{arn}"
+
+[ops.ListVersions]
+custom = true
+level = "L2"
+
+[ops.GetCompatibleVersions]
+custom = true
+level = "L2"

@@ -1263,6 +1263,9 @@ dependencies = [
  "mcle-svc-aws-kms",
  "mcle-svc-aws-lambda",
  "mcle-svc-aws-logs",
+ "mcle-svc-aws-memorydb",
+ "mcle-svc-aws-opensearch",
+ "mcle-svc-aws-opensearchdata",
  "mcle-svc-aws-organizations",
  "mcle-svc-aws-pipes",
  "mcle-svc-aws-rds",
@@ -1313,6 +1316,7 @@ dependencies = [
  "mcle-svc-azure-managedidentity",
  "mcle-svc-azure-monitoringestion",
  "mcle-svc-azure-msi",
+ "mcle-svc-azure-mysql",
  "mcle-svc-azure-openai",
  "mcle-svc-azure-postgresql",
  "mcle-svc-azure-privatedns",
@@ -1416,6 +1420,7 @@ dependencies = [
  "mcle-svc-oci-nosql",
  "mcle-svc-oci-objectstorage",
  "mcle-svc-oci-ons",
+ "mcle-svc-oci-opensearch",
  "mcle-svc-oci-queue",
  "mcle-svc-oci-secrets",
  "mcle-svc-oci-streaming",
@@ -1657,6 +1662,7 @@ version = "0.2.0"
 dependencies = [
  "mcle-runtime",
  "mcle-sdk",
+ "ring",
  "tokio",
  "tracing",
 ]
@@ -2539,6 +2545,55 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-aws-memorydb"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-engine-crud",
+ "mcle-engine-dbserver",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-opensearch"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-engine-crud",
+ "mcle-engine-dbserver",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-opensearchdata"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "bytes",
+ "mcle-cloud-aws",
+ "mcle-engine-crud",
+ "mcle-engine-dbserver",
+ "mcle-engine-upstream",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-aws-organizations"
 version = "0.2.0"
 dependencies = [
@@ -3311,6 +3366,21 @@ dependencies = [
  "async-trait",
  "mcle-cloud-azure",
  "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-azure-mysql"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-azure",
+ "mcle-engine-crud",
+ "mcle-engine-dbserver",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
@@ -4840,6 +4910,21 @@ dependencies = [
  "async-trait",
  "mcle-cloud-oci",
  "mcle-engine-pubsub",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-oci-opensearch"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-oci",
+ "mcle-engine-crud",
+ "mcle-engine-dbserver",
  "mcle-sdk",
  "mcle-testkit",
  "serde",

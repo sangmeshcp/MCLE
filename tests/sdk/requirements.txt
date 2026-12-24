@@ -59,6 +59,7 @@ google-cloud-redis
 redis
 pg8000
 pymysql
+opensearch-py
 python-tds
 google-cloud-logging
 google-cloud-monitoring
