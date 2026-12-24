@@ -1613,6 +1613,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-engine-compute"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "bytes",
+ "mcle-engine-registry",
+ "mcle-runtime",
+ "mcle-sdk",
+ "serde_json",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
 name = "mcle-engine-config"
 version = "0.2.0"
 dependencies = [

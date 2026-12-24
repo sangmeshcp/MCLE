@@ -29,6 +29,7 @@ mcle-identity = { path = "crates/mcle-identity" }
 mcle-runtime = { path = "crates/mcle-runtime" }
 mcle-testkit = { path = "crates/mcle-testkit" }
 mcle-bundle = { path = "crates/mcle-bundle", default-features = false }
+mcle-engine-compute = { path = "engines/compute" }
 mcle-engine-crud = { path = "engines/crud" }
 mcle-engine-object = { path = "engines/object" }
 mcle-engine-pubsub = { path = "engines/pubsub" }
