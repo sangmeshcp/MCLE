@@ -1,5 +1,6 @@
 #![forbid(unsafe_code)]
 
+pub mod container;
 pub mod http;
 mod inspect;
 mod process;
