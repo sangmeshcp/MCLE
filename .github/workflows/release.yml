@@ -228,21 +228,17 @@ jobs:
           for i in $(seq 1 50); do curl -sf localhost:4700/_mcle/ready && break; sleep 0.2; done
           curl -sf localhost:4700/_mcle/info | grep -q '"clouds"'
 
+  # On Intel, as the build. `apple-silicon.yml` runs the other half once a runner is free.
   verify-macos:
     needs: publish
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     env:
-      GH_TOKEN: ${{ github.token }}
       TAG: v${{ needs.publish.outputs.version }}
     steps:
-      - run: |
-          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern '*universal-apple-darwin.tar.gz' --dir rel
-          tar -xzf rel/*.tar.gz -C rel
-          bin=$(echo rel/mcle-*-universal-apple-darwin/mcle)
-          lipo -archs "$bin" | grep -q "x86_64 arm64"
-          "$bin" --version
-          "$bin" start --port 0 --port-file p.json & sleep 1
-          curl -sf "http://localhost:$(python3 -c 'import json;print(json.load(open("p.json"))["http"])')/_mcle/ready"
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: packaging
+      - run: sh packaging/verify-macos.sh "$TAG"
 
   # Everything below copies the verified GitHub release to package registries. None of it can
   # undo the release, and each job can be run again: what is already published is skipped.
@@ -333,7 +329,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: [ubuntu-latest, macos-15-intel]
     runs-on: ${{ matrix.os }}
     env:
       VERSION: ${{ needs.publish.outputs.version }}
@@ -358,7 +354,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: [ubuntu-latest, macos-15-intel]
     runs-on: ${{ matrix.os }}
     env:
       VERSION: ${{ needs.publish.outputs.version }}
@@ -396,7 +392,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: [ubuntu-latest, macos-15-intel]
     runs-on: ${{ matrix.os }}
     env:
       VERSION: v${{ needs.publish.outputs.version }}

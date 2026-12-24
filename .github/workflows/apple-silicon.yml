@@ -1,0 +1,29 @@
+# Runs a published release on an Apple silicon Mac. Apart from `release`, because GitHub is often
+# out of these runners and a release must not wait for one.
+name: apple-silicon
+
+on:
+  workflow_run:
+    workflows: [release]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to check, such as v0.2.0"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push')
+    runs-on: macos-latest
+    env:
+      TAG: ${{ inputs.tag || github.event.workflow_run.head_branch }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: sh packaging/verify-macos.sh "$TAG"
