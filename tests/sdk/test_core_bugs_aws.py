@@ -2,10 +2,13 @@
 import json
 import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 import boto3
 import pytest
 from botocore.exceptions import ClientError
+
+from conftest import start
 
 
 def client(url, service, key="test"):
@@ -86,3 +89,21 @@ def test_advancing_the_real_clock_is_an_error(mcle):
     with pytest.raises(urllib.error.HTTPError) as e:
         advance(3_600_000)
     assert e.value.code == 409 and "did not move" in e.value.read().decode()
+
+
+def test_concurrent_advances_of_a_fixed_clock_all_succeed():
+    server = start({"MCLE_CLOCK": "fixed:2030-01-01T00:00:00Z"})
+    url = next(server)
+
+    def advance(ms):
+        req = urllib.request.Request(f"{url}/_mcle/clock/advance", method="POST",
+                                     data=json.dumps({"ms": ms}).encode())
+        return json.load(urllib.request.urlopen(req))["now"]
+
+    try:
+        began = advance(0)
+        with ThreadPoolExecutor(max_workers=16) as pool:
+            list(pool.map(advance, [1000] * 200))
+        assert advance(0) == began + 200
+    finally:
+        next(server, None)

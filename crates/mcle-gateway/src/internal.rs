@@ -313,10 +313,8 @@ pub(crate) async fn handle(
         ("POST", ["clock", "advance"]) => {
             let ms = body.get("ms").and_then(Value::as_i64).unwrap_or(0);
             let by = time::Duration::milliseconds(ms);
-            let before = gw.host.clock.now();
-            gw.host.clock.advance(by);
             // Only a fixed clock moves by exactly what was asked; 0 just reads the time.
-            if ms != 0 && gw.host.clock.now() - before != by {
+            if ms != 0 && !advanced(gw, by) {
                 return plain(
                     409,
                     "the clock did not move: this instance uses the real clock. Start it with \
@@ -331,6 +329,16 @@ pub(crate) async fn handle(
         ),
         _ => plain(404, &format!("unknown internal endpoint {m} {}", head.path)),
     }
+}
+
+/// Advances the clock and says whether it moved by exactly `by`. The lock keeps another request
+/// from advancing it between the two readings.
+fn advanced(gw: &Gateway, by: time::Duration) -> bool {
+    static ADVANCING: std::sync::Mutex<()> = std::sync::Mutex::new(());
+    let _one = ADVANCING.lock().unwrap_or_else(|e| e.into_inner());
+    let before = gw.host.clock.now();
+    gw.host.clock.advance(by);
+    gw.host.clock.now() - before == by
 }
 
 async fn reset(
