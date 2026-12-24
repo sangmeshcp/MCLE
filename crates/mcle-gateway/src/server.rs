@@ -83,6 +83,7 @@ pub struct Gateway {
     pub(crate) grpc: std::sync::OnceLock<Vec<crate::grpc::CloudApi>>,
     /// Becomes true when the listener stops, so open streams can end.
     pub(crate) stopping: watch::Sender<bool>,
+    pub(crate) sessions: crate::upgrade::Sessions,
 }
 
 /// Streams one HTTP/2 connection may have open at once.
@@ -136,6 +137,7 @@ impl Gateway {
             tls,
             grpc: Default::default(),
             stopping: watch::Sender::new(false),
+            sessions: Default::default(),
         });
         // Only the first gateway built over a host answers its internal calls.
         let _ = gateway
@@ -173,6 +175,16 @@ impl Gateway {
         let _ = self.provisioner.set(p);
     }
 
+    /// Connections held open after an upgrade.
+    pub fn open_connections(&self) -> usize {
+        self.sessions.len()
+    }
+
+    /// Bounds the connections held open at once (default 1024).
+    pub fn set_max_connections(&self, max: usize) {
+        self.sessions.set_max(max);
+    }
+
     /// Adds host state to snapshots. Only the first call takes effect.
     pub fn set_snapshot_hooks(&self, h: Arc<dyn crate::SnapshotHooks>) {
         let _ = self.snapshot_hooks.set(h);
@@ -206,6 +218,7 @@ impl Gateway {
             .map(|p| p.sandbox.0.clone())
             .collect();
         mcle_persist::import(&*self.host.state, snap);
+        self.sessions.close(None);
         if let Some(h) = self.snapshot_hooks.get() {
             h.restore(self, &host);
         }
@@ -257,8 +270,10 @@ impl Gateway {
         }
     }
 
-    /// Drops captured history for a reset sandbox, or for all of them.
+    /// Drops captured history for a reset sandbox, or for all of them, and closes its open
+    /// connections. Called once its state is gone, so that closing them runs nothing.
     pub(crate) fn forget_captures(&self, sandbox: Option<&mcle_sdk::SandboxId>) {
+        self.sessions.close(sandbox);
         self.each_inspector(|i| i.forget(sandbox));
     }
 
@@ -420,7 +435,8 @@ impl Gateway {
             }
             reap.abort();
             gw.stopping.send_replace(true);
-            let _ = tokio::time::timeout(Duration::from_millis(1500), graceful.shutdown()).await;
+            let drain = async { tokio::join!(graceful.shutdown(), gw.sessions.drained()) };
+            let _ = tokio::time::timeout(Duration::from_millis(1500), drain).await;
         });
         self.ready.store(true, Ordering::SeqCst);
         Ok(RunningGateway {
@@ -469,6 +485,9 @@ impl Gateway {
             if let Some(v) = self.config.static_json.get(&head.path) {
                 return crate::internal::json_resp(200, v.clone());
             }
+        }
+        if crate::upgrade::is_websocket(&parts) {
+            return crate::upgrade::handle(&self, parts, secure, peer).await;
         }
         crate::pipeline::handle(&self, head, raw, secure, peer).await
     }

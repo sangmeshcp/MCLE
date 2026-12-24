@@ -437,7 +437,10 @@ async fn session(client: Arc<Client>, mut duplex: Box<dyn Duplex>) {
                 }
             },
             incoming = duplex.recv(), if running.is_none() => {
-                let Some(message) = incoming else { break };
+                let Some(message) = incoming else {
+                    status = duplex.close_code().unwrap_or(NO_STATUS);
+                    break;
+                };
                 connection.touch(client.now());
                 if route_of(&client, "$default").is_none() {
                     duplex.close(GOING_AWAY).await;

@@ -33,6 +33,10 @@ pub trait Duplex: Send {
     async fn send(&mut self, message: Message) -> Result<(), CloudError>;
     /// Sends a close frame with `code`; later calls do nothing.
     async fn close(&mut self, code: u16);
+    /// The code the connection closed with, once it has.
+    fn close_code(&self) -> Option<u16> {
+        None
+    }
 }
 
 /// The limits the gateway holds a connection to.

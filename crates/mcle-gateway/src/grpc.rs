@@ -396,7 +396,7 @@ async fn unary(
     let (gw, adapter) = (gw.clone(), cloud.adapter.clone());
     // A task of its own: a call that outlives its deadline still completes and is recorded.
     let task = tokio::spawn(async move {
-        crate::pipeline::execute_for(&gw, adapter, rest, raw, secure, peer).await
+        crate::pipeline::execute_for(&gw, adapter, rest, raw, secure, peer, None).await
     });
     let executed = match within(deadline, started, task).await {
         Ok(Ok(executed)) => executed,
