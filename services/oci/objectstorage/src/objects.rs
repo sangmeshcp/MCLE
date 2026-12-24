@@ -255,6 +255,18 @@ impl Objects {
             && self.engine.uploads(&ctx.sandbox, &b.key()).is_empty()
     }
 
+    /// Number and total size of the objects currently in the bucket.
+    pub fn usage(&self, ctx: &RequestContext, b: &Bucket) -> (usize, u64) {
+        self.adopt_legacy(ctx, b);
+        let q = ListQuery {
+            max: usize::MAX,
+            ..Default::default()
+        };
+        let items = self.engine.list(&ctx.sandbox, &b.key(), &q).items;
+        let bytes = items.iter().map(|i| i.version.size() as u64).sum();
+        (items.len(), bytes)
+    }
+
     pub fn purge(&self, ctx: &RequestContext, b: &Bucket) {
         self.engine.purge(&ctx.sandbox, &b.key());
     }

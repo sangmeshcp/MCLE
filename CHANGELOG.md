@@ -69,6 +69,8 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Changed
 
+- OCI buckets check `If-Match`, names and paging, and return approximate counts; renaming and the
+  public, archive and auto-tiering settings are refused. Vault secret lists filter and page.
 - Secret Manager secrets now expire at `expireTime`/`ttl`; `replication` is refused for regional
   secrets; `rotation`, `topics`, list filters and a patch without
   `updateMask` are refused instead of ignored.

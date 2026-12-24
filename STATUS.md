@@ -190,12 +190,12 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | oci | [Monitoring](#oci-monitoring) | T0 | custom | 10 | 0 | 0 | 10 | 0 | 10/10 |
 | oci | [MySQL HeatWave](#oci-mysql) | T0 | custom | 9 | 0 | 0 | 9 | 0 | 9/9 |
 | oci | [NoSQL Database](#oci-nosql) | T0 | custom | 22 | 0 | 0 | 22 | 0 | 22/22 |
-| oci | [Object Storage](#oci-objectstorage) | T0 | custom | 24 | 1 | 7 | 16 | 0 | 24/24 |
+| oci | [Object Storage](#oci-objectstorage) | T0 | custom | 24 | 1 | 1 | 22 | 0 | 24/24 |
 | oci | [Notifications](#oci-ons) | T0 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
 | oci | [Queue](#oci-queue) | T0 | custom | 18 | 0 | 0 | 18 | 0 | 18/18 |
 | oci | [Vault Secret Retrieval](#oci-secrets) | T0 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
 | oci | [Streaming](#oci-streaming) | T0 | custom | 19 | 0 | 0 | 19 | 0 | 19/19 |
-| oci | [Vault Secrets](#oci-vault) | T0 | custom | 10 | 0 | 1 | 9 | 0 | 10/10 |
+| oci | [Vault Secrets](#oci-vault) | T0 | custom | 10 | 0 | 0 | 10 | 0 | 10/10 |
 | oci | [Work Requests](#oci-workrequests) | T1 | custom | 3 | 0 | 3 | 0 | 0 | 3/3 |
 
 ## Not yet implemented (by phase)
@@ -11426,18 +11426,18 @@ Object Storage — `mcle-svc-oci-objectstorage` — spec `specs/oci/api/objectst
 |---|---|---|---|---|---|---|
 | `AbortMultipartUpload` | L2 | ✔ | `OBJECT_DELETE` | custom | none | data |
 | `CommitMultipartUpload` | L2 | ✔ | `OBJECT_CREATE` | custom | none | data |
-| `CreateBucket` | L1 | ✔ | `BUCKET_CREATE` | bucket:Create | none | control |
+| `CreateBucket` | L2 | ✔ | `BUCKET_CREATE` | bucket:Create | none | control |
 | `CreateMultipartUpload` | L2 | ✔ | `OBJECT_CREATE` | custom | none | data |
-| `DeleteBucket` | L1 | ✔ | `BUCKET_DELETE` | bucket:Delete | none | control |
+| `DeleteBucket` | L2 | ✔ | `BUCKET_DELETE` | bucket:Delete | none | control |
 | `DeleteObject` | L2 | ✔ | `OBJECT_DELETE` | custom | none | data |
 | `DeleteObjectLifecyclePolicy` | L2 | ✔ | `BUCKET_UPDATE` | custom | none | control |
-| `GetBucket` | L1 | ✔ | `BUCKET_READ` | bucket:Read | none | control |
-| `GetNamespace` | L1 | ✔ | `OBJECTSTORAGE_NAMESPACE_READ` | custom | none | control |
+| `GetBucket` | L2 | ✔ | `BUCKET_READ` | bucket:Read | none | control |
+| `GetNamespace` | L2 | ✔ | `OBJECTSTORAGE_NAMESPACE_READ` | custom | none | control |
 | `GetObject` | L2 | ✔ | `OBJECT_READ` | custom | none | data |
 | `GetObjectLifecyclePolicy` | L2 | ✔ | `BUCKET_READ` | custom | none | control |
 | `HeadBucket` | L0 | — | `BUCKET_INSPECT` | — | none | control |
 | `HeadObject` | L2 | ✔ | `OBJECT_READ` | custom | none | data |
-| `ListBuckets` | L1 | ✔ | `BUCKET_INSPECT` | bucket:List | none | control |
+| `ListBuckets` | L2 | ✔ | `BUCKET_INSPECT` | bucket:List | none | control |
 | `ListMultipartUploadParts` | L2 | ✔ | `OBJECT_INSPECT` | custom | none | data |
 | `ListMultipartUploads` | L2 | ✔ | `OBJECT_INSPECT` | custom | none | data |
 | `ListObjectVersions` | L2 | ✔ | `OBJECT_INSPECT` | custom | none | data |
@@ -11446,7 +11446,7 @@ Object Storage — `mcle-svc-oci-objectstorage` — spec `specs/oci/api/objectst
 | `PutObject` | L2 | ✔ | `OBJECT_CREATE` | custom | none | data |
 | `PutObjectLifecyclePolicy` | L2 | ✔ | `BUCKET_UPDATE` | custom | none | control |
 | `RenameObject` | L2 | ✔ | `OBJECT_OVERWRITE` | custom | none | data |
-| `UpdateBucket` | L1 | ✔ | `BUCKET_UPDATE` | bucket:Update | none | control |
+| `UpdateBucket` | L2 | ✔ | `BUCKET_UPDATE` | bucket:Update | none | control |
 | `UploadPart` | L2 | ✔ | `OBJECT_CREATE` | custom | none | data |
 
 ### oci-ons
@@ -11540,7 +11540,7 @@ Vault Secrets — `mcle-svc-oci-vault` — spec `specs/oci/api/vault.json` (open
 | `GetSecret` | L2 | ✔ | `SECRET_READ` | custom | none | control |
 | `GetSecretVersion` | L2 | ✔ | `SECRET_VERSION_READ` | custom | none | control |
 | `ListSecretVersions` | L2 | ✔ | `SECRET_VERSION_INSPECT` | custom | none | control |
-| `ListSecrets` | L1 | ✔ | `SECRET_INSPECT` | custom | none | control |
+| `ListSecrets` | L2 | ✔ | `SECRET_INSPECT` | custom | none | control |
 | `ScheduleSecretDeletion` | L2 | ✔ | `SECRET_DELETE` | custom | none | control |
 | `ScheduleSecretVersionDeletion` | L2 | ✔ | `SECRET_VERSION_DELETE` | custom | none | control |
 | `UpdateSecret` | L2 | ✔ | `SECRET_UPDATE` | custom | none | control |

@@ -19,7 +19,9 @@ stay at L1:
 | `gcp/iam` `projects.serviceAccounts.actAs` | A permission rather than a public REST method; `iam.serviceAccounts.actAs` itself is enforced where services take a service account. |
 | `gcp/cloudscheduler` `projects.locations.jobs.run` | Returns the job; nothing executes job targets. |
 | `gcp/secretmanager` `projects.secrets.create` | Accepts a secret without `replication`, which the real service requires; existing callers rely on it, so requiring it is the owner's call. |
+| `oci/objectstorage` `ListRetentionRules` | No retention rule can be created (`CreateRetentionRule` is L0), so it only answers empty. |
+| `oci/functions` `GetWorkRequest`, `ListWorkRequestErrors`, `ListWorkRequestLogs` | Functions operations record no work requests, so there is none to read. |
+| `oci/artifacts` `UpdateContainerRepository` | `isImmutable` stops removing a version but not pushing over a tag, and `isPublic` does not open anonymous pulls under enforcement. |
 
 Not yet reviewed: the L1 operations of the T0 IBM services (`appconfiguration`, `clouddatabases`,
-`cos`, `cosconfig`, `logs`, `monitoring`, `iampolicymanagement`) and OCI services (`objectstorage`,
-`functions`, `artifacts`, `vault`).
+`cos`, `cosconfig`, `logs`, `monitoring`, `iampolicymanagement`).

@@ -15,7 +15,7 @@ This page cannot list everything that is missing:
 | AWS | 51 | 4226 | 2945 | 4 |
 | Azure | 42 | 2154 | 1399 | 82 |
 | Google Cloud | 39 | 2727 | 2201 | 21 |
-| Oracle Cloud | 28 | 487 | 1 | 15 |
+| Oracle Cloud | 28 | 487 | 1 | 8 |
 | IBM Cloud | 27 | 446 | 0 | 96 |
 
 ## AWS
@@ -708,13 +708,9 @@ This page cannot list everything that is missing:
 
 ### Object Storage (`oci/objectstorage`)
 
-**L1** (7): `CreateBucket`, `DeleteBucket`, `GetBucket`, `GetNamespace`, `ListBuckets`, `ListRetentionRules`, `UpdateBucket`
+**L1** (1): `ListRetentionRules`
 
 **L0** (1): `HeadBucket`
-
-### Vault Secrets (`oci/vault`)
-
-**L1** (1): `ListSecrets`
 
 ### Work Requests (`oci/workrequests`)
 
