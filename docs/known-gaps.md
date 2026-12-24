@@ -13,7 +13,7 @@ This page cannot list everything that is missing:
 | Cloud | Services | Operations | L0 | L1 |
 |---|---|---|---|---|
 | AWS | 52 | 4238 | 2939 | 5 |
-| Azure | 42 | 2165 | 1399 | 83 |
+| Azure | 43 | 2186 | 1399 | 84 |
 | Google Cloud | 41 | 2930 | 2294 | 81 |
 | Oracle Cloud | 29 | 499 | 1 | 8 |
 | IBM Cloud | 27 | 450 | 0 | 37 |
@@ -375,6 +375,10 @@ This page cannot list everything that is missing:
 **L1** (1): `McleCheckAssignIdentity`
 
 **L0** (20): `Certificates_CreateOrUpdate`, `Certificates_Delete`, `Certificates_Get`, `Certificates_List`, `Certificates_Update`, `ContainerApps_GetAuthToken`, `ContainerApps_ListCustomHostNameAnalysis`, `ManagedCertificates_CreateOrUpdate`, `ManagedCertificates_Delete`, `ManagedCertificates_Get`, `ManagedCertificates_List`, `ManagedCertificates_Update`, `ManagedEnvironmentPrivateEndpointConnections_CreateOrUpdate`, `ManagedEnvironmentPrivateEndpointConnections_Delete`, `ManagedEnvironmentPrivateEndpointConnections_Get`, `ManagedEnvironmentPrivateEndpointConnections_List`, `ManagedEnvironmentPrivateLinkResources_List`, `ManagedEnvironments_GetAuthToken`, `ManagedEnvironments_ListWorkloadProfileStates`, `Namespaces_CheckNameAvailability`
+
+### Container Instances (`azure/containerinstance`)
+
+**L1** (1): `McleCheckAssignIdentity`
 
 ### Azure Kubernetes Service clusters (control plane) (`azure/containerservice`)
 

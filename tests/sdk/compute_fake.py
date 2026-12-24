@@ -1,4 +1,5 @@
 """An emulator with the stand-in container CLI, for tests of container workloads."""
+import atexit
 import json
 import os
 import shutil
@@ -22,6 +23,8 @@ class Emulator:
         self.log = tmp_path / "calls.jsonl"
         self.server = start({"MCLE_SIDECARS": str(cli), **env})
         self.url = next(self.server)
+        # A test that fails inside `for mcle in emulator(..)` never reaches `stop`.
+        atexit.register(lambda: self.server and next(self.server, None))
 
     def calls(self):
         if not self.log.exists():

@@ -1293,6 +1293,7 @@ dependencies = [
  "mcle-svc-azure-compute",
  "mcle-svc-azure-consumption",
  "mcle-svc-azure-containerapps",
+ "mcle-svc-azure-containerinstance",
  "mcle-svc-azure-containerservice",
  "mcle-svc-azure-cosmosdata",
  "mcle-svc-azure-cosmosdb",
@@ -2990,6 +2991,22 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-azure-containerapps"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-azure",
+ "mcle-engine-compute",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
+name = "mcle-svc-azure-containerinstance"
 version = "0.2.0"
 dependencies = [
  "async-trait",

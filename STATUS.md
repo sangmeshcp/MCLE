@@ -75,6 +75,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Azure virtual machines and managed disks (control plane)](#azure-compute) | T1 | custom | 38 | 16 | 22 | 0 | 0 | 38/38 |
 | azure | [Consumption budgets](#azure-consumption) | T2 | generic | 29 | 25 | 4 | 0 | 0 | 29/29 |
 | azure | [Container Apps and managed environments (control plane)](#azure-containerapps) | T1 | custom | 46 | 20 | 1 | 25 | 0 | 46/46 |
+| azure | [Container Instances](#azure-containerinstance) | T1 | custom | 21 | 0 | 1 | 20 | 0 | 21/21 |
 | azure | [Azure Kubernetes Service clusters (control plane)](#azure-containerservice) | T1 | custom | 69 | 50 | 0 | 19 | 0 | 69/69 |
 | azure | [Cosmos DB for NoSQL (data plane)](#azure-cosmosdata) | T0 | custom | 17 | 0 | 0 | 17 | 0 | 17/17 |
 | azure | [Azure Cosmos DB accounts, SQL databases and containers (control plane)](#azure-cosmosdb) | T0 | custom | 124 | 104 | 0 | 20 | 0 | 124/124 |
@@ -5460,6 +5461,34 @@ Container Apps and managed environments (control plane) — `mcle-svc-azure-cont
 | `ManagedEnvironments_Update` | L2 | ✔ | `Microsoft.App/managedEnvironments/write` | environment:Update | update | control |
 | `McleCheckAssignIdentity` | L1 | ✔ | `Microsoft.ManagedIdentity/userAssignedIdentities/assign/action` | custom | none | control |
 | `Namespaces_CheckNameAvailability` | L0 | — | `Microsoft.App/managedEnvironments/checkNameAvailability/action` | — | none | control |
+| `invoke.delete` | L2 | ✔ | `none:anonymous ingress` | custom | none | data |
+| `invoke.deleteRoot` | L2 | ✔ | `none:anonymous ingress` | custom | none | data |
+| `invoke.get` | L2 | ✔ | `none:anonymous ingress` | custom | none | data |
+| `invoke.getRoot` | L2 | ✔ | `none:anonymous ingress` | custom | none | data |
+| `invoke.patch` | L2 | ✔ | `none:anonymous ingress` | custom | none | data |
+| `invoke.patchRoot` | L2 | ✔ | `none:anonymous ingress` | custom | none | data |
+| `invoke.post` | L2 | ✔ | `none:anonymous ingress` | custom | none | data |
+| `invoke.postRoot` | L2 | ✔ | `none:anonymous ingress` | custom | none | data |
+| `invoke.put` | L2 | ✔ | `none:anonymous ingress` | custom | none | data |
+| `invoke.putRoot` | L2 | ✔ | `none:anonymous ingress` | custom | none | data |
+
+### azure-containerinstance
+
+Container Instances — `mcle-svc-azure-containerinstance` — spec `specs/azure/api/containerinstance.json` (openapi, MCLE-authored excerpt (Microsoft.ContainerInstance 2023-05-01) @ 2023-05-01), protocol `arm`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `ContainerGroups_CreateOrUpdate` | L2 | ✔ | `Microsoft.ContainerInstance/containerGroups/write` | group:Upsert | none | control |
+| `ContainerGroups_Delete` | L2 | ✔ | `Microsoft.ContainerInstance/containerGroups/delete` | group:Delete | none | control |
+| `ContainerGroups_Get` | L2 | ✔ | `Microsoft.ContainerInstance/containerGroups/read` | group:Read | none | control |
+| `ContainerGroups_List` | L2 | ✔ | `Microsoft.ContainerInstance/containerGroups/read` | group:List | none | control |
+| `ContainerGroups_ListByResourceGroup` | L2 | ✔ | `Microsoft.ContainerInstance/containerGroups/read` | group:List | none | control |
+| `ContainerGroups_Restart` | L2 | ✔ | `Microsoft.ContainerInstance/containerGroups/restart/action` | custom | none | control |
+| `ContainerGroups_Start` | L2 | ✔ | `Microsoft.ContainerInstance/containerGroups/start/action` | custom | none | control |
+| `ContainerGroups_Stop` | L2 | ✔ | `Microsoft.ContainerInstance/containerGroups/stop/action` | custom | none | control |
+| `ContainerGroups_Update` | L2 | ✔ | `Microsoft.ContainerInstance/containerGroups/write` | group:Update | none | control |
+| `Containers_ListLogs` | L2 | ✔ | `Microsoft.ContainerInstance/containerGroups/containers/logs/read` | custom | none | control |
+| `McleCheckAssignIdentity` | L1 | ✔ | `Microsoft.ManagedIdentity/userAssignedIdentities/assign/action` | custom | none | control |
 | `invoke.delete` | L2 | ✔ | `none:anonymous ingress` | custom | none | data |
 | `invoke.deleteRoot` | L2 | ✔ | `none:anonymous ingress` | custom | none | data |
 | `invoke.get` | L2 | ✔ | `none:anonymous ingress` | custom | none | data |
