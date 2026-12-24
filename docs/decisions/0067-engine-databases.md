@@ -67,5 +67,5 @@ background and start again after a snapshot is loaded (RFC 0017).
 ## Verification
 
 SDK tests (boto3 and opensearch-py, latest and floor) run against a stand-in HTTP server and a
-stand-in container CLI. The real container test runs only in the `sidecars` CI job; it has not
-been run here.
+stand-in container CLI. The `sidecars` CI job runs an OpenSearch domain, a MemoryDB cluster and
+an Azure MySQL server in real containers.
