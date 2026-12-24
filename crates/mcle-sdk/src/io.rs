@@ -157,6 +157,45 @@ pub fn walk<'a>(root: &'a Value, path: &str) -> Vec<Found<'a>> {
     nodes
 }
 
+#[derive(Clone, Debug, PartialEq)]
+pub enum Body {
+    Empty,
+    Json(Value),
+    Text { content_type: String, data: String },
+    Bytes { content_type: String, data: Bytes },
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct OpOutput {
+    pub status: u16,
+    pub headers: Vec<(String, String)>,
+    pub body: Body,
+}
+
+impl OpOutput {
+    pub fn json(value: Value) -> Self {
+        Self::json_status(200, value)
+    }
+    pub fn json_status(status: u16, value: Value) -> Self {
+        OpOutput {
+            status,
+            headers: Vec::new(),
+            body: Body::Json(value),
+        }
+    }
+    pub fn empty(status: u16) -> Self {
+        OpOutput {
+            status,
+            headers: Vec::new(),
+            body: Body::Empty,
+        }
+    }
+    pub fn with_header(mut self, k: impl Into<String>, v: impl Into<String>) -> Self {
+        self.headers.push((k.into(), v.into()));
+        self
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -199,44 +238,5 @@ mod tests {
             vec![Some("query".into()), Some("body".into())]
         );
         assert_eq!(i.lookup_all("Targets[].RoleArn"), vec![None]);
-    }
-}
-
-#[derive(Clone, Debug, PartialEq)]
-pub enum Body {
-    Empty,
-    Json(Value),
-    Text { content_type: String, data: String },
-    Bytes { content_type: String, data: Bytes },
-}
-
-#[derive(Clone, Debug, PartialEq)]
-pub struct OpOutput {
-    pub status: u16,
-    pub headers: Vec<(String, String)>,
-    pub body: Body,
-}
-
-impl OpOutput {
-    pub fn json(value: Value) -> Self {
-        Self::json_status(200, value)
-    }
-    pub fn json_status(status: u16, value: Value) -> Self {
-        OpOutput {
-            status,
-            headers: Vec::new(),
-            body: Body::Json(value),
-        }
-    }
-    pub fn empty(status: u16) -> Self {
-        OpOutput {
-            status,
-            headers: Vec::new(),
-            body: Body::Empty,
-        }
-    }
-    pub fn with_header(mut self, k: impl Into<String>, v: impl Into<String>) -> Self {
-        self.headers.push((k.into(), v.into()));
-        self
     }
 }
