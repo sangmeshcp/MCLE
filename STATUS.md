@@ -150,7 +150,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [Context Based Restrictions](#ibm-cbr) | T1 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
 | ibm | [Cloudant](#ibm-cloudant) | T0 | custom | 24 | 0 | 0 | 24 | 0 | 24/24 |
 | ibm | [Cloud Databases](#ibm-clouddatabases) | T0 | custom | 25 | 0 | 2 | 23 | 0 | 25/25 |
-| ibm | [Code Engine](#ibm-codeengine) | T0 | custom | 30 | 0 | 0 | 30 | 0 | 30/30 |
+| ibm | [Code Engine](#ibm-codeengine) | T0 | custom | 34 | 0 | 0 | 34 | 0 | 34/34 |
 | ibm | [Container Registry](#ibm-containerregistry) | T0 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
 | ibm | [Cloud Object Storage](#ibm-cos) | T0 | custom | 30 | 0 | 4 | 26 | 0 | 30/30 |
 | ibm | [Cloud Object Storage Resource Configuration](#ibm-cosconfig) | T0 | custom | 2 | 0 | 1 | 1 | 0 | 2/2 |
@@ -10630,14 +10630,17 @@ Code Engine — `mcle-svc-ibm-codeengine` — spec `specs/ibm/api/codeengine.jso
 | `create_app` | L2 | ✔ | `codeengine.tenant.entities.create` | custom | none | control |
 | `create_function` | L2 | ✔ | `codeengine.tenant.entities.create` | custom | none | control |
 | `create_job` | L2 | ✔ | `codeengine.tenant.entities.create` | custom | none | control |
+| `create_job_run` | L2 | ✔ | `codeengine.tenant.entities.create` | custom | none | control |
 | `create_project` | L2 | ✔ | `codeengine.tenant.create` | custom | none | control |
 | `delete_app` | L2 | ✔ | `codeengine.tenant.entities.delete` | custom | none | control |
 | `delete_function` | L2 | ✔ | `codeengine.tenant.entities.delete` | custom | none | control |
 | `delete_job` | L2 | ✔ | `codeengine.tenant.entities.delete` | custom | none | control |
+| `delete_job_run` | L2 | ✔ | `codeengine.tenant.entities.delete` | custom | none | control |
 | `delete_project` | L2 | ✔ | `codeengine.tenant.delete` | custom | none | control |
 | `get_app` | L2 | ✔ | `codeengine.tenant.entities.read` | custom | none | control |
 | `get_function` | L2 | ✔ | `codeengine.tenant.entities.read` | custom | none | control |
 | `get_job` | L2 | ✔ | `codeengine.tenant.entities.read` | custom | none | control |
+| `get_job_run` | L2 | ✔ | `codeengine.tenant.entities.read` | custom | none | control |
 | `get_project` | L2 | ✔ | `codeengine.tenant.read` | custom | none | control |
 | `invoke_function_delete` | L2 | ✔ | `none:public-endpoint` | custom | none | data |
 | `invoke_function_delete_root` | L2 | ✔ | `none:public-endpoint` | custom | none | data |
@@ -10652,6 +10655,7 @@ Code Engine — `mcle-svc-ibm-codeengine` — spec `specs/ibm/api/codeengine.jso
 | `list_apps` | L2 | ✔ | `codeengine.tenant.entities.read` | custom | none | control |
 | `list_function_runtimes` | L2 | ✔ | `codeengine.tenant.list` | custom | none | control |
 | `list_functions` | L2 | ✔ | `codeengine.tenant.entities.read` | custom | none | control |
+| `list_job_runs` | L2 | ✔ | `codeengine.tenant.entities.read` | custom | none | control |
 | `list_jobs` | L2 | ✔ | `codeengine.tenant.entities.read` | custom | none | control |
 | `list_projects` | L2 | ✔ | `codeengine.tenant.list` | custom | none | control |
 | `update_app` | L2 | ✔ | `codeengine.tenant.entities.update` | custom | none | control |

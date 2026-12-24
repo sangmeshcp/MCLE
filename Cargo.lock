@@ -4160,12 +4160,14 @@ dependencies = [
  "base64 0.22.1",
  "bytes",
  "mcle-cloud-ibm",
+ "mcle-engine-compute",
  "mcle-runtime",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
  "serde_json",
  "tokio",
+ "tracing",
 ]
 
 [[package]]

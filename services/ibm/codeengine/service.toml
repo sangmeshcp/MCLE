@@ -3,7 +3,7 @@ cloud = "ibm"
 name = "codeengine"
 display = "Code Engine"
 tier = "T0"
-engines = ["crud"]
+engines = ["crud", "compute"]
 owners = ["@mcle/ibm"]
 facade = "custom"
 protocol = "ibmRest"
@@ -158,3 +158,19 @@ iam_action = "none:public-endpoint"
 custom = true
 level = "L2"
 plane = "data"
+
+[ops.create_job_run]
+custom = true
+level = "L2"
+
+[ops.list_job_runs]
+custom = true
+level = "L2"
+
+[ops.get_job_run]
+custom = true
+level = "L2"
+
+[ops.delete_job_run]
+custom = true
+level = "L2"
