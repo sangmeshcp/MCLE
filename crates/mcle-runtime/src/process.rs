@@ -1,4 +1,5 @@
-//! Process mode: handlers run under host interpreters, driven over the Lambda Runtime API.
+//! Warm workers driven over the Lambda Runtime API: pooling, timeouts, error documents and log
+//! capture. A [`Launcher`] starts the code; [`ProcessLauncher`] runs it under host interpreters.
 
 use bytes::Bytes;
 use sha2::{Digest, Sha256};
@@ -11,6 +12,83 @@ use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 use tokio::io::{AsyncBufReadExt, AsyncReadExt, AsyncWriteExt, BufReader};
 use tokio::net::{TcpListener, TcpStream};
 use tokio::sync::{mpsc, oneshot, watch};
+
+/// A stream the runtime's output is read from.
+pub(crate) type Output = Box<dyn tokio::io::AsyncRead + Unpin + Send>;
+
+/// The running code of one worker.
+#[async_trait::async_trait]
+pub(crate) trait Child: Send {
+    /// The exit status, once the code has gone.
+    async fn wait(&mut self) -> i32;
+    async fn kill(&mut self);
+}
+
+pub(crate) struct Launched {
+    /// Where the code polls the Runtime API.
+    pub api: TcpListener,
+    pub output: Vec<Output>,
+    pub child: Box<dyn Child>,
+}
+
+#[async_trait::async_trait]
+pub(crate) trait Launcher: Send + Sync {
+    /// Starts user code that polls the Runtime API.
+    async fn launch(&self, inv: &Invocation) -> Result<Launched, FnError>;
+}
+
+pub(crate) struct ProcessLauncher<'a>(pub &'a ProcessRuntime);
+
+struct Process(tokio::process::Child);
+
+#[async_trait::async_trait]
+impl Child for Process {
+    async fn wait(&mut self) -> i32 {
+        let status = self.0.wait().await;
+        status.ok().and_then(|s| s.code()).unwrap_or(-1)
+    }
+    async fn kill(&mut self) {
+        let _ = self.0.kill().await;
+    }
+}
+
+#[async_trait::async_trait]
+impl Launcher for ProcessLauncher<'_> {
+    async fn launch(&self, inv: &Invocation) -> Result<Launched, FnError> {
+        let dir = self.0.code_dir(inv).map_err(|e| {
+            FnError::new(
+                "InvalidZipFileException",
+                format!("Could not unzip uploaded file: {e}"),
+            )
+        })?;
+        let mut cmd = self.0.command(inv, &dir)?;
+        let listener = TcpListener::bind("127.0.0.1:0")
+            .await
+            .map_err(|e| FnError::internal(e.to_string()))?;
+        let addr = listener
+            .local_addr()
+            .map_err(|e| FnError::internal(e.to_string()))?;
+        cmd.env("AWS_LAMBDA_RUNTIME_API", addr.to_string());
+        let mut child = cmd.spawn().map_err(|e| {
+            FnError::new(
+                "Runtime.InvalidRuntime",
+                format!("Could not start {}: {e}", inv.runtime),
+            )
+        })?;
+        let output = [
+            child.stdout.take().map(|s| Box::new(s) as Output),
+            child.stderr.take().map(|s| Box::new(s) as Output),
+        ]
+        .into_iter()
+        .flatten()
+        .collect();
+        Ok(Launched {
+            api: listener,
+            output,
+            child: Box::new(Process(child)),
+        })
+    }
+}
 
 use crate::{zip, FnError, Invocation, Outcome};
 
@@ -202,41 +280,14 @@ impl ProcessRuntime {
         Ok(cmd)
     }
 
-    async fn spawn(&self, inv: &Invocation) -> Result<Arc<Worker>, FnError> {
-        let dir = self.code_dir(inv).map_err(|e| {
-            FnError::new(
-                "InvalidZipFileException",
-                format!("Could not unzip uploaded file: {e}"),
-            )
-        })?;
-        let mut cmd = self.command(inv, &dir)?;
-        let listener = TcpListener::bind("127.0.0.1:0")
-            .await
-            .map_err(|e| FnError::internal(e.to_string()))?;
-        let addr = listener
-            .local_addr()
-            .map_err(|e| FnError::internal(e.to_string()))?;
-        cmd.env("AWS_LAMBDA_RUNTIME_API", addr.to_string());
-        let mut child = cmd.spawn().map_err(|e| {
-            FnError::new(
-                "Runtime.InvalidRuntime",
-                format!("Could not start {}: {e}", inv.runtime),
-            )
-        })?;
+    async fn spawn(launcher: &dyn Launcher, inv: &Invocation) -> Result<Arc<Worker>, FnError> {
+        let Launched {
+            api,
+            output,
+            mut child,
+        } = launcher.launch(inv).await?;
         let shared = Arc::new(Shared::default());
-        for out in [
-            child
-                .stdout
-                .take()
-                .map(|s| Box::new(s) as Box<dyn tokio::io::AsyncRead + Unpin + Send>),
-            child
-                .stderr
-                .take()
-                .map(|s| Box::new(s) as Box<dyn tokio::io::AsyncRead + Unpin + Send>),
-        ]
-        .into_iter()
-        .flatten()
-        {
+        for out in output {
             let sh = shared.clone();
             tokio::spawn(async move {
                 let mut lines = BufReader::new(out).lines();
@@ -253,15 +304,15 @@ impl ProcessRuntime {
         let (kill_tx, kill_rx) = oneshot::channel::<()>();
         tokio::spawn(async move {
             tokio::select! {
-                s = child.wait() => { let _ = exit_tx.send(Some(s.ok().and_then(|s| s.code()).unwrap_or(-1))); }
-                _ = kill_rx => { let _ = child.kill().await; let _ = exit_tx.send(Some(-9)); }
+                code = child.wait() => { let _ = exit_tx.send(Some(code)); }
+                _ = kill_rx => { child.kill().await; let _ = exit_tx.send(Some(-9)); }
             }
         });
         let (jobs, rx) = mpsc::channel::<Job>(1);
         let rx = Arc::new(tokio::sync::Mutex::new(rx));
         let sh = shared.clone();
         let server = tokio::spawn(async move {
-            while let Ok((sock, _)) = listener.accept().await {
+            while let Ok((sock, _)) = api.accept().await {
                 tokio::spawn(serve(sock, rx.clone(), sh.clone()));
             }
         });
@@ -319,12 +370,16 @@ impl ProcessRuntime {
     }
 
     pub async fn invoke(&self, inv: &Invocation) -> Outcome {
+        self.invoke_with(&ProcessLauncher(self), inv).await
+    }
+
+    pub(crate) async fn invoke_with(&self, launcher: &dyn Launcher, inv: &Invocation) -> Outcome {
         let digest = config_digest(inv);
         let id = inv.request_id.clone();
         let start = Instant::now();
         let worker = match self.take_idle(inv, &digest) {
             Some(w) => w,
-            None => match self.spawn(inv).await {
+            None => match Self::spawn(launcher, inv).await {
                 Ok(w) => w,
                 Err(e) => return Outcome::failed(id, e, String::new(), start),
             },
