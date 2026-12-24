@@ -30,7 +30,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [DynamoDB Streams](#aws-dynamodbstreams) | T0 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
 | aws | [EC2](#aws-ec2) | T0 | custom | 869 | 793 | 0 | 76 | 0 | 869/869 |
 | aws | [Elastic Container Registry](#aws-ecr) | T0 | custom | 62 | 40 | 0 | 22 | 0 | 62/62 |
-| aws | [Elastic Container Service](#aws-ecs) | T0 | generic | 88 | 79 | 0 | 9 | 0 | 88/88 |
+| aws | [Elastic Container Service](#aws-ecs) | T0 | custom | 89 | 70 | 1 | 18 | 0 | 89/89 |
 | aws | [Elastic Kubernetes Service](#aws-eks) | T1 | custom | 70 | 29 | 0 | 41 | 0 | 70/70 |
 | aws | [ElastiCache](#aws-elasticache) | T0 | custom | 77 | 41 | 0 | 36 | 0 | 77/77 |
 | aws | [Elastic Load Balancing v2](#aws-elbv2) | T0 | custom | 51 | 28 | 0 | 23 | 0 | 51/51 |
@@ -74,7 +74,8 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Communication Services and Email Communication Services (control plane)](#azure-communication) | T2 | custom | 23 | 3 | 0 | 20 | 0 | 23/23 |
 | azure | [Azure virtual machines and managed disks (control plane)](#azure-compute) | T1 | custom | 38 | 16 | 22 | 0 | 0 | 38/38 |
 | azure | [Consumption budgets](#azure-consumption) | T2 | generic | 29 | 25 | 4 | 0 | 0 | 29/29 |
-| azure | [Container Apps and managed environments (control plane)](#azure-containerapps) | T1 | custom | 35 | 20 | 0 | 15 | 0 | 35/35 |
+| azure | [Container Apps and managed environments (control plane)](#azure-containerapps) | T1 | custom | 46 | 20 | 1 | 25 | 0 | 46/46 |
+| azure | [Container Instances](#azure-containerinstance) | T1 | custom | 21 | 0 | 1 | 20 | 0 | 21/21 |
 | azure | [Azure Kubernetes Service clusters (control plane)](#azure-containerservice) | T1 | custom | 69 | 50 | 0 | 19 | 0 | 69/69 |
 | azure | [Cosmos DB for NoSQL (data plane)](#azure-cosmosdata) | T0 | custom | 17 | 0 | 0 | 17 | 0 | 17/17 |
 | azure | [Azure Cosmos DB accounts, SQL databases and containers (control plane)](#azure-cosmosdb) | T0 | custom | 124 | 104 | 0 | 20 | 0 | 124/124 |
@@ -133,7 +134,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Parameter Manager](#gcp-parametermanager) | T0 | custom | 24 | 13 | 0 | 11 | 0 | 24/24 |
 | gcp | [Pub/Sub](#gcp-pubsub) | T0 | custom | 47 | 25 | 0 | 22 | 0 | 47/47 |
 | gcp | [Memorystore for Redis](#gcp-redis) | T0 | custom | 47 | 41 | 0 | 6 | 0 | 47/47 |
-| gcp | [Cloud Run](#gcp-run) | T0 | custom | 60 | 52 | 0 | 8 | 0 | 60/60 |
+| gcp | [Cloud Run](#gcp-run) | T0 | custom | 70 | 39 | 0 | 31 | 0 | 70/70 |
 | gcp | [Cloud Run Admin API v1](#gcp-runv1) | T0 | custom | 76 | 73 | 0 | 3 | 0 | 76/76 |
 | gcp | [Secret Manager](#gcp-secretmanager) | T0 | custom | 45 | 15 | 1 | 29 | 0 | 45/45 |
 | gcp | [Service Networking](#gcp-servicenetworking) | T1 | custom | 29 | 24 | 0 | 5 | 0 | 29/29 |
@@ -150,7 +151,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [Context Based Restrictions](#ibm-cbr) | T1 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
 | ibm | [Cloudant](#ibm-cloudant) | T0 | custom | 24 | 0 | 0 | 24 | 0 | 24/24 |
 | ibm | [Cloud Databases](#ibm-clouddatabases) | T0 | custom | 25 | 0 | 2 | 23 | 0 | 25/25 |
-| ibm | [Code Engine](#ibm-codeengine) | T0 | custom | 30 | 0 | 0 | 30 | 0 | 30/30 |
+| ibm | [Code Engine](#ibm-codeengine) | T0 | custom | 34 | 0 | 0 | 34 | 0 | 34/34 |
 | ibm | [Container Registry](#ibm-containerregistry) | T0 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
 | ibm | [Cloud Object Storage](#ibm-cos) | T0 | custom | 30 | 0 | 4 | 26 | 0 | 30/30 |
 | ibm | [Cloud Object Storage Resource Configuration](#ibm-cosconfig) | T0 | custom | 2 | 0 | 1 | 1 | 0 | 2/2 |
@@ -176,6 +177,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | oci | [Artifacts and Container Registry](#oci-artifacts) | T0 | custom | 9 | 0 | 1 | 8 | 0 | 9/9 |
 | oci | [Auth Service (X.509 federation)](#oci-auth) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
 | oci | [Kubernetes Engine](#oci-containerengine) | T1 | custom | 16 | 0 | 0 | 16 | 0 | 16/16 |
+| oci | [Container Instances](#oci-containerinstances) | T1 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
 | oci | [Core Services (Networking, Compute, Block Volume)](#oci-core) | T1 | custom | 120 | 0 | 0 | 120 | 0 | 120/120 |
 | oci | [Database](#oci-database) | T0 | custom | 8 | 0 | 0 | 8 | 0 | 8/8 |
 | oci | [DNS](#oci-dns) | T0 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
@@ -2456,7 +2458,7 @@ Elastic Container Service — `mcle-svc-aws-ecs` — spec `specs/aws/api/ecs.jso
 | `CreateDaemon` | L0 | — | `ecs:CreateDaemon` | — | none | control |
 | `CreateExpressGatewayService` | L0 | — | `ecs:CreateExpressGatewayService` | — | none | control |
 | `CreateGateway` | L0 | — | `ecs:CreateGateway` | — | none | control |
-| `CreateService` | L0 | — | `ecs:CreateService` | — | none | control |
+| `CreateService` | L2 | ✔ | `ecs:CreateService` | custom | none | control |
 | `CreateTaskSet` | L0 | — | `ecs:CreateTaskSet` | — | none | control |
 | `DeleteAccountSetting` | L0 | — | `ecs:DeleteAccountSetting` | — | none | control |
 | `DeleteAttributes` | L0 | — | `ecs:DeleteAttributes` | — | none | control |
@@ -2466,7 +2468,7 @@ Elastic Container Service — `mcle-svc-aws-ecs` — spec `specs/aws/api/ecs.jso
 | `DeleteDaemonTaskDefinition` | L0 | — | `ecs:DeleteDaemonTaskDefinition` | — | none | control |
 | `DeleteExpressGatewayService` | L0 | — | `ecs:DeleteExpressGatewayService` | — | none | control |
 | `DeleteGateway` | L0 | — | `ecs:DeleteGateway` | — | none | control |
-| `DeleteService` | L0 | — | `ecs:DeleteService` | — | none | control |
+| `DeleteService` | L2 | ✔ | `ecs:DeleteService` | custom | none | control |
 | `DeleteTaskDefinitions` | L0 | — | `ecs:DeleteTaskDefinitions` | — | none | control |
 | `DeleteTaskSet` | L0 | — | `ecs:DeleteTaskSet` | — | none | control |
 | `DeregisterContainerInstance` | L0 | — | `ecs:DeregisterContainerInstance` | — | none | control |
@@ -2484,10 +2486,10 @@ Elastic Container Service — `mcle-svc-aws-ecs` — spec `specs/aws/api/ecs.jso
 | `DescribeGatewayRoute` | L0 | — | `ecs:DescribeGatewayRoute` | — | none | control |
 | `DescribeServiceDeployments` | L0 | — | `ecs:DescribeServiceDeployments` | — | none | control |
 | `DescribeServiceRevisions` | L0 | — | `ecs:DescribeServiceRevisions` | — | none | control |
-| `DescribeServices` | L0 | — | `ecs:DescribeServices` | — | none | control |
+| `DescribeServices` | L2 | ✔ | `ecs:DescribeServices` | custom | none | control |
 | `DescribeTaskDefinition` | L2 | ✔ | `ecs:DescribeTaskDefinition` | task_definition:Read | none | control |
 | `DescribeTaskSets` | L0 | — | `ecs:DescribeTaskSets` | — | none | control |
-| `DescribeTasks` | L0 | — | `ecs:DescribeTasks` | — | none | control |
+| `DescribeTasks` | L2 | ✔ | `ecs:DescribeTasks` | custom | none | control |
 | `DisassociateGatewayFromCluster` | L0 | — | `ecs:DisassociateGatewayFromCluster` | — | none | control |
 | `DiscoverPollEndpoint` | L0 | — | `ecs:DiscoverPollEndpoint` | — | none | control |
 | `ExecuteCommand` | L0 | — | `ecs:ExecuteCommand` | — | none | control |
@@ -2503,12 +2505,13 @@ Elastic Container Service — `mcle-svc-aws-ecs` — spec `specs/aws/api/ecs.jso
 | `ListGatewayRoutes` | L0 | — | `ecs:ListGatewayRoutes` | — | none | control |
 | `ListGateways` | L0 | — | `ecs:ListGateways` | — | none | control |
 | `ListServiceDeployments` | L0 | — | `ecs:ListServiceDeployments` | — | none | control |
-| `ListServices` | L0 | — | `ecs:ListServices` | — | none | control |
+| `ListServices` | L2 | ✔ | `ecs:ListServices` | custom | none | control |
 | `ListServicesByNamespace` | L0 | — | `ecs:ListServicesByNamespace` | — | none | control |
 | `ListTagsForResource` | L2 | ✔ | `ecs:ListTagsForResource` | cluster:Read | none | control |
 | `ListTaskDefinitionFamilies` | L0 | — | `ecs:ListTaskDefinitionFamilies` | — | none | control |
 | `ListTaskDefinitions` | L2 | ✔ | `ecs:ListTaskDefinitions` | task_definition:List | none | control |
-| `ListTasks` | L0 | — | `ecs:ListTasks` | — | none | control |
+| `ListTasks` | L2 | ✔ | `ecs:ListTasks` | custom | none | control |
+| `McleCheckPassRole` | L1 | ✔ | `iam:PassRole` | custom | none | control |
 | `PutAccountSetting` | L0 | — | `ecs:PutAccountSetting` | — | none | control |
 | `PutAccountSettingDefault` | L0 | — | `ecs:PutAccountSettingDefault` | — | none | control |
 | `PutAttributes` | L0 | — | `ecs:PutAttributes` | — | none | control |
@@ -2516,10 +2519,10 @@ Elastic Container Service — `mcle-svc-aws-ecs` — spec `specs/aws/api/ecs.jso
 | `RegisterContainerInstance` | L0 | — | `ecs:RegisterContainerInstance` | — | none | control |
 | `RegisterDaemonTaskDefinition` | L0 | — | `ecs:RegisterDaemonTaskDefinition` | — | none | control |
 | `RegisterTaskDefinition` | L2 | ✔ | `ecs:RegisterTaskDefinition` | task_definition:Create | none | control |
-| `RunTask` | L0 | — | `ecs:RunTask` | — | none | control |
+| `RunTask` | L2 | ✔ | `ecs:RunTask` | custom | none | control |
 | `StartTask` | L0 | — | `ecs:StartTask` | — | none | control |
 | `StopServiceDeployment` | L0 | — | `ecs:StopServiceDeployment` | — | none | control |
-| `StopTask` | L0 | — | `ecs:StopTask` | — | none | control |
+| `StopTask` | L2 | ✔ | `ecs:StopTask` | custom | none | control |
 | `SubmitAttachmentStateChanges` | L0 | — | `ecs:SubmitAttachmentStateChanges` | — | none | control |
 | `SubmitContainerStateChange` | L0 | — | `ecs:SubmitContainerStateChange` | — | none | control |
 | `SubmitTaskStateChange` | L0 | — | `ecs:SubmitTaskStateChange` | — | none | control |
@@ -2533,7 +2536,7 @@ Elastic Container Service — `mcle-svc-aws-ecs` — spec `specs/aws/api/ecs.jso
 | `UpdateDaemon` | L0 | — | `ecs:UpdateDaemon` | — | none | control |
 | `UpdateExpressGatewayService` | L0 | — | `ecs:UpdateExpressGatewayService` | — | none | control |
 | `UpdateGateway` | L0 | — | `ecs:UpdateGateway` | — | none | control |
-| `UpdateService` | L0 | — | `ecs:UpdateService` | — | none | control |
+| `UpdateService` | L2 | ✔ | `ecs:UpdateService` | custom | none | control |
 | `UpdateServicePrimaryTaskSet` | L0 | — | `ecs:UpdateServicePrimaryTaskSet` | — | none | control |
 | `UpdateTaskProtection` | L0 | — | `ecs:UpdateTaskProtection` | — | none | control |
 | `UpdateTaskSet` | L0 | — | `ecs:UpdateTaskSet` | — | none | control |
@@ -5456,7 +5459,46 @@ Container Apps and managed environments (control plane) — `mcle-svc-azure-cont
 | `ManagedEnvironments_ListBySubscription` | L2 | ✔ | `Microsoft.App/managedEnvironments/read` | environment:List | none | control |
 | `ManagedEnvironments_ListWorkloadProfileStates` | L0 | — | `Microsoft.App/managedEnvironments/workloadProfileStates/read` | — | none | control |
 | `ManagedEnvironments_Update` | L2 | ✔ | `Microsoft.App/managedEnvironments/write` | environment:Update | update | control |
+| `McleCheckAssignIdentity` | L1 | ✔ | `Microsoft.ManagedIdentity/userAssignedIdentities/assign/action` | custom | none | control |
 | `Namespaces_CheckNameAvailability` | L0 | — | `Microsoft.App/managedEnvironments/checkNameAvailability/action` | — | none | control |
+| `invoke.delete` | L2 | ✔ | `none:anonymous ingress` | custom | none | data |
+| `invoke.deleteRoot` | L2 | ✔ | `none:anonymous ingress` | custom | none | data |
+| `invoke.get` | L2 | ✔ | `none:anonymous ingress` | custom | none | data |
+| `invoke.getRoot` | L2 | ✔ | `none:anonymous ingress` | custom | none | data |
+| `invoke.patch` | L2 | ✔ | `none:anonymous ingress` | custom | none | data |
+| `invoke.patchRoot` | L2 | ✔ | `none:anonymous ingress` | custom | none | data |
+| `invoke.post` | L2 | ✔ | `none:anonymous ingress` | custom | none | data |
+| `invoke.postRoot` | L2 | ✔ | `none:anonymous ingress` | custom | none | data |
+| `invoke.put` | L2 | ✔ | `none:anonymous ingress` | custom | none | data |
+| `invoke.putRoot` | L2 | ✔ | `none:anonymous ingress` | custom | none | data |
+
+### azure-containerinstance
+
+Container Instances — `mcle-svc-azure-containerinstance` — spec `specs/azure/api/containerinstance.json` (openapi, MCLE-authored excerpt (Microsoft.ContainerInstance 2023-05-01) @ 2023-05-01), protocol `arm`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `ContainerGroups_CreateOrUpdate` | L2 | ✔ | `Microsoft.ContainerInstance/containerGroups/write` | group:Upsert | none | control |
+| `ContainerGroups_Delete` | L2 | ✔ | `Microsoft.ContainerInstance/containerGroups/delete` | group:Delete | none | control |
+| `ContainerGroups_Get` | L2 | ✔ | `Microsoft.ContainerInstance/containerGroups/read` | group:Read | none | control |
+| `ContainerGroups_List` | L2 | ✔ | `Microsoft.ContainerInstance/containerGroups/read` | group:List | none | control |
+| `ContainerGroups_ListByResourceGroup` | L2 | ✔ | `Microsoft.ContainerInstance/containerGroups/read` | group:List | none | control |
+| `ContainerGroups_Restart` | L2 | ✔ | `Microsoft.ContainerInstance/containerGroups/restart/action` | custom | none | control |
+| `ContainerGroups_Start` | L2 | ✔ | `Microsoft.ContainerInstance/containerGroups/start/action` | custom | none | control |
+| `ContainerGroups_Stop` | L2 | ✔ | `Microsoft.ContainerInstance/containerGroups/stop/action` | custom | none | control |
+| `ContainerGroups_Update` | L2 | ✔ | `Microsoft.ContainerInstance/containerGroups/write` | group:Update | none | control |
+| `Containers_ListLogs` | L2 | ✔ | `Microsoft.ContainerInstance/containerGroups/containers/logs/read` | custom | none | control |
+| `McleCheckAssignIdentity` | L1 | ✔ | `Microsoft.ManagedIdentity/userAssignedIdentities/assign/action` | custom | none | control |
+| `invoke.delete` | L2 | ✔ | `none:anonymous ingress` | custom | none | data |
+| `invoke.deleteRoot` | L2 | ✔ | `none:anonymous ingress` | custom | none | data |
+| `invoke.get` | L2 | ✔ | `none:anonymous ingress` | custom | none | data |
+| `invoke.getRoot` | L2 | ✔ | `none:anonymous ingress` | custom | none | data |
+| `invoke.patch` | L2 | ✔ | `none:anonymous ingress` | custom | none | data |
+| `invoke.patchRoot` | L2 | ✔ | `none:anonymous ingress` | custom | none | data |
+| `invoke.post` | L2 | ✔ | `none:anonymous ingress` | custom | none | data |
+| `invoke.postRoot` | L2 | ✔ | `none:anonymous ingress` | custom | none | data |
+| `invoke.put` | L2 | ✔ | `none:anonymous ingress` | custom | none | data |
+| `invoke.putRoot` | L2 | ✔ | `none:anonymous ingress` | custom | none | data |
 
 ### azure-containerservice
 
@@ -9851,6 +9893,16 @@ Cloud Run — `mcle-svc-gcp-run` — spec `specs/gcp/api/run.v2.json` (discovery
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
+| `invoke.delete` | L2 | ✔ | `run.routes.invoke` | custom | none | data |
+| `invoke.deleteRoot` | L2 | ✔ | `run.routes.invoke` | custom | none | data |
+| `invoke.get` | L2 | ✔ | `run.routes.invoke` | custom | none | data |
+| `invoke.getRoot` | L2 | ✔ | `run.routes.invoke` | custom | none | data |
+| `invoke.patch` | L2 | ✔ | `run.routes.invoke` | custom | none | data |
+| `invoke.patchRoot` | L2 | ✔ | `run.routes.invoke` | custom | none | data |
+| `invoke.post` | L2 | ✔ | `run.routes.invoke` | custom | none | data |
+| `invoke.postRoot` | L2 | ✔ | `run.routes.invoke` | custom | none | data |
+| `invoke.put` | L2 | ✔ | `run.routes.invoke` | custom | none | data |
+| `invoke.putRoot` | L2 | ✔ | `run.routes.invoke` | custom | none | data |
 | `projects.locations.builds.submit` | L0 | — | `run.builds.submit` | — | none | control |
 | `projects.locations.exportImage` | L0 | — | `run.exportImage` | — | none | control |
 | `projects.locations.exportImageMetadata` | L0 | — | `run.exportImageMetadata` | — | none | control |
@@ -9866,22 +9918,22 @@ Cloud Run — `mcle-svc-gcp-run` — spec `specs/gcp/api/run.v2.json` (discovery
 | `projects.locations.instances.start` | L0 | — | `run.instances.start` | — | none | control |
 | `projects.locations.instances.stop` | L0 | — | `run.instances.stop` | — | none | control |
 | `projects.locations.instances.testIamPermissions` | L0 | — | `run.instances.testIamPermissions` | — | none | control |
-| `projects.locations.jobs.create` | L0 | — | `run.jobs.create` | — | none | control |
-| `projects.locations.jobs.delete` | L0 | — | `run.jobs.delete` | — | none | control |
-| `projects.locations.jobs.executions.cancel` | L0 | — | `run.executions.cancel` | — | none | control |
-| `projects.locations.jobs.executions.delete` | L0 | — | `run.executions.delete` | — | none | control |
+| `projects.locations.jobs.create` | L2 | ✔ | `run.jobs.create` | job:Create | none | control |
+| `projects.locations.jobs.delete` | L2 | ✔ | `run.jobs.delete` | job:Delete | none | control |
+| `projects.locations.jobs.executions.cancel` | L2 | ✔ | `run.executions.cancel` | custom | none | control |
+| `projects.locations.jobs.executions.delete` | L2 | ✔ | `run.executions.delete` | custom | none | control |
 | `projects.locations.jobs.executions.exportStatus` | L0 | — | `run.executions.exportStatus` | — | none | control |
-| `projects.locations.jobs.executions.get` | L0 | — | `run.executions.get` | — | none | control |
-| `projects.locations.jobs.executions.list` | L0 | — | `run.executions.list` | — | none | control |
+| `projects.locations.jobs.executions.get` | L2 | ✔ | `run.executions.get` | custom | none | control |
+| `projects.locations.jobs.executions.list` | L2 | ✔ | `run.executions.list` | custom | none | control |
 | `projects.locations.jobs.executions.tasks.get` | L0 | — | `run.tasks.get` | — | none | control |
 | `projects.locations.jobs.executions.tasks.list` | L0 | — | `run.tasks.list` | — | none | control |
-| `projects.locations.jobs.get` | L0 | — | `run.jobs.get` | — | none | control |
-| `projects.locations.jobs.getIamPolicy` | L0 | — | `run.jobs.getIamPolicy` | — | none | control |
-| `projects.locations.jobs.list` | L0 | — | `run.jobs.list` | — | none | control |
-| `projects.locations.jobs.patch` | L0 | — | `run.jobs.update` | — | none | control |
-| `projects.locations.jobs.run` | L0 | — | `run.jobs.run` | — | none | control |
-| `projects.locations.jobs.setIamPolicy` | L0 | — | `run.jobs.setIamPolicy` | — | none | control |
-| `projects.locations.jobs.testIamPermissions` | L0 | — | `run.jobs.testIamPermissions` | — | none | control |
+| `projects.locations.jobs.get` | L2 | ✔ | `run.jobs.get` | job:Read | none | control |
+| `projects.locations.jobs.getIamPolicy` | L2 | ✔ | `run.jobs.getIamPolicy` | custom | none | control |
+| `projects.locations.jobs.list` | L2 | ✔ | `run.jobs.list` | job:List | none | control |
+| `projects.locations.jobs.patch` | L2 | ✔ | `run.jobs.update` | job:Update | none | control |
+| `projects.locations.jobs.run` | L2 | ✔ | `run.jobs.run` | custom | none | control |
+| `projects.locations.jobs.setIamPolicy` | L2 | ✔ | `run.jobs.setIamPolicy` | custom | none | control |
+| `projects.locations.jobs.testIamPermissions` | L2 | ✔ | `none:testIamPermissions` | custom | none | control |
 | `projects.locations.operations.delete` | L0 | — | `run.operations.delete` | — | none | control |
 | `projects.locations.operations.get` | L0 | — | `run.operations.get` | — | none | control |
 | `projects.locations.operations.list` | L0 | — | `run.operations.list` | — | none | control |
@@ -10609,14 +10661,17 @@ Code Engine — `mcle-svc-ibm-codeengine` — spec `specs/ibm/api/codeengine.jso
 | `create_app` | L2 | ✔ | `codeengine.tenant.entities.create` | custom | none | control |
 | `create_function` | L2 | ✔ | `codeengine.tenant.entities.create` | custom | none | control |
 | `create_job` | L2 | ✔ | `codeengine.tenant.entities.create` | custom | none | control |
+| `create_job_run` | L2 | ✔ | `codeengine.tenant.entities.create` | custom | none | control |
 | `create_project` | L2 | ✔ | `codeengine.tenant.create` | custom | none | control |
 | `delete_app` | L2 | ✔ | `codeengine.tenant.entities.delete` | custom | none | control |
 | `delete_function` | L2 | ✔ | `codeengine.tenant.entities.delete` | custom | none | control |
 | `delete_job` | L2 | ✔ | `codeengine.tenant.entities.delete` | custom | none | control |
+| `delete_job_run` | L2 | ✔ | `codeengine.tenant.entities.delete` | custom | none | control |
 | `delete_project` | L2 | ✔ | `codeengine.tenant.delete` | custom | none | control |
 | `get_app` | L2 | ✔ | `codeengine.tenant.entities.read` | custom | none | control |
 | `get_function` | L2 | ✔ | `codeengine.tenant.entities.read` | custom | none | control |
 | `get_job` | L2 | ✔ | `codeengine.tenant.entities.read` | custom | none | control |
+| `get_job_run` | L2 | ✔ | `codeengine.tenant.entities.read` | custom | none | control |
 | `get_project` | L2 | ✔ | `codeengine.tenant.read` | custom | none | control |
 | `invoke_function_delete` | L2 | ✔ | `none:public-endpoint` | custom | none | data |
 | `invoke_function_delete_root` | L2 | ✔ | `none:public-endpoint` | custom | none | data |
@@ -10631,6 +10686,7 @@ Code Engine — `mcle-svc-ibm-codeengine` — spec `specs/ibm/api/codeengine.jso
 | `list_apps` | L2 | ✔ | `codeengine.tenant.entities.read` | custom | none | control |
 | `list_function_runtimes` | L2 | ✔ | `codeengine.tenant.list` | custom | none | control |
 | `list_functions` | L2 | ✔ | `codeengine.tenant.entities.read` | custom | none | control |
+| `list_job_runs` | L2 | ✔ | `codeengine.tenant.entities.read` | custom | none | control |
 | `list_jobs` | L2 | ✔ | `codeengine.tenant.entities.read` | custom | none | control |
 | `list_projects` | L2 | ✔ | `codeengine.tenant.list` | custom | none | control |
 | `update_app` | L2 | ✔ | `codeengine.tenant.entities.update` | custom | none | control |
@@ -11167,6 +11223,25 @@ Kubernetes Engine — `mcle-svc-oci-containerengine` — spec `specs/oci/api/con
 | `ListWorkRequestLogs` | L2 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
 | `UpdateCluster` | L2 | ✔ | `CLUSTER_UPDATE` | custom | none | control |
 | `UpdateNodePool` | L2 | ✔ | `CLUSTER_NODE_POOL_UPDATE` | custom | none | control |
+
+### oci-containerinstances
+
+Container Instances — `mcle-svc-oci-containerinstances` — spec `specs/oci/api/containerinstances.json` (openapi, MCLE-authored excerpt (OCI Container Instances API 20210415) @ 20210415), protocol `ociRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CreateContainerInstance` | L2 | ✔ | `COMPUTE_CONTAINER_INSTANCE_CREATE` | custom | none | control |
+| `DeleteContainerInstance` | L2 | ✔ | `COMPUTE_CONTAINER_INSTANCE_DELETE` | custom | none | control |
+| `GetContainer` | L2 | ✔ | `COMPUTE_CONTAINER_READ` | custom | none | control |
+| `GetContainerInstance` | L2 | ✔ | `COMPUTE_CONTAINER_INSTANCE_READ` | custom | none | control |
+| `GetWorkRequest` | L2 | ✔ | `COMPUTE_CONTAINER_INSTANCE_WORK_REQUEST_READ` | custom | none | control |
+| `ListContainerInstances` | L2 | ✔ | `COMPUTE_CONTAINER_INSTANCE_INSPECT` | custom | none | control |
+| `ListContainers` | L2 | ✔ | `COMPUTE_CONTAINER_INSPECT` | custom | none | control |
+| `RestartContainerInstance` | L2 | ✔ | `COMPUTE_CONTAINER_INSTANCE_UPDATE` | custom | none | control |
+| `RetrieveLogs` | L2 | ✔ | `COMPUTE_CONTAINER_READ` | custom | none | control |
+| `StartContainerInstance` | L2 | ✔ | `COMPUTE_CONTAINER_INSTANCE_UPDATE` | custom | none | control |
+| `StopContainerInstance` | L2 | ✔ | `COMPUTE_CONTAINER_INSTANCE_UPDATE` | custom | none | control |
+| `UpdateContainerInstance` | L2 | ✔ | `COMPUTE_CONTAINER_INSTANCE_UPDATE` | custom | none | control |
 
 ### oci-core
 

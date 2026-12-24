@@ -12,11 +12,11 @@ This page cannot list everything that is missing:
 
 | Cloud | Services | Operations | L0 | L1 |
 |---|---|---|---|---|
-| AWS | 52 | 4237 | 2948 | 4 |
-| Azure | 42 | 2154 | 1399 | 82 |
-| Google Cloud | 41 | 2921 | 2307 | 81 |
-| Oracle Cloud | 28 | 487 | 1 | 8 |
-| IBM Cloud | 27 | 446 | 0 | 37 |
+| AWS | 52 | 4238 | 2939 | 5 |
+| Azure | 43 | 2186 | 1399 | 84 |
+| Google Cloud | 41 | 2931 | 2294 | 81 |
+| Oracle Cloud | 29 | 499 | 1 | 8 |
+| IBM Cloud | 27 | 450 | 0 | 37 |
 
 ## AWS
 
@@ -122,7 +122,9 @@ This page cannot list everything that is missing:
 
 ### Elastic Container Service (`aws/ecs`)
 
-**L0** (79): `AssociateGatewayWithCluster`, `ContinueServiceDeployment`, `CreateCapacityProvider`, `CreateDaemon`, `CreateExpressGatewayService`, `CreateGateway`, `CreateService`, `CreateTaskSet`, `DeleteAccountSetting`, `DeleteAttributes`, `DeleteCapacityProvider`, `DeleteDaemon`, `DeleteDaemonTaskDefinition`, `DeleteExpressGatewayService`, `DeleteGateway`, `DeleteService`, `DeleteTaskDefinitions`, `DeleteTaskSet`, `DeregisterContainerInstance`, `DescribeCapacityProviders`, `DescribeContainerInstances`, `DescribeDaemon`, `DescribeDaemonDeployments`, `DescribeDaemonRevisions`, `DescribeDaemonTaskDefinition`, `DescribeExpressGatewayService`, `DescribeGateway`, `DescribeGatewayResources`, `DescribeGatewayRoute`, `DescribeServiceDeployments`, `DescribeServiceRevisions`, `DescribeServices`, `DescribeTaskSets`, `DescribeTasks`, `DisassociateGatewayFromCluster`, `DiscoverPollEndpoint`, `ExecuteCommand`, `GetTaskProtection`, `ListAccountSettings`, `ListAttributes`, `ListClusters`, `ListContainerInstances`, `ListDaemonDeployments`, `ListDaemonTaskDefinitions`, `ListDaemons`, `ListGatewayClusterAssociations`, `ListGatewayRoutes`, `ListGateways`, `ListServiceDeployments`, `ListServices`, `ListServicesByNamespace`, `ListTaskDefinitionFamilies`, `ListTasks`, `PutAccountSetting`, `PutAccountSettingDefault`, `PutAttributes`, `PutClusterCapacityProviders`, `RegisterContainerInstance`, `RegisterDaemonTaskDefinition`, `RunTask`, `StartTask`, `StopServiceDeployment`, `StopTask`, `SubmitAttachmentStateChanges`, `SubmitContainerStateChange`, `SubmitTaskStateChange`, `UntagResource`, `UpdateCapacityProvider`, `UpdateCluster`, `UpdateClusterSettings`, `UpdateContainerAgent`, `UpdateContainerInstancesState`, `UpdateDaemon`, `UpdateExpressGatewayService`, `UpdateGateway`, `UpdateService`, `UpdateServicePrimaryTaskSet`, `UpdateTaskProtection`, `UpdateTaskSet`
+**L1** (1): `McleCheckPassRole`
+
+**L0** (70): `AssociateGatewayWithCluster`, `ContinueServiceDeployment`, `CreateCapacityProvider`, `CreateDaemon`, `CreateExpressGatewayService`, `CreateGateway`, `CreateTaskSet`, `DeleteAccountSetting`, `DeleteAttributes`, `DeleteCapacityProvider`, `DeleteDaemon`, `DeleteDaemonTaskDefinition`, `DeleteExpressGatewayService`, `DeleteGateway`, `DeleteTaskDefinitions`, `DeleteTaskSet`, `DeregisterContainerInstance`, `DescribeCapacityProviders`, `DescribeContainerInstances`, `DescribeDaemon`, `DescribeDaemonDeployments`, `DescribeDaemonRevisions`, `DescribeDaemonTaskDefinition`, `DescribeExpressGatewayService`, `DescribeGateway`, `DescribeGatewayResources`, `DescribeGatewayRoute`, `DescribeServiceDeployments`, `DescribeServiceRevisions`, `DescribeTaskSets`, `DisassociateGatewayFromCluster`, `DiscoverPollEndpoint`, `ExecuteCommand`, `GetTaskProtection`, `ListAccountSettings`, `ListAttributes`, `ListClusters`, `ListContainerInstances`, `ListDaemonDeployments`, `ListDaemonTaskDefinitions`, `ListDaemons`, `ListGatewayClusterAssociations`, `ListGatewayRoutes`, `ListGateways`, `ListServiceDeployments`, `ListServicesByNamespace`, `ListTaskDefinitionFamilies`, `PutAccountSetting`, `PutAccountSettingDefault`, `PutAttributes`, `PutClusterCapacityProviders`, `RegisterContainerInstance`, `RegisterDaemonTaskDefinition`, `StartTask`, `StopServiceDeployment`, `SubmitAttachmentStateChanges`, `SubmitContainerStateChange`, `SubmitTaskStateChange`, `UntagResource`, `UpdateCapacityProvider`, `UpdateCluster`, `UpdateClusterSettings`, `UpdateContainerAgent`, `UpdateContainerInstancesState`, `UpdateDaemon`, `UpdateExpressGatewayService`, `UpdateGateway`, `UpdateServicePrimaryTaskSet`, `UpdateTaskProtection`, `UpdateTaskSet`
 
 ### Elastic Kubernetes Service (`aws/eks`)
 
@@ -370,7 +372,13 @@ This page cannot list everything that is missing:
 
 ### Container Apps and managed environments (control plane) (`azure/containerapps`)
 
+**L1** (1): `McleCheckAssignIdentity`
+
 **L0** (20): `Certificates_CreateOrUpdate`, `Certificates_Delete`, `Certificates_Get`, `Certificates_List`, `Certificates_Update`, `ContainerApps_GetAuthToken`, `ContainerApps_ListCustomHostNameAnalysis`, `ManagedCertificates_CreateOrUpdate`, `ManagedCertificates_Delete`, `ManagedCertificates_Get`, `ManagedCertificates_List`, `ManagedCertificates_Update`, `ManagedEnvironmentPrivateEndpointConnections_CreateOrUpdate`, `ManagedEnvironmentPrivateEndpointConnections_Delete`, `ManagedEnvironmentPrivateEndpointConnections_Get`, `ManagedEnvironmentPrivateEndpointConnections_List`, `ManagedEnvironmentPrivateLinkResources_List`, `ManagedEnvironments_GetAuthToken`, `ManagedEnvironments_ListWorkloadProfileStates`, `Namespaces_CheckNameAvailability`
+
+### Container Instances (`azure/containerinstance`)
+
+**L1** (1): `McleCheckAssignIdentity`
 
 ### Azure Kubernetes Service clusters (control plane) (`azure/containerservice`)
 
@@ -651,7 +659,7 @@ This page cannot list everything that is missing:
 
 ### Cloud Run (`gcp/run`)
 
-**L0** (52): `projects.locations.builds.submit`, `projects.locations.exportImage`, `projects.locations.exportImageMetadata`, `projects.locations.exportMetadata`, `projects.locations.exportProjectMetadata`, `projects.locations.instances.create`, `projects.locations.instances.delete`, `projects.locations.instances.get`, `projects.locations.instances.getIamPolicy`, `projects.locations.instances.list`, `projects.locations.instances.patch`, `projects.locations.instances.setIamPolicy`, `projects.locations.instances.start`, `projects.locations.instances.stop`, `projects.locations.instances.testIamPermissions`, `projects.locations.jobs.create`, `projects.locations.jobs.delete`, `projects.locations.jobs.executions.cancel`, `projects.locations.jobs.executions.delete`, `projects.locations.jobs.executions.exportStatus`, `projects.locations.jobs.executions.get`, `projects.locations.jobs.executions.list`, `projects.locations.jobs.executions.tasks.get`, `projects.locations.jobs.executions.tasks.list`, `projects.locations.jobs.get`, `projects.locations.jobs.getIamPolicy`, `projects.locations.jobs.list`, `projects.locations.jobs.patch`, `projects.locations.jobs.run`, `projects.locations.jobs.setIamPolicy`, `projects.locations.jobs.testIamPermissions`, `projects.locations.operations.delete`, `projects.locations.operations.get`, `projects.locations.operations.list`, `projects.locations.operations.wait`, `projects.locations.services.revisions.delete`, `projects.locations.services.revisions.exportStatus`, `projects.locations.services.revisions.get`, `projects.locations.services.revisions.list`, `projects.locations.sourceUploads.upload`, `projects.locations.sourceUploads.upload.media`, `projects.locations.workerPools.create`, `projects.locations.workerPools.delete`, `projects.locations.workerPools.get`, `projects.locations.workerPools.getIamPolicy`, `projects.locations.workerPools.list`, `projects.locations.workerPools.patch`, `projects.locations.workerPools.revisions.delete`, `projects.locations.workerPools.revisions.get`, `projects.locations.workerPools.revisions.list`, `projects.locations.workerPools.setIamPolicy`, `projects.locations.workerPools.testIamPermissions`
+**L0** (39): `projects.locations.builds.submit`, `projects.locations.exportImage`, `projects.locations.exportImageMetadata`, `projects.locations.exportMetadata`, `projects.locations.exportProjectMetadata`, `projects.locations.instances.create`, `projects.locations.instances.delete`, `projects.locations.instances.get`, `projects.locations.instances.getIamPolicy`, `projects.locations.instances.list`, `projects.locations.instances.patch`, `projects.locations.instances.setIamPolicy`, `projects.locations.instances.start`, `projects.locations.instances.stop`, `projects.locations.instances.testIamPermissions`, `projects.locations.jobs.executions.exportStatus`, `projects.locations.jobs.executions.tasks.get`, `projects.locations.jobs.executions.tasks.list`, `projects.locations.operations.delete`, `projects.locations.operations.get`, `projects.locations.operations.list`, `projects.locations.operations.wait`, `projects.locations.services.revisions.delete`, `projects.locations.services.revisions.exportStatus`, `projects.locations.services.revisions.get`, `projects.locations.services.revisions.list`, `projects.locations.sourceUploads.upload`, `projects.locations.sourceUploads.upload.media`, `projects.locations.workerPools.create`, `projects.locations.workerPools.delete`, `projects.locations.workerPools.get`, `projects.locations.workerPools.getIamPolicy`, `projects.locations.workerPools.list`, `projects.locations.workerPools.patch`, `projects.locations.workerPools.revisions.delete`, `projects.locations.workerPools.revisions.get`, `projects.locations.workerPools.revisions.list`, `projects.locations.workerPools.setIamPolicy`, `projects.locations.workerPools.testIamPermissions`
 
 ### Cloud Run Admin API v1 (`gcp/runv1`)
 

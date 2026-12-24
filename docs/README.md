@@ -27,6 +27,7 @@ The documentation is also published at <https://sangmeshcp.github.io/MCLE/>.
 | [Messaging and streaming](services/messaging.md) | Queues, topics, streams, Kafka and AMQP |
 | [Event connectors](services/connectors.md) | EventBridge Scheduler and other services that move events |
 | [Functions](services/functions.md) | Running function code and its triggers |
+| [Containers](services/containers.md) | Running container services and jobs |
 | [Secrets, keys and configuration](services/secrets.md) | Secret versions, real cryptography, configuration values |
 | [Databases](services/databases.md) | Document and key-value databases, relational databases, caches, Bigtable, Spanner and BigQuery |
 | [Email and SMS](services/mail.md) | Captured mail, the mailbox, SES |

@@ -77,6 +77,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("azure", "compute", "azure-compute"),
     ("azure", "consumption", "azure-consumption"),
     ("azure", "containerapps", "azure-containerapps"),
+    ("azure", "containerinstance", "azure-containerinstance"),
     ("azure", "containerservice", "azure-containerservice"),
     ("azure", "cosmosdata", "azure-cosmosdata"),
     ("azure", "cosmosdb", "azure-cosmosdb"),
@@ -178,6 +179,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("oci", "artifacts", "oci-artifacts"),
     ("oci", "auth", "oci-auth"),
     ("oci", "containerengine", "oci-containerengine"),
+    ("oci", "containerinstances", "oci-containerinstances"),
     ("oci", "core", "oci-core"),
     ("oci", "database", "oci-database"),
     ("oci", "dns", "oci-dns"),
@@ -390,6 +392,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "azure-containerapps")]
         p.services
             .push(mcle_svc_azure_containerapps::facade(host, &*adapter));
+        #[cfg(feature = "azure-containerinstance")]
+        p.services
+            .push(mcle_svc_azure_containerinstance::facade(host, &*adapter));
         #[cfg(feature = "azure-containerservice")]
         p.services
             .push(mcle_svc_azure_containerservice::facade(host, &*adapter));
@@ -693,6 +698,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "oci-containerengine")]
         p.services
             .push(mcle_svc_oci_containerengine::facade(host, &*adapter));
+        #[cfg(feature = "oci-containerinstances")]
+        p.services
+            .push(mcle_svc_oci_containerinstances::facade(host, &*adapter));
         #[cfg(feature = "oci-core")]
         p.services.push(mcle_svc_oci_core::facade(host, &*adapter));
         #[cfg(feature = "oci-database")]

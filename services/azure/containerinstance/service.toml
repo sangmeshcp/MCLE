@@ -1,0 +1,144 @@
+[service]
+cloud = "azure"
+name = "containerinstance"
+display = "Container Instances"
+tier = "T1"
+engines = ["crud", "compute"]
+owners = ["@mcle/azure"]
+facade = "custom"
+protocol = "arm"
+signing_name = "containerinstance"
+case_insensitive_paths = true
+
+[service.api]
+source = "MCLE-authored excerpt (Microsoft.ContainerInstance 2023-05-01)"
+format = "openapi"
+spec = "specs/azure/api/containerinstance.json"
+version = "2023-05-01"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[crud.resources.group]
+type = "Microsoft.ContainerInstance/containerGroups"
+
+[ops.ContainerGroups_CreateOrUpdate]
+crud = "group:upsert"
+level = "L2"
+
+[ops.ContainerGroups_Get]
+crud = "group:read"
+level = "L2"
+
+[ops.ContainerGroups_Update]
+crud = "group:update"
+level = "L2"
+
+[ops.ContainerGroups_Delete]
+crud = "group:delete"
+level = "L2"
+
+[ops.ContainerGroups_List]
+crud = "group:list"
+level = "L2"
+
+[ops.ContainerGroups_ListByResourceGroup]
+crud = "group:list"
+level = "L2"
+
+[ops.ContainerGroups_Start]
+custom = true
+level = "L2"
+
+[ops.ContainerGroups_Stop]
+custom = true
+level = "L2"
+
+[ops.ContainerGroups_Restart]
+custom = true
+level = "L2"
+
+[ops.Containers_ListLogs]
+custom = true
+level = "L2"
+
+[extra_ops.McleCheckAssignIdentity]
+method = "POST"
+path = "/_mcle-containerinstance/check-assign-identity"
+iam_action = "Microsoft.ManagedIdentity/userAssignedIdentities/assign/action"
+
+[ops.McleCheckAssignIdentity]
+resource = "template:{identityId}"
+custom = true
+level = "L1"
+
+[ops."invoke.get"]
+iam_action = "none:anonymous ingress"
+resource = "template:hosts/{host}"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops."invoke.getRoot"]
+iam_action = "none:anonymous ingress"
+resource = "template:hosts/{host}"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops."invoke.post"]
+iam_action = "none:anonymous ingress"
+resource = "template:hosts/{host}"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops."invoke.postRoot"]
+iam_action = "none:anonymous ingress"
+resource = "template:hosts/{host}"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops."invoke.put"]
+iam_action = "none:anonymous ingress"
+resource = "template:hosts/{host}"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops."invoke.putRoot"]
+iam_action = "none:anonymous ingress"
+resource = "template:hosts/{host}"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops."invoke.patch"]
+iam_action = "none:anonymous ingress"
+resource = "template:hosts/{host}"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops."invoke.patchRoot"]
+iam_action = "none:anonymous ingress"
+resource = "template:hosts/{host}"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops."invoke.delete"]
+iam_action = "none:anonymous ingress"
+resource = "template:hosts/{host}"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops."invoke.deleteRoot"]
+iam_action = "none:anonymous ingress"
+resource = "template:hosts/{host}"
+custom = true
+level = "L2"
+plane = "data"

@@ -1,0 +1,20 @@
+[package]
+name = "mcle-engine-compute"
+description = "MCLE engine: long-running containers and jobs, kept at their desired count (RFC 0009)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+async-trait.workspace = true
+bytes.workspace = true
+mcle-engine-registry.workspace = true
+mcle-runtime.workspace = true
+mcle-sdk.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+
+[lints]
+workspace = true

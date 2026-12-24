@@ -1,23 +1,18 @@
 //! Functions in containers (RFC 0009): images, and zip runtimes the host cannot run.
 //!
-//! Containers join a network of MCLE's own that has no route out. MCLE serves the Runtime API,
-//! and forwards to its gateway, on that network's gateway address, so nothing listens beyond
-//! the machine.
+//! What they share with other containers is in [`crate::net`].
 
 use crate::container::{self, CliBackend};
-use crate::process::{lock, Child, Launched, Launcher, Output, ProcessRuntime, Transport};
+use crate::net::ContainerHost;
+use crate::process::{Child, Launched, Launcher, Output, ProcessRuntime, Transport};
 use crate::{FnError, FunctionImage, ImageProtocol, Invocation};
-use mcle_sdk::traits::{ContainerSpec, ImageRef, Limits, Mount, Network, RegistryAuth};
-use mcle_sdk::SandboxId;
-use std::collections::{BTreeMap, HashMap};
-use std::net::{IpAddr, Ipv4Addr, SocketAddr};
+use mcle_sdk::traits::{ContainerSpec, ImageRef, Limits, Mount, Network};
+use std::collections::BTreeMap;
+use std::net::{IpAddr, Ipv4Addr};
 use std::path::{Path, PathBuf};
-use std::process::Stdio;
-use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
-use std::sync::{Arc, Mutex, RwLock};
+use std::sync::Arc;
 use std::time::Duration;
-use tokio::net::{TcpListener, TcpStream};
-use tokio::process::Command;
+use tokio::net::TcpListener;
 
 /// Runtimes with an AWS base image, as `(runtime, repository:tag)` under `public.ecr.aws`.
 const AWS_IMAGES: &[(&str, &str)] = &[
@@ -85,42 +80,12 @@ pub(crate) fn host_can_run(runtime: &str) -> bool {
     }
 }
 
-struct Net {
-    name: String,
-    gateway: IpAddr,
-    /// The port on the gateway address that reaches MCLE's gateway.
-    proxy: Option<u16>,
-    task: Option<tokio::task::JoinHandle<()>>,
-}
-
-#[derive(Default)]
-struct State {
-    /// Running containers: the pool key each was started for, and its address once known.
-    live: Mutex<HashMap<String, (String, Option<IpAddr>)>>,
-}
-
-impl State {
-    fn take(&self, id: &str) -> bool {
-        lock(&self.live).remove(id).is_some()
-    }
-
-    fn allows(&self, peer: IpAddr) -> bool {
-        lock(&self.live).values().any(|(_, ip)| *ip == Some(peer))
-    }
-}
-
 /// How this instance runs function containers. Present only with `--sidecars`.
 pub struct Containers {
-    backend: CliBackend,
-    egress: bool,
-    pull_never: bool,
+    host: Arc<ContainerHost>,
     aws_images: bool,
     images: BTreeMap<String, String>,
     start_timeout: Duration,
-    served: RwLock<Option<(SocketAddr, String)>>,
-    net: tokio::sync::Mutex<Option<Net>>,
-    state: Arc<State>,
-    closed: AtomicBool,
 }
 
 impl Containers {
@@ -152,18 +117,18 @@ impl Containers {
         let start_timeout = set("MCLE_SIDECAR_TIMEOUT")
             .and_then(|s| s.parse::<u64>().ok())
             .unwrap_or(60);
+        let backend = CliBackend::new(cli, std::process::id().to_string());
         Ok(Some(Containers {
-            backend: CliBackend::new(cli, std::process::id().to_string()),
-            egress,
-            pull_never,
+            host: Arc::new(ContainerHost::new(backend, egress, pull_never)),
             aws_images,
             images,
             start_timeout: Duration::from_secs(start_timeout.clamp(1, 3600)),
-            served: RwLock::default(),
-            net: Default::default(),
-            state: Default::default(),
-            closed: AtomicBool::new(false),
         }))
+    }
+
+    /// What function containers share with other workloads.
+    pub fn host(&self) -> &Arc<ContainerHost> {
+        &self.host
     }
 
     /// The image a zip function of `runtime` runs in, if the user named or enabled one.
@@ -175,276 +140,12 @@ impl Containers {
         self.aws_images
             .then(|| format!("public.ecr.aws/lambda/{tag}"))
     }
-
-    pub(crate) fn serving(&self, gateway: SocketAddr, public_base_url: &str) {
-        let mut gateway = gateway;
-        if gateway.ip().is_unspecified() {
-            gateway.set_ip(Ipv4Addr::LOCALHOST.into());
-        }
-        if let Ok(mut s) = self.served.write() {
-            *s = Some((gateway, public_base_url.trim_end_matches('/').to_string()));
-        }
-    }
-
-    pub(crate) async fn reap_orphans(&self) -> Result<(), String> {
-        container::reap(self.backend.cli(), self.backend.owner()).await
-    }
-
-    /// Removes the containers of a sandbox, or all of them.
-    pub(crate) fn forget(&self, sandbox: Option<&SandboxId>) {
-        let prefix = sandbox.map(|s| format!("{}|", s.0));
-        let ids: Vec<String> = {
-            let mut live = lock(&self.state.live);
-            let ids: Vec<String> = live
-                .iter()
-                .filter(|(_, (key, _))| prefix.as_deref().is_none_or(|p| key.starts_with(p)))
-                .map(|(id, _)| id.clone())
-                .collect();
-            for id in &ids {
-                live.remove(id);
-            }
-            ids
-        };
-        if ids.is_empty() {
-            return;
-        }
-        let cli = self.backend.cli().to_path_buf();
-        if let Ok(rt) = tokio::runtime::Handle::try_current() {
-            rt.spawn(async move { container::remove(&cli, &ids).await });
-        }
-    }
-
-    pub(crate) async fn shutdown(&self) {
-        self.closed.store(true, Ordering::SeqCst);
-        let ids: Vec<String> = lock(&self.state.live).drain().map(|(id, _)| id).collect();
-        if !ids.is_empty() {
-            container::remove(self.backend.cli(), &ids).await;
-        }
-        if let Some(net) = self.net.lock().await.take() {
-            if let Some(task) = &net.task {
-                task.abort();
-            }
-            let args = ["network", "rm", &net.name].map(String::from);
-            if let Err(e) = container::run(self.backend.cli(), &args).await {
-                tracing::warn!("removing the function network: {e}");
-            }
-        }
-    }
-
-    fn podman(&self) -> bool {
-        self.backend
-            .cli()
-            .file_name()
-            .is_some_and(|n| n.to_string_lossy().contains("podman"))
-    }
-
-    /// The network containers join, created on first use: its name, its gateway address and the
-    /// port there that reaches MCLE.
-    async fn network(&self) -> Result<(String, IpAddr, Option<u16>), String> {
-        let mut slot = self.net.lock().await;
-        if let Some(n) = &*slot {
-            return Ok((n.name.clone(), n.gateway, n.proxy));
-        }
-        // A stop takes the network under this lock, after it has set the flag.
-        if self.closed.load(Ordering::SeqCst) {
-            return Err("MCLE is stopping".into());
-        }
-        static NEXT: AtomicU64 = AtomicU64::new(0);
-        // The time keeps a reused process ID off a network an earlier run left behind.
-        let started = std::time::SystemTime::now()
-            .duration_since(std::time::UNIX_EPOCH)
-            .map(|d| d.as_secs())
-            .unwrap_or_default();
-        let name = format!(
-            "{}{}-{started:x}-{}",
-            container::NETWORK_PREFIX,
-            self.backend.owner(),
-            NEXT.fetch_add(1, Ordering::Relaxed)
-        );
-        let mut args: Vec<String> = vec!["network".into(), "create".into()];
-        args.extend(self.backend.labels());
-        if !self.egress {
-            args.push("--internal".into());
-        }
-        if !self.podman() {
-            // Functions reach MCLE, not each other.
-            args.push("--opt=com.docker.network.bridge.enable_icc=false".into());
-        }
-        args.push(name.clone());
-        let cli = self.backend.cli();
-        container::run(cli, &args).await?;
-        match self.listen(&name).await {
-            Ok(net) => {
-                let out = (net.name.clone(), net.gateway, net.proxy);
-                *slot = Some(net);
-                Ok(out)
-            }
-            Err(e) => {
-                let _ = container::run(cli, &["network", "rm", &name].map(String::from)).await;
-                Err(e)
-            }
-        }
-    }
-
-    async fn listen(&self, name: &str) -> Result<Net, String> {
-        let template = if self.podman() {
-            "{{range .Subnets}}{{.Gateway}} {{end}}"
-        } else {
-            "{{range .IPAM.Config}}{{.Gateway}} {{end}}"
-        };
-        let args = ["network", "inspect", "-f", template, name].map(String::from);
-        let out = container::run(self.backend.cli(), &args).await?;
-        let gateway = out
-            .split_whitespace()
-            .find_map(|a| a.parse::<IpAddr>().ok())
-            .filter(|a| !a.is_unspecified())
-            .ok_or(
-                "the container network has no gateway address, so containers on it cannot \
-                 reach MCLE; MCLE_CONTAINER_EGRESS=1 gives a network that has one",
-            )?;
-        let served = self.served.read().ok().and_then(|s| s.clone());
-        let unreachable = |e: std::io::Error| {
-            format!(
-                "cannot listen on the container network's gateway {gateway}: {e}. The CLI's \
-                 containers must run on this machine's own network (rootful Docker or Podman \
-                 on Linux)"
-            )
-        };
-        let listener = TcpListener::bind((gateway, 0)).await.map_err(unreachable)?;
-        let (proxy, task) = match served {
-            Some((to, _)) => {
-                let port = listener.local_addr().map_err(unreachable)?.port();
-                let state = self.state.clone();
-                let task = tokio::spawn(forward(listener, to, state));
-                (Some(port), Some(task))
-            }
-            None => (None, None),
-        };
-        Ok(Net {
-            name: name.to_string(),
-            gateway,
-            proxy,
-            task,
-        })
-    }
-
-    /// Points values that name MCLE's gateway at the address containers reach it by.
-    fn reachable(&self, value: &str, gateway: IpAddr, proxy: Option<u16>) -> String {
-        let served = self.served.read().ok().and_then(|s| s.clone());
-        let (Some((to, public)), Some(port)) = (served, proxy) else {
-            return value.to_string();
-        };
-        let inside = SocketAddr::new(gateway, port).to_string();
-        let local = ["localhost", "127.0.0.1", "[::1]"]
-            .iter()
-            .flat_map(|h| ["http", "https"].map(|s| format!("{s}://{h}:{}", to.port())));
-        for base in local.chain([public]) {
-            let Some(rest) = value.strip_prefix(base.as_str()) else {
-                continue;
-            };
-            if rest.is_empty() || rest.starts_with('/') {
-                let scheme = base.split("://").next().unwrap_or("http");
-                return format!("{scheme}://{inside}{rest}");
-            }
-        }
-        value.to_string()
-    }
-
-    /// Makes sure the daemon has the image, without any credential of the machine's user.
-    async fn pull(&self, image: &ImageRef) -> Result<(), String> {
-        let reference = &image.reference;
-        if !container::valid_image(reference) {
-            return Err(format!("`{reference}` is not an image reference"));
-        }
-        let cli = self.backend.cli();
-        // Images in MCLE's own registry are pulled every time, as a tag may have moved.
-        if image.auth.is_none() {
-            let args = ["image", "inspect", "-f", "{{.Id}}", reference].map(String::from);
-            if self.pull_never || container::run(cli, &args).await.is_ok() {
-                return Ok(());
-            }
-        }
-        let dir = container::scratch("mcle-pull").map_err(|e| e.to_string())?;
-        let pulled = async {
-            let config = pull_config(&dir, image.auth.as_ref(), reference)?;
-            let mut args = vec!["pull".to_string()];
-            if self.podman() && image.auth.is_some() {
-                args.push("--tls-verify=false".into());
-            }
-            args.push(reference.clone());
-            let env = [
-                ("DOCKER_CONFIG", dir.as_path()),
-                ("REGISTRY_AUTH_FILE", config.as_path()),
-            ];
-            container::run_env(cli, &args, &env).await
-        }
-        .await;
-        let _ = std::fs::remove_dir_all(&dir);
-        pulled.map(|_| ())
-    }
-}
-
-/// A CLI configuration holding only the credentials of this pull. Where the user's Docker
-/// points at another daemon, that choice is kept.
-fn pull_config(
-    dir: &Path,
-    auth: Option<&RegistryAuth>,
-    reference: &str,
-) -> Result<PathBuf, String> {
-    use base64::Engine as _;
-    let mut config = serde_json::Map::new();
-    let mut auths = serde_json::Map::new();
-    if let (Some(a), Some((registry, _))) = (auth, reference.split_once('/')) {
-        let pair = base64::engine::general_purpose::STANDARD
-            .encode(format!("{}:{}", a.username, a.password));
-        auths.insert(registry.to_string(), serde_json::json!({"auth": pair}));
-    }
-    config.insert("auths".into(), auths.into());
-    let own = std::env::var_os("DOCKER_CONFIG")
-        .map(PathBuf::from)
-        .or_else(|| std::env::var_os("HOME").map(|h| Path::new(&h).join(".docker")));
-    if let Some(own) = own {
-        let current = std::fs::read(own.join("config.json"))
-            .ok()
-            .and_then(|b| serde_json::from_slice::<serde_json::Value>(&b).ok())
-            .and_then(|v| v.get("currentContext").cloned());
-        if let Some(current) = current {
-            config.insert("currentContext".into(), current);
-            #[cfg(unix)]
-            std::os::unix::fs::symlink(own.join("contexts"), dir.join("contexts"))
-                .map_err(|e| e.to_string())?;
-        }
-    }
-    let path = dir.join("config.json");
-    let body = serde_json::Value::Object(config).to_string();
-    container::write_private(&path, body.as_bytes()).map_err(|e| e.to_string())?;
-    Ok(path)
-}
-
-/// Carries connections from containers to the gateway. Connections from anything else are
-/// dropped; a container may connect just before its address is known.
-async fn forward(listener: TcpListener, to: SocketAddr, state: Arc<State>) {
-    while let Ok((mut from, peer)) = listener.accept().await {
-        let state = state.clone();
-        tokio::spawn(async move {
-            for _ in 0..100 {
-                if state.allows(peer.ip()) {
-                    if let Ok(mut gateway) = TcpStream::connect(to).await {
-                        let _ = tokio::io::copy_bidirectional(&mut from, &mut gateway).await;
-                    }
-                    return;
-                }
-                tokio::time::sleep(Duration::from_millis(50)).await;
-            }
-        });
-    }
 }
 
 struct Running {
     id: String,
     ip: IpAddr,
-    backend: CliBackend,
-    state: Arc<State>,
+    host: Arc<ContainerHost>,
     /// Removed with the container.
     scratch: Option<PathBuf>,
     logs: Option<tokio::process::Child>,
@@ -453,8 +154,8 @@ struct Running {
 impl Running {
     async fn remove(&mut self) {
         // Not listed means a reset or a stop is already removing it.
-        if self.state.take(&self.id) {
-            container::remove(self.backend.cli(), std::slice::from_ref(&self.id)).await;
+        if self.host.take(&self.id) {
+            container::remove(self.host.backend().cli(), std::slice::from_ref(&self.id)).await;
         }
         if let Some(mut logs) = self.logs.take() {
             let _ = logs.kill().await;
@@ -468,16 +169,7 @@ impl Running {
 #[async_trait::async_trait]
 impl Child for Running {
     async fn wait(&mut self) -> i32 {
-        let args = ["wait".to_string(), self.id.clone()];
-        let code = Command::new(self.backend.cli())
-            .args(&args)
-            .stdin(Stdio::null())
-            .kill_on_drop(true)
-            .output()
-            .await
-            .ok()
-            .and_then(|o| String::from_utf8_lossy(&o.stdout).trim().parse().ok())
-            .unwrap_or(-1);
+        let code = self.host.backend().wait(&self.id).await;
         // Its output is read before it is removed.
         if let Some(mut logs) = self.logs.take() {
             let _ = tokio::time::timeout(Duration::from_secs(1), logs.wait()).await;
@@ -561,10 +253,11 @@ impl Launcher for ContainerLauncher<'_> {
                 }
             }
         };
-        c.pull(&zip.image).await.map_err(failed)?;
-        let (network, gateway, proxy) = c.network().await.map_err(failed)?;
+        let h = &c.host;
+        h.pull(&zip.image).await.map_err(failed)?;
+        let (network, gateway, proxy) = h.network().await.map_err(failed)?;
         for v in env.values_mut() {
-            *v = c.reachable(v, gateway, proxy);
+            *v = h.reachable(v, gateway, proxy);
         }
 
         let mut scratch = None;
@@ -613,11 +306,11 @@ impl Launcher for ContainerLauncher<'_> {
                 let _ = std::fs::remove_dir_all(d);
             }
         };
-        let id = match c.backend.start_local(&spec).await {
+        let id = match h.backend().start_local(&spec).await {
             Ok(id) => id,
             Err(e) => {
                 discard(&scratch);
-                let hint = if c.pull_never {
+                let hint = if h.pull_never() {
                     " (MCLE_IMAGE_PULL=never: the image must already be present)"
                 } else {
                     ""
@@ -625,40 +318,31 @@ impl Launcher for ContainerLauncher<'_> {
                 return Err(failed(format!("{e}{hint}")));
             }
         };
-        lock(&c.state.live).insert(id.clone(), (inv.function.clone(), None));
+        h.register(&id, &inv.function);
         let mut running = Running {
             id: id.clone(),
             ip: Ipv4Addr::UNSPECIFIED.into(),
-            backend: c.backend.clone(),
-            state: c.state.clone(),
+            host: h.clone(),
             scratch: scratch.clone(),
             logs: None,
         };
         // A stop that began while the container was starting did not see it.
-        if c.closed.load(Ordering::SeqCst) {
+        if h.closed() {
             running.remove().await;
             return Err(failed("MCLE is stopping"));
         }
-        match c.backend.address(&id).await {
+        match h.backend().address(&id).await {
             Ok(ip) => {
                 running.ip = ip;
-                if let Some(entry) = lock(&c.state.live).get_mut(&id) {
-                    entry.1 = Some(ip);
-                }
+                h.set_address(&id, ip);
             }
             Err(e) => {
-                let logs = c.backend.output(&id, 20).await.unwrap_or_default();
+                let logs = h.backend().output(&id, 20).await.unwrap_or_default();
                 running.remove().await;
                 return Err(failed(format!("{e}. {}", logs.trim())));
             }
         }
-        let followed = Command::new(c.backend.cli())
-            .args(["logs", "-f", &id])
-            .stdin(Stdio::null())
-            .stdout(Stdio::piped())
-            .stderr(Stdio::piped())
-            .kill_on_drop(true)
-            .spawn();
+        let followed = h.backend().follow(&id);
         let mut logs = match followed {
             Ok(logs) => logs,
             Err(e) => {

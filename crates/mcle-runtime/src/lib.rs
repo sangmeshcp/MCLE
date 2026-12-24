@@ -6,6 +6,7 @@ mod fnproto;
 pub mod http;
 mod inspect;
 mod launch;
+mod net;
 mod process;
 mod redact;
 pub mod zip;
@@ -21,6 +22,7 @@ use std::time::{Duration, Instant};
 
 pub use inspect::Origin;
 pub use launch::Containers;
+pub use net::ContainerHost;
 pub use process::ProcessRuntime;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -398,14 +400,14 @@ impl Functions {
     /// Where the gateway serves, so containers can be given an address that reaches it.
     pub fn serving(&self, gateway: SocketAddr, public_base_url: &str) {
         if let Some(c) = &self.containers {
-            c.serving(gateway, public_base_url);
+            c.host().serving(gateway, public_base_url);
         }
     }
 
     /// Removes the containers and networks a process that no longer runs left behind.
     pub async fn reap_orphans(&self) -> Result<(), String> {
         match &self.containers {
-            Some(c) => c.reap_orphans().await,
+            Some(c) => c.host().reap_orphans().await,
             None => Ok(()),
         }
     }
@@ -442,7 +444,7 @@ impl Functions {
             t.clear();
         }
         if let Some(c) = &self.containers {
-            c.shutdown().await;
+            c.host().shutdown().await;
         }
         self.process.stop().await;
     }

@@ -1,0 +1,84 @@
+{
+ "kind": "discovery#restDescription",
+ "x-mcle-excerpt": "MCLE-authored excerpt: a service's own URL serves user code, not a Google API, so no upstream document describes it. Hosts follow cloud.google.com/run/docs (https://<service>-<hash>.<region>.run.app).",
+ "name": "run",
+ "version": "v2",
+ "rootUrl": "https://run.googleapis.com/",
+ "servicePath": "",
+ "resources": {
+  "invoke": {
+   "methods": {
+    "get": {
+     "id": "run.invoke.get",
+     "httpMethod": "GET",
+     "flatPath": "{path+}",
+     "path": "{+path}",
+     "description": "Calls the service addressed by the request host."
+    },
+    "getRoot": {
+     "id": "run.invoke.getRoot",
+     "httpMethod": "GET",
+     "flatPath": "",
+     "path": "",
+     "description": "Calls the service addressed by the request host."
+    },
+    "post": {
+     "id": "run.invoke.post",
+     "httpMethod": "POST",
+     "flatPath": "{path+}",
+     "path": "{+path}",
+     "description": "Calls the service addressed by the request host."
+    },
+    "postRoot": {
+     "id": "run.invoke.postRoot",
+     "httpMethod": "POST",
+     "flatPath": "",
+     "path": "",
+     "description": "Calls the service addressed by the request host."
+    },
+    "put": {
+     "id": "run.invoke.put",
+     "httpMethod": "PUT",
+     "flatPath": "{path+}",
+     "path": "{+path}",
+     "description": "Calls the service addressed by the request host."
+    },
+    "putRoot": {
+     "id": "run.invoke.putRoot",
+     "httpMethod": "PUT",
+     "flatPath": "",
+     "path": "",
+     "description": "Calls the service addressed by the request host."
+    },
+    "patch": {
+     "id": "run.invoke.patch",
+     "httpMethod": "PATCH",
+     "flatPath": "{path+}",
+     "path": "{+path}",
+     "description": "Calls the service addressed by the request host."
+    },
+    "patchRoot": {
+     "id": "run.invoke.patchRoot",
+     "httpMethod": "PATCH",
+     "flatPath": "",
+     "path": "",
+     "description": "Calls the service addressed by the request host."
+    },
+    "delete": {
+     "id": "run.invoke.delete",
+     "httpMethod": "DELETE",
+     "flatPath": "{path+}",
+     "path": "{+path}",
+     "description": "Calls the service addressed by the request host."
+    },
+    "deleteRoot": {
+     "id": "run.invoke.deleteRoot",
+     "httpMethod": "DELETE",
+     "flatPath": "",
+     "path": "",
+     "description": "Calls the service addressed by the request host."
+    }
+   }
+  }
+ }
+}

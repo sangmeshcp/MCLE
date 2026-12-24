@@ -3,9 +3,9 @@ cloud = "aws"
 name = "ecs"
 display = "Elastic Container Service"
 tier = "T0"
-engines = ["crud"]
+engines = ["crud", "compute"]
 owners = ["@mcle/aws"]
-facade = "generic"
+facade = "custom"
 
 [service.api]
 source = "aws/api-models-aws@94d1c4f606b1c030d04410d6615f4d2f3afff085"
@@ -96,7 +96,9 @@ crud = "task_definition:list"
 level = "L2"
 
 [ops.RunTask]
+custom = true
 resource = "template:task-definition/{taskDefinition}"
+level = "L2"
 permissions = [
   { action = "ecs:RunTask" },
   { action = "iam:PassRole", resource = "{overrides.taskRoleArn}", check = "if-sent", context = { "iam:PassedToService" = "ecs-tasks.amazonaws.com" } },
@@ -110,3 +112,65 @@ permissions = [
   { action = "iam:PassRole", resource = "{overrides.taskRoleArn}", check = "if-sent", context = { "iam:PassedToService" = "ecs-tasks.amazonaws.com" } },
   { action = "iam:PassRole", resource = "{overrides.executionRoleArn}", check = "if-sent", context = { "iam:PassedToService" = "ecs-tasks.amazonaws.com" } },
 ]
+
+[ops.StopTask]
+custom = true
+resource = "template:task/{cluster}/{task}"
+level = "L2"
+
+[ops.DescribeTasks]
+custom = true
+resource = "template:task/{cluster}/*"
+permissions = [
+  { action = "ecs:DescribeTasks", resource = "task/{cluster}/{tasks[]}" },
+]
+level = "L2"
+
+[ops.ListTasks]
+custom = true
+level = "L2"
+
+[ops.CreateService]
+custom = true
+resource = "template:service/{cluster}/{serviceName}"
+permissions = [
+  { action = "ecs:CreateService" },
+]
+level = "L2"
+
+[ops.UpdateService]
+custom = true
+resource = "template:service/{cluster}/{service}"
+level = "L2"
+
+[ops.DeleteService]
+custom = true
+resource = "template:service/{cluster}/{service}"
+level = "L2"
+
+[ops.DescribeServices]
+custom = true
+resource = "template:service/{cluster}/*"
+permissions = [
+  { action = "ecs:DescribeServices", resource = "service/{cluster}/{services[]}" },
+]
+level = "L2"
+
+[ops.ListServices]
+custom = true
+level = "L2"
+
+# Not an AWS operation: ECS asks through it whether the caller may pass a role that the request
+# does not name itself, such as one a stored task definition holds.
+[extra_ops.McleCheckPassRole]
+method = "POST"
+path = "/_mcle-ecs/check-pass-role"
+iam_action = "iam:PassRole"
+
+[ops.McleCheckPassRole]
+custom = true
+resource = "template:{RoleArn}"
+permissions = [
+  { action = "iam:PassRole", resource = "{RoleArn}", context = { "iam:PassedToService" = "ecs-tasks.amazonaws.com" } },
+]
+level = "L1"

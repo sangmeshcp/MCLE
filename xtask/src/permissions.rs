@@ -170,8 +170,9 @@ fn permission(
         match input {
             Some(Input::Smithy(input)) => path(shapes, input, protocol, key)?,
             Some(Input::Discovery(document, method)) => discovery_path(document, method, key)?,
-            // A gRPC-only op has no spec here to read; only a plain field name is taken.
-            None if protocol.starts_with("gcp") && !key.contains(['.', '[', '{']) => {}
+            // A gRPC-only op, or one MCLE added itself, has no spec here to read; only a plain
+            // field name is taken.
+            None if !key.contains(['.', '[', '{']) => {}
             None => {
                 return Err("paths can only be checked against a smithy or Discovery spec".into())
             }

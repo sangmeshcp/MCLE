@@ -232,6 +232,8 @@ jobs:
       - run: pytest tests/sdk/test_dbserver.py tests/sdk/test_gcp_bigtable.py tests/sdk/test_gcp_spanner.py tests/sdk/test_gcp_bigquery_queries.py -q
       # Function containers (RFC 0009): images, zip runtimes and the Fn contract.
       - run: pytest tests/sdk/test_containers.py -q
+      # Container workloads of every cloud (RFC 0009).
+      - run: pytest tests/sdk/test_compute_real.py -q
 
   # Terraform fixtures (DESIGN.md §19.1 P1 exit). Providers come from the public registry.
   terraform:

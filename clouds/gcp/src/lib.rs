@@ -123,7 +123,7 @@ fn mount(mut head: RequestHead) -> RequestHead {
 static RULES: &[DetectionRule] = &[
     DetectionRule::PathPrefix(MOUNT_PREFIX),
     DetectionRule::HostContains("googleapis"),
-    DetectionRule::HostSuffix(".a.run.app"),
+    DetectionRule::HostSuffix(".run.app"),
     DetectionRule::HostSuffix(".cloudfunctions.net"),
     DetectionRule::Header("x-goog-api-client"),
     DetectionRule::PathPrefix("/v1/projects/"),
@@ -202,7 +202,7 @@ fn opaque_body(head: &RequestHead) -> bool {
         &head.host
     };
     let host = host.split(':').next().unwrap_or(host);
-    host.ends_with(".a.run.app")
+    host.ends_with(".run.app")
         || host.ends_with(".cloudfunctions.net")
         || head
             .path
@@ -221,6 +221,10 @@ pub fn api_host(head: &RequestHead) -> Option<&str> {
     // Function endpoints are served by Cloud Functions.
     if host.ends_with(".a.run.app") || host.ends_with(".cloudfunctions.net") {
         return Some("cloudfunctions");
+    }
+    // A Cloud Run service's own URL.
+    if host.ends_with(".run.app") {
+        return Some("run");
     }
     if head.header("metadata-flavor").is_some() || host == "metadata.google.internal" {
         return Some("metadata");

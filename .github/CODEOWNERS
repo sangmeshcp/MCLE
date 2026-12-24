@@ -69,6 +69,7 @@
 /services/azure/compute/ @mcle/azure
 /services/azure/consumption/ @mcle/azure
 /services/azure/containerapps/ @mcle/azure
+/services/azure/containerinstance/ @mcle/azure
 /services/azure/containerservice/ @mcle/azure
 /services/azure/cosmosdata/ @mcle/azure
 /services/azure/cosmosdb/ @mcle/azure
@@ -170,6 +171,7 @@
 /services/oci/artifacts/ @mcle/oci
 /services/oci/auth/ @mcle/oci
 /services/oci/containerengine/ @mcle/oci
+/services/oci/containerinstances/ @mcle/oci
 /services/oci/core/ @mcle/oci
 /services/oci/database/ @mcle/oci
 /services/oci/dns/ @mcle/oci

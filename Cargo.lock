@@ -1293,6 +1293,7 @@ dependencies = [
  "mcle-svc-azure-compute",
  "mcle-svc-azure-consumption",
  "mcle-svc-azure-containerapps",
+ "mcle-svc-azure-containerinstance",
  "mcle-svc-azure-containerservice",
  "mcle-svc-azure-cosmosdata",
  "mcle-svc-azure-cosmosdb",
@@ -1394,6 +1395,7 @@ dependencies = [
  "mcle-svc-oci-artifacts",
  "mcle-svc-oci-auth",
  "mcle-svc-oci-containerengine",
+ "mcle-svc-oci-containerinstances",
  "mcle-svc-oci-core",
  "mcle-svc-oci-database",
  "mcle-svc-oci-dns",
@@ -1610,6 +1612,20 @@ dependencies = [
  "sha2 0.10.9",
  "time",
  "tokio",
+]
+
+[[package]]
+name = "mcle-engine-compute"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "bytes",
+ "mcle-engine-registry",
+ "mcle-runtime",
+ "mcle-sdk",
+ "serde_json",
+ "tokio",
+ "tracing",
 ]
 
 [[package]]
@@ -2281,12 +2297,14 @@ version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-aws",
+ "mcle-engine-compute",
  "mcle-engine-crud",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
  "serde_json",
  "tokio",
+ "tracing",
 ]
 
 [[package]]
@@ -2394,6 +2412,7 @@ dependencies = [
  "async-trait",
  "bytes",
  "mcle-cloud-aws",
+ "mcle-engine-compute",
  "mcle-engine-crud",
  "mcle-runtime",
  "mcle-sdk",
@@ -2976,12 +2995,30 @@ version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-azure",
+ "mcle-engine-compute",
  "mcle-engine-crud",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
  "serde_json",
  "tokio",
+ "tracing",
+]
+
+[[package]]
+name = "mcle-svc-azure-containerinstance"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-azure",
+ "mcle-engine-compute",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tracing",
 ]
 
 [[package]]
@@ -3883,12 +3920,15 @@ version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-gcp",
+ "mcle-engine-compute",
  "mcle-engine-crud",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
  "serde_json",
+ "time",
  "tokio",
+ "tracing",
 ]
 
 [[package]]
@@ -4138,12 +4178,14 @@ dependencies = [
  "base64 0.22.1",
  "bytes",
  "mcle-cloud-ibm",
+ "mcle-engine-compute",
  "mcle-runtime",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
  "serde_json",
  "tokio",
+ "tracing",
 ]
 
 [[package]]
@@ -4488,6 +4530,22 @@ dependencies = [
  "serde",
  "serde_json",
  "tokio",
+]
+
+[[package]]
+name = "mcle-svc-oci-containerinstances"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-oci",
+ "mcle-engine-compute",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tracing",
 ]
 
 [[package]]

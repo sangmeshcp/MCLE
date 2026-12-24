@@ -10,7 +10,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     name: "codeengine",
     display: "Code Engine",
     tier: Tier::T0,
-    engines: &["crud"],
+    engines: &["crud", "compute"],
     protocol: "ibmRest",
     signing_name: "codeengine",
 };
@@ -20,36 +20,40 @@ pub mod op {
     pub const CREATE_APP: OpId = OpId(0);
     pub const CREATE_FUNCTION: OpId = OpId(1);
     pub const CREATE_JOB: OpId = OpId(2);
-    pub const CREATE_PROJECT: OpId = OpId(3);
-    pub const DELETE_APP: OpId = OpId(4);
-    pub const DELETE_FUNCTION: OpId = OpId(5);
-    pub const DELETE_JOB: OpId = OpId(6);
-    pub const DELETE_PROJECT: OpId = OpId(7);
-    pub const GET_APP: OpId = OpId(8);
-    pub const GET_FUNCTION: OpId = OpId(9);
-    pub const GET_JOB: OpId = OpId(10);
-    pub const GET_PROJECT: OpId = OpId(11);
-    pub const INVOKE_FUNCTION_DELETE: OpId = OpId(12);
-    pub const INVOKE_FUNCTION_DELETE_ROOT: OpId = OpId(13);
-    pub const INVOKE_FUNCTION_GET: OpId = OpId(14);
-    pub const INVOKE_FUNCTION_GET_ROOT: OpId = OpId(15);
-    pub const INVOKE_FUNCTION_PATCH: OpId = OpId(16);
-    pub const INVOKE_FUNCTION_PATCH_ROOT: OpId = OpId(17);
-    pub const INVOKE_FUNCTION_POST: OpId = OpId(18);
-    pub const INVOKE_FUNCTION_POST_ROOT: OpId = OpId(19);
-    pub const INVOKE_FUNCTION_PUT: OpId = OpId(20);
-    pub const INVOKE_FUNCTION_PUT_ROOT: OpId = OpId(21);
-    pub const LIST_APPS: OpId = OpId(22);
-    pub const LIST_FUNCTION_RUNTIMES: OpId = OpId(23);
-    pub const LIST_FUNCTIONS: OpId = OpId(24);
-    pub const LIST_JOBS: OpId = OpId(25);
-    pub const LIST_PROJECTS: OpId = OpId(26);
-    pub const UPDATE_APP: OpId = OpId(27);
-    pub const UPDATE_FUNCTION: OpId = OpId(28);
-    pub const UPDATE_JOB: OpId = OpId(29);
+    pub const CREATE_JOB_RUN: OpId = OpId(3);
+    pub const CREATE_PROJECT: OpId = OpId(4);
+    pub const DELETE_APP: OpId = OpId(5);
+    pub const DELETE_FUNCTION: OpId = OpId(6);
+    pub const DELETE_JOB: OpId = OpId(7);
+    pub const DELETE_JOB_RUN: OpId = OpId(8);
+    pub const DELETE_PROJECT: OpId = OpId(9);
+    pub const GET_APP: OpId = OpId(10);
+    pub const GET_FUNCTION: OpId = OpId(11);
+    pub const GET_JOB: OpId = OpId(12);
+    pub const GET_JOB_RUN: OpId = OpId(13);
+    pub const GET_PROJECT: OpId = OpId(14);
+    pub const INVOKE_FUNCTION_DELETE: OpId = OpId(15);
+    pub const INVOKE_FUNCTION_DELETE_ROOT: OpId = OpId(16);
+    pub const INVOKE_FUNCTION_GET: OpId = OpId(17);
+    pub const INVOKE_FUNCTION_GET_ROOT: OpId = OpId(18);
+    pub const INVOKE_FUNCTION_PATCH: OpId = OpId(19);
+    pub const INVOKE_FUNCTION_PATCH_ROOT: OpId = OpId(20);
+    pub const INVOKE_FUNCTION_POST: OpId = OpId(21);
+    pub const INVOKE_FUNCTION_POST_ROOT: OpId = OpId(22);
+    pub const INVOKE_FUNCTION_PUT: OpId = OpId(23);
+    pub const INVOKE_FUNCTION_PUT_ROOT: OpId = OpId(24);
+    pub const LIST_APPS: OpId = OpId(25);
+    pub const LIST_FUNCTION_RUNTIMES: OpId = OpId(26);
+    pub const LIST_FUNCTIONS: OpId = OpId(27);
+    pub const LIST_JOB_RUNS: OpId = OpId(28);
+    pub const LIST_JOBS: OpId = OpId(29);
+    pub const LIST_PROJECTS: OpId = OpId(30);
+    pub const UPDATE_APP: OpId = OpId(31);
+    pub const UPDATE_FUNCTION: OpId = OpId(32);
+    pub const UPDATE_JOB: OpId = OpId(33);
 }
 
-pub static OPS: [OpMeta; 30] = [
+pub static OPS: [OpMeta; 34] = [
     OpMeta {
         name: "create_app",
         iam_action: IamAction("codeengine.tenant.entities.create"),
@@ -76,6 +80,18 @@ pub static OPS: [OpMeta; 30] = [
     },
     OpMeta {
         name: "create_job",
+        iam_action: IamAction("codeengine.tenant.entities.create"),
+        resource: ResourceExtractor::Template("projects/{project_id}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "create_job_run",
         iam_action: IamAction("codeengine.tenant.entities.create"),
         resource: ResourceExtractor::Template("projects/{project_id}"),
         level: FidelityLevel::L2,
@@ -135,6 +151,18 @@ pub static OPS: [OpMeta; 30] = [
         permissions: &[],
     },
     OpMeta {
+        name: "delete_job_run",
+        iam_action: IamAction("codeengine.tenant.entities.delete"),
+        resource: ResourceExtractor::Template("projects/{project_id}/job_runs/{name}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "delete_project",
         iam_action: IamAction("codeengine.tenant.delete"),
         resource: ResourceExtractor::Template("projects/{id}"),
@@ -174,6 +202,18 @@ pub static OPS: [OpMeta; 30] = [
         name: "get_job",
         iam_action: IamAction("codeengine.tenant.entities.read"),
         resource: ResourceExtractor::Template("projects/{project_id}/jobs/{name}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "get_job_run",
+        iam_action: IamAction("codeengine.tenant.entities.read"),
+        resource: ResourceExtractor::Template("projects/{project_id}/job_runs/{name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -351,6 +391,18 @@ pub static OPS: [OpMeta; 30] = [
         permissions: &[],
     },
     OpMeta {
+        name: "list_job_runs",
+        iam_action: IamAction("codeengine.tenant.entities.read"),
+        resource: ResourceExtractor::Template("projects/{project_id}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "list_jobs",
         iam_action: IamAction("codeengine.tenant.entities.read"),
         resource: ResourceExtractor::Template("projects/{project_id}"),
@@ -443,15 +495,15 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(3),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/v2/projects",
+                path: "/v2/projects/{project_id}/job_runs",
                 query: &[],
             },
         },
         Route {
             op: OpId(4),
             matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/v2/projects/{project_id}/apps/{name}",
+                method: "POST",
+                path: "/v2/projects",
                 query: &[],
             },
         },
@@ -459,7 +511,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(5),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
-                path: "/v2/projects/{project_id}/functions/{name}",
+                path: "/v2/projects/{project_id}/apps/{name}",
                 query: &[],
             },
         },
@@ -467,7 +519,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(6),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
-                path: "/v2/projects/{project_id}/jobs/{name}",
+                path: "/v2/projects/{project_id}/functions/{name}",
                 query: &[],
             },
         },
@@ -475,23 +527,23 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(7),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
-                path: "/v2/projects/{id}",
+                path: "/v2/projects/{project_id}/jobs/{name}",
                 query: &[],
             },
         },
         Route {
             op: OpId(8),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v2/projects/{project_id}/apps/{name}",
+                method: "DELETE",
+                path: "/v2/projects/{project_id}/job_runs/{name}",
                 query: &[],
             },
         },
         Route {
             op: OpId(9),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v2/projects/{project_id}/functions/{name}",
+                method: "DELETE",
+                path: "/v2/projects/{id}",
                 query: &[],
             },
         },
@@ -499,7 +551,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(10),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/v2/projects/{project_id}/jobs/{name}",
+                path: "/v2/projects/{project_id}/apps/{name}",
                 query: &[],
             },
         },
@@ -507,23 +559,23 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(11),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/v2/projects/{id}",
+                path: "/v2/projects/{project_id}/functions/{name}",
                 query: &[],
             },
         },
         Route {
             op: OpId(12),
             matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/{path+}",
+                method: "GET",
+                path: "/v2/projects/{project_id}/jobs/{name}",
                 query: &[],
             },
         },
         Route {
             op: OpId(13),
             matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/",
+                method: "GET",
+                path: "/v2/projects/{project_id}/job_runs/{name}",
                 query: &[],
             },
         },
@@ -531,52 +583,76 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(14),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/{path+}",
+                path: "/v2/projects/{id}",
                 query: &[],
             },
         },
         Route {
             op: OpId(15),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/",
+                method: "DELETE",
+                path: "/{path+}",
                 query: &[],
             },
         },
         Route {
             op: OpId(16),
             matcher: RouteMatch::Rest {
-                method: "PATCH",
-                path: "/{path+}",
+                method: "DELETE",
+                path: "/",
                 query: &[],
             },
         },
         Route {
             op: OpId(17),
             matcher: RouteMatch::Rest {
-                method: "PATCH",
-                path: "/",
+                method: "GET",
+                path: "/{path+}",
                 query: &[],
             },
         },
         Route {
             op: OpId(18),
             matcher: RouteMatch::Rest {
-                method: "POST",
-                path: "/{path+}",
+                method: "GET",
+                path: "/",
                 query: &[],
             },
         },
         Route {
             op: OpId(19),
             matcher: RouteMatch::Rest {
+                method: "PATCH",
+                path: "/{path+}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(20),
+            matcher: RouteMatch::Rest {
+                method: "PATCH",
+                path: "/",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(21),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/{path+}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(22),
+            matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/",
                 query: &[],
             },
         },
         Route {
-            op: OpId(20),
+            op: OpId(23),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{path+}",
@@ -584,34 +660,10 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(21),
+            op: OpId(24),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(22),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v2/projects/{project_id}/apps",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(23),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v2/function_runtimes",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(24),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v2/projects/{project_id}/functions",
                 query: &[],
             },
         },
@@ -619,7 +671,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(25),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/v2/projects/{project_id}/jobs",
+                path: "/v2/projects/{project_id}/apps",
                 query: &[],
             },
         },
@@ -627,12 +679,44 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(26),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/v2/projects",
+                path: "/v2/function_runtimes",
                 query: &[],
             },
         },
         Route {
             op: OpId(27),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/v2/projects/{project_id}/functions",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(28),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/v2/projects/{project_id}/job_runs",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(29),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/v2/projects/{project_id}/jobs",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(30),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/v2/projects",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(31),
             matcher: RouteMatch::Rest {
                 method: "PATCH",
                 path: "/v2/projects/{project_id}/apps/{name}",
@@ -640,7 +724,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(28),
+            op: OpId(32),
             matcher: RouteMatch::Rest {
                 method: "PATCH",
                 path: "/v2/projects/{project_id}/functions/{name}",
@@ -648,7 +732,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(29),
+            op: OpId(33),
             matcher: RouteMatch::Rest {
                 method: "PATCH",
                 path: "/v2/projects/{project_id}/jobs/{name}",

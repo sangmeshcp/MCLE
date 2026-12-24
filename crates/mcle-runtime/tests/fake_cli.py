@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """A stand-in container CLI for tests. It records each call, and `run` starts a local process
-that plays the container: a Lambda Runtime API client, or an Fn function on a Unix socket."""
+that plays the container: a Lambda Runtime API client, an Fn function on a Unix socket, or a
+workload, whose behaviour the image name and the environment choose."""
 
 import http.client
+import http.server
 import json
 import os
 import signal
@@ -64,7 +66,9 @@ def run(args):
         sys.exit("exec: no such file or directory")
     cid = f"c{os.getpid()}"
     child_env = dict(env, PATH=os.environ.get("PATH", ""), FAKE_IMAGE=image,
-                     FAKE_VOLUMES=json.dumps(volumes), FAKE_ARGS=json.dumps(rest))
+                     FAKE_VOLUMES=json.dumps(volumes), FAKE_ARGS=json.dumps(rest), FAKE_ID=cid)
+    with open(os.path.join(HERE, cid + ".image"), "w") as f:
+        f.write(image)
     with open(os.path.join(HERE, cid + ".log"), "w") as log:
         child = subprocess.Popen(
             [sys.executable, os.path.abspath(__file__), "--container"],
@@ -115,7 +119,9 @@ def cli(args):
     elif command == "wait":
         while alive(args[1]):
             time.sleep(0.02)
-        print(0)
+        image = read(args[1] + ".image")
+        # A container that was removed did not exit by itself.
+        print(read(args[1] + ".code", "137" if image else "0"))
     elif command == "ps" and "-q" in args:
         print("cfailed" if args[-1] == "label=" + read("failed", "none") else "")
     elif command == "ps":
@@ -153,6 +159,11 @@ def container():
         return
     if "FN_LISTENER" in os.environ:
         return fn()
+    if "AWS_LAMBDA_RUNTIME_API" not in os.environ:
+        code = workload(image)
+        with open(os.path.join(HERE, os.environ["FAKE_ID"] + ".code"), "w") as f:
+            f.write(str(code))
+        sys.exit(code)
     host, port = os.environ["AWS_LAMBDA_RUNTIME_API"].rsplit(":", 1)
     conn = http.client.HTTPConnection(host, int(port))
     while True:
@@ -163,6 +174,59 @@ def container():
         out = json.dumps(handle(event))
         conn.request("POST", f"/2018-06-01/runtime/invocation/{rid}/response", out)
         conn.getresponse().read()
+
+
+def workload(image):
+    """A long-running container or a task. It prints its environment and arguments, fetches the
+    URLs that `FAKE_FETCH_*` variables name, then: `exit-N` in the image name exits with N,
+    `flaky` fails the first time only, `serve` answers HTTP on `$PORT`, anything else sleeps."""
+    print("env " + json.dumps(dict(os.environ)), flush=True)
+    print("args " + os.environ["FAKE_ARGS"], flush=True)
+    for name, target in sorted(os.environ.items()):
+        if name.startswith("FAKE_FETCH_"):
+            url = os.environ.get(target, target)
+            try:
+                print(f"fetched {name} " + fetch(url)[1], flush=True)
+            except OSError as e:
+                print(f"fetch {name} failed: {e}", flush=True)
+    if "exit-" in image:
+        time.sleep(float(os.environ.get("FAKE_DELAY", "0.2")))
+        return int(image.rsplit("exit-", 1)[1].split(":")[0])
+    if "flaky" in image:
+        marker = os.path.join(HERE, "flaky-" + os.environ.get("FAKE_NAME", "x"))
+        if not os.path.exists(marker):
+            open(marker, "w").close()
+            return 1
+        return 0
+    if "serve" in image:
+        serve(int(os.environ["PORT"]))
+    time.sleep(600)
+    return 0
+
+
+def serve(port):
+    class Handler(http.server.BaseHTTPRequestHandler):
+        def answer(self):
+            body = self.rfile.read(int(self.headers.get("content-length") or 0)).decode()
+            out = json.dumps({"method": self.command, "path": self.path, "body": body,
+                              "host": self.headers.get("host"), "env": dict(os.environ)}).encode()
+            self.send_response(200)
+            self.send_header("content-type", "application/json")
+            self.send_header("content-length", str(len(out)))
+            self.end_headers()
+            self.wfile.write(out)
+
+        do_GET = do_POST = do_PUT = do_DELETE = do_PATCH = answer
+
+        def log_message(self, fmt, *args):
+            print(fmt % args, flush=True)
+
+    class Server(http.server.ThreadingHTTPServer):
+        # Several containers of one test take turns on a port.
+        allow_reuse_address = True
+        allow_reuse_port = True
+
+    Server(("127.0.0.1", port), Handler).serve_forever()
 
 
 def fn():

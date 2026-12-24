@@ -8,6 +8,7 @@ pub mod gen;
 
 use bytes::Bytes;
 use mcle_cloud_aws::http_event::{body_field, lower_headers, plain, proxy_response, query_string};
+use mcle_engine_compute::Compute;
 use mcle_engine_crud::CrudEngine;
 use mcle_runtime::{Functions, Outcome};
 use mcle_sdk::{
@@ -278,6 +279,13 @@ impl HttpEndpoints {
         else {
             return html_error(503, "Service Temporarily Unavailable");
         };
+        // A target group an ECS service registers its containers in.
+        let compute = Compute::of(&self.host);
+        if let Some((workload, port)) = compute.published(&ctx.sandbox, tg) {
+            return compute
+                .serve(&ctx.sandbox, &workload, Some(port), req.input, &req.path)
+                .await;
+        }
         let Some(target) = group.body["_Targets"]
             .as_array()
             .and_then(|t| t.first())

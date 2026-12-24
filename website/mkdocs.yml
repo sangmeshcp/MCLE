@@ -91,6 +91,7 @@ nav:
       - Email and SMS: services/mail.md
       - User sign-up and sign-in: services/user-identity.md
       - Functions: services/functions.md
+      - Containers: services/containers.md
       - Secrets, keys and configuration: services/secrets.md
       - Databases: services/databases.md
       - Container registries: services/registry.md
