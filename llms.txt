@@ -42,16 +42,16 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - Elastic Kubernetes Service (`eks`): 41 of 70 operations at L2 or above, 0 at L1
 - ElastiCache (`elasticache`): 36 of 77 operations at L2 or above, 0 at L1
 - Elastic Load Balancing v2 (`elbv2`): 23 of 51 operations at L2 or above, 0 at L1
-- EventBridge (`events`): 23 of 58 operations at L2 or above, 1 at L1
+- EventBridge (`events`): 24 of 58 operations at L2 or above, 0 at L1
 - API Gateway invoke URLs (`executeapi`): 14 of 14 operations at L2 or above, 0 at L1
 - Data Firehose (`firehose`): 10 of 12 operations at L2 or above, 0 at L1
 - Application Load Balancer and Lambda function URL endpoints (`httpendpoints`): 12 of 12 operations at L2 or above, 0 at L1
-- IAM (`iam`): 57 of 211 operations at L2 or above, 1 at L1
+- IAM (`iam`): 58 of 211 operations at L2 or above, 0 at L1
 - EC2 Instance Metadata Service (IMDSv2) (`imds`): 8 of 8 operations at L2 or above, 0 at L1
 - Amazon MSK (`kafka`): 11 of 73 operations at L2 or above, 0 at L1
 - Kinesis Data Streams (`kinesis`): 34 of 57 operations at L2 or above, 0 at L1
 - Key Management Service (`kms`): 39 of 56 operations at L2 or above, 0 at L1
-- Lambda (`lambda`): 45 of 99 operations at L2 or above, 1 at L1
+- Lambda (`lambda`): 46 of 99 operations at L2 or above, 0 at L1
 - CloudWatch Logs (`logs`): 39 of 118 operations at L2 or above, 0 at L1
 - Organizations (`organizations`): 37 of 64 operations at L2 or above, 0 at L1
 - EventBridge Pipes (`pipes`): 10 of 10 operations at L2 or above, 0 at L1
@@ -60,11 +60,11 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - S3 (`s3`): 69 of 115 operations at L2 or above, 0 at L1
 - S3 Control (`s3control`): 3 of 97 operations at L2 or above, 0 at L1
 - EventBridge Scheduler (`scheduler`): 12 of 12 operations at L2 or above, 0 at L1
-- Secrets Manager (`secretsmanager`): 12 of 26 operations at L2 or above, 3 at L1
+- Secrets Manager (`secretsmanager`): 15 of 26 operations at L2 or above, 0 at L1
 - Simple Email Service (`ses`): 19 of 71 operations at L2 or above, 0 at L1
 - Simple Email Service v2 (`sesv2`): 29 of 119 operations at L2 or above, 0 at L1
 - Step Functions (`sfn`): 27 of 37 operations at L2 or above, 0 at L1
-- Simple Notification Service (`sns`): 17 of 42 operations at L2 or above, 4 at L1
+- Simple Notification Service (`sns`): 21 of 42 operations at L2 or above, 0 at L1
 - Simple Queue Service (`sqs`): 21 of 23 operations at L2 or above, 0 at L1
 - Systems Manager (Parameter Store) (`ssm`): 13 of 154 operations at L2 or above, 0 at L1
 - Security Token Service (`sts`): 4 of 15 operations at L2 or above, 0 at L1
@@ -73,14 +73,14 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 
 ## Azure services
 
-- API Management (control plane) (`apimanagement`): 37 of 59 operations at L2 or above, 0 at L1
+- API Management (control plane) (`apimanagement`): 38 of 59 operations at L2 or above, 0 at L1
 - App Configuration key-values, labels and snapshots (data plane) (`appconfigdata`): 21 of 21 operations at L2 or above, 0 at L1
 - App Configuration stores (control plane) (`appconfiguration`): 17 of 29 operations at L2 or above, 0 at L1
 - Application Insights components (control plane) (`appinsights`): 14 of 21 operations at L2 or above, 0 at L1
 - Application Insights telemetry ingestion (data plane) (`appinsightsdata`): 1 of 2 operations at L2 or above, 1 at L1
 - Resource Manager (generic ARM) (`arm`): 11 of 103 operations at L2 or above, 20 at L1
 - Authorization (RBAC role assignments and definitions) (`authorization`): 17 of 25 operations at L2 or above, 0 at L1
-- Blob storage (data plane) (`blob`): 17 of 73 operations at L2 or above, 0 at L1
+- Blob storage (data plane) (`blob`): 21 of 73 operations at L2 or above, 0 at L1
 - Cognitive Services accounts (control plane) (`cognitiveservices`): 15 of 99 operations at L2 or above, 0 at L1
 - Communication Services and Email Communication Services (control plane) (`communication`): 20 of 23 operations at L2 or above, 0 at L1
 - Azure virtual machines and managed disks (control plane) (`compute`): 0 of 38 operations at L2 or above, 22 at L1
@@ -106,12 +106,12 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - Azure Monitor Logs Ingestion (data plane) (`monitoringestion`): 1 of 1 operations at L2 or above, 0 at L1
 - Managed identities (user-assigned identities, federated credentials) (`msi`): 10 of 12 operations at L2 or above, 0 at L1
 - Azure OpenAI (data plane) (`openai`): 2 of 6 operations at L2 or above, 0 at L1
-- Azure Database for PostgreSQL flexible servers (control plane) (`postgresql`): 25 of 74 operations at L2 or above, 0 at L1
+- Azure Database for PostgreSQL flexible servers (control plane) (`postgresql`): 27 of 74 operations at L2 or above, 0 at L1
 - Private DNS zones, record sets and virtual network links (`privatedns`): 17 of 17 operations at L2 or above, 0 at L1
 - Queue storage (data plane) (`queue`): 11 of 16 operations at L2 or above, 5 at L1
-- Azure Cache for Redis (control plane) (`redis`): 15 of 41 operations at L2 or above, 0 at L1
-- Service Bus (namespaces, queues, topics, subscriptions) (`servicebus`): 40 of 70 operations at L2 or above, 0 at L1
-- Azure SQL servers, databases and their policies (`sql`): 6 of 49 operations at L2 or above, 25 at L1
+- Azure Cache for Redis (control plane) (`redis`): 16 of 41 operations at L2 or above, 0 at L1
+- Service Bus (namespaces, queues, topics, subscriptions) (`servicebus`): 41 of 70 operations at L2 or above, 0 at L1
+- Azure SQL servers, databases and their policies (`sql`): 7 of 49 operations at L2 or above, 25 at L1
 - Storage accounts and blob containers (control plane) (`storage`): 29 of 116 operations at L2 or above, 1 at L1
 - Table storage (data plane) (`tables`): 9 of 14 operations at L2 or above, 5 at L1
 - Azure App Service web and function apps (control plane) (`web`): 41 of 459 operations at L2 or above, 0 at L1

@@ -33,16 +33,16 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [Elastic Kubernetes Service](#aws-eks) | T1 | custom | 70 | 29 | 0 | 41 | 0 | 70/70 |
 | aws | [ElastiCache](#aws-elasticache) | T0 | custom | 77 | 41 | 0 | 36 | 0 | 77/77 |
 | aws | [Elastic Load Balancing v2](#aws-elbv2) | T0 | custom | 51 | 28 | 0 | 23 | 0 | 51/51 |
-| aws | [EventBridge](#aws-events) | T0 | custom | 58 | 34 | 1 | 23 | 0 | 58/58 |
+| aws | [EventBridge](#aws-events) | T0 | custom | 58 | 34 | 0 | 24 | 0 | 58/58 |
 | aws | [API Gateway invoke URLs](#aws-executeapi) | T1 | custom | 14 | 0 | 0 | 14 | 0 | 14/14 |
 | aws | [Data Firehose](#aws-firehose) | T1 | custom | 12 | 2 | 0 | 10 | 0 | 12/12 |
 | aws | [Application Load Balancer and Lambda function URL endpoints](#aws-httpendpoints) | T1 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
-| aws | [IAM](#aws-iam) | T0 | custom | 211 | 153 | 1 | 57 | 0 | 211/211 |
+| aws | [IAM](#aws-iam) | T0 | custom | 211 | 153 | 0 | 58 | 0 | 211/211 |
 | aws | [EC2 Instance Metadata Service (IMDSv2)](#aws-imds) | T0 | custom | 8 | 0 | 0 | 8 | 0 | 8/8 |
 | aws | [Amazon MSK](#aws-kafka) | T1 | custom | 73 | 62 | 0 | 11 | 0 | 73/73 |
 | aws | [Kinesis Data Streams](#aws-kinesis) | T0 | custom | 57 | 23 | 0 | 34 | 0 | 57/57 |
 | aws | [Key Management Service](#aws-kms) | T0 | custom | 56 | 17 | 0 | 39 | 0 | 56/56 |
-| aws | [Lambda](#aws-lambda) | T0 | custom | 99 | 53 | 1 | 45 | 0 | 99/99 |
+| aws | [Lambda](#aws-lambda) | T0 | custom | 99 | 53 | 0 | 46 | 0 | 99/99 |
 | aws | [CloudWatch Logs](#aws-logs) | T0 | custom | 118 | 79 | 0 | 39 | 0 | 118/118 |
 | aws | [Organizations](#aws-organizations) | T0 | custom | 64 | 27 | 0 | 37 | 0 | 64/64 |
 | aws | [EventBridge Pipes](#aws-pipes) | T1 | custom | 10 | 0 | 0 | 10 | 0 | 10/10 |
@@ -51,24 +51,24 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [S3](#aws-s3) | T0 | custom | 115 | 46 | 0 | 69 | 0 | 115/115 |
 | aws | [S3 Control](#aws-s3control) | T1 | custom | 97 | 94 | 0 | 3 | 0 | 97/97 |
 | aws | [EventBridge Scheduler](#aws-scheduler) | T1 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
-| aws | [Secrets Manager](#aws-secretsmanager) | T0 | custom | 26 | 11 | 3 | 12 | 0 | 26/26 |
+| aws | [Secrets Manager](#aws-secretsmanager) | T0 | custom | 26 | 11 | 0 | 15 | 0 | 26/26 |
 | aws | [Simple Email Service](#aws-ses) | T1 | custom | 71 | 52 | 0 | 19 | 0 | 71/71 |
 | aws | [Simple Email Service v2](#aws-sesv2) | T1 | custom | 119 | 90 | 0 | 29 | 0 | 119/119 |
 | aws | [Step Functions](#aws-sfn) | T1 | custom | 37 | 10 | 0 | 27 | 0 | 37/37 |
-| aws | [Simple Notification Service](#aws-sns) | T0 | custom | 42 | 21 | 4 | 17 | 0 | 42/42 |
+| aws | [Simple Notification Service](#aws-sns) | T0 | custom | 42 | 21 | 0 | 21 | 0 | 42/42 |
 | aws | [Simple Queue Service](#aws-sqs) | T0 | custom | 23 | 2 | 0 | 21 | 0 | 23/23 |
 | aws | [Systems Manager (Parameter Store)](#aws-ssm) | T0 | custom | 154 | 141 | 0 | 13 | 0 | 154/154 |
 | aws | [Security Token Service](#aws-sts) | T0 | custom | 15 | 11 | 0 | 4 | 0 | 15/15 |
 | aws | [Resource Groups Tagging API](#aws-tagging) | T1 | custom | 9 | 4 | 0 | 5 | 0 | 9/9 |
 | aws | [WAF](#aws-wafv2) | T1 | custom | 64 | 34 | 0 | 30 | 0 | 64/64 |
-| azure | [API Management (control plane)](#azure-apimanagement) | T2 | custom | 59 | 22 | 0 | 37 | 0 | 59/59 |
+| azure | [API Management (control plane)](#azure-apimanagement) | T2 | custom | 59 | 21 | 0 | 38 | 0 | 59/59 |
 | azure | [App Configuration key-values, labels and snapshots (data plane)](#azure-appconfigdata) | T0 | custom | 21 | 0 | 0 | 21 | 0 | 21/21 |
 | azure | [App Configuration stores (control plane)](#azure-appconfiguration) | T0 | custom | 29 | 12 | 0 | 17 | 0 | 29/29 |
 | azure | [Application Insights components (control plane)](#azure-appinsights) | T0 | custom | 21 | 7 | 0 | 14 | 0 | 21/21 |
 | azure | [Application Insights telemetry ingestion (data plane)](#azure-appinsightsdata) | T0 | custom | 2 | 0 | 1 | 1 | 0 | 2/2 |
 | azure | [Resource Manager (generic ARM)](#azure-arm) | T0 | custom | 103 | 72 | 20 | 11 | 0 | 103/103 |
 | azure | [Authorization (RBAC role assignments and definitions)](#azure-authorization) | T0 | custom | 25 | 8 | 0 | 17 | 0 | 25/25 |
-| azure | [Blob storage (data plane)](#azure-blob) | T0 | custom | 73 | 56 | 0 | 17 | 0 | 73/73 |
+| azure | [Blob storage (data plane)](#azure-blob) | T0 | custom | 73 | 52 | 0 | 21 | 0 | 73/73 |
 | azure | [Cognitive Services accounts (control plane)](#azure-cognitiveservices) | T2 | custom | 99 | 84 | 0 | 15 | 0 | 99/99 |
 | azure | [Communication Services and Email Communication Services (control plane)](#azure-communication) | T2 | custom | 23 | 3 | 0 | 20 | 0 | 23/23 |
 | azure | [Azure virtual machines and managed disks (control plane)](#azure-compute) | T1 | custom | 38 | 16 | 22 | 0 | 0 | 38/38 |
@@ -94,12 +94,12 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Azure Monitor Logs Ingestion (data plane)](#azure-monitoringestion) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
 | azure | [Managed identities (user-assigned identities, federated credentials)](#azure-msi) | T0 | custom | 12 | 2 | 0 | 10 | 0 | 12/12 |
 | azure | [Azure OpenAI (data plane)](#azure-openai) | T1 | custom | 6 | 4 | 0 | 2 | 0 | 6/6 |
-| azure | [Azure Database for PostgreSQL flexible servers (control plane)](#azure-postgresql) | T0 | custom | 74 | 49 | 0 | 25 | 0 | 74/74 |
+| azure | [Azure Database for PostgreSQL flexible servers (control plane)](#azure-postgresql) | T0 | custom | 74 | 47 | 0 | 27 | 0 | 74/74 |
 | azure | [Private DNS zones, record sets and virtual network links](#azure-privatedns) | T0 | custom | 17 | 0 | 0 | 17 | 0 | 17/17 |
 | azure | [Queue storage (data plane)](#azure-queue) | T0 | custom | 16 | 0 | 5 | 11 | 0 | 16/16 |
-| azure | [Azure Cache for Redis (control plane)](#azure-redis) | T0 | custom | 41 | 26 | 0 | 15 | 0 | 41/41 |
-| azure | [Service Bus (namespaces, queues, topics, subscriptions)](#azure-servicebus) | T0 | custom | 70 | 30 | 0 | 40 | 0 | 70/70 |
-| azure | [Azure SQL servers, databases and their policies](#azure-sql) | T0 | custom | 49 | 18 | 25 | 6 | 0 | 49/49 |
+| azure | [Azure Cache for Redis (control plane)](#azure-redis) | T0 | custom | 41 | 25 | 0 | 16 | 0 | 41/41 |
+| azure | [Service Bus (namespaces, queues, topics, subscriptions)](#azure-servicebus) | T0 | custom | 70 | 29 | 0 | 41 | 0 | 70/70 |
+| azure | [Azure SQL servers, databases and their policies](#azure-sql) | T0 | custom | 49 | 17 | 25 | 7 | 0 | 49/49 |
 | azure | [Storage accounts and blob containers (control plane)](#azure-storage) | T0 | custom | 116 | 86 | 1 | 29 | 0 | 116/116 |
 | azure | [Table storage (data plane)](#azure-tables) | T0 | custom | 14 | 0 | 5 | 9 | 0 | 14/14 |
 | azure | [Azure App Service web and function apps (control plane)](#azure-web) | T1 | custom | 459 | 418 | 0 | 41 | 0 | 459/459 |
@@ -2775,7 +2775,7 @@ EventBridge — `mcle-svc-aws-events` — spec `specs/aws/api/events.json` (smit
 | `DescribeRule` | L2 | ✔ | `events:DescribeRule` | rule:Read | none | control |
 | `DisableRule` | L0 | — | `events:DisableRule` | — | none | control |
 | `EnableRule` | L0 | — | `events:EnableRule` | — | none | control |
-| `InvokeApiDestination` | L1 | ✔ | `events:InvokeApiDestination` | custom | none | data |
+| `InvokeApiDestination` | L2 | ✔ | `events:InvokeApiDestination` | custom | none | data |
 | `ListApiDestinations` | L2 | ✔ | `events:ListApiDestinations` | custom | none | control |
 | `ListArchives` | L0 | — | `events:ListArchives` | — | none | control |
 | `ListConnections` | L2 | ✔ | `events:ListConnections` | custom | none | control |
@@ -3022,7 +3022,7 @@ IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-mo
 | `ListWorkloadIdentityProviders` | L0 | — | `iam:ListWorkloadIdentityProviders` | — | none | control |
 | `ListWorkloadIdentityTemplateTags` | L0 | — | `iam:ListWorkloadIdentityTemplateTags` | — | none | control |
 | `ListWorkloadIdentityTemplates` | L0 | — | `iam:ListWorkloadIdentityTemplates` | — | none | control |
-| `PassRole` | L1 | ✔ | `iam:PassRole` | custom | none | control |
+| `PassRole` | L2 | ✔ | `iam:PassRole` | custom | none | control |
 | `PutAccountProperties` | L0 | — | `iam:PutAccountProperties` | — | none | control |
 | `PutGroupPolicy` | L0 | — | `iam:PutGroupPolicy` | — | none | control |
 | `PutRolePermissionsBoundary` | L2 | ✔ | `iam:PutRolePermissionsBoundary` | custom | none | control |
@@ -3346,7 +3346,7 @@ Lambda — `mcle-svc-aws-lambda` — spec `specs/aws/api/lambda.json` (smithy, a
 | `GetDurableExecutionState` | L0 | — | `lambda:GetDurableExecutionState` | — | none | control |
 | `GetEventSourceMapping` | L2 | ✔ | `lambda:GetEventSourceMapping` | custom | none | control |
 | `GetFunction` | L2 | ✔ | `lambda:GetFunction` | custom | none | control |
-| `GetFunctionCodeSigningConfig` | L1 | ✔ | `lambda:GetFunctionCodeSigningConfig` | function:Read | none | control |
+| `GetFunctionCodeSigningConfig` | L2 | ✔ | `lambda:GetFunctionCodeSigningConfig` | function:Read | none | control |
 | `GetFunctionConcurrency` | L2 | ✔ | `lambda:GetFunctionConcurrency` | custom | none | control |
 | `GetFunctionConfiguration` | L2 | ✔ | `lambda:GetFunctionConfiguration` | custom | none | control |
 | `GetFunctionEventInvokeConfig` | L2 | ✔ | `lambda:GetFunctionEventInvokeConfig` | custom | none | control |
@@ -4169,17 +4169,17 @@ Secrets Manager — `mcle-svc-aws-secretsmanager` — spec `specs/aws/api/secret
 | `BatchGetSecretValue` | L0 | — | `secretsmanager:BatchGetSecretValue` | — | none | control |
 | `CancelRotateSecret` | L0 | — | `secretsmanager:CancelRotateSecret` | — | none | control |
 | `CreateSecret` | L2 | ✔ | `secretsmanager:CreateSecret` | secret:Create | none | control |
-| `DeleteResourcePolicy` | L1 | ✔ | `secretsmanager:DeleteResourcePolicy` | secret:Update | none | control |
+| `DeleteResourcePolicy` | L2 | ✔ | `secretsmanager:DeleteResourcePolicy` | secret:Update | none | control |
 | `DeleteSecret` | L2 | ✔ | `secretsmanager:DeleteSecret` | custom | none | control |
 | `DescribeSecret` | L2 | ✔ | `secretsmanager:DescribeSecret` | secret:Read | none | control |
 | `DisassociateCrossAccountReplica` | L0 | — | `secretsmanager:DisassociateCrossAccountReplica` | — | none | control |
 | `GetRandomPassword` | L0 | — | `secretsmanager:GetRandomPassword` | — | none | control |
-| `GetResourcePolicy` | L1 | ✔ | `secretsmanager:GetResourcePolicy` | secret:Read | none | control |
+| `GetResourcePolicy` | L2 | ✔ | `secretsmanager:GetResourcePolicy` | secret:Read | none | control |
 | `GetSecretValue` | L2 | ✔ | `secretsmanager:GetSecretValue` | custom | none | data |
 | `ListResourcePolicies` | L0 | — | `secretsmanager:ListResourcePolicies` | — | none | control |
 | `ListSecretVersionIds` | L2 | ✔ | `secretsmanager:ListSecretVersionIds` | custom | none | control |
 | `ListSecrets` | L2 | ✔ | `secretsmanager:ListSecrets` | secret:List | none | control |
-| `PutResourcePolicy` | L1 | ✔ | `secretsmanager:PutResourcePolicy` | secret:Update | none | control |
+| `PutResourcePolicy` | L2 | ✔ | `secretsmanager:PutResourcePolicy` | secret:Update | none | control |
 | `PutSecretValue` | L2 | ✔ | `secretsmanager:PutSecretValue` | custom | none | data |
 | `RemoveRegionsFromReplication` | L0 | — | `secretsmanager:RemoveRegionsFromReplication` | — | none | control |
 | `ReplicateSecretToRegions` | L0 | — | `secretsmanager:ReplicateSecretToRegions` | — | none | control |
@@ -4452,18 +4452,18 @@ Simple Notification Service — `mcle-svc-aws-sns` — spec `specs/aws/api/sns.j
 | `CreatePlatformApplication` | L0 | — | `sns:CreatePlatformApplication` | — | none | control |
 | `CreatePlatformEndpoint` | L0 | — | `sns:CreatePlatformEndpoint` | — | none | control |
 | `CreateSMSSandboxPhoneNumber` | L0 | — | `sns:CreateSMSSandboxPhoneNumber` | — | none | control |
-| `CreateTopic` | L1 | ✔ | `sns:CreateTopic` | topic:Create | none | control |
+| `CreateTopic` | L2 | ✔ | `sns:CreateTopic` | topic:Create | none | control |
 | `DeleteEndpoint` | L0 | — | `sns:DeleteEndpoint` | — | none | control |
 | `DeletePlatformApplication` | L0 | — | `sns:DeletePlatformApplication` | — | none | control |
 | `DeleteSMSSandboxPhoneNumber` | L0 | — | `sns:DeleteSMSSandboxPhoneNumber` | — | none | control |
-| `DeleteTopic` | L1 | ✔ | `sns:DeleteTopic` | topic:Delete | none | control |
+| `DeleteTopic` | L2 | ✔ | `sns:DeleteTopic` | topic:Delete | none | control |
 | `GetDataProtectionPolicy` | L0 | — | `sns:GetDataProtectionPolicy` | — | none | control |
 | `GetEndpointAttributes` | L0 | — | `sns:GetEndpointAttributes` | — | none | control |
 | `GetPlatformApplicationAttributes` | L0 | — | `sns:GetPlatformApplicationAttributes` | — | none | control |
 | `GetSMSAttributes` | L2 | ✔ | `sns:GetSMSAttributes` | custom | none | control |
 | `GetSMSSandboxAccountStatus` | L0 | — | `sns:GetSMSSandboxAccountStatus` | — | none | control |
 | `GetSubscriptionAttributes` | L2 | ✔ | `sns:GetSubscriptionAttributes` | subscription:Read | none | control |
-| `GetTopicAttributes` | L1 | ✔ | `sns:GetTopicAttributes` | topic:Read | none | control |
+| `GetTopicAttributes` | L2 | ✔ | `sns:GetTopicAttributes` | topic:Read | none | control |
 | `ListEndpointsByPlatformApplication` | L0 | — | `sns:ListEndpointsByPlatformApplication` | — | none | control |
 | `ListOriginationNumbers` | L0 | — | `sns:ListOriginationNumbers` | — | none | control |
 | `ListPhoneNumbersOptedOut` | L0 | — | `sns:ListPhoneNumbersOptedOut` | — | none | control |
@@ -4472,7 +4472,7 @@ Simple Notification Service — `mcle-svc-aws-sns` — spec `specs/aws/api/sns.j
 | `ListSubscriptions` | L2 | ✔ | `sns:ListSubscriptions` | subscription:List | none | control |
 | `ListSubscriptionsByTopic` | L2 | ✔ | `sns:ListSubscriptionsByTopic` | subscription:List | none | control |
 | `ListTagsForResource` | L2 | ✔ | `sns:ListTagsForResource` | topic:Read | none | control |
-| `ListTopics` | L1 | ✔ | `sns:ListTopics` | topic:List | none | control |
+| `ListTopics` | L2 | ✔ | `sns:ListTopics` | topic:List | none | control |
 | `OptInPhoneNumber` | L2 | ✔ | `sns:OptInPhoneNumber` | custom | none | control |
 | `Publish` | L2 | ✔ | `sns:Publish` | custom | none | data |
 | `PublishBatch` | L2 | ✔ | `sns:Publish` | custom | none | data |
@@ -4799,7 +4799,7 @@ API Management (control plane) — `mcle-svc-azure-apimanagement` — spec `spec
 | `ApiManagementServiceSkus_ListAvailableServiceSkus` | L0 | — | `Microsoft.ApiManagement/service/skus/read` | — | none | control |
 | `ApiManagementService_ApplyNetworkConfigurationUpdates` | L0 | — | `Microsoft.ApiManagement/service/applynetworkconfigurationupdates/action` | — | action | control |
 | `ApiManagementService_Backup` | L0 | — | `Microsoft.ApiManagement/service/backup/action` | — | action | control |
-| `ApiManagementService_CheckNameAvailability` | L0 | — | `Microsoft.ApiManagement/checkNameAvailability/action` | — | none | control |
+| `ApiManagementService_CheckNameAvailability` | L2 | ✔ | `Microsoft.ApiManagement/checkNameAvailability/action` | custom | none | control |
 | `ApiManagementService_CreateOrUpdate` | L2 | ✔ | `Microsoft.ApiManagement/service/write` | service:Upsert | create | control |
 | `ApiManagementService_Delete` | L2 | ✔ | `Microsoft.ApiManagement/service/delete` | service:Delete | delete | control |
 | `ApiManagementService_Get` | L2 | ✔ | `Microsoft.ApiManagement/service/read` | service:Read | none | control |
@@ -5142,13 +5142,13 @@ Blob storage (data plane) — `mcle-svc-azure-blob` — spec `specs/azure/api/st
 | `Container_AcquireLease` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/write` | custom | none | data |
 | `Container_BreakLease` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/write` | custom | none | data |
 | `Container_ChangeLease` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/write` | custom | none | data |
-| `Container_Create` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/write` | custom | none | data |
+| `Container_Create` | L2 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/write` | custom | none | data |
 | `Container_CreateSession` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/write` | custom | none | data |
-| `Container_Delete` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/delete` | custom | none | data |
+| `Container_Delete` | L2 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/delete` | custom | none | data |
 | `Container_FilterBlobs` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/read` | custom | none | data |
 | `Container_GetAccessPolicy` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/read` | custom | none | data |
 | `Container_GetAccountInfo` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/read` | custom | none | data |
-| `Container_GetProperties` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/read` | custom | none | data |
+| `Container_GetProperties` | L2 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/read` | custom | none | data |
 | `Container_ListBlobFlatSegment` | L2 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/read` | custom | none | data |
 | `Container_ListBlobFlatSegment_ApacheArrow` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/read` | custom | none | data |
 | `Container_ListBlobHierarchySegment` | L2 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/read` | custom | none | data |
@@ -5158,7 +5158,7 @@ Blob storage (data plane) — `mcle-svc-azure-blob` — spec `specs/azure/api/st
 | `Container_RenewLease` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/write` | custom | none | data |
 | `Container_Restore` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/write` | custom | none | data |
 | `Container_SetAccessPolicy` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/write` | custom | none | data |
-| `Container_SetMetadata` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/write` | custom | none | data |
+| `Container_SetMetadata` | L2 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/write` | custom | none | data |
 | `Container_SubmitBatch` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/write` | custom | none | data |
 | `PageBlob_ClearPages` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
 | `PageBlob_CopyIncremental` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
@@ -6365,8 +6365,8 @@ Azure Database for PostgreSQL flexible servers (control plane) — `mcle-svc-azu
 | `Migrations_Get` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/migrations/read` | — | none | control |
 | `Migrations_ListByTargetServer` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/migrations/read` | — | none | control |
 | `Migrations_Update` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/migrations/write` | — | none | control |
-| `NameAvailability_CheckGlobally` | L0 | — | `Microsoft.DBforPostgreSQL/checkNameAvailability/action` | — | none | control |
-| `NameAvailability_CheckWithLocation` | L0 | — | `Microsoft.DBforPostgreSQL/locations/checkNameAvailability/action` | — | none | control |
+| `NameAvailability_CheckGlobally` | L2 | ✔ | `Microsoft.DBforPostgreSQL/checkNameAvailability/action` | custom | none | control |
+| `NameAvailability_CheckWithLocation` | L2 | ✔ | `Microsoft.DBforPostgreSQL/locations/checkNameAvailability/action` | custom | none | control |
 | `Operations_List` | L0 | — | `Microsoft.DBforPostgreSQL/operations/read` | — | none | control |
 | `PrivateDnsZoneSuffix_Get` | L0 | — | `Microsoft.DBforPostgreSQL/getPrivateDnsZoneSuffix/action` | — | none | control |
 | `PrivateEndpointConnections_Delete` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/privateEndpointConnections/delete` | — | delete | control |
@@ -6479,7 +6479,7 @@ Azure Cache for Redis (control plane) — `mcle-svc-azure-redis` — spec `specs
 | `PrivateEndpointConnections_List` | L0 | — | `Microsoft.Cache/redis/privateEndpointConnections/read` | — | none | control |
 | `PrivateEndpointConnections_Put` | L0 | — | `Microsoft.Cache/redis/privateEndpointConnections/write` | — | create | control |
 | `PrivateLinkResources_ListByRedisCache` | L0 | — | `Microsoft.Cache/redis/privateLinkResources/read` | — | none | control |
-| `Redis_CheckNameAvailability` | L0 | — | `Microsoft.Cache/checkNameAvailability/action` | — | none | control |
+| `Redis_CheckNameAvailability` | L2 | ✔ | `Microsoft.Cache/checkNameAvailability/action` | custom | none | control |
 | `Redis_Create` | L2 | ✔ | `Microsoft.Cache/redis/write` | redis:Upsert | create | control |
 | `Redis_Delete` | L2 | ✔ | `Microsoft.Cache/redis/delete` | redis:Delete | delete | control |
 | `Redis_ExportData` | L0 | — | `Microsoft.Cache/redis/export/action` | — | action | control |
@@ -6516,7 +6516,7 @@ Service Bus (namespaces, queues, topics, subscriptions) — `mcle-svc-azure-serv
 | `MigrationConfigs_Get` | L0 | — | `Microsoft.ServiceBus/namespaces/migrationConfigurations/read` | — | none | control |
 | `MigrationConfigs_List` | L0 | — | `Microsoft.ServiceBus/namespaces/migrationConfigurations/read` | — | none | control |
 | `MigrationConfigs_Revert` | L0 | — | `Microsoft.ServiceBus/namespaces/migrationConfigurations/revert/action` | — | none | control |
-| `Namespaces_CheckNameAvailability` | L0 | — | `Microsoft.ServiceBus/checkNameAvailability/action` | — | none | control |
+| `Namespaces_CheckNameAvailability` | L2 | ✔ | `Microsoft.ServiceBus/checkNameAvailability/action` | custom | none | control |
 | `Namespaces_CreateOrUpdate` | L2 | ✔ | `Microsoft.ServiceBus/namespaces/write` | namespace:Upsert | create | control |
 | `Namespaces_CreateOrUpdateAuthorizationRule` | L2 | ✔ | `Microsoft.ServiceBus/namespaces/AuthorizationRules/write` | authorization_rule:Upsert | none | control |
 | `Namespaces_CreateOrUpdateNetworkRuleSet` | L2 | ✔ | `Microsoft.ServiceBus/namespaces/networkRuleSets/write` | network_rule_set:Upsert | none | control |
@@ -6612,7 +6612,7 @@ Azure SQL servers, databases and their policies — `mcle-svc-azure-sql` — spe
 | `ReplicationLinks_ListByDatabase` | L1 | ✔ | `Microsoft.Sql/servers/databases/replicationLinks/read` | replication_link:List | none | control |
 | `ReplicationLinks_ListByServer` | L0 | — | `Microsoft.Sql/servers/replicationLinks/read` | — | none | control |
 | `ReplicationLinks_Update` | L0 | — | `Microsoft.Sql/servers/databases/replicationLinks/write` | — | update | control |
-| `Servers_CheckNameAvailability` | L0 | — | `Microsoft.Sql/checkNameAvailability/action` | — | none | control |
+| `Servers_CheckNameAvailability` | L2 | ✔ | `Microsoft.Sql/checkNameAvailability/action` | custom | none | control |
 | `Servers_CreateOrUpdate` | L2 | ✔ | `Microsoft.Sql/servers/write` | server:Upsert | create | control |
 | `Servers_Delete` | L2 | ✔ | `Microsoft.Sql/servers/delete` | server:Delete | delete | control |
 | `Servers_Get` | L2 | ✔ | `Microsoft.Sql/servers/read` | server:Read | none | control |
