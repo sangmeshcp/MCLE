@@ -224,6 +224,12 @@ def test_srp(mcle, idp):
                      AuthParameters={"USERNAME": name, "SRP_A": bad}) == "InvalidParameterException"
 
 
+def test_generated_temporary_password_meets_a_long_minimum(idp):
+    pool_id, _ = make_pool(idp, pool={"Policies": {"PasswordPolicy": {"MinimumLength": 99}}})
+    user = idp.admin_create_user(UserPoolId=pool_id, Username="long", MessageAction="SUPPRESS")["User"]
+    assert user["UserStatus"] == "FORCE_CHANGE_PASSWORD"
+
+
 def test_hidden_users_look_like_wrong_passwords(idp):
     pool_id, c = make_pool(idp, PreventUserExistenceErrors="ENABLED")
     assert error(sign_in, idp=idp, c=c, name="nobody") == "NotAuthorizedException"
