@@ -81,6 +81,7 @@ impl ServiceFacade for Metadata {
             NUMERIC_PROJECT_ID => text(NUMERIC_PROJECT),
             INSTANCE_ID => text("1234567890123456789"),
             ZONE => text(format!("projects/{NUMERIC_PROJECT}/zones/us-central1-a")),
+            UNIVERSE_DOMAIN => text("googleapis.com"),
             LIST_SERVICE_ACCOUNTS => text(format!("default/\n{}/\n", self.email)),
             SERVICE_ACCOUNT => {
                 self.account(&input)?;

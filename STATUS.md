@@ -126,7 +126,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [IAM v2 (deny policies)](#gcp-iamv2) | T0 | custom | 6 | 0 | 0 | 6 | 0 | 6/6 |
 | gcp | [Identity Platform (Firebase Authentication)](#gcp-identitytoolkit) | T1 | custom | 45 | 27 | 0 | 18 | 0 | 45/45 |
 | gcp | [Cloud Logging](#gcp-logging) | T0 | custom | 254 | 239 | 0 | 15 | 0 | 254/254 |
-| gcp | [Compute Engine metadata server](#gcp-metadata) | T0 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
+| gcp | [Compute Engine metadata server](#gcp-metadata) | T0 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
 | gcp | [Cloud Monitoring](#gcp-monitoring) | T0 | custom | 56 | 38 | 0 | 18 | 0 | 56/56 |
 | gcp | [Cloud Monitoring dashboards (v1)](#gcp-monitoringv1) | T2 | generic | 18 | 13 | 5 | 0 | 0 | 18/18 |
 | gcp | [OAuth 2.0 token endpoint](#gcp-oauth2) | T0 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
@@ -9604,6 +9604,7 @@ Compute Engine metadata server — `mcle-svc-gcp-metadata` — spec `specs/gcp/a
 | `serviceAccountIdentity` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 | `serviceAccountScopes` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 | `serviceAccountToken` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+| `universeDomain` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 | `zone` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 
 ### gcp-monitoring

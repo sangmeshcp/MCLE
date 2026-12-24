@@ -14,7 +14,7 @@ This page cannot list everything that is missing:
 |---|---|---|---|---|
 | AWS | 52 | 4237 | 2948 | 4 |
 | Azure | 42 | 2154 | 1399 | 82 |
-| Google Cloud | 41 | 2920 | 2307 | 81 |
+| Google Cloud | 41 | 2921 | 2307 | 81 |
 | Oracle Cloud | 28 | 487 | 1 | 8 |
 | IBM Cloud | 27 | 446 | 0 | 37 |
 

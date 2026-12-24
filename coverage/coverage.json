@@ -8578,6 +8578,7 @@
     {"cloud": "gcp", "service": "metadata", "operation": "serviceAccountIdentity", "level": "L2"},
     {"cloud": "gcp", "service": "metadata", "operation": "serviceAccountScopes", "level": "L2"},
     {"cloud": "gcp", "service": "metadata", "operation": "serviceAccountToken", "level": "L2"},
+    {"cloud": "gcp", "service": "metadata", "operation": "universeDomain", "level": "L2"},
     {"cloud": "gcp", "service": "metadata", "operation": "zone", "level": "L2"},
     {"cloud": "gcp", "service": "monitoring", "operation": "folders.timeSeries.list", "level": "L0"},
     {"cloud": "gcp", "service": "monitoring", "operation": "organizations.timeSeries.list", "level": "L0"},

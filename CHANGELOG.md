@@ -139,6 +139,8 @@ These are stricter under `--iam enforce`:
 
 ### Fixed
 
+- The Google metadata server answers `universe/universe-domain`, which older `google-auth` versions
+  need before a BigQuery call.
 - **Container registry**: `docker push` and `docker pull` failed over HTTPS, which Docker tries
   first: the token address had no port over HTTP/2, and used a certificate Docker rejects there.
 - **IBM Cloud Databases** validates requests as the service does: database user passwords need
