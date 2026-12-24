@@ -32,7 +32,9 @@ def test_container_lifecycle(mcle):
     account = f"blobc{uuid.uuid4().hex[:10]}"
     storage.storage_accounts.begin_create(
         RG, account, {"location": "eastus", "kind": "StorageV2", "sku": {"name": "Standard_LRS"}}).result()
-    key = storage.storage_accounts.list_keys(RG, account).keys_property[0].value
+    listed = storage.storage_accounts.list_keys(RG, account)
+    # `keys` was renamed `keys_property` in newer releases.
+    key = (listed.keys_property if hasattr(listed, "keys_property") else listed.keys)[0].value
     service = BlobServiceClient(
         f"http://{account}.blob.core.windows.net", AzureNamedKeyCredential(account, key))
 

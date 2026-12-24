@@ -60,14 +60,14 @@ def test_resources(client):
     version = "2024-01-01"
     assert not resources.check_existence(*where, api_version=version)
     resources.begin_create_or_update(
-        *where, {"location": "eastus", "tags": {"a": "1"}, "properties": {"size": 1, "kept": True}},
+        *where, parameters={"location": "eastus", "tags": {"a": "1"}, "properties": {"size": 1, "kept": True}},
         api_version=version).result()
     resources.begin_create_or_update(
-        group, "Contoso.Widgets", "", "gadgets", "two", {"location": "westus"}, api_version=version).result()
+        group, "Contoso.Widgets", "", "gadgets", "two", parameters={"location": "westus"}, api_version=version).result()
     assert resources.check_existence(*where, api_version=version)
     got = resources.get(*where, api_version=version)
     assert got.type == "Contoso.Widgets/widgets" and got.properties["size"] == 1
-    resources.begin_update(*where, {"properties": {"size": 2}}, api_version=version).result()
+    resources.begin_update(*where, parameters={"properties": {"size": 2}}, api_version=version).result()
     patched = resources.get(*where, api_version=version).properties
     assert patched["size"] == 2 and patched["kept"] is True
     assert sorted(r.name for r in resources.list_by_resource_group(group)) == ["one", "two"]
