@@ -3,6 +3,7 @@ Linux without Docker. The `real_` tests need a container engine and run only whe
 MCLE_TEST_SIDECARS names its CLI (the `sidecars` CI job)."""
 
 import base64
+import io
 import json
 import os
 import shutil
@@ -11,6 +12,7 @@ import sys
 import urllib.parse
 import urllib.request
 import uuid
+import zipfile
 
 import boto3
 import pytest
@@ -176,7 +178,8 @@ def engine(*args, **kw):
 
 @pytest.fixture(scope="module")
 def containers():
-    server = start({"MCLE_SIDECARS": REAL, "MCLE_SIDECAR_TIMEOUT": "120"})
+    server = start({"MCLE_SIDECARS": REAL, "MCLE_RUNTIME_IMAGES": "aws",
+                    "MCLE_SIDECAR_TIMEOUT": "120"})
     url = next(server)
     yield url
     next(server, None)
@@ -232,6 +235,80 @@ def test_real_image_function_writes_to_s3_and_has_no_internet(containers, tmp_pa
     assert invoke(lam, name, {"bucket": name}) == {"internet": False}
     assert s3.get_object(Bucket=name, Key="from-function")["Body"].read() == b"written"
     lam.delete_function(FunctionName=name)
+
+
+def zip_function(lam, runtime, handler, files):
+    out = io.BytesIO()
+    with zipfile.ZipFile(out, "w") as z:
+        for name, content in files.items():
+            info = zipfile.ZipInfo(name)
+            info.external_attr = 0o100755 << 16
+            z.writestr(info, content)
+    name = f"zip-{uuid.uuid4().hex[:8]}"
+    lam.create_function(FunctionName=name, Role=ROLE, Runtime=runtime, Handler=handler,
+                        Code={"ZipFile": out.getvalue()}, Timeout=60, MemorySize=512)
+    return name
+
+
+@real
+def test_real_java_zip(containers, tmp_path):
+    if not shutil.which("javac"):
+        pytest.skip("javac not installed")
+    (tmp_path / "Hello.java").write_text(
+        "public class Hello { public String handle(String name) { return \"hi \" + name; } }")
+    subprocess.run(["javac", "--release", "21", "Hello.java"], cwd=tmp_path, check=True)
+    lam = client("lambda", containers)
+    name = zip_function(lam, "java21", "Hello::handle",
+                        {"Hello.class": (tmp_path / "Hello.class").read_bytes()})
+    assert invoke(lam, name, "java") == "hi java"
+
+
+@real
+def test_real_ruby_zip(containers):
+    lam = client("lambda", containers)
+    name = zip_function(lam, "ruby3.3", "f.handler",
+                        {"f.rb": "def handler(event:, context:)\n  \"hi #{event}\"\nend\n"})
+    assert invoke(lam, name, "ruby") == "hi ruby"
+
+
+BOOTSTRAP = """#!/bin/sh
+while true; do
+  headers=/tmp/h
+  event=$(curl -sS -D $headers "http://$AWS_LAMBDA_RUNTIME_API/2018-06-01/runtime/invocation/next")
+  id=$(grep -i lambda-runtime-aws-request-id $headers | tr -d '\\r' | cut -d' ' -f2)
+  curl -sS -d "$event" "http://$AWS_LAMBDA_RUNTIME_API/2018-06-01/runtime/invocation/$id/response"
+done
+"""
+
+
+@real
+def test_real_provided_zip(containers):
+    # `provided` runs on the host where it can, so this instance forces containers.
+    server = start({"MCLE_SIDECARS": REAL, "MCLE_RUNTIME_IMAGES": "aws",
+                    "MCLE_FUNCTIONS": "container", "MCLE_SIDECAR_TIMEOUT": "120"})
+    try:
+        lam = client("lambda", next(server))
+        name = zip_function(lam, "provided.al2023", "x", {"bootstrap": BOOTSTRAP})
+        assert invoke(lam, name, {"a": 1}) == {"a": 1}
+    finally:
+        next(server, None)
+
+
+@real
+def test_real_dotnet_zip(containers, tmp_path):
+    if not shutil.which("dotnet"):
+        pytest.skip("dotnet not installed")
+    (tmp_path / "f.csproj").write_text(
+        '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net8.0</TargetFramework>'
+        "<GenerateRuntimeConfigurationFiles>true</GenerateRuntimeConfigurationFiles>"
+        "</PropertyGroup></Project>")
+    (tmp_path / "F.cs").write_text(
+        "public class F { public System.IO.Stream Echo(System.IO.Stream s) => s; }")
+    subprocess.run(["dotnet", "publish", "-c", "Release", "-o", "out"], cwd=tmp_path, check=True)
+    lam = client("lambda", containers)
+    files = {p.name: p.read_bytes() for p in (tmp_path / "out").iterdir() if p.is_file()}
+    name = zip_function(lam, "dotnet8", "f::F::Echo", files)
+    assert invoke(lam, name, {"a": 1}) == {"a": 1}
 
 
 FUNC = """

@@ -5,7 +5,7 @@
 
 ## Context
 
-[RFC 0009](../../rfcs/0009-container-runtime.md) PRs 1 to 3 put a container backend in
+[RFC 0009](../../rfcs/0009-container-runtime.md) PRs 1 to 4 put a container backend in
 `mcle-runtime` and run functions with it. No container engine was available while it was
 written: everything is tested against a stand-in CLI, and the tests with real images are in the
 `sidecars` CI job.
@@ -25,6 +25,8 @@ written: everything is tested against a stand-in CLI, and the tests with real im
   Azure's host is still not built.
 - An OCI image reference that was never pushed to MCLE's registry still returns the request
   body without `--sidecars`, as before. Only a pushed image answers the error.
+- No runtime image is used unless the user names it or sets `MCLE_RUNTIME_IMAGES=aws`, because
+  the owner has not decided question 2 of decision [0059](0059-engine-image-licences.md).
 - Database sidecars keep passing their environment as `-e` arguments, as before. Functions use a
   private `--env-file`.
 - Networks are recognised by owner from their name (`mcle-fn-<pid>-<n>`, with the label).
@@ -43,7 +45,8 @@ written: everything is tested against a stand-in CLI, and the tests with real im
 ## To verify in CI
 
 - The AWS base images use an already set `AWS_LAMBDA_RUNTIME_API` (the documented entry script
-  does) and run with all capabilities dropped.
+  does), run with all capabilities dropped, and their `provided` images accept
+  `/var/task/bootstrap` as entrypoint.
 - An `--internal` Docker network reaches the host on its gateway address.
 - Podman: the network's gateway, `--env-file` quoting, and pulls from the HTTP registry.
 - Docker Desktop and rootless engines are not expected to work: MCLE cannot listen on the

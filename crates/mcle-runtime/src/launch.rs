@@ -1,15 +1,15 @@
-//! Functions in containers (RFC 0009).
+//! Functions in containers (RFC 0009): images, and zip runtimes the host cannot run.
 //!
 //! Containers join a network of MCLE's own that has no route out. MCLE serves the Runtime API,
 //! and forwards to its gateway, on that network's gateway address, so nothing listens beyond
 //! the machine.
 
 use crate::container::{self, CliBackend};
-use crate::process::{lock, Child, Launched, Launcher, Output, Transport};
-use crate::{FnError, ImageProtocol, Invocation};
+use crate::process::{lock, Child, Launched, Launcher, Output, ProcessRuntime, Transport};
+use crate::{FnError, FunctionImage, ImageProtocol, Invocation};
 use mcle_sdk::traits::{ContainerSpec, ImageRef, Limits, Mount, Network, RegistryAuth};
 use mcle_sdk::SandboxId;
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeMap, HashMap, HashSet};
 use std::net::{IpAddr, Ipv4Addr, SocketAddr};
 use std::path::{Path, PathBuf};
 use std::process::Stdio;
@@ -18,6 +18,72 @@ use std::sync::{Arc, Mutex, RwLock};
 use std::time::Duration;
 use tokio::net::{TcpListener, TcpStream};
 use tokio::process::Command;
+
+/// Runtimes with an AWS base image, as `(runtime, repository:tag)` under `public.ecr.aws`.
+const AWS_IMAGES: &[(&str, &str)] = &[
+    ("python3.9", "python:3.9"),
+    ("python3.10", "python:3.10"),
+    ("python3.11", "python:3.11"),
+    ("python3.12", "python:3.12"),
+    ("python3.13", "python:3.13"),
+    ("python3.14", "python:3.14"),
+    ("nodejs18.x", "nodejs:18"),
+    ("nodejs20.x", "nodejs:20"),
+    ("nodejs22.x", "nodejs:22"),
+    ("nodejs24.x", "nodejs:24"),
+    ("java8.al2", "java:8.al2"),
+    ("java11", "java:11"),
+    ("java17", "java:17"),
+    ("java21", "java:21"),
+    ("java25", "java:25"),
+    ("dotnet8", "dotnet:8"),
+    ("dotnet10", "dotnet:10"),
+    ("ruby3.2", "ruby:3.2"),
+    ("ruby3.3", "ruby:3.3"),
+    ("ruby3.4", "ruby:3.4"),
+    ("go1.x", "go:1"),
+    ("provided", "provided:alami"),
+    ("provided.al2", "provided:al2"),
+    ("provided.al2023", "provided:al2023"),
+];
+
+/// The variable that names the image for a runtime.
+pub(crate) fn image_variable(runtime: &str) -> String {
+    let name: String = runtime
+        .chars()
+        .take(64)
+        .map(|c| {
+            if c.is_ascii_alphanumeric() {
+                c.to_ascii_uppercase()
+            } else {
+                '_'
+            }
+        })
+        .collect();
+    format!("MCLE_RUNTIME_IMAGE_{name}")
+}
+
+fn on_path(program: &str) -> bool {
+    if program.contains(std::path::MAIN_SEPARATOR) {
+        return Path::new(program).is_file();
+    }
+    std::env::var_os("PATH")
+        .is_some_and(|p| std::env::split_paths(&p).any(|d| d.join(program).is_file()))
+}
+
+/// Whether process mode can run a zip function of this runtime.
+pub(crate) fn host_can_run(runtime: &str) -> bool {
+    let interpreter =
+        |var: &str, default: &str| on_path(&std::env::var(var).unwrap_or_else(|_| default.into()));
+    if runtime.starts_with("python") {
+        interpreter("MCLE_PYTHON", "python3")
+    } else if runtime.starts_with("node") {
+        interpreter("MCLE_NODE", "node")
+    } else {
+        // A `bootstrap` is a Linux executable.
+        cfg!(target_os = "linux") && (runtime.starts_with("provided") || runtime == "go1.x")
+    }
+}
 
 struct Net {
     name: String,
@@ -45,6 +111,8 @@ pub struct Containers {
     backend: CliBackend,
     egress: bool,
     pull_never: bool,
+    aws_images: bool,
+    images: BTreeMap<String, String>,
     start_timeout: Duration,
     served: RwLock<Option<(SocketAddr, String)>>,
     net: tokio::sync::Mutex<Option<Net>>,
@@ -69,6 +137,15 @@ impl Containers {
             Some("never") => true,
             Some(v) => return Err(format!("bad MCLE_IMAGE_PULL `{v}` (missing or never)")),
         };
+        let aws_images = match set("MCLE_RUNTIME_IMAGES").as_deref() {
+            None | Some("none") => false,
+            Some("aws") => true,
+            Some(v) => return Err(format!("bad MCLE_RUNTIME_IMAGES `{v}` (aws or none)")),
+        };
+        let images = AWS_IMAGES
+            .iter()
+            .filter_map(|(r, _)| Some((r.to_string(), set(&image_variable(r))?)))
+            .collect();
         let start_timeout = set("MCLE_SIDECAR_TIMEOUT")
             .and_then(|s| s.parse::<u64>().ok())
             .unwrap_or(60);
@@ -76,12 +153,24 @@ impl Containers {
             backend: CliBackend::new(cli, std::process::id().to_string()),
             egress,
             pull_never,
+            aws_images,
+            images,
             start_timeout: Duration::from_secs(start_timeout.clamp(1, 3600)),
             served: RwLock::default(),
             net: Default::default(),
             state: Default::default(),
             closed: AtomicBool::new(false),
         }))
+    }
+
+    /// The image a zip function of `runtime` runs in, if the user named or enabled one.
+    pub(crate) fn runtime_image(&self, runtime: &str) -> Option<String> {
+        if let Some(image) = self.images.get(runtime) {
+            return Some(image.clone());
+        }
+        let (_, tag) = AWS_IMAGES.iter().find(|(r, _)| *r == runtime)?;
+        self.aws_images
+            .then(|| format!("public.ecr.aws/lambda/{tag}"))
     }
 
     pub(crate) fn serving(&self, gateway: SocketAddr, public_base_url: &str) {
@@ -393,6 +482,7 @@ impl Child for Running {
 
 pub(crate) struct ContainerLauncher<'a> {
     pub containers: &'a Containers,
+    pub runtime: &'a ProcessRuntime,
 }
 
 /// A size in Lambda's range, and the CPUs it gets: about one per 1,769 MB, at most two.
@@ -420,11 +510,47 @@ impl Launcher for ContainerLauncher<'_> {
         let c = self.containers;
         let mut env = inv.env.clone();
         let mut mounts = Vec::new();
-        let image = inv
-            .image
-            .clone()
-            .ok_or_else(|| failed("the function has no image"))?;
-        c.pull(&image.image).await.map_err(failed)?;
+        let zip = match &inv.image {
+            Some(i) => i.clone(),
+            None => {
+                let dir = self.runtime.code_dir(inv).map_err(|e| {
+                    FnError::new(
+                        "InvalidZipFileException",
+                        format!("Could not unzip uploaded file: {e}"),
+                    )
+                })?;
+                mounts.push(Mount {
+                    source: dir,
+                    target: "/var/task".into(),
+                    read_only: true,
+                });
+                env.insert("LAMBDA_TASK_ROOT".into(), "/var/task".into());
+                env.insert("_HANDLER".into(), inv.handler.clone());
+                let reference = c
+                    .runtime_image(&inv.runtime)
+                    .ok_or_else(|| failed(format!("no image for {}", inv.runtime)))?;
+                // The bases for a custom runtime run a `bootstrap` of their own choosing.
+                let custom = inv.runtime.starts_with("provided");
+                FunctionImage {
+                    image: ImageRef {
+                        reference,
+                        auth: None,
+                    },
+                    entrypoint: custom
+                        .then(|| "/var/task/bootstrap".to_string())
+                        .into_iter()
+                        .collect(),
+                    command: (!custom)
+                        .then(|| inv.handler.clone())
+                        .into_iter()
+                        .filter(|h| !h.is_empty())
+                        .collect(),
+                    working_dir: None,
+                    protocol: ImageProtocol::RuntimeApi,
+                }
+            }
+        };
+        c.pull(&zip.image).await.map_err(failed)?;
         let (network, gateway, proxy) = c.network().await.map_err(failed)?;
         for v in env.values_mut() {
             *v = c.reachable(v, gateway, proxy);
@@ -432,7 +558,7 @@ impl Launcher for ContainerLauncher<'_> {
 
         let mut scratch = None;
         let mut api = None;
-        match &image.protocol {
+        match &zip.protocol {
             ImageProtocol::RuntimeApi => {
                 let listener = TcpListener::bind((gateway, 0))
                     .await
@@ -459,13 +585,13 @@ impl Launcher for ContainerLauncher<'_> {
             }
         }
         let spec = ContainerSpec {
-            image: image.image.clone(),
-            entrypoint: image.entrypoint.clone(),
-            command: image.command.clone(),
+            image: zip.image.clone(),
+            entrypoint: zip.entrypoint.clone(),
+            command: zip.command.clone(),
             env,
             labels: [("mcle.key".to_string(), inv.function.clone())].into(),
             mounts,
-            working_dir: image.working_dir.clone(),
+            working_dir: zip.working_dir.clone(),
             limits: limits(inv.memory_mb),
             network: Network::Named(network),
             hardened: true,

@@ -4,7 +4,9 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
 use bytes::Bytes;
-use mcle_runtime::{container, FunctionImage, Functions, ImageProtocol, Invocation, Outcome};
+use mcle_runtime::{
+    container, zip, Flavor, FunctionImage, Functions, ImageProtocol, Invocation, Outcome,
+};
 use mcle_sdk::traits::{ImageRef, RegistryAuth};
 use serde_json::{json, Value};
 use std::os::unix::fs::PermissionsExt;
@@ -102,6 +104,17 @@ fn image(function: &str, reference: &str) -> Invocation {
             ..Default::default()
         }),
         ..Default::default()
+    }
+}
+
+fn zipped(runtime: &str, handler: &str) -> Invocation {
+    Invocation {
+        function: format!("default|{runtime}"),
+        runtime: runtime.into(),
+        handler: handler.into(),
+        code: Bytes::from(zip::stored(&[("bootstrap", b"#!/bin/sh\n")])),
+        image: None,
+        ..image(runtime, "")
     }
 }
 
@@ -365,11 +378,67 @@ async fn fn_images_are_called_over_their_socket() {
     functions.shutdown().await;
 }
 
+#[tokio::test]
+async fn zip_runtimes_run_in_the_images_the_user_enabled() {
+    let fake = Fake::new();
+    let off = fake.functions(&[]);
+    let out = off.invoke(&zipped("java21", "Hello::handle")).await;
+    assert!(
+        message(&out).contains("MCLE_RUNTIME_IMAGE_JAVA21"),
+        "{out:?}"
+    );
+    assert!(fake.calls("").is_empty());
+
+    let named = fake.functions(&[("MCLE_RUNTIME_IMAGE_JAVA21", "my/java:21")]);
+    let out = ok(&named.invoke(&zipped("java21", "Hello::handle")).await);
+    assert_eq!(out["env"]["_HANDLER"], "Hello::handle");
+    assert_eq!(out["env"]["LAMBDA_TASK_ROOT"], "/var/task");
+    let run = &fake.calls("run ")[0];
+    assert!(
+        run.contains(":/var/task:ro") && run.ends_with("my/java:21 Hello::handle"),
+        "{run}"
+    );
+    let out = named.invoke(&zipped("ruby3.3", "f.handler")).await;
+    assert!(message(&out).contains("MCLE_RUNTIME_IMAGES"), "{out:?}");
+
+    let aws = fake.functions(&[("MCLE_RUNTIME_IMAGES", "aws")]);
+    ok(&aws.invoke(&zipped("ruby3.3", "f.handler")).await);
+    assert!(fake.calls("run ")[1].ends_with("public.ecr.aws/lambda/ruby:3.3 f.handler"));
+    // With auto, what the host can run stays in process mode.
+    let out = aws.invoke(&zipped("python3.12", "app.handler")).await;
+    assert_eq!(
+        out.error.as_deref(),
+        Some("Runtime.ImportModuleError"),
+        "{out:?}"
+    );
+    assert_eq!(fake.calls("run ").len(), 2);
+    // Only Lambda's runtimes have images.
+    let mut gcf = zipped("java21", "");
+    gcf.flavor = Flavor::Gcf;
+    assert!(message(&aws.invoke(&gcf).await).contains("process mode"));
+
+    let forced = fake.functions(&[
+        ("MCLE_RUNTIME_IMAGES", "aws"),
+        ("MCLE_FUNCTIONS", "container"),
+    ]);
+    ok(&forced.invoke(&zipped("provided.al2023", "x")).await);
+    let run = &fake.calls("run ")[2];
+    assert!(
+        run.contains("--entrypoint=/var/task/bootstrap")
+            && run.ends_with("public.ecr.aws/lambda/provided:al2023"),
+        "{run}"
+    );
+    for f in [off, named, aws, forced] {
+        f.shutdown().await;
+    }
+}
+
 #[test]
 fn settings_are_checked() {
     for (k, v) in [
         ("MCLE_IMAGE_PULL", "sometimes"),
         ("MCLE_CONTAINER_EGRESS", "yes please"),
+        ("MCLE_RUNTIME_IMAGES", "gcp"),
     ] {
         let settings = |n: &str| match n {
             "MCLE_SIDECARS" => Some("docker".to_string()),

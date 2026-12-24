@@ -2,7 +2,7 @@
 
 Function code runs as local processes: Python and Node.js handlers, and `provided.*`
 runtimes with a `bootstrap` executable. No container engine is needed for these. Container
-images run in [containers](#containers) when you turn them on.
+images, and other Lambda runtimes, run in [containers](#containers) when you turn them on.
 
 | Cloud | Deploy | Invoke |
 |---|---|---|
@@ -48,6 +48,21 @@ Image functions never receive your machine's registry credentials: MCLE pulls wi
 configuration of its own. For a private image, pull it yourself first. `MCLE_IMAGE_PULL=never`
 forbids pulls from outside (images in MCLE's own registry are still read from it).
 
+### Zip runtimes without an interpreter
+
+Java, .NET, Ruby and Go (`go1.x`) zip functions, and Python or Node.js when the host has no
+interpreter, run in an image **that you choose**. Nothing is used by default:
+
+- `MCLE_RUNTIME_IMAGES=aws` enables AWS's Lambda base images
+  (`public.ecr.aws/lambda/<language>:<version>`). Their repository is Apache-2.0; the licences
+  of everything inside them, and ECR Public's terms, have not been reviewed (decision
+  [0059](../decisions/0059-engine-image-licences.md)).
+- `MCLE_RUNTIME_IMAGE_<RUNTIME>` names the image for one runtime, for example
+  `MCLE_RUNTIME_IMAGE_JAVA21=public.ecr.aws/lambda/java:21`.
+
+With `--functions auto`, runtimes the host can run stay processes. `--functions container`
+runs every Lambda zip function in an image.
+
 ### What a container may do
 
 - All capabilities are dropped and new privileges forbidden. Memory is the function's size,
@@ -74,10 +89,12 @@ processes. See [0030](../decisions/0030-functions-runtime.md).
 
 | Environment variable | Default | Description |
 |---|---|---|
-| `MCLE_FUNCTIONS` | `auto` | `auto` runs function code; `process` never uses containers; `mock` returns each payload unchanged. |
+| `MCLE_FUNCTIONS` | `auto` | `auto` runs function code; `process` never uses containers; `container` runs Lambda zips in images; `mock` returns each payload unchanged. |
 | `MCLE_SIDECARS` | off | Container CLI (`--sidecars`). |
 | `MCLE_CONTAINER_EGRESS` | `0` | `1` lets function containers reach the internet. |
 | `MCLE_IMAGE_PULL` | `missing` | `never` forbids pulls from outside. |
+| `MCLE_RUNTIME_IMAGES` | `none` | `aws` enables AWS's Lambda base images for zip runtimes. |
+| `MCLE_RUNTIME_IMAGE_<RUNTIME>` | unset | Image for one runtime. |
 | `MCLE_SIDECAR_TIMEOUT` | `60` | Seconds a function container has to start (databases default to 300). |
 | `MCLE_PYTHON` | `python3` | Interpreter for Python runtimes. |
 | `MCLE_NODE` | `node` | Interpreter for Node.js runtimes. |

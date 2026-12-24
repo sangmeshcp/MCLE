@@ -340,7 +340,25 @@ impl Functions {
                 ),
             };
         }
-        Route::Process
+        match containers {
+            // Only Lambda's zip runtimes have images to run in.
+            Some(c) if inv.flavor == Flavor::Lambda => {
+                let forced = self.mode == FunctionsMode::Container;
+                if !forced && launch::host_can_run(&inv.runtime) {
+                    Route::Process
+                } else if c.runtime_image(&inv.runtime).is_some() {
+                    Route::Container(c)
+                } else {
+                    Route::Unavailable(format!(
+                        "The runtime {} needs a container image. Name one in {}, or set \
+                         MCLE_RUNTIME_IMAGES=aws to use AWS's Lambda base images.",
+                        inv.runtime,
+                        launch::image_variable(&inv.runtime)
+                    ))
+                }
+            }
+            _ => Route::Process,
+        }
     }
 
     pub async fn invoke(&self, inv: &Invocation) -> Outcome {
@@ -360,7 +378,10 @@ impl Functions {
         match self.route(inv) {
             Route::Process => self.process.invoke(inv).await,
             Route::Container(c) => {
-                let launcher = launch::ContainerLauncher { containers: c };
+                let launcher = launch::ContainerLauncher {
+                    containers: c,
+                    runtime: &self.process,
+                };
                 self.process.invoke_with(&launcher, inv).await
             }
             Route::Unavailable(why) => Outcome::failed(

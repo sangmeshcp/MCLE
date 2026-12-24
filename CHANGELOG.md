@@ -11,7 +11,8 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 - **Functions in containers** (RFC 0009, opt-in with `--sidecars`): Lambda and OCI image
   functions run, pulled from MCLE's registry for ECR and OCIR names, with dropped capabilities,
-  resource limits and no internet access. Tested against a
+  resource limits and no internet access. Lambda zip runtimes the host cannot run use images
+  you enable (`MCLE_RUNTIME_IMAGES=aws` or `MCLE_RUNTIME_IMAGE_<RUNTIME>`). Tested against a
   stand-in container CLI only. Without `--sidecars`, invoking a Lambda image function now fails
   with `501` naming the flag, and so does an OCI image pushed to MCLE's registry. See
   [Functions](docs/services/functions.md#containers) and
