@@ -14,6 +14,10 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
   OpenSearch through MCLE, judged under `--iam enforce`. See
   [Databases](docs/services/databases.md) and
   [decision 0067](docs/decisions/0067-engine-databases.md).
+- **Azure Database for MySQL Flexible Server**: servers, databases, firewall rules,
+  configurations and start, stop and restart, on a real MySQL behind `--sidecars`.
+- Database containers get their environment, passwords included, from a private file, no longer
+  from the container CLI's command line.
 - **Amazon MemoryDB**: clusters, subnet and parameter groups, ACLs and users, with a Valkey node
   in cluster mode per cluster behind `--sidecars` whose logins are the cluster's ACL.
 - **OCI Search with OpenSearch**: clusters, versions and work requests, with a real OpenSearch

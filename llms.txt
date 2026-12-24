@@ -110,6 +110,7 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - Managed identity (IMDS and App Service) (`managedidentity`): 2 of 2 operations at L2 or above, 0 at L1
 - Azure Monitor Logs Ingestion (data plane) (`monitoringestion`): 1 of 1 operations at L2 or above, 0 at L1
 - Managed identities (user-assigned identities, federated credentials) (`msi`): 10 of 12 operations at L2 or above, 0 at L1
+- Azure Database for MySQL flexible servers (`mysql`): 23 of 64 operations at L2 or above, 0 at L1
 - Azure OpenAI (data plane) (`openai`): 2 of 6 operations at L2 or above, 0 at L1
 - Azure Database for PostgreSQL flexible servers (control plane) (`postgresql`): 27 of 74 operations at L2 or above, 0 at L1
 - Private DNS zones, record sets and virtual network links (`privatedns`): 17 of 17 operations at L2 or above, 0 at L1

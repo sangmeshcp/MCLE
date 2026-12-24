@@ -92,6 +92,7 @@
 /services/azure/managedidentity/ @mcle/azure
 /services/azure/monitoringestion/ @mcle/azure
 /services/azure/msi/ @mcle/azure
+/services/azure/mysql/ @mcle/azure
 /services/azure/openai/ @mcle/azure
 /services/azure/postgresql/ @mcle/azure
 /services/azure/privatedns/ @mcle/azure

@@ -1191,6 +1191,15 @@ license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
 status = "vendored"
 
 [[spec]]
+path = "specs/azure/api/mysql-flexible.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/mysql/resource-manager/Microsoft.DBforMySQL/FlexibleServers/stable/2024-12-30/openapi.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
 path = "specs/azure/api/postgresql-flexible.json"
 source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/postgresql/resource-manager/Microsoft.DBforPostgreSQL/PostgreSql/stable/2026-10-01/openapi.json"
 format = "openapi"

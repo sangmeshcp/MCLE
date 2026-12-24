@@ -1316,6 +1316,7 @@ dependencies = [
  "mcle-svc-azure-managedidentity",
  "mcle-svc-azure-monitoringestion",
  "mcle-svc-azure-msi",
+ "mcle-svc-azure-mysql",
  "mcle-svc-azure-openai",
  "mcle-svc-azure-postgresql",
  "mcle-svc-azure-privatedns",
@@ -3364,6 +3365,21 @@ dependencies = [
  "async-trait",
  "mcle-cloud-azure",
  "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-azure-mysql"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-azure",
+ "mcle-engine-crud",
+ "mcle-engine-dbserver",
  "mcle-sdk",
  "mcle-testkit",
  "serde",

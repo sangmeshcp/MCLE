@@ -157,6 +157,27 @@ struct Running {
 
 type Slot = Arc<OnceCell<Running>>;
 
+/// What [`DbServers::control`] does to a container.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Control {
+    Start,
+    Stop,
+    Restart,
+}
+
+/// `exec` arguments that run `sql` as root, taking the password from the CLI's environment.
+fn mysql_exec(id: &str, sql: String) -> [String; 7] {
+    ["-e", "MYSQL_PWD", id, "mysql", "-uroot", "-e", &sql].map(str::to_string)
+}
+
+/// Runs the container CLI with `MYSQL_PWD` set, for `exec -e MYSQL_PWD` to pass on.
+async fn run_as(cli: &std::path::Path, args: &[String], password: &str) -> Result<(), String> {
+    let env = [("MYSQL_PWD", std::path::Path::new(password))];
+    mcle_runtime::container::run_env(cli, args, &env)
+        .await
+        .map(|_| ())
+}
+
 /// A login on a Redis or Valkey server.
 #[derive(Clone, Debug)]
 pub struct RedisUser {
@@ -498,15 +519,7 @@ impl DbServers {
                         ep.user.replace('\'', "''")
                     ));
                 }
-                args.extend([
-                    "-e".into(),
-                    format!("MYSQL_PWD={}", ep.password),
-                    id.clone(),
-                    "mysql".into(),
-                    "-uroot".into(),
-                    "-e".into(),
-                    sql,
-                ]);
+                args.extend(mysql_exec(id, sql));
             }
             Engine::SqlServer => {
                 let ident = name.replace(']', "]]");
@@ -519,7 +532,56 @@ impl DbServers {
             }
             _ => return Ok(()),
         }
-        run(cli, &args).await.map(|_| ())
+        run_as(cli, &args, &ep.password).await
+    }
+
+    /// Drops a database from the MySQL server started for `key`; other engines keep theirs.
+    pub async fn drop_database(&self, key: &str, name: &str) -> Result<(), String> {
+        let (Some(cli), Some(slot)) = (&self.cli, self.lock().get(key).cloned()) else {
+            return Ok(());
+        };
+        let Some(srv) = slot.get() else { return Ok(()) };
+        let (Some(id), Engine::Mysql) = (&srv.container, srv.engine) else {
+            return Ok(());
+        };
+        let sql = format!("DROP DATABASE IF EXISTS `{}`;", name.replace('`', "``"));
+        let mut args = vec!["exec".to_string()];
+        args.extend(mysql_exec(id, sql));
+        run_as(cli, &args, &srv.endpoint.password).await
+    }
+
+    /// Stops, starts or restarts the container of `key`, keeping its data, and waits for a
+    /// started one to answer. Does nothing for user-supplied servers or when no server was
+    /// started.
+    pub async fn control(&self, key: &str, action: Control) -> Result<(), String> {
+        let (Some(cli), Some(slot)) = (&self.cli, self.lock().get(key).cloned()) else {
+            return Ok(());
+        };
+        let Some(srv) = slot.get() else { return Ok(()) };
+        let Some(id) = &srv.container else {
+            return Ok(());
+        };
+        let verb = match action {
+            Control::Start => "start",
+            Control::Stop => "stop",
+            Control::Restart => "restart",
+        };
+        run(cli, &[verb.to_string(), id.clone()]).await?;
+        if action == Control::Stop {
+            return Ok(());
+        }
+        let deadline = tokio::time::Instant::now() + self.timeout;
+        while !probe(srv.engine, &srv.endpoint.host, srv.endpoint.port).await {
+            if tokio::time::Instant::now() >= deadline {
+                return Err(format!(
+                    "{} was not ready after {}s",
+                    srv.engine.name(),
+                    self.timeout.as_secs()
+                ));
+            }
+            tokio::time::sleep(Duration::from_millis(250)).await;
+        }
+        Ok(())
     }
 
     /// Creates a login on the server started for `key`, or sets its password if it exists.
@@ -563,15 +625,7 @@ impl DbServers {
                     "CREATE USER IF NOT EXISTS {u} IDENTIFIED BY '{lit}'; \
                      ALTER USER {u} IDENTIFIED BY '{lit}'; GRANT ALL ON *.* TO {u} WITH GRANT OPTION;"
                 );
-                args.extend([
-                    "-e".into(),
-                    format!("MYSQL_PWD={}", ep.password),
-                    id.clone(),
-                    "mysql".into(),
-                    "-uroot".into(),
-                    "-e".into(),
-                    sql,
-                ]);
+                args.extend(mysql_exec(id, sql));
             }
             Engine::SqlServer => {
                 let login = user.replace(']', "]]");
@@ -587,7 +641,7 @@ impl DbServers {
             }
             _ => return Ok(()),
         }
-        run(cli, &args).await.map(|_| ())
+        run_as(cli, &args, &ep.password).await
     }
 
     /// Makes the logins of the Redis or Valkey server started for `key` exactly `users`. The
@@ -768,9 +822,14 @@ impl DbServers {
         if let Some(notice) = licence_notice(spec.engine, &plan.image) {
             tracing::warn!("{notice}");
         }
-        let id = CliBackend::new(cli, self.owner.as_str())
-            .start_with_env_arguments(&container)
-            .await?;
+        let backend = CliBackend::new(cli, self.owner.as_str());
+        // OpenSearch's settings have dots in their names, which an environment file may not;
+        // none of them is a secret.
+        let id = if spec.engine == Engine::Opensearch {
+            backend.start_with_env_arguments(&container).await?
+        } else {
+            backend.start(&container).await?
+        };
         let ready = match self.wait(cli, &id, spec, plan, host).await {
             Ok(port) if spec.cluster_mode && spec.engine == Engine::Redis => {
                 join_cluster(host, port, &plan.password)

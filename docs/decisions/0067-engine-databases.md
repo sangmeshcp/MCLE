@@ -42,6 +42,13 @@ Decision [0059](0059-engine-image-licences.md) found images for these three. The
   the changes; the name `mcle-admin` is reserved.
 - User-supplied servers keep their own logins.
 
+### Azure Database for MySQL Flexible Server
+
+- The 2024-12-30 spec is vendored (MIT) at the revision the PostgreSQL one comes from.
+- Server stop and restart stop and start the container (`DbServers::control`), so data stays.
+- Passwords no longer reach a command line: the environment goes in a file only this user can
+  read, and `exec` takes `MYSQL_PWD` from the CLI's own environment.
+
 ### Other clouds
 
 - OCI Search with OpenSearch uses an MCLE-authored excerpt, like the other OCI APIs. Its data

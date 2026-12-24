@@ -274,6 +274,20 @@ token. Every engine version runs Valkey 7.2.
 With `MCLE_EXTERNAL_REDIS_URL` every cluster points at your server, whose logins MCLE leaves
 alone; a cluster client needs that server to run in cluster mode.
 
+## Azure Database for MySQL Flexible Server
+
+Servers, databases, firewall rules, server parameters, name availability and start, stop and
+restart work with the Azure SDKs, CLI and Terraform; writes are long-running operations. Without
+a server backend a server is `Ready` at once with a `*.mysql.database.azure.com` name that
+resolves to nothing. With `--sidecars` each server is a MySQL of its own (5.7, 8.0 or 8.4 by
+`version`), `fullyQualifiedDomainName` names it on port 3306 (a loopback address of its own on
+Linux), and databases are created and dropped on it. Stop stops the container and keeps its
+data; delete and `/_mcle/reset` remove it. With `MCLE_EXTERNAL_MYSQL_URL` every server points at
+your MySQL, which MCLE does not stop.
+
+Firewall rules and parameters are recorded and not applied, and a new administrator password
+does not reach a running server.
+
 ## Bigtable, Spanner and BigQuery
 
 MCLE keeps instances, clusters, tables, datasets and databases itself, so administration works

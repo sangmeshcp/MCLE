@@ -100,6 +100,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("azure", "managedidentity", "azure-managedidentity"),
     ("azure", "monitoringestion", "azure-monitoringestion"),
     ("azure", "msi", "azure-msi"),
+    ("azure", "mysql", "azure-mysql"),
     ("azure", "openai", "azure-openai"),
     ("azure", "postgresql", "azure-postgresql"),
     ("azure", "privatedns", "azure-privatedns"),
@@ -464,6 +465,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
             .push(mcle_svc_azure_monitoringestion::facade(host, &*adapter));
         #[cfg(feature = "azure-msi")]
         p.services.push(mcle_svc_azure_msi::facade(host, &*adapter));
+        #[cfg(feature = "azure-mysql")]
+        p.services
+            .push(mcle_svc_azure_mysql::facade(host, &*adapter));
         #[cfg(feature = "azure-openai")]
         p.services
             .push(mcle_svc_azure_openai::facade(host, &*adapter));

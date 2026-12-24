@@ -13,7 +13,7 @@ This page cannot list everything that is missing:
 | Cloud | Services | Operations | L0 | L1 |
 |---|---|---|---|---|
 | AWS | 55 | 4393 | 3049 | 5 |
-| Azure | 43 | 2186 | 1399 | 84 |
+| Azure | 44 | 2250 | 1440 | 84 |
 | Google Cloud | 41 | 2931 | 2294 | 81 |
 | Oracle Cloud | 30 | 506 | 1 | 8 |
 | IBM Cloud | 28 | 457 | 0 | 44 |
@@ -495,6 +495,17 @@ This page cannot list everything that is missing:
 ### Managed identities (user-assigned identities, federated credentials) (`azure/msi`)
 
 **L0** (2): `Operations_List`, `SystemAssignedIdentities_GetByScope`
+
+### Azure Database for MySQL flexible servers (`azure/mysql`)
+
+**L0** (41): `AdvancedThreatProtectionSettings_Get`, `AdvancedThreatProtectionSettings_List`, `AdvancedThreatProtectionSettings_Update`, `AdvancedThreatProtectionSettings_UpdatePut`, `AzureADAdministrators_CreateOrUpdate`, `AzureADAdministrators_Delete`, `AzureADAdministrators_Get`, `AzureADAdministrators_ListByServer`, `BackupAndExport_Create`, `BackupAndExport_ValidateBackup`, `Backups_Get`, `Backups_ListByServer`, `Backups_Put`, `CheckVirtualNetworkSubnetUsage_Execute`, `Configurations_BatchUpdate`, `GetPrivateDnsZoneSuffix_Execute`, `LocationBasedCapabilities_List`, `LocationBasedCapabilitySet_Get`, `LocationBasedCapabilitySet_List`, `LogFiles_ListByServer`, `LongRunningBackup_Create`, `LongRunningBackups_Get`, `LongRunningBackups_List`, `Maintenances_List`, `Maintenances_Read`, `Maintenances_Update`, `OperationProgress_Get`, `OperationResults_Get`, `Operations_List`, `PrivateEndpointConnections_CreateOrUpdate`, `PrivateEndpointConnections_Delete`, `PrivateEndpointConnections_Get`, `PrivateEndpointConnections_ListByServer`, `PrivateLinkResources_Get`, `PrivateLinkResources_ListByServer`, `Replicas_ListByServer`, `ServersMigration_CutoverMigration`, `Servers_DetachVNet`, `Servers_Failover`, `Servers_ResetGtid`, `Servers_ValidateEstimateHighAvailability`
+
+**Known differences**
+
+- Firewall rules and server parameters are recorded, not enforced on or applied to the MySQL server
+- Changing the administrator password of an existing server does not change it on the running MySQL server
+- A state snapshot holds no passwords, so servers loaded from one get no MySQL server until they are created again
+- Charsets and collations of databases are recorded, not applied; replicas, backups, failover and Microsoft Entra administrators are not modelled
 
 ### Azure OpenAI (data plane) (`azure/openai`)
 

@@ -98,6 +98,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Managed identity (IMDS and App Service)](#azure-managedidentity) | T0 | custom | 2 | 0 | 0 | 2 | 0 | 2/2 |
 | azure | [Azure Monitor Logs Ingestion (data plane)](#azure-monitoringestion) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
 | azure | [Managed identities (user-assigned identities, federated credentials)](#azure-msi) | T0 | custom | 12 | 2 | 0 | 10 | 0 | 12/12 |
+| azure | [Azure Database for MySQL flexible servers](#azure-mysql) | T1 | custom | 64 | 41 | 0 | 23 | 0 | 64/64 |
 | azure | [Azure OpenAI (data plane)](#azure-openai) | T1 | custom | 6 | 4 | 0 | 2 | 0 | 6/6 |
 | azure | [Azure Database for PostgreSQL flexible servers (control plane)](#azure-postgresql) | T0 | custom | 74 | 47 | 0 | 27 | 0 | 74/74 |
 | azure | [Private DNS zones, record sets and virtual network links](#azure-privatedns) | T0 | custom | 17 | 0 | 0 | 17 | 0 | 17/17 |
@@ -6548,6 +6549,77 @@ Managed identities (user-assigned identities, federated credentials) — `mcle-s
 | `UserAssignedIdentities_ListByResourceGroup` | L2 | ✔ | `Microsoft.ManagedIdentity/userAssignedIdentities/read` | user_assigned_identity:List | none | control |
 | `UserAssignedIdentities_ListBySubscription` | L2 | ✔ | `Microsoft.ManagedIdentity/userAssignedIdentities/read` | user_assigned_identity:List | none | control |
 | `UserAssignedIdentities_Update` | L2 | ✔ | `Microsoft.ManagedIdentity/userAssignedIdentities/write` | user_assigned_identity:Update | none | control |
+
+### azure-mysql
+
+Azure Database for MySQL flexible servers — `mcle-svc-azure-mysql` — spec `specs/azure/api/mysql-flexible.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.DBforMySQL 2024-12-30) @ 2024-12-30), protocol `arm`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `AdvancedThreatProtectionSettings_Get` | L0 | — | `Microsoft.DBforMySQL/flexibleServers/advancedThreatProtectionSettings/read` | — | none | control |
+| `AdvancedThreatProtectionSettings_List` | L0 | — | `Microsoft.DBforMySQL/flexibleServers/advancedThreatProtectionSettings/read` | — | none | control |
+| `AdvancedThreatProtectionSettings_Update` | L0 | — | `Microsoft.DBforMySQL/flexibleServers/advancedThreatProtectionSettings/write` | — | update | control |
+| `AdvancedThreatProtectionSettings_UpdatePut` | L0 | — | `Microsoft.DBforMySQL/flexibleServers/advancedThreatProtectionSettings/write` | — | create | control |
+| `AzureADAdministrators_CreateOrUpdate` | L0 | — | `Microsoft.DBforMySQL/flexibleServers/administrators/write` | — | create | control |
+| `AzureADAdministrators_Delete` | L0 | — | `Microsoft.DBforMySQL/flexibleServers/administrators/delete` | — | delete | control |
+| `AzureADAdministrators_Get` | L0 | — | `Microsoft.DBforMySQL/flexibleServers/administrators/read` | — | none | control |
+| `AzureADAdministrators_ListByServer` | L0 | — | `Microsoft.DBforMySQL/flexibleServers/administrators/read` | — | none | control |
+| `BackupAndExport_Create` | L0 | — | `Microsoft.DBforMySQL/flexibleServers/backupAndExport/action` | — | action | control |
+| `BackupAndExport_ValidateBackup` | L0 | — | `Microsoft.DBforMySQL/flexibleServers/validateBackup/action` | — | none | control |
+| `Backups_Get` | L0 | — | `Microsoft.DBforMySQL/flexibleServers/backups/read` | — | none | control |
+| `Backups_ListByServer` | L0 | — | `Microsoft.DBforMySQL/flexibleServers/backups/read` | — | none | control |
+| `Backups_Put` | L0 | — | `Microsoft.DBforMySQL/flexibleServers/backups/write` | — | none | control |
+| `CheckNameAvailabilityWithoutLocation_Execute` | L2 | ✔ | `Microsoft.DBforMySQL/checkNameAvailability/action` | custom | none | control |
+| `CheckNameAvailability_Execute` | L2 | ✔ | `Microsoft.DBforMySQL/locations/checkNameAvailability/action` | custom | none | control |
+| `CheckVirtualNetworkSubnetUsage_Execute` | L0 | — | `Microsoft.DBforMySQL/locations/checkVirtualNetworkSubnetUsage/action` | — | none | control |
+| `Configurations_BatchUpdate` | L0 | — | `Microsoft.DBforMySQL/flexibleServers/updateConfigurations/action` | — | action | control |
+| `Configurations_CreateOrUpdate` | L2 | ✔ | `Microsoft.DBforMySQL/flexibleServers/configurations/write` | configuration:Upsert | create | control |
+| `Configurations_Get` | L2 | ✔ | `Microsoft.DBforMySQL/flexibleServers/configurations/read` | custom | none | control |
+| `Configurations_ListByServer` | L2 | ✔ | `Microsoft.DBforMySQL/flexibleServers/configurations/read` | configuration:List | none | control |
+| `Configurations_Update` | L2 | ✔ | `Microsoft.DBforMySQL/flexibleServers/configurations/write` | configuration:Upsert | update | control |
+| `Databases_CreateOrUpdate` | L2 | ✔ | `Microsoft.DBforMySQL/flexibleServers/databases/write` | database:Upsert | create | control |
+| `Databases_Delete` | L2 | ✔ | `Microsoft.DBforMySQL/flexibleServers/databases/delete` | database:Delete | delete | control |
+| `Databases_Get` | L2 | ✔ | `Microsoft.DBforMySQL/flexibleServers/databases/read` | database:Read | none | control |
+| `Databases_ListByServer` | L2 | ✔ | `Microsoft.DBforMySQL/flexibleServers/databases/read` | database:List | none | control |
+| `FirewallRules_CreateOrUpdate` | L2 | ✔ | `Microsoft.DBforMySQL/flexibleServers/firewallRules/write` | firewall_rule:Upsert | create | control |
+| `FirewallRules_Delete` | L2 | ✔ | `Microsoft.DBforMySQL/flexibleServers/firewallRules/delete` | firewall_rule:Delete | delete | control |
+| `FirewallRules_Get` | L2 | ✔ | `Microsoft.DBforMySQL/flexibleServers/firewallRules/read` | firewall_rule:Read | none | control |
+| `FirewallRules_ListByServer` | L2 | ✔ | `Microsoft.DBforMySQL/flexibleServers/firewallRules/read` | firewall_rule:List | none | control |
+| `GetPrivateDnsZoneSuffix_Execute` | L0 | — | `Microsoft.DBforMySQL/getPrivateDnsZoneSuffix/action` | — | none | control |
+| `LocationBasedCapabilities_List` | L0 | — | `Microsoft.DBforMySQL/locations/capabilities/read` | — | none | control |
+| `LocationBasedCapabilitySet_Get` | L0 | — | `Microsoft.DBforMySQL/locations/capabilitySets/read` | — | none | control |
+| `LocationBasedCapabilitySet_List` | L0 | — | `Microsoft.DBforMySQL/locations/capabilitySets/read` | — | none | control |
+| `LogFiles_ListByServer` | L0 | — | `Microsoft.DBforMySQL/flexibleServers/logFiles/read` | — | none | control |
+| `LongRunningBackup_Create` | L0 | — | `Microsoft.DBforMySQL/flexibleServers/backupsV2/write` | — | create | control |
+| `LongRunningBackups_Get` | L0 | — | `Microsoft.DBforMySQL/flexibleServers/backupsV2/read` | — | none | control |
+| `LongRunningBackups_List` | L0 | — | `Microsoft.DBforMySQL/flexibleServers/backupsV2/read` | — | none | control |
+| `Maintenances_List` | L0 | — | `Microsoft.DBforMySQL/flexibleServers/maintenances/read` | — | none | control |
+| `Maintenances_Read` | L0 | — | `Microsoft.DBforMySQL/flexibleServers/maintenances/read` | — | none | control |
+| `Maintenances_Update` | L0 | — | `Microsoft.DBforMySQL/flexibleServers/maintenances/write` | — | update | control |
+| `OperationProgress_Get` | L0 | — | `Microsoft.DBforMySQL/locations/operationProgress/read` | — | none | control |
+| `OperationResults_Get` | L0 | — | `Microsoft.DBforMySQL/locations/operationResults/read` | — | none | control |
+| `Operations_List` | L0 | — | `Microsoft.DBforMySQL/operations/read` | — | none | control |
+| `PrivateEndpointConnections_CreateOrUpdate` | L0 | — | `Microsoft.DBforMySQL/flexibleServers/privateEndpointConnections/write` | — | create | control |
+| `PrivateEndpointConnections_Delete` | L0 | — | `Microsoft.DBforMySQL/flexibleServers/privateEndpointConnections/delete` | — | delete | control |
+| `PrivateEndpointConnections_Get` | L0 | — | `Microsoft.DBforMySQL/flexibleServers/privateEndpointConnections/read` | — | none | control |
+| `PrivateEndpointConnections_ListByServer` | L0 | — | `Microsoft.DBforMySQL/flexibleServers/privateEndpointConnections/read` | — | none | control |
+| `PrivateLinkResources_Get` | L0 | — | `Microsoft.DBforMySQL/flexibleServers/privateLinkResources/read` | — | none | control |
+| `PrivateLinkResources_ListByServer` | L0 | — | `Microsoft.DBforMySQL/flexibleServers/privateLinkResources/read` | — | none | control |
+| `Replicas_ListByServer` | L0 | — | `Microsoft.DBforMySQL/flexibleServers/replicas/read` | — | none | control |
+| `ServersMigration_CutoverMigration` | L0 | — | `Microsoft.DBforMySQL/flexibleServers/cutoverMigration/action` | — | action | control |
+| `Servers_Create` | L2 | ✔ | `Microsoft.DBforMySQL/flexibleServers/write` | server:Upsert | create | control |
+| `Servers_Delete` | L2 | ✔ | `Microsoft.DBforMySQL/flexibleServers/delete` | server:Delete | delete | control |
+| `Servers_DetachVNet` | L0 | — | `Microsoft.DBforMySQL/flexibleServers/detachVNet/action` | — | action | control |
+| `Servers_Failover` | L0 | — | `Microsoft.DBforMySQL/flexibleServers/failover/action` | — | action | control |
+| `Servers_Get` | L2 | ✔ | `Microsoft.DBforMySQL/flexibleServers/read` | server:Read | none | control |
+| `Servers_List` | L2 | ✔ | `Microsoft.DBforMySQL/flexibleServers/read` | server:List | none | control |
+| `Servers_ListByResourceGroup` | L2 | ✔ | `Microsoft.DBforMySQL/flexibleServers/read` | server:List | none | control |
+| `Servers_ResetGtid` | L0 | — | `Microsoft.DBforMySQL/flexibleServers/resetGtid/action` | — | action | control |
+| `Servers_Restart` | L2 | ✔ | `Microsoft.DBforMySQL/flexibleServers/restart/action` | custom | action | control |
+| `Servers_Start` | L2 | ✔ | `Microsoft.DBforMySQL/flexibleServers/start/action` | custom | action | control |
+| `Servers_Stop` | L2 | ✔ | `Microsoft.DBforMySQL/flexibleServers/stop/action` | custom | action | control |
+| `Servers_Update` | L2 | ✔ | `Microsoft.DBforMySQL/flexibleServers/write` | server:Update | update | control |
+| `Servers_ValidateEstimateHighAvailability` | L0 | — | `Microsoft.DBforMySQL/flexibleServers/validateEstimateHighAvailability/action` | — | none | control |
 
 ### azure-openai
 
