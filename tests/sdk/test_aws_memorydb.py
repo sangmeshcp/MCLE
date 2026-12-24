@@ -28,14 +28,20 @@ FIRST, SECOND = "first-password-0123", "second-password-456"
 REFUSED = (redis.exceptions.RedisError, redis.exceptions.RedisClusterException)
 
 STAND_IN = """#!{python}
-import os, signal, socket, subprocess, sys, time
+import os, random, signal, socket, subprocess, sys, time
 state = {state!r}
 args = sys.argv[1:]
 open(os.path.join(state, "calls"), "a").write(" ".join(args) + "\\n")
 if args[0] == "run":
-    with socket.socket() as s:
-        s.bind(("127.0.0.1", 0))
-        port = s.getsockname()[1]
+    # A cluster node also listens on its port plus 10000.
+    for port in random.sample(range(20000, 30000), 100):
+        with socket.socket() as s, socket.socket() as bus:
+            try:
+                s.bind(("127.0.0.1", port))
+                bus.bind(("127.0.0.1", port + 10000))
+                break
+            except OSError:
+                pass
     image = next(i for i, a in enumerate(args) if a.startswith(("valkey/", "redis:")))
     server = subprocess.Popen([{server!r}, "--port", str(port), "--bind", "127.0.0.1", "--save", "",
                                "--dir", state, "--cluster-config-file", "nodes-%d" % port, *args[image + 1:]],

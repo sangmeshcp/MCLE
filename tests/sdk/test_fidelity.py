@@ -28,7 +28,6 @@ SUB = "00000000-0000-0000-0000-000000000000"
 UNMODELLED = [
     ("appsync", "list_graphql_apis", {}, "appsync"),
     ("glue", "get_databases", {}, "glue"),
-    ("opensearch", "list_domain_names", {}, "es"),
     ("athena", "list_work_groups", {}, "athena"),
     ("rekognition", "list_collections", {}, "rekognition"),
     ("efs", "describe_file_systems", {}, "elasticfilesystem"),

@@ -1392,7 +1392,6 @@ mod tests {
     #[cfg(target_os = "linux")]
     #[tokio::test]
     async fn instances_share_loopback_addresses_but_not_containers() {
-        use std::os::unix::fs::PermissionsExt;
         let listener = tokio::net::TcpListener::bind("0.0.0.0:0").await.unwrap();
         let port = listener.local_addr().unwrap().port();
         tokio::spawn(async move {
@@ -1409,16 +1408,14 @@ mod tests {
         std::fs::create_dir_all(&dir).unwrap();
         let log = dir.join("log");
         let cli = dir.join("docker");
-        std::fs::write(
+        stand_in(
             &cli,
             format!(
                 "#!/bin/sh\necho \"$@\" >> {log}\ncase \"$1\" in\n  run) echo c$$ ;;\n  port) echo 127.0.0.1:{port} ;;\n  ps) echo 'mine {pid}' ;;\nesac\n",
                 log = log.display(),
                 pid = std::process::id()
             ),
-        )
-        .unwrap();
-        std::fs::set_permissions(&cli, std::fs::Permissions::from_mode(0o755)).unwrap();
+        );
         let cli_path = cli.display().to_string();
         let new = || DbServers::from_env(|k| (k == "MCLE_SIDECARS").then(|| cli_path.clone()));
         let (a, b) = (new(), new());
@@ -1436,11 +1433,29 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
     }
 
+    /// Writes an executable script. Another test may start a process while it is open for
+    /// writing, and until that process has started the script fails with "Text file busy".
+    #[cfg(unix)]
+    fn stand_in(path: &std::path::Path, script: String) {
+        use std::os::unix::fs::PermissionsExt;
+        let (first, rest) = script.split_once('\n').unwrap();
+        let guarded = format!("{first}\n[ \"$1\" = stand-in-ready ] && exit\n{rest}");
+        std::fs::write(path, guarded).unwrap();
+        std::fs::set_permissions(path, std::fs::Permissions::from_mode(0o755)).unwrap();
+        let busy = std::io::ErrorKind::ExecutableFileBusy;
+        while std::process::Command::new(path)
+            .arg("stand-in-ready")
+            .status()
+            .is_err_and(|e| e.kind() == busy)
+        {
+            std::thread::sleep(Duration::from_millis(5));
+        }
+    }
+
     /// A server released while it starts leaves no container behind.
     #[cfg(unix)]
     #[tokio::test]
     async fn a_release_during_the_start_removes_the_container() {
-        use std::os::unix::fs::PermissionsExt;
         let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
         let port = listener.local_addr().unwrap().port();
         let (seen, mut asked) = tokio::sync::mpsc::unbounded_channel();
@@ -1462,15 +1477,13 @@ mod tests {
         std::fs::create_dir_all(&dir).unwrap();
         let log = dir.join("log");
         let cli = dir.join("docker");
-        std::fs::write(
+        stand_in(
             &cli,
             format!(
                 "#!/bin/sh\necho \"$@\" >> {log}\ncase \"$1\" in\n  run) echo c0ffee ;;\n  port) echo 127.0.0.1:{port} ;;\nesac\n",
                 log = log.display(),
             ),
-        )
-        .unwrap();
-        std::fs::set_permissions(&cli, std::fs::Permissions::from_mode(0o755)).unwrap();
+        );
         let cli_path = cli.display().to_string();
         let s = Arc::new(DbServers::from_env(|k| {
             (k == "MCLE_SIDECARS").then(|| cli_path.clone())
@@ -1478,7 +1491,9 @@ mod tests {
         let starting = s.clone();
         let task =
             tokio::spawn(async move { starting.ensure("k", &Spec::new(Engine::Redis)).await });
-        asked.recv().await.unwrap();
+        tokio::time::timeout(Duration::from_secs(20), asked.recv())
+            .await
+            .expect("the server was never asked");
         s.release("k").await;
         answer.send(true).unwrap();
         assert!(task.await.unwrap().is_err());
@@ -1491,7 +1506,6 @@ mod tests {
     #[cfg(unix)]
     #[tokio::test]
     async fn container_lifecycle() {
-        use std::os::unix::fs::PermissionsExt;
         let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
         let port = listener.local_addr().unwrap().port();
         tokio::spawn(async move {
@@ -1511,16 +1525,14 @@ mod tests {
         std::fs::create_dir_all(&dir).unwrap();
         let log = dir.join("log");
         let cli = dir.join("docker");
-        std::fs::write(
+        stand_in(
             &cli,
             format!(
                 "#!/bin/sh\necho \"$@\" >> {log}\ncase \"$1\" in\n  run) echo c0ffee ;;\n  port) echo 127.0.0.1:{port} ;;\n  ps) echo 'dead1 999999999'; echo 'mine {pid}' ;;\nesac\n",
                 log = log.display(),
                 pid = std::process::id()
             ),
-        )
-        .unwrap();
-        std::fs::set_permissions(&cli, std::fs::Permissions::from_mode(0o755)).unwrap();
+        );
         let cli_path = cli.display().to_string();
         let s = DbServers::from_env(|k| (k == "MCLE_SIDECARS").then(|| cli_path.clone()));
         let spec = Spec::new(Engine::Redis).version("7.1").password("tok");
