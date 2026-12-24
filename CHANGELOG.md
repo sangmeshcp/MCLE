@@ -13,6 +13,10 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
   notifications and coverage with the JSON API, including resumable and bidirectional streams.
   `mcle env` sets `STORAGE_EMULATOR_HOST_GRPC` for the Go client. See
   [decision 0057](docs/decisions/0057-storage-grpc.md).
+- **Test libraries for Java, .NET and Node.js** (`integrations/java`, `dotnet`, `node`): a
+  JUnit 5 extension, an xUnit fixture, and Jest, Vitest and `node:test` hooks, with sandboxes,
+  inspection, faults, the clock and `assertNoGaps`, and Testcontainers support in separate
+  packages. Not published yet; see [Test libraries](docs/test-libraries.md).
 - **Amazon Cognito user pools** (RFC 0010): pools, app clients, groups and admin operations;
   sign-up and confirmation with codes captured in the mailbox; password, SRP, refresh and TOTP
   sign-in; Lambda triggers; the `/oauth2/*`, `/login` and JWKS endpoints. Tokens are RS256 and
