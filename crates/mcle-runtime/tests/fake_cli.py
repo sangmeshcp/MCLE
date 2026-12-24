@@ -228,17 +228,36 @@ def workload(image):
         return 0
     if "serve" in image:
         serve(int(os.environ["PORT"]))
+    if "azure-functions" in image:
+        serve(int(os.environ["ASPNETCORE_URLS"].rsplit(":", 1)[1]), functions_host)
     time.sleep(600)
     return 0
 
 
-def serve(port):
+def functions_host(request):
+    """The Azure Functions host: its master key, from the mounted secrets, opens the status, and
+    the answer names the files it was given."""
+    volumes = json.loads(os.environ["FAKE_VOLUMES"])
+    with open(os.path.join(volumes["/azure-functions-host/Secrets"], "host.json")) as f:
+        master = json.load(f)["masterKey"]["value"]
+    if request.headers.get("x-functions-key") != master:
+        return 401, {}
+    if request.path == "/admin/host/status":
+        return 200, {"state": "Running"}
+    return 200, {"path": request.path, "files": sorted(os.listdir(volumes["/home/site/wwwroot"])),
+                 "worker": os.environ["FUNCTIONS_WORKER_RUNTIME"], "greeting": os.environ.get("GREETING")}
+
+
+def serve(port, handle_request=None):
     class Handler(http.server.BaseHTTPRequestHandler):
         def answer(self):
             body = self.rfile.read(int(self.headers.get("content-length") or 0)).decode()
-            out = json.dumps({"method": self.command, "path": self.path, "body": body,
-                              "host": self.headers.get("host"), "env": dict(os.environ)}).encode()
-            self.send_response(200)
+            status, found = 200, {"method": self.command, "path": self.path, "body": body,
+                                  "host": self.headers.get("host"), "env": dict(os.environ)}
+            if handle_request:
+                status, found = handle_request(self)
+            out = json.dumps(found).encode()
+            self.send_response(status)
             self.send_header("content-type", "application/json")
             self.send_header("content-length", str(len(out)))
             self.end_headers()

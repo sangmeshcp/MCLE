@@ -431,6 +431,12 @@ This page cannot list everything that is missing:
 
 **L0** (13): `DisasterRecoveryConfigs_GetAuthorizationRule`, `DisasterRecoveryConfigs_ListAuthorizationRules`, `DisasterRecoveryConfigs_ListKeys`, `EventHubs_RegenerateKeys`, `Namespaces_RegenerateKeys`, `NetworkSecurityPerimeterConfiguration_List`, `NetworkSecurityPerimeterConfigurations_CreateOrUpdate`, `NetworkSecurityPerimeterConfigurations_GetResourceAssociationName`, `PrivateEndpointConnections_CreateOrUpdate`, `PrivateEndpointConnections_Delete`, `PrivateEndpointConnections_Get`, `PrivateEndpointConnections_List`, `PrivateLinkResources_Get`
 
+### Azure Functions host: zip deploy and HTTP triggers (data plane) (`azure/functions`)
+
+**Known differences**
+
+- Java, .NET, PowerShell and custom-handler apps need `--sidecars` and a Functions host image you name; only HTTP triggers, and no function keys are asked of callers
+
 ### Microsoft Graph (app registrations, users and groups) (`azure/graph`)
 
 **Known differences**

@@ -21,7 +21,7 @@ use std::sync::{Arc, RwLock};
 use std::time::{Duration, Instant};
 
 pub use inspect::Origin;
-pub use launch::Containers;
+pub use launch::{image_variable, Containers, AZURE_HOST_WORKERS};
 pub use net::ContainerHost;
 pub use process::ProcessRuntime;
 
@@ -306,6 +306,16 @@ impl Functions {
             targets: RwLock::default(),
             history: Default::default(),
         }
+    }
+
+    /// Whether function code runs: not with `--functions mock` or `process`.
+    pub fn may_use_containers(&self) -> bool {
+        matches!(self.mode, FunctionsMode::Auto | FunctionsMode::Container)
+    }
+
+    /// The directory the zip of `inv` is extracted to, for a container to mount.
+    pub fn code_dir(&self, inv: &Invocation) -> Result<std::path::PathBuf, String> {
+        self.process.code_dir(inv)
     }
 
     /// The container settings, when `--sidecars` is on.

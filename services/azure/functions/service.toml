@@ -3,9 +3,12 @@ cloud = "azure"
 name = "functions"
 display = "Azure Functions host: zip deploy and HTTP triggers (data plane)"
 tier = "T0"
-engines = ["crud"]
+engines = ["crud", "compute"]
 owners = ["@mcle/azure"]
 facade = "custom"
+known_gaps = [
+  "Java, .NET, PowerShell and custom-handler apps need `--sidecars` and a Functions host image you name; only HTTP triggers, and no function keys are asked of callers",
+]
 protocol = "rest"
 signing_name = "functions"
 

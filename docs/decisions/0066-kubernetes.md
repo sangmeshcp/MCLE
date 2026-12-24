@@ -1,4 +1,4 @@
-# 0066: Kubernetes clusters
+# 0066: Kubernetes clusters and the Azure Functions host
 
 - Status: accepted
 - Date: 2026-12-24
@@ -46,3 +46,22 @@ image. Verdict: use.
 - [VERIFY] `aws eks get-token`, `oci ce cluster generate-token` and the GKE auth plugin from
   their own command lines. Tests build the same tokens with the SDKs.
 - [VERIFY] The IBM CLI and Terraform provider against the kubeconfig zip.
+
+## Azure Functions host (RFC 0009 item 8)
+
+`java`, `dotnet`, `dotnet-isolated`, `powershell` and `custom` apps run in the Functions host
+with `--sidecars`; `python` and `node` stay processes. Fn was done in 0064.
+
+- The RFC expected a second invoke protocol. The host is instead a long-running HTTP workload of
+  the compute engine, so MCLE forwards requests to it. `ContainerDef` gained `mounts` for
+  directories MCLE makes itself.
+- MCLE writes the host's secrets file with a master key and adds that key to forwarded requests.
+  Paths under `/admin` and `/runtime` are refused.
+- **Image terms.** As found for [0059](0059-engine-image-licences.md): the host's source is MIT,
+  the images are built in a private repository, and the Microsoft registry's terms for them have
+  **not been read** (this session could not open them). No image is used unless the user names
+  it in `MCLE_RUNTIME_IMAGE_AZURE_<WORKER>`, and CI does not pull one.
+  `tests/sdk/test_azure_functions_host_real.py` runs where the variable is set.
+- [VERIFY] that the images honour `AzureWebJobsSecretStorageType=files` with the secrets mounted
+  at `/azure-functions-host/Secrets`, listen where `ASPNETCORE_URLS` says, and start without
+  `AzureWebJobsStorage`.

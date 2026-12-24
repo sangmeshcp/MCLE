@@ -9,6 +9,9 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Added
 
+- **Azure Functions host** (RFC 0009, with `--sidecars`): Java, .NET, PowerShell and
+  custom-handler apps run in a host image you name in `MCLE_RUNTIME_IMAGE_AZURE_<WORKER>`. Not
+  yet run with a real image. See [Functions](docs/services/functions.md).
 - **Kubernetes** (RFC 0009, opt-in with `--sidecars` and `--kubernetes`): each EKS, AKS, GKE,
   OKE and IBM Cloud Kubernetes Service cluster runs a real k3s, with that cloud's way of getting
   credentials and tokens. **This runs privileged containers**; without the flag nothing changes.
@@ -152,6 +155,7 @@ These are stricter under `--iam enforce`:
 
 ### Fixed
 
+- Zip files MCLE writes (CloudFormation inline code) now carry correct checksums.
 - The Google metadata server answers `universe/universe-domain`, which older `google-auth` versions
   need before a BigQuery call.
 - **Container registry**: `docker push` and `docker pull` failed over HTTPS, which Docker tries

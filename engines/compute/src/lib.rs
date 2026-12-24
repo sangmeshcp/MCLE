@@ -14,7 +14,7 @@ pub mod ingress;
 use bytes::Bytes;
 use mcle_runtime::{container, ContainerHost, Functions};
 use mcle_sdk::error::ErrorKind;
-use mcle_sdk::traits::{ContainerSpec, ImageRef, Network, RegistryAuth};
+use mcle_sdk::traits::{ContainerSpec, ImageRef, Mount, Network, RegistryAuth};
 use mcle_sdk::{Clock, CloudError, Host, SandboxId, StateStore};
 use serde_json::json;
 use std::collections::{HashMap, VecDeque};
@@ -51,6 +51,8 @@ pub struct ContainerDef {
     pub essential: bool,
     /// `uid[:gid]` or a name, where the request gives one.
     pub user: Option<String>,
+    /// Directories MCLE made for the container; never taken from a request.
+    pub mounts: Vec<Mount>,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -839,7 +841,7 @@ async fn run_instance(
         run.labels
             .insert("mcle.key".into(), format!("{}|{}|{id}", k.0, k.1));
         run.ports.clear();
-        run.mounts.clear();
+        run.mounts.clone_from(&c.mounts);
         run.hardened = false;
         run.network = match started.first() {
             Some(first) => Network::SharedWith(first.clone()),
