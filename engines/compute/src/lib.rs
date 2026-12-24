@@ -758,6 +758,10 @@ async fn run_instance(
             .await
             .map_err(|e| format!("CannotPullContainerError: {e}"))?;
     }
+    let starting = host.starting();
+    if stopped(cancel) {
+        return Ok(Exit::default());
+    }
     let (network, gateway, proxy) = host.network().await?;
 
     // The addresses allowed to fetch this instance's documents.
@@ -811,6 +815,7 @@ async fn run_instance(
         host.register(&cid, &format!("compute|{}|{}|{n}", k.0, k.1));
         started.push(cid);
     }
+    drop(starting);
     let first = started.first().cloned().ok_or("no container")?;
     // A container that has already exited has no address; its exit is read below.
     let ip = host.backend().address(&first).await.ok();

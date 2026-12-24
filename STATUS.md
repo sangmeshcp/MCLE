@@ -176,6 +176,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | oci | [Artifacts and Container Registry](#oci-artifacts) | T0 | custom | 9 | 0 | 1 | 8 | 0 | 9/9 |
 | oci | [Auth Service (X.509 federation)](#oci-auth) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
 | oci | [Kubernetes Engine](#oci-containerengine) | T1 | custom | 16 | 0 | 0 | 16 | 0 | 16/16 |
+| oci | [Container Instances](#oci-containerinstances) | T1 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
 | oci | [Core Services (Networking, Compute, Block Volume)](#oci-core) | T1 | custom | 120 | 0 | 0 | 120 | 0 | 120/120 |
 | oci | [Database](#oci-database) | T0 | custom | 8 | 0 | 0 | 8 | 0 | 8/8 |
 | oci | [DNS](#oci-dns) | T0 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
@@ -11192,6 +11193,25 @@ Kubernetes Engine — `mcle-svc-oci-containerengine` — spec `specs/oci/api/con
 | `ListWorkRequestLogs` | L2 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
 | `UpdateCluster` | L2 | ✔ | `CLUSTER_UPDATE` | custom | none | control |
 | `UpdateNodePool` | L2 | ✔ | `CLUSTER_NODE_POOL_UPDATE` | custom | none | control |
+
+### oci-containerinstances
+
+Container Instances — `mcle-svc-oci-containerinstances` — spec `specs/oci/api/containerinstances.json` (openapi, MCLE-authored excerpt (OCI Container Instances API 20210415) @ 20210415), protocol `ociRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CreateContainerInstance` | L2 | ✔ | `COMPUTE_CONTAINER_INSTANCE_CREATE` | custom | none | control |
+| `DeleteContainerInstance` | L2 | ✔ | `COMPUTE_CONTAINER_INSTANCE_DELETE` | custom | none | control |
+| `GetContainer` | L2 | ✔ | `COMPUTE_CONTAINER_READ` | custom | none | control |
+| `GetContainerInstance` | L2 | ✔ | `COMPUTE_CONTAINER_INSTANCE_READ` | custom | none | control |
+| `GetWorkRequest` | L2 | ✔ | `COMPUTE_CONTAINER_INSTANCE_WORK_REQUEST_READ` | custom | none | control |
+| `ListContainerInstances` | L2 | ✔ | `COMPUTE_CONTAINER_INSTANCE_INSPECT` | custom | none | control |
+| `ListContainers` | L2 | ✔ | `COMPUTE_CONTAINER_INSPECT` | custom | none | control |
+| `RestartContainerInstance` | L2 | ✔ | `COMPUTE_CONTAINER_INSTANCE_UPDATE` | custom | none | control |
+| `RetrieveLogs` | L2 | ✔ | `COMPUTE_CONTAINER_READ` | custom | none | control |
+| `StartContainerInstance` | L2 | ✔ | `COMPUTE_CONTAINER_INSTANCE_UPDATE` | custom | none | control |
+| `StopContainerInstance` | L2 | ✔ | `COMPUTE_CONTAINER_INSTANCE_UPDATE` | custom | none | control |
+| `UpdateContainerInstance` | L2 | ✔ | `COMPUTE_CONTAINER_INSTANCE_UPDATE` | custom | none | control |
 
 ### oci-core
 

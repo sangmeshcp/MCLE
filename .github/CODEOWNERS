@@ -170,6 +170,7 @@
 /services/oci/artifacts/ @mcle/oci
 /services/oci/auth/ @mcle/oci
 /services/oci/containerengine/ @mcle/oci
+/services/oci/containerinstances/ @mcle/oci
 /services/oci/core/ @mcle/oci
 /services/oci/database/ @mcle/oci
 /services/oci/dns/ @mcle/oci

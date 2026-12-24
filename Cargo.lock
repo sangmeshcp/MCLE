@@ -1394,6 +1394,7 @@ dependencies = [
  "mcle-svc-oci-artifacts",
  "mcle-svc-oci-auth",
  "mcle-svc-oci-containerengine",
+ "mcle-svc-oci-containerinstances",
  "mcle-svc-oci-core",
  "mcle-svc-oci-database",
  "mcle-svc-oci-dns",
@@ -4512,6 +4513,22 @@ dependencies = [
  "serde",
  "serde_json",
  "tokio",
+]
+
+[[package]]
+name = "mcle-svc-oci-containerinstances"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-oci",
+ "mcle-engine-compute",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tracing",
 ]
 
 [[package]]

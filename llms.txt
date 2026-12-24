@@ -167,6 +167,7 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - Artifacts and Container Registry (`artifacts`): 8 of 9 operations at L2 or above, 1 at L1
 - Auth Service (X.509 federation) (`auth`): 1 of 1 operations at L2 or above, 0 at L1
 - Kubernetes Engine (`containerengine`): 16 of 16 operations at L2 or above, 0 at L1
+- Container Instances (`containerinstances`): 12 of 12 operations at L2 or above, 0 at L1
 - Core Services (Networking, Compute, Block Volume) (`core`): 120 of 120 operations at L2 or above, 0 at L1
 - Database (`database`): 8 of 8 operations at L2 or above, 0 at L1
 - DNS (`dns`): 12 of 12 operations at L2 or above, 0 at L1

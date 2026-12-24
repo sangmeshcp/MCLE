@@ -47,6 +47,16 @@ pub struct ContainerHost {
     net: tokio::sync::Mutex<Option<Net>>,
     state: Arc<State>,
     closed: AtomicBool,
+    starting: std::sync::atomic::AtomicUsize,
+}
+
+/// Held while containers are being started, so that a stop waits to remove them.
+pub struct Starting<'a>(&'a ContainerHost);
+
+impl Drop for Starting<'_> {
+    fn drop(&mut self) {
+        self.0.starting.fetch_sub(1, Ordering::SeqCst);
+    }
 }
 
 impl ContainerHost {
@@ -59,6 +69,7 @@ impl ContainerHost {
             net: Default::default(),
             state: Default::default(),
             closed: AtomicBool::new(false),
+            starting: Default::default(),
         }
     }
 
@@ -73,6 +84,12 @@ impl ContainerHost {
     /// Whether MCLE is stopping, after which nothing may be started.
     pub fn closed(&self) -> bool {
         self.closed.load(Ordering::SeqCst)
+    }
+
+    /// Call before creating the network or a container, then check [`ContainerHost::closed`].
+    pub fn starting(&self) -> Starting<'_> {
+        self.starting.fetch_add(1, Ordering::SeqCst);
+        Starting(self)
     }
 
     /// Records a running container, so that a stop or a reset removes it. `key` begins with
@@ -133,6 +150,13 @@ impl ContainerHost {
 
     pub async fn shutdown(&self) {
         self.closed.store(true, Ordering::SeqCst);
+        // Bounded: a daemon that hangs must not keep MCLE from stopping.
+        for _ in 0..300 {
+            if self.starting.load(Ordering::SeqCst) == 0 {
+                break;
+            }
+            tokio::time::sleep(std::time::Duration::from_millis(10)).await;
+        }
         let ids: Vec<String> = lock(&self.state.live).drain().map(|(id, _)| id).collect();
         if !ids.is_empty() {
             container::remove(self.backend.cli(), &ids).await;
