@@ -9,7 +9,8 @@ use mcle_cloud_aws::websocket::{self as ws, Command, Connection};
 use mcle_cloud_aws::{egress, outbound};
 use mcle_sdk::error::ErrorKind;
 use mcle_sdk::{
-    Body, CloudError, Decision, Duplex, Host, Message, OpInput, OpOutput, RequestContext, Upgrade,
+    Body, CallTarget, CloudError, Decision, Duplex, Host, InternalCall, Message, OpInput, OpOutput,
+    RequestContext, ResourceId, Scope, Upgrade,
 };
 use serde_json::{json, Map, Value};
 use std::collections::BTreeMap;
@@ -167,6 +168,47 @@ impl Client {
         invoke_function(&ctx, &self.account, &self.region, self.now(), arn, event).await
     }
 
+    /// Whether API Gateway may invoke the function of this route. The question is an internal
+    /// call, so that IAM judges and records it like the request of an HTTP API.
+    async fn permitted(&self, m: &Matched) -> bool {
+        if m.integration["integrationType"] != "AWS_PROXY" {
+            return true;
+        }
+        let Ok(invoker) = self.host.invoker() else {
+            return true;
+        };
+        let call = InternalCall {
+            cloud: self.ctx.cloud.clone(),
+            target: CallTarget::Op {
+                service: "executeapi".into(),
+                op: "ExecPostPath".into(),
+                path_params: vec![
+                    ("apihost".into(), self.domain.clone()),
+                    ("path".into(), format!("{}/{}", self.stage, m.route_key)),
+                ],
+            },
+            sandbox: self.ctx.sandbox.clone(),
+            principal: self.ctx.principal.clone(),
+            scope: Scope::Aws {
+                account: self.account.clone(),
+                region: self.region.clone(),
+            },
+            query: Vec::new(),
+            headers: Vec::new(),
+            body: Value::Null,
+            raw: Default::default(),
+            origin: ResourceId::Arn {
+                partition: "aws".into(),
+                service: "execute-api".into(),
+                region: self.region.clone(),
+                account: self.account.clone(),
+                resource: format!("{}/{}/{}", self.api_id, self.stage, m.route_key),
+            },
+            depth: 1,
+        };
+        !matches!(invoker.call(call).await, Err(e) if e.details.get("iamDenied").is_some())
+    }
+
     /// Runs the integration of a matched route. `Ok(None)` when there is none to run.
     async fn integrate(
         &self,
@@ -175,6 +217,10 @@ impl Client {
         request_id: &str,
     ) -> Result<Option<OpOutput>, ()> {
         let i = &m.integration;
+        // `$connect` was judged with the upgrade.
+        if event != Event::Connect && !self.permitted(m).await {
+            return Err(());
+        }
         let timeout = Duration::from_millis(i["timeoutInMillis"].as_u64().unwrap_or(29_000));
         match i["integrationType"].as_str() {
             None => Ok(None),
@@ -467,6 +513,15 @@ async fn session(client: Arc<Client>, mut duplex: Box<dyn Duplex>) {
             .integrate(&m, Event::Disconnect(status), &request_id)
             .await;
     }
+}
+
+/// Whether the call names a WebSocket API.
+pub fn serves(host: &Host, ctx: &RequestContext, input: &OpInput) -> bool {
+    input
+        .param("apihost")
+        .and_then(|h| h.split('.').next())
+        .and_then(|id| apigw::find_api(host, &ctx.sandbox, id))
+        .is_some_and(|(_, _, doc)| apigw::is_websocket(&doc["api"]))
 }
 
 /// Runs `$connect` for an upgrade to `.../<api host>/<stage>` and, when it succeeds, accepts

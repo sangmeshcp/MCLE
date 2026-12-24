@@ -35,5 +35,9 @@ The read buffer is 8 KB a connection instead of the library's 128 KB.
   replacing anything the client sent, so that IAM judges the same ARN the facade acts on.
 - `AWS_IAM` on `$connect` is judged by the AWS evaluator. An unsigned request is denied, which
   blocks under `--iam enforce` only, like every other decision.
+- The Lambda permission is needed for every route's function. The upgrade covers `$connect`;
+  for a message or `$disconnect` the session asks through the `Invoker`, as an `ExecPostPath`
+  call on `POST <api host> /<stage>/<routeKey>`, so IAM judges, records and explains it as it
+  does a request. Integration credentials are rejected at creation, so there is no role to check.
 - A reset removes state before it closes connections, so no `$disconnect` runs for them.
 - One emulator holds at most 1024 connections; AWS has no such per-API figure.

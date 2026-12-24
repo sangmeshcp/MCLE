@@ -117,6 +117,8 @@ pub(crate) fn is_websocket(parts: &Parts) -> bool {
 struct Open {
     sandbox: Option<SandboxId>,
     stop: watch::Sender<bool>,
+    /// While the handshake runs, the resets there had been when it began.
+    since: Option<u64>,
 }
 
 #[derive(Default)]
@@ -181,6 +183,11 @@ impl Sessions {
         t.resets += 1;
         let at = t.resets;
         t.reset_at.insert(sandbox.cloned(), at);
+        // Only a handshake in progress asks, and only about resets after it began.
+        match t.open.values().filter_map(|o| o.since).min() {
+            Some(oldest) => t.reset_at.retain(|_, at| *at > oldest),
+            None => t.reset_at.clear(),
+        }
         for open in t.open.values() {
             if sandbox.is_none() || open.sandbox.as_ref() == sandbox {
                 open.stop.send_replace(true);
@@ -207,6 +214,7 @@ fn reserve(gw: &Arc<Gateway>) -> Option<Slot> {
         Open {
             sandbox: None,
             stop,
+            since: Some(resets),
         },
     );
     sessions.count.send_replace(t.open.len());
@@ -228,6 +236,7 @@ impl Slot {
             .any(|k| t.reset_at.get(k).is_some_and(|at| *at > self.resets));
         if let Some(open) = t.open.get_mut(&self.id) {
             open.sandbox = Some(sandbox.clone());
+            open.since = None;
         }
         !reset
     }

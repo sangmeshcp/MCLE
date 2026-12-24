@@ -13,6 +13,7 @@ import time
 import uuid
 
 import pytest
+import requests
 from botocore.auth import SigV4Auth
 from botocore.awsrequest import AWSRequest
 from botocore.credentials import Credentials
@@ -72,6 +73,18 @@ def handler(event, context):
     return {"principalId": "me", "context": {"who": "them", "n": 1},
             "policyDocument": {"Version": "2012-10-17", "Statement": [
                 {"Effect": effect, "Action": "execute-api:Invoke", "Resource": event["methodArn"]}]}}
+"""
+
+RECORD = """
+import json, os
+import boto3
+
+def handler(event, context):
+    ctx = event["requestContext"]
+    db = boto3.client("dynamodb", endpoint_url=os.environ["AWS_ENDPOINT_URL"])
+    db.put_item(TableName=os.environ["TABLE"], Item={"id": {"S": ctx["connectionId"] + "/" + ctx["routeKey"]},
+                                                     "event": {"S": json.dumps(event)}})
+    return {"statusCode": 200, "body": ctx["routeKey"] + " " + ctx["connectionId"]}
 """
 
 
@@ -371,3 +384,61 @@ def test_wss_on_the_same_port(mcle_https, aws):
     ws.send("anyone there")
     assert json.loads(ws.receive())["message"] == "Forbidden"
     ws.close()
+
+
+def recording_routes(gw, lam, db):
+    """An API whose routes each write their events to a table and answer the route key."""
+    name = table(db)
+    fn = function(lam, RECORD, env={"TABLE": name})
+    api, host = make_api(gw)
+    integ = gw.create_integration(ApiId=api, IntegrationType="AWS_PROXY", IntegrationUri=fn)["IntegrationId"]
+    for key in ("$default", "a", "b", "$disconnect"):
+        route = gw.create_route(ApiId=api, RouteKey=key, Target=f"integrations/{integ}",
+                                RouteResponseSelectionExpression="$default")["RouteId"]
+        gw.create_route_response(ApiId=api, RouteId=route, RouteResponseKey="$default")
+    deploy(gw, api)
+    return api, host, fn, name
+
+
+def test_every_route_needs_the_lambda_permission(enforcing):
+    gw, lam, db = (client(enforcing, s) for s in ("apigatewayv2", "lambda", "dynamodb"))
+    api, host, fn, name = recording_routes(gw, lam, db)
+    arn = f"arn:aws:execute-api:us-east-1:000000000000:{api}/prod"
+    allow(lam, fn, f"{arn}/a")
+
+    ws = WebSocket(enforcing, host)
+    ws.send(json.dumps({"action": "a"}))
+    connection = ws.receive().split()[1]
+    for action in ("b", "unknown"):
+        ws.send(json.dumps({"action": action}))
+        answer = json.loads(ws.receive())
+        assert sorted(answer) == ["connectionId", "message", "requestId"]
+        assert (answer["message"], answer["connectionId"]) == ("Internal server error", connection)
+    ws.send(json.dumps({"action": "a"}))
+    assert ws.receive() == f"a {connection}"
+    ws.close()
+    # Only the permitted route ran; `$disconnect` was skipped.
+    time.sleep(1)
+    assert [i["id"]["S"] for i in db.scan(TableName=name)["Items"]] == [f"{connection}/a"]
+
+    allow(lam, fn, f"{arn}/$disconnect")
+    ws = WebSocket(enforcing, host)
+    ws.send(json.dumps({"action": "a"}))
+    connection = ws.receive().split()[1]
+    ws.close()
+    stored(db, name, f"{connection}/$disconnect")
+
+
+def test_audit_records_a_missing_permission_and_runs_the_function(mcle, aws):
+    gw, lam = aws
+    api, host, _, _ = recording_routes(gw, lam, client(mcle, "dynamodb"))
+    ws = WebSocket(mcle, host)
+    ws.send(json.dumps({"action": "a"}))
+    assert ws.receive().startswith("a ")
+    ws.close()
+    log = requests.get(f"{mcle}/_mcle/requests", timeout=10).json()
+    entries = log["requests"] if isinstance(log, dict) else log
+    mine = [e for e in entries if (e.get("via") or "").endswith(f"{api}/prod/a")]
+    assert mine, entries[-3:]
+    explained = requests.get(f"{mcle}/_mcle/iam/explain", params={"request_id": mine[0]["request_id"]}, timeout=10)
+    assert explained.json()["outcome"]["label"] == "would-deny", explained.text

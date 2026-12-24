@@ -18,7 +18,7 @@ use mcle_cloud_aws::{egress, outbound};
 use mcle_runtime::{Functions, Origin, Outcome};
 use mcle_sdk::{
     Body, CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext,
-    RouteTable, Scope, ServiceFacade, ServiceManifest, Upgrade,
+    RouteTable, Scope, ServiceFacade, ServiceManifest, Upgrade, DEPTH_HEADER,
 };
 use serde_json::{json, Map, Value};
 use std::sync::Arc;
@@ -570,6 +570,10 @@ impl ServiceFacade for ExecuteApi {
         _op: OpId,
         input: OpInput,
     ) -> Result<OpOutput, CloudError> {
+        // The permission question of a WebSocket route: the pipeline has already answered it.
+        if input.header(DEPTH_HEADER).is_some() && websocket::serves(&self.host, ctx, &input) {
+            return Ok(OpOutput::empty(200));
+        }
         let rest = input.path.strip_prefix(apigw::PREFIX).unwrap_or_default();
         let (host, path) = rest.split_once('/').unwrap_or((rest, ""));
         let now = self.host.clock.now();

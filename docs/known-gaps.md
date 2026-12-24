@@ -150,7 +150,6 @@ This page cannot list everything that is missing:
 
 **Known differences**
 
-- WebSocket: only the functions of $connect and its authorizer are checked for the Lambda permission under --iam enforce; those of other routes are invoked without it.
 - WebSocket: AWS_IAM on $connect reads the Authorization header; a presigned URL counts as unsigned.
 - WebSocket: a MOCK integration answers only a status; integration responses and mapping templates are not supported.
 - WebSocket: the messages of one connection are handled one at a time, message rate quotas are not enforced, and posted messages are sent as one frame.

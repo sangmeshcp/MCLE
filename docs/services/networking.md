@@ -103,7 +103,9 @@ api.post_to_connection(ConnectionId=connection_id, Data=b"hello")
 
 With `--iam enforce`, `AWS_IAM` routes need `execute-api:Invoke` on
 `arn:aws:execute-api:<region>:<account>:<api-id>/<stage>/$connect`, and the management API needs
-`execute-api:ManageConnections` on `.../<api-id>/<stage>/<METHOD>/@connections/<id>`. A reset
+`execute-api:ManageConnections` on `.../<api-id>/<stage>/<METHOD>/@connections/<id>`. Each route's
+function needs the Lambda permission for `.../<api-id>/<stage>/<routeKey>`; without it the client is
+sent `Internal server error`, and `$disconnect` does not run. A reset
 closes the sandbox's connections, and connections do not survive a restart. Gaps are listed in
 [Known gaps](../known-gaps.md).
 

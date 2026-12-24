@@ -425,9 +425,9 @@ pub fn websocket_match(
     })
 }
 
-/// The `$connect` route of the WebSocket API that a data-plane resource (`"GET host /stage"`)
-/// addresses.
-fn connect_of(host: &Host, sb: &SandboxId, resource: &str) -> Option<Matched> {
+/// The route of the WebSocket API that a data-plane resource (`"GET host /stage"` for
+/// `$connect`, `"POST host /stage/routeKey"` for another route) addresses.
+fn websocket_route(host: &Host, sb: &SandboxId, resource: &str) -> Option<Matched> {
     let mut p = resource.splitn(3, ' ');
     let (_, api_host, path) = (p.next()?, p.next()?, p.next()?);
     let api_id = api_host.split('.').next()?;
@@ -435,14 +435,18 @@ fn connect_of(host: &Host, sb: &SandboxId, resource: &str) -> Option<Matched> {
     if !is_websocket(&doc["api"]) {
         return None;
     }
-    let stage = path.trim_matches('/').split('/').next()?;
-    websocket_match(&account, &region, api_id, &doc, stage, "$connect")
+    let path = path.trim_start_matches('/');
+    let (stage, route_key) = match path.split_once('/') {
+        Some((stage, key)) if !key.trim_matches('/').is_empty() => (stage, key),
+        _ => (path.trim_end_matches('/'), "$connect"),
+    };
+    websocket_match(&account, &region, api_id, &doc, stage, route_key)
 }
 
 /// The account and ARN a caller needs `execute-api:Invoke` on to open this connection, when
 /// the API's `$connect` route uses `AWS_IAM` authorization.
 pub fn iam_connect(host: &Host, sb: &SandboxId, resource: &str) -> Option<(String, String)> {
-    let m = connect_of(host, sb, resource)?;
+    let m = websocket_route(host, sb, resource).filter(|m| m.route_key == "$connect")?;
     (m.route["authorizationType"] == "AWS_IAM").then(|| (m.account.clone(), m.route_arn()))
 }
 
@@ -548,10 +552,8 @@ pub fn invoke_permission(
     let Some((account, region, doc)) = find_api(host, sb, api_id) else {
         return allow;
     };
-    // Of a WebSocket API's functions only those of `$connect` are checked: messages on an open
-    // connection do not pass through here.
     let matched = if is_websocket(&doc["api"]) {
-        connect_of(host, sb, resource)
+        websocket_route(host, sb, resource)
     } else {
         resolve(&account, &region, api_id, &doc, method, path)
     };
@@ -589,6 +591,30 @@ pub fn resolve(
 #[allow(clippy::unwrap_used, clippy::expect_used)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_deny_in_the_resource_policy_wins() {
+        let host = mcle_core::build_host(&Default::default()).unwrap();
+        let crud = CrudEngine::new(&host);
+        let sb = SandboxId("default".into());
+        let arn = "arn:aws:lambda:us-east-1:000000000000:function:f";
+        let source = "arn:aws:execute-api:us-east-1:000000000000:api/prod/$default";
+        let allow = json!({"Effect": "Allow", "Principal": {"Service": "apigateway.amazonaws.com"},
+                           "Action": "lambda:InvokeFunction", "Resource": arn});
+        let mut deny = allow.clone();
+        deny["Effect"] = json!("Deny");
+        deny["Condition"] = json!({"ArnLike": {"AWS:SourceArn": source}});
+        let target = mcle_sdk::crud::CrudTarget {
+            name: "f".into(),
+            id: "f".into(),
+            parent: String::new(),
+        };
+        let body = json!({"FunctionArn": arn, "_policy": [allow, deny]});
+        crud.create(&sb, "function", &target, body).unwrap();
+        assert!(permits(&crud, &sb, arn, source).is_some());
+        let sibling = source.replace("$default", "other");
+        assert!(permits(&crud, &sb, arn, &sibling).is_none());
+    }
 
     #[test]
     fn hosts() {
