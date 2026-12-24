@@ -229,6 +229,7 @@ pub fn containers(
                 },
                 essential: c["essential"] != false,
                 user: c["user"].as_str().map(str::to_string),
+                mounts: Vec::new(),
             },
             secrets,
             logs: log_config(c)?,

@@ -1,0 +1,52 @@
+[service]
+cloud = "ibm"
+name = "containers"
+display = "Kubernetes Service"
+tier = "T2"
+engines = ["compute"]
+owners = ["@mcle/ibm"]
+facade = "custom"
+known_gaps = [
+  "With `--kubernetes`, clusters run k3s 1.37 whatever version was asked for, without node pools of their own, and their contents are not kept across state export and import",
+  "No worker pools, add-ons, ALBs or classic clusters; IBM's OIDC auth provider is not emulated, so a kubeconfig without `admin` holds the caller's IAM token, which expires",
+  "Without `--kubernetes`, clusters are records and `applyRBACAndGetKubeconfig` returns 501",
+]
+protocol = "ibmRest"
+signing_name = "containers"
+
+[service.api]
+source = "MCLE-authored excerpt (IBM Cloud Kubernetes Service API)"
+format = "openapi"
+spec = "specs/ibm/api/containers.json"
+version = "2"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[ops.create_cluster]
+resource = "body:name"
+custom = true
+
+[ops.get_cluster]
+resource = "query:cluster"
+custom = true
+
+[ops.get_vpc_cluster]
+resource = "query:cluster"
+custom = true
+
+[ops.list_clusters]
+custom = true
+
+[ops.remove_cluster]
+resource = "path:idOrName"
+custom = true
+
+[ops.get_kubeconfig]
+resource = "body:cluster"
+custom = true
+
+[ops.get_rbac_status]
+resource = "query:cluster"
+custom = true

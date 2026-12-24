@@ -3,6 +3,7 @@
 that plays the container: a Lambda Runtime API client, an Fn function on a Unix socket, or a
 workload, whose behaviour the image name and the environment choose."""
 
+import base64
 import http.client
 import http.server
 import json
@@ -80,6 +81,25 @@ def run(args):
     print(cid)
 
 
+# What the stand-in cluster's administrator kubeconfig holds: PEM-like text, not real keys.
+K3S_PARTS = {"certificate-authority-data": b"fake-ca", "client-certificate-data": b"fake-cert",
+             "client-key-data": b"fake-key"}
+
+
+def cluster_exec(cid, argv):
+    """`exec` in a k3s container: `kubectl get --raw=/readyz` fails while the file `notready`
+    exists, and the kubeconfig k3s writes is made up."""
+    if not alive(cid) or "k3s" not in read(cid + ".image"):
+        sys.exit(f"no running cluster {cid}")
+    if argv[0] == "kubectl":
+        if os.path.exists(os.path.join(HERE, "notready")):
+            sys.exit("the server is currently unable to handle the request")
+        print("ok")
+    elif argv == ["cat", "/etc/rancher/k3s/k3s.yaml"]:
+        for name, value in K3S_PARTS.items():
+            print(f"    {name}: {base64.b64encode(value).decode()}")
+
+
 def follow(cid):
     with open(os.path.join(HERE, cid + ".log")) as f:
         while True:
@@ -110,7 +130,12 @@ def cli(args):
         with open(os.path.join(config, "config.json")) as f:
             record({"pull_config": json.load(f), "authfile": os.environ.get("REGISTRY_AUTH_FILE")})
     elif command == "inspect":
-        print(read("ip", "127.0.0.1") if "IPAddress" in args[2] else "true")
+        if "IPAddress" in args[2]:
+            print(read("ip", "127.0.0.1"))
+        else:
+            print("true" if alive(args[-1]) else "false")
+    elif command == "exec":
+        cluster_exec(args[1], args[2:])
     elif command == "logs":
         if "-f" in args:
             follow(args[-1])
@@ -189,6 +214,9 @@ def workload(image):
                 print(f"fetched {name} " + fetch(url)[1], flush=True)
             except OSError as e:
                 print(f"fetch {name} failed: {e}", flush=True)
+    if "k3s" in image and os.path.exists(os.path.join(HERE, "k3s-fails")):
+        print("level=fatal msg=\"failed to find cpuset cgroup\"", flush=True)
+        return 1
     if "exit-" in image:
         time.sleep(float(os.environ.get("FAKE_DELAY", "0.2")))
         return int(image.rsplit("exit-", 1)[1].split(":")[0])
@@ -200,17 +228,36 @@ def workload(image):
         return 0
     if "serve" in image:
         serve(int(os.environ["PORT"]))
+    if "azure-functions" in image:
+        serve(int(os.environ["ASPNETCORE_URLS"].rsplit(":", 1)[1]), functions_host)
     time.sleep(600)
     return 0
 
 
-def serve(port):
+def functions_host(request):
+    """The Azure Functions host: its master key, from the mounted secrets, opens the status, and
+    the answer names the files it was given."""
+    volumes = json.loads(os.environ["FAKE_VOLUMES"])
+    with open(os.path.join(volumes["/azure-functions-host/Secrets"], "host.json")) as f:
+        master = json.load(f)["masterKey"]["value"]
+    if request.headers.get("x-functions-key") != master:
+        return 401, {}
+    if request.path == "/admin/host/status":
+        return 200, {"state": "Running"}
+    return 200, {"path": request.path, "files": sorted(os.listdir(volumes["/home/site/wwwroot"])),
+                 "worker": os.environ["FUNCTIONS_WORKER_RUNTIME"], "greeting": os.environ.get("GREETING")}
+
+
+def serve(port, handle_request=None):
     class Handler(http.server.BaseHTTPRequestHandler):
         def answer(self):
             body = self.rfile.read(int(self.headers.get("content-length") or 0)).decode()
-            out = json.dumps({"method": self.command, "path": self.path, "body": body,
-                              "host": self.headers.get("host"), "env": dict(os.environ)}).encode()
-            self.send_response(200)
+            status, found = 200, {"method": self.command, "path": self.path, "body": body,
+                                  "host": self.headers.get("host"), "env": dict(os.environ)}
+            if handle_request:
+                status, found = handle_request(self)
+            out = json.dumps(found).encode()
+            self.send_response(status)
             self.send_header("content-type", "application/json")
             self.send_header("content-length", str(len(out)))
             self.end_headers()

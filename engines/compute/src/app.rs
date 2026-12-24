@@ -26,6 +26,7 @@ pub fn container(
         },
         essential: true,
         user: None,
+        mounts: Vec::new(),
     }
 }
 

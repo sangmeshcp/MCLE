@@ -42,8 +42,13 @@ const AWS_IMAGES: &[(&str, &str)] = &[
     ("provided.al2023", "provided:al2023"),
 ];
 
+/// The Azure Functions workers that need the Functions host image; Python and Node.js run as
+/// processes.
+pub const AZURE_HOST_WORKERS: [&str; 5] =
+    ["custom", "dotnet", "dotnet-isolated", "java", "powershell"];
+
 /// The variable that names the image for a runtime.
-pub(crate) fn image_variable(runtime: &str) -> String {
+pub fn image_variable(runtime: &str) -> String {
     let name: String = runtime
         .chars()
         .take(64)
@@ -110,16 +115,32 @@ impl Containers {
             Some("aws") => true,
             Some(v) => return Err(format!("bad MCLE_RUNTIME_IMAGES `{v}` (aws or none)")),
         };
+        let kubernetes = match set("MCLE_KUBERNETES").as_deref() {
+            None | Some("0" | "false") => false,
+            Some("1" | "true") => true,
+            Some(v) => return Err(format!("bad MCLE_KUBERNETES `{v}` (use 1 or 0)")),
+        };
+        if kubernetes {
+            tracing::warn!(
+                "--kubernetes runs a privileged container for each cluster: whoever administers \
+                 a cluster can take control of this machine"
+            );
+        }
         let images = AWS_IMAGES
             .iter()
             .filter_map(|(r, _)| Some((r.to_string(), set(&image_variable(r))?)))
+            .chain(AZURE_HOST_WORKERS.iter().filter_map(|w| {
+                let r = format!("azure-{w}");
+                let image = set(&image_variable(&r))?;
+                Some((r, image))
+            }))
             .collect();
         let start_timeout = set("MCLE_SIDECAR_TIMEOUT")
             .and_then(|s| s.parse::<u64>().ok())
             .unwrap_or(60);
         let backend = CliBackend::new(cli, std::process::id().to_string());
         Ok(Some(Containers {
-            host: Arc::new(ContainerHost::new(backend, egress, pull_never)),
+            host: Arc::new(ContainerHost::new(backend, egress, pull_never, kubernetes)),
             aws_images,
             images,
             start_timeout: Duration::from_secs(start_timeout.clamp(1, 3600)),
@@ -129,6 +150,18 @@ impl Containers {
     /// What function containers share with other workloads.
     pub fn host(&self) -> &Arc<ContainerHost> {
         &self.host
+    }
+
+    /// The Azure Functions host image the user named for `worker`. Nothing is used by default.
+    pub fn azure_host_image(&self, worker: &str) -> Option<&str> {
+        self.images
+            .get(&format!("azure-{worker}"))
+            .map(String::as_str)
+    }
+
+    /// How long a container has to start.
+    pub fn start_timeout(&self) -> Duration {
+        self.start_timeout
     }
 
     /// The image a zip function of `runtime` runs in, if the user named or enabled one.

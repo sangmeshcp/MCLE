@@ -81,6 +81,30 @@ runs every Lambda zip function in an image.
 Running MCLE itself in a container with the engine's socket mounted gives it, and anyone who
 can call it, the same power over the host that the socket gives.
 
+### Azure Functions workers that need the host
+
+With `--sidecars`, an app whose `FUNCTIONS_WORKER_RUNTIME` is `java`, `dotnet`,
+`dotnet-isolated`, `powershell` or `custom` runs in the Azure Functions host, in a container from
+an image **that you name**, for example:
+
+```sh
+export MCLE_RUNTIME_IMAGE_AZURE_POWERSHELL=mcr.microsoft.com/azure-functions/powershell:4-powershell7.4
+```
+
+The others are `MCLE_RUNTIME_IMAGE_AZURE_JAVA`, `..._DOTNET`, `..._DOTNET_ISOLATED` and
+`..._CUSTOM`. Nothing is used by default: you accept the image's terms by naming it (decision
+[0066](../decisions/0066-kubernetes.md)). The images are built for amd64.
+
+The package you deploy is mounted read-only, and app settings become the host's environment.
+HTTP requests are forwarded to the host; MCLE adds a master key of its own, so, as with Python
+and Node.js apps, function keys are not asked of callers. The host's `/admin` and `/runtime`
+APIs are not reachable. `WEBSITES_PORT` changes the port MCLE connects to (80). Deploying or
+changing settings replaces the container on the next request.
+
+Only HTTP triggers are served, invocations are not listed by the inspector, and there is no
+storage account behind the host unless you set `AzureWebJobsStorage`. **This has not run with a
+real host image yet**; the tests use a stand-in.
+
 ## Settings
 
 Lambda, Cloud Functions, Azure Functions and Code Engine functions run their code as local

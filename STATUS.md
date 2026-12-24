@@ -153,6 +153,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [Cloud Databases](#ibm-clouddatabases) | T0 | custom | 25 | 0 | 2 | 23 | 0 | 25/25 |
 | ibm | [Code Engine](#ibm-codeengine) | T0 | custom | 34 | 0 | 0 | 34 | 0 | 34/34 |
 | ibm | [Container Registry](#ibm-containerregistry) | T0 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
+| ibm | [Kubernetes Service](#ibm-containers) | T2 | custom | 7 | 0 | 7 | 0 | 0 | 7/7 |
 | ibm | [Cloud Object Storage](#ibm-cos) | T0 | custom | 30 | 0 | 4 | 26 | 0 | 30/30 |
 | ibm | [Cloud Object Storage Resource Configuration](#ibm-cosconfig) | T0 | custom | 2 | 0 | 1 | 1 | 0 | 2/2 |
 | ibm | [DNS Services](#ibm-dnssvcs) | T0 | custom | 14 | 0 | 0 | 14 | 0 | 14/14 |
@@ -10711,6 +10712,20 @@ Container Registry — `mcle-svc-ibm-containerregistry` — spec `specs/ibm/api/
 | `list_namespace_details` | L2 | ✔ | `container-registry.namespace.list` | custom | none | control |
 | `list_namespaces` | L2 | ✔ | `container-registry.namespace.list` | custom | none | control |
 | `tag_image` | L2 | ✔ | `container-registry.image.tag` | custom | none | control |
+
+### ibm-containers
+
+Kubernetes Service — `mcle-svc-ibm-containers` — spec `specs/ibm/api/containers.json` (openapi, MCLE-authored excerpt (IBM Cloud Kubernetes Service API) @ 2), protocol `ibmRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `create_cluster` | L1 | ✔ | `containers-kubernetes.cluster.create` | custom | none | control |
+| `get_cluster` | L1 | ✔ | `containers-kubernetes.cluster.read` | custom | none | control |
+| `get_kubeconfig` | L1 | ✔ | `containers-kubernetes.cluster.operate` | custom | none | control |
+| `get_rbac_status` | L1 | ✔ | `containers-kubernetes.cluster.read` | custom | none | control |
+| `get_vpc_cluster` | L1 | ✔ | `containers-kubernetes.cluster.read` | custom | none | control |
+| `list_clusters` | L1 | ✔ | `containers-kubernetes.cluster.read` | custom | none | control |
+| `remove_cluster` | L1 | ✔ | `containers-kubernetes.cluster.delete` | custom | none | control |
 
 ### ibm-cos
 

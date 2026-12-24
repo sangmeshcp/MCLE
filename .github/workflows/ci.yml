@@ -234,6 +234,9 @@ jobs:
       - run: pytest tests/sdk/test_containers.py -q
       # Container workloads of every cloud (RFC 0009).
       - run: pytest tests/sdk/test_compute_real.py -q
+      # Real Kubernetes on every cloud (RFC 0009): privileged k3s containers behind --kubernetes.
+      - run: pytest tests/sdk/test_kubernetes_real.py -q
+        timeout-minutes: 15
 
   # Terraform fixtures (DESIGN.md §19.1 P1 exit). Providers come from the public registry.
   terraform:

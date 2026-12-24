@@ -22,6 +22,7 @@ pub mod databases;
 pub mod hash;
 pub mod records;
 mod target;
+pub use target::CLUSTER_KIND;
 pub mod tokens;
 pub mod xml;
 
@@ -67,6 +68,8 @@ static RULES: &[DetectionRule] = &[
     DetectionRule::PathPrefix("/prometheus/"),
     DetectionRule::PathPrefix("/ml/v1/"),
     DetectionRule::PathPrefix("/v2/spaces/"),
+    DetectionRule::PathPrefix("/global/v2/"),
+    DetectionRule::PathPrefix("/global/v1/clusters"),
 ];
 
 /// The service a request's host names, e.g. `kms` for `us-south.kms.cloud.ibm.com` and
@@ -365,6 +368,10 @@ impl CloudAdapter for IbmAdapter {
             ("RESOURCE_CONTROLLER_AUTH_TYPE".into(), "iam".into()),
             ("RESOURCE_CONTROLLER_APIKEY".into(), "mcle".into()),
             ("RESOURCE_CONTROLLER_AUTH_URL".into(), base_url.into()),
+            (
+                "IBMCLOUD_CS_API_ENDPOINT".into(),
+                format!("{base_url}/global"),
+            ),
         ]
     }
 }

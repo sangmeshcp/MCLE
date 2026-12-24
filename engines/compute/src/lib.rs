@@ -8,12 +8,13 @@
 //! takes its containers with it.
 
 pub mod app;
+pub mod cluster;
 pub mod ingress;
 
 use bytes::Bytes;
 use mcle_runtime::{container, ContainerHost, Functions};
 use mcle_sdk::error::ErrorKind;
-use mcle_sdk::traits::{ContainerSpec, ImageRef, Network, RegistryAuth};
+use mcle_sdk::traits::{ContainerSpec, ImageRef, Mount, Network, RegistryAuth};
 use mcle_sdk::{Clock, CloudError, Host, SandboxId, StateStore};
 use serde_json::json;
 use std::collections::{HashMap, VecDeque};
@@ -50,6 +51,8 @@ pub struct ContainerDef {
     pub essential: bool,
     /// `uid[:gid]` or a name, where the request gives one.
     pub user: Option<String>,
+    /// Directories MCLE made for the container; never taken from a request.
+    pub mounts: Vec<Mount>,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -167,6 +170,22 @@ pub trait ComputeEngine {
         spec: WorkloadSpec,
     ) -> Result<String, CloudError>;
     async fn delete(&self, sb: &SandboxId, key: &str);
+    /// Starts a Kubernetes cluster under `key`; does nothing if it is already running.
+    fn create_cluster(
+        &self,
+        sb: &SandboxId,
+        key: &str,
+        data: serde_json::Value,
+        owner: Arc<dyn cluster::ClusterOwner>,
+    );
+    fn cluster_status(&self, sb: &SandboxId, key: &str) -> Option<cluster::ClusterStatus>;
+    /// The administrator credentials of a cluster that is ready.
+    fn cluster_credentials(
+        &self,
+        sb: &SandboxId,
+        key: &str,
+    ) -> Result<cluster::Credentials, CloudError>;
+    fn delete_cluster(&self, sb: &SandboxId, key: &str);
 }
 
 struct Live {
@@ -203,6 +222,7 @@ struct Shared {
     work: Mutex<HashMap<Key, Work>>,
     /// Names other services reach a workload's port by, such as a target group.
     published: Mutex<HashMap<Key, (String, u16)>>,
+    clusters: Mutex<HashMap<Key, cluster::Cluster>>,
     generation: AtomicU64,
     turn: AtomicU64,
 }
@@ -307,6 +327,7 @@ impl Compute {
                     ids: host.ids.clone(),
                     work: Mutex::default(),
                     published: Mutex::default(),
+                    clusters: Mutex::default(),
                     generation: AtomicU64::new(0),
                     turn: AtomicU64::new(0),
                 }),
@@ -523,6 +544,32 @@ impl ComputeEngine for Compute {
                 l.cancel.send_replace(true);
             }
         }
+    }
+
+    fn create_cluster(
+        &self,
+        sb: &SandboxId,
+        key: &str,
+        data: serde_json::Value,
+        owner: Arc<dyn cluster::ClusterOwner>,
+    ) {
+        cluster::create(&self.shared, sb, key, data, owner);
+    }
+
+    fn cluster_status(&self, sb: &SandboxId, key: &str) -> Option<cluster::ClusterStatus> {
+        cluster::status(&self.shared, sb, key)
+    }
+
+    fn cluster_credentials(
+        &self,
+        sb: &SandboxId,
+        key: &str,
+    ) -> Result<cluster::Credentials, CloudError> {
+        cluster::credentials(&self.shared, sb, key)
+    }
+
+    fn delete_cluster(&self, sb: &SandboxId, key: &str) {
+        cluster::delete(&self.shared, sb, key);
     }
 }
 
@@ -794,7 +841,7 @@ async fn run_instance(
         run.labels
             .insert("mcle.key".into(), format!("{}|{}|{id}", k.0, k.1));
         run.ports.clear();
-        run.mounts.clear();
+        run.mounts.clone_from(&c.mounts);
         run.hardened = false;
         run.network = match started.first() {
             Some(first) => Network::SharedWith(first.clone()),

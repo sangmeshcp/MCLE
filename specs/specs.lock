@@ -957,6 +957,14 @@ tracks = "https://github.com/IBM/code-engine-go-sdk"
 tracks_ref = "v6.0.37"
 
 [[spec]]
+path = "specs/ibm/api/containers.json"
+source = "https://cloud.ibm.com/apidocs/kubernetes (verified against, no OpenAPI published)"
+format = "openapi"
+ref = "UNPINNED"
+license = "IBM docs terms (not redistributable)"
+status = "excerpt"
+
+[[spec]]
 path = "specs/ibm/api/containerregistry.json"
 source = "https://cloud.ibm.com/apidocs/container-registry (verified against, no OpenAPI published)"
 format = "openapi"
