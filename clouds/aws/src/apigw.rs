@@ -451,7 +451,7 @@ pub fn iam_connect(host: &Host, sb: &SandboxId, resource: &str) -> Option<(Strin
 pub fn management_head(mut head: RequestHead, signed_for: Option<&str>) -> RequestHead {
     let id_of = |rest: &str| {
         let parts: Vec<&str> = rest.split('/').collect();
-        let [api_host, stage, "@connections", id] = parts.as_slice() else {
+        let [api_host, stage, "@connections" | "%40connections", id] = parts.as_slice() else {
             return None;
         };
         let name = |s: &str| {

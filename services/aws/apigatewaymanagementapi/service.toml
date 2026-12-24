@@ -1,0 +1,35 @@
+[service]
+cloud = "aws"
+name = "apigatewaymanagementapi"
+display = "API Gateway WebSocket connections"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/aws"]
+facade = "custom"
+signing_name = "execute-api"
+
+[service.api]
+source = "aws/api-models-aws@79d181d32e98412be91ee2ce97236ea94581ca07"
+format = "smithy"
+spec = "specs/aws/api/apigatewaymanagementapi.json"
+version = "2018-11-29"
+
+# L0 until a client can open a connection: the WebSocket framing is not built yet.
+[defaults]
+level = "L0"
+plane = "data"
+
+[ops.PostToConnection]
+custom = true
+iam_action = "execute-api:ManageConnections"
+resource = "template:arn:aws:execute-api:{region}:{account}:{mcle-api-id}/{mcle-stage}/POST/@connections/{ConnectionId}"
+
+[ops.GetConnection]
+custom = true
+iam_action = "execute-api:ManageConnections"
+resource = "template:arn:aws:execute-api:{region}:{account}:{mcle-api-id}/{mcle-stage}/GET/@connections/{ConnectionId}"
+
+[ops.DeleteConnection]
+custom = true
+iam_action = "execute-api:ManageConnections"
+resource = "template:arn:aws:execute-api:{region}:{account}:{mcle-api-id}/{mcle-stage}/DELETE/@connections/{ConnectionId}"

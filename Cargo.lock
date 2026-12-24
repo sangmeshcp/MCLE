@@ -1230,6 +1230,7 @@ dependencies = [
  "mcle-sdk",
  "mcle-svc-aws-acm",
  "mcle-svc-aws-apigateway",
+ "mcle-svc-aws-apigatewaymanagementapi",
  "mcle-svc-aws-apigatewayv2",
  "mcle-svc-aws-appconfig",
  "mcle-svc-aws-appconfigdata",
@@ -1963,6 +1964,27 @@ dependencies = [
  "mcle-sdk",
  "serde",
  "serde_json",
+]
+
+[[package]]
+name = "mcle-svc-aws-apigatewaymanagementapi"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "bytes",
+ "mcle-cloud-aws",
+ "mcle-iam",
+ "mcle-runtime",
+ "mcle-sdk",
+ "mcle-svc-aws-apigatewayv2",
+ "mcle-svc-aws-executeapi",
+ "mcle-svc-aws-iam",
+ "mcle-svc-aws-lambda",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
 ]
 
 [[package]]
