@@ -14,14 +14,5 @@ serde.workspace = true
 serde_json.workspace = true
 time.workspace = true
 
-[dev-dependencies]
-mcle-svc-aws-apigatewayv2 = { path = "../apigatewayv2" }
-mcle-svc-aws-executeapi = { path = "../executeapi" }
-mcle-svc-aws-iam = { path = "../iam" }
-mcle-testkit.workspace = true
-mcle-core.workspace = true
-mcle-gateway.workspace = true
-tokio.workspace = true
-
 [lints]
 workspace = true

@@ -9,6 +9,11 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Added
 
+- **API Gateway WebSocket APIs** (RFC 0015): `$connect`, `$disconnect`, `$default` and custom
+  routes, route responses, `AWS_IAM` and Lambda authorizers on `$connect`, and the
+  `apigatewaymanagementapi` service. See
+  [Networking](docs/services/networking.md) and
+  [decision 0061](docs/decisions/0061-websocket-upgrades.md).
 - MCLE logs a licence warning before it starts a SQL Server container.
 - **Cloud Storage over gRPC**: `google.storage.v2.Storage`, sharing state, IAM, faults,
   notifications and coverage with the JSON API, including resumable and bidirectional streams.

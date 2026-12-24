@@ -34,7 +34,9 @@ pub fn api(b: &Body, websocket: bool) -> Result<(), CloudError> {
         Some("HTTP") if !websocket => {}
         Some("WEBSOCKET") if websocket => {}
         Some(p @ ("HTTP" | "WEBSOCKET")) => {
-            return Err(bad_request(format!("The protocol type of an API cannot change to {p}")))
+            return Err(bad_request(format!(
+                "The protocol type of an API cannot change to {p}"
+            )))
         }
         Some(p) => return Err(bad_request(format!("Invalid protocol type {p}"))),
     }
@@ -44,7 +46,9 @@ pub fn api(b: &Body, websocket: bool) -> Result<(), CloudError> {
     let expression = text(b, "routeSelectionExpression");
     if websocket {
         if set(b, "corsConfiguration") {
-            return Err(bad_request("CORS configuration is only supported on HTTP APIs"));
+            return Err(bad_request(
+                "CORS configuration is only supported on HTTP APIs",
+            ));
         }
         if b.contains_key("routeSelectionExpression") && !selection_expression(expression) {
             return Err(unsupported(&format!(
@@ -138,7 +142,9 @@ pub fn route(b: &Body, doc: &Value) -> Result<(), CloudError> {
             return Ok(());
         }
         if kind == "JWT" {
-            return Err(bad_request("WebSocket APIs do not support JWT authorization"));
+            return Err(bad_request(
+                "WebSocket APIs do not support JWT authorization",
+            ));
         }
     }
     match kind {
@@ -315,7 +321,9 @@ fn websocket_authorizer(b: &Body) -> Result<(), CloudError> {
         return Err(bad_request("Name is required"));
     }
     if text(b, "authorizerType") != "REQUEST" {
-        return Err(bad_request("WebSocket APIs only support REQUEST authorizers"));
+        return Err(bad_request(
+            "WebSocket APIs only support REQUEST authorizers",
+        ));
     }
     if lambda_arn(text(b, "authorizerUri")).is_none() && !text(b, "authorizerUri").contains("${") {
         return Err(bad_request("AuthorizerUri must name a Lambda function"));
@@ -333,8 +341,10 @@ fn websocket_authorizer(b: &Body) -> Result<(), CloudError> {
     ];
     let sources = b.get("identitySource").and_then(Value::as_array);
     if sources.is_some_and(|a| {
-        !a.iter()
-            .all(|s| s.as_str().is_some_and(|s| known.iter().any(|k| s.starts_with(k))))
+        !a.iter().all(|s| {
+            s.as_str()
+                .is_some_and(|s| known.iter().any(|k| s.starts_with(k)))
+        })
     }) {
         return Err(bad_request(
             "IdentitySource must use route.request.header, route.request.querystring, stageVariables or context",
@@ -353,7 +363,8 @@ pub fn route_response(b: &Body, key_required: bool) -> Result<(), CloudError> {
             return Err(unsupported(k));
         }
     }
-    if (key_required || b.contains_key("routeResponseKey")) && text(b, "routeResponseKey") != "$default"
+    if (key_required || b.contains_key("routeResponseKey"))
+        && text(b, "routeResponseKey") != "$default"
     {
         return Err(bad_request("RouteResponseKey must be $default"));
     }

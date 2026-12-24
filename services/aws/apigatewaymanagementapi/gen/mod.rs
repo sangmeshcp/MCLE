@@ -23,9 +23,9 @@ pub mod op {
 }
 
 pub static OPS: [OpMeta; 3] = [
-    OpMeta { name: "DeleteConnection", iam_action: IamAction("execute-api:ManageConnections"), resource: ResourceExtractor::Template("arn:aws:execute-api:{region}:{account}:{mcle-api-id}/{mcle-stage}/DELETE/@connections/{ConnectionId}"), level: FidelityLevel::L0, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Data, crud: None, permissions: &[] },
-    OpMeta { name: "GetConnection", iam_action: IamAction("execute-api:ManageConnections"), resource: ResourceExtractor::Template("arn:aws:execute-api:{region}:{account}:{mcle-api-id}/{mcle-stage}/GET/@connections/{ConnectionId}"), level: FidelityLevel::L0, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Data, crud: None, permissions: &[] },
-    OpMeta { name: "PostToConnection", iam_action: IamAction("execute-api:ManageConnections"), resource: ResourceExtractor::Template("arn:aws:execute-api:{region}:{account}:{mcle-api-id}/{mcle-stage}/POST/@connections/{ConnectionId}"), level: FidelityLevel::L0, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Data, crud: None, permissions: &[] },
+    OpMeta { name: "DeleteConnection", iam_action: IamAction("execute-api:ManageConnections"), resource: ResourceExtractor::Template("arn:aws:execute-api:{region}:{account}:{mcle-api-id}/{mcle-stage}/DELETE/@connections/{ConnectionId}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Data, crud: None, permissions: &[] },
+    OpMeta { name: "GetConnection", iam_action: IamAction("execute-api:ManageConnections"), resource: ResourceExtractor::Template("arn:aws:execute-api:{region}:{account}:{mcle-api-id}/{mcle-stage}/GET/@connections/{ConnectionId}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Data, crud: None, permissions: &[] },
+    OpMeta { name: "PostToConnection", iam_action: IamAction("execute-api:ManageConnections"), resource: ResourceExtractor::Template("arn:aws:execute-api:{region}:{account}:{mcle-api-id}/{mcle-stage}/POST/@connections/{ConnectionId}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Data, crud: None, permissions: &[] },
 ];
 
 pub static ROUTES: RouteTable = RouteTable {

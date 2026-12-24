@@ -247,15 +247,14 @@ impl ApiGatewayV2 {
                 if creating {
                     let lambda = o["integrationType"] == "AWS_PROXY";
                     o.entry("integrationMethod")
-                        .or_insert(json!(if lambda || websocket {
-                            "POST"
-                        } else {
-                            "ANY"
-                        }));
+                        .or_insert(json!(if lambda || websocket { "POST" } else { "ANY" }));
                     o.entry("payloadFormatVersion").or_insert(json!("1.0"));
                     o.entry("connectionType").or_insert(json!("INTERNET"));
-                    o.entry("timeoutInMillis")
-                        .or_insert(json!(if websocket { 29000 } else { 30000 }));
+                    o.entry("timeoutInMillis").or_insert(json!(if websocket {
+                        29000
+                    } else {
+                        30000
+                    }));
                     if websocket {
                         o.entry("passthroughBehavior")
                             .or_insert(json!("WHEN_NO_MATCH"));
@@ -285,7 +284,9 @@ impl ApiGatewayV2 {
                         .unwrap_or_default();
                     validate::stage_name(name)?;
                     if websocket && name == "$default" {
-                        return Err(bad_request("$default stages are only supported for HTTP APIs"));
+                        return Err(bad_request(
+                            "$default stages are only supported for HTTP APIs",
+                        ));
                     }
                     if doc["stages"].get(name).is_some() {
                         return Err(conflict("Stage already exists"));
@@ -564,8 +565,11 @@ impl ApiGatewayV2 {
                     .delete(NS, &ctx.sandbox, &Self::key(ctx, api_id));
                 OpOutput::empty(204)
             }
-            "CreateRouteResponse" | "GetRouteResponse" | "GetRouteResponses"
-            | "UpdateRouteResponse" | "DeleteRouteResponse" => self.route_response(ctx, input)?,
+            "CreateRouteResponse"
+            | "GetRouteResponse"
+            | "GetRouteResponses"
+            | "UpdateRouteResponse"
+            | "DeleteRouteResponse" => self.route_response(ctx, input)?,
             "DeleteCorsConfiguration" => {
                 let mut doc = self.load(ctx, api_id)?;
                 if let Some(o) = doc["api"].as_object_mut() {

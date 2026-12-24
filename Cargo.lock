@@ -1974,17 +1974,10 @@ version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-aws",
- "mcle-core",
- "mcle-gateway",
  "mcle-sdk",
- "mcle-svc-aws-apigatewayv2",
- "mcle-svc-aws-executeapi",
- "mcle-svc-aws-iam",
- "mcle-testkit",
  "serde",
  "serde_json",
  "time",
- "tokio",
 ]
 
 [[package]]

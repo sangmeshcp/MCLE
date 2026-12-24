@@ -155,7 +155,7 @@ and fails on anything else, so check a CDK, SAM or Serverless Framework app agai
 | Lambda runtimes | Python, Node.js and `provided.*`, run as local processes. No Java, .NET or Ruby, and no container images ([Functions](services/functions.md)). |
 | ECS, EKS, EC2 | Control plane only. No containers, clusters or instances run. |
 | RDS, ElastiCache | A database or cache server runs only with `--sidecars` ([Databases](services/databases.md)). |
-| API Gateway | HTTP and REST APIs, on their own hostnames. No WebSocket APIs, VTL templates or `_user_request_` paths ([Networking](services/networking.md)). |
+| API Gateway | HTTP, REST and WebSocket APIs, on their own hostnames. No VTL templates or `_user_request_` paths ([Networking](services/networking.md)). |
 | Email and SMS | SES (v1 and v2) and SNS SMS are captured, never sent, and read from `/_mcle/mailbox`, not LocalStack's `/_aws/ses`. No SMTP ([Email and SMS](services/mail.md)). |
 | Web console | None. |
 | Testcontainers module | None. |

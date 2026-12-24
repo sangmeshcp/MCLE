@@ -370,8 +370,7 @@ async fn serve_message(client: Arc<Client>, message: Message) -> Option<Message>
     let (_, _, doc) = apigw::find_api(&client.host, &client.ctx.sandbox, &client.api_id)?;
     let expression = doc["api"]["routeSelectionExpression"].as_str()?;
     // `$connect` and its like are never chosen by a message.
-    let selected =
-        ws::select_route(expression, &text).filter(|k| !base64 && !k.starts_with('$'));
+    let selected = ws::select_route(expression, &text).filter(|k| !base64 && !k.starts_with('$'));
     let found = selected
         .and_then(|k| route_of(&client, &k))
         .filter(|m| !m.route.is_null())

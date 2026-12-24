@@ -14,9 +14,8 @@ format = "smithy"
 spec = "specs/aws/api/apigatewaymanagementapi.json"
 version = "2018-11-29"
 
-# L0 until a client can open a connection: the WebSocket framing is not built yet.
 [defaults]
-level = "L0"
+level = "L2"
 plane = "data"
 
 [ops.PostToConnection]

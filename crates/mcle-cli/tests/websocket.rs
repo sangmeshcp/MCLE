@@ -12,7 +12,6 @@ use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::{TcpListener, TcpStream};
 
 const TEXT: u8 = 1;
-const BINARY: u8 = 2;
 const CONTINUATION: u8 = 0;
 const CLOSE: u8 = 8;
 const PING: u8 = 9;
@@ -34,20 +33,12 @@ async fn server(iam: IamMode, clock: &str) -> TestServer {
             ..Default::default()
         },
         |host| {
-            let a = mcle_cloud_aws::adapter(host);
-            (
-                vec![
-                    mcle_svc_aws_apigatewayv2::facade(host, &*a),
-                    mcle_svc_aws_executeapi::facade(host, &*a),
-                    mcle_svc_aws_apigatewaymanagementapi::facade(host, &*a),
-                    mcle_svc_aws_iam::facade(host, &*a),
-                ],
-                vec![a],
-            )
+            let p = mcle_bundle::plugins(host, &[]);
+            (p.services, p.adapters)
         },
     )
     .await;
-    for e in mcle_cloud_aws::evaluators(s.gateway().host()) {
+    for e in mcle_bundle::plugins(s.gateway().host(), &[]).evaluators {
         s.gateway().iam().register(e);
     }
     s

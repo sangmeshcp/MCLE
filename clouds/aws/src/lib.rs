@@ -398,7 +398,11 @@ impl CloudAdapter for AwsAdapter {
             if reason.is_some_and(|r| r.starts_with("the resource policy of")) {
                 return http_event::plain(500, "application/json", apigw::INTERNAL_ERROR);
             }
-            return http_event::plain(403, "application/json", r#"{"Message":"User is not authorized to access this resource"}"#);
+            return http_event::plain(
+                403,
+                "application/json",
+                r#"{"Message":"User is not authorized to access this resource"}"#,
+            );
         }
         let denied = iam_denial(err, protocol, ctx);
         let err = denied.as_ref().unwrap_or(err);
