@@ -205,7 +205,8 @@ export class Client {
   private faultsBefore: Fault[] | undefined
 
   constructor (url: string, options: ClientOptions = {}) {
-    this.url = url.replace(/\/+$/, '')
+    while (url.endsWith('/')) url = url.slice(0, -1)
+    this.url = url
     this.owned = options.owned ?? false
     this.caPath = options.caPath
     this.wire = options.wire ?? {}
