@@ -125,6 +125,7 @@ fn iam_denial(err: &CloudError, protocol: &str, ctx: &RequestContext) -> Option<
         resource = "role/*";
     }
     let code = match protocol {
+        _ if service == "sns" => "AuthorizationError",
         "awsQuery" | "restXml" | "ec2Query" => "AccessDenied",
         _ => "AccessDeniedException",
     };

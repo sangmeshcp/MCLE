@@ -90,10 +90,10 @@ def test_topic_grants(url, method, action):
     mine, sibling = (admin.create_topic(Name=unique("g"))["TopicArn"] for _ in range(2))
     _, allowed = user(url, {"Effect": "Allow", "Action": action, "Resource": mine})
     getattr(client(url, "sns", allowed), method)(TopicArn=mine)
-    assert code(lambda: getattr(client(url, "sns", allowed), method)(TopicArn=sibling)) in ("AuthorizationError", "AccessDenied")
+    assert code(lambda: getattr(client(url, "sns", allowed), method)(TopicArn=sibling)) == "AuthorizationError"
     _, denied = user(url, {"Effect": "Allow", "Action": "sns:*", "Resource": "*"},
                      {"Effect": "Deny", "Action": action, "Resource": mine})
-    assert code(lambda: getattr(client(url, "sns", denied), method)(TopicArn=mine)) in ("AuthorizationError", "AccessDenied")
+    assert code(lambda: getattr(client(url, "sns", denied), method)(TopicArn=mine)) == "AuthorizationError"
 
 
 def test_secret_resource_policy_grants_and_denies(url):

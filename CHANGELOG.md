@@ -113,6 +113,7 @@ These are stricter under `--iam enforce`:
 
 ### Fixed
 
+- SNS answers `AuthorizationError`, not `AccessDenied`, when IAM denies a request.
 - Azure Event Grid: putting an existing topic or event subscription again answers 201, which the
   SDKs require.
 - Cloud Storage `buckets.delete` honours `ifMetagenerationMatch` and `ifMetagenerationNotMatch`.
