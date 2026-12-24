@@ -1,6 +1,7 @@
 #![forbid(unsafe_code)]
 
 pub mod cel;
+pub mod emulator;
 pub mod hash;
 pub mod iam;
 pub mod telemetry;
@@ -416,6 +417,10 @@ impl CloudAdapter for GcpAdapter {
         };
         let mut body =
             json!({"error": {"code": err.http_status, "message": err.message, "status": status}});
+        // Details a server MCLE forwarded to sent with its status.
+        if let Some(d) = err.details.get("googleRpc") {
+            body["error"]["details"] = d.clone();
+        }
         if let Some(d) = err.details.get("iamDenied") {
             let s = |k: &str| d[k].as_str().unwrap_or_default();
             body["error"]["message"] = json!(format!(
@@ -457,6 +462,7 @@ impl CloudAdapter for GcpAdapter {
             ("PUBSUB_EMULATOR_HOST".into(), hostport.clone()),
             ("FIRESTORE_EMULATOR_HOST".into(), hostport.clone()),
             ("DATASTORE_EMULATOR_HOST".into(), hostport.clone()),
+            ("BIGTABLE_EMULATOR_HOST".into(), hostport.clone()),
             // The Go Storage client in gRPC mode reads this one.
             ("STORAGE_EMULATOR_HOST_GRPC".into(), hostport),
             (

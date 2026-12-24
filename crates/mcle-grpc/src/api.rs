@@ -241,10 +241,9 @@ impl Method {
 
     /// A response message another server sent, as proto3 JSON.
     pub fn decode_response(&self, message: Bytes) -> Result<serde_json::Value, Status> {
-        let bad =
-            |e: String| Status::new(Code::Internal, format!("invalid response message: {e}"));
-        let message = DynamicMessage::decode(self.output.clone(), message)
-            .map_err(|e| bad(e.to_string()))?;
+        let bad = |e: String| Status::new(Code::Internal, format!("invalid response message: {e}"));
+        let message =
+            DynamicMessage::decode(self.output.clone(), message).map_err(|e| bad(e.to_string()))?;
         if !within_depth(&message, 0) {
             return Err(bad("recursion limit reached".into()));
         }

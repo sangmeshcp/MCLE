@@ -1324,6 +1324,7 @@ dependencies = [
  "mcle-svc-gcp-aiplatform",
  "mcle-svc-gcp-artifactregistry",
  "mcle-svc-gcp-bigquery",
+ "mcle-svc-gcp-bigtable",
  "mcle-svc-gcp-cloudfunctions",
  "mcle-svc-gcp-cloudkms",
  "mcle-svc-gcp-cloudresourcemanager",
@@ -1509,6 +1510,7 @@ dependencies = [
  "base64 0.22.1",
  "bytes",
  "mcle-core",
+ "mcle-engine-dbserver",
  "mcle-engine-telemetry",
  "mcle-engine-workflow",
  "mcle-identity",
@@ -3451,6 +3453,24 @@ dependencies = [
  "serde",
  "serde_json",
  "tokio",
+]
+
+[[package]]
+name = "mcle-svc-gcp-bigtable"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "mcle-cloud-gcp",
+ "mcle-engine-crud",
+ "mcle-engine-dbserver",
+ "mcle-engine-upstream",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tracing",
 ]
 
 [[package]]

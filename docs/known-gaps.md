@@ -14,7 +14,7 @@ This page cannot list everything that is missing:
 |---|---|---|---|---|
 | AWS | 51 | 4234 | 2953 | 4 |
 | Azure | 42 | 2154 | 1399 | 82 |
-| Google Cloud | 39 | 2727 | 2201 | 21 |
+| Google Cloud | 40 | 2817 | 2255 | 39 |
 | Oracle Cloud | 28 | 487 | 1 | 8 |
 | IBM Cloud | 27 | 446 | 0 | 37 |
 
@@ -506,6 +506,19 @@ This page cannot list everything that is missing:
 ### BigQuery (`gcp/bigquery`)
 
 **L0** (36): `datasets.undelete`, `jobs.cancel`, `jobs.delete`, `jobs.get`, `jobs.getQueryResults`, `jobs.insert`, `jobs.insert.media`, `jobs.list`, `jobs.query`, `models.delete`, `models.get`, `models.list`, `models.patch`, `projects.getServiceAccount`, `projects.list`, `routines.delete`, `routines.get`, `routines.getIamPolicy`, `routines.insert`, `routines.list`, `routines.setIamPolicy`, `routines.testIamPermissions`, `routines.update`, `rowAccessPolicies.batchDelete`, `rowAccessPolicies.delete`, `rowAccessPolicies.get`, `rowAccessPolicies.getIamPolicy`, `rowAccessPolicies.insert`, `rowAccessPolicies.list`, `rowAccessPolicies.testIamPermissions`, `rowAccessPolicies.update`, `tabledata.insertAll`, `tabledata.list`, `tables.getIamPolicy`, `tables.setIamPolicy`, `tables.testIamPermissions`
+
+### Bigtable (`gcp/bigtable`)
+
+**L1** (18): `operations.get`, `projects.instances.clusters.create`, `projects.instances.clusters.delete`, `projects.instances.clusters.partialUpdateCluster`, `projects.instances.clusters.update`, `projects.instances.getIamPolicy`, `projects.instances.partialUpdateInstance`, `projects.instances.setIamPolicy`, `projects.instances.tables.checkConsistency`, `projects.instances.tables.generateConsistencyToken`, `projects.instances.tables.getIamPolicy`, `projects.instances.tables.patch`, `projects.instances.tables.pingAndWarm`, `projects.instances.tables.setIamPolicy`, `projects.instances.tables.testIamPermissions`, `projects.instances.testIamPermissions`, `projects.instances.update`, `projects.locations.list`
+
+**L0** (54): `operations.projects.operations.list`, `projects.instances.appProfiles.create`, `projects.instances.appProfiles.delete`, `projects.instances.appProfiles.get`, `projects.instances.appProfiles.list`, `projects.instances.appProfiles.patch`, `projects.instances.clusters.backups.copy`, `projects.instances.clusters.backups.create`, `projects.instances.clusters.backups.delete`, `projects.instances.clusters.backups.get`, `projects.instances.clusters.backups.getIamPolicy`, `projects.instances.clusters.backups.list`, `projects.instances.clusters.backups.patch`, `projects.instances.clusters.backups.setIamPolicy`, `projects.instances.clusters.backups.testIamPermissions`, `projects.instances.clusters.getMemoryLayer`, `projects.instances.clusters.hotTablets.list`, `projects.instances.clusters.memoryLayers.list`, `projects.instances.clusters.updateMemoryLayer`, `projects.instances.clusters.updateNodeScalingFactor`, `projects.instances.logicalViews.create`, `projects.instances.logicalViews.delete`, `projects.instances.logicalViews.get`, `projects.instances.logicalViews.getIamPolicy`, `projects.instances.logicalViews.list`, `projects.instances.logicalViews.patch`, `projects.instances.logicalViews.setIamPolicy`, `projects.instances.logicalViews.testIamPermissions`, `projects.instances.materializedViews.create`, `projects.instances.materializedViews.delete`, `projects.instances.materializedViews.get`, `projects.instances.materializedViews.getIamPolicy`, `projects.instances.materializedViews.list`, `projects.instances.materializedViews.patch`, `projects.instances.materializedViews.setIamPolicy`, `projects.instances.materializedViews.testIamPermissions`, `projects.instances.tables.authorizedViews.create`, `projects.instances.tables.authorizedViews.delete`, `projects.instances.tables.authorizedViews.get`, `projects.instances.tables.authorizedViews.getIamPolicy`, `projects.instances.tables.authorizedViews.list`, `projects.instances.tables.authorizedViews.patch`, `projects.instances.tables.authorizedViews.setIamPolicy`, `projects.instances.tables.authorizedViews.testIamPermissions`, `projects.instances.tables.restore`, `projects.instances.tables.schemaBundles.create`, `projects.instances.tables.schemaBundles.delete`, `projects.instances.tables.schemaBundles.get`, `projects.instances.tables.schemaBundles.getIamPolicy`, `projects.instances.tables.schemaBundles.list`, `projects.instances.tables.schemaBundles.patch`, `projects.instances.tables.schemaBundles.setIamPolicy`, `projects.instances.tables.schemaBundles.testIamPermissions`, `projects.instances.tables.undelete`
+
+**Known differences**
+
+- Data operations need the Bigtable emulator (`--sidecars` or `MCLE_EXTERNAL_BIGTABLE_URL`); without one they answer `UNIMPLEMENTED`
+- Rows are held by the emulator in memory and are lost when it or MCLE restarts
+- Backups, app profiles, authorized and materialized views, change streams and GoogleSQL queries are not implemented
+- Replication, autoscaling and the Data Boost and Key Visualizer features are recorded but not real
 
 ### Cloud Functions (`gcp/cloudfunctions`)
 
