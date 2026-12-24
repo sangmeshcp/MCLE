@@ -190,15 +190,11 @@ pub struct RedisUser {
 
 const ADMIN_LOGIN: &str = "mcle-admin";
 
-/// 128 bits from the standard library's per-instance random hasher keys.
-fn random_hex() -> String {
-    use std::hash::{BuildHasher, Hasher};
-    let word = || {
-        std::collections::hash_map::RandomState::new()
-            .build_hasher()
-            .finish()
-    };
-    format!("{:016x}{:016x}", word(), word())
+fn random_hex() -> Result<String, String> {
+    let bytes: [u8; 16] = ring::rand::generate(&ring::rand::SystemRandom::new())
+        .map_err(|_| "no random numbers".to_string())?
+        .expose();
+    Ok(bytes.iter().map(|b| format!("{b:02x}")).collect())
 }
 
 /// The longest reply line, bulk string or array MCLE accepts from a server.
@@ -671,7 +667,7 @@ impl DbServers {
                 conn.call(&["AUTH", ADMIN_LOGIN, secret]).await?;
             }
             None => {
-                let secret = random_hex();
+                let secret = random_hex()?;
                 let password = format!(">{secret}");
                 conn.call(&[
                     "ACL",
