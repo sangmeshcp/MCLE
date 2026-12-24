@@ -78,7 +78,7 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - App Configuration stores (control plane) (`appconfiguration`): 17 of 29 operations at L2 or above, 0 at L1
 - Application Insights components (control plane) (`appinsights`): 14 of 21 operations at L2 or above, 0 at L1
 - Application Insights telemetry ingestion (data plane) (`appinsightsdata`): 1 of 2 operations at L2 or above, 1 at L1
-- Resource Manager (generic ARM) (`arm`): 11 of 103 operations at L2 or above, 20 at L1
+- Resource Manager (generic ARM) (`arm`): 25 of 103 operations at L2 or above, 6 at L1
 - Authorization (RBAC role assignments and definitions) (`authorization`): 17 of 25 operations at L2 or above, 0 at L1
 - Blob storage (data plane) (`blob`): 21 of 73 operations at L2 or above, 0 at L1
 - Cognitive Services accounts (control plane) (`cognitiveservices`): 15 of 99 operations at L2 or above, 0 at L1
@@ -98,7 +98,7 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - Azure Functions host: zip deploy and HTTP triggers (data plane) (`functions`): 10 of 10 operations at L2 or above, 0 at L1
 - Microsoft Graph (app registrations, users and groups) (`graph`): 29 of 29 operations at L2 or above, 0 at L1
 - Key Vault vaults (control plane) (`keyvault`): 11 of 48 operations at L2 or above, 0 at L1
-- Key Vault secrets, keys and certificate contacts (data plane) (`keyvaultdata`): 33 of 65 operations at L2 or above, 3 at L1
+- Key Vault secrets, keys and certificate contacts (data plane) (`keyvaultdata`): 36 of 65 operations at L2 or above, 0 at L1
 - Azure Load Balancer (control plane) (`loadbalancer`): 0 of 27 operations at L2 or above, 22 at L1
 - Log Analytics workspaces (control plane) (`loganalytics`): 14 of 84 operations at L2 or above, 0 at L1
 - Log Analytics query (data plane) (`loganalyticsdata`): 3 of 7 operations at L2 or above, 4 at L1
@@ -108,12 +108,12 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - Azure OpenAI (data plane) (`openai`): 2 of 6 operations at L2 or above, 0 at L1
 - Azure Database for PostgreSQL flexible servers (control plane) (`postgresql`): 27 of 74 operations at L2 or above, 0 at L1
 - Private DNS zones, record sets and virtual network links (`privatedns`): 17 of 17 operations at L2 or above, 0 at L1
-- Queue storage (data plane) (`queue`): 11 of 16 operations at L2 or above, 5 at L1
+- Queue storage (data plane) (`queue`): 15 of 16 operations at L2 or above, 1 at L1
 - Azure Cache for Redis (control plane) (`redis`): 16 of 41 operations at L2 or above, 0 at L1
 - Service Bus (namespaces, queues, topics, subscriptions) (`servicebus`): 41 of 70 operations at L2 or above, 0 at L1
 - Azure SQL servers, databases and their policies (`sql`): 7 of 49 operations at L2 or above, 25 at L1
 - Storage accounts and blob containers (control plane) (`storage`): 29 of 116 operations at L2 or above, 1 at L1
-- Table storage (data plane) (`tables`): 9 of 14 operations at L2 or above, 5 at L1
+- Table storage (data plane) (`tables`): 13 of 14 operations at L2 or above, 1 at L1
 - Azure App Service web and function apps (control plane) (`web`): 41 of 459 operations at L2 or above, 0 at L1
 
 ## Google Cloud services

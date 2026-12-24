@@ -13,7 +13,7 @@ This page cannot list everything that is missing:
 | Cloud | Services | Operations | L0 | L1 |
 |---|---|---|---|---|
 | AWS | 51 | 4226 | 2945 | 4 |
-| Azure | 42 | 2154 | 1399 | 112 |
+| Azure | 42 | 2154 | 1399 | 87 |
 | Google Cloud | 39 | 2726 | 2200 | 45 |
 | Oracle Cloud | 28 | 487 | 1 | 15 |
 | IBM Cloud | 27 | 446 | 0 | 96 |
@@ -321,7 +321,7 @@ This page cannot list everything that is missing:
 
 ### Resource Manager (generic ARM) (`azure/arm`)
 
-**L1** (20): `Metadata_Endpoints`, `Providers_Get`, `Providers_List`, `Providers_Register`, `ResourceGroups_CheckExistence`, `ResourceGroups_CreateOrUpdate`, `ResourceGroups_Delete`, `ResourceGroups_Get`, `ResourceGroups_List`, `ResourceGroups_Update`, `Resources_CheckExistence`, `Resources_CreateOrUpdate`, `Resources_Delete`, `Resources_Get`, `Resources_List`, `Resources_ListByResourceGroup`, `Resources_ListBySubscriptionAndType`, `Resources_Update`, `Subscriptions_Get`, `Subscriptions_List`
+**L1** (6): `Metadata_Endpoints`, `Providers_Get`, `Providers_Register`, `Resources_ListBySubscriptionAndType`, `Subscriptions_Get`, `Subscriptions_List`
 
 **L0** (72): `DeploymentOperations_GetAtManagementGroupScope`, `DeploymentOperations_GetAtScope`, `DeploymentOperations_GetAtSubscriptionScope`, `DeploymentOperations_GetAtTenantScope`, `DeploymentOperations_ListAtManagementGroupScope`, `DeploymentOperations_ListAtScope`, `DeploymentOperations_ListAtSubscriptionScope`, `DeploymentOperations_ListAtTenantScope`, `Deployments_CalculateTemplateHash`, `Deployments_CancelAtManagementGroupScope`, `Deployments_CancelAtScope`, `Deployments_CancelAtSubscriptionScope`, `Deployments_CancelAtTenantScope`, `Deployments_CheckExistenceAtManagementGroupScope`, `Deployments_CheckExistenceAtScope`, `Deployments_CheckExistenceAtSubscriptionScope`, `Deployments_CheckExistenceAtTenantScope`, `Deployments_CreateOrUpdateAtManagementGroupScope`, `Deployments_CreateOrUpdateAtScope`, `Deployments_CreateOrUpdateAtSubscriptionScope`, `Deployments_CreateOrUpdateAtTenantScope`, `Deployments_DeleteAtManagementGroupScope`, `Deployments_DeleteAtScope`, `Deployments_DeleteAtSubscriptionScope`, `Deployments_DeleteAtTenantScope`, `Deployments_ExportTemplateAtManagementGroupScope`, `Deployments_ExportTemplateAtScope`, `Deployments_ExportTemplateAtSubscriptionScope`, `Deployments_ExportTemplateAtTenantScope`, `Deployments_GetAtManagementGroupScope`, `Deployments_GetAtScope`, `Deployments_GetAtSubscriptionScope`, `Deployments_GetAtTenantScope`, `Deployments_ListAtManagementGroupScope`, `Deployments_ListAtScope`, `Deployments_ListAtSubscriptionScope`, `Deployments_ListAtTenantScope`, `Deployments_ValidateAtManagementGroupScope`, `Deployments_ValidateAtScope`, `Deployments_ValidateAtSubscriptionScope`, `Deployments_ValidateAtTenantScope`, `Deployments_WhatIfAtManagementGroupScope`, `Deployments_WhatIfAtSubscriptionScope`, `Deployments_WhatIfAtTenantScope`, `Operations_List`, `ProviderResourceTypes_List`, `Providers_GetAtTenantScope`, `Providers_ListAtTenantScope`, `Providers_ProviderPermissions`, `Providers_RegisterAtManagementGroupScope`, `Providers_Unregister`, `ResourceGroups_ExportTemplate`, `Resources_CheckExistenceById`, `Resources_CreateOrUpdateById`, `Resources_DeleteById`, `Resources_GetById`, `Resources_MoveResources`, `Resources_UpdateById`, `Resources_ValidateMoveResources`, `Subscriptions_CheckZonePeers`, `Subscriptions_ListLocations`, `Tags_CreateOrUpdate`, `Tags_CreateOrUpdateAtScope`, `Tags_CreateOrUpdateValue`, `Tags_Delete`, `Tags_DeleteAtScope`, `Tags_DeleteValue`, `Tags_GetAtScope`, `Tags_List`, `Tags_UpdateAtScope`, `Tenants_List`, `checkResourceName`
 
@@ -418,8 +418,6 @@ This page cannot list everything that is missing:
 
 ### Key Vault secrets, keys and certificate contacts (data plane) (`azure/keyvaultdata`)
 
-**L1** (3): `DeleteCertificateContacts`, `GetCertificateContacts`, `SetCertificateContacts`
-
 **L0** (29): `BackupCertificate`, `BackupKey`, `BackupSecret`, `CreateCertificate`, `DeleteCertificate`, `DeleteCertificateIssuer`, `DeleteCertificateOperation`, `GetCertificate`, `GetCertificateIssuer`, `GetCertificateIssuers`, `GetCertificateOperation`, `GetCertificatePolicy`, `GetCertificateVersions`, `GetCertificates`, `GetDeletedCertificate`, `GetDeletedCertificates`, `ImportCertificate`, `MergeCertificate`, `PurgeDeletedCertificate`, `RecoverDeletedCertificate`, `RestoreCertificate`, `RestoreKey`, `RestoreSecret`, `SetCertificateIssuer`, `UpdateCertificate`, `UpdateCertificateIssuer`, `UpdateCertificateOperation`, `UpdateCertificatePolicy`, `release`
 
 ### Azure Load Balancer (control plane) (`azure/loadbalancer`)
@@ -459,7 +457,7 @@ This page cannot list everything that is missing:
 
 ### Queue storage (data plane) (`azure/queue`)
 
-**L1** (5): `Queue_GetAccessPolicy`, `Queue_SetAccessPolicy`, `Service_GetProperties`, `Service_GetStatistics`, `Service_SetProperties`
+**L1** (1): `Service_GetStatistics`
 
 ### Azure Cache for Redis (control plane) (`azure/redis`)
 
@@ -483,7 +481,7 @@ This page cannot list everything that is missing:
 
 ### Table storage (data plane) (`azure/tables`)
 
-**L1** (5): `Service_GetProperties`, `Service_GetStatistics`, `Service_SetProperties`, `Table_GetAccessPolicy`, `Table_SetAccessPolicy`
+**L1** (1): `Service_GetStatistics`
 
 ### Azure App Service web and function apps (control plane) (`azure/web`)
 
