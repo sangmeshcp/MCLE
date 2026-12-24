@@ -69,6 +69,8 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Changed
 
+- IBM COS `list_buckets_extended` honours `prefix`, `marker` and `max-keys`; bucket lists are sorted
+  by name.
 - OCI buckets check `If-Match`, names and paging, and return approximate counts; renaming and the
   public, archive and auto-tiering settings are refused. Vault secret lists filter and page.
 - Secret Manager secrets now expire at `expireTime`/`ttl`; `replication` is refused for regional

@@ -16,7 +16,7 @@ This page cannot list everything that is missing:
 | Azure | 42 | 2154 | 1399 | 82 |
 | Google Cloud | 39 | 2727 | 2201 | 21 |
 | Oracle Cloud | 28 | 487 | 1 | 8 |
-| IBM Cloud | 27 | 446 | 0 | 96 |
+| IBM Cloud | 27 | 446 | 0 | 89 |
 
 ## AWS
 
@@ -732,7 +732,7 @@ This page cannot list everything that is missing:
 
 ### Cloud Object Storage (`ibm/cos`)
 
-**L1** (11): `create_bucket`, `delete_bucket`, `get_bucket_protection_configuration`, `get_bucket_versioning`, `get_object_lock_configuration`, `head_bucket`, `list_buckets`, `list_buckets_extended`, `put_bucket_protection_configuration`, `put_bucket_versioning`, `put_object_lock_configuration`
+**L1** (4): `get_bucket_protection_configuration`, `get_object_lock_configuration`, `put_bucket_protection_configuration`, `put_object_lock_configuration`
 
 ### Cloud Object Storage Resource Configuration (`ibm/cosconfig`)
 

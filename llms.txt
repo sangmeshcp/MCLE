@@ -198,7 +198,7 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - Cloud Databases (`clouddatabases`): 0 of 25 operations at L2 or above, 25 at L1
 - Code Engine (`codeengine`): 30 of 30 operations at L2 or above, 0 at L1
 - Container Registry (`containerregistry`): 12 of 12 operations at L2 or above, 0 at L1
-- Cloud Object Storage (`cos`): 19 of 30 operations at L2 or above, 11 at L1
+- Cloud Object Storage (`cos`): 26 of 30 operations at L2 or above, 4 at L1
 - Cloud Object Storage Resource Configuration (`cosconfig`): 0 of 2 operations at L2 or above, 2 at L1
 - DNS Services (`dnssvcs`): 14 of 14 operations at L2 or above, 0 at L1
 - Event Notifications (`eventnotifications`): 22 of 22 operations at L2 or above, 0 at L1

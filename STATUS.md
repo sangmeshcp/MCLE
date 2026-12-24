@@ -149,7 +149,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [Cloud Databases](#ibm-clouddatabases) | T0 | custom | 25 | 0 | 25 | 0 | 0 | 25/25 |
 | ibm | [Code Engine](#ibm-codeengine) | T0 | custom | 30 | 0 | 0 | 30 | 0 | 30/30 |
 | ibm | [Container Registry](#ibm-containerregistry) | T0 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
-| ibm | [Cloud Object Storage](#ibm-cos) | T0 | custom | 30 | 0 | 11 | 19 | 0 | 30/30 |
+| ibm | [Cloud Object Storage](#ibm-cos) | T0 | custom | 30 | 0 | 4 | 26 | 0 | 30/30 |
 | ibm | [Cloud Object Storage Resource Configuration](#ibm-cosconfig) | T0 | custom | 2 | 0 | 2 | 0 | 0 | 2/2 |
 | ibm | [DNS Services](#ibm-dnssvcs) | T0 | custom | 14 | 0 | 0 | 14 | 0 | 14/14 |
 | ibm | [Event Notifications](#ibm-eventnotifications) | T0 | custom | 22 | 0 | 0 | 22 | 0 | 22/22 |
@@ -10435,30 +10435,30 @@ Cloud Object Storage — `mcle-svc-ibm-cos` — spec `specs/ibm/api/cos.json` (o
 |---|---|---|---|---|---|---|
 | `abort_multipart_upload` | L2 | ✔ | `cloud-object-storage.object.delete_upload` | custom | none | data |
 | `complete_multipart_upload` | L2 | ✔ | `cloud-object-storage.object.post_complete_upload` | custom | none | data |
-| `create_bucket` | L1 | ✔ | `cloud-object-storage.bucket.put_bucket` | custom | none | control |
+| `create_bucket` | L2 | ✔ | `cloud-object-storage.bucket.put_bucket` | custom | none | control |
 | `create_multipart_upload` | L2 | ✔ | `cloud-object-storage.object.post_initiate_upload` | custom | none | data |
-| `delete_bucket` | L1 | ✔ | `cloud-object-storage.bucket.delete_bucket` | custom | none | control |
+| `delete_bucket` | L2 | ✔ | `cloud-object-storage.bucket.delete_bucket` | custom | none | control |
 | `delete_bucket_lifecycle` | L2 | ✔ | `cloud-object-storage.bucket.delete_lifecycle` | custom | none | control |
 | `delete_object` | L2 | ✔ | `cloud-object-storage.object.delete` | custom | none | data |
 | `delete_object_tagging` | L2 | ✔ | `cloud-object-storage.object.delete_tagging` | custom | none | data |
 | `delete_objects` | L2 | ✔ | `cloud-object-storage.object.post_multi_delete` | custom | none | data |
 | `get_bucket_lifecycle_configuration` | L2 | ✔ | `cloud-object-storage.bucket.get_lifecycle` | custom | none | control |
 | `get_bucket_protection_configuration` | L1 | ✔ | `cloud-object-storage.bucket.get_protection` | custom | none | control |
-| `get_bucket_versioning` | L1 | ✔ | `cloud-object-storage.bucket.get_versioning` | custom | none | control |
+| `get_bucket_versioning` | L2 | ✔ | `cloud-object-storage.bucket.get_versioning` | custom | none | control |
 | `get_object` | L2 | ✔ | `cloud-object-storage.object.get` | custom | none | data |
 | `get_object_lock_configuration` | L1 | ✔ | `cloud-object-storage.bucket.get_object_lock` | custom | none | control |
 | `get_object_tagging` | L2 | ✔ | `cloud-object-storage.object.get_tagging` | custom | none | data |
-| `head_bucket` | L1 | ✔ | `cloud-object-storage.bucket.head_bucket` | custom | none | control |
+| `head_bucket` | L2 | ✔ | `cloud-object-storage.bucket.head_bucket` | custom | none | control |
 | `head_object` | L2 | ✔ | `cloud-object-storage.object.head` | custom | none | data |
-| `list_buckets` | L1 | ✔ | `cloud-object-storage.account.list_buckets` | custom | none | control |
-| `list_buckets_extended` | L1 | ✔ | `cloud-object-storage.account.list_buckets` | custom | none | control |
+| `list_buckets` | L2 | ✔ | `cloud-object-storage.account.list_buckets` | custom | none | control |
+| `list_buckets_extended` | L2 | ✔ | `cloud-object-storage.account.list_buckets` | custom | none | control |
 | `list_multipart_uploads` | L2 | ✔ | `cloud-object-storage.bucket.get_uploads` | custom | none | data |
 | `list_object_versions` | L2 | ✔ | `cloud-object-storage.bucket.get_versions` | custom | none | data |
 | `list_objects` | L2 | ✔ | `cloud-object-storage.bucket.get` | custom | none | data |
 | `list_parts` | L2 | ✔ | `cloud-object-storage.object.get_parts` | custom | none | data |
 | `put_bucket_lifecycle_configuration` | L2 | ✔ | `cloud-object-storage.bucket.put_lifecycle` | custom | none | control |
 | `put_bucket_protection_configuration` | L1 | ✔ | `cloud-object-storage.bucket.put_protection` | custom | none | control |
-| `put_bucket_versioning` | L1 | ✔ | `cloud-object-storage.bucket.put_versioning` | custom | none | control |
+| `put_bucket_versioning` | L2 | ✔ | `cloud-object-storage.bucket.put_versioning` | custom | none | control |
 | `put_object` | L2 | ✔ | `cloud-object-storage.object.put` | custom | none | data |
 | `put_object_lock_configuration` | L1 | ✔ | `cloud-object-storage.bucket.put_object_lock` | custom | none | control |
 | `put_object_tagging` | L2 | ✔ | `cloud-object-storage.object.put_tagging` | custom | none | data |
