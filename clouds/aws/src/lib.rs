@@ -6,6 +6,7 @@ pub mod authz;
 pub mod bedrock;
 pub mod cbor;
 pub mod egress;
+pub mod es;
 pub mod eventstream;
 pub mod http_event;
 pub mod keys;
@@ -76,6 +77,8 @@ static RULES: &[DetectionRule] = &[
     DetectionRule::Header("x-amz-target"),
     DetectionRule::PathPrefix("/latest/"),
     DetectionRule::PathPrefix(apigw::PREFIX),
+    DetectionRule::PathPrefix(es::PREFIX),
+    DetectionRule::HostContains(".es.localhost"),
     DetectionRule::PathPrefix(CFN_RESPONSE),
 ];
 
@@ -230,6 +233,7 @@ impl CloudAdapter for AwsAdapter {
                 head
             }
             None if head.path.starts_with(apigw::PREFIX)
+                || head.path.starts_with(es::PREFIX)
                 || head.path.starts_with("/@connections/") =>
             {
                 head
@@ -251,6 +255,8 @@ impl CloudAdapter for AwsAdapter {
                 Some("httpendpoints")
             } else if head.path.starts_with(apigw::PREFIX) {
                 Some(apigw::DATA_SERVICE)
+            } else if head.path.starts_with(es::PREFIX) {
+                Some(es::DATA_SERVICE)
             } else if head.path.starts_with(CFN_RESPONSE) {
                 Some("cloudformation")
             } else if is_classic_elb(head, body) {
@@ -531,7 +537,11 @@ impl CloudAdapter for AwsAdapter {
 /// (`AKID/date/region/<service>/aws4_request`).
 /// Load balancer and function URL hosts move under [`HTTP_ENDPOINTS`]; virtual-hosted buckets
 /// move into the path.
-fn endpoint_head(head: RequestHead) -> RequestHead {
+fn endpoint_head(mut head: RequestHead) -> RequestHead {
+    if let Some((domain, region)) = es::domain_host(&head.host) {
+        head.path = format!("{}{region}/{domain}{}", es::PREFIX, head.path);
+        return head;
+    }
     match http_endpoint(&head.host) {
         Some(host) => {
             let mut head = head;

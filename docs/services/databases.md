@@ -1,6 +1,6 @@
 # Databases
 
-Key-value and document databases are emulated in process. Relational databases and caches run as sidecar containers or point at a server you provide. So do Bigtable, Spanner and BigQuery queries, on emulators.
+Key-value and document databases are emulated in process. Relational databases and caches run as sidecar containers or point at a server you provide. So do OpenSearch domains, and Bigtable, Spanner and BigQuery queries, on emulators.
 
 ## DynamoDB
 
@@ -208,6 +208,42 @@ mcle start --sidecars docker
   scaling groups, autoscaling, allowlists, configuration, backups and tasks; changes finish at once.
 
 Sidecars need a container runtime and are never started in CI paths unless enabled.
+
+## Amazon OpenSearch Service
+
+Domains are created, described, updated, tagged and deleted through the OpenSearch Service API
+(`aws opensearch`, the SDKs). Without a server, a domain keeps its configuration and reports a
+placeholder endpoint. With one, `Endpoint` is the domain's own endpoint on MCLE, and requests to
+it are forwarded to a real OpenSearch.
+
+```sh
+mcle start --sidecars docker
+aws --endpoint-url http://localhost:4700 opensearch create-domain --domain-name logs
+# When Processing is false:
+curl http://localhost:4700/_aws-es/us-east-1/logs/_cluster/health
+```
+
+- With `--sidecars`, each domain gets one container: `opensearchproject/opensearch:3.10.1` for
+  `OpenSearch_3.x` and `2.19.9` for `OpenSearch_2.x` (Apache-2.0; pulled by your runtime, never
+  shipped with MCLE). It runs as a single node with a 512 MB heap and needs about 1 GB of
+  memory; single-node discovery needs no `vm.max_map_count` change. The security plugin is off:
+  MCLE is what checks callers, and the container's port is published on loopback only.
+- `MCLE_EXTERNAL_OPENSEARCH_URL=http://user:password@host:9200` uses a server of yours instead.
+  It must speak plain HTTP, and serves the first domain that uses it until MCLE stops.
+- The endpoint is reached by its host name (`search-<domain>-<id>.<region>.es.localhost:4700`,
+  where your resolver knows `*.localhost`) or by the path `/_aws-es/<region>/<domain>/`, which
+  needs no DNS (`url_prefix` in opensearch-py).
+- Under `--iam enforce` a request needs `es:ESHttpGet`, `es:ESHttpPost` and so on, on
+  `arn:aws:es:<region>:<account>:domain/<domain>/<path>`, from the caller's identity policies or
+  the domain access policy; an explicit deny in either wins. Unsigned requests get only what the
+  access policy grants to everyone. A path naming several indices (a list, a wildcard, `_all`)
+  is denied if any of them could be. As in AWS, indices named only in a request body are not
+  judged.
+- `Elasticsearch_x.y` and `OpenSearch_1.x` domains can be created but get no server: their
+  endpoint answers `501`.
+- Signatures are not verified, and fine-grained access control is not emulated.
+
+See [0067](../decisions/0067-engine-databases.md).
 
 ## Bigtable, Spanner and BigQuery
 

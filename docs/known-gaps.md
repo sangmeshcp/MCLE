@@ -12,7 +12,7 @@ This page cannot list everything that is missing:
 
 | Cloud | Services | Operations | L0 | L1 |
 |---|---|---|---|---|
-| AWS | 52 | 4238 | 2939 | 5 |
+| AWS | 54 | 4348 | 3030 | 5 |
 | Azure | 43 | 2186 | 1399 | 84 |
 | Google Cloud | 41 | 2931 | 2294 | 81 |
 | Oracle Cloud | 29 | 499 | 1 | 8 |
@@ -203,6 +203,18 @@ This page cannot list everything that is missing:
 ### CloudWatch Logs (`aws/logs`)
 
 **L0** (79): `AssociateKmsKey`, `AssociateSourceToS3TableIntegration`, `CancelExportTask`, `CancelImportTask`, `CreateExportTask`, `CreateImportTask`, `CreateLogAnomalyDetector`, `CreateLookupTable`, `CreateScheduledQuery`, `DeleteAccountPolicy`, `DeleteDataProtectionPolicy`, `DeleteDestination`, `DeleteIndexPolicy`, `DeleteIntegration`, `DeleteLogAnomalyDetector`, `DeleteLookupTable`, `DeleteQueryDefinition`, `DeleteResourcePolicy`, `DeleteScheduledQuery`, `DeleteSyslogConfiguration`, `DeleteTransformer`, `DescribeAccountPolicies`, `DescribeConfigurationTemplates`, `DescribeDestinations`, `DescribeExportTasks`, `DescribeFieldIndexes`, `DescribeImportTaskBatches`, `DescribeImportTasks`, `DescribeIndexPolicies`, `DescribeLookupTables`, `DescribeQueries`, `DescribeQueryDefinitions`, `DescribeResourcePolicies`, `DisassociateKmsKey`, `DisassociateSourceFromS3TableIntegration`, `GetDataProtectionPolicy`, `GetIntegration`, `GetLogAnomalyDetector`, `GetLogFields`, `GetLogGroupFields`, `GetLogObject`, `GetLogRecord`, `GetLookupTable`, `GetQueryResults`, `GetScheduledQuery`, `GetScheduledQueryHistory`, `GetStorageTierPolicy`, `GetTransformer`, `ListAggregateLogGroupSummaries`, `ListAnomalies`, `ListIntegrations`, `ListLogAnomalyDetectors`, `ListLogGroups`, `ListLogGroupsForQuery`, `ListScheduledQueries`, `ListSourcesForS3TableIntegration`, `ListSyslogConfigurations`, `PutAccountPolicy`, `PutBearerTokenAuthentication`, `PutDataProtectionPolicy`, `PutDestination`, `PutDestinationPolicy`, `PutIndexPolicy`, `PutIntegration`, `PutLogGroupDeletionProtection`, `PutQueryDefinition`, `PutResourcePolicy`, `PutStorageTierPolicy`, `PutSyslogConfiguration`, `PutTransformer`, `StartLiveTail`, `StartQuery`, `StopQuery`, `TestTransformer`, `UntagLogGroup`, `UpdateAnomaly`, `UpdateLogAnomalyDetector`, `UpdateLookupTable`, `UpdateScheduledQuery`
+
+### OpenSearch Service (`aws/opensearch`)
+
+**L0** (91): `AcceptInboundConnection`, `AddDataSource`, `AddDirectQueryDataSource`, `AddReplicationPeer`, `AssociatePackage`, `AssociatePackages`, `AttachDataSource`, `AuthorizeVpcEndpointAccess`, `CancelDomainConfigChange`, `CancelServiceSoftwareUpdate`, `CompareDomainConfiguration`, `CreateApplication`, `CreateIndex`, `CreateOutboundConnection`, `CreatePackage`, `CreateVpcEndpoint`, `DeleteApplication`, `DeleteDataSource`, `DeleteDirectQueryDataSource`, `DeleteInboundConnection`, `DeleteIndex`, `DeleteOutboundConnection`, `DeletePackage`, `DeleteVpcEndpoint`, `DeregisterCapability`, `DescribeDataSourceAttachment`, `DescribeDomainAutoTunes`, `DescribeDomainChangeProgress`, `DescribeDomainHealth`, `DescribeDomainNodes`, `DescribeDomainReplication`, `DescribeDryRunProgress`, `DescribeInboundConnections`, `DescribeInsightDetails`, `DescribeInstanceTypeLimits`, `DescribeOutboundConnections`, `DescribePackages`, `DescribeReservedInstanceOfferings`, `DescribeReservedInstances`, `DescribeVpcEndpoints`, `DetachDataSource`, `DissociatePackage`, `DissociatePackages`, `FailoverReplication`, `GetApplication`, `GetCapability`, `GetDataSource`, `GetDefaultApplicationSetting`, `GetDirectQueryDataSource`, `GetDomainMaintenanceStatus`, `GetIndex`, `GetMigration`, `GetPackageVersionHistory`, `GetUpgradeHistory`, `GetUpgradeStatus`, `InsightFeedback`, `ListApplications`, `ListDataSourceAttachments`, `ListDataSources`, `ListDirectQueryDataSources`, `ListDomainMaintenances`, `ListDomainsForPackage`, `ListInsights`, `ListInstanceTypeDetails`, `ListMigrations`, `ListPackagesForDomain`, `ListScheduledActions`, `ListVpcEndpointAccess`, `ListVpcEndpoints`, `ListVpcEndpointsForDomain`, `PurchaseReservedInstanceOffering`, `PutDefaultApplicationSetting`, `RegisterCapability`, `RejectInboundConnection`, `RemoveReplicationPeer`, `RevokeVpcEndpointAccess`, `RollbackServiceSoftwareUpdate`, `StartDomainMaintenance`, `StartMigration`, `StartServiceSoftwareUpdate`, `SwitchoverReplication`, `UpdateApplication`, `UpdateClone`, `UpdateDataSource`, `UpdateDirectQueryDataSource`, `UpdateIndex`, `UpdatePackage`, `UpdatePackageScope`, `UpdateScheduledAction`, `UpdateVpcEndpoint`, `UpgradeDomain`
+
+**Known differences**
+
+- A domain is one OpenSearch node with its security plugin off, on 3.10.1 for OpenSearch 3.x and 2.19.9 for 2.x: the minor version asked for, instance types, storage, zones and fine-grained access control are recorded and not applied
+- Elasticsearch and OpenSearch 1.x domains get no server: their endpoint answers UNIMPLEMENTED
+- The access policy and identity policies judge the request's path: indices named only in a request body are not judged, and the IpAddress condition operators grant nothing
+- The server listens on a loopback port that any local process can reach without MCLE
+- UpgradeDomain, packages, VPC endpoints, cross-cluster connections, data sources and snapshots are not implemented
 
 ### Organizations (`aws/organizations`)
 

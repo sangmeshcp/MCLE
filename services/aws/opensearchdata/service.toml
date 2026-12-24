@@ -1,0 +1,48 @@
+[service]
+cloud = "aws"
+name = "opensearchdata"
+display = "OpenSearch Service domain endpoints"
+tier = "T2"
+engines = ["crud", "dbserver"]
+owners = ["@mcle/aws"]
+facade = "custom"
+protocol = "http"
+signing_name = "opensearchdata"
+
+[service.api]
+source = "MCLE-authored (Amazon OpenSearch Service developer guide: domain endpoints)"
+format = "openapi"
+spec = "specs/aws/api/opensearchdata.json"
+version = "latest"
+
+[defaults]
+level = "L2"
+plane = "data"
+
+[ops.EsGetRoot]
+custom = true
+resource = "template:arn:aws:es:{r}:{account}:domain/{domain}/"
+
+[ops.EsHeadRoot]
+custom = true
+resource = "template:arn:aws:es:{r}:{account}:domain/{domain}/"
+
+[ops.EsGetPath]
+custom = true
+resource = "template:arn:aws:es:{r}:{account}:domain/{domain}/{path}"
+
+[ops.EsPostPath]
+custom = true
+resource = "template:arn:aws:es:{r}:{account}:domain/{domain}/{path}"
+
+[ops.EsPutPath]
+custom = true
+resource = "template:arn:aws:es:{r}:{account}:domain/{domain}/{path}"
+
+[ops.EsDeletePath]
+custom = true
+resource = "template:arn:aws:es:{r}:{account}:domain/{domain}/{path}"
+
+[ops.EsHeadPath]
+custom = true
+resource = "template:arn:aws:es:{r}:{account}:domain/{domain}/{path}"

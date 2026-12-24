@@ -9,6 +9,11 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Added
 
+- **Amazon OpenSearch Service**: domains, access policies, tags and versions; with
+  `--sidecars` or `MCLE_EXTERNAL_OPENSEARCH_URL` each domain's endpoint reaches a real
+  OpenSearch through MCLE, judged under `--iam enforce`. See
+  [Databases](docs/services/databases.md) and
+  [decision 0067](docs/decisions/0067-engine-databases.md).
 - **Azure Functions host** (RFC 0009, with `--sidecars`): Java, .NET, PowerShell and
   custom-handler apps run in a host image you name in `MCLE_RUNTIME_IMAGE_AZURE_<WORKER>`. Not
   yet run with a real image. See [Functions](docs/services/functions.md).

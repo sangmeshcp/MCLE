@@ -54,6 +54,8 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - Key Management Service (`kms`): 39 of 56 operations at L2 or above, 0 at L1
 - Lambda (`lambda`): 46 of 99 operations at L2 or above, 0 at L1
 - CloudWatch Logs (`logs`): 39 of 118 operations at L2 or above, 0 at L1
+- OpenSearch Service (`opensearch`): 12 of 103 operations at L2 or above, 0 at L1
+- OpenSearch Service domain endpoints (`opensearchdata`): 7 of 7 operations at L2 or above, 0 at L1
 - Organizations (`organizations`): 37 of 64 operations at L2 or above, 0 at L1
 - EventBridge Pipes (`pipes`): 10 of 10 operations at L2 or above, 0 at L1
 - RDS (`rds`): 39 of 193 operations at L2 or above, 2 at L1

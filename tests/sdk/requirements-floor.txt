@@ -61,6 +61,8 @@ google-cloud-redis==2.18.0
 redis
 pg8000
 pymysql
+# Amazon OpenSearch Service domain endpoints (decision 0067).
+opensearch-py==2.4.2
 python-tds
 google-cloud-logging==3.11.0
 google-cloud-monitoring==2.15.0

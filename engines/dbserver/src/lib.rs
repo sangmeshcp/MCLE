@@ -28,10 +28,12 @@ pub enum Engine {
     Spanner,
     /// The goccy BigQuery emulator, serving the REST API.
     Bigquery,
+    /// OpenSearch with its security plugin off, serving HTTP.
+    Opensearch,
 }
 
 impl Engine {
-    pub const ALL: [Engine; 8] = [
+    pub const ALL: [Engine; 9] = [
         Engine::Postgres,
         Engine::Mysql,
         Engine::SqlServer,
@@ -40,6 +42,7 @@ impl Engine {
         Engine::Bigtable,
         Engine::Spanner,
         Engine::Bigquery,
+        Engine::Opensearch,
     ];
 
     pub fn name(self) -> &'static str {
@@ -52,6 +55,7 @@ impl Engine {
             Engine::Bigtable => "bigtable",
             Engine::Spanner => "spanner",
             Engine::Bigquery => "bigquery",
+            Engine::Opensearch => "opensearch",
         }
     }
 
@@ -65,6 +69,7 @@ impl Engine {
             Engine::Bigtable => 8086,
             Engine::Spanner => 9010,
             Engine::Bigquery => 9050,
+            Engine::Opensearch => 9200,
         }
     }
 
@@ -170,6 +175,8 @@ pub struct DbServers {
     timeout: Duration,
     owner: String,
     live: Mutex<HashMap<String, Slot>>,
+    /// Who an external server that only one owner may use serves.
+    claims: Mutex<HashMap<Engine, String>>,
 }
 
 impl DbServers {
@@ -199,8 +206,18 @@ impl DbServers {
         let mut images = HashMap::new();
         for e in Engine::ALL {
             let n = e.env_name();
-            if let Some(ep) = get(&format!("MCLE_EXTERNAL_{n}_URL")).and_then(|u| parse_url(&u, e))
-            {
+            let url = get(&format!("MCLE_EXTERNAL_{n}_URL")).filter(|u| {
+                // MCLE forwards requests to OpenSearch itself, and only over plain HTTP.
+                let tls = e == Engine::Opensearch && u.starts_with("https:");
+                if tls {
+                    tracing::warn!(
+                        "ignoring MCLE_EXTERNAL_{n}_URL: give an http:// URL; MCLE does not \
+                         connect to OpenSearch over TLS"
+                    );
+                }
+                !tls
+            });
+            if let Some(ep) = url.and_then(|u| parse_url(&u, e)) {
                 external.insert(e, ep);
             }
             if let Some(img) = get(&format!("MCLE_SIDECAR_IMAGE_{n}")).filter(|s| !s.is_empty()) {
@@ -217,6 +234,7 @@ impl DbServers {
             timeout: Duration::from_secs(timeout),
             owner: std::process::id().to_string(),
             live: Mutex::new(HashMap::new()),
+            claims: Mutex::new(HashMap::new()),
         }
     }
 
@@ -246,7 +264,56 @@ impl DbServers {
         };
         let slot = self.slot(key);
         let run = slot.get_or_try_init(|| self.start(cli, key, spec)).await?;
+        // Released while it was starting: nothing else would stop this container.
+        if !self.lock().get(key).is_some_and(|s| Arc::ptr_eq(s, &slot)) {
+            if let Some(id) = &run.container {
+                remove(cli, std::slice::from_ref(id)).await;
+            }
+            free(run.address);
+            return Err(format!(
+                "the {} server was stopped while starting",
+                spec.engine.name()
+            ));
+        }
         Ok(Some(run.endpoint.clone()))
+    }
+
+    /// Stops the server for `key` once `alive` turns false, as when a reset or an expired
+    /// sandbox drops the resource it serves. Ends when the server is stopped otherwise.
+    pub fn release_when(self: &Arc<Self>, key: String, alive: impl Fn() -> bool + Send + 'static) {
+        let Some(slot) = self.lock().get(&key).cloned() else {
+            return;
+        };
+        let servers = Arc::downgrade(self);
+        tokio::spawn(async move {
+            loop {
+                tokio::time::sleep(Duration::from_millis(200)).await;
+                let Some(servers) = servers.upgrade() else {
+                    return;
+                };
+                if !servers
+                    .lock()
+                    .get(&key)
+                    .is_some_and(|s| Arc::ptr_eq(s, &slot))
+                {
+                    return;
+                }
+                if !alive() {
+                    servers.release(&key).await;
+                    return;
+                }
+            }
+        });
+    }
+
+    /// Whether `owner` may use the user-supplied `engine` server, for engines that cannot keep
+    /// two owners apart. The first to ask keeps it until the process stops.
+    pub fn claim(&self, engine: Engine, owner: &str) -> bool {
+        if !self.external.contains_key(&engine) {
+            return true;
+        }
+        let mut claims = self.claims.lock().unwrap_or_else(|e| e.into_inner());
+        claims.entry(engine).or_insert_with(|| owner.to_string()) == owner
     }
 
     /// Creates a database on the server started for `key`. Does nothing for user-supplied
@@ -516,7 +583,12 @@ impl DbServers {
                 .await
                 .unwrap_or_default();
                 if state.trim() == "false" {
-                    let logs = backend.output(id, 20).await.unwrap_or_default();
+                    let mut logs = backend.output(id, 20).await.unwrap_or_default();
+                    for secret in [&plan.password, &plan.admin] {
+                        if !secret.is_empty() {
+                            logs = logs.replace(secret.as_str(), "***");
+                        }
+                    }
                     return Err(format!(
                         "{} container {} exited: {}",
                         spec.engine.name(),
@@ -526,11 +598,18 @@ impl DbServers {
                 }
             }
             if tokio::time::Instant::now() >= deadline {
+                let mut logs = backend.output(id, 20).await.unwrap_or_default();
+                for secret in [&plan.password, &plan.admin] {
+                    if !secret.is_empty() {
+                        logs = logs.replace(secret.as_str(), "***");
+                    }
+                }
                 return Err(format!(
-                    "{} container {} was not ready after {}s",
+                    "{} container {} was not ready after {}s: {}",
                     spec.engine.name(),
                     plan.image,
-                    self.timeout.as_secs()
+                    self.timeout.as_secs(),
+                    logs.trim()
                 ));
             }
             tokio::time::sleep(Duration::from_millis(250)).await;
@@ -727,6 +806,26 @@ fn plan(spec: &Spec, image: Option<&str>) -> Plan {
             args = vec![format!("--project={}", spec.database)];
             "ghcr.io/goccy/bigquery-emulator:0.8.1".to_string()
         }
+        Engine::Opensearch => {
+            user.clear();
+            password.clear();
+            for (name, value) in [
+                // One node, which also skips the checks that need host settings such as
+                // vm.max_map_count.
+                ("discovery.type", "single-node"),
+                ("DISABLE_SECURITY_PLUGIN", "true"),
+                ("DISABLE_INSTALL_DEMO_CONFIG", "true"),
+                // A developer's disk may be fuller than the watermarks allow.
+                ("cluster.routing.allocation.disk.threshold_enabled", "false"),
+                ("OPENSEARCH_JAVA_OPTS", "-Xms512m -Xmx512m"),
+            ] {
+                env.push((name.into(), value.into()));
+            }
+            match major {
+                Some(2) => "opensearchproject/opensearch:2.19.9".to_string(),
+                _ => "opensearchproject/opensearch:3.10.1".to_string(),
+            }
+        }
     };
     Plan {
         image: image.map(str::to_string).unwrap_or(default_image),
@@ -791,6 +890,15 @@ async fn probe(engine: Engine, host: &str, port: u16) -> bool {
                     .ok()?;
                 let n = s.read(&mut buf).await.ok()?;
                 (n >= 4 && buf[3] == 0x04).then_some(())
+            }
+            Engine::Opensearch => {
+                s.write_all(
+                    b"GET /_cluster/health HTTP/1.1\r\nHost: opensearch\r\nConnection: close\r\n\r\n",
+                )
+                .await
+                .ok()?;
+                let n = s.read(&mut buf).await.ok()?;
+                buf[..n].starts_with(b"HTTP/1.1 200").then_some(())
             }
             Engine::Bigquery => {
                 s.write_all(b"GET / HTTP/1.1\r\nHost: emulator\r\nConnection: close\r\n\r\n")
@@ -924,6 +1032,14 @@ mod tests {
         assert_eq!(img(Engine::Redis, "7.1"), "valkey/valkey:7.2-alpine");
         assert_eq!(img(Engine::Redis, "8"), "valkey/valkey:8.0-alpine");
         assert!(img(Engine::Bigtable, "").ends_with("-emulators"));
+        assert_eq!(
+            img(Engine::Opensearch, "2.17"),
+            "opensearchproject/opensearch:2.19.9"
+        );
+        assert_eq!(
+            img(Engine::Opensearch, ""),
+            "opensearchproject/opensearch:3.10.1"
+        );
         let p = plan(&Spec::new(Engine::Bigquery).database("p"), None);
         assert_eq!(p.args, ["--project=p"]);
         let p = plan(
@@ -1016,6 +1132,57 @@ mod tests {
         assert_eq!(removed.len(), 1, "{calls}");
         assert!(!removed[0].contains("mine"));
         b.shutdown().await;
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// A server released while it starts leaves no container behind.
+    #[cfg(unix)]
+    #[tokio::test]
+    async fn a_release_during_the_start_removes_the_container() {
+        use std::os::unix::fs::PermissionsExt;
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let port = listener.local_addr().unwrap().port();
+        let (seen, mut asked) = tokio::sync::mpsc::unbounded_channel();
+        let (answer, answered) = tokio::sync::watch::channel(false);
+        tokio::spawn(async move {
+            while let Ok((mut s, _)) = listener.accept().await {
+                let (seen, mut answered) = (seen.clone(), answered.clone());
+                tokio::spawn(async move {
+                    let mut b = [0u8; 64];
+                    if s.read(&mut b).await.is_ok() {
+                        let _ = seen.send(());
+                        let _ = answered.wait_for(|a| *a).await;
+                        let _ = s.write_all(b"+PONG\r\n").await;
+                    }
+                });
+            }
+        });
+        let dir = std::env::temp_dir().join(format!("mcle-dbserver-race-{}", now_nanos()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let log = dir.join("log");
+        let cli = dir.join("docker");
+        std::fs::write(
+            &cli,
+            format!(
+                "#!/bin/sh\necho \"$@\" >> {log}\ncase \"$1\" in\n  run) echo c0ffee ;;\n  port) echo 127.0.0.1:{port} ;;\nesac\n",
+                log = log.display(),
+            ),
+        )
+        .unwrap();
+        std::fs::set_permissions(&cli, std::fs::Permissions::from_mode(0o755)).unwrap();
+        let cli_path = cli.display().to_string();
+        let s = Arc::new(DbServers::from_env(|k| {
+            (k == "MCLE_SIDECARS").then(|| cli_path.clone())
+        }));
+        let starting = s.clone();
+        let task =
+            tokio::spawn(async move { starting.ensure("k", &Spec::new(Engine::Redis)).await });
+        asked.recv().await.unwrap();
+        s.release("k").await;
+        answer.send(true).unwrap();
+        assert!(task.await.unwrap().is_err());
+        let calls = std::fs::read_to_string(&log).unwrap();
+        assert!(calls.lines().any(|l| l == "rm -f -v c0ffee"), "{calls}");
         let _ = std::fs::remove_dir_all(&dir);
     }
 

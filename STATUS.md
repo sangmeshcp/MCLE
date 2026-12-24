@@ -45,6 +45,8 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [Key Management Service](#aws-kms) | T0 | custom | 56 | 17 | 0 | 39 | 0 | 56/56 |
 | aws | [Lambda](#aws-lambda) | T0 | custom | 99 | 53 | 0 | 46 | 0 | 99/99 |
 | aws | [CloudWatch Logs](#aws-logs) | T0 | custom | 118 | 79 | 0 | 39 | 0 | 118/118 |
+| aws | [OpenSearch Service](#aws-opensearch) | T2 | custom | 103 | 91 | 0 | 12 | 0 | 103/103 |
+| aws | [OpenSearch Service domain endpoints](#aws-opensearchdata) | T2 | custom | 7 | 0 | 0 | 7 | 0 | 7/7 |
 | aws | [Organizations](#aws-organizations) | T0 | custom | 64 | 27 | 0 | 37 | 0 | 64/64 |
 | aws | [EventBridge Pipes](#aws-pipes) | T1 | custom | 10 | 0 | 0 | 10 | 0 | 10/10 |
 | aws | [RDS](#aws-rds) | T0 | custom | 193 | 152 | 2 | 39 | 0 | 193/193 |
@@ -3555,6 +3557,130 @@ CloudWatch Logs — `mcle-svc-aws-logs` — spec `specs/aws/api/logs.json` (smit
 | `UpdateLogAnomalyDetector` | L0 | — | `logs:UpdateLogAnomalyDetector` | — | none | control |
 | `UpdateLookupTable` | L0 | — | `logs:UpdateLookupTable` | — | none | control |
 | `UpdateScheduledQuery` | L0 | — | `logs:UpdateScheduledQuery` | — | none | control |
+
+### aws-opensearch
+
+OpenSearch Service — `mcle-svc-aws-opensearch` — spec `specs/aws/api/opensearch.json` (smithy, aws/api-models-aws@81e275e7532ce51dbbd1af7b0c15491dc4d39b16 @ 2021-01-01), protocol `restJson1`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `AcceptInboundConnection` | L0 | — | `es:AcceptInboundConnection` | — | none | control |
+| `AddDataSource` | L0 | — | `es:AddDataSource` | — | none | control |
+| `AddDirectQueryDataSource` | L0 | — | `es:AddDirectQueryDataSource` | — | none | control |
+| `AddReplicationPeer` | L0 | — | `es:AddReplicationPeer` | — | none | control |
+| `AddTags` | L2 | ✔ | `es:AddTags` | custom | none | control |
+| `AssociatePackage` | L0 | — | `es:AssociatePackage` | — | none | control |
+| `AssociatePackages` | L0 | — | `es:AssociatePackages` | — | none | control |
+| `AttachDataSource` | L0 | — | `es:AttachDataSource` | — | none | control |
+| `AuthorizeVpcEndpointAccess` | L0 | — | `es:AuthorizeVpcEndpointAccess` | — | none | control |
+| `CancelDomainConfigChange` | L0 | — | `es:CancelDomainConfigChange` | — | none | control |
+| `CancelServiceSoftwareUpdate` | L0 | — | `es:CancelServiceSoftwareUpdate` | — | none | control |
+| `CompareDomainConfiguration` | L0 | — | `es:CompareDomainConfiguration` | — | none | control |
+| `CreateApplication` | L0 | — | `es:CreateApplication` | — | none | control |
+| `CreateDomain` | L2 | ✔ | `es:CreateDomain` | custom | none | control |
+| `CreateIndex` | L0 | — | `es:CreateIndex` | — | none | control |
+| `CreateOutboundConnection` | L0 | — | `es:CreateOutboundConnection` | — | none | control |
+| `CreatePackage` | L0 | — | `es:CreatePackage` | — | none | control |
+| `CreateVpcEndpoint` | L0 | — | `es:CreateVpcEndpoint` | — | none | control |
+| `DeleteApplication` | L0 | — | `es:DeleteApplication` | — | none | control |
+| `DeleteDataSource` | L0 | — | `es:DeleteDataSource` | — | none | control |
+| `DeleteDirectQueryDataSource` | L0 | — | `es:DeleteDirectQueryDataSource` | — | none | control |
+| `DeleteDomain` | L2 | ✔ | `es:DeleteDomain` | custom | none | control |
+| `DeleteInboundConnection` | L0 | — | `es:DeleteInboundConnection` | — | none | control |
+| `DeleteIndex` | L0 | — | `es:DeleteIndex` | — | none | control |
+| `DeleteOutboundConnection` | L0 | — | `es:DeleteOutboundConnection` | — | none | control |
+| `DeletePackage` | L0 | — | `es:DeletePackage` | — | none | control |
+| `DeleteVpcEndpoint` | L0 | — | `es:DeleteVpcEndpoint` | — | none | control |
+| `DeregisterCapability` | L0 | — | `es:DeregisterCapability` | — | none | control |
+| `DescribeDataSourceAttachment` | L0 | — | `es:DescribeDataSourceAttachment` | — | none | control |
+| `DescribeDomain` | L2 | ✔ | `es:DescribeDomain` | custom | none | control |
+| `DescribeDomainAutoTunes` | L0 | — | `es:DescribeDomainAutoTunes` | — | none | control |
+| `DescribeDomainChangeProgress` | L0 | — | `es:DescribeDomainChangeProgress` | — | none | control |
+| `DescribeDomainConfig` | L2 | ✔ | `es:DescribeDomainConfig` | custom | none | control |
+| `DescribeDomainHealth` | L0 | — | `es:DescribeDomainHealth` | — | none | control |
+| `DescribeDomainNodes` | L0 | — | `es:DescribeDomainNodes` | — | none | control |
+| `DescribeDomainReplication` | L0 | — | `es:DescribeDomainReplication` | — | none | control |
+| `DescribeDomains` | L2 | ✔ | `es:DescribeDomains` | custom | none | control |
+| `DescribeDryRunProgress` | L0 | — | `es:DescribeDryRunProgress` | — | none | control |
+| `DescribeInboundConnections` | L0 | — | `es:DescribeInboundConnections` | — | none | control |
+| `DescribeInsightDetails` | L0 | — | `es:DescribeInsightDetails` | — | none | control |
+| `DescribeInstanceTypeLimits` | L0 | — | `es:DescribeInstanceTypeLimits` | — | none | control |
+| `DescribeOutboundConnections` | L0 | — | `es:DescribeOutboundConnections` | — | none | control |
+| `DescribePackages` | L0 | — | `es:DescribePackages` | — | none | control |
+| `DescribeReservedInstanceOfferings` | L0 | — | `es:DescribeReservedInstanceOfferings` | — | none | control |
+| `DescribeReservedInstances` | L0 | — | `es:DescribeReservedInstances` | — | none | control |
+| `DescribeVpcEndpoints` | L0 | — | `es:DescribeVpcEndpoints` | — | none | control |
+| `DetachDataSource` | L0 | — | `es:DetachDataSource` | — | none | control |
+| `DissociatePackage` | L0 | — | `es:DissociatePackage` | — | none | control |
+| `DissociatePackages` | L0 | — | `es:DissociatePackages` | — | none | control |
+| `FailoverReplication` | L0 | — | `es:FailoverReplication` | — | none | control |
+| `GetApplication` | L0 | — | `es:GetApplication` | — | none | control |
+| `GetCapability` | L0 | — | `es:GetCapability` | — | none | control |
+| `GetCompatibleVersions` | L2 | ✔ | `es:GetCompatibleVersions` | custom | none | control |
+| `GetDataSource` | L0 | — | `es:GetDataSource` | — | none | control |
+| `GetDefaultApplicationSetting` | L0 | — | `es:GetDefaultApplicationSetting` | — | none | control |
+| `GetDirectQueryDataSource` | L0 | — | `es:GetDirectQueryDataSource` | — | none | control |
+| `GetDomainMaintenanceStatus` | L0 | — | `es:GetDomainMaintenanceStatus` | — | none | control |
+| `GetIndex` | L0 | — | `es:GetIndex` | — | none | control |
+| `GetMigration` | L0 | — | `es:GetMigration` | — | none | control |
+| `GetPackageVersionHistory` | L0 | — | `es:GetPackageVersionHistory` | — | none | control |
+| `GetUpgradeHistory` | L0 | — | `es:GetUpgradeHistory` | — | none | control |
+| `GetUpgradeStatus` | L0 | — | `es:GetUpgradeStatus` | — | none | control |
+| `InsightFeedback` | L0 | — | `es:InsightFeedback` | — | none | control |
+| `ListApplications` | L0 | — | `es:ListApplications` | — | none | control |
+| `ListDataSourceAttachments` | L0 | — | `es:ListDataSourceAttachments` | — | none | control |
+| `ListDataSources` | L0 | — | `es:ListDataSources` | — | none | control |
+| `ListDirectQueryDataSources` | L0 | — | `es:ListDirectQueryDataSources` | — | none | control |
+| `ListDomainMaintenances` | L0 | — | `es:ListDomainMaintenances` | — | none | control |
+| `ListDomainNames` | L2 | ✔ | `es:ListDomainNames` | custom | none | control |
+| `ListDomainsForPackage` | L0 | — | `es:ListDomainsForPackage` | — | none | control |
+| `ListInsights` | L0 | — | `es:ListInsights` | — | none | control |
+| `ListInstanceTypeDetails` | L0 | — | `es:ListInstanceTypeDetails` | — | none | control |
+| `ListMigrations` | L0 | — | `es:ListMigrations` | — | none | control |
+| `ListPackagesForDomain` | L0 | — | `es:ListPackagesForDomain` | — | none | control |
+| `ListScheduledActions` | L0 | — | `es:ListScheduledActions` | — | none | control |
+| `ListTags` | L2 | ✔ | `es:ListTags` | custom | none | control |
+| `ListVersions` | L2 | ✔ | `es:ListVersions` | custom | none | control |
+| `ListVpcEndpointAccess` | L0 | — | `es:ListVpcEndpointAccess` | — | none | control |
+| `ListVpcEndpoints` | L0 | — | `es:ListVpcEndpoints` | — | none | control |
+| `ListVpcEndpointsForDomain` | L0 | — | `es:ListVpcEndpointsForDomain` | — | none | control |
+| `PurchaseReservedInstanceOffering` | L0 | — | `es:PurchaseReservedInstanceOffering` | — | none | control |
+| `PutDefaultApplicationSetting` | L0 | — | `es:PutDefaultApplicationSetting` | — | none | control |
+| `RegisterCapability` | L0 | — | `es:RegisterCapability` | — | none | control |
+| `RejectInboundConnection` | L0 | — | `es:RejectInboundConnection` | — | none | control |
+| `RemoveReplicationPeer` | L0 | — | `es:RemoveReplicationPeer` | — | none | control |
+| `RemoveTags` | L2 | ✔ | `es:RemoveTags` | custom | none | control |
+| `RevokeVpcEndpointAccess` | L0 | — | `es:RevokeVpcEndpointAccess` | — | none | control |
+| `RollbackServiceSoftwareUpdate` | L0 | — | `es:RollbackServiceSoftwareUpdate` | — | none | control |
+| `StartDomainMaintenance` | L0 | — | `es:StartDomainMaintenance` | — | none | control |
+| `StartMigration` | L0 | — | `es:StartMigration` | — | none | control |
+| `StartServiceSoftwareUpdate` | L0 | — | `es:StartServiceSoftwareUpdate` | — | none | control |
+| `SwitchoverReplication` | L0 | — | `es:SwitchoverReplication` | — | none | control |
+| `UpdateApplication` | L0 | — | `es:UpdateApplication` | — | none | control |
+| `UpdateClone` | L0 | — | `es:UpdateClone` | — | none | control |
+| `UpdateDataSource` | L0 | — | `es:UpdateDataSource` | — | none | control |
+| `UpdateDirectQueryDataSource` | L0 | — | `es:UpdateDirectQueryDataSource` | — | none | control |
+| `UpdateDomainConfig` | L2 | ✔ | `es:UpdateDomainConfig` | custom | none | control |
+| `UpdateIndex` | L0 | — | `es:UpdateIndex` | — | none | control |
+| `UpdatePackage` | L0 | — | `es:UpdatePackage` | — | none | control |
+| `UpdatePackageScope` | L0 | — | `es:UpdatePackageScope` | — | none | control |
+| `UpdateScheduledAction` | L0 | — | `es:UpdateScheduledAction` | — | none | control |
+| `UpdateVpcEndpoint` | L0 | — | `es:UpdateVpcEndpoint` | — | none | control |
+| `UpgradeDomain` | L0 | — | `es:UpgradeDomain` | — | none | control |
+
+### aws-opensearchdata
+
+OpenSearch Service domain endpoints — `mcle-svc-aws-opensearchdata` — spec `specs/aws/api/opensearchdata.json` (openapi, MCLE-authored (Amazon OpenSearch Service developer guide: domain endpoints) @ latest), protocol `http`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `EsDeletePath` | L2 | ✔ | `es:ESHttpDelete` | custom | none | data |
+| `EsGetPath` | L2 | ✔ | `es:ESHttpGet` | custom | none | data |
+| `EsGetRoot` | L2 | ✔ | `es:ESHttpGet` | custom | none | data |
+| `EsHeadPath` | L2 | ✔ | `es:ESHttpHead` | custom | none | data |
+| `EsHeadRoot` | L2 | ✔ | `es:ESHttpHead` | custom | none | data |
+| `EsPostPath` | L2 | ✔ | `es:ESHttpPost` | custom | none | data |
+| `EsPutPath` | L2 | ✔ | `es:ESHttpPut` | custom | none | data |
 
 ### aws-organizations
 

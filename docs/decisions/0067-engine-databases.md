@@ -1,0 +1,45 @@
+# 0067 — OpenSearch, MemoryDB and Azure MySQL Flexible Server
+
+Date: 2026-12-24 · Status: accepted
+
+## Context
+
+Decision [0059](0059-engine-image-licences.md) found images for these three. They run on
+`engines/dbserver`, with HTTP forwarded by `engines/upstream`, as in
+[0063](0063-google-data-engines.md).
+
+## Decisions
+
+### OpenSearch Service
+
+- The API model is `api-models-aws` at the revision already pinned in `specs/specs.lock`
+  (Apache-2.0). The domain endpoint is a separate MCLE-authored excerpt (`opensearchdata`).
+- MCLE is the domain's endpoint and authorises each request; the container runs with the
+  security plugin off and listens on loopback only. A local process that finds the port can
+  read it without MCLE, as with the Google emulators.
+- Images are `opensearchproject/opensearch:3.10.1` and `2.19.9`. OpenSearch 1.x and
+  Elasticsearch domains get no server: serving them with a 2.x engine would be a substitution,
+  and whether to serve Elasticsearch versions with OpenSearch is still the owner's open question
+  from 0059.
+- Departure from 0059: an external server must be `http://`. MCLE has no TLS client for
+  forwarding and no trust store among its dependencies.
+- An external server cannot keep two domains' indices apart, so it serves the first domain that
+  uses it until MCLE stops.
+- `discovery.type=single-node` skips OpenSearch's bootstrap checks, so no host
+  `vm.max_map_count` change is needed. Disk watermarks are off.
+- An unsigned request to a domain endpoint is allowed under `--iam enforce` only where the
+  access policy grants everyone, unlike the rest of MCLE, where unsigned calls are not
+  restricted: the access policy is what AWS judges such a request by.
+- A path that may reach several indices is judged with `*` in place of the index.
+
+### Lifecycle
+
+`dbserver` gained `release_when`, which stops a server once its record is gone (reset, expired
+sandbox), and no longer leaks a container released while it was starting. Domains start in the
+background and start again after a snapshot is loaded (RFC 0017).
+
+## Verification
+
+SDK tests (boto3 and opensearch-py, latest and floor) run against a stand-in HTTP server and a
+stand-in container CLI. The real container test runs only in the `sidecars` CI job; it has not
+been run here.
