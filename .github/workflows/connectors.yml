@@ -229,3 +229,37 @@ jobs:
         with:
           tool: cargo-binstall
       - run: sh integrations/test/binstall_test.sh "${MCLE_TAG#v}"
+
+  # The Java, .NET and Node test libraries, against a binary built from this commit (the release
+  # in MCLE_TAG lacks the management API they use). Their Testcontainers helpers run in ci.yml.
+  testlibs:
+    runs-on: ubuntu-latest
+    env:
+      MCLE_BIN: ${{ github.workspace }}/target/debug/mcle
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "11"
+          cache: maven
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: "8.0.x"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - run: cargo build -p mcle-cli
+      - name: Java tests
+        run: mvn -B -ntp -f integrations/java/pom.xml verify
+      - name: .NET tests
+        run: |
+          dotnet restore --locked-mode integrations/dotnet/Mcle.Testing.Tests
+          dotnet test --no-restore integrations/dotnet/Mcle.Testing.Tests
+      - name: Node tests
+        working-directory: integrations/node
+        run: |
+          npm ci
+          npm test
