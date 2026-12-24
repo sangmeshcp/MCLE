@@ -83,6 +83,8 @@ These are stricter under `--iam enforce`:
 
 ### Fixed
 
+- Unsigned Google requests under `/v1/organizations` and `/v1/folders` (and their `v2`, `v3`
+  forms) are no longer treated as S3 requests.
 - Under `--iam enforce`, the SES v1 template operations now need `Resource: "*"`, as in AWS,
   including `GetTemplate`, `DeleteTemplate` and `TestRenderTemplate`.
 - Event Grid topic names are unique per region: a second topic of the same name in a region is
