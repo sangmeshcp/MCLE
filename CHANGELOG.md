@@ -9,6 +9,8 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Added
 
+- Azure Blob storage: **Create Container**, Delete Container, Get Container Properties and Set
+  Container Metadata on the data plane.
 - **Amazon Cognito user pools** (RFC 0010): pools, app clients, groups and admin operations;
   sign-up and confirmation with codes captured in the mailbox; password, SRP, refresh and TOTP
   sign-in; Lambda triggers; the `/oauth2/*`, `/login` and JWKS endpoints. Tokens are RS256 and

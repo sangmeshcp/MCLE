@@ -20,6 +20,9 @@ rules apply. See [0023](../decisions/0023-object-engine.md).
 - Copies, including S3 `UploadPartCopy`, Blob copy operations, and Cloud Storage `compose`
   and `rewrite`; OCI `RenameObject`.
 - Object metadata, tags and content headers.
+- Blob containers created, read, given metadata and deleted through the data plane are the ones
+  the management plane lists. Anonymous public access, encryption scopes and container leases
+  are refused.
 
 ## Addressing
 

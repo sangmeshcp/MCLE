@@ -27,7 +27,7 @@ pub(crate) struct Objects {
     pub(crate) host: Host,
 }
 
-fn http_date(t: OffsetDateTime) -> String {
+pub(crate) fn http_date(t: OffsetDateTime) -> String {
     t.format(&Rfc2822)
         .unwrap_or_default()
         .replace("+0000", "GMT")

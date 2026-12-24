@@ -1,5 +1,6 @@
 #![forbid(unsafe_code)]
 
+mod containers;
 mod events;
 #[path = "../gen/mod.rs"]
 pub mod gen;
@@ -36,11 +37,13 @@ pub(crate) const CONTENT: [&str; 5] = [
 pub struct Blob {
     generic: GenericCrudFacade,
     objects: Objects,
+    host: Host,
 }
 
 pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
     let _ = adapter;
     Arc::new(Blob {
+        host: host.clone(),
         generic: GenericCrudFacade::new(
             host,
             &gen::MANIFEST,
@@ -196,6 +199,15 @@ impl Blob {
         let method = input.method.as_str();
         if matches!(op, "Service_GetProperties" | "Service_SetProperties") {
             return self.service_properties(ctx, &account, op, input);
+        }
+        if matches!(
+            op,
+            "Container_Create"
+                | "Container_Delete"
+                | "Container_GetProperties"
+                | "Container_SetMetadata"
+        ) {
+            return self.container_op(ctx, op, &account, &container, input);
         }
         if !self.container_exists(ctx, &account, &container) {
             return Ok(error(
