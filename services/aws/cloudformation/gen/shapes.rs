@@ -1077,6 +1077,8 @@ pub struct StackResourceSummary {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct StackSummary {
+    #[serde(rename = "AliasName", skip_serializing_if = "Option::is_none")]
+    pub alias_name: Option<String>,
     #[serde(rename = "CreationTime", skip_serializing_if = "Option::is_none")]
     pub creation_time: Option<serde_json::Value>,
     #[serde(rename = "DeletionTime", skip_serializing_if = "Option::is_none")]

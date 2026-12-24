@@ -16,7 +16,7 @@ known_gaps = [
 ]
 
 [service.api]
-source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+source = "aws/api-models-aws@2db75858fb106a3570a7f936172e785c7b2f12c1"
 format = "smithy"
 spec = "specs/aws/api/sesv2.json"
 version = "2019-09-27"
