@@ -27,12 +27,16 @@ pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade
         queues: QueueEngine::new(host),
         pusher: Pusher::new(host, "eventgriddata"),
     });
-    let handler = f.clone();
+    // The bus belongs to the host the facade holds, so the facade is held weakly.
+    let handler = Arc::downgrade(&f);
     mcle_engine_pubsub::relay::on(
         host,
         "eventgriddata",
         "azure:eventgrid:SystemEvent",
         move |ctx, input| {
+            let Some(handler) = handler.upgrade() else {
+                return Ok(());
+            };
             handler.system_event(&ctx.sandbox, input);
             Ok(())
         },

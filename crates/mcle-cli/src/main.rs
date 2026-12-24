@@ -453,14 +453,17 @@ async fn start_server(a: &ServerArgs, default_port: u16) -> Result<RunningGatewa
     };
     let (host, session) = persist::host(&a.persist, &opts).map_err(Failure::Config)?;
     let sidecars = a.sidecars.clone();
-    DbServers::install(DbServers::from_env(|k| {
-        if k == "MCLE_SIDECARS" {
-            sidecars.clone()
-        } else {
-            std::env::var(k).ok()
-        }
-    }));
-    DbServers::global()
+    DbServers::install(
+        &host,
+        DbServers::from_env(|k| {
+            if k == "MCLE_SIDECARS" {
+                sidecars.clone()
+            } else {
+                std::env::var(k).ok()
+            }
+        }),
+    );
+    DbServers::of(&host)
         .reap_orphans()
         .await
         .map_err(|e| Failure::Config(format!("--sidecars: {e}")))?;
@@ -587,9 +590,10 @@ fn read_json(p: &PathBuf) -> Result<Value> {
 }
 
 async fn stop(running: RunningGateway) {
+    let servers = DbServers::of(running.gateway.host());
     running.shutdown().await;
     persist::flush().await;
-    DbServers::global().shutdown().await;
+    servers.shutdown().await;
 }
 
 async fn shutdown_signal() {

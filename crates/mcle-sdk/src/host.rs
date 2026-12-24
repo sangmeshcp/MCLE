@@ -8,9 +8,10 @@ use crate::meta::LroBehavior;
 use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
-use std::collections::BTreeMap;
+use std::any::{Any, TypeId};
+use std::collections::{BTreeMap, HashMap};
 use std::marker::PhantomData;
-use std::sync::Arc;
+use std::sync::{Arc, Mutex, OnceLock};
 use time::OffsetDateTime;
 use uuid::Uuid;
 
@@ -173,6 +174,13 @@ impl Default for HostConfig {
     }
 }
 
+type Slot = Arc<dyn Any + Send + Sync>;
+
+/// State that belongs to one instance and that this crate knows nothing about; see
+/// [`Host::extension`].
+#[derive(Default)]
+pub struct Extensions(Mutex<HashMap<TypeId, Slot>>);
+
 #[derive(Clone)]
 pub struct Host {
     pub clock: Arc<dyn Clock>,
@@ -182,10 +190,33 @@ pub struct Host {
     pub lro: Arc<dyn LroManager>,
     pub config: Arc<std::sync::RwLock<HostConfig>>,
     /// Filled by the gateway when it is built; empty in unit tests without one.
-    pub invoker: Arc<std::sync::OnceLock<Arc<dyn Invoker>>>,
+    pub invoker: Arc<OnceLock<Arc<dyn Invoker>>>,
+    /// Shared by clones of this host.
+    pub extensions: Arc<Extensions>,
 }
 
 impl Host {
+    /// The instance's `T`, created by `init` on first use.
+    ///
+    /// `init` runs once per type per host, also under concurrent first use. It may ask for
+    /// extensions of other types, but not for `T` itself. The host keeps the value alive, so
+    /// the value must not hold the host, or anything that does, other than through a `Weak`.
+    pub fn extension<T: Send + Sync + 'static>(&self, init: impl FnOnce() -> T) -> Arc<T> {
+        // The map is released before `init` runs: each type waits only on its own slot.
+        let slot = self
+            .extensions
+            .0
+            .lock()
+            .unwrap_or_else(|p| p.into_inner())
+            .entry(TypeId::of::<T>())
+            .or_insert_with(|| Arc::new(OnceLock::<Arc<T>>::new()))
+            .clone();
+        match slot.downcast::<OnceLock<Arc<T>>>() {
+            Ok(slot) => slot.get_or_init(|| Arc::new(init())).clone(),
+            Err(_) => unreachable!("a slot holds the type it is keyed by"),
+        }
+    }
+
     pub fn invoker(&self) -> Result<Arc<dyn Invoker>, CloudError> {
         self.invoker
             .get()

@@ -13,18 +13,11 @@
 //!
 //! # Several instances in one process
 //!
-//! Each [`Mcle`] has its own resources, sandboxes, recorded calls, fault rules and clock, so
-//! tests that only use those can run in parallel. Function execution and database sidecars are
-//! **process-wide** and are not isolated:
-//!
-//! - `invocations()` returns calls made through any instance in the process, and `reset()` on
-//!   one instance forgets them for all.
-//! - A Lambda function invoked by another service or through a function URL resolves against
-//!   the instance started last, and fails once that one has stopped.
-//! - Warm function workers and `MCLE_SIDECARS` containers are shared.
-//!
-//! Tests that run functions should use one instance per process (one test per test binary, or
-//! `cargo nextest`, which runs every test in its own process). See `rfcs/0016` for lifting this.
+//! Each [`Mcle`] has its own resources, sandboxes, recorded calls, fault rules, clock, function
+//! invocation history, warm function workers and `MCLE_SIDECARS` containers, so tests can run
+//! in parallel. Settings read from the environment (`MCLE_FUNCTIONS`, `MCLE_SIDECARS`,
+//! `MCLE_OIDC_JWKS`) apply to all of them. Dropping an instance stops its workers and removes
+//! its containers.
 
 #![forbid(unsafe_code)]
 
@@ -36,7 +29,9 @@ pub use mcle_core::faults::{FaultError, FaultRule};
 pub use mcle_sdk::IamMode;
 
 use mcle_core::CoreOptions;
+use mcle_engine_dbserver::DbServers;
 use mcle_gateway::{Gateway, GatewayConfig, TlsSettings};
+use mcle_runtime::Functions;
 use mcle_sdk::host::HostConfig;
 use std::net::{Ipv4Addr, SocketAddr};
 use std::ops::Deref;
@@ -146,7 +141,11 @@ fn serve(cfg: Builder, ready: Ready, stop: oneshot::Receiver<()>) {
             Ok(running) => {
                 let _ = ready.send(Ok((running.addr, running.gateway.clone())));
                 let _ = stop.await;
+                let gateway = running.gateway.clone();
                 running.shutdown().await;
+                // A sandbox client can outlive the instance and keep its host.
+                Functions::of(gateway.host()).shutdown().await;
+                DbServers::of(gateway.host()).shutdown().await;
             }
             Err(e) => {
                 let _ = ready.send(Err(e));
@@ -221,5 +220,20 @@ impl Drop for Mcle {
         if let Some(thread) = self.thread.take() {
             let _ = thread.join();
         }
+    }
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used, clippy::expect_used)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn dropping_an_instance_frees_its_function_host_and_servers() {
+        let mcle = Mcle::start().unwrap();
+        let functions = Arc::downgrade(&Functions::of(mcle.gateway().host()));
+        let servers = Arc::downgrade(&DbServers::of(mcle.gateway().host()));
+        drop(mcle);
+        assert_eq!((functions.strong_count(), servers.strong_count()), (0, 0));
     }
 }

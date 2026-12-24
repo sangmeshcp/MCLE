@@ -63,3 +63,4 @@ choice is not obvious from the code or DESIGN.md, or when a `[VERIFY]` item is c
 | [0055](0055-event-connectors.md) | Event connectors: time zones, shared calls, egress |
 | [0057](0057-storage-grpc.md) | Cloud Storage gRPC: mapping onto the JSON API operations |
 | [0059](0059-engine-image-licences.md) | Engine and runtime image licences (proposed) |
+| [0060](0060-per-instance-runtime.md) | Per-instance function host and sidecars |

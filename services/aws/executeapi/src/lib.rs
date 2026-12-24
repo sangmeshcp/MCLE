@@ -51,6 +51,8 @@ pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade
 struct Request<'a> {
     ctx: &'a RequestContext,
     input: &'a OpInput,
+    /// The instance's host; `host` is the name the client used.
+    emulator: &'a Host,
     host: String,
     path: String,
     public_base: &'a str,
@@ -278,7 +280,7 @@ async fn function_payload(
         service: "lambda",
         time: OffsetDateTime::from_unix_timestamp(req.now).unwrap_or(OffsetDateTime::UNIX_EPOCH),
     };
-    Functions::global()
+    Functions::of(req.emulator)
         .invoke_target_in(
             origin,
             "aws:lambda",
@@ -559,6 +561,7 @@ impl ServiceFacade for ExecuteApi {
         let req = Request {
             ctx,
             host: host.to_ascii_lowercase(),
+            emulator: &self.host,
             path: format!("/{path}"),
             public_base: &ctx.public_base_url,
             now: now.unix_timestamp(),

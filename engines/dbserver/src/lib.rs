@@ -4,9 +4,10 @@
 //! a Docker-compatible CLI (`MCLE_SIDECARS`), or an instance the user already runs
 //! (`MCLE_EXTERNAL_<ENGINE>_URL`). With neither, facades keep their placeholder endpoints.
 
-use std::collections::HashMap;
+use mcle_sdk::Host;
+use std::collections::{BTreeSet, HashMap};
 use std::path::PathBuf;
-use std::sync::{Arc, Mutex, OnceLock};
+use std::sync::{Arc, Mutex};
 use std::time::Duration;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::TcpStream;
@@ -136,7 +137,9 @@ pub fn licence_notice(engine: Engine, image: &str) -> Option<String> {
     })
 }
 
-static GLOBAL: OnceLock<DbServers> = OnceLock::new();
+/// Loopback addresses held by standard-port servers. They belong to the machine, so every
+/// instance in the process takes them from one set.
+static ADDRESSES: Mutex<BTreeSet<u8>> = Mutex::new(BTreeSet::new());
 
 pub struct DbServers {
     cli: Option<PathBuf>,
@@ -145,18 +148,22 @@ pub struct DbServers {
     timeout: Duration,
     owner: String,
     live: Mutex<HashMap<String, Slot>>,
-    addresses: Mutex<std::collections::BTreeSet<u8>>,
 }
 
 impl DbServers {
-    /// The process-wide instance, configured from the environment on first use.
-    pub fn global() -> &'static DbServers {
-        GLOBAL.get_or_init(|| DbServers::from_env(|k| std::env::var(k).ok()))
+    /// The servers of `host`'s instance, configured from the environment on first use.
+    pub fn of(host: &Host) -> Arc<DbServers> {
+        host.extension(|| DbServers::from_env(|k| std::env::var(k).ok()))
     }
 
-    /// Sets the process-wide instance; false if it was already in use.
-    pub fn install(servers: DbServers) -> bool {
-        GLOBAL.set(servers).is_ok()
+    /// Sets the servers of `host`'s instance; false if it already had them.
+    pub fn install(host: &Host, servers: DbServers) -> bool {
+        let mut installed = false;
+        host.extension(|| {
+            installed = true;
+            servers
+        });
+        installed
     }
 
     /// The container CLI, when sidecars are enabled.
@@ -191,7 +198,6 @@ impl DbServers {
             timeout: Duration::from_secs(timeout),
             owner: std::process::id().to_string(),
             live: Mutex::new(HashMap::new()),
-            addresses: Mutex::new(std::collections::BTreeSet::new()),
         }
     }
 
@@ -352,12 +358,12 @@ impl DbServers {
                 if let Some(id) = r.container.clone() {
                     remove(cli, &[id]).await;
                 }
-                self.free(r.address);
+                free(r.address);
             }
         }
     }
 
-    /// Stops every server started by this process.
+    /// Stops every server started by this instance.
     pub async fn shutdown(&self) {
         let slots: Vec<Slot> = self.lock().drain().map(|(_, s)| s).collect();
         let ids: Vec<String> = slots
@@ -368,7 +374,7 @@ impl DbServers {
             remove(cli, &ids).await;
         }
         for s in &slots {
-            self.free(s.get().and_then(|r| r.address));
+            free(s.get().and_then(|r| r.address));
         }
     }
 
@@ -407,28 +413,6 @@ impl DbServers {
         self.live.lock().unwrap_or_else(|e| e.into_inner())
     }
 
-    /// Reserves a loopback address other than 127.0.0.1. Only Linux routes all of 127/8.
-    fn reserve(&self) -> Result<Option<u8>, String> {
-        if !cfg!(target_os = "linux") {
-            return Ok(None);
-        }
-        let mut used = self.addresses.lock().unwrap_or_else(|e| e.into_inner());
-        let n = (2..=254u8)
-            .find(|n| !used.contains(n))
-            .ok_or("no free loopback address")?;
-        used.insert(n);
-        Ok(Some(n))
-    }
-
-    fn free(&self, address: Option<u8>) {
-        if let Some(n) = address {
-            self.addresses
-                .lock()
-                .unwrap_or_else(|e| e.into_inner())
-                .remove(&n);
-        }
-    }
-
     fn slot(&self, key: &str) -> Slot {
         self.lock().entry(key.to_string()).or_default().clone()
     }
@@ -436,11 +420,7 @@ impl DbServers {
     async fn start(&self, cli: &PathBuf, key: &str, spec: &Spec) -> Result<Running, String> {
         let plan = plan(spec, self.images.get(&spec.engine).map(String::as_str));
         let port = spec.engine.port();
-        let address = if spec.standard_port {
-            self.reserve()?
-        } else {
-            None
-        };
+        let address = if spec.standard_port { reserve()? } else { None };
         let host = format!("127.0.0.{}", address.unwrap_or(1));
         let publish = if spec.standard_port {
             format!("{host}:{port}:{port}")
@@ -449,7 +429,7 @@ impl DbServers {
         };
         let started = self.launch(cli, key, spec, &plan, &host, &publish).await;
         if started.is_err() {
-            self.free(address);
+            free(address);
         }
         let (id, host_port) = started?;
         Ok(Running {
@@ -582,6 +562,28 @@ impl DbServers {
             }
             tokio::time::sleep(Duration::from_millis(250)).await;
         }
+    }
+}
+
+/// Reserves a loopback address other than 127.0.0.1. Only Linux routes all of 127/8.
+fn reserve() -> Result<Option<u8>, String> {
+    if !cfg!(target_os = "linux") {
+        return Ok(None);
+    }
+    let mut used = ADDRESSES.lock().unwrap_or_else(|e| e.into_inner());
+    let n = (2..=254u8)
+        .find(|n| !used.contains(n))
+        .ok_or("no free loopback address")?;
+    used.insert(n);
+    Ok(Some(n))
+}
+
+fn free(address: Option<u8>) {
+    if let Some(n) = address {
+        ADDRESSES
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .remove(&n);
     }
 }
 
@@ -994,6 +996,54 @@ mod tests {
         .unwrap();
         assert_eq!(ep.password, "tok");
         assert_eq!(s.ensure("k", &Spec::new(Engine::Redis)).await, Ok(None));
+    }
+
+    /// A stand-in container CLI whose containers answer as Redis on any loopback address.
+    #[cfg(target_os = "linux")]
+    #[tokio::test]
+    async fn instances_share_loopback_addresses_but_not_containers() {
+        use std::os::unix::fs::PermissionsExt;
+        let listener = tokio::net::TcpListener::bind("0.0.0.0:0").await.unwrap();
+        let port = listener.local_addr().unwrap().port();
+        tokio::spawn(async move {
+            while let Ok((mut s, _)) = listener.accept().await {
+                tokio::spawn(async move {
+                    let mut b = [0u8; 64];
+                    if s.read(&mut b).await.is_ok() {
+                        let _ = s.write_all(b"+PONG\r\n").await;
+                    }
+                });
+            }
+        });
+        let dir = std::env::temp_dir().join(format!("mcle-dbserver-two-{}", now_nanos()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let log = dir.join("log");
+        let cli = dir.join("docker");
+        std::fs::write(
+            &cli,
+            format!(
+                "#!/bin/sh\necho \"$@\" >> {log}\ncase \"$1\" in\n  run) echo c$$ ;;\n  port) echo 127.0.0.1:{port} ;;\n  ps) echo 'mine {pid}' ;;\nesac\n",
+                log = log.display(),
+                pid = std::process::id()
+            ),
+        )
+        .unwrap();
+        std::fs::set_permissions(&cli, std::fs::Permissions::from_mode(0o755)).unwrap();
+        let cli_path = cli.display().to_string();
+        let new = || DbServers::from_env(|k| (k == "MCLE_SIDECARS").then(|| cli_path.clone()));
+        let (a, b) = (new(), new());
+        let spec = Spec::new(Engine::Redis).standard_port();
+        let first = a.ensure("sb/cache/x", &spec).await.unwrap().unwrap();
+        let second = b.ensure("sb/cache/x", &spec).await.unwrap().unwrap();
+        assert_ne!(first.host, second.host);
+        a.reap_orphans().await.unwrap();
+        a.shutdown().await;
+        let calls = std::fs::read_to_string(&log).unwrap();
+        let removed: Vec<&str> = calls.lines().filter(|l| l.starts_with("rm ")).collect();
+        assert_eq!(removed.len(), 1, "{calls}");
+        assert!(!removed[0].contains("mine"));
+        b.shutdown().await;
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     /// A stand-in container CLI that reports a port where the test serves the Redis protocol.

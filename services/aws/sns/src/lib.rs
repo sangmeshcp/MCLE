@@ -49,8 +49,12 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
         sms: Store::new(host.state.clone(), "sns-sms-attributes"),
         host: host.clone(),
     });
-    let handler = f.clone();
+    // The bus belongs to the host the facade holds, so the facade is held weakly.
+    let handler = Arc::downgrade(&f);
     mcle_engine_pubsub::relay::on(host, "sns", "aws:sns:Publish", move |ctx, input| {
+        let Some(handler) = handler.upgrade() else {
+            return Ok(());
+        };
         handler.publish(ctx, input).map(|_| ())
     });
     f

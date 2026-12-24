@@ -378,13 +378,14 @@ impl Lambda {
         let inv = self.invocation(ctx, &rec, &cfg, &version, input);
         if kind == "Event" {
             let origin = self.origin(&ctx.sandbox);
+            let functions = Functions::of(&self.host);
             tokio::spawn(async move {
-                Functions::global().invoke_in(origin, &inv).await;
+                functions.invoke_in(origin, &inv).await;
             });
             return Ok(OpOutput::empty(202).with_header("X-Amz-Executed-Version", version));
         }
         let origin = self.origin(&ctx.sandbox);
-        let out = Functions::global().invoke_in(origin, &inv).await;
+        let out = Functions::of(&self.host).invoke_in(origin, &inv).await;
         let mut resp = OpOutput {
             status: 200,
             headers: vec![("X-Amz-Executed-Version".into(), version)],
@@ -608,8 +609,9 @@ impl Lambda {
             let (cfg, version) = self.resolve(&rec, None)?;
             let inv = self.invocation(ctx, &rec, &cfg, &version, input);
             let origin = self.origin(&ctx.sandbox);
+            let functions = Functions::of(&self.host);
             tokio::spawn(async move {
-                Functions::global().invoke_in(origin, &inv).await;
+                functions.invoke_in(origin, &inv).await;
             });
             return Ok(OpOutput::json_status(202, json!({"Status": 202})));
         }
@@ -684,7 +686,7 @@ impl Lambda {
                 body["RevisionId"] = json!(self.host.ids.uuid().to_string());
                 body["LastUpdateStatus"] = json!("Successful");
                 let rec = self.save(ctx, rec, body)?;
-                Functions::global().evict(&self.pool_prefix(ctx, &rec));
+                Functions::of(&self.host).evict(&self.pool_prefix(ctx, &rec));
                 if b["Publish"] == true {
                     return Ok(OpOutput::json(self.publish(ctx, rec, None, None)?));
                 }
@@ -726,7 +728,7 @@ impl Lambda {
                         self.generic
                             .engine()
                             .delete(&ctx.sandbox, "function", &rec.id);
-                        Functions::global().evict(&self.pool_prefix(ctx, &rec));
+                        Functions::of(&self.host).evict(&self.pool_prefix(ctx, &rec));
                     }
                     Some(v) => {
                         let aliased = rec.body["_aliases"]
@@ -1120,7 +1122,7 @@ impl Lambda {
                 let out = self.generic.serve(ctx, meta, input).await?;
                 if let Some(name) = name {
                     if let Ok(rec) = self.record(ctx, &name) {
-                        Functions::global().evict(&self.pool_prefix(ctx, &rec));
+                        Functions::of(&self.host).evict(&self.pool_prefix(ctx, &rec));
                     }
                 }
                 Ok(out)
@@ -1159,7 +1161,7 @@ impl Lambda {
 
 impl Inspector for Facade {
     fn invocations(&self, sb: &SandboxId) -> Vec<(String, InspectedInvocation)> {
-        mcle_runtime::Functions::global()
+        mcle_runtime::Functions::of(&self.0.host)
             .history(&CloudId::AWS, "lambda", sb)
             .into_iter()
             .map(|i| (function_name(&i.function), i))
@@ -1167,7 +1169,7 @@ impl Inspector for Facade {
     }
 
     fn forget(&self, sb: Option<&SandboxId>) {
-        mcle_runtime::Functions::global().forget_history(&CloudId::AWS, "lambda", sb);
+        mcle_runtime::Functions::of(&self.0.host).forget_history(&CloudId::AWS, "lambda", sb);
     }
 }
 

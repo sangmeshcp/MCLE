@@ -139,7 +139,7 @@ impl CodeEngine {
     }
 
     pub(crate) fn evict(&self, ctx: &RequestContext, key: &str) {
-        Functions::global().evict(&pool_key(ctx, key));
+        Functions::of(&self.host).evict(&pool_key(ctx, key));
     }
 
     /// The function a `<name>.<project>.<region>.codeengine.appdomain.cloud` host names.
@@ -229,7 +229,7 @@ impl CodeEngine {
             payload: Bytes::from(params(input).to_string()),
             client_context: None,
         };
-        let out = Functions::global()
+        let out = Functions::of(&self.host)
             .invoke_in(self.origin(&ctx.sandbox), &inv)
             .await;
         if let Some(e) = &out.error {

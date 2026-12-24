@@ -19,6 +19,7 @@ use std::sync::Arc;
 /// Generic ARM CRUD; a cache reports its host name and access keys.
 pub struct Redis {
     generic: GenericCrudFacade,
+    host: Host,
 }
 
 pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
@@ -34,6 +35,7 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
             &gen::CRUD_RESOURCES,
             shaper,
         ),
+        host: host.clone(),
     })
 }
 
@@ -115,7 +117,7 @@ impl ServiceFacade for Redis {
                     let spec = Spec::new(Engine::Redis)
                         .version(p["redisVersion"].as_str().unwrap_or("6"))
                         .password(key(&id, 1));
-                    if let Some(ep) = DbServers::global()
+                    if let Some(ep) = DbServers::of(&self.host)
                         .ensure(&server_key(ctx, &id), &spec)
                         .await
                         .map_err(CloudError::internal)?
@@ -130,7 +132,9 @@ impl ServiceFacade for Redis {
             }
             ("redis", CrudVerb::Delete) => {
                 delete_descendants(engine, sb, &id);
-                DbServers::global().release(&server_key(ctx, &id)).await;
+                DbServers::of(&self.host)
+                    .release(&server_key(ctx, &id))
+                    .await;
             }
             _ => {}
         }

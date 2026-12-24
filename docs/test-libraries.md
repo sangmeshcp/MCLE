@@ -277,10 +277,8 @@ async fn order_is_queued() -> Result<(), mcle_embed::Error> {
 Nothing is written to the process environment: pass `mcle.url()` to your SDK, or
 `mcle.env().await?` to a child process. Wire protocol ports are not served.
 
-!!! warning "Several instances in one process"
-    Resources, sandboxes, recorded calls, fault rules and clocks are separate. Function
-    execution and database sidecars are process-wide: invocation history is shared, a function
-    invoked by another service or through a URL resolves against the newest instance, and warm
-    workers are shared. For tests that run functions, use one instance per process, for example
-    with `cargo nextest`. [RFC 0016](../rfcs/0016-per-instance-runtime.md) proposes lifting
-    this.
+!!! note "Several instances in one process"
+    Each instance has its own resources, sandboxes, recorded calls, fault rules, clock, function
+    invocation history, warm function workers and database sidecar containers, so tests that run
+    functions can run in parallel. Settings read from the environment (`MCLE_FUNCTIONS`,
+    `MCLE_SIDECARS`, `MCLE_OIDC_JWKS`) apply to all of them.

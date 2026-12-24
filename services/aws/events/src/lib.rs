@@ -42,8 +42,12 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
         destinations: Destinations::new(host),
         host: host.clone(),
     });
-    let handler = f.clone();
+    // The bus belongs to the host the facade holds, so the facade is held weakly.
+    let handler = Arc::downgrade(&f);
     mcle_engine_pubsub::relay::on(host, "events", "aws:events:PutEvents", move |ctx, input| {
+        let Some(handler) = handler.upgrade() else {
+            return Ok(());
+        };
         handler.put_events(ctx, input).map(|_| ())
     });
     f

@@ -306,7 +306,7 @@ impl HttpEndpoints {
             "isBase64Encoded": b64,
         });
         let payload = Bytes::from(event.to_string());
-        match Functions::global()
+        match Functions::of(&self.host)
             .invoke_target_in(self.lambda_origin(ctx), "aws:lambda", ctx, target, payload)
             .await
         {
@@ -376,7 +376,7 @@ impl HttpEndpoints {
             event["body"] = json!(body);
         }
         let payload = Bytes::from(event.to_string());
-        match Functions::global()
+        match Functions::of(&self.host)
             .invoke_target_in(self.lambda_origin(ctx), "aws:lambda-url", ctx, id, payload)
             .await
         {

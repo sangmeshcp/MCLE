@@ -61,8 +61,9 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
         let payload = Bytes::from(json!({"event": input["event"]}).to_string());
         let inv = cf.invocation(ctx, &rec, payload)?;
         let origin = cf.origin(&ctx.sandbox);
+        let functions = Functions::of(&cf.host);
         tokio::spawn(async move {
-            Functions::global().invoke_in(origin, &inv).await;
+            functions.invoke_in(origin, &inv).await;
         });
         Ok(())
     });
@@ -214,7 +215,7 @@ impl CloudFunctions {
             self.host
                 .state
                 .put(CODE, &ctx.sandbox, name, json!(B64.encode(&code)));
-            Functions::global().evict(&format!("{}|{name}", ctx.sandbox.0));
+            Functions::of(&self.host).evict(&format!("{}|{name}", ctx.sandbox.0));
         }
         Ok(())
     }
@@ -335,7 +336,7 @@ impl CloudFunctions {
             _ => mcle_runtime::http::request(input, &url, &route),
         };
         let inv = self.invocation(ctx, &rec, payload)?;
-        let out = Functions::global()
+        let out = Functions::of(&self.host)
             .invoke_in(self.origin(&ctx.sandbox), &inv)
             .await;
         Ok(mcle_runtime::http::response(&out))
@@ -446,7 +447,7 @@ impl ServiceFacade for Facade {
                 if let Some(mask) = input.query.iter_mut().find(|(k, _)| k == "updateMask") {
                     mask.1.push_str(",url,serviceConfig,buildConfig");
                 }
-                Functions::global().evict(&format!("{}|{name}", ctx.sandbox.0));
+                Functions::of(&self.0.host).evict(&format!("{}|{name}", ctx.sandbox.0));
             }
             "projects.locations.functions.delete" => {
                 let name = format!(
@@ -462,7 +463,7 @@ impl ServiceFacade for Facade {
                     iam::remove_names(&cf.host, &ctx.sandbox, &format!("hosts/{host}"));
                 }
                 cf.host.state.delete(CODE, &ctx.sandbox, &name);
-                Functions::global().evict(&format!("{}|{name}", ctx.sandbox.0));
+                Functions::of(&self.0.host).evict(&format!("{}|{name}", ctx.sandbox.0));
             }
             _ => {}
         }
@@ -492,7 +493,7 @@ impl CloudFunctions {
 
 impl Inspector for Facade {
     fn invocations(&self, sb: &SandboxId) -> Vec<(String, InspectedInvocation)> {
-        mcle_runtime::Functions::global()
+        mcle_runtime::Functions::of(&self.0.host)
             .history(&CloudId::GCP, "cloudfunctions", sb)
             .into_iter()
             .map(|i| {
@@ -509,6 +510,10 @@ impl Inspector for Facade {
     }
 
     fn forget(&self, sb: Option<&SandboxId>) {
-        mcle_runtime::Functions::global().forget_history(&CloudId::GCP, "cloudfunctions", sb);
+        mcle_runtime::Functions::of(&self.0.host).forget_history(
+            &CloudId::GCP,
+            "cloudfunctions",
+            sb,
+        );
     }
 }

@@ -191,13 +191,14 @@ impl ResourceController {
         inst: &Value,
         key: Value,
     ) -> Result<Value, CloudError> {
-        let Some(ep) = databases::ensure(ctx, inst).await? else {
+        let Some(ep) = databases::ensure(self.records.host(), ctx, inst).await? else {
             return Ok(key);
         };
         let guid = key["guid"].as_str().unwrap_or_default().to_string();
         let user = format!("ibm_cloud_{}", guid.replace('-', "_"));
         let password = self.records.uuid().replace('-', "");
-        let (user, password) = databases::login(ctx, inst, &ep, &user, &password).await?;
+        let (user, password) =
+            databases::login(self.records.host(), ctx, inst, &ep, &user, &password).await?;
         let mut conn = databases::connection(inst, &ep.host, ep.port, &user, Some(&password));
         let crn = inst["crn"].as_str().unwrap_or_default();
         let region = inst["region_id"].as_str().unwrap_or("us-south");
@@ -385,7 +386,7 @@ impl ServiceFacade for ResourceController {
             "create_resource_instance" => {
                 self.migrate(ctx)?;
                 let inst = self.create_instance(ctx, &input)?;
-                if let Err(e) = databases::ensure(ctx, &inst).await {
+                if let Err(e) = databases::ensure(self.records.host(), ctx, &inst).await {
                     let _ = self.records.delete(
                         ctx,
                         &INSTANCE,
@@ -399,7 +400,7 @@ impl ServiceFacade for ResourceController {
                 let out = self.handle(ctx, meta.name, &input)?;
                 let id = crn_instance(input.param("id").unwrap_or_default());
                 if let Some(inst) = self.records.find(ctx, &INSTANCE, id) {
-                    databases::release(ctx, &inst).await;
+                    databases::release(self.records.host(), ctx, &inst).await;
                 }
                 Ok(out)
             }
