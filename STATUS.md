@@ -74,7 +74,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Communication Services and Email Communication Services (control plane)](#azure-communication) | T2 | custom | 23 | 3 | 0 | 20 | 0 | 23/23 |
 | azure | [Azure virtual machines and managed disks (control plane)](#azure-compute) | T1 | custom | 38 | 16 | 22 | 0 | 0 | 38/38 |
 | azure | [Consumption budgets](#azure-consumption) | T2 | generic | 29 | 25 | 4 | 0 | 0 | 29/29 |
-| azure | [Container Apps and managed environments (control plane)](#azure-containerapps) | T1 | custom | 35 | 20 | 0 | 15 | 0 | 35/35 |
+| azure | [Container Apps and managed environments (control plane)](#azure-containerapps) | T1 | custom | 46 | 20 | 1 | 25 | 0 | 46/46 |
 | azure | [Azure Kubernetes Service clusters (control plane)](#azure-containerservice) | T1 | custom | 69 | 50 | 0 | 19 | 0 | 69/69 |
 | azure | [Cosmos DB for NoSQL (data plane)](#azure-cosmosdata) | T0 | custom | 17 | 0 | 0 | 17 | 0 | 17/17 |
 | azure | [Azure Cosmos DB accounts, SQL databases and containers (control plane)](#azure-cosmosdb) | T0 | custom | 124 | 104 | 0 | 20 | 0 | 124/124 |
@@ -5457,7 +5457,18 @@ Container Apps and managed environments (control plane) — `mcle-svc-azure-cont
 | `ManagedEnvironments_ListBySubscription` | L2 | ✔ | `Microsoft.App/managedEnvironments/read` | environment:List | none | control |
 | `ManagedEnvironments_ListWorkloadProfileStates` | L0 | — | `Microsoft.App/managedEnvironments/workloadProfileStates/read` | — | none | control |
 | `ManagedEnvironments_Update` | L2 | ✔ | `Microsoft.App/managedEnvironments/write` | environment:Update | update | control |
+| `McleCheckAssignIdentity` | L1 | ✔ | `Microsoft.ManagedIdentity/userAssignedIdentities/assign/action` | custom | none | control |
 | `Namespaces_CheckNameAvailability` | L0 | — | `Microsoft.App/managedEnvironments/checkNameAvailability/action` | — | none | control |
+| `invoke.delete` | L2 | ✔ | `none:anonymous ingress` | custom | none | data |
+| `invoke.deleteRoot` | L2 | ✔ | `none:anonymous ingress` | custom | none | data |
+| `invoke.get` | L2 | ✔ | `none:anonymous ingress` | custom | none | data |
+| `invoke.getRoot` | L2 | ✔ | `none:anonymous ingress` | custom | none | data |
+| `invoke.patch` | L2 | ✔ | `none:anonymous ingress` | custom | none | data |
+| `invoke.patchRoot` | L2 | ✔ | `none:anonymous ingress` | custom | none | data |
+| `invoke.post` | L2 | ✔ | `none:anonymous ingress` | custom | none | data |
+| `invoke.postRoot` | L2 | ✔ | `none:anonymous ingress` | custom | none | data |
+| `invoke.put` | L2 | ✔ | `none:anonymous ingress` | custom | none | data |
+| `invoke.putRoot` | L2 | ✔ | `none:anonymous ingress` | custom | none | data |
 
 ### azure-containerservice
 

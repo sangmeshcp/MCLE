@@ -1150,8 +1150,7 @@ impl Ecs {
                 }
                 let place = Place::from_record(&sb, &r);
                 // What ran for the state that was replaced stops.
-                let workload =
-                    place.service_workload(&text(&r["cluster"]), &text(&r["name"]));
+                let workload = place.service_workload(&text(&r["cluster"]), &text(&r["name"]));
                 Compute::of(&self.host).delete(&sb, &workload).await;
                 if let Err(e) = self.apply_service(&place, &r).await {
                     tracing::warn!(service = %key, "ECS service not resumed: {e}");

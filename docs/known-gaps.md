@@ -13,7 +13,7 @@ This page cannot list everything that is missing:
 | Cloud | Services | Operations | L0 | L1 |
 |---|---|---|---|---|
 | AWS | 52 | 4238 | 2939 | 5 |
-| Azure | 42 | 2154 | 1399 | 82 |
+| Azure | 42 | 2165 | 1399 | 83 |
 | Google Cloud | 41 | 2930 | 2294 | 81 |
 | Oracle Cloud | 28 | 487 | 1 | 8 |
 | IBM Cloud | 27 | 446 | 0 | 37 |
@@ -371,6 +371,8 @@ This page cannot list everything that is missing:
 **L0** (25): `AggregatedCost_GetByManagementGroup`, `AggregatedCost_GetForBillingPeriodByManagementGroup`, `Balances_GetByBillingAccount`, `Balances_GetForBillingPeriodByBillingAccount`, `Charges_List`, `Credits_Get`, `Events_List`, `Forecasts_List`, `Lots_List`, `Marketplaces_List`, `Operations_List`, `PriceSheet_Get`, `PriceSheet_GetByBillingPeriod`, `ReservationRecommendationDetails_Get`, `ReservationRecommendations_List`, `ReservationTransactions_List`, `ReservationTransactions_ListByBillingProfile`, `ReservationsDetails_List`, `ReservationsDetails_ListByReservationOrder`, `ReservationsDetails_ListByReservationOrderAndReservation`, `ReservationsSummaries_List`, `ReservationsSummaries_ListByReservationOrder`, `ReservationsSummaries_ListByReservationOrderAndReservation`, `Tags_Get`, `UsageDetails_List`
 
 ### Container Apps and managed environments (control plane) (`azure/containerapps`)
+
+**L1** (1): `McleCheckAssignIdentity`
 
 **L0** (20): `Certificates_CreateOrUpdate`, `Certificates_Delete`, `Certificates_Get`, `Certificates_List`, `Certificates_Update`, `ContainerApps_GetAuthToken`, `ContainerApps_ListCustomHostNameAnalysis`, `ManagedCertificates_CreateOrUpdate`, `ManagedCertificates_Delete`, `ManagedCertificates_Get`, `ManagedCertificates_List`, `ManagedCertificates_Update`, `ManagedEnvironmentPrivateEndpointConnections_CreateOrUpdate`, `ManagedEnvironmentPrivateEndpointConnections_Delete`, `ManagedEnvironmentPrivateEndpointConnections_Get`, `ManagedEnvironmentPrivateEndpointConnections_List`, `ManagedEnvironmentPrivateLinkResources_List`, `ManagedEnvironments_GetAuthToken`, `ManagedEnvironments_ListWorkloadProfileStates`, `Namespaces_CheckNameAvailability`
 

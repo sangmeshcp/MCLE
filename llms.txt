@@ -86,7 +86,7 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - Communication Services and Email Communication Services (control plane) (`communication`): 20 of 23 operations at L2 or above, 0 at L1
 - Azure virtual machines and managed disks (control plane) (`compute`): 0 of 38 operations at L2 or above, 22 at L1
 - Consumption budgets (`consumption`): 0 of 29 operations at L2 or above, 4 at L1
-- Container Apps and managed environments (control plane) (`containerapps`): 15 of 35 operations at L2 or above, 0 at L1
+- Container Apps and managed environments (control plane) (`containerapps`): 25 of 46 operations at L2 or above, 1 at L1
 - Azure Kubernetes Service clusters (control plane) (`containerservice`): 19 of 69 operations at L2 or above, 0 at L1
 - Cosmos DB for NoSQL (data plane) (`cosmosdata`): 17 of 17 operations at L2 or above, 0 at L1
 - Azure Cosmos DB accounts, SQL databases and containers (control plane) (`cosmosdb`): 20 of 124 operations at L2 or above, 0 at L1
