@@ -17,7 +17,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [AppConfig Data](#aws-appconfigdata) | T0 | custom | 2 | 0 | 0 | 2 | 0 | 2/2 |
 | aws | [Application Auto Scaling](#aws-applicationautoscaling) | T1 | custom | 14 | 1 | 1 | 12 | 0 | 14/14 |
 | aws | [Auto Scaling](#aws-autoscaling) | T1 | custom | 68 | 30 | 0 | 38 | 0 | 68/68 |
-| aws | [CloudFormation](#aws-cloudformation) | T2 | custom | 93 | 70 | 0 | 23 | 0 | 93/93 |
+| aws | [CloudFormation](#aws-cloudformation) | T2 | custom | 96 | 73 | 0 | 23 | 0 | 96/96 |
 | aws | [CloudFront](#aws-cloudfront) | T1 | custom | 167 | 112 | 0 | 55 | 0 | 167/167 |
 | aws | [CloudWatch](#aws-cloudwatch) | T0 | custom | 59 | 44 | 0 | 15 | 0 | 59/59 |
 | aws | [DynamoDB Accelerator](#aws-dax) | T2 | custom | 21 | 0 | 1 | 20 | 0 | 21/21 |
@@ -45,7 +45,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [S3 Control](#aws-s3control) | T1 | custom | 97 | 94 | 0 | 3 | 0 | 97/97 |
 | aws | [Secrets Manager](#aws-secretsmanager) | T0 | custom | 26 | 13 | 3 | 10 | 0 | 26/26 |
 | aws | [Simple Email Service](#aws-ses) | T1 | custom | 71 | 52 | 0 | 19 | 0 | 71/71 |
-| aws | [Simple Email Service v2](#aws-sesv2) | T1 | custom | 119 | 90 | 0 | 29 | 0 | 119/119 |
+| aws | [Simple Email Service v2](#aws-sesv2) | T1 | custom | 124 | 95 | 0 | 29 | 0 | 124/124 |
 | aws | [Step Functions](#aws-sfn) | T1 | custom | 37 | 10 | 0 | 27 | 0 | 37/37 |
 | aws | [Simple Notification Service](#aws-sns) | T0 | custom | 42 | 22 | 4 | 16 | 0 | 42/42 |
 | aws | [Simple Queue Service](#aws-sqs) | T0 | custom | 23 | 3 | 0 | 20 | 0 | 23/23 |
@@ -663,7 +663,7 @@ Auto Scaling — `mcle-svc-aws-autoscaling` — spec `specs/aws/api/autoscaling.
 
 ### aws-cloudformation
 
-CloudFormation — `mcle-svc-aws-cloudformation` — spec `specs/aws/api/cloudformation.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2010-05-15), protocol `awsQuery`
+CloudFormation — `mcle-svc-aws-cloudformation` — spec `specs/aws/api/cloudformation.json` (smithy, aws/api-models-aws@2db75858fb106a3570a7f936172e785c7b2f12c1 @ 2010-05-15), protocol `awsQuery`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -686,6 +686,7 @@ CloudFormation — `mcle-svc-aws-cloudformation` — spec `specs/aws/api/cloudfo
 | `DeleteStack` | L2 | ✔ | `cloudformation:DeleteStack` | custom | none | control |
 | `DeleteStackInstances` | L0 | — | `cloudformation:DeleteStackInstances` | — | none | control |
 | `DeleteStackSet` | L0 | — | `cloudformation:DeleteStackSet` | — | none | control |
+| `DeleteTypePolicy` | L0 | — | `cloudformation:DeleteTypePolicy` | — | none | control |
 | `DeregisterType` | L0 | — | `cloudformation:DeregisterType` | — | none | control |
 | `DescribeAccountLimits` | L0 | — | `cloudformation:DescribeAccountLimits` | — | none | control |
 | `DescribeChangeSet` | L2 | ✔ | `cloudformation:DescribeChangeSet` | custom | none | control |
@@ -718,6 +719,7 @@ CloudFormation — `mcle-svc-aws-cloudformation` — spec `specs/aws/api/cloudfo
 | `GetStackPolicy` | L0 | — | `cloudformation:GetStackPolicy` | — | none | control |
 | `GetTemplate` | L2 | ✔ | `cloudformation:GetTemplate` | custom | none | control |
 | `GetTemplateSummary` | L2 | ✔ | `cloudformation:GetTemplateSummary` | custom | none | control |
+| `GetTypePolicy` | L0 | — | `cloudformation:GetTypePolicy` | — | none | control |
 | `ImportStacksToStackSet` | L0 | — | `cloudformation:ImportStacksToStackSet` | — | none | control |
 | `ListChangeSets` | L2 | ✔ | `cloudformation:ListChangeSets` | custom | none | control |
 | `ListExports` | L2 | ✔ | `cloudformation:ListExports` | custom | none | control |
@@ -741,6 +743,7 @@ CloudFormation — `mcle-svc-aws-cloudformation` — spec `specs/aws/api/cloudfo
 | `ListTypeVersions` | L0 | — | `cloudformation:ListTypeVersions` | — | none | control |
 | `ListTypes` | L0 | — | `cloudformation:ListTypes` | — | none | control |
 | `PublishType` | L0 | — | `cloudformation:PublishType` | — | none | control |
+| `PutTypePolicy` | L0 | — | `cloudformation:PutTypePolicy` | — | none | control |
 | `RecordHandlerProgress` | L0 | — | `cloudformation:RecordHandlerProgress` | — | none | control |
 | `RegisterPublisher` | L0 | — | `cloudformation:RegisterPublisher` | — | none | control |
 | `RegisterType` | L0 | — | `cloudformation:RegisterType` | — | none | control |
@@ -1111,7 +1114,7 @@ DynamoDB Streams — `mcle-svc-aws-dynamodbstreams` — spec `specs/aws/api/dyna
 
 ### aws-ec2
 
-EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-models-aws@b62fee37db08daa9e8155b8217b59c755bf40ea0 @ 2016-11-15), protocol `ec2Query`
+EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-models-aws@2db75858fb106a3570a7f936172e785c7b2f12c1 @ 2016-11-15), protocol `ec2Query`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -3763,7 +3766,7 @@ Simple Email Service — `mcle-svc-aws-ses` — spec `specs/aws/api/ses.json` (s
 
 ### aws-sesv2
 
-Simple Email Service v2 — `mcle-svc-aws-sesv2` — spec `specs/aws/api/sesv2.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2019-09-27), protocol `restJson1`
+Simple Email Service v2 — `mcle-svc-aws-sesv2` — spec `specs/aws/api/sesv2.json` (smithy, aws/api-models-aws@2db75858fb106a3570a7f936172e785c7b2f12c1 @ 2019-09-27), protocol `restJson1`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -3777,6 +3780,7 @@ Simple Email Service v2 — `mcle-svc-aws-sesv2` — spec `specs/aws/api/sesv2.j
 | `CreateCustomVerificationEmailTemplate` | L0 | — | `ses:CreateCustomVerificationEmailTemplate` | — | none | control |
 | `CreateDedicatedIpPool` | L0 | — | `ses:CreateDedicatedIpPool` | — | none | control |
 | `CreateDeliverabilityTestReport` | L0 | — | `ses:CreateDeliverabilityTestReport` | — | none | control |
+| `CreateDnsSetupUrl` | L0 | — | `ses:CreateDnsSetupUrl` | — | none | control |
 | `CreateEmailIdentity` | L2 | ✔ | `ses:CreateEmailIdentity` | custom | none | control |
 | `CreateEmailIdentityPolicy` | L0 | — | `ses:CreateEmailIdentityPolicy` | — | none | control |
 | `CreateEmailTemplate` | L2 | ✔ | `ses:CreateEmailTemplate` | custom | none | control |
@@ -3818,9 +3822,11 @@ Simple Email Service v2 — `mcle-svc-aws-sesv2` — spec `specs/aws/api/sesv2.j
 | `GetEmailIdentityPolicies` | L0 | — | `ses:GetEmailIdentityPolicies` | — | none | control |
 | `GetEmailTemplate` | L2 | ✔ | `ses:GetEmailTemplate` | custom | none | control |
 | `GetExportJob` | L0 | — | `ses:GetExportJob` | — | none | control |
+| `GetHealth` | L0 | — | `ses:GetHealth` | — | none | control |
 | `GetImportJob` | L0 | — | `ses:GetImportJob` | — | none | control |
 | `GetMessageInsights` | L0 | — | `ses:GetMessageInsights` | — | none | control |
 | `GetMultiRegionEndpoint` | L0 | — | `ses:GetMultiRegionEndpoint` | — | none | control |
+| `GetRecommendation` | L0 | — | `ses:GetRecommendation` | — | none | control |
 | `GetReputationEntity` | L0 | — | `ses:GetReputationEntity` | — | none | control |
 | `GetSuppressedDestination` | L2 | ✔ | `ses:GetSuppressedDestination` | custom | none | control |
 | `GetTenant` | L0 | — | `ses:GetTenant` | — | none | control |
@@ -3839,6 +3845,7 @@ Simple Email Service v2 — `mcle-svc-aws-sesv2` — spec `specs/aws/api/sesv2.j
 | `ListExportJobs` | L0 | — | `ses:ListExportJobs` | — | none | control |
 | `ListImportJobs` | L0 | — | `ses:ListImportJobs` | — | none | control |
 | `ListMultiRegionEndpoints` | L0 | — | `ses:ListMultiRegionEndpoints` | — | none | control |
+| `ListRecommendationEvents` | L0 | — | `ses:ListRecommendationEvents` | — | none | control |
 | `ListRecommendations` | L0 | — | `ses:ListRecommendations` | — | none | control |
 | `ListReputationEntities` | L0 | — | `ses:ListReputationEntities` | — | none | control |
 | `ListResourceTenants` | L0 | — | `ses:ListResourceTenants` | — | none | control |
@@ -3884,6 +3891,7 @@ Simple Email Service v2 — `mcle-svc-aws-sesv2` — spec `specs/aws/api/sesv2.j
 | `UpdateCustomVerificationEmailTemplate` | L0 | — | `ses:UpdateCustomVerificationEmailTemplate` | — | none | control |
 | `UpdateEmailIdentityPolicy` | L0 | — | `ses:UpdateEmailIdentityPolicy` | — | none | control |
 | `UpdateEmailTemplate` | L2 | ✔ | `ses:UpdateEmailTemplate` | custom | none | control |
+| `UpdateRecommendation` | L0 | — | `ses:UpdateRecommendation` | — | none | control |
 | `UpdateReputationEntityCustomerManagedStatus` | L0 | — | `ses:UpdateReputationEntityCustomerManagedStatus` | — | none | control |
 | `UpdateReputationEntityPolicy` | L0 | — | `ses:UpdateReputationEntityPolicy` | — | none | control |
 

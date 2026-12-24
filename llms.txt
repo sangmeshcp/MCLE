@@ -26,7 +26,7 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - AppConfig Data (`appconfigdata`): 2 of 2 operations at L2 or above, 0 at L1
 - Application Auto Scaling (`applicationautoscaling`): 12 of 14 operations at L2 or above, 1 at L1
 - Auto Scaling (`autoscaling`): 38 of 68 operations at L2 or above, 0 at L1
-- CloudFormation (`cloudformation`): 23 of 93 operations at L2 or above, 0 at L1
+- CloudFormation (`cloudformation`): 23 of 96 operations at L2 or above, 0 at L1
 - CloudFront (`cloudfront`): 55 of 167 operations at L2 or above, 0 at L1
 - CloudWatch (`cloudwatch`): 15 of 59 operations at L2 or above, 0 at L1
 - DynamoDB Accelerator (`dax`): 20 of 21 operations at L2 or above, 1 at L1
@@ -54,7 +54,7 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - S3 Control (`s3control`): 3 of 97 operations at L2 or above, 0 at L1
 - Secrets Manager (`secretsmanager`): 10 of 26 operations at L2 or above, 3 at L1
 - Simple Email Service (`ses`): 19 of 71 operations at L2 or above, 0 at L1
-- Simple Email Service v2 (`sesv2`): 29 of 119 operations at L2 or above, 0 at L1
+- Simple Email Service v2 (`sesv2`): 29 of 124 operations at L2 or above, 0 at L1
 - Step Functions (`sfn`): 27 of 37 operations at L2 or above, 0 at L1
 - Simple Notification Service (`sns`): 16 of 42 operations at L2 or above, 4 at L1
 - Simple Queue Service (`sqs`): 20 of 23 operations at L2 or above, 0 at L1
