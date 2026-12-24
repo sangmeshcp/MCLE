@@ -346,6 +346,42 @@ impl CliBackend {
             .await
     }
 
+    /// As [`CliBackend::start_local`], with further options that MCLE chose itself. Nothing a
+    /// request sent may be one of them, other than inside a `--x=value` argument.
+    pub async fn start_local_with(
+        &self,
+        spec: &ContainerSpec,
+        options: &[String],
+    ) -> Result<String, String> {
+        let mut all = vec!["--pull=never".to_string()];
+        all.extend_from_slice(options);
+        self.start_env_file(spec, &all).await
+    }
+
+    /// Waits until the container exits and returns its exit code, or -1 if it cannot be known.
+    pub async fn wait(&self, id: &str) -> i32 {
+        Command::new(&self.cli)
+            .args(["wait", id])
+            .stdin(Stdio::null())
+            .kill_on_drop(true)
+            .output()
+            .await
+            .ok()
+            .and_then(|o| String::from_utf8_lossy(&o.stdout).trim().parse().ok())
+            .unwrap_or(-1)
+    }
+
+    /// The container's output as it is written, on the child's stdout and stderr.
+    pub fn follow(&self, id: &str) -> std::io::Result<tokio::process::Child> {
+        Command::new(&self.cli)
+            .args(["logs", "-f", id])
+            .stdin(Stdio::null())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped())
+            .kill_on_drop(true)
+            .spawn()
+    }
+
     /// As [`CliBackend::start`], with the environment on the command line, where other users of
     /// the machine can read it.
     pub async fn start_with_env_arguments(&self, spec: &ContainerSpec) -> Result<String, String> {
