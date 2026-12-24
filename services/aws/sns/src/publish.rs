@@ -17,7 +17,7 @@ fn scope(ctx: &RequestContext) -> (String, String) {
     }
 }
 
-fn invalid(msg: impl Into<String>) -> CloudError {
+pub(crate) fn invalid(msg: impl Into<String>) -> CloudError {
     CloudError::invalid(msg).with_code("InvalidParameter")
 }
 
@@ -32,7 +32,7 @@ fn parse_arn(arn: &str, service: &str) -> Option<(String, String, String)> {
 }
 
 /// Tags as `{Key, Value}` items, from a list or a plain map.
-fn tag_list(v: &Value) -> Vec<Value> {
+pub(crate) fn tag_list(v: &Value) -> Vec<Value> {
     match v {
         Value::Array(items) => items.clone(),
         Value::Object(m) => m
@@ -130,11 +130,11 @@ fn check_policy(policy: &str) -> Result<(), CloudError> {
 }
 
 impl Sns {
-    fn subscriptions(&self, ctx: &RequestContext) -> Vec<CrudRecord> {
+    pub(crate) fn subscriptions(&self, ctx: &RequestContext) -> Vec<CrudRecord> {
         self.generic.engine().list(&ctx.sandbox, SUBSCRIPTION, "")
     }
 
-    fn topic(&self, ctx: &RequestContext, arn: &str) -> Result<CrudRecord, CloudError> {
+    pub(crate) fn topic(&self, ctx: &RequestContext, arn: &str) -> Result<CrudRecord, CloudError> {
         let (account, region, name) =
             parse_arn(arn, "sns").ok_or_else(|| not_found("Topic does not exist"))?;
         self.generic

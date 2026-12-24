@@ -3,6 +3,7 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+use mcle_cloud_azure::global_names;
 use mcle_cloud_azure::shaper::{arm_id, delete_descendants, seed_child};
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
 use mcle_engine_dbserver::{DbServers, Engine, Spec};
@@ -47,6 +48,31 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
         ),
         host: host.clone(),
     })
+}
+
+/// The id of the server a database id is under.
+fn server_of(db: &str) -> String {
+    db.rsplitn(3, '/')
+        .nth(2)
+        .unwrap_or_default()
+        .to_ascii_lowercase()
+}
+
+/// Copies, restores, replicas and elastic pools need data MCLE does not keep.
+fn unsupported_database_options(body: &Value) -> Result<(), CloudError> {
+    let p = &body["properties"];
+    let mode = p["createMode"].as_str().unwrap_or("Default");
+    let option = if !mode.eq_ignore_ascii_case("Default") {
+        "createMode"
+    } else if !p["elasticPoolId"].is_null() {
+        "elasticPoolId"
+    } else {
+        return Ok(());
+    };
+    Err(CloudError::invalid(format!(
+        "MCLE does not support the database property '{option}'."
+    ))
+    .with_code("InvalidParameterValue"))
 }
 
 /// The policies every database has from the moment it exists.
@@ -130,6 +156,26 @@ impl ServiceFacade for Sql {
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
         let id = arm_id(&input.path);
         let db = id.rsplit_once('/').map(|(d, _)| d).unwrap_or_default();
+        if meta.name == "Servers_CheckNameAvailability" {
+            let name = input.body["name"].as_str().unwrap_or_default();
+            let lower = !name.chars().any(|c| c.is_ascii_uppercase());
+            let mut out = json!({"name": name, "available": true});
+            if !(lower && global_names::valid_label(name, 1, 63, false)) {
+                out["available"] = json!(false);
+                out["reason"] = json!("Invalid");
+                out["message"] = json!(format!("'{name}' is not a valid server name."));
+            } else if !global_names::available(
+                self.generic.engine(),
+                &ctx.sandbox,
+                "Microsoft.Sql/servers",
+                name,
+            ) {
+                out["available"] = json!(false);
+                out["reason"] = json!("AlreadyExists");
+                out["message"] = json!(format!("The server name '{name}' is already in use."));
+            }
+            return Ok(OpOutput::json(out));
+        }
         match meta.name {
             "Databases_Pause" => return Ok(OpOutput::json(self.set_status(ctx, db, "Paused")?)),
             "Databases_Resume" => return Ok(OpOutput::json(self.set_status(ctx, db, "Online")?)),
@@ -141,6 +187,16 @@ impl ServiceFacade for Sql {
         let engine = self.generic.engine();
         let sb = &ctx.sandbox;
         let previous = engine.get(sb, DB, &id.to_ascii_lowercase());
+        if binding.resource == DB && matches!(binding.verb, CrudVerb::Upsert | CrudVerb::Update) {
+            unsupported_database_options(&input.body)?;
+            if engine.get(sb, SERVER, &server_of(&id)).is_none() {
+                return Err(CloudError::not_found(format!(
+                    "The requested resource of type 'Microsoft.Sql/servers' with name '{}' was not found.",
+                    server_of(&id).rsplit('/').next().unwrap_or_default()
+                ))
+                .with_code("ResourceNotFound"));
+            }
+        }
         let mut out = self.generic.serve(ctx, meta, input).await?;
         match (binding.resource, binding.verb) {
             (SERVER, CrudVerb::Upsert | CrudVerb::Update) => {
@@ -187,6 +243,12 @@ impl ServiceFacade for Sql {
                         .unwrap_or_default()
                 };
                 let p = &mut body["properties"];
+                if let Some(known) = previous
+                    .as_ref()
+                    .map(|r| &r.body["properties"]["databaseId"])
+                {
+                    p["databaseId"] = known.clone();
+                }
                 if p["databaseId"].is_null() {
                     p["databaseId"] = json!(self.host.ids.uuid().to_string());
                 }

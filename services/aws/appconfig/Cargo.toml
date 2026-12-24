@@ -8,6 +8,7 @@ publish.workspace = true
 
 [dependencies]
 async-trait.workspace = true
+mcle-cloud-aws.workspace = true
 mcle-engine-crud.workspace = true
 mcle-engine-config.workspace = true
 mcle-engine-secrets.workspace = true

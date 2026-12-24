@@ -17,6 +17,8 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
   JUnit 5 extension, an xUnit fixture, and Jest, Vitest and `node:test` hooks, with sandboxes,
   inspection, faults, the clock and `assertNoGaps`, and Testcontainers support in separate
   packages. Not published yet; see [Test libraries](docs/test-libraries.md).
+- Azure Blob storage: **Create Container**, Delete Container, Get Container Properties and Set
+  Container Metadata on the data plane.
 - **Amazon Cognito user pools** (RFC 0010): pools, app clients, groups and admin operations;
   sign-up and confirmation with codes captured in the mailbox; password, SRP, refresh and TOTP
   sign-in; Lambda triggers; the `/oauth2/*`, `/login` and JWKS endpoints. Tokens are RS256 and
@@ -67,6 +69,21 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Changed
 
+- Secret Manager secrets now expire at `expireTime`/`ttl`; `replication` is refused for regional
+  secrets; `rotation`, `topics`, list filters and a patch without
+  `updateMask` are refused instead of ignored.
+- Azure SQL databases now need an existing server, keep their `databaseId` across updates, and
+  refuse `createMode` and `elasticPoolId`.
+- Azure resource and resource group lists honour `$filter` (`eq` terms on name, location, resource
+  type, group and tags) and `$top`; other filters are refused instead of ignored.
+- Azure Queue and Table service properties and stored access policies are now kept (up to five
+  policies) instead of being ignored.
+- SNS topics behave as in AWS: creating one again returns it (or fails if its attributes or
+  tags differ), names are validated, deleting a missing topic succeeds, `ListTopics` pages at
+  100 and subscription counts are real. Secrets Manager rejects a malformed resource policy and
+  `GetResourcePolicy` returns the secret's ARN and name.
+- `POST /_mcle/clock/advance` with a non-zero `ms` now answers `409` when the instance uses the
+  real clock, instead of `200` without advancing. `{"ms": 0}` still reads the time.
 - Azure access tokens and Google ID tokens are now RS256-signed (they were `alg: none`). Claims
   are unchanged. Entra serves the keys at `/{tenant}/discovery/v2.0/keys`; Google's are at
   `/oauth2/v3/certs`. Keys are generated on first use and do not survive a restart.
@@ -93,6 +110,20 @@ These are stricter under `--iam enforce`:
 ### Fixed
 
 - Cloud Storage `buckets.delete` honours `ifMetagenerationMatch` and `ifMetagenerationNotMatch`.
+- Unsigned Google requests under `/v1/organizations` and `/v1/folders` (and their `v2`, `v3`
+  forms) are no longer treated as S3 requests.
+- Under `--iam enforce`, the SES v1 template operations now need `Resource: "*"`, as in AWS,
+  including `GetTemplate`, `DeleteTemplate` and `TestRenderTemplate`.
+- Event Grid topic names are unique per region: a second topic of the same name in a region is
+  refused, and publishing reaches the topic of the region in the host name.
+- Azure name availability checks now answer for SQL servers, Redis, Service Bus, PostgreSQL
+  flexible servers and API Management.
+- ECR `DescribeRepositories` now honours `repositoryNames` and returns
+  `RepositoryNotFoundException` for an unknown one.
+- A Lambda SQS event source mapping now reads its queue as the function's execution role instead
+  of anonymously, so `--iam enforce` applies to it. `LastProcessingResult` reports a failure.
+- AWS tag calls made with the ARN of another region or account now fail as not found instead of
+  changing the local resource of the same name.
 - Request logs, explain output and fault rules see the resource of an operation that hands over a
   role, not a `passing …` string.
 - An S3 key holding `|` is judged as that key.

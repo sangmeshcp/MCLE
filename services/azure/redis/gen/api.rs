@@ -204,7 +204,7 @@ pub trait Api: Send + Sync {
     async fn redis_check_name_availability(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<CheckNameAvailabilityParameters>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -513,7 +513,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::REDIS_CHECK_NAME_AVAILABILITY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CheckNameAvailabilityParameters = decode(&input.body)?;
             encode(
                 api.redis_check_name_availability(ctx, Request { body, raw: input })
                     .await?,

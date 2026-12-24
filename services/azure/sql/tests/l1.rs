@@ -22,6 +22,8 @@ async fn databases_and_policies() {
         )
     })
     .await;
+    let server = call(&s, "PUT", SRV, json!({"location": "eastus"})).await;
+    assert!(server.status < 300, "server: {}", server.status);
     let db = format!("{SRV}/databases/db1");
     let r = call(
         &s,

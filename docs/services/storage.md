@@ -20,6 +20,9 @@ rules apply. See [0023](../decisions/0023-object-engine.md).
 - Copies, including S3 `UploadPartCopy`, Blob copy operations, and Cloud Storage `compose`
   and `rewrite`; OCI `RenameObject`.
 - Object metadata, tags and content headers.
+- Blob containers created, read, given metadata and deleted through the data plane are the ones
+  the management plane lists. Anonymous public access, encryption scopes and container leases
+  are refused.
 
 ## Cloud Storage over gRPC
 
@@ -50,4 +53,5 @@ endpoint variables each SDK reads; see [Getting started](../getting-started.md).
 
 Lifecycle rules run against the emulator clock each time the bucket is used. To test them,
 start with `--clock fixed:<time>` and move time forward with `POST /_mcle/clock/advance`.
+With the real clock that call is refused with `409`; `{"ms": 0}` reads the current time on either.
 See [0027](../decisions/0027-object-events-lifecycle.md).

@@ -91,8 +91,8 @@ crud = "function:update"
 level = "L2"
 
 [ops.GetFunctionCodeSigningConfig]
+level = "L2"
 crud = "function:read"
-level = "L1"
 
 [ops.GetFunctionConcurrency]
 custom = true

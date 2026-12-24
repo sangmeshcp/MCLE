@@ -56,21 +56,25 @@ custom = true
 iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/write"
 custom = true
 resource = "template:{host}/{containerName}"
+level = "L2"
 
 [ops.Container_GetProperties]
 iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/read"
 custom = true
 resource = "template:{host}/{containerName}"
+level = "L2"
 
 [ops.Container_Delete]
 iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/delete"
 custom = true
 resource = "template:{host}/{containerName}"
+level = "L2"
 
 [ops.Container_SetMetadata]
 iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/write"
 custom = true
 resource = "template:{host}/{containerName}"
+level = "L2"
 
 [ops.Container_GetAccessPolicy]
 iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/read"

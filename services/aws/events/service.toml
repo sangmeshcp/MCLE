@@ -171,7 +171,7 @@ path = "/_mcle/events/invoke-api-destination"
 iam_action = "events:InvokeApiDestination"
 
 [ops.InvokeApiDestination]
+level = "L2"
 custom = true
-level = "L1"
 plane = "data"
 resource = "body:ApiDestinationArn"

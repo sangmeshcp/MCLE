@@ -1,4 +1,5 @@
 # verifies(L2): aws/iam: PutUserPolicy
+# verifies(L2): aws/iam: PassRole
 """Handing a role to a service needs iam:PassRole on that role, and requests AWS asks more than one
 permission for need each of them."""
 import json

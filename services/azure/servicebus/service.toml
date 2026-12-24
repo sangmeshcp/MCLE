@@ -184,3 +184,7 @@ level = "L2"
 level = "L0"
 [ops.DisasterRecoveryConfigs_ListAuthorizationRules]
 level = "L0"
+
+[ops.Namespaces_CheckNameAvailability]
+custom = true
+level = "L2"

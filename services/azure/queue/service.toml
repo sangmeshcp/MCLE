@@ -74,18 +74,22 @@ custom = true
 level = "L2"
 
 [ops.Queue_GetAccessPolicy]
+level = "L2"
 iam_action = "Microsoft.Storage/storageAccounts/queueServices/queues/read"
 custom = true
 
 [ops.Queue_SetAccessPolicy]
+level = "L2"
 iam_action = "Microsoft.Storage/storageAccounts/queueServices/queues/write"
 custom = true
 
 [ops.Service_GetProperties]
+level = "L2"
 iam_action = "Microsoft.Storage/storageAccounts/queueServices/read"
 custom = true
 
 [ops.Service_SetProperties]
+level = "L2"
 iam_action = "Microsoft.Storage/storageAccounts/queueServices/write"
 custom = true
 

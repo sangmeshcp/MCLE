@@ -127,8 +127,8 @@ pub trait Api: Send + Sync {
     async fn namespaces_check_name_availability(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CheckNameAvailability>,
+    ) -> Result<CheckNameAvailabilityResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn namespaces_create_or_update(
@@ -648,7 +648,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::NAMESPACES_CHECK_NAME_AVAILABILITY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CheckNameAvailability = decode(&input.body)?;
             encode(
                 api.namespaces_check_name_availability(ctx, Request { body, raw: input })
                     .await?,

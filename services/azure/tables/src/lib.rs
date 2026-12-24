@@ -5,6 +5,7 @@ mod filter;
 pub mod gen;
 
 use base64::Engine as _;
+use mcle_cloud_azure::storage_props::{merge_properties, signed_identifiers};
 use mcle_engine_crud::CrudEngine;
 use mcle_engine_kvdoc::{Change, Key, KvdocEngine, Record, Write, WriteError};
 use mcle_sdk::{
@@ -64,6 +65,28 @@ fn not_found() -> Fail {
 
 fn table_not_found() -> Fail {
     fail(404, "TableNotFound", "The table specified does not exist.")
+}
+
+const PROPERTIES: &str = "azure-table-service-properties";
+const ACL: &str = "azure-table-acl";
+const DEFAULT_PROPERTIES: &str = "<?xml version=\"1.0\" encoding=\"utf-8\"?><StorageServiceProperties><Logging><Version>1.0</Version><Delete>false</Delete><Read>false</Read><Write>false</Write><RetentionPolicy><Enabled>false</Enabled></RetentionPolicy></Logging><HourMetrics><Version>1.0</Version><Enabled>false</Enabled><RetentionPolicy><Enabled>false</Enabled></RetentionPolicy></HourMetrics><MinuteMetrics><Version>1.0</Version><Enabled>false</Enabled><RetentionPolicy><Enabled>false</Enabled></RetentionPolicy></MinuteMetrics><Cors /></StorageServiceProperties>";
+
+fn bad_xml() -> Fail {
+    fail(
+        400,
+        "InvalidXmlDocument",
+        "XML specified is not syntactically valid.",
+    )
+}
+
+/// A complete XML document, declaration included.
+fn document(data: &str) -> OpOutput {
+    let mut out = OpOutput::empty(200);
+    out.body = Body::Text {
+        content_type: "application/xml".into(),
+        data: data.into(),
+    };
+    out
 }
 
 fn bad(message: impl Into<String>) -> Fail {
@@ -419,9 +442,25 @@ impl Tables {
             .is_some_and(|p| p.contains("return-no-content"));
         match op {
             "Service_GetProperties" => {
-                return Ok(xml("<StorageServiceProperties><Logging><Version>1.0</Version><Delete>false</Delete><Read>false</Read><Write>false</Write><RetentionPolicy><Enabled>false</Enabled></RetentionPolicy></Logging><HourMetrics><Version>1.0</Version><Enabled>false</Enabled><RetentionPolicy><Enabled>false</Enabled></RetentionPolicy></HourMetrics><MinuteMetrics><Version>1.0</Version><Enabled>false</Enabled><RetentionPolicy><Enabled>false</Enabled></RetentionPolicy></MinuteMetrics><Cors /></StorageServiceProperties>"));
+                let stored = self
+                    .host
+                    .state
+                    .get(PROPERTIES, sb, &account.to_ascii_lowercase());
+                let body = stored.as_ref().and_then(Value::as_str);
+                return Ok(document(body.unwrap_or(DEFAULT_PROPERTIES)));
             }
-            "Service_SetProperties" => return Ok(OpOutput::empty(202)),
+            "Service_SetProperties" => {
+                let update = String::from_utf8_lossy(&input.raw);
+                if !update.contains("<StorageServiceProperties") {
+                    return Err(bad_xml());
+                }
+                let id = account.to_ascii_lowercase();
+                let stored = self.host.state.get(PROPERTIES, sb, &id);
+                let previous = stored.as_ref().and_then(Value::as_str);
+                let merged = merge_properties(previous.unwrap_or(DEFAULT_PROPERTIES), &update);
+                self.host.state.put(PROPERTIES, sb, &id, json!(merged));
+                return Ok(OpOutput::empty(202));
+            }
             "Service_GetStatistics" => {
                 return Ok(xml("<StorageServiceStats><GeoReplication><Status>live</Status><LastSyncTime /></GeoReplication></StorageServiceStats>"));
             }
@@ -489,7 +528,9 @@ impl Tables {
                         }],
                     )
                     .map_err(Self::write_error)?;
-                self.kv.drop_container(sb, &Self::container(&account, name));
+                let container = Self::container(&account, name);
+                self.host.state.delete(ACL, sb, &container);
+                self.kv.drop_container(sb, &container);
                 return Ok(OpOutput::empty(204));
             }
             _ => {}
@@ -513,8 +554,19 @@ impl Tables {
         let table = trec.doc["TableName"].as_str().unwrap_or(&table).to_string();
         let container = Self::container(&account, &table);
         match (op, keys) {
-            ("Table_GetAccessPolicy", _) => Ok(xml("<SignedIdentifiers />")),
-            ("Table_SetAccessPolicy", _) => Ok(OpOutput::empty(204)),
+            ("Table_GetAccessPolicy", _) => {
+                let stored = self.host.state.get(ACL, sb, &container);
+                let ids = stored.as_ref().and_then(Value::as_str).unwrap_or_default();
+                Ok(xml(&format!(
+                    "<SignedIdentifiers>{ids}</SignedIdentifiers>"
+                )))
+            }
+            ("Table_SetAccessPolicy", _) => {
+                let ids =
+                    signed_identifiers(&String::from_utf8_lossy(&input.raw)).ok_or_else(bad_xml)?;
+                self.host.state.put(ACL, sb, &container, json!(ids));
+                Ok(OpOutput::empty(204))
+            }
             ("Table_QueryEntities", _) | ("Table_QueryEntityWithPartitionAndRowKey", None) => {
                 self.query_entities(sb, &account, &table, &container, input, &accept)
             }
