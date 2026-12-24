@@ -137,7 +137,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Service Networking](#gcp-servicenetworking) | T1 | custom | 29 | 24 | 0 | 5 | 0 | 29/29 |
 | gcp | [Service Usage](#gcp-serviceusage) | T1 | custom | 10 | 4 | 0 | 6 | 0 | 10/10 |
 | gcp | [Cloud SQL](#gcp-sql) | T0 | custom | 92 | 71 | 0 | 21 | 0 | 92/92 |
-| gcp | [Cloud Storage](#gcp-storage) | T0 | custom | 89 | 64 | 0 | 25 | 0 | 89/89 |
+| gcp | [Cloud Storage](#gcp-storage) | T0 | custom | 90 | 65 | 0 | 25 | 0 | 90/90 |
 | gcp | [Security Token Service (workload identity federation)](#gcp-sts) | T0 | custom | 5 | 4 | 0 | 1 | 0 | 5/5 |
 | gcp | [Serverless VPC Access](#gcp-vpcaccess) | T1 | custom | 8 | 3 | 0 | 5 | 0 | 8/8 |
 | gcp | [Workflow Executions](#gcp-workflowexecutions) | T1 | custom | 10 | 6 | 0 | 4 | 0 | 10/10 |
@@ -10125,6 +10125,7 @@ Cloud Storage — `mcle-svc-gcp-storage` — spec `specs/gcp/api/storage.v1.json
 | `folders.insert` | L0 | — | `storage.insert` | — | none | control |
 | `folders.list` | L0 | — | `storage.list` | — | none | control |
 | `folders.rename` | L0 | — | `storage.rename` | — | none | control |
+| `grpc.delegate` | L0 | — | `none:delegated` | — | none | control |
 | `managedFolders.delete` | L0 | — | `storage.managedFolders.delete` | — | none | control |
 | `managedFolders.get` | L0 | — | `storage.managedFolders.get` | — | none | control |
 | `managedFolders.getIamPolicy` | L0 | — | `storage.managedFolders.getIamPolicy` | — | none | control |

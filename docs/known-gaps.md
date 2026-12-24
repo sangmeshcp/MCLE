@@ -14,7 +14,7 @@ This page cannot list everything that is missing:
 |---|---|---|---|---|
 | AWS | 51 | 4226 | 2945 | 14 |
 | Azure | 42 | 2154 | 1409 | 112 |
-| Google Cloud | 39 | 2726 | 2200 | 45 |
+| Google Cloud | 39 | 2727 | 2201 | 45 |
 | Oracle Cloud | 28 | 487 | 1 | 15 |
 | IBM Cloud | 27 | 446 | 0 | 96 |
 
@@ -655,7 +655,12 @@ This page cannot list everything that is missing:
 
 ### Cloud Storage (`gcp/storage`)
 
-**L0** (64): `anywhereCaches.disable`, `anywhereCaches.get`, `anywhereCaches.insert`, `anywhereCaches.list`, `anywhereCaches.resume`, `anywhereCaches.update`, `bucketAccessControls.delete`, `bucketAccessControls.get`, `bucketAccessControls.insert`, `bucketAccessControls.list`, `bucketAccessControls.patch`, `bucketAccessControls.update`, `buckets.getStorageLayout`, `buckets.lockRetentionPolicy`, `buckets.operations.advanceRelocateBucket`, `buckets.operations.cancel`, `buckets.operations.get`, `buckets.operations.list`, `buckets.relocate`, `buckets.restore`, `defaultObjectAccessControls.delete`, `defaultObjectAccessControls.get`, `defaultObjectAccessControls.insert`, `defaultObjectAccessControls.list`, `defaultObjectAccessControls.patch`, `defaultObjectAccessControls.update`, `folders.delete`, `folders.deleteRecursive`, `folders.get`, `folders.insert`, `folders.list`, `folders.rename`, `managedFolders.delete`, `managedFolders.get`, `managedFolders.getIamPolicy`, `managedFolders.insert`, `managedFolders.list`, `managedFolders.setIamPolicy`, `managedFolders.testIamPermissions`, `managedFolders.update`, `objectAccessControls.delete`, `objectAccessControls.get`, `objectAccessControls.insert`, `objectAccessControls.list`, `objectAccessControls.patch`, `objectAccessControls.update`, `objects.bulkRestore`, `objects.getIamPolicy`, `objects.move`, `objects.restore`, `objects.setIamPolicy`, `objects.testIamPermissions`, `objects.viewFullContext`, `projects.hmacKeys.create`, `projects.hmacKeys.delete`, `projects.hmacKeys.get`, `projects.hmacKeys.list`, `projects.hmacKeys.update`, `projects.serviceAccount.get`, `rapidCaches.disable`, `rapidCaches.get`, `rapidCaches.insert`, `rapidCaches.list`, `rapidCaches.update`
+**L0** (65): `anywhereCaches.disable`, `anywhereCaches.get`, `anywhereCaches.insert`, `anywhereCaches.list`, `anywhereCaches.resume`, `anywhereCaches.update`, `bucketAccessControls.delete`, `bucketAccessControls.get`, `bucketAccessControls.insert`, `bucketAccessControls.list`, `bucketAccessControls.patch`, `bucketAccessControls.update`, `buckets.getStorageLayout`, `buckets.lockRetentionPolicy`, `buckets.operations.advanceRelocateBucket`, `buckets.operations.cancel`, `buckets.operations.get`, `buckets.operations.list`, `buckets.relocate`, `buckets.restore`, `defaultObjectAccessControls.delete`, `defaultObjectAccessControls.get`, `defaultObjectAccessControls.insert`, `defaultObjectAccessControls.list`, `defaultObjectAccessControls.patch`, `defaultObjectAccessControls.update`, `folders.delete`, `folders.deleteRecursive`, `folders.get`, `folders.insert`, `folders.list`, `folders.rename`, `grpc.delegate`, `managedFolders.delete`, `managedFolders.get`, `managedFolders.getIamPolicy`, `managedFolders.insert`, `managedFolders.list`, `managedFolders.setIamPolicy`, `managedFolders.testIamPermissions`, `managedFolders.update`, `objectAccessControls.delete`, `objectAccessControls.get`, `objectAccessControls.insert`, `objectAccessControls.list`, `objectAccessControls.patch`, `objectAccessControls.update`, `objects.bulkRestore`, `objects.getIamPolicy`, `objects.move`, `objects.restore`, `objects.setIamPolicy`, `objects.testIamPermissions`, `objects.viewFullContext`, `projects.hmacKeys.create`, `projects.hmacKeys.delete`, `projects.hmacKeys.get`, `projects.hmacKeys.list`, `projects.hmacKeys.update`, `projects.serviceAccount.get`, `rapidCaches.disable`, `rapidCaches.get`, `rapidCaches.insert`, `rapidCaches.list`, `rapidCaches.update`
+
+**Known differences**
+
+- gRPC (google.storage.v2): no MoveObject, RestoreObject or LockBucketRetentionPolicy, no appendable objects, object ACLs, KMS or customer-supplied keys, and no soft delete
+- gRPC: QueryWriteStatus on a resumable upload already finalized answers NOT_FOUND; write chunks need not be multiples of 256 KiB
 
 ### Security Token Service (workload identity federation) (`gcp/sts`)
 

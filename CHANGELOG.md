@@ -9,6 +9,10 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Added
 
+- **Cloud Storage over gRPC**: `google.storage.v2.Storage`, sharing state, IAM, faults,
+  notifications and coverage with the JSON API, including resumable and bidirectional streams.
+  `mcle env` sets `STORAGE_EMULATOR_HOST_GRPC` for the Go client. See
+  [decision 0057](docs/decisions/0057-storage-grpc.md).
 - **Amazon Cognito user pools** (RFC 0010): pools, app clients, groups and admin operations;
   sign-up and confirmation with codes captured in the mailbox; password, SRP, refresh and TOTP
   sign-in; Lambda triggers; the `/oauth2/*`, `/login` and JWKS endpoints. Tokens are RS256 and
@@ -65,6 +69,9 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 These are stricter under `--iam enforce`:
 
+- Cloud Storage `objects.copy`, `rewrite` and `compose` are judged on the destination object's
+  name and need `storage.objects.create` there and `storage.objects.get` on each source. They
+  were judged on the project, and reading the source was not checked.
 - `iam:PassRole` is checked for roles nested in a request: ECS `RunTask` and `StartTask`
   overrides, EventBridge `PutTargets`, EC2 instance profiles (`RunInstances`, launch templates,
   profile associations) and the roles named by AppConfig monitors, Auto Scaling lifecycle hooks,
@@ -81,6 +88,7 @@ These are stricter under `--iam enforce`:
 
 ### Fixed
 
+- Cloud Storage `buckets.delete` honours `ifMetagenerationMatch` and `ifMetagenerationNotMatch`.
 - Request logs, explain output and fault rules see the resource of an operation that hands over a
   role, not a `passing …` string.
 - An S3 key holding `|` is judged as that key.

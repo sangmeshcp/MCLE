@@ -299,6 +299,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn grpc_delegate(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn managed_folders_delete(
         &self,
         ctx: &RequestContext,
@@ -930,6 +937,10 @@ pub async fn dispatch<A: Api + ?Sized>(
                 api.folders_rename(ctx, Request { body, raw: input })
                     .await?,
             )
+        }
+        super::op::GRPC_DELEGATE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.grpc_delegate(ctx, Request { body, raw: input }).await?)
         }
         super::op::MANAGED_FOLDERS_DELETE => {
             let body: serde_json::Value = decode(&input.body)?;

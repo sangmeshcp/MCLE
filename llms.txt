@@ -152,7 +152,7 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - Service Networking (`servicenetworking`): 5 of 29 operations at L2 or above, 0 at L1
 - Service Usage (`serviceusage`): 6 of 10 operations at L2 or above, 0 at L1
 - Cloud SQL (`sql`): 21 of 92 operations at L2 or above, 0 at L1
-- Cloud Storage (`storage`): 25 of 89 operations at L2 or above, 0 at L1
+- Cloud Storage (`storage`): 25 of 90 operations at L2 or above, 0 at L1
 - Security Token Service (workload identity federation) (`sts`): 1 of 5 operations at L2 or above, 0 at L1
 - Serverless VPC Access (`vpcaccess`): 5 of 8 operations at L2 or above, 0 at L1
 - Workflow Executions (`workflowexecutions`): 4 of 10 operations at L2 or above, 0 at L1

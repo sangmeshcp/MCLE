@@ -1,8 +1,10 @@
 #![forbid(unsafe_code)]
 
+mod convert;
 mod events;
 #[path = "../gen/mod.rs"]
 pub mod gen;
+mod grpc;
 mod objects;
 
 use mcle_cloud_gcp::{iam, ts};
@@ -10,8 +12,8 @@ use mcle_engine_crud::CrudEngine;
 use mcle_sdk::crud::{CrudRecord, CrudTarget};
 use mcle_sdk::error::ErrorKind;
 use mcle_sdk::{
-    CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
-    ServiceFacade, ServiceManifest,
+    CloudAdapter, CloudError, Host, MessageSink, MessageSource, OpId, OpInput, OpMeta, OpOutput,
+    RequestContext, RouteTable, ServiceFacade, ServiceManifest, StreamOp,
 };
 use serde_json::{json, Value};
 use std::sync::Arc;
@@ -328,6 +330,7 @@ impl Storage {
             }
             "buckets.delete" => {
                 let rec = self.bucket(ctx, &bucket)?;
+                check_metageneration(input, &rec.body)?;
                 let ob = self.object_bucket(ctx, &bucket)?;
                 if !self.objects.is_empty(ctx, &ob) {
                     return Err(error(
@@ -500,5 +503,19 @@ impl ServiceFacade for Storage {
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
         self.handle(ctx, meta.name, &input)
+    }
+
+    fn stream_ops(&self) -> &'static [StreamOp] {
+        grpc::STREAMS
+    }
+
+    async fn dispatch_stream(
+        &self,
+        ctx: &RequestContext,
+        _op: OpId,
+        input: &mut dyn MessageSource,
+        output: &mut dyn MessageSink,
+    ) -> Result<(), CloudError> {
+        self.grpc(ctx, input, output).await
     }
 }
