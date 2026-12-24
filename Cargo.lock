@@ -3900,12 +3900,15 @@ version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-gcp",
+ "mcle-engine-compute",
  "mcle-engine-crud",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
  "serde_json",
+ "time",
  "tokio",
+ "tracing",
 ]
 
 [[package]]

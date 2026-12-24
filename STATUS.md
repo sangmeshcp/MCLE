@@ -133,7 +133,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Parameter Manager](#gcp-parametermanager) | T0 | custom | 24 | 13 | 0 | 11 | 0 | 24/24 |
 | gcp | [Pub/Sub](#gcp-pubsub) | T0 | custom | 47 | 25 | 0 | 22 | 0 | 47/47 |
 | gcp | [Memorystore for Redis](#gcp-redis) | T0 | custom | 47 | 41 | 0 | 6 | 0 | 47/47 |
-| gcp | [Cloud Run](#gcp-run) | T0 | custom | 60 | 52 | 0 | 8 | 0 | 60/60 |
+| gcp | [Cloud Run](#gcp-run) | T0 | custom | 70 | 39 | 0 | 31 | 0 | 70/70 |
 | gcp | [Cloud Run Admin API v1](#gcp-runv1) | T0 | custom | 76 | 73 | 0 | 3 | 0 | 76/76 |
 | gcp | [Secret Manager](#gcp-secretmanager) | T0 | custom | 45 | 15 | 1 | 29 | 0 | 45/45 |
 | gcp | [Service Networking](#gcp-servicenetworking) | T1 | custom | 29 | 24 | 0 | 5 | 0 | 29/29 |
@@ -9851,6 +9851,16 @@ Cloud Run — `mcle-svc-gcp-run` — spec `specs/gcp/api/run.v2.json` (discovery
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
+| `invoke.delete` | L2 | ✔ | `run.routes.invoke` | custom | none | data |
+| `invoke.deleteRoot` | L2 | ✔ | `run.routes.invoke` | custom | none | data |
+| `invoke.get` | L2 | ✔ | `run.routes.invoke` | custom | none | data |
+| `invoke.getRoot` | L2 | ✔ | `run.routes.invoke` | custom | none | data |
+| `invoke.patch` | L2 | ✔ | `run.routes.invoke` | custom | none | data |
+| `invoke.patchRoot` | L2 | ✔ | `run.routes.invoke` | custom | none | data |
+| `invoke.post` | L2 | ✔ | `run.routes.invoke` | custom | none | data |
+| `invoke.postRoot` | L2 | ✔ | `run.routes.invoke` | custom | none | data |
+| `invoke.put` | L2 | ✔ | `run.routes.invoke` | custom | none | data |
+| `invoke.putRoot` | L2 | ✔ | `run.routes.invoke` | custom | none | data |
 | `projects.locations.builds.submit` | L0 | — | `run.builds.submit` | — | none | control |
 | `projects.locations.exportImage` | L0 | — | `run.exportImage` | — | none | control |
 | `projects.locations.exportImageMetadata` | L0 | — | `run.exportImageMetadata` | — | none | control |
@@ -9866,22 +9876,22 @@ Cloud Run — `mcle-svc-gcp-run` — spec `specs/gcp/api/run.v2.json` (discovery
 | `projects.locations.instances.start` | L0 | — | `run.instances.start` | — | none | control |
 | `projects.locations.instances.stop` | L0 | — | `run.instances.stop` | — | none | control |
 | `projects.locations.instances.testIamPermissions` | L0 | — | `run.instances.testIamPermissions` | — | none | control |
-| `projects.locations.jobs.create` | L0 | — | `run.jobs.create` | — | none | control |
-| `projects.locations.jobs.delete` | L0 | — | `run.jobs.delete` | — | none | control |
-| `projects.locations.jobs.executions.cancel` | L0 | — | `run.executions.cancel` | — | none | control |
-| `projects.locations.jobs.executions.delete` | L0 | — | `run.executions.delete` | — | none | control |
+| `projects.locations.jobs.create` | L2 | ✔ | `run.jobs.create` | job:Create | none | control |
+| `projects.locations.jobs.delete` | L2 | ✔ | `run.jobs.delete` | job:Delete | none | control |
+| `projects.locations.jobs.executions.cancel` | L2 | ✔ | `run.executions.cancel` | custom | none | control |
+| `projects.locations.jobs.executions.delete` | L2 | ✔ | `run.executions.delete` | custom | none | control |
 | `projects.locations.jobs.executions.exportStatus` | L0 | — | `run.executions.exportStatus` | — | none | control |
-| `projects.locations.jobs.executions.get` | L0 | — | `run.executions.get` | — | none | control |
-| `projects.locations.jobs.executions.list` | L0 | — | `run.executions.list` | — | none | control |
+| `projects.locations.jobs.executions.get` | L2 | ✔ | `run.executions.get` | custom | none | control |
+| `projects.locations.jobs.executions.list` | L2 | ✔ | `run.executions.list` | custom | none | control |
 | `projects.locations.jobs.executions.tasks.get` | L0 | — | `run.tasks.get` | — | none | control |
 | `projects.locations.jobs.executions.tasks.list` | L0 | — | `run.tasks.list` | — | none | control |
-| `projects.locations.jobs.get` | L0 | — | `run.jobs.get` | — | none | control |
-| `projects.locations.jobs.getIamPolicy` | L0 | — | `run.jobs.getIamPolicy` | — | none | control |
-| `projects.locations.jobs.list` | L0 | — | `run.jobs.list` | — | none | control |
-| `projects.locations.jobs.patch` | L0 | — | `run.jobs.update` | — | none | control |
-| `projects.locations.jobs.run` | L0 | — | `run.jobs.run` | — | none | control |
-| `projects.locations.jobs.setIamPolicy` | L0 | — | `run.jobs.setIamPolicy` | — | none | control |
-| `projects.locations.jobs.testIamPermissions` | L0 | — | `run.jobs.testIamPermissions` | — | none | control |
+| `projects.locations.jobs.get` | L2 | ✔ | `run.jobs.get` | job:Read | none | control |
+| `projects.locations.jobs.getIamPolicy` | L2 | ✔ | `run.jobs.getIamPolicy` | custom | none | control |
+| `projects.locations.jobs.list` | L2 | ✔ | `run.jobs.list` | job:List | none | control |
+| `projects.locations.jobs.patch` | L2 | ✔ | `run.jobs.update` | job:Update | none | control |
+| `projects.locations.jobs.run` | L2 | ✔ | `run.jobs.run` | custom | none | control |
+| `projects.locations.jobs.setIamPolicy` | L2 | ✔ | `run.jobs.setIamPolicy` | custom | none | control |
+| `projects.locations.jobs.testIamPermissions` | L2 | ✔ | `none:testIamPermissions` | custom | none | control |
 | `projects.locations.operations.delete` | L0 | — | `run.operations.delete` | — | none | control |
 | `projects.locations.operations.get` | L0 | — | `run.operations.get` | — | none | control |
 | `projects.locations.operations.list` | L0 | — | `run.operations.list` | — | none | control |

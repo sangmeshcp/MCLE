@@ -148,7 +148,7 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - Parameter Manager (`parametermanager`): 11 of 24 operations at L2 or above, 0 at L1
 - Pub/Sub (`pubsub`): 22 of 47 operations at L2 or above, 0 at L1
 - Memorystore for Redis (`redis`): 6 of 47 operations at L2 or above, 0 at L1
-- Cloud Run (`run`): 8 of 60 operations at L2 or above, 0 at L1
+- Cloud Run (`run`): 31 of 70 operations at L2 or above, 0 at L1
 - Cloud Run Admin API v1 (`runv1`): 3 of 76 operations at L2 or above, 0 at L1
 - Secret Manager (`secretmanager`): 29 of 45 operations at L2 or above, 1 at L1
 - Service Networking (`servicenetworking`): 5 of 29 operations at L2 or above, 0 at L1

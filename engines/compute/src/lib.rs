@@ -7,6 +7,7 @@
 //! marker the engine writes for it in the state store, so a reset or a sandbox that expires
 //! takes its containers with it.
 
+pub mod app;
 pub mod ingress;
 
 use bytes::Bytes;
