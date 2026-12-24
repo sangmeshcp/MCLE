@@ -13,8 +13,7 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
   (`awslogs`, task role credentials, `iam:PassRole`, ALB target groups), Cloud Run services and
   jobs, Azure Container Apps, IBM Code Engine apps and job runs, and two new services, Azure
   Container Instances and OCI Container Instances. Apps and services answer on their own
-  hostnames. Privileged settings and host access are refused. Tested against a stand-in
-  container CLI only. Without `--sidecars`, `RunTask` and creating a service that must run now
+  hostnames. Privileged settings and host access are refused. Tested on Docker on Linux. Without `--sidecars`, `RunTask` and creating a service that must run now
   fail with `501` naming the flag, and ECS `CreateService` and Cloud Run jobs are new. See
   [Containers](docs/services/containers.md) and
   [decision 0065](docs/decisions/0065-container-workloads.md).
@@ -28,8 +27,7 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 - **Functions in containers** (RFC 0009, opt-in with `--sidecars`): Lambda and OCI image
   functions run, pulled from MCLE's registry for ECR and OCIR names, with dropped capabilities,
   resource limits and no internet access. Lambda zip runtimes the host cannot run use images
-  you enable (`MCLE_RUNTIME_IMAGES=aws` or `MCLE_RUNTIME_IMAGE_<RUNTIME>`). Tested against a
-  stand-in container CLI only. Without `--sidecars`, invoking a Lambda image function now fails
+  you enable (`MCLE_RUNTIME_IMAGES=aws` or `MCLE_RUNTIME_IMAGE_<RUNTIME>`). Tested on Docker on Linux. Without `--sidecars`, invoking a Lambda image function now fails
   with `501` naming the flag, and so does an OCI image pushed to MCLE's registry. See
   [Functions](docs/services/functions.md#containers) and
   [decision 0064](docs/decisions/0064-function-containers.md).

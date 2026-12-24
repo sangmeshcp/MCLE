@@ -3,9 +3,8 @@
 `mcle start --sidecars docker` (or `podman`, or `MCLE_SIDECARS`) lets these services run your
 containers. It is off by default.
 
-> **Not yet proven on a real engine.** These paths are tested against a stand-in CLI. The
-> Docker CI job holds tests with real images, but treat this as experimental until that job has
-> passed. Only rootful Docker or Podman on Linux is expected to work.
+> **Rootful Docker or Podman on Linux.** The Docker CI job runs containers of every service below.
+> Podman has not been tried, and Docker Desktop and rootless engines are not expected to work.
 
 | Service | What runs | HTTP requests |
 |---|---|---|

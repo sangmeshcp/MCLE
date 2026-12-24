@@ -6,9 +6,8 @@
 ## Context
 
 [RFC 0009](../../rfcs/0009-container-runtime.md) PRs 5 and 6 add a compute engine and run
-container services and jobs of the five clouds with it. No container engine was available while
-they were written: they are tested against a stand-in CLI, and the tests with real images are in
-the `sidecars` CI job.
+container services and jobs of the five clouds with it. They are tested against a stand-in CLI,
+and with real images on Docker in the `sidecars` CI job.
 
 ## Departures from the RFC
 
@@ -39,7 +38,7 @@ the `sidecars` CI job.
 
 ## Not verified
 
-- Behaviour on Docker and Podman, including that the host reaches containers on an `--internal`
-  network and that containers sharing a namespace work with `icc=false`.
+- Podman. Docker is covered: the `sidecars` CI job runs ECS, Cloud Run, Container Apps, Container
+  Instances, Code Engine and OCI containers, and checks that none are left behind.
 - The ECS, Cloud Run, Container Apps, Code Engine and OCI response fields that SDKs do not
   require, against the real services. **[VERIFY]**

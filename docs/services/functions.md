@@ -27,9 +27,8 @@ the [DNS server](networking.md#dns)), or send the request to MCLE with the hostn
 containers, beside the [database servers](databases.md). It is off by default, and without it
 MCLE runs no container command.
 
-> **Not yet proven on a real engine.** These paths are tested against a stand-in CLI. The
-> Docker CI job holds tests with real images, but treat this as experimental until that job has
-> passed. Only rootful Docker or Podman on Linux is expected to work.
+> **Rootful Docker or Podman on Linux.** The Docker CI job runs functions with real images.
+> Podman has not been tried, and Docker Desktop and rootless engines are not expected to work.
 
 - **Lambda image functions** (`PackageType: Image`) run your image, with its `ImageConfig`.
   The image needs a runtime interface client, as on AWS.

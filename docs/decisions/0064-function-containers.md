@@ -6,9 +6,8 @@
 ## Context
 
 [RFC 0009](../../rfcs/0009-container-runtime.md) PRs 1 to 4 put a container backend in
-`mcle-runtime` and run functions with it. No container engine was available while it was
-written: everything is tested against a stand-in CLI, and the tests with real images are in the
-`sidecars` CI job.
+`mcle-runtime` and run functions with it. It is tested against a stand-in CLI, and
+with real images on Docker in the `sidecars` CI job.
 
 ## Departures from the RFC
 
