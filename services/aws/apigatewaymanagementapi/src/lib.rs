@@ -64,10 +64,7 @@ impl ManagementApi {
         let id = input.param("ConnectionId").unwrap_or_default();
         let c = ws::connection(&self.host, &ctx.sandbox, id)
             .filter(|c| {
-                c.api_id == api
-                    && c.stage == stage
-                    && c.account == *account
-                    && c.region == *region
+                c.api_id == api && c.stage == stage && c.account == *account && c.region == *region
             })
             .ok_or_else(gone)?;
         Ok((id.to_string(), c))
