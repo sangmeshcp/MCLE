@@ -21,6 +21,15 @@ rules apply. See [0023](../decisions/0023-object-engine.md).
   and `rewrite`; OCI `RenameObject`.
 - Object metadata, tags and content headers.
 
+## Cloud Storage over gRPC
+
+`google.storage.v2.Storage` is served on the same port, over the same buckets, objects,
+notifications and IAM policies as the JSON API
+([0057](../decisions/0057-storage-grpc.md)). Each call is checked, faulted and reported as the
+JSON API operation it stands for. Buckets, objects, single-shot, resumable and bidirectional
+writes, streaming and multi-range reads, compose, rewrite and the IAM methods work. What does not
+is listed in [Known gaps](../known-gaps.md).
+
 ## Addressing
 
 S3 and COS accept path-style (`http://localhost:4700/bucket/key`) and virtual-hosted

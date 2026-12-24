@@ -58,58 +58,89 @@ pub mod op {
     pub const FOLDERS_INSERT: OpId = OpId(38);
     pub const FOLDERS_LIST: OpId = OpId(39);
     pub const FOLDERS_RENAME: OpId = OpId(40);
-    pub const MANAGED_FOLDERS_DELETE: OpId = OpId(41);
-    pub const MANAGED_FOLDERS_GET: OpId = OpId(42);
-    pub const MANAGED_FOLDERS_GET_IAM_POLICY: OpId = OpId(43);
-    pub const MANAGED_FOLDERS_INSERT: OpId = OpId(44);
-    pub const MANAGED_FOLDERS_LIST: OpId = OpId(45);
-    pub const MANAGED_FOLDERS_SET_IAM_POLICY: OpId = OpId(46);
-    pub const MANAGED_FOLDERS_TEST_IAM_PERMISSIONS: OpId = OpId(47);
-    pub const MANAGED_FOLDERS_UPDATE: OpId = OpId(48);
-    pub const NOTIFICATIONS_DELETE: OpId = OpId(49);
-    pub const NOTIFICATIONS_GET: OpId = OpId(50);
-    pub const NOTIFICATIONS_INSERT: OpId = OpId(51);
-    pub const NOTIFICATIONS_LIST: OpId = OpId(52);
-    pub const OBJECT_ACCESS_CONTROLS_DELETE: OpId = OpId(53);
-    pub const OBJECT_ACCESS_CONTROLS_GET: OpId = OpId(54);
-    pub const OBJECT_ACCESS_CONTROLS_INSERT: OpId = OpId(55);
-    pub const OBJECT_ACCESS_CONTROLS_LIST: OpId = OpId(56);
-    pub const OBJECT_ACCESS_CONTROLS_PATCH: OpId = OpId(57);
-    pub const OBJECT_ACCESS_CONTROLS_UPDATE: OpId = OpId(58);
-    pub const OBJECTS_BULK_RESTORE: OpId = OpId(59);
-    pub const OBJECTS_COMPOSE: OpId = OpId(60);
-    pub const OBJECTS_COPY: OpId = OpId(61);
-    pub const OBJECTS_DELETE: OpId = OpId(62);
-    pub const OBJECTS_DOWNLOAD: OpId = OpId(63);
-    pub const OBJECTS_GET: OpId = OpId(64);
-    pub const OBJECTS_GET_IAM_POLICY: OpId = OpId(65);
-    pub const OBJECTS_INSERT: OpId = OpId(66);
-    pub const OBJECTS_INSERT_MEDIA: OpId = OpId(67);
-    pub const OBJECTS_INSERT_RESUMABLE: OpId = OpId(68);
-    pub const OBJECTS_LIST: OpId = OpId(69);
-    pub const OBJECTS_MOVE: OpId = OpId(70);
-    pub const OBJECTS_PATCH: OpId = OpId(71);
-    pub const OBJECTS_RESTORE: OpId = OpId(72);
-    pub const OBJECTS_REWRITE: OpId = OpId(73);
-    pub const OBJECTS_SET_IAM_POLICY: OpId = OpId(74);
-    pub const OBJECTS_TEST_IAM_PERMISSIONS: OpId = OpId(75);
-    pub const OBJECTS_UPDATE: OpId = OpId(76);
-    pub const OBJECTS_VIEW_FULL_CONTEXT: OpId = OpId(77);
-    pub const PROJECTS_HMAC_KEYS_CREATE: OpId = OpId(78);
-    pub const PROJECTS_HMAC_KEYS_DELETE: OpId = OpId(79);
-    pub const PROJECTS_HMAC_KEYS_GET: OpId = OpId(80);
-    pub const PROJECTS_HMAC_KEYS_LIST: OpId = OpId(81);
-    pub const PROJECTS_HMAC_KEYS_UPDATE: OpId = OpId(82);
-    pub const PROJECTS_SERVICE_ACCOUNT_GET: OpId = OpId(83);
-    pub const RAPID_CACHES_DISABLE: OpId = OpId(84);
-    pub const RAPID_CACHES_GET: OpId = OpId(85);
-    pub const RAPID_CACHES_INSERT: OpId = OpId(86);
-    pub const RAPID_CACHES_LIST: OpId = OpId(87);
-    pub const RAPID_CACHES_UPDATE: OpId = OpId(88);
+    pub const GRPC_DELEGATE: OpId = OpId(41);
+    pub const MANAGED_FOLDERS_DELETE: OpId = OpId(42);
+    pub const MANAGED_FOLDERS_GET: OpId = OpId(43);
+    pub const MANAGED_FOLDERS_GET_IAM_POLICY: OpId = OpId(44);
+    pub const MANAGED_FOLDERS_INSERT: OpId = OpId(45);
+    pub const MANAGED_FOLDERS_LIST: OpId = OpId(46);
+    pub const MANAGED_FOLDERS_SET_IAM_POLICY: OpId = OpId(47);
+    pub const MANAGED_FOLDERS_TEST_IAM_PERMISSIONS: OpId = OpId(48);
+    pub const MANAGED_FOLDERS_UPDATE: OpId = OpId(49);
+    pub const NOTIFICATIONS_DELETE: OpId = OpId(50);
+    pub const NOTIFICATIONS_GET: OpId = OpId(51);
+    pub const NOTIFICATIONS_INSERT: OpId = OpId(52);
+    pub const NOTIFICATIONS_LIST: OpId = OpId(53);
+    pub const OBJECT_ACCESS_CONTROLS_DELETE: OpId = OpId(54);
+    pub const OBJECT_ACCESS_CONTROLS_GET: OpId = OpId(55);
+    pub const OBJECT_ACCESS_CONTROLS_INSERT: OpId = OpId(56);
+    pub const OBJECT_ACCESS_CONTROLS_LIST: OpId = OpId(57);
+    pub const OBJECT_ACCESS_CONTROLS_PATCH: OpId = OpId(58);
+    pub const OBJECT_ACCESS_CONTROLS_UPDATE: OpId = OpId(59);
+    pub const OBJECTS_BULK_RESTORE: OpId = OpId(60);
+    pub const OBJECTS_COMPOSE: OpId = OpId(61);
+    pub const OBJECTS_COPY: OpId = OpId(62);
+    pub const OBJECTS_DELETE: OpId = OpId(63);
+    pub const OBJECTS_DOWNLOAD: OpId = OpId(64);
+    pub const OBJECTS_GET: OpId = OpId(65);
+    pub const OBJECTS_GET_IAM_POLICY: OpId = OpId(66);
+    pub const OBJECTS_INSERT: OpId = OpId(67);
+    pub const OBJECTS_INSERT_MEDIA: OpId = OpId(68);
+    pub const OBJECTS_INSERT_RESUMABLE: OpId = OpId(69);
+    pub const OBJECTS_LIST: OpId = OpId(70);
+    pub const OBJECTS_MOVE: OpId = OpId(71);
+    pub const OBJECTS_PATCH: OpId = OpId(72);
+    pub const OBJECTS_RESTORE: OpId = OpId(73);
+    pub const OBJECTS_REWRITE: OpId = OpId(74);
+    pub const OBJECTS_SET_IAM_POLICY: OpId = OpId(75);
+    pub const OBJECTS_TEST_IAM_PERMISSIONS: OpId = OpId(76);
+    pub const OBJECTS_UPDATE: OpId = OpId(77);
+    pub const OBJECTS_VIEW_FULL_CONTEXT: OpId = OpId(78);
+    pub const PROJECTS_HMAC_KEYS_CREATE: OpId = OpId(79);
+    pub const PROJECTS_HMAC_KEYS_DELETE: OpId = OpId(80);
+    pub const PROJECTS_HMAC_KEYS_GET: OpId = OpId(81);
+    pub const PROJECTS_HMAC_KEYS_LIST: OpId = OpId(82);
+    pub const PROJECTS_HMAC_KEYS_UPDATE: OpId = OpId(83);
+    pub const PROJECTS_SERVICE_ACCOUNT_GET: OpId = OpId(84);
+    pub const RAPID_CACHES_DISABLE: OpId = OpId(85);
+    pub const RAPID_CACHES_GET: OpId = OpId(86);
+    pub const RAPID_CACHES_INSERT: OpId = OpId(87);
+    pub const RAPID_CACHES_LIST: OpId = OpId(88);
+    pub const RAPID_CACHES_UPDATE: OpId = OpId(89);
 }
 
 const NAME_0: &str = "projects/_/buckets/{destinationBucket}/objects/{destinationObject}";
-pub static OPS: [OpMeta; 89] = [
+const TEMPLATE_8CE3DE721E297D60: &str =
+    "projects/_/buckets/{destinationBucket}/objects/{sourceObjects[].name}";
+const PERMISSIONS_0: &[Permission] = &[
+    Permission {
+        action: IamAction("storage.objects.create"),
+        resource: "*",
+        check: Check::Always,
+        context: &[],
+    },
+    Permission {
+        action: IamAction("storage.objects.get"),
+        resource: TEMPLATE_8CE3DE721E297D60,
+        check: Check::Always,
+        context: &[],
+    },
+];
+const PERMISSIONS_1: &[Permission] = &[
+    Permission {
+        action: IamAction("storage.objects.create"),
+        resource: NAME_0,
+        check: Check::Always,
+        context: &[],
+    },
+    Permission {
+        action: IamAction("storage.objects.get"),
+        resource: "projects/_/buckets/{sourceBucket}/objects/{sourceObject}",
+        check: Check::Always,
+        context: &[],
+    },
+];
+pub static OPS: [OpMeta; 90] = [
     OpMeta {
         name: "anywhereCaches.disable",
         iam_action: IamAction("storage.anywhereCaches.disable"),
@@ -603,6 +634,18 @@ pub static OPS: [OpMeta; 89] = [
         permissions: &[],
     },
     OpMeta {
+        name: "grpc.delegate",
+        iam_action: IamAction("none:delegated"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "managedFolders.delete",
         iam_action: IamAction("storage.managedFolders.delete"),
         resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
@@ -840,19 +883,19 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
-        permissions: &[],
+        permissions: PERMISSIONS_0,
     },
     OpMeta {
         name: "objects.copy",
         iam_action: IamAction("storage.objects.create"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
-        permissions: &[],
+        permissions: PERMISSIONS_1,
     },
     OpMeta {
         name: "objects.delete",
@@ -989,14 +1032,14 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "objects.rewrite",
         iam_action: IamAction("storage.objects.create"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
-        permissions: &[],
+        permissions: PERMISSIONS_1,
     },
     OpMeta {
         name: "objects.setIamPolicy",
@@ -1222,54 +1265,55 @@ pub static ROUTES: RouteTable = RouteTable { case_insensitive: false, routes: &[
     Route { op: OpId(38), matcher: RouteMatch::Rest { method: "POST", path: "/storage/v1/b/{bucket}/folders", query: &[] } },
     Route { op: OpId(39), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/b/{bucket}/folders", query: &[] } },
     Route { op: OpId(40), matcher: RouteMatch::Rest { method: "POST", path: "/storage/v1/b/{bucket}/folders/{sourceFolder}/renameTo/folders/{destinationFolder}", query: &[] } },
-    Route { op: OpId(41), matcher: RouteMatch::Rest { method: "DELETE", path: "/storage/v1/b/{bucket}/managedFolders/{managedFolder}", query: &[] } },
-    Route { op: OpId(42), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/b/{bucket}/managedFolders/{managedFolder}", query: &[] } },
-    Route { op: OpId(43), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/b/{bucket}/managedFolders/{managedFolder}/iam", query: &[] } },
-    Route { op: OpId(44), matcher: RouteMatch::Rest { method: "POST", path: "/storage/v1/b/{bucket}/managedFolders", query: &[] } },
-    Route { op: OpId(45), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/b/{bucket}/managedFolders", query: &[] } },
-    Route { op: OpId(46), matcher: RouteMatch::Rest { method: "PUT", path: "/storage/v1/b/{bucket}/managedFolders/{managedFolder}/iam", query: &[] } },
-    Route { op: OpId(47), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/b/{bucket}/managedFolders/{managedFolder}/iam/testPermissions", query: &[] } },
-    Route { op: OpId(48), matcher: RouteMatch::Rest { method: "PATCH", path: "/storage/v1/b/{bucket}/managedFolders/{managedFolder}", query: &[] } },
-    Route { op: OpId(49), matcher: RouteMatch::Rest { method: "DELETE", path: "/storage/v1/b/{bucket}/notificationConfigs/{notification}", query: &[] } },
-    Route { op: OpId(50), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/b/{bucket}/notificationConfigs/{notification}", query: &[] } },
-    Route { op: OpId(51), matcher: RouteMatch::Rest { method: "POST", path: "/storage/v1/b/{bucket}/notificationConfigs", query: &[] } },
-    Route { op: OpId(52), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/b/{bucket}/notificationConfigs", query: &[] } },
-    Route { op: OpId(53), matcher: RouteMatch::Rest { method: "DELETE", path: "/storage/v1/b/{bucket}/o/{object}/acl/{entity}", query: &[] } },
-    Route { op: OpId(54), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/b/{bucket}/o/{object}/acl/{entity}", query: &[] } },
-    Route { op: OpId(55), matcher: RouteMatch::Rest { method: "POST", path: "/storage/v1/b/{bucket}/o/{object}/acl", query: &[] } },
-    Route { op: OpId(56), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/b/{bucket}/o/{object}/acl", query: &[] } },
-    Route { op: OpId(57), matcher: RouteMatch::Rest { method: "PATCH", path: "/storage/v1/b/{bucket}/o/{object}/acl/{entity}", query: &[] } },
-    Route { op: OpId(58), matcher: RouteMatch::Rest { method: "PUT", path: "/storage/v1/b/{bucket}/o/{object}/acl/{entity}", query: &[] } },
-    Route { op: OpId(59), matcher: RouteMatch::Rest { method: "POST", path: "/storage/v1/b/{bucket}/o/bulkRestore", query: &[] } },
-    Route { op: OpId(60), matcher: RouteMatch::Rest { method: "POST", path: "/storage/v1/b/{destinationBucket}/o/{destinationObject}/compose", query: &[] } },
-    Route { op: OpId(61), matcher: RouteMatch::Rest { method: "POST", path: "/storage/v1/b/{sourceBucket}/o/{sourceObject}/copyTo/b/{destinationBucket}/o/{destinationObject}", query: &[] } },
-    Route { op: OpId(62), matcher: RouteMatch::Rest { method: "DELETE", path: "/storage/v1/b/{bucket}/o/{object}", query: &[] } },
-    Route { op: OpId(63), matcher: RouteMatch::Rest { method: "GET", path: "/download/storage/v1/b/{bucket}/o/{object}", query: &[] } },
-    Route { op: OpId(64), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/b/{bucket}/o/{object}", query: &[] } },
-    Route { op: OpId(65), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/b/{bucket}/o/{object}/iam", query: &[] } },
-    Route { op: OpId(66), matcher: RouteMatch::Rest { method: "POST", path: "/storage/v1/b/{bucket}/o", query: &[] } },
-    Route { op: OpId(67), matcher: RouteMatch::Rest { method: "POST", path: "/upload/storage/v1/b/{bucket}/o", query: &[] } },
-    Route { op: OpId(68), matcher: RouteMatch::Rest { method: "PUT", path: "/upload/storage/v1/b/{bucket}/o", query: &[] } },
-    Route { op: OpId(69), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/b/{bucket}/o", query: &[] } },
-    Route { op: OpId(70), matcher: RouteMatch::Rest { method: "POST", path: "/storage/v1/b/{bucket}/o/{sourceObject}/moveTo/o/{destinationObject}", query: &[] } },
-    Route { op: OpId(71), matcher: RouteMatch::Rest { method: "PATCH", path: "/storage/v1/b/{bucket}/o/{object}", query: &[] } },
-    Route { op: OpId(72), matcher: RouteMatch::Rest { method: "POST", path: "/storage/v1/b/{bucket}/o/{object}/restore", query: &[] } },
-    Route { op: OpId(73), matcher: RouteMatch::Rest { method: "POST", path: "/storage/v1/b/{sourceBucket}/o/{sourceObject}/rewriteTo/b/{destinationBucket}/o/{destinationObject}", query: &[] } },
-    Route { op: OpId(74), matcher: RouteMatch::Rest { method: "PUT", path: "/storage/v1/b/{bucket}/o/{object}/iam", query: &[] } },
-    Route { op: OpId(75), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/b/{bucket}/o/{object}/iam/testPermissions", query: &[] } },
-    Route { op: OpId(76), matcher: RouteMatch::Rest { method: "PUT", path: "/storage/v1/b/{bucket}/o/{object}", query: &[] } },
-    Route { op: OpId(77), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/b/{bucket}/o/{object}/viewFullContext", query: &[] } },
-    Route { op: OpId(78), matcher: RouteMatch::Rest { method: "POST", path: "/storage/v1/projects/{projectId}/hmacKeys", query: &[] } },
-    Route { op: OpId(79), matcher: RouteMatch::Rest { method: "DELETE", path: "/storage/v1/projects/{projectId}/hmacKeys/{accessId}", query: &[] } },
-    Route { op: OpId(80), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/projects/{projectId}/hmacKeys/{accessId}", query: &[] } },
-    Route { op: OpId(81), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/projects/{projectId}/hmacKeys", query: &[] } },
-    Route { op: OpId(82), matcher: RouteMatch::Rest { method: "PUT", path: "/storage/v1/projects/{projectId}/hmacKeys/{accessId}", query: &[] } },
-    Route { op: OpId(83), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/projects/{projectId}/serviceAccount", query: &[] } },
-    Route { op: OpId(84), matcher: RouteMatch::Rest { method: "POST", path: "/storage/v1/b/{bucket}/rapidCaches/{rapidCacheId}/disable", query: &[] } },
-    Route { op: OpId(85), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/b/{bucket}/rapidCaches/{rapidCacheId}", query: &[] } },
-    Route { op: OpId(86), matcher: RouteMatch::Rest { method: "POST", path: "/storage/v1/b/{bucket}/rapidCaches", query: &[] } },
-    Route { op: OpId(87), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/b/{bucket}/rapidCaches", query: &[] } },
-    Route { op: OpId(88), matcher: RouteMatch::Rest { method: "PATCH", path: "/storage/v1/b/{bucket}/rapidCaches/{rapidCacheId}", query: &[] } },
+    Route { op: OpId(41), matcher: RouteMatch::Rest { method: "GRPC", path: "/google.storage.v2.Storage/*", query: &[] } },
+    Route { op: OpId(42), matcher: RouteMatch::Rest { method: "DELETE", path: "/storage/v1/b/{bucket}/managedFolders/{managedFolder}", query: &[] } },
+    Route { op: OpId(43), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/b/{bucket}/managedFolders/{managedFolder}", query: &[] } },
+    Route { op: OpId(44), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/b/{bucket}/managedFolders/{managedFolder}/iam", query: &[] } },
+    Route { op: OpId(45), matcher: RouteMatch::Rest { method: "POST", path: "/storage/v1/b/{bucket}/managedFolders", query: &[] } },
+    Route { op: OpId(46), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/b/{bucket}/managedFolders", query: &[] } },
+    Route { op: OpId(47), matcher: RouteMatch::Rest { method: "PUT", path: "/storage/v1/b/{bucket}/managedFolders/{managedFolder}/iam", query: &[] } },
+    Route { op: OpId(48), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/b/{bucket}/managedFolders/{managedFolder}/iam/testPermissions", query: &[] } },
+    Route { op: OpId(49), matcher: RouteMatch::Rest { method: "PATCH", path: "/storage/v1/b/{bucket}/managedFolders/{managedFolder}", query: &[] } },
+    Route { op: OpId(50), matcher: RouteMatch::Rest { method: "DELETE", path: "/storage/v1/b/{bucket}/notificationConfigs/{notification}", query: &[] } },
+    Route { op: OpId(51), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/b/{bucket}/notificationConfigs/{notification}", query: &[] } },
+    Route { op: OpId(52), matcher: RouteMatch::Rest { method: "POST", path: "/storage/v1/b/{bucket}/notificationConfigs", query: &[] } },
+    Route { op: OpId(53), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/b/{bucket}/notificationConfigs", query: &[] } },
+    Route { op: OpId(54), matcher: RouteMatch::Rest { method: "DELETE", path: "/storage/v1/b/{bucket}/o/{object}/acl/{entity}", query: &[] } },
+    Route { op: OpId(55), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/b/{bucket}/o/{object}/acl/{entity}", query: &[] } },
+    Route { op: OpId(56), matcher: RouteMatch::Rest { method: "POST", path: "/storage/v1/b/{bucket}/o/{object}/acl", query: &[] } },
+    Route { op: OpId(57), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/b/{bucket}/o/{object}/acl", query: &[] } },
+    Route { op: OpId(58), matcher: RouteMatch::Rest { method: "PATCH", path: "/storage/v1/b/{bucket}/o/{object}/acl/{entity}", query: &[] } },
+    Route { op: OpId(59), matcher: RouteMatch::Rest { method: "PUT", path: "/storage/v1/b/{bucket}/o/{object}/acl/{entity}", query: &[] } },
+    Route { op: OpId(60), matcher: RouteMatch::Rest { method: "POST", path: "/storage/v1/b/{bucket}/o/bulkRestore", query: &[] } },
+    Route { op: OpId(61), matcher: RouteMatch::Rest { method: "POST", path: "/storage/v1/b/{destinationBucket}/o/{destinationObject}/compose", query: &[] } },
+    Route { op: OpId(62), matcher: RouteMatch::Rest { method: "POST", path: "/storage/v1/b/{sourceBucket}/o/{sourceObject}/copyTo/b/{destinationBucket}/o/{destinationObject}", query: &[] } },
+    Route { op: OpId(63), matcher: RouteMatch::Rest { method: "DELETE", path: "/storage/v1/b/{bucket}/o/{object}", query: &[] } },
+    Route { op: OpId(64), matcher: RouteMatch::Rest { method: "GET", path: "/download/storage/v1/b/{bucket}/o/{object}", query: &[] } },
+    Route { op: OpId(65), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/b/{bucket}/o/{object}", query: &[] } },
+    Route { op: OpId(66), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/b/{bucket}/o/{object}/iam", query: &[] } },
+    Route { op: OpId(67), matcher: RouteMatch::Rest { method: "POST", path: "/storage/v1/b/{bucket}/o", query: &[] } },
+    Route { op: OpId(68), matcher: RouteMatch::Rest { method: "POST", path: "/upload/storage/v1/b/{bucket}/o", query: &[] } },
+    Route { op: OpId(69), matcher: RouteMatch::Rest { method: "PUT", path: "/upload/storage/v1/b/{bucket}/o", query: &[] } },
+    Route { op: OpId(70), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/b/{bucket}/o", query: &[] } },
+    Route { op: OpId(71), matcher: RouteMatch::Rest { method: "POST", path: "/storage/v1/b/{bucket}/o/{sourceObject}/moveTo/o/{destinationObject}", query: &[] } },
+    Route { op: OpId(72), matcher: RouteMatch::Rest { method: "PATCH", path: "/storage/v1/b/{bucket}/o/{object}", query: &[] } },
+    Route { op: OpId(73), matcher: RouteMatch::Rest { method: "POST", path: "/storage/v1/b/{bucket}/o/{object}/restore", query: &[] } },
+    Route { op: OpId(74), matcher: RouteMatch::Rest { method: "POST", path: "/storage/v1/b/{sourceBucket}/o/{sourceObject}/rewriteTo/b/{destinationBucket}/o/{destinationObject}", query: &[] } },
+    Route { op: OpId(75), matcher: RouteMatch::Rest { method: "PUT", path: "/storage/v1/b/{bucket}/o/{object}/iam", query: &[] } },
+    Route { op: OpId(76), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/b/{bucket}/o/{object}/iam/testPermissions", query: &[] } },
+    Route { op: OpId(77), matcher: RouteMatch::Rest { method: "PUT", path: "/storage/v1/b/{bucket}/o/{object}", query: &[] } },
+    Route { op: OpId(78), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/b/{bucket}/o/{object}/viewFullContext", query: &[] } },
+    Route { op: OpId(79), matcher: RouteMatch::Rest { method: "POST", path: "/storage/v1/projects/{projectId}/hmacKeys", query: &[] } },
+    Route { op: OpId(80), matcher: RouteMatch::Rest { method: "DELETE", path: "/storage/v1/projects/{projectId}/hmacKeys/{accessId}", query: &[] } },
+    Route { op: OpId(81), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/projects/{projectId}/hmacKeys/{accessId}", query: &[] } },
+    Route { op: OpId(82), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/projects/{projectId}/hmacKeys", query: &[] } },
+    Route { op: OpId(83), matcher: RouteMatch::Rest { method: "PUT", path: "/storage/v1/projects/{projectId}/hmacKeys/{accessId}", query: &[] } },
+    Route { op: OpId(84), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/projects/{projectId}/serviceAccount", query: &[] } },
+    Route { op: OpId(85), matcher: RouteMatch::Rest { method: "POST", path: "/storage/v1/b/{bucket}/rapidCaches/{rapidCacheId}/disable", query: &[] } },
+    Route { op: OpId(86), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/b/{bucket}/rapidCaches/{rapidCacheId}", query: &[] } },
+    Route { op: OpId(87), matcher: RouteMatch::Rest { method: "POST", path: "/storage/v1/b/{bucket}/rapidCaches", query: &[] } },
+    Route { op: OpId(88), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/b/{bucket}/rapidCaches", query: &[] } },
+    Route { op: OpId(89), matcher: RouteMatch::Rest { method: "PATCH", path: "/storage/v1/b/{bucket}/rapidCaches/{rapidCacheId}", query: &[] } },
 ] };
 
 pub static CRUD_RESOURCES: [CrudResource; 0] = [];

@@ -6,6 +6,10 @@ tier = "T0"
 engines = ["crud", "object"]
 owners = ["@mcle/gcp"]
 facade = "custom"
+known_gaps = [
+  "gRPC (google.storage.v2): no MoveObject, RestoreObject or LockBucketRetentionPolicy, no appendable objects, object ACLs, KMS or customer-supplied keys, and no soft delete",
+  "gRPC: QueryWriteStatus on a resumable upload already finalized answers NOT_FOUND; write chunks need not be multiples of 256 KiB",
+]
 
 [service.api]
 source = "googleapis/google-api-go-client@630c9a7a1cf641faa51c4fc59c4117752d54ef04 (storage/v1)"
@@ -94,18 +98,32 @@ plane = "data"
 
 [ops."objects.copy"]
 iam_action = "storage.objects.create"
+resource = "template:projects/_/buckets/{destinationBucket}/objects/{destinationObject}"
+permissions = [
+  { action = "storage.objects.create" },
+  { action = "storage.objects.get", resource = "projects/_/buckets/{sourceBucket}/objects/{sourceObject}" },
+]
 custom = true
 level = "L2"
 plane = "data"
 
 [ops."objects.rewrite"]
 iam_action = "storage.objects.create"
+resource = "template:projects/_/buckets/{destinationBucket}/objects/{destinationObject}"
+permissions = [
+  { action = "storage.objects.create" },
+  { action = "storage.objects.get", resource = "projects/_/buckets/{sourceBucket}/objects/{sourceObject}" },
+]
 custom = true
 level = "L2"
 plane = "data"
 
 [ops."objects.compose"]
 iam_action = "storage.objects.create"
+permissions = [
+  { action = "storage.objects.create" },
+  { action = "storage.objects.get", resource = "projects/_/buckets/{destinationBucket}/objects/{sourceObjects[].name}" },
+]
 custom = true
 level = "L2"
 plane = "data"
@@ -129,6 +147,13 @@ iam_action = "storage.objects.create"
 custom = true
 level = "L2"
 plane = "data"
+
+# `google.storage.v2.Storage` has no HTTP annotations, so the facade serves each method itself
+# and calls the operations above (decision 0057). The route matches no HTTP request.
+[extra_ops."grpc.delegate"]
+method = "GRPC"
+path = "/google.storage.v2.Storage/*"
+iam_action = "none:delegated"
 
 [ops."notifications.insert"]
 iam_action = "storage.buckets.update"

@@ -3906,6 +3906,7 @@ version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
+ "bytes",
  "mcle-cloud-gcp",
  "mcle-engine-crud",
  "mcle-engine-object",

@@ -108,6 +108,25 @@ async fn every_served_method_maps_to_a_route() {
     assert!(missing.is_empty(), "{missing:#?}");
 }
 
+/// `google.storage.v2` has no HTTP rules: each method is either served by the facade or left
+/// `UNIMPLEMENTED` on purpose.
+#[tokio::test]
+async fn every_storage_method_is_served_or_listed() {
+    const UNSERVED: [&str; 3] = ["LockBucketRetentionPolicy", "MoveObject", "RestoreObject"];
+    let s = server().await;
+    let (_, api) = gcp(&s);
+    let served = service(&s, "storage").stream_ops();
+    let prefix = "google.storage.v2.Storage/";
+    let mut unserved: Vec<&str> = api
+        .methods()
+        .filter(|(m, _)| m.starts_with(prefix) && !served.iter().any(|o| o.method == *m))
+        .filter_map(|(m, _)| m.strip_prefix(prefix))
+        .collect();
+    unserved.sort_unstable();
+    assert_eq!(unserved, UNSERVED);
+    assert!(served.iter().all(|o| api.method(o.method).is_some()));
+}
+
 /// Calls the REST API and fails if the protobuf form of the answer would lose a member.
 async fn check(s: &TestServer, api: &Api, method: &str, verb: &str, path: &str, body: Value) {
     let r = s.json(verb, path, &[], &body).await;

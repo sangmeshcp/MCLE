@@ -9025,6 +9025,7 @@
     {"cloud": "gcp", "service": "storage", "operation": "folders.insert", "level": "L0"},
     {"cloud": "gcp", "service": "storage", "operation": "folders.list", "level": "L0"},
     {"cloud": "gcp", "service": "storage", "operation": "folders.rename", "level": "L0"},
+    {"cloud": "gcp", "service": "storage", "operation": "grpc.delegate", "level": "L0"},
     {"cloud": "gcp", "service": "storage", "operation": "managedFolders.delete", "level": "L0"},
     {"cloud": "gcp", "service": "storage", "operation": "managedFolders.get", "level": "L0"},
     {"cloud": "gcp", "service": "storage", "operation": "managedFolders.getIamPolicy", "level": "L0"},

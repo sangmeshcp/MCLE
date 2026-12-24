@@ -421,7 +421,9 @@ impl CloudAdapter for GcpAdapter {
             ("GCE_METADATA_IP".into(), hostport.clone()),
             ("PUBSUB_EMULATOR_HOST".into(), hostport.clone()),
             ("FIRESTORE_EMULATOR_HOST".into(), hostport.clone()),
-            ("DATASTORE_EMULATOR_HOST".into(), hostport),
+            ("DATASTORE_EMULATOR_HOST".into(), hostport.clone()),
+            // The Go Storage client in gRPC mode reads this one.
+            ("STORAGE_EMULATOR_HOST_GRPC".into(), hostport),
             (
                 "CLOUDSDK_API_ENDPOINT_OVERRIDES_SECRETMANAGER".into(),
                 format!("{base_url}/"),
