@@ -378,7 +378,9 @@ def test_wss_on_the_same_port(mcle_https, aws):
     mock = gw.create_integration(ApiId=api, IntegrationType="MOCK")["IntegrationId"]
     gw.create_route(ApiId=api, RouteKey="$connect", Target=f"integrations/{mock}")
     deploy(gw, api)
-    ws = WebSocket(base, host, tls=ssl.create_default_context(cafile=bundle))
+    tls = ssl.create_default_context(cafile=bundle)
+    tls.minimum_version = ssl.TLSVersion.TLSv1_2
+    ws = WebSocket(base, host, tls=tls)
     ws.frame(PING, b"secure")
     assert ws.read() == (PONG, b"secure")
     ws.send("anyone there")
