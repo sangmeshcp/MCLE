@@ -18,6 +18,9 @@ pub(crate) struct S3 {
     pub interval_s: u64,
     pub gzip: bool,
     pub extension: String,
+    /// As sent; AWS leaves it out of descriptions when it was not.
+    #[serde(default)]
+    pub time_zone: String,
     pub processing: Value,
 }
 
@@ -185,6 +188,7 @@ pub(crate) fn destination(b: &Value, old: Option<&S3>) -> Result<S3, CloudError>
         interval_s: number("IntervalInSeconds", old.map(|o| o.interval_s), 300, 0, 900)?,
         gzip,
         extension: text("FileExtension", old.map(|o| &o.extension)),
+        time_zone: text("CustomTimeZone", old.map(|o| &o.time_zone)),
         processing: match &b["ProcessingConfiguration"] {
             Value::Null => old.map_or(Value::Null, |o| o.processing.clone()),
             v => v.clone(),
@@ -232,6 +236,9 @@ impl S3 {
             }
             if !self.extension.is_empty() {
                 out["FileExtension"] = json!(self.extension);
+            }
+            if !self.time_zone.is_empty() {
+                out["CustomTimeZone"] = json!(self.time_zone);
             }
         }
         out

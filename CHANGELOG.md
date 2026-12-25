@@ -172,6 +172,8 @@ These are stricter under `--iam enforce`:
 
 ### Fixed
 
+- Firehose: descriptions return the `CustomTimeZone` that was sent, so Terraform's AWS provider 5.x no longer
+  plans the same change every time.
 - CloudFormation: a stack update started just as the previous operation finished could run twice, and a
   cancelled one could then leave a new resource behind.
 - Zip files MCLE writes (CloudFormation inline code) now carry correct checksums.

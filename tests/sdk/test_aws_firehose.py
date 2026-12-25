@@ -126,6 +126,18 @@ def test_size_compression_and_update(clocked):
     assert error_of(firehose.describe_delivery_stream, DeliveryStreamName="f") == "ResourceNotFoundException"
 
 
+def test_the_time_zone_is_described_as_sent(clocked):
+    firehose = client(clocked, "firehose")
+    zone = lambda: firehose.describe_delivery_stream(DeliveryStreamName="f")["DeliveryStreamDescription"][
+        "Destinations"][0]["ExtendedS3DestinationDescription"].get("CustomTimeZone")
+    create(firehose)
+    assert zone() is None
+    update = {"DeliveryStreamName": "f", "DestinationId": "destinationId-000000000001"}
+    for version, change in enumerate(({"CustomTimeZone": "UTC"}, {"Prefix": "p/"}), 1):
+        firehose.update_destination(CurrentDeliveryStreamVersionId=str(version), ExtendedS3DestinationUpdate=change, **update)
+        assert zone() == "UTC"
+
+
 def test_kinesis_source_and_lambda_transform(clocked):
     firehose, s3, kinesis = (client(clocked, n) for n in ("firehose", "s3", "kinesis"))
     buf = io.BytesIO()
