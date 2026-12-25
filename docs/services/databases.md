@@ -200,10 +200,11 @@ mcle start --sidecars docker
 - RDS: standalone instances and Aurora clusters each get a server; instances in a cluster and
   read replicas share it, and there is no replication. Oracle and Db2 are control plane only.
   `DBName` (`DatabaseName` for clusters) is created on the server.
-- IBM Cloud Databases: PostgreSQL, MySQL and Redis instances get a server when the resource
+- IBM Cloud Databases: PostgreSQL, MySQL, Redis and Elasticsearch (as
+  [OpenSearch](#oci-search-with-opensearch)) instances get a server when the resource
   instance is created. The `admin` password is `parameters.admin_password`, else derived from the
   instance; reset it with the Cloud Databases API. Each resource key creates a login of its own
-  and carries `connection` credentials. MongoDB, Elasticsearch, etcd and RabbitMQ are control plane
+  and carries `connection` credentials. MongoDB, etcd and RabbitMQ are control plane
   only. The Cloud Databases v5 API (`/v5/ibm/...`) serves deployment info, users, connections,
   scaling groups, autoscaling, allowlists, configuration, backups and tasks; changes finish at once.
 
@@ -239,8 +240,11 @@ curl http://localhost:4700/_aws-es/us-east-1/logs/_cluster/health
   access policy grants to everyone. A path naming several indices (a list, a wildcard, `_all`)
   is denied if any of them could be. As in AWS, indices named only in a request body are not
   judged.
-- `Elasticsearch_x.y` and `OpenSearch_1.x` domains can be created but get no server: their
-  endpoint answers `501`.
+- **`Elasticsearch_x.y` domains run OpenSearch 2.19.9**, because of Elasticsearch's licence. MCLE
+  logs a warning when it starts one. The server reports version 7.10.2, so clients made for
+  Elasticsearch 7 up to 7.13 work; Elastic's own clients from 7.14 refuse to connect to
+  OpenSearch, so use an OpenSearch client there. Features may differ from the version you chose.
+- `OpenSearch_1.x` domains can be created but get no server: their endpoint answers `501`.
 - Signatures are not verified, and fine-grained access control is not emulated.
 
 See [0067](../decisions/0067-engine-databases.md).
@@ -257,8 +261,10 @@ plain HTTP and, here, without a password. Software 2.x runs 2.19.9 and 3.x runs 
 policies name `opensearch-clusters` or the `opensearch-family`.
 
 Google Cloud and Azure have no managed OpenSearch of their own, and MCLE emulates none for
-them. IBM Cloud Databases for Elasticsearch stays control plane only: MCLE does not serve
-Elasticsearch with OpenSearch.
+them. IBM Cloud Databases for Elasticsearch runs OpenSearch 2.19.9, with the same warning and limits
+as an Amazon `Elasticsearch_x.y` domain. IBM offers versions 8.x, whose Elastic clients refuse to
+connect: use an OpenSearch client. Connections are plain HTTP and any login is accepted. An
+external server (`MCLE_EXTERNAL_OPENSEARCH_URL`) serves one deployment.
 
 ## Amazon MemoryDB
 

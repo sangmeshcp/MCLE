@@ -92,6 +92,8 @@ pub struct Spec {
     /// Redis and Valkey: a cluster of one node that serves every hash slot, for APIs whose
     /// clients speak the cluster protocol.
     pub cluster_mode: bool,
+    /// OpenSearch: it runs in place of Elasticsearch, whose version `version` is.
+    pub elasticsearch: bool,
 }
 
 impl Spec {
@@ -104,7 +106,12 @@ impl Spec {
             database: String::new(),
             standard_port: false,
             cluster_mode: false,
+            elasticsearch: false,
         }
+    }
+    pub fn elasticsearch(mut self) -> Self {
+        self.elasticsearch = true;
+        self
     }
     pub fn cluster_mode(mut self) -> Self {
         self.cluster_mode = true;
@@ -330,6 +337,19 @@ pub fn licence_notice(engine: Engine, image: &str) -> Option<String> {
         )),
         _ => None,
     }
+}
+
+/// What the user must know when OpenSearch runs in place of Elasticsearch.
+pub fn substitution_notice(spec: &Spec, image: &str) -> Option<String> {
+    spec.elasticsearch.then(|| {
+        format!(
+            "starting {image} instead of Elasticsearch {}: MCLE serves Elasticsearch versions \
+             with OpenSearch because of Elasticsearch's licence. Features may differ, and \
+             Elastic's own clients from 7.14 refuse to connect: use an OpenSearch client or an \
+             Elasticsearch client up to 7.13",
+            spec.version
+        )
+    })
 }
 
 /// Loopback addresses held by standard-port servers. They belong to the machine, so every
@@ -815,7 +835,13 @@ impl DbServers {
             ports: vec![publish],
             ..Default::default()
         };
-        if let Some(notice) = licence_notice(spec.engine, &plan.image) {
+        for notice in [
+            licence_notice(spec.engine, &plan.image),
+            substitution_notice(spec, &plan.image),
+        ]
+        .into_iter()
+        .flatten()
+        {
             tracing::warn!("{notice}");
         }
         let backend = CliBackend::new(cli, self.owner.as_str());
@@ -1122,7 +1148,16 @@ fn plan(spec: &Spec, image: Option<&str>) -> Plan {
             ] {
                 env.push((name.into(), value.into()));
             }
+            // Elasticsearch 7 clients check the version. OpenSearch 3 does not know the setting,
+            // and an image the user named may be one.
+            if spec.elasticsearch && image.is_none() {
+                env.push((
+                    "compatibility.override_main_response_version".into(),
+                    "true".into(),
+                ));
+            }
             match major {
+                _ if spec.elasticsearch => "opensearchproject/opensearch:2.19.9".to_string(),
                 Some(2) => "opensearchproject/opensearch:2.19.9".to_string(),
                 _ => "opensearchproject/opensearch:3.10.1".to_string(),
             }
@@ -1289,6 +1324,19 @@ mod tests {
             assert_eq!(notice.is_some(), restricted);
             assert!(notice.is_none_or(|n| n.contains("registry/image:1")));
         }
+    }
+
+    #[test]
+    fn elasticsearch_runs_as_opensearch_and_says_so() {
+        let spec = Spec::new(Engine::Opensearch).version("8.15");
+        assert_eq!(substitution_notice(&spec, "i"), None);
+        let spec = spec.elasticsearch();
+        let notice = substitution_notice(&spec, "i").unwrap();
+        assert!(notice.contains("starting i instead of Elasticsearch 8.15"));
+        let overrides = |p: &Plan| p.env.iter().any(|(k, _)| k.starts_with("compatibility."));
+        let p = plan(&spec, None);
+        assert_eq!(p.image, "opensearchproject/opensearch:2.19.9");
+        assert!(overrides(&p) && !overrides(&plan(&spec, Some("my/opensearch:3"))));
     }
 
     #[test]

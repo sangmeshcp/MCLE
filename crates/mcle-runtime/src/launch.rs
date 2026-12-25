@@ -89,6 +89,7 @@ pub(crate) fn host_can_run(runtime: &str) -> bool {
 pub struct Containers {
     host: Arc<ContainerHost>,
     aws_images: bool,
+    aws_notice: std::sync::Once,
     images: BTreeMap<String, String>,
     start_timeout: Duration,
 }
@@ -111,8 +112,8 @@ impl Containers {
             Some(v) => return Err(format!("bad MCLE_IMAGE_PULL `{v}` (missing or never)")),
         };
         let aws_images = match set("MCLE_RUNTIME_IMAGES").as_deref() {
-            None | Some("none") => false,
-            Some("aws") => true,
+            None | Some("aws") => true,
+            Some("none") => false,
             Some(v) => return Err(format!("bad MCLE_RUNTIME_IMAGES `{v}` (aws or none)")),
         };
         let kubernetes = match set("MCLE_KUBERNETES").as_deref() {
@@ -142,6 +143,7 @@ impl Containers {
         Ok(Some(Containers {
             host: Arc::new(ContainerHost::new(backend, egress, pull_never, kubernetes)),
             aws_images,
+            aws_notice: std::sync::Once::new(),
             images,
             start_timeout: Duration::from_secs(start_timeout.clamp(1, 3600)),
         }))
@@ -164,14 +166,23 @@ impl Containers {
         self.start_timeout
     }
 
-    /// The image a zip function of `runtime` runs in, if the user named or enabled one.
+    /// The image a zip function of `runtime` runs in, unless there is none or the user turned
+    /// AWS's images off.
     pub(crate) fn runtime_image(&self, runtime: &str) -> Option<String> {
         if let Some(image) = self.images.get(runtime) {
             return Some(image.clone());
         }
         let (_, tag) = AWS_IMAGES.iter().find(|(r, _)| *r == runtime)?;
-        self.aws_images
-            .then(|| format!("public.ecr.aws/lambda/{tag}"))
+        if !self.aws_images {
+            return None;
+        }
+        self.aws_notice.call_once(|| {
+            tracing::warn!(
+                "running Lambda functions in AWS's base images (public.ecr.aws/lambda); the \
+                 licences of what they contain apply. MCLE_RUNTIME_IMAGES=none turns them off"
+            );
+        });
+        Some(format!("public.ecr.aws/lambda/{tag}"))
     }
 }
 

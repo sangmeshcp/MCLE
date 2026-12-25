@@ -364,8 +364,8 @@ impl Functions {
                     Route::Container(c)
                 } else {
                     Route::Unavailable(format!(
-                        "The runtime {} needs a container image. Name one in {}, or set \
-                         MCLE_RUNTIME_IMAGES=aws to use AWS's Lambda base images.",
+                        "The runtime {} needs a container image. Name one in {}. AWS's \
+                         Lambda base images are used unless MCLE_RUNTIME_IMAGES=none is set.",
                         inv.runtime,
                         launch::image_variable(&inv.runtime)
                     ))

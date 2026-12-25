@@ -15,6 +15,7 @@ pub fn engine(service: &str) -> Option<Engine> {
         "databases-for-postgresql" => Some(Engine::Postgres),
         "databases-for-mysql" => Some(Engine::Mysql),
         "databases-for-redis" => Some(Engine::Redis),
+        "databases-for-elasticsearch" => Some(Engine::Opensearch),
         _ => None,
     }
 }
@@ -75,17 +76,22 @@ pub async fn ensure(
     if !servers.active(engine) {
         return Ok(None);
     }
+    let key = key(ctx, instance["guid"].as_str().unwrap_or_default());
+    if engine == Engine::Opensearch && !servers.claim(engine, &key) {
+        return Err(CloudError::internal(
+            "MCLE: the external OpenSearch server serves one deployment, and another one has it",
+        ));
+    }
     let mut spec = Spec::new(engine)
         .version(version(instance))
         .password(admin_password(instance));
-    if engine != Engine::Redis {
-        spec = spec.user(ADMIN).database(DATABASE);
+    match engine {
+        Engine::Redis => {}
+        Engine::Opensearch => spec = spec.user(ADMIN).elasticsearch(),
+        _ => spec = spec.user(ADMIN).database(DATABASE),
     }
     servers
-        .ensure(
-            &key(ctx, instance["guid"].as_str().unwrap_or_default()),
-            &spec,
-        )
+        .ensure(&key, &spec)
         .await
         .map_err(CloudError::internal)
 }
@@ -111,8 +117,11 @@ pub async fn login(
     if ep.external {
         return Ok((ep.user.clone(), ep.password.clone()));
     }
-    if engine(instance["resource_id"].as_str().unwrap_or_default()) == Some(Engine::Redis) {
-        return Ok((String::new(), ep.password.clone()));
+    match engine(instance["resource_id"].as_str().unwrap_or_default()) {
+        Some(Engine::Redis) => return Ok((String::new(), ep.password.clone())),
+        // Its security plugin is off, so it takes any login.
+        Some(Engine::Opensearch) => return Ok((user.to_string(), password.to_string())),
+        _ => {}
     }
     DbServers::of(host)
         .create_user(
@@ -130,12 +139,14 @@ const PLACEHOLDER: &str = "$PASSWORD";
 
 /// The `connection` object of resource key credentials and the Cloud Databases API. Without a
 /// password, composed strings carry a placeholder and `authentication.password` is empty.
+/// `live` says that a server answers at `host`, which for OpenSearch is over plain HTTP.
 pub fn connection(
     instance: &Value,
     host: &str,
     port: u16,
     user: &str,
     secret: Option<&str>,
+    live: bool,
 ) -> Value {
     let password = secret.unwrap_or(PLACEHOLDER);
     let service = instance["resource_id"].as_str().unwrap_or_default();
@@ -158,6 +169,7 @@ pub fn connection(
             format!("/{DATABASE}"),
             "?authSource=admin",
         ),
+        (_, "databases-for-elasticsearch") if live => ("https", "http", "/".to_string(), ""),
         (_, "databases-for-elasticsearch") => ("https", "https", "/".to_string(), ""),
         (_, "databases-for-etcd") => ("grpc", "https", "/".to_string(), ""),
         (_, "messages-for-rabbitmq") => ("amqps", "amqps", String::new(), ""),

@@ -50,12 +50,13 @@ forbids pulls from outside (images in MCLE's own registry are still read from it
 ### Zip runtimes without an interpreter
 
 Java, .NET, Ruby and Go (`go1.x`) zip functions, and Python or Node.js when the host has no
-interpreter, run in an image **that you choose**. Nothing is used by default:
+interpreter, run in an image:
 
-- `MCLE_RUNTIME_IMAGES=aws` enables AWS's Lambda base images
+- By default, with `--sidecars`, in AWS's Lambda base images
   (`public.ecr.aws/lambda/<language>:<version>`). Their repository is Apache-2.0; the licences
   of everything inside them, and ECR Public's terms, have not been reviewed (decision
-  [0059](../decisions/0059-engine-image-licences.md)).
+  [0059](../decisions/0059-engine-image-licences.md)). MCLE logs a warning the first time it uses
+  one. `MCLE_RUNTIME_IMAGES=none` turns them off.
 - `MCLE_RUNTIME_IMAGE_<RUNTIME>` names the image for one runtime, for example
   `MCLE_RUNTIME_IMAGE_JAVA21=public.ecr.aws/lambda/java:21`.
 
@@ -116,7 +117,7 @@ processes. See [0030](../decisions/0030-functions-runtime.md).
 | `MCLE_SIDECARS` | off | Container CLI (`--sidecars`). |
 | `MCLE_CONTAINER_EGRESS` | `0` | `1` lets function containers reach the internet. |
 | `MCLE_IMAGE_PULL` | `missing` | `never` forbids pulls from outside. |
-| `MCLE_RUNTIME_IMAGES` | `none` | `aws` enables AWS's Lambda base images for zip runtimes. |
+| `MCLE_RUNTIME_IMAGES` | `aws` | `none` stops the use of AWS's Lambda base images for zip runtimes. |
 | `MCLE_RUNTIME_IMAGE_<RUNTIME>` | unset | Image for one runtime. |
 | `MCLE_SIDECAR_TIMEOUT` | `60` | Seconds a function container has to start (databases default to 300). |
 | `MCLE_PYTHON` | `python3` | Interpreter for Python runtimes. |

@@ -240,6 +240,7 @@ Anonymous pulls are limited per address (search: 100 per 6 hours,
 ## Open questions for the owner
 
 1. Have a lawyer confirm the "naming is not distributing" reading, including for GPL servers.
-2. Allow images whose own terms are unread (Lambda, Fn) as defaults? Recommended: Lambda yes;
-   Fn and Azure Functions after the terms are read.
-3. Elasticsearch engine versions on OpenSearch Service: serve with OpenSearch, as recommended?
+2. Allow images whose own terms are unread (Lambda, Fn) as defaults? **Decided 2026-12-25:**
+   Lambda yes. Fn and Azure Functions stay open until their terms are read.
+3. Elasticsearch engine versions on OpenSearch Service: serve with OpenSearch? **Decided
+   2026-12-25:** yes, with a warning in the log (decision [0067](0067-engine-databases.md)).

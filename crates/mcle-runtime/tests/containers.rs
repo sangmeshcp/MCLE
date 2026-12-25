@@ -408,9 +408,9 @@ async fn an_fn_socket_that_links_out_of_its_directory_is_not_called() {
 }
 
 #[tokio::test]
-async fn zip_runtimes_run_in_the_images_the_user_enabled() {
+async fn zip_runtimes_run_in_aws_images_unless_the_user_says_otherwise() {
     let fake = Fake::new();
-    let off = fake.functions(&[]);
+    let off = fake.functions(&[("MCLE_RUNTIME_IMAGES", "none")]);
     let out = off.invoke(&zipped("java21", "Hello::handle")).await;
     assert!(
         message(&out).contains("MCLE_RUNTIME_IMAGE_JAVA21"),
@@ -418,7 +418,10 @@ async fn zip_runtimes_run_in_the_images_the_user_enabled() {
     );
     assert!(fake.calls("").is_empty());
 
-    let named = fake.functions(&[("MCLE_RUNTIME_IMAGE_JAVA21", "my/java:21")]);
+    let named = fake.functions(&[
+        ("MCLE_RUNTIME_IMAGES", "none"),
+        ("MCLE_RUNTIME_IMAGE_JAVA21", "my/java:21"),
+    ]);
     let out = ok(&named.invoke(&zipped("java21", "Hello::handle")).await);
     assert_eq!(out["env"]["_HANDLER"], "Hello::handle");
     assert_eq!(out["env"]["LAMBDA_TASK_ROOT"], "/var/task");
@@ -430,7 +433,7 @@ async fn zip_runtimes_run_in_the_images_the_user_enabled() {
     let out = named.invoke(&zipped("ruby3.3", "f.handler")).await;
     assert!(message(&out).contains("MCLE_RUNTIME_IMAGES"), "{out:?}");
 
-    let aws = fake.functions(&[("MCLE_RUNTIME_IMAGES", "aws")]);
+    let aws = fake.functions(&[]);
     ok(&aws.invoke(&zipped("ruby3.3", "f.handler")).await);
     assert!(fake.calls("run ")[1].ends_with("public.ecr.aws/lambda/ruby:3.3 f.handler"));
     // With auto, what the host can run stays in process mode.
@@ -446,10 +449,7 @@ async fn zip_runtimes_run_in_the_images_the_user_enabled() {
     gcf.flavor = Flavor::Gcf;
     assert!(message(&aws.invoke(&gcf).await).contains("process mode"));
 
-    let forced = fake.functions(&[
-        ("MCLE_RUNTIME_IMAGES", "aws"),
-        ("MCLE_FUNCTIONS", "container"),
-    ]);
+    let forced = fake.functions(&[("MCLE_FUNCTIONS", "container")]);
     ok(&forced.invoke(&zipped("provided.al2023", "x")).await);
     let run = &fake.calls("run ")[2];
     assert!(

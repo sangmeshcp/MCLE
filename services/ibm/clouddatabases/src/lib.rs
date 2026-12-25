@@ -332,7 +332,7 @@ impl CloudDatabases {
         } else {
             user
         };
-        let conn = databases::connection(inst, &host, port, &user, secret.as_deref());
+        let conn = databases::connection(inst, &host, port, &user, secret.as_deref(), ep.is_some());
         Ok(json!({ "connection": conn }))
     }
 

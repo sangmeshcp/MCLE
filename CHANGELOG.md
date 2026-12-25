@@ -14,6 +14,9 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
   OpenSearch through MCLE, judged under `--iam enforce`. See
   [Databases](docs/services/databases.md) and
   [decision 0067](docs/decisions/0067-engine-databases.md).
+- **Elasticsearch versions run OpenSearch**: Amazon `Elasticsearch_x.y` domains and IBM Cloud
+  Databases for Elasticsearch get OpenSearch 2.19.9 behind `--sidecars`, and the log warns that
+  it stands in for Elasticsearch.
 - **Azure Database for MySQL Flexible Server**: servers, databases, firewall rules,
   configurations and start, stop and restart, on a real MySQL behind `--sidecars`.
 - Database containers get their environment, passwords included, from a private file, no longer
@@ -48,8 +51,9 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
   [decision 0063](docs/decisions/0063-google-data-engines.md).
 - **Functions in containers** (RFC 0009, opt-in with `--sidecars`): Lambda and OCI image
   functions run, pulled from MCLE's registry for ECR and OCIR names, with dropped capabilities,
-  resource limits and no internet access. Lambda zip runtimes the host cannot run use images
-  you enable (`MCLE_RUNTIME_IMAGES=aws` or `MCLE_RUNTIME_IMAGE_<RUNTIME>`). Tested on Docker on Linux. Without `--sidecars`, invoking a Lambda image function now fails
+  resource limits and no internet access. Lambda zip runtimes the host cannot run use AWS's
+  Lambda base images (`MCLE_RUNTIME_IMAGES=none` turns them off) or images you name
+  (`MCLE_RUNTIME_IMAGE_<RUNTIME>`). Tested on Docker on Linux. Without `--sidecars`, invoking a Lambda image function now fails
   with `501` naming the flag, and so does an OCI image pushed to MCLE's registry. See
   [Functions](docs/services/functions.md#containers) and
   [decision 0064](docs/decisions/0064-function-containers.md).

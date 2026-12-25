@@ -9,6 +9,7 @@ facade = "custom"
 protocol = "ibmRest"
 signing_name = "databases"
 known_gaps = [
+  "Databases for Elasticsearch run OpenSearch 2.19.9, which reports version 7.10.2, over plain HTTP and without checking logins; a warning in the log says so",
   "Allowlists, scaling groups and autoscaling conditions are stored and returned; they do not restrict connections or resize a database server",
   "Backups are records only: nothing is copied and nothing can be restored from them",
   "Tasks finish at once",

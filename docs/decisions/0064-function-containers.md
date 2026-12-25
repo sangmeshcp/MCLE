@@ -24,8 +24,9 @@ with real images on Docker in the `sidecars` CI job.
   Azure's host is still not built.
 - An OCI image reference that was never pushed to MCLE's registry still returns the request
   body without `--sidecars`, as before. Only a pushed image answers the error.
-- No runtime image is used unless the user names it or sets `MCLE_RUNTIME_IMAGES=aws`, because
-  the owner has not decided question 2 of decision [0059](0059-engine-image-licences.md).
+- AWS's Lambda base images are the default for zip runtimes, as the owner decided on question 2
+  of decision [0059](0059-engine-image-licences.md). The first use logs a warning, and
+  `MCLE_RUNTIME_IMAGES=none` turns them off.
 - Database sidecars keep passing their environment as `-e` arguments, as before. Functions use a
   private `--env-file`.
 - Networks are recognised by owner from their name (`mcle-fn-<pid>-<n>`, with the label).

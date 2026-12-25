@@ -9,7 +9,8 @@ facade = "custom"
 signing_name = "es"
 known_gaps = [
   "A domain is one OpenSearch node with its security plugin off, on 3.10.1 for OpenSearch 3.x and 2.19.9 for 2.x: the minor version asked for, instance types, storage, zones and fine-grained access control are recorded and not applied",
-  "Elasticsearch and OpenSearch 1.x domains get no server: their endpoint answers UNIMPLEMENTED",
+  "Elasticsearch domains run OpenSearch 2.19.9, which reports version 7.10.2; a warning in the log says so",
+  "OpenSearch 1.x domains get no server: their endpoint answers UNIMPLEMENTED",
   "The access policy and identity policies judge the request's path: indices named only in a request body are not judged, and the IpAddress condition operators grant nothing",
   "The server listens on a loopback port that any local process can reach without MCLE",
   "UpgradeDomain, packages, VPC endpoints, cross-cluster connections, data sources and snapshots are not implemented",

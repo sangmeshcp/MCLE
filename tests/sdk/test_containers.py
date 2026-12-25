@@ -199,8 +199,7 @@ def engine(*args, **kw):
 
 @pytest.fixture(scope="module")
 def containers():
-    server = start({"MCLE_SIDECARS": REAL, "MCLE_RUNTIME_IMAGES": "aws",
-                    "MCLE_SIDECAR_TIMEOUT": "120"})
+    server = start({"MCLE_SIDECARS": REAL, "MCLE_SIDECAR_TIMEOUT": "120"})
     url = next(server)
     yield url
     next(server, None)
@@ -306,8 +305,7 @@ done
 @real
 def test_real_provided_zip(containers):
     # `provided` runs on the host where it can, so this instance forces containers.
-    server = start({"MCLE_SIDECARS": REAL, "MCLE_RUNTIME_IMAGES": "aws",
-                    "MCLE_FUNCTIONS": "container", "MCLE_SIDECAR_TIMEOUT": "120"})
+    server = start({"MCLE_SIDECARS": REAL, "MCLE_FUNCTIONS": "container", "MCLE_SIDECAR_TIMEOUT": "120"})
     try:
         lam = client("lambda", next(server))
         name = zip_function(lam, "provided.al2023", "x", {"bootstrap": BOOTSTRAP})

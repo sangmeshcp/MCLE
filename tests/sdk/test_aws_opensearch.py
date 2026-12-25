@@ -21,6 +21,8 @@ import pytest
 from botocore.config import Config
 from botocore.exceptions import ClientError
 from conftest import start
+from ibm_cloud_sdk_core.authenticators import IAMAuthenticator
+from ibm_platform_services import ResourceControllerV2
 from opensearchpy import AuthorizationException, OpenSearch, RequestsAWSV4SignerAuth, RequestsHttpConnection
 
 REAL = os.environ.get("MCLE_TEST_SIDECARS")
@@ -299,13 +301,65 @@ def test_a_container_per_domain_goes_on_delete_and_reset(fake, tmp_path):
         removals(calls, 3)  # two from the other instance, stopped above
         urllib.request.urlopen(urllib.request.Request(f"{url}/_mcle/reset", method="POST"))
         removals(calls, 4)
-    # Elasticsearch has no server, so no container is started for it.
+    # OpenSearch 1.x has no server, so no container is started for it.
     with started(start({"MCLE_SIDECARS": str(cli)})) as url:
         es = client("opensearch", url)
-        es.create_domain(DomainName="old", EngineVersion="Elasticsearch_7.10")
+        es.create_domain(DomainName="old", EngineVersion="OpenSearch_1.3")
         status, body = raw(url, f"/_aws-es/{REGION}/old/_search")
-        assert status == 501 and b"Elasticsearch_7.10" in body
+        assert status == 501 and b"OpenSearch_1.3" in body
     assert len([c for c in calls() if c.startswith("run ")]) == 4
+
+
+def ibm(url):
+    rc = ResourceControllerV2(authenticator=IAMAuthenticator("any-api-key", url=url))
+    rc.set_service_url(url)
+    return rc
+
+
+def ibm_elasticsearch(rc):
+    """An instance and the `https` connection of a key of it."""
+    inst = rc.create_resource_instance(name="es", target="us-south", resource_group="rg1",
+                                       resource_plan_id="databases-for-elasticsearch-standard").get_result()
+    key = rc.create_resource_key(name="k", source=inst["id"]).get_result()
+    return inst, key["credentials"]["connection"]["https"]
+
+
+@pytest.mark.skipif(sys.platform == "win32", reason="the stand-in CLI is a shell script")
+def test_elasticsearch_runs_opensearch_and_the_log_says_so(fake, tmp_path, capfd):
+    cli, calls = stand_in(tmp_path, fake.server_address[1])
+    notice = "instead of Elasticsearch"
+    with started(start({"MCLE_SIDECARS": str(cli)})) as url:
+        es = client("opensearch", url)
+        es.create_domain(DomainName="plain", EngineVersion="OpenSearch_2.19")
+        wait_ready(es, "plain")
+        assert notice not in "".join(capfd.readouterr())
+
+        es.create_domain(DomainName="old", EngineVersion="Elasticsearch_7.10")
+        assert wait_ready(es, "old")["EngineVersion"] == "Elasticsearch_7.10"
+        assert data(url, "old").cluster.health()["acknowledged"]
+        assert f"{notice} 7.10" in "".join(capfd.readouterr())
+
+        rc = ibm(url)
+        inst, conn = ibm_elasticsearch(rc)
+        assert f"{notice} 8.15" in "".join(capfd.readouterr())
+        assert conn["scheme"] == "http" and conn["hosts"] == [
+            {"hostname": "127.0.0.1", "port": fake.server_address[1]}]
+        assert conn["composed"][0].startswith("http://ibm_cloud_")
+        runs = [c for c in calls() if c.startswith("run ")]
+        assert [c.split()[-1] for c in runs] == ["opensearchproject/opensearch:2.19.9"] * 3
+        assert ["compatibility.override_main_response_version=true" in c for c in runs] == [False, True, True]
+        rc.delete_resource_instance(id=inst["guid"])
+        removals(calls, 1)
+
+
+def test_ibm_elasticsearch_on_an_external_server(fake):
+    with started(external(fake)) as url:
+        rc = ibm(url)
+        _, conn = ibm_elasticsearch(rc)
+        assert conn["authentication"]["username"] == "admin" and conn["authentication"]["password"] == "s3cret!"
+        # Two deployments' indices could not be told apart on one server.
+        with pytest.raises(Exception, match="another one has it"):
+            ibm_elasticsearch(rc)
 
 
 class started:
@@ -340,3 +394,26 @@ def test_real_opensearch_indexes_and_searches():
                 raise AssertionError(f"{e!r}\n{logs.stdout}{logs.stderr}") from e
         finally:
             es.delete_domain(DomainName="real")
+
+
+@pytest.mark.skipif(not REAL, reason="set MCLE_TEST_SIDECARS to a container CLI")
+def test_real_opensearch_in_place_of_elasticsearch():
+    with started(start({"MCLE_SIDECARS": REAL, "MCLE_SIDECAR_TIMEOUT": "180"})) as url:
+        es = client("opensearch", url)
+        es.create_domain(DomainName="old", EngineVersion="Elasticsearch_7.10")
+        wait_ready(es, "old", seconds=240)
+        old = data(url, "old")
+        assert old.info()["version"]["number"] == "7.10.2"
+        old.index(index="books", id="1", body={"title": "dune"}, refresh=True)
+        assert old.count(index="books")["count"] == 1
+        es.delete_domain(DomainName="old")
+
+        rc = ibm(url)
+        rc.set_http_config({"timeout": 240})
+        inst, conn = ibm_elasticsearch(rc)
+        login = conn["authentication"]
+        direct = OpenSearch([{"host": h["hostname"], "port": h["port"]} for h in conn["hosts"]],
+                            http_auth=(login["username"], login["password"]), timeout=60)
+        direct.index(index="books", id="1", body={"title": "emma"}, refresh=True)
+        assert direct.count(index="books")["count"] == 1
+        rc.delete_resource_instance(id=inst["guid"])

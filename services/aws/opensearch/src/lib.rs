@@ -17,6 +17,8 @@ use mcle_sdk::{
 use serde_json::{json, Map, Value};
 use std::sync::{Arc, Mutex, MutexGuard};
 
+/// Prefix of the versions OpenSearch serves in place of Elasticsearch.
+const ELASTICSEARCH: &str = "Elasticsearch_";
 const DEFAULT_VERSION: &str = "OpenSearch_3.3";
 const VERSIONS: [&str; 30] = [
     "OpenSearch_3.3",
@@ -97,6 +99,9 @@ fn str_of<'a>(v: &'a Value, k: &str) -> &'a str {
 
 /// The server's version for an engine version MCLE has a server for.
 fn server_version(engine_version: &str) -> Option<&str> {
+    if let Some(v) = engine_version.strip_prefix(ELASTICSEARCH) {
+        return Some(v);
+    }
     engine_version
         .strip_prefix("OpenSearch_")
         .filter(|v| v.starts_with("2.") || v.starts_with("3."))
@@ -262,12 +267,16 @@ impl Domains {
     fn start(self: &Arc<Self>, sb: SandboxId, id: String, body: &Value) {
         let text = |k: &str| str_of(body, k).to_string();
         let (key, token, version) = (text("_server"), text("_token"), text("_version"));
+        let elasticsearch = str_of(body, "EngineVersion").starts_with(ELASTICSEARCH);
         let domains = self.clone();
         tokio::spawn(async move {
             let servers = DbServers::of(&domains.host);
             // An external server holds one domain: its indices cannot be told apart.
             let started = if servers.claim(Engine::Opensearch, &format!("{}/{id}", sb.0)) {
-                let spec = Spec::new(Engine::Opensearch).version(version);
+                let mut spec = Spec::new(Engine::Opensearch).version(version);
+                if elasticsearch {
+                    spec = spec.elasticsearch();
+                }
                 servers.ensure(&key, &spec).await
             } else {
                 Err(
