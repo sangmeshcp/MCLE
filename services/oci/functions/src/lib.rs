@@ -6,9 +6,13 @@ pub mod gen;
 use base64::{engine::general_purpose::STANDARD as B64, Engine as _};
 use bytes::Bytes;
 use mcle_cloud_oci::ocid::{defaults, Kind, Ocids};
-use mcle_runtime::{Flavor, Functions as RuntimeFunctions, Invocation};
+use mcle_engine_registry::RegistryEngine;
+use mcle_runtime::{
+    Flavor, FunctionImage, Functions as RuntimeFunctions, FunctionsMode, ImageProtocol, Invocation,
+};
 use mcle_sdk::error::ErrorKind;
 use mcle_sdk::inspect::InspectedInvocation;
+use mcle_sdk::traits::{ImageRef, RegistryAuth};
 use mcle_sdk::{
     Body, CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext,
     RouteTable, ServiceFacade, ServiceManifest,
@@ -82,6 +86,34 @@ fn pool_key(ctx: &RequestContext, function_id: &str) -> String {
     format!("{}|oci-functions|{function_id}", ctx.sandbox.0)
 }
 
+/// Application and function configuration, and the variables Fn sets.
+fn config_env(f: &Value, app: Option<&Value>) -> BTreeMap<String, String> {
+    let mut env: BTreeMap<String, String> = BTreeMap::new();
+    for cfg in [app.map(|a| &a["config"]), Some(&f["config"])]
+        .into_iter()
+        .flatten()
+        .filter_map(Value::as_object)
+    {
+        for (k, v) in cfg {
+            if let Some(s) = v.as_str() {
+                env.insert(k.clone(), s.to_string());
+            }
+        }
+    }
+    if let Some(name) = app.and_then(|a| a["displayName"].as_str()) {
+        env.insert("FN_APP_NAME".into(), name.into());
+    }
+    if let Some(name) = f["displayName"].as_str() {
+        env.insert("FN_FN_NAME".into(), name.into());
+    }
+    env.insert(
+        "FN_MEMORY".into(),
+        f["memoryInMBs"].as_u64().unwrap_or(128).to_string(),
+    );
+    env.insert("FN_TYPE".into(), "sync".into());
+    env
+}
+
 fn inline_source(f: &Value) -> Option<Vec<u8>> {
     if let Some(img) = f["image"].as_str().and_then(data_url) {
         return Some(img);
@@ -113,32 +145,7 @@ impl Functions {
             let app = f["applicationId"]
                 .as_str()
                 .and_then(|aid| self.ocids.get(ctx, &KINDS[APP], aid).ok());
-            let mut env: BTreeMap<String, String> = BTreeMap::new();
-            if let Some(cfg) = app.as_ref().and_then(|a| a["config"].as_object()) {
-                for (k, v) in cfg {
-                    if let Some(s) = v.as_str() {
-                        env.insert(k.clone(), s.to_string());
-                    }
-                }
-            }
-            if let Some(cfg) = f["config"].as_object() {
-                for (k, v) in cfg {
-                    if let Some(s) = v.as_str() {
-                        env.insert(k.clone(), s.to_string());
-                    }
-                }
-            }
-            if let Some(app_name) = app.as_ref().and_then(|a| a["displayName"].as_str()) {
-                env.insert("FN_APP_NAME".into(), app_name.into());
-            }
-            if let Some(fn_name) = f["displayName"].as_str() {
-                env.insert("FN_FN_NAME".into(), fn_name.into());
-            }
-            env.insert(
-                "FN_MEMORY".into(),
-                f["memoryInMBs"].as_u64().unwrap_or(128).to_string(),
-            );
-            env.insert("FN_TYPE".into(), "sync".into());
+            let mut env = config_env(&f, app.as_ref());
             let timeout_secs = f["timeoutInSeconds"].as_u64().unwrap_or(30);
             env.insert("FN_TIMEOUT".into(), timeout_secs.to_string());
 
@@ -186,17 +193,20 @@ impl Functions {
                 timeout: Duration::from_secs(timeout_secs),
                 payload: input.raw.clone(),
                 client_context: None,
+                memory_mb: 0,
+                image: None,
             };
 
             if detached {
                 let origin = self.origin(&ctx.sandbox);
+                let functions = RuntimeFunctions::of(&self.host);
                 tokio::spawn(async move {
-                    let _ = RuntimeFunctions::global().invoke_in(origin, &inv).await;
+                    let _ = functions.invoke_in(origin, &inv).await;
                 });
                 return Ok(OpOutput::empty(202).with_header("fn-call-id", call));
             }
 
-            let out = RuntimeFunctions::global()
+            let out = RuntimeFunctions::of(&self.host)
                 .invoke_in(self.origin(&ctx.sandbox), &inv)
                 .await;
             if let Some(err) = out.error {
@@ -217,6 +227,12 @@ impl Functions {
             });
         }
 
+        if let Some(image) = f["image"].as_str().filter(|i| !i.is_empty()) {
+            if let Some(out) = self.invoke_image(ctx, input, &f, image, &call).await? {
+                return Ok(out);
+            }
+        }
+
         if detached {
             return Ok(OpOutput::empty(202).with_header("fn-call-id", call));
         }
@@ -232,6 +248,121 @@ impl Functions {
                 data: input.raw.clone(),
             },
         })
+    }
+
+    /// Runs the function's image. `None` keeps the reply of an instance that runs no
+    /// containers, for a reference that was never pushed here.
+    async fn invoke_image(
+        &self,
+        ctx: &RequestContext,
+        input: &OpInput,
+        f: &Value,
+        image: &str,
+        call: &str,
+    ) -> Result<Option<OpOutput>, CloudError> {
+        let functions = RuntimeFunctions::of(&self.host);
+        let app = f["applicationId"]
+            .as_str()
+            .and_then(|aid| self.ocids.get(ctx, &KINDS[APP], aid).ok());
+        let mut env = config_env(f, app.as_ref());
+        let timeout = f["timeoutInSeconds"].as_u64().unwrap_or(30);
+        env.insert("FN_TIMEOUT".into(), timeout.to_string());
+
+        // OCIR names, and this emulator's own, are repositories of MCLE's registry.
+        let path = image.split_once('/').and_then(|(host, path)| {
+            (host.ends_with(".ocir.io")
+                || (host.starts_with("ocir.") && host.ends_with(".oci.oraclecloud.com"))
+                || mcle_engine_registry::is_endpoint(host))
+            .then_some(path)
+        });
+        let local = path.and_then(|p| mcle_engine_registry::local_pull(&ctx.sandbox, p));
+        let reference = match &local {
+            Some((reference, token)) => ImageRef {
+                reference: reference.clone(),
+                auth: Some(RegistryAuth {
+                    username: token.clone(),
+                    password: token.clone(),
+                }),
+            },
+            None => ImageRef {
+                reference: image.to_string(),
+                auth: None,
+            },
+        };
+        let fid = f["id"].as_str().unwrap_or_default();
+        let inv = Invocation {
+            function: pool_key(ctx, fid),
+            arn: fid.to_string(),
+            request_id: call.to_string(),
+            runtime: "image".into(),
+            handler: String::new(),
+            flavor: Flavor::Lambda,
+            code: Bytes::new(),
+            files: Vec::new(),
+            env,
+            timeout: Duration::from_secs(timeout),
+            payload: input.raw.clone(),
+            client_context: None,
+            memory_mb: u32::try_from(f["memoryInMBs"].as_u64().unwrap_or(128)).unwrap_or(u32::MAX),
+            image: Some(FunctionImage {
+                image: reference,
+                protocol: ImageProtocol::Fn {
+                    content_type: input
+                        .header("content-type")
+                        .unwrap_or("application/json")
+                        .to_string(),
+                },
+                ..Default::default()
+            }),
+        };
+        if let Some(why) = functions.image_unavailable(&inv) {
+            let pushed = path.is_some_and(|p| {
+                let (repo, tag) = p
+                    .split_once('@')
+                    .or_else(|| p.rsplit_once(':'))
+                    .unwrap_or((p, "latest"));
+                RegistryEngine::new(&self.host)
+                    .manifest(&ctx.sandbox, repo, tag)
+                    .is_ok()
+            });
+            if functions.containers().is_some() || pushed {
+                return Err(CloudError::new(ErrorKind::NotImplemented, why));
+            }
+            return Ok(None);
+        }
+        if functions.containers().is_none() || functions.mode == FunctionsMode::Mock {
+            return Ok(None);
+        }
+        let origin = self.origin(&ctx.sandbox);
+        if input
+            .header("fn-invoke-type")
+            .is_some_and(|t| t.eq_ignore_ascii_case("detached"))
+        {
+            tokio::spawn(async move {
+                let _ = functions.invoke_in(origin, &inv).await;
+            });
+            return Ok(Some(
+                OpOutput::empty(202).with_header("fn-call-id", call.to_string()),
+            ));
+        }
+        let out = functions.invoke_in(origin, &inv).await;
+        if let Some(err) = out.error {
+            let message = String::from_utf8_lossy(&out.payload);
+            return Err(CloudError::new(
+                ErrorKind::Internal,
+                format!("Function invoke failed: {err}: {message}"),
+            )
+            .with_code("FunctionInvokeFailed")
+            .with_status(502));
+        }
+        Ok(Some(OpOutput {
+            status: 200,
+            headers: vec![("fn-call-id".into(), call.to_string())],
+            body: Body::Bytes {
+                content_type: "application/octet-stream".into(),
+                data: out.payload,
+            },
+        }))
     }
 
     async fn handle(
@@ -299,7 +430,7 @@ impl Functions {
             }
             "UpdateFunction" | "DeleteFunction" => {
                 if let Some(fid) = input.param("functionId") {
-                    RuntimeFunctions::global().evict(&pool_key(ctx, fid));
+                    RuntimeFunctions::of(&self.host).evict(&pool_key(ctx, fid));
                 }
             }
             "DeleteApplication" => {
@@ -356,7 +487,7 @@ impl Functions {
 
 impl Inspector for Functions {
     fn invocations(&self, sb: &SandboxId) -> Vec<(String, InspectedInvocation)> {
-        mcle_runtime::Functions::global()
+        mcle_runtime::Functions::of(&self.host)
             .history(&CloudId::OCI, "functions", sb)
             .into_iter()
             .map(|i| (i.function.clone(), i))
@@ -364,6 +495,6 @@ impl Inspector for Functions {
     }
 
     fn forget(&self, sb: Option<&SandboxId>) {
-        mcle_runtime::Functions::global().forget_history(&CloudId::OCI, "functions", sb);
+        mcle_runtime::Functions::of(&self.host).forget_history(&CloudId::OCI, "functions", sb);
     }
 }

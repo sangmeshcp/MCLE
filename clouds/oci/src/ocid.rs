@@ -7,7 +7,7 @@ use crate::{ts, DEFAULT_REGION};
 use mcle_engine_crud::CrudEngine;
 use mcle_sdk::error::ErrorKind;
 use mcle_sdk::{
-    CloudError, CrudRecord, CrudTarget, Host, OpInput, OpOutput, RequestContext, Scope,
+    CloudError, CrudRecord, CrudTarget, Host, OpInput, OpOutput, RequestContext, SandboxId, Scope,
 };
 use serde_json::{json, Map, Value};
 use std::sync::Mutex;
@@ -187,6 +187,14 @@ impl Ocids {
 
     pub fn record(&self, ctx: &RequestContext, kind: &Kind, id: &str) -> Option<CrudRecord> {
         self.engine.get(&ctx.sandbox, &store_type(kind.ocid), id)
+    }
+
+    /// Whether the resource is there and not deleted, for work that has no request.
+    pub fn alive(&self, sandbox: &SandboxId, kind: &Kind, id: &str) -> bool {
+        let found = self.engine.get(sandbox, &store_type(kind.ocid), id);
+        found.is_some_and(|r| {
+            kind.tombstone.is_empty() || r.body["lifecycleState"] != kind.tombstone
+        })
     }
 
     pub fn get(&self, ctx: &RequestContext, kind: &Kind, id: &str) -> Result<Value, CloudError> {

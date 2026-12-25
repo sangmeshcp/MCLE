@@ -11,12 +11,23 @@ use mcle_sdk::{
     ServiceFacade, ServiceManifest,
 };
 use serde_json::{json, Value};
+use std::net::IpAddr;
 use std::sync::Arc;
 
 /// Settings of a deployment that the resource instance does not hold.
 static STATE: Kind = Kind::new("icd.deployment", "Deployment");
 static TASK: Kind = Kind::new("icd.task", "Task");
 static BACKUP: Kind = Kind::new("icd.backup", "Backup");
+
+const TYPES: [&str; 7] = [
+    "postgresql",
+    "mysql",
+    "redis",
+    "mongodb",
+    "elasticsearch",
+    "etcd",
+    "rabbitmq",
+];
 
 const REGIONS: [&str; 10] = [
     "us-south", "us-east", "ca-tor", "br-sao", "eu-de", "eu-gb", "eu-es", "jp-tok", "jp-osa",
@@ -64,6 +75,79 @@ fn bad(msg: impl Into<String>) -> CloudError {
     records::invalid(msg)
 }
 
+fn check_password(p: &str) -> Result<(), CloudError> {
+    if p.len() >= 15
+        && p.chars().any(|c| c.is_ascii_alphabetic())
+        && p.chars().any(|c| c.is_ascii_digit())
+    {
+        return Ok(());
+    }
+    Err(bad(
+        "The password must be at least 15 characters long and contain a letter and a number.",
+    ))
+}
+
+fn user_type(input: &OpInput) -> Result<String, CloudError> {
+    match input.param("user_type").unwrap_or("database") {
+        t @ ("database" | "ops_manager" | "read_only_replica") => Ok(t.to_string()),
+        t => Err(bad(format!("Unknown user type {t}."))),
+    }
+}
+
+/// An allowlist entry: an IP address or a CIDR block, with an optional description.
+fn check_entry(e: &Value) -> Result<(), CloudError> {
+    let address = e["address"].as_str().unwrap_or_default();
+    let (ip, prefix) = match address.split_once('/') {
+        Some((ip, p)) => (ip, Some(p)),
+        None => (address, None),
+    };
+    let ok = ip.parse::<IpAddr>().is_ok_and(|ip| {
+        let max = if ip.is_ipv4() { 32 } else { 128 };
+        prefix.is_none_or(|p| p.parse::<u32>().is_ok_and(|p| p <= max))
+    });
+    if !ok {
+        return Err(bad(format!(
+            "'{address}' is not an IP address or CIDR block."
+        )));
+    }
+    if !(e["description"].is_null() || e["description"].is_string()) {
+        return Err(bad("description must be a string"));
+    }
+    Ok(())
+}
+
+/// The entity tag of an allowlist, for `If-Match` on a replacement.
+fn etag(list: &Value) -> String {
+    let h = list
+        .to_string()
+        .bytes()
+        .fold(0xcbf2_9ce4_8422_2325_u64, |h, b| {
+            (h ^ u64::from(b)).wrapping_mul(0x0100_0000_01b3)
+        });
+    format!("\"{h:016x}\"")
+}
+
+/// One resource of a scaling request against the group's current limits.
+fn check_scale(res: &str, field: &str, v: &Value, current: &Value) -> Result<i64, CloudError> {
+    let n = v
+        .as_i64()
+        .ok_or_else(|| bad(format!("{res}.{field} must be an integer.")))?;
+    let unit = field.trim_start_matches("allocation_");
+    let of = |name: &str| current[format!("{name}_{unit}")].as_i64();
+    if of("minimum").is_some_and(|m| n < m) || of("maximum").is_some_and(|m| n > m) {
+        return Err(bad(format!("{res}.{field} is outside the allowed range.")));
+    }
+    if unit == "mb" && of("step_size").is_some_and(|step| step > 0 && n % step != 0) {
+        return Err(bad(format!(
+            "{res}.{field} must be a multiple of the step size."
+        )));
+    }
+    if current["can_scale_down"] == false && current[field].as_i64().is_some_and(|c| n < c) {
+        return Err(bad(format!("{res} cannot be scaled down.")));
+    }
+    Ok(n)
+}
+
 fn default_groups(kind: &str) -> Value {
     let members = if kind == "mysql" { 3 } else { 2 };
     json!([{
@@ -98,6 +182,18 @@ fn default_autoscaling() -> Value {
     })
 }
 
+/// Whether `patch` only names fields of `shape`, each with a value of the same type.
+fn fits(shape: &Value, patch: &Value) -> bool {
+    match (shape, patch) {
+        (Value::Object(s), Value::Object(p)) => {
+            p.iter().all(|(k, v)| s.get(k).is_some_and(|s| fits(s, v)))
+        }
+        (Value::Bool(_), Value::Bool(_)) | (Value::String(_), Value::String(_)) => true,
+        (Value::Number(_), Value::Number(n)) => n.is_u64(),
+        _ => false,
+    }
+}
+
 /// Copies `patch` into `body`, recursing into objects.
 fn merge(body: &mut Value, patch: &Value) {
     match (body, patch) {
@@ -108,6 +204,17 @@ fn merge(body: &mut Value, patch: &Value) {
         }
         (b, p) => *b = p.clone(),
     }
+}
+
+fn check_group(state: &Value, input: &OpInput) -> Result<(), CloudError> {
+    let group = input.param("group_id").unwrap_or("member");
+    state["groups"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .any(|g| g["id"] == group)
+        .then_some(())
+        .ok_or_else(|| not_found("Group", group))
 }
 
 impl CloudDatabases {
@@ -192,7 +299,7 @@ impl CloudDatabases {
         user: &str,
         password: Option<&str>,
     ) -> Result<Value, CloudError> {
-        let ep = databases::ensure(ctx, inst).await?;
+        let ep = databases::ensure(self.records.host(), ctx, inst).await?;
         let (host, port, user, secret) = match &ep {
             Some(ep) if ep.external => (
                 ep.host.clone(),
@@ -225,7 +332,7 @@ impl CloudDatabases {
         } else {
             user
         };
-        let conn = databases::connection(inst, &host, port, &user, secret.as_deref());
+        let conn = databases::connection(inst, &host, port, &user, secret.as_deref(), ep.is_some());
         Ok(json!({ "connection": conn }))
     }
 
@@ -238,7 +345,7 @@ impl CloudDatabases {
         let ok = |v: Value| Ok(OpOutput::json(v));
         match op {
             "list_deployables" => {
-                let list: Vec<Value> = ["postgresql", "mysql", "redis", "mongodb", "elasticsearch", "etcd", "rabbitmq"]
+                let list: Vec<Value> = TYPES
                     .iter()
                     .map(|k| {
                         let vs = versions(k);
@@ -251,9 +358,11 @@ impl CloudDatabases {
             }
             "list_regions" => return ok(json!({ "regions": REGIONS })),
             "get_default_scaling_groups" => {
-                return ok(
-                    json!({ "groups": default_groups(input.param("type").unwrap_or_default()) }),
-                )
+                let kind = input.param("type").unwrap_or_default();
+                if !TYPES.contains(&kind) {
+                    return Err(not_found("Deployment type", kind));
+                }
+                return ok(json!({ "groups": default_groups(kind) }));
             }
             "get_task" => {
                 let id = input.param("id").unwrap_or_default();
@@ -282,16 +391,19 @@ impl CloudDatabases {
                     .as_str()
                     .filter(|s| !s.is_empty())
                     .ok_or_else(|| bad("user.username is required"))?;
-                let password = user["password"].as_str().unwrap_or_default();
-                let ty = input.param("user_type").unwrap_or("database").to_string();
+                let password = user["password"]
+                    .as_str()
+                    .ok_or_else(|| bad("user.password is required"))?;
+                check_password(password)?;
+                let ty = user_type(input)?;
                 if self.state(ctx, &inst, kind)?["users"][&ty]
                     .get(name)
                     .is_some()
                 {
                     return Err(records::conflict(format!("User {name} already exists.")));
                 }
-                if let Some(ep) = databases::ensure(ctx, &inst).await? {
-                    databases::login(ctx, &inst, &ep, name, password).await?;
+                if let Some(ep) = databases::ensure(self.records.host(), ctx, &inst).await? {
+                    databases::login(self.records.host(), ctx, &inst, &ep, name, password).await?;
                 }
                 let name = name.to_string();
                 self.update_state(ctx, &inst, kind, |s| {
@@ -302,23 +414,31 @@ impl CloudDatabases {
             }
             "update_user" => {
                 let name = input.param("username").unwrap_or_default().to_string();
-                let ty = input.param("user_type").unwrap_or("database").to_string();
+                let ty = user_type(input)?;
                 if self.state(ctx, &inst, kind)?["users"][&ty]
                     .get(&name)
                     .is_none()
                 {
                     return Err(not_found("User", &name));
                 }
-                if let Some(p) = input.body["user"]["password"].as_str() {
-                    if let Some(ep) = databases::ensure(ctx, &inst).await? {
-                        databases::login(ctx, &inst, &ep, &name, p).await?;
+                let (password, role) = (
+                    input.body["user"]["password"].as_str(),
+                    input.body["user"]["role"].as_str(),
+                );
+                if password.is_none() && role.is_none() {
+                    return Err(bad("user.password or user.role is required"));
+                }
+                if let Some(p) = password {
+                    check_password(p)?;
+                    if let Some(ep) = databases::ensure(self.records.host(), ctx, &inst).await? {
+                        databases::login(self.records.host(), ctx, &inst, &ep, &name, p).await?;
                     }
                 }
                 self.task(ctx, &inst, "Updating user.")
             }
             "delete_database_user" => {
                 let name = input.param("username").unwrap_or_default().to_string();
-                let ty = input.param("user_type").unwrap_or("database").to_string();
+                let ty = user_type(input)?;
                 if name == ADMIN {
                     return Err(bad("The admin user cannot be deleted."));
                 }
@@ -333,8 +453,16 @@ impl CloudDatabases {
             }
             "get_connection" | "complete_connection" => {
                 let user = input.param("user_id").unwrap_or(ADMIN);
-                let ty = input.param("user_type").unwrap_or("database");
-                if self.state(ctx, &inst, kind)?["users"][ty]
+                let ty = user_type(input)?;
+                let endpoint = input.param("endpoint_type").unwrap_or("public");
+                if !matches!(endpoint, "public" | "private") {
+                    return Err(bad("endpoint_type must be public or private."));
+                }
+                let enabled = inst["parameters"]["service-endpoints"].as_str();
+                if enabled.is_some_and(|e| e != "public-and-private" && e != endpoint) {
+                    return Err(bad(format!("The deployment has no {endpoint} endpoint.")));
+                }
+                if self.state(ctx, &inst, kind)?["users"][&ty]
                     .get(user)
                     .is_none()
                 {
@@ -387,9 +515,16 @@ impl CloudDatabases {
                 self.records.put(ctx, &BACKUP, &id, &b)?;
                 self.task(ctx, &inst, "Creating an on-demand backup.")
             }
-            "get_pitr_data" => ok(json!({"point_in_time_recovery_data": {
-                "earliest_point_in_time_recovery_time": inst["created_at"],
-            }})),
+            "get_pitr_data" => {
+                if !matches!(kind, "postgresql" | "mysql" | "mongodb") {
+                    return Err(bad(format!(
+                        "Point-in-time recovery is not available for {kind}."
+                    )));
+                }
+                ok(json!({"point_in_time_recovery_data": {
+                    "earliest_point_in_time_recovery_time": inst["created_at"],
+                }}))
+            }
             "list_deployment_scaling_groups" => {
                 ok(json!({ "groups": self.state(ctx, &inst, kind)?["groups"] }))
             }
@@ -412,12 +547,8 @@ impl CloudDatabases {
                         ("disk", "allocation_mb"),
                     ] {
                         if let Some(v) = patch[res].get(field) {
-                            if g[res]["can_scale_down"] == false
-                                && v.as_i64() < g[res][field].as_i64()
-                            {
-                                return Err(bad(format!("{res} cannot be scaled down.")));
-                            }
-                            g[res][field] = v.clone();
+                            let n = check_scale(res, field, v, &g[res])?;
+                            g[res][field] = json!(n);
                         }
                     }
                     if let Some(n) = patch["members"].get("allocation_count") {
@@ -431,7 +562,9 @@ impl CloudDatabases {
                 self.task(ctx, &inst, "Scaling deployment.")
             }
             "get_autoscaling_conditions" => {
-                ok(json!({ "autoscaling": self.state(ctx, &inst, kind)?["autoscaling"] }))
+                let state = self.state(ctx, &inst, kind)?;
+                check_group(&state, input)?;
+                ok(json!({ "autoscaling": state["autoscaling"] }))
             }
             "set_autoscaling_conditions" => {
                 let patch = input
@@ -439,18 +572,39 @@ impl CloudDatabases {
                     .get("autoscaling")
                     .cloned()
                     .ok_or_else(|| bad("autoscaling is required"))?;
+                if !patch.as_object().is_some_and(|p| !p.is_empty())
+                    || !fits(&default_autoscaling(), &patch)
+                {
+                    return Err(bad(
+                        "autoscaling takes the disk and memory settings it reports.",
+                    ));
+                }
                 self.update_state(ctx, &inst, kind, |s| {
+                    check_group(s, input)?;
                     merge(&mut s["autoscaling"], &patch);
                     Ok(())
                 })?;
                 self.task(ctx, &inst, "Setting autoscaling conditions.")
             }
             "get_allowlist" => {
-                ok(json!({ "ip_addresses": self.state(ctx, &inst, kind)?["allowlist"] }))
+                let list = self.state(ctx, &inst, kind)?["allowlist"].clone();
+                let tag = etag(&list);
+                Ok(OpOutput::json(json!({ "ip_addresses": list })).with_header("etag", tag))
             }
             "set_allowlist" => {
                 let list = input.body.get("ip_addresses").cloned().unwrap_or(json!([]));
+                list.as_array()
+                    .ok_or_else(|| bad("ip_addresses must be a list"))?
+                    .iter()
+                    .try_for_each(check_entry)?;
                 self.update_state(ctx, &inst, kind, |s| {
+                    if let Some(tag) = input.header("if-match") {
+                        if tag != "*" && tag != etag(&s["allowlist"]) {
+                            return Err(
+                                records::conflict("The allowlist has changed.").with_status(412)
+                            );
+                        }
+                    }
                     s["allowlist"] = list;
                     Ok(())
                 })?;
@@ -462,6 +616,7 @@ impl CloudDatabases {
                     .get("ip_address")
                     .cloned()
                     .ok_or_else(|| bad("ip_address is required"))?;
+                check_entry(&entry)?;
                 self.update_state(ctx, &inst, kind, |s| {
                     let list = s["allowlist"]
                         .as_array_mut()

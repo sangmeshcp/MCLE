@@ -194,7 +194,7 @@ def test_control_plane(mcle, aws):
 
 def test_unsupported_options_are_rejected(mcle, aws):
     gw, _ = aws
-    assert code(lambda: gw.create_api(Name="ws", ProtocolType="WEBSOCKET", RouteSelectionExpression="$request.body.a")) == "BadRequestException"
+    assert code(lambda: gw.create_api(Name="ws", ProtocolType="WEBSOCKET", RouteSelectionExpression="$request.header.a")) == "BadRequestException"
     api, _ = make_api(gw, mcle)
     bad = [
         dict(IntegrationType="HTTP_PROXY", IntegrationUri="http://example.com/"),

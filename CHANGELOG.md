@@ -9,6 +9,65 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Added
 
+- **Amazon OpenSearch Service**: domains, access policies, tags and versions; with
+  `--sidecars` or `MCLE_EXTERNAL_OPENSEARCH_URL` each domain's endpoint reaches a real
+  OpenSearch through MCLE, judged under `--iam enforce`. See
+  [Databases](docs/services/databases.md) and
+  [decision 0067](docs/decisions/0067-engine-databases.md).
+- **Elasticsearch versions run OpenSearch**: Amazon `Elasticsearch_x.y` domains and IBM Cloud
+  Databases for Elasticsearch get OpenSearch 2.19.9 behind `--sidecars`, and the log warns that
+  it stands in for Elasticsearch.
+- **Azure Database for MySQL Flexible Server**: servers, databases, firewall rules,
+  configurations and start, stop and restart, on a real MySQL behind `--sidecars`.
+- Database containers get their environment, passwords included, from a private file, no longer
+  from the container CLI's command line.
+- **Amazon MemoryDB**: clusters, subnet and parameter groups, ACLs and users, with a Valkey node
+  in cluster mode per cluster behind `--sidecars` whose logins are the cluster's ACL.
+- **OCI Search with OpenSearch**: clusters, versions and work requests, with a real OpenSearch
+  behind `--sidecars`.
+- **Azure Functions host** (RFC 0009, with `--sidecars`): Java, .NET, PowerShell and
+  custom-handler apps run in a host image you name in `MCLE_RUNTIME_IMAGE_AZURE_<WORKER>`. Not
+  yet run with a real image. See [Functions](docs/services/functions.md).
+- **Kubernetes** (RFC 0009, opt-in with `--sidecars` and `--kubernetes`): each EKS, AKS, GKE,
+  OKE and IBM Cloud Kubernetes Service cluster runs a real k3s, with that cloud's way of getting
+  credentials and tokens. **This runs privileged containers**; without the flag nothing changes.
+  IBM Cloud Kubernetes Service is a new service. New IAM roles `roles/container.*` for Google.
+  See [Kubernetes](docs/services/kubernetes.md) and
+  [decision 0066](docs/decisions/0066-kubernetes.md).
+- **Container workloads** (RFC 0009, opt-in with `--sidecars`): Amazon ECS tasks and services
+  (`awslogs`, task role credentials, `iam:PassRole`, ALB target groups), Cloud Run services and
+  jobs, Azure Container Apps, IBM Code Engine apps and job runs, and two new services, Azure
+  Container Instances and OCI Container Instances. Apps and services answer on their own
+  hostnames. Privileged settings and host access are refused. Tested on Docker on Linux. Without `--sidecars`, `RunTask` and creating a service that must run now
+  fail with `501` naming the flag, and ECS `CreateService` and Cloud Run jobs are new. See
+  [Containers](docs/services/containers.md) and
+  [decision 0065](docs/decisions/0065-container-workloads.md).
+- **Bigtable**, **Spanner** and **BigQuery queries**: MCLE keeps instances, tables, databases
+  and datasets itself and forwards rows and queries to their emulators, started with
+  `--sidecars` or named by `MCLE_EXTERNAL_BIGTABLE_URL`, `..._SPANNER_URL` or
+  `..._BIGQUERY_URL`. `mcle env` sets the three `*_EMULATOR_HOST` variables. The Bigtable
+  sidecar is Google's Cloud CLI emulators image, under Google's terms. See
+  [Databases](docs/services/databases.md#bigtable-spanner-and-bigquery) and
+  [decision 0063](docs/decisions/0063-google-data-engines.md).
+- **Functions in containers** (RFC 0009, opt-in with `--sidecars`): Lambda and OCI image
+  functions run, pulled from MCLE's registry for ECR and OCIR names, with dropped capabilities,
+  resource limits and no internet access. Lambda zip runtimes the host cannot run use AWS's
+  Lambda base images (`MCLE_RUNTIME_IMAGES=none` turns them off) or images you name
+  (`MCLE_RUNTIME_IMAGE_<RUNTIME>`). Tested on Docker on Linux. Without `--sidecars`, invoking a Lambda image function now fails
+  with `501` naming the flag, and so does an OCI image pushed to MCLE's registry. See
+  [Functions](docs/services/functions.md#containers) and
+  [decision 0064](docs/decisions/0064-function-containers.md).
+- **API Gateway WebSocket APIs** (RFC 0015): `$connect`, `$disconnect`, `$default` and custom
+  routes, route responses, `AWS_IAM` and Lambda authorizers on `$connect`, and the
+  `apigatewaymanagementapi` service. See
+  [Networking](docs/services/networking.md) and
+  [decision 0061](docs/decisions/0061-websocket-upgrades.md).
+- MCLE logs a licence warning before it starts a SQL Server container.
+- **IBM Cloud Databases** (23 operations), **App Configuration** administration (28 operations)
+  and the COS resource configuration's `get_bucket_config` are L2, tested with IBM's Go SDKs.
+  Bucket object and byte counts, previously zero, are now reported, and MongoDB, Elasticsearch,
+  etcd and RabbitMQ deployments answer with their own connection strings. See
+  [decision 0062](docs/decisions/0062-ibm-test-clients.md).
 - **Cloud Storage over gRPC**: `google.storage.v2.Storage`, sharing state, IAM, faults,
   notifications and coverage with the JSON API, including resumable and bidirectional streams.
   `mcle env` sets `STORAGE_EMULATOR_HOST_GRPC` for the Go client. See
@@ -113,6 +172,23 @@ These are stricter under `--iam enforce`:
 
 ### Fixed
 
+- CloudFormation: a stack update started just as the previous operation finished could run twice, and a
+  cancelled one could then leave a new resource behind.
+- Zip files MCLE writes (CloudFormation inline code) now carry correct checksums.
+- The Google metadata server answers `universe/universe-domain`, which older `google-auth` versions
+  need before a BigQuery call.
+- **Container registry**: `docker push` and `docker pull` failed over HTTPS, which Docker tries
+  first: the token address had no port over HTTP/2, and used a certificate Docker rejects there.
+- **IBM Cloud Databases** validates requests as the service does: database user passwords need
+  at least 15 characters with a letter and a number, and default scaling groups moved to
+  `/v5/ibm/deployables/{type}/groups`.
+- IBM IAM policies naming a `databases-for-…` service, a deployment addressed by CRN, one App
+  Configuration property or a toggled feature now apply, and Viewer and Reader grant `get_…` and
+  `list_…` actions such as reading a bucket's configuration.
+- Several embedded instances in one process (`mcle-embed`) no longer share function invocation
+  history, warm workers, function URL and trigger targets, or database sidecars (RFC 0016).
+  Stopping an instance stops its workers, removes its sidecar containers and frees its memory.
+- `mcle stop` no longer needs the `kill` command, so it works in minimal images.
 - Deleting an Azure blob container, storage account or resource group through the control plane
   now deletes its blobs, which used to reappear in a container of the same name.
 - SNS answers `AuthorizationError`, not `AccessDenied`, when IAM denies a request.

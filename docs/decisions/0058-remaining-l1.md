@@ -22,10 +22,8 @@ stay at L1:
 | `oci/objectstorage` `ListRetentionRules` | No retention rule can be created (`CreateRetentionRule` is L0), so it only answers empty. |
 | `oci/functions` `GetWorkRequest`, `ListWorkRequestErrors`, `ListWorkRequestLogs` | Functions operations record no work requests, so there is none to read. |
 | `oci/artifacts` `UpdateContainerRepository` | `isImmutable` stops removing a version but not pushing over a tag, and `isPublic` does not open anonymous pulls under enforcement. |
-| `ibm/appconfiguration` (all but `get_config`, 28 operations) | There is no official Python admin client; `ibm-appconfiguration-python-sdk` only reads configuration. Raising them needs another test dependency (the Go or Node admin SDK). |
-| `ibm/clouddatabases` (25 operations) | No Cloud Databases client is among the test requirements. `ibm-cloud-databases` on PyPI (only 0.1.0) would be a new test dependency. |
 | `ibm/cos` `get_bucket_protection_configuration`, `put_bucket_protection_configuration`, `get_object_lock_configuration`, `put_object_lock_configuration` | Stored and returned; retention periods do not stop objects being deleted or overwritten. |
-| `ibm/cosconfig` `get_bucket_config`, `update_bucket_config` | No official Python client for the resource configuration API is available. |
 | `ibm/iampolicymanagement` `list_roles` | Role names and CRNs are right, but no role lists its actions: MCLE has no IBM action catalogue per service. |
-| `ibm/logs` `IngestSingles`, `Query` | No official Python client for Cloud Logs ingestion or query is available. |
-| `ibm/monitoring` (8 operations) | The Prometheus protocol; IBM publishes no Python client for it, and Prometheus clients would be a new test dependency. |
+
+The IBM operations that waited for a test client are now covered by
+[decision 0062](0062-ibm-test-clients.md).

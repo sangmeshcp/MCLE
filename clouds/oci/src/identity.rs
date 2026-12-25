@@ -56,6 +56,7 @@ fn family_contains(family: &str, ty: &str) -> bool {
             "email-family" => {
                 matches!(ty, "approved-senders" | "email-domains" | "suppressions")
             }
+            "opensearch-family" => ty.starts_with("opensearch-"),
             "object-family" => matches!(ty, "buckets" | "objects" | "objectstorage-namespaces"),
             "secret-family" => matches!(ty, "secrets" | "secret-bundles"),
             // OCI names these resource types in the singular.
@@ -67,6 +68,7 @@ fn family_contains(family: &str, ty: &str) -> bool {
                 ty.starts_with("vcn") || ty.starts_with("subnet") || ty.contains("security")
             }
             "instance-family" => ty.starts_with("instance") || ty == "volume-attachments",
+            "compute-container-family" => ty.starts_with("compute-container"),
             _ => false,
         }
 }
@@ -116,6 +118,7 @@ fn deny_reaches(resource: &str, ty: &str) -> bool {
         "database-family" | "autonomous-database-family" => has(&["database"]),
         "dns" => ty.starts_with("dns"),
         "mysql-family" => ty.starts_with("mysql"),
+        "opensearch-family" => ty.starts_with("opensearch"),
         "logging-family" => ty.starts_with("log"),
         family if family.ends_with("-family") => true,
         one => {

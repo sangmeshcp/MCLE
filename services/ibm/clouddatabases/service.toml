@@ -8,6 +8,13 @@ owners = ["@mcle/ibm"]
 facade = "custom"
 protocol = "ibmRest"
 signing_name = "databases"
+known_gaps = [
+  "Databases for Elasticsearch run OpenSearch 2.19.9, which reports version 7.10.2, over plain HTTP and without checking logins; a warning in the log says so",
+  "Allowlists, scaling groups and autoscaling conditions are stored and returned; they do not restrict connections or resize a database server",
+  "Backups are records only: nothing is copied and nothing can be restored from them",
+  "Tasks finish at once",
+  "`delete_database_user` removes the user from the API but not the login on a running database server, and `update_database_configuration` changes no server setting",
+]
 
 [service.api]
 source = "MCLE-authored excerpt (IBM Cloud Databases API v5)"
@@ -21,75 +28,98 @@ plane = "control"
 
 [ops.list_deployables]
 custom = true
+level = "L2"
 
 [ops.list_regions]
 custom = true
+level = "L2"
 
 [ops.get_deployment_info]
 custom = true
+level = "L2"
 
 [ops.create_database_user]
 custom = true
+level = "L2"
 
 [ops.update_user]
 custom = true
+level = "L2"
 
 [ops.delete_database_user]
 custom = true
 
 [ops.get_connection]
 custom = true
+level = "L2"
 
 [ops.complete_connection]
 custom = true
+level = "L2"
 
 [ops.update_database_configuration]
 custom = true
 
 [ops.list_remotes]
 custom = true
+level = "L2"
 
 [ops.list_deployment_tasks]
 custom = true
+level = "L2"
 
 [ops.get_task]
 custom = true
+level = "L2"
 
 [ops.list_deployment_backups]
 custom = true
+level = "L2"
 
 [ops.start_ondemand_backup]
 custom = true
+level = "L2"
 
 [ops.get_backup_info]
 custom = true
+level = "L2"
 
 [ops.get_pitr_data]
 custom = true
+level = "L2"
 
 [ops.list_deployment_scaling_groups]
 custom = true
+level = "L2"
 
 [ops.get_default_scaling_groups]
 custom = true
+level = "L2"
 
 [ops.set_deployment_scaling_group]
 custom = true
+level = "L2"
 
 [ops.get_autoscaling_conditions]
 custom = true
+level = "L2"
 
 [ops.set_autoscaling_conditions]
 custom = true
+level = "L2"
 
 [ops.get_allowlist]
 custom = true
+level = "L2"
 
 [ops.set_allowlist]
 custom = true
+level = "L2"
 
 [ops.add_allowlist_entry]
 custom = true
+level = "L2"
 
 [ops.delete_allowlist_entry]
 custom = true
+level = "L2"

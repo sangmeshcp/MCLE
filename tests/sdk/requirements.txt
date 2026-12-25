@@ -59,6 +59,7 @@ google-cloud-redis
 redis
 pg8000
 pymysql
+opensearch-py
 python-tds
 google-cloud-logging
 google-cloud-monitoring
@@ -91,3 +92,6 @@ azure-communication-email
 azure-mgmt-communication
 openai
 google-genai
+google-cloud-bigtable
+google-cloud-spanner
+kubernetes

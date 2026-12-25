@@ -1,0 +1,67 @@
+[service]
+cloud = "oci"
+name = "containerinstances"
+display = "Container Instances"
+tier = "T1"
+engines = ["crud", "compute"]
+owners = ["@mcle/oci"]
+facade = "custom"
+protocol = "ociRest"
+
+[service.api]
+source = "MCLE-authored excerpt (OCI Container Instances API 20210415)"
+format = "openapi"
+spec = "specs/oci/api/containerinstances.json"
+version = "20210415"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[ops.CreateContainerInstance]
+custom = true
+level = "L2"
+
+[ops.ListContainerInstances]
+custom = true
+level = "L2"
+
+[ops.GetContainerInstance]
+custom = true
+level = "L2"
+
+[ops.UpdateContainerInstance]
+custom = true
+level = "L2"
+
+[ops.DeleteContainerInstance]
+custom = true
+level = "L2"
+
+[ops.StartContainerInstance]
+custom = true
+level = "L2"
+
+[ops.StopContainerInstance]
+custom = true
+level = "L2"
+
+[ops.RestartContainerInstance]
+custom = true
+level = "L2"
+
+[ops.ListContainers]
+custom = true
+level = "L2"
+
+[ops.GetContainer]
+custom = true
+level = "L2"
+
+[ops.RetrieveLogs]
+custom = true
+level = "L2"
+
+[ops.GetWorkRequest]
+custom = true
+level = "L2"

@@ -30,6 +30,7 @@ fn server_key(ctx: &RequestContext, server: &str) -> String {
 /// plane configured, a server is a PostgreSQL instance and its databases exist on it.
 pub struct PostgreSql {
     generic: GenericCrudFacade,
+    host: Host,
 }
 
 pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
@@ -45,6 +46,7 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
             &gen::CRUD_RESOURCES,
             shaper,
         ),
+        host: host.clone(),
     })
 }
 
@@ -233,7 +235,7 @@ impl ServiceFacade for PostgreSql {
                     }
                     p["fullyQualifiedDomainName"] =
                         json!(format!("{name}.postgres.database.azure.com"));
-                    if let Some(ep) = DbServers::global()
+                    if let Some(ep) = DbServers::of(&self.host)
                         .ensure(&server_key(ctx, &id), &spec)
                         .await
                         .map_err(CloudError::internal)?
@@ -248,12 +250,14 @@ impl ServiceFacade for PostgreSql {
             }
             (SERVER, CrudVerb::Delete) => {
                 delete_descendants(engine, sb, &id);
-                DbServers::global().release(&server_key(ctx, &id)).await;
+                DbServers::of(&self.host)
+                    .release(&server_key(ctx, &id))
+                    .await;
             }
             ("database", CrudVerb::Upsert) => {
                 let server = id.rsplitn(3, '/').nth(2).unwrap_or_default();
                 let name = id.rsplit('/').next().unwrap_or_default();
-                DbServers::global()
+                DbServers::of(&self.host)
                     .create_database(&server_key(ctx, server), name)
                     .await
                     .map_err(CloudError::internal)?;

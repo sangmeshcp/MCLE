@@ -102,7 +102,7 @@
         "x-mcle-iam-action": "databases.groups.read"
       }
     },
-    "/v5/ibm/deployment_types/{type}/groups": {
+    "/v5/ibm/deployables/{type}/groups": {
       "get": {
         "operationId": "get_default_scaling_groups",
         "x-mcle-iam-action": "databases.groups.read"

@@ -257,7 +257,11 @@ async fn poll(me: Weak<Lambda>, sb: SandboxId, id: String, generation: u64) {
             esm["FunctionArn"].as_str().unwrap_or_default(),
             json!({ "Records": records }),
         ) {
-            Some(inv) => Some(Functions::global().invoke_in(lam.origin(&sb), &inv).await),
+            Some(inv) => Some(
+                Functions::of(&lam.host)
+                    .invoke_in(lam.origin(&sb), &inv)
+                    .await,
+            ),
             None => None,
         };
         // The receipts belong to state that has since been replaced.
@@ -478,8 +482,9 @@ pub fn register(lam: &Arc<Lambda>) {
             .prepare(ctx, target, input["Payload"].clone())
             .ok_or_else(|| not_found(format!("Function not found: {target}")))?;
         let origin = lam.origin(&ctx.sandbox);
+        let functions = Functions::of(&lam.host);
         tokio::spawn(async move {
-            Functions::global().invoke_in(origin, &inv).await;
+            functions.invoke_in(origin, &inv).await;
         });
         Ok(())
     });

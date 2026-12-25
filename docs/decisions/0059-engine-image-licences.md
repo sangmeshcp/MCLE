@@ -1,6 +1,6 @@
 # 0059 — Engine and runtime image licences
 
-Date: 2026-12-24 · Status: proposed (research; not legal advice)
+Date: 2026-12-24 · Status: accepted (research; not legal advice)
 
 ## Context
 
@@ -36,7 +36,7 @@ pull from.
 | In use: memcached | `memcached:1.6-alpine` | BSD-3-Clause | use |
 | In use: Redis before 7 | `redis:6.2-alpine` | BSD-3-Clause | use |
 | In use: MySQL | `mysql:5.7`, `8.0`, `8.4`, `9` | GPL-2.0 | use with a note |
-| In use: SQL Server | `mcr.microsoft.com/mssql/server:<year>-latest` | proprietary Microsoft EULA | use with a note: owner decision 1 |
+| In use: SQL Server | `mcr.microsoft.com/mssql/server:<year>-latest` | proprietary Microsoft EULA | use with a warning |
 
 No recommended image needs a registry account to pull.
 
@@ -145,8 +145,7 @@ No recommended image needs a registry account to pull.
   2026-12-24). Google removes tags older than one year
   ([README](https://raw.githubusercontent.com/GoogleCloudPlatform/cloud-sdk-docker/master/README.md)),
   so a pinned default must be refreshed. The arm64 image has no Spanner emulator.
-- **Pull:** user and CI pulls are what Google publishes the image for. Default: acceptable,
-  subject to owner decision 2.
+- **Pull:** user and CI pulls are what Google publishes the image for. Default: accepted by the owner.
 - **Fidelity:** in memory; serves data, table admin and instance admin APIs; no persistence,
   IAM or replication.
 - **Not recommended:** [little_bigtable](https://github.com/bitly/little_bigtable) (Apache-2.0,
@@ -223,7 +222,7 @@ endorsement (search: [brand rules](https://about.google/brand-resource-center/ru
   [image page](https://hub.docker.com/_/microsoft-mssql-server) says `ACCEPT_EULA=Y` confirms
   acceptance of the licence, and that Developer edition is for development and test, never
   production. `engines/dbserver` sets `ACCEPT_EULA=Y` itself, so the user accepts nothing
-  explicitly, and `docs/services/databases.md` does not mention the licence. Local and CI
+  explicitly; a warning and the docs say so. Local and CI
   testing are within the stated use. amd64 only (485 for 2022).
 
 ## Docker Hub limits
@@ -231,14 +230,17 @@ endorsement (search: [brand rules](https://about.google/brand-resource-center/ru
 Anonymous pulls are limited per address (search: 100 per 6 hours,
 [usage](https://docs.docker.com/docker-hub/usage/pulls/)), which shared CI runners can reach.
 
+## Owner decisions (2026-12-24)
+
+- **SQL Server:** MCLE keeps passing `ACCEPT_EULA=Y`. It logs a warning about the licence before
+  it starts the container, and `docs/services/databases.md` says the same.
+- **Bigtable:** default to Google's Cloud CLI emulators image now, without waiting for a review
+  of its terms. The docs name the image and say that its terms are Google's.
+
 ## Open questions for the owner
 
-1. SQL Server: require an explicit opt-in (for example `MCLE_ACCEPT_SQLSERVER_EULA=Y`) before
-   MCLE passes `ACCEPT_EULA=Y`? Recommended: yes, and state the licence in the docs. It changes
-   behaviour for current sidecar users.
-2. Bigtable: default to the Cloud CLI image before a lawyer has confirmed its terms, or ship
-   external URL only? Recommended: default, with the terms named in the docs.
-3. Have a lawyer confirm the "naming is not distributing" reading, including for GPL servers.
-4. Allow images whose own terms are unread (Lambda, Fn) as defaults? Recommended: Lambda yes;
-   Fn and Azure Functions after the terms are read.
-5. Elasticsearch engine versions on OpenSearch Service: serve with OpenSearch, as recommended?
+1. Have a lawyer confirm the "naming is not distributing" reading, including for GPL servers.
+2. Allow images whose own terms are unread (Lambda, Fn) as defaults? **Decided 2026-12-25:**
+   Lambda yes. Fn and Azure Functions stay open until their terms are read.
+3. Elasticsearch engine versions on OpenSearch Service: serve with OpenSearch? **Decided
+   2026-12-25:** yes, with a warning in the log (decision [0067](0067-engine-databases.md)).

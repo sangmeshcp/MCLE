@@ -178,6 +178,90 @@
     ]
    }
   },
+  "/v2/projects/{project_id}/job_runs": {
+   "post": {
+    "operationId": "create_job_run",
+    "x-mcle-iam-action": "codeengine.tenant.entities.create",
+    "parameters": [
+     {
+      "name": "project_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "get": {
+    "operationId": "list_job_runs",
+    "x-mcle-iam-action": "codeengine.tenant.entities.read",
+    "parameters": [
+     {
+      "name": "project_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "job_name",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/v2/projects/{project_id}/job_runs/{name}": {
+   "get": {
+    "operationId": "get_job_run",
+    "x-mcle-iam-action": "codeengine.tenant.entities.read",
+    "parameters": [
+     {
+      "name": "project_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "delete": {
+    "operationId": "delete_job_run",
+    "x-mcle-iam-action": "codeengine.tenant.entities.delete",
+    "parameters": [
+     {
+      "name": "project_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
   "/{path+}": {
    "get": {
     "operationId": "invoke_function_get",

@@ -124,7 +124,8 @@ fn permission(
     p: &ResolvedPermission,
 ) -> Result<(), String> {
     // Google Cloud permissions are `service.resource.verb`.
-    let google = matches!(input, Some(Input::Discovery(..)))
+    // A gRPC-only op has no request shape to say which cloud it is, so the protocol does.
+    let google = (matches!(input, Some(Input::Discovery(..))) || protocol.starts_with("gcp"))
         && p.action.split('.').count() > 2
         && p.action.split('.').all(|s| !s.is_empty());
     if !google
@@ -166,9 +167,15 @@ fn permission(
             }
             fan = Some(this);
         }
-        match input.ok_or("paths can only be checked against a smithy or Discovery spec")? {
-            Input::Smithy(input) => path(shapes, input, protocol, key)?,
-            Input::Discovery(document, method) => discovery_path(document, method, key)?,
+        match input {
+            Some(Input::Smithy(input)) => path(shapes, input, protocol, key)?,
+            Some(Input::Discovery(document, method)) => discovery_path(document, method, key)?,
+            // A gRPC-only op, or one MCLE added itself, has no spec here to read; only a plain
+            // field name is taken.
+            None if !key.contains(['.', '[', '{']) => {}
+            None => {
+                return Err("paths can only be checked against a smithy or Discovery spec".into())
+            }
         }
     }
     Ok(())

@@ -1532,7 +1532,7 @@ impl Rds {
     }
 
     async fn serve(&self, ctx: &RequestContext, op: &str, b: &Value) -> Result<Value, CloudError> {
-        let servers = DbServers::global();
+        let servers = DbServers::of(&self.host);
         let target = Self::server_target(op, b);
         let mut local = None;
         let mut started = None;

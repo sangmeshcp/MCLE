@@ -4,13 +4,15 @@
 //! a Docker-compatible CLI (`MCLE_SIDECARS`), or an instance the user already runs
 //! (`MCLE_EXTERNAL_<ENGINE>_URL`). With neither, facades keep their placeholder endpoints.
 
-use std::collections::HashMap;
+use mcle_runtime::container::{self, remove, run, CliBackend};
+use mcle_sdk::traits::{ContainerSpec, ImageRef, PortMap};
+use mcle_sdk::Host;
+use std::collections::{BTreeSet, HashMap};
 use std::path::PathBuf;
-use std::sync::{Arc, Mutex, OnceLock};
+use std::sync::{Arc, Mutex};
 use std::time::Duration;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::TcpStream;
-use tokio::process::Command;
 use tokio::sync::OnceCell;
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
@@ -20,15 +22,27 @@ pub enum Engine {
     SqlServer,
     Redis,
     Memcached,
+    /// Google's Bigtable emulator, serving gRPC.
+    Bigtable,
+    /// Google's Spanner emulator, serving gRPC.
+    Spanner,
+    /// The goccy BigQuery emulator, serving the REST API.
+    Bigquery,
+    /// OpenSearch with its security plugin off, serving HTTP.
+    Opensearch,
 }
 
 impl Engine {
-    pub const ALL: [Engine; 5] = [
+    pub const ALL: [Engine; 9] = [
         Engine::Postgres,
         Engine::Mysql,
         Engine::SqlServer,
         Engine::Redis,
         Engine::Memcached,
+        Engine::Bigtable,
+        Engine::Spanner,
+        Engine::Bigquery,
+        Engine::Opensearch,
     ];
 
     pub fn name(self) -> &'static str {
@@ -38,6 +52,10 @@ impl Engine {
             Engine::SqlServer => "sqlserver",
             Engine::Redis => "redis",
             Engine::Memcached => "memcached",
+            Engine::Bigtable => "bigtable",
+            Engine::Spanner => "spanner",
+            Engine::Bigquery => "bigquery",
+            Engine::Opensearch => "opensearch",
         }
     }
 
@@ -48,6 +66,10 @@ impl Engine {
             Engine::SqlServer => 1433,
             Engine::Redis => 6379,
             Engine::Memcached => 11211,
+            Engine::Bigtable => 8086,
+            Engine::Spanner => 9010,
+            Engine::Bigquery => 9050,
+            Engine::Opensearch => 9200,
         }
     }
 
@@ -67,6 +89,11 @@ pub struct Spec {
     pub database: String,
     /// Serve on the engine's standard port, for APIs that report only a host name.
     pub standard_port: bool,
+    /// Redis and Valkey: a cluster of one node that serves every hash slot, for APIs whose
+    /// clients speak the cluster protocol.
+    pub cluster_mode: bool,
+    /// OpenSearch: it runs in place of Elasticsearch, whose version `version` is.
+    pub elasticsearch: bool,
 }
 
 impl Spec {
@@ -78,7 +105,17 @@ impl Spec {
             password: String::new(),
             database: String::new(),
             standard_port: false,
+            cluster_mode: false,
+            elasticsearch: false,
         }
+    }
+    pub fn elasticsearch(mut self) -> Self {
+        self.elasticsearch = true;
+        self
+    }
+    pub fn cluster_mode(mut self) -> Self {
+        self.cluster_mode = true;
+        self
     }
     pub fn standard_port(mut self) -> Self {
         self.standard_port = true;
@@ -121,11 +158,203 @@ struct Running {
     engine: Engine,
     /// SQL Server's sa password, used to run setup statements.
     admin: String,
+    /// The password of the login [`DbServers::set_redis_users`] keeps for itself.
+    redis_admin: std::sync::OnceLock<String>,
 }
 
 type Slot = Arc<OnceCell<Running>>;
 
-static GLOBAL: OnceLock<DbServers> = OnceLock::new();
+/// What [`DbServers::control`] does to a container.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Control {
+    Start,
+    Stop,
+    Restart,
+}
+
+/// `exec` arguments that run `sql` as root, taking the password from the CLI's environment.
+fn mysql_exec(id: &str, sql: String) -> [String; 7] {
+    ["-e", "MYSQL_PWD", id, "mysql", "-uroot", "-e", &sql].map(str::to_string)
+}
+
+/// Runs the container CLI with `MYSQL_PWD` set, for `exec -e MYSQL_PWD` to pass on.
+async fn run_as(cli: &std::path::Path, args: &[String], password: &str) -> Result<(), String> {
+    let env = [("MYSQL_PWD", std::path::Path::new(password))];
+    mcle_runtime::container::run_env(cli, args, &env)
+        .await
+        .map(|_| ())
+}
+
+/// A login on a Redis or Valkey server.
+#[derive(Clone, Debug)]
+pub struct RedisUser {
+    pub name: String,
+    /// Hex SHA-256 of each password; empty for a login that needs none.
+    pub password_hashes: Vec<String>,
+    /// The words of the access string, such as `~app:*` and `+get`.
+    pub access: Vec<String>,
+}
+
+const ADMIN_LOGIN: &str = "mcle-admin";
+
+fn random_hex() -> Result<String, String> {
+    let bytes: [u8; 16] = ring::rand::generate(&ring::rand::SystemRandom::new())
+        .map_err(|_| "no random numbers".to_string())?
+        .expose();
+    Ok(bytes.iter().map(|b| format!("{b:02x}")).collect())
+}
+
+/// The longest reply line, bulk string or array MCLE accepts from a server.
+const RESP_LIMIT: usize = 64 * 1024;
+
+/// A connection speaking the Redis protocol, for the few commands MCLE sends itself.
+struct Resp(tokio::io::BufReader<TcpStream>);
+
+impl Resp {
+    async fn connect(host: &str, port: u16) -> Result<Resp, String> {
+        let stream = TcpStream::connect((host, port))
+            .await
+            .map_err(|e| format!("cannot reach the server: {e}"))?;
+        Ok(Resp(tokio::io::BufReader::new(stream)))
+    }
+
+    /// Sends one command and returns the strings of its reply. Errors name the command but
+    /// none of its arguments, which may be credentials.
+    async fn call(&mut self, args: &[&str]) -> Result<Vec<String>, String> {
+        let what = args.iter().take(2).copied().collect::<Vec<_>>().join(" ");
+        let what = if args.first() == Some(&"AUTH") {
+            "AUTH".to_string()
+        } else {
+            what
+        };
+        let mut out = format!("*{}\r\n", args.len()).into_bytes();
+        for a in args {
+            out.extend_from_slice(format!("${}\r\n{a}\r\n", a.len()).as_bytes());
+        }
+        let exchange = async {
+            self.0.write_all(&out).await.map_err(|e| e.to_string())?;
+            let mut replies = Vec::new();
+            let mut pending = 1usize;
+            while pending > 0 {
+                pending -= 1;
+                let line = self.line().await?;
+                let (kind, rest) = line.split_at_checked(1).ok_or("empty reply")?;
+                let size = || {
+                    rest.parse::<usize>()
+                        .ok()
+                        .filter(|n| *n <= RESP_LIMIT)
+                        .ok_or("reply too large")
+                };
+                match kind {
+                    "+" | ":" => replies.push(rest.to_string()),
+                    "-" => {
+                        // A server may quote what it was sent.
+                        let code = rest.split_whitespace().next().unwrap_or("ERR");
+                        return Err(format!("the server refused {what} ({code})"));
+                    }
+                    "$" => {
+                        let mut body = vec![0; size()? + 2];
+                        self.0
+                            .read_exact(&mut body)
+                            .await
+                            .map_err(|e| e.to_string())?;
+                        body.truncate(body.len() - 2);
+                        replies.push(String::from_utf8_lossy(&body).into_owned());
+                    }
+                    "*" => {
+                        pending = pending.saturating_add(size()?);
+                        if pending > RESP_LIMIT {
+                            return Err("reply too large".into());
+                        }
+                    }
+                    _ => return Err("unexpected reply".into()),
+                }
+            }
+            Ok(replies)
+        };
+        tokio::time::timeout(Duration::from_secs(10), exchange)
+            .await
+            .map_err(|_| format!("the server did not answer {what}"))?
+    }
+
+    async fn line(&mut self) -> Result<String, String> {
+        let mut line = Vec::new();
+        loop {
+            let b = self.0.read_u8().await.map_err(|e| e.to_string())?;
+            if b == b'\n' {
+                break;
+            }
+            if line.len() >= RESP_LIMIT {
+                return Err("reply too large".into());
+            }
+            line.push(b);
+        }
+        if line.last() == Some(&b'\r') {
+            line.pop();
+        }
+        Ok(String::from_utf8_lossy(&line).into_owned())
+    }
+}
+
+/// Gives a node started with `--cluster-enabled` every hash slot, announced at the address
+/// clients reach it on.
+async fn join_cluster(host: &str, port: u16, password: &str) -> Result<(), String> {
+    let mut conn = Resp::connect(host, port).await?;
+    if !password.is_empty() {
+        conn.call(&["AUTH", password]).await?;
+    }
+    let number = port.to_string();
+    conn.call(&["CONFIG", "SET", "cluster-announce-ip", host])
+        .await?;
+    conn.call(&["CONFIG", "SET", "cluster-announce-port", &number])
+        .await?;
+    let slots: Vec<String> = (0..16384).map(|n| n.to_string()).collect();
+    let mut args = vec!["CLUSTER", "ADDSLOTS"];
+    args.extend(slots.iter().map(String::as_str));
+    conn.call(&args).await?;
+    for _ in 0..100 {
+        let info = conn.call(&["CLUSTER", "INFO"]).await?;
+        if info.iter().any(|i| i.contains("cluster_state:ok")) {
+            return Ok(());
+        }
+        tokio::time::sleep(Duration::from_millis(100)).await;
+    }
+    Err("the node did not form a cluster".into())
+}
+
+/// What the user must know before a container with a proprietary licence, or with terms of its
+/// own, starts.
+pub fn licence_notice(engine: Engine, image: &str) -> Option<String> {
+    match engine {
+        Engine::SqlServer => Some(format!(
+            "starting {image}: Microsoft's SQL Server licence applies, and MCLE accepts it for \
+             you (ACCEPT_EULA=Y). The Developer edition is for development and testing only. \
+             Terms: https://hub.docker.com/_/microsoft-mssql-server"
+        )),
+        Engine::Bigtable => Some(format!(
+            "starting {image}: this is Google's Cloud CLI emulators image, and the terms of \
+             its contents are Google's: https://cloud.google.com/terms/service-terms"
+        )),
+        _ => None,
+    }
+}
+
+/// What the user must know when OpenSearch runs in place of Elasticsearch.
+pub fn substitution_notice(spec: &Spec, image: &str) -> Option<String> {
+    spec.elasticsearch.then(|| {
+        format!(
+            "starting {image} instead of Elasticsearch {}: MCLE serves Elasticsearch versions \
+             with OpenSearch because of Elasticsearch's licence. Features may differ, and \
+             Elastic's own clients from 7.14 refuse to connect: use an OpenSearch client or an \
+             Elasticsearch client up to 7.13",
+            spec.version
+        )
+    })
+}
+
+/// Loopback addresses held by standard-port servers. They belong to the machine, so every
+/// instance in the process takes them from one set.
+static ADDRESSES: Mutex<BTreeSet<u8>> = Mutex::new(BTreeSet::new());
 
 pub struct DbServers {
     cli: Option<PathBuf>,
@@ -134,18 +363,26 @@ pub struct DbServers {
     timeout: Duration,
     owner: String,
     live: Mutex<HashMap<String, Slot>>,
-    addresses: Mutex<std::collections::BTreeSet<u8>>,
+    /// Who an external server that only one owner may use serves.
+    claims: Mutex<HashMap<Engine, String>>,
+    /// One change of a server's logins at a time.
+    logins: tokio::sync::Mutex<()>,
 }
 
 impl DbServers {
-    /// The process-wide instance, configured from the environment on first use.
-    pub fn global() -> &'static DbServers {
-        GLOBAL.get_or_init(|| DbServers::from_env(|k| std::env::var(k).ok()))
+    /// The servers of `host`'s instance, configured from the environment on first use.
+    pub fn of(host: &Host) -> Arc<DbServers> {
+        host.extension(|| DbServers::from_env(|k| std::env::var(k).ok()))
     }
 
-    /// Sets the process-wide instance; false if it was already in use.
-    pub fn install(servers: DbServers) -> bool {
-        GLOBAL.set(servers).is_ok()
+    /// Sets the servers of `host`'s instance; false if it already had them.
+    pub fn install(host: &Host, servers: DbServers) -> bool {
+        let mut installed = false;
+        host.extension(|| {
+            installed = true;
+            servers
+        });
+        installed
     }
 
     /// The container CLI, when sidecars are enabled.
@@ -154,16 +391,23 @@ impl DbServers {
     }
 
     pub fn from_env(get: impl Fn(&str) -> Option<String>) -> DbServers {
-        let cli = get("MCLE_SIDECARS")
-            .map(|s| s.trim().to_string())
-            .filter(|s| !s.is_empty() && s != "off" && s != "none")
-            .map(PathBuf::from);
+        let cli = container::cli_setting(get("MCLE_SIDECARS"));
         let mut external = HashMap::new();
         let mut images = HashMap::new();
         for e in Engine::ALL {
             let n = e.env_name();
-            if let Some(ep) = get(&format!("MCLE_EXTERNAL_{n}_URL")).and_then(|u| parse_url(&u, e))
-            {
+            let url = get(&format!("MCLE_EXTERNAL_{n}_URL")).filter(|u| {
+                // MCLE forwards requests to OpenSearch itself, and only over plain HTTP.
+                let tls = e == Engine::Opensearch && u.starts_with("https:");
+                if tls {
+                    tracing::warn!(
+                        "ignoring MCLE_EXTERNAL_{n}_URL: give an http:// URL; MCLE does not \
+                         connect to OpenSearch over TLS"
+                    );
+                }
+                !tls
+            });
+            if let Some(ep) = url.and_then(|u| parse_url(&u, e)) {
                 external.insert(e, ep);
             }
             if let Some(img) = get(&format!("MCLE_SIDECAR_IMAGE_{n}")).filter(|s| !s.is_empty()) {
@@ -180,7 +424,8 @@ impl DbServers {
             timeout: Duration::from_secs(timeout),
             owner: std::process::id().to_string(),
             live: Mutex::new(HashMap::new()),
-            addresses: Mutex::new(std::collections::BTreeSet::new()),
+            claims: Mutex::new(HashMap::new()),
+            logins: Default::default(),
         }
     }
 
@@ -210,7 +455,56 @@ impl DbServers {
         };
         let slot = self.slot(key);
         let run = slot.get_or_try_init(|| self.start(cli, key, spec)).await?;
+        // Released while it was starting: nothing else would stop this container.
+        if !self.lock().get(key).is_some_and(|s| Arc::ptr_eq(s, &slot)) {
+            if let Some(id) = &run.container {
+                remove(cli, std::slice::from_ref(id)).await;
+            }
+            free(run.address);
+            return Err(format!(
+                "the {} server was stopped while starting",
+                spec.engine.name()
+            ));
+        }
         Ok(Some(run.endpoint.clone()))
+    }
+
+    /// Stops the server for `key` once `alive` turns false, as when a reset or an expired
+    /// sandbox drops the resource it serves. Ends when the server is stopped otherwise.
+    pub fn release_when(self: &Arc<Self>, key: String, alive: impl Fn() -> bool + Send + 'static) {
+        let Some(slot) = self.lock().get(&key).cloned() else {
+            return;
+        };
+        let servers = Arc::downgrade(self);
+        tokio::spawn(async move {
+            loop {
+                tokio::time::sleep(Duration::from_millis(200)).await;
+                let Some(servers) = servers.upgrade() else {
+                    return;
+                };
+                if !servers
+                    .lock()
+                    .get(&key)
+                    .is_some_and(|s| Arc::ptr_eq(s, &slot))
+                {
+                    return;
+                }
+                if !alive() {
+                    servers.release(&key).await;
+                    return;
+                }
+            }
+        });
+    }
+
+    /// Whether `owner` may use the user-supplied `engine` server, for engines that cannot keep
+    /// two owners apart. The first to ask keeps it until the process stops.
+    pub fn claim(&self, engine: Engine, owner: &str) -> bool {
+        if !self.external.contains_key(&engine) {
+            return true;
+        }
+        let mut claims = self.claims.lock().unwrap_or_else(|e| e.into_inner());
+        claims.entry(engine).or_insert_with(|| owner.to_string()) == owner
     }
 
     /// Creates a database on the server started for `key`. Does nothing for user-supplied
@@ -241,15 +535,7 @@ impl DbServers {
                         ep.user.replace('\'', "''")
                     ));
                 }
-                args.extend([
-                    "-e".into(),
-                    format!("MYSQL_PWD={}", ep.password),
-                    id.clone(),
-                    "mysql".into(),
-                    "-uroot".into(),
-                    "-e".into(),
-                    sql,
-                ]);
+                args.extend(mysql_exec(id, sql));
             }
             Engine::SqlServer => {
                 let ident = name.replace(']', "]]");
@@ -260,9 +546,58 @@ impl DbServers {
                 args.extend([id.clone()]);
                 args.extend(sqlcmd(&srv.admin, &sql));
             }
-            Engine::Redis | Engine::Memcached => return Ok(()),
+            _ => return Ok(()),
         }
-        run(cli, &args).await.map(|_| ())
+        run_as(cli, &args, &ep.password).await
+    }
+
+    /// Drops a database from the MySQL server started for `key`; other engines keep theirs.
+    pub async fn drop_database(&self, key: &str, name: &str) -> Result<(), String> {
+        let (Some(cli), Some(slot)) = (&self.cli, self.lock().get(key).cloned()) else {
+            return Ok(());
+        };
+        let Some(srv) = slot.get() else { return Ok(()) };
+        let (Some(id), Engine::Mysql) = (&srv.container, srv.engine) else {
+            return Ok(());
+        };
+        let sql = format!("DROP DATABASE IF EXISTS `{}`;", name.replace('`', "``"));
+        let mut args = vec!["exec".to_string()];
+        args.extend(mysql_exec(id, sql));
+        run_as(cli, &args, &srv.endpoint.password).await
+    }
+
+    /// Stops, starts or restarts the container of `key`, keeping its data, and waits for a
+    /// started one to answer. Does nothing for user-supplied servers or when no server was
+    /// started.
+    pub async fn control(&self, key: &str, action: Control) -> Result<(), String> {
+        let (Some(cli), Some(slot)) = (&self.cli, self.lock().get(key).cloned()) else {
+            return Ok(());
+        };
+        let Some(srv) = slot.get() else { return Ok(()) };
+        let Some(id) = &srv.container else {
+            return Ok(());
+        };
+        let verb = match action {
+            Control::Start => "start",
+            Control::Stop => "stop",
+            Control::Restart => "restart",
+        };
+        run(cli, &[verb.to_string(), id.clone()]).await?;
+        if action == Control::Stop {
+            return Ok(());
+        }
+        let deadline = tokio::time::Instant::now() + self.timeout;
+        while !probe(srv.engine, &srv.endpoint.host, srv.endpoint.port).await {
+            if tokio::time::Instant::now() >= deadline {
+                return Err(format!(
+                    "{} was not ready after {}s",
+                    srv.engine.name(),
+                    self.timeout.as_secs()
+                ));
+            }
+            tokio::time::sleep(Duration::from_millis(250)).await;
+        }
+        Ok(())
     }
 
     /// Creates a login on the server started for `key`, or sets its password if it exists.
@@ -306,15 +641,7 @@ impl DbServers {
                     "CREATE USER IF NOT EXISTS {u} IDENTIFIED BY '{lit}'; \
                      ALTER USER {u} IDENTIFIED BY '{lit}'; GRANT ALL ON *.* TO {u} WITH GRANT OPTION;"
                 );
-                args.extend([
-                    "-e".into(),
-                    format!("MYSQL_PWD={}", ep.password),
-                    id.clone(),
-                    "mysql".into(),
-                    "-uroot".into(),
-                    "-e".into(),
-                    sql,
-                ]);
+                args.extend(mysql_exec(id, sql));
             }
             Engine::SqlServer => {
                 let login = user.replace(']', "]]");
@@ -328,9 +655,89 @@ impl DbServers {
                 args.push(id.clone());
                 args.extend(sqlcmd(&srv.admin, &sql));
             }
-            Engine::Redis | Engine::Memcached => return Ok(()),
+            _ => return Ok(()),
         }
-        run(cli, &args).await.map(|_| ())
+        run_as(cli, &args, &ep.password).await
+    }
+
+    /// Makes the logins of the Redis or Valkey server started for `key` exactly `users`. The
+    /// `default` login stays open to everyone when `open`, and is off otherwise. Passwords are
+    /// given and sent as SHA-256 hashes. Does nothing for user-supplied servers or when no
+    /// server was started.
+    pub async fn set_redis_users(
+        &self,
+        key: &str,
+        users: &[RedisUser],
+        open: bool,
+    ) -> Result<(), String> {
+        if users.iter().any(|u| u.name == ADMIN_LOGIN) {
+            return Err(format!("{ADMIN_LOGIN} is MCLE's own login"));
+        }
+        let _one = self.logins.lock().await;
+        let Some(slot) = self.lock().get(key).cloned() else {
+            return Ok(());
+        };
+        let Some(srv) = slot.get() else { return Ok(()) };
+        if srv.container.is_none() || srv.engine != Engine::Redis {
+            return Ok(());
+        }
+        let mut conn = Resp::connect(&srv.endpoint.host, srv.endpoint.port).await?;
+        match srv.redis_admin.get() {
+            Some(secret) => {
+                conn.call(&["AUTH", ADMIN_LOGIN, secret]).await?;
+            }
+            None => {
+                let secret = random_hex()?;
+                let password = format!(">{secret}");
+                conn.call(&[
+                    "ACL",
+                    "SETUSER",
+                    ADMIN_LOGIN,
+                    "reset",
+                    "on",
+                    &password,
+                    "~*",
+                    "&*",
+                    "+@all",
+                ])
+                .await?;
+                let _ = srv.redis_admin.set(secret.clone());
+                conn.call(&["AUTH", ADMIN_LOGIN, &secret]).await?;
+            }
+        }
+        for name in conn.call(&["ACL", "USERS"]).await? {
+            let kept =
+                name == "default" || name == ADMIN_LOGIN || users.iter().any(|u| u.name == name);
+            if !kept {
+                conn.call(&["ACL", "DELUSER", &name]).await?;
+            }
+        }
+        for user in users {
+            let hashes: Vec<String> = user
+                .password_hashes
+                .iter()
+                .map(|h| format!("#{h}"))
+                .collect();
+            let mut args = vec!["ACL", "SETUSER", &user.name, "reset", "on"];
+            if hashes.is_empty() {
+                args.push("nopass");
+            }
+            args.extend(hashes.iter().map(String::as_str));
+            args.extend(user.access.iter().map(String::as_str));
+            conn.call(&args).await?;
+        }
+        let default: &[&str] = if open {
+            &["on", "nopass", "~*", "&*", "+@all"]
+        } else {
+            &[]
+        };
+        if !users.iter().any(|u| u.name == "default") {
+            // Also turns off the server's own password login.
+            let mut args = vec!["ACL", "SETUSER", "default", "reset"];
+            args.extend(default);
+            conn.call(&args).await?;
+        }
+        Ok(())
     }
 
     /// Stops the server for `key`, if one was started.
@@ -341,12 +748,12 @@ impl DbServers {
                 if let Some(id) = r.container.clone() {
                     remove(cli, &[id]).await;
                 }
-                self.free(r.address);
+                free(r.address);
             }
         }
     }
 
-    /// Stops every server started by this process.
+    /// Stops every server started by this instance.
     pub async fn shutdown(&self) {
         let slots: Vec<Slot> = self.lock().drain().map(|(_, s)| s).collect();
         let ids: Vec<String> = slots
@@ -357,7 +764,7 @@ impl DbServers {
             remove(cli, &ids).await;
         }
         for s in &slots {
-            self.free(s.get().and_then(|r| r.address));
+            free(s.get().and_then(|r| r.address));
         }
     }
 
@@ -365,57 +772,11 @@ impl DbServers {
     /// the container CLI cannot list containers.
     pub async fn reap_orphans(&self) -> Result<(), String> {
         let Some(cli) = &self.cli else { return Ok(()) };
-        let out = run(
-            cli,
-            &[
-                "ps",
-                "-a",
-                "--filter",
-                "label=mcle.sidecar=1",
-                "--format",
-                "{{.ID}} {{.Label \"mcle.owner\"}}",
-            ]
-            .map(String::from),
-        )
-        .await?;
-        let stale: Vec<String> = out
-            .lines()
-            .filter_map(|l| {
-                let (id, owner) = l.split_once(' ').unwrap_or((l, ""));
-                (owner != self.owner && !alive(owner)).then(|| id.to_string())
-            })
-            .filter(|id| !id.is_empty())
-            .collect();
-        if !stale.is_empty() {
-            remove(cli, &stale).await;
-        }
-        Ok(())
+        container::reap(cli, &self.owner).await
     }
 
     fn lock(&self) -> std::sync::MutexGuard<'_, HashMap<String, Slot>> {
         self.live.lock().unwrap_or_else(|e| e.into_inner())
-    }
-
-    /// Reserves a loopback address other than 127.0.0.1. Only Linux routes all of 127/8.
-    fn reserve(&self) -> Result<Option<u8>, String> {
-        if !cfg!(target_os = "linux") {
-            return Ok(None);
-        }
-        let mut used = self.addresses.lock().unwrap_or_else(|e| e.into_inner());
-        let n = (2..=254u8)
-            .find(|n| !used.contains(n))
-            .ok_or("no free loopback address")?;
-        used.insert(n);
-        Ok(Some(n))
-    }
-
-    fn free(&self, address: Option<u8>) {
-        if let Some(n) = address {
-            self.addresses
-                .lock()
-                .unwrap_or_else(|e| e.into_inner())
-                .remove(&n);
-        }
     }
 
     fn slot(&self, key: &str) -> Slot {
@@ -425,20 +786,16 @@ impl DbServers {
     async fn start(&self, cli: &PathBuf, key: &str, spec: &Spec) -> Result<Running, String> {
         let plan = plan(spec, self.images.get(&spec.engine).map(String::as_str));
         let port = spec.engine.port();
-        let address = if spec.standard_port {
-            self.reserve()?
-        } else {
-            None
-        };
+        let address = if spec.standard_port { reserve()? } else { None };
         let host = format!("127.0.0.{}", address.unwrap_or(1));
-        let publish = if spec.standard_port {
-            format!("{host}:{port}:{port}")
-        } else {
-            format!("{host}::{port}")
+        let publish = PortMap {
+            container: port,
+            host_ip: host.clone(),
+            host_port: spec.standard_port.then_some(port),
         };
-        let started = self.launch(cli, key, spec, &plan, &host, &publish).await;
+        let started = self.launch(cli, key, spec, &plan, &host, publish).await;
         if started.is_err() {
-            self.free(address);
+            free(address);
         }
         let (id, host_port) = started?;
         Ok(Running {
@@ -446,6 +803,7 @@ impl DbServers {
             address,
             engine: spec.engine,
             admin: plan.admin.clone(),
+            redis_admin: Default::default(),
             endpoint: Endpoint {
                 host,
                 port: host_port,
@@ -464,32 +822,45 @@ impl DbServers {
         spec: &Spec,
         plan: &Plan,
         host: &str,
-        publish: &str,
+        publish: PortMap,
     ) -> Result<(String, u16), String> {
-        let mut args: Vec<String> = vec![
-            "run".into(),
-            "-d".into(),
-            "--label".into(),
-            "mcle.sidecar=1".into(),
-            "--label".into(),
-            format!("mcle.owner={}", self.owner),
-            "--label".into(),
-            format!("mcle.key={key}"),
-            "-p".into(),
-            publish.to_string(),
-        ];
-        for (k, v) in &plan.env {
-            args.push("-e".into());
-            args.push(format!("{k}={v}"));
+        let container = ContainerSpec {
+            image: ImageRef {
+                reference: plan.image.clone(),
+                auth: None,
+            },
+            command: plan.args.clone(),
+            env: plan.env.iter().cloned().collect(),
+            labels: [("mcle.key".to_string(), key.to_string())].into(),
+            ports: vec![publish],
+            ..Default::default()
+        };
+        for notice in [
+            licence_notice(spec.engine, &plan.image),
+            substitution_notice(spec, &plan.image),
+        ]
+        .into_iter()
+        .flatten()
+        {
+            tracing::warn!("{notice}");
         }
-        args.push(plan.image.clone());
-        args.extend(plan.args.iter().cloned());
-        let out = run(cli, &args).await?;
-        let id = out.lines().last().unwrap_or_default().trim().to_string();
-        if id.is_empty() {
-            return Err(format!("{} run printed no container id", cli.display()));
-        }
-        match self.wait(cli, &id, spec, plan, host).await {
+        let backend = CliBackend::new(cli, self.owner.as_str());
+        // OpenSearch's settings have dots in their names, which an environment file may not;
+        // none of them is a secret.
+        let id = if spec.engine == Engine::Opensearch {
+            backend.start_with_env_arguments(&container).await?
+        } else {
+            backend.start(&container).await?
+        };
+        let ready = match self.wait(cli, &id, spec, plan, host).await {
+            Ok(port) if spec.cluster_mode && spec.engine == Engine::Redis => {
+                join_cluster(host, port, &plan.password)
+                    .await
+                    .map(|()| port)
+            }
+            ready => ready,
+        };
+        match ready {
             Ok(host_port) => Ok((id, host_port)),
             Err(e) => {
                 remove(cli, std::slice::from_ref(&id)).await;
@@ -507,12 +878,8 @@ impl DbServers {
         host: &str,
     ) -> Result<u16, String> {
         let port = spec.engine.port();
-        let mapped = run(cli, &["port".into(), id.into(), format!("{port}/tcp")]).await?;
-        let host_port = mapped
-            .lines()
-            .filter_map(|l| l.trim().rsplit(':').next()?.parse::<u16>().ok())
-            .next()
-            .ok_or_else(|| format!("no published port for {port} in `{}`", mapped.trim()))?;
+        let backend = CliBackend::new(cli, self.owner.as_str());
+        let host_port = backend.port(id, port).await?;
         let deadline = tokio::time::Instant::now() + self.timeout;
         let mut checks = 0u32;
         loop {
@@ -540,16 +907,12 @@ impl DbServers {
                 .await
                 .unwrap_or_default();
                 if state.trim() == "false" {
-                    let logs = Command::new(cli)
-                        .args(["logs", "--tail", "20", id])
-                        .output()
-                        .await
-                        .map(|o| {
-                            let mut s = String::from_utf8_lossy(&o.stdout).into_owned();
-                            s.push_str(&String::from_utf8_lossy(&o.stderr));
-                            s
-                        })
-                        .unwrap_or_default();
+                    let mut logs = backend.output(id, 20).await.unwrap_or_default();
+                    for secret in [&plan.password, &plan.admin] {
+                        if !secret.is_empty() {
+                            logs = logs.replace(secret.as_str(), "***");
+                        }
+                    }
                     return Err(format!(
                         "{} container {} exited: {}",
                         spec.engine.name(),
@@ -559,15 +922,44 @@ impl DbServers {
                 }
             }
             if tokio::time::Instant::now() >= deadline {
+                let mut logs = backend.output(id, 20).await.unwrap_or_default();
+                for secret in [&plan.password, &plan.admin] {
+                    if !secret.is_empty() {
+                        logs = logs.replace(secret.as_str(), "***");
+                    }
+                }
                 return Err(format!(
-                    "{} container {} was not ready after {}s",
+                    "{} container {} was not ready after {}s: {}",
                     spec.engine.name(),
                     plan.image,
-                    self.timeout.as_secs()
+                    self.timeout.as_secs(),
+                    logs.trim()
                 ));
             }
             tokio::time::sleep(Duration::from_millis(250)).await;
         }
+    }
+}
+
+/// Reserves a loopback address other than 127.0.0.1. Only Linux routes all of 127/8.
+fn reserve() -> Result<Option<u8>, String> {
+    if !cfg!(target_os = "linux") {
+        return Ok(None);
+    }
+    let mut used = ADDRESSES.lock().unwrap_or_else(|e| e.into_inner());
+    let n = (2..=254u8)
+        .find(|n| !used.contains(n))
+        .ok_or("no free loopback address")?;
+    used.insert(n);
+    Ok(Some(n))
+}
+
+fn free(address: Option<u8>) {
+    if let Some(n) = address {
+        ADDRESSES
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .remove(&n);
     }
 }
 
@@ -708,6 +1100,9 @@ fn plan(spec: &Spec, image: Option<&str>) -> Plan {
             if !password.is_empty() {
                 args = vec!["--requirepass".into(), password.clone()];
             }
+            if spec.cluster_mode {
+                args.extend(["--cluster-enabled".into(), "yes".into()]);
+            }
             match major {
                 Some(m) if m < 7 => "redis:6.2-alpine".to_string(),
                 Some(7) => "valkey/valkey:7.2-alpine".to_string(),
@@ -718,6 +1113,54 @@ fn plan(spec: &Spec, image: Option<&str>) -> Plan {
             user.clear();
             password.clear();
             "memcached:1.6-alpine".to_string()
+        }
+        Engine::Bigtable => {
+            args = [
+                "gcloud",
+                "beta",
+                "emulators",
+                "bigtable",
+                "start",
+                "--host-port=0.0.0.0:8086",
+            ]
+            .map(String::from)
+            .to_vec();
+            "gcr.io/google.com/cloudsdktool/google-cloud-cli:596.0.2-emulators".to_string()
+        }
+        Engine::Spanner => "gcr.io/cloud-spanner-emulator/emulator:1.5.63".to_string(),
+        Engine::Bigquery => {
+            // The one project this server holds.
+            args = vec![format!("--project={}", spec.database)];
+            "ghcr.io/goccy/bigquery-emulator:0.8.1".to_string()
+        }
+        Engine::Opensearch => {
+            user.clear();
+            password.clear();
+            for (name, value) in [
+                // One node, which also skips the checks that need host settings such as
+                // vm.max_map_count.
+                ("discovery.type", "single-node"),
+                ("DISABLE_SECURITY_PLUGIN", "true"),
+                ("DISABLE_INSTALL_DEMO_CONFIG", "true"),
+                // A developer's disk may be fuller than the watermarks allow.
+                ("cluster.routing.allocation.disk.threshold_enabled", "false"),
+                ("OPENSEARCH_JAVA_OPTS", "-Xms512m -Xmx512m"),
+            ] {
+                env.push((name.into(), value.into()));
+            }
+            // Elasticsearch 7 clients check the version. OpenSearch 3 does not know the setting,
+            // and an image the user named may be one.
+            if spec.elasticsearch && image.is_none() {
+                env.push((
+                    "compatibility.override_main_response_version".into(),
+                    "true".into(),
+                ));
+            }
+            match major {
+                _ if spec.elasticsearch => "opensearchproject/opensearch:2.19.9".to_string(),
+                Some(2) => "opensearchproject/opensearch:2.19.9".to_string(),
+                _ => "opensearchproject/opensearch:3.10.1".to_string(),
+            }
         }
     };
     Plan {
@@ -736,44 +1179,6 @@ fn now_nanos() -> u64 {
         .duration_since(std::time::UNIX_EPOCH)
         .map(|d| d.as_nanos() as u64)
         .unwrap_or_default()
-}
-
-async fn run(cli: &PathBuf, args: &[String]) -> Result<String, String> {
-    let out = Command::new(cli)
-        .args(args)
-        .stdin(std::process::Stdio::null())
-        .output()
-        .await
-        .map_err(|e| format!("cannot run {}: {e}", cli.display()))?;
-    if !out.status.success() {
-        return Err(format!(
-            "{} {} failed: {}",
-            cli.display(),
-            args.first().map(String::as_str).unwrap_or_default(),
-            String::from_utf8_lossy(&out.stderr).trim()
-        ));
-    }
-    Ok(String::from_utf8_lossy(&out.stdout).into_owned())
-}
-
-async fn remove(cli: &PathBuf, ids: &[String]) {
-    let mut args = vec!["rm".to_string(), "-f".to_string(), "-v".to_string()];
-    args.extend(ids.iter().cloned());
-    if let Err(e) = run(cli, &args).await {
-        tracing::warn!("removing sidecars: {e}");
-    }
-}
-
-fn alive(pid: &str) -> bool {
-    let Ok(pid) = pid.parse::<u32>() else {
-        return false;
-    };
-    if cfg!(target_os = "linux") {
-        std::path::Path::new(&format!("/proc/{pid}")).exists()
-    } else {
-        // Without a portable liveness check, only containers this process owns are reaped.
-        true
-    }
 }
 
 /// Whether the server answers its own protocol; a published port accepts connections before
@@ -813,6 +1218,30 @@ async fn probe(engine: Engine, host: &str, port: u16) -> bool {
                 s.write_all(b"version\r\n").await.ok()?;
                 let n = s.read(&mut buf).await.ok()?;
                 buf[..n].starts_with(b"VERSION").then_some(())
+            }
+            Engine::Bigtable | Engine::Spanner => {
+                // The HTTP/2 preface and empty SETTINGS; a server answers with its SETTINGS.
+                s.write_all(b"PRI * HTTP/2.0\r\n\r\nSM\r\n\r\n\0\0\0\x04\0\0\0\0\0")
+                    .await
+                    .ok()?;
+                let n = s.read(&mut buf).await.ok()?;
+                (n >= 4 && buf[3] == 0x04).then_some(())
+            }
+            Engine::Opensearch => {
+                s.write_all(
+                    b"GET /_cluster/health HTTP/1.1\r\nHost: opensearch\r\nConnection: close\r\n\r\n",
+                )
+                .await
+                .ok()?;
+                let n = s.read(&mut buf).await.ok()?;
+                buf[..n].starts_with(b"HTTP/1.1 200").then_some(())
+            }
+            Engine::Bigquery => {
+                s.write_all(b"GET / HTTP/1.1\r\nHost: emulator\r\nConnection: close\r\n\r\n")
+                    .await
+                    .ok()?;
+                let n = s.read(&mut buf).await.ok()?;
+                buf[..n].starts_with(b"HTTP/").then_some(())
             }
         }
     };
@@ -888,6 +1317,29 @@ mod tests {
     use super::*;
 
     #[test]
+    fn only_restricted_images_need_a_licence_notice() {
+        for e in Engine::ALL {
+            let notice = licence_notice(e, "registry/image:1");
+            let restricted = matches!(e, Engine::SqlServer | Engine::Bigtable);
+            assert_eq!(notice.is_some(), restricted);
+            assert!(notice.is_none_or(|n| n.contains("registry/image:1")));
+        }
+    }
+
+    #[test]
+    fn elasticsearch_runs_as_opensearch_and_says_so() {
+        let spec = Spec::new(Engine::Opensearch).version("8.15");
+        assert_eq!(substitution_notice(&spec, "i"), None);
+        let spec = spec.elasticsearch();
+        let notice = substitution_notice(&spec, "i").unwrap();
+        assert!(notice.contains("starting i instead of Elasticsearch 8.15"));
+        let overrides = |p: &Plan| p.env.iter().any(|(k, _)| k.starts_with("compatibility."));
+        let p = plan(&spec, None);
+        assert_eq!(p.image, "opensearchproject/opensearch:2.19.9");
+        assert!(overrides(&p) && !overrides(&plan(&spec, Some("my/opensearch:3"))));
+    }
+
+    #[test]
     fn urls() {
         let ep = parse_url(
             "postgres://app:p%40ss@db.local:6543/main?sslmode=off",
@@ -928,6 +1380,17 @@ mod tests {
         assert_eq!(img(Engine::Redis, "6.2.6"), "redis:6.2-alpine");
         assert_eq!(img(Engine::Redis, "7.1"), "valkey/valkey:7.2-alpine");
         assert_eq!(img(Engine::Redis, "8"), "valkey/valkey:8.0-alpine");
+        assert!(img(Engine::Bigtable, "").ends_with("-emulators"));
+        assert_eq!(
+            img(Engine::Opensearch, "2.17"),
+            "opensearchproject/opensearch:2.19.9"
+        );
+        assert_eq!(
+            img(Engine::Opensearch, ""),
+            "opensearchproject/opensearch:3.10.1"
+        );
+        let p = plan(&Spec::new(Engine::Bigquery).database("p"), None);
+        assert_eq!(p.args, ["--project=p"]);
         let p = plan(
             &Spec::new(Engine::Redis).password("tok"),
             Some("my/redis:1"),
@@ -973,11 +1436,124 @@ mod tests {
         assert_eq!(s.ensure("k", &Spec::new(Engine::Redis)).await, Ok(None));
     }
 
+    /// A stand-in container CLI whose containers answer as Redis on any loopback address.
+    #[cfg(target_os = "linux")]
+    #[tokio::test]
+    async fn instances_share_loopback_addresses_but_not_containers() {
+        let listener = tokio::net::TcpListener::bind("0.0.0.0:0").await.unwrap();
+        let port = listener.local_addr().unwrap().port();
+        tokio::spawn(async move {
+            while let Ok((mut s, _)) = listener.accept().await {
+                tokio::spawn(async move {
+                    let mut b = [0u8; 64];
+                    if s.read(&mut b).await.is_ok() {
+                        let _ = s.write_all(b"+PONG\r\n").await;
+                    }
+                });
+            }
+        });
+        let dir = std::env::temp_dir().join(format!("mcle-dbserver-two-{}", now_nanos()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let log = dir.join("log");
+        let cli = dir.join("docker");
+        stand_in(
+            &cli,
+            format!(
+                "#!/bin/sh\necho \"$@\" >> {log}\ncase \"$1\" in\n  run) echo c$$ ;;\n  port) echo 127.0.0.1:{port} ;;\n  ps) echo 'mine {pid}' ;;\nesac\n",
+                log = log.display(),
+                pid = std::process::id()
+            ),
+        );
+        let cli_path = cli.display().to_string();
+        let new = || DbServers::from_env(|k| (k == "MCLE_SIDECARS").then(|| cli_path.clone()));
+        let (a, b) = (new(), new());
+        let spec = Spec::new(Engine::Redis).standard_port();
+        let first = a.ensure("sb/cache/x", &spec).await.unwrap().unwrap();
+        let second = b.ensure("sb/cache/x", &spec).await.unwrap().unwrap();
+        assert_ne!(first.host, second.host);
+        a.reap_orphans().await.unwrap();
+        a.shutdown().await;
+        let calls = std::fs::read_to_string(&log).unwrap();
+        let removed: Vec<&str> = calls.lines().filter(|l| l.starts_with("rm ")).collect();
+        assert_eq!(removed.len(), 1, "{calls}");
+        assert!(!removed[0].contains("mine"));
+        b.shutdown().await;
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// Writes an executable script. Another test may start a process while it is open for
+    /// writing, and until that process has started the script fails with "Text file busy".
+    #[cfg(unix)]
+    fn stand_in(path: &std::path::Path, script: String) {
+        use std::os::unix::fs::PermissionsExt;
+        let (first, rest) = script.split_once('\n').unwrap();
+        let guarded = format!("{first}\n[ \"$1\" = stand-in-ready ] && exit\n{rest}");
+        std::fs::write(path, guarded).unwrap();
+        std::fs::set_permissions(path, std::fs::Permissions::from_mode(0o755)).unwrap();
+        let busy = std::io::ErrorKind::ExecutableFileBusy;
+        while std::process::Command::new(path)
+            .arg("stand-in-ready")
+            .status()
+            .is_err_and(|e| e.kind() == busy)
+        {
+            std::thread::sleep(Duration::from_millis(5));
+        }
+    }
+
+    /// A server released while it starts leaves no container behind.
+    #[cfg(unix)]
+    #[tokio::test]
+    async fn a_release_during_the_start_removes_the_container() {
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let port = listener.local_addr().unwrap().port();
+        let (seen, mut asked) = tokio::sync::mpsc::unbounded_channel();
+        let (answer, answered) = tokio::sync::watch::channel(false);
+        tokio::spawn(async move {
+            while let Ok((mut s, _)) = listener.accept().await {
+                let (seen, mut answered) = (seen.clone(), answered.clone());
+                tokio::spawn(async move {
+                    let mut b = [0u8; 64];
+                    if s.read(&mut b).await.is_ok() {
+                        let _ = seen.send(());
+                        let _ = answered.wait_for(|a| *a).await;
+                        let _ = s.write_all(b"+PONG\r\n").await;
+                    }
+                });
+            }
+        });
+        let dir = std::env::temp_dir().join(format!("mcle-dbserver-race-{}", now_nanos()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let log = dir.join("log");
+        let cli = dir.join("docker");
+        stand_in(
+            &cli,
+            format!(
+                "#!/bin/sh\necho \"$@\" >> {log}\ncase \"$1\" in\n  run) echo c0ffee ;;\n  port) echo 127.0.0.1:{port} ;;\nesac\n",
+                log = log.display(),
+            ),
+        );
+        let cli_path = cli.display().to_string();
+        let s = Arc::new(DbServers::from_env(|k| {
+            (k == "MCLE_SIDECARS").then(|| cli_path.clone())
+        }));
+        let starting = s.clone();
+        let task =
+            tokio::spawn(async move { starting.ensure("k", &Spec::new(Engine::Redis)).await });
+        tokio::time::timeout(Duration::from_secs(20), asked.recv())
+            .await
+            .expect("the server was never asked");
+        s.release("k").await;
+        answer.send(true).unwrap();
+        assert!(task.await.unwrap().is_err());
+        let calls = std::fs::read_to_string(&log).unwrap();
+        assert!(calls.lines().any(|l| l == "rm -f -v c0ffee"), "{calls}");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
     /// A stand-in container CLI that reports a port where the test serves the Redis protocol.
     #[cfg(unix)]
     #[tokio::test]
     async fn container_lifecycle() {
-        use std::os::unix::fs::PermissionsExt;
         let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
         let port = listener.local_addr().unwrap().port();
         tokio::spawn(async move {
@@ -997,16 +1573,14 @@ mod tests {
         std::fs::create_dir_all(&dir).unwrap();
         let log = dir.join("log");
         let cli = dir.join("docker");
-        std::fs::write(
+        stand_in(
             &cli,
             format!(
                 "#!/bin/sh\necho \"$@\" >> {log}\ncase \"$1\" in\n  run) echo c0ffee ;;\n  port) echo 127.0.0.1:{port} ;;\n  ps) echo 'dead1 999999999'; echo 'mine {pid}' ;;\nesac\n",
                 log = log.display(),
                 pid = std::process::id()
             ),
-        )
-        .unwrap();
-        std::fs::set_permissions(&cli, std::fs::Permissions::from_mode(0o755)).unwrap();
+        );
         let cli_path = cli.display().to_string();
         let s = DbServers::from_env(|k| (k == "MCLE_SIDECARS").then(|| cli_path.clone()));
         let spec = Spec::new(Engine::Redis).version("7.1").password("tok");

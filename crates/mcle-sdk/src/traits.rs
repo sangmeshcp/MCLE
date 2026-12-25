@@ -11,6 +11,7 @@ use crate::manifest::ServiceManifest;
 use crate::meta::OpMeta;
 use crate::route::{OpId, RouteTable};
 use crate::scope::Scope;
+use crate::upgrade::Upgrade;
 use crate::SandboxId;
 use bytes::Bytes;
 use serde_json::Value;
@@ -57,6 +58,18 @@ pub trait ServiceFacade: Send + Sync + 'static {
         op: OpId,
         input: OpInput,
     ) -> Result<OpOutput, CloudError>;
+    /// Accepts a WebSocket upgrade on an operation (RFC 0015). Called after the request has
+    /// passed the same authorization and faults as any other. An error refuses the upgrade
+    /// with its HTTP status.
+    async fn upgrade(
+        &self,
+        ctx: &RequestContext,
+        op: OpId,
+        input: OpInput,
+    ) -> Result<Upgrade, CloudError> {
+        let _ = (op, input);
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     fn stream_ops(&self) -> &'static [StreamOp] {
         &[]
     }
@@ -255,20 +268,94 @@ pub trait FunctionRuntime: Send + Sync + 'static {
     async fn invoke(&self, f: &FunctionSpec, payload: Bytes) -> Result<Bytes, CloudError>;
 }
 
+/// Credentials for pulling one image.
+#[derive(Clone, Default, PartialEq, Eq)]
+pub struct RegistryAuth {
+    pub username: String,
+    pub password: String,
+}
+
+impl std::fmt::Debug for RegistryAuth {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("RegistryAuth { .. }")
+    }
+}
+
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct ImageRef {
+    pub reference: String,
+    pub auth: Option<RegistryAuth>,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct PortMap {
+    pub container: u16,
+    /// The host address the port is published on.
+    pub host_ip: String,
+    /// `None` takes a free port.
+    pub host_port: Option<u16>,
+}
+
+/// A path of MCLE's own, never one a request named.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Mount {
+    pub source: std::path::PathBuf,
+    pub target: String,
+    pub read_only: bool,
+}
+
+/// Zero means no limit.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Limits {
+    pub memory_mb: u32,
+    pub cpus: u32,
+    pub pids: u32,
+}
+
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub enum Network {
+    /// The daemon's default network.
+    #[default]
+    Default,
+    /// A network MCLE created.
+    Named(String),
+    /// Another container's network namespace.
+    SharedWith(String),
+}
+
 #[derive(Clone, Debug, Default)]
 pub struct ContainerSpec {
-    pub image: String,
+    pub image: ImageRef,
+    pub entrypoint: Vec<String>,
     pub command: Vec<String>,
     pub env: BTreeMap<String, String>,
     pub labels: BTreeMap<String, String>,
+    pub ports: Vec<PortMap>,
+    pub mounts: Vec<Mount>,
+    pub working_dir: Option<String>,
+    pub limits: Limits,
+    pub network: Network,
+    /// Drops every capability and forbids gaining new privileges.
+    pub hardened: bool,
+}
+
+#[derive(Clone, Debug, Default)]
+pub struct Container {
+    pub id: String,
+    pub ip: Option<std::net::IpAddr>,
+    /// Container port to host port.
+    pub ports: BTreeMap<u16, u16>,
 }
 
 #[async_trait::async_trait]
 pub trait ExecutionBackend: Send + Sync + 'static {
     fn name(&self) -> &'static str;
     fn available(&self) -> bool;
-    async fn run(&self, spec: ContainerSpec) -> Result<String, String>;
+    async fn run(&self, spec: ContainerSpec) -> Result<Container, String>;
     async fn stop(&self, id: &str) -> Result<(), String>;
+    async fn running(&self, id: &str) -> Result<bool, String>;
+    async fn logs(&self, id: &str, tail: usize) -> Result<String, String>;
+    async fn exec(&self, id: &str, argv: &[String]) -> Result<String, String>;
 }
 
 pub trait PersistenceBackend: Send + Sync + 'static {

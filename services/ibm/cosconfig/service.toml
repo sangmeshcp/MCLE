@@ -3,11 +3,14 @@ cloud = "ibm"
 name = "cosconfig"
 display = "Cloud Object Storage Resource Configuration"
 tier = "T0"
-engines = ["crud"]
+engines = ["crud", "object"]
 owners = ["@mcle/ibm"]
 facade = "custom"
 protocol = "ibmRest"
 signing_name = "cos-config"
+known_gaps = [
+  "`hard_quota` and `firewall` are stored and returned but not enforced by the COS S3 API",
+]
 
 [service.api]
 source = "MCLE-authored excerpt (IBM Cloud Object Storage Resource Configuration API)"
@@ -21,6 +24,7 @@ plane = "control"
 
 [ops.get_bucket_config]
 custom = true
+level = "L2"
 
 [ops.update_bucket_config]
 custom = true

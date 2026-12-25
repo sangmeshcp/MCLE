@@ -45,6 +45,10 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: tests/sdk/go/go.mod
+          cache-dependency-path: tests/sdk/go/go.sum
       - run: cargo build -p mcle-cli
       - run: pip install -r tests/sdk/requirements.txt
       - run: pytest tests/sdk -q
@@ -225,7 +229,21 @@ jobs:
       - run: cargo build -p mcle-cli
       - run: cargo test -p mcle-engine-dbserver
       - run: pip install -r tests/sdk/requirements.txt
-      - run: pytest tests/sdk/test_dbserver.py -q
+      - run: pytest tests/sdk/test_dbserver.py tests/sdk/test_gcp_bigtable.py tests/sdk/test_gcp_spanner.py tests/sdk/test_gcp_bigquery_queries.py -q
+      # OpenSearch domains (decision 0067): one single-node container at a time.
+      - run: pytest tests/sdk/test_aws_opensearch.py -q -k real
+        timeout-minutes: 8
+      - run: pytest tests/sdk/test_aws_memorydb.py -q -k real
+        timeout-minutes: 8
+      - run: pytest tests/sdk/test_azure_mysql.py -q -k real
+        timeout-minutes: 8
+      # Function containers (RFC 0009): images, zip runtimes and the Fn contract.
+      - run: pytest tests/sdk/test_containers.py -q
+      # Container workloads of every cloud (RFC 0009).
+      - run: pytest tests/sdk/test_compute_real.py -q
+      # Real Kubernetes on every cloud (RFC 0009): privileged k3s containers behind --kubernetes.
+      - run: pytest tests/sdk/test_kubernetes_real.py -q
+        timeout-minutes: 15
 
   # Terraform fixtures (DESIGN.md §19.1 P1 exit). Providers come from the public registry.
   terraform:

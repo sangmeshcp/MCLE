@@ -11,6 +11,7 @@ mod provision;
 mod requests;
 mod server;
 pub mod tls;
+mod upgrade;
 
 pub use provision::{Provisioner, SnapshotHooks};
 pub use server::{Gateway, GatewayConfig, Plugins, RunningGateway, TlsSettings};

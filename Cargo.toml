@@ -29,6 +29,7 @@ mcle-identity = { path = "crates/mcle-identity" }
 mcle-runtime = { path = "crates/mcle-runtime" }
 mcle-testkit = { path = "crates/mcle-testkit" }
 mcle-bundle = { path = "crates/mcle-bundle", default-features = false }
+mcle-engine-compute = { path = "engines/compute" }
 mcle-engine-crud = { path = "engines/crud" }
 mcle-engine-object = { path = "engines/object" }
 mcle-engine-pubsub = { path = "engines/pubsub" }
@@ -51,6 +52,7 @@ mcle-engine-config = { path = "engines/config" }
 mcle-engine-dns = { path = "engines/dns" }
 mcle-engine-kvdoc = { path = "engines/kvdoc" }
 mcle-engine-dbserver = { path = "engines/dbserver" }
+mcle-engine-upstream = { path = "engines/upstream" }
 mcle-engine-telemetry = { path = "engines/telemetry" }
 mcle-engine-registry = { path = "engines/registry" }
 mcle-engine-stack = { path = "engines/stack" }
@@ -74,6 +76,7 @@ proptest = "1"
 prost = "0.14"
 prost-reflect = { version = "0.16", features = ["serde"] }
 protox = "0.10"
+rustix = { version = "1", features = ["process"] }
 rsa = { version = "0.10", features = ["pkcs1v15", "hazmat"] }
 saphyr-parser = "0.4"
 p256 = { version = "0.14", default-features = false, features = ["ecdsa", "pkcs8", "std"] }
@@ -90,6 +93,10 @@ sha2 = "0.10"
 thiserror = "2"
 time = { version = "0.3", features = ["serde", "formatting", "parsing", "macros"] }
 tokio = { version = "1", features = ["full"] }
+# mcle-gateway only (RFC 0015): the framing of upgraded connections.
+tokio-tungstenite = { version = "0.30", default-features = false, features = ["handshake"] }
+# For the Sink and Stream of the above; it depends on this itself.
+futures-util = { version = "0.3", default-features = false, features = ["sink"] }
 toml = "0.8"
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }

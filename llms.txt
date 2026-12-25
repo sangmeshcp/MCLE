@@ -21,7 +21,8 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 
 - Certificate Manager (`acm`): 10 of 55 operations at L2 or above, 0 at L1
 - API Gateway REST APIs (`apigateway`): 58 of 124 operations at L2 or above, 0 at L1
-- API Gateway HTTP APIs (`apigatewayv2`): 34 of 103 operations at L2 or above, 0 at L1
+- API Gateway WebSocket connections (`apigatewaymanagementapi`): 3 of 3 operations at L2 or above, 0 at L1
+- API Gateway HTTP and WebSocket APIs (`apigatewayv2`): 39 of 103 operations at L2 or above, 0 at L1
 - AppConfig (`appconfig`): 31 of 56 operations at L2 or above, 0 at L1
 - AppConfig Data (`appconfigdata`): 2 of 2 operations at L2 or above, 0 at L1
 - Application Auto Scaling (`applicationautoscaling`): 12 of 14 operations at L2 or above, 1 at L1
@@ -38,7 +39,7 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - DynamoDB Streams (`dynamodbstreams`): 4 of 4 operations at L2 or above, 0 at L1
 - EC2 (`ec2`): 76 of 869 operations at L2 or above, 0 at L1
 - Elastic Container Registry (`ecr`): 22 of 62 operations at L2 or above, 0 at L1
-- Elastic Container Service (`ecs`): 9 of 88 operations at L2 or above, 0 at L1
+- Elastic Container Service (`ecs`): 18 of 89 operations at L2 or above, 1 at L1
 - Elastic Kubernetes Service (`eks`): 41 of 70 operations at L2 or above, 0 at L1
 - ElastiCache (`elasticache`): 36 of 77 operations at L2 or above, 0 at L1
 - Elastic Load Balancing v2 (`elbv2`): 23 of 51 operations at L2 or above, 0 at L1
@@ -53,6 +54,9 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - Key Management Service (`kms`): 39 of 56 operations at L2 or above, 0 at L1
 - Lambda (`lambda`): 46 of 99 operations at L2 or above, 0 at L1
 - CloudWatch Logs (`logs`): 39 of 118 operations at L2 or above, 0 at L1
+- MemoryDB (`memorydb`): 26 of 45 operations at L2 or above, 0 at L1
+- OpenSearch Service (`opensearch`): 12 of 103 operations at L2 or above, 0 at L1
+- OpenSearch Service domain endpoints (`opensearchdata`): 7 of 7 operations at L2 or above, 0 at L1
 - Organizations (`organizations`): 37 of 64 operations at L2 or above, 0 at L1
 - EventBridge Pipes (`pipes`): 10 of 10 operations at L2 or above, 0 at L1
 - RDS (`rds`): 39 of 193 operations at L2 or above, 2 at L1
@@ -85,7 +89,8 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - Communication Services and Email Communication Services (control plane) (`communication`): 20 of 23 operations at L2 or above, 0 at L1
 - Azure virtual machines and managed disks (control plane) (`compute`): 0 of 38 operations at L2 or above, 22 at L1
 - Consumption budgets (`consumption`): 0 of 29 operations at L2 or above, 4 at L1
-- Container Apps and managed environments (control plane) (`containerapps`): 15 of 35 operations at L2 or above, 0 at L1
+- Container Apps and managed environments (control plane) (`containerapps`): 25 of 46 operations at L2 or above, 1 at L1
+- Container Instances (`containerinstance`): 20 of 21 operations at L2 or above, 1 at L1
 - Azure Kubernetes Service clusters (control plane) (`containerservice`): 19 of 69 operations at L2 or above, 0 at L1
 - Cosmos DB for NoSQL (data plane) (`cosmosdata`): 17 of 17 operations at L2 or above, 0 at L1
 - Azure Cosmos DB accounts, SQL databases and containers (control plane) (`cosmosdb`): 20 of 124 operations at L2 or above, 0 at L1
@@ -105,6 +110,7 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - Managed identity (IMDS and App Service) (`managedidentity`): 2 of 2 operations at L2 or above, 0 at L1
 - Azure Monitor Logs Ingestion (data plane) (`monitoringestion`): 1 of 1 operations at L2 or above, 0 at L1
 - Managed identities (user-assigned identities, federated credentials) (`msi`): 10 of 12 operations at L2 or above, 0 at L1
+- Azure Database for MySQL flexible servers (`mysql`): 23 of 64 operations at L2 or above, 0 at L1
 - Azure OpenAI (data plane) (`openai`): 2 of 6 operations at L2 or above, 0 at L1
 - Azure Database for PostgreSQL flexible servers (control plane) (`postgresql`): 27 of 74 operations at L2 or above, 0 at L1
 - Private DNS zones, record sets and virtual network links (`privatedns`): 17 of 17 operations at L2 or above, 0 at L1
@@ -120,7 +126,8 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 
 - Vertex AI (publisher models) (`aiplatform`): 4 of 4 operations at L2 or above, 0 at L1
 - Artifact Registry (`artifactregistry`): 21 of 76 operations at L2 or above, 0 at L1
-- BigQuery (`bigquery`): 12 of 48 operations at L2 or above, 0 at L1
+- BigQuery (`bigquery`): 21 of 50 operations at L2 or above, 3 at L1
+- Bigtable (`bigtable`): 18 of 90 operations at L2 or above, 18 at L1
 - Cloud Functions (`cloudfunctions`): 21 of 32 operations at L2 or above, 0 at L1
 - Cloud KMS (`cloudkms`): 32 of 87 operations at L2 or above, 0 at L1
 - Resource Manager (projects and project IAM policy) (`cloudresourcemanager`): 8 of 42 operations at L2 or above, 0 at L1
@@ -139,18 +146,19 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - IAM v2 (deny policies) (`iamv2`): 6 of 6 operations at L2 or above, 0 at L1
 - Identity Platform (Firebase Authentication) (`identitytoolkit`): 18 of 45 operations at L2 or above, 0 at L1
 - Cloud Logging (`logging`): 15 of 254 operations at L2 or above, 0 at L1
-- Compute Engine metadata server (`metadata`): 11 of 11 operations at L2 or above, 0 at L1
+- Compute Engine metadata server (`metadata`): 12 of 12 operations at L2 or above, 0 at L1
 - Cloud Monitoring (`monitoring`): 18 of 56 operations at L2 or above, 0 at L1
 - Cloud Monitoring dashboards (v1) (`monitoringv1`): 0 of 18 operations at L2 or above, 5 at L1
 - OAuth 2.0 token endpoint (`oauth2`): 4 of 4 operations at L2 or above, 0 at L1
 - Parameter Manager (`parametermanager`): 11 of 24 operations at L2 or above, 0 at L1
 - Pub/Sub (`pubsub`): 22 of 47 operations at L2 or above, 0 at L1
 - Memorystore for Redis (`redis`): 6 of 47 operations at L2 or above, 0 at L1
-- Cloud Run (`run`): 8 of 60 operations at L2 or above, 0 at L1
+- Cloud Run (`run`): 31 of 70 operations at L2 or above, 0 at L1
 - Cloud Run Admin API v1 (`runv1`): 3 of 76 operations at L2 or above, 0 at L1
 - Secret Manager (`secretmanager`): 29 of 45 operations at L2 or above, 1 at L1
 - Service Networking (`servicenetworking`): 5 of 29 operations at L2 or above, 0 at L1
 - Service Usage (`serviceusage`): 6 of 10 operations at L2 or above, 0 at L1
+- Spanner (`spanner`): 0 of 101 operations at L2 or above, 39 at L1
 - Cloud SQL (`sql`): 21 of 92 operations at L2 or above, 0 at L1
 - Cloud Storage (`storage`): 25 of 90 operations at L2 or above, 0 at L1
 - Security Token Service (workload identity federation) (`sts`): 1 of 5 operations at L2 or above, 0 at L1
@@ -164,6 +172,7 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - Artifacts and Container Registry (`artifacts`): 8 of 9 operations at L2 or above, 1 at L1
 - Auth Service (X.509 federation) (`auth`): 1 of 1 operations at L2 or above, 0 at L1
 - Kubernetes Engine (`containerengine`): 16 of 16 operations at L2 or above, 0 at L1
+- Container Instances (`containerinstances`): 12 of 12 operations at L2 or above, 0 at L1
 - Core Services (Networking, Compute, Block Volume) (`core`): 120 of 120 operations at L2 or above, 0 at L1
 - Database (`database`): 8 of 8 operations at L2 or above, 0 at L1
 - DNS (`dns`): 12 of 12 operations at L2 or above, 0 at L1
@@ -183,6 +192,7 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - NoSQL Database (`nosql`): 22 of 22 operations at L2 or above, 0 at L1
 - Object Storage (`objectstorage`): 22 of 24 operations at L2 or above, 1 at L1
 - Notifications (`ons`): 11 of 11 operations at L2 or above, 0 at L1
+- Search with OpenSearch (`opensearch`): 7 of 7 operations at L2 or above, 0 at L1
 - Queue (`queue`): 18 of 18 operations at L2 or above, 0 at L1
 - Vault Secret Retrieval (`secrets`): 3 of 3 operations at L2 or above, 0 at L1
 - Streaming (`streaming`): 19 of 19 operations at L2 or above, 0 at L1
@@ -191,15 +201,16 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 
 ## IBM Cloud services
 
-- App Configuration (`appconfiguration`): 1 of 29 operations at L2 or above, 28 at L1
+- App Configuration (`appconfiguration`): 29 of 29 operations at L2 or above, 0 at L1
 - Activity Tracker Event Routing (`atracker`): 0 of 10 operations at L2 or above, 10 at L1
 - Context Based Restrictions (`cbr`): 11 of 11 operations at L2 or above, 0 at L1
 - Cloudant (`cloudant`): 24 of 24 operations at L2 or above, 0 at L1
-- Cloud Databases (`clouddatabases`): 0 of 25 operations at L2 or above, 25 at L1
-- Code Engine (`codeengine`): 30 of 30 operations at L2 or above, 0 at L1
+- Cloud Databases (`clouddatabases`): 23 of 25 operations at L2 or above, 2 at L1
+- Code Engine (`codeengine`): 34 of 34 operations at L2 or above, 0 at L1
 - Container Registry (`containerregistry`): 12 of 12 operations at L2 or above, 0 at L1
+- Kubernetes Service (`containers`): 0 of 7 operations at L2 or above, 7 at L1
 - Cloud Object Storage (`cos`): 26 of 30 operations at L2 or above, 4 at L1
-- Cloud Object Storage Resource Configuration (`cosconfig`): 0 of 2 operations at L2 or above, 2 at L1
+- Cloud Object Storage Resource Configuration (`cosconfig`): 1 of 2 operations at L2 or above, 1 at L1
 - DNS Services (`dnssvcs`): 14 of 14 operations at L2 or above, 0 at L1
 - Event Notifications (`eventnotifications`): 22 of 22 operations at L2 or above, 0 at L1
 - Global Catalog (`globalcatalog`): 3 of 3 operations at L2 or above, 0 at L1

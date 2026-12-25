@@ -33,6 +33,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn create_job_run(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn create_project(
         &self,
         ctx: &RequestContext,
@@ -61,6 +68,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn delete_job_run(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn delete_project(
         &self,
         ctx: &RequestContext,
@@ -83,6 +97,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_job(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_job_run(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -187,6 +208,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn list_job_runs(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn list_jobs(
         &self,
         ctx: &RequestContext,
@@ -261,6 +289,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.create_job(ctx, Request { body, raw: input }).await?)
         }
+        super::op::CREATE_JOB_RUN => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_job_run(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::CREATE_PROJECT => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -283,6 +318,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.delete_job(ctx, Request { body, raw: input }).await?)
         }
+        super::op::DELETE_JOB_RUN => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_job_run(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::DELETE_PROJECT => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -301,6 +343,10 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::GET_JOB => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.get_job(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::GET_JOB_RUN => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.get_job_run(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_PROJECT => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -393,6 +439,10 @@ pub async fn dispatch<A: Api + ?Sized>(
                 api.list_functions(ctx, Request { body, raw: input })
                     .await?,
             )
+        }
+        super::op::LIST_JOB_RUNS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.list_job_runs(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_JOBS => {
             let body: serde_json::Value = decode(&input.body)?;

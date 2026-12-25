@@ -1,5 +1,5 @@
 # verifies(L2): gcp/oauth2: token, tokeninfo, certs
-# verifies(L2): gcp/metadata: ping, projectId, serviceAccountEmail, serviceAccountToken, serviceAccount
+# verifies(L2): gcp/metadata: ping, projectId, serviceAccountEmail, serviceAccountToken, serviceAccount, universeDomain
 # verifies(L2): gcp/sts: token
 # verifies(L2): gcp/iamcredentials: projects.serviceAccounts.generateAccessToken
 import base64
@@ -92,9 +92,10 @@ def test_default_credentials_from_metadata_server(mcle):
            "GCE_METADATA_HOST": hostport, "GCE_METADATA_IP": hostport}
     code = ("import google.auth; from google.auth.transport.requests import Request; "
             "c, p = google.auth.default(); c.refresh(Request()); "
-            "print(type(c).__module__, p, c.service_account_email, c.token)")
+            "print(type(c).__module__, p, c.service_account_email, c.token, c.universe_domain)")
     out = subprocess.run([sys.executable, "-c", code], env=env, capture_output=True, text=True, check=True)
-    module, project, email, token = out.stdout.split()
+    module, project, email, token, universe = out.stdout.split()
+    assert universe == "googleapis.com"
     assert module == "google.auth.compute_engine.credentials"
     assert project == "mcle-project"
     assert email == "mcle-default@mcle-project.iam.gserviceaccount.com"

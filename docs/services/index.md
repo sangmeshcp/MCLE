@@ -17,7 +17,8 @@ differ only in each cloud's shapes and errors.
 | [Streams](messaging.md#streams) | Kinesis Data Streams | Event Hubs | — | Streaming | — |
 | [Functions](functions.md) | Lambda, function URLs | Azure Functions | Cloud Functions | Functions | Code Engine functions |
 | [Secrets, keys and configuration](secrets.md) | Secrets Manager, KMS, Parameter Store, AppConfig | Key Vault, App Configuration | Secret Manager, Cloud KMS, Parameter Manager | Vault secrets, Key Management | Secrets Manager, Key Protect, App Configuration |
-| [Databases](databases.md) | DynamoDB, RDS, ElastiCache, DAX | Cosmos DB, Table storage, Azure SQL, PostgreSQL, Cache for Redis | Firestore, Datastore, Cloud SQL, Memorystore | NoSQL Database, MySQL HeatWave | Cloudant, Cloud Databases |
+| [Databases](databases.md) | DynamoDB, RDS, ElastiCache, DAX, OpenSearch Service, MemoryDB | Cosmos DB, Table storage, Azure SQL, PostgreSQL, Cache for Redis, MySQL | Firestore, Datastore, Cloud SQL, Memorystore | NoSQL Database, MySQL HeatWave, Search with OpenSearch | Cloudant, Cloud Databases |
+| [Containers](containers.md) | ECS | Container Apps, Container Instances | Cloud Run | Container Instances | Code Engine apps and jobs |
 | [Container registries](registry.md) | ECR | — | Artifact Registry | Container Registry | Container Registry |
 | [Logs, metrics and traces](telemetry.md) | CloudWatch, CloudWatch Logs | Azure Monitor, Log Analytics, Application Insights | Cloud Logging, Monitoring, Trace | Logging, Monitoring | Cloud Logs, Cloud Monitoring |
 | Template deployments | [CloudFormation](cloudformation.md) | [ARM](arm-deployments.md) | — | — | — |

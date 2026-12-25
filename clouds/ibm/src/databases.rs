@@ -2,7 +2,7 @@
 //! provisions them) and the Cloud Databases API.
 
 use mcle_engine_dbserver::{DbServers, Endpoint, Engine, Spec};
-use mcle_sdk::{CloudError, RequestContext};
+use mcle_sdk::{CloudError, Host, RequestContext};
 use serde_json::{json, Value};
 
 /// The database every deployment is created with.
@@ -15,6 +15,7 @@ pub fn engine(service: &str) -> Option<Engine> {
         "databases-for-postgresql" => Some(Engine::Postgres),
         "databases-for-mysql" => Some(Engine::Mysql),
         "databases-for-redis" => Some(Engine::Redis),
+        "databases-for-elasticsearch" => Some(Engine::Opensearch),
         _ => None,
     }
 }
@@ -63,6 +64,7 @@ pub fn admin_password(instance: &Value) -> String {
 
 /// The instance's server: started on first use when sidecars are on, or the external one.
 pub async fn ensure(
+    host: &Host,
     ctx: &RequestContext,
     instance: &Value,
 ) -> Result<Option<Endpoint>, CloudError> {
@@ -70,28 +72,33 @@ pub async fn ensure(
     let Some(engine) = engine(service) else {
         return Ok(None);
     };
-    let servers = DbServers::global();
+    let servers = DbServers::of(host);
     if !servers.active(engine) {
         return Ok(None);
+    }
+    let key = key(ctx, instance["guid"].as_str().unwrap_or_default());
+    if engine == Engine::Opensearch && !servers.claim(engine, &key) {
+        return Err(CloudError::internal(
+            "MCLE: the external OpenSearch server serves one deployment, and another one has it",
+        ));
     }
     let mut spec = Spec::new(engine)
         .version(version(instance))
         .password(admin_password(instance));
-    if engine != Engine::Redis {
-        spec = spec.user(ADMIN).database(DATABASE);
+    match engine {
+        Engine::Redis => {}
+        Engine::Opensearch => spec = spec.user(ADMIN).elasticsearch(),
+        _ => spec = spec.user(ADMIN).database(DATABASE),
     }
     servers
-        .ensure(
-            &key(ctx, instance["guid"].as_str().unwrap_or_default()),
-            &spec,
-        )
+        .ensure(&key, &spec)
         .await
         .map_err(CloudError::internal)
 }
 
-pub async fn release(ctx: &RequestContext, instance: &Value) {
+pub async fn release(host: &Host, ctx: &RequestContext, instance: &Value) {
     if engine(instance["resource_id"].as_str().unwrap_or_default()).is_some() {
-        DbServers::global()
+        DbServers::of(host)
             .release(&key(ctx, instance["guid"].as_str().unwrap_or_default()))
             .await;
     }
@@ -100,6 +107,7 @@ pub async fn release(ctx: &RequestContext, instance: &Value) {
 /// Creates (or resets) a login on the instance's server; the credentials to use are
 /// returned, which for a user-supplied server are its own.
 pub async fn login(
+    host: &Host,
     ctx: &RequestContext,
     instance: &Value,
     ep: &Endpoint,
@@ -109,10 +117,13 @@ pub async fn login(
     if ep.external {
         return Ok((ep.user.clone(), ep.password.clone()));
     }
-    if engine(instance["resource_id"].as_str().unwrap_or_default()) == Some(Engine::Redis) {
-        return Ok((String::new(), ep.password.clone()));
+    match engine(instance["resource_id"].as_str().unwrap_or_default()) {
+        Some(Engine::Redis) => return Ok((String::new(), ep.password.clone())),
+        // Its security plugin is off, so it takes any login.
+        Some(Engine::Opensearch) => return Ok((user.to_string(), password.to_string())),
+        _ => {}
     }
-    DbServers::global()
+    DbServers::of(host)
         .create_user(
             &key(ctx, instance["guid"].as_str().unwrap_or_default()),
             user,
@@ -128,12 +139,14 @@ const PLACEHOLDER: &str = "$PASSWORD";
 
 /// The `connection` object of resource key credentials and the Cloud Databases API. Without a
 /// password, composed strings carry a placeholder and `authentication.password` is empty.
+/// `live` says that a server answers at `host`, which for OpenSearch is over plain HTTP.
 pub fn connection(
     instance: &Value,
     host: &str,
     port: u16,
     user: &str,
     secret: Option<&str>,
+    live: bool,
 ) -> Value {
     let password = secret.unwrap_or(PLACEHOLDER);
     let service = instance["resource_id"].as_str().unwrap_or_default();
@@ -147,9 +160,19 @@ pub fn connection(
             })
             .collect::<String>()
     };
-    let (name, scheme, path, query) = match engine(service) {
-        Some(Engine::Mysql) => ("mysql", "mysql", format!("/{DATABASE}"), ""),
-        Some(Engine::Redis) => ("rediss", "redis", "/0".to_string(), ""),
+    let (name, scheme, path, query) = match (engine(service), service) {
+        (Some(Engine::Mysql), _) => ("mysql", "mysql", format!("/{DATABASE}"), ""),
+        (Some(Engine::Redis), _) => ("rediss", "redis", "/0".to_string(), ""),
+        (_, "databases-for-mongodb") => (
+            "mongodb",
+            "mongodb",
+            format!("/{DATABASE}"),
+            "?authSource=admin",
+        ),
+        (_, "databases-for-elasticsearch") if live => ("https", "http", "/".to_string(), ""),
+        (_, "databases-for-elasticsearch") => ("https", "https", "/".to_string(), ""),
+        (_, "databases-for-etcd") => ("grpc", "https", "/".to_string(), ""),
+        (_, "messages-for-rabbitmq") => ("amqps", "amqps", String::new(), ""),
         _ => (
             "postgres",
             "postgres",
@@ -169,11 +192,14 @@ pub fn connection(
         "scheme": scheme,
         "hosts": [{"hostname": host, "port": port}],
         "path": path,
-        "query_options": if query.is_empty() { json!({}) } else { json!({"sslmode": "disable"}) },
+        "query_options": match query.trim_start_matches('?').split_once('=') {
+            Some((k, v)) => json!({ k: v }),
+            None => json!({}),
+        },
         "authentication": {"method": "direct", "username": user, "password": secret.unwrap_or_default()},
         "certificate": {"name": "", "certificate_base64": ""},
     });
-    if name != "rediss" {
+    if matches!(name, "postgres" | "mysql" | "mongodb") {
         conn["database"] = json!(DATABASE);
     }
     let cli = match name {
@@ -188,6 +214,15 @@ pub fn connection(
             "composed": [format!("MYSQL_PWD={password} mysql -u {user} -h {host} -P {port} {DATABASE}")],
             "environment": {"MYSQL_PWD": secret.unwrap_or_default()},
             "arguments": [["-u", user, "-h", host, "-P", port.to_string(), DATABASE]],
+        }),
+        "mongodb" => json!({
+            "type": "cli", "bin": "mongosh",
+            "composed": [format!("mongosh '{composed}'")],
+            "environment": {}, "arguments": [[composed]],
+        }),
+        "https" | "grpc" | "amqps" => json!({
+            "type": "cli", "bin": if name == "grpc" { "etcdctl" } else if name == "amqps" { "rabbitmqadmin" } else { "curl" },
+            "composed": [composed], "environment": {}, "arguments": [[composed]],
         }),
         _ => json!({
             "type": "cli", "bin": "redis-cli",

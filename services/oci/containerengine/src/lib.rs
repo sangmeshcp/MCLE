@@ -3,10 +3,12 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod kubernetes;
+
 use mcle_cloud_oci::ocid::{self, defaults, Kind, Ocids};
 use mcle_sdk::{
-    CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
-    ServiceFacade, ServiceManifest,
+    Body, CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext,
+    RouteTable, SandboxId, ServiceFacade, ServiceManifest,
 };
 use serde_json::{json, Map, Value};
 use std::sync::Arc;
@@ -35,11 +37,13 @@ static KINDS: [Kind; 2] = [
 /// Kubernetes Engine: clusters and their node pools.
 pub struct ContainerEngine {
     ocids: Ocids,
+    host: Host,
 }
 
 pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
     Arc::new(ContainerEngine {
         ocids: Ocids::new(host),
+        host: host.clone(),
     })
 }
 
@@ -194,7 +198,7 @@ impl ContainerEngine {
         input: &OpInput,
     ) -> Result<OpOutput, CloudError> {
         if let Some(out) = self.ocids.serve_work_requests(ctx, op, input) {
-            return out;
+            return out.map(|out| self.observe_work(ctx, op, input, out));
         }
         let mut input = input.clone();
         match op {
@@ -231,20 +235,44 @@ impl ContainerEngine {
             "CreateKubeconfig" => {
                 let id = input.param("clusterId").unwrap_or_default();
                 let c = self.ocids.get(ctx, &KINDS[CLUSTER], id)?;
+                let data = match self.real_kubeconfig(ctx, id) {
+                    Some(real) => real?,
+                    None => kubeconfig(&c),
+                };
                 return Ok(OpOutput {
                     status: 200,
                     headers: Vec::new(),
-                    body: mcle_sdk::Body::Text {
+                    body: Body::Text {
                         content_type: "application/yaml".into(),
-                        data: kubeconfig(&c),
+                        data,
                     },
                 });
             }
             _ => {}
         }
-        self.ocids
+        let mut out = self
+            .ocids
             .serve(ctx, &KINDS, op, &input, &fill)
-            .unwrap_or_else(|| Err(CloudError::not_implemented("containerengine", op)))
+            .unwrap_or_else(|| Err(CloudError::not_implemented("containerengine", op)))?;
+        match op {
+            "CreateCluster" => {
+                if let Body::Json(c) = &out.body {
+                    self.start_cluster(ctx, c["id"].as_str().unwrap_or_default());
+                }
+            }
+            "DeleteCluster" => {
+                self.stop_cluster(ctx, input.param("clusterId").unwrap_or_default());
+            }
+            _ => {}
+        }
+        if let (
+            "CreateCluster" | "GetCluster" | "ListClusters" | "UpdateCluster",
+            Body::Json(body),
+        ) = (op, &mut out.body)
+        {
+            self.observe(ctx, body);
+        }
+        Ok(out)
     }
 }
 
@@ -252,6 +280,9 @@ impl ContainerEngine {
 impl ServiceFacade for ContainerEngine {
     fn manifest(&self) -> &'static ServiceManifest {
         &gen::MANIFEST
+    }
+    fn restored(&self, sandboxes: &[SandboxId]) {
+        self.resume_clusters(sandboxes);
     }
     fn routes(&self) -> &'static RouteTable {
         &gen::ROUTES

@@ -79,21 +79,21 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Job, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn jobs_get_query_results(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<GetQueryResultsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn jobs_insert(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<Job>,
+    ) -> Result<Job, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn jobs_insert_media(
@@ -107,10 +107,24 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<JobList, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn jobs_query(
+        &self,
+        ctx: &RequestContext,
+        req: Request<QueryRequest>,
+    ) -> Result<QueryResponse, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn jobs_query_read(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn jobs_query_write(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -274,15 +288,15 @@ pub trait Api: Send + Sync {
     async fn tabledata_insert_all(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TableDataInsertAllRequest>,
+    ) -> Result<TableDataInsertAllResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn tabledata_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<TableDataList, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn tables_delete(
@@ -302,8 +316,8 @@ pub trait Api: Send + Sync {
     async fn tables_get_iam_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetIamPolicyRequest>,
+    ) -> Result<Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn tables_insert(
@@ -330,15 +344,15 @@ pub trait Api: Send + Sync {
     async fn tables_set_iam_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SetIamPolicyRequest>,
+    ) -> Result<Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn tables_test_iam_permissions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TestIamPermissionsRequest>,
+    ) -> Result<TestIamPermissionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn tables_update(
@@ -435,7 +449,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::JOBS_INSERT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: Job = decode(&input.body)?;
             encode(api.jobs_insert(ctx, Request { body, raw: input }).await?)
         }
         super::op::JOBS_INSERT_MEDIA => {
@@ -450,8 +464,22 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.jobs_list(ctx, Request { body, raw: input }).await?)
         }
         super::op::JOBS_QUERY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: QueryRequest = decode(&input.body)?;
             encode(api.jobs_query(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::JOBS_QUERY_READ => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.jobs_query_read(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::JOBS_QUERY_WRITE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.jobs_query_write(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::MODELS_DELETE => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -587,7 +615,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::TABLEDATA_INSERT_ALL => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TableDataInsertAllRequest = decode(&input.body)?;
             encode(
                 api.tabledata_insert_all(ctx, Request { body, raw: input })
                     .await?,
@@ -609,7 +637,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.tables_get(ctx, Request { body, raw: input }).await?)
         }
         super::op::TABLES_GET_IAM_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetIamPolicyRequest = decode(&input.body)?;
             encode(
                 api.tables_get_iam_policy(ctx, Request { body, raw: input })
                     .await?,
@@ -628,14 +656,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.tables_patch(ctx, Request { body, raw: input }).await?)
         }
         super::op::TABLES_SET_IAM_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SetIamPolicyRequest = decode(&input.body)?;
             encode(
                 api.tables_set_iam_policy(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::TABLES_TEST_IAM_PERMISSIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TestIamPermissionsRequest = decode(&input.body)?;
             encode(
                 api.tables_test_iam_permissions(ctx, Request { body, raw: input })
                     .await?,

@@ -12,11 +12,11 @@ This page cannot list everything that is missing:
 
 | Cloud | Services | Operations | L0 | L1 |
 |---|---|---|---|---|
-| AWS | 51 | 4234 | 2953 | 4 |
-| Azure | 42 | 2154 | 1399 | 82 |
-| Google Cloud | 39 | 2727 | 2201 | 21 |
-| Oracle Cloud | 28 | 487 | 1 | 8 |
-| IBM Cloud | 27 | 446 | 0 | 89 |
+| AWS | 55 | 4393 | 3049 | 5 |
+| Azure | 44 | 2250 | 1440 | 84 |
+| Google Cloud | 41 | 2931 | 2294 | 81 |
+| Oracle Cloud | 30 | 506 | 1 | 8 |
+| IBM Cloud | 28 | 457 | 0 | 44 |
 
 ## AWS
 
@@ -28,9 +28,9 @@ This page cannot list everything that is missing:
 
 **L0** (66): `CreateBasePathMapping`, `CreateDocumentationPart`, `CreateDocumentationVersion`, `CreateDomainName`, `CreateDomainNameAccessAssociation`, `CreateModel`, `CreateRequestValidator`, `CreateVpcLink`, `DeleteBasePathMapping`, `DeleteClientCertificate`, `DeleteDocumentationPart`, `DeleteDocumentationVersion`, `DeleteDomainName`, `DeleteDomainNameAccessAssociation`, `DeleteGatewayResponse`, `DeleteModel`, `DeleteRequestValidator`, `DeleteVpcLink`, `FlushStageAuthorizersCache`, `FlushStageCache`, `GenerateClientCertificate`, `GetAccount`, `GetBasePathMapping`, `GetBasePathMappings`, `GetClientCertificate`, `GetClientCertificates`, `GetDocumentationPart`, `GetDocumentationParts`, `GetDocumentationVersion`, `GetDocumentationVersions`, `GetDomainName`, `GetDomainNameAccessAssociations`, `GetDomainNames`, `GetExport`, `GetGatewayResponse`, `GetGatewayResponses`, `GetModel`, `GetModelTemplate`, `GetModels`, `GetRequestValidator`, `GetRequestValidators`, `GetSdk`, `GetSdkType`, `GetSdkTypes`, `GetUsage`, `GetVpcLink`, `GetVpcLinks`, `ImportApiKeys`, `ImportDocumentationParts`, `ImportRestApi`, `PutGatewayResponse`, `PutRestApi`, `RejectDomainNameAccessAssociation`, `TestInvokeAuthorizer`, `TestInvokeMethod`, `UpdateAccount`, `UpdateBasePathMapping`, `UpdateClientCertificate`, `UpdateDocumentationPart`, `UpdateDocumentationVersion`, `UpdateDomainName`, `UpdateGatewayResponse`, `UpdateModel`, `UpdateRequestValidator`, `UpdateUsage`, `UpdateVpcLink`
 
-### API Gateway HTTP APIs (`aws/apigatewayv2`)
+### API Gateway HTTP and WebSocket APIs (`aws/apigatewayv2`)
 
-**L0** (69): `CreateApiMapping`, `CreateDomainName`, `CreateIntegrationResponse`, `CreateModel`, `CreatePortal`, `CreatePortalProduct`, `CreateProductPage`, `CreateProductRestEndpointPage`, `CreateRouteResponse`, `CreateRoutingRule`, `CreateVpcLink`, `DeleteAccessLogSettings`, `DeleteApiMapping`, `DeleteDomainName`, `DeleteIntegrationResponse`, `DeleteModel`, `DeletePortal`, `DeletePortalProduct`, `DeletePortalProductSharingPolicy`, `DeleteProductPage`, `DeleteProductRestEndpointPage`, `DeleteRouteRequestParameter`, `DeleteRouteResponse`, `DeleteRouteSettings`, `DeleteRoutingRule`, `DeleteVpcLink`, `DisablePortal`, `ExportApi`, `GetApiMapping`, `GetApiMappings`, `GetDomainName`, `GetDomainNames`, `GetIntegrationResponse`, `GetIntegrationResponses`, `GetModel`, `GetModelTemplate`, `GetModels`, `GetPortal`, `GetPortalProduct`, `GetPortalProductSharingPolicy`, `GetProductPage`, `GetProductRestEndpointPage`, `GetRouteResponse`, `GetRouteResponses`, `GetRoutingRule`, `GetVpcLink`, `GetVpcLinks`, `ImportApi`, `ListPortalProducts`, `ListPortals`, `ListProductPages`, `ListProductRestEndpointPages`, `ListRoutingRules`, `PreviewPortal`, `PublishPortal`, `PutPortalProductSharingPolicy`, `PutRoutingRule`, `ReimportApi`, `ResetAuthorizersCache`, `UpdateApiMapping`, `UpdateDomainName`, `UpdateIntegrationResponse`, `UpdateModel`, `UpdatePortal`, `UpdatePortalProduct`, `UpdateProductPage`, `UpdateProductRestEndpointPage`, `UpdateRouteResponse`, `UpdateVpcLink`
+**L0** (64): `CreateApiMapping`, `CreateDomainName`, `CreateIntegrationResponse`, `CreateModel`, `CreatePortal`, `CreatePortalProduct`, `CreateProductPage`, `CreateProductRestEndpointPage`, `CreateRoutingRule`, `CreateVpcLink`, `DeleteAccessLogSettings`, `DeleteApiMapping`, `DeleteDomainName`, `DeleteIntegrationResponse`, `DeleteModel`, `DeletePortal`, `DeletePortalProduct`, `DeletePortalProductSharingPolicy`, `DeleteProductPage`, `DeleteProductRestEndpointPage`, `DeleteRouteRequestParameter`, `DeleteRouteSettings`, `DeleteRoutingRule`, `DeleteVpcLink`, `DisablePortal`, `ExportApi`, `GetApiMapping`, `GetApiMappings`, `GetDomainName`, `GetDomainNames`, `GetIntegrationResponse`, `GetIntegrationResponses`, `GetModel`, `GetModelTemplate`, `GetModels`, `GetPortal`, `GetPortalProduct`, `GetPortalProductSharingPolicy`, `GetProductPage`, `GetProductRestEndpointPage`, `GetRoutingRule`, `GetVpcLink`, `GetVpcLinks`, `ImportApi`, `ListPortalProducts`, `ListPortals`, `ListProductPages`, `ListProductRestEndpointPages`, `ListRoutingRules`, `PreviewPortal`, `PublishPortal`, `PutPortalProductSharingPolicy`, `PutRoutingRule`, `ReimportApi`, `ResetAuthorizersCache`, `UpdateApiMapping`, `UpdateDomainName`, `UpdateIntegrationResponse`, `UpdateModel`, `UpdatePortal`, `UpdatePortalProduct`, `UpdateProductPage`, `UpdateProductRestEndpointPage`, `UpdateVpcLink`
 
 ### AppConfig (`aws/appconfig`)
 
@@ -122,11 +122,19 @@ This page cannot list everything that is missing:
 
 ### Elastic Container Service (`aws/ecs`)
 
-**L0** (79): `AssociateGatewayWithCluster`, `ContinueServiceDeployment`, `CreateCapacityProvider`, `CreateDaemon`, `CreateExpressGatewayService`, `CreateGateway`, `CreateService`, `CreateTaskSet`, `DeleteAccountSetting`, `DeleteAttributes`, `DeleteCapacityProvider`, `DeleteDaemon`, `DeleteDaemonTaskDefinition`, `DeleteExpressGatewayService`, `DeleteGateway`, `DeleteService`, `DeleteTaskDefinitions`, `DeleteTaskSet`, `DeregisterContainerInstance`, `DescribeCapacityProviders`, `DescribeContainerInstances`, `DescribeDaemon`, `DescribeDaemonDeployments`, `DescribeDaemonRevisions`, `DescribeDaemonTaskDefinition`, `DescribeExpressGatewayService`, `DescribeGateway`, `DescribeGatewayResources`, `DescribeGatewayRoute`, `DescribeServiceDeployments`, `DescribeServiceRevisions`, `DescribeServices`, `DescribeTaskSets`, `DescribeTasks`, `DisassociateGatewayFromCluster`, `DiscoverPollEndpoint`, `ExecuteCommand`, `GetTaskProtection`, `ListAccountSettings`, `ListAttributes`, `ListClusters`, `ListContainerInstances`, `ListDaemonDeployments`, `ListDaemonTaskDefinitions`, `ListDaemons`, `ListGatewayClusterAssociations`, `ListGatewayRoutes`, `ListGateways`, `ListServiceDeployments`, `ListServices`, `ListServicesByNamespace`, `ListTaskDefinitionFamilies`, `ListTasks`, `PutAccountSetting`, `PutAccountSettingDefault`, `PutAttributes`, `PutClusterCapacityProviders`, `RegisterContainerInstance`, `RegisterDaemonTaskDefinition`, `RunTask`, `StartTask`, `StopServiceDeployment`, `StopTask`, `SubmitAttachmentStateChanges`, `SubmitContainerStateChange`, `SubmitTaskStateChange`, `UntagResource`, `UpdateCapacityProvider`, `UpdateCluster`, `UpdateClusterSettings`, `UpdateContainerAgent`, `UpdateContainerInstancesState`, `UpdateDaemon`, `UpdateExpressGatewayService`, `UpdateGateway`, `UpdateService`, `UpdateServicePrimaryTaskSet`, `UpdateTaskProtection`, `UpdateTaskSet`
+**L1** (1): `McleCheckPassRole`
+
+**L0** (70): `AssociateGatewayWithCluster`, `ContinueServiceDeployment`, `CreateCapacityProvider`, `CreateDaemon`, `CreateExpressGatewayService`, `CreateGateway`, `CreateTaskSet`, `DeleteAccountSetting`, `DeleteAttributes`, `DeleteCapacityProvider`, `DeleteDaemon`, `DeleteDaemonTaskDefinition`, `DeleteExpressGatewayService`, `DeleteGateway`, `DeleteTaskDefinitions`, `DeleteTaskSet`, `DeregisterContainerInstance`, `DescribeCapacityProviders`, `DescribeContainerInstances`, `DescribeDaemon`, `DescribeDaemonDeployments`, `DescribeDaemonRevisions`, `DescribeDaemonTaskDefinition`, `DescribeExpressGatewayService`, `DescribeGateway`, `DescribeGatewayResources`, `DescribeGatewayRoute`, `DescribeServiceDeployments`, `DescribeServiceRevisions`, `DescribeTaskSets`, `DisassociateGatewayFromCluster`, `DiscoverPollEndpoint`, `ExecuteCommand`, `GetTaskProtection`, `ListAccountSettings`, `ListAttributes`, `ListClusters`, `ListContainerInstances`, `ListDaemonDeployments`, `ListDaemonTaskDefinitions`, `ListDaemons`, `ListGatewayClusterAssociations`, `ListGatewayRoutes`, `ListGateways`, `ListServiceDeployments`, `ListServicesByNamespace`, `ListTaskDefinitionFamilies`, `PutAccountSetting`, `PutAccountSettingDefault`, `PutAttributes`, `PutClusterCapacityProviders`, `RegisterContainerInstance`, `RegisterDaemonTaskDefinition`, `StartTask`, `StopServiceDeployment`, `SubmitAttachmentStateChanges`, `SubmitContainerStateChange`, `SubmitTaskStateChange`, `UntagResource`, `UpdateCapacityProvider`, `UpdateCluster`, `UpdateClusterSettings`, `UpdateContainerAgent`, `UpdateContainerInstancesState`, `UpdateDaemon`, `UpdateExpressGatewayService`, `UpdateGateway`, `UpdateServicePrimaryTaskSet`, `UpdateTaskProtection`, `UpdateTaskSet`
 
 ### Elastic Kubernetes Service (`aws/eks`)
 
 **L0** (29): `ActivateCertificateAuthority`, `AssociateEncryptionConfig`, `AssociateIdentityProviderConfig`, `CancelUpdate`, `CreateCapability`, `CreateCertificateAuthority`, `CreateEksAnywhereSubscription`, `DeleteCapability`, `DeleteCertificateAuthority`, `DeleteEksAnywhereSubscription`, `DeregisterCluster`, `DescribeAddonConfiguration`, `DescribeCapability`, `DescribeCertificateAuthority`, `DescribeClusterVersions`, `DescribeEksAnywhereSubscription`, `DescribeIdentityProviderConfig`, `DescribeInsight`, `DescribeInsightsRefresh`, `DisassociateIdentityProviderConfig`, `ListCapabilities`, `ListCertificateAuthorities`, `ListEksAnywhereSubscriptions`, `ListIdentityProviderConfigs`, `ListInsights`, `RegisterCluster`, `StartInsightsRefresh`, `UpdateCapability`, `UpdateEksAnywhereSubscription`
+
+**Known differences**
+
+- With `--kubernetes`, clusters run k3s 1.37 whatever version was asked for, without node pools of their own, and their contents are not kept across state export and import
+- Access entries, `aws-auth`, IRSA and pod identity do not reach the running cluster: every token MCLE accepts is an administrator
+- Presigned tokens are not cryptographically bound to the cluster name: MCLE verifies no signatures
 
 ### ElastiCache (`aws/elasticache`)
 
@@ -145,6 +153,15 @@ This page cannot list everything that is missing:
 - API destinations reach only loopback addresses, localhost names and MCLE's own endpoints.
 - Connection secrets are kept in MCLE's state, not in Secrets Manager, and no SecretArn is returned.
 - Private connectivity and customer KMS keys for connections are rejected.
+
+### API Gateway invoke URLs (`aws/executeapi`)
+
+**Known differences**
+
+- WebSocket: AWS_IAM on $connect reads the Authorization header; a presigned URL counts as unsigned.
+- WebSocket: a MOCK integration answers only a status; integration responses and mapping templates are not supported.
+- WebSocket: the messages of one connection are handled one at a time, message rate quotas are not enforced, and posted messages are sent as one frame.
+- WebSocket: connections are kept in memory and are not part of snapshots; HTTP/2 extended CONNECT is not supported.
 
 ### Data Firehose (`aws/firehose`)
 
@@ -186,6 +203,30 @@ This page cannot list everything that is missing:
 ### CloudWatch Logs (`aws/logs`)
 
 **L0** (79): `AssociateKmsKey`, `AssociateSourceToS3TableIntegration`, `CancelExportTask`, `CancelImportTask`, `CreateExportTask`, `CreateImportTask`, `CreateLogAnomalyDetector`, `CreateLookupTable`, `CreateScheduledQuery`, `DeleteAccountPolicy`, `DeleteDataProtectionPolicy`, `DeleteDestination`, `DeleteIndexPolicy`, `DeleteIntegration`, `DeleteLogAnomalyDetector`, `DeleteLookupTable`, `DeleteQueryDefinition`, `DeleteResourcePolicy`, `DeleteScheduledQuery`, `DeleteSyslogConfiguration`, `DeleteTransformer`, `DescribeAccountPolicies`, `DescribeConfigurationTemplates`, `DescribeDestinations`, `DescribeExportTasks`, `DescribeFieldIndexes`, `DescribeImportTaskBatches`, `DescribeImportTasks`, `DescribeIndexPolicies`, `DescribeLookupTables`, `DescribeQueries`, `DescribeQueryDefinitions`, `DescribeResourcePolicies`, `DisassociateKmsKey`, `DisassociateSourceFromS3TableIntegration`, `GetDataProtectionPolicy`, `GetIntegration`, `GetLogAnomalyDetector`, `GetLogFields`, `GetLogGroupFields`, `GetLogObject`, `GetLogRecord`, `GetLookupTable`, `GetQueryResults`, `GetScheduledQuery`, `GetScheduledQueryHistory`, `GetStorageTierPolicy`, `GetTransformer`, `ListAggregateLogGroupSummaries`, `ListAnomalies`, `ListIntegrations`, `ListLogAnomalyDetectors`, `ListLogGroups`, `ListLogGroupsForQuery`, `ListScheduledQueries`, `ListSourcesForS3TableIntegration`, `ListSyslogConfigurations`, `PutAccountPolicy`, `PutBearerTokenAuthentication`, `PutDataProtectionPolicy`, `PutDestination`, `PutDestinationPolicy`, `PutIndexPolicy`, `PutIntegration`, `PutLogGroupDeletionProtection`, `PutQueryDefinition`, `PutResourcePolicy`, `PutStorageTierPolicy`, `PutSyslogConfiguration`, `PutTransformer`, `StartLiveTail`, `StartQuery`, `StopQuery`, `TestTransformer`, `UntagLogGroup`, `UpdateAnomaly`, `UpdateLogAnomalyDetector`, `UpdateLookupTable`, `UpdateScheduledQuery`
+
+### MemoryDB (`aws/memorydb`)
+
+**L0** (19): `BatchUpdateCluster`, `CopySnapshot`, `CreateMultiRegionCluster`, `CreateSnapshot`, `DeleteMultiRegionCluster`, `DeleteSnapshot`, `DescribeEvents`, `DescribeMultiRegionClusters`, `DescribeMultiRegionParameterGroups`, `DescribeMultiRegionParameters`, `DescribeReservedNodes`, `DescribeReservedNodesOfferings`, `DescribeServiceUpdates`, `DescribeSnapshots`, `FailoverShard`, `ListAllowedMultiRegionClusterUpdates`, `ListAllowedNodeTypeUpdates`, `PurchaseReservedNodesOffering`, `UpdateMultiRegionCluster`
+
+**Known differences**
+
+- With --sidecars a cluster is one Valkey or Redis node serving every slot, whatever shards and replicas were asked for, without TLS even when TLSEnabled is reported, and without MemoryDB's durable log
+- An IAM-authenticated user connects with any token: MCLE does not check it
+- Parameter groups, node types, maintenance, snapshots and engine version changes of a running cluster are recorded and not applied
+- Snapshots, multi-Region clusters, reserved nodes, service updates and failover are not implemented
+
+### OpenSearch Service (`aws/opensearch`)
+
+**L0** (91): `AcceptInboundConnection`, `AddDataSource`, `AddDirectQueryDataSource`, `AddReplicationPeer`, `AssociatePackage`, `AssociatePackages`, `AttachDataSource`, `AuthorizeVpcEndpointAccess`, `CancelDomainConfigChange`, `CancelServiceSoftwareUpdate`, `CompareDomainConfiguration`, `CreateApplication`, `CreateIndex`, `CreateOutboundConnection`, `CreatePackage`, `CreateVpcEndpoint`, `DeleteApplication`, `DeleteDataSource`, `DeleteDirectQueryDataSource`, `DeleteInboundConnection`, `DeleteIndex`, `DeleteOutboundConnection`, `DeletePackage`, `DeleteVpcEndpoint`, `DeregisterCapability`, `DescribeDataSourceAttachment`, `DescribeDomainAutoTunes`, `DescribeDomainChangeProgress`, `DescribeDomainHealth`, `DescribeDomainNodes`, `DescribeDomainReplication`, `DescribeDryRunProgress`, `DescribeInboundConnections`, `DescribeInsightDetails`, `DescribeInstanceTypeLimits`, `DescribeOutboundConnections`, `DescribePackages`, `DescribeReservedInstanceOfferings`, `DescribeReservedInstances`, `DescribeVpcEndpoints`, `DetachDataSource`, `DissociatePackage`, `DissociatePackages`, `FailoverReplication`, `GetApplication`, `GetCapability`, `GetDataSource`, `GetDefaultApplicationSetting`, `GetDirectQueryDataSource`, `GetDomainMaintenanceStatus`, `GetIndex`, `GetMigration`, `GetPackageVersionHistory`, `GetUpgradeHistory`, `GetUpgradeStatus`, `InsightFeedback`, `ListApplications`, `ListDataSourceAttachments`, `ListDataSources`, `ListDirectQueryDataSources`, `ListDomainMaintenances`, `ListDomainsForPackage`, `ListInsights`, `ListInstanceTypeDetails`, `ListMigrations`, `ListPackagesForDomain`, `ListScheduledActions`, `ListVpcEndpointAccess`, `ListVpcEndpoints`, `ListVpcEndpointsForDomain`, `PurchaseReservedInstanceOffering`, `PutDefaultApplicationSetting`, `RegisterCapability`, `RejectInboundConnection`, `RemoveReplicationPeer`, `RevokeVpcEndpointAccess`, `RollbackServiceSoftwareUpdate`, `StartDomainMaintenance`, `StartMigration`, `StartServiceSoftwareUpdate`, `SwitchoverReplication`, `UpdateApplication`, `UpdateClone`, `UpdateDataSource`, `UpdateDirectQueryDataSource`, `UpdateIndex`, `UpdatePackage`, `UpdatePackageScope`, `UpdateScheduledAction`, `UpdateVpcEndpoint`, `UpgradeDomain`
+
+**Known differences**
+
+- A domain is one OpenSearch node with its security plugin off, on 3.10.1 for OpenSearch 3.x and 2.19.9 for 2.x: the minor version asked for, instance types, storage, zones and fine-grained access control are recorded and not applied
+- Elasticsearch domains run OpenSearch 2.19.9, which reports version 7.10.2; a warning in the log says so
+- OpenSearch 1.x domains get no server: their endpoint answers UNIMPLEMENTED
+- The access policy and identity policies judge the request's path: indices named only in a request body are not judged, and the IpAddress condition operators grant nothing
+- The server listens on a loopback port that any local process can reach without MCLE
+- UpgradeDomain, packages, VPC endpoints, cross-cluster connections, data sources and snapshots are not implemented
 
 ### Organizations (`aws/organizations`)
 
@@ -361,11 +402,23 @@ This page cannot list everything that is missing:
 
 ### Container Apps and managed environments (control plane) (`azure/containerapps`)
 
+**L1** (1): `McleCheckAssignIdentity`
+
 **L0** (20): `Certificates_CreateOrUpdate`, `Certificates_Delete`, `Certificates_Get`, `Certificates_List`, `Certificates_Update`, `ContainerApps_GetAuthToken`, `ContainerApps_ListCustomHostNameAnalysis`, `ManagedCertificates_CreateOrUpdate`, `ManagedCertificates_Delete`, `ManagedCertificates_Get`, `ManagedCertificates_List`, `ManagedCertificates_Update`, `ManagedEnvironmentPrivateEndpointConnections_CreateOrUpdate`, `ManagedEnvironmentPrivateEndpointConnections_Delete`, `ManagedEnvironmentPrivateEndpointConnections_Get`, `ManagedEnvironmentPrivateEndpointConnections_List`, `ManagedEnvironmentPrivateLinkResources_List`, `ManagedEnvironments_GetAuthToken`, `ManagedEnvironments_ListWorkloadProfileStates`, `Namespaces_CheckNameAvailability`
+
+### Container Instances (`azure/containerinstance`)
+
+**L1** (1): `McleCheckAssignIdentity`
 
 ### Azure Kubernetes Service clusters (control plane) (`azure/containerservice`)
 
 **L0** (50): `AgentPools_AbortLatestOperation`, `AgentPools_DeleteMachines`, `AgentPools_GetAvailableAgentPoolVersions`, `AgentPools_GetUpgradeProfile`, `AgentPools_UpgradeNodeImageVersion`, `IdentityBindings_CreateOrUpdate`, `IdentityBindings_Delete`, `IdentityBindings_Get`, `IdentityBindings_ListByManagedCluster`, `Machines_Get`, `Machines_List`, `ManagedClusters_AbortLatestOperation`, `ManagedClusters_GetAccessProfile`, `ManagedClusters_GetCommandResult`, `ManagedClusters_GetMeshRevisionProfile`, `ManagedClusters_GetMeshUpgradeProfile`, `ManagedClusters_GetUpgradeProfile`, `ManagedClusters_ListKubernetesVersions`, `ManagedClusters_ListMeshRevisionProfiles`, `ManagedClusters_ListMeshUpgradeProfiles`, `ManagedClusters_ListOutboundNetworkDependenciesEndpoints`, `ManagedClusters_ResetAADProfile`, `ManagedClusters_ResetServicePrincipalProfile`, `ManagedClusters_RotateClusterCertificates`, `ManagedClusters_RotateServiceAccountSigningKeys`, `ManagedClusters_RunCommand`, `ManagedNamespaces_CreateOrUpdate`, `ManagedNamespaces_Delete`, `ManagedNamespaces_Get`, `ManagedNamespaces_ListByManagedCluster`, `ManagedNamespaces_ListCredential`, `ManagedNamespaces_Update`, `Operations_List`, `PrivateEndpointConnections_Delete`, `PrivateEndpointConnections_Get`, `PrivateEndpointConnections_List`, `PrivateEndpointConnections_Update`, `PrivateLinkResources_List`, `ResolvePrivateLinkServiceId_POST`, `Snapshots_CreateOrUpdate`, `Snapshots_Delete`, `Snapshots_Get`, `Snapshots_List`, `Snapshots_ListByResourceGroup`, `Snapshots_UpdateTags`, `TrustedAccessRoleBindings_CreateOrUpdate`, `TrustedAccessRoleBindings_Delete`, `TrustedAccessRoleBindings_Get`, `TrustedAccessRoleBindings_List`, `TrustedAccessRoles_List`
+
+**Known differences**
+
+- With `--kubernetes`, clusters run k3s 1.37 whatever version was asked for, without node pools of their own, and their contents are not kept across state export and import
+- Only certificate kubeconfigs: Microsoft Entra ID, `kubelogin` and monitoring-user credentials are not emulated; user and admin credentials are both the administrator's
+- Stop and Start change `powerState` only; a running cluster keeps running
 
 ### Azure Cosmos DB accounts, SQL databases and containers (control plane) (`azure/cosmosdb`)
 
@@ -402,6 +455,12 @@ This page cannot list everything that is missing:
 
 **L0** (13): `DisasterRecoveryConfigs_GetAuthorizationRule`, `DisasterRecoveryConfigs_ListAuthorizationRules`, `DisasterRecoveryConfigs_ListKeys`, `EventHubs_RegenerateKeys`, `Namespaces_RegenerateKeys`, `NetworkSecurityPerimeterConfiguration_List`, `NetworkSecurityPerimeterConfigurations_CreateOrUpdate`, `NetworkSecurityPerimeterConfigurations_GetResourceAssociationName`, `PrivateEndpointConnections_CreateOrUpdate`, `PrivateEndpointConnections_Delete`, `PrivateEndpointConnections_Get`, `PrivateEndpointConnections_List`, `PrivateLinkResources_Get`
 
+### Azure Functions host: zip deploy and HTTP triggers (data plane) (`azure/functions`)
+
+**Known differences**
+
+- Java, .NET, PowerShell and custom-handler apps need `--sidecars` and a Functions host image you name; only HTTP triggers, and no function keys are asked of callers
+
 ### Microsoft Graph (app registrations, users and groups) (`azure/graph`)
 
 **Known differences**
@@ -437,6 +496,17 @@ This page cannot list everything that is missing:
 ### Managed identities (user-assigned identities, federated credentials) (`azure/msi`)
 
 **L0** (2): `Operations_List`, `SystemAssignedIdentities_GetByScope`
+
+### Azure Database for MySQL flexible servers (`azure/mysql`)
+
+**L0** (41): `AdvancedThreatProtectionSettings_Get`, `AdvancedThreatProtectionSettings_List`, `AdvancedThreatProtectionSettings_Update`, `AdvancedThreatProtectionSettings_UpdatePut`, `AzureADAdministrators_CreateOrUpdate`, `AzureADAdministrators_Delete`, `AzureADAdministrators_Get`, `AzureADAdministrators_ListByServer`, `BackupAndExport_Create`, `BackupAndExport_ValidateBackup`, `Backups_Get`, `Backups_ListByServer`, `Backups_Put`, `CheckVirtualNetworkSubnetUsage_Execute`, `Configurations_BatchUpdate`, `GetPrivateDnsZoneSuffix_Execute`, `LocationBasedCapabilities_List`, `LocationBasedCapabilitySet_Get`, `LocationBasedCapabilitySet_List`, `LogFiles_ListByServer`, `LongRunningBackup_Create`, `LongRunningBackups_Get`, `LongRunningBackups_List`, `Maintenances_List`, `Maintenances_Read`, `Maintenances_Update`, `OperationProgress_Get`, `OperationResults_Get`, `Operations_List`, `PrivateEndpointConnections_CreateOrUpdate`, `PrivateEndpointConnections_Delete`, `PrivateEndpointConnections_Get`, `PrivateEndpointConnections_ListByServer`, `PrivateLinkResources_Get`, `PrivateLinkResources_ListByServer`, `Replicas_ListByServer`, `ServersMigration_CutoverMigration`, `Servers_DetachVNet`, `Servers_Failover`, `Servers_ResetGtid`, `Servers_ValidateEstimateHighAvailability`
+
+**Known differences**
+
+- Firewall rules and server parameters are recorded, not enforced on or applied to the MySQL server
+- Changing the administrator password of an existing server does not change it on the running MySQL server
+- A state snapshot holds no passwords, so servers loaded from one get no MySQL server until they are created again
+- Charsets and collations of databases are recorded, not applied; replicas, backups, failover and Microsoft Entra administrators are not modelled
 
 ### Azure OpenAI (data plane) (`azure/openai`)
 
@@ -505,7 +575,32 @@ This page cannot list everything that is missing:
 
 ### BigQuery (`gcp/bigquery`)
 
-**L0** (36): `datasets.undelete`, `jobs.cancel`, `jobs.delete`, `jobs.get`, `jobs.getQueryResults`, `jobs.insert`, `jobs.insert.media`, `jobs.list`, `jobs.query`, `models.delete`, `models.get`, `models.list`, `models.patch`, `projects.getServiceAccount`, `projects.list`, `routines.delete`, `routines.get`, `routines.getIamPolicy`, `routines.insert`, `routines.list`, `routines.setIamPolicy`, `routines.testIamPermissions`, `routines.update`, `rowAccessPolicies.batchDelete`, `rowAccessPolicies.delete`, `rowAccessPolicies.get`, `rowAccessPolicies.getIamPolicy`, `rowAccessPolicies.insert`, `rowAccessPolicies.list`, `rowAccessPolicies.testIamPermissions`, `rowAccessPolicies.update`, `tabledata.insertAll`, `tabledata.list`, `tables.getIamPolicy`, `tables.setIamPolicy`, `tables.testIamPermissions`
+**L1** (3): `tables.getIamPolicy`, `tables.setIamPolicy`, `tables.testIamPermissions`
+
+**L0** (26): `datasets.undelete`, `jobs.cancel`, `jobs.delete`, `jobs.insert.media`, `models.delete`, `models.get`, `models.list`, `models.patch`, `projects.getServiceAccount`, `projects.list`, `routines.delete`, `routines.get`, `routines.getIamPolicy`, `routines.insert`, `routines.list`, `routines.setIamPolicy`, `routines.testIamPermissions`, `routines.update`, `rowAccessPolicies.batchDelete`, `rowAccessPolicies.delete`, `rowAccessPolicies.get`, `rowAccessPolicies.getIamPolicy`, `rowAccessPolicies.insert`, `rowAccessPolicies.list`, `rowAccessPolicies.testIamPermissions`, `rowAccessPolicies.update`
+
+**Known differences**
+
+- Queries and rows need the BigQuery emulator (`--sidecars` or `MCLE_EXTERNAL_BIGQUERY_URL`); without one they answer `UNIMPLEMENTED`
+- The emulator is goccy/bigquery-emulator: its SQL, types and error messages differ from BigQuery's
+- Rows are lost when the emulator or MCLE restarts
+- Tables made by SQL DDL can be queried but are not listed, and a changed schema does not change the stored table
+- Only query jobs: load, copy and extract jobs, the Storage API and job cancellation are not implemented
+- A query needs `bigquery.tables.getData` on the project, not only on the tables it names
+- `numRows` and `numBytes` of a table stay 0
+
+### Bigtable (`gcp/bigtable`)
+
+**L1** (18): `operations.get`, `projects.instances.clusters.create`, `projects.instances.clusters.delete`, `projects.instances.clusters.partialUpdateCluster`, `projects.instances.clusters.update`, `projects.instances.getIamPolicy`, `projects.instances.partialUpdateInstance`, `projects.instances.setIamPolicy`, `projects.instances.tables.checkConsistency`, `projects.instances.tables.generateConsistencyToken`, `projects.instances.tables.getIamPolicy`, `projects.instances.tables.patch`, `projects.instances.tables.pingAndWarm`, `projects.instances.tables.setIamPolicy`, `projects.instances.tables.testIamPermissions`, `projects.instances.testIamPermissions`, `projects.instances.update`, `projects.locations.list`
+
+**L0** (54): `operations.projects.operations.list`, `projects.instances.appProfiles.create`, `projects.instances.appProfiles.delete`, `projects.instances.appProfiles.get`, `projects.instances.appProfiles.list`, `projects.instances.appProfiles.patch`, `projects.instances.clusters.backups.copy`, `projects.instances.clusters.backups.create`, `projects.instances.clusters.backups.delete`, `projects.instances.clusters.backups.get`, `projects.instances.clusters.backups.getIamPolicy`, `projects.instances.clusters.backups.list`, `projects.instances.clusters.backups.patch`, `projects.instances.clusters.backups.setIamPolicy`, `projects.instances.clusters.backups.testIamPermissions`, `projects.instances.clusters.getMemoryLayer`, `projects.instances.clusters.hotTablets.list`, `projects.instances.clusters.memoryLayers.list`, `projects.instances.clusters.updateMemoryLayer`, `projects.instances.clusters.updateNodeScalingFactor`, `projects.instances.logicalViews.create`, `projects.instances.logicalViews.delete`, `projects.instances.logicalViews.get`, `projects.instances.logicalViews.getIamPolicy`, `projects.instances.logicalViews.list`, `projects.instances.logicalViews.patch`, `projects.instances.logicalViews.setIamPolicy`, `projects.instances.logicalViews.testIamPermissions`, `projects.instances.materializedViews.create`, `projects.instances.materializedViews.delete`, `projects.instances.materializedViews.get`, `projects.instances.materializedViews.getIamPolicy`, `projects.instances.materializedViews.list`, `projects.instances.materializedViews.patch`, `projects.instances.materializedViews.setIamPolicy`, `projects.instances.materializedViews.testIamPermissions`, `projects.instances.tables.authorizedViews.create`, `projects.instances.tables.authorizedViews.delete`, `projects.instances.tables.authorizedViews.get`, `projects.instances.tables.authorizedViews.getIamPolicy`, `projects.instances.tables.authorizedViews.list`, `projects.instances.tables.authorizedViews.patch`, `projects.instances.tables.authorizedViews.setIamPolicy`, `projects.instances.tables.authorizedViews.testIamPermissions`, `projects.instances.tables.restore`, `projects.instances.tables.schemaBundles.create`, `projects.instances.tables.schemaBundles.delete`, `projects.instances.tables.schemaBundles.get`, `projects.instances.tables.schemaBundles.getIamPolicy`, `projects.instances.tables.schemaBundles.list`, `projects.instances.tables.schemaBundles.patch`, `projects.instances.tables.schemaBundles.setIamPolicy`, `projects.instances.tables.schemaBundles.testIamPermissions`, `projects.instances.tables.undelete`
+
+**Known differences**
+
+- Data operations need the Bigtable emulator (`--sidecars` or `MCLE_EXTERNAL_BIGTABLE_URL`); without one they answer `UNIMPLEMENTED`
+- Rows are held by the emulator in memory and are lost when it or MCLE restarts
+- Backups, app profiles, authorized and materialized views, change streams and GoogleSQL queries are not implemented
+- Replication, autoscaling and the Data Boost and Key Visualizer features are recorded but not real
 
 ### Cloud Functions (`gcp/cloudfunctions`)
 
@@ -536,6 +631,11 @@ This page cannot list everything that is missing:
 ### Google Kubernetes Engine (`gcp/container`)
 
 **L0** (55): `projects.aggregated.usableSubnetworks.list`, `projects.locations.clusters.checkAutopilotCompatibility`, `projects.locations.clusters.completeControlPlaneUpgrade`, `projects.locations.clusters.completeIpRotation`, `projects.locations.clusters.fetchClusterUpgradeInfo`, `projects.locations.clusters.getJwks`, `projects.locations.clusters.nodePools.completeUpgrade`, `projects.locations.clusters.nodePools.fetchNodePoolUpgradeInfo`, `projects.locations.clusters.nodePools.rollback`, `projects.locations.clusters.nodePools.setAutoscaling`, `projects.locations.clusters.setAddons`, `projects.locations.clusters.setLegacyAbac`, `projects.locations.clusters.setLocations`, `projects.locations.clusters.setLogging`, `projects.locations.clusters.setMaintenancePolicy`, `projects.locations.clusters.setMasterAuth`, `projects.locations.clusters.setMonitoring`, `projects.locations.clusters.setNetworkPolicy`, `projects.locations.clusters.startIpRotation`, `projects.locations.clusters.updateMaster`, `projects.locations.clusters.well-known.getOpenid-configuration`, `projects.locations.operations.cancel`, `projects.zones.clusters.addons`, `projects.zones.clusters.completeControlPlaneUpgrade`, `projects.zones.clusters.completeIpRotation`, `projects.zones.clusters.create`, `projects.zones.clusters.delete`, `projects.zones.clusters.fetchClusterUpgradeInfo`, `projects.zones.clusters.get`, `projects.zones.clusters.legacyAbac`, `projects.zones.clusters.list`, `projects.zones.clusters.locations`, `projects.zones.clusters.logging`, `projects.zones.clusters.master`, `projects.zones.clusters.monitoring`, `projects.zones.clusters.nodePools.autoscaling`, `projects.zones.clusters.nodePools.create`, `projects.zones.clusters.nodePools.delete`, `projects.zones.clusters.nodePools.fetchNodePoolUpgradeInfo`, `projects.zones.clusters.nodePools.get`, `projects.zones.clusters.nodePools.list`, `projects.zones.clusters.nodePools.rollback`, `projects.zones.clusters.nodePools.setManagement`, `projects.zones.clusters.nodePools.setSize`, `projects.zones.clusters.nodePools.update`, `projects.zones.clusters.resourceLabels`, `projects.zones.clusters.setMaintenancePolicy`, `projects.zones.clusters.setMasterAuth`, `projects.zones.clusters.setNetworkPolicy`, `projects.zones.clusters.startIpRotation`, `projects.zones.clusters.update`, `projects.zones.getServerconfig`, `projects.zones.operations.cancel`, `projects.zones.operations.get`, `projects.zones.operations.list`
+
+**Known differences**
+
+- With `--kubernetes`, clusters run k3s 1.37 whatever version was asked for, without node pools of their own, and their contents are not kept across state export and import
+- Any access token MCLE accepts for the cluster is an administrator; Kubernetes RBAC is not derived from IAM
 
 ### Datastore (Firestore in Datastore mode) (`gcp/datastore`)
 
@@ -617,7 +717,7 @@ This page cannot list everything that is missing:
 
 ### Cloud Run (`gcp/run`)
 
-**L0** (52): `projects.locations.builds.submit`, `projects.locations.exportImage`, `projects.locations.exportImageMetadata`, `projects.locations.exportMetadata`, `projects.locations.exportProjectMetadata`, `projects.locations.instances.create`, `projects.locations.instances.delete`, `projects.locations.instances.get`, `projects.locations.instances.getIamPolicy`, `projects.locations.instances.list`, `projects.locations.instances.patch`, `projects.locations.instances.setIamPolicy`, `projects.locations.instances.start`, `projects.locations.instances.stop`, `projects.locations.instances.testIamPermissions`, `projects.locations.jobs.create`, `projects.locations.jobs.delete`, `projects.locations.jobs.executions.cancel`, `projects.locations.jobs.executions.delete`, `projects.locations.jobs.executions.exportStatus`, `projects.locations.jobs.executions.get`, `projects.locations.jobs.executions.list`, `projects.locations.jobs.executions.tasks.get`, `projects.locations.jobs.executions.tasks.list`, `projects.locations.jobs.get`, `projects.locations.jobs.getIamPolicy`, `projects.locations.jobs.list`, `projects.locations.jobs.patch`, `projects.locations.jobs.run`, `projects.locations.jobs.setIamPolicy`, `projects.locations.jobs.testIamPermissions`, `projects.locations.operations.delete`, `projects.locations.operations.get`, `projects.locations.operations.list`, `projects.locations.operations.wait`, `projects.locations.services.revisions.delete`, `projects.locations.services.revisions.exportStatus`, `projects.locations.services.revisions.get`, `projects.locations.services.revisions.list`, `projects.locations.sourceUploads.upload`, `projects.locations.sourceUploads.upload.media`, `projects.locations.workerPools.create`, `projects.locations.workerPools.delete`, `projects.locations.workerPools.get`, `projects.locations.workerPools.getIamPolicy`, `projects.locations.workerPools.list`, `projects.locations.workerPools.patch`, `projects.locations.workerPools.revisions.delete`, `projects.locations.workerPools.revisions.get`, `projects.locations.workerPools.revisions.list`, `projects.locations.workerPools.setIamPolicy`, `projects.locations.workerPools.testIamPermissions`
+**L0** (39): `projects.locations.builds.submit`, `projects.locations.exportImage`, `projects.locations.exportImageMetadata`, `projects.locations.exportMetadata`, `projects.locations.exportProjectMetadata`, `projects.locations.instances.create`, `projects.locations.instances.delete`, `projects.locations.instances.get`, `projects.locations.instances.getIamPolicy`, `projects.locations.instances.list`, `projects.locations.instances.patch`, `projects.locations.instances.setIamPolicy`, `projects.locations.instances.start`, `projects.locations.instances.stop`, `projects.locations.instances.testIamPermissions`, `projects.locations.jobs.executions.exportStatus`, `projects.locations.jobs.executions.tasks.get`, `projects.locations.jobs.executions.tasks.list`, `projects.locations.operations.delete`, `projects.locations.operations.get`, `projects.locations.operations.list`, `projects.locations.operations.wait`, `projects.locations.services.revisions.delete`, `projects.locations.services.revisions.exportStatus`, `projects.locations.services.revisions.get`, `projects.locations.services.revisions.list`, `projects.locations.sourceUploads.upload`, `projects.locations.sourceUploads.upload.media`, `projects.locations.workerPools.create`, `projects.locations.workerPools.delete`, `projects.locations.workerPools.get`, `projects.locations.workerPools.getIamPolicy`, `projects.locations.workerPools.list`, `projects.locations.workerPools.patch`, `projects.locations.workerPools.revisions.delete`, `projects.locations.workerPools.revisions.get`, `projects.locations.workerPools.revisions.list`, `projects.locations.workerPools.setIamPolicy`, `projects.locations.workerPools.testIamPermissions`
 
 ### Cloud Run Admin API v1 (`gcp/runv1`)
 
@@ -636,6 +736,21 @@ This page cannot list everything that is missing:
 ### Service Usage (`gcp/serviceusage`)
 
 **L0** (4): `operations.cancel`, `operations.delete`, `operations.get`, `operations.list`
+
+### Spanner (`gcp/spanner`)
+
+**L1** (39): `projects.instanceConfigs.get`, `projects.instanceConfigs.list`, `projects.instances.create`, `projects.instances.databases.create`, `projects.instances.databases.dropDatabase`, `projects.instances.databases.get`, `projects.instances.databases.getDdl`, `projects.instances.databases.getIamPolicy`, `projects.instances.databases.list`, `projects.instances.databases.operations.get`, `projects.instances.databases.sessions.batchCreate`, `projects.instances.databases.sessions.batchWrite`, `projects.instances.databases.sessions.beginPartitionedDml`, `projects.instances.databases.sessions.beginReadWrite`, `projects.instances.databases.sessions.beginTransaction`, `projects.instances.databases.sessions.commit`, `projects.instances.databases.sessions.create`, `projects.instances.databases.sessions.delete`, `projects.instances.databases.sessions.executeBatchDml`, `projects.instances.databases.sessions.executeSql`, `projects.instances.databases.sessions.executeStreamingSql`, `projects.instances.databases.sessions.get`, `projects.instances.databases.sessions.list`, `projects.instances.databases.sessions.partitionQuery`, `projects.instances.databases.sessions.partitionRead`, `projects.instances.databases.sessions.read`, `projects.instances.databases.sessions.rollback`, `projects.instances.databases.sessions.streamingRead`, `projects.instances.databases.setIamPolicy`, `projects.instances.databases.testIamPermissions`, `projects.instances.databases.updateDdl`, `projects.instances.delete`, `projects.instances.get`, `projects.instances.getIamPolicy`, `projects.instances.list`, `projects.instances.operations.get`, `projects.instances.patch`, `projects.instances.setIamPolicy`, `projects.instances.testIamPermissions`
+
+**L0** (62): `projects.instanceConfigOperations.list`, `projects.instanceConfigs.create`, `projects.instanceConfigs.delete`, `projects.instanceConfigs.operations.cancel`, `projects.instanceConfigs.operations.delete`, `projects.instanceConfigs.operations.get`, `projects.instanceConfigs.operations.list`, `projects.instanceConfigs.patch`, `projects.instanceConfigs.ssdCaches.operations.cancel`, `projects.instanceConfigs.ssdCaches.operations.delete`, `projects.instanceConfigs.ssdCaches.operations.get`, `projects.instanceConfigs.ssdCaches.operations.list`, `projects.instances.backupOperations.list`, `projects.instances.backups.copy`, `projects.instances.backups.create`, `projects.instances.backups.delete`, `projects.instances.backups.get`, `projects.instances.backups.getIamPolicy`, `projects.instances.backups.list`, `projects.instances.backups.operations.cancel`, `projects.instances.backups.operations.delete`, `projects.instances.backups.operations.get`, `projects.instances.backups.operations.list`, `projects.instances.backups.patch`, `projects.instances.backups.setIamPolicy`, `projects.instances.backups.testIamPermissions`, `projects.instances.databaseOperations.list`, `projects.instances.databases.addSplitPoints`, `projects.instances.databases.backupSchedules.create`, `projects.instances.databases.backupSchedules.delete`, `projects.instances.databases.backupSchedules.get`, `projects.instances.databases.backupSchedules.getIamPolicy`, `projects.instances.databases.backupSchedules.list`, `projects.instances.databases.backupSchedules.patch`, `projects.instances.databases.backupSchedules.setIamPolicy`, `projects.instances.databases.backupSchedules.testIamPermissions`, `projects.instances.databases.changequorum`, `projects.instances.databases.databaseRoles.list`, `projects.instances.databases.databaseRoles.testIamPermissions`, `projects.instances.databases.getScans`, `projects.instances.databases.operations.cancel`, `projects.instances.databases.operations.delete`, `projects.instances.databases.operations.list`, `projects.instances.databases.patch`, `projects.instances.databases.restore`, `projects.instances.databases.sessions.adaptMessage`, `projects.instances.databases.sessions.adapter`, `projects.instances.instancePartitionOperations.list`, `projects.instances.instancePartitions.create`, `projects.instances.instancePartitions.delete`, `projects.instances.instancePartitions.get`, `projects.instances.instancePartitions.list`, `projects.instances.instancePartitions.operations.cancel`, `projects.instances.instancePartitions.operations.delete`, `projects.instances.instancePartitions.operations.get`, `projects.instances.instancePartitions.operations.list`, `projects.instances.instancePartitions.patch`, `projects.instances.move`, `projects.instances.operations.cancel`, `projects.instances.operations.delete`, `projects.instances.operations.list`, `scans.list`
+
+**Known differences**
+
+- Data operations need the Spanner emulator (`--sidecars` or `MCLE_EXTERNAL_SPANNER_URL`); without one they answer `UNIMPLEMENTED`
+- Rows are held by the emulator in memory and are lost when it or MCLE restarts; the schema is replayed from the recorded DDL
+- Without an emulator DDL is recorded as sent, without being checked
+- The emulator runs one read-write transaction at a time and has no query plans, backups or IAM of its own
+- Backups, instance partitions, database roles and instance configuration changes are not implemented
+- IAM conditions see a session's full name, so match a database with `resource.name.startsWith`
 
 ### Cloud SQL (`gcp/sql`)
 
@@ -683,6 +798,13 @@ This page cannot list everything that is missing:
 
 **L1** (1): `UpdateContainerRepository`
 
+### Kubernetes Engine (`oci/containerengine`)
+
+**Known differences**
+
+- With `--kubernetes`, clusters run k3s 1.37 whatever version was asked for, without node pools of their own, and their contents are not kept across state export and import
+- A `generate-token` token is accepted if its request may read the cluster, and is an administrator
+
 ### Email Delivery (`oci/email`)
 
 **Known differences**
@@ -712,6 +834,14 @@ This page cannot list everything that is missing:
 
 **L0** (1): `HeadBucket`
 
+### Search with OpenSearch (`oci/opensearch`)
+
+**Known differences**
+
+- A cluster is one OpenSearch node with its security plugin off, reached without a password: node counts, shapes, storage, security settings and OpenSearch Dashboards are recorded and not applied
+- Software version 2.x runs OpenSearch 2.19.9 and 3.x runs 3.10.1
+- Resize, upgrade, backups, pipelines, cross-cluster connections and compartment moves are not implemented
+
 ### Work Requests (`oci/workrequests`)
 
 **L1** (3): `GetWorkRequest`, `ListWorkRequestErrors`, `ListWorkRequestLogs`
@@ -720,7 +850,10 @@ This page cannot list everything that is missing:
 
 ### App Configuration (`ibm/appconfiguration`)
 
-**L1** (28): `create_collection`, `create_environment`, `create_feature`, `create_property`, `create_segment`, `delete_collection`, `delete_environment`, `delete_feature`, `delete_property`, `delete_segment`, `get_collection`, `get_environment`, `get_feature`, `get_property`, `get_segment`, `list_collections`, `list_environments`, `list_features`, `list_properties`, `list_segments`, `toggle_feature`, `update_collection`, `update_environment`, `update_feature`, `update_feature_values`, `update_property`, `update_property_values`, `update_segment`
+**Known differences**
+
+- Progressive and guarded rollouts are refused; workflow approvals, snapshots, integrations and metrics are not implemented
+- Any instance GUID is accepted, whether or not the resource controller created it
 
 ### Activity Tracker Event Routing (`ibm/atracker`)
 
@@ -728,7 +861,25 @@ This page cannot list everything that is missing:
 
 ### Cloud Databases (`ibm/clouddatabases`)
 
-**L1** (25): `add_allowlist_entry`, `complete_connection`, `create_database_user`, `delete_allowlist_entry`, `delete_database_user`, `get_allowlist`, `get_autoscaling_conditions`, `get_backup_info`, `get_connection`, `get_default_scaling_groups`, `get_deployment_info`, `get_pitr_data`, `get_task`, `list_deployables`, `list_deployment_backups`, `list_deployment_scaling_groups`, `list_deployment_tasks`, `list_regions`, `list_remotes`, `set_allowlist`, `set_autoscaling_conditions`, `set_deployment_scaling_group`, `start_ondemand_backup`, `update_database_configuration`, `update_user`
+**L1** (2): `delete_database_user`, `update_database_configuration`
+
+**Known differences**
+
+- Databases for Elasticsearch run OpenSearch 2.19.9, which reports version 7.10.2, over plain HTTP and without checking logins; a warning in the log says so
+- Allowlists, scaling groups and autoscaling conditions are stored and returned; they do not restrict connections or resize a database server
+- Backups are records only: nothing is copied and nothing can be restored from them
+- Tasks finish at once
+- `delete_database_user` removes the user from the API but not the login on a running database server, and `update_database_configuration` changes no server setting
+
+### Kubernetes Service (`ibm/containers`)
+
+**L1** (7): `create_cluster`, `get_cluster`, `get_kubeconfig`, `get_rbac_status`, `get_vpc_cluster`, `list_clusters`, `remove_cluster`
+
+**Known differences**
+
+- With `--kubernetes`, clusters run k3s 1.37 whatever version was asked for, without node pools of their own, and their contents are not kept across state export and import
+- No worker pools, add-ons, ALBs or classic clusters; IBM's OIDC auth provider is not emulated, so a kubeconfig without `admin` holds the caller's IAM token, which expires
+- Without `--kubernetes`, clusters are records and `applyRBACAndGetKubeconfig` returns 501
 
 ### Cloud Object Storage (`ibm/cos`)
 
@@ -736,7 +887,11 @@ This page cannot list everything that is missing:
 
 ### Cloud Object Storage Resource Configuration (`ibm/cosconfig`)
 
-**L1** (2): `get_bucket_config`, `update_bucket_config`
+**L1** (1): `update_bucket_config`
+
+**Known differences**
+
+- `hard_quota` and `firewall` are stored and returned but not enforced by the COS S3 API
 
 ### IAM Policy Management (`ibm/iampolicymanagement`)
 

@@ -6,6 +6,7 @@ mod auth;
 #[path = "../gen/mod.rs"]
 pub mod gen;
 mod rest;
+mod websocket;
 
 use auth::Refusal;
 use bytes::Bytes;
@@ -17,7 +18,7 @@ use mcle_cloud_aws::{egress, outbound};
 use mcle_runtime::{Functions, Origin, Outcome};
 use mcle_sdk::{
     Body, CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext,
-    RouteTable, Scope, ServiceFacade, ServiceManifest,
+    RouteTable, Scope, ServiceFacade, ServiceManifest, Upgrade, DEPTH_HEADER,
 };
 use serde_json::{json, Map, Value};
 use std::sync::Arc;
@@ -51,6 +52,8 @@ pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade
 struct Request<'a> {
     ctx: &'a RequestContext,
     input: &'a OpInput,
+    /// The instance's host; `host` is the name the client used.
+    emulator: &'a Host,
     host: String,
     path: String,
     public_base: &'a str,
@@ -258,27 +261,30 @@ impl Request<'_> {
 }
 
 /// Invokes a function in the API's account and region. `None` when it does not exist.
-async fn function_payload(
-    req: &Request<'_>,
-    m: &Matched,
+async fn invoke_function(
+    host: &Host,
+    base: &RequestContext,
+    account: &str,
+    region: &str,
+    now: OffsetDateTime,
     arn: &str,
     event: &Value,
 ) -> Option<Outcome> {
     let ctx = RequestContext {
         scope: Scope::Aws {
-            account: m.account.clone(),
-            region: m.region.clone(),
+            account: account.to_string(),
+            region: region.to_string(),
         },
-        ..req.ctx.clone()
+        ..base.clone()
     };
     // Listed under Lambda by `/_mcle/invocations`.
     let origin = Origin {
         sandbox: ctx.sandbox.clone(),
         cloud: ctx.cloud.clone(),
         service: "lambda",
-        time: OffsetDateTime::from_unix_timestamp(req.now).unwrap_or(OffsetDateTime::UNIX_EPOCH),
+        time: now,
     };
-    Functions::global()
+    Functions::of(host)
         .invoke_target_in(
             origin,
             "aws:lambda",
@@ -287,6 +293,25 @@ async fn function_payload(
             Bytes::from(event.to_string()),
         )
         .await
+}
+
+async fn function_payload(
+    req: &Request<'_>,
+    m: &Matched,
+    arn: &str,
+    event: &Value,
+) -> Option<Outcome> {
+    let now = OffsetDateTime::from_unix_timestamp(req.now).unwrap_or(OffsetDateTime::UNIX_EPOCH);
+    invoke_function(
+        req.emulator,
+        req.ctx,
+        &m.account,
+        &m.region,
+        now,
+        arn,
+        event,
+    )
+    .await
 }
 
 fn message(status: u16, text: &str) -> OpOutput {
@@ -389,6 +414,10 @@ impl ExecuteApi {
         }
         if doc["api"]["disableExecuteApiEndpoint"] == true {
             return not_found();
+        }
+        // A WebSocket API answers only upgrades.
+        if apigw::is_websocket(&doc["api"]) {
+            return message(403, "Forbidden");
         }
         let cors = &doc["api"]["corsConfiguration"];
         let origin = req.header("origin");
@@ -553,12 +582,17 @@ impl ServiceFacade for ExecuteApi {
         _op: OpId,
         input: OpInput,
     ) -> Result<OpOutput, CloudError> {
+        // The permission question of a WebSocket route: the pipeline has already answered it.
+        if input.header(DEPTH_HEADER).is_some() && websocket::serves(&self.host, ctx, &input) {
+            return Ok(OpOutput::empty(200));
+        }
         let rest = input.path.strip_prefix(apigw::PREFIX).unwrap_or_default();
         let (host, path) = rest.split_once('/').unwrap_or((rest, ""));
         let now = self.host.clock.now();
         let req = Request {
             ctx,
             host: host.to_ascii_lowercase(),
+            emulator: &self.host,
             path: format!("/{path}"),
             public_base: &ctx.public_base_url,
             now: now.unix_timestamp(),
@@ -567,5 +601,14 @@ impl ServiceFacade for ExecuteApi {
             input: &input,
         };
         Ok(self.serve(&req).await)
+    }
+
+    async fn upgrade(
+        &self,
+        ctx: &RequestContext,
+        _op: OpId,
+        input: OpInput,
+    ) -> Result<Upgrade, CloudError> {
+        websocket::upgrade(&self.host, ctx, input).await
     }
 }

@@ -10,6 +10,9 @@ serde.workspace = true
 serde_json.workspace = true
 mcle-cloud-gcp.workspace = true
 mcle-engine-crud.workspace = true
+mcle-engine-dbserver.workspace = true
+mcle-engine-upstream.workspace = true
+tracing.workspace = true
 mcle-sdk.workspace = true
 async-trait.workspace = true
 

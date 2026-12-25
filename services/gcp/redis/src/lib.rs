@@ -136,7 +136,7 @@ impl ServiceFacade for Redis {
                 let key = server_key(ctx, &name);
                 let mut input = input;
                 if !exists {
-                    if let Some(ep) = DbServers::global()
+                    if let Some(ep) = DbServers::of(&self.host)
                         .ensure(&key, &spec)
                         .await
                         .map_err(CloudError::internal)?
@@ -147,7 +147,7 @@ impl ServiceFacade for Redis {
                 }
                 let out = self.generic.serve(ctx, meta, input).await;
                 if out.is_err() && !exists {
-                    DbServers::global().release(&key).await;
+                    DbServers::of(&self.host).release(&key).await;
                 }
                 let out = out?;
                 return Ok(out);
@@ -155,7 +155,9 @@ impl ServiceFacade for Redis {
             "projects.locations.instances.delete" => {
                 let name = iam::resource_name(&input);
                 let out = self.generic.serve(ctx, meta, input).await?;
-                DbServers::global().release(&server_key(ctx, &name)).await;
+                DbServers::of(&self.host)
+                    .release(&server_key(ctx, &name))
+                    .await;
                 return Ok(out);
             }
             _ => {}

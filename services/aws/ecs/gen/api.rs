@@ -64,8 +64,8 @@ pub trait Api: Send + Sync {
     async fn create_service(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateServiceRequest>,
+    ) -> Result<CreateServiceResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_task_set(
@@ -134,8 +134,8 @@ pub trait Api: Send + Sync {
     async fn delete_service(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteServiceRequest>,
+    ) -> Result<DeleteServiceResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_task_definitions(
@@ -260,8 +260,8 @@ pub trait Api: Send + Sync {
     async fn describe_services(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeServicesRequest>,
+    ) -> Result<DescribeServicesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_task_definition(
@@ -281,8 +281,8 @@ pub trait Api: Send + Sync {
     async fn describe_tasks(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeTasksRequest>,
+    ) -> Result<DescribeTasksResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn disassociate_gateway_from_cluster(
@@ -393,8 +393,8 @@ pub trait Api: Send + Sync {
     async fn list_services(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListServicesRequest>,
+    ) -> Result<ListServicesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_services_by_namespace(
@@ -426,6 +426,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_tasks(
+        &self,
+        ctx: &RequestContext,
+        req: Request<ListTasksRequest>,
+    ) -> Result<ListTasksResponse, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn mcle_check_pass_role(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -484,8 +491,8 @@ pub trait Api: Send + Sync {
     async fn run_task(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RunTaskRequest>,
+    ) -> Result<RunTaskResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn start_task(
@@ -505,8 +512,8 @@ pub trait Api: Send + Sync {
     async fn stop_task(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<StopTaskRequest>,
+    ) -> Result<StopTaskResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn submit_attachment_state_changes(
@@ -603,8 +610,8 @@ pub trait Api: Send + Sync {
     async fn update_service(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateServiceRequest>,
+    ) -> Result<UpdateServiceResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_service_primary_task_set(
@@ -699,7 +706,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_SERVICE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateServiceRequest = decode(&input.body)?;
             encode(
                 api.create_service(ctx, Request { body, raw: input })
                     .await?,
@@ -766,7 +773,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_SERVICE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteServiceRequest = decode(&input.body)?;
             encode(
                 api.delete_service(ctx, Request { body, raw: input })
                     .await?,
@@ -892,7 +899,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_SERVICES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeServicesRequest = decode(&input.body)?;
             encode(
                 api.describe_services(ctx, Request { body, raw: input })
                     .await?,
@@ -913,7 +920,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_TASKS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeTasksRequest = decode(&input.body)?;
             encode(
                 api.describe_tasks(ctx, Request { body, raw: input })
                     .await?,
@@ -1016,7 +1023,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_SERVICES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListServicesRequest = decode(&input.body)?;
             encode(api.list_services(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_SERVICES_BY_NAMESPACE => {
@@ -1048,8 +1055,15 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_TASKS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListTasksRequest = decode(&input.body)?;
             encode(api.list_tasks(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::MCLE_CHECK_PASS_ROLE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.mcle_check_pass_role(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::PUT_ACCOUNT_SETTING => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -1101,7 +1115,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::RUN_TASK => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RunTaskRequest = decode(&input.body)?;
             encode(api.run_task(ctx, Request { body, raw: input }).await?)
         }
         super::op::START_TASK => {
@@ -1116,7 +1130,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::STOP_TASK => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: StopTaskRequest = decode(&input.body)?;
             encode(api.stop_task(ctx, Request { body, raw: input }).await?)
         }
         super::op::SUBMIT_ATTACHMENT_STATE_CHANGES => {
@@ -1205,7 +1219,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_SERVICE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateServiceRequest = decode(&input.body)?;
             encode(
                 api.update_service(ctx, Request { body, raw: input })
                     .await?,

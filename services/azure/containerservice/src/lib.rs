@@ -3,6 +3,8 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod kubernetes;
+
 use base64::Engine as _;
 use mcle_cloud_azure::sas::key;
 use mcle_cloud_azure::shaper::{arm_id, delete_descendants};
@@ -10,7 +12,7 @@ use mcle_cloud_azure::DEFAULT_TENANT;
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
 use mcle_sdk::{
     Body, CloudAdapter, CloudError, CrudVerb, Host, OpId, OpInput, OpMeta, OpOutput,
-    RequestContext, RouteTable, ServiceFacade, ServiceManifest,
+    RequestContext, RouteTable, SandboxId, ServiceFacade, ServiceManifest,
 };
 use serde_json::{json, Value};
 use std::sync::Arc;
@@ -290,6 +292,11 @@ impl ContainerService {
             .unwrap_or_default()
             .to_string();
         let display = rec.body["id"].as_str().unwrap_or(cluster).to_string();
+        if name.ends_with("Credentials") {
+            if let Some(out) = self.real_credentials(ctx, name, &display) {
+                return out;
+            }
+        }
         let state = match name {
             "ManagedClusters_ListClusterUserCredentials" => {
                 return Ok(OpOutput::json(kubeconfig(&display, &fqdn, "clusterUser")))
@@ -324,6 +331,9 @@ impl ContainerService {
 impl ServiceFacade for ContainerService {
     fn manifest(&self) -> &'static ServiceManifest {
         &gen::MANIFEST
+    }
+    fn restored(&self, sandboxes: &[SandboxId]) {
+        self.resume_clusters(sandboxes);
     }
     fn routes(&self) -> &'static RouteTable {
         &gen::ROUTES
@@ -363,9 +373,18 @@ impl ServiceFacade for ContainerService {
                 if let Some(body) = self.shape(ctx, &id, previous.as_ref())? {
                     out.body = Body::Json(body);
                 }
+                self.start_cluster(ctx, &id);
             }
-            (CLUSTER, CrudVerb::Delete) => delete_descendants(engine, sb, &id),
+            (CLUSTER, CrudVerb::Delete) => {
+                self.stop_cluster(ctx, &id);
+                delete_descendants(engine, sb, &id);
+            }
             _ => {}
+        }
+        if binding.resource == CLUSTER {
+            if let Body::Json(body) = &mut out.body {
+                self.observe(ctx, body);
+            }
         }
         Ok(out)
     }

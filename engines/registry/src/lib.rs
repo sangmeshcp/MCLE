@@ -55,6 +55,25 @@ pub fn endpoint() -> Option<String> {
     ENDPOINT.read().ok()?.clone()
 }
 
+/// Whether `host` names the registry served here.
+pub fn is_endpoint(host: &str) -> bool {
+    endpoint().is_some_and(|e| {
+        let port = e.rsplit_once(':').map(|(_, p)| p);
+        host == e
+            || host.rsplit_once(':').is_some_and(|(h, p)| {
+                Some(p) == port && matches!(h, "localhost" | "127.0.0.1" | "[::1]")
+            })
+    })
+}
+
+/// How a container daemon on this machine pulls `path` (`repo:tag`) of `sb`: the reference,
+/// and the token that is both user name and password. `None` when no registry is served.
+pub fn local_pull(sb: &SandboxId, path: &str) -> Option<(String, String)> {
+    let endpoint = endpoint()?;
+    let (_, port) = endpoint.rsplit_once(':')?;
+    Some((format!("127.0.0.1:{port}/{path}"), token(sb)))
+}
+
 mod b64 {
     use base64::Engine as _;
     use serde::{Deserialize, Deserializer, Serializer};

@@ -137,7 +137,7 @@ impl Lambda {
 /// (by URL ID) with the function host.
 pub fn register(lam: &Arc<Lambda>) {
     let me = Arc::downgrade(lam);
-    Functions::global().register_target(
+    Functions::of(&lam.host).register_target(
         "aws:lambda",
         Arc::new(move |ctx, target, payload| {
             let lam = me.upgrade()?;
@@ -150,7 +150,7 @@ pub fn register(lam: &Arc<Lambda>) {
         }),
     );
     let me = Arc::downgrade(lam);
-    Functions::global().register_target(
+    Functions::of(&lam.host).register_target(
         "aws:lambda-url",
         Arc::new(move |ctx, id, payload: Bytes| {
             let lam = me.upgrade()?;

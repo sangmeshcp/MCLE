@@ -18,6 +18,7 @@ use mcle_core::coverage::{render, violations, Strict};
 use mcle_core::CoreOptions;
 use mcle_engine_dbserver::DbServers;
 use mcle_gateway::{Gateway, GatewayConfig, RunningGateway, TlsSettings};
+use mcle_runtime::Functions;
 use mcle_sdk::host::HostConfig;
 use mcle_sdk::{IamMode, SandboxId, WireServer};
 use serde_json::{json, Value};
@@ -310,9 +311,13 @@ struct ServerArgs {
     #[arg(long, env = "MCLE_NO_DNS")]
     no_dns: bool,
     /// Container CLI (`docker`, `podman` or a path) that runs database and cache servers for
-    /// managed database instances. Off by default.
+    /// managed database instances, and container-image functions. Off by default.
     #[arg(long, env = "MCLE_SIDECARS")]
     sidecars: Option<String>,
+    /// Run a real Kubernetes (k3s) for every EKS, AKS, GKE, OKE and IKS cluster. It runs as a
+    /// privileged container, so it needs `--sidecars` and is off by default.
+    #[arg(long, env = "MCLE_KUBERNETES", value_parser = clap::builder::BoolishValueParser::new())]
+    kubernetes: bool,
     /// OTLP/HTTP collector (`http://localhost:4318`) to export ingested logs, metrics and
     /// traces to. Off by default.
     #[arg(long, env = "MCLE_OTLP_ENDPOINT")]
@@ -453,14 +458,33 @@ async fn start_server(a: &ServerArgs, default_port: u16) -> Result<RunningGatewa
     };
     let (host, session) = persist::host(&a.persist, &opts).map_err(Failure::Config)?;
     let sidecars = a.sidecars.clone();
-    DbServers::install(DbServers::from_env(|k| {
-        if k == "MCLE_SIDECARS" {
-            sidecars.clone()
-        } else {
-            std::env::var(k).ok()
-        }
-    }));
-    DbServers::global()
+    DbServers::install(
+        &host,
+        DbServers::from_env(|k| {
+            if k == "MCLE_SIDECARS" {
+                sidecars.clone()
+            } else {
+                std::env::var(k).ok()
+            }
+        }),
+    );
+    let functions = Functions::from_env(|k| match k {
+        "MCLE_SIDECARS" => a.sidecars.clone(),
+        "MCLE_KUBERNETES" => a.kubernetes.then(|| "1".to_string()),
+        _ => std::env::var(k).ok(),
+    })
+    .map_err(Failure::Config)?;
+    if a.kubernetes && functions.containers().is_none() {
+        return Err(Failure::Config(
+            "--kubernetes needs --sidecars <docker|podman> (MCLE_SIDECARS)".into(),
+        ));
+    }
+    Functions::install(&host, functions);
+    DbServers::of(&host)
+        .reap_orphans()
+        .await
+        .map_err(|e| Failure::Config(format!("--sidecars: {e}")))?;
+    Functions::of(&host)
         .reap_orphans()
         .await
         .map_err(|e| Failure::Config(format!("--sidecars: {e}")))?;
@@ -523,6 +547,7 @@ async fn start_server(a: &ServerArgs, default_port: u16) -> Result<RunningGatewa
         .serve(SocketAddr::new(a.bind, port))
         .await
         .map_err(|e| Failure::Bind(format!("cannot bind {}:{port}: {e}", a.bind)))?;
+    Functions::of(gw.host()).serving(running.addr, &gw.host().config().public_base_url);
     if !a.no_kafka {
         start_kafka(a, &gw, default_port)?;
     }
@@ -587,9 +612,12 @@ fn read_json(p: &PathBuf) -> Result<Value> {
 }
 
 async fn stop(running: RunningGateway) {
+    let servers = DbServers::of(running.gateway.host());
+    let functions = Functions::of(running.gateway.host());
     running.shutdown().await;
     persist::flush().await;
-    DbServers::global().shutdown().await;
+    functions.shutdown().await;
+    servers.shutdown().await;
 }
 
 async fn shutdown_signal() {

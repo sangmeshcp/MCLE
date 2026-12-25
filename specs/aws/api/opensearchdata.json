@@ -1,0 +1,208 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Amazon OpenSearch Service domain endpoints",
+    "version": "latest"
+  },
+  "x-mcle-excerpt": "MCLE-authored: requests to a domain's endpoint (search-<domain>-<id>.<region>.es.amazonaws.com or .es.localhost) carry OpenSearch's own paths. The AWS adapter moves the domain into a /_aws-es/{region}/{domain} prefix so they cannot collide with service routes. Actions follow the Amazon OpenSearch Service developer guide (identity and access management).",
+  "paths": {
+    "/_aws-es/{r}/{domain}": {
+      "get": {
+        "operationId": "EsGetRoot",
+        "x-mcle-iam-action": "es:ESHttpGet",
+        "parameters": [
+          {
+            "name": "r",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "domain",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "head": {
+        "operationId": "EsHeadRoot",
+        "x-mcle-iam-action": "es:ESHttpHead",
+        "parameters": [
+          {
+            "name": "r",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "domain",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/_aws-es/{r}/{domain}/{path+}": {
+      "get": {
+        "operationId": "EsGetPath",
+        "x-mcle-iam-action": "es:ESHttpGet",
+        "parameters": [
+          {
+            "name": "r",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "domain",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "path",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "EsPostPath",
+        "x-mcle-iam-action": "es:ESHttpPost",
+        "parameters": [
+          {
+            "name": "r",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "domain",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "path",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "put": {
+        "operationId": "EsPutPath",
+        "x-mcle-iam-action": "es:ESHttpPut",
+        "parameters": [
+          {
+            "name": "r",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "domain",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "path",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "EsDeletePath",
+        "x-mcle-iam-action": "es:ESHttpDelete",
+        "parameters": [
+          {
+            "name": "r",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "domain",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "path",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "head": {
+        "operationId": "EsHeadPath",
+        "x-mcle-iam-action": "es:ESHttpHead",
+        "parameters": [
+          {
+            "name": "r",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "domain",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "path",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

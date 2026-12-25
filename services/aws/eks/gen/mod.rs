@@ -10,7 +10,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     name: "eks",
     display: "Elastic Kubernetes Service",
     tier: Tier::T1,
-    engines: &["crud"],
+    engines: &["crud", "compute"],
     protocol: "restJson1",
     signing_name: "eks",
 };

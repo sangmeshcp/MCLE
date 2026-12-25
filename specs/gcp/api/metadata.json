@@ -36,6 +36,12 @@
         "x-mcle-iam-action": "none:unauthenticated"
       }
     },
+    "/computeMetadata/v1/universe/universe-domain": {
+      "get": {
+        "operationId": "universeDomain",
+        "x-mcle-iam-action": "none:unauthenticated"
+      }
+    },
     "/computeMetadata/v1/instance/service-accounts/": {
       "get": {
         "operationId": "listServiceAccounts",

@@ -1,0 +1,76 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "OCI Container Instances API (excerpt)",
+  "version": "20210415"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: Oracle's published specs have no open-source licence (docs/decisions/0003). Operation ids, paths and permission names follow the OCI API reference (docs.oracle.com/iaas/api/#/en/container-instances/20210415/) and the OCI SDK.",
+ "paths": {
+  "/20210415/containerInstances": {
+   "post": {
+    "operationId": "CreateContainerInstance",
+    "x-mcle-iam-action": "COMPUTE_CONTAINER_INSTANCE_CREATE"
+   },
+   "get": {
+    "operationId": "ListContainerInstances",
+    "x-mcle-iam-action": "COMPUTE_CONTAINER_INSTANCE_INSPECT"
+   }
+  },
+  "/20210415/containerInstances/{containerInstanceId}": {
+   "get": {
+    "operationId": "GetContainerInstance",
+    "x-mcle-iam-action": "COMPUTE_CONTAINER_INSTANCE_READ"
+   },
+   "put": {
+    "operationId": "UpdateContainerInstance",
+    "x-mcle-iam-action": "COMPUTE_CONTAINER_INSTANCE_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteContainerInstance",
+    "x-mcle-iam-action": "COMPUTE_CONTAINER_INSTANCE_DELETE"
+   }
+  },
+  "/20210415/containerInstances/{containerInstanceId}/actions/start": {
+   "post": {
+    "operationId": "StartContainerInstance",
+    "x-mcle-iam-action": "COMPUTE_CONTAINER_INSTANCE_UPDATE"
+   }
+  },
+  "/20210415/containerInstances/{containerInstanceId}/actions/stop": {
+   "post": {
+    "operationId": "StopContainerInstance",
+    "x-mcle-iam-action": "COMPUTE_CONTAINER_INSTANCE_UPDATE"
+   }
+  },
+  "/20210415/containerInstances/{containerInstanceId}/actions/restart": {
+   "post": {
+    "operationId": "RestartContainerInstance",
+    "x-mcle-iam-action": "COMPUTE_CONTAINER_INSTANCE_UPDATE"
+   }
+  },
+  "/20210415/containers": {
+   "get": {
+    "operationId": "ListContainers",
+    "x-mcle-iam-action": "COMPUTE_CONTAINER_INSPECT"
+   }
+  },
+  "/20210415/containers/{containerId}": {
+   "get": {
+    "operationId": "GetContainer",
+    "x-mcle-iam-action": "COMPUTE_CONTAINER_READ"
+   }
+  },
+  "/20210415/containers/{containerId}/actions/retrieveLogs": {
+   "post": {
+    "operationId": "RetrieveLogs",
+    "x-mcle-iam-action": "COMPUTE_CONTAINER_READ"
+   }
+  },
+  "/20210415/workRequests/{workRequestId}": {
+   "get": {
+    "operationId": "GetWorkRequest",
+    "x-mcle-iam-action": "COMPUTE_CONTAINER_INSTANCE_WORK_REQUEST_READ"
+   }
+  }
+ }
+}

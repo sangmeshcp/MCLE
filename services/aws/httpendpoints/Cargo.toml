@@ -9,6 +9,7 @@ publish.workspace = true
 async-trait.workspace = true
 bytes.workspace = true
 mcle-cloud-aws.workspace = true
+mcle-engine-compute.workspace = true
 mcle-engine-crud.workspace = true
 mcle-runtime.workspace = true
 mcle-sdk.workspace = true
