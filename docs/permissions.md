@@ -18,7 +18,7 @@ A non-empty list replaces the default check, so the operation's own permission i
 
 | Key | Meaning |
 |---|---|
-| `action` | The IAM action, `service:Action`. |
+| `action` | The IAM action, `service:Action`, or for Google Cloud `service.resource.verb`. |
 | `resource` | A template over the request. Omitted: the operation's own `resource` (which then has to be declared, as `scope`, `template:`, `path:`, `body:` or `query:`). Empty: no resource. |
 | `check` | `always` (default): a value the request lacks is `*`. `if-sent`: only when the request sends every value named. `deny-only`: as `if-sent`, and only an explicit deny refuses. |
 | `context` | Condition keys added to this check. |

@@ -761,6 +761,37 @@ pub(crate) struct StreamEnd {
     pub result: Result<(), CloudError>,
 }
 
+/// The `iam_action` of a stream op that judges nothing itself, because its facade makes each
+/// call through the `Invoker`, which applies IAM, faults, layers, coverage and the log. Its
+/// `ctx.op` is the gRPC method, so that one op can stand for several of them.
+const DELEGATED: &str = "none:delegated";
+
+/// A delegating stream records only what no inner call can: that it is not implemented.
+async fn delegate(
+    gw: &Gateway,
+    mut ctx: RequestContext,
+    service: &Arc<dyn ServiceFacade>,
+    op: mcle_sdk::OpId,
+    method: &str,
+    (input, output): (&mut dyn MessageSource, &mut dyn MessageSink),
+    stopped: impl std::future::Future<Output = Result<(), CloudError>> + Send,
+) -> StreamEnd {
+    let started = std::time::Instant::now();
+    ctx.op = method.to_string();
+    let result = tokio::select! {
+        r = service.dispatch_stream(&ctx, op, input, output) => r,
+        r = stopped => r,
+    };
+    if let Err(e) = &result {
+        if e.kind == mcle_sdk::error::ErrorKind::NotImplemented {
+            let (grpc_service, name) = method.rsplit_once('/').unwrap_or(("<unknown>", method));
+            let entry = unrouted_entry(&ctx, grpc_service.into(), name.into(), e.http_status);
+            gw.record(entry, &ctx.principal.id, None, started);
+        }
+    }
+    StreamEnd { ctx, result }
+}
+
 /// IAM, faults, layers, dispatch, coverage and the request log for one stream. `stopped`
 /// resolves when the stream has to end from outside: `Ok` if the client went away.
 pub(crate) async fn stream(
@@ -797,6 +828,10 @@ pub(crate) async fn stream(
         api_version: None,
     };
     let mut stopped = std::pin::pin!(stopped);
+    if meta.iam_action.0 == DELEGATED {
+        let method = head.path.trim_start_matches('/');
+        return delegate(gw, ctx, &service, op, method, (input, output), stopped).await;
+    }
     let first = tokio::select! {
         m = input.recv() => m,
         r = &mut stopped => r.err().map(Err),

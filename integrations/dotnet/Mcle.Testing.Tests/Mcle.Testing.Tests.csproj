@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- AWSSDK.Core, used only by the tests, brings a package built for later frameworks. -->
+    <SuppressTfmSupportBuildWarnings>true</SuppressTfmSupportBuildWarnings>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="AWSSDK.Lambda" Version="4.1.101.1" />
+    <PackageReference Include="AWSSDK.SimpleEmail" Version="4.1.100.1" />
+    <PackageReference Include="AWSSDK.SQS" Version="4.1.100.1" />
+    <PackageReference Include="Google.Cloud.SecretManager.V1" Version="3.1.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Mcle.Testing/Mcle.Testing.csproj" />
+    <ProjectReference Include="../Mcle.Testing.TestHost/Mcle.Testing.TestHost.csproj" />
+  </ItemGroup>
+</Project>

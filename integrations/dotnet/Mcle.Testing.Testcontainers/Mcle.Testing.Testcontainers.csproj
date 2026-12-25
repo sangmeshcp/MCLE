@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <Description>Runs the MCLE emulator in a container for tests</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Testcontainers" Version="4.17.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Mcle.Testing/Mcle.Testing.csproj" />
+  </ItemGroup>
+</Project>

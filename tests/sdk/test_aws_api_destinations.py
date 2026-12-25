@@ -1,7 +1,7 @@
 # verifies(L2): aws/events: CreateConnection, DescribeConnection, UpdateConnection, DeleteConnection
 # verifies(L2): aws/events: ListConnections, DeauthorizeConnection, CreateApiDestination
 # verifies(L2): aws/events: DescribeApiDestination, UpdateApiDestination, DeleteApiDestination, ListApiDestinations
-# verifies(L1): aws/events: InvokeApiDestination
+# verifies(L2): aws/events: InvokeApiDestination
 import base64
 import contextlib
 import json

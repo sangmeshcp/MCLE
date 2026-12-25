@@ -5,8 +5,8 @@ use base64::Engine as _;
 use mcle_cloud_gcp::{hash, ts};
 use mcle_engine_crud::CrudEngine;
 use mcle_engine_object::{
-    parse_range, Conditions, Entry, ListQuery, NewObject, ObjectEngine, ObjectError, Version,
-    Versioning,
+    parse_range, Conditions, Entry, ListQuery, NewObject, ObjectEngine, ObjectError, Upload,
+    Version, Versioning,
 };
 use mcle_sdk::error::ErrorKind;
 use mcle_sdk::{Body, CloudError, Host, OpInput, OpOutput, RequestContext};
@@ -357,6 +357,61 @@ impl Objects {
                 self.legacy.delete(&ctx.sandbox, LEGACY, &r.id);
             }
         }
+    }
+
+    /// Version `gen` (or the live one) and its JSON resource, for a caller already authorized.
+    pub(crate) fn resource(
+        &self,
+        ctx: &RequestContext,
+        b: &Bucket,
+        name: &str,
+        gen: Option<&str>,
+    ) -> Result<(Version, Value), CloudError> {
+        let v = self.version(ctx, b, name, gen)?;
+        let view = self.view(ctx, b, name, &v, None);
+        Ok((v, view))
+    }
+
+    /// A resumable upload session's data so far.
+    pub(crate) fn upload(
+        &self,
+        ctx: &RequestContext,
+        b: &Bucket,
+        id: &str,
+    ) -> Result<Upload, CloudError> {
+        self.engine
+            .upload(&ctx.sandbox, &b.key(), id)
+            .map_err(|_| error(ErrorKind::NotFound, 404, "No such upload session"))
+    }
+
+    /// Adds `chunk` to a session holding exactly `at` bytes, as a `PUT` of that range would.
+    pub(crate) fn append(
+        &self,
+        ctx: &RequestContext,
+        b: &Bucket,
+        id: &str,
+        at: u64,
+        chunk: Vec<u8>,
+    ) -> Result<(), CloudError> {
+        static APPEND: std::sync::Mutex<()> = std::sync::Mutex::new(());
+        let _g = APPEND.lock();
+        let up = self.upload(ctx, b, id)?;
+        if received(&up) != at {
+            return Err(error(
+                ErrorKind::Conflict,
+                409,
+                "The upload was written to concurrently",
+            ));
+        }
+        let n = up.parts.keys().max().copied().unwrap_or(0) + 1;
+        self.engine
+            .put_part(&ctx.sandbox, &b.key(), id, n, chunk, String::new())
+            .map(|_| ())
+            .map_err(|e| CloudError::internal(format!("{e:?}")))
+    }
+
+    pub(crate) fn abort(&self, ctx: &RequestContext, b: &Bucket, id: &str) {
+        let _ = self.engine.abort_upload(&ctx.sandbox, &b.key(), id);
     }
 
     pub fn is_empty(&self, ctx: &RequestContext, b: &Bucket) -> bool {
@@ -715,7 +770,7 @@ impl Objects {
             .engine
             .upload(sb, &b.key(), id)
             .map_err(|_| error(ErrorKind::NotFound, 404, "No such upload session"))?;
-        let received: u64 = up.parts.values().map(|p| p.data.len() as u64).sum();
+        let received: u64 = received(&up);
         let (start, total) = match header(input, "content-range") {
             None => (Some(0), Some(input.raw.len() as u64)),
             Some(r) => {
@@ -1016,6 +1071,11 @@ impl Objects {
         }
         Ok(OpOutput::json(body))
     }
+}
+
+/// Bytes a resumable session holds.
+pub(crate) fn received(up: &Upload) -> u64 {
+    up.parts.values().map(|p| p.data.len() as u64).sum()
 }
 
 fn metageneration_of(m: &Value) -> u64 {

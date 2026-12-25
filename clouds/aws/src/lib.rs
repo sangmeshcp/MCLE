@@ -40,6 +40,20 @@ use std::sync::Arc;
 
 pub use shaper::AwsShaper;
 
+/// Whether `arn` names a region or account other than the request's, so it cannot be a local
+/// resource. ARN fields left empty (S3, API Gateway, global services) match any scope.
+pub fn foreign_arn(scope: &Scope, arn: &str) -> bool {
+    let Scope::Aws { account, region } = scope else {
+        return false;
+    };
+    let mut parts = arn.splitn(6, ':');
+    if parts.next() != Some("arn") {
+        return false;
+    }
+    let differs = |part: Option<&str>, own: &str| part.is_some_and(|p| !p.is_empty() && p != own);
+    differs(parts.nth(2), region) || differs(parts.next(), account)
+}
+
 pub struct AwsAdapter {
     host: Host,
 }
@@ -111,6 +125,7 @@ fn iam_denial(err: &CloudError, protocol: &str, ctx: &RequestContext) -> Option<
         resource = "role/*";
     }
     let code = match protocol {
+        _ if service == "sns" => "AuthorizationError",
         "awsQuery" | "restXml" | "ec2Query" => "AccessDenied",
         _ => "AccessDeniedException",
     };

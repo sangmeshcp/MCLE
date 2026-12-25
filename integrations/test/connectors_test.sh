@@ -3,7 +3,7 @@
 # from this checkout: connectors_test.sh [tag]
 set -euo pipefail
 
-tag=${1:-v0.1.0}
+tag=${1:-v0.2.0}
 root=$(cd "$(dirname "$0")/../.." && pwd)
 tmp=$(mktemp -d)
 cleanup() {

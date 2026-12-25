@@ -355,6 +355,6 @@ path = "/_mcle/iam/pass-role"
 iam_action = "iam:PassRole"
 
 [ops.PassRole]
+level = "L2"
 custom = true
-level = "L1"
 resource = "body:RoleArn"

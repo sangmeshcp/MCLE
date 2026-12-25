@@ -622,6 +622,10 @@ impl Lambda {
         // Nothing below awaits.
         let _records = self.records.lock().unwrap_or_else(|e| e.into_inner());
         let (rec, q) = self.target(ctx, input)?;
+        let resource = input.param("Resource").unwrap_or_default();
+        if op == "UntagResource" && mcle_cloud_aws::foreign_arn(&ctx.scope, resource) {
+            return Err(not_found(format!("Function not found: {resource}")));
+        }
         if op.contains("FunctionUrlConfig") {
             return self.url_op(ctx, op, input, &rec, q.as_deref());
         }

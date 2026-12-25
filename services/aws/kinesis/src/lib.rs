@@ -134,6 +134,18 @@ impl Req<'_> {
         self.body[k].as_str().filter(|s| !s.is_empty())
     }
 
+    /// `stream`, for operations that must not take another region's or account's ARN.
+    fn local_stream(&self) -> Result<String, CloudError> {
+        let name = self.stream()?;
+        if self
+            .str("ResourceARN")
+            .is_some_and(|a| mcle_cloud_aws::foreign_arn(&self.ctx.scope, a))
+        {
+            return Err(Kinesis::not_found(self, &name));
+        }
+        Ok(name)
+    }
+
     /// The stream a request names by `StreamName` or `StreamARN`.
     fn stream(&self) -> Result<String, CloudError> {
         if let Some(arn) = self.str("StreamARN") {
@@ -758,7 +770,7 @@ impl Kinesis {
                 Ok(json!({}))
             }
             "AddTagsToStream" | "TagResource" => {
-                let name = r.stream()?;
+                let name = r.local_stream()?;
                 let tags = r.body["Tags"].as_object().cloned().unwrap_or_default();
                 self.set_meta(r, &name, |m| {
                     let t = m.entry("tags").or_insert_with(|| json!({}));
@@ -769,7 +781,7 @@ impl Kinesis {
                 Ok(json!({}))
             }
             "RemoveTagsFromStream" | "UntagResource" => {
-                let name = r.stream()?;
+                let name = r.local_stream()?;
                 let keys: Vec<String> = r.body["TagKeys"]
                     .as_array()
                     .into_iter()

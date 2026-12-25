@@ -574,7 +574,7 @@ pub static OPS: [OpMeta; 99] = [
         name: "GetFunctionCodeSigningConfig",
         iam_action: IamAction("lambda:GetFunctionCodeSigningConfig"),
         resource: ResourceExtractor::PathParam("FunctionName"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,

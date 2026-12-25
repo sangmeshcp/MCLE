@@ -64,14 +64,17 @@ crud = "secret:update"
 level = "L2"
 
 [ops.GetResourcePolicy]
+level = "L2"
 resource = "template:{SecretId}"
 crud = "secret:read"
 
 [ops.PutResourcePolicy]
+level = "L2"
 resource = "template:{SecretId}"
 crud = "secret:update"
 
 [ops.DeleteResourcePolicy]
+level = "L2"
 resource = "template:{SecretId}"
 crud = "secret:update"
 

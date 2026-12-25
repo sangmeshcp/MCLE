@@ -39,7 +39,7 @@ def allowed(call):
     try:
         call()
     except ClientError as e:
-        return e.response["Error"]["Code"] not in ("AccessDenied", "AccessDeniedException", "UnauthorizedOperation", "403")
+        return e.response["Error"]["Code"] not in ("AccessDenied", "AccessDeniedException", "AuthorizationError", "UnauthorizedOperation", "403")
     return True
 
 

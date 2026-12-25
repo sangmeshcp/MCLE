@@ -63,3 +63,46 @@ async fn web_identity_session_name_falls_back_to_token_claim() {
     assert_eq!(bad.status, 400);
     assert!(bad.text().contains("InvalidIdentityToken"));
 }
+
+// verifies(L2): aws/sts: GetSessionToken
+#[tokio::test]
+async fn a_session_token_taken_by_a_service_keeps_its_role() {
+    use mcle_cloud_aws::targets::{self, Call};
+    use mcle_sdk::SandboxId;
+
+    let host = std::sync::OnceLock::new();
+    let _server = TestServer::start(|h| {
+        let _ = host.set(h.clone());
+        let a = mcle_cloud_aws::adapter(h);
+        (vec![mcle_svc_aws_sts::facade(h, &*a)], vec![a])
+    })
+    .await;
+    let host = host.get().unwrap();
+    let role = "arn:aws:iam::000000000000:role/worker";
+    let arn = "arn:aws:states:us-east-1:000000000000:execution:m:e";
+    let sandbox = SandboxId::default();
+    let who = targets::As {
+        sandbox: &sandbox,
+        principal: targets::role_principal(role, "states", "e", arn),
+        origin: targets::resource_id(arn),
+        depth: 1,
+    };
+    let call = Call::new(
+        "sts",
+        "GetSessionToken",
+        serde_json::json!({"Action": "GetSessionToken"}),
+    );
+    let out = targets::invoke(host, who, arn, call).await.unwrap();
+    let text = String::from_utf8(targets::response_bytes(&out).to_vec()).unwrap();
+    let key = text
+        .split_once("<AccessKeyId>")
+        .and_then(|(_, rest)| rest.split_once("</AccessKeyId>"))
+        .unwrap()
+        .0;
+    let session = mcle_cloud_aws::sessions::lookup(host, key).unwrap();
+    assert_eq!(session.role_arn.as_deref(), Some(role));
+    assert_eq!(
+        session.arn,
+        "arn:aws:sts::000000000000:assumed-role/worker/e"
+    );
+}

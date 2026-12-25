@@ -1,6 +1,8 @@
 # verifies(L2): oci/vault: CreateSecret, GetSecret, UpdateSecret, ListSecretVersions, GetSecretVersion, ScheduleSecretVersionDeletion, CancelSecretVersionDeletion, ScheduleSecretDeletion, CancelSecretDeletion
+# verifies(L2): oci/vault: ListSecrets
 # verifies(L2): oci/secrets: GetSecretBundle, GetSecretBundleByName, ListSecretBundleVersions
 import base64
+import uuid
 from urllib.parse import urlparse
 
 import oci
@@ -95,3 +97,32 @@ def test_secret_versions_and_bundles(clients):
     with pytest.raises(oci.exceptions.ServiceError) as e:
         secrets.get_secret_bundle(s.id, version_number=9)
     assert e.value.status == 404
+
+
+def test_list_secrets(clients):
+    kv, km, vaults, _ = clients
+    kmsm = oci.key_management.models
+    vm = oci.vault.models
+    comp = f"ocid1.compartment.oc1..{uuid.uuid4().hex[:8]}"
+    vault = kv.create_vault(kmsm.CreateVaultDetails(compartment_id=comp, display_name="v", vault_type="DEFAULT")).data
+    km.base_client.session.headers["Host"] = urlparse(vault.management_endpoint).netloc
+    key = km.create_key(kmsm.CreateKeyDetails(compartment_id=comp, display_name="k",
+                                              key_shape=kmsm.KeyShape(algorithm="AES", length=32))).data
+    ids = {}
+    for name in ("charlie", "alpha", "bravo"):
+        content = vm.Base64SecretContentDetails(content=base64.b64encode(b"x").decode())
+        ids[name] = vaults.create_secret(vm.CreateSecretDetails(
+            compartment_id=comp, vault_id=vault.id, key_id=key.id, secret_name=name, secret_content=content)).data.id
+
+    def names(**kw):
+        return [s.secret_name for s in vaults.list_secrets(comp, **kw).data]
+
+    assert names(sort_by="NAME", sort_order="ASC") == ["alpha", "bravo", "charlie"]
+    assert names(name="bravo") == ["bravo"]
+    assert names(vault_id="ocid1.vault.oc1..other") == []
+    first = vaults.list_secrets(comp, limit=2, sort_by="NAME", sort_order="ASC")
+    assert [s.secret_name for s in first.data] == ["alpha", "bravo"] and first.has_next_page
+    assert names(limit=2, page=first.next_page, sort_by="NAME", sort_order="ASC") == ["charlie"]
+    vaults.schedule_secret_deletion(ids["alpha"], vm.ScheduleSecretDeletionDetails())
+    assert names(lifecycle_state="PENDING_DELETION") == ["alpha"]
+    assert vaults.list_secrets(comp + "x").data == []

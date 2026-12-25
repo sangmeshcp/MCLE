@@ -271,14 +271,30 @@ impl Cos {
             .instance(ctx, "cloud-object-storage", instance)
             .map(|i| i["guid"].clone())
             .unwrap_or_default();
-        let buckets: Vec<Value> = self
-            .records
-            .children(
-                ctx,
-                &BUCKET,
-                "/_instance",
-                guid.as_str().unwrap_or_default(),
-            )
+        let mut owned = self.records.children(
+            ctx,
+            &BUCKET,
+            "/_instance",
+            guid.as_str().unwrap_or_default(),
+        );
+        owned.sort_by(|a, b| a["name"].as_str().cmp(&b["name"].as_str()));
+        // Only the extended listing filters and pages.
+        let query = |k: &str| input.query(k).filter(|_| extended).unwrap_or_default();
+        let (prefix, marker) = (query("prefix"), query("marker"));
+        let max = query("max-keys")
+            .parse::<usize>()
+            .ok()
+            .filter(|n| (1..=1000).contains(n))
+            .unwrap_or(1000);
+        owned.retain(|b| {
+            let name = b["name"].as_str().unwrap_or_default();
+            name.starts_with(prefix) && name > marker
+        });
+        let truncated = extended && owned.len() > max;
+        if extended {
+            owned.truncate(max);
+        }
+        let buckets: Vec<Value> = owned
             .iter()
             .map(|b| {
                 let mut v = json!({"Name": b["name"], "CreationDate": b["created"]});
@@ -293,8 +309,10 @@ impl Cos {
             "Buckets": {"Bucket": buckets},
         });
         if extended {
-            body["IsTruncated"] = json!("false");
-            body["Marker"] = json!("");
+            body["IsTruncated"] = json!(truncated.to_string());
+            body["Marker"] = json!(marker);
+            body["MaxKeys"] = json!(max.to_string());
+            body["Prefix"] = json!(prefix);
         }
         xml::output(200, "ListAllMyBucketsResult", &body)
     }

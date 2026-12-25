@@ -822,6 +822,9 @@ impl ApiGateway {
     ) -> Result<OpOutput, CloudError> {
         let arn = input.param("resourceArn").unwrap_or_default();
         let invalid = || not_found("resource", arn);
+        if mcle_cloud_aws::foreign_arn(&ctx.scope, arn) {
+            return Err(invalid());
+        }
         let path = arn.split_once("::/").ok_or_else(invalid)?.1;
         let parts: Vec<&str> = path.split('/').collect();
         let apply = |target: &mut Value| -> (Map<String, Value>, bool) {

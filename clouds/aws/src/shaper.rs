@@ -458,7 +458,7 @@ impl CrudShaper for AwsShaper {
     ) -> Result<CrudTarget, CloudError> {
         let (account, region) = scope_parts(ctx);
         let parent = if res.hint("global").is_some() {
-            account
+            account.clone()
         } else {
             format!("{account}/{region}")
         };
@@ -503,6 +503,12 @@ impl CrudShaper for AwsShaper {
         let name = if raw.starts_with("arn:") {
             let t = res.hint("arn_template").unwrap_or("");
             template::matches(t, &raw)
+                // An ARN of another region or account names another resource, not the
+                // local one of the same name.
+                .filter(|m| {
+                    m.get("region").is_none_or(|r| *r == region)
+                        && m.get("account").is_none_or(|a| *a == account)
+                })
                 .and_then(|m| m.get("name").cloned())
                 .ok_or_else(|| {
                     self.not_found(

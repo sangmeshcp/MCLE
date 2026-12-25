@@ -9,6 +9,16 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Added
 
+- **Cloud Storage over gRPC**: `google.storage.v2.Storage`, sharing state, IAM, faults,
+  notifications and coverage with the JSON API, including resumable and bidirectional streams.
+  `mcle env` sets `STORAGE_EMULATOR_HOST_GRPC` for the Go client. See
+  [decision 0057](docs/decisions/0057-storage-grpc.md).
+- **Test libraries for Java, .NET and Node.js** (`integrations/java`, `dotnet`, `node`): a
+  JUnit 5 extension, an xUnit fixture, and Jest, Vitest and `node:test` hooks, with sandboxes,
+  inspection, faults, the clock and `assertNoGaps`, and Testcontainers support in separate
+  packages. Not published yet; see [Test libraries](docs/test-libraries.md).
+- Azure Blob storage: **Create Container**, Delete Container, Get Container Properties and Set
+  Container Metadata on the data plane.
 - **Amazon Cognito user pools** (RFC 0010): pools, app clients, groups and admin operations;
   sign-up and confirmation with codes captured in the mailbox; password, SRP, refresh and TOTP
   sign-in; Lambda triggers; the `/oauth2/*`, `/login` and JWKS endpoints. Tokens are RS256 and
@@ -59,12 +69,34 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Changed
 
+- IBM COS `list_buckets_extended` honours `prefix`, `marker` and `max-keys`; bucket lists are sorted
+  by name.
+- OCI buckets check `If-Match`, names and paging, and return approximate counts; renaming and the
+  public, archive and auto-tiering settings are refused. Vault secret lists filter and page.
+- Secret Manager secrets now expire at `expireTime`/`ttl`; `replication` is refused for regional
+  secrets; `rotation`, `topics`, list filters and a patch without
+  `updateMask` are refused instead of ignored.
+- Azure SQL databases now need an existing server, keep their `databaseId` across updates, and
+  refuse `createMode` and `elasticPoolId`.
+- Azure resource and resource group lists honour `$filter` (`eq` terms on name, location, resource
+  type, group and tags) and `$top`; other filters are refused instead of ignored.
+- Azure Queue and Table service properties and stored access policies are now kept (up to five
+  policies) instead of being ignored.
+- SNS topics behave as in AWS: creating one again returns it (or fails if its attributes or
+  tags differ), names are validated, deleting a missing topic succeeds, `ListTopics` pages at
+  100 and subscription counts are real. Secrets Manager rejects a malformed resource policy and
+  `GetResourcePolicy` returns the secret's ARN and name.
+- `POST /_mcle/clock/advance` with a non-zero `ms` now answers `409` when the instance uses the
+  real clock, instead of `200` without advancing. `{"ms": 0}` still reads the time.
 - Azure access tokens and Google ID tokens are now RS256-signed (they were `alg: none`). Claims
   are unchanged. Entra serves the keys at `/{tenant}/discovery/v2.0/keys`; Google's are at
   `/oauth2/v3/certs`. Keys are generated on first use and do not survive a restart.
 
 These are stricter under `--iam enforce`:
 
+- Cloud Storage `objects.copy`, `rewrite` and `compose` are judged on the destination object's
+  name and need `storage.objects.create` there and `storage.objects.get` on each source. They
+  were judged on the project, and reading the source was not checked.
 - `iam:PassRole` is checked for roles nested in a request: ECS `RunTask` and `StartTask`
   overrides, EventBridge `PutTargets`, EC2 instance profiles (`RunInstances`, launch templates,
   profile associations) and the roles named by AppConfig monitors, Auto Scaling lifecycle hooks,
@@ -81,6 +113,26 @@ These are stricter under `--iam enforce`:
 
 ### Fixed
 
+- Deleting an Azure blob container, storage account or resource group through the control plane
+  now deletes its blobs, which used to reappear in a container of the same name.
+- SNS answers `AuthorizationError`, not `AccessDenied`, when IAM denies a request.
+- Azure Event Grid: putting an existing topic or event subscription again answers 201, which the
+  SDKs require.
+- Cloud Storage `buckets.delete` honours `ifMetagenerationMatch` and `ifMetagenerationNotMatch`.
+- Unsigned Google requests under `/v1/organizations` and `/v1/folders` (and their `v2`, `v3`
+  forms) are no longer treated as S3 requests.
+- Under `--iam enforce`, the SES v1 template operations now need `Resource: "*"`, as in AWS,
+  including `GetTemplate`, `DeleteTemplate` and `TestRenderTemplate`.
+- Event Grid topic names are unique per region: a second topic of the same name in a region is
+  refused, and publishing reaches the topic of the region in the host name.
+- Azure name availability checks now answer for SQL servers, Redis, Service Bus, PostgreSQL
+  flexible servers and API Management.
+- ECR `DescribeRepositories` now honours `repositoryNames` and returns
+  `RepositoryNotFoundException` for an unknown one.
+- A Lambda SQS event source mapping now reads its queue as the function's execution role instead
+  of anonymously, so `--iam enforce` applies to it. `LastProcessingResult` reports a failure.
+- AWS tag calls made with the ARN of another region or account now fail as not found instead of
+  changing the local resource of the same name.
 - Request logs, explain output and fault rules see the resource of an operation that hands over a
   role, not a `passing …` string.
 - An S3 key holding `|` is judged as that key.

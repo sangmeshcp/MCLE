@@ -107,14 +107,14 @@ resource = "scope"
 [ops.GetTemplate]
 custom = true
 level = "L2"
-resource = "template:arn:aws:ses:{region}:{account}:template/{TemplateName}"
+resource = "scope"
 
 [ops.DeleteTemplate]
 custom = true
 level = "L2"
-resource = "template:arn:aws:ses:{region}:{account}:template/{TemplateName}"
+resource = "scope"
 
 [ops.TestRenderTemplate]
 custom = true
 level = "L2"
-resource = "template:arn:aws:ses:{region}:{account}:template/{TemplateName}"
+resource = "scope"

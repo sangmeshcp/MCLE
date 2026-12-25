@@ -3,7 +3,7 @@ cloud = "azure"
 name = "arm"
 display = "Resource Manager (generic ARM)"
 tier = "T0"
-engines = ["crud", "stack"]
+engines = ["crud", "object", "stack"]
 owners = ["@mcle/azure"]
 facade = "custom"
 protocol = "arm"
@@ -28,44 +28,58 @@ custom = true
 [ops.Subscriptions_Get]
 custom = true
 [ops.Providers_List]
+level = "L2"
 custom = true
 [ops.Providers_Get]
 custom = true
 [ops.Providers_Register]
 custom = true
 [ops.ResourceGroups_List]
+level = "L2"
 custom = true
 [ops.ResourceGroups_CreateOrUpdate]
+level = "L2"
 custom = true
 [ops.ResourceGroups_Get]
+level = "L2"
 custom = true
 [ops.ResourceGroups_CheckExistence]
+level = "L2"
 custom = true
 [ops.ResourceGroups_Update]
+level = "L2"
 custom = true
 [ops.ResourceGroups_Delete]
+level = "L2"
 custom = true
 [ops.Resources_ListByResourceGroup]
+level = "L2"
 custom = true
 [ops.Resources_List]
+level = "L2"
 custom = true
 [ops.Resources_CreateOrUpdate]
+level = "L2"
 custom = true
 resource = "template:/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourcePath}"
 path = "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{resourcePath+}"
 [ops.Resources_Get]
+level = "L2"
 custom = true
 resource = "template:/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourcePath}"
 path = "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{resourcePath+}"
 [ops.Resources_CheckExistence]
+level = "L2"
 custom = true
 resource = "template:/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourcePath}"
 path = "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{resourcePath+}"
 [ops.Resources_Update]
+level = "L2"
 custom = true
 resource = "template:/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourcePath}"
 path = "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{resourcePath+}"
 [ops.Resources_Delete]
+level = "L2"
 custom = true
 resource = "template:/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourcePath}"
 path = "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{resourcePath+}"

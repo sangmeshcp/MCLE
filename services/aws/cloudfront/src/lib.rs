@@ -715,7 +715,7 @@ impl CloudFront {
                         .any(|r| r.body["Id"] == id)
             })
             .unwrap_or(false);
-        if !exists {
+        if !exists || mcle_cloud_aws::foreign_arn(&ctx.scope, &arn) {
             return Err(err(
                 404,
                 "NoSuchResource",

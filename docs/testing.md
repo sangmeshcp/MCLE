@@ -149,7 +149,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: sangmeshcp/MCLE/action@main
         with:
-          version: v0.1.0
+          version: v0.2.0
       - run: pytest tests/
       - uses: sangmeshcp/MCLE/action/report@main
         if: always()
@@ -177,7 +177,7 @@ which you can also use in any other shell-based CI:
 
 ```sh
 curl -fsSLO https://raw.githubusercontent.com/sangmeshcp/MCLE/main/integrations/mcle-ci.sh
-MCLE_CI_VERSION=v0.1.0 sh mcle-ci.sh start
+MCLE_CI_VERSION=v0.2.0 sh mcle-ci.sh start
 . .mcle-ci/env.sh
 pytest tests/
 MCLE_CI_STRICT=L1 sh mcle-ci.sh report mcle-report   # exit code 10 on coverage gaps
@@ -188,7 +188,7 @@ sh mcle-ci.sh stop
 |---|---|
 | GitLab CI | [`integrations/gitlab/mcle.gitlab-ci.yml`](https://github.com/sangmeshcp/MCLE/blob/main/integrations/gitlab/mcle.gitlab-ci.yml): `include:` it and `extends:` `.mcle-service` or `.mcle-binary`. |
 | CircleCI | [`integrations/circleci`](https://github.com/sangmeshcp/MCLE/tree/main/integrations/circleci): orb source (paste it into your config; it is not in the orb registry) and a secondary-container example. |
-| Buildkite | [`integrations/buildkite`](https://github.com/sangmeshcp/MCLE/tree/main/integrations/buildkite): a plugin to vendor. Copy the directory to `.buildkite/plugins/mcle` and add `plugins: [{ ./.buildkite/plugins/mcle: { version: v0.1.0 } }]` to a command step. |
+| Buildkite | [`integrations/buildkite`](https://github.com/sangmeshcp/MCLE/tree/main/integrations/buildkite): a plugin to vendor. Copy the directory to `.buildkite/plugins/mcle` and add `plugins: [{ ./.buildkite/plugins/mcle: { version: v0.2.0 } }]` to a command step. |
 
 To run MCLE as a service container yourself, use the image with `--public-host` set to the
 service alias ([Installation](installation.md#container-image)). A job can fetch its client

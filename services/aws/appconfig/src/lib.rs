@@ -436,7 +436,12 @@ impl AppConfig {
     }
 
     fn tag_target(&self, ctx: &RequestContext, arn: &str) -> Result<CrudRecord, CloudError> {
-        let path = arn.splitn(6, ':').nth(5).unwrap_or_default();
+        // A foreign ARN has no path, so it finds nothing below.
+        let path = arn
+            .splitn(6, ':')
+            .nth(5)
+            .filter(|_| !mcle_cloud_aws::foreign_arn(&ctx.scope, arn))
+            .unwrap_or_default();
         let parts: Vec<&str> = path.split('/').collect();
         let base = Self::base(ctx);
         let found = match parts.as_slice() {

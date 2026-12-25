@@ -133,6 +133,17 @@ jobs:
         with:
           go-version: stable
           cache: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "11"
+          cache: maven
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: "8.0.x"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
       - run: cargo xtask dist --target x86_64-unknown-linux-musl --out dist
       - run: docker build --build-arg TARGETOS=linux --build-arg TARGETARCH=amd64 -t mcle:ci .
       - run: pip install -r tests/sdk/requirements.txt "./integrations/python[testcontainers]"
@@ -143,6 +154,60 @@ jobs:
         working-directory: integrations/go/testcontainers
         env:
           MCLE_IMAGE: mcle:ci
+      # -Dtest skips the library's own tests, which testlibs-other-languages runs.
+      - name: Java Testcontainers
+        run: >-
+          mvn -B -ntp -f integrations/java/pom.xml verify
+          -Dtest=McleContainerTest -Dsurefire.failIfNoSpecifiedTests=false
+        env:
+          MCLE_IMAGE: mcle:ci
+      - name: .NET Testcontainers
+        run: |
+          dotnet restore --locked-mode integrations/dotnet/Mcle.Testing.Testcontainers.Tests
+          dotnet test --no-restore integrations/dotnet/Mcle.Testing.Testcontainers.Tests
+        env:
+          MCLE_IMAGE: mcle:ci
+      - name: Node Testcontainers
+        run: |
+          npm ci --prefix integrations/node
+          cd integrations/node/testcontainers
+          npm ci
+          npm test
+        env:
+          MCLE_IMAGE: mcle:ci
+
+  # The Java, .NET and Node test libraries, against a built binary.
+  testlibs-other-languages:
+    runs-on: ubuntu-latest
+    env:
+      MCLE_BIN: ${{ github.workspace }}/target/debug/mcle
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "11"
+          cache: maven
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: "8.0.x"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - run: cargo build -p mcle-cli
+      - name: Java tests
+        run: mvn -B -ntp -f integrations/java/pom.xml verify
+      - name: .NET tests
+        run: |
+          dotnet restore --locked-mode integrations/dotnet/Mcle.Testing.Tests
+          dotnet test --no-restore integrations/dotnet/Mcle.Testing.Tests
+      - name: Node tests
+        working-directory: integrations/node
+        run: |
+          npm ci
+          npm test
 
   # Database and cache data planes against real containers (opt-in sidecars; core jobs stay
   # hermetic).

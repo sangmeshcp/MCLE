@@ -126,6 +126,12 @@ static RULES: &[DetectionRule] = &[
     DetectionRule::HostSuffix(".cloudfunctions.net"),
     DetectionRule::Header("x-goog-api-client"),
     DetectionRule::PathPrefix("/v1/projects/"),
+    DetectionRule::PathPrefix("/v1/organizations"),
+    DetectionRule::PathPrefix("/v2/organizations"),
+    DetectionRule::PathPrefix("/v3/organizations"),
+    DetectionRule::PathPrefix("/v1/folders"),
+    DetectionRule::PathPrefix("/v2/folders"),
+    DetectionRule::PathPrefix("/v3/folders"),
     DetectionRule::PathPrefix("/v1beta1/projects/"),
     DetectionRule::PathPrefix("/v2/projects/"),
     DetectionRule::PathPrefix("/v3/projects/"),
@@ -450,7 +456,9 @@ impl CloudAdapter for GcpAdapter {
             ("GCE_METADATA_IP".into(), hostport.clone()),
             ("PUBSUB_EMULATOR_HOST".into(), hostport.clone()),
             ("FIRESTORE_EMULATOR_HOST".into(), hostport.clone()),
-            ("DATASTORE_EMULATOR_HOST".into(), hostport),
+            ("DATASTORE_EMULATOR_HOST".into(), hostport.clone()),
+            // The Go Storage client in gRPC mode reads this one.
+            ("STORAGE_EMULATOR_HOST_GRPC".into(), hostport),
             (
                 "CLOUDSDK_API_ENDPOINT_OVERRIDES_SECRETMANAGER".into(),
                 format!("{base_url}/"),

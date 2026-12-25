@@ -13,8 +13,6 @@ use mcle_sdk::{
 use serde_json::{json, Map, Value};
 use std::sync::Arc;
 
-static KINDS: [Kind; 1] = [SECRET];
-
 /// Key Management records this service checks secrets against.
 static VAULT: Kind = Kind::new("Vault", "Vaults", "vaultId", "vault", "ACTIVE");
 static KEY: Kind = Kind::new("Key", "Keys", "keyId", "key", "ENABLED");
@@ -122,6 +120,61 @@ impl Vault {
         Ok(OpOutput::empty(200))
     }
 
+    fn list_secrets(&self, ctx: &RequestContext, input: &OpInput) -> Result<OpOutput, CloudError> {
+        let bad = |m: &str| CloudError::invalid(m).with_code("InvalidParameter");
+        let compartment = input
+            .query("compartmentId")
+            .filter(|c| !c.is_empty())
+            .ok_or_else(|| bad("compartmentId is required").with_code("MissingParameter"))?;
+        let number = |name: &str| match input.query(name) {
+            None => Ok(None),
+            Some(v) => v
+                .parse::<usize>()
+                .map(Some)
+                .map_err(|_| bad(&format!("Invalid {name}: {v}"))),
+        };
+        let (limit, skip) = (number("limit")?, number("page")?.unwrap_or(0));
+        if limit == Some(0) {
+            return Err(bad("limit must be at least 1"));
+        }
+        // Lets due deletions take effect first.
+        self.s.all(ctx);
+        let mut all = self.s.ocids.all(ctx, &SECRET, Some(compartment));
+        all.retain(|s| {
+            [
+                ("name", "secretName"),
+                ("vaultId", "vaultId"),
+                ("lifecycleState", "lifecycleState"),
+            ]
+            .iter()
+            .all(|(q, field)| input.query(q).is_none_or(|want| s[*field] == want))
+        });
+        let by_name = input.query("sortBy") == Some("NAME");
+        let key = |s: &Value| {
+            let field = if by_name { "secretName" } else { "timeCreated" };
+            s[field].as_str().unwrap_or_default().to_string()
+        };
+        all.sort_by_key(&key);
+        // OCI lists by time newest first and by name from A.
+        let descending = input.query("sortOrder").map_or(!by_name, |o| o == "DESC");
+        if descending {
+            all.reverse();
+        }
+        let total = all.len();
+        let items: Vec<Value> = all
+            .into_iter()
+            .skip(skip)
+            .take(limit.unwrap_or(usize::MAX))
+            .collect();
+        let end = skip.saturating_add(items.len());
+        let out = OpOutput::json(Value::Array(items));
+        Ok(if limit.is_some() && end < total {
+            out.with_header("opc-next-page", end.to_string())
+        } else {
+            out
+        })
+    }
+
     fn handle(
         &self,
         ctx: &RequestContext,
@@ -162,13 +215,7 @@ impl Vault {
                 self.s.schedule_version_deletion(ctx, secret, number, at)?;
                 Ok(OpOutput::empty(200))
             }
-            "ListSecrets" => {
-                self.s.all(ctx);
-                self.s
-                    .ocids
-                    .serve(ctx, &KINDS, op, input, &fill)
-                    .unwrap_or_else(|| Err(CloudError::not_implemented("vault", op)))
-            }
+            "ListSecrets" => self.list_secrets(ctx, input),
             _ => Err(CloudError::not_implemented("vault", op)),
         }
     }

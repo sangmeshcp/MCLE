@@ -178,3 +178,7 @@ level = "L2"
 [ops.Policy_Delete]
 custom = true
 level = "L2"
+
+[ops.ApiManagementService_CheckNameAvailability]
+custom = true
+level = "L2"

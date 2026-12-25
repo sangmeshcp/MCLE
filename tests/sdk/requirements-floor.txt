@@ -31,6 +31,7 @@ azure-cosmos==4.7.0
 azure-eventgrid==4.20.0
 azure-mgmt-eventgrid==10.2.0
 azure-keyvault-keys==4.10.0
+azure-keyvault-certificates==4.10.0
 google-cloud-kms==3.6.0
 keyprotect==3.0.1
 azure-appconfiguration==1.7.0

@@ -242,7 +242,7 @@ def test_untag_permissions_under_enforce():
             def denied():
                 with pytest.raises(ClientError) as e:
                     untag(user)
-                assert e.value.response["Error"]["Code"].startswith("AccessDenied"), e.value
+                assert e.value.response["Error"]["Code"].startswith(("AccessDenied", "AuthorizationError")), e.value
                 assert read() == ["a", "b"], action
 
             allow(arn + "-sibling")

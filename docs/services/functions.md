@@ -11,6 +11,11 @@ runtimes with a `bootstrap` executable. No container engine is needed.
 | IBM Code Engine | Inline code or a zip | The function's `codeengine.appdomain.cloud` URL |
 | OCI Functions | Image reference (not run), or a pre-built function with a `data:` URL as its source | `InvokeFunction` runs `data:` URL sources; for images it returns the request body |
 
+A Lambda SQS event source mapping receives and deletes messages as the function's execution
+role, so under `--iam enforce` the role needs `sqs:ReceiveMessage` and `sqs:DeleteMessage` on the
+queue. When it does not, messages stay in the queue and the mapping's `LastProcessingResult`
+says why.
+
 To reach a function's own hostname, route it to MCLE (for example with `mcle tf`'s proxy or
 the [DNS server](networking.md#dns)), or send the request to MCLE with the hostname in the
 `Host` header.

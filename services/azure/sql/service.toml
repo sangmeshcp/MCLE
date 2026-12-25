@@ -79,20 +79,26 @@ level = "L2"
 crud = "server:list"
 level = "L2"
 [ops.Servers_CheckNameAvailability]
-level = "L0"
+custom = true
+level = "L2"
 [ops.Servers_ImportDatabase]
 level = "L0"
 [ops.Servers_RefreshStatus]
 level = "L0"
 [ops.Databases_CreateOrUpdate]
+level = "L2"
 crud = "database:upsert"
 [ops.Databases_Get]
+level = "L2"
 crud = "database:read"
 [ops.Databases_Update]
+level = "L2"
 crud = "database:update"
 [ops.Databases_Delete]
+level = "L2"
 crud = "database:delete"
 [ops.Databases_ListByServer]
+level = "L2"
 crud = "database:list"
 [ops.Databases_Pause]
 custom = true

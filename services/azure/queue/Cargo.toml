@@ -7,6 +7,7 @@ publish.workspace = true
 
 [dependencies]
 async-trait.workspace = true
+mcle-cloud-azure.workspace = true
 mcle-engine-crud.workspace = true
 mcle-engine-queue.workspace = true
 mcle-sdk.workspace = true

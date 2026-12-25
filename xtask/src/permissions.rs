@@ -35,9 +35,19 @@ pub fn check(entry: &ServiceEntry, resolved: &Resolved) -> Result<Vec<String>> {
             shapes.extend(doc["shapes"].as_object().cloned().unwrap_or_default());
         }
     }
+    let discovery: Value = if api.format == "discovery" {
+        let text = std::fs::read_to_string(root().join(&api.spec))
+            .with_context(|| format!("reading spec {}", api.spec))?;
+        serde_json::from_str(&text)?
+    } else {
+        Value::Null
+    };
     let mut errors = Vec::new();
     for op in declaring {
-        let input = input_of(&shapes, &op.name);
+        let input = match method_of(&discovery, &op.name) {
+            Some(method) => Some(Input::Discovery(&discovery, method)),
+            None => input_of(&shapes, &op.name).map(Input::Smithy),
+        };
         if op.iam_action.starts_with("none:") {
             errors.push(format!("{}: `permissions` with no iam_action", op.name));
         }
@@ -58,13 +68,68 @@ fn input_of<'a>(shapes: &'a Map<String, Value>, op: &str) -> Option<&'a str> {
         .and_then(|(_, s)| s["input"]["target"].as_str())
 }
 
+/// What an operation's request is described by.
+#[derive(Clone, Copy)]
+enum Input<'a> {
+    Smithy(&'a str),
+    /// The document and the method in it.
+    Discovery(&'a Value, &'a Value),
+}
+
+/// The Discovery method whose id is `<api>.<op>`.
+fn method_of<'a>(resource: &'a Value, op: &str) -> Option<&'a Value> {
+    let own = resource["methods"]
+        .as_object()
+        .into_iter()
+        .flatten()
+        .find(|(_, m)| {
+            let id = m["id"].as_str().and_then(|id| id.split_once('.'));
+            id.is_some_and(|(_, id)| id == op)
+        });
+    own.map(|(_, m)| m).or_else(|| {
+        let nested = resource["resources"].as_object()?;
+        nested.values().find_map(|r| method_of(r, op))
+    })
+}
+
+/// A parameter, or a member of the request body; `[]` steps into an array.
+fn discovery_path(document: &Value, method: &Value, key: &str) -> Result<(), String> {
+    if method["parameters"][key].is_object() {
+        return Ok(());
+    }
+    let mut at = &method["request"];
+    for segment in key.split('.') {
+        let name = segment.trim_end_matches("[]");
+        if let Some(schema) = at["$ref"].as_str() {
+            at = &document["schemas"][schema];
+        }
+        at = &at["properties"][name];
+        for _ in 0..(segment.len() - name.len()) / 2 {
+            at = &at["items"];
+        }
+        if at.is_null() {
+            return Err(format!("`{key}`: no `{segment}` in the request"));
+        }
+    }
+    match at["type"].as_str() {
+        Some("string") => Ok(()),
+        _ => Err(format!("`{key}` is not a string")),
+    }
+}
+
 fn permission(
     shapes: &Map<String, Value>,
-    input: Option<&str>,
+    input: Option<Input<'_>>,
     protocol: &str,
     p: &ResolvedPermission,
 ) -> Result<(), String> {
-    if !matches!(p.action.split_once(':'), Some((s, a)) if !s.is_empty() && !a.is_empty()) {
+    // Google Cloud permissions are `service.resource.verb`.
+    let google = matches!(input, Some(Input::Discovery(..)))
+        && p.action.split('.').count() > 2
+        && p.action.split('.').all(|s| !s.is_empty());
+    if !google
+        && !matches!(p.action.split_once(':'), Some((s, a)) if !s.is_empty() && !a.is_empty())
+    {
         return Err("the action is not `service:Action`".into());
     }
     if !["always", "if-sent", "deny-only"].contains(&p.check.as_str()) {
@@ -101,8 +166,10 @@ fn permission(
             }
             fan = Some(this);
         }
-        let input = input.ok_or("paths can only be checked against a smithy spec")?;
-        path(shapes, input, protocol, key)?;
+        match input.ok_or("paths can only be checked against a smithy or Discovery spec")? {
+            Input::Smithy(input) => path(shapes, input, protocol, key)?,
+            Input::Discovery(document, method) => discovery_path(document, method, key)?,
+        }
     }
     Ok(())
 }
@@ -231,5 +298,23 @@ mod tests {
         assert!(ok("Role").is_err() && ok("Targets.Arn").is_err());
         assert!(ok("Targets[].Nope").is_err() && ok("Count").is_err());
         assert!(path(shapes, "a#In", "awsJson1_1", "Role").is_ok());
+    }
+    #[test]
+    fn discovery_paths_resolve_against_parameters_and_the_request() {
+        let document = json!({
+            "resources": {"objects": {"methods": {"compose": {
+                "id": "storage.objects.compose",
+                "parameters": {"destinationBucket": {"type": "string"}},
+                "request": {"$ref": "ComposeRequest"}
+            }}}},
+            "schemas": {"ComposeRequest": {"properties": {"sourceObjects": {
+                "type": "array", "items": {"properties": {"name": {"type": "string"}}}
+            }}}}
+        });
+        let method = method_of(&document, "objects.compose").unwrap();
+        let ok = |p| discovery_path(&document, method, p);
+        assert!(ok("destinationBucket").is_ok() && ok("sourceObjects[].name").is_ok());
+        assert!(ok("sourceObjects.name").is_err() && ok("sourceObjects[].nope").is_err());
+        assert!(method_of(&document, "objects.copy").is_none());
     }
 }
