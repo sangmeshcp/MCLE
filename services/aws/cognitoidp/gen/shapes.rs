@@ -266,6 +266,8 @@ pub struct AdminRemoveUserFromGroupRequest {
 pub struct AdminResetUserPasswordRequest {
     #[serde(rename = "ClientMetadata", skip_serializing_if = "Option::is_none")]
     pub client_metadata: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "MessageAction", skip_serializing_if = "Option::is_none")]
+    pub message_action: Option<String>,
     #[serde(rename = "UserPoolId", skip_serializing_if = "Option::is_none")]
     pub user_pool_id: Option<String>,
     #[serde(rename = "Username", skip_serializing_if = "Option::is_none")]

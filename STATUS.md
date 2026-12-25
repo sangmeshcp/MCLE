@@ -23,7 +23,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [CloudFront](#aws-cloudfront) | T1 | custom | 167 | 112 | 0 | 55 | 0 | 167/167 |
 | aws | [CloudWatch](#aws-cloudwatch) | T0 | custom | 59 | 44 | 0 | 15 | 0 | 59/59 |
 | aws | [Cognito identity pools](#aws-cognitoidentity) | T1 | custom | 23 | 14 | 0 | 9 | 0 | 23/23 |
-| aws | [Cognito user pools](#aws-cognitoidp) | T1 | custom | 162 | 93 | 0 | 69 | 0 | 162/162 |
+| aws | [Cognito user pools](#aws-cognitoidp) | T1 | custom | 169 | 100 | 0 | 69 | 0 | 169/169 |
 | aws | [DynamoDB Accelerator](#aws-dax) | T2 | custom | 21 | 0 | 1 | 20 | 0 | 21/21 |
 | aws | [DynamoDB](#aws-dynamodb) | T0 | custom | 62 | 40 | 0 | 22 | 0 | 62/62 |
 | aws | [DynamoDB Streams](#aws-dynamodbstreams) | T0 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
@@ -1210,7 +1210,7 @@ Cognito identity pools — `mcle-svc-aws-cognitoidentity` — spec `specs/aws/ap
 
 ### aws-cognitoidp
 
-Cognito user pools — `mcle-svc-aws-cognitoidp` — spec `specs/aws/api/cognitoidp.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2016-04-18), protocol `awsJson1_1`
+Cognito user pools — `mcle-svc-aws-cognitoidp` — spec `specs/aws/api/cognitoidp.json` (smithy, aws/api-models-aws@2db75858fb106a3570a7f936172e785c7b2f12c1 @ 2016-04-18), protocol `awsJson1_1`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -1246,7 +1246,9 @@ Cognito user pools — `mcle-svc-aws-cognitoidp` — spec `specs/aws/api/cognito
 | `AdminUpdateDeviceStatus` | L0 | — | `cognito-idp:AdminUpdateDeviceStatus` | — | none | control |
 | `AdminUpdateUserAttributes` | L2 | ✔ | `cognito-idp:AdminUpdateUserAttributes` | custom | none | control |
 | `AdminUserGlobalSignOut` | L2 | ✔ | `cognito-idp:AdminUserGlobalSignOut` | custom | none | control |
+| `AssociateManagedLoginBranding` | L0 | — | `cognito-idp:AssociateManagedLoginBranding` | — | none | control |
 | `AssociateSoftwareToken` | L2 | ✔ | `none:access-token` | custom | none | control |
+| `AssociateTerms` | L0 | — | `cognito-idp:AssociateTerms` | — | none | control |
 | `Authorize` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 | `CancelPointInTimeRecovery` | L0 | — | `cognito-idp:CancelPointInTimeRecovery` | — | none | control |
 | `ChangePassword` | L2 | ✔ | `none:access-token` | custom | none | control |
@@ -1292,6 +1294,8 @@ Cognito user pools — `mcle-svc-aws-cognitoidp` — spec `specs/aws/api/cognito
 | `DescribeUserPool` | L2 | ✔ | `cognito-idp:DescribeUserPool` | custom | none | control |
 | `DescribeUserPoolClient` | L2 | ✔ | `cognito-idp:DescribeUserPoolClient` | custom | none | control |
 | `DescribeUserPoolDomain` | L2 | ✔ | `cognito-idp:DescribeUserPoolDomain` | custom | none | control |
+| `DisassociateManagedLoginBranding` | L0 | — | `cognito-idp:DisassociateManagedLoginBranding` | — | none | control |
+| `DisassociateTerms` | L0 | — | `cognito-idp:DisassociateTerms` | — | none | control |
 | `ForgetDevice` | L0 | — | `cognito-idp:ForgetDevice` | — | none | control |
 | `ForgotPassword` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 | `GetCSVHeader` | L0 | — | `cognito-idp:GetCSVHeader` | — | none | control |
@@ -1320,10 +1324,13 @@ Cognito user pools — `mcle-svc-aws-cognitoidp` — spec `specs/aws/api/cognito
 | `ListDevices` | L0 | — | `cognito-idp:ListDevices` | — | none | control |
 | `ListGroups` | L2 | ✔ | `cognito-idp:ListGroups` | custom | none | control |
 | `ListIdentityProviders` | L0 | — | `cognito-idp:ListIdentityProviders` | — | none | control |
+| `ListManagedLoginBrandingAssociations` | L0 | — | `cognito-idp:ListManagedLoginBrandingAssociations` | — | none | control |
+| `ListManagedLoginBrandings` | L0 | — | `cognito-idp:ListManagedLoginBrandings` | — | none | control |
 | `ListPointInTimeRecoveries` | L0 | — | `cognito-idp:ListPointInTimeRecoveries` | — | none | control |
 | `ListResourceServers` | L2 | ✔ | `cognito-idp:ListResourceServers` | custom | none | control |
 | `ListTagsForResource` | L0 | — | `cognito-idp:ListTagsForResource` | — | none | control |
 | `ListTerms` | L0 | — | `cognito-idp:ListTerms` | — | none | control |
+| `ListTermsAssociations` | L0 | — | `cognito-idp:ListTermsAssociations` | — | none | control |
 | `ListUserImportJobs` | L0 | — | `cognito-idp:ListUserImportJobs` | — | none | control |
 | `ListUserPoolClientSecrets` | L0 | — | `cognito-idp:ListUserPoolClientSecrets` | — | none | control |
 | `ListUserPoolClients` | L2 | ✔ | `cognito-idp:ListUserPoolClients` | custom | none | control |
@@ -9989,7 +9996,7 @@ Service Usage — `mcle-svc-gcp-serviceusage` — spec `specs/gcp/api/serviceusa
 
 ### gcp-sql
 
-Cloud SQL — `mcle-svc-gcp-sql` — spec `specs/gcp/api/sqladmin.v1beta4.json` (discovery, googleapis/google-api-go-client@630c9a7a1cf641faa51c4fc59c4117752d54ef04 (sqladmin/v1beta4) @ v1beta4), protocol `gcpRest`
+Cloud SQL — `mcle-svc-gcp-sql` — spec `specs/gcp/api/sqladmin.v1beta4.json` (discovery, googleapis/google-api-go-client@e0f566e061fdf8ff5063e01b4aee31e142d91ab1 (sqladmin/v1beta4) @ v1beta4), protocol `gcpRest`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|

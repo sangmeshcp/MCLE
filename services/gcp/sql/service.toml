@@ -8,7 +8,7 @@ owners = ["@mcle/gcp"]
 facade = "custom"
 
 [service.api]
-source = "googleapis/google-api-go-client@630c9a7a1cf641faa51c4fc59c4117752d54ef04 (sqladmin/v1beta4)"
+source = "googleapis/google-api-go-client@e0f566e061fdf8ff5063e01b4aee31e142d91ab1 (sqladmin/v1beta4)"
 format = "discovery"
 spec = "specs/gcp/api/sqladmin.v1beta4.json"
 version = "v1beta4"
