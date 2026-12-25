@@ -734,6 +734,28 @@ async fn an_accepted_cancel_always_rolls_back() {
     }
 }
 
+/// The run that ends one operation must not take part in the next, which would make each of its
+/// calls twice.
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+async fn an_update_right_after_an_operation_has_one_run() {
+    for i in 0..300 {
+        let r = rig();
+        r.engine
+            .create(&r.sb, new("s", chain("1", "1", "1")), OnFailure::Rollback)
+            .unwrap();
+        while r.engine.get(&r.sb, "stack/s").unwrap().status.in_progress() {
+            std::hint::spin_loop();
+        }
+        r.world.take_log();
+        let mut next = chain("1", "1", "1");
+        next["resources"]["d"] = json!({"props": {"name": "1", "wait": true}});
+        r.engine.update(&r.sb, "stack/s", up(next)).unwrap();
+        let s = r.settled("s").await;
+        assert_eq!(s.status, StackStatus::UpdateComplete, "run {i}");
+        assert_eq!(r.world.take_log(), ["create d", "ready d"], "run {i}");
+    }
+}
+
 #[tokio::test]
 async fn stacks_cannot_multiply_past_the_quota() {
     let r = rig();

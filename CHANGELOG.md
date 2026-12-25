@@ -172,6 +172,8 @@ These are stricter under `--iam enforce`:
 
 ### Fixed
 
+- CloudFormation: a stack update started just as the previous operation finished could run twice, and a
+  cancelled one could then leave a new resource behind.
 - Zip files MCLE writes (CloudFormation inline code) now carry correct checksums.
 - The Google metadata server answers `universe/universe-domain`, which older `google-auth` versions
   need before a BigQuery call.

@@ -514,7 +514,7 @@ impl StackEngine {
         s.seq += 1;
         self.put_new(sb, &s)?;
         drop(g);
-        self.spawn(sb, &s.id);
+        self.spawn(sb, &s.id, s.seq);
         Ok(s)
     }
 
@@ -590,7 +590,7 @@ impl StackEngine {
         s.seq += 1;
         self.put_new(sb, &s)?;
         drop(g);
-        self.spawn(sb, id);
+        self.spawn(sb, id, s.seq);
         Ok(s)
     }
 
@@ -645,7 +645,7 @@ impl StackEngine {
         s.seq += 1;
         self.put_new(sb, &s)?;
         drop(g);
-        self.spawn(sb, id);
+        self.spawn(sb, id, s.seq);
         Ok(())
     }
 
@@ -696,7 +696,7 @@ impl StackEngine {
         s.seq += 1;
         self.put_new(sb, &s)?;
         drop(g);
-        self.spawn(sb, id);
+        self.spawn(sb, id, s.seq);
         Ok(())
     }
 
@@ -799,18 +799,18 @@ impl StackEngine {
         }
     }
 
-    fn spawn(self: &Arc<Self>, sb: &SandboxId, id: &str) {
+    fn spawn(self: &Arc<Self>, sb: &SandboxId, id: &str, seq: u64) {
         let mut running = lock(&self.running);
-        self.spawn_run(&mut running, sb.clone(), id.to_string());
+        self.spawn_run(&mut running, sb.clone(), id.to_string(), seq);
     }
 
     /// The lock on `running` keeps the run from removing itself before it is entered.
-    fn spawn_run(self: &Arc<Self>, running: &mut Runs, sb: SandboxId, id: String) {
+    fn spawn_run(self: &Arc<Self>, running: &mut Runs, sb: SandboxId, id: String, seq: u64) {
         let run = self.runs.fetch_add(1, std::sync::atomic::Ordering::SeqCst) + 1;
         let engine = self.clone();
         let key = (sb.clone(), id.clone());
         let task = tokio::spawn(async move {
-            engine.drive(&sb, &id).await;
+            engine.drive(&sb, &id, seq).await;
             let mut g = lock(&engine.running);
             let key = (sb, id);
             if g.get(&key).is_some_and(|(r, _)| *r == run) {
@@ -840,7 +840,7 @@ impl StackEngine {
             }
             let mut running = lock(&self.running);
             if !running.contains_key(&(sb.clone(), s.id.clone())) {
-                self.spawn_run(&mut running, sb.clone(), s.id);
+                self.spawn_run(&mut running, sb.clone(), s.id, s.seq);
             }
         }
     }
@@ -856,13 +856,15 @@ impl StackEngine {
         }
     }
 
-    async fn drive(self: &Arc<Self>, sb: &SandboxId, id: &str) {
+    /// Drives the operation whose last write was `seq`. One that began since has a run of its
+    /// own, and two would make the same calls.
+    async fn drive(self: &Arc<Self>, sb: &SandboxId, id: &str, mut seq: u64) {
         use StackStatus::*;
         loop {
             let Some(mut s) = self.get(sb, id) else {
                 return;
             };
-            if !s.status.in_progress() {
+            if s.seq != seq || !s.status.in_progress() {
                 return;
             }
             let template = match self.template(sb, &s) {
@@ -893,6 +895,7 @@ impl StackEngine {
             if !went {
                 return;
             }
+            seq = s.seq;
         }
     }
 
