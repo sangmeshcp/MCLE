@@ -200,6 +200,13 @@ fn role_permissions(role: &str) -> Option<&'static [&'static str]> {
         "roles/aiplatform.user" => &["aiplatform.endpoints.predict"],
         "roles/secretmanager.admin" => &["secretmanager.*"],
         "roles/secretmanager.secretAccessor" => &["secretmanager.versions.access"],
+        "roles/parametermanager.parameterAccessor" => &[
+            "parametermanager.parameters.get",
+            "parametermanager.parameters.list",
+            "parametermanager.parameterVersions.get",
+            "parametermanager.parameterVersions.list",
+            "parametermanager.parameterVersions.render",
+        ],
         "roles/secretmanager.viewer" => &[
             "secretmanager.secrets.get",
             "secretmanager.secrets.list",
@@ -898,6 +905,23 @@ fn evaluated_name(host: &Host, sb: &SandboxId, named: Option<&str>, project: &st
     }
 }
 
+/// A project addressed by its number, renamed to the id its policy is set on.
+fn by_project_id(host: &Host, sb: &SandboxId, resource: String) -> String {
+    let Some(rest) = resource.strip_prefix("projects/") else {
+        return resource;
+    };
+    let (project, tail) = rest.find('/').map_or((rest, ""), |at| rest.split_at(at));
+    if project.is_empty() || !project.bytes().all(|b| b.is_ascii_digit()) {
+        return resource;
+    }
+    store(host)
+        .list(sb, "projects/")
+        .into_iter()
+        .filter_map(|(name, _)| name.strip_prefix("projects/").map(str::to_string))
+        .find(|id| !id.contains('/') && crate::project_number(id) == project)
+        .map_or(resource.clone(), |id| format!("projects/{id}{tail}"))
+}
+
 impl AuthzEvaluator for GcpEvaluator {
     fn cloud(&self) -> CloudId {
         CloudId::GCP
@@ -915,6 +939,7 @@ impl AuthzEvaluator for GcpEvaluator {
             _ => String::new(),
         };
         let resource = evaluated_name(&self.host, &sb, req.resource.as_deref(), &project);
+        let resource = by_project_id(&self.host, &sb, resource);
         let member = req.principal.id.as_str();
         // A missing bucket is judged by the request's project too, so it can still be a 404.
         let unplaced = unplaced_bucket(&self.host, &sb, &resource);
@@ -962,6 +987,10 @@ mod tests {
         assert!(!grants(
             "roles/secretmanager.secretAccessor",
             "secretmanager.secrets.delete"
+        ));
+        assert!(grants(
+            "roles/parametermanager.parameterAccessor",
+            "parametermanager.parameterVersions.get"
         ));
         assert!(grants("roles/viewer", "secretmanager.secrets.get"));
         assert!(!grants("roles/viewer", "secretmanager.secrets.create"));

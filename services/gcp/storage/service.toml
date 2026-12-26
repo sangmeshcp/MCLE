@@ -21,6 +21,17 @@ version = "v1"
 level = "L0"
 plane = "control"
 
+[ops."projects.serviceAccount.get"]
+iam_action = "resourcemanager.projects.get"
+resource = "template:projects/{projectId}"
+custom = true
+level = "L2"
+
+# No cache can be created, so there are none; Terraform lists them before deleting a bucket.
+[ops."anywhereCaches.list"]
+custom = true
+level = "L1"
+
 [ops."buckets.insert"]
 iam_action = "storage.buckets.create"
 custom = true
