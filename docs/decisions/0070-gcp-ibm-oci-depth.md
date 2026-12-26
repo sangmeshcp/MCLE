@@ -47,6 +47,12 @@ Left at L0 or L1:
   enforced, they would let a test pass that must fail.
 - Job cancel and delete are tested against a stub engine that only makes the job.
 
+## Dashboards, Secret Manager, Scheduler
+
+- Dashboards replaced the generic store so `patch` replaces and checks the etag. [VERIFY] that the
+  real service lets `patch` omit the etag.
+- `secrets.create` and Scheduler's `jobs.run` stay L1 for the reasons in decision 0058.
+
 [VERIFY] The token endpoint's messages for disabled accounts and keys, the status of
 `generateAccessToken` for a disabled account, the permission `keys.upload` needs
 (`iam.serviceAccountKeys.create` here), and the refusal codes of repeated role and pool

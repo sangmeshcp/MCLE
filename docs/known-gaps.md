@@ -14,7 +14,7 @@ This page cannot list everything that is missing:
 |---|---|---|---|---|
 | AWS | 55 | 4400 | 3056 | 5 |
 | Azure | 44 | 2250 | 1440 | 84 |
-| Google Cloud | 41 | 2931 | 2235 | 32 |
+| Google Cloud | 41 | 2931 | 2235 | 27 |
 | Oracle Cloud | 30 | 506 | 1 | 8 |
 | IBM Cloud | 28 | 457 | 0 | 44 |
 
@@ -697,9 +697,11 @@ This page cannot list everything that is missing:
 
 ### Cloud Monitoring dashboards (v1) (`gcp/monitoringv1`)
 
-**L1** (5): `projects.dashboards.create`, `projects.dashboards.delete`, `projects.dashboards.get`, `projects.dashboards.list`, `projects.dashboards.patch`
-
 **L0** (13): `locations.global.metricsScopes.get`, `locations.global.metricsScopes.listMetricsScopesByMonitoredProject`, `locations.global.metricsScopes.projects.create`, `locations.global.metricsScopes.projects.delete`, `operations.get`, `projects.location.prometheus.api.v1.label.values`, `projects.location.prometheus.api.v1.labels`, `projects.location.prometheus.api.v1.metadata.list`, `projects.location.prometheus.api.v1.query`, `projects.location.prometheus.api.v1.query_exemplars`, `projects.location.prometheus.api.v1.query_range`, `projects.location.prometheus.api.v1.series`, `prometheus.api.v2.write`
+
+**Known differences**
+
+- Widgets, filters and layout contents are stored as sent and not validated
 
 ### Parameter Manager (`gcp/parametermanager`)
 

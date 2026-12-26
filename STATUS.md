@@ -133,7 +133,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Cloud Logging](#gcp-logging) | T0 | custom | 254 | 239 | 0 | 15 | 0 | 254/254 |
 | gcp | [Compute Engine metadata server](#gcp-metadata) | T0 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
 | gcp | [Cloud Monitoring](#gcp-monitoring) | T0 | custom | 56 | 38 | 0 | 18 | 0 | 56/56 |
-| gcp | [Cloud Monitoring dashboards (v1)](#gcp-monitoringv1) | T2 | generic | 18 | 13 | 5 | 0 | 0 | 18/18 |
+| gcp | [Cloud Monitoring dashboards (v1)](#gcp-monitoringv1) | T2 | custom | 18 | 13 | 0 | 5 | 0 | 18/18 |
 | gcp | [OAuth 2.0 token endpoint](#gcp-oauth2) | T0 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
 | gcp | [Parameter Manager](#gcp-parametermanager) | T0 | custom | 24 | 13 | 0 | 11 | 0 | 24/24 |
 | gcp | [Pub/Sub](#gcp-pubsub) | T0 | custom | 47 | 25 | 0 | 22 | 0 | 47/47 |
@@ -9983,11 +9983,11 @@ Cloud Monitoring dashboards (v1) — `mcle-svc-gcp-monitoringv1` — spec `specs
 | `locations.global.metricsScopes.projects.create` | L0 | — | `monitoring.metricsScopes.create` | — | create | control |
 | `locations.global.metricsScopes.projects.delete` | L0 | — | `monitoring.metricsScopes.delete` | — | delete | control |
 | `operations.get` | L0 | — | `monitoring.operations.get` | — | action | control |
-| `projects.dashboards.create` | L1 | ✔ | `monitoring.dashboards.create` | dashboard:Create | none | control |
-| `projects.dashboards.delete` | L1 | ✔ | `monitoring.dashboards.delete` | dashboard:Delete | none | control |
-| `projects.dashboards.get` | L1 | ✔ | `monitoring.dashboards.get` | dashboard:Read | none | control |
-| `projects.dashboards.list` | L1 | ✔ | `monitoring.dashboards.list` | dashboard:List | none | control |
-| `projects.dashboards.patch` | L1 | ✔ | `monitoring.dashboards.update` | dashboard:Update | none | control |
+| `projects.dashboards.create` | L2 | ✔ | `monitoring.dashboards.create` | custom | none | control |
+| `projects.dashboards.delete` | L2 | ✔ | `monitoring.dashboards.delete` | custom | none | control |
+| `projects.dashboards.get` | L2 | ✔ | `monitoring.dashboards.get` | custom | none | control |
+| `projects.dashboards.list` | L2 | ✔ | `monitoring.dashboards.list` | custom | none | control |
+| `projects.dashboards.patch` | L2 | ✔ | `monitoring.dashboards.update` | custom | none | control |
 | `projects.location.prometheus.api.v1.label.values` | L0 | — | `monitoring.label.values` | — | none | control |
 | `projects.location.prometheus.api.v1.labels` | L0 | — | `monitoring.v1.labels` | — | none | control |
 | `projects.location.prometheus.api.v1.metadata.list` | L0 | — | `monitoring.metadata.list` | — | none | control |
