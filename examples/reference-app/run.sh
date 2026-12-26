@@ -42,9 +42,16 @@ else
 WARNING
 fi
 
+# Where a cloud's Kafka bootstrap address is a Terraform variable, it is MCLE's.
+export TF_VAR_kafka_bootstrap="localhost:$MCLE_KAFKA_PORT"
+
 mcle_tf() { "$mcle" tf --iam enforce --strict=L2 "$@"; }
 
 mcle_tf -- init -input=false
+# Stands for the administrator who runs Terraform, where the cloud has no implicit one.
+if [ -f bootstrap.py ]; then
+    mcle_tf --terraform python3 -- bootstrap.py
+fi
 mcle_tf -- apply -auto-approve -input=false
 mcle_tf -- plan -input=false -detailed-exitcode
 "$terraform" output -json > outputs.json
