@@ -4,7 +4,7 @@
 POST /orders ──> service ──> Cloud Storage ──notification──> Pub/Sub ──> Cloud Function
                     │                                                        │
                     │                    Firestore <──┐                      v
-                    │            Cloud SQL (PostgreSQL) <── worker <── Kafka (Managed Kafka)
+                    │            Cloud SQL (PostgreSQL) <── worker <── Kafka
                     └── Parameter Manager, Secret Manager, Cloud Logging, Cloud Monitoring
 ```
 

@@ -1,7 +1,7 @@
 terraform {
   required_providers {
-    ibm    = { source = "IBM-Cloud/ibm" }
-    random = { source = "hashicorp/random" }
+    ibm    = { source = "IBM-Cloud/ibm", version = "~> 1.0" }
+    random = { source = "hashicorp/random", version = "~> 3.0" }
   }
 }
 

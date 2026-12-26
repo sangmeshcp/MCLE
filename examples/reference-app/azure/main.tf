@@ -1,8 +1,8 @@
 terraform {
   required_providers {
-    archive = { source = "hashicorp/archive" }
-    azurerm = { source = "hashicorp/azurerm" }
-    random  = { source = "hashicorp/random" }
+    archive = { source = "hashicorp/archive", version = "~> 2.0" }
+    azurerm = { source = "hashicorp/azurerm", version = "~> 5.0" }
+    random  = { source = "hashicorp/random", version = "~> 3.0" }
   }
 }
 

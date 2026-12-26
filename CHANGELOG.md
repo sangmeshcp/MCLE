@@ -9,6 +9,17 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Added
 
+- **Reference apps**: one application per cloud under `examples/reference-app`, provisioned by
+  Terraform and run in CI under `--iam enforce --strict=L2`. See
+  [Reference apps](docs/reference-apps.md) and
+  [decision 0068](docs/decisions/0068-reference-apps.md). They added:
+  - Azure Resource Manager queues and tables of a storage account; the built-in App
+    Configuration Data, Storage Queue Data and Storage Table Data roles.
+  - OCI Notifications invokes function subscribers; `target.loggroup.id` and
+    `target.nosql-table.name` in OCI policy conditions.
+  - An IBM Event Notifications webhook to a Code Engine function URL invokes the function;
+    Cloudant and Cloud Monitoring are in the IBM global catalog.
+  - The `cloudwatch:namespace` condition key.
 - **Amazon OpenSearch Service**: domains, access policies, tags and versions; with
   `--sidecars` or `MCLE_EXTERNAL_OPENSEARCH_URL` each domain's endpoint reaches a real
   OpenSearch through MCLE, judged under `--iam enforce`. See
@@ -172,6 +183,12 @@ These are stricter under `--iam enforce`:
 
 ### Fixed
 
+- AWS Lambda functions run with their execution role's credentials.
+- Gaps found by the reference apps under `--iam enforce` and `--strict=L2`, on Google Cloud
+  (Cloud Storage service agent, Parameter Manager names, project numbers in IAM, `userinfo`),
+  Azure (managed identity principal ids, deployments and vault requests that hung or were
+  denied, endless Terraform plan differences), OCI (`use` of logs, metrics and NoSQL rows) and
+  IBM (database name on your own server, the `ingest.prws` Monitoring host).
 - Firehose: descriptions return the `CustomTimeZone` that was sent, so Terraform's AWS provider 5.x no longer
   plans the same change every time.
 - CloudFormation: a stack update started just as the previous operation finished could run twice, and a

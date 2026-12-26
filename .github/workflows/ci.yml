@@ -245,6 +245,54 @@ jobs:
       - run: pytest tests/sdk/test_kubernetes_real.py -q
         timeout-minutes: 15
 
+  # The reference apps (examples/reference-app, DESIGN.md §19.3), each provisioned by Terraform
+  # and run under `--iam enforce --strict=L2`, with real database servers.
+  reference-apps:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        cloud: [aws, azure, gcp, oci, ibm]
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: mcle
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 2s --health-retries 30
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: mcle
+          MYSQL_DATABASE: orders
+        ports: ["3306:3306"]
+        options: >-
+          --health-cmd "mysqladmin ping -h 127.0.0.1 -pmcle" --health-interval 2s --health-retries 60
+    env:
+      TERRAFORM_VERSION: "1.17.3"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install Terraform
+        run: |
+          base=https://releases.hashicorp.com/terraform/$TERRAFORM_VERSION
+          curl -sfLO "$base/terraform_${TERRAFORM_VERSION}_linux_amd64.zip"
+          curl -sfL "$base/terraform_${TERRAFORM_VERSION}_SHA256SUMS" | grep linux_amd64 | sha256sum -c -
+          unzip -q "terraform_${TERRAFORM_VERSION}_linux_amd64.zip" -d "$RUNNER_TEMP/bin"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - run: cargo build -p mcle-cli
+      - run: pip install -r examples/reference-app/${{ matrix.cloud }}/requirements.txt
+      - run: examples/reference-app/run.sh ${{ matrix.cloud }}
+        env:
+          MCLE_BIN: ${{ github.workspace }}/target/debug/mcle
+          MCLE_EXTERNAL_POSTGRES_URL: postgres://postgres:mcle@127.0.0.1:5432/postgres
+          MCLE_EXTERNAL_MYSQL_URL: mysql://root:mcle@127.0.0.1:3306/orders
+
   # Terraform fixtures (DESIGN.md §19.1 P1 exit). Providers come from the public registry.
   terraform:
     runs-on: ubuntu-latest
