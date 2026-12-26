@@ -33,7 +33,7 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - CloudFront (`cloudfront`): 55 of 167 operations at L2 or above, 0 at L1
 - CloudWatch (`cloudwatch`): 15 of 59 operations at L2 or above, 0 at L1
 - Cognito identity pools (`cognitoidentity`): 9 of 23 operations at L2 or above, 0 at L1
-- Cognito user pools (`cognitoidp`): 69 of 162 operations at L2 or above, 0 at L1
+- Cognito user pools (`cognitoidp`): 69 of 169 operations at L2 or above, 0 at L1
 - DynamoDB Accelerator (`dax`): 20 of 21 operations at L2 or above, 1 at L1
 - DynamoDB (`dynamodb`): 22 of 62 operations at L2 or above, 0 at L1
 - DynamoDB Streams (`dynamodbstreams`): 4 of 4 operations at L2 or above, 0 at L1

@@ -236,11 +236,25 @@ pub trait Api: Send + Sync {
     ) -> Result<AdminUserGlobalSignOutResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn associate_managed_login_branding(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn associate_software_token(
         &self,
         ctx: &RequestContext,
         req: Request<AssociateSoftwareTokenRequest>,
     ) -> Result<AssociateSoftwareTokenResponse, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn associate_terms(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn authorize(
@@ -558,6 +572,20 @@ pub trait Api: Send + Sync {
     ) -> Result<DescribeUserPoolDomainResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn disassociate_managed_login_branding(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn disassociate_terms(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn forget_device(
         &self,
         ctx: &RequestContext,
@@ -754,6 +782,20 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn list_managed_login_branding_associations(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_managed_login_brandings(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn list_point_in_time_recoveries(
         &self,
         ctx: &RequestContext,
@@ -776,6 +818,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_terms(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_terms_associations(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -1394,10 +1443,24 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::ASSOCIATE_MANAGED_LOGIN_BRANDING => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.associate_managed_login_branding(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::ASSOCIATE_SOFTWARE_TOKEN => {
             let body: AssociateSoftwareTokenRequest = decode(&input.body)?;
             encode(
                 api.associate_software_token(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::ASSOCIATE_TERMS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.associate_terms(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -1698,6 +1761,20 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::DISASSOCIATE_MANAGED_LOGIN_BRANDING => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.disassociate_managed_login_branding(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DISASSOCIATE_TERMS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.disassociate_terms(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::FORGET_DEVICE => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.forget_device(ctx, Request { body, raw: input }).await?)
@@ -1870,6 +1947,20 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::LIST_MANAGED_LOGIN_BRANDING_ASSOCIATIONS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_managed_login_branding_associations(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_MANAGED_LOGIN_BRANDINGS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_managed_login_brandings(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::LIST_POINT_IN_TIME_RECOVERIES => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -1894,6 +1985,13 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::LIST_TERMS => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.list_terms(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::LIST_TERMS_ASSOCIATIONS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_terms_associations(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::LIST_USER_IMPORT_JOBS => {
             let body: serde_json::Value = decode(&input.body)?;

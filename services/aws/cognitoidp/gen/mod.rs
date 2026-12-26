@@ -49,136 +49,143 @@ pub mod op {
     pub const ADMIN_UPDATE_DEVICE_STATUS: OpId = OpId(29);
     pub const ADMIN_UPDATE_USER_ATTRIBUTES: OpId = OpId(30);
     pub const ADMIN_USER_GLOBAL_SIGN_OUT: OpId = OpId(31);
-    pub const ASSOCIATE_SOFTWARE_TOKEN: OpId = OpId(32);
-    pub const AUTHORIZE: OpId = OpId(33);
-    pub const CANCEL_POINT_IN_TIME_RECOVERY: OpId = OpId(34);
-    pub const CHANGE_PASSWORD: OpId = OpId(35);
-    pub const COMPLETE_WEB_AUTHN_REGISTRATION: OpId = OpId(36);
-    pub const CONFIRM_DEVICE: OpId = OpId(37);
-    pub const CONFIRM_FORGOT_PASSWORD: OpId = OpId(38);
-    pub const CONFIRM_SIGN_UP: OpId = OpId(39);
-    pub const CREATE_CIMD_POLICY: OpId = OpId(40);
-    pub const CREATE_GROUP: OpId = OpId(41);
-    pub const CREATE_IDENTITY_PROVIDER: OpId = OpId(42);
-    pub const CREATE_MANAGED_LOGIN_BRANDING: OpId = OpId(43);
-    pub const CREATE_RESOURCE_SERVER: OpId = OpId(44);
-    pub const CREATE_TERMS: OpId = OpId(45);
-    pub const CREATE_USER_IMPORT_JOB: OpId = OpId(46);
-    pub const CREATE_USER_POOL: OpId = OpId(47);
-    pub const CREATE_USER_POOL_CLIENT: OpId = OpId(48);
-    pub const CREATE_USER_POOL_DOMAIN: OpId = OpId(49);
-    pub const CREATE_USER_POOL_REPLICA: OpId = OpId(50);
-    pub const DELETE_CIMD_POLICY: OpId = OpId(51);
-    pub const DELETE_GROUP: OpId = OpId(52);
-    pub const DELETE_IDENTITY_PROVIDER: OpId = OpId(53);
-    pub const DELETE_MANAGED_LOGIN_BRANDING: OpId = OpId(54);
-    pub const DELETE_RESOURCE_SERVER: OpId = OpId(55);
-    pub const DELETE_TERMS: OpId = OpId(56);
-    pub const DELETE_USER: OpId = OpId(57);
-    pub const DELETE_USER_ATTRIBUTES: OpId = OpId(58);
-    pub const DELETE_USER_POOL: OpId = OpId(59);
-    pub const DELETE_USER_POOL_CLIENT: OpId = OpId(60);
-    pub const DELETE_USER_POOL_CLIENT_SECRET: OpId = OpId(61);
-    pub const DELETE_USER_POOL_DOMAIN: OpId = OpId(62);
-    pub const DELETE_USER_POOL_REPLICA: OpId = OpId(63);
-    pub const DELETE_WEB_AUTHN_CREDENTIAL: OpId = OpId(64);
-    pub const DESCRIBE_CIMD_POLICY: OpId = OpId(65);
-    pub const DESCRIBE_IDENTITY_PROVIDER: OpId = OpId(66);
-    pub const DESCRIBE_MANAGED_LOGIN_BRANDING: OpId = OpId(67);
-    pub const DESCRIBE_MANAGED_LOGIN_BRANDING_BY_CLIENT: OpId = OpId(68);
-    pub const DESCRIBE_POINT_IN_TIME_RECOVERY: OpId = OpId(69);
-    pub const DESCRIBE_RESOURCE_SERVER: OpId = OpId(70);
-    pub const DESCRIBE_RISK_CONFIGURATION: OpId = OpId(71);
-    pub const DESCRIBE_TERMS: OpId = OpId(72);
-    pub const DESCRIBE_TERMS_BY_CLIENT: OpId = OpId(73);
-    pub const DESCRIBE_USER_IMPORT_JOB: OpId = OpId(74);
-    pub const DESCRIBE_USER_POOL: OpId = OpId(75);
-    pub const DESCRIBE_USER_POOL_CLIENT: OpId = OpId(76);
-    pub const DESCRIBE_USER_POOL_DOMAIN: OpId = OpId(77);
-    pub const FORGET_DEVICE: OpId = OpId(78);
-    pub const FORGOT_PASSWORD: OpId = OpId(79);
-    pub const GET_CSV_HEADER: OpId = OpId(80);
-    pub const GET_CLIENT_TOKEN: OpId = OpId(81);
-    pub const GET_DERIVED_TOKEN: OpId = OpId(82);
-    pub const GET_DEVICE: OpId = OpId(83);
-    pub const GET_GROUP: OpId = OpId(84);
-    pub const GET_IDENTITY_PROVIDER_BY_IDENTIFIER: OpId = OpId(85);
-    pub const GET_LOG_DELIVERY_CONFIGURATION: OpId = OpId(86);
-    pub const GET_PROVISIONED_LIMIT: OpId = OpId(87);
-    pub const GET_SIGNING_CERTIFICATE: OpId = OpId(88);
-    pub const GET_TOKENS_FROM_REFRESH_TOKEN: OpId = OpId(89);
-    pub const GET_UI_CUSTOMIZATION: OpId = OpId(90);
-    pub const GET_USER: OpId = OpId(91);
-    pub const GET_USER_ATTRIBUTE_VERIFICATION_CODE: OpId = OpId(92);
-    pub const GET_USER_AUTH_FACTORS: OpId = OpId(93);
-    pub const GET_USER_POOL_CLIENT_SESSION_CONFIGURATION: OpId = OpId(94);
-    pub const GET_USER_POOL_MFA_CONFIG: OpId = OpId(95);
-    pub const GET_USER_POOL_SESSION_CONFIGURATION: OpId = OpId(96);
-    pub const GLOBAL_SIGN_OUT: OpId = OpId(97);
-    pub const INITIATE_AUTH: OpId = OpId(98);
-    pub const INITIATE_POINT_IN_TIME_RECOVERY: OpId = OpId(99);
-    pub const JWKS: OpId = OpId(100);
-    pub const LIST_CIMD_POLICIES: OpId = OpId(101);
-    pub const LIST_CLIENT_METADATA_UR_LS: OpId = OpId(102);
-    pub const LIST_DEVICES: OpId = OpId(103);
-    pub const LIST_GROUPS: OpId = OpId(104);
-    pub const LIST_IDENTITY_PROVIDERS: OpId = OpId(105);
-    pub const LIST_POINT_IN_TIME_RECOVERIES: OpId = OpId(106);
-    pub const LIST_RESOURCE_SERVERS: OpId = OpId(107);
-    pub const LIST_TAGS_FOR_RESOURCE: OpId = OpId(108);
-    pub const LIST_TERMS: OpId = OpId(109);
-    pub const LIST_USER_IMPORT_JOBS: OpId = OpId(110);
-    pub const LIST_USER_POOL_CLIENT_SECRETS: OpId = OpId(111);
-    pub const LIST_USER_POOL_CLIENTS: OpId = OpId(112);
-    pub const LIST_USER_POOL_REPLICAS: OpId = OpId(113);
-    pub const LIST_USER_POOLS: OpId = OpId(114);
-    pub const LIST_USER_SESSIONS: OpId = OpId(115);
-    pub const LIST_USERS: OpId = OpId(116);
-    pub const LIST_USERS_IN_GROUP: OpId = OpId(117);
-    pub const LIST_WEB_AUTHN_CREDENTIALS: OpId = OpId(118);
-    pub const LOGIN: OpId = OpId(119);
-    pub const LOGIN_PAGE: OpId = OpId(120);
-    pub const LOGOUT: OpId = OpId(121);
-    pub const OPENID_CONFIGURATION: OpId = OpId(122);
-    pub const RESEND_CONFIRMATION_CODE: OpId = OpId(123);
-    pub const RESPOND_TO_AUTH_CHALLENGE: OpId = OpId(124);
-    pub const REVOKE: OpId = OpId(125);
-    pub const REVOKE_TOKEN: OpId = OpId(126);
-    pub const REVOKE_USER_SESSION: OpId = OpId(127);
-    pub const SET_LOG_DELIVERY_CONFIGURATION: OpId = OpId(128);
-    pub const SET_RISK_CONFIGURATION: OpId = OpId(129);
-    pub const SET_UI_CUSTOMIZATION: OpId = OpId(130);
-    pub const SET_USER_MFA_PREFERENCE: OpId = OpId(131);
-    pub const SET_USER_POOL_CLIENT_SESSION_CONFIGURATION: OpId = OpId(132);
-    pub const SET_USER_POOL_MFA_CONFIG: OpId = OpId(133);
-    pub const SET_USER_POOL_SESSION_CONFIGURATION: OpId = OpId(134);
-    pub const SET_USER_SETTINGS: OpId = OpId(135);
-    pub const SIGN_UP: OpId = OpId(136);
-    pub const START_POINT_IN_TIME_RECOVERY: OpId = OpId(137);
-    pub const START_USER_IMPORT_JOB: OpId = OpId(138);
-    pub const START_WEB_AUTHN_REGISTRATION: OpId = OpId(139);
-    pub const STOP_USER_IMPORT_JOB: OpId = OpId(140);
-    pub const TAG_RESOURCE: OpId = OpId(141);
-    pub const TOKEN: OpId = OpId(142);
-    pub const UNTAG_RESOURCE: OpId = OpId(143);
-    pub const UPDATE_AUTH_EVENT_FEEDBACK: OpId = OpId(144);
-    pub const UPDATE_CIMD_POLICY: OpId = OpId(145);
-    pub const UPDATE_CLIENT_METADATA_URL_STATE: OpId = OpId(146);
-    pub const UPDATE_DEVICE_STATUS: OpId = OpId(147);
-    pub const UPDATE_GROUP: OpId = OpId(148);
-    pub const UPDATE_IDENTITY_PROVIDER: OpId = OpId(149);
-    pub const UPDATE_MANAGED_LOGIN_BRANDING: OpId = OpId(150);
-    pub const UPDATE_PROVISIONED_LIMIT: OpId = OpId(151);
-    pub const UPDATE_RESOURCE_SERVER: OpId = OpId(152);
-    pub const UPDATE_TERMS: OpId = OpId(153);
-    pub const UPDATE_USER_ATTRIBUTES: OpId = OpId(154);
-    pub const UPDATE_USER_POOL: OpId = OpId(155);
-    pub const UPDATE_USER_POOL_CLIENT: OpId = OpId(156);
-    pub const UPDATE_USER_POOL_DOMAIN: OpId = OpId(157);
-    pub const UPDATE_USER_POOL_REPLICA: OpId = OpId(158);
-    pub const USER_INFO: OpId = OpId(159);
-    pub const VERIFY_SOFTWARE_TOKEN: OpId = OpId(160);
-    pub const VERIFY_USER_ATTRIBUTE: OpId = OpId(161);
+    pub const ASSOCIATE_MANAGED_LOGIN_BRANDING: OpId = OpId(32);
+    pub const ASSOCIATE_SOFTWARE_TOKEN: OpId = OpId(33);
+    pub const ASSOCIATE_TERMS: OpId = OpId(34);
+    pub const AUTHORIZE: OpId = OpId(35);
+    pub const CANCEL_POINT_IN_TIME_RECOVERY: OpId = OpId(36);
+    pub const CHANGE_PASSWORD: OpId = OpId(37);
+    pub const COMPLETE_WEB_AUTHN_REGISTRATION: OpId = OpId(38);
+    pub const CONFIRM_DEVICE: OpId = OpId(39);
+    pub const CONFIRM_FORGOT_PASSWORD: OpId = OpId(40);
+    pub const CONFIRM_SIGN_UP: OpId = OpId(41);
+    pub const CREATE_CIMD_POLICY: OpId = OpId(42);
+    pub const CREATE_GROUP: OpId = OpId(43);
+    pub const CREATE_IDENTITY_PROVIDER: OpId = OpId(44);
+    pub const CREATE_MANAGED_LOGIN_BRANDING: OpId = OpId(45);
+    pub const CREATE_RESOURCE_SERVER: OpId = OpId(46);
+    pub const CREATE_TERMS: OpId = OpId(47);
+    pub const CREATE_USER_IMPORT_JOB: OpId = OpId(48);
+    pub const CREATE_USER_POOL: OpId = OpId(49);
+    pub const CREATE_USER_POOL_CLIENT: OpId = OpId(50);
+    pub const CREATE_USER_POOL_DOMAIN: OpId = OpId(51);
+    pub const CREATE_USER_POOL_REPLICA: OpId = OpId(52);
+    pub const DELETE_CIMD_POLICY: OpId = OpId(53);
+    pub const DELETE_GROUP: OpId = OpId(54);
+    pub const DELETE_IDENTITY_PROVIDER: OpId = OpId(55);
+    pub const DELETE_MANAGED_LOGIN_BRANDING: OpId = OpId(56);
+    pub const DELETE_RESOURCE_SERVER: OpId = OpId(57);
+    pub const DELETE_TERMS: OpId = OpId(58);
+    pub const DELETE_USER: OpId = OpId(59);
+    pub const DELETE_USER_ATTRIBUTES: OpId = OpId(60);
+    pub const DELETE_USER_POOL: OpId = OpId(61);
+    pub const DELETE_USER_POOL_CLIENT: OpId = OpId(62);
+    pub const DELETE_USER_POOL_CLIENT_SECRET: OpId = OpId(63);
+    pub const DELETE_USER_POOL_DOMAIN: OpId = OpId(64);
+    pub const DELETE_USER_POOL_REPLICA: OpId = OpId(65);
+    pub const DELETE_WEB_AUTHN_CREDENTIAL: OpId = OpId(66);
+    pub const DESCRIBE_CIMD_POLICY: OpId = OpId(67);
+    pub const DESCRIBE_IDENTITY_PROVIDER: OpId = OpId(68);
+    pub const DESCRIBE_MANAGED_LOGIN_BRANDING: OpId = OpId(69);
+    pub const DESCRIBE_MANAGED_LOGIN_BRANDING_BY_CLIENT: OpId = OpId(70);
+    pub const DESCRIBE_POINT_IN_TIME_RECOVERY: OpId = OpId(71);
+    pub const DESCRIBE_RESOURCE_SERVER: OpId = OpId(72);
+    pub const DESCRIBE_RISK_CONFIGURATION: OpId = OpId(73);
+    pub const DESCRIBE_TERMS: OpId = OpId(74);
+    pub const DESCRIBE_TERMS_BY_CLIENT: OpId = OpId(75);
+    pub const DESCRIBE_USER_IMPORT_JOB: OpId = OpId(76);
+    pub const DESCRIBE_USER_POOL: OpId = OpId(77);
+    pub const DESCRIBE_USER_POOL_CLIENT: OpId = OpId(78);
+    pub const DESCRIBE_USER_POOL_DOMAIN: OpId = OpId(79);
+    pub const DISASSOCIATE_MANAGED_LOGIN_BRANDING: OpId = OpId(80);
+    pub const DISASSOCIATE_TERMS: OpId = OpId(81);
+    pub const FORGET_DEVICE: OpId = OpId(82);
+    pub const FORGOT_PASSWORD: OpId = OpId(83);
+    pub const GET_CSV_HEADER: OpId = OpId(84);
+    pub const GET_CLIENT_TOKEN: OpId = OpId(85);
+    pub const GET_DERIVED_TOKEN: OpId = OpId(86);
+    pub const GET_DEVICE: OpId = OpId(87);
+    pub const GET_GROUP: OpId = OpId(88);
+    pub const GET_IDENTITY_PROVIDER_BY_IDENTIFIER: OpId = OpId(89);
+    pub const GET_LOG_DELIVERY_CONFIGURATION: OpId = OpId(90);
+    pub const GET_PROVISIONED_LIMIT: OpId = OpId(91);
+    pub const GET_SIGNING_CERTIFICATE: OpId = OpId(92);
+    pub const GET_TOKENS_FROM_REFRESH_TOKEN: OpId = OpId(93);
+    pub const GET_UI_CUSTOMIZATION: OpId = OpId(94);
+    pub const GET_USER: OpId = OpId(95);
+    pub const GET_USER_ATTRIBUTE_VERIFICATION_CODE: OpId = OpId(96);
+    pub const GET_USER_AUTH_FACTORS: OpId = OpId(97);
+    pub const GET_USER_POOL_CLIENT_SESSION_CONFIGURATION: OpId = OpId(98);
+    pub const GET_USER_POOL_MFA_CONFIG: OpId = OpId(99);
+    pub const GET_USER_POOL_SESSION_CONFIGURATION: OpId = OpId(100);
+    pub const GLOBAL_SIGN_OUT: OpId = OpId(101);
+    pub const INITIATE_AUTH: OpId = OpId(102);
+    pub const INITIATE_POINT_IN_TIME_RECOVERY: OpId = OpId(103);
+    pub const JWKS: OpId = OpId(104);
+    pub const LIST_CIMD_POLICIES: OpId = OpId(105);
+    pub const LIST_CLIENT_METADATA_UR_LS: OpId = OpId(106);
+    pub const LIST_DEVICES: OpId = OpId(107);
+    pub const LIST_GROUPS: OpId = OpId(108);
+    pub const LIST_IDENTITY_PROVIDERS: OpId = OpId(109);
+    pub const LIST_MANAGED_LOGIN_BRANDING_ASSOCIATIONS: OpId = OpId(110);
+    pub const LIST_MANAGED_LOGIN_BRANDINGS: OpId = OpId(111);
+    pub const LIST_POINT_IN_TIME_RECOVERIES: OpId = OpId(112);
+    pub const LIST_RESOURCE_SERVERS: OpId = OpId(113);
+    pub const LIST_TAGS_FOR_RESOURCE: OpId = OpId(114);
+    pub const LIST_TERMS: OpId = OpId(115);
+    pub const LIST_TERMS_ASSOCIATIONS: OpId = OpId(116);
+    pub const LIST_USER_IMPORT_JOBS: OpId = OpId(117);
+    pub const LIST_USER_POOL_CLIENT_SECRETS: OpId = OpId(118);
+    pub const LIST_USER_POOL_CLIENTS: OpId = OpId(119);
+    pub const LIST_USER_POOL_REPLICAS: OpId = OpId(120);
+    pub const LIST_USER_POOLS: OpId = OpId(121);
+    pub const LIST_USER_SESSIONS: OpId = OpId(122);
+    pub const LIST_USERS: OpId = OpId(123);
+    pub const LIST_USERS_IN_GROUP: OpId = OpId(124);
+    pub const LIST_WEB_AUTHN_CREDENTIALS: OpId = OpId(125);
+    pub const LOGIN: OpId = OpId(126);
+    pub const LOGIN_PAGE: OpId = OpId(127);
+    pub const LOGOUT: OpId = OpId(128);
+    pub const OPENID_CONFIGURATION: OpId = OpId(129);
+    pub const RESEND_CONFIRMATION_CODE: OpId = OpId(130);
+    pub const RESPOND_TO_AUTH_CHALLENGE: OpId = OpId(131);
+    pub const REVOKE: OpId = OpId(132);
+    pub const REVOKE_TOKEN: OpId = OpId(133);
+    pub const REVOKE_USER_SESSION: OpId = OpId(134);
+    pub const SET_LOG_DELIVERY_CONFIGURATION: OpId = OpId(135);
+    pub const SET_RISK_CONFIGURATION: OpId = OpId(136);
+    pub const SET_UI_CUSTOMIZATION: OpId = OpId(137);
+    pub const SET_USER_MFA_PREFERENCE: OpId = OpId(138);
+    pub const SET_USER_POOL_CLIENT_SESSION_CONFIGURATION: OpId = OpId(139);
+    pub const SET_USER_POOL_MFA_CONFIG: OpId = OpId(140);
+    pub const SET_USER_POOL_SESSION_CONFIGURATION: OpId = OpId(141);
+    pub const SET_USER_SETTINGS: OpId = OpId(142);
+    pub const SIGN_UP: OpId = OpId(143);
+    pub const START_POINT_IN_TIME_RECOVERY: OpId = OpId(144);
+    pub const START_USER_IMPORT_JOB: OpId = OpId(145);
+    pub const START_WEB_AUTHN_REGISTRATION: OpId = OpId(146);
+    pub const STOP_USER_IMPORT_JOB: OpId = OpId(147);
+    pub const TAG_RESOURCE: OpId = OpId(148);
+    pub const TOKEN: OpId = OpId(149);
+    pub const UNTAG_RESOURCE: OpId = OpId(150);
+    pub const UPDATE_AUTH_EVENT_FEEDBACK: OpId = OpId(151);
+    pub const UPDATE_CIMD_POLICY: OpId = OpId(152);
+    pub const UPDATE_CLIENT_METADATA_URL_STATE: OpId = OpId(153);
+    pub const UPDATE_DEVICE_STATUS: OpId = OpId(154);
+    pub const UPDATE_GROUP: OpId = OpId(155);
+    pub const UPDATE_IDENTITY_PROVIDER: OpId = OpId(156);
+    pub const UPDATE_MANAGED_LOGIN_BRANDING: OpId = OpId(157);
+    pub const UPDATE_PROVISIONED_LIMIT: OpId = OpId(158);
+    pub const UPDATE_RESOURCE_SERVER: OpId = OpId(159);
+    pub const UPDATE_TERMS: OpId = OpId(160);
+    pub const UPDATE_USER_ATTRIBUTES: OpId = OpId(161);
+    pub const UPDATE_USER_POOL: OpId = OpId(162);
+    pub const UPDATE_USER_POOL_CLIENT: OpId = OpId(163);
+    pub const UPDATE_USER_POOL_DOMAIN: OpId = OpId(164);
+    pub const UPDATE_USER_POOL_REPLICA: OpId = OpId(165);
+    pub const USER_INFO: OpId = OpId(166);
+    pub const VERIFY_SOFTWARE_TOKEN: OpId = OpId(167);
+    pub const VERIFY_USER_ATTRIBUTE: OpId = OpId(168);
 }
 
 const TEMPLATE_C2EB85A0818E959F: &str =
@@ -211,7 +218,7 @@ const PERMISSIONS_1: &[Permission] = &[
         context: &[("iam:PassedToService", "cognito-identity.amazonaws.com")],
     },
 ];
-pub static OPS: [OpMeta; 162] = [
+pub static OPS: [OpMeta; 169] = [
     OpMeta {
         name: "AddCustomAttributes",
         iam_action: IamAction("cognito-idp:AddCustomAttributes"),
@@ -597,10 +604,34 @@ pub static OPS: [OpMeta; 162] = [
         permissions: &[],
     },
     OpMeta {
+        name: "AssociateManagedLoginBranding",
+        iam_action: IamAction("cognito-idp:AssociateManagedLoginBranding"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "AssociateSoftwareToken",
         iam_action: IamAction("none:access-token"),
         resource: ResourceExtractor::Scope,
         level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "AssociateTerms",
+        iam_action: IamAction("cognito-idp:AssociateTerms"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1149,6 +1180,30 @@ pub static OPS: [OpMeta; 162] = [
         permissions: &[],
     },
     OpMeta {
+        name: "DisassociateManagedLoginBranding",
+        iam_action: IamAction("cognito-idp:DisassociateManagedLoginBranding"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "DisassociateTerms",
+        iam_action: IamAction("cognito-idp:DisassociateTerms"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "ForgetDevice",
         iam_action: IamAction("cognito-idp:ForgetDevice"),
         resource: ResourceExtractor::Scope,
@@ -1485,6 +1540,30 @@ pub static OPS: [OpMeta; 162] = [
         permissions: &[],
     },
     OpMeta {
+        name: "ListManagedLoginBrandingAssociations",
+        iam_action: IamAction("cognito-idp:ListManagedLoginBrandingAssociations"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "ListManagedLoginBrandings",
+        iam_action: IamAction("cognito-idp:ListManagedLoginBrandings"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "ListPointInTimeRecoveries",
         iam_action: IamAction("cognito-idp:ListPointInTimeRecoveries"),
         resource: ResourceExtractor::Scope,
@@ -1523,6 +1602,18 @@ pub static OPS: [OpMeta; 162] = [
     OpMeta {
         name: "ListTerms",
         iam_action: IamAction("cognito-idp:ListTerms"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "ListTermsAssociations",
+        iam_action: IamAction("cognito-idp:ListTermsAssociations"),
         resource: ResourceExtractor::Scope,
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
@@ -2317,10 +2408,20 @@ pub static ROUTES: RouteTable = RouteTable {
         },
         Route {
             op: OpId(32),
-            matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.AssociateSoftwareToken"),
+            matcher: RouteMatch::Target(
+                "AWSCognitoIdentityProviderService.AssociateManagedLoginBranding",
+            ),
         },
         Route {
             op: OpId(33),
+            matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.AssociateSoftwareToken"),
+        },
+        Route {
+            op: OpId(34),
+            matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.AssociateTerms"),
+        },
+        Route {
+            op: OpId(35),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/oauth2/authorize",
@@ -2328,307 +2429,317 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(34),
+            op: OpId(36),
             matcher: RouteMatch::Target(
                 "AWSCognitoIdentityProviderService.CancelPointInTimeRecovery",
             ),
         },
         Route {
-            op: OpId(35),
+            op: OpId(37),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.ChangePassword"),
         },
         Route {
-            op: OpId(36),
+            op: OpId(38),
             matcher: RouteMatch::Target(
                 "AWSCognitoIdentityProviderService.CompleteWebAuthnRegistration",
             ),
         },
         Route {
-            op: OpId(37),
+            op: OpId(39),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.ConfirmDevice"),
         },
         Route {
-            op: OpId(38),
+            op: OpId(40),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.ConfirmForgotPassword"),
         },
         Route {
-            op: OpId(39),
+            op: OpId(41),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.ConfirmSignUp"),
         },
         Route {
-            op: OpId(40),
+            op: OpId(42),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.CreateCIMDPolicy"),
         },
         Route {
-            op: OpId(41),
+            op: OpId(43),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.CreateGroup"),
         },
         Route {
-            op: OpId(42),
+            op: OpId(44),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.CreateIdentityProvider"),
         },
         Route {
-            op: OpId(43),
+            op: OpId(45),
             matcher: RouteMatch::Target(
                 "AWSCognitoIdentityProviderService.CreateManagedLoginBranding",
             ),
         },
         Route {
-            op: OpId(44),
+            op: OpId(46),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.CreateResourceServer"),
         },
         Route {
-            op: OpId(45),
+            op: OpId(47),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.CreateTerms"),
         },
         Route {
-            op: OpId(46),
+            op: OpId(48),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.CreateUserImportJob"),
         },
         Route {
-            op: OpId(47),
+            op: OpId(49),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.CreateUserPool"),
         },
         Route {
-            op: OpId(48),
+            op: OpId(50),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.CreateUserPoolClient"),
         },
         Route {
-            op: OpId(49),
+            op: OpId(51),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.CreateUserPoolDomain"),
         },
         Route {
-            op: OpId(50),
+            op: OpId(52),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.CreateUserPoolReplica"),
         },
         Route {
-            op: OpId(51),
+            op: OpId(53),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.DeleteCIMDPolicy"),
         },
         Route {
-            op: OpId(52),
+            op: OpId(54),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.DeleteGroup"),
         },
         Route {
-            op: OpId(53),
+            op: OpId(55),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.DeleteIdentityProvider"),
         },
         Route {
-            op: OpId(54),
+            op: OpId(56),
             matcher: RouteMatch::Target(
                 "AWSCognitoIdentityProviderService.DeleteManagedLoginBranding",
             ),
         },
         Route {
-            op: OpId(55),
+            op: OpId(57),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.DeleteResourceServer"),
         },
         Route {
-            op: OpId(56),
+            op: OpId(58),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.DeleteTerms"),
         },
         Route {
-            op: OpId(57),
+            op: OpId(59),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.DeleteUser"),
         },
         Route {
-            op: OpId(58),
+            op: OpId(60),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.DeleteUserAttributes"),
         },
         Route {
-            op: OpId(59),
+            op: OpId(61),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.DeleteUserPool"),
         },
         Route {
-            op: OpId(60),
+            op: OpId(62),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.DeleteUserPoolClient"),
         },
         Route {
-            op: OpId(61),
+            op: OpId(63),
             matcher: RouteMatch::Target(
                 "AWSCognitoIdentityProviderService.DeleteUserPoolClientSecret",
             ),
         },
         Route {
-            op: OpId(62),
+            op: OpId(64),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.DeleteUserPoolDomain"),
         },
         Route {
-            op: OpId(63),
+            op: OpId(65),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.DeleteUserPoolReplica"),
         },
         Route {
-            op: OpId(64),
+            op: OpId(66),
             matcher: RouteMatch::Target(
                 "AWSCognitoIdentityProviderService.DeleteWebAuthnCredential",
             ),
         },
         Route {
-            op: OpId(65),
+            op: OpId(67),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.DescribeCIMDPolicy"),
         },
         Route {
-            op: OpId(66),
+            op: OpId(68),
             matcher: RouteMatch::Target(
                 "AWSCognitoIdentityProviderService.DescribeIdentityProvider",
             ),
         },
         Route {
-            op: OpId(67),
+            op: OpId(69),
             matcher: RouteMatch::Target(
                 "AWSCognitoIdentityProviderService.DescribeManagedLoginBranding",
             ),
         },
         Route {
-            op: OpId(68),
+            op: OpId(70),
             matcher: RouteMatch::Target(
                 "AWSCognitoIdentityProviderService.DescribeManagedLoginBrandingByClient",
             ),
         },
         Route {
-            op: OpId(69),
+            op: OpId(71),
             matcher: RouteMatch::Target(
                 "AWSCognitoIdentityProviderService.DescribePointInTimeRecovery",
             ),
         },
         Route {
-            op: OpId(70),
+            op: OpId(72),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.DescribeResourceServer"),
         },
         Route {
-            op: OpId(71),
+            op: OpId(73),
             matcher: RouteMatch::Target(
                 "AWSCognitoIdentityProviderService.DescribeRiskConfiguration",
             ),
         },
         Route {
-            op: OpId(72),
+            op: OpId(74),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.DescribeTerms"),
         },
         Route {
-            op: OpId(73),
+            op: OpId(75),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.DescribeTermsByClient"),
         },
         Route {
-            op: OpId(74),
+            op: OpId(76),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.DescribeUserImportJob"),
         },
         Route {
-            op: OpId(75),
+            op: OpId(77),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.DescribeUserPool"),
         },
         Route {
-            op: OpId(76),
+            op: OpId(78),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.DescribeUserPoolClient"),
         },
         Route {
-            op: OpId(77),
+            op: OpId(79),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.DescribeUserPoolDomain"),
         },
         Route {
-            op: OpId(78),
-            matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.ForgetDevice"),
-        },
-        Route {
-            op: OpId(79),
-            matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.ForgotPassword"),
-        },
-        Route {
             op: OpId(80),
-            matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.GetCSVHeader"),
+            matcher: RouteMatch::Target(
+                "AWSCognitoIdentityProviderService.DisassociateManagedLoginBranding",
+            ),
         },
         Route {
             op: OpId(81),
-            matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.GetClientToken"),
+            matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.DisassociateTerms"),
         },
         Route {
             op: OpId(82),
-            matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.GetDerivedToken"),
+            matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.ForgetDevice"),
         },
         Route {
             op: OpId(83),
-            matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.GetDevice"),
+            matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.ForgotPassword"),
         },
         Route {
             op: OpId(84),
-            matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.GetGroup"),
+            matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.GetCSVHeader"),
         },
         Route {
             op: OpId(85),
+            matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.GetClientToken"),
+        },
+        Route {
+            op: OpId(86),
+            matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.GetDerivedToken"),
+        },
+        Route {
+            op: OpId(87),
+            matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.GetDevice"),
+        },
+        Route {
+            op: OpId(88),
+            matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.GetGroup"),
+        },
+        Route {
+            op: OpId(89),
             matcher: RouteMatch::Target(
                 "AWSCognitoIdentityProviderService.GetIdentityProviderByIdentifier",
             ),
         },
         Route {
-            op: OpId(86),
+            op: OpId(90),
             matcher: RouteMatch::Target(
                 "AWSCognitoIdentityProviderService.GetLogDeliveryConfiguration",
             ),
         },
         Route {
-            op: OpId(87),
+            op: OpId(91),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.GetProvisionedLimit"),
         },
         Route {
-            op: OpId(88),
+            op: OpId(92),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.GetSigningCertificate"),
         },
         Route {
-            op: OpId(89),
+            op: OpId(93),
             matcher: RouteMatch::Target(
                 "AWSCognitoIdentityProviderService.GetTokensFromRefreshToken",
             ),
         },
         Route {
-            op: OpId(90),
+            op: OpId(94),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.GetUICustomization"),
         },
         Route {
-            op: OpId(91),
+            op: OpId(95),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.GetUser"),
         },
         Route {
-            op: OpId(92),
+            op: OpId(96),
             matcher: RouteMatch::Target(
                 "AWSCognitoIdentityProviderService.GetUserAttributeVerificationCode",
             ),
         },
         Route {
-            op: OpId(93),
+            op: OpId(97),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.GetUserAuthFactors"),
         },
         Route {
-            op: OpId(94),
+            op: OpId(98),
             matcher: RouteMatch::Target(
                 "AWSCognitoIdentityProviderService.GetUserPoolClientSessionConfiguration",
             ),
         },
         Route {
-            op: OpId(95),
+            op: OpId(99),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.GetUserPoolMfaConfig"),
         },
         Route {
-            op: OpId(96),
+            op: OpId(100),
             matcher: RouteMatch::Target(
                 "AWSCognitoIdentityProviderService.GetUserPoolSessionConfiguration",
             ),
         },
         Route {
-            op: OpId(97),
+            op: OpId(101),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.GlobalSignOut"),
         },
         Route {
-            op: OpId(98),
+            op: OpId(102),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.InitiateAuth"),
         },
         Route {
-            op: OpId(99),
+            op: OpId(103),
             matcher: RouteMatch::Target(
                 "AWSCognitoIdentityProviderService.InitiatePointInTimeRecovery",
             ),
         },
         Route {
-            op: OpId(100),
+            op: OpId(104),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{poolId}/.well-known/jwks.json",
@@ -2636,85 +2747,101 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(101),
+            op: OpId(105),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.ListCIMDPolicies"),
         },
         Route {
-            op: OpId(102),
+            op: OpId(106),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.ListClientMetadataURLs"),
         },
         Route {
-            op: OpId(103),
+            op: OpId(107),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.ListDevices"),
         },
         Route {
-            op: OpId(104),
+            op: OpId(108),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.ListGroups"),
         },
         Route {
-            op: OpId(105),
+            op: OpId(109),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.ListIdentityProviders"),
         },
         Route {
-            op: OpId(106),
+            op: OpId(110),
+            matcher: RouteMatch::Target(
+                "AWSCognitoIdentityProviderService.ListManagedLoginBrandingAssociations",
+            ),
+        },
+        Route {
+            op: OpId(111),
+            matcher: RouteMatch::Target(
+                "AWSCognitoIdentityProviderService.ListManagedLoginBrandings",
+            ),
+        },
+        Route {
+            op: OpId(112),
             matcher: RouteMatch::Target(
                 "AWSCognitoIdentityProviderService.ListPointInTimeRecoveries",
             ),
         },
         Route {
-            op: OpId(107),
+            op: OpId(113),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.ListResourceServers"),
         },
         Route {
-            op: OpId(108),
+            op: OpId(114),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.ListTagsForResource"),
         },
         Route {
-            op: OpId(109),
+            op: OpId(115),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.ListTerms"),
         },
         Route {
-            op: OpId(110),
+            op: OpId(116),
+            matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.ListTermsAssociations"),
+        },
+        Route {
+            op: OpId(117),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.ListUserImportJobs"),
         },
         Route {
-            op: OpId(111),
+            op: OpId(118),
             matcher: RouteMatch::Target(
                 "AWSCognitoIdentityProviderService.ListUserPoolClientSecrets",
             ),
         },
         Route {
-            op: OpId(112),
+            op: OpId(119),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.ListUserPoolClients"),
         },
         Route {
-            op: OpId(113),
+            op: OpId(120),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.ListUserPoolReplicas"),
         },
         Route {
-            op: OpId(114),
+            op: OpId(121),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.ListUserPools"),
         },
         Route {
-            op: OpId(115),
+            op: OpId(122),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.ListUserSessions"),
         },
         Route {
-            op: OpId(116),
+            op: OpId(123),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.ListUsers"),
         },
         Route {
-            op: OpId(117),
+            op: OpId(124),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.ListUsersInGroup"),
         },
         Route {
-            op: OpId(118),
+            op: OpId(125),
             matcher: RouteMatch::Target(
                 "AWSCognitoIdentityProviderService.ListWebAuthnCredentials",
             ),
         },
         Route {
-            op: OpId(119),
+            op: OpId(126),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/login",
@@ -2722,7 +2849,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(120),
+            op: OpId(127),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/login",
@@ -2730,7 +2857,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(121),
+            op: OpId(128),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/logout",
@@ -2738,7 +2865,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(122),
+            op: OpId(129),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{poolId}/.well-known/openid-configuration",
@@ -2746,15 +2873,15 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(123),
+            op: OpId(130),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.ResendConfirmationCode"),
         },
         Route {
-            op: OpId(124),
+            op: OpId(131),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.RespondToAuthChallenge"),
         },
         Route {
-            op: OpId(125),
+            op: OpId(132),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/oauth2/revoke",
@@ -2762,81 +2889,81 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(126),
+            op: OpId(133),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.RevokeToken"),
         },
         Route {
-            op: OpId(127),
+            op: OpId(134),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.RevokeUserSession"),
         },
         Route {
-            op: OpId(128),
+            op: OpId(135),
             matcher: RouteMatch::Target(
                 "AWSCognitoIdentityProviderService.SetLogDeliveryConfiguration",
             ),
         },
         Route {
-            op: OpId(129),
+            op: OpId(136),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.SetRiskConfiguration"),
         },
         Route {
-            op: OpId(130),
+            op: OpId(137),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.SetUICustomization"),
         },
         Route {
-            op: OpId(131),
+            op: OpId(138),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.SetUserMFAPreference"),
         },
         Route {
-            op: OpId(132),
+            op: OpId(139),
             matcher: RouteMatch::Target(
                 "AWSCognitoIdentityProviderService.SetUserPoolClientSessionConfiguration",
             ),
         },
         Route {
-            op: OpId(133),
+            op: OpId(140),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.SetUserPoolMfaConfig"),
         },
         Route {
-            op: OpId(134),
+            op: OpId(141),
             matcher: RouteMatch::Target(
                 "AWSCognitoIdentityProviderService.SetUserPoolSessionConfiguration",
             ),
         },
         Route {
-            op: OpId(135),
+            op: OpId(142),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.SetUserSettings"),
         },
         Route {
-            op: OpId(136),
+            op: OpId(143),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.SignUp"),
         },
         Route {
-            op: OpId(137),
+            op: OpId(144),
             matcher: RouteMatch::Target(
                 "AWSCognitoIdentityProviderService.StartPointInTimeRecovery",
             ),
         },
         Route {
-            op: OpId(138),
+            op: OpId(145),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.StartUserImportJob"),
         },
         Route {
-            op: OpId(139),
+            op: OpId(146),
             matcher: RouteMatch::Target(
                 "AWSCognitoIdentityProviderService.StartWebAuthnRegistration",
             ),
         },
         Route {
-            op: OpId(140),
+            op: OpId(147),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.StopUserImportJob"),
         },
         Route {
-            op: OpId(141),
+            op: OpId(148),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.TagResource"),
         },
         Route {
-            op: OpId(142),
+            op: OpId(149),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/oauth2/token",
@@ -2844,77 +2971,77 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(143),
+            op: OpId(150),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.UntagResource"),
         },
         Route {
-            op: OpId(144),
+            op: OpId(151),
             matcher: RouteMatch::Target(
                 "AWSCognitoIdentityProviderService.UpdateAuthEventFeedback",
             ),
         },
         Route {
-            op: OpId(145),
+            op: OpId(152),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.UpdateCIMDPolicy"),
         },
         Route {
-            op: OpId(146),
+            op: OpId(153),
             matcher: RouteMatch::Target(
                 "AWSCognitoIdentityProviderService.UpdateClientMetadataURLState",
             ),
         },
         Route {
-            op: OpId(147),
+            op: OpId(154),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.UpdateDeviceStatus"),
         },
         Route {
-            op: OpId(148),
+            op: OpId(155),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.UpdateGroup"),
         },
         Route {
-            op: OpId(149),
+            op: OpId(156),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.UpdateIdentityProvider"),
         },
         Route {
-            op: OpId(150),
+            op: OpId(157),
             matcher: RouteMatch::Target(
                 "AWSCognitoIdentityProviderService.UpdateManagedLoginBranding",
             ),
         },
         Route {
-            op: OpId(151),
+            op: OpId(158),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.UpdateProvisionedLimit"),
         },
         Route {
-            op: OpId(152),
+            op: OpId(159),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.UpdateResourceServer"),
         },
         Route {
-            op: OpId(153),
+            op: OpId(160),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.UpdateTerms"),
         },
         Route {
-            op: OpId(154),
+            op: OpId(161),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.UpdateUserAttributes"),
         },
         Route {
-            op: OpId(155),
+            op: OpId(162),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.UpdateUserPool"),
         },
         Route {
-            op: OpId(156),
+            op: OpId(163),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.UpdateUserPoolClient"),
         },
         Route {
-            op: OpId(157),
+            op: OpId(164),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.UpdateUserPoolDomain"),
         },
         Route {
-            op: OpId(158),
+            op: OpId(165),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.UpdateUserPoolReplica"),
         },
         Route {
-            op: OpId(159),
+            op: OpId(166),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/oauth2/userInfo",
@@ -2922,11 +3049,11 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(160),
+            op: OpId(167),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.VerifySoftwareToken"),
         },
         Route {
-            op: OpId(161),
+            op: OpId(168),
             matcher: RouteMatch::Target("AWSCognitoIdentityProviderService.VerifyUserAttribute"),
         },
     ],
