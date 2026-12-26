@@ -49,20 +49,43 @@ export TF_VAR_kafka_bootstrap="localhost:$MCLE_KAFKA_PORT"
 
 mcle_tf() { "$mcle" tf --iam enforce --strict=L2 "$@"; }
 
-mcle_tf -- init -input=false
+# IBM's Terraform provider is not mirrored everywhere: REFAPP_PROVISION=sdk makes the same
+# resources with the SDKs instead. CI must use Terraform.
+sdk=
+if [ "${REFAPP_PROVISION:-}" = sdk ] && [ -f provision.py ]; then
+    test -z "${CI:-}" || { echo "CI must provision with Terraform" >&2; exit 1; }
+    sdk=1
+    printf '!!!\n!!! PROVISIONING WITH THE SDKs: main.tf IS NOT APPLIED.\n!!!\n' >&2
+fi
+
+[ -n "$sdk" ] || mcle_tf -- init -input=false
 # Stands for the administrator who runs Terraform, where the cloud has no implicit one.
 if [ -f bootstrap.py ]; then
     mcle_tf --terraform python3 -- bootstrap.py
 fi
-mcle_tf -- apply -auto-approve -input=false
-mcle_tf -- plan -input=false -detailed-exitcode
-"$terraform" output -json > outputs.json
+if [ -n "$sdk" ]; then
+    mcle_tf --terraform python3 -- provision.py
+else
+    mcle_tf -- apply -auto-approve -input=false
+    mcle_tf -- plan -input=false -detailed-exitcode
+    "$terraform" output -json > outputs.json
+fi
 
 # `mcle tf` runs any command, not only Terraform: the app gets the same HTTPS proxy and CA, so
 # its SDKs call the cloud's real host names, and the state the Terraform runs left behind.
 export OUTPUTS="$work/outputs.json"
-mcle_tf --terraform sh -- drive.sh
-mcle_tf -- destroy -auto-approve -input=false
+if [ "$cloud" = ibm ]; then
+    # MCLE serves Cloud Logs and Cloud Monitoring at L1, which --strict=L2 rejects. So the app
+    # runs strictly without them, then again with them and without --strict.
+    export REFAPP_SKIP_TELEMETRY=1
+    mcle_tf --terraform sh -- drive.sh
+    unset REFAPP_SKIP_TELEMETRY
+    printf '!!!\n!!! NOW WITH LOGS AND METRICS, WITHOUT --strict: they are L1 in MCLE.\n!!!\n' >&2
+    "$mcle" tf --iam enforce --terraform sh -- drive.sh
+else
+    mcle_tf --terraform sh -- drive.sh
+fi
+[ -n "$sdk" ] || mcle_tf -- destroy -auto-approve -input=false
 
 if [ -n "${REFAPP_SKIP_DB:-}" ]; then
     echo "PASS (WITHOUT the relational database step): $cloud"
