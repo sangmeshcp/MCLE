@@ -24,9 +24,6 @@ id_field = "Bucket"
 arn_template = "arn:{partition}:s3:::{name}"
 arn_output = "BucketArn"
 name_output = "Name"
-list_field = "Buckets"
-list_item_fields = "Name,CreationDate,BucketRegion"
-list_extra = '{"Owner":{"ID":"75aa57f09aa0c8caeab4f8c24e99d10f8e7faeebf76c078efc7c6caea54ba06a","DisplayName":"mcle"}}'
 created_field = "CreationDate"
 redact = "CreateBucketConfiguration,ACL"
 # Provider v6 sends tags in CreateBucketConfiguration.
@@ -134,7 +131,7 @@ level = "L2"
 
 [ops.ListBuckets]
 iam_action = "s3:ListAllMyBuckets"
-crud = "bucket:list"
+custom = true
 level = "L2"
 
 [ops.DeleteBucket]
@@ -475,6 +472,66 @@ iam_action = "s3:ListBucketMultipartUploads"
 custom = true
 level = "L2"
 plane = "data"
+
+[ops.PutBucketAnalyticsConfiguration]
+iam_action = "s3:PutAnalyticsConfiguration"
+custom = true
+level = "L2"
+
+[ops.GetBucketAnalyticsConfiguration]
+iam_action = "s3:GetAnalyticsConfiguration"
+custom = true
+level = "L2"
+
+[ops.ListBucketAnalyticsConfigurations]
+iam_action = "s3:GetAnalyticsConfiguration"
+custom = true
+level = "L2"
+
+[ops.DeleteBucketAnalyticsConfiguration]
+iam_action = "s3:PutAnalyticsConfiguration"
+custom = true
+level = "L2"
+
+[ops.PutBucketInventoryConfiguration]
+iam_action = "s3:PutInventoryConfiguration"
+custom = true
+level = "L2"
+
+[ops.GetBucketInventoryConfiguration]
+iam_action = "s3:GetInventoryConfiguration"
+custom = true
+level = "L2"
+
+[ops.ListBucketInventoryConfigurations]
+iam_action = "s3:GetInventoryConfiguration"
+custom = true
+level = "L2"
+
+[ops.DeleteBucketInventoryConfiguration]
+iam_action = "s3:PutInventoryConfiguration"
+custom = true
+level = "L2"
+
+[ops.PutBucketIntelligentTieringConfiguration]
+iam_action = "s3:PutIntelligentTieringConfiguration"
+custom = true
+level = "L2"
+
+[ops.GetBucketIntelligentTieringConfiguration]
+iam_action = "s3:GetIntelligentTieringConfiguration"
+custom = true
+level = "L2"
+
+[ops.ListBucketIntelligentTieringConfigurations]
+iam_action = "s3:GetIntelligentTieringConfiguration"
+custom = true
+level = "L2"
+
+[ops.DeleteBucketIntelligentTieringConfiguration]
+iam_action = "s3:PutIntelligentTieringConfiguration"
+custom = true
+level = "L2"
 
 [ops.PutBucketMetricsConfiguration]
 iam_action = "s3:PutMetricsConfiguration"

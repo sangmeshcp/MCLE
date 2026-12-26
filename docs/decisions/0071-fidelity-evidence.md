@@ -26,6 +26,14 @@ levels, but not what proves them, and the targets of DESIGN.md §1.4 were only p
   or recorded as a known gap.
 - The first run found that SNS topics had no `Owner` and that DynamoDB tables and indexes reported
   the wrong warm throughput or none. Both are fixed.
+- The runs of IAM and S3 found more: no IAM groups, tags or policy versions, few AWS managed
+  policies, objects without their encryption and no bucket region. All are fixed. A DynamoDB test
+  found that two index changes made at once could undo each other, also fixed.
+- Left out for now: IAM SAML providers, server and signing certificates, SSH keys, virtual MFA
+  devices and service-specific credentials; S3 directory buckets, metadata tables and ABAC; and
+  DynamoDB replicas, which are refused. An access key's last use is not tracked.
+- AWS managed policy documents are approximations written for MCLE, not copies. A name MCLE does
+  not know is refused with `NoSuchEntity`.
 - The SQS tests that import a queue keep failing, on purpose. The provider imports only
   `https://sqs.<region>.…` addresses, and MCLE returns local ones: some SDKs send their requests
   to the address of the queue, which would then be the real AWS. Importing by the AWS address

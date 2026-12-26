@@ -54,6 +54,23 @@ returns = "record"
 not_found_code = "NoSuchEntity"
 exists_code = "EntityAlreadyExists"
 
+[crud.resources.group]
+display = "IAM"
+global = "1"
+name_field = "GroupName"
+id_field = "GroupName"
+arn_template = "arn:{partition}:iam::{account}:group{Path}{name}"
+arn_output = "Arn"
+name_output = "GroupName"
+generate = "GroupId=AGPA{rand17}"
+defaults = '{"Path":"/"}'
+created_field = "CreateDate"
+list_field = "Groups"
+wrap = "Group"
+returns = "record"
+not_found_code = "NoSuchEntity"
+exists_code = "EntityAlreadyExists"
+
 [crud.resources.policy]
 display = "IAM"
 global = "1"
@@ -159,7 +176,7 @@ resource = "template:{PolicyArn}"
 crud = "policy:read"
 level = "L2"
 [ops.ListPolicies]
-crud = "policy:list"
+custom = true
 level = "L2"
 [ops.DeletePolicy]
 resource = "template:{PolicyArn}"
@@ -239,9 +256,6 @@ resource = "template:user/{UserName}"
 custom = true
 level = "L2"
 
-# Renames the user (NewUserName/NewPath), which the generic update does not model.
-[ops.UpdateUser]
-crud = "none"
 
 [ops.CreateInstanceProfile]
 resource = "template:instance-profile/{InstanceProfileName}"
@@ -346,6 +360,207 @@ level = "L2"
 custom = true
 level = "L2"
 resource = "body:RoleName"
+
+[ops.CreateGroup]
+resource = "template:group/{GroupName}"
+crud = "group:create"
+level = "L2"
+[ops.GetGroup]
+resource = "template:group/{GroupName}"
+custom = true
+level = "L2"
+[ops.DeleteGroup]
+resource = "template:group/{GroupName}"
+custom = true
+level = "L2"
+[ops.UpdateGroup]
+resource = "template:group/{GroupName}"
+custom = true
+level = "L2"
+[ops.AddUserToGroup]
+resource = "template:group/{GroupName}"
+custom = true
+level = "L2"
+[ops.RemoveUserFromGroup]
+resource = "template:group/{GroupName}"
+custom = true
+level = "L2"
+[ops.AttachGroupPolicy]
+resource = "template:group/{GroupName}"
+custom = true
+level = "L2"
+[ops.DetachGroupPolicy]
+resource = "template:group/{GroupName}"
+custom = true
+level = "L2"
+[ops.ListAttachedGroupPolicies]
+resource = "template:group/{GroupName}"
+custom = true
+level = "L2"
+[ops.PutGroupPolicy]
+resource = "template:group/{GroupName}"
+custom = true
+level = "L2"
+[ops.GetGroupPolicy]
+resource = "template:group/{GroupName}"
+custom = true
+level = "L2"
+[ops.DeleteGroupPolicy]
+resource = "template:group/{GroupName}"
+custom = true
+level = "L2"
+[ops.ListGroupPolicies]
+resource = "template:group/{GroupName}"
+custom = true
+level = "L2"
+[ops.ListGroups]
+custom = true
+level = "L2"
+[ops.UpdateUser]
+resource = "template:user/{UserName}"
+custom = true
+level = "L2"
+[ops.TagUser]
+resource = "template:user/{UserName}"
+custom = true
+level = "L2"
+[ops.UntagUser]
+resource = "template:user/{UserName}"
+custom = true
+level = "L2"
+[ops.ListUserTags]
+resource = "template:user/{UserName}"
+custom = true
+level = "L2"
+[ops.UpdateAccessKey]
+resource = "template:user/{UserName}"
+custom = true
+level = "L2"
+[ops.CreateLoginProfile]
+resource = "template:user/{UserName}"
+custom = true
+level = "L2"
+[ops.UpdateLoginProfile]
+resource = "template:user/{UserName}"
+custom = true
+level = "L2"
+[ops.GetAccessKeyLastUsed]
+custom = true
+level = "L1"
+[ops.UpdateRoleDescription]
+resource = "template:role/{RoleName}"
+custom = true
+level = "L2"
+[ops.TagRole]
+resource = "template:role/{RoleName}"
+custom = true
+level = "L2"
+[ops.UntagRole]
+resource = "template:role/{RoleName}"
+custom = true
+level = "L2"
+[ops.ListRoleTags]
+resource = "template:role/{RoleName}"
+custom = true
+level = "L2"
+[ops.DeleteServiceLinkedRole]
+resource = "template:role/{RoleName}"
+custom = true
+level = "L2"
+[ops.CreateServiceLinkedRole]
+resource = "template:role/aws-service-role/{AWSServiceName}/*"
+custom = true
+level = "L2"
+[ops.GetServiceLinkedRoleDeletionStatus]
+custom = true
+level = "L2"
+[ops.TagPolicy]
+resource = "template:{PolicyArn}"
+custom = true
+level = "L2"
+[ops.UntagPolicy]
+resource = "template:{PolicyArn}"
+custom = true
+level = "L2"
+[ops.ListPolicyTags]
+resource = "template:{PolicyArn}"
+custom = true
+level = "L2"
+[ops.CreatePolicyVersion]
+resource = "template:{PolicyArn}"
+custom = true
+level = "L2"
+[ops.SetDefaultPolicyVersion]
+resource = "template:{PolicyArn}"
+custom = true
+level = "L2"
+[ops.DeletePolicyVersion]
+resource = "template:{PolicyArn}"
+custom = true
+level = "L2"
+[ops.TagInstanceProfile]
+resource = "template:instance-profile/{InstanceProfileName}"
+custom = true
+level = "L2"
+[ops.UntagInstanceProfile]
+resource = "template:instance-profile/{InstanceProfileName}"
+custom = true
+level = "L2"
+[ops.ListInstanceProfileTags]
+resource = "template:instance-profile/{InstanceProfileName}"
+custom = true
+level = "L2"
+[ops.TagOpenIDConnectProvider]
+resource = "template:{OpenIDConnectProviderArn}"
+custom = true
+level = "L2"
+[ops.UntagOpenIDConnectProvider]
+resource = "template:{OpenIDConnectProviderArn}"
+custom = true
+level = "L2"
+[ops.UpdateOpenIDConnectProviderThumbprint]
+resource = "template:{OpenIDConnectProviderArn}"
+custom = true
+level = "L2"
+[ops.AddClientIDToOpenIDConnectProvider]
+resource = "template:{OpenIDConnectProviderArn}"
+custom = true
+level = "L2"
+[ops.RemoveClientIDFromOpenIDConnectProvider]
+resource = "template:{OpenIDConnectProviderArn}"
+custom = true
+level = "L2"
+[ops.CreateAccountAlias]
+custom = true
+level = "L2"
+[ops.DeleteAccountAlias]
+custom = true
+level = "L2"
+[ops.ListAccountAliases]
+custom = true
+level = "L2"
+[ops.UpdateAccountPasswordPolicy]
+custom = true
+level = "L2"
+[ops.GetAccountPasswordPolicy]
+custom = true
+level = "L2"
+[ops.DeleteAccountPasswordPolicy]
+custom = true
+level = "L2"
+[ops.SetSecurityTokenServicePreferences]
+custom = true
+level = "L2"
+[ops.GetAccountSummary]
+custom = true
+level = "L2"
+[ops.SimulateCustomPolicy]
+custom = true
+level = "L2"
+[ops.SimulatePrincipalPolicy]
+resource = "template:{PolicySourceArn}"
+custom = true
+level = "L2"
 
 # Not an IAM API: the permission check a service makes before it takes a role. Only internal
 # calls reach it.

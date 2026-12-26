@@ -10,6 +10,7 @@ pub mod es;
 pub mod eventstream;
 pub mod http_event;
 pub mod keys;
+pub mod managed;
 pub mod orgs;
 pub mod outbound;
 pub mod query;
@@ -273,8 +274,11 @@ impl CloudAdapter for AwsAdapter {
         let configured = self.host.config().aws_account;
         match head.header("authorization").and_then(parse_sigv4) {
             Some(s) => {
+                let mut key_status = None;
                 let session = sessions::lookup(&self.host, &s.access_key).or_else(|| {
-                    keys::lookup(&self.host, &s.access_key).map(|k| sessions::Session {
+                    let k = keys::lookup(&self.host, &s.access_key)?;
+                    key_status = Some(k.status);
+                    Some(sessions::Session {
                         access_key_id: k.access_key_id,
                         secret_access_key: k.secret_access_key,
                         session_token: String::new(),
@@ -314,6 +318,7 @@ impl CloudAdapter for AwsAdapter {
                         "service": s.service,
                         "date": s.date,
                         "user_id": session.map(|x| x.user_id),
+                        keys::STATUS_CLAIM: key_status,
                     }),
                 }
             }

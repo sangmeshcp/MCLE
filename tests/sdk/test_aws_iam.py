@@ -71,7 +71,7 @@ def test_roles_users_policies(sandbox):
 
     iam.delete_user(UserName="dev")
     iam.delete_policy(PolicyArn=pol["Arn"])
-    assert iam.list_policies()["Policies"] == []
+    assert iam.list_policies(Scope="Local")["Policies"] == []
     iam.delete_role(RoleName="app")
     with pytest.raises(ClientError) as e:
         iam.get_role(RoleName="app")

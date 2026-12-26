@@ -1,4 +1,6 @@
 # verifies(L2): aws/dynamodb: ListTables, ListTagsOfResource, TagResource
+from concurrent.futures import ThreadPoolExecutor
+
 import boto3
 import pytest
 from botocore.exceptions import ClientError
@@ -78,3 +80,26 @@ def test_warm_throughput(ddb):
     assert warm(added) == (3, 2, "ACTIVE") and warm(added["GlobalSecondaryIndexes"][0]) == (3, 2, "ACTIVE")
     ddb.update_table(TableName="fixed", WarmThroughput={"ReadUnitsPerSecond": 100, "WriteUnitsPerSecond": 50})
     assert warm(ddb.describe_table(TableName="fixed")["Table"]) == (100, 50, "ACTIVE")
+
+
+def test_changes_made_at_once_are_all_kept(ddb):
+    make(ddb, "busy")
+    names = [f"idx{n}" for n in range(8)]
+
+    def at_once(change):
+        with ThreadPoolExecutor(8) as pool:
+            list(pool.map(lambda n: ddb.update_table(
+                TableName="busy", GlobalSecondaryIndexUpdates=[change(n)],
+                AttributeDefinitions=[{"AttributeName": n, "AttributeType": "S"}]), names))
+        return {i["IndexName"] for i in ddb.describe_table(TableName="busy")["Table"].get("GlobalSecondaryIndexes", [])}
+
+    assert at_once(lambda n: {"Create": {
+        "IndexName": n, "KeySchema": [{"AttributeName": n, "KeyType": "HASH"}],
+        "Projection": {"ProjectionType": "ALL"}}}) == set(names)
+    assert at_once(lambda n: {"Delete": {"IndexName": n}}) == set()
+
+
+def test_replicas_are_refused(ddb):
+    make(ddb, "global")
+    assert code(ddb.update_table, TableName="global",
+                ReplicaUpdates=[{"Create": {"RegionName": "eu-west-1"}}]) == "NotImplementedException"

@@ -38,7 +38,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [API Gateway invoke URLs](#aws-executeapi) | T1 | custom | 14 | 0 | 0 | 14 | 0 | 14/14 |
 | aws | [Data Firehose](#aws-firehose) | T1 | custom | 12 | 2 | 0 | 10 | 0 | 12/12 |
 | aws | [Application Load Balancer and Lambda function URL endpoints](#aws-httpendpoints) | T1 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
-| aws | [IAM](#aws-iam) | T0 | custom | 211 | 153 | 0 | 58 | 0 | 211/211 |
+| aws | [IAM](#aws-iam) | T0 | custom | 211 | 100 | 1 | 110 | 0 | 211/211 |
 | aws | [EC2 Instance Metadata Service (IMDSv2)](#aws-imds) | T0 | custom | 8 | 0 | 0 | 8 | 0 | 8/8 |
 | aws | [Amazon MSK](#aws-kafka) | T1 | custom | 73 | 62 | 0 | 11 | 0 | 73/73 |
 | aws | [Kinesis Data Streams](#aws-kinesis) | T0 | custom | 57 | 23 | 0 | 34 | 0 | 57/57 |
@@ -52,7 +52,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [EventBridge Pipes](#aws-pipes) | T1 | custom | 10 | 0 | 0 | 10 | 0 | 10/10 |
 | aws | [RDS](#aws-rds) | T0 | custom | 193 | 142 | 2 | 49 | 0 | 193/193 |
 | aws | [Route 53](#aws-route53) | T0 | custom | 83 | 73 | 0 | 10 | 0 | 83/83 |
-| aws | [S3](#aws-s3) | T0 | custom | 115 | 46 | 0 | 69 | 0 | 115/115 |
+| aws | [S3](#aws-s3) | T0 | custom | 115 | 34 | 0 | 81 | 0 | 115/115 |
 | aws | [S3 Control](#aws-s3control) | T1 | custom | 97 | 94 | 0 | 3 | 0 | 97/97 |
 | aws | [EventBridge Scheduler](#aws-scheduler) | T1 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
 | aws | [Secrets Manager](#aws-secretsmanager) | T0 | custom | 26 | 11 | 0 | 15 | 0 | 26/26 |
@@ -2905,26 +2905,26 @@ IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-mo
 |---|---|---|---|---|---|---|
 | `AcceptDelegationRequest` | L0 | — | `iam:AcceptDelegationRequest` | — | none | control |
 | `AcquireRole` | L0 | — | `iam:AcquireRole` | — | none | control |
-| `AddClientIDToOpenIDConnectProvider` | L0 | — | `iam:AddClientIDToOpenIDConnectProvider` | — | none | control |
+| `AddClientIDToOpenIDConnectProvider` | L2 | ✔ | `iam:AddClientIDToOpenIDConnectProvider` | custom | none | control |
 | `AddRoleToInstanceProfile` | L2 | ✔ | `iam:AddRoleToInstanceProfile` | custom | none | control |
-| `AddUserToGroup` | L0 | — | `iam:AddUserToGroup` | — | none | control |
+| `AddUserToGroup` | L2 | ✔ | `iam:AddUserToGroup` | custom | none | control |
 | `AssociateDelegationRequest` | L0 | — | `iam:AssociateDelegationRequest` | — | none | control |
-| `AttachGroupPolicy` | L0 | — | `iam:AttachGroupPolicy` | — | none | control |
+| `AttachGroupPolicy` | L2 | ✔ | `iam:AttachGroupPolicy` | custom | none | control |
 | `AttachRolePolicy` | L2 | ✔ | `iam:AttachRolePolicy` | custom | none | control |
 | `AttachUserPolicy` | L2 | ✔ | `iam:AttachUserPolicy` | custom | none | control |
 | `ChangePassword` | L0 | — | `iam:ChangePassword` | — | none | control |
 | `CreateAccessKey` | L2 | ✔ | `iam:CreateAccessKey` | custom | none | control |
-| `CreateAccountAlias` | L0 | — | `iam:CreateAccountAlias` | — | none | control |
+| `CreateAccountAlias` | L2 | ✔ | `iam:CreateAccountAlias` | custom | none | control |
 | `CreateDelegationRequest` | L0 | — | `iam:CreateDelegationRequest` | — | none | control |
-| `CreateGroup` | L0 | — | `iam:CreateGroup` | — | none | control |
+| `CreateGroup` | L2 | ✔ | `iam:CreateGroup` | group:Create | none | control |
 | `CreateInstanceProfile` | L2 | ✔ | `iam:CreateInstanceProfile` | instance_profile:Create | none | control |
-| `CreateLoginProfile` | L0 | — | `iam:CreateLoginProfile` | — | none | control |
+| `CreateLoginProfile` | L2 | ✔ | `iam:CreateLoginProfile` | custom | none | control |
 | `CreateOpenIDConnectProvider` | L2 | ✔ | `iam:CreateOpenIDConnectProvider` | oidc_provider:Create | none | control |
 | `CreatePolicy` | L2 | ✔ | `iam:CreatePolicy` | policy:Create | none | control |
-| `CreatePolicyVersion` | L0 | — | `iam:CreatePolicyVersion` | — | none | control |
+| `CreatePolicyVersion` | L2 | ✔ | `iam:CreatePolicyVersion` | custom | none | control |
 | `CreateRole` | L2 | ✔ | `iam:CreateRole` | role:Create | none | control |
 | `CreateSAMLProvider` | L0 | — | `iam:CreateSAMLProvider` | — | none | control |
-| `CreateServiceLinkedRole` | L0 | — | `iam:CreateServiceLinkedRole` | — | none | control |
+| `CreateServiceLinkedRole` | L2 | ✔ | `iam:CreateServiceLinkedRole` | custom | none | control |
 | `CreateServiceSpecificCredential` | L0 | — | `iam:CreateServiceSpecificCredential` | — | none | control |
 | `CreateUser` | L2 | ✔ | `iam:CreateUser` | user:Create | none | control |
 | `CreateVirtualMFADevice` | L0 | — | `iam:CreateVirtualMFADevice` | — | none | control |
@@ -2933,22 +2933,22 @@ IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-mo
 | `CreateWorkloadIdentityTemplate` | L0 | — | `iam:CreateWorkloadIdentityTemplate` | — | none | control |
 | `DeactivateMFADevice` | L0 | — | `iam:DeactivateMFADevice` | — | none | control |
 | `DeleteAccessKey` | L2 | ✔ | `iam:DeleteAccessKey` | custom | none | control |
-| `DeleteAccountAlias` | L0 | — | `iam:DeleteAccountAlias` | — | none | control |
-| `DeleteAccountPasswordPolicy` | L0 | — | `iam:DeleteAccountPasswordPolicy` | — | none | control |
-| `DeleteGroup` | L0 | — | `iam:DeleteGroup` | — | none | control |
-| `DeleteGroupPolicy` | L0 | — | `iam:DeleteGroupPolicy` | — | none | control |
+| `DeleteAccountAlias` | L2 | ✔ | `iam:DeleteAccountAlias` | custom | none | control |
+| `DeleteAccountPasswordPolicy` | L2 | ✔ | `iam:DeleteAccountPasswordPolicy` | custom | none | control |
+| `DeleteGroup` | L2 | ✔ | `iam:DeleteGroup` | custom | none | control |
+| `DeleteGroupPolicy` | L2 | ✔ | `iam:DeleteGroupPolicy` | custom | none | control |
 | `DeleteInstanceProfile` | L2 | ✔ | `iam:DeleteInstanceProfile` | instance_profile:Delete | none | control |
 | `DeleteLoginProfile` | L2 | ✔ | `iam:DeleteLoginProfile` | custom | none | control |
 | `DeleteOpenIDConnectProvider` | L2 | ✔ | `iam:DeleteOpenIDConnectProvider` | oidc_provider:Delete | none | control |
 | `DeletePolicy` | L2 | ✔ | `iam:DeletePolicy` | policy:Delete | none | control |
-| `DeletePolicyVersion` | L0 | — | `iam:DeletePolicyVersion` | — | none | control |
+| `DeletePolicyVersion` | L2 | ✔ | `iam:DeletePolicyVersion` | custom | none | control |
 | `DeleteRole` | L2 | ✔ | `iam:DeleteRole` | role:Delete | none | control |
 | `DeleteRolePermissionsBoundary` | L2 | ✔ | `iam:DeleteRolePermissionsBoundary` | custom | none | control |
 | `DeleteRolePolicy` | L2 | ✔ | `iam:DeleteRolePolicy` | custom | none | control |
 | `DeleteSAMLProvider` | L0 | — | `iam:DeleteSAMLProvider` | — | none | control |
 | `DeleteSSHPublicKey` | L0 | — | `iam:DeleteSSHPublicKey` | — | none | control |
 | `DeleteServerCertificate` | L0 | — | `iam:DeleteServerCertificate` | — | none | control |
-| `DeleteServiceLinkedRole` | L0 | — | `iam:DeleteServiceLinkedRole` | — | none | control |
+| `DeleteServiceLinkedRole` | L2 | ✔ | `iam:DeleteServiceLinkedRole` | custom | none | control |
 | `DeleteServiceSpecificCredential` | L0 | — | `iam:DeleteServiceSpecificCredential` | — | none | control |
 | `DeleteSigningCertificate` | L0 | — | `iam:DeleteSigningCertificate` | — | none | control |
 | `DeleteUser` | L2 | ✔ | `iam:DeleteUser` | user:Delete | none | control |
@@ -2960,7 +2960,7 @@ IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-mo
 | `DeleteWorkloadIdentityProviderResourcePolicy` | L0 | — | `iam:DeleteWorkloadIdentityProviderResourcePolicy` | — | none | control |
 | `DeleteWorkloadIdentityTemplate` | L0 | — | `iam:DeleteWorkloadIdentityTemplate` | — | none | control |
 | `DeleteWorkloadIdentityTemplateAttestationPolicy` | L0 | — | `iam:DeleteWorkloadIdentityTemplateAttestationPolicy` | — | none | control |
-| `DetachGroupPolicy` | L0 | — | `iam:DetachGroupPolicy` | — | none | control |
+| `DetachGroupPolicy` | L2 | ✔ | `iam:DetachGroupPolicy` | custom | none | control |
 | `DetachRolePolicy` | L2 | ✔ | `iam:DetachRolePolicy` | custom | none | control |
 | `DetachUserPolicy` | L2 | ✔ | `iam:DetachUserPolicy` | custom | none | control |
 | `DisableOrganizationLevelResources` | L0 | — | `iam:DisableOrganizationLevelResources` | — | none | control |
@@ -2977,17 +2977,17 @@ IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-mo
 | `GenerateCredentialReport` | L0 | — | `iam:GenerateCredentialReport` | — | none | control |
 | `GenerateOrganizationsAccessReport` | L0 | — | `iam:GenerateOrganizationsAccessReport` | — | none | control |
 | `GenerateServiceLastAccessedDetails` | L0 | — | `iam:GenerateServiceLastAccessedDetails` | — | none | control |
-| `GetAccessKeyLastUsed` | L0 | — | `iam:GetAccessKeyLastUsed` | — | none | control |
+| `GetAccessKeyLastUsed` | L1 | ✔ | `iam:GetAccessKeyLastUsed` | custom | none | control |
 | `GetAccountAuthorizationDetails` | L0 | — | `iam:GetAccountAuthorizationDetails` | — | none | control |
-| `GetAccountPasswordPolicy` | L0 | — | `iam:GetAccountPasswordPolicy` | — | none | control |
+| `GetAccountPasswordPolicy` | L2 | ✔ | `iam:GetAccountPasswordPolicy` | custom | none | control |
 | `GetAccountProperties` | L0 | — | `iam:GetAccountProperties` | — | none | control |
-| `GetAccountSummary` | L0 | — | `iam:GetAccountSummary` | — | none | control |
+| `GetAccountSummary` | L2 | ✔ | `iam:GetAccountSummary` | custom | none | control |
 | `GetContextKeysForCustomPolicy` | L0 | — | `iam:GetContextKeysForCustomPolicy` | — | none | control |
 | `GetContextKeysForPrincipalPolicy` | L0 | — | `iam:GetContextKeysForPrincipalPolicy` | — | none | control |
 | `GetCredentialReport` | L0 | — | `iam:GetCredentialReport` | — | none | control |
 | `GetDelegationRequest` | L0 | — | `iam:GetDelegationRequest` | — | none | control |
-| `GetGroup` | L0 | — | `iam:GetGroup` | — | none | control |
-| `GetGroupPolicy` | L0 | — | `iam:GetGroupPolicy` | — | none | control |
+| `GetGroup` | L2 | ✔ | `iam:GetGroup` | custom | none | control |
+| `GetGroupPolicy` | L2 | ✔ | `iam:GetGroupPolicy` | custom | none | control |
 | `GetHumanReadableSummary` | L0 | — | `iam:GetHumanReadableSummary` | — | none | control |
 | `GetInstanceProfile` | L2 | ✔ | `iam:GetInstanceProfile` | custom | none | control |
 | `GetLoginProfile` | L2 | ✔ | `iam:GetLoginProfile` | custom | none | control |
@@ -3005,7 +3005,7 @@ IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-mo
 | `GetServerCertificate` | L0 | — | `iam:GetServerCertificate` | — | none | control |
 | `GetServiceLastAccessedDetails` | L0 | — | `iam:GetServiceLastAccessedDetails` | — | none | control |
 | `GetServiceLastAccessedDetailsWithEntities` | L0 | — | `iam:GetServiceLastAccessedDetailsWithEntities` | — | none | control |
-| `GetServiceLinkedRoleDeletionStatus` | L0 | — | `iam:GetServiceLinkedRoleDeletionStatus` | — | none | control |
+| `GetServiceLinkedRoleDeletionStatus` | L2 | ✔ | `iam:GetServiceLinkedRoleDeletionStatus` | custom | none | control |
 | `GetUser` | L2 | ✔ | `iam:GetUser` | user:Read | none | control |
 | `GetUserPolicy` | L2 | ✔ | `iam:GetUserPolicy` | custom | none | control |
 | `GetWorkloadIdentityProvider` | L0 | — | `iam:GetWorkloadIdentityProvider` | — | none | control |
@@ -3014,16 +3014,16 @@ IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-mo
 | `GetWorkloadIdentityTemplate` | L0 | — | `iam:GetWorkloadIdentityTemplate` | — | none | control |
 | `GetWorkloadIdentityTemplateAttestationPolicy` | L0 | — | `iam:GetWorkloadIdentityTemplateAttestationPolicy` | — | none | control |
 | `ListAccessKeys` | L2 | ✔ | `iam:ListAccessKeys` | custom | none | control |
-| `ListAccountAliases` | L0 | — | `iam:ListAccountAliases` | — | none | control |
-| `ListAttachedGroupPolicies` | L0 | — | `iam:ListAttachedGroupPolicies` | — | none | control |
+| `ListAccountAliases` | L2 | ✔ | `iam:ListAccountAliases` | custom | none | control |
+| `ListAttachedGroupPolicies` | L2 | ✔ | `iam:ListAttachedGroupPolicies` | custom | none | control |
 | `ListAttachedRolePolicies` | L2 | ✔ | `iam:ListAttachedRolePolicies` | custom | none | control |
 | `ListAttachedUserPolicies` | L2 | ✔ | `iam:ListAttachedUserPolicies` | custom | none | control |
 | `ListDelegationRequests` | L0 | — | `iam:ListDelegationRequests` | — | none | control |
 | `ListEntitiesForPolicy` | L2 | ✔ | `iam:ListEntitiesForPolicy` | custom | none | control |
-| `ListGroupPolicies` | L0 | — | `iam:ListGroupPolicies` | — | none | control |
-| `ListGroups` | L0 | — | `iam:ListGroups` | — | none | control |
+| `ListGroupPolicies` | L2 | ✔ | `iam:ListGroupPolicies` | custom | none | control |
+| `ListGroups` | L2 | ✔ | `iam:ListGroups` | custom | none | control |
 | `ListGroupsForUser` | L2 | ✔ | `iam:ListGroupsForUser` | custom | none | control |
-| `ListInstanceProfileTags` | L0 | — | `iam:ListInstanceProfileTags` | — | none | control |
+| `ListInstanceProfileTags` | L2 | ✔ | `iam:ListInstanceProfileTags` | custom | none | control |
 | `ListInstanceProfiles` | L2 | ✔ | `iam:ListInstanceProfiles` | instance_profile:List | none | control |
 | `ListInstanceProfilesForRole` | L2 | ✔ | `iam:ListInstanceProfilesForRole` | custom | none | control |
 | `ListMFADeviceTags` | L0 | — | `iam:ListMFADeviceTags` | — | none | control |
@@ -3031,12 +3031,12 @@ IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-mo
 | `ListOpenIDConnectProviderTags` | L2 | ✔ | `iam:ListOpenIDConnectProviderTags` | oidc_provider:Read | none | control |
 | `ListOpenIDConnectProviders` | L2 | ✔ | `iam:ListOpenIDConnectProviders` | oidc_provider:List | none | control |
 | `ListOrganizationsFeatures` | L0 | — | `iam:ListOrganizationsFeatures` | — | none | control |
-| `ListPolicies` | L2 | ✔ | `iam:ListPolicies` | policy:List | none | control |
+| `ListPolicies` | L2 | ✔ | `iam:ListPolicies` | custom | none | control |
 | `ListPoliciesGrantingServiceAccess` | L0 | — | `iam:ListPoliciesGrantingServiceAccess` | — | none | control |
-| `ListPolicyTags` | L0 | — | `iam:ListPolicyTags` | — | none | control |
+| `ListPolicyTags` | L2 | ✔ | `iam:ListPolicyTags` | custom | none | control |
 | `ListPolicyVersions` | L2 | ✔ | `iam:ListPolicyVersions` | custom | none | control |
 | `ListRolePolicies` | L2 | ✔ | `iam:ListRolePolicies` | custom | none | control |
-| `ListRoleTags` | L0 | — | `iam:ListRoleTags` | — | none | control |
+| `ListRoleTags` | L2 | ✔ | `iam:ListRoleTags` | custom | none | control |
 | `ListRoles` | L2 | ✔ | `iam:ListRoles` | role:List | none | control |
 | `ListSAMLProviderTags` | L0 | — | `iam:ListSAMLProviderTags` | — | none | control |
 | `ListSAMLProviders` | L0 | — | `iam:ListSAMLProviders` | — | none | control |
@@ -3046,7 +3046,7 @@ IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-mo
 | `ListServiceSpecificCredentials` | L2 | ✔ | `iam:ListServiceSpecificCredentials` | custom | none | control |
 | `ListSigningCertificates` | L2 | ✔ | `iam:ListSigningCertificates` | custom | none | control |
 | `ListUserPolicies` | L2 | ✔ | `iam:ListUserPolicies` | custom | none | control |
-| `ListUserTags` | L0 | — | `iam:ListUserTags` | — | none | control |
+| `ListUserTags` | L2 | ✔ | `iam:ListUserTags` | custom | none | control |
 | `ListUsers` | L2 | ✔ | `iam:ListUsers` | user:List | none | control |
 | `ListVirtualMFADevices` | L0 | — | `iam:ListVirtualMFADevices` | — | none | control |
 | `ListWorkloadIdentityProviderOutboundSigners` | L0 | — | `iam:ListWorkloadIdentityProviderOutboundSigners` | — | none | control |
@@ -3056,7 +3056,7 @@ IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-mo
 | `ListWorkloadIdentityTemplates` | L0 | — | `iam:ListWorkloadIdentityTemplates` | — | none | control |
 | `PassRole` | L2 | ✔ | `iam:PassRole` | custom | none | control |
 | `PutAccountProperties` | L0 | — | `iam:PutAccountProperties` | — | none | control |
-| `PutGroupPolicy` | L0 | — | `iam:PutGroupPolicy` | — | none | control |
+| `PutGroupPolicy` | L2 | ✔ | `iam:PutGroupPolicy` | custom | none | control |
 | `PutRolePermissionsBoundary` | L2 | ✔ | `iam:PutRolePermissionsBoundary` | custom | none | control |
 | `PutRolePolicy` | L2 | ✔ | `iam:PutRolePolicy` | custom | none | control |
 | `PutUserPermissionsBoundary` | L2 | ✔ | `iam:PutUserPermissionsBoundary` | custom | none | control |
@@ -3064,52 +3064,52 @@ IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-mo
 | `PutWorkloadIdentityProviderResourcePolicy` | L0 | — | `iam:PutWorkloadIdentityProviderResourcePolicy` | — | none | control |
 | `PutWorkloadIdentityTemplateAttestationPolicy` | L0 | — | `iam:PutWorkloadIdentityTemplateAttestationPolicy` | — | none | control |
 | `RejectDelegationRequest` | L0 | — | `iam:RejectDelegationRequest` | — | none | control |
-| `RemoveClientIDFromOpenIDConnectProvider` | L0 | — | `iam:RemoveClientIDFromOpenIDConnectProvider` | — | none | control |
+| `RemoveClientIDFromOpenIDConnectProvider` | L2 | ✔ | `iam:RemoveClientIDFromOpenIDConnectProvider` | custom | none | control |
 | `RemoveRoleFromInstanceProfile` | L2 | ✔ | `iam:RemoveRoleFromInstanceProfile` | custom | none | control |
-| `RemoveUserFromGroup` | L0 | — | `iam:RemoveUserFromGroup` | — | none | control |
+| `RemoveUserFromGroup` | L2 | ✔ | `iam:RemoveUserFromGroup` | custom | none | control |
 | `ResetServiceSpecificCredential` | L0 | — | `iam:ResetServiceSpecificCredential` | — | none | control |
 | `ResyncMFADevice` | L0 | — | `iam:ResyncMFADevice` | — | none | control |
 | `SendDelegationToken` | L0 | — | `iam:SendDelegationToken` | — | none | control |
-| `SetDefaultPolicyVersion` | L0 | — | `iam:SetDefaultPolicyVersion` | — | none | control |
-| `SetSecurityTokenServicePreferences` | L0 | — | `iam:SetSecurityTokenServicePreferences` | — | none | control |
-| `SimulateCustomPolicy` | L0 | — | `iam:SimulateCustomPolicy` | — | none | control |
-| `SimulatePrincipalPolicy` | L0 | — | `iam:SimulatePrincipalPolicy` | — | none | control |
-| `TagInstanceProfile` | L0 | — | `iam:TagInstanceProfile` | — | none | control |
+| `SetDefaultPolicyVersion` | L2 | ✔ | `iam:SetDefaultPolicyVersion` | custom | none | control |
+| `SetSecurityTokenServicePreferences` | L2 | ✔ | `iam:SetSecurityTokenServicePreferences` | custom | none | control |
+| `SimulateCustomPolicy` | L2 | ✔ | `iam:SimulateCustomPolicy` | custom | none | control |
+| `SimulatePrincipalPolicy` | L2 | ✔ | `iam:SimulatePrincipalPolicy` | custom | none | control |
+| `TagInstanceProfile` | L2 | ✔ | `iam:TagInstanceProfile` | custom | none | control |
 | `TagMFADevice` | L0 | — | `iam:TagMFADevice` | — | none | control |
-| `TagOpenIDConnectProvider` | L0 | — | `iam:TagOpenIDConnectProvider` | — | none | control |
-| `TagPolicy` | L0 | — | `iam:TagPolicy` | — | none | control |
-| `TagRole` | L0 | — | `iam:TagRole` | — | none | control |
+| `TagOpenIDConnectProvider` | L2 | ✔ | `iam:TagOpenIDConnectProvider` | custom | none | control |
+| `TagPolicy` | L2 | ✔ | `iam:TagPolicy` | custom | none | control |
+| `TagRole` | L2 | ✔ | `iam:TagRole` | custom | none | control |
 | `TagSAMLProvider` | L0 | — | `iam:TagSAMLProvider` | — | none | control |
 | `TagServerCertificate` | L0 | — | `iam:TagServerCertificate` | — | none | control |
-| `TagUser` | L0 | — | `iam:TagUser` | — | none | control |
+| `TagUser` | L2 | ✔ | `iam:TagUser` | custom | none | control |
 | `TagWorkloadIdentityProvider` | L0 | — | `iam:TagWorkloadIdentityProvider` | — | none | control |
 | `TagWorkloadIdentityTemplate` | L0 | — | `iam:TagWorkloadIdentityTemplate` | — | none | control |
-| `UntagInstanceProfile` | L0 | — | `iam:UntagInstanceProfile` | — | none | control |
+| `UntagInstanceProfile` | L2 | ✔ | `iam:UntagInstanceProfile` | custom | none | control |
 | `UntagMFADevice` | L0 | — | `iam:UntagMFADevice` | — | none | control |
-| `UntagOpenIDConnectProvider` | L0 | — | `iam:UntagOpenIDConnectProvider` | — | none | control |
-| `UntagPolicy` | L0 | — | `iam:UntagPolicy` | — | none | control |
-| `UntagRole` | L0 | — | `iam:UntagRole` | — | none | control |
+| `UntagOpenIDConnectProvider` | L2 | ✔ | `iam:UntagOpenIDConnectProvider` | custom | none | control |
+| `UntagPolicy` | L2 | ✔ | `iam:UntagPolicy` | custom | none | control |
+| `UntagRole` | L2 | ✔ | `iam:UntagRole` | custom | none | control |
 | `UntagSAMLProvider` | L0 | — | `iam:UntagSAMLProvider` | — | none | control |
 | `UntagServerCertificate` | L0 | — | `iam:UntagServerCertificate` | — | none | control |
-| `UntagUser` | L0 | — | `iam:UntagUser` | — | none | control |
+| `UntagUser` | L2 | ✔ | `iam:UntagUser` | custom | none | control |
 | `UntagWorkloadIdentityProvider` | L0 | — | `iam:UntagWorkloadIdentityProvider` | — | none | control |
 | `UntagWorkloadIdentityTemplate` | L0 | — | `iam:UntagWorkloadIdentityTemplate` | — | none | control |
-| `UpdateAccessKey` | L0 | — | `iam:UpdateAccessKey` | — | none | control |
-| `UpdateAccountPasswordPolicy` | L0 | — | `iam:UpdateAccountPasswordPolicy` | — | none | control |
+| `UpdateAccessKey` | L2 | ✔ | `iam:UpdateAccessKey` | custom | none | control |
+| `UpdateAccountPasswordPolicy` | L2 | ✔ | `iam:UpdateAccountPasswordPolicy` | custom | none | control |
 | `UpdateAssumeRolePolicy` | L2 | ✔ | `iam:UpdateAssumeRolePolicy` | custom | none | control |
 | `UpdateDelegationRequest` | L0 | — | `iam:UpdateDelegationRequest` | — | none | control |
-| `UpdateGroup` | L0 | — | `iam:UpdateGroup` | — | none | control |
-| `UpdateLoginProfile` | L0 | — | `iam:UpdateLoginProfile` | — | none | control |
+| `UpdateGroup` | L2 | ✔ | `iam:UpdateGroup` | custom | none | control |
+| `UpdateLoginProfile` | L2 | ✔ | `iam:UpdateLoginProfile` | custom | none | control |
 | `UpdateOpenIDConnectProvider` | L0 | — | `iam:UpdateOpenIDConnectProvider` | — | none | control |
-| `UpdateOpenIDConnectProviderThumbprint` | L0 | — | `iam:UpdateOpenIDConnectProviderThumbprint` | — | none | control |
+| `UpdateOpenIDConnectProviderThumbprint` | L2 | ✔ | `iam:UpdateOpenIDConnectProviderThumbprint` | custom | none | control |
 | `UpdateRole` | L2 | ✔ | `iam:UpdateRole` | role:Update | none | control |
-| `UpdateRoleDescription` | L0 | — | `iam:UpdateRoleDescription` | — | none | control |
+| `UpdateRoleDescription` | L2 | ✔ | `iam:UpdateRoleDescription` | custom | none | control |
 | `UpdateSAMLProvider` | L0 | — | `iam:UpdateSAMLProvider` | — | none | control |
 | `UpdateSSHPublicKey` | L0 | — | `iam:UpdateSSHPublicKey` | — | none | control |
 | `UpdateServerCertificate` | L0 | — | `iam:UpdateServerCertificate` | — | none | control |
 | `UpdateServiceSpecificCredential` | L0 | — | `iam:UpdateServiceSpecificCredential` | — | none | control |
 | `UpdateSigningCertificate` | L0 | — | `iam:UpdateSigningCertificate` | — | none | control |
-| `UpdateUser` | L0 | — | `iam:UpdateUser` | — | none | control |
+| `UpdateUser` | L2 | ✔ | `iam:UpdateUser` | custom | none | control |
 | `UpdateWorkloadIdentityProviderOutboundSigner` | L0 | — | `iam:UpdateWorkloadIdentityProviderOutboundSigner` | — | none | control |
 | `UploadSSHPublicKey` | L0 | — | `iam:UploadSSHPublicKey` | — | none | control |
 | `UploadServerCertificate` | L0 | — | `iam:UploadServerCertificate` | — | none | control |
@@ -4137,11 +4137,11 @@ S3 — `mcle-svc-aws-s3` — spec `specs/aws/api/s3.json` (smithy, aws/api-model
 | `CreateMultipartUpload` | L2 | ✔ | `s3:PutObject` | custom | none | data |
 | `CreateSession` | L0 | — | `s3:CreateSession` | — | none | control |
 | `DeleteBucket` | L2 | ✔ | `s3:DeleteBucket` | bucket:Delete | none | control |
-| `DeleteBucketAnalyticsConfiguration` | L0 | — | `s3:DeleteBucketAnalyticsConfiguration` | — | none | control |
+| `DeleteBucketAnalyticsConfiguration` | L2 | ✔ | `s3:PutAnalyticsConfiguration` | custom | none | control |
 | `DeleteBucketCors` | L2 | ✔ | `s3:PutBucketCORS` | bucket:Update | none | control |
 | `DeleteBucketEncryption` | L2 | ✔ | `s3:PutEncryptionConfiguration` | bucket:Update | none | control |
-| `DeleteBucketIntelligentTieringConfiguration` | L0 | — | `s3:DeleteBucketIntelligentTieringConfiguration` | — | none | control |
-| `DeleteBucketInventoryConfiguration` | L0 | — | `s3:DeleteBucketInventoryConfiguration` | — | none | control |
+| `DeleteBucketIntelligentTieringConfiguration` | L2 | ✔ | `s3:PutIntelligentTieringConfiguration` | custom | none | control |
+| `DeleteBucketInventoryConfiguration` | L2 | ✔ | `s3:PutInventoryConfiguration` | custom | none | control |
 | `DeleteBucketLifecycle` | L2 | ✔ | `s3:PutLifecycleConfiguration` | bucket:Update | none | control |
 | `DeleteBucketMetadataConfiguration` | L0 | — | `s3:DeleteBucketMetadataConfiguration` | — | none | control |
 | `DeleteBucketMetadataTableConfiguration` | L0 | — | `s3:DeleteBucketMetadataTableConfiguration` | — | none | control |
@@ -4159,12 +4159,12 @@ S3 — `mcle-svc-aws-s3` — spec `specs/aws/api/s3.json` (smithy, aws/api-model
 | `GetBucketAbac` | L0 | — | `s3:GetBucketAbac` | — | none | control |
 | `GetBucketAccelerateConfiguration` | L2 | ✔ | `s3:GetAccelerateConfiguration` | bucket:Read | none | control |
 | `GetBucketAcl` | L2 | ✔ | `s3:GetBucketAcl` | bucket:Read | none | control |
-| `GetBucketAnalyticsConfiguration` | L0 | — | `s3:GetBucketAnalyticsConfiguration` | — | none | control |
+| `GetBucketAnalyticsConfiguration` | L2 | ✔ | `s3:GetAnalyticsConfiguration` | custom | none | control |
 | `GetBucketCors` | L2 | ✔ | `s3:GetBucketCORS` | bucket:Read | none | control |
 | `GetBucketDefaultStorageClass` | L0 | — | `s3:GetBucketDefaultStorageClass` | — | none | control |
 | `GetBucketEncryption` | L2 | ✔ | `s3:GetEncryptionConfiguration` | bucket:Read | none | control |
-| `GetBucketIntelligentTieringConfiguration` | L0 | — | `s3:GetBucketIntelligentTieringConfiguration` | — | none | control |
-| `GetBucketInventoryConfiguration` | L0 | — | `s3:GetBucketInventoryConfiguration` | — | none | control |
+| `GetBucketIntelligentTieringConfiguration` | L2 | ✔ | `s3:GetIntelligentTieringConfiguration` | custom | none | control |
+| `GetBucketInventoryConfiguration` | L2 | ✔ | `s3:GetInventoryConfiguration` | custom | none | control |
 | `GetBucketLifecycleConfiguration` | L2 | ✔ | `s3:GetLifecycleConfiguration` | bucket:Read | none | control |
 | `GetBucketLocation` | L2 | ✔ | `s3:GetBucketLocation` | bucket:Read | none | control |
 | `GetBucketLogging` | L2 | ✔ | `s3:GetBucketLogging` | bucket:Read | none | control |
@@ -4193,11 +4193,11 @@ S3 — `mcle-svc-aws-s3` — spec `specs/aws/api/s3.json` (smithy, aws/api-model
 | `GetPublicAccessBlock` | L2 | ✔ | `s3:GetBucketPublicAccessBlock` | bucket:Read | none | control |
 | `HeadBucket` | L2 | ✔ | `s3:ListBucket` | bucket:Read | none | control |
 | `HeadObject` | L2 | ✔ | `s3:GetObject` | custom | none | data |
-| `ListBucketAnalyticsConfigurations` | L0 | — | `s3:ListBucketAnalyticsConfigurations` | — | none | control |
-| `ListBucketIntelligentTieringConfigurations` | L0 | — | `s3:ListBucketIntelligentTieringConfigurations` | — | none | control |
-| `ListBucketInventoryConfigurations` | L0 | — | `s3:ListBucketInventoryConfigurations` | — | none | control |
+| `ListBucketAnalyticsConfigurations` | L2 | ✔ | `s3:GetAnalyticsConfiguration` | custom | none | control |
+| `ListBucketIntelligentTieringConfigurations` | L2 | ✔ | `s3:GetIntelligentTieringConfiguration` | custom | none | control |
+| `ListBucketInventoryConfigurations` | L2 | ✔ | `s3:GetInventoryConfiguration` | custom | none | control |
 | `ListBucketMetricsConfigurations` | L2 | ✔ | `s3:GetMetricsConfiguration` | custom | none | control |
-| `ListBuckets` | L2 | ✔ | `s3:ListAllMyBuckets` | bucket:List | none | control |
+| `ListBuckets` | L2 | ✔ | `s3:ListAllMyBuckets` | custom | none | control |
 | `ListDirectoryBuckets` | L0 | — | `s3:ListDirectoryBuckets` | — | none | control |
 | `ListMultipartUploads` | L2 | ✔ | `s3:ListBucketMultipartUploads` | custom | none | data |
 | `ListObjectAnnotations` | L0 | — | `s3:ListObjectAnnotations` | — | none | control |
@@ -4208,12 +4208,12 @@ S3 — `mcle-svc-aws-s3` — spec `specs/aws/api/s3.json` (smithy, aws/api-model
 | `PutBucketAbac` | L0 | — | `s3:PutBucketAbac` | — | none | control |
 | `PutBucketAccelerateConfiguration` | L2 | ✔ | `s3:PutAccelerateConfiguration` | bucket:Update | none | control |
 | `PutBucketAcl` | L2 | ✔ | `s3:PutBucketAcl` | bucket:Update | none | control |
-| `PutBucketAnalyticsConfiguration` | L0 | — | `s3:PutBucketAnalyticsConfiguration` | — | none | control |
+| `PutBucketAnalyticsConfiguration` | L2 | ✔ | `s3:PutAnalyticsConfiguration` | custom | none | control |
 | `PutBucketCors` | L2 | ✔ | `s3:PutBucketCORS` | bucket:Update | none | control |
 | `PutBucketDefaultStorageClass` | L0 | — | `s3:PutBucketDefaultStorageClass` | — | none | control |
 | `PutBucketEncryption` | L2 | ✔ | `s3:PutEncryptionConfiguration` | bucket:Update | none | control |
-| `PutBucketIntelligentTieringConfiguration` | L0 | — | `s3:PutBucketIntelligentTieringConfiguration` | — | none | control |
-| `PutBucketInventoryConfiguration` | L0 | — | `s3:PutBucketInventoryConfiguration` | — | none | control |
+| `PutBucketIntelligentTieringConfiguration` | L2 | ✔ | `s3:PutIntelligentTieringConfiguration` | custom | none | control |
+| `PutBucketInventoryConfiguration` | L2 | ✔ | `s3:PutInventoryConfiguration` | custom | none | control |
 | `PutBucketLifecycleConfiguration` | L2 | ✔ | `s3:PutLifecycleConfiguration` | bucket:Update | none | control |
 | `PutBucketLogging` | L2 | ✔ | `s3:PutBucketLogging` | bucket:Update | none | control |
 | `PutBucketMetricsConfiguration` | L2 | ✔ | `s3:PutMetricsConfiguration` | custom | none | control |

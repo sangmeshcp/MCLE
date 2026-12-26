@@ -4,7 +4,7 @@
 pub mod gen;
 
 mod acl;
-mod metrics;
+mod configs;
 mod notify;
 
 use base64::engine::general_purpose::STANDARD as B64;
@@ -12,7 +12,7 @@ use base64::Engine as _;
 use mcle_engine_crud::{CrudEngine, GenericCrudFacade, NoShaper};
 use mcle_engine_object::{Entry, ObjectEngine, Version, Versioning, NULL_VERSION};
 use mcle_engine_queue::QueueEngine;
-use mcle_s3::{err, Buckets, Change, S3Objects};
+use mcle_s3::{err, Buckets, Change, Encryption, S3Objects};
 use mcle_sdk::error::ErrorKind;
 use mcle_sdk::io::Body;
 use mcle_sdk::{
@@ -24,6 +24,8 @@ use serde_json::{json, Value};
 use std::sync::Arc;
 use time::format_description::well_known::Rfc3339;
 use time::OffsetDateTime;
+
+const OWNER: &str = "75aa57f09aa0c8caeab4f8c24e99d10f8e7faeebf76c078efc7c6caea54ba06a";
 
 /// Buckets and their sub-resources are generic CRUD; objects are the object engine's.
 pub struct S3 {
@@ -196,6 +198,29 @@ impl Buckets for S3Buckets {
         self.field(ctx, bucket, "LifecycleConfiguration")
     }
 
+    /// New objects are encrypted with `AES256` unless the bucket says otherwise.
+    fn encryption(&self, ctx: &RequestContext, bucket: &str) -> Option<Encryption> {
+        let config = self
+            .field(ctx, bucket, "ServerSideEncryptionConfiguration")
+            .unwrap_or_default();
+        let config = config
+            .get("ServerSideEncryptionConfiguration")
+            .unwrap_or(&config);
+        let rule = match &config["Rule"] {
+            Value::Array(rules) => rules.first().cloned().unwrap_or_default(),
+            rule => rule.clone(),
+        };
+        let by_default = &rule["ApplyServerSideEncryptionByDefault"];
+        Some(Encryption {
+            algorithm: by_default["SSEAlgorithm"]
+                .as_str()
+                .unwrap_or("AES256")
+                .to_string(),
+            key: by_default["KMSMasterKeyID"].as_str().map(str::to_string),
+            bucket_key: rule["BucketKeyEnabled"] == true || rule["BucketKeyEnabled"] == "true",
+        })
+    }
+
     fn changed(&self, ctx: &RequestContext, bucket: &str, changes: Vec<Change>) {
         let Some(config) = self.field(ctx, bucket, "NotificationConfiguration") else {
             return;
@@ -282,6 +307,80 @@ impl S3 {
         Ok(out)
     }
 
+    /// The caller's buckets of the request's region by name, optionally by prefix and in pages.
+    fn list_buckets(&self, ctx: &RequestContext, input: &OpInput) -> Result<OpOutput, CloudError> {
+        let (account, region) = scope(ctx);
+        let prefix = input.query("prefix").unwrap_or_default();
+        let max = match input.query("max-buckets") {
+            None => usize::MAX,
+            Some(n) => n
+                .parse()
+                .ok()
+                .filter(|n| (1..=10000).contains(n))
+                .ok_or_else(|| {
+                    err(
+                        ErrorKind::InvalidArgument,
+                        "InvalidArgument",
+                        "Argument max-buckets must be an integer between 1 and 10000",
+                    )
+                    .with_status(400)
+                })?,
+        };
+        let after = match input.query("continuation-token") {
+            None => String::new(),
+            Some(t) => B64
+                .decode(t)
+                .ok()
+                .and_then(|b| String::from_utf8(b).ok())
+                .ok_or_else(|| {
+                    err(
+                        ErrorKind::InvalidArgument,
+                        "InvalidArgument",
+                        "The continuation token provided is incorrect",
+                    )
+                    .with_status(400)
+                })?,
+        };
+        let parent = format!("{account}/{region}");
+        let mut buckets = self.generic.engine().list(&ctx.sandbox, "bucket", &parent);
+        buckets.retain(|b| {
+            b.parent == parent
+                && b.name.starts_with(prefix)
+                && b.name > after
+                && input.query("bucket-region").is_none_or(|r| r == region)
+        });
+        buckets.sort_by(|a, b| a.name.cmp(&b.name));
+        let more = buckets.len() > max;
+        buckets.truncate(max);
+        let mut x = String::from("<Buckets>");
+        for b in &buckets {
+            x.push_str(&format!(
+                "<Bucket><Name>{name}</Name><CreationDate>{}</CreationDate><BucketRegion>{}</BucketRegion><BucketArn>arn:aws:s3:::{name}</BucketArn></Bucket>",
+                b.created.format(&Rfc3339).unwrap_or_default(),
+                mcle_s3::escape(&region),
+                name = mcle_s3::escape(&b.name),
+            ));
+        }
+        x.push_str("</Buckets>");
+        if let (true, Some(last)) = (more, buckets.last()) {
+            x.push_str(&format!(
+                "<ContinuationToken>{}</ContinuationToken>",
+                B64.encode(&last.name)
+            ));
+        }
+        if !prefix.is_empty() {
+            x.push_str(&format!("<Prefix>{}</Prefix>", mcle_s3::escape(prefix)));
+        }
+        Ok(OpOutput {
+            status: 200,
+            headers: vec![],
+            body: Body::Text {
+                content_type: "application/xml".into(),
+                data: format!("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<ListAllMyBucketsResult xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\"><Owner><ID>{OWNER}</ID><DisplayName>mcle</DisplayName></Owner>{x}</ListAllMyBucketsResult>"),
+            },
+        })
+    }
+
     /// Lifecycle rules go through the generic facade; the transition size default is a header,
     /// kept on the bucket and echoed on every lifecycle response.
     async fn lifecycle(
@@ -365,6 +464,14 @@ impl ServiceFacade for S3 {
         if meta.name == "CreateBucket" {
             return self.create_bucket(ctx, meta, input).await;
         }
+        if meta.name == "ListBuckets" {
+            return self.list_buckets(ctx, &input);
+        }
+        if meta.name == "HeadBucket" {
+            let region = scope(ctx).1;
+            let out = self.generic.serve(ctx, meta, input).await?;
+            return Ok(out.with_header("x-amz-bucket-region", region));
+        }
         if meta.name == "DeleteBucket" {
             let bucket = input.param("Bucket").unwrap_or_default().to_string();
             let engine = self.objects.engine();
@@ -390,13 +497,13 @@ impl ServiceFacade for S3 {
         ) {
             return self.lifecycle(ctx, meta, input).await;
         }
-        if meta.name.contains("BucketMetricsConfiguration") {
+        if configs::handles(meta.name) {
             let id = record_id(ctx, input.param("Bucket").unwrap_or_default());
             let engine = self.generic.engine();
             let rec = engine
                 .get(&ctx.sandbox, "bucket", &id)
                 .ok_or_else(no_such_bucket)?;
-            let (body, out) = metrics::handle(
+            let (body, out) = configs::handle(
                 meta.name,
                 input.query("id").unwrap_or_default(),
                 &input.raw,

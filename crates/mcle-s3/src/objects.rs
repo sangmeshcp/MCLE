@@ -1,7 +1,8 @@
 //! S3 object operations on the shared object engine.
 
 use crate::{
-    err, escape, lifecycle, md5, tag_set, tags_from_body, xml_output, Change, S3Objects, NS,
+    err, escape, lifecycle, md5, tag_set, tags_from_body, xml_output, Change, Encryption,
+    S3Objects, NS,
 };
 use mcle_engine_object::{
     parse_range, Conditions, Deleted, ListQuery, Listed, NewObject, ObjectError, Part,
@@ -115,6 +116,24 @@ fn meta_from(input: &OpInput) -> Value {
         "Tags": tag_set(input.header("x-amz-tagging")),
         "StorageClass": h("x-amz-storage-class").unwrap_or_else(|| "STANDARD".into()),
     })
+}
+
+fn encryption_headers(meta: &Value) -> Vec<(String, String)> {
+    let e = &meta["Encryption"];
+    let mut h = Vec::new();
+    for (field, name) in [
+        ("Algorithm", "x-amz-server-side-encryption"),
+        ("Key", "x-amz-server-side-encryption-aws-kms-key-id"),
+        (
+            "BucketKey",
+            "x-amz-server-side-encryption-bucket-key-enabled",
+        ),
+    ] {
+        if let Some(v) = e[field].as_str() {
+            h.push((name.into(), v.into()));
+        }
+    }
+    h
 }
 
 fn storage_class(v: &Version) -> &str {
@@ -288,10 +307,42 @@ impl S3Objects {
         if tags > 0 {
             h.push(("x-amz-tagging-count".into(), tags.to_string()));
         }
+        h.extend(encryption_headers(m));
         if versioning != Versioning::Unversioned {
             h.push(("x-amz-version-id".into(), v.id.clone()));
         }
         h
+    }
+
+    /// `meta_from` with the encryption the request asks for, else the bucket's default.
+    fn new_meta(&self, ctx: &RequestContext, bucket: &str, input: &OpInput) -> Value {
+        let mut meta = meta_from(input);
+        // With a customer-provided key S3 reports the customer algorithm instead.
+        let own_key = "x-amz-server-side-encryption-customer-algorithm";
+        if input.header(own_key).is_some() {
+            return meta;
+        }
+        if let Some(default) = self.buckets.encryption(ctx, bucket) {
+            let e = match input.header("x-amz-server-side-encryption") {
+                Some(algorithm) => Encryption {
+                    algorithm: algorithm.to_string(),
+                    key: input
+                        .header("x-amz-server-side-encryption-aws-kms-key-id")
+                        .map(str::to_string),
+                    bucket_key: input
+                        .header("x-amz-server-side-encryption-bucket-key-enabled")
+                        .is_some_and(|v| v.eq_ignore_ascii_case("true")),
+                },
+                None => default,
+            };
+            let kms = e.algorithm.starts_with("aws:kms");
+            meta["Encryption"] = json!({
+                "Algorithm": e.algorithm,
+                "Key": e.key.filter(|_| kms),
+                "BucketKey": (kms && e.bucket_key).then_some("true"),
+            });
+        }
+        meta
     }
 
     /// Serves object operation `op` (S3's operation name) on `bucket` and `key`.
@@ -364,7 +415,7 @@ impl S3Objects {
                 let obj = NewObject {
                     etag: md5_etag(&data),
                     data,
-                    meta: meta_from(input),
+                    meta: self.new_meta(ctx, &bucket, input),
                     parts: Vec::new(),
                     id: None,
                 };
@@ -460,14 +511,18 @@ impl S3Objects {
             "ListObjects" | "ListObjectsV2" => self.list_objects(ctx, &bucket, &b, op, input),
             "ListObjectVersions" => self.list_versions(&bucket, &b, ctx, input),
             "CreateMultipartUpload" => {
+                let meta = self.new_meta(ctx, &bucket, input);
+                let encryption = encryption_headers(&meta);
                 let up = self
                     .objects
-                    .create_upload(sb, &b, &key, meta_from(input))
+                    .create_upload(sb, &b, &key, meta)
                     .map_err(object_error)?;
-                Ok(xml_output(200, format!(
+                let mut out = xml_output(200, format!(
                     "{XML_DECL}<InitiateMultipartUploadResult xmlns=\"{NS}\"><Bucket>{}</Bucket><Key>{}</Key><UploadId>{}</UploadId></InitiateMultipartUploadResult>",
                     escape(&bucket), escape(&key), up.id
-                )))
+                ));
+                out.headers.extend(encryption);
+                Ok(out)
             }
             "UploadPart" | "UploadPartCopy" => {
                 let upload = input.query("uploadId").unwrap_or_default();
@@ -666,6 +721,7 @@ impl S3Objects {
         if versioning != Versioning::Unversioned {
             out.headers.push(("x-amz-version-id".into(), v.id.clone()));
         }
+        out.headers.extend(encryption_headers(&v.meta));
         out
     }
 
@@ -875,13 +931,19 @@ impl S3Objects {
         let changes_storage = input
             .header("x-amz-storage-class")
             .is_some_and(|c| c != storage_class(&src));
-        if same && !replace_meta && !changes_storage && versioning == Versioning::Unversioned {
+        let encrypts = input.header("x-amz-server-side-encryption").is_some();
+        if same
+            && !replace_meta
+            && !changes_storage
+            && !encrypts
+            && versioning == Versioning::Unversioned
+        {
             return Err(invalid(
                 "InvalidRequest",
                 "This copy request is illegal because it is trying to copy an object to itself without changing the object's metadata, storage class, website redirect location or encryption attributes.",
             ));
         }
-        let fresh = meta_from(input);
+        let fresh = self.new_meta(ctx, bucket, input);
         let mut meta = if replace_meta {
             fresh.clone()
         } else {
@@ -892,6 +954,7 @@ impl S3Objects {
         } else {
             src.meta["Tags"].clone()
         };
+        meta["Encryption"] = fresh["Encryption"].clone();
         meta["StorageClass"] = input
             .header("x-amz-storage-class")
             .map(|c| json!(c))
@@ -925,6 +988,7 @@ impl S3Objects {
         if versioning != Versioning::Unversioned {
             out.headers.push(("x-amz-version-id".into(), v.id));
         }
+        out.headers.extend(encryption_headers(&v.meta));
         Ok(out)
     }
 

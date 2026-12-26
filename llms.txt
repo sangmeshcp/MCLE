@@ -48,7 +48,7 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - API Gateway invoke URLs (`executeapi`): 14 of 14 operations at L2 or above, 0 at L1
 - Data Firehose (`firehose`): 10 of 12 operations at L2 or above, 0 at L1
 - Application Load Balancer and Lambda function URL endpoints (`httpendpoints`): 12 of 12 operations at L2 or above, 0 at L1
-- IAM (`iam`): 58 of 211 operations at L2 or above, 0 at L1
+- IAM (`iam`): 110 of 211 operations at L2 or above, 1 at L1
 - EC2 Instance Metadata Service (IMDSv2) (`imds`): 8 of 8 operations at L2 or above, 0 at L1
 - Amazon MSK (`kafka`): 11 of 73 operations at L2 or above, 0 at L1
 - Kinesis Data Streams (`kinesis`): 34 of 57 operations at L2 or above, 0 at L1
@@ -62,7 +62,7 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - EventBridge Pipes (`pipes`): 10 of 10 operations at L2 or above, 0 at L1
 - RDS (`rds`): 49 of 193 operations at L2 or above, 2 at L1
 - Route 53 (`route53`): 10 of 83 operations at L2 or above, 0 at L1
-- S3 (`s3`): 69 of 115 operations at L2 or above, 0 at L1
+- S3 (`s3`): 81 of 115 operations at L2 or above, 0 at L1
 - S3 Control (`s3control`): 3 of 97 operations at L2 or above, 0 at L1
 - EventBridge Scheduler (`scheduler`): 12 of 12 operations at L2 or above, 0 at L1
 - Secrets Manager (`secretsmanager`): 15 of 26 operations at L2 or above, 0 at L1

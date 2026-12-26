@@ -78,7 +78,7 @@ pub trait Api: Send + Sync {
     async fn delete_bucket_analytics_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteBucketAnalyticsConfigurationRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -99,14 +99,14 @@ pub trait Api: Send + Sync {
     async fn delete_bucket_intelligent_tiering_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteBucketIntelligentTieringConfigurationRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_bucket_inventory_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteBucketInventoryConfigurationRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -232,8 +232,8 @@ pub trait Api: Send + Sync {
     async fn get_bucket_analytics_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetBucketAnalyticsConfigurationRequest>,
+    ) -> Result<GetBucketAnalyticsConfigurationOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_bucket_cors(
@@ -260,15 +260,15 @@ pub trait Api: Send + Sync {
     async fn get_bucket_intelligent_tiering_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetBucketIntelligentTieringConfigurationRequest>,
+    ) -> Result<GetBucketIntelligentTieringConfigurationOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_bucket_inventory_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetBucketInventoryConfigurationRequest>,
+    ) -> Result<GetBucketInventoryConfigurationOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_bucket_lifecycle_configuration(
@@ -470,22 +470,22 @@ pub trait Api: Send + Sync {
     async fn list_bucket_analytics_configurations(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListBucketAnalyticsConfigurationsRequest>,
+    ) -> Result<ListBucketAnalyticsConfigurationsOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_bucket_intelligent_tiering_configurations(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListBucketIntelligentTieringConfigurationsRequest>,
+    ) -> Result<ListBucketIntelligentTieringConfigurationsOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_bucket_inventory_configurations(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListBucketInventoryConfigurationsRequest>,
+    ) -> Result<ListBucketInventoryConfigurationsOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_bucket_metrics_configurations(
@@ -575,7 +575,7 @@ pub trait Api: Send + Sync {
     async fn put_bucket_analytics_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<PutBucketAnalyticsConfigurationRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -603,14 +603,14 @@ pub trait Api: Send + Sync {
     async fn put_bucket_intelligent_tiering_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<PutBucketIntelligentTieringConfigurationRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_bucket_inventory_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<PutBucketInventoryConfigurationRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -896,7 +896,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.delete_bucket(ctx, Request { body, raw: input }).await?)
         }
         super::op::DELETE_BUCKET_ANALYTICS_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteBucketAnalyticsConfigurationRequest = decode(&input.body)?;
             encode(
                 api.delete_bucket_analytics_configuration(ctx, Request { body, raw: input })
                     .await?,
@@ -917,7 +917,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_BUCKET_INTELLIGENT_TIERING_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteBucketIntelligentTieringConfigurationRequest = decode(&input.body)?;
             encode(
                 api.delete_bucket_intelligent_tiering_configuration(
                     ctx,
@@ -927,7 +927,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_BUCKET_INVENTORY_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteBucketInventoryConfigurationRequest = decode(&input.body)?;
             encode(
                 api.delete_bucket_inventory_configuration(ctx, Request { body, raw: input })
                     .await?,
@@ -1050,7 +1050,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_BUCKET_ANALYTICS_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetBucketAnalyticsConfigurationRequest = decode(&input.body)?;
             encode(
                 api.get_bucket_analytics_configuration(ctx, Request { body, raw: input })
                     .await?,
@@ -1078,14 +1078,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_BUCKET_INTELLIGENT_TIERING_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetBucketIntelligentTieringConfigurationRequest = decode(&input.body)?;
             encode(
                 api.get_bucket_intelligent_tiering_configuration(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_BUCKET_INVENTORY_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetBucketInventoryConfigurationRequest = decode(&input.body)?;
             encode(
                 api.get_bucket_inventory_configuration(ctx, Request { body, raw: input })
                     .await?,
@@ -1276,14 +1276,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.head_object(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_BUCKET_ANALYTICS_CONFIGURATIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListBucketAnalyticsConfigurationsRequest = decode(&input.body)?;
             encode(
                 api.list_bucket_analytics_configurations(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::LIST_BUCKET_INTELLIGENT_TIERING_CONFIGURATIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListBucketIntelligentTieringConfigurationsRequest = decode(&input.body)?;
             encode(
                 api.list_bucket_intelligent_tiering_configurations(
                     ctx,
@@ -1293,7 +1293,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_BUCKET_INVENTORY_CONFIGURATIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListBucketInventoryConfigurationsRequest = decode(&input.body)?;
             encode(
                 api.list_bucket_inventory_configurations(ctx, Request { body, raw: input })
                     .await?,
@@ -1375,7 +1375,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_BUCKET_ANALYTICS_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutBucketAnalyticsConfigurationRequest = decode(&input.body)?;
             encode(
                 api.put_bucket_analytics_configuration(ctx, Request { body, raw: input })
                     .await?,
@@ -1403,14 +1403,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_BUCKET_INTELLIGENT_TIERING_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutBucketIntelligentTieringConfigurationRequest = decode(&input.body)?;
             encode(
                 api.put_bucket_intelligent_tiering_configuration(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PUT_BUCKET_INVENTORY_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutBucketInventoryConfigurationRequest = decode(&input.body)?;
             encode(
                 api.put_bucket_inventory_configuration(ctx, Request { body, raw: input })
                     .await?,

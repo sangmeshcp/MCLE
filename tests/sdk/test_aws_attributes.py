@@ -225,7 +225,7 @@ def test_iam_oidc_providers(sandbox):
                                               ThumbprintList=["6938fd4d98bab03faadb97b34396831e3780aea1"], Tags=[{"Key": "ci", "Value": "gh"}])["OpenIDConnectProviderArn"]
     assert arn == "arn:aws:iam::000000000000:oidc-provider/token.actions.githubusercontent.com"
     p = iam.get_open_id_connect_provider(OpenIDConnectProviderArn=arn)
-    assert p["ClientIDList"] == ["sts.amazonaws.com"] and p["Url"] == "https://token.actions.githubusercontent.com"
+    assert p["ClientIDList"] == ["sts.amazonaws.com"] and p["Url"] == "token.actions.githubusercontent.com"
     assert [x["Arn"] for x in iam.list_open_id_connect_providers()["OpenIDConnectProviderList"]] == [arn]
     assert iam.list_open_id_connect_provider_tags(OpenIDConnectProviderArn=arn)["Tags"] == [{"Key": "ci", "Value": "gh"}]
     assert code(iam.create_open_id_connect_provider, Url="https://token.actions.githubusercontent.com", ThumbprintList=[]) == "EntityAlreadyExists"

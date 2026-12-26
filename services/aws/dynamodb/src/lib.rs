@@ -22,6 +22,8 @@ pub struct DynamoDb {
     generic: GenericCrudFacade,
     items: KvdocEngine,
     host: Host,
+    /// Held while a table's settings are read, changed and written back.
+    tables: std::sync::Mutex<()>,
 }
 
 pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
@@ -39,6 +41,7 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
         ),
         items: KvdocEngine::new(host),
         host: host.clone(),
+        tables: Default::default(),
     })
 }
 
@@ -289,6 +292,16 @@ impl DynamoDb {
     }
 
     fn update_table(&self, ctx: &RequestContext, body: &Value) -> Result<Value, CloudError> {
+        if body["ReplicaUpdates"]
+            .as_array()
+            .is_some_and(|u| !u.is_empty())
+        {
+            return Err(CloudError::new(
+                ErrorKind::NotImplemented,
+                "MCLE: global table replicas (ReplicaUpdates) are not supported.",
+            ));
+        }
+        let _tables = self.tables.lock().unwrap_or_else(|e| e.into_inner());
         let t = self.table(ctx, body["TableName"].as_str().unwrap_or_default())?;
         let mut b = t.record.body.clone();
         if let Some(defs) = body["AttributeDefinitions"].as_array() {
@@ -395,6 +408,7 @@ impl DynamoDb {
         op: &str,
         body: &Value,
     ) -> Result<Value, CloudError> {
+        let _tables = self.tables.lock().unwrap_or_else(|e| e.into_inner());
         let t = self.table(ctx, body["TableName"].as_str().unwrap_or_default())?;
         if op == "DescribeTimeToLive" {
             let d = t
@@ -431,6 +445,7 @@ impl DynamoDb {
         op: &str,
         body: &Value,
     ) -> Result<Value, CloudError> {
+        let _tables = self.tables.lock().unwrap_or_else(|e| e.into_inner());
         let name = body["TableName"].as_str().unwrap_or_default();
         let t = self.table(ctx, name).map_err(|e| match e.kind {
             mcle_sdk::error::ErrorKind::NotFound => {

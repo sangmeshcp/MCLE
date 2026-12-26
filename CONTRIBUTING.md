@@ -79,6 +79,7 @@ By contributing, you agree that your contributions are licensed under the
 | `xtask/` | Codegen, bundle, status, lints, scaffolding. |
 | `tests/sdk` | Official-SDK tests (pytest); `requirements-floor.txt` pins the oldest supported SDKs. `tests/sdk/go` holds IBM's Go SDKs, pinned in `go.mod`, run by `test_ibm_go_clients.py`. |
 | `tests/terraform` | One fixture per Terraform resource type (`<cloud>/<type>.tf`), the runner `run.py` and published-module cases (`modules.py`). |
+| `tests/acceptance` | Runs a Terraform provider's own acceptance tests against MCLE (`run.py aws iam`); nightly in CI, reported but not required. |
 | `coverage/terraform` | `top50.toml` (the tested resource types) and the runners' last results. |
 | `docs/decisions` | Decision records ([index](docs/decisions/README.md)). |
 | `rfcs` | Proposals for changes to the SDK, core types or engine traits. |

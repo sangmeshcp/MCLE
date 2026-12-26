@@ -29,7 +29,7 @@ pub trait Api: Send + Sync {
     async fn add_client_id_to_open_id_connect_provider(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<AddClientIDToOpenIDConnectProviderRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -43,7 +43,7 @@ pub trait Api: Send + Sync {
     async fn add_user_to_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<AddUserToGroupRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -57,7 +57,7 @@ pub trait Api: Send + Sync {
     async fn attach_group_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<AttachGroupPolicyRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -92,7 +92,7 @@ pub trait Api: Send + Sync {
     async fn create_account_alias(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<CreateAccountAliasRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -106,8 +106,8 @@ pub trait Api: Send + Sync {
     async fn create_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateGroupRequest>,
+    ) -> Result<CreateGroupResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_instance_profile(
@@ -120,8 +120,8 @@ pub trait Api: Send + Sync {
     async fn create_login_profile(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateLoginProfileRequest>,
+    ) -> Result<CreateLoginProfileResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_open_id_connect_provider(
@@ -141,8 +141,8 @@ pub trait Api: Send + Sync {
     async fn create_policy_version(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreatePolicyVersionRequest>,
+    ) -> Result<CreatePolicyVersionResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_role(
@@ -162,8 +162,8 @@ pub trait Api: Send + Sync {
     async fn create_service_linked_role(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateServiceLinkedRoleRequest>,
+    ) -> Result<CreateServiceLinkedRoleResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_service_specific_credential(
@@ -225,7 +225,7 @@ pub trait Api: Send + Sync {
     async fn delete_account_alias(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteAccountAliasRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -239,14 +239,14 @@ pub trait Api: Send + Sync {
     async fn delete_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteGroupRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_group_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteGroupPolicyRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -281,7 +281,7 @@ pub trait Api: Send + Sync {
     async fn delete_policy_version(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeletePolicyVersionRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -330,8 +330,8 @@ pub trait Api: Send + Sync {
     async fn delete_service_linked_role(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteServiceLinkedRoleRequest>,
+    ) -> Result<DeleteServiceLinkedRoleResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_service_specific_credential(
@@ -414,7 +414,7 @@ pub trait Api: Send + Sync {
     async fn detach_group_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DetachGroupPolicyRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -533,8 +533,8 @@ pub trait Api: Send + Sync {
     async fn get_access_key_last_used(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetAccessKeyLastUsedRequest>,
+    ) -> Result<GetAccessKeyLastUsedResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_account_authorization_details(
@@ -548,7 +548,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<GetAccountPasswordPolicyResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_account_properties(
@@ -562,7 +562,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<GetAccountSummaryResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_context_keys_for_custom_policy(
@@ -596,15 +596,15 @@ pub trait Api: Send + Sync {
     async fn get_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetGroupRequest>,
+    ) -> Result<GetGroupResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_group_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetGroupPolicyRequest>,
+    ) -> Result<GetGroupPolicyResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_human_readable_summary(
@@ -729,8 +729,8 @@ pub trait Api: Send + Sync {
     async fn get_service_linked_role_deletion_status(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetServiceLinkedRoleDeletionStatusRequest>,
+    ) -> Result<GetServiceLinkedRoleDeletionStatusResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_user(
@@ -792,15 +792,15 @@ pub trait Api: Send + Sync {
     async fn list_account_aliases(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListAccountAliasesRequest>,
+    ) -> Result<ListAccountAliasesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_attached_group_policies(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListAttachedGroupPoliciesRequest>,
+    ) -> Result<ListAttachedGroupPoliciesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_attached_role_policies(
@@ -834,15 +834,15 @@ pub trait Api: Send + Sync {
     async fn list_group_policies(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListGroupPoliciesRequest>,
+    ) -> Result<ListGroupPoliciesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_groups(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListGroupsRequest>,
+    ) -> Result<ListGroupsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_groups_for_user(
@@ -855,8 +855,8 @@ pub trait Api: Send + Sync {
     async fn list_instance_profile_tags(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListInstanceProfileTagsRequest>,
+    ) -> Result<ListInstanceProfileTagsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_instance_profiles(
@@ -925,8 +925,8 @@ pub trait Api: Send + Sync {
     async fn list_policy_tags(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListPolicyTagsRequest>,
+    ) -> Result<ListPolicyTagsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_policy_versions(
@@ -946,8 +946,8 @@ pub trait Api: Send + Sync {
     async fn list_role_tags(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListRoleTagsRequest>,
+    ) -> Result<ListRoleTagsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_roles(
@@ -1016,8 +1016,8 @@ pub trait Api: Send + Sync {
     async fn list_user_tags(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListUserTagsRequest>,
+    ) -> Result<ListUserTagsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_users(
@@ -1086,7 +1086,7 @@ pub trait Api: Send + Sync {
     async fn put_group_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<PutGroupPolicyRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -1142,7 +1142,7 @@ pub trait Api: Send + Sync {
     async fn remove_client_id_from_open_id_connect_provider(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<RemoveClientIDFromOpenIDConnectProviderRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -1156,7 +1156,7 @@ pub trait Api: Send + Sync {
     async fn remove_user_from_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<RemoveUserFromGroupRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -1184,35 +1184,35 @@ pub trait Api: Send + Sync {
     async fn set_default_policy_version(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<SetDefaultPolicyVersionRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn set_security_token_service_preferences(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<SetSecurityTokenServicePreferencesRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn simulate_custom_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SimulateCustomPolicyRequest>,
+    ) -> Result<SimulatePolicyResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn simulate_principal_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SimulatePrincipalPolicyRequest>,
+    ) -> Result<SimulatePolicyResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn tag_instance_profile(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<TagInstanceProfileRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -1226,21 +1226,21 @@ pub trait Api: Send + Sync {
     async fn tag_open_id_connect_provider(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<TagOpenIDConnectProviderRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn tag_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<TagPolicyRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn tag_role(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<TagRoleRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -1261,7 +1261,7 @@ pub trait Api: Send + Sync {
     async fn tag_user(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<TagUserRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -1282,7 +1282,7 @@ pub trait Api: Send + Sync {
     async fn untag_instance_profile(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<UntagInstanceProfileRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -1296,21 +1296,21 @@ pub trait Api: Send + Sync {
     async fn untag_open_id_connect_provider(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<UntagOpenIDConnectProviderRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn untag_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<UntagPolicyRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn untag_role(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<UntagRoleRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -1331,7 +1331,7 @@ pub trait Api: Send + Sync {
     async fn untag_user(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<UntagUserRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -1352,14 +1352,14 @@ pub trait Api: Send + Sync {
     async fn update_access_key(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<UpdateAccessKeyRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_account_password_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<UpdateAccountPasswordPolicyRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -1380,14 +1380,14 @@ pub trait Api: Send + Sync {
     async fn update_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<UpdateGroupRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_login_profile(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<UpdateLoginProfileRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -1401,7 +1401,7 @@ pub trait Api: Send + Sync {
     async fn update_open_id_connect_provider_thumbprint(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<UpdateOpenIDConnectProviderThumbprintRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -1415,8 +1415,8 @@ pub trait Api: Send + Sync {
     async fn update_role_description(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateRoleDescriptionRequest>,
+    ) -> Result<UpdateRoleDescriptionResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_saml_provider(
@@ -1457,7 +1457,7 @@ pub trait Api: Send + Sync {
     async fn update_user(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<UpdateUserRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -1525,7 +1525,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.acquire_role(ctx, Request { body, raw: input }).await?)
         }
         super::op::ADD_CLIENT_ID_TO_OPEN_ID_CONNECT_PROVIDER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AddClientIDToOpenIDConnectProviderRequest = decode(&input.body)?;
             encode(
                 api.add_client_id_to_open_id_connect_provider(ctx, Request { body, raw: input })
                     .await?,
@@ -1539,7 +1539,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ADD_USER_TO_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AddUserToGroupRequest = decode(&input.body)?;
             encode(
                 api.add_user_to_group(ctx, Request { body, raw: input })
                     .await?,
@@ -1553,7 +1553,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ATTACH_GROUP_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AttachGroupPolicyRequest = decode(&input.body)?;
             encode(
                 api.attach_group_policy(ctx, Request { body, raw: input })
                     .await?,
@@ -1588,7 +1588,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_ACCOUNT_ALIAS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateAccountAliasRequest = decode(&input.body)?;
             encode(
                 api.create_account_alias(ctx, Request { body, raw: input })
                     .await?,
@@ -1602,7 +1602,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateGroupRequest = decode(&input.body)?;
             encode(api.create_group(ctx, Request { body, raw: input }).await?)
         }
         super::op::CREATE_INSTANCE_PROFILE => {
@@ -1613,7 +1613,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_LOGIN_PROFILE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateLoginProfileRequest = decode(&input.body)?;
             encode(
                 api.create_login_profile(ctx, Request { body, raw: input })
                     .await?,
@@ -1631,7 +1631,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.create_policy(ctx, Request { body, raw: input }).await?)
         }
         super::op::CREATE_POLICY_VERSION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreatePolicyVersionRequest = decode(&input.body)?;
             encode(
                 api.create_policy_version(ctx, Request { body, raw: input })
                     .await?,
@@ -1649,7 +1649,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_SERVICE_LINKED_ROLE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateServiceLinkedRoleRequest = decode(&input.body)?;
             encode(
                 api.create_service_linked_role(ctx, Request { body, raw: input })
                     .await?,
@@ -1712,7 +1712,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_ACCOUNT_ALIAS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteAccountAliasRequest = decode(&input.body)?;
             encode(
                 api.delete_account_alias(ctx, Request { body, raw: input })
                     .await?,
@@ -1726,11 +1726,11 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteGroupRequest = decode(&input.body)?;
             encode(api.delete_group(ctx, Request { body, raw: input }).await?)
         }
         super::op::DELETE_GROUP_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteGroupPolicyRequest = decode(&input.body)?;
             encode(
                 api.delete_group_policy(ctx, Request { body, raw: input })
                     .await?,
@@ -1762,7 +1762,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.delete_policy(ctx, Request { body, raw: input }).await?)
         }
         super::op::DELETE_POLICY_VERSION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeletePolicyVersionRequest = decode(&input.body)?;
             encode(
                 api.delete_policy_version(ctx, Request { body, raw: input })
                     .await?,
@@ -1808,7 +1808,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_SERVICE_LINKED_ROLE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteServiceLinkedRoleRequest = decode(&input.body)?;
             encode(
                 api.delete_service_linked_role(ctx, Request { body, raw: input })
                     .await?,
@@ -1898,7 +1898,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DETACH_GROUP_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DetachGroupPolicyRequest = decode(&input.body)?;
             encode(
                 api.detach_group_policy(ctx, Request { body, raw: input })
                     .await?,
@@ -2029,7 +2029,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_ACCESS_KEY_LAST_USED => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetAccessKeyLastUsedRequest = decode(&input.body)?;
             encode(
                 api.get_access_key_last_used(ctx, Request { body, raw: input })
                     .await?,
@@ -2092,11 +2092,11 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetGroupRequest = decode(&input.body)?;
             encode(api.get_group(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_GROUP_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetGroupPolicyRequest = decode(&input.body)?;
             encode(
                 api.get_group_policy(ctx, Request { body, raw: input })
                     .await?,
@@ -2219,7 +2219,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_SERVICE_LINKED_ROLE_DELETION_STATUS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetServiceLinkedRoleDeletionStatusRequest = decode(&input.body)?;
             encode(
                 api.get_service_linked_role_deletion_status(ctx, Request { body, raw: input })
                     .await?,
@@ -2288,14 +2288,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_ACCOUNT_ALIASES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListAccountAliasesRequest = decode(&input.body)?;
             encode(
                 api.list_account_aliases(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::LIST_ATTACHED_GROUP_POLICIES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListAttachedGroupPoliciesRequest = decode(&input.body)?;
             encode(
                 api.list_attached_group_policies(ctx, Request { body, raw: input })
                     .await?,
@@ -2330,14 +2330,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_GROUP_POLICIES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListGroupPoliciesRequest = decode(&input.body)?;
             encode(
                 api.list_group_policies(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::LIST_GROUPS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListGroupsRequest = decode(&input.body)?;
             encode(api.list_groups(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_GROUPS_FOR_USER => {
@@ -2348,7 +2348,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_INSTANCE_PROFILE_TAGS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListInstanceProfileTagsRequest = decode(&input.body)?;
             encode(
                 api.list_instance_profile_tags(ctx, Request { body, raw: input })
                     .await?,
@@ -2415,7 +2415,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_POLICY_TAGS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListPolicyTagsRequest = decode(&input.body)?;
             encode(
                 api.list_policy_tags(ctx, Request { body, raw: input })
                     .await?,
@@ -2436,7 +2436,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_ROLE_TAGS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListRoleTagsRequest = decode(&input.body)?;
             encode(
                 api.list_role_tags(ctx, Request { body, raw: input })
                     .await?,
@@ -2503,7 +2503,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_USER_TAGS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListUserTagsRequest = decode(&input.body)?;
             encode(
                 api.list_user_tags(ctx, Request { body, raw: input })
                     .await?,
@@ -2570,7 +2570,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_GROUP_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutGroupPolicyRequest = decode(&input.body)?;
             encode(
                 api.put_group_policy(ctx, Request { body, raw: input })
                     .await?,
@@ -2632,7 +2632,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::REMOVE_CLIENT_ID_FROM_OPEN_ID_CONNECT_PROVIDER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RemoveClientIDFromOpenIDConnectProviderRequest = decode(&input.body)?;
             encode(
                 api.remove_client_id_from_open_id_connect_provider(
                     ctx,
@@ -2649,7 +2649,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::REMOVE_USER_FROM_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RemoveUserFromGroupRequest = decode(&input.body)?;
             encode(
                 api.remove_user_from_group(ctx, Request { body, raw: input })
                     .await?,
@@ -2677,35 +2677,35 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::SET_DEFAULT_POLICY_VERSION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SetDefaultPolicyVersionRequest = decode(&input.body)?;
             encode(
                 api.set_default_policy_version(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::SET_SECURITY_TOKEN_SERVICE_PREFERENCES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SetSecurityTokenServicePreferencesRequest = decode(&input.body)?;
             encode(
                 api.set_security_token_service_preferences(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::SIMULATE_CUSTOM_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SimulateCustomPolicyRequest = decode(&input.body)?;
             encode(
                 api.simulate_custom_policy(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::SIMULATE_PRINCIPAL_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SimulatePrincipalPolicyRequest = decode(&input.body)?;
             encode(
                 api.simulate_principal_policy(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::TAG_INSTANCE_PROFILE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TagInstanceProfileRequest = decode(&input.body)?;
             encode(
                 api.tag_instance_profile(ctx, Request { body, raw: input })
                     .await?,
@@ -2719,18 +2719,18 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::TAG_OPEN_ID_CONNECT_PROVIDER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TagOpenIDConnectProviderRequest = decode(&input.body)?;
             encode(
                 api.tag_open_id_connect_provider(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::TAG_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TagPolicyRequest = decode(&input.body)?;
             encode(api.tag_policy(ctx, Request { body, raw: input }).await?)
         }
         super::op::TAG_ROLE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TagRoleRequest = decode(&input.body)?;
             encode(api.tag_role(ctx, Request { body, raw: input }).await?)
         }
         super::op::TAG_SAML_PROVIDER => {
@@ -2748,7 +2748,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::TAG_USER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TagUserRequest = decode(&input.body)?;
             encode(api.tag_user(ctx, Request { body, raw: input }).await?)
         }
         super::op::TAG_WORKLOAD_IDENTITY_PROVIDER => {
@@ -2766,7 +2766,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UNTAG_INSTANCE_PROFILE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UntagInstanceProfileRequest = decode(&input.body)?;
             encode(
                 api.untag_instance_profile(ctx, Request { body, raw: input })
                     .await?,
@@ -2780,18 +2780,18 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UNTAG_OPEN_ID_CONNECT_PROVIDER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UntagOpenIDConnectProviderRequest = decode(&input.body)?;
             encode(
                 api.untag_open_id_connect_provider(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::UNTAG_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UntagPolicyRequest = decode(&input.body)?;
             encode(api.untag_policy(ctx, Request { body, raw: input }).await?)
         }
         super::op::UNTAG_ROLE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UntagRoleRequest = decode(&input.body)?;
             encode(api.untag_role(ctx, Request { body, raw: input }).await?)
         }
         super::op::UNTAG_SAML_PROVIDER => {
@@ -2809,7 +2809,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UNTAG_USER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UntagUserRequest = decode(&input.body)?;
             encode(api.untag_user(ctx, Request { body, raw: input }).await?)
         }
         super::op::UNTAG_WORKLOAD_IDENTITY_PROVIDER => {
@@ -2827,14 +2827,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_ACCESS_KEY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateAccessKeyRequest = decode(&input.body)?;
             encode(
                 api.update_access_key(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::UPDATE_ACCOUNT_PASSWORD_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateAccountPasswordPolicyRequest = decode(&input.body)?;
             encode(
                 api.update_account_password_policy(ctx, Request { body, raw: input })
                     .await?,
@@ -2855,11 +2855,11 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateGroupRequest = decode(&input.body)?;
             encode(api.update_group(ctx, Request { body, raw: input }).await?)
         }
         super::op::UPDATE_LOGIN_PROFILE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateLoginProfileRequest = decode(&input.body)?;
             encode(
                 api.update_login_profile(ctx, Request { body, raw: input })
                     .await?,
@@ -2873,7 +2873,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_OPEN_ID_CONNECT_PROVIDER_THUMBPRINT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateOpenIDConnectProviderThumbprintRequest = decode(&input.body)?;
             encode(
                 api.update_open_id_connect_provider_thumbprint(ctx, Request { body, raw: input })
                     .await?,
@@ -2884,7 +2884,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.update_role(ctx, Request { body, raw: input }).await?)
         }
         super::op::UPDATE_ROLE_DESCRIPTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateRoleDescriptionRequest = decode(&input.body)?;
             encode(
                 api.update_role_description(ctx, Request { body, raw: input })
                     .await?,
@@ -2926,7 +2926,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_USER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateUserRequest = decode(&input.body)?;
             encode(api.update_user(ctx, Request { body, raw: input }).await?)
         }
         super::op::UPDATE_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNER => {

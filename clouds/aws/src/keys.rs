@@ -4,6 +4,8 @@ use mcle_sdk::{Host, SandboxId, Store};
 use serde::{Deserialize, Serialize};
 
 pub const NS: &str = "aws-access-keys";
+/// Principal claim holding the status of a long-term key.
+pub const STATUS_CLAIM: &str = "key_status";
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct AccessKey {

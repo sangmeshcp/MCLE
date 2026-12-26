@@ -11,12 +11,13 @@
 //! request is about, or what a condition key holds or an operator means, nothing is allowed on
 //! the strength of it and a `Deny` that could apply does.
 
+use crate::managed;
 use mcle_engine_crud::CrudEngine;
 use mcle_sdk::util::glob_match;
 use mcle_sdk::{
     AuthzEvaluator, AuthzRequest, CloudId, Decision, Host, PolicySet, SandboxId, Scope,
 };
-use serde_json::{json, Value};
+use serde_json::Value;
 use std::collections::BTreeMap;
 
 pub struct AwsEvaluator {
@@ -78,53 +79,9 @@ fn apply_limits(
     Decision::Allow { matched }
 }
 
-/// AWS managed policies MCLE knows by name (approximations of the real documents).
+/// The document of the AWS managed policy `name`, if MCLE knows it.
 pub fn managed_policy(name: &str) -> Option<Value> {
-    let allow = |action: Value| json!({"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Action": action, "Resource": "*"}]});
-    Some(match name {
-        "AdministratorAccess" => allow(json!("*")),
-        "ReadOnlyAccess" => allow(json!([
-            "*:Get*",
-            "*:List*",
-            "*:Describe*",
-            "*:Head*",
-            "*:BatchGet*"
-        ])),
-        "AWSLambdaBasicExecutionRole" => allow(json!([
-            "logs:CreateLogGroup",
-            "logs:CreateLogStream",
-            "logs:PutLogEvents"
-        ])),
-        "AWSLambdaSQSQueueExecutionRole" => allow(json!([
-            "sqs:ReceiveMessage",
-            "sqs:DeleteMessage",
-            "sqs:GetQueueAttributes",
-            "logs:CreateLogGroup",
-            "logs:CreateLogStream",
-            "logs:PutLogEvents"
-        ])),
-        "AWSLambdaDynamoDBExecutionRole" => allow(json!([
-            "dynamodb:DescribeStream",
-            "dynamodb:GetRecords",
-            "dynamodb:GetShardIterator",
-            "dynamodb:ListStreams",
-            "logs:CreateLogGroup",
-            "logs:CreateLogStream",
-            "logs:PutLogEvents"
-        ])),
-        "AWSCloudFormationReadOnlyAccess" => allow(json!([
-            "cloudformation:Describe*",
-            "cloudformation:EstimateTemplateCost",
-            "cloudformation:Get*",
-            "cloudformation:List*",
-            "cloudformation:ValidateTemplate"
-        ])),
-        "PowerUserAccess" => json!({"Version": "2012-10-17", "Statement": [
-            {"Effect": "Allow", "NotAction": ["iam:*", "organizations:*", "account:*"], "Resource": "*"},
-            {"Effect": "Allow", "Action": ["iam:CreateServiceLinkedRole", "iam:DeleteServiceLinkedRole", "iam:ListRoles", "organizations:DescribeOrganization"], "Resource": "*"}
-        ]}),
-        _ => return None,
-    })
+    managed::find(name).map(managed::Managed::document)
 }
 
 /// `*` and `?` wildcards.
@@ -425,7 +382,27 @@ impl AwsEvaluator {
             .and_then(|p| p.body.get("_PolicyDocument").and_then(parse_doc))
     }
 
-    /// Policy documents attached to the role or user with `body` (a stored IAM record).
+    /// The identity policies of a stored user, group or role, and its permissions boundary.
+    #[allow(clippy::type_complexity)]
+    pub fn principal_documents(
+        &self,
+        sb: &SandboxId,
+        account: &str,
+        kind: &str,
+        name: &str,
+    ) -> Option<(Vec<(String, Value)>, Option<(String, Value)>)> {
+        let rec = self.crud.get(sb, kind, &format!("{account}/{name}"))?;
+        let boundary = rec.body["PermissionsBoundary"]["PermissionsBoundaryArn"]
+            .as_str()
+            .map(|arn| {
+                let doc = self.policy_doc(sb, account, arn).unwrap_or_default();
+                (arn.to_string(), doc)
+            });
+        Some((self.documents(sb, account, kind, name, &rec.body), boundary))
+    }
+
+    /// Policy documents of the role, user or group with `body` (a stored IAM record), a user's
+    /// groups included.
     fn documents(
         &self,
         sb: &SandboxId,
@@ -444,6 +421,13 @@ impl AwsEvaluator {
             for (pname, d) in inline {
                 if let Some(d) = parse_doc(d) {
                     docs.push((format!("{kind}/{name}/inline/{pname}"), d));
+                }
+            }
+        }
+        if kind == "user" {
+            for group in strings(body.get("_groups")) {
+                if let Some(rec) = self.crud.get(sb, "group", &format!("{account}/{group}")) {
+                    docs.extend(self.documents(sb, account, "group", group, &rec.body));
                 }
             }
         }
@@ -843,6 +827,12 @@ impl AwsEvaluator {
     }
 
     fn single(&self, req: &AuthzRequest, policies: &PolicySet) -> Decision {
+        if req.principal.claims[crate::keys::STATUS_CLAIM] == "Inactive" {
+            return Decision::Deny {
+                reason: "the access key is inactive".into(),
+                matched: vec![],
+            };
+        }
         let arn = req.principal.id.as_str();
         let (account, region) = match &req.scope {
             Scope::Aws { account, region } => (account.clone(), region.clone()),
@@ -1093,6 +1083,7 @@ impl AwsEvaluator {
 #[allow(clippy::unwrap_used, clippy::expect_used)]
 mod tests {
     use super::*;
+    use serde_json::json;
 
     #[test]
     fn many_stars_take_milliseconds() {

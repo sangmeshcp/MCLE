@@ -1,10 +1,39 @@
+//! Bucket configurations kept by id: metrics, analytics, inventory and intelligent tiering.
+
 use mcle_sdk::error::ErrorKind;
 use mcle_sdk::io::Body;
 use mcle_sdk::{CloudError, OpOutput};
 use serde_json::{json, Value};
 
 const NS: &str = "http://s3.amazonaws.com/doc/2006-03-01/";
-pub const FIELD: &str = "_MetricsConfigurations";
+
+/// `(name in the operation, field of the bucket record, list result element)`.
+const KINDS: [(&str, &str, &str); 4] = [
+    (
+        "BucketMetricsConfiguration",
+        "_MetricsConfigurations",
+        "ListMetricsConfigurationsResult",
+    ),
+    (
+        "BucketAnalyticsConfiguration",
+        "_AnalyticsConfigurations",
+        "ListBucketAnalyticsConfigurationsResult",
+    ),
+    (
+        "BucketInventoryConfiguration",
+        "_InventoryConfigurations",
+        "ListInventoryConfigurationsResult",
+    ),
+    (
+        "BucketIntelligentTieringConfiguration",
+        "_IntelligentTieringConfigurations",
+        "ListBucketIntelligentTieringConfigurationsResult",
+    ),
+];
+
+pub fn handles(op: &str) -> bool {
+    KINDS.iter().any(|(name, _, _)| op.contains(name))
+}
 
 fn xml(status: u16, data: String) -> OpOutput {
     OpOutput {
@@ -38,28 +67,32 @@ fn missing(id: &str) -> CloudError {
     .with_status(404)
 }
 
-/// Applies a metrics operation to the bucket body; returns the new body (when changed) and the reply.
+/// Applies a configuration operation to the bucket body; returns the new body (when changed) and the reply.
 pub fn handle(
     op: &str,
     id: &str,
     raw: &[u8],
     body: &Value,
 ) -> Result<(Option<Value>, OpOutput), CloudError> {
-    let mut configs = body[FIELD].as_object().cloned().unwrap_or_default();
-    match op {
-        "PutBucketMetricsConfiguration" => {
+    let (_, field, list) = KINDS
+        .into_iter()
+        .find(|(name, _, _)| op.contains(name))
+        .ok_or_else(|| CloudError::internal(op))?;
+    let mut configs = body[field].as_object().cloned().unwrap_or_default();
+    match op.split("Bucket").next() {
+        Some("Put") => {
             configs.insert(id.to_string(), json!(document(raw)));
             let mut b = body.clone();
-            b[FIELD] = Value::Object(configs);
+            b[field] = Value::Object(configs);
             Ok((Some(b), xml(200, String::new())))
         }
-        "DeleteBucketMetricsConfiguration" => {
+        Some("Delete") => {
             configs.remove(id).ok_or_else(|| missing(id))?;
             let mut b = body.clone();
-            b[FIELD] = Value::Object(configs);
+            b[field] = Value::Object(configs);
             Ok((Some(b), xml(204, String::new())))
         }
-        "GetBucketMetricsConfiguration" => {
+        Some("Get") => {
             let doc = configs
                 .get(id)
                 .and_then(Value::as_str)
@@ -72,7 +105,9 @@ pub fn handle(
                 None,
                 xml(
                     200,
-                    format!("<ListMetricsConfigurationsResult xmlns=\"{NS}\"><IsTruncated>false</IsTruncated>{items}</ListMetricsConfigurationsResult>"),
+                    format!(
+                        "<{list} xmlns=\"{NS}\"><IsTruncated>false</IsTruncated>{items}</{list}>"
+                    ),
                 ),
             ))
         }

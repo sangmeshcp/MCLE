@@ -15,7 +15,7 @@ There is no single score. It would need weights for operations and services, and
 
 | Cloud | Services | Modelled | Functional | | SDK-tested | L3 | Terraform types |
 |---|---|---|---|---|---|---|---|
-| AWS | 55 | 4400 | 1361 | 30% | 1356 | 0 | 149 |
+| AWS | 55 | 4400 | 1425 | 32% | 1420 | 0 | 155 |
 | Azure | 44 | 2250 | 795 | 35% | 795 | 0 | 66 |
 | Google Cloud | 41 | 2931 | 669 | 22% | 661 | 0 | 64 |
 | Oracle Cloud | 30 | 506 | 500 | 98% | 500 | 0 | 60 |
@@ -64,7 +64,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | API Gateway invoke URLs | 14 | 14 | 100% | 14 | 0 |
 | Data Firehose | 12 | 10 | 83% | 10 | 1 |
 | Application Load Balancer and Lambda function URL endpoints | 12 | 12 | 100% | 12 | 0 |
-| IAM | 211 | 58 | 27% | 58 | 13 |
+| IAM | 211 | 110 | 52% | 110 | 19 |
 | EC2 Instance Metadata Service (IMDSv2) | 8 | 8 | 100% | 3 | 0 |
 | Amazon MSK | 73 | 11 | 15% | 11 | 1 |
 | Kinesis Data Streams | 57 | 34 | 59% | 34 | 0 |
@@ -78,7 +78,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | EventBridge Pipes | 10 | 10 | 100% | 10 | 1 |
 | RDS | 193 | 49 | 25% | 49 | 4 |
 | Route 53 | 83 | 10 | 12% | 10 | 2 |
-| S3 | 115 | 69 | 60% | 69 | 15 |
+| S3 | 115 | 81 | 70% | 81 | 15 |
 | S3 Control | 97 | 3 | 3% | 3 | 0 |
 | EventBridge Scheduler | 12 | 12 | 100% | 12 | 2 |
 | Secrets Manager | 26 | 15 | 57% | 15 | 3 |

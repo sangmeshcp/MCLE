@@ -9,10 +9,20 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Changed
 
+- `iam:ListPolicies` returns AWS managed policies too, as AWS does; pass `Scope=Local` for your own.
+- DynamoDB global table replicas (`ReplicaUpdates`) are refused. They used to be ignored, and
+  Terraform waited for them until it timed out.
 - Pausing or resuming an Azure SQL database that is not a data warehouse is refused.
 
 ### Added
 
+- **AWS IAM** (L2): groups with their policies and members, tags, policy versions, renaming users,
+  console password records, service-linked roles, account aliases, the password policy, the account
+  summary, OIDC provider changes, and `SimulatePrincipalPolicy` and `SimulateCustomPolicy`. Group
+  policies count under `--iam enforce`, and an inactive access key is refused. About 80 more AWS
+  managed policies can be attached and looked up; their documents are approximations.
+- **Amazon S3** (L2): analytics, inventory and intelligent tiering configurations (stored; no
+  reports or tier changes), and `ListBuckets` by prefix, by region and in pages.
 - **[Fidelity report](docs/fidelity.md)**: per service, how many operations work and what proves it.
 - **BigQuery**: table IAM policies, cancelling and deleting jobs and the project's service
   account at L2; routines are stored (L1), and a dataset holding them needs `deleteContents`.
@@ -214,6 +224,11 @@ These are stricter under `--iam enforce`:
 
 ### Fixed
 
+- S3 objects report their encryption: `AES256`, or what the request or the bucket asks for.
+  `HeadBucket` returns the bucket's region.
+- Index, time-to-live and backup changes made to one DynamoDB table at the same time no longer
+  undo each other.
+- IAM OIDC providers return their URL without `https://`, as AWS does.
 - SNS topics report their `Owner`, and DynamoDB tables and indexes the warm throughput their
   capacity gives them.
 - Deleting an Azure virtual machine together with its network interface frees the interface's
