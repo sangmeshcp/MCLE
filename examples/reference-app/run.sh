@@ -23,23 +23,25 @@ print(*[x.getsockname()[1] for x in s])')
 PORTS
 export MCLE_PORT MCLE_KAFKA_PORT PORT
 
-if [ -n "${MCLE_EXTERNAL_POSTGRES_URL:-}" ]; then
+# OCI's relational database is MySQL, the others' is PostgreSQL.
+case $cloud in
+    oci) url_variable=MCLE_EXTERNAL_MYSQL_URL ;;
+    *) url_variable=MCLE_EXTERNAL_POSTGRES_URL ;;
+esac
+eval "url=\${$url_variable:-}"
+if [ -n "$url" ]; then
     # Terraform is told the login of the server you provide.
-    eval "$(python3 -c 'import os, shlex
+    eval "$(DB_URL=$url python3 -c 'import os, shlex
 from urllib.parse import unquote, urlsplit
-u = urlsplit(os.environ["MCLE_EXTERNAL_POSTGRES_URL"])
+u = urlsplit(os.environ["DB_URL"])
 for name, value in [("username", u.username), ("password", u.password), ("name", u.path[1:])]:
     print(f"export TF_VAR_db_{name}={shlex.quote(unquote(value or str()))}")')"
 elif [ -n "${CI:-}" ]; then
-    echo "CI must set MCLE_EXTERNAL_POSTGRES_URL: the database step is not optional" >&2
+    echo "CI must set $url_variable: the database step is not optional" >&2
     exit 1
 else
     export REFAPP_SKIP_DB=1
-    cat >&2 <<'WARNING'
-!!!
-!!! MCLE_EXTERNAL_POSTGRES_URL is not set: THE RELATIONAL DATABASE STEP WILL BE SKIPPED.
-!!!
-WARNING
+    printf '!!!\n!!! %s is not set: THE RELATIONAL DATABASE STEP WILL BE SKIPPED.\n!!!\n' "$url_variable" >&2
 fi
 
 # Where a cloud's Kafka bootstrap address is a Terraform variable, it is MCLE's.
