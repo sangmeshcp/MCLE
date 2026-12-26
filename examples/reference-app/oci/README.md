@@ -42,4 +42,5 @@ may write to the log group and publish metrics. The function calls no OCI API.
 - MCLE does not record the namespace of a posted metric for policies, so the metrics grant has
   no `target.metrics.namespace` condition.
 - `check.py` empties the orders bucket, which OCI needs before it deletes one.
+- The destroy takes about five minutes, which the OCI provider waits for the function application.
 - Images pulled from the cloud registry are not part of this app.

@@ -1,3 +1,4 @@
+ibm-code-engine-sdk
 ibm-cos-sdk
 ibm-eventnotifications
 ibm-platform-services
