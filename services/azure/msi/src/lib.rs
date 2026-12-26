@@ -4,7 +4,7 @@
 pub mod gen;
 
 use mcle_cloud_azure::shaper::{arm_id, delete_descendants};
-use mcle_cloud_azure::DEFAULT_TENANT;
+use mcle_cloud_azure::{tokens, DEFAULT_TENANT};
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
 use mcle_sdk::{
     Body, CloudAdapter, CloudError, CrudVerb, Host, OpId, OpInput, OpMeta, OpOutput,
@@ -77,11 +77,12 @@ impl ServiceFacade for Msi {
                 if let Some(rec) = engine.get(sb, binding.resource, &id.to_ascii_lowercase()) {
                     let mut body = rec.body.clone();
                     let p = &mut body["properties"];
-                    for k in ["principalId", "clientId"] {
-                        if !p[k].is_string() {
-                            p[k] = Value::String(ids(k));
-                        }
+                    if !p["clientId"].is_string() {
+                        p["clientId"] = Value::String(ids("clientId"));
                     }
+                    // The object id that the identity's tokens carry: role assignments name it.
+                    let principal = tokens::object_id(p["clientId"].as_str().unwrap_or_default());
+                    p["principalId"] = Value::String(principal);
                     p["tenantId"] = json!(DEFAULT_TENANT);
                     let rec = engine.replace(sb, rec, body)?;
                     out.body = Body::Json(rec.body);
