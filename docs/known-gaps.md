@@ -13,7 +13,7 @@ This page cannot list everything that is missing:
 | Cloud | Services | Operations | L0 | L1 |
 |---|---|---|---|---|
 | AWS | 55 | 4400 | 3056 | 5 |
-| Azure | 44 | 2250 | 1435 | 62 |
+| Azure | 44 | 2250 | 1434 | 40 |
 | Google Cloud | 41 | 2931 | 2294 | 81 |
 | Oracle Cloud | 30 | 506 | 1 | 8 |
 | IBM Cloud | 28 | 457 | 0 | 44 |
@@ -479,9 +479,7 @@ This page cannot list everything that is missing:
 
 ### Azure Load Balancer (control plane) (`azure/loadbalancer`)
 
-**L1** (22): `InboundNatRules_CreateOrUpdate`, `InboundNatRules_Delete`, `InboundNatRules_Get`, `InboundNatRules_List`, `LoadBalancerBackendAddressPools_CreateOrUpdate`, `LoadBalancerBackendAddressPools_Delete`, `LoadBalancerBackendAddressPools_Get`, `LoadBalancerBackendAddressPools_List`, `LoadBalancerFrontendIPConfigurations_Get`, `LoadBalancerFrontendIPConfigurations_List`, `LoadBalancerLoadBalancingRules_Get`, `LoadBalancerLoadBalancingRules_List`, `LoadBalancerOutboundRules_Get`, `LoadBalancerOutboundRules_List`, `LoadBalancerProbes_Get`, `LoadBalancerProbes_List`, `LoadBalancers_CreateOrUpdate`, `LoadBalancers_Delete`, `LoadBalancers_Get`, `LoadBalancers_List`, `LoadBalancers_ListAll`, `LoadBalancers_UpdateTags`
-
-**L0** (5): `LoadBalancerLoadBalancingRules_Health`, `LoadBalancerNetworkInterfaces_List`, `LoadBalancers_ListInboundNatRulePortMappings`, `LoadBalancers_MigrateToIpBased`, `LoadBalancers_SwapPublicIpAddresses`
+**L0** (4): `LoadBalancerLoadBalancingRules_Health`, `LoadBalancers_ListInboundNatRulePortMappings`, `LoadBalancers_MigrateToIpBased`, `LoadBalancers_SwapPublicIpAddresses`
 
 ### Log Analytics workspaces (control plane) (`azure/loganalytics`)
 

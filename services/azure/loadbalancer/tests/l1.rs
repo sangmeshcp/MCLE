@@ -36,7 +36,7 @@ async fn load_balancers_and_children() {
         json!([])
     );
 
-    let fe = json!({"name": "fe", "properties": {"publicIPAddress": {"id": "/x/pip"}}});
+    let fe = json!({"name": "fe", "properties": {}});
     let rule = json!({"name": "http", "properties": {"protocol": "Tcp", "frontendPort": 80, "backendPort": 80}});
     let probe = json!({"name": "hp", "properties": {"protocol": "Tcp", "port": 80}});
     let out = json!({"name": "out", "properties": {"protocol": "All"}});

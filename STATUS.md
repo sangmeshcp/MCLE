@@ -92,7 +92,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Microsoft Graph (app registrations, users and groups)](#azure-graph) | T1 | custom | 29 | 0 | 0 | 29 | 0 | 29/29 |
 | azure | [Key Vault vaults (control plane)](#azure-keyvault) | T0 | custom | 48 | 37 | 0 | 11 | 0 | 48/48 |
 | azure | [Key Vault secrets, keys and certificate contacts (data plane)](#azure-keyvaultdata) | T0 | custom | 65 | 29 | 0 | 36 | 0 | 65/65 |
-| azure | [Azure Load Balancer (control plane)](#azure-loadbalancer) | T1 | custom | 27 | 5 | 22 | 0 | 0 | 27/27 |
+| azure | [Azure Load Balancer (control plane)](#azure-loadbalancer) | T1 | custom | 27 | 4 | 0 | 23 | 0 | 27/27 |
 | azure | [Log Analytics workspaces (control plane)](#azure-loganalytics) | T0 | custom | 84 | 70 | 0 | 14 | 0 | 84/84 |
 | azure | [Log Analytics query (data plane)](#azure-loganalyticsdata) | T0 | custom | 7 | 0 | 4 | 3 | 0 | 7/7 |
 | azure | [Managed identity (IMDS and App Service)](#azure-managedidentity) | T0 | custom | 2 | 0 | 0 | 2 | 0 | 2/2 |
@@ -6388,33 +6388,33 @@ Azure Load Balancer (control plane) — `mcle-svc-azure-loadbalancer` — spec `
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `InboundNatRules_CreateOrUpdate` | L1 | ✔ | `Microsoft.Network/loadBalancers/inboundNatRules/write` | custom | create | control |
-| `InboundNatRules_Delete` | L1 | ✔ | `Microsoft.Network/loadBalancers/inboundNatRules/delete` | custom | delete | control |
-| `InboundNatRules_Get` | L1 | ✔ | `Microsoft.Network/loadBalancers/inboundNatRules/read` | custom | none | control |
-| `InboundNatRules_List` | L1 | ✔ | `Microsoft.Network/loadBalancers/inboundNatRules/read` | custom | none | control |
-| `LoadBalancerBackendAddressPools_CreateOrUpdate` | L1 | ✔ | `Microsoft.Network/loadBalancers/backendAddressPools/write` | custom | create | control |
-| `LoadBalancerBackendAddressPools_Delete` | L1 | ✔ | `Microsoft.Network/loadBalancers/backendAddressPools/delete` | custom | delete | control |
-| `LoadBalancerBackendAddressPools_Get` | L1 | ✔ | `Microsoft.Network/loadBalancers/backendAddressPools/read` | custom | none | control |
-| `LoadBalancerBackendAddressPools_List` | L1 | ✔ | `Microsoft.Network/loadBalancers/backendAddressPools/read` | custom | none | control |
-| `LoadBalancerFrontendIPConfigurations_Get` | L1 | ✔ | `Microsoft.Network/loadBalancers/frontendIPConfigurations/read` | custom | none | control |
-| `LoadBalancerFrontendIPConfigurations_List` | L1 | ✔ | `Microsoft.Network/loadBalancers/frontendIPConfigurations/read` | custom | none | control |
-| `LoadBalancerLoadBalancingRules_Get` | L1 | ✔ | `Microsoft.Network/loadBalancers/loadBalancingRules/read` | custom | none | control |
+| `InboundNatRules_CreateOrUpdate` | L2 | ✔ | `Microsoft.Network/loadBalancers/inboundNatRules/write` | custom | create | control |
+| `InboundNatRules_Delete` | L2 | ✔ | `Microsoft.Network/loadBalancers/inboundNatRules/delete` | custom | delete | control |
+| `InboundNatRules_Get` | L2 | ✔ | `Microsoft.Network/loadBalancers/inboundNatRules/read` | custom | none | control |
+| `InboundNatRules_List` | L2 | ✔ | `Microsoft.Network/loadBalancers/inboundNatRules/read` | custom | none | control |
+| `LoadBalancerBackendAddressPools_CreateOrUpdate` | L2 | ✔ | `Microsoft.Network/loadBalancers/backendAddressPools/write` | custom | create | control |
+| `LoadBalancerBackendAddressPools_Delete` | L2 | ✔ | `Microsoft.Network/loadBalancers/backendAddressPools/delete` | custom | delete | control |
+| `LoadBalancerBackendAddressPools_Get` | L2 | ✔ | `Microsoft.Network/loadBalancers/backendAddressPools/read` | custom | none | control |
+| `LoadBalancerBackendAddressPools_List` | L2 | ✔ | `Microsoft.Network/loadBalancers/backendAddressPools/read` | custom | none | control |
+| `LoadBalancerFrontendIPConfigurations_Get` | L2 | ✔ | `Microsoft.Network/loadBalancers/frontendIPConfigurations/read` | custom | none | control |
+| `LoadBalancerFrontendIPConfigurations_List` | L2 | ✔ | `Microsoft.Network/loadBalancers/frontendIPConfigurations/read` | custom | none | control |
+| `LoadBalancerLoadBalancingRules_Get` | L2 | ✔ | `Microsoft.Network/loadBalancers/loadBalancingRules/read` | custom | none | control |
 | `LoadBalancerLoadBalancingRules_Health` | L0 | — | `Microsoft.Network/loadBalancers/loadBalancingRules/health/action` | — | action | control |
-| `LoadBalancerLoadBalancingRules_List` | L1 | ✔ | `Microsoft.Network/loadBalancers/loadBalancingRules/read` | custom | none | control |
-| `LoadBalancerNetworkInterfaces_List` | L0 | — | `Microsoft.Network/loadBalancers/networkInterfaces/read` | — | none | control |
-| `LoadBalancerOutboundRules_Get` | L1 | ✔ | `Microsoft.Network/loadBalancers/outboundRules/read` | custom | none | control |
-| `LoadBalancerOutboundRules_List` | L1 | ✔ | `Microsoft.Network/loadBalancers/outboundRules/read` | custom | none | control |
-| `LoadBalancerProbes_Get` | L1 | ✔ | `Microsoft.Network/loadBalancers/probes/read` | custom | none | control |
-| `LoadBalancerProbes_List` | L1 | ✔ | `Microsoft.Network/loadBalancers/probes/read` | custom | none | control |
-| `LoadBalancers_CreateOrUpdate` | L1 | ✔ | `Microsoft.Network/loadBalancers/write` | load_balancer:Upsert | create | control |
-| `LoadBalancers_Delete` | L1 | ✔ | `Microsoft.Network/loadBalancers/delete` | load_balancer:Delete | delete | control |
-| `LoadBalancers_Get` | L1 | ✔ | `Microsoft.Network/loadBalancers/read` | load_balancer:Read | none | control |
-| `LoadBalancers_List` | L1 | ✔ | `Microsoft.Network/loadBalancers/read` | load_balancer:List | none | control |
-| `LoadBalancers_ListAll` | L1 | ✔ | `Microsoft.Network/loadBalancers/read` | load_balancer:List | none | control |
+| `LoadBalancerLoadBalancingRules_List` | L2 | ✔ | `Microsoft.Network/loadBalancers/loadBalancingRules/read` | custom | none | control |
+| `LoadBalancerNetworkInterfaces_List` | L2 | ✔ | `Microsoft.Network/loadBalancers/networkInterfaces/read` | custom | none | control |
+| `LoadBalancerOutboundRules_Get` | L2 | ✔ | `Microsoft.Network/loadBalancers/outboundRules/read` | custom | none | control |
+| `LoadBalancerOutboundRules_List` | L2 | ✔ | `Microsoft.Network/loadBalancers/outboundRules/read` | custom | none | control |
+| `LoadBalancerProbes_Get` | L2 | ✔ | `Microsoft.Network/loadBalancers/probes/read` | custom | none | control |
+| `LoadBalancerProbes_List` | L2 | ✔ | `Microsoft.Network/loadBalancers/probes/read` | custom | none | control |
+| `LoadBalancers_CreateOrUpdate` | L2 | ✔ | `Microsoft.Network/loadBalancers/write` | load_balancer:Upsert | create | control |
+| `LoadBalancers_Delete` | L2 | ✔ | `Microsoft.Network/loadBalancers/delete` | load_balancer:Delete | delete | control |
+| `LoadBalancers_Get` | L2 | ✔ | `Microsoft.Network/loadBalancers/read` | load_balancer:Read | none | control |
+| `LoadBalancers_List` | L2 | ✔ | `Microsoft.Network/loadBalancers/read` | load_balancer:List | none | control |
+| `LoadBalancers_ListAll` | L2 | ✔ | `Microsoft.Network/loadBalancers/read` | load_balancer:List | none | control |
 | `LoadBalancers_ListInboundNatRulePortMappings` | L0 | — | `Microsoft.Network/loadBalancers/backendAddressPools/queryInboundNatRulePortMapping/action` | — | action | control |
 | `LoadBalancers_MigrateToIpBased` | L0 | — | `Microsoft.Network/loadBalancers/migrateToIpBased/action` | — | none | control |
 | `LoadBalancers_SwapPublicIpAddresses` | L0 | — | `Microsoft.Network/locations/setLoadBalancerFrontendPublicIpAddresses/action` | — | action | control |
-| `LoadBalancers_UpdateTags` | L1 | ✔ | `Microsoft.Network/loadBalancers/write` | load_balancer:Update | none | control |
+| `LoadBalancers_UpdateTags` | L2 | ✔ | `Microsoft.Network/loadBalancers/write` | load_balancer:Update | none | control |
 
 ### azure-loganalytics
 

@@ -14,6 +14,9 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
   options, checks on the interfaces, disks and images referred to, sizes, list by location
   and `attachDetachDataDisks`. Network interfaces and public IP addresses in use cannot be
   deleted. See [Virtual machines](docs/services/virtual-machines.md).
+- **Azure Load Balancer** behaves (L2), with no traffic forwarded: references between children
+  and to public IPs and subnets are checked, back references are filled in, rules that clash
+  are refused and `If-Match` is honoured. See [networking](docs/services/networking.md).
 - **Amazon OpenSearch Service**: domains, access policies, tags and versions; with
   `--sidecars` or `MCLE_EXTERNAL_OPENSEARCH_URL` each domain's endpoint reaches a real
   OpenSearch through MCLE, judged under `--iam enforce`. See

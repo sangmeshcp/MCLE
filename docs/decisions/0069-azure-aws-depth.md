@@ -25,3 +25,13 @@ Many Azure and AWS operations stored what they were sent (L1) or were not implem
   machine starts it.
 - `azure-mgmt-compute` and `azure-mgmt-network` are added to the SDK test requirements (floor
   `37.0.1` and `29.0.0`), as in [0044](0044-azure-management-test-sdks.md). Test-only.
+
+### Azure Load Balancer
+
+- Back references are computed when read, from the children and the stored interfaces, and are
+  never stored.
+- References are checked where given. A frontend without a subnet or public IP, and a rule
+  without a frontend, are accepted, although Azure refuses them.
+- Deleting a load balancer, pool or NAT rule that interfaces joined removes the membership.
+- **[VERIFY]** the codes `RulesUseSameFrontendPortAndProtocol` and `PublicIPAndLBSkuDontMatch`,
+  and that Azure does not refuse to delete a pool that interfaces are in.
