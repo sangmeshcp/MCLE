@@ -14,6 +14,8 @@ pub(crate) const MAX_RESOURCES: usize = 200;
 pub(crate) struct Needed {
     pub permission: &'static Permission,
     pub resource: Option<String>,
+    /// The permission's condition keys, with `{name}` values read from the request.
+    pub context: Vec<(&'static str, String)>,
 }
 
 /// The request names more resources than [`MAX_RESOURCES`].
@@ -146,7 +148,7 @@ fn rows(holes: &[Placeholder<'_>], input: &OpInput, scope: &Scope) -> Vec<Vec<Va
 
 struct Collected {
     out: Vec<Needed>,
-    seen: HashSet<(usize, Option<String>)>,
+    seen: HashSet<(usize, Option<String>, Vec<(&'static str, String)>)>,
     resources: HashSet<String>,
 }
 
@@ -156,6 +158,7 @@ impl Collected {
         index: usize,
         permission: &'static Permission,
         resource: Option<String>,
+        contexts: &[Vec<(&'static str, String)>],
     ) -> Result<(), TooMany> {
         if let Some(r) = &resource {
             if !self.resources.contains(r) {
@@ -165,14 +168,53 @@ impl Collected {
                 self.resources.insert(r.clone());
             }
         }
-        if self.seen.insert((index, resource.clone())) {
-            self.out.push(Needed {
-                permission,
-                resource,
-            });
+        for context in contexts {
+            if self.seen.insert((index, resource.clone(), context.clone())) {
+                self.out.push(Needed {
+                    permission,
+                    resource: resource.clone(),
+                    context: context.clone(),
+                });
+            }
         }
         Ok(())
     }
+}
+
+/// The condition keys of one check: one set for each combination of values the request holds.
+/// A key read from the request is left out when the request has no readable value for it.
+fn contexts(
+    permission: &Permission,
+    input: &OpInput,
+    scope: &Scope,
+) -> Vec<Vec<(&'static str, String)>> {
+    let mut sets = vec![Vec::new()];
+    for &(key, value) in permission.context {
+        let name = value.strip_prefix('{').and_then(|v| v.strip_suffix('}'));
+        let values: Vec<String> = match name {
+            Some(name) => special(name, input, scope)
+                .unwrap_or_else(|| input.lookup_all(name))
+                .into_iter()
+                .flatten()
+                .collect(),
+            None => vec![value.to_string()],
+        };
+        if values.is_empty() {
+            continue;
+        }
+        sets = sets
+            .iter()
+            .flat_map(|set: &Vec<(&'static str, String)>| {
+                values.iter().map(move |v| {
+                    let mut set = set.clone();
+                    set.push((key, v.clone()));
+                    set
+                })
+            })
+            .take(MAX_RESOURCES + 1)
+            .collect();
+    }
+    sets
 }
 
 /// Every check `permissions` comes to for this request.
@@ -187,8 +229,9 @@ pub(crate) fn needed(
         resources: HashSet::new(),
     };
     for (index, permission) in permissions.iter().enumerate() {
+        let contexts = contexts(permission, input, scope);
         if permission.resource.is_empty() {
-            all.add(index, permission, None)?;
+            all.add(index, permission, None, &contexts)?;
             continue;
         }
         let (literals, holes) = parse(permission.resource);
@@ -220,7 +263,7 @@ pub(crate) fn needed(
                     .collect();
             }
             for resource in built {
-                all.add(index, permission, Some(resource))?;
+                all.add(index, permission, Some(resource), &contexts)?;
             }
         }
     }
@@ -314,6 +357,20 @@ mod tests {
             "/b/dir%2Fk%3Fv?versionId=3".into(),
         )];
         assert_eq!(run(&SOURCE, &i), ["b/dir/k?v"]);
+    }
+
+    #[test]
+    fn context_values_in_braces_are_read_from_the_request() {
+        static SCOPED: [Permission; 1] = [Permission {
+            context: &[("s:fixed", "x"), ("s:namespace", "{Namespace}")],
+            ..p("", Check::Always)
+        }];
+        let read = |i: &OpInput| needed(&SCOPED, i, &scope()).unwrap().remove(0).context;
+        assert_eq!(
+            read(&body(json!({"Namespace": "app"}))),
+            [("s:fixed", "x".to_string()), ("s:namespace", "app".to_string())]
+        );
+        assert_eq!(read(&body(json!({}))), [("s:fixed", "x".to_string())]);
     }
 
     #[test]
