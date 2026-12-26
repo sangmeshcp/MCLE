@@ -50,3 +50,13 @@ Many Azure and AWS operations stored what they were sent (L1) or were not implem
 - Log Analytics `GET` queries and metadata, and Application Insights `/v2/track`, behave like
   their L2 siblings but no official SDK in the test set calls them.
 - ARM subscriptions, provider get and register, and cloud metadata: fixed answers.
+
+## Amazon ECS
+
+- Capacity providers are records; the Auto Scaling group is not looked up, and Managed
+  Instances providers are refused. A provider a cluster names cannot be deleted.
+- Container instance, task set, account setting and service deployment operations stay L0:
+  MCLE has no container instances and keeps no deployment history, so they would answer with
+  made-up or always empty data.
+- [VERIFY] The error codes of these operations, that `DeleteTaskDefinitions` reports a refused
+  revision in `failures`, and that `ListTaskDefinitionFamilies` counts `ALL` by default.

@@ -30,7 +30,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [DynamoDB Streams](#aws-dynamodbstreams) | T0 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
 | aws | [EC2](#aws-ec2) | T0 | custom | 869 | 793 | 0 | 76 | 0 | 869/869 |
 | aws | [Elastic Container Registry](#aws-ecr) | T0 | custom | 62 | 40 | 0 | 22 | 0 | 62/62 |
-| aws | [Elastic Container Service](#aws-ecs) | T0 | custom | 89 | 70 | 1 | 18 | 0 | 89/89 |
+| aws | [Elastic Container Service](#aws-ecs) | T0 | custom | 89 | 59 | 1 | 29 | 0 | 89/89 |
 | aws | [Elastic Kubernetes Service](#aws-eks) | T1 | custom | 70 | 29 | 0 | 41 | 0 | 70/70 |
 | aws | [ElastiCache](#aws-elasticache) | T0 | custom | 77 | 41 | 0 | 36 | 0 | 77/77 |
 | aws | [Elastic Load Balancing v2](#aws-elbv2) | T0 | custom | 51 | 28 | 0 | 23 | 0 | 51/51 |
@@ -2466,7 +2466,7 @@ Elastic Container Service — `mcle-svc-aws-ecs` — spec `specs/aws/api/ecs.jso
 |---|---|---|---|---|---|---|
 | `AssociateGatewayWithCluster` | L0 | — | `ecs:AssociateGatewayWithCluster` | — | none | control |
 | `ContinueServiceDeployment` | L0 | — | `ecs:ContinueServiceDeployment` | — | none | control |
-| `CreateCapacityProvider` | L0 | — | `ecs:CreateCapacityProvider` | — | none | control |
+| `CreateCapacityProvider` | L2 | ✔ | `ecs:CreateCapacityProvider` | custom | none | control |
 | `CreateCluster` | L2 | ✔ | `ecs:CreateCluster` | cluster:Create | none | control |
 | `CreateDaemon` | L0 | — | `ecs:CreateDaemon` | — | none | control |
 | `CreateExpressGatewayService` | L0 | — | `ecs:CreateExpressGatewayService` | — | none | control |
@@ -2475,18 +2475,18 @@ Elastic Container Service — `mcle-svc-aws-ecs` — spec `specs/aws/api/ecs.jso
 | `CreateTaskSet` | L0 | — | `ecs:CreateTaskSet` | — | none | control |
 | `DeleteAccountSetting` | L0 | — | `ecs:DeleteAccountSetting` | — | none | control |
 | `DeleteAttributes` | L0 | — | `ecs:DeleteAttributes` | — | none | control |
-| `DeleteCapacityProvider` | L0 | — | `ecs:DeleteCapacityProvider` | — | none | control |
+| `DeleteCapacityProvider` | L2 | ✔ | `ecs:DeleteCapacityProvider` | custom | none | control |
 | `DeleteCluster` | L2 | ✔ | `ecs:DeleteCluster` | cluster:Delete | none | control |
 | `DeleteDaemon` | L0 | — | `ecs:DeleteDaemon` | — | none | control |
 | `DeleteDaemonTaskDefinition` | L0 | — | `ecs:DeleteDaemonTaskDefinition` | — | none | control |
 | `DeleteExpressGatewayService` | L0 | — | `ecs:DeleteExpressGatewayService` | — | none | control |
 | `DeleteGateway` | L0 | — | `ecs:DeleteGateway` | — | none | control |
 | `DeleteService` | L2 | ✔ | `ecs:DeleteService` | custom | none | control |
-| `DeleteTaskDefinitions` | L0 | — | `ecs:DeleteTaskDefinitions` | — | none | control |
+| `DeleteTaskDefinitions` | L2 | ✔ | `ecs:DeleteTaskDefinitions` | custom | none | control |
 | `DeleteTaskSet` | L0 | — | `ecs:DeleteTaskSet` | — | none | control |
 | `DeregisterContainerInstance` | L0 | — | `ecs:DeregisterContainerInstance` | — | none | control |
 | `DeregisterTaskDefinition` | L2 | ✔ | `ecs:DeregisterTaskDefinition` | task_definition:Delete | none | control |
-| `DescribeCapacityProviders` | L0 | — | `ecs:DescribeCapacityProviders` | — | none | control |
+| `DescribeCapacityProviders` | L2 | ✔ | `ecs:DescribeCapacityProviders` | custom | none | control |
 | `DescribeClusters` | L2 | ✔ | `ecs:DescribeClusters` | cluster:List | none | control |
 | `DescribeContainerInstances` | L0 | — | `ecs:DescribeContainerInstances` | — | none | control |
 | `DescribeDaemon` | L0 | — | `ecs:DescribeDaemon` | — | none | control |
@@ -2509,7 +2509,7 @@ Elastic Container Service — `mcle-svc-aws-ecs` — spec `specs/aws/api/ecs.jso
 | `GetTaskProtection` | L0 | — | `ecs:GetTaskProtection` | — | none | control |
 | `ListAccountSettings` | L0 | — | `ecs:ListAccountSettings` | — | none | control |
 | `ListAttributes` | L0 | — | `ecs:ListAttributes` | — | none | control |
-| `ListClusters` | L0 | — | `ecs:ListClusters` | — | none | control |
+| `ListClusters` | L2 | ✔ | `ecs:ListClusters` | custom | none | control |
 | `ListContainerInstances` | L0 | — | `ecs:ListContainerInstances` | — | none | control |
 | `ListDaemonDeployments` | L0 | — | `ecs:ListDaemonDeployments` | — | none | control |
 | `ListDaemonTaskDefinitions` | L0 | — | `ecs:ListDaemonTaskDefinitions` | — | none | control |
@@ -2521,14 +2521,14 @@ Elastic Container Service — `mcle-svc-aws-ecs` — spec `specs/aws/api/ecs.jso
 | `ListServices` | L2 | ✔ | `ecs:ListServices` | custom | none | control |
 | `ListServicesByNamespace` | L0 | — | `ecs:ListServicesByNamespace` | — | none | control |
 | `ListTagsForResource` | L2 | ✔ | `ecs:ListTagsForResource` | cluster:Read | none | control |
-| `ListTaskDefinitionFamilies` | L0 | — | `ecs:ListTaskDefinitionFamilies` | — | none | control |
+| `ListTaskDefinitionFamilies` | L2 | ✔ | `ecs:ListTaskDefinitionFamilies` | custom | none | control |
 | `ListTaskDefinitions` | L2 | ✔ | `ecs:ListTaskDefinitions` | task_definition:List | none | control |
 | `ListTasks` | L2 | ✔ | `ecs:ListTasks` | custom | none | control |
 | `McleCheckPassRole` | L1 | ✔ | `iam:PassRole` | custom | none | control |
 | `PutAccountSetting` | L0 | — | `ecs:PutAccountSetting` | — | none | control |
 | `PutAccountSettingDefault` | L0 | — | `ecs:PutAccountSettingDefault` | — | none | control |
 | `PutAttributes` | L0 | — | `ecs:PutAttributes` | — | none | control |
-| `PutClusterCapacityProviders` | L0 | — | `ecs:PutClusterCapacityProviders` | — | none | control |
+| `PutClusterCapacityProviders` | L2 | ✔ | `ecs:PutClusterCapacityProviders` | cluster:Update | none | control |
 | `RegisterContainerInstance` | L0 | — | `ecs:RegisterContainerInstance` | — | none | control |
 | `RegisterDaemonTaskDefinition` | L0 | — | `ecs:RegisterDaemonTaskDefinition` | — | none | control |
 | `RegisterTaskDefinition` | L2 | ✔ | `ecs:RegisterTaskDefinition` | task_definition:Create | none | control |
@@ -2540,10 +2540,10 @@ Elastic Container Service — `mcle-svc-aws-ecs` — spec `specs/aws/api/ecs.jso
 | `SubmitContainerStateChange` | L0 | — | `ecs:SubmitContainerStateChange` | — | none | control |
 | `SubmitTaskStateChange` | L0 | — | `ecs:SubmitTaskStateChange` | — | none | control |
 | `TagResource` | L2 | ✔ | `ecs:TagResource` | cluster:Update | none | control |
-| `UntagResource` | L0 | — | `ecs:UntagResource` | — | none | control |
-| `UpdateCapacityProvider` | L0 | — | `ecs:UpdateCapacityProvider` | — | none | control |
-| `UpdateCluster` | L0 | — | `ecs:UpdateCluster` | — | none | control |
-| `UpdateClusterSettings` | L0 | — | `ecs:UpdateClusterSettings` | — | none | control |
+| `UntagResource` | L2 | ✔ | `ecs:UntagResource` | custom | none | control |
+| `UpdateCapacityProvider` | L2 | ✔ | `ecs:UpdateCapacityProvider` | custom | none | control |
+| `UpdateCluster` | L2 | ✔ | `ecs:UpdateCluster` | cluster:Update | none | control |
+| `UpdateClusterSettings` | L2 | ✔ | `ecs:UpdateClusterSettings` | cluster:Update | none | control |
 | `UpdateContainerAgent` | L0 | — | `ecs:UpdateContainerAgent` | — | none | control |
 | `UpdateContainerInstancesState` | L0 | — | `ecs:UpdateContainerInstancesState` | — | none | control |
 | `UpdateDaemon` | L0 | — | `ecs:UpdateDaemon` | — | none | control |

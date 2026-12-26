@@ -13,6 +13,9 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Added
 
+- **Amazon ECS**: capacity providers, cluster settings updates and `ListClusters`, task
+  definition families and deletion, and `UntagResource`. Tags now work on task definitions,
+  services and capacity providers too (L2).
 - **Azure virtual machines and managed disks** behave (L2), with no machine started: power
   states and instance view, disk attach and detach with `managedBy`, resize rules, delete
   options, checks on the interfaces, disks and images referred to, sizes, list by location
