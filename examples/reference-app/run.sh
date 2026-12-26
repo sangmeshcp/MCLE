@@ -14,7 +14,7 @@ cp -R "$here/$cloud/." "$work/"
 cp "$here/drive.sh" "$work/"
 cd "$work"
 
-# The three MCLE runs below must answer on the same ports: resources record them.
+# Every MCLE run below must answer on the same ports: resources record them.
 read -r MCLE_PORT MCLE_KAFKA_PORT PORT <<PORTS
 $(python3 -c 'import socket
 s = [socket.socket() for _ in range(3)]
@@ -42,18 +42,18 @@ else
 WARNING
 fi
 
-tf() { "$mcle" tf --iam enforce --strict=L2 -- "$@"; }
+mcle_tf() { "$mcle" tf --iam enforce --strict=L2 "$@"; }
 
-tf init -input=false
-tf apply -auto-approve -input=false
-tf plan -input=false -detailed-exitcode
+mcle_tf -- init -input=false
+mcle_tf -- apply -auto-approve -input=false
+mcle_tf -- plan -input=false -detailed-exitcode
 "$terraform" output -json > outputs.json
 
+# `mcle tf` runs any command, not only Terraform: the app gets the same HTTPS proxy and CA, so
+# its SDKs call the cloud's real host names, and the state the Terraform runs left behind.
 export OUTPUTS="$work/outputs.json"
-"$mcle" run --iam enforce --strict=L2 --state-import .mcle/state.json --artifacts-dir report -- sh drive.sh
-# Destroy sees what the app left behind.
-cp report/state.json .mcle/state.json
-tf destroy -auto-approve -input=false
+mcle_tf --terraform sh -- drive.sh
+mcle_tf -- destroy -auto-approve -input=false
 
 if [ -n "${REFAPP_SKIP_DB:-}" ]; then
     echo "PASS (WITHOUT the relational database step): $cloud"

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Inside `mcle run`: starts the service and the worker, then checks the outcome.
+# Inside MCLE: starts the service and the worker, then checks the outcome.
 set -eu
 python3 run_as.py service python3 service.py &
 service=$!
