@@ -65,7 +65,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<JobCancelResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn jobs_delete(
@@ -163,7 +163,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<GetServiceAccountResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_list(
@@ -184,7 +184,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Routine, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn routines_get_iam_policy(
@@ -197,15 +197,15 @@ pub trait Api: Send + Sync {
     async fn routines_insert(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<Routine>,
+    ) -> Result<Routine, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn routines_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListRoutinesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn routines_set_iam_policy(
@@ -225,8 +225,8 @@ pub trait Api: Send + Sync {
     async fn routines_update(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<Routine>,
+    ) -> Result<Routine, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn row_access_policies_batch_delete(
@@ -527,7 +527,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ROUTINES_INSERT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: Routine = decode(&input.body)?;
             encode(
                 api.routines_insert(ctx, Request { body, raw: input })
                     .await?,
@@ -552,7 +552,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ROUTINES_UPDATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: Routine = decode(&input.body)?;
             encode(
                 api.routines_update(ctx, Request { body, raw: input })
                     .await?,

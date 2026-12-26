@@ -41,6 +41,12 @@ Left at L0 or L1:
   and that `bigtable.backups.read` is what copying asks of the source. `ignoreWarnings` is
   accepted and never required, as MCLE raises no warnings.
 
+## BigQuery
+
+- Routines stay L1, since a query cannot call one. Row access policies stay L0: stored but not
+  enforced, they would let a test pass that must fail.
+- Job cancel and delete are tested against a stub engine that only makes the job.
+
 [VERIFY] The token endpoint's messages for disabled accounts and keys, the status of
 `generateAccessToken` for a disabled account, the permission `keys.upload` needs
 (`iam.serviceAccountKeys.create` here), and the refusal codes of repeated role and pool

@@ -277,12 +277,15 @@ fn role_permissions(role: &str) -> Option<&'static [&'static str]> {
             "bigquery.datasets.create",
             "bigquery.datasets.get",
             "bigquery.tables.*",
+            "bigquery.routines.*",
         ],
         "roles/bigquery.dataViewer" => &[
             "bigquery.datasets.get",
             "bigquery.tables.get",
             "bigquery.tables.list",
             "bigquery.tables.getData",
+            "bigquery.routines.get",
+            "bigquery.routines.list",
         ],
         "roles/bigquery.jobUser" => &["bigquery.jobs.create", "bigquery.jobs.get"],
         "roles/bigquery.user" => &[

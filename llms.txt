@@ -126,7 +126,7 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 
 - Vertex AI (publisher models) (`aiplatform`): 4 of 4 operations at L2 or above, 0 at L1
 - Artifact Registry (`artifactregistry`): 21 of 76 operations at L2 or above, 0 at L1
-- BigQuery (`bigquery`): 21 of 50 operations at L2 or above, 3 at L1
+- BigQuery (`bigquery`): 27 of 50 operations at L2 or above, 5 at L1
 - Bigtable (`bigtable`): 51 of 90 operations at L2 or above, 0 at L1
 - Cloud Functions (`cloudfunctions`): 21 of 32 operations at L2 or above, 0 at L1
 - Cloud KMS (`cloudkms`): 32 of 87 operations at L2 or above, 0 at L1

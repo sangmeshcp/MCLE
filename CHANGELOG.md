@@ -9,6 +9,8 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Added
 
+- **BigQuery**: table IAM policies, cancelling and deleting jobs and the project's service
+  account at L2; routines are stored (L1), and a dataset holding them needs `deleteContents`.
 - **Bigtable administration** (L2): app profiles (with a `default` one per instance, checked on
   data calls), backups with copy and restore, and cluster, table and IAM settings. Cluster and
   instance deletion are refused while backups remain.

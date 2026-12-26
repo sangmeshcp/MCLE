@@ -111,7 +111,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Azure App Service web and function apps (control plane)](#azure-web) | T1 | custom | 459 | 418 | 0 | 41 | 0 | 459/459 |
 | gcp | [Vertex AI (publisher models)](#gcp-aiplatform) | T1 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
 | gcp | [Artifact Registry](#gcp-artifactregistry) | T0 | custom | 76 | 55 | 0 | 21 | 0 | 76/76 |
-| gcp | [BigQuery](#gcp-bigquery) | T1 | custom | 50 | 26 | 3 | 21 | 0 | 50/50 |
+| gcp | [BigQuery](#gcp-bigquery) | T1 | custom | 50 | 18 | 5 | 27 | 0 | 50/50 |
 | gcp | [Bigtable](#gcp-bigtable) | T1 | custom | 90 | 39 | 0 | 51 | 0 | 90/90 |
 | gcp | [Cloud Functions](#gcp-cloudfunctions) | T0 | custom | 32 | 11 | 0 | 21 | 0 | 32/32 |
 | gcp | [Cloud KMS](#gcp-cloudkms) | T0 | custom | 87 | 55 | 0 | 32 | 0 | 87/87 |
@@ -7667,8 +7667,8 @@ BigQuery — `mcle-svc-gcp-bigquery` — spec `specs/gcp/api/bigquery.v2.json` (
 | `datasets.patch` | L2 | ✔ | `bigquery.datasets.update` | custom | none | control |
 | `datasets.undelete` | L0 | — | `bigquery.datasets.undelete` | — | none | control |
 | `datasets.update` | L2 | ✔ | `bigquery.datasets.update` | custom | none | control |
-| `jobs.cancel` | L0 | — | `bigquery.jobs.cancel` | — | none | control |
-| `jobs.delete` | L0 | — | `bigquery.jobs.delete` | — | none | control |
+| `jobs.cancel` | L2 | ✔ | `bigquery.jobs.update` | custom | none | data |
+| `jobs.delete` | L2 | ✔ | `bigquery.jobs.delete` | custom | none | data |
 | `jobs.get` | L2 | ✔ | `bigquery.jobs.get` | custom | none | data |
 | `jobs.getQueryResults` | L2 | ✔ | `bigquery.jobs.get` | custom | none | data |
 | `jobs.insert` | L2 | ✔ | `bigquery.jobs.create` | custom | none | data |
@@ -7681,16 +7681,16 @@ BigQuery — `mcle-svc-gcp-bigquery` — spec `specs/gcp/api/bigquery.v2.json` (
 | `models.get` | L0 | — | `bigquery.models.get` | — | none | control |
 | `models.list` | L0 | — | `bigquery.models.list` | — | none | control |
 | `models.patch` | L0 | — | `bigquery.models.update` | — | none | control |
-| `projects.getServiceAccount` | L0 | — | `bigquery.getServiceAccount` | — | none | control |
+| `projects.getServiceAccount` | L2 | ✔ | `bigquery.jobs.create` | custom | none | control |
 | `projects.list` | L0 | — | `bigquery.list` | — | none | control |
-| `routines.delete` | L0 | — | `bigquery.routines.delete` | — | none | control |
-| `routines.get` | L0 | — | `bigquery.routines.get` | — | none | control |
+| `routines.delete` | L1 | ✔ | `bigquery.routines.delete` | custom | none | control |
+| `routines.get` | L1 | ✔ | `bigquery.routines.get` | custom | none | control |
 | `routines.getIamPolicy` | L0 | — | `bigquery.routines.getIamPolicy` | — | none | control |
-| `routines.insert` | L0 | — | `bigquery.routines.insert` | — | none | control |
-| `routines.list` | L0 | — | `bigquery.routines.list` | — | none | control |
+| `routines.insert` | L1 | ✔ | `bigquery.routines.create` | custom | none | control |
+| `routines.list` | L1 | ✔ | `bigquery.routines.list` | custom | none | control |
 | `routines.setIamPolicy` | L0 | — | `bigquery.routines.setIamPolicy` | — | none | control |
 | `routines.testIamPermissions` | L0 | — | `bigquery.routines.testIamPermissions` | — | none | control |
-| `routines.update` | L0 | — | `bigquery.routines.update` | — | none | control |
+| `routines.update` | L1 | ✔ | `bigquery.routines.update` | custom | none | control |
 | `rowAccessPolicies.batchDelete` | L0 | — | `bigquery.rowAccessPolicies.batchDelete` | — | none | control |
 | `rowAccessPolicies.delete` | L0 | — | `bigquery.rowAccessPolicies.delete` | — | none | control |
 | `rowAccessPolicies.get` | L0 | — | `bigquery.rowAccessPolicies.get` | — | none | control |
@@ -7703,12 +7703,12 @@ BigQuery — `mcle-svc-gcp-bigquery` — spec `specs/gcp/api/bigquery.v2.json` (
 | `tabledata.list` | L2 | ✔ | `bigquery.tables.getData` | custom | none | data |
 | `tables.delete` | L2 | ✔ | `bigquery.tables.delete` | custom | none | control |
 | `tables.get` | L2 | ✔ | `bigquery.tables.get` | custom | none | control |
-| `tables.getIamPolicy` | L1 | ✔ | `bigquery.tables.getIamPolicy` | custom | none | control |
+| `tables.getIamPolicy` | L2 | ✔ | `bigquery.tables.getIamPolicy` | custom | none | control |
 | `tables.insert` | L2 | ✔ | `bigquery.tables.create` | custom | none | control |
 | `tables.list` | L2 | ✔ | `bigquery.tables.list` | custom | none | control |
 | `tables.patch` | L2 | ✔ | `bigquery.tables.update` | custom | none | control |
-| `tables.setIamPolicy` | L1 | ✔ | `bigquery.tables.setIamPolicy` | custom | none | control |
-| `tables.testIamPermissions` | L1 | ✔ | `none:testIamPermissions` | custom | none | control |
+| `tables.setIamPolicy` | L2 | ✔ | `bigquery.tables.setIamPolicy` | custom | none | control |
+| `tables.testIamPermissions` | L2 | ✔ | `none:testIamPermissions` | custom | none | control |
 | `tables.update` | L2 | ✔ | `bigquery.tables.update` | custom | none | control |
 
 ### gcp-bigtable

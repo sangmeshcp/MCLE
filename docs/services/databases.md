@@ -337,6 +337,11 @@ on the project, because MCLE does not parse which tables it names. A statement o
 single `SELECT` or `WITH`, or a job with a destination table, also needs
 `tables.updateData`, `create` and `delete`.
 
+**BigQuery without the emulator.** Datasets, tables and their IAM policies, and routines, need
+no engine. Routines are stored but queries cannot call them. Row access policies are not
+implemented: MCLE could not filter rows by them. A recorded job has finished, so cancelling it
+changes nothing; deleting it removes MCLE's record.
+
 **Bigtable administration.** Instances, clusters, tables, app profiles, backups, restore and
 IAM policies need no engine. A data call naming an app profile the instance lacks fails, and one
 that does not allow single-row transactions refuses them; routing and priority otherwise have no
