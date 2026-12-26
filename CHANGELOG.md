@@ -10,6 +10,25 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 ### Added
 
 - **[Fidelity report](docs/fidelity.md)**: per service, how many operations work and what proves it.
+- **BigQuery**: table IAM policies, cancelling and deleting jobs and the project's service
+  account at L2; routines are stored (L1), and a dataset holding them needs `deleteContents`.
+- **OCI Work Requests** (L2), read through the OCI SDK.
+- **Cloud Monitoring dashboards** (L2): a display name and at most one layout are required,
+  `patch` replaces the dashboard and fails with `ABORTED` on a stale etag, and `validateOnly`
+  stores nothing.
+- **Bigtable administration** (L2): app profiles (with a `default` one per instance, checked on
+  data calls), backups with copy and restore, and cluster, table and IAM settings. Cluster and
+  instance deletion are refused while backups remain.
+- **Spanner administration** (L2): instances, databases, IAM policies and operations, plus
+  backups, copies and restore of a database's schema, drop protection and list filters. Backups
+  are refused while an engine holds rows. See
+  [decision 0070](docs/decisions/0070-gcp-ibm-oci-depth.md).
+- **Google Cloud IAM** (L2): disabling, deleting and restoring service accounts; disabling,
+  enabling and uploading keys; deleting and restoring custom roles; and workload identity pools
+  and providers that govern token exchange. See [Identity](docs/identity.md) and
+  [decision 0070](docs/decisions/0070-gcp-ibm-oci-depth.md). Changed: pool and provider ids
+  must be 4 to 32 characters, deleted pools, providers and roles are kept as the real service
+  keeps them, and `roles.list` omits `includedPermissions` unless `view=FULL`.
 - **Amazon OpenSearch Service**: domains, access policies, tags and versions; with
   `--sidecars` or `MCLE_EXTERNAL_OPENSEARCH_URL` each domain's endpoint reaches a real
   OpenSearch through MCLE, judged under `--iam enforce`. See

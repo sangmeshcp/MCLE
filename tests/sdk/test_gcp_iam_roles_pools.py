@@ -49,37 +49,37 @@ def test_custom_roles(url):
 
 def test_workload_identity_pools_and_providers(url):
     pools = f"{url}/v1/projects/{P}/locations/global/workloadIdentityPools"
-    op = requests.post(pools, params={"workloadIdentityPoolId": "ci"}, json={"displayName": "CI", "description": "builds"}).json()
-    assert op["done"] is True and op["response"]["name"] == f"projects/{P}/locations/global/workloadIdentityPools/ci"
-    assert requests.post(pools, params={"workloadIdentityPoolId": "ci"}, json={}).status_code == 409
-    pool = requests.get(f"{pools}/ci").json()
+    op = requests.post(pools, params={"workloadIdentityPoolId": "ci-pool"}, json={"displayName": "CI", "description": "builds"}).json()
+    assert op["done"] is True and op["response"]["name"] == f"projects/{P}/locations/global/workloadIdentityPools/ci-pool"
+    assert requests.post(pools, params={"workloadIdentityPoolId": "ci-pool"}, json={}).status_code == 409
+    pool = requests.get(f"{pools}/ci-pool").json()
     assert pool["displayName"] == "CI" and pool["state"] == "ACTIVE" and pool["description"] == "builds"
     assert requests.get(f"{pools}/missing").status_code == 404
 
-    patched = requests.patch(f"{pools}/ci", params={"updateMask": "displayName"},
+    patched = requests.patch(f"{pools}/ci-pool", params={"updateMask": "displayName"},
                              json={"displayName": "Builds", "description": "ignored"}).json()
     assert patched["done"] is True
-    pool = requests.get(f"{pools}/ci").json()
+    pool = requests.get(f"{pools}/ci-pool").json()
     assert pool["displayName"] == "Builds" and pool["description"] == "builds"
     assert requests.patch(f"{pools}/missing", params={"updateMask": "displayName"}, json={}).status_code == 404
 
     for name in ("deploy", "release"):
         requests.post(pools, params={"workloadIdentityPoolId": name}, json={})
     got = requests.get(pools).json()["workloadIdentityPools"]
-    assert sorted(p["name"].rsplit("/", 1)[1] for p in got) == ["ci", "deploy", "release"]
+    assert sorted(p["name"].rsplit("/", 1)[1] for p in got) == ["ci-pool", "deploy", "release"]
     first = requests.get(pools, params={"pageSize": 2}).json()
     assert len(first["workloadIdentityPools"]) == 2 and first["nextPageToken"]
     rest = requests.get(pools, params={"pageSize": 2, "pageToken": first["nextPageToken"]}).json()
     assert len(rest["workloadIdentityPools"]) == 1
 
-    providers = f"{pools}/ci/providers"
+    providers = f"{pools}/ci-pool/providers"
     mapping = {"google.subject": "assertion.sub"}
     created = requests.post(providers, params={"workloadIdentityPoolProviderId": "github"}, json={
         "oidc": {"issuerUri": "https://token.example.com"}, "attributeMapping": mapping}).json()
     assert created["done"] is True
     assert requests.post(providers, params={"workloadIdentityPoolProviderId": "github"}, json={}).status_code == 409
     prov = requests.get(f"{providers}/github").json()
-    assert prov["name"] == f"projects/{P}/locations/global/workloadIdentityPools/ci/providers/github"
+    assert prov["name"] == f"projects/{P}/locations/global/workloadIdentityPools/ci-pool/providers/github"
     assert prov["oidc"] == {"issuerUri": "https://token.example.com"} and prov["attributeMapping"] == mapping
     assert prov["state"] == "ACTIVE"
     assert requests.get(f"{providers}/missing").status_code == 404

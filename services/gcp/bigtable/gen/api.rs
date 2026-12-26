@@ -29,99 +29,99 @@ pub trait Api: Send + Sync {
     async fn projects_instances_app_profiles_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<AppProfile>,
+    ) -> Result<AppProfile, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_instances_app_profiles_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Empty, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_instances_app_profiles_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<AppProfile, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_instances_app_profiles_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListAppProfilesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_instances_app_profiles_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<AppProfile>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_instances_clusters_backups_copy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CopyBackupRequest>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_instances_clusters_backups_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<Backup>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_instances_clusters_backups_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Empty, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_instances_clusters_backups_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Backup, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_instances_clusters_backups_get_iam_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetIamPolicyRequest>,
+    ) -> Result<Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_instances_clusters_backups_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListBackupsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_instances_clusters_backups_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<Backup>,
+    ) -> Result<Backup, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_instances_clusters_backups_set_iam_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SetIamPolicyRequest>,
+    ) -> Result<Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_instances_clusters_backups_test_iam_permissions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TestIamPermissionsRequest>,
+    ) -> Result<TestIamPermissionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_instances_clusters_create(
@@ -533,8 +533,8 @@ pub trait Api: Send + Sync {
     async fn projects_instances_tables_restore(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RestoreTableRequest>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_instances_tables_sample_row_keys(
@@ -681,7 +681,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_INSTANCES_APP_PROFILES_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AppProfile = decode(&input.body)?;
             encode(
                 api.projects_instances_app_profiles_create(ctx, Request { body, raw: input })
                     .await?,
@@ -709,21 +709,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_INSTANCES_APP_PROFILES_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AppProfile = decode(&input.body)?;
             encode(
                 api.projects_instances_app_profiles_patch(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PROJECTS_INSTANCES_CLUSTERS_BACKUPS_COPY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CopyBackupRequest = decode(&input.body)?;
             encode(
                 api.projects_instances_clusters_backups_copy(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PROJECTS_INSTANCES_CLUSTERS_BACKUPS_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: Backup = decode(&input.body)?;
             encode(
                 api.projects_instances_clusters_backups_create(ctx, Request { body, raw: input })
                     .await?,
@@ -744,7 +744,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_INSTANCES_CLUSTERS_BACKUPS_GET_IAM_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetIamPolicyRequest = decode(&input.body)?;
             encode(
                 api.projects_instances_clusters_backups_get_iam_policy(
                     ctx,
@@ -761,14 +761,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_INSTANCES_CLUSTERS_BACKUPS_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: Backup = decode(&input.body)?;
             encode(
                 api.projects_instances_clusters_backups_patch(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PROJECTS_INSTANCES_CLUSTERS_BACKUPS_SET_IAM_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SetIamPolicyRequest = decode(&input.body)?;
             encode(
                 api.projects_instances_clusters_backups_set_iam_policy(
                     ctx,
@@ -778,7 +778,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_INSTANCES_CLUSTERS_BACKUPS_TEST_IAM_PERMISSIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TestIamPermissionsRequest = decode(&input.body)?;
             encode(
                 api.projects_instances_clusters_backups_test_iam_permissions(
                     ctx,
@@ -1260,7 +1260,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_INSTANCES_TABLES_RESTORE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RestoreTableRequest = decode(&input.body)?;
             encode(
                 api.projects_instances_tables_restore(ctx, Request { body, raw: input })
                     .await?,

@@ -17,8 +17,8 @@ There is no single score. It would need weights for operations and services, and
 |---|---|---|---|---|---|---|---|
 | AWS | 55 | 4400 | 1339 | 30% | 1334 | 0 | 146 |
 | Azure | 44 | 2250 | 726 | 32% | 726 | 0 | 63 |
-| Google Cloud | 41 | 2931 | 556 | 18% | 548 | 0 | 59 |
-| Oracle Cloud | 30 | 506 | 497 | 98% | 497 | 0 | 60 |
+| Google Cloud | 41 | 2931 | 669 | 22% | 661 | 0 | 64 |
+| Oracle Cloud | 30 | 506 | 500 | 98% | 500 | 0 | 60 |
 | IBM Cloud | 28 | 457 | 413 | 90% | 413 | 0 | 52 |
 
 ## Speed and size
@@ -147,8 +147,8 @@ CI builds a release binary for every change and fails if one of these is missed,
 |---|---|---|---|---|---|
 | Vertex AI (publisher models) | 4 | 4 | 100% | 4 | 0 |
 | Artifact Registry | 76 | 21 | 27% | 21 | 1 |
-| BigQuery | 50 | 21 | 42% | 21 | 2 |
-| Bigtable | 90 | 18 | 20% | 18 | 0 |
+| BigQuery | 50 | 27 | 54% | 27 | 3 |
+| Bigtable | 90 | 51 | 56% | 51 | 2 |
 | Cloud Functions | 32 | 21 | 65% | 21 | 1 |
 | Cloud KMS | 87 | 32 | 36% | 32 | 3 |
 | Resource Manager (projects and project IAM policy) | 42 | 8 | 19% | 8 | 6 |
@@ -162,14 +162,14 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Cloud DNS | 51 | 14 | 27% | 14 | 2 |
 | Eventarc | 66 | 5 | 7% | 5 | 1 |
 | Firestore (Native mode) | 60 | 16 | 26% | 16 | 0 |
-| IAM (service accounts and keys) | 147 | 20 | 13% | 20 | 6 |
+| IAM (service accounts and keys) | 147 | 45 | 30% | 45 | 6 |
 | IAM Service Account Credentials | 7 | 2 | 28% | 1 | 0 |
 | IAM v2 (deny policies) | 6 | 6 | 100% | 6 | 1 |
 | Identity Platform (Firebase Authentication) | 45 | 18 | 40% | 18 | 0 |
 | Cloud Logging | 254 | 15 | 5% | 15 | 2 |
 | Compute Engine metadata server | 12 | 12 | 100% | 6 | 0 |
 | Cloud Monitoring | 56 | 18 | 32% | 18 | 2 |
-| Cloud Monitoring dashboards (v1) | 18 | 0 | 0% | 0 | 1 |
+| Cloud Monitoring dashboards (v1) | 18 | 5 | 27% | 5 | 1 |
 | OAuth 2.0 token endpoint | 4 | 4 | 100% | 3 | 0 |
 | Parameter Manager | 24 | 11 | 45% | 11 | 0 |
 | Pub/Sub | 47 | 22 | 46% | 22 | 3 |
@@ -179,7 +179,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Secret Manager | 45 | 29 | 64% | 29 | 3 |
 | Service Networking | 29 | 5 | 17% | 5 | 1 |
 | Service Usage | 10 | 6 | 60% | 6 | 1 |
-| Spanner | 101 | 0 | 0% | 0 | 0 |
+| Spanner | 101 | 44 | 43% | 44 | 2 |
 | Cloud SQL | 92 | 21 | 22% | 21 | 3 |
 | Cloud Storage | 90 | 25 | 27% | 25 | 4 |
 | Security Token Service (workload identity federation) | 5 | 1 | 20% | 1 | 0 |
@@ -220,7 +220,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Vault Secret Retrieval | 3 | 3 | 100% | 3 | 0 |
 | Streaming | 19 | 19 | 100% | 19 | 2 |
 | Vault Secrets | 10 | 10 | 100% | 10 | 1 |
-| Work Requests | 3 | 0 | 0% | 0 | 1 |
+| Work Requests | 3 | 3 | 100% | 3 | 1 |
 
 ## IBM Cloud
 

@@ -4,6 +4,8 @@ pub mod cel;
 pub mod emulator;
 pub mod hash;
 pub mod iam;
+pub mod identity;
+pub mod lists;
 pub mod telemetry;
 pub mod tokens;
 
@@ -23,6 +25,14 @@ use mcle_sdk::{
 use serde_json::{json, Map, Value};
 use std::sync::Arc;
 use time::format_description::well_known::Rfc3339;
+
+/// The number MCLE gives a project, stable for its id.
+pub fn project_number(id: &str) -> String {
+    let h = id.bytes().fold(1_469_598_103_934_665_603u64, |h, b| {
+        (h ^ b as u64).wrapping_mul(1_099_511_628_211)
+    });
+    format!("{:012}", h % 1_000_000_000_000)
+}
 
 /// The event bus kind services publish events under for Eventarc triggers: `{"event": …}` with a
 /// CloudEvent in structured form.

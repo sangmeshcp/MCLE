@@ -337,8 +337,24 @@ on the project, because MCLE does not parse which tables it names. A statement o
 single `SELECT` or `WITH`, or a job with a destination table, also needs
 `tables.updateData`, `create` and `delete`.
 
-**What is not real.** No persistence, replication, autoscaling, backups or performance
-behaviour. The Spanner emulator runs one read-write transaction at a time (others are aborted
+**BigQuery without the emulator.** Datasets, tables and their IAM policies, and routines, need
+no engine. Routines are stored but queries cannot call them. Row access policies are not
+implemented: MCLE could not filter rows by them. A recorded job has finished, so cancelling it
+changes nothing; deleting it removes MCLE's record.
+
+**Bigtable administration.** Instances, clusters, tables, app profiles, backups, restore and
+IAM policies need no engine. A data call naming an app profile the instance lacks fails, and one
+that does not allow single-row transactions refuses them; routing and priority otherwise have no
+effect. A backup holds the table's schema only (6 hours to 90 days), so creating, copying and
+restoring backups is refused while the data emulator is in use. Authorized views, materialized
+and logical views, schema bundles, table undelete and hot tablets are not implemented.
+
+**Spanner backups.** `backups.create`, `copy` and `databases.restore` work without an emulator
+and carry the database's schema, which is then all there is. While an emulator is configured,
+creating a backup and restoring are refused, because the rows could not come along.
+
+**What is not real.** No persistence, replication, autoscaling or performance behaviour, and no
+backups of rows. The Spanner emulator runs one read-write transaction at a time (others are aborted
 and retried), has no query plans, and MCLE does not send `RetryInfo` with `ABORTED`, so clients
 back off on their own schedule. The BigQuery emulator is a community project with its own SQL
 engine: check results that matter against BigQuery. MCLE implements query jobs only, not load,

@@ -127,8 +127,8 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 
 - Vertex AI (publisher models) (`aiplatform`): 4 of 4 operations at L2 or above, 0 at L1
 - Artifact Registry (`artifactregistry`): 21 of 76 operations at L2 or above, 0 at L1
-- BigQuery (`bigquery`): 21 of 50 operations at L2 or above, 3 at L1
-- Bigtable (`bigtable`): 18 of 90 operations at L2 or above, 18 at L1
+- BigQuery (`bigquery`): 27 of 50 operations at L2 or above, 5 at L1
+- Bigtable (`bigtable`): 51 of 90 operations at L2 or above, 0 at L1
 - Cloud Functions (`cloudfunctions`): 21 of 32 operations at L2 or above, 0 at L1
 - Cloud KMS (`cloudkms`): 32 of 87 operations at L2 or above, 0 at L1
 - Resource Manager (projects and project IAM policy) (`cloudresourcemanager`): 8 of 42 operations at L2 or above, 0 at L1
@@ -142,14 +142,14 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - Cloud DNS (`dns`): 14 of 51 operations at L2 or above, 0 at L1
 - Eventarc (`eventarc`): 5 of 66 operations at L2 or above, 0 at L1
 - Firestore (Native mode) (`firestore`): 16 of 60 operations at L2 or above, 0 at L1
-- IAM (service accounts and keys) (`iam`): 20 of 147 operations at L2 or above, 14 at L1
+- IAM (service accounts and keys) (`iam`): 45 of 147 operations at L2 or above, 2 at L1
 - IAM Service Account Credentials (`iamcredentials`): 2 of 7 operations at L2 or above, 0 at L1
 - IAM v2 (deny policies) (`iamv2`): 6 of 6 operations at L2 or above, 0 at L1
 - Identity Platform (Firebase Authentication) (`identitytoolkit`): 18 of 45 operations at L2 or above, 0 at L1
 - Cloud Logging (`logging`): 15 of 254 operations at L2 or above, 0 at L1
 - Compute Engine metadata server (`metadata`): 12 of 12 operations at L2 or above, 0 at L1
 - Cloud Monitoring (`monitoring`): 18 of 56 operations at L2 or above, 0 at L1
-- Cloud Monitoring dashboards (v1) (`monitoringv1`): 0 of 18 operations at L2 or above, 5 at L1
+- Cloud Monitoring dashboards (v1) (`monitoringv1`): 5 of 18 operations at L2 or above, 0 at L1
 - OAuth 2.0 token endpoint (`oauth2`): 4 of 4 operations at L2 or above, 0 at L1
 - Parameter Manager (`parametermanager`): 11 of 24 operations at L2 or above, 0 at L1
 - Pub/Sub (`pubsub`): 22 of 47 operations at L2 or above, 0 at L1
@@ -159,7 +159,7 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - Secret Manager (`secretmanager`): 29 of 45 operations at L2 or above, 1 at L1
 - Service Networking (`servicenetworking`): 5 of 29 operations at L2 or above, 0 at L1
 - Service Usage (`serviceusage`): 6 of 10 operations at L2 or above, 0 at L1
-- Spanner (`spanner`): 0 of 101 operations at L2 or above, 39 at L1
+- Spanner (`spanner`): 44 of 101 operations at L2 or above, 18 at L1
 - Cloud SQL (`sql`): 21 of 92 operations at L2 or above, 0 at L1
 - Cloud Storage (`storage`): 25 of 90 operations at L2 or above, 0 at L1
 - Security Token Service (workload identity federation) (`sts`): 1 of 5 operations at L2 or above, 0 at L1
@@ -198,7 +198,7 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - Vault Secret Retrieval (`secrets`): 3 of 3 operations at L2 or above, 0 at L1
 - Streaming (`streaming`): 19 of 19 operations at L2 or above, 0 at L1
 - Vault Secrets (`vault`): 10 of 10 operations at L2 or above, 0 at L1
-- Work Requests (`workrequests`): 0 of 3 operations at L2 or above, 3 at L1
+- Work Requests (`workrequests`): 3 of 3 operations at L2 or above, 0 at L1
 
 ## IBM Cloud services
 

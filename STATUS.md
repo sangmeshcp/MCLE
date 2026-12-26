@@ -111,8 +111,8 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Azure App Service web and function apps (control plane)](#azure-web) | T1 | custom | 459 | 418 | 0 | 41 | 0 | 459/459 |
 | gcp | [Vertex AI (publisher models)](#gcp-aiplatform) | T1 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
 | gcp | [Artifact Registry](#gcp-artifactregistry) | T0 | custom | 76 | 55 | 0 | 21 | 0 | 76/76 |
-| gcp | [BigQuery](#gcp-bigquery) | T1 | custom | 50 | 26 | 3 | 21 | 0 | 50/50 |
-| gcp | [Bigtable](#gcp-bigtable) | T1 | custom | 90 | 54 | 18 | 18 | 0 | 90/90 |
+| gcp | [BigQuery](#gcp-bigquery) | T1 | custom | 50 | 18 | 5 | 27 | 0 | 50/50 |
+| gcp | [Bigtable](#gcp-bigtable) | T1 | custom | 90 | 39 | 0 | 51 | 0 | 90/90 |
 | gcp | [Cloud Functions](#gcp-cloudfunctions) | T0 | custom | 32 | 11 | 0 | 21 | 0 | 32/32 |
 | gcp | [Cloud KMS](#gcp-cloudkms) | T0 | custom | 87 | 55 | 0 | 32 | 0 | 87/87 |
 | gcp | [Resource Manager (projects and project IAM policy)](#gcp-cloudresourcemanager) | T0 | custom | 42 | 34 | 0 | 8 | 0 | 42/42 |
@@ -126,14 +126,14 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Cloud DNS](#gcp-dns) | T0 | custom | 51 | 37 | 0 | 14 | 0 | 51/51 |
 | gcp | [Eventarc](#gcp-eventarc) | T1 | custom | 66 | 61 | 0 | 5 | 0 | 66/66 |
 | gcp | [Firestore (Native mode)](#gcp-firestore) | T0 | custom | 60 | 44 | 0 | 16 | 0 | 60/60 |
-| gcp | [IAM (service accounts and keys)](#gcp-iam) | T0 | custom | 147 | 113 | 14 | 20 | 0 | 147/147 |
+| gcp | [IAM (service accounts and keys)](#gcp-iam) | T0 | custom | 147 | 100 | 2 | 45 | 0 | 147/147 |
 | gcp | [IAM Service Account Credentials](#gcp-iamcredentials) | T0 | custom | 7 | 5 | 0 | 2 | 0 | 7/7 |
 | gcp | [IAM v2 (deny policies)](#gcp-iamv2) | T0 | custom | 6 | 0 | 0 | 6 | 0 | 6/6 |
 | gcp | [Identity Platform (Firebase Authentication)](#gcp-identitytoolkit) | T1 | custom | 45 | 27 | 0 | 18 | 0 | 45/45 |
 | gcp | [Cloud Logging](#gcp-logging) | T0 | custom | 254 | 239 | 0 | 15 | 0 | 254/254 |
 | gcp | [Compute Engine metadata server](#gcp-metadata) | T0 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
 | gcp | [Cloud Monitoring](#gcp-monitoring) | T0 | custom | 56 | 38 | 0 | 18 | 0 | 56/56 |
-| gcp | [Cloud Monitoring dashboards (v1)](#gcp-monitoringv1) | T2 | generic | 18 | 13 | 5 | 0 | 0 | 18/18 |
+| gcp | [Cloud Monitoring dashboards (v1)](#gcp-monitoringv1) | T2 | custom | 18 | 13 | 0 | 5 | 0 | 18/18 |
 | gcp | [OAuth 2.0 token endpoint](#gcp-oauth2) | T0 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
 | gcp | [Parameter Manager](#gcp-parametermanager) | T0 | custom | 24 | 13 | 0 | 11 | 0 | 24/24 |
 | gcp | [Pub/Sub](#gcp-pubsub) | T0 | custom | 47 | 25 | 0 | 22 | 0 | 47/47 |
@@ -143,7 +143,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Secret Manager](#gcp-secretmanager) | T0 | custom | 45 | 15 | 1 | 29 | 0 | 45/45 |
 | gcp | [Service Networking](#gcp-servicenetworking) | T1 | custom | 29 | 24 | 0 | 5 | 0 | 29/29 |
 | gcp | [Service Usage](#gcp-serviceusage) | T1 | custom | 10 | 4 | 0 | 6 | 0 | 10/10 |
-| gcp | [Spanner](#gcp-spanner) | T1 | custom | 101 | 62 | 39 | 0 | 0 | 101/101 |
+| gcp | [Spanner](#gcp-spanner) | T1 | custom | 101 | 39 | 18 | 44 | 0 | 101/101 |
 | gcp | [Cloud SQL](#gcp-sql) | T0 | custom | 92 | 71 | 0 | 21 | 0 | 92/92 |
 | gcp | [Cloud Storage](#gcp-storage) | T0 | custom | 90 | 65 | 0 | 25 | 0 | 90/90 |
 | gcp | [Security Token Service (workload identity federation)](#gcp-sts) | T0 | custom | 5 | 4 | 0 | 1 | 0 | 5/5 |
@@ -207,7 +207,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | oci | [Vault Secret Retrieval](#oci-secrets) | T0 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
 | oci | [Streaming](#oci-streaming) | T0 | custom | 19 | 0 | 0 | 19 | 0 | 19/19 |
 | oci | [Vault Secrets](#oci-vault) | T0 | custom | 10 | 0 | 0 | 10 | 0 | 10/10 |
-| oci | [Work Requests](#oci-workrequests) | T1 | custom | 3 | 0 | 3 | 0 | 0 | 3/3 |
+| oci | [Work Requests](#oci-workrequests) | T1 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
 
 ## Not yet implemented (by phase)
 
@@ -7667,8 +7667,8 @@ BigQuery — `mcle-svc-gcp-bigquery` — spec `specs/gcp/api/bigquery.v2.json` (
 | `datasets.patch` | L2 | ✔ | `bigquery.datasets.update` | custom | none | control |
 | `datasets.undelete` | L0 | — | `bigquery.datasets.undelete` | — | none | control |
 | `datasets.update` | L2 | ✔ | `bigquery.datasets.update` | custom | none | control |
-| `jobs.cancel` | L0 | — | `bigquery.jobs.cancel` | — | none | control |
-| `jobs.delete` | L0 | — | `bigquery.jobs.delete` | — | none | control |
+| `jobs.cancel` | L2 | ✔ | `bigquery.jobs.update` | custom | none | data |
+| `jobs.delete` | L2 | ✔ | `bigquery.jobs.delete` | custom | none | data |
 | `jobs.get` | L2 | ✔ | `bigquery.jobs.get` | custom | none | data |
 | `jobs.getQueryResults` | L2 | ✔ | `bigquery.jobs.get` | custom | none | data |
 | `jobs.insert` | L2 | ✔ | `bigquery.jobs.create` | custom | none | data |
@@ -7681,16 +7681,16 @@ BigQuery — `mcle-svc-gcp-bigquery` — spec `specs/gcp/api/bigquery.v2.json` (
 | `models.get` | L0 | — | `bigquery.models.get` | — | none | control |
 | `models.list` | L0 | — | `bigquery.models.list` | — | none | control |
 | `models.patch` | L0 | — | `bigquery.models.update` | — | none | control |
-| `projects.getServiceAccount` | L0 | — | `bigquery.getServiceAccount` | — | none | control |
+| `projects.getServiceAccount` | L2 | ✔ | `bigquery.jobs.create` | custom | none | control |
 | `projects.list` | L0 | — | `bigquery.list` | — | none | control |
-| `routines.delete` | L0 | — | `bigquery.routines.delete` | — | none | control |
-| `routines.get` | L0 | — | `bigquery.routines.get` | — | none | control |
+| `routines.delete` | L1 | ✔ | `bigquery.routines.delete` | custom | none | control |
+| `routines.get` | L1 | ✔ | `bigquery.routines.get` | custom | none | control |
 | `routines.getIamPolicy` | L0 | — | `bigquery.routines.getIamPolicy` | — | none | control |
-| `routines.insert` | L0 | — | `bigquery.routines.insert` | — | none | control |
-| `routines.list` | L0 | — | `bigquery.routines.list` | — | none | control |
+| `routines.insert` | L1 | ✔ | `bigquery.routines.create` | custom | none | control |
+| `routines.list` | L1 | ✔ | `bigquery.routines.list` | custom | none | control |
 | `routines.setIamPolicy` | L0 | — | `bigquery.routines.setIamPolicy` | — | none | control |
 | `routines.testIamPermissions` | L0 | — | `bigquery.routines.testIamPermissions` | — | none | control |
-| `routines.update` | L0 | — | `bigquery.routines.update` | — | none | control |
+| `routines.update` | L1 | ✔ | `bigquery.routines.update` | custom | none | control |
 | `rowAccessPolicies.batchDelete` | L0 | — | `bigquery.rowAccessPolicies.batchDelete` | — | none | control |
 | `rowAccessPolicies.delete` | L0 | — | `bigquery.rowAccessPolicies.delete` | — | none | control |
 | `rowAccessPolicies.get` | L0 | — | `bigquery.rowAccessPolicies.get` | — | none | control |
@@ -7703,12 +7703,12 @@ BigQuery — `mcle-svc-gcp-bigquery` — spec `specs/gcp/api/bigquery.v2.json` (
 | `tabledata.list` | L2 | ✔ | `bigquery.tables.getData` | custom | none | data |
 | `tables.delete` | L2 | ✔ | `bigquery.tables.delete` | custom | none | control |
 | `tables.get` | L2 | ✔ | `bigquery.tables.get` | custom | none | control |
-| `tables.getIamPolicy` | L1 | ✔ | `bigquery.tables.getIamPolicy` | custom | none | control |
+| `tables.getIamPolicy` | L2 | ✔ | `bigquery.tables.getIamPolicy` | custom | none | control |
 | `tables.insert` | L2 | ✔ | `bigquery.tables.create` | custom | none | control |
 | `tables.list` | L2 | ✔ | `bigquery.tables.list` | custom | none | control |
 | `tables.patch` | L2 | ✔ | `bigquery.tables.update` | custom | none | control |
-| `tables.setIamPolicy` | L1 | ✔ | `bigquery.tables.setIamPolicy` | custom | none | control |
-| `tables.testIamPermissions` | L1 | ✔ | `none:testIamPermissions` | custom | none | control |
+| `tables.setIamPolicy` | L2 | ✔ | `bigquery.tables.setIamPolicy` | custom | none | control |
+| `tables.testIamPermissions` | L2 | ✔ | `none:testIamPermissions` | custom | none | control |
 | `tables.update` | L2 | ✔ | `bigquery.tables.update` | custom | none | control |
 
 ### gcp-bigtable
@@ -7717,37 +7717,37 @@ Bigtable — `mcle-svc-gcp-bigtable` — spec `specs/gcp/api/bigtableadmin.v2.js
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `operations.get` | L1 | ✔ | `bigtable.operations.get` | custom | action | control |
+| `operations.get` | L2 | ✔ | `bigtable.operations.get` | custom | action | control |
 | `operations.projects.operations.list` | L0 | — | `bigtableadmin.operations.list` | — | none | control |
-| `projects.instances.appProfiles.create` | L0 | — | `bigtableadmin.appProfiles.create` | — | none | control |
-| `projects.instances.appProfiles.delete` | L0 | — | `bigtableadmin.appProfiles.delete` | — | none | control |
-| `projects.instances.appProfiles.get` | L0 | — | `bigtableadmin.appProfiles.get` | — | none | control |
-| `projects.instances.appProfiles.list` | L0 | — | `bigtableadmin.appProfiles.list` | — | none | control |
-| `projects.instances.appProfiles.patch` | L0 | — | `bigtableadmin.appProfiles.update` | — | update | control |
-| `projects.instances.clusters.backups.copy` | L0 | — | `bigtableadmin.backups.copy` | — | action | control |
-| `projects.instances.clusters.backups.create` | L0 | — | `bigtableadmin.backups.create` | — | create | control |
-| `projects.instances.clusters.backups.delete` | L0 | — | `bigtableadmin.backups.delete` | — | none | control |
-| `projects.instances.clusters.backups.get` | L0 | — | `bigtableadmin.backups.get` | — | none | control |
-| `projects.instances.clusters.backups.getIamPolicy` | L0 | — | `bigtableadmin.backups.getIamPolicy` | — | none | control |
-| `projects.instances.clusters.backups.list` | L0 | — | `bigtableadmin.backups.list` | — | none | control |
-| `projects.instances.clusters.backups.patch` | L0 | — | `bigtableadmin.backups.update` | — | none | control |
-| `projects.instances.clusters.backups.setIamPolicy` | L0 | — | `bigtableadmin.backups.setIamPolicy` | — | none | control |
-| `projects.instances.clusters.backups.testIamPermissions` | L0 | — | `bigtableadmin.backups.testIamPermissions` | — | none | control |
-| `projects.instances.clusters.create` | L1 | ✔ | `bigtable.clusters.create` | custom | create | control |
-| `projects.instances.clusters.delete` | L1 | ✔ | `bigtable.clusters.delete` | custom | none | control |
+| `projects.instances.appProfiles.create` | L2 | ✔ | `bigtable.appProfiles.create` | custom | none | control |
+| `projects.instances.appProfiles.delete` | L2 | ✔ | `bigtable.appProfiles.delete` | custom | none | control |
+| `projects.instances.appProfiles.get` | L2 | ✔ | `bigtable.appProfiles.get` | custom | none | control |
+| `projects.instances.appProfiles.list` | L2 | ✔ | `bigtable.appProfiles.list` | custom | none | control |
+| `projects.instances.appProfiles.patch` | L2 | ✔ | `bigtable.appProfiles.update` | custom | update | control |
+| `projects.instances.clusters.backups.copy` | L2 | ✔ | `bigtable.backups.create` | custom | action | control |
+| `projects.instances.clusters.backups.create` | L2 | ✔ | `bigtable.backups.create` | custom | create | control |
+| `projects.instances.clusters.backups.delete` | L2 | ✔ | `bigtable.backups.delete` | custom | none | control |
+| `projects.instances.clusters.backups.get` | L2 | ✔ | `bigtable.backups.get` | custom | none | control |
+| `projects.instances.clusters.backups.getIamPolicy` | L2 | ✔ | `bigtable.backups.getIamPolicy` | custom | none | control |
+| `projects.instances.clusters.backups.list` | L2 | ✔ | `bigtable.backups.list` | custom | none | control |
+| `projects.instances.clusters.backups.patch` | L2 | ✔ | `bigtable.backups.update` | custom | none | control |
+| `projects.instances.clusters.backups.setIamPolicy` | L2 | ✔ | `bigtable.backups.setIamPolicy` | custom | none | control |
+| `projects.instances.clusters.backups.testIamPermissions` | L2 | ✔ | `none:testIamPermissions` | custom | none | control |
+| `projects.instances.clusters.create` | L2 | ✔ | `bigtable.clusters.create` | custom | create | control |
+| `projects.instances.clusters.delete` | L2 | ✔ | `bigtable.clusters.delete` | custom | none | control |
 | `projects.instances.clusters.get` | L2 | ✔ | `bigtable.clusters.get` | custom | none | control |
 | `projects.instances.clusters.getMemoryLayer` | L0 | — | `bigtableadmin.clusters.getMemoryLayer` | — | none | control |
 | `projects.instances.clusters.hotTablets.list` | L0 | — | `bigtableadmin.hotTablets.list` | — | none | control |
 | `projects.instances.clusters.list` | L2 | ✔ | `bigtable.clusters.list` | custom | none | control |
 | `projects.instances.clusters.memoryLayers.list` | L0 | — | `bigtableadmin.memoryLayers.list` | — | none | control |
-| `projects.instances.clusters.partialUpdateCluster` | L1 | ✔ | `bigtable.clusters.update` | custom | action | control |
-| `projects.instances.clusters.update` | L1 | ✔ | `bigtable.clusters.update` | custom | update | control |
+| `projects.instances.clusters.partialUpdateCluster` | L2 | ✔ | `bigtable.clusters.update` | custom | action | control |
+| `projects.instances.clusters.update` | L2 | ✔ | `bigtable.clusters.update` | custom | update | control |
 | `projects.instances.clusters.updateMemoryLayer` | L0 | — | `bigtableadmin.clusters.updateMemoryLayer` | — | action | control |
 | `projects.instances.clusters.updateNodeScalingFactor` | L0 | — | `bigtableadmin.clusters.updateNodeScalingFactor` | — | action | control |
 | `projects.instances.create` | L2 | ✔ | `bigtable.instances.create` | custom | create | control |
 | `projects.instances.delete` | L2 | ✔ | `bigtable.instances.delete` | custom | none | control |
 | `projects.instances.get` | L2 | ✔ | `bigtable.instances.get` | custom | none | control |
-| `projects.instances.getIamPolicy` | L1 | ✔ | `bigtable.instances.getIamPolicy` | custom | none | control |
+| `projects.instances.getIamPolicy` | L2 | ✔ | `bigtable.instances.getIamPolicy` | custom | none | control |
 | `projects.instances.list` | L2 | ✔ | `bigtable.instances.list` | custom | none | control |
 | `projects.instances.logicalViews.create` | L0 | — | `bigtableadmin.logicalViews.create` | — | create | control |
 | `projects.instances.logicalViews.delete` | L0 | — | `bigtableadmin.logicalViews.delete` | — | none | control |
@@ -7765,8 +7765,8 @@ Bigtable — `mcle-svc-gcp-bigtable` — spec `specs/gcp/api/bigtableadmin.v2.js
 | `projects.instances.materializedViews.patch` | L0 | — | `bigtableadmin.materializedViews.update` | — | update | control |
 | `projects.instances.materializedViews.setIamPolicy` | L0 | — | `bigtableadmin.materializedViews.setIamPolicy` | — | none | control |
 | `projects.instances.materializedViews.testIamPermissions` | L0 | — | `bigtableadmin.materializedViews.testIamPermissions` | — | none | control |
-| `projects.instances.partialUpdateInstance` | L1 | ✔ | `bigtable.instances.update` | custom | action | control |
-| `projects.instances.setIamPolicy` | L1 | ✔ | `bigtable.instances.setIamPolicy` | custom | none | control |
+| `projects.instances.partialUpdateInstance` | L2 | ✔ | `bigtable.instances.update` | custom | action | control |
+| `projects.instances.setIamPolicy` | L2 | ✔ | `bigtable.instances.setIamPolicy` | custom | none | control |
 | `projects.instances.tables.authorizedViews.create` | L0 | — | `bigtableadmin.authorizedViews.create` | — | create | control |
 | `projects.instances.tables.authorizedViews.delete` | L0 | — | `bigtableadmin.authorizedViews.delete` | — | none | control |
 | `projects.instances.tables.authorizedViews.get` | L0 | — | `bigtableadmin.authorizedViews.get` | — | none | control |
@@ -7776,22 +7776,22 @@ Bigtable — `mcle-svc-gcp-bigtable` — spec `specs/gcp/api/bigtableadmin.v2.js
 | `projects.instances.tables.authorizedViews.setIamPolicy` | L0 | — | `bigtableadmin.authorizedViews.setIamPolicy` | — | none | control |
 | `projects.instances.tables.authorizedViews.testIamPermissions` | L0 | — | `bigtableadmin.authorizedViews.testIamPermissions` | — | none | control |
 | `projects.instances.tables.checkAndMutateRow` | L2 | ✔ | `bigtable.tables.mutateRows` | custom | none | data |
-| `projects.instances.tables.checkConsistency` | L1 | ✔ | `bigtable.tables.checkConsistency` | custom | none | control |
+| `projects.instances.tables.checkConsistency` | L2 | ✔ | `bigtable.tables.checkConsistency` | custom | none | control |
 | `projects.instances.tables.create` | L2 | ✔ | `bigtable.tables.create` | custom | none | control |
 | `projects.instances.tables.delete` | L2 | ✔ | `bigtable.tables.delete` | custom | none | control |
 | `projects.instances.tables.dropRowRange` | L2 | ✔ | `bigtable.tables.mutateRows` | custom | none | control |
-| `projects.instances.tables.generateConsistencyToken` | L1 | ✔ | `bigtable.tables.checkConsistency` | custom | none | control |
+| `projects.instances.tables.generateConsistencyToken` | L2 | ✔ | `bigtable.tables.checkConsistency` | custom | none | control |
 | `projects.instances.tables.get` | L2 | ✔ | `bigtable.tables.get` | custom | none | control |
-| `projects.instances.tables.getIamPolicy` | L1 | ✔ | `bigtable.tables.getIamPolicy` | custom | none | control |
+| `projects.instances.tables.getIamPolicy` | L2 | ✔ | `bigtable.tables.getIamPolicy` | custom | none | control |
 | `projects.instances.tables.list` | L2 | ✔ | `bigtable.tables.list` | custom | none | control |
 | `projects.instances.tables.modifyColumnFamilies` | L2 | ✔ | `bigtable.tables.update` | custom | none | control |
 | `projects.instances.tables.mutateRow` | L2 | ✔ | `bigtable.tables.mutateRows` | custom | none | data |
 | `projects.instances.tables.mutateRows` | L2 | ✔ | `bigtable.tables.mutateRows` | custom | none | data |
-| `projects.instances.tables.patch` | L1 | ✔ | `bigtable.tables.update` | custom | update | control |
-| `projects.instances.tables.pingAndWarm` | L1 | ✔ | `none:pingAndWarm` | custom | none | data |
+| `projects.instances.tables.patch` | L2 | ✔ | `bigtable.tables.update` | custom | update | control |
+| `projects.instances.tables.pingAndWarm` | L2 | ✔ | `none:pingAndWarm` | custom | none | data |
 | `projects.instances.tables.readModifyWriteRow` | L2 | ✔ | `bigtable.tables.mutateRows` | custom | none | data |
 | `projects.instances.tables.readRows` | L2 | ✔ | `bigtable.tables.readRows` | custom | none | data |
-| `projects.instances.tables.restore` | L0 | — | `bigtableadmin.tables.restore` | — | action | control |
+| `projects.instances.tables.restore` | L2 | ✔ | `bigtable.tables.create` | custom | action | control |
 | `projects.instances.tables.sampleRowKeys` | L2 | ✔ | `bigtable.tables.sampleRowKeys` | custom | none | data |
 | `projects.instances.tables.schemaBundles.create` | L0 | — | `bigtableadmin.schemaBundles.create` | — | create | control |
 | `projects.instances.tables.schemaBundles.delete` | L0 | — | `bigtableadmin.schemaBundles.delete` | — | none | control |
@@ -7801,12 +7801,12 @@ Bigtable — `mcle-svc-gcp-bigtable` — spec `specs/gcp/api/bigtableadmin.v2.js
 | `projects.instances.tables.schemaBundles.patch` | L0 | — | `bigtableadmin.schemaBundles.update` | — | update | control |
 | `projects.instances.tables.schemaBundles.setIamPolicy` | L0 | — | `bigtableadmin.schemaBundles.setIamPolicy` | — | none | control |
 | `projects.instances.tables.schemaBundles.testIamPermissions` | L0 | — | `bigtableadmin.schemaBundles.testIamPermissions` | — | none | control |
-| `projects.instances.tables.setIamPolicy` | L1 | ✔ | `bigtable.tables.setIamPolicy` | custom | none | control |
-| `projects.instances.tables.testIamPermissions` | L1 | ✔ | `none:testIamPermissions` | custom | none | control |
+| `projects.instances.tables.setIamPolicy` | L2 | ✔ | `bigtable.tables.setIamPolicy` | custom | none | control |
+| `projects.instances.tables.testIamPermissions` | L2 | ✔ | `none:testIamPermissions` | custom | none | control |
 | `projects.instances.tables.undelete` | L0 | — | `bigtableadmin.tables.undelete` | — | action | control |
-| `projects.instances.testIamPermissions` | L1 | ✔ | `none:testIamPermissions` | custom | none | control |
-| `projects.instances.update` | L1 | ✔ | `bigtable.instances.update` | custom | none | control |
-| `projects.locations.list` | L1 | ✔ | `bigtable.locations.list` | custom | none | control |
+| `projects.instances.testIamPermissions` | L2 | ✔ | `none:testIamPermissions` | custom | none | control |
+| `projects.instances.update` | L2 | ✔ | `bigtable.instances.update` | custom | none | control |
+| `projects.locations.list` | L2 | ✔ | `bigtable.locations.list` | custom | none | control |
 
 ### gcp-cloudfunctions
 
@@ -9454,12 +9454,12 @@ IAM (service accounts and keys) — `mcle-svc-gcp-iam` — spec `specs/gcp/api/i
 | `organizations.locations.workloadIdentityPools.get` | L0 | — | `iam.workloadIdentityPools.get` | — | none | control |
 | `organizations.locations.workloadIdentityPools.list` | L0 | — | `iam.workloadIdentityPools.list` | — | none | control |
 | `organizations.locations.workloadIdentityPools.patch` | L0 | — | `iam.workloadIdentityPools.update` | — | update | control |
-| `organizations.roles.create` | L2 | ✔ | `iam.roles.create` | organization_role:Create | none | control |
-| `organizations.roles.delete` | L1 | ✔ | `iam.roles.delete` | organization_role:Delete | none | control |
-| `organizations.roles.get` | L2 | ✔ | `iam.roles.get` | organization_role:Read | none | control |
-| `organizations.roles.list` | L2 | ✔ | `iam.roles.list` | organization_role:List | none | control |
-| `organizations.roles.patch` | L2 | ✔ | `iam.roles.update` | organization_role:Update | none | control |
-| `organizations.roles.undelete` | L0 | — | `iam.roles.undelete` | — | none | control |
+| `organizations.roles.create` | L2 | ✔ | `iam.roles.create` | custom | none | control |
+| `organizations.roles.delete` | L2 | ✔ | `iam.roles.delete` | custom | none | control |
+| `organizations.roles.get` | L2 | ✔ | `iam.roles.get` | custom | none | control |
+| `organizations.roles.list` | L2 | ✔ | `iam.roles.list` | custom | none | control |
+| `organizations.roles.patch` | L2 | ✔ | `iam.roles.update` | custom | none | control |
+| `organizations.roles.undelete` | L2 | ✔ | `iam.roles.undelete` | custom | none | control |
 | `permissions.queryTestablePermissions` | L0 | — | `iam.permissions.queryTestablePermissions` | — | none | control |
 | `projects.locations.oauthClients.create` | L0 | — | `iam.oauthClients.create` | — | none | control |
 | `projects.locations.oauthClients.credentials.create` | L0 | — | `iam.credentials.create` | — | none | control |
@@ -9473,11 +9473,11 @@ IAM (service accounts and keys) — `mcle-svc-gcp-iam` — spec `specs/gcp/api/i
 | `projects.locations.oauthClients.patch` | L0 | — | `iam.oauthClients.update` | — | none | control |
 | `projects.locations.oauthClients.undelete` | L0 | — | `iam.oauthClients.undelete` | — | none | control |
 | `projects.locations.workloadIdentityPools.addAttestationRule` | L0 | — | `iam.workloadIdentityPools.addAttestationRule` | — | action | control |
-| `projects.locations.workloadIdentityPools.create` | L1 | ✔ | `iam.workloadIdentityPools.create` | workload_identity_pool:Create | create | control |
-| `projects.locations.workloadIdentityPools.delete` | L1 | ✔ | `iam.workloadIdentityPools.delete` | workload_identity_pool:Delete | delete | control |
-| `projects.locations.workloadIdentityPools.get` | L1 | ✔ | `iam.workloadIdentityPools.get` | workload_identity_pool:Read | none | control |
+| `projects.locations.workloadIdentityPools.create` | L2 | ✔ | `iam.workloadIdentityPools.create` | custom | create | control |
+| `projects.locations.workloadIdentityPools.delete` | L2 | ✔ | `iam.workloadIdentityPools.delete` | custom | delete | control |
+| `projects.locations.workloadIdentityPools.get` | L2 | ✔ | `iam.workloadIdentityPools.get` | custom | none | control |
 | `projects.locations.workloadIdentityPools.getIamPolicy` | L0 | — | `iam.workloadIdentityPools.getIamPolicy` | — | none | control |
-| `projects.locations.workloadIdentityPools.list` | L1 | ✔ | `iam.workloadIdentityPools.list` | workload_identity_pool:List | none | control |
+| `projects.locations.workloadIdentityPools.list` | L2 | ✔ | `iam.workloadIdentityPools.list` | custom | none | control |
 | `projects.locations.workloadIdentityPools.listAttestationRules` | L1 | ✔ | `iam.workloadIdentityPools.listAttestationRules` | custom | none | control |
 | `projects.locations.workloadIdentityPools.namespaces.create` | L0 | — | `iam.namespaces.create` | — | create | control |
 | `projects.locations.workloadIdentityPools.namespaces.delete` | L0 | — | `iam.namespaces.delete` | — | delete | control |
@@ -9498,54 +9498,54 @@ IAM (service accounts and keys) — `mcle-svc-gcp-iam` — spec `specs/gcp/api/i
 | `projects.locations.workloadIdentityPools.namespaces.operations.get` | L0 | — | `iam.operations.get` | — | action | control |
 | `projects.locations.workloadIdentityPools.namespaces.patch` | L0 | — | `iam.namespaces.update` | — | update | control |
 | `projects.locations.workloadIdentityPools.namespaces.undelete` | L0 | — | `iam.namespaces.undelete` | — | action | control |
-| `projects.locations.workloadIdentityPools.operations.get` | L0 | — | `iam.operations.get` | — | action | control |
-| `projects.locations.workloadIdentityPools.patch` | L1 | ✔ | `iam.workloadIdentityPools.update` | workload_identity_pool:Update | update | control |
-| `projects.locations.workloadIdentityPools.providers.create` | L1 | ✔ | `iam.workloadIdentityPoolProviders.create` | workload_identity_pool_provider:Create | create | control |
-| `projects.locations.workloadIdentityPools.providers.delete` | L1 | ✔ | `iam.workloadIdentityPoolProviders.delete` | workload_identity_pool_provider:Delete | delete | control |
-| `projects.locations.workloadIdentityPools.providers.get` | L1 | ✔ | `iam.workloadIdentityPoolProviders.get` | workload_identity_pool_provider:Read | none | control |
+| `projects.locations.workloadIdentityPools.operations.get` | L2 | ✔ | `iam.workloadIdentityPools.get` | custom | action | control |
+| `projects.locations.workloadIdentityPools.patch` | L2 | ✔ | `iam.workloadIdentityPools.update` | custom | update | control |
+| `projects.locations.workloadIdentityPools.providers.create` | L2 | ✔ | `iam.workloadIdentityPoolProviders.create` | custom | create | control |
+| `projects.locations.workloadIdentityPools.providers.delete` | L2 | ✔ | `iam.workloadIdentityPoolProviders.delete` | custom | delete | control |
+| `projects.locations.workloadIdentityPools.providers.get` | L2 | ✔ | `iam.workloadIdentityPoolProviders.get` | custom | none | control |
 | `projects.locations.workloadIdentityPools.providers.keys.create` | L0 | — | `iam.keys.create` | — | create | control |
 | `projects.locations.workloadIdentityPools.providers.keys.delete` | L0 | — | `iam.keys.delete` | — | delete | control |
 | `projects.locations.workloadIdentityPools.providers.keys.get` | L0 | — | `iam.keys.get` | — | none | control |
 | `projects.locations.workloadIdentityPools.providers.keys.list` | L0 | — | `iam.keys.list` | — | none | control |
 | `projects.locations.workloadIdentityPools.providers.keys.operations.get` | L0 | — | `iam.operations.get` | — | action | control |
 | `projects.locations.workloadIdentityPools.providers.keys.undelete` | L0 | — | `iam.keys.undelete` | — | action | control |
-| `projects.locations.workloadIdentityPools.providers.list` | L1 | ✔ | `iam.workloadIdentityPoolProviders.list` | workload_identity_pool_provider:List | none | control |
-| `projects.locations.workloadIdentityPools.providers.operations.get` | L0 | — | `iam.operations.get` | — | action | control |
-| `projects.locations.workloadIdentityPools.providers.patch` | L1 | ✔ | `iam.workloadIdentityPoolProviders.update` | workload_identity_pool_provider:Update | update | control |
-| `projects.locations.workloadIdentityPools.providers.undelete` | L0 | — | `iam.providers.undelete` | — | action | control |
+| `projects.locations.workloadIdentityPools.providers.list` | L2 | ✔ | `iam.workloadIdentityPoolProviders.list` | custom | none | control |
+| `projects.locations.workloadIdentityPools.providers.operations.get` | L2 | ✔ | `iam.workloadIdentityPoolProviders.get` | custom | action | control |
+| `projects.locations.workloadIdentityPools.providers.patch` | L2 | ✔ | `iam.workloadIdentityPoolProviders.update` | custom | update | control |
+| `projects.locations.workloadIdentityPools.providers.undelete` | L2 | ✔ | `iam.workloadIdentityPoolProviders.undelete` | custom | action | control |
 | `projects.locations.workloadIdentityPools.removeAttestationRule` | L0 | — | `iam.workloadIdentityPools.removeAttestationRule` | — | action | control |
 | `projects.locations.workloadIdentityPools.setAttestationRules` | L0 | — | `iam.workloadIdentityPools.setAttestationRules` | — | action | control |
 | `projects.locations.workloadIdentityPools.setIamPolicy` | L0 | — | `iam.workloadIdentityPools.setIamPolicy` | — | none | control |
 | `projects.locations.workloadIdentityPools.testIamPermissions` | L0 | — | `iam.workloadIdentityPools.testIamPermissions` | — | none | control |
-| `projects.locations.workloadIdentityPools.undelete` | L0 | — | `iam.workloadIdentityPools.undelete` | — | action | control |
-| `projects.roles.create` | L2 | ✔ | `iam.roles.create` | project_role:Create | none | control |
-| `projects.roles.delete` | L1 | ✔ | `iam.roles.delete` | project_role:Delete | none | control |
-| `projects.roles.get` | L2 | ✔ | `iam.roles.get` | project_role:Read | none | control |
-| `projects.roles.list` | L2 | ✔ | `iam.roles.list` | project_role:List | none | control |
-| `projects.roles.patch` | L2 | ✔ | `iam.roles.update` | project_role:Update | none | control |
-| `projects.roles.undelete` | L0 | — | `iam.roles.undelete` | — | none | control |
+| `projects.locations.workloadIdentityPools.undelete` | L2 | ✔ | `iam.workloadIdentityPools.undelete` | custom | action | control |
+| `projects.roles.create` | L2 | ✔ | `iam.roles.create` | custom | none | control |
+| `projects.roles.delete` | L2 | ✔ | `iam.roles.delete` | custom | none | control |
+| `projects.roles.get` | L2 | ✔ | `iam.roles.get` | custom | none | control |
+| `projects.roles.list` | L2 | ✔ | `iam.roles.list` | custom | none | control |
+| `projects.roles.patch` | L2 | ✔ | `iam.roles.update` | custom | none | control |
+| `projects.roles.undelete` | L2 | ✔ | `iam.roles.undelete` | custom | none | control |
 | `projects.serviceAccounts.actAs` | L1 | ✔ | `iam.serviceAccounts.actAs` | custom | none | control |
 | `projects.serviceAccounts.create` | L2 | ✔ | `iam.serviceAccounts.create` | custom | none | control |
 | `projects.serviceAccounts.delete` | L2 | ✔ | `iam.serviceAccounts.delete` | custom | none | control |
-| `projects.serviceAccounts.disable` | L0 | — | `iam.serviceAccounts.disable` | — | none | control |
-| `projects.serviceAccounts.enable` | L0 | — | `iam.serviceAccounts.enable` | — | none | control |
+| `projects.serviceAccounts.disable` | L2 | ✔ | `iam.serviceAccounts.disable` | custom | none | control |
+| `projects.serviceAccounts.enable` | L2 | ✔ | `iam.serviceAccounts.enable` | custom | none | control |
 | `projects.serviceAccounts.get` | L2 | ✔ | `iam.serviceAccounts.get` | custom | none | control |
 | `projects.serviceAccounts.getIamPolicy` | L2 | ✔ | `iam.serviceAccounts.getIamPolicy` | custom | none | control |
 | `projects.serviceAccounts.keys.create` | L2 | ✔ | `iam.serviceAccountKeys.create` | custom | none | control |
 | `projects.serviceAccounts.keys.delete` | L2 | ✔ | `iam.serviceAccountKeys.delete` | custom | none | control |
-| `projects.serviceAccounts.keys.disable` | L0 | — | `iam.keys.disable` | — | none | control |
-| `projects.serviceAccounts.keys.enable` | L0 | — | `iam.keys.enable` | — | none | control |
+| `projects.serviceAccounts.keys.disable` | L2 | ✔ | `iam.serviceAccountKeys.disable` | custom | none | control |
+| `projects.serviceAccounts.keys.enable` | L2 | ✔ | `iam.serviceAccountKeys.enable` | custom | none | control |
 | `projects.serviceAccounts.keys.get` | L2 | ✔ | `iam.serviceAccountKeys.get` | custom | none | control |
 | `projects.serviceAccounts.keys.list` | L2 | ✔ | `iam.serviceAccountKeys.list` | custom | none | control |
-| `projects.serviceAccounts.keys.upload` | L0 | — | `iam.keys.upload` | — | none | control |
+| `projects.serviceAccounts.keys.upload` | L2 | ✔ | `iam.serviceAccountKeys.create` | custom | none | control |
 | `projects.serviceAccounts.list` | L2 | ✔ | `iam.serviceAccounts.list` | custom | none | control |
 | `projects.serviceAccounts.patch` | L2 | ✔ | `iam.serviceAccounts.update` | custom | none | control |
 | `projects.serviceAccounts.setIamPolicy` | L2 | ✔ | `iam.serviceAccounts.setIamPolicy` | custom | none | control |
 | `projects.serviceAccounts.signBlob` | L0 | — | `iam.serviceAccounts.signBlob` | — | none | control |
 | `projects.serviceAccounts.signJwt` | L0 | — | `iam.serviceAccounts.signJwt` | — | none | control |
 | `projects.serviceAccounts.testIamPermissions` | L2 | ✔ | `none:testIamPermissions` | custom | none | control |
-| `projects.serviceAccounts.undelete` | L0 | — | `iam.serviceAccounts.undelete` | — | none | control |
-| `projects.serviceAccounts.update` | L0 | — | `iam.serviceAccounts.update` | — | none | control |
+| `projects.serviceAccounts.undelete` | L2 | ✔ | `iam.serviceAccounts.undelete` | custom | none | control |
+| `projects.serviceAccounts.update` | L2 | ✔ | `iam.serviceAccounts.update` | custom | none | control |
 | `roles.get` | L0 | — | `iam.roles.get` | — | none | control |
 | `roles.list` | L0 | — | `iam.roles.list` | — | none | control |
 | `roles.queryGrantableRoles` | L0 | — | `iam.roles.queryGrantableRoles` | — | none | control |
@@ -9983,11 +9983,11 @@ Cloud Monitoring dashboards (v1) — `mcle-svc-gcp-monitoringv1` — spec `specs
 | `locations.global.metricsScopes.projects.create` | L0 | — | `monitoring.metricsScopes.create` | — | create | control |
 | `locations.global.metricsScopes.projects.delete` | L0 | — | `monitoring.metricsScopes.delete` | — | delete | control |
 | `operations.get` | L0 | — | `monitoring.operations.get` | — | action | control |
-| `projects.dashboards.create` | L1 | ✔ | `monitoring.dashboards.create` | dashboard:Create | none | control |
-| `projects.dashboards.delete` | L1 | ✔ | `monitoring.dashboards.delete` | dashboard:Delete | none | control |
-| `projects.dashboards.get` | L1 | ✔ | `monitoring.dashboards.get` | dashboard:Read | none | control |
-| `projects.dashboards.list` | L1 | ✔ | `monitoring.dashboards.list` | dashboard:List | none | control |
-| `projects.dashboards.patch` | L1 | ✔ | `monitoring.dashboards.update` | dashboard:Update | none | control |
+| `projects.dashboards.create` | L2 | ✔ | `monitoring.dashboards.create` | custom | none | control |
+| `projects.dashboards.delete` | L2 | ✔ | `monitoring.dashboards.delete` | custom | none | control |
+| `projects.dashboards.get` | L2 | ✔ | `monitoring.dashboards.get` | custom | none | control |
+| `projects.dashboards.list` | L2 | ✔ | `monitoring.dashboards.list` | custom | none | control |
+| `projects.dashboards.patch` | L2 | ✔ | `monitoring.dashboards.update` | custom | none | control |
 | `projects.location.prometheus.api.v1.label.values` | L0 | — | `monitoring.label.values` | — | none | control |
 | `projects.location.prometheus.api.v1.labels` | L0 | — | `monitoring.v1.labels` | — | none | control |
 | `projects.location.prometheus.api.v1.metadata.list` | L0 | — | `monitoring.metadata.list` | — | none | control |
@@ -10421,8 +10421,8 @@ Spanner — `mcle-svc-gcp-spanner` — spec `specs/gcp/api/spanner.v1.json` (dis
 | `projects.instanceConfigOperations.list` | L0 | — | `spanner.instanceConfigOperations.list` | — | none | control |
 | `projects.instanceConfigs.create` | L0 | — | `spanner.instanceConfigs.create` | — | create | control |
 | `projects.instanceConfigs.delete` | L0 | — | `spanner.instanceConfigs.delete` | — | none | control |
-| `projects.instanceConfigs.get` | L1 | ✔ | `spanner.instanceConfigs.get` | custom | none | control |
-| `projects.instanceConfigs.list` | L1 | ✔ | `spanner.instanceConfigs.list` | custom | none | control |
+| `projects.instanceConfigs.get` | L2 | ✔ | `spanner.instanceConfigs.get` | custom | none | control |
+| `projects.instanceConfigs.list` | L2 | ✔ | `spanner.instanceConfigs.list` | custom | none | control |
 | `projects.instanceConfigs.operations.cancel` | L0 | — | `spanner.operations.cancel` | — | none | control |
 | `projects.instanceConfigs.operations.delete` | L0 | — | `spanner.operations.delete` | — | none | control |
 | `projects.instanceConfigs.operations.get` | L0 | — | `spanner.operations.get` | — | action | control |
@@ -10432,22 +10432,22 @@ Spanner — `mcle-svc-gcp-spanner` — spec `specs/gcp/api/spanner.v1.json` (dis
 | `projects.instanceConfigs.ssdCaches.operations.delete` | L0 | — | `spanner.operations.delete` | — | none | control |
 | `projects.instanceConfigs.ssdCaches.operations.get` | L0 | — | `spanner.operations.get` | — | action | control |
 | `projects.instanceConfigs.ssdCaches.operations.list` | L0 | — | `spanner.operations.list` | — | none | control |
-| `projects.instances.backupOperations.list` | L0 | — | `spanner.backupOperations.list` | — | none | control |
-| `projects.instances.backups.copy` | L0 | — | `spanner.backups.copy` | — | action | control |
-| `projects.instances.backups.create` | L0 | — | `spanner.backups.create` | — | create | control |
-| `projects.instances.backups.delete` | L0 | — | `spanner.backups.delete` | — | none | control |
-| `projects.instances.backups.get` | L0 | — | `spanner.backups.get` | — | none | control |
-| `projects.instances.backups.getIamPolicy` | L0 | — | `spanner.backups.getIamPolicy` | — | none | control |
-| `projects.instances.backups.list` | L0 | — | `spanner.backups.list` | — | none | control |
-| `projects.instances.backups.operations.cancel` | L0 | — | `spanner.operations.cancel` | — | none | control |
-| `projects.instances.backups.operations.delete` | L0 | — | `spanner.operations.delete` | — | none | control |
-| `projects.instances.backups.operations.get` | L0 | — | `spanner.operations.get` | — | action | control |
-| `projects.instances.backups.operations.list` | L0 | — | `spanner.operations.list` | — | none | control |
-| `projects.instances.backups.patch` | L0 | — | `spanner.backups.update` | — | none | control |
-| `projects.instances.backups.setIamPolicy` | L0 | — | `spanner.backups.setIamPolicy` | — | none | control |
-| `projects.instances.backups.testIamPermissions` | L0 | — | `spanner.backups.testIamPermissions` | — | none | control |
-| `projects.instances.create` | L1 | ✔ | `spanner.instances.create` | custom | create | control |
-| `projects.instances.databaseOperations.list` | L0 | — | `spanner.databaseOperations.list` | — | none | control |
+| `projects.instances.backupOperations.list` | L2 | ✔ | `spanner.backupOperations.list` | custom | none | control |
+| `projects.instances.backups.copy` | L2 | ✔ | `spanner.backups.create` | custom | action | control |
+| `projects.instances.backups.create` | L2 | ✔ | `spanner.backups.create` | custom | create | control |
+| `projects.instances.backups.delete` | L2 | ✔ | `spanner.backups.delete` | custom | none | control |
+| `projects.instances.backups.get` | L2 | ✔ | `spanner.backups.get` | custom | none | control |
+| `projects.instances.backups.getIamPolicy` | L2 | ✔ | `spanner.backups.getIamPolicy` | custom | none | control |
+| `projects.instances.backups.list` | L2 | ✔ | `spanner.backups.list` | custom | none | control |
+| `projects.instances.backups.operations.cancel` | L2 | ✔ | `spanner.backupOperations.cancel` | custom | none | control |
+| `projects.instances.backups.operations.delete` | L2 | ✔ | `spanner.backupOperations.delete` | custom | none | control |
+| `projects.instances.backups.operations.get` | L2 | ✔ | `spanner.backupOperations.get` | custom | action | control |
+| `projects.instances.backups.operations.list` | L2 | ✔ | `spanner.backupOperations.list` | custom | none | control |
+| `projects.instances.backups.patch` | L2 | ✔ | `spanner.backups.update` | custom | none | control |
+| `projects.instances.backups.setIamPolicy` | L2 | ✔ | `spanner.backups.setIamPolicy` | custom | none | control |
+| `projects.instances.backups.testIamPermissions` | L2 | ✔ | `none:testIamPermissions` | custom | none | control |
+| `projects.instances.create` | L2 | ✔ | `spanner.instances.create` | custom | create | control |
+| `projects.instances.databaseOperations.list` | L2 | ✔ | `spanner.databaseOperations.list` | custom | none | control |
 | `projects.instances.databases.addSplitPoints` | L0 | — | `spanner.databases.addSplitPoints` | — | none | control |
 | `projects.instances.databases.backupSchedules.create` | L0 | — | `spanner.backupSchedules.create` | — | none | control |
 | `projects.instances.databases.backupSchedules.delete` | L0 | — | `spanner.backupSchedules.delete` | — | none | control |
@@ -10458,21 +10458,21 @@ Spanner — `mcle-svc-gcp-spanner` — spec `specs/gcp/api/spanner.v1.json` (dis
 | `projects.instances.databases.backupSchedules.setIamPolicy` | L0 | — | `spanner.backupSchedules.setIamPolicy` | — | none | control |
 | `projects.instances.databases.backupSchedules.testIamPermissions` | L0 | — | `spanner.backupSchedules.testIamPermissions` | — | none | control |
 | `projects.instances.databases.changequorum` | L0 | — | `spanner.databases.changequorum` | — | action | control |
-| `projects.instances.databases.create` | L1 | ✔ | `spanner.databases.create` | custom | create | control |
+| `projects.instances.databases.create` | L2 | ✔ | `spanner.databases.create` | custom | create | control |
 | `projects.instances.databases.databaseRoles.list` | L0 | — | `spanner.databaseRoles.list` | — | none | control |
 | `projects.instances.databases.databaseRoles.testIamPermissions` | L0 | — | `spanner.databaseRoles.testIamPermissions` | — | none | control |
-| `projects.instances.databases.dropDatabase` | L1 | ✔ | `spanner.databases.drop` | custom | none | control |
-| `projects.instances.databases.get` | L1 | ✔ | `spanner.databases.get` | custom | none | control |
-| `projects.instances.databases.getDdl` | L1 | ✔ | `spanner.databases.getDdl` | custom | none | control |
-| `projects.instances.databases.getIamPolicy` | L1 | ✔ | `spanner.databases.getIamPolicy` | custom | none | control |
+| `projects.instances.databases.dropDatabase` | L2 | ✔ | `spanner.databases.drop` | custom | none | control |
+| `projects.instances.databases.get` | L2 | ✔ | `spanner.databases.get` | custom | none | control |
+| `projects.instances.databases.getDdl` | L2 | ✔ | `spanner.databases.getDdl` | custom | none | control |
+| `projects.instances.databases.getIamPolicy` | L2 | ✔ | `spanner.databases.getIamPolicy` | custom | none | control |
 | `projects.instances.databases.getScans` | L0 | — | `spanner.databases.getScans` | — | none | control |
-| `projects.instances.databases.list` | L1 | ✔ | `spanner.databases.list` | custom | none | control |
-| `projects.instances.databases.operations.cancel` | L0 | — | `spanner.operations.cancel` | — | none | control |
-| `projects.instances.databases.operations.delete` | L0 | — | `spanner.operations.delete` | — | none | control |
-| `projects.instances.databases.operations.get` | L1 | ✔ | `spanner.databaseOperations.get` | custom | action | control |
-| `projects.instances.databases.operations.list` | L0 | — | `spanner.operations.list` | — | none | control |
-| `projects.instances.databases.patch` | L0 | — | `spanner.databases.update` | — | update | control |
-| `projects.instances.databases.restore` | L0 | — | `spanner.databases.restore` | — | action | control |
+| `projects.instances.databases.list` | L2 | ✔ | `spanner.databases.list` | custom | none | control |
+| `projects.instances.databases.operations.cancel` | L2 | ✔ | `spanner.databaseOperations.cancel` | custom | none | control |
+| `projects.instances.databases.operations.delete` | L2 | ✔ | `spanner.databaseOperations.delete` | custom | none | control |
+| `projects.instances.databases.operations.get` | L2 | ✔ | `spanner.databaseOperations.get` | custom | action | control |
+| `projects.instances.databases.operations.list` | L2 | ✔ | `spanner.databaseOperations.list` | custom | none | control |
+| `projects.instances.databases.patch` | L2 | ✔ | `spanner.databases.update` | custom | update | control |
+| `projects.instances.databases.restore` | L2 | ✔ | `spanner.databases.create` | custom | action | control |
 | `projects.instances.databases.sessions.adaptMessage` | L0 | — | `spanner.sessions.adaptMessage` | — | none | control |
 | `projects.instances.databases.sessions.adapter` | L0 | — | `spanner.sessions.adapter` | — | none | control |
 | `projects.instances.databases.sessions.batchCreate` | L1 | ✔ | `spanner.sessions.create` | custom | none | data |
@@ -10493,12 +10493,12 @@ Spanner — `mcle-svc-gcp-spanner` — spec `specs/gcp/api/spanner.v1.json` (dis
 | `projects.instances.databases.sessions.read` | L1 | ✔ | `spanner.databases.read` | custom | none | data |
 | `projects.instances.databases.sessions.rollback` | L1 | ✔ | `spanner.databases.beginOrRollbackReadWriteTransaction` | custom | none | data |
 | `projects.instances.databases.sessions.streamingRead` | L1 | ✔ | `spanner.databases.read` | custom | none | data |
-| `projects.instances.databases.setIamPolicy` | L1 | ✔ | `spanner.databases.setIamPolicy` | custom | none | control |
-| `projects.instances.databases.testIamPermissions` | L1 | ✔ | `none:testIamPermissions` | custom | none | control |
-| `projects.instances.databases.updateDdl` | L1 | ✔ | `spanner.databases.updateDdl` | custom | action | control |
-| `projects.instances.delete` | L1 | ✔ | `spanner.instances.delete` | custom | none | control |
-| `projects.instances.get` | L1 | ✔ | `spanner.instances.get` | custom | none | control |
-| `projects.instances.getIamPolicy` | L1 | ✔ | `spanner.instances.getIamPolicy` | custom | none | control |
+| `projects.instances.databases.setIamPolicy` | L2 | ✔ | `spanner.databases.setIamPolicy` | custom | none | control |
+| `projects.instances.databases.testIamPermissions` | L2 | ✔ | `none:testIamPermissions` | custom | none | control |
+| `projects.instances.databases.updateDdl` | L2 | ✔ | `spanner.databases.updateDdl` | custom | action | control |
+| `projects.instances.delete` | L2 | ✔ | `spanner.instances.delete` | custom | none | control |
+| `projects.instances.get` | L2 | ✔ | `spanner.instances.get` | custom | none | control |
+| `projects.instances.getIamPolicy` | L2 | ✔ | `spanner.instances.getIamPolicy` | custom | none | control |
 | `projects.instances.instancePartitionOperations.list` | L0 | — | `spanner.instancePartitionOperations.list` | — | none | control |
 | `projects.instances.instancePartitions.create` | L0 | — | `spanner.instancePartitions.create` | — | create | control |
 | `projects.instances.instancePartitions.delete` | L0 | — | `spanner.instancePartitions.delete` | — | none | control |
@@ -10509,15 +10509,15 @@ Spanner — `mcle-svc-gcp-spanner` — spec `specs/gcp/api/spanner.v1.json` (dis
 | `projects.instances.instancePartitions.operations.get` | L0 | — | `spanner.operations.get` | — | action | control |
 | `projects.instances.instancePartitions.operations.list` | L0 | — | `spanner.operations.list` | — | none | control |
 | `projects.instances.instancePartitions.patch` | L0 | — | `spanner.instancePartitions.update` | — | update | control |
-| `projects.instances.list` | L1 | ✔ | `spanner.instances.list` | custom | none | control |
+| `projects.instances.list` | L2 | ✔ | `spanner.instances.list` | custom | none | control |
 | `projects.instances.move` | L0 | — | `spanner.instances.move` | — | action | control |
-| `projects.instances.operations.cancel` | L0 | — | `spanner.operations.cancel` | — | none | control |
-| `projects.instances.operations.delete` | L0 | — | `spanner.operations.delete` | — | none | control |
-| `projects.instances.operations.get` | L1 | ✔ | `spanner.instanceOperations.get` | custom | action | control |
-| `projects.instances.operations.list` | L0 | — | `spanner.operations.list` | — | none | control |
-| `projects.instances.patch` | L1 | ✔ | `spanner.instances.update` | custom | update | control |
-| `projects.instances.setIamPolicy` | L1 | ✔ | `spanner.instances.setIamPolicy` | custom | none | control |
-| `projects.instances.testIamPermissions` | L1 | ✔ | `none:testIamPermissions` | custom | none | control |
+| `projects.instances.operations.cancel` | L2 | ✔ | `spanner.instanceOperations.cancel` | custom | none | control |
+| `projects.instances.operations.delete` | L2 | ✔ | `spanner.instanceOperations.delete` | custom | none | control |
+| `projects.instances.operations.get` | L2 | ✔ | `spanner.instanceOperations.get` | custom | action | control |
+| `projects.instances.operations.list` | L2 | ✔ | `spanner.instanceOperations.list` | custom | none | control |
+| `projects.instances.patch` | L2 | ✔ | `spanner.instances.update` | custom | update | control |
+| `projects.instances.setIamPolicy` | L2 | ✔ | `spanner.instances.setIamPolicy` | custom | none | control |
+| `projects.instances.testIamPermissions` | L2 | ✔ | `none:testIamPermissions` | custom | none | control |
 | `scans.list` | L0 | — | `spanner.scans.list` | — | none | control |
 
 ### gcp-sql
@@ -12143,7 +12143,7 @@ Work Requests — `mcle-svc-oci-workrequests` — spec `specs/oci/api/workreques
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `GetWorkRequest` | L1 | ✔ | `WORKREQUEST_READ` | custom | none | control |
-| `ListWorkRequestErrors` | L1 | ✔ | `WORKREQUEST_READ` | custom | none | control |
-| `ListWorkRequestLogs` | L1 | ✔ | `WORKREQUEST_READ` | custom | none | control |
+| `GetWorkRequest` | L2 | ✔ | `WORKREQUEST_READ` | custom | none | control |
+| `ListWorkRequestErrors` | L2 | ✔ | `WORKREQUEST_READ` | custom | none | control |
+| `ListWorkRequestLogs` | L2 | ✔ | `WORKREQUEST_READ` | custom | none | control |
 

@@ -112,6 +112,63 @@ pub struct AutoscalingTargets {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct Backup {
+    #[serde(rename = "backupSchedules", skip_serializing_if = "Option::is_none")]
+    pub backup_schedules: Option<Vec<String>>,
+    #[serde(rename = "createTime", skip_serializing_if = "Option::is_none")]
+    pub create_time: Option<String>,
+    #[serde(rename = "database", skip_serializing_if = "Option::is_none")]
+    pub database: Option<String>,
+    #[serde(rename = "databaseDialect", skip_serializing_if = "Option::is_none")]
+    pub database_dialect: Option<String>,
+    #[serde(rename = "encryptionInfo", skip_serializing_if = "Option::is_none")]
+    pub encryption_info: Option<Box<EncryptionInfo>>,
+    #[serde(
+        rename = "encryptionInformation",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub encryption_information: Option<Vec<EncryptionInfo>>,
+    #[serde(rename = "exclusiveSizeBytes", skip_serializing_if = "Option::is_none")]
+    pub exclusive_size_bytes: Option<String>,
+    #[serde(rename = "expireTime", skip_serializing_if = "Option::is_none")]
+    pub expire_time: Option<String>,
+    #[serde(rename = "freeableSizeBytes", skip_serializing_if = "Option::is_none")]
+    pub freeable_size_bytes: Option<String>,
+    #[serde(
+        rename = "incrementalBackupChainId",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub incremental_backup_chain_id: Option<String>,
+    #[serde(rename = "instancePartitions", skip_serializing_if = "Option::is_none")]
+    pub instance_partitions: Option<Vec<BackupInstancePartition>>,
+    #[serde(rename = "maxExpireTime", skip_serializing_if = "Option::is_none")]
+    pub max_expire_time: Option<String>,
+    #[serde(
+        rename = "minimumRestorableEdition",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub minimum_restorable_edition: Option<String>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "oldestVersionTime", skip_serializing_if = "Option::is_none")]
+    pub oldest_version_time: Option<String>,
+    #[serde(rename = "referencingBackups", skip_serializing_if = "Option::is_none")]
+    pub referencing_backups: Option<Vec<String>>,
+    #[serde(
+        rename = "referencingDatabases",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub referencing_databases: Option<Vec<String>>,
+    #[serde(rename = "sizeBytes", skip_serializing_if = "Option::is_none")]
+    pub size_bytes: Option<String>,
+    #[serde(rename = "state", skip_serializing_if = "Option::is_none")]
+    pub state: Option<String>,
+    #[serde(rename = "versionTime", skip_serializing_if = "Option::is_none")]
+    pub version_time: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct BackupInfo {
     #[serde(rename = "backup", skip_serializing_if = "Option::is_none")]
     pub backup: Option<String>,
@@ -121,6 +178,13 @@ pub struct BackupInfo {
     pub source_database: Option<String>,
     #[serde(rename = "versionTime", skip_serializing_if = "Option::is_none")]
     pub version_time: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BackupInstancePartition {
+    #[serde(rename = "instancePartition", skip_serializing_if = "Option::is_none")]
+    pub instance_partition: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -248,6 +312,30 @@ pub struct CommitResponse {
 pub struct CommitStats {
     #[serde(rename = "mutationCount", skip_serializing_if = "Option::is_none")]
     pub mutation_count: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CopyBackupEncryptionConfig {
+    #[serde(rename = "encryptionType", skip_serializing_if = "Option::is_none")]
+    pub encryption_type: Option<String>,
+    #[serde(rename = "kmsKeyName", skip_serializing_if = "Option::is_none")]
+    pub kms_key_name: Option<String>,
+    #[serde(rename = "kmsKeyNames", skip_serializing_if = "Option::is_none")]
+    pub kms_key_names: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CopyBackupRequest {
+    #[serde(rename = "backupId", skip_serializing_if = "Option::is_none")]
+    pub backup_id: Option<String>,
+    #[serde(rename = "encryptionConfig", skip_serializing_if = "Option::is_none")]
+    pub encryption_config: Option<Box<CopyBackupEncryptionConfig>>,
+    #[serde(rename = "expireTime", skip_serializing_if = "Option::is_none")]
+    pub expire_time: Option<String>,
+    #[serde(rename = "sourceBackup", skip_serializing_if = "Option::is_none")]
+    pub source_backup: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -651,6 +739,33 @@ pub struct KeySet {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ListBackupOperationsResponse {
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+    #[serde(rename = "operations", skip_serializing_if = "Option::is_none")]
+    pub operations: Option<Vec<Operation>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListBackupsResponse {
+    #[serde(rename = "backups", skip_serializing_if = "Option::is_none")]
+    pub backups: Option<Vec<Backup>>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListDatabaseOperationsResponse {
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+    #[serde(rename = "operations", skip_serializing_if = "Option::is_none")]
+    pub operations: Option<Vec<Operation>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ListDatabasesResponse {
     #[serde(rename = "databases", skip_serializing_if = "Option::is_none")]
     pub databases: Option<Vec<Database>>,
@@ -674,6 +789,17 @@ pub struct ListInstancesResponse {
     pub instances: Option<Vec<Instance>>,
     #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
     pub next_page_token: Option<String>,
+    #[serde(rename = "unreachable", skip_serializing_if = "Option::is_none")]
+    pub unreachable: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListOperationsResponse {
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+    #[serde(rename = "operations", skip_serializing_if = "Option::is_none")]
+    pub operations: Option<Vec<Operation>>,
     #[serde(rename = "unreachable", skip_serializing_if = "Option::is_none")]
     pub unreachable: Option<Vec<String>>,
 }
@@ -1011,6 +1137,28 @@ pub struct RequestOptions {
     pub request_tag: Option<String>,
     #[serde(rename = "transactionTag", skip_serializing_if = "Option::is_none")]
     pub transaction_tag: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RestoreDatabaseEncryptionConfig {
+    #[serde(rename = "encryptionType", skip_serializing_if = "Option::is_none")]
+    pub encryption_type: Option<String>,
+    #[serde(rename = "kmsKeyName", skip_serializing_if = "Option::is_none")]
+    pub kms_key_name: Option<String>,
+    #[serde(rename = "kmsKeyNames", skip_serializing_if = "Option::is_none")]
+    pub kms_key_names: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RestoreDatabaseRequest {
+    #[serde(rename = "backup", skip_serializing_if = "Option::is_none")]
+    pub backup: Option<String>,
+    #[serde(rename = "databaseId", skip_serializing_if = "Option::is_none")]
+    pub database_id: Option<String>,
+    #[serde(rename = "encryptionConfig", skip_serializing_if = "Option::is_none")]
+    pub encryption_config: Option<Box<RestoreDatabaseEncryptionConfig>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
