@@ -7,6 +7,10 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ## [Unreleased]
 
+### Changed
+
+- Pausing or resuming an Azure SQL database that is not a data warehouse is refused.
+
 ### Added
 
 - **[Fidelity report](docs/fidelity.md)**: per service, how many operations work and what proves it.
@@ -29,6 +33,24 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
   [decision 0070](docs/decisions/0070-gcp-ibm-oci-depth.md). Changed: pool and provider ids
   must be 4 to 32 characters, deleted pools, providers and roles are kept as the real service
   keeps them, and `roles.list` omits `includedPermissions` unless `view=FULL`.
+- **Amazon RDS and DAX**: events, orderable instance options, snapshot and parameter group
+  copies, restore from a snapshot (settings only, no data), cluster reboot and read replica
+  promotion (L2).
+- **Amazon ECS**: capacity providers, cluster settings updates and `ListClusters`, task
+  definition families and deletion, and `UntagResource`. Tags now work on task definitions,
+  services and capacity providers too (L2).
+- **Azure virtual machines and managed disks** behave (L2), with no machine started: power
+  states and instance view, disk attach and detach with `managedBy`, resize rules, delete
+  options, checks on the interfaces, disks and images referred to, sizes, list by location
+  and `attachDetachDataDisks`. Network interfaces and public IP addresses in use cannot be
+  deleted. See [Virtual machines](docs/services/virtual-machines.md).
+- **Azure Load Balancer** behaves (L2), with no traffic forwarded: references between children
+  and to public IPs and subnets are checked, back references are filled in, rules that clash
+  are refused and `If-Match` is honoured. See [networking](docs/services/networking.md).
+- **Azure SQL database policies** (retention, geo-backup, security alerts, encryption) are
+  checked against their limits and their database (L2), short-term retention sets
+  `earliestRestoreDate`, and the 2014 encryption API's `status` is served.
+- Azure subscription-wide lists of generic resource types (`list_all`) are L2.
 - **Amazon OpenSearch Service**: domains, access policies, tags and versions; with
   `--sidecars` or `MCLE_EXTERNAL_OPENSEARCH_URL` each domain's endpoint reaches a real
   OpenSearch through MCLE, judged under `--iam enforce`. See

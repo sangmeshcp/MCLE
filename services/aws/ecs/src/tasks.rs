@@ -975,6 +975,29 @@ impl Ecs {
             .ok_or_else(|| error("ServiceNotFoundException", "Service not found."))
     }
 
+    /// Lets `edit` change the record of the active service `arn` names.
+    pub(crate) fn edit_service(
+        &self,
+        ctx: &RequestContext,
+        arn: &str,
+        edit: impl FnOnce(&mut Value) -> Result<(), CloudError>,
+    ) -> Result<(), CloudError> {
+        let place = Place::of(ctx);
+        let mut parts = arn.rsplitn(3, '/');
+        let (name, cluster) = (parts.next(), parts.next());
+        let found = name.zip(cluster).and_then(|(name, cluster)| {
+            let key = place.key(cluster, name);
+            let record = self.host.state.get(SERVICES, &place.sb, &key)?;
+            let own = arn == place.arn(&format!("service/{cluster}/{name}"));
+            (own && record["status"] == "ACTIVE").then_some((key, record))
+        });
+        let (key, mut record) =
+            found.ok_or_else(|| error("ServiceNotFoundException", "Service not found."))?;
+        edit(&mut record)?;
+        self.host.state.put(SERVICES, &place.sb, &key, record);
+        Ok(())
+    }
+
     pub(crate) async fn update_service(
         &self,
         ctx: &RequestContext,

@@ -167,7 +167,7 @@ pub static OPS: [OpMeta; 21] = [
         name: "DescribeEvents",
         iam_action: IamAction("dax:DescribeEvents"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,

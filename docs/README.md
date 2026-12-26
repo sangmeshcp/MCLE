@@ -36,6 +36,7 @@ The documentation is also published at <https://sangmeshcp.github.io/MCLE/>.
 | [Container registries](services/registry.md) | Pushing and pulling images |
 | [Logs, metrics and traces](services/telemetry.md) | Ingestion, query languages, alarms and OTLP export |
 | [DNS and load balancers](services/networking.md) | The DNS server, load balancer rules and function URLs |
+| [Virtual machines and disks](services/virtual-machines.md) | Azure power states, managed disks and references, without running machines |
 | [CloudFormation](services/cloudformation.md) | Stacks, change sets, CDK and the supported resource types |
 | [ARM template deployments](services/arm-deployments.md) | Resource group deployments, validate and what-if |
 | [Model APIs](services/ai.md) | Bedrock and other model APIs, answered by a stub or a local server |

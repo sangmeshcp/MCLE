@@ -17,7 +17,7 @@ extra_specs = ["specs/azure/api/compute-disk.json"]
 version = "2024-03-01"
 
 [defaults]
-level = "L1"
+level = "L2"
 plane = "control"
 
 [crud.resources.virtual_machine]
@@ -76,7 +76,7 @@ crud = "disk:list"
 [ops.Disks_ListByResourceGroup]
 crud = "disk:list"
 [ops.VirtualMachines_ListByLocation]
-level = "L0"
+custom = true
 [ops.VirtualMachines_Capture]
 level = "L0"
 [ops.VirtualMachines_ConvertToManagedDisks]
@@ -84,11 +84,11 @@ level = "L0"
 [ops.VirtualMachines_Generalize]
 level = "L0"
 [ops.VirtualMachines_ListAvailableSizes]
-level = "L0"
+custom = true
 [ops.VirtualMachines_Reapply]
-level = "L0"
+custom = true
 [ops.VirtualMachines_Redeploy]
-level = "L0"
+custom = true
 [ops.VirtualMachines_Reimage]
 level = "L0"
 [ops.VirtualMachines_RetrieveBootDiagnosticsData]
@@ -102,7 +102,7 @@ level = "L0"
 [ops.VirtualMachines_InstallPatches]
 level = "L0"
 [ops.VirtualMachines_AttachDetachDataDisks]
-level = "L0"
+custom = true
 [ops.Disks_GrantAccess]
 level = "L0"
 [ops.Disks_RevokeAccess]

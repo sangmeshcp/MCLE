@@ -101,44 +101,62 @@ crud = "database:delete"
 level = "L2"
 crud = "database:list"
 [ops.Databases_Pause]
+level = "L2"
 custom = true
 [ops.Databases_Resume]
+level = "L2"
 custom = true
 [ops.ReplicationLinks_ListByDatabase]
 crud = "replication_link:list"
 [ops.ReplicationLinks_Get]
 crud = "replication_link:read"
 [ops.LongTermRetentionPolicies_Get]
+level = "L2"
 crud = "long_term_retention_policy:read"
 [ops.LongTermRetentionPolicies_CreateOrUpdate]
+level = "L2"
 crud = "long_term_retention_policy:upsert"
 [ops.LongTermRetentionPolicies_ListByDatabase]
+level = "L2"
 crud = "long_term_retention_policy:list"
 [ops.BackupShortTermRetentionPolicies_Get]
+level = "L2"
 crud = "short_term_retention_policy:read"
 [ops.BackupShortTermRetentionPolicies_CreateOrUpdate]
+level = "L2"
 crud = "short_term_retention_policy:upsert"
 [ops.BackupShortTermRetentionPolicies_Update]
+level = "L2"
 crud = "short_term_retention_policy:update"
 [ops.BackupShortTermRetentionPolicies_ListByDatabase]
+level = "L2"
 crud = "short_term_retention_policy:list"
 [ops.GeoBackupPolicies_Get]
+level = "L2"
 crud = "geo_backup_policy:read"
 [ops.GeoBackupPolicies_CreateOrUpdate]
+level = "L2"
 crud = "geo_backup_policy:upsert"
 [ops.GeoBackupPolicies_List]
+level = "L2"
 crud = "geo_backup_policy:list"
 [ops.DatabaseSecurityAlertPolicies_Get]
+level = "L2"
 crud = "security_alert_policy:read"
 [ops.DatabaseSecurityAlertPolicies_CreateOrUpdate]
+level = "L2"
 crud = "security_alert_policy:upsert"
 [ops.DatabaseSecurityAlertPolicies_ListByDatabase]
+level = "L2"
 crud = "security_alert_policy:list"
 [ops.TransparentDataEncryptions_Get]
+level = "L2"
 crud = "transparent_data_encryption:read"
 [ops.TransparentDataEncryptions_CreateOrUpdate]
+level = "L2"
 crud = "transparent_data_encryption:upsert"
 [ops.TransparentDataEncryptions_ListByDatabase]
+level = "L2"
 crud = "transparent_data_encryption:list"
 [ops.Databases_Export]
 level = "L0"

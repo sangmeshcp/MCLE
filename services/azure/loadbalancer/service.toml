@@ -16,7 +16,7 @@ spec = "specs/azure/api/loadbalancer.json"
 version = "2025-07-01"
 
 [defaults]
-level = "L1"
+level = "L2"
 plane = "control"
 
 [crud.resources.load_balancer]
@@ -76,4 +76,4 @@ level = "L0"
 [ops.LoadBalancers_MigrateToIpBased]
 level = "L0"
 [ops.LoadBalancerNetworkInterfaces_List]
-level = "L0"
+custom = true

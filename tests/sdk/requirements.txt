@@ -95,3 +95,5 @@ google-genai
 google-cloud-bigtable
 google-cloud-spanner
 kubernetes
+azure-mgmt-compute
+azure-mgmt-network

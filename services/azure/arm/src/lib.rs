@@ -6,6 +6,7 @@ pub mod gen;
 mod deployments;
 mod expr;
 mod filter;
+mod network;
 mod template;
 pub mod types;
 
@@ -440,6 +441,12 @@ impl Arm {
                 body.insert("type".into(), Value::String(pp.type_name()));
                 body.entry("tags").or_insert_with(|| json!({}));
                 let previous = self.engine.get(&ctx.sandbox, RES, &key);
+                let mut checked = Value::Object(body);
+                network::check_write(&self.engine, &ctx.sandbox, &mut checked)?;
+                let body = match checked {
+                    Value::Object(o) => o,
+                    _ => Map::new(),
+                };
                 global_names::claim(
                     &self.engine,
                     &ctx.sandbox,
@@ -447,7 +454,15 @@ impl Arm {
                     &Value::Object(body.clone()),
                     previous.as_ref().map(|r| &r.body),
                 )?;
-                self.put(ctx, RES, target, body)
+                let out = self.put(ctx, RES, target, body)?;
+                let now = self.engine.get(&ctx.sandbox, RES, &key).map(|r| r.body);
+                network::link_public_ips(
+                    &self.engine,
+                    &ctx.sandbox,
+                    previous.as_ref().map(|r| &r.body),
+                    now.as_ref(),
+                )?;
+                Ok(out)
             }
             RESOURCES_GET => {
                 let rec = self
@@ -467,9 +482,12 @@ impl Arm {
                 self.patch(ctx, RES, &key, input, Self::resource_not_found(&pp, rg))
             }
             RESOURCES_DELETE => {
-                if self.engine.delete(&ctx.sandbox, RES, &key).is_none() {
+                let Some(found) = self.engine.get(&ctx.sandbox, RES, &key) else {
                     return Ok(OpOutput::empty(204));
-                }
+                };
+                network::check_delete(&found.body)?;
+                self.engine.delete(&ctx.sandbox, RES, &key);
+                network::link_public_ips(&self.engine, &ctx.sandbox, Some(&found.body), None)?;
                 for child in self
                     .engine
                     .list_all_with_id_prefix(&ctx.sandbox, &format!("{key}/"))

@@ -149,11 +149,26 @@ emulated.
 
 ## DynamoDB Accelerator
 
-DAX subnet groups, parameter groups and clusters are control plane only (L1). A cluster is
+DAX subnet groups, parameter groups and clusters are control plane only. A cluster is
 `available` once created and reports one node per replica, with discovery and node
 endpoints on port 8111. Nothing listens on those endpoints: point the DAX client at the
 DynamoDB endpoint instead. Only `query-ttl-millis` and `record-ttl-millis` can be set in a
 parameter group.
+
+`DescribeEvents` lists the changes made to clusters and groups, for 14 days.
+
+## Amazon RDS records
+
+- `DescribeEvents` lists what calls did to instances, clusters, snapshots and parameter groups,
+  for 14 days (the last hour unless you ask for more). There are no events of MCLE's own, such
+  as backups or maintenance.
+- `DescribeOrderableDBInstanceOptions` answers from a fixed list of common instance classes for
+  the engine versions `DescribeDBEngineVersions` lists. AWS offers many more.
+- Snapshots and parameter groups can be copied within an account and region. Restoring a
+  snapshot creates an instance or cluster with its settings and **no data**, so it is refused
+  when the engine has a sidecar or external server.
+- A read replica can be promoted unless it shares its source's running server.
+- `DescribeDBParameters` shows the parameters you set, not the engine's defaults.
 
 DocumentDB and Neptune clients sign as `rds` and share its API, so MCLE's RDS operations answer
 them, and the report lists their calls under `rds`.
@@ -209,6 +224,17 @@ mcle start --sidecars docker
   scaling groups, autoscaling, allowlists, configuration, backups and tasks; changes finish at once.
 
 Sidecars need a container runtime and are never started in CI paths unless enabled.
+
+## Azure SQL database policies
+
+Short-term and long-term retention, geo-backup, security alert and transparent data encryption
+policies exist from the moment a database does, belong to it and check what they are given
+(retention 1 to 35 days, 7 for Basic; long-term periods up to ten years). The short-term
+retention sets the database's `earliestRestoreDate`. No backups are taken, nothing is
+encrypted and no alert is raised. Only data warehouse databases can be paused.
+
+Firewall rules, auditing, elastic pools and failover groups have no SQL-specific behaviour:
+they are stored as generic resources.
 
 ## Amazon OpenSearch Service
 

@@ -25,12 +25,12 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [CloudWatch](#aws-cloudwatch) | T0 | custom | 59 | 44 | 0 | 15 | 0 | 59/59 |
 | aws | [Cognito identity pools](#aws-cognitoidentity) | T1 | custom | 23 | 14 | 0 | 9 | 0 | 23/23 |
 | aws | [Cognito user pools](#aws-cognitoidp) | T1 | custom | 169 | 100 | 0 | 69 | 0 | 169/169 |
-| aws | [DynamoDB Accelerator](#aws-dax) | T2 | custom | 21 | 0 | 1 | 20 | 0 | 21/21 |
+| aws | [DynamoDB Accelerator](#aws-dax) | T2 | custom | 21 | 0 | 0 | 21 | 0 | 21/21 |
 | aws | [DynamoDB](#aws-dynamodb) | T0 | custom | 62 | 40 | 0 | 22 | 0 | 62/62 |
 | aws | [DynamoDB Streams](#aws-dynamodbstreams) | T0 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
 | aws | [EC2](#aws-ec2) | T0 | custom | 869 | 793 | 0 | 76 | 0 | 869/869 |
 | aws | [Elastic Container Registry](#aws-ecr) | T0 | custom | 62 | 40 | 0 | 22 | 0 | 62/62 |
-| aws | [Elastic Container Service](#aws-ecs) | T0 | custom | 89 | 70 | 1 | 18 | 0 | 89/89 |
+| aws | [Elastic Container Service](#aws-ecs) | T0 | custom | 89 | 59 | 1 | 29 | 0 | 89/89 |
 | aws | [Elastic Kubernetes Service](#aws-eks) | T1 | custom | 70 | 29 | 0 | 41 | 0 | 70/70 |
 | aws | [ElastiCache](#aws-elasticache) | T0 | custom | 77 | 41 | 0 | 36 | 0 | 77/77 |
 | aws | [Elastic Load Balancing v2](#aws-elbv2) | T0 | custom | 51 | 28 | 0 | 23 | 0 | 51/51 |
@@ -50,7 +50,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [OpenSearch Service domain endpoints](#aws-opensearchdata) | T2 | custom | 7 | 0 | 0 | 7 | 0 | 7/7 |
 | aws | [Organizations](#aws-organizations) | T0 | custom | 64 | 27 | 0 | 37 | 0 | 64/64 |
 | aws | [EventBridge Pipes](#aws-pipes) | T1 | custom | 10 | 0 | 0 | 10 | 0 | 10/10 |
-| aws | [RDS](#aws-rds) | T0 | custom | 193 | 152 | 2 | 39 | 0 | 193/193 |
+| aws | [RDS](#aws-rds) | T0 | custom | 193 | 142 | 2 | 49 | 0 | 193/193 |
 | aws | [Route 53](#aws-route53) | T0 | custom | 83 | 73 | 0 | 10 | 0 | 83/83 |
 | aws | [S3](#aws-s3) | T0 | custom | 115 | 46 | 0 | 69 | 0 | 115/115 |
 | aws | [S3 Control](#aws-s3control) | T1 | custom | 97 | 94 | 0 | 3 | 0 | 97/97 |
@@ -70,12 +70,12 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [App Configuration stores (control plane)](#azure-appconfiguration) | T0 | custom | 29 | 12 | 0 | 17 | 0 | 29/29 |
 | azure | [Application Insights components (control plane)](#azure-appinsights) | T0 | custom | 21 | 7 | 0 | 14 | 0 | 21/21 |
 | azure | [Application Insights telemetry ingestion (data plane)](#azure-appinsightsdata) | T0 | custom | 2 | 0 | 1 | 1 | 0 | 2/2 |
-| azure | [Resource Manager (generic ARM)](#azure-arm) | T0 | custom | 103 | 72 | 6 | 25 | 0 | 103/103 |
+| azure | [Resource Manager (generic ARM)](#azure-arm) | T0 | custom | 103 | 72 | 5 | 26 | 0 | 103/103 |
 | azure | [Authorization (RBAC role assignments and definitions)](#azure-authorization) | T0 | custom | 25 | 8 | 0 | 17 | 0 | 25/25 |
 | azure | [Blob storage (data plane)](#azure-blob) | T0 | custom | 73 | 52 | 0 | 21 | 0 | 73/73 |
 | azure | [Cognitive Services accounts (control plane)](#azure-cognitiveservices) | T2 | custom | 99 | 84 | 0 | 15 | 0 | 99/99 |
 | azure | [Communication Services and Email Communication Services (control plane)](#azure-communication) | T2 | custom | 23 | 3 | 0 | 20 | 0 | 23/23 |
-| azure | [Azure virtual machines and managed disks (control plane)](#azure-compute) | T1 | custom | 38 | 16 | 22 | 0 | 0 | 38/38 |
+| azure | [Azure virtual machines and managed disks (control plane)](#azure-compute) | T1 | custom | 38 | 11 | 0 | 27 | 0 | 38/38 |
 | azure | [Consumption budgets](#azure-consumption) | T2 | generic | 29 | 25 | 4 | 0 | 0 | 29/29 |
 | azure | [Container Apps and managed environments (control plane)](#azure-containerapps) | T1 | custom | 46 | 20 | 1 | 25 | 0 | 46/46 |
 | azure | [Container Instances](#azure-containerinstance) | T1 | custom | 21 | 0 | 1 | 20 | 0 | 21/21 |
@@ -92,7 +92,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Microsoft Graph (app registrations, users and groups)](#azure-graph) | T1 | custom | 29 | 0 | 0 | 29 | 0 | 29/29 |
 | azure | [Key Vault vaults (control plane)](#azure-keyvault) | T0 | custom | 48 | 37 | 0 | 11 | 0 | 48/48 |
 | azure | [Key Vault secrets, keys and certificate contacts (data plane)](#azure-keyvaultdata) | T0 | custom | 65 | 29 | 0 | 36 | 0 | 65/65 |
-| azure | [Azure Load Balancer (control plane)](#azure-loadbalancer) | T1 | custom | 27 | 5 | 22 | 0 | 0 | 27/27 |
+| azure | [Azure Load Balancer (control plane)](#azure-loadbalancer) | T1 | custom | 27 | 4 | 0 | 23 | 0 | 27/27 |
 | azure | [Log Analytics workspaces (control plane)](#azure-loganalytics) | T0 | custom | 84 | 70 | 0 | 14 | 0 | 84/84 |
 | azure | [Log Analytics query (data plane)](#azure-loganalyticsdata) | T0 | custom | 7 | 0 | 4 | 3 | 0 | 7/7 |
 | azure | [Managed identity (IMDS and App Service)](#azure-managedidentity) | T0 | custom | 2 | 0 | 0 | 2 | 0 | 2/2 |
@@ -105,7 +105,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Queue storage (data plane)](#azure-queue) | T0 | custom | 16 | 0 | 1 | 15 | 0 | 16/16 |
 | azure | [Azure Cache for Redis (control plane)](#azure-redis) | T0 | custom | 41 | 25 | 0 | 16 | 0 | 41/41 |
 | azure | [Service Bus (namespaces, queues, topics, subscriptions)](#azure-servicebus) | T0 | custom | 70 | 29 | 0 | 41 | 0 | 70/70 |
-| azure | [Azure SQL servers, databases and their policies](#azure-sql) | T0 | custom | 49 | 17 | 20 | 12 | 0 | 49/49 |
+| azure | [Azure SQL servers, databases and their policies](#azure-sql) | T0 | custom | 49 | 17 | 2 | 30 | 0 | 49/49 |
 | azure | [Storage accounts and blob containers (control plane)](#azure-storage) | T0 | custom | 116 | 86 | 1 | 29 | 0 | 116/116 |
 | azure | [Table storage (data plane)](#azure-tables) | T0 | custom | 14 | 0 | 1 | 13 | 0 | 14/14 |
 | azure | [Azure App Service web and function apps (control plane)](#azure-web) | T1 | custom | 459 | 418 | 0 | 41 | 0 | 459/459 |
@@ -1420,7 +1420,7 @@ DynamoDB Accelerator — `mcle-svc-aws-dax` — spec `specs/aws/api/dax.json` (s
 | `DeleteSubnetGroup` | L2 | ✔ | `dax:DeleteSubnetGroup` | custom | none | control |
 | `DescribeClusters` | L2 | ✔ | `dax:DescribeClusters` | custom | none | control |
 | `DescribeDefaultParameters` | L2 | ✔ | `dax:DescribeDefaultParameters` | custom | none | control |
-| `DescribeEvents` | L1 | ✔ | `dax:DescribeEvents` | custom | none | control |
+| `DescribeEvents` | L2 | ✔ | `dax:DescribeEvents` | custom | none | control |
 | `DescribeParameterGroups` | L2 | ✔ | `dax:DescribeParameterGroups` | custom | none | control |
 | `DescribeParameters` | L2 | ✔ | `dax:DescribeParameters` | custom | none | control |
 | `DescribeSubnetGroups` | L2 | ✔ | `dax:DescribeSubnetGroups` | custom | none | control |
@@ -2466,7 +2466,7 @@ Elastic Container Service — `mcle-svc-aws-ecs` — spec `specs/aws/api/ecs.jso
 |---|---|---|---|---|---|---|
 | `AssociateGatewayWithCluster` | L0 | — | `ecs:AssociateGatewayWithCluster` | — | none | control |
 | `ContinueServiceDeployment` | L0 | — | `ecs:ContinueServiceDeployment` | — | none | control |
-| `CreateCapacityProvider` | L0 | — | `ecs:CreateCapacityProvider` | — | none | control |
+| `CreateCapacityProvider` | L2 | ✔ | `ecs:CreateCapacityProvider` | custom | none | control |
 | `CreateCluster` | L2 | ✔ | `ecs:CreateCluster` | cluster:Create | none | control |
 | `CreateDaemon` | L0 | — | `ecs:CreateDaemon` | — | none | control |
 | `CreateExpressGatewayService` | L0 | — | `ecs:CreateExpressGatewayService` | — | none | control |
@@ -2475,18 +2475,18 @@ Elastic Container Service — `mcle-svc-aws-ecs` — spec `specs/aws/api/ecs.jso
 | `CreateTaskSet` | L0 | — | `ecs:CreateTaskSet` | — | none | control |
 | `DeleteAccountSetting` | L0 | — | `ecs:DeleteAccountSetting` | — | none | control |
 | `DeleteAttributes` | L0 | — | `ecs:DeleteAttributes` | — | none | control |
-| `DeleteCapacityProvider` | L0 | — | `ecs:DeleteCapacityProvider` | — | none | control |
+| `DeleteCapacityProvider` | L2 | ✔ | `ecs:DeleteCapacityProvider` | custom | none | control |
 | `DeleteCluster` | L2 | ✔ | `ecs:DeleteCluster` | cluster:Delete | none | control |
 | `DeleteDaemon` | L0 | — | `ecs:DeleteDaemon` | — | none | control |
 | `DeleteDaemonTaskDefinition` | L0 | — | `ecs:DeleteDaemonTaskDefinition` | — | none | control |
 | `DeleteExpressGatewayService` | L0 | — | `ecs:DeleteExpressGatewayService` | — | none | control |
 | `DeleteGateway` | L0 | — | `ecs:DeleteGateway` | — | none | control |
 | `DeleteService` | L2 | ✔ | `ecs:DeleteService` | custom | none | control |
-| `DeleteTaskDefinitions` | L0 | — | `ecs:DeleteTaskDefinitions` | — | none | control |
+| `DeleteTaskDefinitions` | L2 | ✔ | `ecs:DeleteTaskDefinitions` | custom | none | control |
 | `DeleteTaskSet` | L0 | — | `ecs:DeleteTaskSet` | — | none | control |
 | `DeregisterContainerInstance` | L0 | — | `ecs:DeregisterContainerInstance` | — | none | control |
 | `DeregisterTaskDefinition` | L2 | ✔ | `ecs:DeregisterTaskDefinition` | task_definition:Delete | none | control |
-| `DescribeCapacityProviders` | L0 | — | `ecs:DescribeCapacityProviders` | — | none | control |
+| `DescribeCapacityProviders` | L2 | ✔ | `ecs:DescribeCapacityProviders` | custom | none | control |
 | `DescribeClusters` | L2 | ✔ | `ecs:DescribeClusters` | cluster:List | none | control |
 | `DescribeContainerInstances` | L0 | — | `ecs:DescribeContainerInstances` | — | none | control |
 | `DescribeDaemon` | L0 | — | `ecs:DescribeDaemon` | — | none | control |
@@ -2509,7 +2509,7 @@ Elastic Container Service — `mcle-svc-aws-ecs` — spec `specs/aws/api/ecs.jso
 | `GetTaskProtection` | L0 | — | `ecs:GetTaskProtection` | — | none | control |
 | `ListAccountSettings` | L0 | — | `ecs:ListAccountSettings` | — | none | control |
 | `ListAttributes` | L0 | — | `ecs:ListAttributes` | — | none | control |
-| `ListClusters` | L0 | — | `ecs:ListClusters` | — | none | control |
+| `ListClusters` | L2 | ✔ | `ecs:ListClusters` | custom | none | control |
 | `ListContainerInstances` | L0 | — | `ecs:ListContainerInstances` | — | none | control |
 | `ListDaemonDeployments` | L0 | — | `ecs:ListDaemonDeployments` | — | none | control |
 | `ListDaemonTaskDefinitions` | L0 | — | `ecs:ListDaemonTaskDefinitions` | — | none | control |
@@ -2521,14 +2521,14 @@ Elastic Container Service — `mcle-svc-aws-ecs` — spec `specs/aws/api/ecs.jso
 | `ListServices` | L2 | ✔ | `ecs:ListServices` | custom | none | control |
 | `ListServicesByNamespace` | L0 | — | `ecs:ListServicesByNamespace` | — | none | control |
 | `ListTagsForResource` | L2 | ✔ | `ecs:ListTagsForResource` | cluster:Read | none | control |
-| `ListTaskDefinitionFamilies` | L0 | — | `ecs:ListTaskDefinitionFamilies` | — | none | control |
+| `ListTaskDefinitionFamilies` | L2 | ✔ | `ecs:ListTaskDefinitionFamilies` | custom | none | control |
 | `ListTaskDefinitions` | L2 | ✔ | `ecs:ListTaskDefinitions` | task_definition:List | none | control |
 | `ListTasks` | L2 | ✔ | `ecs:ListTasks` | custom | none | control |
 | `McleCheckPassRole` | L1 | ✔ | `iam:PassRole` | custom | none | control |
 | `PutAccountSetting` | L0 | — | `ecs:PutAccountSetting` | — | none | control |
 | `PutAccountSettingDefault` | L0 | — | `ecs:PutAccountSettingDefault` | — | none | control |
 | `PutAttributes` | L0 | — | `ecs:PutAttributes` | — | none | control |
-| `PutClusterCapacityProviders` | L0 | — | `ecs:PutClusterCapacityProviders` | — | none | control |
+| `PutClusterCapacityProviders` | L2 | ✔ | `ecs:PutClusterCapacityProviders` | cluster:Update | none | control |
 | `RegisterContainerInstance` | L0 | — | `ecs:RegisterContainerInstance` | — | none | control |
 | `RegisterDaemonTaskDefinition` | L0 | — | `ecs:RegisterDaemonTaskDefinition` | — | none | control |
 | `RegisterTaskDefinition` | L2 | ✔ | `ecs:RegisterTaskDefinition` | task_definition:Create | none | control |
@@ -2540,10 +2540,10 @@ Elastic Container Service — `mcle-svc-aws-ecs` — spec `specs/aws/api/ecs.jso
 | `SubmitContainerStateChange` | L0 | — | `ecs:SubmitContainerStateChange` | — | none | control |
 | `SubmitTaskStateChange` | L0 | — | `ecs:SubmitTaskStateChange` | — | none | control |
 | `TagResource` | L2 | ✔ | `ecs:TagResource` | cluster:Update | none | control |
-| `UntagResource` | L0 | — | `ecs:UntagResource` | — | none | control |
-| `UpdateCapacityProvider` | L0 | — | `ecs:UpdateCapacityProvider` | — | none | control |
-| `UpdateCluster` | L0 | — | `ecs:UpdateCluster` | — | none | control |
-| `UpdateClusterSettings` | L0 | — | `ecs:UpdateClusterSettings` | — | none | control |
+| `UntagResource` | L2 | ✔ | `ecs:UntagResource` | custom | none | control |
+| `UpdateCapacityProvider` | L2 | ✔ | `ecs:UpdateCapacityProvider` | custom | none | control |
+| `UpdateCluster` | L2 | ✔ | `ecs:UpdateCluster` | cluster:Update | none | control |
+| `UpdateClusterSettings` | L2 | ✔ | `ecs:UpdateClusterSettings` | cluster:Update | none | control |
 | `UpdateContainerAgent` | L0 | — | `ecs:UpdateContainerAgent` | — | none | control |
 | `UpdateContainerInstancesState` | L0 | — | `ecs:UpdateContainerInstancesState` | — | none | control |
 | `UpdateDaemon` | L0 | — | `ecs:UpdateDaemon` | — | none | control |
@@ -3848,10 +3848,10 @@ RDS — `mcle-svc-aws-rds` — spec `specs/aws/api/rds.json` (smithy, aws/api-mo
 | `BacktrackDBCluster` | L0 | — | `rds:BacktrackDBCluster` | — | none | control |
 | `CancelDBCapacityReservation` | L0 | — | `rds:CancelDBCapacityReservation` | — | none | control |
 | `CancelExportTask` | L0 | — | `rds:CancelExportTask` | — | none | control |
-| `CopyDBClusterParameterGroup` | L0 | — | `rds:CopyDBClusterParameterGroup` | — | none | control |
-| `CopyDBClusterSnapshot` | L0 | — | `rds:CopyDBClusterSnapshot` | — | none | control |
-| `CopyDBParameterGroup` | L0 | — | `rds:CopyDBParameterGroup` | — | none | control |
-| `CopyDBSnapshot` | L0 | — | `rds:CopyDBSnapshot` | — | none | control |
+| `CopyDBClusterParameterGroup` | L2 | ✔ | `rds:CopyDBClusterParameterGroup` | custom | none | control |
+| `CopyDBClusterSnapshot` | L2 | ✔ | `rds:CopyDBClusterSnapshot` | custom | none | control |
+| `CopyDBParameterGroup` | L2 | ✔ | `rds:CopyDBParameterGroup` | custom | none | control |
+| `CopyDBSnapshot` | L2 | ✔ | `rds:CopyDBSnapshot` | custom | none | control |
 | `CopyOptionGroup` | L0 | — | `rds:CopyOptionGroup` | — | none | control |
 | `CreateBlueGreenDeployment` | L0 | — | `rds:CreateBlueGreenDeployment` | — | none | control |
 | `CreateBranch` | L0 | — | `rds:CreateBranch` | — | none | control |
@@ -3947,13 +3947,13 @@ RDS — `mcle-svc-aws-rds` — spec `specs/aws/api/rds.json` (smithy, aws/api-mo
 | `DescribeEngineDefaultParameters` | L0 | — | `rds:DescribeEngineDefaultParameters` | — | none | control |
 | `DescribeEventCategories` | L0 | — | `rds:DescribeEventCategories` | — | none | control |
 | `DescribeEventSubscriptions` | L0 | — | `rds:DescribeEventSubscriptions` | — | none | control |
-| `DescribeEvents` | L0 | — | `rds:DescribeEvents` | — | none | control |
+| `DescribeEvents` | L2 | ✔ | `rds:DescribeEvents` | custom | none | control |
 | `DescribeExportTasks` | L0 | — | `rds:DescribeExportTasks` | — | none | control |
 | `DescribeGlobalClusters` | L0 | — | `rds:DescribeGlobalClusters` | — | none | control |
 | `DescribeIntegrations` | L0 | — | `rds:DescribeIntegrations` | — | none | control |
 | `DescribeOptionGroupOptions` | L0 | — | `rds:DescribeOptionGroupOptions` | — | none | control |
 | `DescribeOptionGroups` | L0 | — | `rds:DescribeOptionGroups` | — | none | control |
-| `DescribeOrderableDBInstanceOptions` | L0 | — | `rds:DescribeOrderableDBInstanceOptions` | — | none | control |
+| `DescribeOrderableDBInstanceOptions` | L2 | ✔ | `rds:DescribeOrderableDBInstanceOptions` | custom | none | control |
 | `DescribePendingMaintenanceActions` | L0 | — | `rds:DescribePendingMaintenanceActions` | — | none | control |
 | `DescribeReservedDBInstances` | L0 | — | `rds:DescribeReservedDBInstances` | — | none | control |
 | `DescribeReservedDBInstancesOfferings` | L0 | — | `rds:DescribeReservedDBInstancesOfferings` | — | none | control |
@@ -3994,10 +3994,10 @@ RDS — `mcle-svc-aws-rds` — spec `specs/aws/api/rds.json` (smithy, aws/api-mo
 | `ModifyOptionGroup` | L0 | — | `rds:ModifyOptionGroup` | — | none | control |
 | `ModifyTenantDatabase` | L0 | — | `rds:ModifyTenantDatabase` | — | none | control |
 | `MoveDataGroup` | L0 | — | `rds:MoveDataGroup` | — | none | control |
-| `PromoteReadReplica` | L0 | — | `rds:PromoteReadReplica` | — | none | control |
+| `PromoteReadReplica` | L2 | ✔ | `rds:PromoteReadReplica` | custom | none | control |
 | `PromoteReadReplicaDBCluster` | L0 | — | `rds:PromoteReadReplicaDBCluster` | — | none | control |
 | `PurchaseReservedDBInstancesOffering` | L0 | — | `rds:PurchaseReservedDBInstancesOffering` | — | none | control |
-| `RebootDBCluster` | L0 | — | `rds:RebootDBCluster` | — | none | control |
+| `RebootDBCluster` | L2 | ✔ | `rds:RebootDBCluster` | custom | none | control |
 | `RebootDBInstance` | L2 | ✔ | `rds:RebootDBInstance` | custom | none | control |
 | `RebootDBShardGroup` | L0 | — | `rds:RebootDBShardGroup` | — | none | control |
 | `RegisterDBProxyTargets` | L0 | — | `rds:RegisterDBProxyTargets` | — | none | control |
@@ -4010,11 +4010,11 @@ RDS — `mcle-svc-aws-rds` — spec `specs/aws/api/rds.json` (smithy, aws/api-mo
 | `ResetDBClusterParameterGroup` | L2 | ✔ | `rds:ResetDBClusterParameterGroup` | custom | none | control |
 | `ResetDBParameterGroup` | L2 | ✔ | `rds:ResetDBParameterGroup` | custom | none | control |
 | `RestoreDBClusterFromS3` | L0 | — | `rds:RestoreDBClusterFromS3` | — | none | control |
-| `RestoreDBClusterFromSnapshot` | L0 | — | `rds:RestoreDBClusterFromSnapshot` | — | none | control |
+| `RestoreDBClusterFromSnapshot` | L2 | ✔ | `rds:RestoreDBClusterFromSnapshot` | custom | none | control |
 | `RestoreDBClusterGroupFromSnapshot` | L0 | — | `rds:RestoreDBClusterGroupFromSnapshot` | — | none | control |
 | `RestoreDBClusterGroupToPointInTime` | L0 | — | `rds:RestoreDBClusterGroupToPointInTime` | — | none | control |
 | `RestoreDBClusterToPointInTime` | L0 | — | `rds:RestoreDBClusterToPointInTime` | — | none | control |
-| `RestoreDBInstanceFromDBSnapshot` | L0 | — | `rds:RestoreDBInstanceFromDBSnapshot` | — | none | control |
+| `RestoreDBInstanceFromDBSnapshot` | L2 | ✔ | `rds:RestoreDBInstanceFromDBSnapshot` | custom | none | control |
 | `RestoreDBInstanceFromS3` | L0 | — | `rds:RestoreDBInstanceFromS3` | — | none | control |
 | `RestoreDBInstanceToPointInTime` | L0 | — | `rds:RestoreDBInstanceToPointInTime` | — | none | control |
 | `ResyncIntegration` | L0 | — | `rds:ResyncIntegration` | — | none | control |
@@ -5258,7 +5258,7 @@ Resource Manager (generic ARM) — `mcle-svc-azure-arm` — spec `specs/azure/ap
 | `Resources_GetById` | L0 | — | `{resourceType}/read` | — | none | control |
 | `Resources_List` | L2 | ✔ | `Microsoft.Resources/subscriptions/resources/read` | custom | none | control |
 | `Resources_ListByResourceGroup` | L2 | ✔ | `Microsoft.Resources/subscriptions/resourceGroups/resources/read` | custom | none | control |
-| `Resources_ListBySubscriptionAndType` | L1 | ✔ | `{resourceType}/read` | custom | none | control |
+| `Resources_ListBySubscriptionAndType` | L2 | ✔ | `{resourceType}/read` | custom | none | control |
 | `Resources_MoveResources` | L0 | — | `Microsoft.Resources/subscriptions/resourceGroups/action` | — | action | control |
 | `Resources_Update` | L2 | ✔ | `{resourceType}/write` | custom | update | control |
 | `Resources_UpdateById` | L0 | — | `{resourceType}/write` | — | update | control |
@@ -5533,44 +5533,44 @@ Azure virtual machines and managed disks (control plane) — `mcle-svc-azure-com
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `Disks_CreateOrUpdate` | L1 | ✔ | `Microsoft.Compute/disks/write` | disk:Upsert | create | control |
-| `Disks_Delete` | L1 | ✔ | `Microsoft.Compute/disks/delete` | disk:Delete | delete | control |
-| `Disks_Get` | L1 | ✔ | `Microsoft.Compute/disks/read` | disk:Read | none | control |
+| `Disks_CreateOrUpdate` | L2 | ✔ | `Microsoft.Compute/disks/write` | disk:Upsert | create | control |
+| `Disks_Delete` | L2 | ✔ | `Microsoft.Compute/disks/delete` | disk:Delete | delete | control |
+| `Disks_Get` | L2 | ✔ | `Microsoft.Compute/disks/read` | disk:Read | none | control |
 | `Disks_GrantAccess` | L0 | — | `Microsoft.Compute/disks/beginGetAccess/action` | — | action | control |
-| `Disks_List` | L1 | ✔ | `Microsoft.Compute/disks/read` | disk:List | none | control |
-| `Disks_ListByResourceGroup` | L1 | ✔ | `Microsoft.Compute/disks/read` | disk:List | none | control |
+| `Disks_List` | L2 | ✔ | `Microsoft.Compute/disks/read` | disk:List | none | control |
+| `Disks_ListByResourceGroup` | L2 | ✔ | `Microsoft.Compute/disks/read` | disk:List | none | control |
 | `Disks_RevokeAccess` | L0 | — | `Microsoft.Compute/disks/endGetAccess/action` | — | action | control |
-| `Disks_Update` | L1 | ✔ | `Microsoft.Compute/disks/write` | disk:Update | update | control |
-| `VirtualMachineExtensions_CreateOrUpdate` | L1 | ✔ | `Microsoft.Compute/virtualMachines/extensions/write` | extension:Upsert | create | control |
-| `VirtualMachineExtensions_Delete` | L1 | ✔ | `Microsoft.Compute/virtualMachines/extensions/delete` | extension:Delete | delete | control |
-| `VirtualMachineExtensions_Get` | L1 | ✔ | `Microsoft.Compute/virtualMachines/extensions/read` | extension:Read | none | control |
-| `VirtualMachineExtensions_List` | L1 | ✔ | `Microsoft.Compute/virtualMachines/extensions/read` | extension:List | none | control |
-| `VirtualMachineExtensions_Update` | L1 | ✔ | `Microsoft.Compute/virtualMachines/extensions/write` | extension:Update | update | control |
+| `Disks_Update` | L2 | ✔ | `Microsoft.Compute/disks/write` | disk:Update | update | control |
+| `VirtualMachineExtensions_CreateOrUpdate` | L2 | ✔ | `Microsoft.Compute/virtualMachines/extensions/write` | extension:Upsert | create | control |
+| `VirtualMachineExtensions_Delete` | L2 | ✔ | `Microsoft.Compute/virtualMachines/extensions/delete` | extension:Delete | delete | control |
+| `VirtualMachineExtensions_Get` | L2 | ✔ | `Microsoft.Compute/virtualMachines/extensions/read` | extension:Read | none | control |
+| `VirtualMachineExtensions_List` | L2 | ✔ | `Microsoft.Compute/virtualMachines/extensions/read` | extension:List | none | control |
+| `VirtualMachineExtensions_Update` | L2 | ✔ | `Microsoft.Compute/virtualMachines/extensions/write` | extension:Update | update | control |
 | `VirtualMachines_AssessPatches` | L0 | — | `Microsoft.Compute/virtualMachines/assessPatches/action` | — | action | control |
-| `VirtualMachines_AttachDetachDataDisks` | L0 | — | `Microsoft.Compute/virtualMachines/attachDetachDataDisks/action` | — | action | control |
+| `VirtualMachines_AttachDetachDataDisks` | L2 | ✔ | `Microsoft.Compute/virtualMachines/attachDetachDataDisks/action` | custom | action | control |
 | `VirtualMachines_Capture` | L0 | — | `Microsoft.Compute/virtualMachines/capture/action` | — | action | control |
 | `VirtualMachines_ConvertToManagedDisks` | L0 | — | `Microsoft.Compute/virtualMachines/convertToManagedDisks/action` | — | action | control |
-| `VirtualMachines_CreateOrUpdate` | L1 | ✔ | `Microsoft.Compute/virtualMachines/write` | virtual_machine:Upsert | create | control |
-| `VirtualMachines_Deallocate` | L1 | ✔ | `Microsoft.Compute/virtualMachines/deallocate/action` | custom | action | control |
-| `VirtualMachines_Delete` | L1 | ✔ | `Microsoft.Compute/virtualMachines/delete` | virtual_machine:Delete | delete | control |
+| `VirtualMachines_CreateOrUpdate` | L2 | ✔ | `Microsoft.Compute/virtualMachines/write` | virtual_machine:Upsert | create | control |
+| `VirtualMachines_Deallocate` | L2 | ✔ | `Microsoft.Compute/virtualMachines/deallocate/action` | custom | action | control |
+| `VirtualMachines_Delete` | L2 | ✔ | `Microsoft.Compute/virtualMachines/delete` | virtual_machine:Delete | delete | control |
 | `VirtualMachines_Generalize` | L0 | — | `Microsoft.Compute/virtualMachines/generalize/action` | — | none | control |
-| `VirtualMachines_Get` | L1 | ✔ | `Microsoft.Compute/virtualMachines/read` | virtual_machine:Read | none | control |
+| `VirtualMachines_Get` | L2 | ✔ | `Microsoft.Compute/virtualMachines/read` | virtual_machine:Read | none | control |
 | `VirtualMachines_InstallPatches` | L0 | — | `Microsoft.Compute/virtualMachines/installPatches/action` | — | action | control |
-| `VirtualMachines_InstanceView` | L1 | ✔ | `Microsoft.Compute/virtualMachines/instanceView/read` | custom | none | control |
-| `VirtualMachines_List` | L1 | ✔ | `Microsoft.Compute/virtualMachines/read` | virtual_machine:List | none | control |
-| `VirtualMachines_ListAll` | L1 | ✔ | `Microsoft.Compute/virtualMachines/read` | virtual_machine:List | none | control |
-| `VirtualMachines_ListAvailableSizes` | L0 | — | `Microsoft.Compute/virtualMachines/vmSizes/read` | — | none | control |
-| `VirtualMachines_ListByLocation` | L0 | — | `Microsoft.Compute/locations/virtualMachines/read` | — | none | control |
+| `VirtualMachines_InstanceView` | L2 | ✔ | `Microsoft.Compute/virtualMachines/instanceView/read` | custom | none | control |
+| `VirtualMachines_List` | L2 | ✔ | `Microsoft.Compute/virtualMachines/read` | virtual_machine:List | none | control |
+| `VirtualMachines_ListAll` | L2 | ✔ | `Microsoft.Compute/virtualMachines/read` | virtual_machine:List | none | control |
+| `VirtualMachines_ListAvailableSizes` | L2 | ✔ | `Microsoft.Compute/virtualMachines/vmSizes/read` | custom | none | control |
+| `VirtualMachines_ListByLocation` | L2 | ✔ | `Microsoft.Compute/locations/virtualMachines/read` | custom | none | control |
 | `VirtualMachines_PerformMaintenance` | L0 | — | `Microsoft.Compute/virtualMachines/performMaintenance/action` | — | action | control |
-| `VirtualMachines_PowerOff` | L1 | ✔ | `Microsoft.Compute/virtualMachines/powerOff/action` | custom | action | control |
-| `VirtualMachines_Reapply` | L0 | — | `Microsoft.Compute/virtualMachines/reapply/action` | — | action | control |
-| `VirtualMachines_Redeploy` | L0 | — | `Microsoft.Compute/virtualMachines/redeploy/action` | — | action | control |
+| `VirtualMachines_PowerOff` | L2 | ✔ | `Microsoft.Compute/virtualMachines/powerOff/action` | custom | action | control |
+| `VirtualMachines_Reapply` | L2 | ✔ | `Microsoft.Compute/virtualMachines/reapply/action` | custom | action | control |
+| `VirtualMachines_Redeploy` | L2 | ✔ | `Microsoft.Compute/virtualMachines/redeploy/action` | custom | action | control |
 | `VirtualMachines_Reimage` | L0 | — | `Microsoft.Compute/virtualMachines/reimage/action` | — | action | control |
-| `VirtualMachines_Restart` | L1 | ✔ | `Microsoft.Compute/virtualMachines/restart/action` | custom | action | control |
+| `VirtualMachines_Restart` | L2 | ✔ | `Microsoft.Compute/virtualMachines/restart/action` | custom | action | control |
 | `VirtualMachines_RetrieveBootDiagnosticsData` | L0 | — | `Microsoft.Compute/virtualMachines/retrieveBootDiagnosticsData/action` | — | none | control |
 | `VirtualMachines_SimulateEviction` | L0 | — | `Microsoft.Compute/virtualMachines/simulateEviction/action` | — | none | control |
-| `VirtualMachines_Start` | L1 | ✔ | `Microsoft.Compute/virtualMachines/start/action` | custom | action | control |
-| `VirtualMachines_Update` | L1 | ✔ | `Microsoft.Compute/virtualMachines/write` | virtual_machine:Update | update | control |
+| `VirtualMachines_Start` | L2 | ✔ | `Microsoft.Compute/virtualMachines/start/action` | custom | action | control |
+| `VirtualMachines_Update` | L2 | ✔ | `Microsoft.Compute/virtualMachines/write` | virtual_machine:Update | update | control |
 
 ### azure-consumption
 
@@ -6388,33 +6388,33 @@ Azure Load Balancer (control plane) — `mcle-svc-azure-loadbalancer` — spec `
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `InboundNatRules_CreateOrUpdate` | L1 | ✔ | `Microsoft.Network/loadBalancers/inboundNatRules/write` | custom | create | control |
-| `InboundNatRules_Delete` | L1 | ✔ | `Microsoft.Network/loadBalancers/inboundNatRules/delete` | custom | delete | control |
-| `InboundNatRules_Get` | L1 | ✔ | `Microsoft.Network/loadBalancers/inboundNatRules/read` | custom | none | control |
-| `InboundNatRules_List` | L1 | ✔ | `Microsoft.Network/loadBalancers/inboundNatRules/read` | custom | none | control |
-| `LoadBalancerBackendAddressPools_CreateOrUpdate` | L1 | ✔ | `Microsoft.Network/loadBalancers/backendAddressPools/write` | custom | create | control |
-| `LoadBalancerBackendAddressPools_Delete` | L1 | ✔ | `Microsoft.Network/loadBalancers/backendAddressPools/delete` | custom | delete | control |
-| `LoadBalancerBackendAddressPools_Get` | L1 | ✔ | `Microsoft.Network/loadBalancers/backendAddressPools/read` | custom | none | control |
-| `LoadBalancerBackendAddressPools_List` | L1 | ✔ | `Microsoft.Network/loadBalancers/backendAddressPools/read` | custom | none | control |
-| `LoadBalancerFrontendIPConfigurations_Get` | L1 | ✔ | `Microsoft.Network/loadBalancers/frontendIPConfigurations/read` | custom | none | control |
-| `LoadBalancerFrontendIPConfigurations_List` | L1 | ✔ | `Microsoft.Network/loadBalancers/frontendIPConfigurations/read` | custom | none | control |
-| `LoadBalancerLoadBalancingRules_Get` | L1 | ✔ | `Microsoft.Network/loadBalancers/loadBalancingRules/read` | custom | none | control |
+| `InboundNatRules_CreateOrUpdate` | L2 | ✔ | `Microsoft.Network/loadBalancers/inboundNatRules/write` | custom | create | control |
+| `InboundNatRules_Delete` | L2 | ✔ | `Microsoft.Network/loadBalancers/inboundNatRules/delete` | custom | delete | control |
+| `InboundNatRules_Get` | L2 | ✔ | `Microsoft.Network/loadBalancers/inboundNatRules/read` | custom | none | control |
+| `InboundNatRules_List` | L2 | ✔ | `Microsoft.Network/loadBalancers/inboundNatRules/read` | custom | none | control |
+| `LoadBalancerBackendAddressPools_CreateOrUpdate` | L2 | ✔ | `Microsoft.Network/loadBalancers/backendAddressPools/write` | custom | create | control |
+| `LoadBalancerBackendAddressPools_Delete` | L2 | ✔ | `Microsoft.Network/loadBalancers/backendAddressPools/delete` | custom | delete | control |
+| `LoadBalancerBackendAddressPools_Get` | L2 | ✔ | `Microsoft.Network/loadBalancers/backendAddressPools/read` | custom | none | control |
+| `LoadBalancerBackendAddressPools_List` | L2 | ✔ | `Microsoft.Network/loadBalancers/backendAddressPools/read` | custom | none | control |
+| `LoadBalancerFrontendIPConfigurations_Get` | L2 | ✔ | `Microsoft.Network/loadBalancers/frontendIPConfigurations/read` | custom | none | control |
+| `LoadBalancerFrontendIPConfigurations_List` | L2 | ✔ | `Microsoft.Network/loadBalancers/frontendIPConfigurations/read` | custom | none | control |
+| `LoadBalancerLoadBalancingRules_Get` | L2 | ✔ | `Microsoft.Network/loadBalancers/loadBalancingRules/read` | custom | none | control |
 | `LoadBalancerLoadBalancingRules_Health` | L0 | — | `Microsoft.Network/loadBalancers/loadBalancingRules/health/action` | — | action | control |
-| `LoadBalancerLoadBalancingRules_List` | L1 | ✔ | `Microsoft.Network/loadBalancers/loadBalancingRules/read` | custom | none | control |
-| `LoadBalancerNetworkInterfaces_List` | L0 | — | `Microsoft.Network/loadBalancers/networkInterfaces/read` | — | none | control |
-| `LoadBalancerOutboundRules_Get` | L1 | ✔ | `Microsoft.Network/loadBalancers/outboundRules/read` | custom | none | control |
-| `LoadBalancerOutboundRules_List` | L1 | ✔ | `Microsoft.Network/loadBalancers/outboundRules/read` | custom | none | control |
-| `LoadBalancerProbes_Get` | L1 | ✔ | `Microsoft.Network/loadBalancers/probes/read` | custom | none | control |
-| `LoadBalancerProbes_List` | L1 | ✔ | `Microsoft.Network/loadBalancers/probes/read` | custom | none | control |
-| `LoadBalancers_CreateOrUpdate` | L1 | ✔ | `Microsoft.Network/loadBalancers/write` | load_balancer:Upsert | create | control |
-| `LoadBalancers_Delete` | L1 | ✔ | `Microsoft.Network/loadBalancers/delete` | load_balancer:Delete | delete | control |
-| `LoadBalancers_Get` | L1 | ✔ | `Microsoft.Network/loadBalancers/read` | load_balancer:Read | none | control |
-| `LoadBalancers_List` | L1 | ✔ | `Microsoft.Network/loadBalancers/read` | load_balancer:List | none | control |
-| `LoadBalancers_ListAll` | L1 | ✔ | `Microsoft.Network/loadBalancers/read` | load_balancer:List | none | control |
+| `LoadBalancerLoadBalancingRules_List` | L2 | ✔ | `Microsoft.Network/loadBalancers/loadBalancingRules/read` | custom | none | control |
+| `LoadBalancerNetworkInterfaces_List` | L2 | ✔ | `Microsoft.Network/loadBalancers/networkInterfaces/read` | custom | none | control |
+| `LoadBalancerOutboundRules_Get` | L2 | ✔ | `Microsoft.Network/loadBalancers/outboundRules/read` | custom | none | control |
+| `LoadBalancerOutboundRules_List` | L2 | ✔ | `Microsoft.Network/loadBalancers/outboundRules/read` | custom | none | control |
+| `LoadBalancerProbes_Get` | L2 | ✔ | `Microsoft.Network/loadBalancers/probes/read` | custom | none | control |
+| `LoadBalancerProbes_List` | L2 | ✔ | `Microsoft.Network/loadBalancers/probes/read` | custom | none | control |
+| `LoadBalancers_CreateOrUpdate` | L2 | ✔ | `Microsoft.Network/loadBalancers/write` | load_balancer:Upsert | create | control |
+| `LoadBalancers_Delete` | L2 | ✔ | `Microsoft.Network/loadBalancers/delete` | load_balancer:Delete | delete | control |
+| `LoadBalancers_Get` | L2 | ✔ | `Microsoft.Network/loadBalancers/read` | load_balancer:Read | none | control |
+| `LoadBalancers_List` | L2 | ✔ | `Microsoft.Network/loadBalancers/read` | load_balancer:List | none | control |
+| `LoadBalancers_ListAll` | L2 | ✔ | `Microsoft.Network/loadBalancers/read` | load_balancer:List | none | control |
 | `LoadBalancers_ListInboundNatRulePortMappings` | L0 | — | `Microsoft.Network/loadBalancers/backendAddressPools/queryInboundNatRulePortMapping/action` | — | action | control |
 | `LoadBalancers_MigrateToIpBased` | L0 | — | `Microsoft.Network/loadBalancers/migrateToIpBased/action` | — | none | control |
 | `LoadBalancers_SwapPublicIpAddresses` | L0 | — | `Microsoft.Network/locations/setLoadBalancerFrontendPublicIpAddresses/action` | — | action | control |
-| `LoadBalancers_UpdateTags` | L1 | ✔ | `Microsoft.Network/loadBalancers/write` | load_balancer:Update | none | control |
+| `LoadBalancers_UpdateTags` | L2 | ✔ | `Microsoft.Network/loadBalancers/write` | load_balancer:Update | none | control |
 
 ### azure-loganalytics
 
@@ -6900,13 +6900,13 @@ Azure SQL servers, databases and their policies — `mcle-svc-azure-sql` — spe
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `BackupShortTermRetentionPolicies_CreateOrUpdate` | L1 | ✔ | `Microsoft.Sql/servers/databases/backupShortTermRetentionPolicies/write` | short_term_retention_policy:Upsert | create | control |
-| `BackupShortTermRetentionPolicies_Get` | L1 | ✔ | `Microsoft.Sql/servers/databases/backupShortTermRetentionPolicies/read` | short_term_retention_policy:Read | none | control |
-| `BackupShortTermRetentionPolicies_ListByDatabase` | L1 | ✔ | `Microsoft.Sql/servers/databases/backupShortTermRetentionPolicies/read` | short_term_retention_policy:List | none | control |
-| `BackupShortTermRetentionPolicies_Update` | L1 | ✔ | `Microsoft.Sql/servers/databases/backupShortTermRetentionPolicies/write` | short_term_retention_policy:Update | update | control |
-| `DatabaseSecurityAlertPolicies_CreateOrUpdate` | L1 | ✔ | `Microsoft.Sql/servers/databases/securityAlertPolicies/write` | security_alert_policy:Upsert | none | control |
-| `DatabaseSecurityAlertPolicies_Get` | L1 | ✔ | `Microsoft.Sql/servers/databases/securityAlertPolicies/read` | security_alert_policy:Read | none | control |
-| `DatabaseSecurityAlertPolicies_ListByDatabase` | L1 | ✔ | `Microsoft.Sql/servers/databases/securityAlertPolicies/read` | security_alert_policy:List | none | control |
+| `BackupShortTermRetentionPolicies_CreateOrUpdate` | L2 | ✔ | `Microsoft.Sql/servers/databases/backupShortTermRetentionPolicies/write` | short_term_retention_policy:Upsert | create | control |
+| `BackupShortTermRetentionPolicies_Get` | L2 | ✔ | `Microsoft.Sql/servers/databases/backupShortTermRetentionPolicies/read` | short_term_retention_policy:Read | none | control |
+| `BackupShortTermRetentionPolicies_ListByDatabase` | L2 | ✔ | `Microsoft.Sql/servers/databases/backupShortTermRetentionPolicies/read` | short_term_retention_policy:List | none | control |
+| `BackupShortTermRetentionPolicies_Update` | L2 | ✔ | `Microsoft.Sql/servers/databases/backupShortTermRetentionPolicies/write` | short_term_retention_policy:Update | update | control |
+| `DatabaseSecurityAlertPolicies_CreateOrUpdate` | L2 | ✔ | `Microsoft.Sql/servers/databases/securityAlertPolicies/write` | security_alert_policy:Upsert | none | control |
+| `DatabaseSecurityAlertPolicies_Get` | L2 | ✔ | `Microsoft.Sql/servers/databases/securityAlertPolicies/read` | security_alert_policy:Read | none | control |
+| `DatabaseSecurityAlertPolicies_ListByDatabase` | L2 | ✔ | `Microsoft.Sql/servers/databases/securityAlertPolicies/read` | security_alert_policy:List | none | control |
 | `Databases_CreateOrUpdate` | L2 | ✔ | `Microsoft.Sql/servers/databases/write` | database:Upsert | create | control |
 | `Databases_Delete` | L2 | ✔ | `Microsoft.Sql/servers/databases/delete` | database:Delete | delete | control |
 | `Databases_Export` | L0 | — | `Microsoft.Sql/servers/databases/export/action` | — | action | control |
@@ -6916,17 +6916,17 @@ Azure SQL servers, databases and their policies — `mcle-svc-azure-sql` — spe
 | `Databases_ListByElasticPool` | L0 | — | `Microsoft.Sql/servers/elasticPools/databases/read` | — | none | control |
 | `Databases_ListByServer` | L2 | ✔ | `Microsoft.Sql/servers/databases/read` | database:List | none | control |
 | `Databases_ListInaccessibleByServer` | L0 | — | `Microsoft.Sql/servers/inaccessibleDatabases/read` | — | none | control |
-| `Databases_Pause` | L1 | ✔ | `Microsoft.Sql/servers/databases/pause/action` | custom | action | control |
+| `Databases_Pause` | L2 | ✔ | `Microsoft.Sql/servers/databases/pause/action` | custom | action | control |
 | `Databases_Rename` | L0 | — | `Microsoft.Sql/servers/databases/move/action` | — | none | control |
-| `Databases_Resume` | L1 | ✔ | `Microsoft.Sql/servers/databases/resume/action` | custom | action | control |
+| `Databases_Resume` | L2 | ✔ | `Microsoft.Sql/servers/databases/resume/action` | custom | action | control |
 | `Databases_Update` | L2 | ✔ | `Microsoft.Sql/servers/databases/write` | database:Update | update | control |
 | `Databases_UpgradeDataWarehouse` | L0 | — | `Microsoft.Sql/servers/databases/upgradeDataWarehouse/action` | — | action | control |
-| `GeoBackupPolicies_CreateOrUpdate` | L1 | ✔ | `Microsoft.Sql/servers/databases/geoBackupPolicies/write` | geo_backup_policy:Upsert | none | control |
-| `GeoBackupPolicies_Get` | L1 | ✔ | `Microsoft.Sql/servers/databases/geoBackupPolicies/read` | geo_backup_policy:Read | none | control |
-| `GeoBackupPolicies_List` | L1 | ✔ | `Microsoft.Sql/servers/databases/geoBackupPolicies/read` | geo_backup_policy:List | none | control |
-| `LongTermRetentionPolicies_CreateOrUpdate` | L1 | ✔ | `Microsoft.Sql/servers/databases/backupLongTermRetentionPolicies/write` | long_term_retention_policy:Upsert | create | control |
-| `LongTermRetentionPolicies_Get` | L1 | ✔ | `Microsoft.Sql/servers/databases/backupLongTermRetentionPolicies/read` | long_term_retention_policy:Read | none | control |
-| `LongTermRetentionPolicies_ListByDatabase` | L1 | ✔ | `Microsoft.Sql/servers/databases/backupLongTermRetentionPolicies/read` | long_term_retention_policy:List | none | control |
+| `GeoBackupPolicies_CreateOrUpdate` | L2 | ✔ | `Microsoft.Sql/servers/databases/geoBackupPolicies/write` | geo_backup_policy:Upsert | none | control |
+| `GeoBackupPolicies_Get` | L2 | ✔ | `Microsoft.Sql/servers/databases/geoBackupPolicies/read` | geo_backup_policy:Read | none | control |
+| `GeoBackupPolicies_List` | L2 | ✔ | `Microsoft.Sql/servers/databases/geoBackupPolicies/read` | geo_backup_policy:List | none | control |
+| `LongTermRetentionPolicies_CreateOrUpdate` | L2 | ✔ | `Microsoft.Sql/servers/databases/backupLongTermRetentionPolicies/write` | long_term_retention_policy:Upsert | create | control |
+| `LongTermRetentionPolicies_Get` | L2 | ✔ | `Microsoft.Sql/servers/databases/backupLongTermRetentionPolicies/read` | long_term_retention_policy:Read | none | control |
+| `LongTermRetentionPolicies_ListByDatabase` | L2 | ✔ | `Microsoft.Sql/servers/databases/backupLongTermRetentionPolicies/read` | long_term_retention_policy:List | none | control |
 | `ReplicationLinks_CreateOrUpdate` | L0 | — | `Microsoft.Sql/servers/databases/replicationLinks/write` | — | create | control |
 | `ReplicationLinks_Delete` | L0 | — | `Microsoft.Sql/servers/databases/replicationLinks/delete` | — | delete | control |
 | `ReplicationLinks_Failover` | L0 | — | `Microsoft.Sql/servers/databases/replicationLinks/failover/action` | — | action | control |
@@ -6944,9 +6944,9 @@ Azure SQL servers, databases and their policies — `mcle-svc-azure-sql` — spe
 | `Servers_ListByResourceGroup` | L2 | ✔ | `Microsoft.Sql/servers/read` | server:List | none | control |
 | `Servers_RefreshStatus` | L0 | — | `Microsoft.Sql/servers/refreshExternalGovernanceStatus/action` | — | action | control |
 | `Servers_Update` | L2 | ✔ | `Microsoft.Sql/servers/write` | server:Update | update | control |
-| `TransparentDataEncryptions_CreateOrUpdate` | L1 | ✔ | `Microsoft.Sql/servers/databases/transparentDataEncryption/write` | transparent_data_encryption:Upsert | create | control |
-| `TransparentDataEncryptions_Get` | L1 | ✔ | `Microsoft.Sql/servers/databases/transparentDataEncryption/read` | transparent_data_encryption:Read | none | control |
-| `TransparentDataEncryptions_ListByDatabase` | L1 | ✔ | `Microsoft.Sql/servers/databases/transparentDataEncryption/read` | transparent_data_encryption:List | none | control |
+| `TransparentDataEncryptions_CreateOrUpdate` | L2 | ✔ | `Microsoft.Sql/servers/databases/transparentDataEncryption/write` | transparent_data_encryption:Upsert | create | control |
+| `TransparentDataEncryptions_Get` | L2 | ✔ | `Microsoft.Sql/servers/databases/transparentDataEncryption/read` | transparent_data_encryption:Read | none | control |
+| `TransparentDataEncryptions_ListByDatabase` | L2 | ✔ | `Microsoft.Sql/servers/databases/transparentDataEncryption/read` | transparent_data_encryption:List | none | control |
 | `TransparentDataEncryptions_Resume` | L0 | — | `Microsoft.Sql/servers/databases/transparentDataEncryption/resume/action` | — | action | control |
 | `TransparentDataEncryptions_Suspend` | L0 | — | `Microsoft.Sql/servers/databases/transparentDataEncryption/suspend/action` | — | action | control |
 

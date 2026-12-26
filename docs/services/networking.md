@@ -124,3 +124,20 @@ closes the sandbox's connections, and connections do not survive a restart. Gaps
   templates, AWS service integrations, API keys, route throttling and access logs.
 - Not implemented (501): import and export, models, custom domain names and VPC link calls.
 - Requests that carry neither a sandbox header nor a sandbox key use the default sandbox.
+
+## Azure Load Balancer
+
+The control plane behaves; **no traffic is forwarded** and no probe is sent.
+
+- Frontends, backend pools, probes, rules, outbound and inbound NAT rules are the same items
+  seen inside the load balancer and as child resources.
+- A reference to a child, public IP address or subnet that does not exist is refused, so a
+  child that is still referred to cannot be removed.
+- Public IP addresses name the frontend using them and cannot be deleted meanwhile. Pools and
+  NAT rules list the network interfaces that joined them; removing the child removes the
+  membership.
+- Two rules on one frontend cannot share a port and protocol. Entity tags change on every
+  write, and a stale `If-Match` is answered with 412.
+
+Not implemented: rule health, port mapping queries, IP-based migration and swapping public IPs.
+

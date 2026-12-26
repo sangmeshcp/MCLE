@@ -15,8 +15,8 @@ There is no single score. It would need weights for operations and services, and
 
 | Cloud | Services | Modelled | Functional | | SDK-tested | L3 | Terraform types |
 |---|---|---|---|---|---|---|---|
-| AWS | 55 | 4400 | 1339 | 30% | 1334 | 0 | 146 |
-| Azure | 44 | 2250 | 726 | 32% | 726 | 0 | 63 |
+| AWS | 55 | 4400 | 1361 | 30% | 1356 | 0 | 149 |
+| Azure | 44 | 2250 | 795 | 35% | 795 | 0 | 66 |
 | Google Cloud | 41 | 2931 | 669 | 22% | 661 | 0 | 64 |
 | Oracle Cloud | 30 | 506 | 500 | 98% | 500 | 0 | 60 |
 | IBM Cloud | 28 | 457 | 413 | 90% | 413 | 0 | 52 |
@@ -51,12 +51,12 @@ CI builds a release binary for every change and fails if one of these is missed,
 | CloudWatch | 59 | 15 | 25% | 15 | 1 |
 | Cognito identity pools | 23 | 9 | 39% | 9 | 1 |
 | Cognito user pools | 169 | 69 | 40% | 69 | 3 |
-| DynamoDB Accelerator | 21 | 20 | 95% | 20 | 1 |
+| DynamoDB Accelerator | 21 | 21 | 100% | 21 | 1 |
 | DynamoDB | 62 | 22 | 35% | 22 | 1 |
 | DynamoDB Streams | 4 | 4 | 100% | 4 | 0 |
 | EC2 | 869 | 76 | 8% | 76 | 19 |
 | Elastic Container Registry | 62 | 22 | 35% | 22 | 2 |
-| Elastic Container Service | 89 | 18 | 20% | 18 | 2 |
+| Elastic Container Service | 89 | 29 | 32% | 29 | 4 |
 | Elastic Kubernetes Service | 70 | 41 | 58% | 41 | 5 |
 | ElastiCache | 77 | 36 | 46% | 36 | 7 |
 | Elastic Load Balancing v2 | 51 | 23 | 45% | 23 | 3 |
@@ -76,7 +76,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | OpenSearch Service domain endpoints | 7 | 7 | 100% | 7 | 0 |
 | Organizations | 64 | 37 | 57% | 37 | 0 |
 | EventBridge Pipes | 10 | 10 | 100% | 10 | 1 |
-| RDS | 193 | 39 | 20% | 39 | 3 |
+| RDS | 193 | 49 | 25% | 49 | 4 |
 | Route 53 | 83 | 10 | 12% | 10 | 2 |
 | S3 | 115 | 69 | 60% | 69 | 15 |
 | S3 Control | 97 | 3 | 3% | 3 | 0 |
@@ -101,12 +101,12 @@ CI builds a release binary for every change and fails if one of these is missed,
 | App Configuration stores (control plane) | 29 | 17 | 58% | 17 | 0 |
 | Application Insights components (control plane) | 21 | 14 | 66% | 14 | 2 |
 | Application Insights telemetry ingestion (data plane) | 2 | 1 | 50% | 1 | 0 |
-| Resource Manager (generic ARM) | 103 | 25 | 24% | 25 | 25 |
+| Resource Manager (generic ARM) | 103 | 26 | 25% | 26 | 25 |
 | Authorization (RBAC role assignments and definitions) | 25 | 17 | 68% | 17 | 3 |
 | Blob storage (data plane) | 73 | 21 | 28% | 21 | 1 |
 | Cognitive Services accounts (control plane) | 99 | 15 | 15% | 15 | 2 |
 | Communication Services and Email Communication Services (control plane) | 23 | 20 | 86% | 20 | 2 |
-| Azure virtual machines and managed disks (control plane) | 38 | 0 | 0% | 0 | 1 |
+| Azure virtual machines and managed disks (control plane) | 38 | 27 | 71% | 27 | 3 |
 | Consumption budgets | 29 | 0 | 0% | 0 | 1 |
 | Container Apps and managed environments (control plane) | 46 | 25 | 54% | 25 | 1 |
 | Container Instances | 21 | 20 | 95% | 20 | 0 |
@@ -123,7 +123,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Microsoft Graph (app registrations, users and groups) | 29 | 29 | 100% | 29 | 0 |
 | Key Vault vaults (control plane) | 48 | 11 | 22% | 11 | 2 |
 | Key Vault secrets, keys and certificate contacts (data plane) | 65 | 36 | 55% | 36 | 2 |
-| Azure Load Balancer (control plane) | 27 | 0 | 0% | 0 | 1 |
+| Azure Load Balancer (control plane) | 27 | 23 | 85% | 23 | 2 |
 | Log Analytics workspaces (control plane) | 84 | 14 | 16% | 14 | 2 |
 | Log Analytics query (data plane) | 7 | 3 | 42% | 3 | 0 |
 | Managed identity (IMDS and App Service) | 2 | 2 | 100% | 2 | 0 |
@@ -136,7 +136,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Queue storage (data plane) | 16 | 15 | 93% | 15 | 0 |
 | Azure Cache for Redis (control plane) | 41 | 16 | 39% | 16 | 1 |
 | Service Bus (namespaces, queues, topics, subscriptions) | 70 | 41 | 58% | 41 | 4 |
-| Azure SQL servers, databases and their policies | 49 | 12 | 24% | 12 | 2 |
+| Azure SQL servers, databases and their policies | 49 | 30 | 61% | 30 | 2 |
 | Storage accounts and blob containers (control plane) | 116 | 29 | 25% | 29 | 5 |
 | Table storage (data plane) | 14 | 13 | 92% | 13 | 0 |
 | Azure App Service web and function apps (control plane) | 459 | 41 | 8% | 41 | 2 |

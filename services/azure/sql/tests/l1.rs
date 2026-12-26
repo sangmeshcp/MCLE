@@ -46,8 +46,12 @@ async fn databases_and_policies() {
             .json()["value"][0]["name"],
         "db1"
     );
+    // Only data warehouse databases can be paused.
+    let dw = format!("{SRV}/databases/dw");
+    let made = json!({"location": "eastus", "sku": {"name": "DW100c"}});
+    assert_eq!(call(&s, "PUT", &dw, made).await.status, 201);
     for (action, status) in [("pause", "Paused"), ("resume", "Online")] {
-        let r = call(&s, "POST", &format!("{db}/{action}"), Value::Null).await;
+        let r = call(&s, "POST", &format!("{dw}/{action}"), Value::Null).await;
         assert_eq!(r.json()["properties"]["status"], status);
     }
 
