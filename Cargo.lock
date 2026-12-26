@@ -4260,6 +4260,7 @@ dependencies = [
  "bytes",
  "mcle-cloud-ibm",
  "mcle-engine-compute",
+ "mcle-engine-pubsub",
  "mcle-runtime",
  "mcle-sdk",
  "mcle-testkit",

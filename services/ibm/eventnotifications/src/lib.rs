@@ -36,12 +36,14 @@ const TYPES: [&str; 10] = [
 pub struct EventNotifications {
     records: Records,
     pusher: Pusher,
+    host: Host,
 }
 
 pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
     Arc::new(EventNotifications {
         records: Records::new(host),
         pusher: Pusher::new(host, "eventnotifications"),
+        host: host.clone(),
     })
 }
 

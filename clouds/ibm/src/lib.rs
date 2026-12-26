@@ -103,10 +103,10 @@ pub fn api_host(head: &RequestHead) -> Option<&str> {
     }
     host.split('.').find(|l| {
         // `tags.` is Global Tagging's host prefix, `ingest`/`ingress` are those of the
-        // Monitoring and Logs ingestion endpoints.
+        // Monitoring and Logs ingestion endpoints (`prws` of Monitoring's remote write).
         !matches!(
             *l,
-            "api" | "private" | "direct" | "public" | "tags" | "ingest" | "ingress"
+            "api" | "private" | "direct" | "public" | "tags" | "ingest" | "ingress" | "prws"
         ) && !is_region(l)
             && !(l.len() == 36 && l.matches('-').count() == 4)
     })
@@ -579,6 +579,7 @@ mod tests {
                 "logs",
             ),
             ("ingest.us-south.monitoring.cloud.ibm.com", "monitoring"),
+            ("ingest.prws.us-south.monitoring.cloud.ibm.com", "monitoring"),
             ("api.metadata.cloud.ibm.com", "metadata"),
         ] {
             assert_eq!(hint(host).as_deref(), Some(service), "{host}");

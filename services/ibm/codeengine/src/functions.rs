@@ -6,6 +6,7 @@ use mcle_cloud_ibm::records::{self, conflict, Kind};
 use mcle_runtime::{Flavor, Functions, Invocation};
 use mcle_sdk::{Body, CloudError, OpInput, OpOutput, RequestContext};
 use serde_json::{json, Map, Value};
+use std::sync::Arc;
 use std::collections::BTreeMap;
 use std::time::Duration;
 
@@ -161,6 +162,36 @@ impl CodeEngine {
                         .is_some_and(|p| p.starts_with(short))
             })
             .ok_or_else(|| not_found("Function", name))
+    }
+
+    /// Invokes the function at `message.host` with a JSON body, without waiting for it.
+    pub(crate) fn invoke_detached(
+        self: Arc<Self>,
+        ctx: &RequestContext,
+        message: &Value,
+    ) -> Result<(), CloudError> {
+        let host = message["host"].as_str().unwrap_or_default().to_string();
+        self.by_host(ctx, &host)?;
+        let text = message["body"].as_str().unwrap_or_default().to_string();
+        let input = OpInput {
+            method: "POST".into(),
+            path: "/".into(),
+            query: Vec::new(),
+            path_params: Vec::new(),
+            headers: vec![("content-type".into(), "application/json".into())],
+            body: serde_json::from_str(&text).unwrap_or(Value::Null),
+            raw: Bytes::from(text),
+        };
+        let ctx = ctx.clone();
+        let Ok(runtime) = tokio::runtime::Handle::try_current() else {
+            return Ok(());
+        };
+        runtime.spawn(async move {
+            if let Err(e) = self.invoke(&ctx, &input, &host).await {
+                tracing::warn!("function {host}: {}", e.message);
+            }
+        });
+        Ok(())
     }
 
     pub(crate) async fn invoke(

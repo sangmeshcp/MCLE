@@ -170,7 +170,8 @@ nowhere.
 - **External servers.** Set `MCLE_EXTERNAL_POSTGRES_URL`, `MCLE_EXTERNAL_MYSQL_URL`,
   `MCLE_EXTERNAL_SQLSERVER_URL`, `MCLE_EXTERNAL_REDIS_URL` or `MCLE_EXTERNAL_MEMCACHED_URL`
   to `scheme://user:password@host:port/database`. Every created server of that engine
-  returns this endpoint. Databases and users are not created on external servers.
+  returns this endpoint. Databases and users are not created on external servers, and IBM
+  Cloud Databases credentials name the database of your URL.
 - **Sidecars.** `mcle start --sidecars docker` (or `MCLE_SIDECARS=docker`; `podman` works
   too) starts one container per created server and removes it when the server is deleted
   or MCLE stops. Containers left by a MCLE process that died are removed at the next start.
