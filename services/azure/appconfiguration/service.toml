@@ -21,7 +21,7 @@ plane = "control"
 
 [crud.resources.store]
 type = "Microsoft.AppConfiguration/configurationStores"
-defaults = '{"sku":{"name":"standard"},"properties":{"provisioningState":"Succeeded","publicNetworkAccess":"Enabled","disableLocalAuth":false,"softDeleteRetentionInDays":7,"enablePurgeProtection":false,"dataPlaneProxy":{"authenticationMode":"Local","privateLinkDelegation":"Disabled"},"encryption":{"keyVaultProperties":null}}}'
+defaults = '{"sku":{"name":"standard"},"properties":{"provisioningState":"Succeeded","disableLocalAuth":false,"softDeleteRetentionInDays":7,"enablePurgeProtection":false,"dataPlaneProxy":{"authenticationMode":"Local","privateLinkDelegation":"Disabled"}}}'
 
 [crud.resources.replica]
 type = "Microsoft.AppConfiguration/configurationStores/replicas"
@@ -32,7 +32,10 @@ defaults = '{"properties":{"provisioningState":"Succeeded"}}'
 [ops.ConfigurationStores_Create]
 crud = "store:upsert"
 level = "L2"
-# Stores are not soft-deleted here, so there is never one to recover.
+# Stores are not soft-deleted here: there is never one to recover, and a deletion is already a purge.
+[ops.ConfigurationStores_PurgeDeleted]
+custom = true
+level = "L1"
 [ops.ConfigurationStores_GetDeleted]
 custom = true
 level = "L1"

@@ -542,6 +542,22 @@ impl Tables {
             | "Table_SetAccessPolicy" => {
                 (input.param("table").unwrap_or_default().to_string(), None)
             }
+            // `GET /Tables('name')`: asks whether one table exists.
+            "Table_QueryEntityWithPartitionAndRowKey"
+                if input
+                    .param("entity")
+                    .is_some_and(|e| e.starts_with("Tables('")) =>
+            {
+                let name = input.param("entity").unwrap_or_default();
+                let name = name.trim_start_matches("Tables('").trim_end_matches("')");
+                let Some(record) = self.table(sb, &account, name) else {
+                    return Err(table_not_found());
+                };
+                return Ok(json_out(
+                    200,
+                    &json!({"TableName": record.doc["TableName"]}),
+                ));
+            }
             _ => parse_entity_path(input.param("entity").unwrap_or_default())
                 .ok_or_else(|| bad("The entity key in the request URI is not valid."))?,
         };

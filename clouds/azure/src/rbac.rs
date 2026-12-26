@@ -163,20 +163,6 @@ const BUILT_IN: &[BuiltIn] = &[
         &["Microsoft.Storage/storageAccounts/tableServices/tables/entities/read"],
     ),
     (
-        "Monitoring Metrics Publisher",
-        "3913510d-42f4-4e42-8a64-420c390055eb",
-        &[
-            "Microsoft.Insights/register/action",
-            "Microsoft.Support/*",
-            "Microsoft.Resources/subscriptions/resourceGroups/read",
-        ],
-        &[],
-        &[
-            "Microsoft.Insights/Metrics/Write",
-            "Microsoft.Insights/Telemetry/Write",
-        ],
-    ),
-    (
         "Cognitive Services OpenAI User",
         "5e0bd9bd-7b93-4f28-af87-19fc36ad61bd",
         &["Microsoft.CognitiveServices/*/read"],
@@ -379,7 +365,19 @@ impl AuthzEvaluator for AzureEvaluator {
             return crate::apps::evaluate(&self.host, &sb, &req.principal, needed);
         }
         let service = req.context.get("mcle:service").map(String::as_str);
-        if req.principal.kind == "anonymous" && matches!(service, Some("blob" | "queue")) {
+        if req.principal.kind == crate::NO_CREDENTIAL {
+            return Decision::Allow {
+                matched: vec!["no credential (RBAC does not apply)".into()],
+            };
+        }
+        // Publishing credentials deploy to their own site; the service checks which.
+        if req.principal.kind == crate::PUBLISHING && service == Some("functions") {
+            return Decision::Allow {
+                matched: vec!["publishing credentials (RBAC does not apply)".into()],
+            };
+        }
+        if req.principal.kind == "anonymous" && matches!(service, Some("blob" | "queue" | "tables"))
+        {
             return Decision::Allow {
                 matched: vec!["shared key or SAS (RBAC does not apply)".into()],
             };
@@ -534,10 +532,14 @@ impl AzureEvaluator {
             _ => return Vec::new(),
         };
         let suffix = format!("/{provider}/{}", account.to_ascii_lowercase());
-        let path: Vec<&str> = path
+        let mut path: Vec<&str> = path
             .split('/')
             .filter(|s| !s.is_empty() && *s != "*")
             .collect();
+        // `table(PartitionKey='p',RowKey='r')` is an entity of `table`.
+        if let (Some(first), true) = (path.first_mut(), inner.starts_with("tableServices")) {
+            *first = first.split('(').next().unwrap_or(first);
+        }
         let tail = match (path.is_empty(), inner) {
             (true, _) => String::new(),
             (false, "") => format!("/{}", path.join("/")),

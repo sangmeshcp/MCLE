@@ -276,6 +276,9 @@ impl ServiceFacade for AzureFunctions {
             }
             return self.invoke(ctx, &site, &input).await;
         }
+        if ctx.principal.kind == mcle_cloud_azure::PUBLISHING {
+            check_publishing_password(&site, &input)?;
+        }
         match meta.name {
             "Kudu_ZipDeploy" | "Kudu_Publish" => self.deploy(ctx, &site, &input),
             "Kudu_ListDeployments" | "Kudu_ListDeploymentsUnprefixed" => {
@@ -303,6 +306,20 @@ impl ServiceFacade for AzureFunctions {
             _ => Err(not_found("Not found.")),
         }
     }
+}
+
+/// The password `WebApps_ListPublishingCredentials` gives for this site.
+fn check_publishing_password(site: &CrudRecord, input: &OpInput) -> Result<(), CloudError> {
+    let password = mcle_cloud_azure::sas::key(&site.id.to_ascii_lowercase(), 5);
+    let expected = B64.encode(format!("${}:{password}", site.name));
+    let given = input.header("authorization").unwrap_or_default();
+    if given.strip_prefix("Basic ") == Some(expected.as_str()) {
+        return Ok(());
+    }
+    Err(CloudError::new(
+        mcle_sdk::error::ErrorKind::Unauthenticated,
+        "The publishing credentials are not valid for this site.",
+    ))
 }
 
 impl AzureFunctions {
