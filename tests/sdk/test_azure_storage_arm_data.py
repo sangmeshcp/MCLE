@@ -36,6 +36,12 @@ def arm(url):
     return dict(base_url=url, authentication_policy=_Bearer())
 
 
+def account_key(storage):
+    listed = storage.storage_accounts.list_keys(RG, ACCOUNT)
+    # Older SDKs name the field `keys`.
+    return (getattr(listed, "keys_property", None) or listed.keys)[0].value
+
+
 @pytest.fixture
 def storage(mcle):
     ResourceManagementClient(_Unused(), SUB, **arm(mcle)).resource_groups.create_or_update(RG, {"location": "eastus"})
@@ -48,7 +54,7 @@ def storage(mcle):
 def test_queues(storage, mcle):
     made = storage.queue.create(RG, ACCOUNT, "jobs", {"properties": {"metadata": {"team": "a"}}})
     assert made.id.endswith("/queueServices/default/queues/jobs") and made.metadata == {"team": "a"}
-    key = storage.storage_accounts.list_keys(RG, ACCOUNT).keys_property[0].value
+    key = account_key(storage)
     data = QueueClient(f"http://{ACCOUNT}.queue.core.windows.net", "jobs",
                        credential={"account_name": ACCOUNT, "account_key": key}, proxies={"http": mcle})
     data.send_message("hello")
@@ -63,7 +69,7 @@ def test_queues(storage, mcle):
 def test_tables(storage, mcle):
     made = storage.table.create(RG, ACCOUNT, "orders")
     assert made.table_name == "orders" and made.id.endswith("/tableServices/default/tables/orders")
-    key = storage.storage_accounts.list_keys(RG, ACCOUNT).keys_property[0].value
+    key = account_key(storage)
     data = TableClient(f"http://{ACCOUNT}.table.core.windows.net", "orders",
                        credential=AzureNamedKeyCredential(ACCOUNT, key), proxies={"http": mcle})
     data.create_entity({"PartitionKey": "p", "RowKey": "1", "item": "coffee"})
