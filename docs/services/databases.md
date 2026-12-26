@@ -337,6 +337,13 @@ on the project, because MCLE does not parse which tables it names. A statement o
 single `SELECT` or `WITH`, or a job with a destination table, also needs
 `tables.updateData`, `create` and `delete`.
 
+**Bigtable administration.** Instances, clusters, tables, app profiles, backups, restore and
+IAM policies need no engine. A data call naming an app profile the instance lacks fails, and one
+that does not allow single-row transactions refuses them; routing and priority otherwise have no
+effect. A backup holds the table's schema only (6 hours to 90 days), so creating, copying and
+restoring backups is refused while the data emulator is in use. Authorized views, materialized
+and logical views, schema bundles, table undelete and hot tablets are not implemented.
+
 **Spanner backups.** `backups.create`, `copy` and `databases.restore` work without an emulator
 and carry the database's schema, which is then all there is. While an emulator is configured,
 creating a backup and restoring are refused, because the rows could not come along.

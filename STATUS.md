@@ -112,7 +112,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Vertex AI (publisher models)](#gcp-aiplatform) | T1 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
 | gcp | [Artifact Registry](#gcp-artifactregistry) | T0 | custom | 76 | 55 | 0 | 21 | 0 | 76/76 |
 | gcp | [BigQuery](#gcp-bigquery) | T1 | custom | 50 | 26 | 3 | 21 | 0 | 50/50 |
-| gcp | [Bigtable](#gcp-bigtable) | T1 | custom | 90 | 54 | 18 | 18 | 0 | 90/90 |
+| gcp | [Bigtable](#gcp-bigtable) | T1 | custom | 90 | 39 | 0 | 51 | 0 | 90/90 |
 | gcp | [Cloud Functions](#gcp-cloudfunctions) | T0 | custom | 32 | 11 | 0 | 21 | 0 | 32/32 |
 | gcp | [Cloud KMS](#gcp-cloudkms) | T0 | custom | 87 | 55 | 0 | 32 | 0 | 87/87 |
 | gcp | [Resource Manager (projects and project IAM policy)](#gcp-cloudresourcemanager) | T0 | custom | 42 | 34 | 0 | 8 | 0 | 42/42 |
@@ -7717,37 +7717,37 @@ Bigtable — `mcle-svc-gcp-bigtable` — spec `specs/gcp/api/bigtableadmin.v2.js
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `operations.get` | L1 | ✔ | `bigtable.operations.get` | custom | action | control |
+| `operations.get` | L2 | ✔ | `bigtable.operations.get` | custom | action | control |
 | `operations.projects.operations.list` | L0 | — | `bigtableadmin.operations.list` | — | none | control |
-| `projects.instances.appProfiles.create` | L0 | — | `bigtableadmin.appProfiles.create` | — | none | control |
-| `projects.instances.appProfiles.delete` | L0 | — | `bigtableadmin.appProfiles.delete` | — | none | control |
-| `projects.instances.appProfiles.get` | L0 | — | `bigtableadmin.appProfiles.get` | — | none | control |
-| `projects.instances.appProfiles.list` | L0 | — | `bigtableadmin.appProfiles.list` | — | none | control |
-| `projects.instances.appProfiles.patch` | L0 | — | `bigtableadmin.appProfiles.update` | — | update | control |
-| `projects.instances.clusters.backups.copy` | L0 | — | `bigtableadmin.backups.copy` | — | action | control |
-| `projects.instances.clusters.backups.create` | L0 | — | `bigtableadmin.backups.create` | — | create | control |
-| `projects.instances.clusters.backups.delete` | L0 | — | `bigtableadmin.backups.delete` | — | none | control |
-| `projects.instances.clusters.backups.get` | L0 | — | `bigtableadmin.backups.get` | — | none | control |
-| `projects.instances.clusters.backups.getIamPolicy` | L0 | — | `bigtableadmin.backups.getIamPolicy` | — | none | control |
-| `projects.instances.clusters.backups.list` | L0 | — | `bigtableadmin.backups.list` | — | none | control |
-| `projects.instances.clusters.backups.patch` | L0 | — | `bigtableadmin.backups.update` | — | none | control |
-| `projects.instances.clusters.backups.setIamPolicy` | L0 | — | `bigtableadmin.backups.setIamPolicy` | — | none | control |
-| `projects.instances.clusters.backups.testIamPermissions` | L0 | — | `bigtableadmin.backups.testIamPermissions` | — | none | control |
-| `projects.instances.clusters.create` | L1 | ✔ | `bigtable.clusters.create` | custom | create | control |
-| `projects.instances.clusters.delete` | L1 | ✔ | `bigtable.clusters.delete` | custom | none | control |
+| `projects.instances.appProfiles.create` | L2 | ✔ | `bigtable.appProfiles.create` | custom | none | control |
+| `projects.instances.appProfiles.delete` | L2 | ✔ | `bigtable.appProfiles.delete` | custom | none | control |
+| `projects.instances.appProfiles.get` | L2 | ✔ | `bigtable.appProfiles.get` | custom | none | control |
+| `projects.instances.appProfiles.list` | L2 | ✔ | `bigtable.appProfiles.list` | custom | none | control |
+| `projects.instances.appProfiles.patch` | L2 | ✔ | `bigtable.appProfiles.update` | custom | update | control |
+| `projects.instances.clusters.backups.copy` | L2 | ✔ | `bigtable.backups.create` | custom | action | control |
+| `projects.instances.clusters.backups.create` | L2 | ✔ | `bigtable.backups.create` | custom | create | control |
+| `projects.instances.clusters.backups.delete` | L2 | ✔ | `bigtable.backups.delete` | custom | none | control |
+| `projects.instances.clusters.backups.get` | L2 | ✔ | `bigtable.backups.get` | custom | none | control |
+| `projects.instances.clusters.backups.getIamPolicy` | L2 | ✔ | `bigtable.backups.getIamPolicy` | custom | none | control |
+| `projects.instances.clusters.backups.list` | L2 | ✔ | `bigtable.backups.list` | custom | none | control |
+| `projects.instances.clusters.backups.patch` | L2 | ✔ | `bigtable.backups.update` | custom | none | control |
+| `projects.instances.clusters.backups.setIamPolicy` | L2 | ✔ | `bigtable.backups.setIamPolicy` | custom | none | control |
+| `projects.instances.clusters.backups.testIamPermissions` | L2 | ✔ | `none:testIamPermissions` | custom | none | control |
+| `projects.instances.clusters.create` | L2 | ✔ | `bigtable.clusters.create` | custom | create | control |
+| `projects.instances.clusters.delete` | L2 | ✔ | `bigtable.clusters.delete` | custom | none | control |
 | `projects.instances.clusters.get` | L2 | ✔ | `bigtable.clusters.get` | custom | none | control |
 | `projects.instances.clusters.getMemoryLayer` | L0 | — | `bigtableadmin.clusters.getMemoryLayer` | — | none | control |
 | `projects.instances.clusters.hotTablets.list` | L0 | — | `bigtableadmin.hotTablets.list` | — | none | control |
 | `projects.instances.clusters.list` | L2 | ✔ | `bigtable.clusters.list` | custom | none | control |
 | `projects.instances.clusters.memoryLayers.list` | L0 | — | `bigtableadmin.memoryLayers.list` | — | none | control |
-| `projects.instances.clusters.partialUpdateCluster` | L1 | ✔ | `bigtable.clusters.update` | custom | action | control |
-| `projects.instances.clusters.update` | L1 | ✔ | `bigtable.clusters.update` | custom | update | control |
+| `projects.instances.clusters.partialUpdateCluster` | L2 | ✔ | `bigtable.clusters.update` | custom | action | control |
+| `projects.instances.clusters.update` | L2 | ✔ | `bigtable.clusters.update` | custom | update | control |
 | `projects.instances.clusters.updateMemoryLayer` | L0 | — | `bigtableadmin.clusters.updateMemoryLayer` | — | action | control |
 | `projects.instances.clusters.updateNodeScalingFactor` | L0 | — | `bigtableadmin.clusters.updateNodeScalingFactor` | — | action | control |
 | `projects.instances.create` | L2 | ✔ | `bigtable.instances.create` | custom | create | control |
 | `projects.instances.delete` | L2 | ✔ | `bigtable.instances.delete` | custom | none | control |
 | `projects.instances.get` | L2 | ✔ | `bigtable.instances.get` | custom | none | control |
-| `projects.instances.getIamPolicy` | L1 | ✔ | `bigtable.instances.getIamPolicy` | custom | none | control |
+| `projects.instances.getIamPolicy` | L2 | ✔ | `bigtable.instances.getIamPolicy` | custom | none | control |
 | `projects.instances.list` | L2 | ✔ | `bigtable.instances.list` | custom | none | control |
 | `projects.instances.logicalViews.create` | L0 | — | `bigtableadmin.logicalViews.create` | — | create | control |
 | `projects.instances.logicalViews.delete` | L0 | — | `bigtableadmin.logicalViews.delete` | — | none | control |
@@ -7765,8 +7765,8 @@ Bigtable — `mcle-svc-gcp-bigtable` — spec `specs/gcp/api/bigtableadmin.v2.js
 | `projects.instances.materializedViews.patch` | L0 | — | `bigtableadmin.materializedViews.update` | — | update | control |
 | `projects.instances.materializedViews.setIamPolicy` | L0 | — | `bigtableadmin.materializedViews.setIamPolicy` | — | none | control |
 | `projects.instances.materializedViews.testIamPermissions` | L0 | — | `bigtableadmin.materializedViews.testIamPermissions` | — | none | control |
-| `projects.instances.partialUpdateInstance` | L1 | ✔ | `bigtable.instances.update` | custom | action | control |
-| `projects.instances.setIamPolicy` | L1 | ✔ | `bigtable.instances.setIamPolicy` | custom | none | control |
+| `projects.instances.partialUpdateInstance` | L2 | ✔ | `bigtable.instances.update` | custom | action | control |
+| `projects.instances.setIamPolicy` | L2 | ✔ | `bigtable.instances.setIamPolicy` | custom | none | control |
 | `projects.instances.tables.authorizedViews.create` | L0 | — | `bigtableadmin.authorizedViews.create` | — | create | control |
 | `projects.instances.tables.authorizedViews.delete` | L0 | — | `bigtableadmin.authorizedViews.delete` | — | none | control |
 | `projects.instances.tables.authorizedViews.get` | L0 | — | `bigtableadmin.authorizedViews.get` | — | none | control |
@@ -7776,22 +7776,22 @@ Bigtable — `mcle-svc-gcp-bigtable` — spec `specs/gcp/api/bigtableadmin.v2.js
 | `projects.instances.tables.authorizedViews.setIamPolicy` | L0 | — | `bigtableadmin.authorizedViews.setIamPolicy` | — | none | control |
 | `projects.instances.tables.authorizedViews.testIamPermissions` | L0 | — | `bigtableadmin.authorizedViews.testIamPermissions` | — | none | control |
 | `projects.instances.tables.checkAndMutateRow` | L2 | ✔ | `bigtable.tables.mutateRows` | custom | none | data |
-| `projects.instances.tables.checkConsistency` | L1 | ✔ | `bigtable.tables.checkConsistency` | custom | none | control |
+| `projects.instances.tables.checkConsistency` | L2 | ✔ | `bigtable.tables.checkConsistency` | custom | none | control |
 | `projects.instances.tables.create` | L2 | ✔ | `bigtable.tables.create` | custom | none | control |
 | `projects.instances.tables.delete` | L2 | ✔ | `bigtable.tables.delete` | custom | none | control |
 | `projects.instances.tables.dropRowRange` | L2 | ✔ | `bigtable.tables.mutateRows` | custom | none | control |
-| `projects.instances.tables.generateConsistencyToken` | L1 | ✔ | `bigtable.tables.checkConsistency` | custom | none | control |
+| `projects.instances.tables.generateConsistencyToken` | L2 | ✔ | `bigtable.tables.checkConsistency` | custom | none | control |
 | `projects.instances.tables.get` | L2 | ✔ | `bigtable.tables.get` | custom | none | control |
-| `projects.instances.tables.getIamPolicy` | L1 | ✔ | `bigtable.tables.getIamPolicy` | custom | none | control |
+| `projects.instances.tables.getIamPolicy` | L2 | ✔ | `bigtable.tables.getIamPolicy` | custom | none | control |
 | `projects.instances.tables.list` | L2 | ✔ | `bigtable.tables.list` | custom | none | control |
 | `projects.instances.tables.modifyColumnFamilies` | L2 | ✔ | `bigtable.tables.update` | custom | none | control |
 | `projects.instances.tables.mutateRow` | L2 | ✔ | `bigtable.tables.mutateRows` | custom | none | data |
 | `projects.instances.tables.mutateRows` | L2 | ✔ | `bigtable.tables.mutateRows` | custom | none | data |
-| `projects.instances.tables.patch` | L1 | ✔ | `bigtable.tables.update` | custom | update | control |
-| `projects.instances.tables.pingAndWarm` | L1 | ✔ | `none:pingAndWarm` | custom | none | data |
+| `projects.instances.tables.patch` | L2 | ✔ | `bigtable.tables.update` | custom | update | control |
+| `projects.instances.tables.pingAndWarm` | L2 | ✔ | `none:pingAndWarm` | custom | none | data |
 | `projects.instances.tables.readModifyWriteRow` | L2 | ✔ | `bigtable.tables.mutateRows` | custom | none | data |
 | `projects.instances.tables.readRows` | L2 | ✔ | `bigtable.tables.readRows` | custom | none | data |
-| `projects.instances.tables.restore` | L0 | — | `bigtableadmin.tables.restore` | — | action | control |
+| `projects.instances.tables.restore` | L2 | ✔ | `bigtable.tables.create` | custom | action | control |
 | `projects.instances.tables.sampleRowKeys` | L2 | ✔ | `bigtable.tables.sampleRowKeys` | custom | none | data |
 | `projects.instances.tables.schemaBundles.create` | L0 | — | `bigtableadmin.schemaBundles.create` | — | create | control |
 | `projects.instances.tables.schemaBundles.delete` | L0 | — | `bigtableadmin.schemaBundles.delete` | — | none | control |
@@ -7801,12 +7801,12 @@ Bigtable — `mcle-svc-gcp-bigtable` — spec `specs/gcp/api/bigtableadmin.v2.js
 | `projects.instances.tables.schemaBundles.patch` | L0 | — | `bigtableadmin.schemaBundles.update` | — | update | control |
 | `projects.instances.tables.schemaBundles.setIamPolicy` | L0 | — | `bigtableadmin.schemaBundles.setIamPolicy` | — | none | control |
 | `projects.instances.tables.schemaBundles.testIamPermissions` | L0 | — | `bigtableadmin.schemaBundles.testIamPermissions` | — | none | control |
-| `projects.instances.tables.setIamPolicy` | L1 | ✔ | `bigtable.tables.setIamPolicy` | custom | none | control |
-| `projects.instances.tables.testIamPermissions` | L1 | ✔ | `none:testIamPermissions` | custom | none | control |
+| `projects.instances.tables.setIamPolicy` | L2 | ✔ | `bigtable.tables.setIamPolicy` | custom | none | control |
+| `projects.instances.tables.testIamPermissions` | L2 | ✔ | `none:testIamPermissions` | custom | none | control |
 | `projects.instances.tables.undelete` | L0 | — | `bigtableadmin.tables.undelete` | — | action | control |
-| `projects.instances.testIamPermissions` | L1 | ✔ | `none:testIamPermissions` | custom | none | control |
-| `projects.instances.update` | L1 | ✔ | `bigtable.instances.update` | custom | none | control |
-| `projects.locations.list` | L1 | ✔ | `bigtable.locations.list` | custom | none | control |
+| `projects.instances.testIamPermissions` | L2 | ✔ | `none:testIamPermissions` | custom | none | control |
+| `projects.instances.update` | L2 | ✔ | `bigtable.instances.update` | custom | none | control |
+| `projects.locations.list` | L2 | ✔ | `bigtable.locations.list` | custom | none | control |
 
 ### gcp-cloudfunctions
 

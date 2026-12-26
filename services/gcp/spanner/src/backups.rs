@@ -2,8 +2,9 @@
 //! database. With one, MCLE cannot copy the rows out, so it refuses rather than lose them.
 
 use crate::admin::{instance_of, strings, DATABASE, DATABASE_TYPES, DDL};
-use crate::{invalid, lists, Spanner};
+use crate::{invalid, Spanner};
 use mcle_cloud_gcp::emulator::{exists, update_mask};
+use mcle_cloud_gcp::lists;
 use mcle_sdk::error::ErrorKind;
 use mcle_sdk::{CloudError, OpInput, OpOutput, RequestContext, SandboxId};
 use serde_json::{json, Value};

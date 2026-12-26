@@ -33,6 +33,14 @@ Left at L0 or L1:
 - Backup schedules, instance partitions, database roles and custom instance configurations stay
   at L0: nothing would run or enforce them.
 
+## Bigtable
+
+- Backups follow Spanner: schema only, refused while the engine holds rows.
+- App profiles act only where MCLE can: unknown names and disallowed transactions are refused.
+- [VERIFY] backup expiry limits (6 hours to 90 days), that a `default` profile cannot be deleted,
+  and that `bigtable.backups.read` is what copying asks of the source. `ignoreWarnings` is
+  accepted and never required, as MCLE raises no warnings.
+
 [VERIFY] The token endpoint's messages for disabled accounts and keys, the status of
 `generateAccessToken` for a disabled account, the permission `keys.upload` needs
 (`iam.serviceAccountKeys.create` here), and the refusal codes of repeated role and pool

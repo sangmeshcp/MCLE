@@ -8,6 +8,8 @@ owners = ["@mcle/gcp"]
 facade = "custom"
 signing_name = "bigtableadmin"
 known_gaps = [
+    "Backups hold a table's schema only; they are refused while the data emulator is in use",
+    "App profiles are checked on data calls, but routing and priority have no effect: there is one copy of the data",
     "Data operations need the Bigtable emulator (`--sidecars` or `MCLE_EXTERNAL_BIGTABLE_URL`); without one they answer `UNIMPLEMENTED`",
     "Rows are held by the emulator in memory and are lost when it or MCLE restarts",
     "Backups, app profiles, authorized and materialized views, change streams and GoogleSQL queries are not implemented",
@@ -42,12 +44,12 @@ level = "L2"
 [ops."projects.instances.update"]
 iam_action = "bigtable.instances.update"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.instances.partialUpdateInstance"]
 iam_action = "bigtable.instances.update"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.instances.delete"]
 iam_action = "bigtable.instances.delete"
@@ -57,22 +59,22 @@ level = "L2"
 [ops."projects.instances.getIamPolicy"]
 iam_action = "bigtable.instances.getIamPolicy"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.instances.setIamPolicy"]
 iam_action = "bigtable.instances.setIamPolicy"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.instances.testIamPermissions"]
 iam_action = "none:testIamPermissions"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.instances.clusters.create"]
 iam_action = "bigtable.clusters.create"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.instances.clusters.get"]
 iam_action = "bigtable.clusters.get"
@@ -87,17 +89,17 @@ level = "L2"
 [ops."projects.instances.clusters.update"]
 iam_action = "bigtable.clusters.update"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.instances.clusters.partialUpdateCluster"]
 iam_action = "bigtable.clusters.update"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.instances.clusters.delete"]
 iam_action = "bigtable.clusters.delete"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.instances.tables.create"]
 iam_action = "bigtable.tables.create"
@@ -117,7 +119,7 @@ level = "L2"
 [ops."projects.instances.tables.patch"]
 iam_action = "bigtable.tables.update"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.instances.tables.delete"]
 iam_action = "bigtable.tables.delete"
@@ -137,27 +139,27 @@ level = "L2"
 [ops."projects.instances.tables.generateConsistencyToken"]
 iam_action = "bigtable.tables.checkConsistency"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.instances.tables.checkConsistency"]
 iam_action = "bigtable.tables.checkConsistency"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.instances.tables.getIamPolicy"]
 iam_action = "bigtable.tables.getIamPolicy"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.instances.tables.setIamPolicy"]
 iam_action = "bigtable.tables.setIamPolicy"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.instances.tables.testIamPermissions"]
 iam_action = "none:testIamPermissions"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."operations.get"]
 iam_action = "bigtable.operations.get"
@@ -165,12 +167,12 @@ iam_action = "bigtable.operations.get"
 path = "/v2/operations/{name+}"
 resource = "template:operations/{name}"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.locations.list"]
 iam_action = "bigtable.locations.list"
 custom = true
-level = "L1"
+level = "L2"
 
 # The data API is gRPC only and has no Discovery document (RFC 0008).
 
@@ -255,6 +257,89 @@ iam_action = "none:pingAndWarm"
 
 [ops."projects.instances.tables.pingAndWarm"]
 custom = true
-level = "L1"
+level = "L2"
 plane = "data"
 resource = "body:name"
+
+[ops."projects.instances.appProfiles.create"]
+iam_action = "bigtable.appProfiles.create"
+custom = true
+level = "L2"
+
+[ops."projects.instances.appProfiles.get"]
+iam_action = "bigtable.appProfiles.get"
+custom = true
+level = "L2"
+
+[ops."projects.instances.appProfiles.list"]
+iam_action = "bigtable.appProfiles.list"
+custom = true
+level = "L2"
+
+[ops."projects.instances.appProfiles.patch"]
+iam_action = "bigtable.appProfiles.update"
+custom = true
+level = "L2"
+
+[ops."projects.instances.appProfiles.delete"]
+iam_action = "bigtable.appProfiles.delete"
+custom = true
+level = "L2"
+
+[ops."projects.instances.clusters.backups.create"]
+iam_action = "bigtable.backups.create"
+custom = true
+level = "L2"
+
+[ops."projects.instances.clusters.backups.get"]
+iam_action = "bigtable.backups.get"
+custom = true
+level = "L2"
+
+[ops."projects.instances.clusters.backups.list"]
+iam_action = "bigtable.backups.list"
+custom = true
+level = "L2"
+
+[ops."projects.instances.clusters.backups.patch"]
+iam_action = "bigtable.backups.update"
+custom = true
+level = "L2"
+
+[ops."projects.instances.clusters.backups.delete"]
+iam_action = "bigtable.backups.delete"
+custom = true
+level = "L2"
+
+[ops."projects.instances.clusters.backups.copy"]
+iam_action = "bigtable.backups.create"
+custom = true
+level = "L2"
+permissions = [
+  { action = "bigtable.backups.create", resource = "projects/{projectsId}/instances/{instancesId}/clusters/{clustersId}" },
+  { action = "bigtable.backups.read", resource = "{sourceBackup}" },
+]
+
+[ops."projects.instances.clusters.backups.getIamPolicy"]
+iam_action = "bigtable.backups.getIamPolicy"
+custom = true
+level = "L2"
+
+[ops."projects.instances.clusters.backups.setIamPolicy"]
+iam_action = "bigtable.backups.setIamPolicy"
+custom = true
+level = "L2"
+
+[ops."projects.instances.clusters.backups.testIamPermissions"]
+iam_action = "none:testIamPermissions"
+custom = true
+level = "L2"
+
+[ops."projects.instances.tables.restore"]
+iam_action = "bigtable.tables.create"
+custom = true
+level = "L2"
+permissions = [
+  { action = "bigtable.tables.create", resource = "projects/{projectsId}/instances/{instancesId}" },
+  { action = "bigtable.backups.restore", resource = "{backup}" },
+]

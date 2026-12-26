@@ -9,6 +9,9 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Added
 
+- **Bigtable administration** (L2): app profiles (with a `default` one per instance, checked on
+  data calls), backups with copy and restore, and cluster, table and IAM settings. Cluster and
+  instance deletion are refused while backups remain.
 - **Spanner administration** (L2): instances, databases, IAM policies and operations, plus
   backups, copies and restore of a database's schema, drop protection and list filters. Backups
   are refused while an engine holds rows. See

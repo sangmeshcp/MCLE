@@ -1,6 +1,8 @@
 //! Instance, cluster and table administration: MCLE's own records, mirrored onto the emulator
 //! for the tables it has to hold.
 
+use crate::backups::BACKUP;
+use crate::profiles::PROFILE;
 use crate::{invalid, Bigtable};
 use mcle_cloud_gcp::emulator::{self, exists, not_found, update_mask as mask};
 use mcle_cloud_gcp::{iam, ts};
@@ -10,15 +12,17 @@ use mcle_sdk::error::ErrorKind;
 use mcle_sdk::{CloudError, OpInput, OpOutput, RequestContext, SandboxId};
 use serde_json::{json, Map, Value};
 
-const INSTANCE: &str = "bigtable_instance";
-const CLUSTER: &str = "bigtable_cluster";
+pub(crate) const INSTANCE: &str = "bigtable_instance";
+pub(crate) const CLUSTER: &str = "bigtable_cluster";
 pub(crate) const TABLE: &str = "bigtable_table";
 const OPERATION: &str = "bigtable_operation";
+/// Consistency tokens handed out, with their table.
+const TOKEN: &str = "bigtable_token";
 /// The name each instance has on the emulator.
 const ENGINE: &str = "bigtable_engine";
 
 const TABLE_ADMIN: &str = "google.bigtable.admin.v2.BigtableTableAdmin";
-const TYPES: &str = "type.googleapis.com/google.bigtable.admin.v2";
+pub(crate) const TYPES: &str = "type.googleapis.com/google.bigtable.admin.v2";
 /// The most column families a table may have.
 const MAX_FAMILIES: usize = 100;
 
@@ -50,7 +54,7 @@ fn empty() -> OpOutput {
 
 impl Bigtable {
     /// A finished long-running operation, kept so that it can be read again.
-    fn operation(
+    pub(crate) fn operation(
         &self,
         ctx: &RequestContext,
         resource: &str,
@@ -69,7 +73,7 @@ impl Bigtable {
             .map(OpOutput::json)
     }
 
-    fn now(&self) -> String {
+    pub(crate) fn now(&self) -> String {
         ts(self.host.clock.now())
     }
 
@@ -194,9 +198,12 @@ impl Bigtable {
 
         if op.ends_with("IamPolicy") || op.ends_with(".testIamPermissions") {
             let resource = iam::resource_name(input);
-            let (kind, what) = match op.contains(".tables.") {
-                true => (TABLE, "Table"),
-                false => (INSTANCE, "Instance"),
+            let (kind, what) = if op.contains(".tables.") {
+                (TABLE, "Table")
+            } else if op.contains(".backups.") {
+                (BACKUP, "Backup")
+            } else {
+                (INSTANCE, "Instance")
             };
             self.records.get(sb, kind, what, &resource)?;
             return iam::serve_policy_op(&self.host, ctx, op, &resource, input)
@@ -243,6 +250,7 @@ impl Bigtable {
                     self.records
                         .insert(sb, CLUSTER, "Cluster", &name, &cname, cluster)?;
                 }
+                self.default_profile(sb, &name)?;
                 let meta = json!({"requestTime": self.now(), "finishTime": self.now()});
                 self.operation(
                     ctx,
@@ -313,8 +321,20 @@ impl Bigtable {
                     )
                     .with_code("FAILED_PRECONDITION"));
                 }
+                if !self
+                    .backups_of(sb, &format!("{instance}/clusters/-"))
+                    .is_empty()
+                {
+                    return Err(invalid(format!(
+                        "Instance {instance} still has backups. Delete them first."
+                    ))
+                    .with_code("FAILED_PRECONDITION"));
+                }
                 for t in tables {
                     self.records.0.delete(sb, TABLE, &t.id);
+                }
+                for p in self.records.children(sb, PROFILE, &instance) {
+                    self.records.0.delete(sb, PROFILE, &p.id);
                 }
                 for c in self.records.children(sb, CLUSTER, &instance) {
                     self.records.0.delete(sb, CLUSTER, &c.id);
@@ -365,6 +385,18 @@ impl Bigtable {
             "projects.instances.clusters.update"
             | "projects.instances.clusters.partialUpdateCluster" => {
                 let rec = self.records.get(sb, CLUSTER, "Cluster", &cluster)?;
+                if op.ends_with("partialUpdateCluster") {
+                    let fields = mask(input);
+                    if fields.is_empty() {
+                        return Err(invalid("update_mask must name a field"));
+                    }
+                    if let Some(other) = fields
+                        .iter()
+                        .find(|f| *f != "serveNodes" && !f.starts_with("clusterConfig"))
+                    {
+                        return Err(invalid(format!("cannot update {other:?}")));
+                    }
+                }
                 let mut updated = rec.body.clone();
                 if let Some(n) = body["serveNodes"].as_i64().filter(|n| *n > 0) {
                     updated["serveNodes"] = json!(n);
@@ -386,6 +418,19 @@ impl Bigtable {
                 if self.records.children(sb, CLUSTER, &instance).len() == 1 {
                     return Err(invalid("An instance must keep at least one cluster.")
                         .with_code("FAILED_PRECONDITION"));
+                }
+                if !self.backups_of(sb, &cluster).is_empty() {
+                    return Err(invalid(format!(
+                        "Cluster {cluster} still has backups. Delete them first."
+                    ))
+                    .with_code("FAILED_PRECONDITION"));
+                }
+                if let Some(p) = self.profile_routing_to(sb, &instance, param(input, "clustersId"))
+                {
+                    return Err(
+                        invalid(format!("App profile {p} routes to cluster {cluster}."))
+                            .with_code("FAILED_PRECONDITION"),
+                    );
                 }
                 self.records.0.delete(sb, CLUSTER, &cluster);
                 empty()
@@ -464,12 +509,21 @@ impl Bigtable {
             }
             "projects.instances.tables.generateConsistencyToken" => {
                 self.records.get(sb, TABLE, "Table", &table)?;
-                OpOutput::json(
-                    json!({"consistencyToken": format!("mcle-{}", self.host.ids.hex(16))}),
-                )
+                let token = format!("mcle-{}", self.host.ids.hex(16));
+                let record = json!({ "table": table });
+                self.records
+                    .insert(sb, TOKEN, "Token", &table, &token, record)?;
+                OpOutput::json(json!({ "consistencyToken": token }))
             }
             "projects.instances.tables.checkConsistency" => {
                 self.records.get(sb, TABLE, "Table", &table)?;
+                let token = body["consistencyToken"].as_str().unwrap_or_default();
+                let issued = self.records.0.get(sb, TOKEN, token);
+                if issued.is_none_or(|t| t.body["table"] != json!(table)) {
+                    return Err(invalid(
+                        "The consistency token was not issued for this table.",
+                    ));
+                }
                 // One copy of the data, so a read sees every write.
                 OpOutput::json(json!({"consistent": true}))
             }
@@ -494,11 +548,15 @@ impl Bigtable {
                     .collect();
                 OpOutput::json(json!({ "locations": all }))
             }
+            _ if op.contains(".appProfiles.") => self.profile_op(ctx, op, input)?,
+            _ if op.contains(".backups.") || op.ends_with(".tables.restore") => {
+                self.backup_op(ctx, op, input).await?
+            }
             _ => return Err(CloudError::not_implemented("bigtable", op)),
         })
     }
 
-    async fn create_table(
+    pub(crate) async fn create_table(
         &self,
         ctx: &RequestContext,
         instance: &str,

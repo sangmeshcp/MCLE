@@ -1,8 +1,23 @@
 //! List filters and paging.
 
-use crate::invalid;
+use mcle_sdk::error::ErrorKind;
 use mcle_sdk::{CloudError, OpInput};
 use serde_json::{json, Value};
+
+fn invalid(message: impl Into<String>) -> CloudError {
+    CloudError::new(ErrorKind::InvalidArgument, message)
+}
+
+fn camel(name: &str) -> String {
+    let mut parts = name.split('_');
+    let mut out = parts.next().unwrap_or_default().to_string();
+    for part in parts {
+        let mut chars = part.chars();
+        out.extend(chars.next().map(|c| c.to_ascii_uppercase()));
+        out.push_str(chars.as_str());
+    }
+    out
+}
 
 /// `field:text` (contains) and `field=text` (equals) terms joined by `AND`. Anything else is
 /// refused rather than ignored.
@@ -27,9 +42,10 @@ fn matches(item: &Value, filter: &str) -> Result<bool, CloudError> {
         {
             return Err(unsupported());
         }
+        // Filters name proto fields; the items are in their JSON names.
         let found = field
             .split('.')
-            .try_fold(item, |v, key| v.get(key))
+            .try_fold(item, |v, key| v.get(key).or_else(|| v.get(camel(key))))
             .map(|v| match v {
                 Value::String(s) => s.clone(),
                 other => other.to_string(),
@@ -56,12 +72,12 @@ pub fn page(input: &OpInput, field: &str, items: Vec<Value>) -> Result<Value, Cl
             kept.push(item);
         }
     }
-    let size = mcle_cloud_gcp::query(input, "pageSize")
+    let size = crate::query(input, "pageSize")
         .and_then(|n| n.parse::<usize>().ok())
         .filter(|n| *n > 0)
         .unwrap_or(100)
         .min(1000);
-    let start = match mcle_cloud_gcp::query(input, "pageToken").filter(|t| !t.is_empty()) {
+    let start = match crate::query(input, "pageToken").filter(|t| !t.is_empty()) {
         Some(t) => t
             .parse::<usize>()
             .map_err(|_| invalid("Invalid page token."))?,
