@@ -7,7 +7,8 @@ mod urls;
 
 use base64::{engine::general_purpose::STANDARD as B64, Engine as _};
 use bytes::Bytes;
-use mcle_engine_crud::{GenericCrudFacade, NoShaper};
+use mcle_cloud_aws::sessions::{self, Session};
+use mcle_engine_crud::{CrudEngine, GenericCrudFacade, NoShaper};
 use mcle_engine_object::ObjectEngine;
 use mcle_runtime::{Flavor, FunctionImage, Functions, ImageProtocol, Invocation, Outcome};
 use mcle_sdk::error::ErrorKind;
@@ -22,9 +23,13 @@ use mcle_sdk::{CloudId, Inspector, SandboxId};
 use serde_json::{json, Map, Value};
 use sha2::{Digest, Sha256};
 use std::sync::Arc;
+use time::format_description::well_known::Rfc3339;
 use std::time::Duration;
 
 const CODE_NS: &str = "lambda-code";
+/// The access key of the session each function last used for its execution role.
+const SESSION_NS: &str = "lambda-role-sessions";
+const SESSION_SECS: i64 = 43_200;
 const MAX_PAYLOAD: usize = 6 * 1024 * 1024;
 
 /// Function records hold `$LATEST`; published versions, aliases, the resource policy and the
@@ -499,6 +504,11 @@ impl Lambda {
         .into_iter()
         .map(|(k, v)| (k.to_string(), v))
         .collect();
+        if let Some(s) = self.role_session(ctx, cfg["Role"].as_str().unwrap_or_default(), name) {
+            env.insert("AWS_ACCESS_KEY_ID".into(), s.access_key_id);
+            env.insert("AWS_SECRET_ACCESS_KEY".into(), s.secret_access_key);
+            env.insert("AWS_SESSION_TOKEN".into(), s.session_token);
+        }
         if let Some(vars) = cfg["Environment"]["Variables"].as_object() {
             for (k, v) in vars {
                 env.insert(
@@ -546,6 +556,44 @@ impl Lambda {
             memory_mb: u32::try_from(cfg["MemorySize"].as_u64().unwrap_or(128)).unwrap_or(u32::MAX),
             image,
         }
+    }
+
+    /// Credentials of the execution role, so that the function's own calls are judged by its
+    /// policies. `None` when no such role exists here: the function then keeps the caller's key.
+    fn role_session(&self, ctx: &RequestContext, role: &str, function: &str) -> Option<Session> {
+        let account = role.split(':').nth(4).filter(|a| !a.is_empty())?;
+        let name = role.rsplit('/').next()?;
+        let sb = &ctx.sandbox;
+        CrudEngine::new(&self.host).get(sb, "role", &format!("{account}/{name}"))?;
+        let arn = format!("arn:aws:sts::{account}:assumed-role/{name}/{function}");
+        let key = format!("{role}|{function}");
+        // Kept until shortly before it expires: new credentials would replace warm workers.
+        let still_good = (self.host.clock.now() + Duration::from_secs(900))
+            .format(&Rfc3339)
+            .ok()?;
+        if let Some(s) = self
+            .host
+            .state
+            .get(SESSION_NS, sb, &key)
+            .and_then(|v| sessions::lookup(&self.host, v.as_str()?))
+            .filter(|s| s.expiration > still_good)
+        {
+            return Some(s);
+        }
+        let mut s = sessions::mint(
+            &self.host,
+            account,
+            &arn,
+            &format!("AROA{}:{function}", name.to_ascii_uppercase()),
+            SESSION_SECS,
+        );
+        s.sandbox = Some(sb.0.clone());
+        s.role_arn = Some(role.to_string());
+        sessions::save(&self.host, &s);
+        self.host
+            .state
+            .put(SESSION_NS, sb, &key, json!(s.access_key_id));
+        Some(s)
     }
 
     /// Async invocation settings per qualifier, kept on the function as `_EventInvokeConfig`.
