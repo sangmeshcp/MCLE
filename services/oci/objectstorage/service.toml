@@ -32,6 +32,7 @@ exists_code = "BucketAlreadyExists"
 defaults = '{"publicAccessType":"NoPublicAccess","storageTier":"Standard","objectEventsEnabled":false,"versioning":"Disabled","autoTiering":"Disabled","replicationEnabled":false,"isReadOnly":false,"metadata":{}}'
 
 [ops.GetNamespace]
+level = "L2"
 custom = true
 
 [ops.ListRetentionRules]
@@ -112,4 +113,19 @@ level = "L2"
 
 [ops.DeleteObjectLifecyclePolicy]
 custom = true
+level = "L2"
+
+[ops.CreateBucket]
+level = "L2"
+
+[ops.GetBucket]
+level = "L2"
+
+[ops.ListBuckets]
+level = "L2"
+
+[ops.UpdateBucket]
+level = "L2"
+
+[ops.DeleteBucket]
 level = "L2"

@@ -1,0 +1,260 @@
+[service]
+cloud = "gcp"
+name = "bigtable"
+display = "Bigtable"
+tier = "T1"
+engines = ["crud", "dbserver", "upstream"]
+owners = ["@mcle/gcp"]
+facade = "custom"
+signing_name = "bigtableadmin"
+known_gaps = [
+    "Data operations need the Bigtable emulator (`--sidecars` or `MCLE_EXTERNAL_BIGTABLE_URL`); without one they answer `UNIMPLEMENTED`",
+    "Rows are held by the emulator in memory and are lost when it or MCLE restarts",
+    "Backups, app profiles, authorized and materialized views, change streams and GoogleSQL queries are not implemented",
+    "Replication, autoscaling and the Data Boost and Key Visualizer features are recorded but not real",
+]
+
+[service.api]
+source = "googleapis/google-api-go-client@630c9a7a1cf641faa51c4fc59c4117752d54ef04 (bigtableadmin/v2)"
+format = "discovery"
+spec = "specs/gcp/api/bigtableadmin.v2.json"
+version = "v2"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops."projects.instances.create"]
+iam_action = "bigtable.instances.create"
+custom = true
+level = "L2"
+
+[ops."projects.instances.get"]
+iam_action = "bigtable.instances.get"
+custom = true
+level = "L2"
+
+[ops."projects.instances.list"]
+iam_action = "bigtable.instances.list"
+custom = true
+level = "L2"
+
+[ops."projects.instances.update"]
+iam_action = "bigtable.instances.update"
+custom = true
+level = "L1"
+
+[ops."projects.instances.partialUpdateInstance"]
+iam_action = "bigtable.instances.update"
+custom = true
+level = "L1"
+
+[ops."projects.instances.delete"]
+iam_action = "bigtable.instances.delete"
+custom = true
+level = "L2"
+
+[ops."projects.instances.getIamPolicy"]
+iam_action = "bigtable.instances.getIamPolicy"
+custom = true
+level = "L1"
+
+[ops."projects.instances.setIamPolicy"]
+iam_action = "bigtable.instances.setIamPolicy"
+custom = true
+level = "L1"
+
+[ops."projects.instances.testIamPermissions"]
+iam_action = "none:testIamPermissions"
+custom = true
+level = "L1"
+
+[ops."projects.instances.clusters.create"]
+iam_action = "bigtable.clusters.create"
+custom = true
+level = "L1"
+
+[ops."projects.instances.clusters.get"]
+iam_action = "bigtable.clusters.get"
+custom = true
+level = "L2"
+
+[ops."projects.instances.clusters.list"]
+iam_action = "bigtable.clusters.list"
+custom = true
+level = "L2"
+
+[ops."projects.instances.clusters.update"]
+iam_action = "bigtable.clusters.update"
+custom = true
+level = "L1"
+
+[ops."projects.instances.clusters.partialUpdateCluster"]
+iam_action = "bigtable.clusters.update"
+custom = true
+level = "L1"
+
+[ops."projects.instances.clusters.delete"]
+iam_action = "bigtable.clusters.delete"
+custom = true
+level = "L1"
+
+[ops."projects.instances.tables.create"]
+iam_action = "bigtable.tables.create"
+custom = true
+level = "L2"
+
+[ops."projects.instances.tables.get"]
+iam_action = "bigtable.tables.get"
+custom = true
+level = "L2"
+
+[ops."projects.instances.tables.list"]
+iam_action = "bigtable.tables.list"
+custom = true
+level = "L2"
+
+[ops."projects.instances.tables.patch"]
+iam_action = "bigtable.tables.update"
+custom = true
+level = "L1"
+
+[ops."projects.instances.tables.delete"]
+iam_action = "bigtable.tables.delete"
+custom = true
+level = "L2"
+
+[ops."projects.instances.tables.modifyColumnFamilies"]
+iam_action = "bigtable.tables.update"
+custom = true
+level = "L2"
+
+[ops."projects.instances.tables.dropRowRange"]
+iam_action = "bigtable.tables.mutateRows"
+custom = true
+level = "L2"
+
+[ops."projects.instances.tables.generateConsistencyToken"]
+iam_action = "bigtable.tables.checkConsistency"
+custom = true
+level = "L1"
+
+[ops."projects.instances.tables.checkConsistency"]
+iam_action = "bigtable.tables.checkConsistency"
+custom = true
+level = "L1"
+
+[ops."projects.instances.tables.getIamPolicy"]
+iam_action = "bigtable.tables.getIamPolicy"
+custom = true
+level = "L1"
+
+[ops."projects.instances.tables.setIamPolicy"]
+iam_action = "bigtable.tables.setIamPolicy"
+custom = true
+level = "L1"
+
+[ops."projects.instances.tables.testIamPermissions"]
+iam_action = "none:testIamPermissions"
+custom = true
+level = "L1"
+
+[ops."operations.get"]
+iam_action = "bigtable.operations.get"
+# Operation names have slashes, which the flat path does not allow for.
+path = "/v2/operations/{name+}"
+resource = "template:operations/{name}"
+custom = true
+level = "L1"
+
+[ops."projects.locations.list"]
+iam_action = "bigtable.locations.list"
+custom = true
+level = "L1"
+
+# The data API is gRPC only and has no Discovery document (RFC 0008).
+
+[extra_ops."projects.instances.tables.readRows"]
+method = "GRPC"
+path = "/google.bigtable.v2.Bigtable/ReadRows"
+iam_action = "bigtable.tables.readRows"
+
+[ops."projects.instances.tables.readRows"]
+custom = true
+level = "L2"
+plane = "data"
+resource = "body:tableName"
+
+[extra_ops."projects.instances.tables.sampleRowKeys"]
+method = "GRPC"
+path = "/google.bigtable.v2.Bigtable/SampleRowKeys"
+iam_action = "bigtable.tables.sampleRowKeys"
+
+[ops."projects.instances.tables.sampleRowKeys"]
+custom = true
+level = "L2"
+plane = "data"
+resource = "body:tableName"
+
+[extra_ops."projects.instances.tables.mutateRow"]
+method = "GRPC"
+path = "/google.bigtable.v2.Bigtable/MutateRow"
+iam_action = "bigtable.tables.mutateRows"
+
+[ops."projects.instances.tables.mutateRow"]
+custom = true
+level = "L2"
+plane = "data"
+resource = "body:tableName"
+
+[extra_ops."projects.instances.tables.mutateRows"]
+method = "GRPC"
+path = "/google.bigtable.v2.Bigtable/MutateRows"
+iam_action = "bigtable.tables.mutateRows"
+
+[ops."projects.instances.tables.mutateRows"]
+custom = true
+level = "L2"
+plane = "data"
+resource = "body:tableName"
+
+[extra_ops."projects.instances.tables.checkAndMutateRow"]
+method = "GRPC"
+path = "/google.bigtable.v2.Bigtable/CheckAndMutateRow"
+iam_action = "bigtable.tables.mutateRows"
+
+[ops."projects.instances.tables.checkAndMutateRow"]
+custom = true
+level = "L2"
+plane = "data"
+resource = "body:tableName"
+permissions = [
+  { action = "bigtable.tables.readRows", resource = "{tableName}" },
+  { action = "bigtable.tables.mutateRows", resource = "{tableName}" },
+]
+
+[extra_ops."projects.instances.tables.readModifyWriteRow"]
+method = "GRPC"
+path = "/google.bigtable.v2.Bigtable/ReadModifyWriteRow"
+iam_action = "bigtable.tables.mutateRows"
+
+[ops."projects.instances.tables.readModifyWriteRow"]
+custom = true
+level = "L2"
+plane = "data"
+resource = "body:tableName"
+permissions = [
+  { action = "bigtable.tables.readRows", resource = "{tableName}" },
+  { action = "bigtable.tables.mutateRows", resource = "{tableName}" },
+]
+
+[extra_ops."projects.instances.tables.pingAndWarm"]
+method = "GRPC"
+path = "/google.bigtable.v2.Bigtable/PingAndWarm"
+iam_action = "none:pingAndWarm"
+
+[ops."projects.instances.tables.pingAndWarm"]
+custom = true
+level = "L1"
+plane = "data"
+resource = "body:name"

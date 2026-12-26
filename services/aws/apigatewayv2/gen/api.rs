@@ -106,8 +106,8 @@ pub trait Api: Send + Sync {
     async fn create_route_response(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateRouteResponseRequest>,
+    ) -> Result<CreateRouteResponseResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_routing_rule(
@@ -253,7 +253,7 @@ pub trait Api: Send + Sync {
     async fn delete_route_response(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteRouteResponseRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -463,15 +463,15 @@ pub trait Api: Send + Sync {
     async fn get_route_response(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetRouteResponseRequest>,
+    ) -> Result<GetRouteResponseResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_route_responses(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetRouteResponsesRequest>,
+    ) -> Result<GetRouteResponsesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_routes(
@@ -715,8 +715,8 @@ pub trait Api: Send + Sync {
     async fn update_route_response(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateRouteResponseRequest>,
+    ) -> Result<UpdateRouteResponseResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_stage(
@@ -837,7 +837,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.create_route(ctx, Request { body, raw: input }).await?)
         }
         super::op::CREATE_ROUTE_RESPONSE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateRouteResponseRequest = decode(&input.body)?;
             encode(
                 api.create_route_response(ctx, Request { body, raw: input })
                     .await?,
@@ -969,7 +969,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_ROUTE_RESPONSE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteRouteResponseRequest = decode(&input.body)?;
             encode(
                 api.delete_route_response(ctx, Request { body, raw: input })
                     .await?,
@@ -1155,14 +1155,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.get_route(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_ROUTE_RESPONSE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetRouteResponseRequest = decode(&input.body)?;
             encode(
                 api.get_route_response(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_ROUTE_RESPONSES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetRouteResponsesRequest = decode(&input.body)?;
             encode(
                 api.get_route_responses(ctx, Request { body, raw: input })
                     .await?,
@@ -1365,7 +1365,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.update_route(ctx, Request { body, raw: input }).await?)
         }
         super::op::UPDATE_ROUTE_RESPONSE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateRouteResponseRequest = decode(&input.body)?;
             encode(
                 api.update_route_response(ctx, Request { body, raw: input })
                     .await?,

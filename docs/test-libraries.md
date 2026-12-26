@@ -6,16 +6,20 @@ Helpers that run MCLE from a test suite and assert on what the code under test d
 |---|---|---|
 | Python | pytest plugin and client | `integrations/python` |
 | Go | `mcletest` package | `integrations/go` |
+| Java | JUnit 5 extension and client | `integrations/java` |
+| .NET | xUnit fixture and client | `integrations/dotnet` |
+| Node.js | Client and Jest, Vitest and `node:test` hooks | `integrations/node` |
 | Rust | `mcle-embed`, the emulator inside the test process | `crates/mcle-embed` |
 
-The Python and Go libraries are published from MCLE 0.2.0; `mcle-embed` is used from this
-repository. Release v0.1.0 does not have the management API they rely on. Before 0.2.0, or to
-use unreleased changes, install them from a clone with a binary built from the same checkout
+The Go library is published with each MCLE release, from 0.2.0. The Python, Java, .NET and
+Node.js libraries are not in their package registries yet, and `mcle-embed` is used from this
+repository. All of them need MCLE 0.2.0 or later. To use an unpublished library or unreleased
+changes, install from a clone with a binary built from the same checkout
 (`cargo build -p mcle-cli`).
 
 ## What they do
 
-All three can reset state, create sandboxes, read `messages`, `invocations`, `mailbox` and
+All of them can reset state, create sandboxes, read `messages`, `invocations`, `mailbox` and
 `requests` (see [Inspection](configuration.md#inspection)), advance the clock, inject
 [faults](testing.md#fault-injection), and **assert that there are no gaps**.
 
@@ -36,6 +40,8 @@ not gaps.
 
 The assertion also fails when it saw **no calls at all**, which usually means a client is not
 pointed at the emulator or the sandbox.
+
+The names follow each language: `assertNoGaps` in Java and Node.js, `AssertNoGapsAsync` in .NET.
 
 It can only judge what MCLE records. These are not recorded, so they cannot fail it:
 
@@ -142,6 +148,111 @@ go get github.com/sangmeshcp/MCLE/integrations/go/testcontainers@latest
 Call `mcletc.Start(t, "ghcr.io/sangmeshcp/mcle:<version>")`. From a clone, add a `require` and
 a `replace` for both modules as above and use an image built from the repository.
 
+## Java
+
+Java 11 or later, Linux or macOS. Not on Maven Central yet; from a clone, with a binary built
+from it:
+
+```sh
+mvn -f integrations/java/pom.xml install -DskipTests
+```
+
+then add `io.github.sangmeshcp:mcle-testing:0.1.0` to your tests.
+
+```java
+@ExtendWith(McleExtension.class)
+class OrderTest {
+    @Test
+    void orderIsQueued(McleSandbox mcle) {
+        try (SqsClient sqs = SqsClient.builder()
+                .endpointOverride(URI.create(mcle.url()))
+                .region(Region.of(mcle.region()))
+                .credentialsProvider(StaticCredentialsProvider.create(
+                        AwsBasicCredentials.create(mcle.accessKey(), mcle.secretAccessKey())))
+                .build()) {
+            placeOrder(sqs); // the code under test
+        }
+        assertEquals(1, mcle.messages(Filter.all().name("orders")).size());
+        mcle.assertNoGaps(Level.L2);
+    }
+}
+```
+
+A `McleSandbox` parameter is a new sandbox for the test, and `McleInstance` the instance, of
+which there is one per test JVM. As with `mcle_sandbox`, the default sandbox of an instance the
+extension started is reset before each sandbox; with parallel tests, or to keep what a
+`@BeforeAll` created there, register `McleExtension.builder().keepDefaultState().build()`.
+A JVM cannot change its environment, so give clients the endpoint and keys as above. Other
+clouds' clients send `mcle.headers()`.
+
+`mcle-testing-testcontainers` has `McleContainer`, for an image built from the repository.
+
+## .NET
+
+.NET 8, Linux or macOS. Not on NuGet yet; from a clone, reference the project:
+
+```sh
+dotnet add reference /path/to/MCLE/integrations/dotnet/Mcle.Testing
+```
+
+```csharp
+public class OrderTests(McleFixture fixture) : IClassFixture<McleFixture>
+{
+    [Fact]
+    public async Task OrderIsQueued()
+    {
+        await using var mcle = await fixture.CreateSandboxAsync();
+        using var sqs = new AmazonSQSClient(
+            new BasicAWSCredentials(mcle.AccessKey, mcle.SecretAccessKey),
+            new AmazonSQSConfig { ServiceURL = mcle.Url, AuthenticationRegion = mcle.Region });
+
+        await PlaceOrder(sqs); // the code under test
+
+        Assert.Single(await mcle.MessagesAsync(new Filter { Name = "orders" }));
+        await mcle.AssertNoGapsAsync(Level.L2);
+    }
+}
+```
+
+The fixture runs one instance, and resets its default sandbox before each sandbox unless a
+derived fixture sets `KeepDefaultState`. It has no dependency on a test framework: any that
+disposes it will do. `await mcle.ApplyEnvAsync()` sets the variables of `mcle env` in the process
+until disposed; do not use it while tests run in parallel. The library uses only .NET itself.
+
+`Mcle.Testing.Testcontainers` has `McleContainer`, for an image built from the repository.
+
+## Node.js
+
+Node 18 or later, Linux or macOS, ESM or CommonJS. Not on npm yet; from a clone:
+
+```sh
+(cd integrations/node && npm ci && npm pack)
+npm install --save-dev /path/to/MCLE/integrations/node/mcle-testing-0.1.0.tgz
+```
+
+```js
+import { SQSClient } from '@aws-sdk/client-sqs'
+import { useMcle } from 'mcle-testing'
+import { afterAll, afterEach, beforeAll, beforeEach, expect, test } from 'vitest'
+
+// Jest: the same hooks, which are global. node:test: pass before and after.
+const mcle = useMcle({ beforeAll, afterAll, beforeEach, afterEach })
+
+test('order is queued', async () => {
+  await placeOrder(new SQSClient({})) // the code under test
+  expect(await mcle.sandbox.messages({ name: 'orders' })).toHaveLength(1)
+  await mcle.sandbox.assertNoGaps('L2')
+})
+```
+
+`useMcle` runs one instance for the tests around it and gives each a sandbox, with the variables
+of `mcle env` in `process.env`; turn that off with `setEnv: false` for concurrent tests, and see
+`keepDefaultState`. `start()` returns an instance to manage yourself. The binary is `MCLE_BIN`
+if set, else that of the `mcle` package if your project has it, else `mcle` on `PATH`. The
+library has no runtime dependencies.
+
+The separate package in `integrations/node/testcontainers` has `startContainer(image)`.
+
 ## Rust
 
 ```toml
@@ -167,10 +278,8 @@ async fn order_is_queued() -> Result<(), mcle_embed::Error> {
 Nothing is written to the process environment: pass `mcle.url()` to your SDK, or
 `mcle.env().await?` to a child process. Wire protocol ports are not served.
 
-!!! warning "Several instances in one process"
-    Resources, sandboxes, recorded calls, fault rules and clocks are separate. Function
-    execution and database sidecars are process-wide: invocation history is shared, a function
-    invoked by another service or through a URL resolves against the newest instance, and warm
-    workers are shared. For tests that run functions, use one instance per process, for example
-    with `cargo nextest`. [RFC 0016](../rfcs/0016-per-instance-runtime.md) proposes lifting
-    this.
+!!! note "Several instances in one process"
+    Each instance has its own resources, sandboxes, recorded calls, fault rules, clock, function
+    invocation history, warm function workers and database sidecar containers, so tests that run
+    functions can run in parallel. Settings read from the environment (`MCLE_FUNCTIONS`,
+    `MCLE_SIDECARS`, `MCLE_OIDC_JWKS`) apply to all of them.

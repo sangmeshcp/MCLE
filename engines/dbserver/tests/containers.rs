@@ -33,6 +33,9 @@ async fn real_servers() {
             Engine::Mysql,
             Engine::Redis,
             Engine::Memcached,
+            Engine::Bigtable,
+            Engine::Spanner,
+            Engine::Bigquery,
         ],
     };
     let s = DbServers::from_env(|k| (k == "MCLE_SIDECARS").then(|| cli.clone()));

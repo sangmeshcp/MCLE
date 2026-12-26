@@ -76,6 +76,11 @@ impl Client {
         }
     }
 
+    #[cfg(test)]
+    pub(crate) fn gateway(&self) -> &Gateway {
+        &self.gateway
+    }
+
     /// The HTTP endpoint; the same port serves HTTPS.
     pub fn url(&self) -> &str {
         &self.url
@@ -155,7 +160,7 @@ impl Client {
         self.rows("messages", filters).await
     }
 
-    /// Function calls. History is process-wide; see the crate documentation.
+    /// Function calls.
     pub async fn invocations(&self, filters: &[(&str, &str)]) -> Result<Vec<Value>, Error> {
         self.rows("invocations", filters).await
     }

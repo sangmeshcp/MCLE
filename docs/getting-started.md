@@ -152,7 +152,8 @@ print(client.access_secret_version(name=f"{secret.name}/versions/latest").payloa
 
 `mcle env` also sets these:
 
-- `STORAGE_EMULATOR_HOST` for Cloud Storage.
+- `STORAGE_EMULATOR_HOST` for Cloud Storage, and `STORAGE_EMULATOR_HOST_GRPC` for the Go
+  client in gRPC mode ([see below](#grpc)).
 - `PUBSUB_EMULATOR_HOST`, `FIRESTORE_EMULATOR_HOST` and `DATASTORE_EMULATOR_HOST` for Pub/Sub,
   Firestore and Datastore ([see below](#grpc)).
 - `GCE_METADATA_HOST` for the metadata server.
@@ -194,6 +195,21 @@ channel = grpc.insecure_channel(os.environ["MCLE_ENDPOINT"].split("://")[1])
 client = secretmanager.SecretManagerServiceClient(
     transport=SecretManagerServiceGrpcTransport(channel=channel)
 )
+```
+
+Cloud Storage serves `google.storage.v2` too, over the same buckets and objects as the JSON API.
+The Go client's `storage.NewGRPCClient` connects with `STORAGE_EMULATOR_HOST_GRPC`, which `mcle
+env` sets. The Python gRPC client takes a channel:
+
+```python
+import os
+
+import grpc
+from google.cloud import _storage_v2
+from google.cloud._storage_v2.services.storage.transports import StorageGrpcTransport
+
+channel = grpc.insecure_channel(os.environ["MCLE_ENDPOINT"].split("://")[1])
+client = _storage_v2.StorageClient(transport=StorageGrpcTransport(channel=channel))
 ```
 
 Emulator-mode clients send no credential, so `--iam enforce` denies them once a policy applies.

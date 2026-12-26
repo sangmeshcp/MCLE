@@ -12,6 +12,76 @@ pub struct Request<T> {
 
 #[async_trait::async_trait]
 pub trait Api: Send + Sync {
+    async fn invoke_delete(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn invoke_delete_root(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn invoke_get(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn invoke_get_root(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn invoke_patch(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn invoke_patch_root(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn invoke_post(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn invoke_post_root(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn invoke_put(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn invoke_put_root(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn projects_locations_builds_submit(
         &self,
         ctx: &RequestContext,
@@ -120,29 +190,29 @@ pub trait Api: Send + Sync {
     async fn projects_locations_jobs_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GoogleCloudRunV2Job>,
+    ) -> Result<GoogleLongrunningOperation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_jobs_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<GoogleLongrunningOperation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_jobs_executions_cancel(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GoogleCloudRunV2CancelExecutionRequest>,
+    ) -> Result<GoogleLongrunningOperation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_jobs_executions_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<GoogleLongrunningOperation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_jobs_executions_export_status(
@@ -156,14 +226,14 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<GoogleCloudRunV2Execution, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_jobs_executions_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<GoogleCloudRunV2ListExecutionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_jobs_executions_tasks_get(
@@ -184,49 +254,49 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<GoogleCloudRunV2Job, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_jobs_get_iam_policy(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<GoogleIamV1Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_jobs_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<GoogleCloudRunV2ListJobsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_jobs_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GoogleCloudRunV2Job>,
+    ) -> Result<GoogleLongrunningOperation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_jobs_run(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GoogleCloudRunV2RunJobRequest>,
+    ) -> Result<GoogleLongrunningOperation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_jobs_set_iam_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GoogleIamV1SetIamPolicyRequest>,
+    ) -> Result<GoogleIamV1Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_jobs_test_iam_permissions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GoogleIamV1TestIamPermissionsRequest>,
+    ) -> Result<GoogleIamV1TestIamPermissionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_operations_delete(
@@ -456,6 +526,61 @@ pub async fn dispatch<A: Api + ?Sized>(
             .map_err(|e| CloudError::internal(e.to_string()))
     }
     match op {
+        super::op::INVOKE_DELETE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.invoke_delete(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::INVOKE_DELETE_ROOT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.invoke_delete_root(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::INVOKE_GET => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.invoke_get(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::INVOKE_GET_ROOT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.invoke_get_root(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::INVOKE_PATCH => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.invoke_patch(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::INVOKE_PATCH_ROOT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.invoke_patch_root(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::INVOKE_POST => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.invoke_post(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::INVOKE_POST_ROOT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.invoke_post_root(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::INVOKE_PUT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.invoke_put(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::INVOKE_PUT_ROOT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.invoke_put_root(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::PROJECTS_LOCATIONS_BUILDS_SUBMIT => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -565,7 +690,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_LOCATIONS_JOBS_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GoogleCloudRunV2Job = decode(&input.body)?;
             encode(
                 api.projects_locations_jobs_create(ctx, Request { body, raw: input })
                     .await?,
@@ -579,7 +704,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_LOCATIONS_JOBS_EXECUTIONS_CANCEL => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GoogleCloudRunV2CancelExecutionRequest = decode(&input.body)?;
             encode(
                 api.projects_locations_jobs_executions_cancel(ctx, Request { body, raw: input })
                     .await?,
@@ -655,28 +780,28 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_LOCATIONS_JOBS_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GoogleCloudRunV2Job = decode(&input.body)?;
             encode(
                 api.projects_locations_jobs_patch(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PROJECTS_LOCATIONS_JOBS_RUN => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GoogleCloudRunV2RunJobRequest = decode(&input.body)?;
             encode(
                 api.projects_locations_jobs_run(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PROJECTS_LOCATIONS_JOBS_SET_IAM_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GoogleIamV1SetIamPolicyRequest = decode(&input.body)?;
             encode(
                 api.projects_locations_jobs_set_iam_policy(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PROJECTS_LOCATIONS_JOBS_TEST_IAM_PERMISSIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GoogleIamV1TestIamPermissionsRequest = decode(&input.body)?;
             encode(
                 api.projects_locations_jobs_test_iam_permissions(ctx, Request { body, raw: input })
                     .await?,

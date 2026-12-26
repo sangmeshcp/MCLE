@@ -1,0 +1,144 @@
+{
+ "swagger": "2.0",
+ "info": {
+  "title": "Container Apps ingress",
+  "version": "2025-07-01"
+ },
+ "x-mcle-excerpt": "MCLE-authored: an app's hostname serves user code, not an Azure API.",
+ "paths": {
+  "/": {
+   "get": {
+    "operationId": "invoke.getRoot",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "What the app answers."
+     }
+    }
+   },
+   "post": {
+    "operationId": "invoke.postRoot",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "What the app answers."
+     }
+    }
+   },
+   "put": {
+    "operationId": "invoke.putRoot",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "What the app answers."
+     }
+    }
+   },
+   "patch": {
+    "operationId": "invoke.patchRoot",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "What the app answers."
+     }
+    }
+   },
+   "delete": {
+    "operationId": "invoke.deleteRoot",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "What the app answers."
+     }
+    }
+   }
+  },
+  "/{path}": {
+   "get": {
+    "operationId": "invoke.get",
+    "parameters": [
+     {
+      "name": "path",
+      "in": "path",
+      "required": true,
+      "type": "string",
+      "x-ms-skip-url-encoding": true
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "What the app answers."
+     }
+    }
+   },
+   "post": {
+    "operationId": "invoke.post",
+    "parameters": [
+     {
+      "name": "path",
+      "in": "path",
+      "required": true,
+      "type": "string",
+      "x-ms-skip-url-encoding": true
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "What the app answers."
+     }
+    }
+   },
+   "put": {
+    "operationId": "invoke.put",
+    "parameters": [
+     {
+      "name": "path",
+      "in": "path",
+      "required": true,
+      "type": "string",
+      "x-ms-skip-url-encoding": true
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "What the app answers."
+     }
+    }
+   },
+   "patch": {
+    "operationId": "invoke.patch",
+    "parameters": [
+     {
+      "name": "path",
+      "in": "path",
+      "required": true,
+      "type": "string",
+      "x-ms-skip-url-encoding": true
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "What the app answers."
+     }
+    }
+   },
+   "delete": {
+    "operationId": "invoke.delete",
+    "parameters": [
+     {
+      "name": "path",
+      "in": "path",
+      "required": true,
+      "type": "string",
+      "x-ms-skip-url-encoding": true
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "What the app answers."
+     }
+    }
+   }
+  }
+ }
+}

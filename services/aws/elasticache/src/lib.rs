@@ -1451,7 +1451,7 @@ impl ElastiCache {
                 return Err(invalid(format!("{k} must be at most {max}.")));
             }
         }
-        let servers = DbServers::global();
+        let servers = DbServers::of(&self.host);
         let target = Self::server_target(op, b);
         let mut local = None;
         if let (Some((kind, id)), true) = (&target, op.starts_with("Create")) {

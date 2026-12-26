@@ -20,6 +20,18 @@ rules apply. See [0023](../decisions/0023-object-engine.md).
 - Copies, including S3 `UploadPartCopy`, Blob copy operations, and Cloud Storage `compose`
   and `rewrite`; OCI `RenameObject`.
 - Object metadata, tags and content headers.
+- Blob containers created, read, given metadata and deleted through the data plane are the ones
+  the management plane lists. Anonymous public access, encryption scopes and container leases
+  are refused.
+
+## Cloud Storage over gRPC
+
+`google.storage.v2.Storage` is served on the same port, over the same buckets, objects,
+notifications and IAM policies as the JSON API
+([0057](../decisions/0057-storage-grpc.md)). Each call is checked, faulted and reported as the
+JSON API operation it stands for. Buckets, objects, single-shot, resumable and bidirectional
+writes, streaming and multi-range reads, compose, rewrite and the IAM methods work. What does not
+is listed in [Known gaps](../known-gaps.md).
 
 ## Addressing
 
@@ -41,4 +53,5 @@ endpoint variables each SDK reads; see [Getting started](../getting-started.md).
 
 Lifecycle rules run against the emulator clock each time the bucket is used. To test them,
 start with `--clock fixed:<time>` and move time forward with `POST /_mcle/clock/advance`.
+With the real clock that call is refused with `409`; `{"ms": 0}` reads the current time on either.
 See [0027](../decisions/0027-object-events-lifecycle.md).

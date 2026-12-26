@@ -125,3 +125,11 @@ level = "L2"
 [ops.AdministratorsMicrosoftEntra_ListByServer]
 crud = "administrator:list"
 level = "L2"
+
+[ops.NameAvailability_CheckGlobally]
+custom = true
+level = "L2"
+
+[ops.NameAvailability_CheckWithLocation]
+custom = true
+level = "L2"

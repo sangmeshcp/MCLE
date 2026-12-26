@@ -47,8 +47,12 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
         pusher: Pusher::new(host, "pubsub"),
         host: host.clone(),
     });
-    let handler = f.clone();
+    // The bus belongs to the host the facade holds, so the facade is held weakly.
+    let handler = Arc::downgrade(&f);
     mcle_engine_pubsub::relay::on(host, "pubsub", "gcp:pubsub:Publish", move |ctx, input| {
+        let Some(handler) = handler.upgrade() else {
+            return Ok(());
+        };
         let topic = input["topic"].as_str().unwrap_or_default();
         handler
             .publish(ctx, topic, input["message"].clone())

@@ -222,8 +222,8 @@ def test_ibm_databases_sidecar(sidecars):
     conn.close()
     assert admin["composed"][0].startswith("postgres://admin:AdminPass1234@")
 
-    icd(sidecars, inst["crn"], "/users/database", "POST", {"user": {"username": "reporter", "password": "ReportPass12"}})
-    conn = pg8000.native.Connection("reporter", host=host["hostname"], port=host["port"], password="ReportPass12",
+    icd(sidecars, inst["crn"], "/users/database", "POST", {"user": {"username": "reporter", "password": "ReportPass12345"}})
+    conn = pg8000.native.Connection("reporter", host=host["hostname"], port=host["port"], password="ReportPass12345",
                                     database="ibmclouddb")
     conn.close()
 

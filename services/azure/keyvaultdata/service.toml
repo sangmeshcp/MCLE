@@ -211,19 +211,19 @@ iam_action = "Microsoft.KeyVault/vaults/certificates/delete"
 custom = true
 
 [ops.SetCertificateContacts]
+level = "L2"
 iam_action = "Microsoft.KeyVault/vaults/certificatecontacts/write"
 custom = true
-level = "L1"
 
 [ops.GetCertificateContacts]
+level = "L2"
 iam_action = "Microsoft.KeyVault/vaults/certificatecontacts/read"
 custom = true
-level = "L1"
 
 [ops.DeleteCertificateContacts]
+level = "L2"
 iam_action = "Microsoft.KeyVault/vaults/certificatecontacts/delete"
 custom = true
-level = "L1"
 
 [ops.GetCertificateIssuers]
 iam_action = "Microsoft.KeyVault/vaults/certificatecas/read"

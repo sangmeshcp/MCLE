@@ -108,6 +108,15 @@ pub struct GoogleCloudRunV2BuildInfo {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct GoogleCloudRunV2CancelExecutionRequest {
+    #[serde(rename = "etag", skip_serializing_if = "Option::is_none")]
+    pub etag: Option<String>,
+    #[serde(rename = "validateOnly", skip_serializing_if = "Option::is_none")]
+    pub validate_only: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct GoogleCloudRunV2CloudBuildWorkerConfiguration {
     #[serde(rename = "machineType", skip_serializing_if = "Option::is_none")]
     pub machine_type: Option<String>,
@@ -199,6 +208,19 @@ pub struct GoogleCloudRunV2Container {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct GoogleCloudRunV2ContainerOverride {
+    #[serde(rename = "args", skip_serializing_if = "Option::is_none")]
+    pub args: Option<Vec<String>>,
+    #[serde(rename = "clearArgs", skip_serializing_if = "Option::is_none")]
+    pub clear_args: Option<bool>,
+    #[serde(rename = "env", skip_serializing_if = "Option::is_none")]
+    pub env: Option<Vec<GoogleCloudRunV2EnvVar>>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct GoogleCloudRunV2ContainerPort {
     #[serde(rename = "containerPort", skip_serializing_if = "Option::is_none")]
     pub container_port: Option<i64>,
@@ -231,6 +253,107 @@ pub struct GoogleCloudRunV2EnvVar {
 pub struct GoogleCloudRunV2EnvVarSource {
     #[serde(rename = "secretKeyRef", skip_serializing_if = "Option::is_none")]
     pub secret_key_ref: Option<Box<GoogleCloudRunV2SecretKeySelector>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GoogleCloudRunV2Execution {
+    #[serde(rename = "annotations", skip_serializing_if = "Option::is_none")]
+    pub annotations: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "cancelledCount", skip_serializing_if = "Option::is_none")]
+    pub cancelled_count: Option<i64>,
+    #[serde(rename = "client", skip_serializing_if = "Option::is_none")]
+    pub client: Option<String>,
+    #[serde(rename = "clientVersion", skip_serializing_if = "Option::is_none")]
+    pub client_version: Option<String>,
+    #[serde(rename = "completionTime", skip_serializing_if = "Option::is_none")]
+    pub completion_time: Option<String>,
+    #[serde(rename = "conditions", skip_serializing_if = "Option::is_none")]
+    pub conditions: Option<Vec<GoogleCloudRunV2Condition>>,
+    #[serde(rename = "createTime", skip_serializing_if = "Option::is_none")]
+    pub create_time: Option<String>,
+    #[serde(rename = "creator", skip_serializing_if = "Option::is_none")]
+    pub creator: Option<String>,
+    #[serde(rename = "deleteTime", skip_serializing_if = "Option::is_none")]
+    pub delete_time: Option<String>,
+    #[serde(rename = "etag", skip_serializing_if = "Option::is_none")]
+    pub etag: Option<String>,
+    #[serde(rename = "expireTime", skip_serializing_if = "Option::is_none")]
+    pub expire_time: Option<String>,
+    #[serde(rename = "failedCount", skip_serializing_if = "Option::is_none")]
+    pub failed_count: Option<i64>,
+    #[serde(rename = "generation", skip_serializing_if = "Option::is_none")]
+    pub generation: Option<String>,
+    #[serde(rename = "job", skip_serializing_if = "Option::is_none")]
+    pub job: Option<String>,
+    #[serde(rename = "labels", skip_serializing_if = "Option::is_none")]
+    pub labels: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "launchStage", skip_serializing_if = "Option::is_none")]
+    pub launch_stage: Option<String>,
+    #[serde(rename = "logUri", skip_serializing_if = "Option::is_none")]
+    pub log_uri: Option<String>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "observedGeneration", skip_serializing_if = "Option::is_none")]
+    pub observed_generation: Option<String>,
+    #[serde(rename = "parallelism", skip_serializing_if = "Option::is_none")]
+    pub parallelism: Option<i64>,
+    #[serde(rename = "reconciling", skip_serializing_if = "Option::is_none")]
+    pub reconciling: Option<bool>,
+    #[serde(rename = "retriedCount", skip_serializing_if = "Option::is_none")]
+    pub retried_count: Option<i64>,
+    #[serde(rename = "runningCount", skip_serializing_if = "Option::is_none")]
+    pub running_count: Option<i64>,
+    #[serde(rename = "satisfiesPzs", skip_serializing_if = "Option::is_none")]
+    pub satisfies_pzs: Option<bool>,
+    #[serde(rename = "startTime", skip_serializing_if = "Option::is_none")]
+    pub start_time: Option<String>,
+    #[serde(rename = "succeededCount", skip_serializing_if = "Option::is_none")]
+    pub succeeded_count: Option<i64>,
+    #[serde(rename = "taskCount", skip_serializing_if = "Option::is_none")]
+    pub task_count: Option<i64>,
+    #[serde(rename = "template", skip_serializing_if = "Option::is_none")]
+    pub template: Option<Box<GoogleCloudRunV2TaskTemplate>>,
+    #[serde(rename = "uid", skip_serializing_if = "Option::is_none")]
+    pub uid: Option<String>,
+    #[serde(rename = "updateTime", skip_serializing_if = "Option::is_none")]
+    pub update_time: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GoogleCloudRunV2ExecutionReference {
+    #[serde(rename = "completionStatus", skip_serializing_if = "Option::is_none")]
+    pub completion_status: Option<String>,
+    #[serde(rename = "completionTime", skip_serializing_if = "Option::is_none")]
+    pub completion_time: Option<String>,
+    #[serde(rename = "createTime", skip_serializing_if = "Option::is_none")]
+    pub create_time: Option<String>,
+    #[serde(rename = "deleteTime", skip_serializing_if = "Option::is_none")]
+    pub delete_time: Option<String>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GoogleCloudRunV2ExecutionTemplate {
+    #[serde(rename = "annotations", skip_serializing_if = "Option::is_none")]
+    pub annotations: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "client", skip_serializing_if = "Option::is_none")]
+    pub client: Option<String>,
+    #[serde(rename = "clientVersion", skip_serializing_if = "Option::is_none")]
+    pub client_version: Option<String>,
+    #[serde(rename = "delayExecution", skip_serializing_if = "Option::is_none")]
+    pub delay_execution: Option<bool>,
+    #[serde(rename = "labels", skip_serializing_if = "Option::is_none")]
+    pub labels: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "parallelism", skip_serializing_if = "Option::is_none")]
+    pub parallelism: Option<i64>,
+    #[serde(rename = "taskCount", skip_serializing_if = "Option::is_none")]
+    pub task_count: Option<i64>,
+    #[serde(rename = "template", skip_serializing_if = "Option::is_none")]
+    pub template: Option<Box<GoogleCloudRunV2TaskTemplate>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -282,6 +405,92 @@ pub struct GoogleCloudRunV2InlinedSource {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct GoogleCloudRunV2Job {
+    #[serde(rename = "annotations", skip_serializing_if = "Option::is_none")]
+    pub annotations: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(
+        rename = "binaryAuthorization",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub binary_authorization: Option<Box<GoogleCloudRunV2BinaryAuthorization>>,
+    #[serde(rename = "client", skip_serializing_if = "Option::is_none")]
+    pub client: Option<String>,
+    #[serde(rename = "clientVersion", skip_serializing_if = "Option::is_none")]
+    pub client_version: Option<String>,
+    #[serde(rename = "conditions", skip_serializing_if = "Option::is_none")]
+    pub conditions: Option<Vec<GoogleCloudRunV2Condition>>,
+    #[serde(rename = "createTime", skip_serializing_if = "Option::is_none")]
+    pub create_time: Option<String>,
+    #[serde(rename = "creator", skip_serializing_if = "Option::is_none")]
+    pub creator: Option<String>,
+    #[serde(rename = "deleteTime", skip_serializing_if = "Option::is_none")]
+    pub delete_time: Option<String>,
+    #[serde(rename = "etag", skip_serializing_if = "Option::is_none")]
+    pub etag: Option<String>,
+    #[serde(rename = "executionCount", skip_serializing_if = "Option::is_none")]
+    pub execution_count: Option<i64>,
+    #[serde(rename = "expireTime", skip_serializing_if = "Option::is_none")]
+    pub expire_time: Option<String>,
+    #[serde(rename = "functionalType", skip_serializing_if = "Option::is_none")]
+    pub functional_type: Option<String>,
+    #[serde(rename = "generation", skip_serializing_if = "Option::is_none")]
+    pub generation: Option<String>,
+    #[serde(rename = "labels", skip_serializing_if = "Option::is_none")]
+    pub labels: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "lastModifier", skip_serializing_if = "Option::is_none")]
+    pub last_modifier: Option<String>,
+    #[serde(
+        rename = "latestCreatedExecution",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub latest_created_execution: Option<Box<GoogleCloudRunV2ExecutionReference>>,
+    #[serde(rename = "launchStage", skip_serializing_if = "Option::is_none")]
+    pub launch_stage: Option<String>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "observedGeneration", skip_serializing_if = "Option::is_none")]
+    pub observed_generation: Option<String>,
+    #[serde(rename = "reconciling", skip_serializing_if = "Option::is_none")]
+    pub reconciling: Option<bool>,
+    #[serde(rename = "runExecutionToken", skip_serializing_if = "Option::is_none")]
+    pub run_execution_token: Option<String>,
+    #[serde(rename = "satisfiesPzs", skip_serializing_if = "Option::is_none")]
+    pub satisfies_pzs: Option<bool>,
+    #[serde(
+        rename = "startExecutionToken",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub start_execution_token: Option<String>,
+    #[serde(rename = "template", skip_serializing_if = "Option::is_none")]
+    pub template: Option<Box<GoogleCloudRunV2ExecutionTemplate>>,
+    #[serde(rename = "terminalCondition", skip_serializing_if = "Option::is_none")]
+    pub terminal_condition: Option<Box<GoogleCloudRunV2Condition>>,
+    #[serde(rename = "uid", skip_serializing_if = "Option::is_none")]
+    pub uid: Option<String>,
+    #[serde(rename = "updateTime", skip_serializing_if = "Option::is_none")]
+    pub update_time: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GoogleCloudRunV2ListExecutionsResponse {
+    #[serde(rename = "executions", skip_serializing_if = "Option::is_none")]
+    pub executions: Option<Vec<GoogleCloudRunV2Execution>>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GoogleCloudRunV2ListJobsResponse {
+    #[serde(rename = "jobs", skip_serializing_if = "Option::is_none")]
+    pub jobs: Option<Vec<GoogleCloudRunV2Job>>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct GoogleCloudRunV2ListServicesResponse {
     #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
     pub next_page_token: Option<String>,
@@ -327,6 +536,19 @@ pub struct GoogleCloudRunV2NetworkInterface {
 pub struct GoogleCloudRunV2NodeSelector {
     #[serde(rename = "accelerator", skip_serializing_if = "Option::is_none")]
     pub accelerator: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GoogleCloudRunV2Overrides {
+    #[serde(rename = "containerOverrides", skip_serializing_if = "Option::is_none")]
+    pub container_overrides: Option<Vec<GoogleCloudRunV2ContainerOverride>>,
+    #[serde(rename = "delayExecution", skip_serializing_if = "Option::is_none")]
+    pub delay_execution: Option<bool>,
+    #[serde(rename = "taskCount", skip_serializing_if = "Option::is_none")]
+    pub task_count: Option<i64>,
+    #[serde(rename = "timeout", skip_serializing_if = "Option::is_none")]
+    pub timeout: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -450,6 +672,17 @@ pub struct GoogleCloudRunV2RevisionTemplate {
         skip_serializing_if = "Option::is_none"
     )]
     pub workload_identity_config: Option<Box<GoogleCloudRunV2WorkloadIdentityConfig>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GoogleCloudRunV2RunJobRequest {
+    #[serde(rename = "etag", skip_serializing_if = "Option::is_none")]
+    pub etag: Option<String>,
+    #[serde(rename = "overrides", skip_serializing_if = "Option::is_none")]
+    pub overrides: Option<Box<GoogleCloudRunV2Overrides>>,
+    #[serde(rename = "validateOnly", skip_serializing_if = "Option::is_none")]
+    pub validate_only: Option<bool>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -644,6 +877,44 @@ pub struct GoogleCloudRunV2SourceFile {
 pub struct GoogleCloudRunV2TCPSocketAction {
     #[serde(rename = "port", skip_serializing_if = "Option::is_none")]
     pub port: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GoogleCloudRunV2TaskTemplate {
+    #[serde(rename = "containers", skip_serializing_if = "Option::is_none")]
+    pub containers: Option<Vec<GoogleCloudRunV2Container>>,
+    #[serde(rename = "encryptionKey", skip_serializing_if = "Option::is_none")]
+    pub encryption_key: Option<String>,
+    #[serde(
+        rename = "executionEnvironment",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub execution_environment: Option<String>,
+    #[serde(
+        rename = "gpuZonalRedundancyDisabled",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub gpu_zonal_redundancy_disabled: Option<bool>,
+    #[serde(rename = "maxRetries", skip_serializing_if = "Option::is_none")]
+    pub max_retries: Option<i64>,
+    #[serde(rename = "nodeSelector", skip_serializing_if = "Option::is_none")]
+    pub node_selector: Option<Box<GoogleCloudRunV2NodeSelector>>,
+    #[serde(rename = "sandboxes", skip_serializing_if = "Option::is_none")]
+    pub sandboxes: Option<Box<GoogleCloudRunV2SandboxConfiguration>>,
+    #[serde(rename = "serviceAccount", skip_serializing_if = "Option::is_none")]
+    pub service_account: Option<String>,
+    #[serde(rename = "timeout", skip_serializing_if = "Option::is_none")]
+    pub timeout: Option<String>,
+    #[serde(rename = "volumes", skip_serializing_if = "Option::is_none")]
+    pub volumes: Option<Vec<GoogleCloudRunV2Volume>>,
+    #[serde(rename = "vpcAccess", skip_serializing_if = "Option::is_none")]
+    pub vpc_access: Option<Box<GoogleCloudRunV2VpcAccess>>,
+    #[serde(
+        rename = "workloadIdentityConfig",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub workload_identity_config: Option<Box<GoogleCloudRunV2WorkloadIdentityConfig>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

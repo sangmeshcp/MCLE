@@ -10,7 +10,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     name: "functions",
     display: "Azure Functions host: zip deploy and HTTP triggers (data plane)",
     tier: Tier::T0,
-    engines: &["crud"],
+    engines: &["crud", "compute"],
     protocol: "rest",
     signing_name: "functions",
 };

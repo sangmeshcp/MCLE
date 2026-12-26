@@ -50,7 +50,6 @@ def passing(to, role_arn):
      "ses:SendEmail", lambda n: arn("ses", f"identity/{n}@example.com")),
     ("ses", "delete_identity", lambda n: {"Identity": f"{n}@example.com"},
      "ses:DeleteIdentity", lambda n: arn("ses", f"identity/{n}@example.com")),
-    ("ses", "get_template", lambda n: {"TemplateName": n}, "ses:GetTemplate", lambda n: arn("ses", f"template/{n}")),
     ("sesv2", "get_email_identity", lambda n: {"EmailIdentity": f"{n}.example"},
      "ses:GetEmailIdentity", lambda n: arn("ses", f"identity/{n}.example")),
     ("sesv2", "send_email", lambda n: {"FromEmailAddress": f"{n}@example.com",
@@ -72,6 +71,17 @@ def test_grant_on_one_resource(url, service, method, kwargs, action, resource):
     mine = client(url, service, **user(url, [action], resource(a)))
     assert allowed(lambda: getattr(mine, method)(**kwargs(a))), "denied on the granted resource"
     assert not allowed(lambda: getattr(mine, method)(**kwargs(b))), "allowed on a sibling"
+
+
+@pytest.mark.parametrize("method,action", [
+    ("get_template", "ses:GetTemplate"), ("delete_template", "ses:DeleteTemplate")])
+def test_ses_v1_template_operations_take_no_resource(url, method, action):
+    # The service authorization reference lists no resource type for them.
+    name = unique("t")
+    anywhere = client(url, "ses", **user(url, [action], "*"))
+    one = client(url, "ses", **user(url, [action], arn("ses", f"template/{name}")))
+    assert allowed(lambda: getattr(anywhere, method)(TemplateName=name))
+    assert not allowed(lambda: getattr(one, method)(TemplateName=name))
 
 
 def test_a_text_message_is_on_no_topic(url):

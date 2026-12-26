@@ -1,20 +1,28 @@
 #![forbid(unsafe_code)]
 
+pub mod container;
+#[cfg(unix)]
+mod fnproto;
 pub mod http;
 mod inspect;
+mod launch;
+mod net;
 mod process;
 mod redact;
 pub mod zip;
 
 use bytes::Bytes;
-use mcle_sdk::traits::FunctionSpec;
-use mcle_sdk::{CloudError, FunctionRuntime, RequestContext};
+use mcle_sdk::traits::{FunctionSpec, ImageRef};
+use mcle_sdk::{CloudError, FunctionRuntime, Host, RequestContext};
 use serde_json::json;
 use std::collections::{BTreeMap, HashMap};
-use std::sync::{Arc, OnceLock, RwLock};
+use std::net::SocketAddr;
+use std::sync::{Arc, RwLock};
 use std::time::{Duration, Instant};
 
 pub use inspect::Origin;
+pub use launch::{image_variable, Containers, AZURE_HOST_WORKERS};
+pub use net::ContainerHost;
 pub use process::ProcessRuntime;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -114,6 +122,53 @@ pub struct Invocation {
     pub timeout: Duration,
     pub payload: Bytes,
     pub client_context: Option<String>,
+    /// Zero takes the smallest size.
+    pub memory_mb: u32,
+    /// The container image the function runs from, in place of code.
+    pub image: Option<FunctionImage>,
+}
+
+/// A function deployed as a container image.
+#[derive(Clone, Debug, Default)]
+pub struct FunctionImage {
+    pub image: ImageRef,
+    /// Empty keeps the image's own.
+    pub entrypoint: Vec<String>,
+    pub command: Vec<String>,
+    pub working_dir: Option<String>,
+    pub protocol: ImageProtocol,
+}
+
+/// What an image speaks to be invoked.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub enum ImageProtocol {
+    /// The Lambda Runtime API.
+    #[default]
+    RuntimeApi,
+    /// Fn's HTTP over a Unix socket; the invocation is sent with this content type.
+    Fn { content_type: String },
+}
+
+impl FunctionImage {
+    fn content_type(&self) -> Option<String> {
+        match &self.protocol {
+            ImageProtocol::Fn { content_type } => Some(content_type.clone()),
+            ImageProtocol::RuntimeApi => None,
+        }
+    }
+
+    fn digest_input(&self, memory_mb: u32) -> String {
+        format!(
+            "{:?}",
+            (
+                &self.image.reference,
+                &self.entrypoint,
+                &self.command,
+                &self.working_dir,
+                memory_mb
+            )
+        )
+    }
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -189,33 +244,135 @@ impl Outcome {
 /// the reference is whatever the kind names functions by (an ARN, a URL ID).
 pub type TargetResolver = dyn Fn(&RequestContext, &str, Bytes) -> Option<Invocation> + Send + Sync;
 
-/// The process-wide function host every compute facade invokes through.
+/// The function host every compute facade of one instance invokes through.
 pub struct Functions {
     pub mode: FunctionsMode,
     pub mock: MockRuntime,
     process: ProcessRuntime,
+    containers: Option<Containers>,
     targets: RwLock<HashMap<String, Arc<TargetResolver>>>,
     history: inspect::History,
 }
 
+fn mode_of(setting: Option<String>) -> FunctionsMode {
+    setting
+        .and_then(|m| FunctionsMode::parse(&m))
+        .unwrap_or(FunctionsMode::Auto)
+}
+
+/// Where an invocation runs.
+enum Route<'a> {
+    Process,
+    Container(&'a Containers),
+    Unavailable(String),
+}
+
 impl Functions {
-    pub fn global() -> &'static Functions {
-        static F: OnceLock<Functions> = OnceLock::new();
-        F.get_or_init(|| {
-            let mode = std::env::var("MCLE_FUNCTIONS")
-                .ok()
-                .and_then(|m| FunctionsMode::parse(&m))
-                .unwrap_or(FunctionsMode::Auto)
-                // No container backend is wired yet; images run through the mock runtime.
-                .resolve(false);
-            Functions {
-                mode,
-                mock: MockRuntime::default(),
-                process: ProcessRuntime::default(),
-                targets: RwLock::default(),
-                history: Default::default(),
-            }
+    /// The function host of `host`'s instance, configured from the environment on first use.
+    pub fn of(host: &Host) -> Arc<Functions> {
+        host.extension(|| {
+            let get = |k: &str| std::env::var(k).ok();
+            // The CLI refuses a bad setting at start; an embedded instance runs without
+            // containers instead.
+            Functions::from_env(get).unwrap_or_else(|e| {
+                tracing::warn!("function containers are off: {e}");
+                Functions::process_only(mode_of(get("MCLE_FUNCTIONS")))
+            })
         })
+    }
+
+    /// Sets the function host of `host`'s instance; false if it already had one.
+    pub fn install(host: &Host, functions: Functions) -> bool {
+        let mut installed = false;
+        host.extension(|| {
+            installed = true;
+            functions
+        });
+        installed
+    }
+
+    pub fn from_env(get: impl Fn(&str) -> Option<String>) -> Result<Functions, String> {
+        let mut f = Functions::process_only(mode_of(get("MCLE_FUNCTIONS")));
+        f.containers = Containers::from_env(get)?;
+        Ok(f)
+    }
+
+    fn process_only(mode: FunctionsMode) -> Functions {
+        Functions {
+            mode,
+            mock: MockRuntime::default(),
+            process: ProcessRuntime::default(),
+            containers: None,
+            targets: RwLock::default(),
+            history: Default::default(),
+        }
+    }
+
+    /// Whether function code runs: not with `--functions mock` or `process`.
+    pub fn may_use_containers(&self) -> bool {
+        matches!(self.mode, FunctionsMode::Auto | FunctionsMode::Container)
+    }
+
+    /// The directory the zip of `inv` is extracted to, for a container to mount.
+    pub fn code_dir(&self, inv: &Invocation) -> Result<std::path::PathBuf, String> {
+        self.process.code_dir(inv)
+    }
+
+    /// The container settings, when `--sidecars` is on.
+    pub fn containers(&self) -> Option<&Containers> {
+        self.containers.as_ref()
+    }
+
+    /// Why an image function cannot run here, for a facade to answer with its native error.
+    pub fn image_unavailable(&self, inv: &Invocation) -> Option<String> {
+        match self.route(inv) {
+            Route::Unavailable(why) if inv.image.is_some() => Some(why),
+            _ => None,
+        }
+    }
+
+    fn route(&self, inv: &Invocation) -> Route<'_> {
+        let containers = self
+            .containers
+            .as_ref()
+            .filter(|_| self.mode != FunctionsMode::Process);
+        if self.mode == FunctionsMode::Mock {
+            return Route::Process;
+        }
+        if inv.image.is_some() {
+            return match containers {
+                Some(c) => Route::Container(c),
+                None if self.containers.is_some() => Route::Unavailable(
+                    "This function runs from a container image, which --functions process \
+                     does not run. Use --functions auto or container."
+                        .into(),
+                ),
+                None => Route::Unavailable(
+                    "This function runs from a container image. Start MCLE with \
+                     --sidecars <docker|podman> (MCLE_SIDECARS) to run it."
+                        .into(),
+                ),
+            };
+        }
+        match containers {
+            // Only Lambda's zip runtimes have images to run in.
+            Some(c) if inv.flavor == Flavor::Lambda => {
+                let forced = self.mode == FunctionsMode::Container;
+                if !forced && launch::host_can_run(&inv.runtime) {
+                    Route::Process
+                } else if c.runtime_image(&inv.runtime).is_some() {
+                    Route::Container(c)
+                } else {
+                    Route::Unavailable(format!(
+                        "The runtime {} needs a container image. Name one in {}. AWS's \
+                         Lambda base images are used unless MCLE_RUNTIME_IMAGES=none is set.",
+                        inv.runtime,
+                        launch::image_variable(&inv.runtime)
+                    ))
+                }
+            }
+            _ => Route::Process,
+        }
     }
 
     pub async fn invoke(&self, inv: &Invocation) -> Outcome {
@@ -232,7 +389,37 @@ impl Functions {
                 .unwrap_or_default();
             return Outcome::ok(inv.request_id.clone(), body, String::new(), start);
         }
-        self.process.invoke(inv).await
+        match self.route(inv) {
+            Route::Process => self.process.invoke(inv).await,
+            Route::Container(c) => {
+                let launcher = launch::ContainerLauncher {
+                    containers: c,
+                    runtime: &self.process,
+                };
+                self.process.invoke_with(&launcher, inv).await
+            }
+            Route::Unavailable(why) => Outcome::failed(
+                inv.request_id.clone(),
+                FnError::new("Runtime.InvalidRuntime", why),
+                String::new(),
+                Instant::now(),
+            ),
+        }
+    }
+
+    /// Where the gateway serves, so containers can be given an address that reaches it.
+    pub fn serving(&self, gateway: SocketAddr, public_base_url: &str) {
+        if let Some(c) = &self.containers {
+            c.host().serving(gateway, public_base_url);
+        }
+    }
+
+    /// Removes the containers and networks a process that no longer runs left behind.
+    pub async fn reap_orphans(&self) -> Result<(), String> {
+        match &self.containers {
+            Some(c) => c.host().reap_orphans().await,
+            None => Ok(()),
+        }
     }
 
     /// Lets other facades invoke functions of `kind` (`aws:lambda`) without depending on the
@@ -259,6 +446,17 @@ impl Functions {
     /// Stops warm workers after a function's code or configuration changes or it is deleted.
     pub fn evict(&self, prefix: &str) {
         self.process.evict(prefix);
+    }
+
+    /// Stops all warm workers and drops the target resolvers, when the instance stops.
+    pub async fn shutdown(&self) {
+        if let Ok(mut t) = self.targets.write() {
+            t.clear();
+        }
+        if let Some(c) = &self.containers {
+            c.host().shutdown().await;
+        }
+        self.process.stop().await;
     }
 }
 

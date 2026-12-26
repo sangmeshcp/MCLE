@@ -31,6 +31,7 @@ azure-cosmos==4.7.0
 azure-eventgrid==4.20.0
 azure-mgmt-eventgrid==10.2.0
 azure-keyvault-keys==4.10.0
+azure-keyvault-certificates==4.10.0
 google-cloud-kms==3.6.0
 keyprotect==3.0.1
 azure-appconfiguration==1.7.0
@@ -60,6 +61,8 @@ google-cloud-redis==2.18.0
 redis
 pg8000
 pymysql
+# Amazon OpenSearch Service domain endpoints (decision 0067).
+opensearch-py==2.4.2
 python-tds
 google-cloud-logging==3.11.0
 google-cloud-monitoring==2.15.0
@@ -93,3 +96,6 @@ azure-communication-email==1.0.0
 azure-mgmt-communication==2.2.0
 openai==2.9.0
 google-genai==1.47.0
+google-cloud-bigtable==2.27.0
+google-cloud-spanner==3.50.0
+kubernetes==31.0.0

@@ -452,7 +452,7 @@ pub static OPS: [OpMeta; 58] = [
         name: "InvokeApiDestination",
         iam_action: IamAction("events:InvokeApiDestination"),
         resource: ResourceExtractor::BodyField("ApiDestinationArn"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,

@@ -37,11 +37,13 @@ static KINDS: [Kind; 1] = [Kind::new(
 /// MySQL HeatWave DB systems.
 pub struct Mysql {
     ocids: Ocids,
+    host: Host,
 }
 
 pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
     Arc::new(Mysql {
         ocids: Ocids::new(host),
+        host: host.clone(),
     })
 }
 
@@ -202,7 +204,7 @@ impl ServiceFacade for Mysql {
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
-        let servers = DbServers::global();
+        let servers = DbServers::of(&self.host);
         let key = |id: &str| format!("{}/oci-mysql/{id}", ctx.sandbox.0);
         let mut out = self.handle(ctx, meta.name, &input)?;
         match meta.name {

@@ -1,0 +1,62 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "IBM Cloud Kubernetes Service API (excerpt)",
+  "version": "v2"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: IBM publishes no redistributable OpenAPI. Paths and fields follow the endpoints the IBM Go client used by the Terraform provider (IBM-Cloud/bluemix-go, api/container) calls under https://containers.cloud.ibm.com/global. Operation ids and permission names are MCLE's and need checking against IBM's reference. [VERIFY]",
+ "paths": {
+  "/global/v2/vpc/createCluster": {
+   "post": {
+    "operationId": "create_cluster",
+    "x-mcle-iam-action": "containers-kubernetes.cluster.create"
+   }
+  },
+  "/global/v2/getCluster": {
+   "get": {
+    "operationId": "get_cluster",
+    "x-mcle-iam-action": "containers-kubernetes.cluster.read"
+   }
+  },
+  "/global/v2/vpc/getCluster": {
+   "get": {
+    "operationId": "get_vpc_cluster",
+    "x-mcle-iam-action": "containers-kubernetes.cluster.read"
+   }
+  },
+  "/global/v2/vpc/getClusters": {
+   "get": {
+    "operationId": "list_clusters",
+    "x-mcle-iam-action": "containers-kubernetes.cluster.read"
+   }
+  },
+  "/global/v1/clusters/{idOrName}": {
+   "delete": {
+    "operationId": "remove_cluster",
+    "x-mcle-iam-action": "containers-kubernetes.cluster.delete",
+    "parameters": [
+     {
+      "name": "idOrName",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/global/v2/applyRBACAndGetKubeconfig": {
+   "post": {
+    "operationId": "get_kubeconfig",
+    "x-mcle-iam-action": "containers-kubernetes.cluster.operate"
+   }
+  },
+  "/global/v2/getRBACStatus": {
+   "get": {
+    "operationId": "get_rbac_status",
+    "x-mcle-iam-action": "containers-kubernetes.cluster.read"
+   }
+  }
+ }
+}

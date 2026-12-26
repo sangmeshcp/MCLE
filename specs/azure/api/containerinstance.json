@@ -1,0 +1,503 @@
+{
+ "swagger": "2.0",
+ "host": "management.azure.com",
+ "info": {
+  "title": "Container Instances (excerpt)",
+  "version": "2023-05-01"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt of Microsoft.ContainerInstance: operation ids, paths and fields follow learn.microsoft.com/rest/api/container-instances. The invoke operations serve user code on a group's hostname, which no Azure API describes.",
+ "paths": {
+  "/subscriptions/{subscriptionId}/providers/Microsoft.ContainerInstance/containerGroups": {
+   "get": {
+    "operationId": "ContainerGroups_List",
+    "parameters": [
+     {
+      "name": "api-version",
+      "in": "query",
+      "required": true,
+      "type": "string"
+     },
+     {
+      "name": "subscriptionId",
+      "in": "path",
+      "required": true,
+      "type": "string"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/containerGroups": {
+   "get": {
+    "operationId": "ContainerGroups_ListByResourceGroup",
+    "parameters": [
+     {
+      "name": "api-version",
+      "in": "query",
+      "required": true,
+      "type": "string"
+     },
+     {
+      "name": "subscriptionId",
+      "in": "path",
+      "required": true,
+      "type": "string"
+     },
+     {
+      "name": "resourceGroupName",
+      "in": "path",
+      "required": true,
+      "type": "string"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/containerGroups/{containerGroupName}": {
+   "get": {
+    "operationId": "ContainerGroups_Get",
+    "parameters": [
+     {
+      "name": "api-version",
+      "in": "query",
+      "required": true,
+      "type": "string"
+     },
+     {
+      "name": "subscriptionId",
+      "in": "path",
+      "required": true,
+      "type": "string"
+     },
+     {
+      "name": "resourceGroupName",
+      "in": "path",
+      "required": true,
+      "type": "string"
+     },
+     {
+      "name": "containerGroupName",
+      "in": "path",
+      "required": true,
+      "type": "string"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "put": {
+    "operationId": "ContainerGroups_CreateOrUpdate",
+    "parameters": [
+     {
+      "name": "api-version",
+      "in": "query",
+      "required": true,
+      "type": "string"
+     },
+     {
+      "name": "subscriptionId",
+      "in": "path",
+      "required": true,
+      "type": "string"
+     },
+     {
+      "name": "resourceGroupName",
+      "in": "path",
+      "required": true,
+      "type": "string"
+     },
+     {
+      "name": "containerGroupName",
+      "in": "path",
+      "required": true,
+      "type": "string"
+     },
+     {
+      "name": "containerGroup",
+      "in": "body",
+      "required": true,
+      "schema": {
+       "type": "object"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "patch": {
+    "operationId": "ContainerGroups_Update",
+    "parameters": [
+     {
+      "name": "api-version",
+      "in": "query",
+      "required": true,
+      "type": "string"
+     },
+     {
+      "name": "subscriptionId",
+      "in": "path",
+      "required": true,
+      "type": "string"
+     },
+     {
+      "name": "resourceGroupName",
+      "in": "path",
+      "required": true,
+      "type": "string"
+     },
+     {
+      "name": "containerGroupName",
+      "in": "path",
+      "required": true,
+      "type": "string"
+     },
+     {
+      "name": "containerGroup",
+      "in": "body",
+      "required": true,
+      "schema": {
+       "type": "object"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "ContainerGroups_Delete",
+    "parameters": [
+     {
+      "name": "api-version",
+      "in": "query",
+      "required": true,
+      "type": "string"
+     },
+     {
+      "name": "subscriptionId",
+      "in": "path",
+      "required": true,
+      "type": "string"
+     },
+     {
+      "name": "resourceGroupName",
+      "in": "path",
+      "required": true,
+      "type": "string"
+     },
+     {
+      "name": "containerGroupName",
+      "in": "path",
+      "required": true,
+      "type": "string"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/containerGroups/{containerGroupName}/start": {
+   "post": {
+    "operationId": "ContainerGroups_Start",
+    "parameters": [
+     {
+      "name": "api-version",
+      "in": "query",
+      "required": true,
+      "type": "string"
+     },
+     {
+      "name": "subscriptionId",
+      "in": "path",
+      "required": true,
+      "type": "string"
+     },
+     {
+      "name": "resourceGroupName",
+      "in": "path",
+      "required": true,
+      "type": "string"
+     },
+     {
+      "name": "containerGroupName",
+      "in": "path",
+      "required": true,
+      "type": "string"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/containerGroups/{containerGroupName}/stop": {
+   "post": {
+    "operationId": "ContainerGroups_Stop",
+    "parameters": [
+     {
+      "name": "api-version",
+      "in": "query",
+      "required": true,
+      "type": "string"
+     },
+     {
+      "name": "subscriptionId",
+      "in": "path",
+      "required": true,
+      "type": "string"
+     },
+     {
+      "name": "resourceGroupName",
+      "in": "path",
+      "required": true,
+      "type": "string"
+     },
+     {
+      "name": "containerGroupName",
+      "in": "path",
+      "required": true,
+      "type": "string"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/containerGroups/{containerGroupName}/restart": {
+   "post": {
+    "operationId": "ContainerGroups_Restart",
+    "parameters": [
+     {
+      "name": "api-version",
+      "in": "query",
+      "required": true,
+      "type": "string"
+     },
+     {
+      "name": "subscriptionId",
+      "in": "path",
+      "required": true,
+      "type": "string"
+     },
+     {
+      "name": "resourceGroupName",
+      "in": "path",
+      "required": true,
+      "type": "string"
+     },
+     {
+      "name": "containerGroupName",
+      "in": "path",
+      "required": true,
+      "type": "string"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/containerGroups/{containerGroupName}/containers/{containerName}/logs": {
+   "get": {
+    "operationId": "Containers_ListLogs",
+    "parameters": [
+     {
+      "name": "api-version",
+      "in": "query",
+      "required": true,
+      "type": "string"
+     },
+     {
+      "name": "subscriptionId",
+      "in": "path",
+      "required": true,
+      "type": "string"
+     },
+     {
+      "name": "resourceGroupName",
+      "in": "path",
+      "required": true,
+      "type": "string"
+     },
+     {
+      "name": "containerGroupName",
+      "in": "path",
+      "required": true,
+      "type": "string"
+     },
+     {
+      "name": "containerName",
+      "in": "path",
+      "required": true,
+      "type": "string"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/": {
+   "get": {
+    "operationId": "invoke.getRoot",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "What the container answers."
+     }
+    }
+   },
+   "post": {
+    "operationId": "invoke.postRoot",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "What the container answers."
+     }
+    }
+   },
+   "put": {
+    "operationId": "invoke.putRoot",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "What the container answers."
+     }
+    }
+   },
+   "patch": {
+    "operationId": "invoke.patchRoot",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "What the container answers."
+     }
+    }
+   },
+   "delete": {
+    "operationId": "invoke.deleteRoot",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "What the container answers."
+     }
+    }
+   }
+  },
+  "/{path}": {
+   "get": {
+    "operationId": "invoke.get",
+    "parameters": [
+     {
+      "name": "path",
+      "in": "path",
+      "required": true,
+      "type": "string",
+      "x-ms-skip-url-encoding": true
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "What the container answers."
+     }
+    }
+   },
+   "post": {
+    "operationId": "invoke.post",
+    "parameters": [
+     {
+      "name": "path",
+      "in": "path",
+      "required": true,
+      "type": "string",
+      "x-ms-skip-url-encoding": true
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "What the container answers."
+     }
+    }
+   },
+   "put": {
+    "operationId": "invoke.put",
+    "parameters": [
+     {
+      "name": "path",
+      "in": "path",
+      "required": true,
+      "type": "string",
+      "x-ms-skip-url-encoding": true
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "What the container answers."
+     }
+    }
+   },
+   "patch": {
+    "operationId": "invoke.patch",
+    "parameters": [
+     {
+      "name": "path",
+      "in": "path",
+      "required": true,
+      "type": "string",
+      "x-ms-skip-url-encoding": true
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "What the container answers."
+     }
+    }
+   },
+   "delete": {
+    "operationId": "invoke.delete",
+    "parameters": [
+     {
+      "name": "path",
+      "in": "path",
+      "required": true,
+      "type": "string",
+      "x-ms-skip-url-encoding": true
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "What the container answers."
+     }
+    }
+   }
+  }
+ }
+}

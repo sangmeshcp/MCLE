@@ -6,6 +6,7 @@ pub mod authz;
 pub mod bedrock;
 pub mod cbor;
 pub mod egress;
+pub mod es;
 pub mod eventstream;
 pub mod http_event;
 pub mod keys;
@@ -19,6 +20,7 @@ pub mod shaper;
 pub mod streams;
 pub mod targets;
 pub mod template;
+pub mod websocket;
 pub mod xml;
 
 pub use mcle_s3::{chunked, md5};
@@ -39,6 +41,20 @@ use serde_json::{json, Value};
 use std::sync::Arc;
 
 pub use shaper::AwsShaper;
+
+/// Whether `arn` names a region or account other than the request's, so it cannot be a local
+/// resource. ARN fields left empty (S3, API Gateway, global services) match any scope.
+pub fn foreign_arn(scope: &Scope, arn: &str) -> bool {
+    let Scope::Aws { account, region } = scope else {
+        return false;
+    };
+    let mut parts = arn.splitn(6, ':');
+    if parts.next() != Some("arn") {
+        return false;
+    }
+    let differs = |part: Option<&str>, own: &str| part.is_some_and(|p| !p.is_empty() && p != own);
+    differs(parts.nth(2), region) || differs(parts.next(), account)
+}
 
 pub struct AwsAdapter {
     host: Host,
@@ -61,6 +77,8 @@ static RULES: &[DetectionRule] = &[
     DetectionRule::Header("x-amz-target"),
     DetectionRule::PathPrefix("/latest/"),
     DetectionRule::PathPrefix(apigw::PREFIX),
+    DetectionRule::PathPrefix(es::PREFIX),
+    DetectionRule::HostContains(".es.localhost"),
     DetectionRule::PathPrefix(CFN_RESPONSE),
 ];
 
@@ -111,6 +129,7 @@ fn iam_denial(err: &CloudError, protocol: &str, ctx: &RequestContext) -> Option<
         resource = "role/*";
     }
     let code = match protocol {
+        _ if service == "sns" => "AuthorizationError",
         "awsQuery" | "restXml" | "ec2Query" => "AccessDenied",
         _ => "AccessDeniedException",
     };
@@ -207,19 +226,22 @@ impl CloudAdapter for AwsAdapter {
     }
 
     fn normalize_head(&self, head: RequestHead) -> RequestHead {
-        if let Some(host) = apigw::api_host(&head.host) {
-            let mut head = head;
-            head.path = format!("{}{host}{}", apigw::PREFIX, head.path);
-            return head;
-        }
-        match http_endpoint(&head.host) {
+        let head = match apigw::api_host(&head.host) {
             Some(host) => {
                 let mut head = head;
-                head.path = format!("{HTTP_ENDPOINTS}{host}{}", head.path);
+                head.path = format!("{}{host}{}", apigw::PREFIX, head.path);
                 head
             }
-            None => path_style(head),
-        }
+            None if head.path.starts_with(apigw::PREFIX)
+                || head.path.starts_with(es::PREFIX)
+                || head.path.starts_with("/@connections/") =>
+            {
+                head
+            }
+            None => return endpoint_head(head),
+        };
+        let signed_for = signing_service(&head).map(str::to_string);
+        apigw::management_head(head, signed_for.as_deref())
     }
 
     fn route_request<'a>(&self, head: &'a RequestHead, body: &'a Value) -> RouteRequest<'a> {
@@ -233,6 +255,8 @@ impl CloudAdapter for AwsAdapter {
                 Some("httpendpoints")
             } else if head.path.starts_with(apigw::PREFIX) {
                 Some(apigw::DATA_SERVICE)
+            } else if head.path.starts_with(es::PREFIX) {
+                Some(es::DATA_SERVICE)
             } else if head.path.starts_with(CFN_RESPONSE) {
                 Some("cloudformation")
             } else if is_classic_elb(head, body) {
@@ -373,9 +397,18 @@ impl CloudAdapter for AwsAdapter {
     }
 
     fn render_error(&self, ctx: &RequestContext, protocol: &str, err: &CloudError) -> OpOutput {
-        // A function that does not permit API Gateway is an integration failure to the caller.
         if ctx.service == apigw::DATA_SERVICE && err.details.get("iamDenied").is_some() {
-            return http_event::plain(500, "application/json", apigw::INTERNAL_ERROR);
+            // A function that does not permit API Gateway is an integration failure to the
+            // caller; anything else refused is the caller's own permission.
+            let reason = err.details["iamDenied"]["reason"].as_str();
+            if reason.is_some_and(|r| r.starts_with("the resource policy of")) {
+                return http_event::plain(500, "application/json", apigw::INTERNAL_ERROR);
+            }
+            return http_event::plain(
+                403,
+                "application/json",
+                r#"{"Message":"User is not authorized to access this resource"}"#,
+            );
         }
         let denied = iam_denial(err, protocol, ctx);
         let err = denied.as_ref().unwrap_or(err);
@@ -502,6 +535,23 @@ impl CloudAdapter for AwsAdapter {
 
 /// SigV4 signing name from the `Authorization` header or a presigned URL's `X-Amz-Credential`
 /// (`AKID/date/region/<service>/aws4_request`).
+/// Load balancer and function URL hosts move under [`HTTP_ENDPOINTS`]; virtual-hosted buckets
+/// move into the path.
+fn endpoint_head(mut head: RequestHead) -> RequestHead {
+    if let Some((domain, region)) = es::domain_host(&head.host) {
+        head.path = format!("{}{region}/{domain}{}", es::PREFIX, head.path);
+        return head;
+    }
+    match http_endpoint(&head.host) {
+        Some(host) => {
+            let mut head = head;
+            head.path = format!("{HTTP_ENDPOINTS}{host}{}", head.path);
+            head
+        }
+        None => path_style(head),
+    }
+}
+
 fn signing_service(head: &RequestHead) -> Option<&str> {
     let cred = match head.header("authorization") {
         Some(a) => a.split("Credential=").nth(1)?,

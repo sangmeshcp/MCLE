@@ -17,8 +17,8 @@ MCLE emulates AWS, Azure, Google Cloud, Oracle Cloud and IBM Cloud on one local 
 - A passing run is not proof that the code works in the real cloud.
 - Check what exists before writing code: https://sangmeshcp.github.io/MCLE/coverage/coverage.json
   (`cloud`, `service`, `operation`, `level`). L0 is not implemented, L1 is CRUD only.
-- Google Cloud serves gRPC for Firestore, Datastore, Pub/Sub, Secret Manager, KMS, Tasks, Logging, Monitoring and
-  Trace only. For other services use
+- Google Cloud serves gRPC for Firestore, Datastore, Pub/Sub, Secret Manager, KMS, Tasks, Logging, Monitoring,
+  Trace and Cloud Storage only. For other services use
   `transport="rest"` (Python), `fallback: true` (Node.js) or the REST clients (Go).
 ````
 
@@ -31,7 +31,7 @@ MCLE emulates AWS, Azure, Google Cloud, Oracle Cloud and IBM Cloud on one local 
 |---|---|
 | Python Secret Manager, KMS, Tasks, Logging, Monitoring, Trace | For gRPC, pass a transport with a channel to the emulator, as in [Getting started](getting-started.md#grpc). There is no emulator variable. |
 | Node.js `@google-cloud/storage` | Remove `STORAGE_EMULATOR_HOST` and pass `apiEndpoint`. With the variable set, the client leaves out `/storage/v1`. |
-| Go `cloud.google.com/go/storage` | Create the client with `storage.WithJSONReads()`. MCLE does not serve the XML API on the emulator host. |
+| Go `cloud.google.com/go/storage` | Use `storage.NewGRPCClient`, or create the HTTP client with `storage.WithJSONReads()`, as MCLE does not serve the XML API on the emulator host. |
 
 The [examples](https://github.com/sangmeshcp/MCLE/tree/main/examples) show each of these in
 working programs.

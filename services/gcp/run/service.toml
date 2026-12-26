@@ -3,7 +3,7 @@ cloud = "gcp"
 name = "run"
 display = "Cloud Run"
 tier = "T0"
-engines = ["crud"]
+engines = ["crud", "compute"]
 owners = ["@mcle/gcp"]
 facade = "custom"
 
@@ -11,6 +11,7 @@ facade = "custom"
 source = "googleapis/google-api-go-client@630c9a7a1cf641faa51c4fc59c4117752d54ef04 (run/v2)"
 format = "discovery"
 spec = "specs/gcp/api/run.v2.json"
+extra_specs = ["specs/gcp/api/run-endpoints.json"]
 version = "v2"
 
 [defaults]
@@ -27,6 +28,17 @@ create_time = "createTime"
 lro = "true"
 lro_type = "type.googleapis.com/google.cloud.run.v2.Service"
 defaults = '{"ingress": "INGRESS_TRAFFIC_ALL", "launchStage": "GA", "generation": "1", "observedGeneration": "1", "reconciling": false, "terminalCondition": {"type": "Ready", "state": "CONDITION_SUCCEEDED"}, "conditions": [{"type": "RoutesReady", "state": "CONDITION_SUCCEEDED"}, {"type": "ConfigurationsReady", "state": "CONDITION_SUCCEEDED"}], "traffic": [{"type": "TRAFFIC_TARGET_ALLOCATION_TYPE_LATEST", "percent": 100}], "trafficStatuses": [{"type": "TRAFFIC_TARGET_ALLOCATION_TYPE_LATEST", "percent": 100}]}'
+
+[crud.resources.job]
+parent_template = "projects/{projectsId}/locations/{locationsId}"
+collection = "jobs"
+id_query = "jobId"
+id_param = "jobsId"
+list_field = "jobs"
+create_time = "createTime"
+lro = "true"
+lro_type = "type.googleapis.com/google.cloud.run.v2.Job"
+defaults = '{"launchStage": "GA", "generation": "1", "observedGeneration": "1", "reconciling": false, "terminalCondition": {"type": "Ready", "state": "CONDITION_SUCCEEDED"}, "conditions": [{"type": "Ready", "state": "CONDITION_SUCCEEDED"}]}'
 
 [ops."projects.locations.services.create"]
 crud = "service:create"
@@ -60,3 +72,126 @@ level = "L2"
 iam_action = "none:testIamPermissions"
 custom = true
 level = "L2"
+
+[ops."projects.locations.jobs.create"]
+crud = "job:create"
+level = "L2"
+
+[ops."projects.locations.jobs.get"]
+crud = "job:read"
+level = "L2"
+
+[ops."projects.locations.jobs.list"]
+crud = "job:list"
+level = "L2"
+
+[ops."projects.locations.jobs.patch"]
+crud = "job:update"
+level = "L2"
+
+[ops."projects.locations.jobs.delete"]
+crud = "job:delete"
+level = "L2"
+
+[ops."projects.locations.jobs.run"]
+custom = true
+level = "L2"
+
+[ops."projects.locations.jobs.executions.get"]
+custom = true
+level = "L2"
+
+[ops."projects.locations.jobs.executions.list"]
+custom = true
+level = "L2"
+
+[ops."projects.locations.jobs.executions.cancel"]
+custom = true
+level = "L2"
+
+[ops."projects.locations.jobs.executions.delete"]
+custom = true
+level = "L2"
+
+[ops."projects.locations.jobs.getIamPolicy"]
+custom = true
+level = "L2"
+
+[ops."projects.locations.jobs.setIamPolicy"]
+custom = true
+level = "L2"
+
+[ops."projects.locations.jobs.testIamPermissions"]
+iam_action = "none:testIamPermissions"
+custom = true
+level = "L2"
+
+[ops."invoke.get"]
+iam_action = "run.routes.invoke"
+resource = "template:hosts/{host}"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops."invoke.getRoot"]
+iam_action = "run.routes.invoke"
+resource = "template:hosts/{host}"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops."invoke.post"]
+iam_action = "run.routes.invoke"
+resource = "template:hosts/{host}"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops."invoke.postRoot"]
+iam_action = "run.routes.invoke"
+resource = "template:hosts/{host}"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops."invoke.put"]
+iam_action = "run.routes.invoke"
+resource = "template:hosts/{host}"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops."invoke.putRoot"]
+iam_action = "run.routes.invoke"
+resource = "template:hosts/{host}"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops."invoke.patch"]
+iam_action = "run.routes.invoke"
+resource = "template:hosts/{host}"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops."invoke.patchRoot"]
+iam_action = "run.routes.invoke"
+resource = "template:hosts/{host}"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops."invoke.delete"]
+iam_action = "run.routes.invoke"
+resource = "template:hosts/{host}"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops."invoke.deleteRoot"]
+iam_action = "run.routes.invoke"
+resource = "template:hosts/{host}"
+custom = true
+level = "L2"
+plane = "data"

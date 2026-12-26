@@ -112,6 +112,102 @@ fn check_value(ty: &str, format: Option<&str>, v: &Value, field: &str) -> Result
     }
 }
 
+const OPERATORS: [&str; 12] = [
+    "is",
+    "isNot",
+    "contains",
+    "notContains",
+    "startsWith",
+    "notStartsWith",
+    "endsWith",
+    "notEndsWith",
+    "greaterThan",
+    "greaterThanEquals",
+    "lesserThan",
+    "lesserThanEquals",
+];
+
+fn check_segment_rules(rules: &Value) -> Result<(), CloudError> {
+    let ok = rules.as_array().is_some_and(|rules| {
+        !rules.is_empty()
+            && rules.iter().all(|r| {
+                r["attribute_name"].as_str().is_some_and(|a| !a.is_empty())
+                    && r["operator"]
+                        .as_str()
+                        .is_some_and(|o| OPERATORS.contains(&o))
+                    && r["values"]
+                        .as_array()
+                        .is_some_and(|v| !v.is_empty() && v.iter().all(Value::is_string))
+            })
+    });
+    if ok {
+        Ok(())
+    } else {
+        Err(invalid(
+            "'rules' needs an attribute_name, a supported operator and string values.",
+        ))
+    }
+}
+
+fn check_percentage(v: &Value) -> Result<(), CloudError> {
+    if v.is_null() || v.as_u64().is_some_and(|p| p <= 100) {
+        Ok(())
+    } else {
+        Err(invalid("'rollout_percentage' must be from 0 to 100."))
+    }
+}
+
+/// Feature settings that are checked the same way on create and update.
+fn check_rollout(b: &Value) -> Result<(), CloudError> {
+    check_percentage(&b["rollout_percentage"])?;
+    for rule in b["segment_rules"].as_array().into_iter().flatten() {
+        // A rule may inherit the feature's percentage with "$default".
+        if rule["rollout_percentage"] != "$default" {
+            check_percentage(&rule["rollout_percentage"])?;
+        }
+    }
+    if !(b["enabled"].is_null() || b["enabled"].is_boolean()) {
+        return Err(invalid("'enabled' must be a boolean."));
+    }
+    let manual = |v: &Value| v.is_null() || v == "MANUAL";
+    if !manual(&b["rollout_type"]) || !b["rollout_configuration"].is_null() {
+        return Err(invalid("Only the MANUAL rollout type is supported."));
+    }
+    Ok(())
+}
+
+/// Rejects fields of the wrong JSON type, which would be stored and break later reads.
+fn check_fields(b: &Value) -> Result<(), CloudError> {
+    for f in ["name", "description", "tags", "color_code"] {
+        if !(b[f].is_null() || b[f].is_string()) {
+            return Err(invalid(format!("'{f}' must be a string.")));
+        }
+    }
+    for f in ["segment_rules", "collections"] {
+        let objects = |a: &Vec<Value>| a.iter().all(Value::is_object);
+        if !(b[f].is_null() || b[f].as_array().is_some_and(objects)) {
+            return Err(invalid(format!("'{f}' must be a list of objects.")));
+        }
+    }
+    let mut rules = b["segment_rules"].as_array().into_iter().flatten();
+    if rules.any(|r| !(r["order"].is_null() || r["order"].is_u64())) {
+        return Err(invalid("'order' must be an integer."));
+    }
+    Ok(())
+}
+
+/// Percent-encodes a query value for a paging link.
+fn encode(v: &str) -> String {
+    v.bytes()
+        .map(|b| match b {
+            b'A'..=b'Z' | b'a'..=b'z' | b'0'..=b'9' | b'-' | b'.' | b'_' | b'~' | b',' => {
+                (b as char).to_string()
+            }
+            _ => format!("%{b:02X}"),
+        })
+        .collect()
+}
+
 struct Req<'a> {
     input: &'a OpInput,
     guid: String,
@@ -300,6 +396,7 @@ impl AppConfiguration {
         kind: Kind,
         b: &Value,
     ) -> Result<Value, CloudError> {
+        check_fields(b)?;
         let ty = b["type"].as_str().unwrap_or_default();
         let format = b["format"].as_str().or((ty == "STRING").then_some("TEXT"));
         let mut doc = json!({
@@ -330,9 +427,10 @@ impl AppConfiguration {
             check_value(ty, format, &rule["value"], "segment_rules.value")?;
         }
         if kind == Kind::Feature {
+            check_rollout(b)?;
             doc["enabled"] = json!(b["enabled"].as_bool().unwrap_or(false));
-            doc["rollout_percentage"] =
-                json!(b["rollout_percentage"].as_u64().unwrap_or(100).min(100));
+            doc["rollout_percentage"] = json!(b["rollout_percentage"].as_u64().unwrap_or(100));
+            doc["rollout_type"] = json!("MANUAL");
         }
         self.check_refs(ctx, r, &doc)?;
         Ok(doc)
@@ -347,18 +445,49 @@ impl AppConfiguration {
         {
             return Err(not_found(Kind::Environment, &env));
         }
-        let tags: Vec<&str> = r
-            .q("tags")
-            .map(|t| t.split(',').collect())
-            .unwrap_or_default();
-        let colls: Vec<&str> = r
-            .q("collections")
-            .map(|t| t.split(',').collect())
-            .unwrap_or_default();
-        let segs: Vec<&str> = r
-            .q("segments")
-            .map(|t| t.split(',').collect())
-            .unwrap_or_default();
+        let list = |name: &str| -> Vec<&str> {
+            r.q(name)
+                .map(|t| t.split(',').collect())
+                .unwrap_or_default()
+        };
+        let (tags, colls, segs) = (list("tags"), list("collections"), list("segments"));
+        // Collections can be narrowed to those holding given features or properties.
+        let mut holding: Vec<(Kind, Vec<&str>)> = vec![];
+        if kind == Kind::Collection {
+            for (name, k) in [("features", Kind::Feature), ("properties", Kind::Property)] {
+                if r.q(name).is_some() {
+                    holding.push((k, list(name)));
+                }
+            }
+        }
+        let held: Vec<Vec<String>> = holding
+            .iter()
+            .map(|(k, ids)| {
+                self.env_ids(ctx, &r.guid)
+                    .iter()
+                    .flat_map(|e| self.all(ctx, &r.guid, *k, e))
+                    .filter(|d| ids.contains(&d[k.id_field()].as_str().unwrap_or_default()))
+                    .flat_map(|d| d["collections"].as_array().cloned().unwrap_or_default())
+                    .filter_map(|c| c["collection_id"].as_str().map(str::to_string))
+                    .collect()
+            })
+            .collect();
+        let number = |name: &str, default: usize, min: usize| -> Result<usize, CloudError> {
+            match r.q(name) {
+                None => Ok(default),
+                Some(v) => v
+                    .parse()
+                    .ok()
+                    .filter(|n| *n >= min)
+                    .ok_or_else(|| invalid(format!("Invalid {name} '{v}'."))),
+            }
+        };
+        let limit = number("limit", 10, 1)?.min(1000);
+        let sort = match r.q("sort").unwrap_or("name") {
+            "id" => kind.id_field(),
+            s @ ("name" | "created_time" | "updated_time") => s,
+            s => return Err(invalid(format!("Invalid sort '{s}'."))),
+        };
         let search = r.q("search").map(str::to_ascii_lowercase);
         let mut items: Vec<Value> =
             self.all(ctx, &r.guid, kind, &env)
@@ -379,60 +508,75 @@ impl AppConfiguration {
                 .filter(|d| {
                     segs.is_empty()
                         || d["segment_rules"]
-                            .to_string()
-                            .contains(&format!("\"{}\"", segs[0]))
+                            .as_array()
+                            .into_iter()
+                            .flatten()
+                            .flat_map(|rule| rule["rules"].as_array().into_iter().flatten())
+                            .flat_map(|rule| rule["segments"].as_array().into_iter().flatten())
+                            .any(|s| segs.contains(&s.as_str().unwrap_or_default()))
+                })
+                .filter(|d| {
+                    held.iter().all(|ids| {
+                        ids.iter()
+                            .any(|c| Some(c.as_str()) == d["collection_id"].as_str())
+                    })
                 })
                 .filter(|d| {
                     search.as_ref().is_none_or(|s| {
-                        d["name"]
-                            .as_str()
-                            .unwrap_or_default()
-                            .to_ascii_lowercase()
-                            .contains(s)
-                            || d[kind.id_field()]
+                        [kind.id_field(), "name", "tags"].iter().any(|f| {
+                            d[*f]
                                 .as_str()
                                 .unwrap_or_default()
-                                .contains(s.as_str())
+                                .to_ascii_lowercase()
+                                .contains(s)
+                        })
                     })
                 })
                 .collect();
-        let sort = match r.q("sort").unwrap_or("created_time") {
-            "id" => kind.id_field(),
-            s => s,
-        }
-        .to_string();
-        items.sort_by(|a, b| a[&sort].to_string().cmp(&b[&sort].to_string()));
+        let total = items.len();
+        let offset = number("offset", 0, 0)?.min(total);
+        items.sort_by(|a, b| {
+            let key = |d: &Value| {
+                (
+                    d[sort].as_str().unwrap_or_default().to_string(),
+                    d[kind.id_field()].as_str().unwrap_or_default().to_string(),
+                )
+            };
+            key(a).cmp(&key(b))
+        });
         let expand = r.q("expand") == Some("true");
-        let include: Vec<&str> = r
-            .q("include")
-            .map(|t| t.split(',').collect())
-            .unwrap_or_default();
-        let items: Vec<Value> = items
+        let include = list("include");
+        let page: Vec<Value> = items
             .into_iter()
+            .skip(offset)
+            .take(limit)
             .map(|d| {
                 let mut v = self.view(r, kind, &env, &d);
                 self.decorate(ctx, r, kind, &mut v, expand, &include);
                 v
             })
             .collect();
-        let total = items.len();
-        let limit = r
-            .q("limit")
-            .and_then(|l| l.parse().ok())
-            .unwrap_or(10usize)
-            .clamp(1, 1000);
-        let offset = r
-            .q("offset")
-            .and_then(|l| l.parse().ok())
-            .unwrap_or(0usize)
-            .min(total);
-        let page: Vec<Value> = items.into_iter().skip(offset).take(limit).collect();
         let path = if kind.per_env() {
             format!("{}/environments/{env}/{}", r.base, kind.plural())
         } else {
             format!("{}/{}", r.base, kind.plural())
         };
-        let link = |o: usize| json!({"href": format!("{path}?limit={limit}&offset={o}")});
+        // Links keep the filters, so that following one lists the same set.
+        let filters: String = [
+            "tags",
+            "collections",
+            "segments",
+            "features",
+            "properties",
+            "search",
+            "sort",
+            "expand",
+            "include",
+        ]
+        .iter()
+        .filter_map(|name| r.q(name).map(|v| format!("&{name}={}", encode(v))))
+        .collect();
+        let link = |o: usize| json!({"href": format!("{path}?limit={limit}&offset={o}{filters}")});
         let mut out = json!({
             kind.plural(): page,
             "limit": limit,
@@ -488,7 +632,15 @@ impl AppConfiguration {
         } else {
             first_env
         };
-        if !matches!(kind, Kind::Environment | Kind::Collection | Kind::Segment) {
+        if kind.per_env() {
+            if include.contains(&"collections") {
+                for c in v["collections"].as_array_mut().into_iter().flatten() {
+                    let id = c["collection_id"].as_str().unwrap_or_default().to_string();
+                    if let Some(found) = self.read(ctx, &r.guid, Kind::Collection, "-", &id) {
+                        c["name"] = found["name"].clone();
+                    }
+                }
+            }
             return;
         }
         let features = members(Kind::Feature, &env);
@@ -507,6 +659,7 @@ impl AppConfiguration {
 
     fn create(&self, ctx: &RequestContext, r: &Req, kind: Kind) -> Result<OpOutput, CloudError> {
         let b = &r.input.body;
+        check_fields(b)?;
         let id = b[kind.id_field()].as_str().unwrap_or_default().to_string();
         if !valid_id(&id) {
             return Err(invalid(format!("Invalid {}.", kind.id_field())));
@@ -537,10 +690,8 @@ impl AppConfiguration {
         let mut doc = match kind {
             Kind::Feature | Kind::Property => self.normalize(ctx, r, kind, b)?,
             Kind::Segment => {
-                let rules = b["rules"].as_array().cloned().unwrap_or_default();
-                if rules.is_empty() {
-                    return Err(invalid("'rules' is required."));
-                }
+                check_segment_rules(&b["rules"])?;
+                let rules = b["rules"].clone();
                 json!({"name": b["name"], "segment_id": id, "description": b["description"].as_str().unwrap_or_default(), "tags": b["tags"].as_str().unwrap_or_default(), "rules": rules})
             }
             Kind::Environment => {
@@ -592,6 +743,7 @@ impl AppConfiguration {
         let env = r.env().to_string();
         let cur = self.require(ctx, r, kind, &env, id)?;
         let b = &r.input.body;
+        check_fields(b)?;
         let mut doc = cur.clone();
         let common = ["name", "description", "tags"];
         for f in common {
@@ -603,7 +755,10 @@ impl AppConfiguration {
             Kind::Environment if !b["color_code"].is_null() => {
                 doc["color_code"] = b["color_code"].clone()
             }
-            Kind::Segment if !b["rules"].is_null() => doc["rules"] = b["rules"].clone(),
+            Kind::Segment if !b["rules"].is_null() => {
+                check_segment_rules(&b["rules"])?;
+                doc["rules"] = b["rules"].clone()
+            }
             Kind::Feature | Kind::Property => {
                 if !b["type"].is_null() && b["type"] != cur["type"] {
                     return Err(invalid(
@@ -614,12 +769,13 @@ impl AppConfiguration {
                 let format = cur["format"].as_str().map(str::to_string);
                 let mut fields = vec!["segment_rules"];
                 fields.extend(if kind == Kind::Feature {
-                    ["enabled_value", "disabled_value"].as_slice()
+                    check_rollout(b)?;
+                    ["enabled_value", "disabled_value", "rollout_percentage"].as_slice()
                 } else {
                     ["value"].as_slice()
                 });
                 if !patch {
-                    fields.extend(["collections", "rollout_percentage"]);
+                    fields.push("collections");
                     if kind == Kind::Feature {
                         fields.push("enabled");
                     }
@@ -630,6 +786,16 @@ impl AppConfiguration {
                     }
                     if f.ends_with("value") {
                         check_value(&ty, format.as_deref(), &b[f], f)?;
+                    }
+                    if f == "segment_rules" {
+                        for rule in b[f].as_array().into_iter().flatten() {
+                            check_value(
+                                &ty,
+                                format.as_deref(),
+                                &rule["value"],
+                                "segment_rules.value",
+                            )?;
+                        }
                     }
                     doc[f] = b[f].clone();
                 }

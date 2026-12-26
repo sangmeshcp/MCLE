@@ -260,8 +260,8 @@ pub trait Api: Send + Sync {
     async fn servers_check_name_availability(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CheckNameAvailabilityRequest>,
+    ) -> Result<CheckNameAvailabilityResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn servers_create_or_update(
@@ -640,7 +640,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::SERVERS_CHECK_NAME_AVAILABILITY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CheckNameAvailabilityRequest = decode(&input.body)?;
             encode(
                 api.servers_check_name_availability(ctx, Request { body, raw: input })
                     .await?,

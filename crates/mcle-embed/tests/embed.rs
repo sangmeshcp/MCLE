@@ -10,6 +10,14 @@ use std::time::Duration;
 /// A zip of `h.py` with a handler that returns its event.
 const ECHO_ZIP: &str = "UEsDBBQAAAAAAAAAIVC0CHBpLgAAAC4AAAAEAAAAaC5weWRlZiBoYW5kbGVyKGV2ZW50LCBjb250ZXh0KToKICAgIHJldHVybiBldmVudApQSwECFAMUAAAAAAAAACFQtAhwaS4AAAAuAAAABAAAAAAAAAAAAAAApAEAAAAAaC5weVBLBQYAAAAAAQABADIAAABQAAAAAAA=";
 
+/// Zips of `h.py` with handlers that return `"a"` and `"b"`.
+const ZIP_A: &str = "UEsDBBQAAAAAAAAAIQCpwqWZLAAAACwAAAAEAAAAaC5weWRlZiBoYW5kbGVyKGV2ZW50LCBjb250ZXh0KToKICAgIHJldHVybiAiYSIKUEsBAhQDFAAAAAAAAAAhAKnCpZksAAAALAAAAAQAAAAAAAAAAAAAAIABAAAAAGgucHlQSwUGAAAAAAEAAQAyAAAATgAAAAAA";
+const ZIP_B: &str = "UEsDBBQAAAAAAAAAIQDwfOObLAAAACwAAAAEAAAAaC5weWRlZiBoYW5kbGVyKGV2ZW50LCBjb250ZXh0KToKICAgIHJldHVybiAiYiIKUEsBAhQDFAAAAAAAAAAhAPB845ssAAAALAAAAAQAAAAAAAAAAAAAAIABAAAAAGgucHlQSwUGAAAAAAEAAQAyAAAATgAAAAAA";
+
+/// A zip of `h.py` whose handler returns its worker's process ID.
+#[cfg(target_os = "linux")]
+const PID_ZIP: &str = "UEsDBBQAAAAAAAAAIQDES3cxPgAAAD4AAAAEAAAAaC5weWltcG9ydCBvcwpkZWYgaGFuZGxlcihldmVudCwgY29udGV4dCk6CiAgICByZXR1cm4gb3MuZ2V0cGlkKCkKUEsBAhQDFAAAAAAAAAAhAMRLdzE+AAAAPgAAAAQAAAAAAAAAAAAAAIABAAAAAGgucHlQSwUGAAAAAAEAAQAyAAAAYAAAAAAA";
+
 async fn send(
     client: &Client,
     method: &str,
@@ -30,7 +38,9 @@ async fn send(
         .unwrap();
     let status = res.status().as_u16();
     let body = res.into_body().collect().await.unwrap().to_bytes();
-    (status, serde_json::from_slice(&body).unwrap_or(Value::Null))
+    let text = String::from_utf8_lossy(&body);
+    let value = serde_json::from_str(&text).unwrap_or_else(|_| json!(text));
+    (status, value)
 }
 
 fn signed(client: &Client, service: &str) -> (&'static str, String) {
@@ -190,35 +200,110 @@ async fn sandboxes_are_judged_separately() {
     two.close().await.unwrap();
 }
 
-/// Documents a limit (RFC 0016): function history belongs to the process, not the instance.
-/// Change this test when that is lifted.
-#[tokio::test]
-async fn invocation_history_is_process_wide() {
-    let a = Mcle::start().unwrap();
-    let b = Mcle::start().unwrap();
-    let rest = [
-        signed(&a, "lambda"),
+async fn lambda(client: &Client, method: &str, path: &str, body: Value) -> (u16, Value) {
+    let headers = [
+        signed(client, "lambda"),
         ("content-type", "application/json".into()),
     ];
+    let body = if body.is_null() {
+        String::new()
+    } else {
+        body.to_string()
+    };
+    send(client, method, path, &headers, body).await
+}
+
+async fn create_function(client: &Client, name: &str, zip: &str) {
     let function = json!({
-        "FunctionName": "embed-echo",
+        "FunctionName": name,
         "Runtime": "python3.12",
         "Role": "arn:aws:iam::000000000000:role/r",
         "Handler": "h.handler",
-        "Code": {"ZipFile": ECHO_ZIP},
+        "Code": {"ZipFile": zip},
     });
-    let (status, v) = send(
-        &a,
-        "POST",
-        "/2015-03-31/functions",
-        &rest,
-        function.to_string(),
-    )
-    .await;
+    let (status, v) = lambda(client, "POST", "/2015-03-31/functions", function).await;
     assert_eq!(status, 201, "{v}");
-    let path = "/2015-03-31/functions/embed-echo/invocations";
-    let (status, _) = send(&a, "POST", path, &rest, "{}".into()).await;
-    assert_eq!(status, 200);
-    assert_eq!(a.invocations(&[]).await.unwrap().len(), 1);
-    assert_eq!(b.invocations(&[]).await.unwrap().len(), 1);
+}
+
+async fn invoke(client: &Client, name: &str) -> Value {
+    let path = format!("/2015-03-31/functions/{name}/invocations");
+    let (status, v) = lambda(client, "POST", &path, json!({})).await;
+    assert_eq!(status, 200, "{v}");
+    v
+}
+
+async fn calls(client: &Client) -> usize {
+    client.invocations(&[]).await.unwrap().len()
+}
+
+#[tokio::test]
+async fn same_named_functions_run_their_own_code() {
+    let a = Mcle::start().unwrap();
+    let b = Mcle::start().unwrap();
+    create_function(&a, "embed-same", ZIP_A).await;
+    create_function(&b, "embed-same", ZIP_B).await;
+    for _ in 0..2 {
+        assert_eq!(invoke(&a, "embed-same").await, json!("a"));
+        assert_eq!(invoke(&b, "embed-same").await, json!("b"));
+    }
+}
+
+#[tokio::test]
+async fn invocation_history_is_per_instance() {
+    let a = Mcle::start().unwrap();
+    let b = Mcle::start().unwrap();
+    create_function(&a, "embed-echo", ECHO_ZIP).await;
+    create_function(&b, "embed-echo", ECHO_ZIP).await;
+    invoke(&a, "embed-echo").await;
+    assert_eq!((calls(&a).await, calls(&b).await), (1, 0));
+    invoke(&b, "embed-echo").await;
+    a.reset().await.unwrap();
+    assert_eq!((calls(&a).await, calls(&b).await), (0, 1));
+}
+
+#[tokio::test]
+async fn urls_and_triggers_work_after_a_later_instance_stops() {
+    let b = Mcle::start().unwrap();
+    let a = Mcle::start().unwrap();
+    for (client, zip) in [(&b, ZIP_B), (&a, ZIP_A)] {
+        create_function(client, "embed-fn", zip).await;
+    }
+    drop(a);
+
+    let path = "/2021-10-31/functions/embed-fn/url";
+    let (status, v) = lambda(&b, "POST", path, json!({"AuthType": "NONE"})).await;
+    assert_eq!(status, 201, "{v}");
+    let url: http::Uri = v["FunctionUrl"].as_str().unwrap().parse().unwrap();
+    let host = [("host", url.host().unwrap().to_string())];
+    let (status, v) = send(&b, "GET", "/", &host, String::new()).await;
+    assert_eq!((status, v), (200, json!("b")));
+
+    let queue = create_queue(&b, "embed-trigger").await;
+    let mapping = json!({
+        "FunctionName": "embed-fn",
+        "EventSourceArn": "arn:aws:sqs:us-east-1:000000000000:embed-trigger",
+    });
+    let (status, v) = lambda(&b, "POST", "/2015-03-31/event-source-mappings", mapping).await;
+    assert_eq!(status, 202, "{v}");
+    let message = json!({"QueueUrl": queue, "MessageBody": "go"});
+    assert_eq!(sqs(&b, "SendMessage", message).await.0, 200);
+    for _ in 0..200 {
+        if calls(&b).await == 2 {
+            return;
+        }
+        tokio::time::sleep(Duration::from_millis(50)).await;
+    }
+    panic!("the trigger did not run: {:?}", b.invocations(&[]).await);
+}
+
+#[cfg(target_os = "linux")]
+#[tokio::test]
+async fn dropping_an_instance_stops_its_workers() {
+    let mcle = Mcle::start().unwrap();
+    create_function(&mcle, "embed-pid", PID_ZIP).await;
+    let pid = invoke(&mcle, "embed-pid").await.as_u64().unwrap();
+    let process = std::path::PathBuf::from(format!("/proc/{pid}"));
+    assert!(process.exists());
+    drop(mcle);
+    assert!(!process.exists(), "worker {pid} is still there");
 }

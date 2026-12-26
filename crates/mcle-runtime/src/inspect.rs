@@ -1,5 +1,5 @@
-//! Finished calls, kept in memory for `/_mcle/invocations`. Like [`Functions`] the history is
-//! process-wide. Function environment variables are never captured, and credentials are redacted.
+//! Finished calls, kept in memory for `/_mcle/invocations`. Like [`Functions`] the history
+//! belongs to one instance. Function environment variables are never captured, and credentials are redacted.
 
 use crate::redact::Redactor;
 use crate::{Functions, Invocation, Outcome};
@@ -99,7 +99,11 @@ impl Functions {
             .collect()
     }
 
+    /// Forgets the calls of one service, on a reset. Containers of the sandbox go with them.
     pub fn forget_history(&self, cloud: &CloudId, service: &str, sandbox: Option<&SandboxId>) {
+        if let Some(c) = &self.containers {
+            c.host().forget(sandbox);
+        }
         self.history.lock().retain(|(o, _)| {
             o.cloud != *cloud || o.service != service || sandbox.is_some_and(|s| o.sandbox != *s)
         });

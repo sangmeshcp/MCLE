@@ -17,6 +17,7 @@ pub mod resource_id;
 pub mod route;
 pub mod scope;
 pub mod traits;
+pub mod upgrade;
 pub mod util;
 
 pub use authz::{AuthzRequest, Decision, IamMode, PolicySet};
@@ -39,5 +40,6 @@ pub use resource_id::ResourceId;
 pub use route::{OpId, Route, RouteMatch, RouteTable};
 pub use scope::Scope;
 pub use traits::*;
+pub use upgrade::{Duplex, Message, Session, Upgrade, UpgradeLimits};
 
 pub const SDK_VERSION: &str = "0.2.0";

@@ -80,7 +80,7 @@ async fn deployments() {
             "POST",
             &users,
             H,
-            &json!({"user": {"username": "app", "password": "secretpw1234"}}),
+            &json!({"user": {"username": "app", "password": "secret-password-1234"}}),
         )
         .await;
     assert_eq!(t.status, 202);
@@ -97,7 +97,7 @@ async fn deployments() {
             "POST",
             &users,
             H,
-            &json!({"user": {"username": "app", "password": "x"}})
+            &json!({"user": {"username": "app", "password": "another-password-1"}})
         )
         .await
         .status,
@@ -108,7 +108,7 @@ async fn deployments() {
             "PATCH",
             &format!("{users}/app"),
             H,
-            &json!({"user": {"password": "newpassword12"}})
+            &json!({"user": {"password": "new-password-123456"}})
         )
         .await
         .status,
@@ -156,9 +156,7 @@ async fn deployments() {
         400
     );
     assert_eq!(
-        get("/v5/ibm/deployment_types/mysql/groups".into())
-            .await
-            .json()["groups"][0]["count"],
+        get("/v5/ibm/deployables/mysql/groups".into()).await.json()["groups"][0]["count"],
         3
     );
 

@@ -3,6 +3,7 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+use mcle_cloud_azure::global_names;
 use mcle_cloud_azure::shaper::{arm_id, delete_descendants};
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
 use mcle_sdk::crud::CrudTarget;
@@ -367,6 +368,20 @@ impl ServiceFacade for ApiManagement {
         let engine = self.generic.engine();
         let sb = &ctx.sandbox;
         let id = arm_id(&input.path);
+        if meta.name == "ApiManagementService_CheckNameAvailability" {
+            let name = input.body["name"].as_str().unwrap_or_default();
+            let (reason, message) = if !global_names::valid_label(name, 1, 50, true) {
+                ("Invalid", "The service name is not valid.")
+            } else if !global_names::available(engine, sb, "Microsoft.ApiManagement/service", name)
+            {
+                ("AlreadyExists", "The service name is already in use.")
+            } else {
+                ("Valid", "")
+            };
+            return Ok(OpOutput::json(json!({
+                "nameAvailable": reason == "Valid", "reason": reason, "message": message,
+            })));
+        }
         if meta.name.starts_with("DeletedServices_") {
             if meta.name == "DeletedServices_ListBySubscription" {
                 let prefix = id.to_ascii_lowercase();

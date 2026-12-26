@@ -27,10 +27,11 @@ pub mod op {
     pub const SERVICE_ACCOUNT_IDENTITY: OpId = OpId(7);
     pub const SERVICE_ACCOUNT_SCOPES: OpId = OpId(8);
     pub const SERVICE_ACCOUNT_TOKEN: OpId = OpId(9);
-    pub const ZONE: OpId = OpId(10);
+    pub const UNIVERSE_DOMAIN: OpId = OpId(10);
+    pub const ZONE: OpId = OpId(11);
 }
 
-pub static OPS: [OpMeta; 11] = [
+pub static OPS: [OpMeta; 12] = [
     OpMeta {
         name: "instanceId",
         iam_action: IamAction("none:unauthenticated"),
@@ -152,6 +153,18 @@ pub static OPS: [OpMeta; 11] = [
         permissions: &[],
     },
     OpMeta {
+        name: "universeDomain",
+        iam_action: IamAction("none:unauthenticated"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "zone",
         iam_action: IamAction("none:unauthenticated"),
         resource: ResourceExtractor::Scope,
@@ -250,6 +263,14 @@ pub static ROUTES: RouteTable = RouteTable {
         },
         Route {
             op: OpId(10),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/computeMetadata/v1/universe/universe-domain",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(11),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/computeMetadata/v1/instance/zone",

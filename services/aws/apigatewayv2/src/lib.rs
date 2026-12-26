@@ -91,12 +91,12 @@ impl ApiGatewayV2 {
         let mut api = doc["api"].clone();
         let id = api["apiId"].as_str().unwrap_or_default().to_string();
         let (_, region) = scope(ctx);
-        api["apiEndpoint"] = json!(apigw::invoke_endpoint(
-            &ctx.public_base_url,
-            "",
-            &id,
-            &region
-        ));
+        let mut endpoint = apigw::invoke_endpoint(&ctx.public_base_url, "", &id, &region);
+        if apigw::is_websocket(&api) {
+            // `http` to `ws`, and `https` to `wss`.
+            endpoint = endpoint.replacen("http", "ws", 1);
+        }
+        api["apiEndpoint"] = json!(endpoint);
         api
     }
 
@@ -109,7 +109,7 @@ impl ApiGatewayV2 {
         self.host
             .state
             .get(NS, &ctx.sandbox, &Self::key(ctx, api_id))
-            .filter(|d| d["api"]["protocolType"] == "HTTP")
+            .filter(is_v2)
             .ok_or_else(|| not_found("API", api_id))
     }
 
@@ -127,7 +127,16 @@ impl ApiGatewayV2 {
             return Err(bad_request("Name is required"));
         }
         let quick = (b.remove("target"), b.remove("routeKey"));
-        validate::api(&b)?;
+        let websocket = apigw::is_websocket(&Value::Object(b.clone()));
+        validate::api(&b, websocket)?;
+        if websocket {
+            if quick.0.is_some() || quick.1.is_some() {
+                return Err(bad_request("Quick create is only supported for HTTP APIs"));
+            }
+            if !b.contains_key("routeSelectionExpression") {
+                return Err(bad_request("RouteSelectionExpression is required"));
+            }
+        }
         let id = self.id(10);
         for (k, v) in [
             ("apiId", json!(id)),
@@ -164,6 +173,7 @@ impl ApiGatewayV2 {
             validate::integration(
                 &i.as_object().cloned().unwrap_or_default(),
                 &ctx.public_base_url,
+                false,
             )?;
             let iid = i["integrationId"].take();
             let iid = iid.as_str().unwrap_or_default().to_string();
@@ -174,7 +184,7 @@ impl ApiGatewayV2 {
                 .as_ref()
                 .and_then(Value::as_str)
                 .unwrap_or("$default");
-            validate::route_key(key)?;
+            validate::route_key(key, false)?;
             doc["routes"][&rid] = json!({
                 "routeId": rid, "routeKey": key, "authorizationType": "NONE",
                 "apiKeyRequired": false, "apiGatewayManaged": true,
@@ -203,6 +213,7 @@ impl ApiGatewayV2 {
         body: Map<String, Value>,
     ) -> Result<Value, CloudError> {
         let creating = existing.is_none();
+        let websocket = apigw::is_websocket(&doc["api"]);
         let mut v = existing.unwrap_or_else(|| json!({}));
         let Some(o) = v.as_object_mut() else {
             return Err(CloudError::internal("corrupt API document"));
@@ -235,28 +246,36 @@ impl ApiGatewayV2 {
             "Integration" => {
                 if creating {
                     let lambda = o["integrationType"] == "AWS_PROXY";
-                    o.entry("integrationMethod").or_insert(json!(if lambda {
-                        "POST"
-                    } else {
-                        "ANY"
-                    }));
+                    o.entry("integrationMethod")
+                        .or_insert(json!(if lambda || websocket { "POST" } else { "ANY" }));
                     o.entry("payloadFormatVersion").or_insert(json!("1.0"));
                     o.entry("connectionType").or_insert(json!("INTERNET"));
-                    o.entry("timeoutInMillis").or_insert(json!(30000));
+                    o.entry("timeoutInMillis").or_insert(json!(if websocket {
+                        29000
+                    } else {
+                        30000
+                    }));
+                    if websocket {
+                        o.entry("passthroughBehavior")
+                            .or_insert(json!("WHEN_NO_MATCH"));
+                    }
                 }
-                validate::integration(o, &ctx.public_base_url)?;
+                validate::integration(o, &ctx.public_base_url, websocket)?;
                 if creating {
                     o.insert("integrationId".into(), json!(self.id(7)));
                 }
             }
             "Authorizer" => {
-                validate::authorizer(o)?;
+                validate::authorizer(o, websocket)?;
                 if creating {
                     o.insert("authorizerId".into(), json!(self.id(6)));
                 }
             }
             "Stage" => {
                 validate::stage(&changed)?;
+                if websocket && o.get("autoDeploy") == Some(&Value::Bool(true)) {
+                    return Err(bad_request("Auto deploy is only supported for HTTP APIs"));
+                }
                 let now = self.now();
                 if creating {
                     let name = o
@@ -264,6 +283,11 @@ impl ApiGatewayV2 {
                         .and_then(Value::as_str)
                         .unwrap_or_default();
                     validate::stage_name(name)?;
+                    if websocket && name == "$default" {
+                        return Err(bad_request(
+                            "$default stages are only supported for HTTP APIs",
+                        ));
+                    }
                     if doc["stages"].get(name).is_some() {
                         return Err(conflict("Stage already exists"));
                     }
@@ -319,6 +343,7 @@ impl ApiGatewayV2 {
             let mut v = v.clone();
             if let Some(o) = v.as_object_mut() {
                 o.remove("config");
+                o.remove("routeResponses");
             }
             v
         };
@@ -387,6 +412,74 @@ impl ApiGatewayV2 {
         })
     }
 
+    /// The responses of one WebSocket route, kept inside the route.
+    fn route_response(
+        &self,
+        ctx: &RequestContext,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let api_id = input.param("ApiId").unwrap_or_default();
+        let route_id = input.param("RouteId").unwrap_or_default();
+        let id = input.param("RouteResponseId").unwrap_or_default();
+        let mut doc = self.load(ctx, api_id)?;
+        if !apigw::is_websocket(&doc["api"]) {
+            return Err(bad_request(
+                "Route responses are only supported for WebSocket APIs",
+            ));
+        }
+        let route = doc["routes"]
+            .get_mut(route_id)
+            .ok_or_else(|| not_found("Route", route_id))?;
+        let existing = route["routeResponses"].get(id).cloned();
+        let missing = || not_found("RouteResponse", id);
+        let out = match ctx.op.as_str() {
+            "GetRouteResponses" => {
+                return Ok(list(
+                    route["routeResponses"]
+                        .as_object()
+                        .into_iter()
+                        .flatten()
+                        .map(|(_, v)| v.clone()),
+                ))
+            }
+            "GetRouteResponse" => return existing.map(OpOutput::json).ok_or_else(missing),
+            "CreateRouteResponse" => {
+                let mut body = members(&input.body);
+                validate::route_response(&body, true)?;
+                if route["routeResponses"]
+                    .as_object()
+                    .is_some_and(|r| !r.is_empty())
+                {
+                    return Err(conflict("Route response with key $default already exists"));
+                }
+                let new = self.id(6);
+                body.insert("routeResponseId".into(), json!(new));
+                route["routeResponses"][&new] = Value::Object(body.clone());
+                OpOutput::json_status(201, Value::Object(body))
+            }
+            "UpdateRouteResponse" => {
+                let mut v = existing.ok_or_else(missing)?;
+                let mut body = members(&input.body);
+                body.remove("routeResponseId");
+                validate::route_response(&body, false)?;
+                if let Some(o) = v.as_object_mut() {
+                    o.extend(body);
+                }
+                route["routeResponses"][id] = v.clone();
+                OpOutput::json(v)
+            }
+            _ => {
+                existing.ok_or_else(missing)?;
+                if let Some(o) = route["routeResponses"].as_object_mut() {
+                    o.remove(id);
+                }
+                OpOutput::empty(204)
+            }
+        };
+        self.save(ctx, &doc);
+        Ok(out)
+    }
+
     /// Tags of an API (`.../apis/{id}`) or stage (`.../apis/{id}/stages/{name}`) ARN.
     fn tags(
         &self,
@@ -396,6 +489,9 @@ impl ApiGatewayV2 {
     ) -> Result<OpOutput, CloudError> {
         let arn = input.param("ResourceArn").unwrap_or_default();
         let invalid = || not_found("resource", arn);
+        if mcle_cloud_aws::foreign_arn(&ctx.scope, arn) {
+            return Err(invalid());
+        }
         let path = arn.split_once("::/apis/").ok_or_else(invalid)?.1;
         let parts: Vec<&str> = path.split('/').collect();
         let mut doc = self.load(ctx, parts.first().copied().unwrap_or_default())?;
@@ -440,7 +536,7 @@ impl ApiGatewayV2 {
                         .state
                         .list(NS, &ctx.sandbox, &prefix)
                         .into_iter()
-                        .filter(|(_, d)| d["api"]["protocolType"] == "HTTP")
+                        .filter(|(_, d)| is_v2(d))
                         .map(|(_, d)| self.api_view(ctx, &d)),
                 )
             }
@@ -454,7 +550,7 @@ impl ApiGatewayV2 {
                         )));
                     }
                 }
-                validate::api(&body)?;
+                validate::api(&body, apigw::is_websocket(&doc["api"]))?;
                 if let Some(o) = doc["api"].as_object_mut() {
                     body.remove("apiId");
                     o.extend(body);
@@ -469,6 +565,11 @@ impl ApiGatewayV2 {
                     .delete(NS, &ctx.sandbox, &Self::key(ctx, api_id));
                 OpOutput::empty(204)
             }
+            "CreateRouteResponse"
+            | "GetRouteResponse"
+            | "GetRouteResponses"
+            | "UpdateRouteResponse"
+            | "DeleteRouteResponse" => self.route_response(ctx, input)?,
             "DeleteCorsConfiguration" => {
                 let mut doc = self.load(ctx, api_id)?;
                 if let Some(o) = doc["api"].as_object_mut() {
@@ -496,6 +597,11 @@ impl ApiGatewayV2 {
             }
         })
     }
+}
+
+/// REST APIs share the namespace and have no protocol type.
+fn is_v2(doc: &Value) -> bool {
+    doc["api"]["protocolType"] == "HTTP" || apigw::is_websocket(&doc["api"])
 }
 
 fn scope(ctx: &RequestContext) -> (String, String) {

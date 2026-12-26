@@ -2,6 +2,15 @@
 #![allow(clippy::all, non_camel_case_types, dead_code, unused_imports)]
 use serde::{Deserialize, Serialize};
 
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CheckNameAvailabilityParameters {
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<String>,
+}
+
 pub type DayOfWeek = String;
 
 pub type ProvisioningState = String;

@@ -126,7 +126,7 @@ impl ServiceFacade for EventGrid {
         let engine = self.generic.engine();
         let sb = &ctx.sandbox;
         let verb = binding.verb;
-        // Subscription update parameters are the properties themselves, and the API answers 201.
+        // Subscription update parameters are the properties themselves.
         let sub_update = verb == CrudVerb::Update
             && binding.resource != "eg_topic"
             && binding.resource != "eg_system_topic";
@@ -135,9 +135,6 @@ impl ServiceFacade for EventGrid {
             input.body = json!({"properties": input.body});
         }
         let mut out = self.generic.serve(ctx, meta, input).await?;
-        if sub_update && out.status == 200 {
-            out.status = 201;
-        }
         if verb == CrudVerb::Delete {
             delete_descendants(engine, sb, &id);
             return Ok(out);

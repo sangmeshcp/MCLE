@@ -1,0 +1,25 @@
+[package]
+name = "mcle-svc-ibm-containers"
+description = "MCLE facade: ibm containers."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+async-trait.workspace = true
+base64.workspace = true
+mcle-cloud-ibm.workspace = true
+mcle-engine-compute.workspace = true
+mcle-runtime.workspace = true
+mcle-sdk.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+mcle-testkit.workspace = true
+tokio.workspace = true
+
+[lints]
+workspace = true

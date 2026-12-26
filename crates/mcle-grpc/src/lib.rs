@@ -14,6 +14,6 @@ pub use api::{Api, Method};
 pub fn status_response(status: &Status) -> (http::HeaderMap, GrpcBody) {
     api::bare_status(status)
 }
-pub use frame::{parse_timeout, Encoding, GrpcBody, MessageReader, MAX_MESSAGE};
+pub use frame::{framed, parse_timeout, Encoding, GrpcBody, MessageReader, MAX_MESSAGE};
 pub use status::{Code, Status};
 pub use transcode::RestCall;

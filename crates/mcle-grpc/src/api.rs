@@ -98,6 +98,23 @@ impl Api {
             .map(|m| m.encode_to_vec())
     }
 
+    /// The details of a server's serialized `google.rpc.Status`, in their JSON `Any` form.
+    /// Empty when a type is not compiled in.
+    pub fn decode_details(&self, status: &[u8]) -> Vec<serde_json::Value> {
+        DynamicMessage::decode(self.status.clone(), status)
+            .ok()
+            .filter(|m| within_depth(m, 0))
+            .and_then(|m| {
+                m.serialize_with_options(serde_json::value::Serializer, &SerializeOptions::new())
+                    .ok()
+            })
+            .and_then(|mut v| match v["details"].take() {
+                serde_json::Value::Array(a) => Some(a),
+                _ => None,
+            })
+            .unwrap_or_default()
+    }
+
     /// The headers of a trailers-only response, or the trailers of a stream.
     pub fn status_headers(&self, status: &Status) -> HeaderMap {
         status_headers(status, self.details(status).as_deref())
@@ -208,6 +225,31 @@ impl Method {
         self.parse_output(json, true)
             .map(|_| ())
             .map_err(|e| format!("{}: {e}", self.output.full_name()))
+    }
+
+    /// A request message from proto3 JSON, for a call MCLE makes to another server. A member
+    /// the proto does not have is an error.
+    pub fn encode_request(&self, json: serde_json::Value) -> Result<Vec<u8>, Status> {
+        DynamicMessage::deserialize_with_options(
+            self.input.clone(),
+            json,
+            &DeserializeOptions::new().deny_unknown_fields(true),
+        )
+        .map(|m| m.encode_to_vec())
+        .map_err(|e| Status::new(Code::InvalidArgument, format!("invalid request: {e}")))
+    }
+
+    /// A response message another server sent, as proto3 JSON.
+    pub fn decode_response(&self, message: Bytes) -> Result<serde_json::Value, Status> {
+        let bad = |e: String| Status::new(Code::Internal, format!("invalid response message: {e}"));
+        let message =
+            DynamicMessage::decode(self.output.clone(), message).map_err(|e| bad(e.to_string()))?;
+        if !within_depth(&message, 0) {
+            return Err(bad("recursion limit reached".into()));
+        }
+        message
+            .serialize_with_options(serde_json::value::Serializer, &SerializeOptions::new())
+            .map_err(|e| bad(e.to_string()))
     }
 
     /// The REST request this unary call maps to, by its `google.api.http` rules.

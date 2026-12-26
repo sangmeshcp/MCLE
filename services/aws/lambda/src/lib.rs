@@ -9,10 +9,11 @@ use base64::{engine::general_purpose::STANDARD as B64, Engine as _};
 use bytes::Bytes;
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
 use mcle_engine_object::ObjectEngine;
-use mcle_runtime::{Flavor, Functions, Invocation, Outcome};
+use mcle_runtime::{Flavor, FunctionImage, Functions, ImageProtocol, Invocation, Outcome};
 use mcle_sdk::error::ErrorKind;
 use mcle_sdk::inspect::InspectedInvocation;
 use mcle_sdk::io::Body;
+use mcle_sdk::traits::{ImageRef, RegistryAuth};
 use mcle_sdk::{
     CloudAdapter, CloudError, CrudRecord, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext,
     RouteTable, Scope, ServiceFacade, ServiceManifest,
@@ -110,6 +111,48 @@ pub(crate) fn now_iso(host: &Host) -> String {
         t.minute(),
         t.second()
     )
+}
+
+/// The image a function runs from. An ECR name, or this emulator's own registry, stands for
+/// MCLE's registry, so nothing is asked of the real ECR.
+fn function_image(ctx: &RequestContext, cfg: &Value) -> FunctionImage {
+    let uri = cfg["_ImageUri"].as_str().unwrap_or_default();
+    let local = uri.split_once('/').and_then(|(host, path)| {
+        let labels: Vec<&str> = host.split('.').collect();
+        let ecr = matches!(labels[..], [_, "dkr", "ecr", _, "amazonaws", "com", ..]);
+        (ecr || mcle_engine_registry::is_endpoint(host))
+            .then(|| mcle_engine_registry::local_pull(&ctx.sandbox, path))
+            .flatten()
+    });
+    let image = match local {
+        Some((reference, token)) => ImageRef {
+            reference,
+            auth: Some(RegistryAuth {
+                username: token.clone(),
+                password: token,
+            }),
+        },
+        None => ImageRef {
+            reference: uri.to_string(),
+            auth: None,
+        },
+    };
+    let config = &cfg["ImageConfig"];
+    let strings = |k: &str| -> Vec<String> {
+        config[k]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter_map(|v| v.as_str().map(str::to_string))
+            .collect()
+    };
+    FunctionImage {
+        image,
+        entrypoint: strings("EntryPoint"),
+        command: strings("Command"),
+        working_dir: config["WorkingDirectory"].as_str().map(str::to_string),
+        protocol: ImageProtocol::RuntimeApi,
+    }
 }
 
 impl Lambda {
@@ -376,15 +419,19 @@ impl Lambda {
             return Ok(OpOutput::empty(204));
         }
         let inv = self.invocation(ctx, &rec, &cfg, &version, input);
+        if let Some(why) = Functions::of(&self.host).image_unavailable(&inv) {
+            return Err(CloudError::new(ErrorKind::NotImplemented, why));
+        }
         if kind == "Event" {
             let origin = self.origin(&ctx.sandbox);
+            let functions = Functions::of(&self.host);
             tokio::spawn(async move {
-                Functions::global().invoke_in(origin, &inv).await;
+                functions.invoke_in(origin, &inv).await;
             });
             return Ok(OpOutput::empty(202).with_header("X-Amz-Executed-Version", version));
         }
         let origin = self.origin(&ctx.sandbox);
-        let out = Functions::global().invoke_in(origin, &inv).await;
+        let out = Functions::of(&self.host).invoke_in(origin, &inv).await;
         let mut resp = OpOutput {
             status: 200,
             headers: vec![("X-Amz-Executed-Version".into(), version)],
@@ -462,7 +509,7 @@ impl Lambda {
                 );
             }
         }
-        let image = cfg["PackageType"] == "Image";
+        let image = (cfg["PackageType"] == "Image").then(|| function_image(ctx, cfg));
         Invocation {
             function: format!("{}|{account}/{name}:{version}", ctx.sandbox.0),
             arn: rec.body["FunctionArn"]
@@ -476,7 +523,7 @@ impl Lambda {
                 })
                 .unwrap_or_default(),
             request_id: self.host.ids.uuid().to_string(),
-            runtime: if image {
+            runtime: if image.is_some() {
                 "image".into()
             } else {
                 runtime.to_string()
@@ -496,6 +543,8 @@ impl Lambda {
                 input.raw.clone()
             },
             client_context: input.header("x-amz-client-context").map(str::to_string),
+            memory_mb: u32::try_from(cfg["MemorySize"].as_u64().unwrap_or(128)).unwrap_or(u32::MAX),
+            image,
         }
     }
 
@@ -608,8 +657,9 @@ impl Lambda {
             let (cfg, version) = self.resolve(&rec, None)?;
             let inv = self.invocation(ctx, &rec, &cfg, &version, input);
             let origin = self.origin(&ctx.sandbox);
+            let functions = Functions::of(&self.host);
             tokio::spawn(async move {
-                Functions::global().invoke_in(origin, &inv).await;
+                functions.invoke_in(origin, &inv).await;
             });
             return Ok(OpOutput::json_status(202, json!({"Status": 202})));
         }
@@ -622,6 +672,10 @@ impl Lambda {
         // Nothing below awaits.
         let _records = self.records.lock().unwrap_or_else(|e| e.into_inner());
         let (rec, q) = self.target(ctx, input)?;
+        let resource = input.param("Resource").unwrap_or_default();
+        if op == "UntagResource" && mcle_cloud_aws::foreign_arn(&ctx.scope, resource) {
+            return Err(not_found(format!("Function not found: {resource}")));
+        }
         if op.contains("FunctionUrlConfig") {
             return self.url_op(ctx, op, input, &rec, q.as_deref());
         }
@@ -680,7 +734,7 @@ impl Lambda {
                 body["RevisionId"] = json!(self.host.ids.uuid().to_string());
                 body["LastUpdateStatus"] = json!("Successful");
                 let rec = self.save(ctx, rec, body)?;
-                Functions::global().evict(&self.pool_prefix(ctx, &rec));
+                Functions::of(&self.host).evict(&self.pool_prefix(ctx, &rec));
                 if b["Publish"] == true {
                     return Ok(OpOutput::json(self.publish(ctx, rec, None, None)?));
                 }
@@ -722,7 +776,7 @@ impl Lambda {
                         self.generic
                             .engine()
                             .delete(&ctx.sandbox, "function", &rec.id);
-                        Functions::global().evict(&self.pool_prefix(ctx, &rec));
+                        Functions::of(&self.host).evict(&self.pool_prefix(ctx, &rec));
                     }
                     Some(v) => {
                         let aliased = rec.body["_aliases"]
@@ -1116,7 +1170,7 @@ impl Lambda {
                 let out = self.generic.serve(ctx, meta, input).await?;
                 if let Some(name) = name {
                     if let Ok(rec) = self.record(ctx, &name) {
-                        Functions::global().evict(&self.pool_prefix(ctx, &rec));
+                        Functions::of(&self.host).evict(&self.pool_prefix(ctx, &rec));
                     }
                 }
                 Ok(out)
@@ -1155,7 +1209,7 @@ impl Lambda {
 
 impl Inspector for Facade {
     fn invocations(&self, sb: &SandboxId) -> Vec<(String, InspectedInvocation)> {
-        mcle_runtime::Functions::global()
+        mcle_runtime::Functions::of(&self.0.host)
             .history(&CloudId::AWS, "lambda", sb)
             .into_iter()
             .map(|i| (function_name(&i.function), i))
@@ -1163,7 +1217,7 @@ impl Inspector for Facade {
     }
 
     fn forget(&self, sb: Option<&SandboxId>) {
-        mcle_runtime::Functions::global().forget_history(&CloudId::AWS, "lambda", sb);
+        mcle_runtime::Functions::of(&self.0.host).forget_history(&CloudId::AWS, "lambda", sb);
     }
 }
 

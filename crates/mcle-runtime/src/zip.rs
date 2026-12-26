@@ -156,6 +156,14 @@ pub fn extract(b: &[u8], dir: &Path) -> Result<(), String> {
     )
 }
 
+fn crc32(data: &[u8]) -> u32 {
+    !data.iter().fold(u32::MAX, |crc, b| {
+        (0..8).fold(crc ^ u32::from(*b), |c, _| {
+            (c >> 1) ^ (0xedb8_8320 & (c & 1).wrapping_neg())
+        })
+    })
+}
+
 /// Builds an uncompressed archive.
 pub fn stored(files: &[(&str, &[u8])]) -> Vec<u8> {
     let (mut out, mut central) = (Vec::new(), Vec::new());
@@ -163,15 +171,17 @@ pub fn stored(files: &[(&str, &[u8])]) -> Vec<u8> {
         let off = out.len() as u32;
         let n = name.len() as u16;
         let len = data.len() as u32;
-        out.extend(b"PK\x03\x04\x14\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00");
+        let crc = crc32(data);
+        out.extend(b"PK\x03\x04\x14\x00\x00\x00\x00\x00\x00\x00\x00\x00");
+        out.extend(crc.to_le_bytes());
         out.extend(len.to_le_bytes());
         out.extend(len.to_le_bytes());
         out.extend(n.to_le_bytes());
         out.extend([0, 0]);
         out.extend(name.as_bytes());
         out.extend(*data);
-        central
-            .extend(b"PK\x01\x02\x14\x03\x14\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00");
+        central.extend(b"PK\x01\x02\x14\x03\x14\x00\x00\x00\x00\x00\x00\x00\x00\x00");
+        central.extend(crc.to_le_bytes());
         central.extend(len.to_le_bytes());
         central.extend(len.to_le_bytes());
         central.extend(n.to_le_bytes());

@@ -10,7 +10,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     name: "bigquery",
     display: "BigQuery",
     tier: Tier::T1,
-    engines: &["crud"],
+    engines: &["crud", "dbserver", "upstream"],
     protocol: "gcpRest",
     signing_name: "bigquery",
 };
@@ -32,46 +32,68 @@ pub mod op {
     pub const JOBS_INSERT_MEDIA: OpId = OpId(12);
     pub const JOBS_LIST: OpId = OpId(13);
     pub const JOBS_QUERY: OpId = OpId(14);
-    pub const MODELS_DELETE: OpId = OpId(15);
-    pub const MODELS_GET: OpId = OpId(16);
-    pub const MODELS_LIST: OpId = OpId(17);
-    pub const MODELS_PATCH: OpId = OpId(18);
-    pub const PROJECTS_GET_SERVICE_ACCOUNT: OpId = OpId(19);
-    pub const PROJECTS_LIST: OpId = OpId(20);
-    pub const ROUTINES_DELETE: OpId = OpId(21);
-    pub const ROUTINES_GET: OpId = OpId(22);
-    pub const ROUTINES_GET_IAM_POLICY: OpId = OpId(23);
-    pub const ROUTINES_INSERT: OpId = OpId(24);
-    pub const ROUTINES_LIST: OpId = OpId(25);
-    pub const ROUTINES_SET_IAM_POLICY: OpId = OpId(26);
-    pub const ROUTINES_TEST_IAM_PERMISSIONS: OpId = OpId(27);
-    pub const ROUTINES_UPDATE: OpId = OpId(28);
-    pub const ROW_ACCESS_POLICIES_BATCH_DELETE: OpId = OpId(29);
-    pub const ROW_ACCESS_POLICIES_DELETE: OpId = OpId(30);
-    pub const ROW_ACCESS_POLICIES_GET: OpId = OpId(31);
-    pub const ROW_ACCESS_POLICIES_GET_IAM_POLICY: OpId = OpId(32);
-    pub const ROW_ACCESS_POLICIES_INSERT: OpId = OpId(33);
-    pub const ROW_ACCESS_POLICIES_LIST: OpId = OpId(34);
-    pub const ROW_ACCESS_POLICIES_TEST_IAM_PERMISSIONS: OpId = OpId(35);
-    pub const ROW_ACCESS_POLICIES_UPDATE: OpId = OpId(36);
-    pub const TABLEDATA_INSERT_ALL: OpId = OpId(37);
-    pub const TABLEDATA_LIST: OpId = OpId(38);
-    pub const TABLES_DELETE: OpId = OpId(39);
-    pub const TABLES_GET: OpId = OpId(40);
-    pub const TABLES_GET_IAM_POLICY: OpId = OpId(41);
-    pub const TABLES_INSERT: OpId = OpId(42);
-    pub const TABLES_LIST: OpId = OpId(43);
-    pub const TABLES_PATCH: OpId = OpId(44);
-    pub const TABLES_SET_IAM_POLICY: OpId = OpId(45);
-    pub const TABLES_TEST_IAM_PERMISSIONS: OpId = OpId(46);
-    pub const TABLES_UPDATE: OpId = OpId(47);
+    pub const JOBS_QUERY_READ: OpId = OpId(15);
+    pub const JOBS_QUERY_WRITE: OpId = OpId(16);
+    pub const MODELS_DELETE: OpId = OpId(17);
+    pub const MODELS_GET: OpId = OpId(18);
+    pub const MODELS_LIST: OpId = OpId(19);
+    pub const MODELS_PATCH: OpId = OpId(20);
+    pub const PROJECTS_GET_SERVICE_ACCOUNT: OpId = OpId(21);
+    pub const PROJECTS_LIST: OpId = OpId(22);
+    pub const ROUTINES_DELETE: OpId = OpId(23);
+    pub const ROUTINES_GET: OpId = OpId(24);
+    pub const ROUTINES_GET_IAM_POLICY: OpId = OpId(25);
+    pub const ROUTINES_INSERT: OpId = OpId(26);
+    pub const ROUTINES_LIST: OpId = OpId(27);
+    pub const ROUTINES_SET_IAM_POLICY: OpId = OpId(28);
+    pub const ROUTINES_TEST_IAM_PERMISSIONS: OpId = OpId(29);
+    pub const ROUTINES_UPDATE: OpId = OpId(30);
+    pub const ROW_ACCESS_POLICIES_BATCH_DELETE: OpId = OpId(31);
+    pub const ROW_ACCESS_POLICIES_DELETE: OpId = OpId(32);
+    pub const ROW_ACCESS_POLICIES_GET: OpId = OpId(33);
+    pub const ROW_ACCESS_POLICIES_GET_IAM_POLICY: OpId = OpId(34);
+    pub const ROW_ACCESS_POLICIES_INSERT: OpId = OpId(35);
+    pub const ROW_ACCESS_POLICIES_LIST: OpId = OpId(36);
+    pub const ROW_ACCESS_POLICIES_TEST_IAM_PERMISSIONS: OpId = OpId(37);
+    pub const ROW_ACCESS_POLICIES_UPDATE: OpId = OpId(38);
+    pub const TABLEDATA_INSERT_ALL: OpId = OpId(39);
+    pub const TABLEDATA_LIST: OpId = OpId(40);
+    pub const TABLES_DELETE: OpId = OpId(41);
+    pub const TABLES_GET: OpId = OpId(42);
+    pub const TABLES_GET_IAM_POLICY: OpId = OpId(43);
+    pub const TABLES_INSERT: OpId = OpId(44);
+    pub const TABLES_LIST: OpId = OpId(45);
+    pub const TABLES_PATCH: OpId = OpId(46);
+    pub const TABLES_SET_IAM_POLICY: OpId = OpId(47);
+    pub const TABLES_TEST_IAM_PERMISSIONS: OpId = OpId(48);
+    pub const TABLES_UPDATE: OpId = OpId(49);
 }
 
 const NAME_0: &str = "projects/{projectsId}/datasets/{datasetsId}/models/{modelsId}";
 const NAME_1: &str = "projects/{projectsId}/datasets/{datasetsId}/routines/{routinesId}";
 const NAME_2: &str = "projects/{projectsId}/datasets/{datasetsId}/tables/{tablesId}";
 const NAME_3: &str = "projects/{projectsId}/datasets/{datasetsId}/tables/{tablesId}/rowAccessPolicies/{rowAccessPoliciesId}";
-pub static OPS: [OpMeta; 48] = [
+const PERMISSIONS_0: &[Permission] = &[
+    Permission {
+        action: IamAction("bigquery.tables.updateData"),
+        resource: "projects/{projectsId}",
+        check: Check::Always,
+        context: &[],
+    },
+    Permission {
+        action: IamAction("bigquery.tables.create"),
+        resource: "projects/{projectsId}",
+        check: Check::Always,
+        context: &[],
+    },
+    Permission {
+        action: IamAction("bigquery.tables.delete"),
+        resource: "projects/{projectsId}",
+        check: Check::Always,
+        context: &[],
+    },
+];
+pub static OPS: [OpMeta; 50] = [
     OpMeta {
         name: "datasets.delete",
         iam_action: IamAction("bigquery.datasets.delete"),
@@ -183,36 +205,36 @@ pub static OPS: [OpMeta; 48] = [
     OpMeta {
         name: "jobs.get",
         iam_action: IamAction("bigquery.jobs.get"),
-        resource: ResourceExtractor::Template("projects/{projectsId}/jobs/{jobsId}"),
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
-        plane: Plane::Control,
+        plane: Plane::Data,
         crud: None,
         permissions: &[],
     },
     OpMeta {
         name: "jobs.getQueryResults",
-        iam_action: IamAction("bigquery.jobs.getQueryResults"),
-        resource: ResourceExtractor::Template("projects/{projectsId}/queries/{queriesId}"),
-        level: FidelityLevel::L0,
+        iam_action: IamAction("bigquery.jobs.get"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
-        plane: Plane::Control,
+        plane: Plane::Data,
         crud: None,
         permissions: &[],
     },
     OpMeta {
         name: "jobs.insert",
-        iam_action: IamAction("bigquery.jobs.insert"),
+        iam_action: IamAction("bigquery.jobs.create"),
         resource: ResourceExtractor::Template("projects/{projectsId}"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
-        plane: Plane::Control,
+        plane: Plane::Data,
         crud: None,
         permissions: &[],
     },
@@ -232,25 +254,49 @@ pub static OPS: [OpMeta; 48] = [
         name: "jobs.list",
         iam_action: IamAction("bigquery.jobs.list"),
         resource: ResourceExtractor::Template("projects/{projectsId}"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
-        plane: Plane::Control,
+        plane: Plane::Data,
         crud: None,
         permissions: &[],
     },
     OpMeta {
         name: "jobs.query",
-        iam_action: IamAction("bigquery.jobs.query"),
+        iam_action: IamAction("bigquery.jobs.create"),
         resource: ResourceExtractor::Template("projects/{projectsId}"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
-        plane: Plane::Control,
+        plane: Plane::Data,
         crud: None,
         permissions: &[],
+    },
+    OpMeta {
+        name: "jobs.queryRead",
+        iam_action: IamAction("bigquery.tables.getData"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Data,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "jobs.queryWrite",
+        iam_action: IamAction("bigquery.tables.updateData"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Data,
+        crud: None,
+        permissions: PERMISSIONS_0,
     },
     OpMeta {
         name: "models.delete",
@@ -518,25 +564,25 @@ pub static OPS: [OpMeta; 48] = [
     },
     OpMeta {
         name: "tabledata.insertAll",
-        iam_action: IamAction("bigquery.tabledata.insertAll"),
+        iam_action: IamAction("bigquery.tables.updateData"),
         resource: ResourceExtractor::Template(NAME_2),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
-        plane: Plane::Control,
+        plane: Plane::Data,
         crud: None,
         permissions: &[],
     },
     OpMeta {
         name: "tabledata.list",
-        iam_action: IamAction("bigquery.tabledata.list"),
+        iam_action: IamAction("bigquery.tables.getData"),
         resource: ResourceExtractor::Template(NAME_2),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
-        plane: Plane::Control,
+        plane: Plane::Data,
         crud: None,
         permissions: &[],
     },
@@ -568,7 +614,7 @@ pub static OPS: [OpMeta; 48] = [
         name: "tables.getIamPolicy",
         iam_action: IamAction("bigquery.tables.getIamPolicy"),
         resource: ResourceExtractor::Template(NAME_2),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -616,7 +662,7 @@ pub static OPS: [OpMeta; 48] = [
         name: "tables.setIamPolicy",
         iam_action: IamAction("bigquery.tables.setIamPolicy"),
         resource: ResourceExtractor::Template(NAME_2),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -626,9 +672,9 @@ pub static OPS: [OpMeta; 48] = [
     },
     OpMeta {
         name: "tables.testIamPermissions",
-        iam_action: IamAction("bigquery.tables.testIamPermissions"),
+        iam_action: IamAction("none:testIamPermissions"),
         resource: ResourceExtractor::Template(NAME_2),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -666,39 +712,41 @@ pub static ROUTES: RouteTable = RouteTable { case_insensitive: false, routes: &[
     Route { op: OpId(12), matcher: RouteMatch::Rest { method: "POST", path: "/upload/bigquery/v2/projects/{+projectId}/jobs", query: &[] } },
     Route { op: OpId(13), matcher: RouteMatch::Rest { method: "GET", path: "/bigquery/v2/projects/{projectsId}/jobs", query: &[] } },
     Route { op: OpId(14), matcher: RouteMatch::Rest { method: "POST", path: "/bigquery/v2/projects/{projectsId}/queries", query: &[] } },
-    Route { op: OpId(15), matcher: RouteMatch::Rest { method: "DELETE", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/models/{modelsId}", query: &[] } },
-    Route { op: OpId(16), matcher: RouteMatch::Rest { method: "GET", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/models/{modelsId}", query: &[] } },
-    Route { op: OpId(17), matcher: RouteMatch::Rest { method: "GET", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/models", query: &[] } },
-    Route { op: OpId(18), matcher: RouteMatch::Rest { method: "PATCH", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/models/{modelsId}", query: &[] } },
-    Route { op: OpId(19), matcher: RouteMatch::Rest { method: "GET", path: "/bigquery/v2/projects/{projectsId}/serviceAccount", query: &[] } },
-    Route { op: OpId(20), matcher: RouteMatch::Rest { method: "GET", path: "/bigquery/v2/projects", query: &[] } },
-    Route { op: OpId(21), matcher: RouteMatch::Rest { method: "DELETE", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/routines/{routinesId}", query: &[] } },
-    Route { op: OpId(22), matcher: RouteMatch::Rest { method: "GET", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/routines/{routinesId}", query: &[] } },
-    Route { op: OpId(23), matcher: RouteMatch::Rest { method: "POST", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/routines/{routinesId}:getIamPolicy", query: &[] } },
-    Route { op: OpId(24), matcher: RouteMatch::Rest { method: "POST", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/routines", query: &[] } },
-    Route { op: OpId(25), matcher: RouteMatch::Rest { method: "GET", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/routines", query: &[] } },
-    Route { op: OpId(26), matcher: RouteMatch::Rest { method: "POST", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/routines/{routinesId}:setIamPolicy", query: &[] } },
-    Route { op: OpId(27), matcher: RouteMatch::Rest { method: "POST", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/routines/{routinesId}:testIamPermissions", query: &[] } },
-    Route { op: OpId(28), matcher: RouteMatch::Rest { method: "PUT", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/routines/{routinesId}", query: &[] } },
-    Route { op: OpId(29), matcher: RouteMatch::Rest { method: "POST", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/tables/{tablesId}/rowAccessPolicies:batchDelete", query: &[] } },
-    Route { op: OpId(30), matcher: RouteMatch::Rest { method: "DELETE", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/tables/{tablesId}/rowAccessPolicies/{rowAccessPoliciesId}", query: &[] } },
-    Route { op: OpId(31), matcher: RouteMatch::Rest { method: "GET", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/tables/{tablesId}/rowAccessPolicies/{rowAccessPoliciesId}", query: &[] } },
-    Route { op: OpId(32), matcher: RouteMatch::Rest { method: "POST", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/tables/{tablesId}/rowAccessPolicies/{rowAccessPoliciesId}:getIamPolicy", query: &[] } },
-    Route { op: OpId(33), matcher: RouteMatch::Rest { method: "POST", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/tables/{tablesId}/rowAccessPolicies", query: &[] } },
-    Route { op: OpId(34), matcher: RouteMatch::Rest { method: "GET", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/tables/{tablesId}/rowAccessPolicies", query: &[] } },
-    Route { op: OpId(35), matcher: RouteMatch::Rest { method: "POST", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/tables/{tablesId}/rowAccessPolicies/{rowAccessPoliciesId}:testIamPermissions", query: &[] } },
-    Route { op: OpId(36), matcher: RouteMatch::Rest { method: "PUT", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/tables/{tablesId}/rowAccessPolicies/{rowAccessPoliciesId}", query: &[] } },
-    Route { op: OpId(37), matcher: RouteMatch::Rest { method: "POST", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/tables/{tablesId}/insertAll", query: &[] } },
-    Route { op: OpId(38), matcher: RouteMatch::Rest { method: "GET", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/tables/{tablesId}/data", query: &[] } },
-    Route { op: OpId(39), matcher: RouteMatch::Rest { method: "DELETE", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/tables/{tablesId}", query: &[] } },
-    Route { op: OpId(40), matcher: RouteMatch::Rest { method: "GET", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/tables/{tablesId}", query: &[] } },
-    Route { op: OpId(41), matcher: RouteMatch::Rest { method: "POST", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/tables/{tablesId}:getIamPolicy", query: &[] } },
-    Route { op: OpId(42), matcher: RouteMatch::Rest { method: "POST", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/tables", query: &[] } },
-    Route { op: OpId(43), matcher: RouteMatch::Rest { method: "GET", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/tables", query: &[] } },
-    Route { op: OpId(44), matcher: RouteMatch::Rest { method: "PATCH", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/tables/{tablesId}", query: &[] } },
-    Route { op: OpId(45), matcher: RouteMatch::Rest { method: "POST", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/tables/{tablesId}:setIamPolicy", query: &[] } },
-    Route { op: OpId(46), matcher: RouteMatch::Rest { method: "POST", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/tables/{tablesId}:testIamPermissions", query: &[] } },
-    Route { op: OpId(47), matcher: RouteMatch::Rest { method: "PUT", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/tables/{tablesId}", query: &[] } },
+    Route { op: OpId(15), matcher: RouteMatch::Rest { method: "POST", path: "/mcle/bigquery/projects/{projectsId}/queryRead", query: &[] } },
+    Route { op: OpId(16), matcher: RouteMatch::Rest { method: "POST", path: "/mcle/bigquery/projects/{projectsId}/queryWrite", query: &[] } },
+    Route { op: OpId(17), matcher: RouteMatch::Rest { method: "DELETE", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/models/{modelsId}", query: &[] } },
+    Route { op: OpId(18), matcher: RouteMatch::Rest { method: "GET", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/models/{modelsId}", query: &[] } },
+    Route { op: OpId(19), matcher: RouteMatch::Rest { method: "GET", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/models", query: &[] } },
+    Route { op: OpId(20), matcher: RouteMatch::Rest { method: "PATCH", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/models/{modelsId}", query: &[] } },
+    Route { op: OpId(21), matcher: RouteMatch::Rest { method: "GET", path: "/bigquery/v2/projects/{projectsId}/serviceAccount", query: &[] } },
+    Route { op: OpId(22), matcher: RouteMatch::Rest { method: "GET", path: "/bigquery/v2/projects", query: &[] } },
+    Route { op: OpId(23), matcher: RouteMatch::Rest { method: "DELETE", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/routines/{routinesId}", query: &[] } },
+    Route { op: OpId(24), matcher: RouteMatch::Rest { method: "GET", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/routines/{routinesId}", query: &[] } },
+    Route { op: OpId(25), matcher: RouteMatch::Rest { method: "POST", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/routines/{routinesId}:getIamPolicy", query: &[] } },
+    Route { op: OpId(26), matcher: RouteMatch::Rest { method: "POST", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/routines", query: &[] } },
+    Route { op: OpId(27), matcher: RouteMatch::Rest { method: "GET", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/routines", query: &[] } },
+    Route { op: OpId(28), matcher: RouteMatch::Rest { method: "POST", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/routines/{routinesId}:setIamPolicy", query: &[] } },
+    Route { op: OpId(29), matcher: RouteMatch::Rest { method: "POST", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/routines/{routinesId}:testIamPermissions", query: &[] } },
+    Route { op: OpId(30), matcher: RouteMatch::Rest { method: "PUT", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/routines/{routinesId}", query: &[] } },
+    Route { op: OpId(31), matcher: RouteMatch::Rest { method: "POST", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/tables/{tablesId}/rowAccessPolicies:batchDelete", query: &[] } },
+    Route { op: OpId(32), matcher: RouteMatch::Rest { method: "DELETE", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/tables/{tablesId}/rowAccessPolicies/{rowAccessPoliciesId}", query: &[] } },
+    Route { op: OpId(33), matcher: RouteMatch::Rest { method: "GET", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/tables/{tablesId}/rowAccessPolicies/{rowAccessPoliciesId}", query: &[] } },
+    Route { op: OpId(34), matcher: RouteMatch::Rest { method: "POST", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/tables/{tablesId}/rowAccessPolicies/{rowAccessPoliciesId}:getIamPolicy", query: &[] } },
+    Route { op: OpId(35), matcher: RouteMatch::Rest { method: "POST", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/tables/{tablesId}/rowAccessPolicies", query: &[] } },
+    Route { op: OpId(36), matcher: RouteMatch::Rest { method: "GET", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/tables/{tablesId}/rowAccessPolicies", query: &[] } },
+    Route { op: OpId(37), matcher: RouteMatch::Rest { method: "POST", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/tables/{tablesId}/rowAccessPolicies/{rowAccessPoliciesId}:testIamPermissions", query: &[] } },
+    Route { op: OpId(38), matcher: RouteMatch::Rest { method: "PUT", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/tables/{tablesId}/rowAccessPolicies/{rowAccessPoliciesId}", query: &[] } },
+    Route { op: OpId(39), matcher: RouteMatch::Rest { method: "POST", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/tables/{tablesId}/insertAll", query: &[] } },
+    Route { op: OpId(40), matcher: RouteMatch::Rest { method: "GET", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/tables/{tablesId}/data", query: &[] } },
+    Route { op: OpId(41), matcher: RouteMatch::Rest { method: "DELETE", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/tables/{tablesId}", query: &[] } },
+    Route { op: OpId(42), matcher: RouteMatch::Rest { method: "GET", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/tables/{tablesId}", query: &[] } },
+    Route { op: OpId(43), matcher: RouteMatch::Rest { method: "POST", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/tables/{tablesId}:getIamPolicy", query: &[] } },
+    Route { op: OpId(44), matcher: RouteMatch::Rest { method: "POST", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/tables", query: &[] } },
+    Route { op: OpId(45), matcher: RouteMatch::Rest { method: "GET", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/tables", query: &[] } },
+    Route { op: OpId(46), matcher: RouteMatch::Rest { method: "PATCH", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/tables/{tablesId}", query: &[] } },
+    Route { op: OpId(47), matcher: RouteMatch::Rest { method: "POST", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/tables/{tablesId}:setIamPolicy", query: &[] } },
+    Route { op: OpId(48), matcher: RouteMatch::Rest { method: "POST", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/tables/{tablesId}:testIamPermissions", query: &[] } },
+    Route { op: OpId(49), matcher: RouteMatch::Rest { method: "PUT", path: "/bigquery/v2/projects/{projectsId}/datasets/{datasetsId}/tables/{tablesId}", query: &[] } },
 ] };
 
 pub static CRUD_RESOURCES: [CrudResource; 0] = [];

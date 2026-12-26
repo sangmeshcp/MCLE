@@ -8,6 +8,7 @@ pub mod monitor;
 pub mod rbac;
 pub mod sas;
 pub mod shaper;
+pub mod storage_props;
 pub mod tokens;
 
 use bytes::Bytes;
@@ -39,6 +40,8 @@ const DATA_PLANES: &[(&str, &str)] = &[
     (".eventgrid.azure.net", "eventgrid"),
     (".azconfig.io", "appconfig"),
     (".azurewebsites.net", "functions"),
+    (".azurecontainerapps.io", "containerapps"),
+    (".azurecontainer.io", "containerinstance"),
     ("api.loganalytics.io", "loganalyticsdata"),
     (".ingest.monitor.azure.com", "monitoringestion"),
     (".applicationinsights.azure.com", "appinsightsdata"),
@@ -152,6 +155,8 @@ static RULES: &[DetectionRule] = &[
     DetectionRule::HostContains(".windows.net"),
     DetectionRule::HostContains(".azconfig.io"),
     DetectionRule::HostSuffix(".azurewebsites.net"),
+    DetectionRule::HostSuffix(".azurecontainerapps.io"),
+    DetectionRule::HostSuffix(".azurecontainer.io"),
     DetectionRule::Header("x-ms-client-request-id"),
     DetectionRule::Header("x-client-sku"),
     DetectionRule::Header("x-identity-header"),

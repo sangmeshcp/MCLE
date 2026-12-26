@@ -9,6 +9,75 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Added
 
+- **Amazon OpenSearch Service**: domains, access policies, tags and versions; with
+  `--sidecars` or `MCLE_EXTERNAL_OPENSEARCH_URL` each domain's endpoint reaches a real
+  OpenSearch through MCLE, judged under `--iam enforce`. See
+  [Databases](docs/services/databases.md) and
+  [decision 0067](docs/decisions/0067-engine-databases.md).
+- **Elasticsearch versions run OpenSearch**: Amazon `Elasticsearch_x.y` domains and IBM Cloud
+  Databases for Elasticsearch get OpenSearch 2.19.9 behind `--sidecars`, and the log warns that
+  it stands in for Elasticsearch.
+- **Azure Database for MySQL Flexible Server**: servers, databases, firewall rules,
+  configurations and start, stop and restart, on a real MySQL behind `--sidecars`.
+- Database containers get their environment, passwords included, from a private file, no longer
+  from the container CLI's command line.
+- **Amazon MemoryDB**: clusters, subnet and parameter groups, ACLs and users, with a Valkey node
+  in cluster mode per cluster behind `--sidecars` whose logins are the cluster's ACL.
+- **OCI Search with OpenSearch**: clusters, versions and work requests, with a real OpenSearch
+  behind `--sidecars`.
+- **Azure Functions host** (RFC 0009, with `--sidecars`): Java, .NET, PowerShell and
+  custom-handler apps run in a host image you name in `MCLE_RUNTIME_IMAGE_AZURE_<WORKER>`. Not
+  yet run with a real image. See [Functions](docs/services/functions.md).
+- **Kubernetes** (RFC 0009, opt-in with `--sidecars` and `--kubernetes`): each EKS, AKS, GKE,
+  OKE and IBM Cloud Kubernetes Service cluster runs a real k3s, with that cloud's way of getting
+  credentials and tokens. **This runs privileged containers**; without the flag nothing changes.
+  IBM Cloud Kubernetes Service is a new service. New IAM roles `roles/container.*` for Google.
+  See [Kubernetes](docs/services/kubernetes.md) and
+  [decision 0066](docs/decisions/0066-kubernetes.md).
+- **Container workloads** (RFC 0009, opt-in with `--sidecars`): Amazon ECS tasks and services
+  (`awslogs`, task role credentials, `iam:PassRole`, ALB target groups), Cloud Run services and
+  jobs, Azure Container Apps, IBM Code Engine apps and job runs, and two new services, Azure
+  Container Instances and OCI Container Instances. Apps and services answer on their own
+  hostnames. Privileged settings and host access are refused. Tested on Docker on Linux. Without `--sidecars`, `RunTask` and creating a service that must run now
+  fail with `501` naming the flag, and ECS `CreateService` and Cloud Run jobs are new. See
+  [Containers](docs/services/containers.md) and
+  [decision 0065](docs/decisions/0065-container-workloads.md).
+- **Bigtable**, **Spanner** and **BigQuery queries**: MCLE keeps instances, tables, databases
+  and datasets itself and forwards rows and queries to their emulators, started with
+  `--sidecars` or named by `MCLE_EXTERNAL_BIGTABLE_URL`, `..._SPANNER_URL` or
+  `..._BIGQUERY_URL`. `mcle env` sets the three `*_EMULATOR_HOST` variables. The Bigtable
+  sidecar is Google's Cloud CLI emulators image, under Google's terms. See
+  [Databases](docs/services/databases.md#bigtable-spanner-and-bigquery) and
+  [decision 0063](docs/decisions/0063-google-data-engines.md).
+- **Functions in containers** (RFC 0009, opt-in with `--sidecars`): Lambda and OCI image
+  functions run, pulled from MCLE's registry for ECR and OCIR names, with dropped capabilities,
+  resource limits and no internet access. Lambda zip runtimes the host cannot run use AWS's
+  Lambda base images (`MCLE_RUNTIME_IMAGES=none` turns them off) or images you name
+  (`MCLE_RUNTIME_IMAGE_<RUNTIME>`). Tested on Docker on Linux. Without `--sidecars`, invoking a Lambda image function now fails
+  with `501` naming the flag, and so does an OCI image pushed to MCLE's registry. See
+  [Functions](docs/services/functions.md#containers) and
+  [decision 0064](docs/decisions/0064-function-containers.md).
+- **API Gateway WebSocket APIs** (RFC 0015): `$connect`, `$disconnect`, `$default` and custom
+  routes, route responses, `AWS_IAM` and Lambda authorizers on `$connect`, and the
+  `apigatewaymanagementapi` service. See
+  [Networking](docs/services/networking.md) and
+  [decision 0061](docs/decisions/0061-websocket-upgrades.md).
+- MCLE logs a licence warning before it starts a SQL Server container.
+- **IBM Cloud Databases** (23 operations), **App Configuration** administration (28 operations)
+  and the COS resource configuration's `get_bucket_config` are L2, tested with IBM's Go SDKs.
+  Bucket object and byte counts, previously zero, are now reported, and MongoDB, Elasticsearch,
+  etcd and RabbitMQ deployments answer with their own connection strings. See
+  [decision 0062](docs/decisions/0062-ibm-test-clients.md).
+- **Cloud Storage over gRPC**: `google.storage.v2.Storage`, sharing state, IAM, faults,
+  notifications and coverage with the JSON API, including resumable and bidirectional streams.
+  `mcle env` sets `STORAGE_EMULATOR_HOST_GRPC` for the Go client. See
+  [decision 0057](docs/decisions/0057-storage-grpc.md).
+- **Test libraries for Java, .NET and Node.js** (`integrations/java`, `dotnet`, `node`): a
+  JUnit 5 extension, an xUnit fixture, and Jest, Vitest and `node:test` hooks, with sandboxes,
+  inspection, faults, the clock and `assertNoGaps`, and Testcontainers support in separate
+  packages. Not published yet; see [Test libraries](docs/test-libraries.md).
+- Azure Blob storage: **Create Container**, Delete Container, Get Container Properties and Set
+  Container Metadata on the data plane.
 - **Amazon Cognito user pools** (RFC 0010): pools, app clients, groups and admin operations;
   sign-up and confirmation with codes captured in the mailbox; password, SRP, refresh and TOTP
   sign-in; Lambda triggers; the `/oauth2/*`, `/login` and JWKS endpoints. Tokens are RS256 and
@@ -59,12 +128,34 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Changed
 
+- IBM COS `list_buckets_extended` honours `prefix`, `marker` and `max-keys`; bucket lists are sorted
+  by name.
+- OCI buckets check `If-Match`, names and paging, and return approximate counts; renaming and the
+  public, archive and auto-tiering settings are refused. Vault secret lists filter and page.
+- Secret Manager secrets now expire at `expireTime`/`ttl`; `replication` is refused for regional
+  secrets; `rotation`, `topics`, list filters and a patch without
+  `updateMask` are refused instead of ignored.
+- Azure SQL databases now need an existing server, keep their `databaseId` across updates, and
+  refuse `createMode` and `elasticPoolId`.
+- Azure resource and resource group lists honour `$filter` (`eq` terms on name, location, resource
+  type, group and tags) and `$top`; other filters are refused instead of ignored.
+- Azure Queue and Table service properties and stored access policies are now kept (up to five
+  policies) instead of being ignored.
+- SNS topics behave as in AWS: creating one again returns it (or fails if its attributes or
+  tags differ), names are validated, deleting a missing topic succeeds, `ListTopics` pages at
+  100 and subscription counts are real. Secrets Manager rejects a malformed resource policy and
+  `GetResourcePolicy` returns the secret's ARN and name.
+- `POST /_mcle/clock/advance` with a non-zero `ms` now answers `409` when the instance uses the
+  real clock, instead of `200` without advancing. `{"ms": 0}` still reads the time.
 - Azure access tokens and Google ID tokens are now RS256-signed (they were `alg: none`). Claims
   are unchanged. Entra serves the keys at `/{tenant}/discovery/v2.0/keys`; Google's are at
   `/oauth2/v3/certs`. Keys are generated on first use and do not survive a restart.
 
 These are stricter under `--iam enforce`:
 
+- Cloud Storage `objects.copy`, `rewrite` and `compose` are judged on the destination object's
+  name and need `storage.objects.create` there and `storage.objects.get` on each source. They
+  were judged on the project, and reading the source was not checked.
 - `iam:PassRole` is checked for roles nested in a request: ECS `RunTask` and `StartTask`
   overrides, EventBridge `PutTargets`, EC2 instance profiles (`RunInstances`, launch templates,
   profile associations) and the roles named by AppConfig monitors, Auto Scaling lifecycle hooks,
@@ -81,6 +172,45 @@ These are stricter under `--iam enforce`:
 
 ### Fixed
 
+- Firehose: descriptions return the `CustomTimeZone` that was sent, so Terraform's AWS provider 5.x no longer
+  plans the same change every time.
+- CloudFormation: a stack update started just as the previous operation finished could run twice, and a
+  cancelled one could then leave a new resource behind.
+- Zip files MCLE writes (CloudFormation inline code) now carry correct checksums.
+- The Google metadata server answers `universe/universe-domain`, which older `google-auth` versions
+  need before a BigQuery call.
+- **Container registry**: `docker push` and `docker pull` failed over HTTPS, which Docker tries
+  first: the token address had no port over HTTP/2, and used a certificate Docker rejects there.
+- **IBM Cloud Databases** validates requests as the service does: database user passwords need
+  at least 15 characters with a letter and a number, and default scaling groups moved to
+  `/v5/ibm/deployables/{type}/groups`.
+- IBM IAM policies naming a `databases-for-…` service, a deployment addressed by CRN, one App
+  Configuration property or a toggled feature now apply, and Viewer and Reader grant `get_…` and
+  `list_…` actions such as reading a bucket's configuration.
+- Several embedded instances in one process (`mcle-embed`) no longer share function invocation
+  history, warm workers, function URL and trigger targets, or database sidecars (RFC 0016).
+  Stopping an instance stops its workers, removes its sidecar containers and frees its memory.
+- `mcle stop` no longer needs the `kill` command, so it works in minimal images.
+- Deleting an Azure blob container, storage account or resource group through the control plane
+  now deletes its blobs, which used to reappear in a container of the same name.
+- SNS answers `AuthorizationError`, not `AccessDenied`, when IAM denies a request.
+- Azure Event Grid: putting an existing topic or event subscription again answers 201, which the
+  SDKs require.
+- Cloud Storage `buckets.delete` honours `ifMetagenerationMatch` and `ifMetagenerationNotMatch`.
+- Unsigned Google requests under `/v1/organizations` and `/v1/folders` (and their `v2`, `v3`
+  forms) are no longer treated as S3 requests.
+- Under `--iam enforce`, the SES v1 template operations now need `Resource: "*"`, as in AWS,
+  including `GetTemplate`, `DeleteTemplate` and `TestRenderTemplate`.
+- Event Grid topic names are unique per region: a second topic of the same name in a region is
+  refused, and publishing reaches the topic of the region in the host name.
+- Azure name availability checks now answer for SQL servers, Redis, Service Bus, PostgreSQL
+  flexible servers and API Management.
+- ECR `DescribeRepositories` now honours `repositoryNames` and returns
+  `RepositoryNotFoundException` for an unknown one.
+- A Lambda SQS event source mapping now reads its queue as the function's execution role instead
+  of anonymously, so `--iam enforce` applies to it. `LastProcessingResult` reports a failure.
+- AWS tag calls made with the ARN of another region or account now fail as not found instead of
+  changing the local resource of the same name.
 - Request logs, explain output and fault rules see the resource of an operation that hands over a
   role, not a `passing …` string.
 - An S3 key holding `|` is judged as that key.

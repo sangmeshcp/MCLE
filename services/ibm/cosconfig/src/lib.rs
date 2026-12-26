@@ -5,6 +5,7 @@ pub mod gen;
 
 use mcle_cloud_ibm::access::not_found;
 use mcle_cloud_ibm::records::{self, Kind, Records};
+use mcle_engine_object::{ListQuery, ObjectEngine};
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
     ServiceFacade, ServiceManifest,
@@ -24,11 +25,13 @@ const FIELDS: [&str; 4] = [
 
 pub struct CosConfig {
     records: Records,
+    objects: ObjectEngine,
 }
 
 pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
     Arc::new(CosConfig {
         records: Records::new(host),
+        objects: ObjectEngine::new(host),
     })
 }
 
@@ -38,8 +41,6 @@ fn view(b: &Value) -> Value {
         "name": b["name"], "crn": b["crn"], "service_instance_id": guid,
         "service_instance_crn": b["_instance_crn"],
         "time_created": b["created"], "time_updated": b.get("config_updated").unwrap_or(&b["created"]),
-        "object_count": 0, "bytes_used": 0, "noncurrent_object_count": 0, "noncurrent_bytes_used": 0,
-        "delete_marker_count": 0,
     });
     for f in FIELDS {
         if let Some(x) = b.get(f) {
@@ -80,6 +81,37 @@ fn check(patch: &Value) -> Result<(), CloudError> {
     Ok(())
 }
 
+impl CosConfig {
+    /// The bucket's configuration with what its objects add up to.
+    fn usage(&self, ctx: &RequestContext, name: &str, b: &Value) -> Value {
+        let all = ListQuery {
+            max: usize::MAX,
+            ..ListQuery::default()
+        };
+        // The key the COS S3 API stores a bucket's objects under.
+        let listed = self
+            .objects
+            .list_versions(&ctx.sandbox, &format!("ibm-cos/{name}"), &all);
+        let (mut current, mut old, mut markers) = ((0u64, 0u64), (0u64, 0u64), 0u64);
+        for item in listed.items {
+            if item.version.delete_marker {
+                markers += 1;
+                continue;
+            }
+            let into = if item.latest { &mut current } else { &mut old };
+            into.0 += 1;
+            into.1 += item.version.size();
+        }
+        let mut v = view(b);
+        v["object_count"] = json!(current.0);
+        v["bytes_used"] = json!(current.1);
+        v["noncurrent_object_count"] = json!(old.0);
+        v["noncurrent_bytes_used"] = json!(old.1);
+        v["delete_marker_count"] = json!(markers);
+        v
+    }
+}
+
 #[async_trait::async_trait]
 impl ServiceFacade for CosConfig {
     fn manifest(&self) -> &'static ServiceManifest {
@@ -107,7 +139,9 @@ impl ServiceFacade for CosConfig {
             .find(ctx, &BUCKET, &name)
             .ok_or_else(|| not_found("Bucket", &name))?;
         match meta.name {
-            "get_bucket_config" => Ok(OpOutput::json(view(&b)).with_header("etag", etag(&b))),
+            "get_bucket_config" => {
+                Ok(OpOutput::json(self.usage(ctx, &name, &b)).with_header("etag", etag(&b)))
+            }
             "update_bucket_config" => {
                 if let Some(m) = input.header("if-match") {
                     if m != "*" && m != etag(&b) {

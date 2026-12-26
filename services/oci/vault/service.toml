@@ -43,6 +43,7 @@ custom = true
 level = "L2"
 
 [ops.ListSecrets]
+level = "L2"
 custom = true
 
 [ops.ScheduleSecretDeletion]

@@ -1,6 +1,6 @@
 # Databases
 
-Key-value and document databases are emulated in process. Relational databases and caches run as sidecar containers or point at a server you provide.
+Key-value and document databases are emulated in process. Relational databases and caches run as sidecar containers or point at a server you provide. So do OpenSearch domains, and Bigtable, Spanner and BigQuery queries, on emulators.
 
 ## DynamoDB
 
@@ -188,17 +188,160 @@ mcle start --sidecars docker
   host name. On other systems they share `127.0.0.1`, which supports one server per engine.
 - The administrator login and password given at creation are the server's superuser. For
   SQL Server, MCLE creates that login with `sysadmin`; the `sa` password is generated.
+- **SQL Server licence.** Before it starts a SQL Server container, MCLE logs a warning:
+  Microsoft's licence applies, and MCLE accepts it for you by setting `ACCEPT_EULA=Y`. The
+  Developer edition it runs is for development and testing, not production. If you do not
+  accept the licence, do not create SQL Server databases with
+  `--sidecars` on; use
+  `MCLE_EXTERNAL_SQLSERVER_URL` with a server of your own.
 - Databases created through the API (Azure PostgreSQL and SQL databases, Cloud SQL databases)
   are created on the server. Cloud SQL users are created as superusers.
 - Connect without TLS. Redis `sslPort` values are returned but serve plain TCP.
 - RDS: standalone instances and Aurora clusters each get a server; instances in a cluster and
   read replicas share it, and there is no replication. Oracle and Db2 are control plane only.
   `DBName` (`DatabaseName` for clusters) is created on the server.
-- IBM Cloud Databases: PostgreSQL, MySQL and Redis instances get a server when the resource
+- IBM Cloud Databases: PostgreSQL, MySQL, Redis and Elasticsearch (as
+  [OpenSearch](#oci-search-with-opensearch)) instances get a server when the resource
   instance is created. The `admin` password is `parameters.admin_password`, else derived from the
   instance; reset it with the Cloud Databases API. Each resource key creates a login of its own
-  and carries `connection` credentials. MongoDB, Elasticsearch, etcd and RabbitMQ are control plane
+  and carries `connection` credentials. MongoDB, etcd and RabbitMQ are control plane
   only. The Cloud Databases v5 API (`/v5/ibm/...`) serves deployment info, users, connections,
   scaling groups, autoscaling, allowlists, configuration, backups and tasks; changes finish at once.
 
 Sidecars need a container runtime and are never started in CI paths unless enabled.
+
+## Amazon OpenSearch Service
+
+Domains are created, described, updated, tagged and deleted through the OpenSearch Service API
+(`aws opensearch`, the SDKs). Without a server, a domain keeps its configuration and reports a
+placeholder endpoint. With one, `Endpoint` is the domain's own endpoint on MCLE, and requests to
+it are forwarded to a real OpenSearch.
+
+```sh
+mcle start --sidecars docker
+aws --endpoint-url http://localhost:4700 opensearch create-domain --domain-name logs
+# When Processing is false:
+curl http://localhost:4700/_aws-es/us-east-1/logs/_cluster/health
+```
+
+- With `--sidecars`, each domain gets one container: `opensearchproject/opensearch:3.10.1` for
+  `OpenSearch_3.x` and `2.19.9` for `OpenSearch_2.x` (Apache-2.0; pulled by your runtime, never
+  shipped with MCLE). It runs as a single node with a 512 MB heap and needs about 1 GB of
+  memory; single-node discovery needs no `vm.max_map_count` change. The security plugin is off:
+  MCLE is what checks callers, and the container's port is published on loopback only.
+- `MCLE_EXTERNAL_OPENSEARCH_URL=http://user:password@host:9200` uses a server of yours instead.
+  It must speak plain HTTP, and serves the first domain that uses it until MCLE stops.
+- The endpoint is reached by its host name (`search-<domain>-<id>.<region>.es.localhost:4700`,
+  where your resolver knows `*.localhost`) or by the path `/_aws-es/<region>/<domain>/`, which
+  needs no DNS (`url_prefix` in opensearch-py).
+- Under `--iam enforce` a request needs `es:ESHttpGet`, `es:ESHttpPost` and so on, on
+  `arn:aws:es:<region>:<account>:domain/<domain>/<path>`, from the caller's identity policies or
+  the domain access policy; an explicit deny in either wins. Unsigned requests get only what the
+  access policy grants to everyone. A path naming several indices (a list, a wildcard, `_all`)
+  is denied if any of them could be. As in AWS, indices named only in a request body are not
+  judged.
+- **`Elasticsearch_x.y` domains run OpenSearch 2.19.9**, because of Elasticsearch's licence. MCLE
+  logs a warning when it starts one. The server reports version 7.10.2, so clients made for
+  Elasticsearch 7 up to 7.13 work; Elastic's own clients from 7.14 refuse to connect to
+  OpenSearch, so use an OpenSearch client there. Features may differ from the version you chose.
+- `OpenSearch_1.x` domains can be created but get no server: their endpoint answers `501`.
+- Signatures are not verified, and fine-grained access control is not emulated.
+
+See [0067](../decisions/0067-engine-databases.md).
+
+## OCI Search with OpenSearch
+
+Clusters are created, listed, updated and deleted through the OCI API and SDKs, with work
+requests and the list of software versions. Without a server a cluster is `ACTIVE` at once with
+placeholder private endpoints. With `--sidecars` (or `MCLE_EXTERNAL_OPENSEARCH_URL`) a cluster
+is `CREATING` until its OpenSearch answers, and `opensearchPrivateIp` and `opensearchFqdn` name
+it: on Linux a loopback address of its own on port 9200, `host:port` in `opensearchFqdn`
+otherwise. As with a cluster's private endpoint in OCI, clients connect to it directly, over
+plain HTTP and, here, without a password. Software 2.x runs 2.19.9 and 3.x runs 3.10.1. IAM
+policies name `opensearch-clusters` or the `opensearch-family`.
+
+Google Cloud and Azure have no managed OpenSearch of their own, and MCLE emulates none for
+them. IBM Cloud Databases for Elasticsearch runs OpenSearch 2.19.9, with the same warning and limits
+as an Amazon `Elasticsearch_x.y` domain. IBM offers versions 8.x, whose Elastic clients refuse to
+connect: use an OpenSearch client. Connections are plain HTTP and any login is accepted. An
+external server (`MCLE_EXTERNAL_OPENSEARCH_URL`) serves one deployment.
+
+## Amazon MemoryDB
+
+Clusters, subnet groups, parameter groups, ACLs, users and tags work with the AWS CLI, SDKs and
+Terraform. Without a server a cluster is `available` at once with placeholder endpoints. With
+`--sidecars` each cluster is one Valkey 7.2 node in cluster mode that serves every slot, so
+cluster clients connect to `ClusterEndpoint` as they are used to, without TLS (turn TLS off in
+the client even though `TLSEnabled` is reported). The users of the cluster's ACL are the
+node's logins: passwords, access strings and changes to them apply to the running node, and
+`open-access` lets anyone in. MCLE keeps password hashes only. An `iam` user connects with any
+token. Every engine version runs Valkey 7.2.
+
+With `MCLE_EXTERNAL_REDIS_URL` every cluster points at your server, whose logins MCLE leaves
+alone; a cluster client needs that server to run in cluster mode.
+
+## Azure Database for MySQL Flexible Server
+
+Servers, databases, firewall rules, server parameters, name availability and start, stop and
+restart work with the Azure SDKs, CLI and Terraform; writes are long-running operations. Without
+a server backend a server is `Ready` at once with a `*.mysql.database.azure.com` name that
+resolves to nothing. With `--sidecars` each server is a MySQL of its own (5.7, 8.0 or 8.4 by
+`version`), `fullyQualifiedDomainName` names it on port 3306 (a loopback address of its own on
+Linux), and databases are created and dropped on it. Stop stops the container and keeps its
+data; delete and `/_mcle/reset` remove it. With `MCLE_EXTERNAL_MYSQL_URL` every server points at
+your MySQL, which MCLE does not stop.
+
+Firewall rules and parameters are recorded and not applied, and a new administrator password
+does not reach a running server.
+
+## Bigtable, Spanner and BigQuery
+
+MCLE keeps instances, clusters, tables, datasets and databases itself, so administration works
+without a container. Rows and queries need an emulator. Without one they answer
+`UNIMPLEMENTED` with a message naming `--sidecars`. Clients talk to MCLE, which authorises and
+records each call, applies faults and forwards it.
+
+| Service | Client variable, set by `mcle env` | Sidecar image | External emulator |
+|---|---|---|---|
+| Bigtable | `BIGTABLE_EMULATOR_HOST` | `gcr.io/google.com/cloudsdktool/google-cloud-cli:596.0.2-emulators` | `MCLE_EXTERNAL_BIGTABLE_URL` |
+| Spanner | `SPANNER_EMULATOR_HOST` | `gcr.io/cloud-spanner-emulator/emulator:1.5.63` | `MCLE_EXTERNAL_SPANNER_URL` |
+| BigQuery | `BIGQUERY_EMULATOR_HOST` | `ghcr.io/goccy/bigquery-emulator:0.8.1` | `MCLE_EXTERNAL_BIGQUERY_URL` |
+
+The external URL is `http://host:port` (Spanner's gRPC port, BigQuery's REST port).
+
+**The Bigtable image is Google's Cloud CLI emulators image, and the terms of its contents are
+Google's** ([Service Terms](https://cloud.google.com/terms/service-terms)). MCLE logs this
+before it starts the container. If you do not accept them, set
+`MCLE_EXTERNAL_BIGTABLE_URL` to a `cbtemulator` built from the Apache-2.0 source in
+[google-cloud-go](https://github.com/googleapis/google-cloud-go).
+
+BigQuery's client libraries need credentials. With the variables from `mcle env` they get a
+token from MCLE, or pass `AnonymousCredentials` and `api_endpoint` as in the tests.
+
+**Sandboxes.** Bigtable and Spanner sandboxes share an emulator, and each instance gets a
+random name there, so they do not see each other's rows. BigQuery with `--sidecars` starts one
+emulator per sandbox and project. An external BigQuery emulator serves one project (the one it
+was started with) of one sandbox; other callers are refused.
+
+**What is lost.** All three emulators keep rows in memory: they are gone when the emulator or
+MCLE restarts, and on reset or delete. Spanner's recorded DDL is replayed on the next
+connection. BigQuery's datasets and tables are created again from MCLE's records. Bigtable's
+tables are created again, empty. After a reset of an external BigQuery emulator, datasets made
+by SQL and stored query results stay on it until it restarts.
+
+**IAM.** `--iam enforce` judges data calls on full names:
+`projects/P/instances/I/tables/T`, a Spanner session under
+`projects/P/instances/I/databases/D` (bindings on the database, instance or project apply), and
+BigQuery tables. A BigQuery query needs `bigquery.jobs.create` and `bigquery.tables.getData`
+on the project, because MCLE does not parse which tables it names. A statement other than a
+single `SELECT` or `WITH`, or a job with a destination table, also needs
+`tables.updateData`, `create` and `delete`.
+
+**What is not real.** No persistence, replication, autoscaling, backups or performance
+behaviour. The Spanner emulator runs one read-write transaction at a time (others are aborted
+and retried), has no query plans, and MCLE does not send `RetryInfo` with `ABORTED`, so clients
+back off on their own schedule. The BigQuery emulator is a community project with its own SQL
+engine: check results that matter against BigQuery. MCLE implements query jobs only, not load,
+copy or extract jobs or the Storage API. See [known gaps](../known-gaps.md) and decisions
+[0059](../decisions/0059-engine-image-licences.md) and
+[0063](../decisions/0063-google-data-engines.md).

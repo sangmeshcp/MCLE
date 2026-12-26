@@ -25,6 +25,7 @@ Changes to the plugin SDK, core types or engine traits need an RFC (see [Rules](
 |---|---|
 | Rust, latest stable | Building and the Rust tests |
 | Python 3.10 or newer | SDK tests (`tests/sdk/requirements.txt`) and the Terraform runner |
+| Go 1.26 or newer (or 1.21 with toolchain downloads) | IBM's Go SDK tests (`tests/sdk/test_ibm_go_clients.py`) |
 | Terraform 1.5 or newer, or OpenTofu | Terraform fixtures (optional) |
 
 ```sh
@@ -76,7 +77,7 @@ By contributing, you agree that your contributions are licensed under the
 | `services/<cloud>/<svc>` | Service facades: `service.toml`, generated `gen/` (`mod.rs` routes + op metadata, `shapes.rs` serde types, `api.rs` typed trait), `src/`, `tests/`. |
 | `specs/` | Vendored API specs and IAM catalogs (see `specs/specs.lock`). |
 | `xtask/` | Codegen, bundle, status, lints, scaffolding. |
-| `tests/sdk` | Official-SDK tests (pytest); `requirements-floor.txt` pins the oldest supported SDKs. |
+| `tests/sdk` | Official-SDK tests (pytest); `requirements-floor.txt` pins the oldest supported SDKs. `tests/sdk/go` holds IBM's Go SDKs, pinned in `go.mod`, run by `test_ibm_go_clients.py`. |
 | `tests/terraform` | One fixture per Terraform resource type (`<cloud>/<type>.tf`), the runner `run.py` and published-module cases (`modules.py`). |
 | `coverage/terraform` | `top50.toml` (the tested resource types) and the runners' last results. |
 | `docs/decisions` | Decision records ([index](docs/decisions/README.md)). |

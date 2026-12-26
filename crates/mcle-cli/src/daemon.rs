@@ -160,15 +160,25 @@ fn alive(i: &Instance) -> bool {
     command_line(i.pid).is_some_and(|args| args.windows(2).any(|w| w[0] == ID_FLAG && w[1] == i.id))
 }
 
-fn signal(pid: u32, name: &str) -> Result<()> {
-    let status = Command::new("kill")
-        .args(["-s", name, &pid.to_string()])
-        .status()
-        .context("running `kill`")?;
-    if !status.success() {
-        bail!("`kill -s {name} {pid}` failed");
+#[cfg(unix)]
+fn stop_process(pid: u32, force: bool) -> Result<()> {
+    use rustix::process::{kill_process, Pid, Signal};
+    let target = i32::try_from(pid)
+        .ok()
+        .and_then(Pid::from_raw)
+        .with_context(|| format!("{pid} is not a process id"))?;
+    let signal = if force { Signal::KILL } else { Signal::TERM };
+    match kill_process(target, signal) {
+        Err(e) if e != rustix::io::Errno::SRCH => {
+            Err(e).with_context(|| format!("stopping process {pid}"))
+        }
+        _ => Ok(()),
     }
-    Ok(())
+}
+
+#[cfg(not(unix))]
+fn stop_process(_pid: u32, _force: bool) -> Result<()> {
+    bail!("`stop` is only supported on Linux and macOS")
 }
 
 /// Held from the liveness check until the new instance is recorded.
@@ -327,7 +337,7 @@ fn try_stop(name: &str) -> Result<()> {
         println!("mcle: `{name}` was not running; removed its stale state");
         return Ok(());
     }
-    signal(i.pid, "TERM")?;
+    stop_process(i.pid, false)?;
     let gone = |wait: Duration| {
         let deadline = Instant::now() + wait;
         while alive(&i) {
@@ -340,7 +350,7 @@ fn try_stop(name: &str) -> Result<()> {
     };
     if !gone(STOP_GRACE) {
         // `gone` returned because the process still matches, so the PID is still ours.
-        signal(i.pid, "KILL")?;
+        stop_process(i.pid, true)?;
         if !gone(Duration::from_secs(2)) {
             bail!("`{name}` (pid {}) did not exit", i.pid);
         }

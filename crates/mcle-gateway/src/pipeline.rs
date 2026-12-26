@@ -12,7 +12,7 @@ use mcle_sdk::util::parse_query;
 use mcle_sdk::{
     AuthzRequest, Body, Check, CloudAdapter, CloudError, FidelityLevel, MessageSink, MessageSource,
     OpInput, OpMeta, OpOutput, Plane, RequestContext, ResourceExtractor, SandboxId, Scope,
-    ServiceFacade, DEPTH_HEADER,
+    ServiceFacade, Upgrade, DEPTH_HEADER,
 };
 use std::sync::Arc;
 
@@ -195,6 +195,8 @@ pub(crate) struct Call<'a> {
     pub source_ip: String,
     /// Set for internal calls, see [`CoverageEntry::via`].
     pub via: Option<String>,
+    /// Where an accepted upgrade goes, when the request asks for one.
+    pub upgrade: Option<&'a mut Option<Upgrade>>,
 }
 
 pub(crate) async fn handle(
@@ -204,21 +206,24 @@ pub(crate) async fn handle(
     secure: bool,
     peer: std::net::IpAddr,
 ) -> Response<Full<Bytes>> {
-    match execute(gw, head, raw, secure, peer).await {
+    match execute(gw, head, raw, secure, peer, None).await {
         Executed::Unclaimed(message) => crate::internal::plain(404, &message),
-        Executed::Done(done) => {
-            let Done {
-                adapter,
-                ctx,
-                result,
-            } = *done;
-            let out = match result {
-                Ok(o) => adapter.render_output(&ctx, &ctx.protocol, o),
-                Err(e) => adapter.render_error(&ctx, &ctx.protocol, &e),
-            };
-            to_response(out, adapter.request_id_header(), &ctx.request_id)
-        }
+        Executed::Done(done) => render(*done),
     }
+}
+
+/// The adapter's HTTP response for a finished request.
+pub(crate) fn render(done: Done) -> Response<Full<Bytes>> {
+    let Done {
+        adapter,
+        ctx,
+        result,
+    } = done;
+    let out = match result {
+        Ok(o) => adapter.render_output(&ctx, &ctx.protocol, o),
+        Err(e) => adapter.render_error(&ctx, &ctx.protocol, &e),
+    };
+    to_response(out, adapter.request_id_header(), &ctx.request_id)
 }
 
 pub(crate) struct Routed {
@@ -305,9 +310,10 @@ pub(crate) async fn execute(
     raw: Bytes,
     secure: bool,
     peer: std::net::IpAddr,
+    upgrade: Option<&mut Option<Upgrade>>,
 ) -> Executed {
     match crate::detect::detect(&gw.plugins.adapters, &head) {
-        Some(adapter) => execute_for(gw, adapter, head, raw, secure, peer).await,
+        Some(adapter) => execute_for(gw, adapter, head, raw, secure, peer, upgrade).await,
         None => Executed::Unclaimed("MCLE: no enabled cloud adapter matches this request".into()),
     }
 }
@@ -320,6 +326,7 @@ pub(crate) async fn execute_for(
     raw: Bytes,
     secure: bool,
     peer: std::net::IpAddr,
+    upgrade: Option<&mut Option<Upgrade>>,
 ) -> Executed {
     let started = std::time::Instant::now();
     let request_id = gw.host.ids.uuid().to_string();
@@ -413,6 +420,7 @@ pub(crate) async fn execute_for(
         input,
         source_ip: source_ip(&head, peer),
         via: None,
+        upgrade,
     };
     let result = invoke(gw, call, started).await;
     done(ctx, result)
@@ -431,6 +439,7 @@ pub(crate) async fn invoke(
         input,
         source_ip,
         via,
+        upgrade,
     } = call;
     let meta = service.op_meta(op);
     let resource = resource_of(meta, &input, &ctx.scope);
@@ -453,7 +462,9 @@ pub(crate) async fn invoke(
             injected_error = injected.is_some();
             match injected {
                 Some(e) => Err(e),
-                None => run_layers_and_dispatch(gw, ctx, meta, &**service, op, input).await,
+                None => {
+                    run_layers_and_dispatch(gw, ctx, meta, &**service, op, input, upgrade).await
+                }
             }
         }
     };
@@ -761,6 +772,37 @@ pub(crate) struct StreamEnd {
     pub result: Result<(), CloudError>,
 }
 
+/// The `iam_action` of a stream op that judges nothing itself, because its facade makes each
+/// call through the `Invoker`, which applies IAM, faults, layers, coverage and the log. Its
+/// `ctx.op` is the gRPC method, so that one op can stand for several of them.
+const DELEGATED: &str = "none:delegated";
+
+/// A delegating stream records only what no inner call can: that it is not implemented.
+async fn delegate(
+    gw: &Gateway,
+    mut ctx: RequestContext,
+    service: &Arc<dyn ServiceFacade>,
+    op: mcle_sdk::OpId,
+    method: &str,
+    (input, output): (&mut dyn MessageSource, &mut dyn MessageSink),
+    stopped: impl std::future::Future<Output = Result<(), CloudError>> + Send,
+) -> StreamEnd {
+    let started = std::time::Instant::now();
+    ctx.op = method.to_string();
+    let result = tokio::select! {
+        r = service.dispatch_stream(&ctx, op, input, output) => r,
+        r = stopped => r,
+    };
+    if let Err(e) = &result {
+        if e.kind == mcle_sdk::error::ErrorKind::NotImplemented {
+            let (grpc_service, name) = method.rsplit_once('/').unwrap_or(("<unknown>", method));
+            let entry = unrouted_entry(&ctx, grpc_service.into(), name.into(), e.http_status);
+            gw.record(entry, &ctx.principal.id, None, started);
+        }
+    }
+    StreamEnd { ctx, result }
+}
+
 /// IAM, faults, layers, dispatch, coverage and the request log for one stream. `stopped`
 /// resolves when the stream has to end from outside: `Ok` if the client went away.
 pub(crate) async fn stream(
@@ -797,6 +839,10 @@ pub(crate) async fn stream(
         api_version: None,
     };
     let mut stopped = std::pin::pin!(stopped);
+    if meta.iam_action.0 == DELEGATED {
+        let method = head.path.trim_start_matches('/');
+        return delegate(gw, ctx, &service, op, method, (input, output), stopped).await;
+    }
     let first = tokio::select! {
         m = input.recv() => m,
         r = &mut stopped => r.err().map(Err),
@@ -913,11 +959,21 @@ async fn run_layers_and_dispatch(
     svc: &dyn ServiceFacade,
     op: mcle_sdk::OpId,
     input: OpInput,
+    upgrade: Option<&mut Option<Upgrade>>,
 ) -> Result<OpOutput, CloudError> {
     for l in &gw.plugins.layers {
         l.before(ctx, meta, &input).await?;
     }
-    let r = svc.dispatch(ctx, op, input).await;
+    let r = match upgrade {
+        None => svc.dispatch(ctx, op, input).await,
+        Some(accepted) => match crate::upgrade::check_handshake(&input.headers) {
+            Ok(()) => svc.upgrade(ctx, op, input).await.map(|u| {
+                *accepted = Some(u);
+                OpOutput::empty(101)
+            }),
+            Err(e) => Err(e),
+        },
+    };
     for l in &gw.plugins.layers {
         l.after(ctx, meta, &r).await;
     }

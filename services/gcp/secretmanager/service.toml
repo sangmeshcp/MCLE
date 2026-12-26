@@ -39,30 +39,37 @@ etag = "true"
 total_size = "true"
 
 [ops."projects.locations.secrets.create"]
+level = "L2"
 crud = "location_secret:create"
 
 [ops."projects.locations.secrets.get"]
+level = "L2"
 resource = "template:projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}"
 crud = "location_secret:read"
 
 [ops."projects.locations.secrets.list"]
+level = "L2"
 crud = "location_secret:list"
 
 [ops."projects.locations.secrets.patch"]
+level = "L2"
 resource = "template:projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}"
 crud = "location_secret:update"
 
 [ops."projects.locations.secrets.delete"]
+level = "L2"
 resource = "template:projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}"
 crud = "location_secret:delete"
 
 [ops."projects.locations.secrets.addVersion"]
+level = "L2"
 iam_action = "secretmanager.versions.add"
 custom = true
 resource = "template:projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}"
 plane = "data"
 
 [ops."projects.locations.secrets.versions.access"]
+level = "L2"
 custom = true
 resource = "template:projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}"
 plane = "data"
@@ -82,12 +89,15 @@ plane = "data"
 # Full resource names for IAM evaluation (policies bind to secrets or their project).
 
 [ops."projects.secrets.get"]
+level = "L2"
 resource = "template:projects/{projectsId}/secrets/{secretsId}"
 
 [ops."projects.secrets.delete"]
+level = "L2"
 resource = "template:projects/{projectsId}/secrets/{secretsId}"
 
 [ops."projects.secrets.patch"]
+level = "L2"
 resource = "template:projects/{projectsId}/secrets/{secretsId}"
 
 [ops."projects.secrets.versions.get"]
@@ -96,6 +106,7 @@ custom = true
 resource = "template:projects/{projectsId}/secrets/{secretsId}"
 
 [ops."projects.locations.secrets.versions.get"]
+level = "L2"
 custom = true
 resource = "template:projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}"
 
@@ -105,6 +116,7 @@ custom = true
 resource = "template:projects/{projectsId}/secrets/{secretsId}"
 
 [ops."projects.locations.secrets.versions.list"]
+level = "L2"
 custom = true
 resource = "template:projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}"
 
@@ -114,6 +126,7 @@ custom = true
 resource = "template:projects/{projectsId}/secrets/{secretsId}"
 
 [ops."projects.locations.secrets.versions.destroy"]
+level = "L2"
 custom = true
 resource = "template:projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}"
 
@@ -123,6 +136,7 @@ custom = true
 resource = "template:projects/{projectsId}/secrets/{secretsId}"
 
 [ops."projects.locations.secrets.versions.disable"]
+level = "L2"
 custom = true
 resource = "template:projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}"
 
@@ -132,6 +146,7 @@ custom = true
 resource = "template:projects/{projectsId}/secrets/{secretsId}"
 
 [ops."projects.locations.secrets.versions.enable"]
+level = "L2"
 custom = true
 resource = "template:projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}"
 
@@ -168,3 +183,9 @@ iam_action = "none:testIamPermissions"
 custom = true
 level = "L2"
 resource = "template:projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}"
+
+[ops."projects.secrets.create"]
+level = "L1"
+
+[ops."projects.secrets.list"]
+level = "L2"

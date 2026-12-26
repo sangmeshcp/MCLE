@@ -10,7 +10,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     name: "httpendpoints",
     display: "Application Load Balancer and Lambda function URL endpoints",
     tier: Tier::T1,
-    engines: &["crud"],
+    engines: &["crud", "compute"],
     protocol: "http",
     signing_name: "httpendpoints",
 };

@@ -487,6 +487,44 @@ pub struct CreateRouteRequest {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct CreateRouteResponseRequest {
+    #[serde(rename = "ApiId", skip_serializing_if = "Option::is_none")]
+    pub api_id: Option<String>,
+    #[serde(
+        rename = "modelSelectionExpression",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub model_selection_expression: Option<String>,
+    #[serde(rename = "responseModels", skip_serializing_if = "Option::is_none")]
+    pub response_models: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "responseParameters", skip_serializing_if = "Option::is_none")]
+    pub response_parameters: Option<std::collections::BTreeMap<String, ParameterConstraints>>,
+    #[serde(rename = "RouteId", skip_serializing_if = "Option::is_none")]
+    pub route_id: Option<String>,
+    #[serde(rename = "routeResponseKey", skip_serializing_if = "Option::is_none")]
+    pub route_response_key: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateRouteResponseResponse {
+    #[serde(
+        rename = "modelSelectionExpression",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub model_selection_expression: Option<String>,
+    #[serde(rename = "responseModels", skip_serializing_if = "Option::is_none")]
+    pub response_models: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "responseParameters", skip_serializing_if = "Option::is_none")]
+    pub response_parameters: Option<std::collections::BTreeMap<String, ParameterConstraints>>,
+    #[serde(rename = "routeResponseId", skip_serializing_if = "Option::is_none")]
+    pub route_response_id: Option<String>,
+    #[serde(rename = "routeResponseKey", skip_serializing_if = "Option::is_none")]
+    pub route_response_key: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct CreateRouteResult {
     #[serde(rename = "apiGatewayManaged", skip_serializing_if = "Option::is_none")]
     pub api_gateway_managed: Option<bool>,
@@ -648,6 +686,17 @@ pub struct DeleteRouteRequest {
     pub api_id: Option<String>,
     #[serde(rename = "RouteId", skip_serializing_if = "Option::is_none")]
     pub route_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteRouteResponseRequest {
+    #[serde(rename = "ApiId", skip_serializing_if = "Option::is_none")]
+    pub api_id: Option<String>,
+    #[serde(rename = "RouteId", skip_serializing_if = "Option::is_none")]
+    pub route_id: Option<String>,
+    #[serde(rename = "RouteResponseId", skip_serializing_if = "Option::is_none")]
+    pub route_response_id: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -976,6 +1025,57 @@ pub struct GetRouteRequest {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct GetRouteResponseRequest {
+    #[serde(rename = "ApiId", skip_serializing_if = "Option::is_none")]
+    pub api_id: Option<String>,
+    #[serde(rename = "RouteId", skip_serializing_if = "Option::is_none")]
+    pub route_id: Option<String>,
+    #[serde(rename = "RouteResponseId", skip_serializing_if = "Option::is_none")]
+    pub route_response_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetRouteResponseResponse {
+    #[serde(
+        rename = "modelSelectionExpression",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub model_selection_expression: Option<String>,
+    #[serde(rename = "responseModels", skip_serializing_if = "Option::is_none")]
+    pub response_models: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "responseParameters", skip_serializing_if = "Option::is_none")]
+    pub response_parameters: Option<std::collections::BTreeMap<String, ParameterConstraints>>,
+    #[serde(rename = "routeResponseId", skip_serializing_if = "Option::is_none")]
+    pub route_response_id: Option<String>,
+    #[serde(rename = "routeResponseKey", skip_serializing_if = "Option::is_none")]
+    pub route_response_key: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetRouteResponsesRequest {
+    #[serde(rename = "ApiId", skip_serializing_if = "Option::is_none")]
+    pub api_id: Option<String>,
+    #[serde(rename = "MaxResults", skip_serializing_if = "Option::is_none")]
+    pub max_results: Option<String>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(rename = "RouteId", skip_serializing_if = "Option::is_none")]
+    pub route_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetRouteResponsesResponse {
+    #[serde(rename = "items", skip_serializing_if = "Option::is_none")]
+    pub items: Option<Vec<RouteResponse>>,
+    #[serde(rename = "nextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct GetRouteResult {
     #[serde(rename = "apiGatewayManaged", skip_serializing_if = "Option::is_none")]
     pub api_gateway_managed: Option<bool>,
@@ -1234,6 +1334,24 @@ pub struct Route {
     pub route_response_selection_expression: Option<String>,
     #[serde(rename = "target", skip_serializing_if = "Option::is_none")]
     pub target: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RouteResponse {
+    #[serde(
+        rename = "modelSelectionExpression",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub model_selection_expression: Option<String>,
+    #[serde(rename = "responseModels", skip_serializing_if = "Option::is_none")]
+    pub response_models: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "responseParameters", skip_serializing_if = "Option::is_none")]
+    pub response_parameters: Option<std::collections::BTreeMap<String, ParameterConstraints>>,
+    #[serde(rename = "routeResponseId", skip_serializing_if = "Option::is_none")]
+    pub route_response_id: Option<String>,
+    #[serde(rename = "routeResponseKey", skip_serializing_if = "Option::is_none")]
+    pub route_response_key: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1704,6 +1822,46 @@ pub struct UpdateRouteRequest {
     pub route_response_selection_expression: Option<String>,
     #[serde(rename = "target", skip_serializing_if = "Option::is_none")]
     pub target: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateRouteResponseRequest {
+    #[serde(rename = "ApiId", skip_serializing_if = "Option::is_none")]
+    pub api_id: Option<String>,
+    #[serde(
+        rename = "modelSelectionExpression",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub model_selection_expression: Option<String>,
+    #[serde(rename = "responseModels", skip_serializing_if = "Option::is_none")]
+    pub response_models: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "responseParameters", skip_serializing_if = "Option::is_none")]
+    pub response_parameters: Option<std::collections::BTreeMap<String, ParameterConstraints>>,
+    #[serde(rename = "RouteId", skip_serializing_if = "Option::is_none")]
+    pub route_id: Option<String>,
+    #[serde(rename = "RouteResponseId", skip_serializing_if = "Option::is_none")]
+    pub route_response_id: Option<String>,
+    #[serde(rename = "routeResponseKey", skip_serializing_if = "Option::is_none")]
+    pub route_response_key: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateRouteResponseResponse {
+    #[serde(
+        rename = "modelSelectionExpression",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub model_selection_expression: Option<String>,
+    #[serde(rename = "responseModels", skip_serializing_if = "Option::is_none")]
+    pub response_models: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "responseParameters", skip_serializing_if = "Option::is_none")]
+    pub response_parameters: Option<std::collections::BTreeMap<String, ParameterConstraints>>,
+    #[serde(rename = "routeResponseId", skip_serializing_if = "Option::is_none")]
+    pub route_response_id: Option<String>,
+    #[serde(rename = "routeResponseKey", skip_serializing_if = "Option::is_none")]
+    pub route_response_key: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

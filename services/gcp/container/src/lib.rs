@@ -3,13 +3,15 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod kubernetes;
+
 use mcle_cloud_gcp::ts;
 use mcle_engine_crud::CrudEngine;
 use mcle_sdk::crud::{CrudRecord, CrudTarget};
 use mcle_sdk::error::ErrorKind;
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
-    ServiceFacade, ServiceManifest,
+    SandboxId, ServiceFacade, ServiceManifest,
 };
 use serde_json::{json, Value};
 use std::sync::Arc;
@@ -689,6 +691,11 @@ impl ServiceFacade for Container {
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
-        self.handle(ctx, meta.name, &input).map(OpOutput::json)
+        let mut out = self.handle(ctx, meta.name, &input)?;
+        self.kubernetes(ctx, meta.name, &input, &mut out);
+        Ok(OpOutput::json(out))
+    }
+    fn restored(&self, sandboxes: &[SandboxId]) {
+        self.resume_clusters(sandboxes);
     }
 }

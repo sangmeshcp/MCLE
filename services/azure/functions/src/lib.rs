@@ -3,6 +3,8 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod hosted;
+
 use base64::{engine::general_purpose::STANDARD as B64, Engine as _};
 use bytes::Bytes;
 use mcle_engine_crud::CrudEngine;
@@ -29,12 +31,14 @@ pub const CODE_NS: &str = "azure-functions-code";
 pub struct AzureFunctions {
     sites: CrudEngine,
     host: Host,
+    hosted: hosted::Apps,
 }
 
 pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
     Arc::new(AzureFunctions {
         sites: CrudEngine::new(host),
         host: host.clone(),
+        hosted: Default::default(),
     })
 }
 
@@ -125,7 +129,7 @@ impl AzureFunctions {
             &site.id.to_ascii_lowercase(),
             json!({"zip": B64.encode(&input.raw), "deployment": status}),
         );
-        Functions::global().evict(&format!(
+        Functions::of(&self.host).evict(&format!(
             "{}|{}",
             ctx.sandbox.0,
             site.id.to_ascii_lowercase()
@@ -172,6 +176,13 @@ impl AzureFunctions {
             .and_then(|v| v["zip"].as_str().and_then(|s| B64.decode(s).ok()))
             .ok_or_else(|| not_found("No functions are deployed to this app."))?;
         let settings = self.settings(ctx, site);
+        let runtime = Self::runtime(site, &settings);
+        if let Some(out) = self
+            .hosted(ctx, site, input, &runtime, &code, &settings)
+            .await
+        {
+            return out;
+        }
         let path = input.path.split('?').next().unwrap_or_default();
         let route = path
             .strip_prefix("/api/")
@@ -197,7 +208,7 @@ impl AzureFunctions {
             function: format!("{}|{}", ctx.sandbox.0, site.id.to_ascii_lowercase()),
             arn: site.id.clone(),
             request_id: self.host.ids.uuid().to_string(),
-            runtime: Self::runtime(site, &settings),
+            runtime,
             handler: String::new(),
             flavor: Flavor::Azure,
             code: Bytes::from(code),
@@ -210,8 +221,10 @@ impl AzureFunctions {
                 route,
             ),
             client_context: None,
+            memory_mb: 0,
+            image: None,
         };
-        let out = Functions::global()
+        let out = Functions::of(&self.host)
             .invoke_in(self.origin(&ctx.sandbox), &inv)
             .await;
         Ok(mcle_runtime::http::response(&out))
@@ -296,7 +309,7 @@ impl AzureFunctions {
 
 impl Inspector for AzureFunctions {
     fn invocations(&self, sb: &SandboxId) -> Vec<(String, InspectedInvocation)> {
-        mcle_runtime::Functions::global()
+        mcle_runtime::Functions::of(&self.host)
             .history(&CloudId::AZURE, "functions", sb)
             .into_iter()
             .map(|i| {
@@ -313,6 +326,6 @@ impl Inspector for AzureFunctions {
     }
 
     fn forget(&self, sb: Option<&SandboxId>) {
-        mcle_runtime::Functions::global().forget_history(&CloudId::AZURE, "functions", sb);
+        mcle_runtime::Functions::of(&self.host).forget_history(&CloudId::AZURE, "functions", sb);
     }
 }

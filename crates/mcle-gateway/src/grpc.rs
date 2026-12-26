@@ -154,19 +154,18 @@ pub(crate) async fn handle(
     let Some((cloud, desc)) = found else {
         return unimplemented(gw, &head, &method).into_response();
     };
-    if desc.is_client_streaming() {
-        let served = gw
-            .plugins
-            .services
-            .iter()
-            .filter(|s| s.manifest().cloud == cloud.adapter.cloud())
-            .find_map(|s| {
-                let found = s.stream_ops().iter().find(|o| o.method == method)?;
-                Some((s.clone(), found.op))
-            });
-        let Some((service, op)) = served else {
-            return unimplemented(gw, &head, &method).into_response();
-        };
+    // A method a facade serves itself: one that streams from the client, or one that no
+    // `google.api.http` rule can turn into a REST request.
+    let served = gw
+        .plugins
+        .services
+        .iter()
+        .filter(|s| s.manifest().cloud == cloud.adapter.cloud())
+        .find_map(|s| {
+            let found = s.stream_ops().iter().find(|o| o.method == method)?;
+            Some((s.clone(), found.op))
+        });
+    if let Some((service, op)) = served {
         let call = StreamCall {
             adapter: cloud.adapter.clone(),
             service,
@@ -178,7 +177,7 @@ pub(crate) async fn handle(
         };
         return streaming(gw, method, call, body).into_response();
     }
-    if !desc.has_http_rule() {
+    if desc.is_client_streaming() || !desc.has_http_rule() {
         return unimplemented(gw, &head, &method).into_response();
     }
     let call = unary(gw, cloud, desc, head, body, secure, peer);
@@ -397,7 +396,7 @@ async fn unary(
     let (gw, adapter) = (gw.clone(), cloud.adapter.clone());
     // A task of its own: a call that outlives its deadline still completes and is recorded.
     let task = tokio::spawn(async move {
-        crate::pipeline::execute_for(&gw, adapter, rest, raw, secure, peer).await
+        crate::pipeline::execute_for(&gw, adapter, rest, raw, secure, peer, None).await
     });
     let executed = match within(deadline, started, task).await {
         Ok(Ok(executed)) => executed,

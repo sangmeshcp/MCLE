@@ -7,6 +7,9 @@ license.workspace = true
 publish.workspace = true
 
 [dependencies]
+mcle-runtime.workspace = true
+mcle-sdk.workspace = true
+ring.workspace = true
 tokio.workspace = true
 tracing.workspace = true
 

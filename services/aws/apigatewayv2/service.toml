@@ -1,7 +1,7 @@
 [service]
 cloud = "aws"
 name = "apigatewayv2"
-display = "API Gateway HTTP APIs"
+display = "API Gateway HTTP and WebSocket APIs"
 tier = "T1"
 engines = ["crud"]
 owners = ["@mcle/aws"]
@@ -245,3 +245,33 @@ custom = true
 level = "L2"
 iam_action = "apigateway:GET"
 resource = "template:{ResourceArn}"
+
+[ops.CreateRouteResponse]
+custom = true
+level = "L2"
+iam_action = "apigateway:POST"
+resource = "template:arn:aws:apigateway:{region}::/apis/{ApiId}/routes/{RouteId}/routeresponses"
+
+[ops.GetRouteResponses]
+custom = true
+level = "L2"
+iam_action = "apigateway:GET"
+resource = "template:arn:aws:apigateway:{region}::/apis/{ApiId}/routes/{RouteId}/routeresponses"
+
+[ops.GetRouteResponse]
+custom = true
+level = "L2"
+iam_action = "apigateway:GET"
+resource = "template:arn:aws:apigateway:{region}::/apis/{ApiId}/routes/{RouteId}/routeresponses/{RouteResponseId}"
+
+[ops.UpdateRouteResponse]
+custom = true
+level = "L2"
+iam_action = "apigateway:PATCH"
+resource = "template:arn:aws:apigateway:{region}::/apis/{ApiId}/routes/{RouteId}/routeresponses/{RouteResponseId}"
+
+[ops.DeleteRouteResponse]
+custom = true
+level = "L2"
+iam_action = "apigateway:DELETE"
+resource = "template:arn:aws:apigateway:{region}::/apis/{ApiId}/routes/{RouteId}/routeresponses/{RouteResponseId}"

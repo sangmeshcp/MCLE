@@ -35,8 +35,12 @@ pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade
         ocids: Ocids::new(host),
         pusher: Pusher::new(host, "ons"),
     });
-    let handler = f.clone();
+    // The bus belongs to the host the facade holds, so the facade is held weakly.
+    let handler = Arc::downgrade(&f);
     relay::on(host, "ons", "oci:ons:Publish", move |ctx, input| {
+        let Some(handler) = handler.upgrade() else {
+            return Ok(());
+        };
         handler
             .send(
                 ctx,

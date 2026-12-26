@@ -6,7 +6,9 @@ pub mod gen;
 use mcle_cloud_azure::global_names;
 use mcle_cloud_azure::sas::key;
 use mcle_cloud_azure::shaper::{arm_id, delete_descendants};
+use mcle_cloud_azure::storage_props;
 use mcle_engine_crud::{CrudEngine, GenericCrudFacade, NoShaper};
+use mcle_engine_object::ObjectEngine;
 use mcle_sdk::crud::CrudTarget;
 use mcle_sdk::{
     Body, CloudAdapter, CloudError, CrudVerb, Host, OpId, OpInput, OpMeta, OpOutput,
@@ -25,6 +27,7 @@ const ROTATION: &str = "key_rotation";
 /// have one `default` set of properties.
 pub struct Storage {
     generic: GenericCrudFacade,
+    objects: ObjectEngine,
     host: Host,
 }
 
@@ -41,6 +44,7 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
             &gen::CRUD_RESOURCES,
             shaper,
         ),
+        objects: ObjectEngine::new(host),
         host: host.clone(),
     })
 }
@@ -409,7 +413,10 @@ impl ServiceFacade for Storage {
                     out.body = Body::Json(engine.replace(sb, rec, body)?.body);
                 }
             }
-            (_, CrudVerb::Delete) => delete_descendants(engine, sb, &id),
+            (_, CrudVerb::Delete) => {
+                storage_props::purge_blobs(engine, &self.objects, sb, &id);
+                delete_descendants(engine, sb, &id);
+            }
             _ => {}
         }
         Ok(out)

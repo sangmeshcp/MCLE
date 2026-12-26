@@ -1,0 +1,49 @@
+{
+  "name": "mcle-testing-testcontainers",
+  "version": "0.1.0",
+  "description": "Runs the MCLE multi-cloud emulator in a container for tests",
+  "homepage": "https://github.com/sangmeshcp/MCLE",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sangmeshcp/MCLE.git",
+    "directory": "integrations/node/testcontainers"
+  },
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "types": "./dist/cjs/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node ../scripts/build.mjs .",
+    "test": "node ../scripts/build.mjs . && node --test test/*.test.mjs"
+  },
+  "peerDependencies": {
+    "mcle-testing": "0.1.0",
+    "testcontainers": ">=10"
+  },
+  "devDependencies": {
+    "@aws-sdk/client-sqs": "^3.1197.0",
+    "@types/node": "^22.20.8",
+    "mcle-testing": "file:..",
+    "testcontainers": "^12.2.3",
+    "typescript": "~5.9.3"
+  }
+}

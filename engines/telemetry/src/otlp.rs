@@ -315,22 +315,21 @@ mod tests {
             fields: Value::Null,
         };
         logs("g", "s", &[ev]);
-        // Metrics are exported on their own schedule, so they may arrive first.
-        let arrived = || got.lock().unwrap().iter().any(|(p, _)| p == "/v1/logs");
+        // The exporter is shared, so what other tests write may arrive first.
+        let arrived = || {
+            got.lock().unwrap().iter().any(|(path, body)| {
+                path == "/v1/logs"
+                    && body["resourceLogs"][0]["scopeLogs"][0]["logRecords"]
+                        .as_array()
+                        .is_some_and(|r| r.iter().any(|r| r["body"]["stringValue"] == "m"))
+            })
+        };
         for _ in 0..100 {
             if arrived() {
-                break;
+                return;
             }
             tokio::time::sleep(Duration::from_millis(20)).await;
         }
-        let got = got.lock().unwrap();
-        let (_, body) = got
-            .iter()
-            .find(|(p, _)| p == "/v1/logs")
-            .expect("logs export");
-        assert_eq!(
-            body["resourceLogs"][0]["scopeLogs"][0]["logRecords"][0]["body"]["stringValue"],
-            "m"
-        );
+        panic!("the log did not arrive: {:?}", got.lock().unwrap());
     }
 }

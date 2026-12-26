@@ -1,6 +1,7 @@
 #![forbid(unsafe_code)]
 
 pub mod cel;
+pub mod emulator;
 pub mod hash;
 pub mod iam;
 pub mod telemetry;
@@ -122,10 +123,16 @@ fn mount(mut head: RequestHead) -> RequestHead {
 static RULES: &[DetectionRule] = &[
     DetectionRule::PathPrefix(MOUNT_PREFIX),
     DetectionRule::HostContains("googleapis"),
-    DetectionRule::HostSuffix(".a.run.app"),
+    DetectionRule::HostSuffix(".run.app"),
     DetectionRule::HostSuffix(".cloudfunctions.net"),
     DetectionRule::Header("x-goog-api-client"),
     DetectionRule::PathPrefix("/v1/projects/"),
+    DetectionRule::PathPrefix("/v1/organizations"),
+    DetectionRule::PathPrefix("/v2/organizations"),
+    DetectionRule::PathPrefix("/v3/organizations"),
+    DetectionRule::PathPrefix("/v1/folders"),
+    DetectionRule::PathPrefix("/v2/folders"),
+    DetectionRule::PathPrefix("/v3/folders"),
     DetectionRule::PathPrefix("/v1beta1/projects/"),
     DetectionRule::PathPrefix("/v2/projects/"),
     DetectionRule::PathPrefix("/v3/projects/"),
@@ -195,7 +202,7 @@ fn opaque_body(head: &RequestHead) -> bool {
         &head.host
     };
     let host = host.split(':').next().unwrap_or(host);
-    host.ends_with(".a.run.app")
+    host.ends_with(".run.app")
         || host.ends_with(".cloudfunctions.net")
         || head
             .path
@@ -214,6 +221,10 @@ pub fn api_host(head: &RequestHead) -> Option<&str> {
     // Function endpoints are served by Cloud Functions.
     if host.ends_with(".a.run.app") || host.ends_with(".cloudfunctions.net") {
         return Some("cloudfunctions");
+    }
+    // A Cloud Run service's own URL.
+    if host.ends_with(".run.app") {
+        return Some("run");
     }
     if head.header("metadata-flavor").is_some() || host == "metadata.google.internal" {
         return Some("metadata");
@@ -410,6 +421,10 @@ impl CloudAdapter for GcpAdapter {
         };
         let mut body =
             json!({"error": {"code": err.http_status, "message": err.message, "status": status}});
+        // Details a server MCLE forwarded to sent with its status.
+        if let Some(d) = err.details.get("googleRpc") {
+            body["error"]["details"] = d.clone();
+        }
         if let Some(d) = err.details.get("iamDenied") {
             let s = |k: &str| d[k].as_str().unwrap_or_default();
             body["error"]["message"] = json!(format!(
@@ -446,11 +461,16 @@ impl CloudAdapter for GcpAdapter {
             ("GOOGLE_CLOUD_PROJECT".into(), DEFAULT_PROJECT.into()),
             ("CLOUDSDK_CORE_PROJECT".into(), DEFAULT_PROJECT.into()),
             ("STORAGE_EMULATOR_HOST".into(), base_url.into()),
+            ("BIGQUERY_EMULATOR_HOST".into(), base_url.into()),
             ("GCE_METADATA_HOST".into(), hostport.clone()),
             ("GCE_METADATA_IP".into(), hostport.clone()),
             ("PUBSUB_EMULATOR_HOST".into(), hostport.clone()),
             ("FIRESTORE_EMULATOR_HOST".into(), hostport.clone()),
-            ("DATASTORE_EMULATOR_HOST".into(), hostport),
+            ("DATASTORE_EMULATOR_HOST".into(), hostport.clone()),
+            ("BIGTABLE_EMULATOR_HOST".into(), hostport.clone()),
+            ("SPANNER_EMULATOR_HOST".into(), hostport.clone()),
+            // The Go Storage client in gRPC mode reads this one.
+            ("STORAGE_EMULATOR_HOST_GRPC".into(), hostport),
             (
                 "CLOUDSDK_API_ENDPOINT_OVERRIDES_SECRETMANAGER".into(),
                 format!("{base_url}/"),

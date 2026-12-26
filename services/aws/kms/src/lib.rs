@@ -697,6 +697,12 @@ impl ServiceFacade for Kms {
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
+        if matches!(meta.name, "TagResource" | "UntagResource") {
+            let key = input.body_str("KeyId").unwrap_or_default();
+            if mcle_cloud_aws::foreign_arn(&ctx.scope, key) {
+                return Err(not_found(format!("Key '{key}' does not exist")));
+            }
+        }
         if meta.crud.is_none() {
             return Ok(OpOutput::json(self.custom(ctx, meta.name, &input)?));
         }

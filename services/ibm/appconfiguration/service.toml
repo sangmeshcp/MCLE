@@ -8,6 +8,10 @@ owners = ["@mcle/ibm"]
 facade = "custom"
 protocol = "ibmRest"
 signing_name = "apprapp"
+known_gaps = [
+  "Progressive and guarded rollouts are refused; workflow approvals, snapshots, integrations and metrics are not implemented",
+  "Any instance GUID is accepted, whether or not the resource controller created it",
+]
 
 [service.api]
 source = "MCLE-authored excerpt (IBM Cloud App Configuration API v1)"
@@ -21,87 +25,115 @@ plane = "control"
 
 [ops.list_environments]
 custom = true
+level = "L2"
 
 [ops.create_environment]
 custom = true
+level = "L2"
 
 [ops.get_environment]
 custom = true
+level = "L2"
 
 [ops.update_environment]
 custom = true
+level = "L2"
 
 [ops.delete_environment]
 custom = true
+level = "L2"
 
 [ops.list_collections]
 custom = true
+level = "L2"
 
 [ops.create_collection]
 custom = true
+level = "L2"
 
 [ops.get_collection]
 custom = true
+level = "L2"
 
 [ops.update_collection]
 custom = true
+level = "L2"
 
 [ops.delete_collection]
 custom = true
+level = "L2"
 
 [ops.list_segments]
 custom = true
+level = "L2"
 
 [ops.create_segment]
 custom = true
+level = "L2"
 
 [ops.get_segment]
 custom = true
+level = "L2"
 
 [ops.update_segment]
 custom = true
+level = "L2"
 
 [ops.delete_segment]
 custom = true
+level = "L2"
 
 [ops.list_features]
 custom = true
+level = "L2"
 
 [ops.create_feature]
 custom = true
+level = "L2"
 
 [ops.get_feature]
 custom = true
+level = "L2"
 
 [ops.update_feature]
 custom = true
+level = "L2"
 
 [ops.update_feature_values]
 custom = true
+level = "L2"
 
 [ops.delete_feature]
 custom = true
+level = "L2"
 
 [ops.list_properties]
 custom = true
+level = "L2"
 
 [ops.create_property]
 custom = true
+level = "L2"
 
 [ops.get_property]
 custom = true
+level = "L2"
 
 [ops.update_property]
 custom = true
+level = "L2"
 
 [ops.update_property_values]
 custom = true
+level = "L2"
 
 [ops.delete_property]
 custom = true
+level = "L2"
 
 [ops.toggle_feature]
 custom = true
+level = "L2"
 
 [ops.get_config]
 custom = true

@@ -113,6 +113,60 @@ impl Ecr {
         }
     }
 
+    /// `DescribeRepositories` with `repositoryNames`: those repositories, or an error naming
+    /// the first that does not exist.
+    async fn describe_named(
+        &self,
+        ctx: &RequestContext,
+        meta: &'static OpMeta,
+        input: OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let names: Vec<String> = input.body["repositoryNames"]
+            .as_array()
+            .map(|a| {
+                a.iter()
+                    .filter_map(Value::as_str)
+                    .map(str::to_string)
+                    .collect()
+            })
+            .filter(|a: &Vec<String>| !a.is_empty() && a.len() <= 100)
+            .ok_or_else(|| invalid("repositoryNames must list 1 to 100 names"))?;
+        if !input.body["maxResults"].is_null() || !input.body["nextToken"].is_null() {
+            return Err(invalid(
+                "repositoryNames cannot be used with maxResults or nextToken",
+            ));
+        }
+        for name in &names {
+            self.repo(ctx, &json!({ "repositoryName": name }))?;
+        }
+        let mut found = Vec::new();
+        let mut token = Value::Null;
+        loop {
+            let mut page = input.clone();
+            page.body = json!({});
+            if !token.is_null() {
+                page.body["nextToken"] = token;
+            }
+            let out = self.generic.serve(ctx, meta, page).await?;
+            let mcle_sdk::io::Body::Json(v) = out.body else {
+                break;
+            };
+            found.extend(
+                v["repositories"]
+                    .as_array()
+                    .into_iter()
+                    .flatten()
+                    .filter(|r| names.iter().any(|n| r["repositoryName"] == n.as_str()))
+                    .cloned(),
+            );
+            token = v["nextToken"].clone();
+            if token.is_null() {
+                break;
+            }
+        }
+        Ok(OpOutput::json(json!({ "repositories": found })))
+    }
+
     /// The image an `imageId` (`imageDigest` and/or `imageTag`) names.
     fn find<'a>(images: &'a [Image], id: &Value) -> Option<&'a Image> {
         let digest = text(id, "imageDigest");
@@ -559,6 +613,9 @@ impl ServiceFacade for Ecr {
             return Ok(OpOutput::json(self.images_op(ctx, meta.name, &body)?));
         }
         self.precheck(ctx, meta.name, &body)?;
+        if meta.name == "DescribeRepositories" && !body["repositoryNames"].is_null() {
+            return self.describe_named(ctx, meta, input).await;
+        }
         let policy_field = match meta.name {
             "PutLifecyclePolicy" | "GetLifecyclePolicy" | "DeleteLifecyclePolicy" => {
                 Some("lifecyclePolicyText")

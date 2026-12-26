@@ -44,8 +44,9 @@ def verifying(tmp_path_factory):
     yield from start({"MCLE_OIDC_JWKS": str(d / "trusted.json")})
 
 
-@pytest.mark.parametrize("tok,ok", [(token(), True), (token(signed=False), False), (token(iss="https://evil"), False)])
-def test_aws_web_identity(verifying, tok, ok):
+@pytest.mark.parametrize("claims,ok", [({}, True), ({"signed": False}, False), ({"iss": "https://evil"}, False)])
+def test_aws_web_identity(verifying, claims, ok):
+    tok = token(**claims)
     sts = boto3.client("sts", endpoint_url=verifying, region_name="us-east-1",
                        aws_access_key_id="x", aws_secret_access_key="x")
     call = lambda: sts.assume_role_with_web_identity(RoleArn="arn:aws:iam::1:role/gha", RoleSessionName="ci",

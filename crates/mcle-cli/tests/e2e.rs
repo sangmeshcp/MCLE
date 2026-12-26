@@ -195,7 +195,7 @@ async fn grpc_is_unimplemented_in_the_callers_protocol() {
         let r = s
             .request(
                 "POST",
-                "/google.bigtable.v2.Bigtable/ReadRows",
+                "/google.cloud.managedkafka.v1.ManagedKafka/ListClusters",
                 &[("content-type", ct), (header, "gl-python")],
                 vec![0u8, 0, 0, 0, 1, 10],
             )
@@ -206,7 +206,7 @@ async fn grpc_is_unimplemented_in_the_callers_protocol() {
     }
     assert_eq!(
         recorded(&s).await[0],
-        "gcp/google.bigtable.v2.Bigtable/ReadRows L0"
+        "gcp/google.cloud.managedkafka.v1.ManagedKafka/ListClusters L0"
     );
 }
 

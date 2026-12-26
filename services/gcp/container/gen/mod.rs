@@ -10,7 +10,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     name: "container",
     display: "Google Kubernetes Engine",
     tier: Tier::T1,
-    engines: &["crud"],
+    engines: &["crud", "compute"],
     protocol: "gcpRest",
     signing_name: "container",
 };

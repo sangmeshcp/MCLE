@@ -217,6 +217,7 @@ async fn dispatch(gw: &Gateway, call: InternalCall) -> Result<OpOutput, CloudErr
             input,
             source_ip: "127.0.0.1".into(),
             via,
+            upgrade: None,
         },
         started,
     )

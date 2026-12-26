@@ -1,0 +1,86 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "OCI Search Service with OpenSearch API (excerpt)",
+  "version": "20180828"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: Oracle's published OCI Search with OpenSearch API spec has no open-source licence (docs/decisions/0003). Operation ids, paths and permission names follow the OCI API reference (docs.oracle.com/iaas/api/#/en/opensearch/20180828/) and the OCI SDK.",
+ "paths": {
+  "/20180828/opensearchClusters": {
+   "post": {
+    "operationId": "CreateOpensearchCluster",
+    "x-mcle-iam-action": "OPENSEARCH_CLUSTER_CREATE"
+   },
+   "get": {
+    "operationId": "ListOpensearchClusters",
+    "x-mcle-iam-action": "OPENSEARCH_CLUSTER_INSPECT"
+   }
+  },
+  "/20180828/opensearchClusters/{opensearchClusterId}": {
+   "get": {
+    "operationId": "GetOpensearchCluster",
+    "x-mcle-iam-action": "OPENSEARCH_CLUSTER_READ",
+    "parameters": [
+     {
+      "name": "opensearchClusterId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "put": {
+    "operationId": "UpdateOpensearchCluster",
+    "x-mcle-iam-action": "OPENSEARCH_CLUSTER_UPDATE",
+    "parameters": [
+     {
+      "name": "opensearchClusterId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "delete": {
+    "operationId": "DeleteOpensearchCluster",
+    "x-mcle-iam-action": "OPENSEARCH_CLUSTER_DELETE",
+    "parameters": [
+     {
+      "name": "opensearchClusterId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/20180828/opensearch/versions": {
+   "get": {
+    "operationId": "ListOpensearchVersions",
+    "x-mcle-iam-action": "OPENSEARCH_CLUSTER_INSPECT"
+   }
+  },
+  "/20180828/workRequests/{workRequestId}": {
+   "get": {
+    "operationId": "GetWorkRequest",
+    "x-mcle-iam-action": "OPENSEARCH_WORK_REQUEST_READ",
+    "parameters": [
+     {
+      "name": "workRequestId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  }
+ }
+}

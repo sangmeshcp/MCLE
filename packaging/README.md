@@ -14,9 +14,9 @@ verified; [releasing](../docs/releasing.md) has the account setup and the steps.
 To build everything from a release, without publishing:
 
 ```sh
-TAG=v0.1.0
+TAG=v0.2.0
 mkdir -p rel && cd rel
-for f in SHA256SUMS mcle-0.1.0-{x86_64,aarch64}-unknown-linux-musl.tar.gz mcle-0.1.0-universal-apple-darwin.tar.gz; do
+for f in SHA256SUMS mcle-0.2.0-{x86_64,aarch64}-unknown-linux-musl.tar.gz mcle-0.2.0-universal-apple-darwin.tar.gz; do
   curl -fsSLO "https://github.com/sangmeshcp/MCLE/releases/download/$TAG/$f"
 done
 cd ..

@@ -1,0 +1,173 @@
+[service]
+cloud = "aws"
+name = "memorydb"
+display = "MemoryDB"
+tier = "T2"
+engines = ["crud", "dbserver"]
+owners = ["@mcle/aws"]
+facade = "custom"
+signing_name = "memorydb"
+known_gaps = [
+  "With --sidecars a cluster is one Valkey or Redis node serving every slot, whatever shards and replicas were asked for, without TLS even when TLSEnabled is reported, and without MemoryDB's durable log",
+  "An IAM-authenticated user connects with any token: MCLE does not check it",
+  "Parameter groups, node types, maintenance, snapshots and engine version changes of a running cluster are recorded and not applied",
+  "Snapshots, multi-Region clusters, reserved nodes, service updates and failover are not implemented",
+]
+
+[service.api]
+source = "aws/api-models-aws@81e275e7532ce51dbbd1af7b0c15491dc4d39b16"
+format = "smithy"
+spec = "specs/aws/api/memorydb.json"
+version = "2021-01-01"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreateCluster]
+custom = true
+level = "L2"
+resource = "template:arn:aws:memorydb:{region}:{account}:cluster/{ClusterName}"
+permissions = [
+  { action = "memorydb:CreateCluster" },
+  { action = "memorydb:CreateCluster", resource = "arn:aws:memorydb:{region}:{account}:acl/{ACLName}", check = "if-sent" },
+  { action = "memorydb:CreateCluster", resource = "arn:aws:memorydb:{region}:{account}:parametergroup/{ParameterGroupName}", check = "if-sent" },
+  { action = "memorydb:CreateCluster", resource = "arn:aws:memorydb:{region}:{account}:subnetgroup/{SubnetGroupName}", check = "if-sent" },
+]
+
+[ops.DescribeClusters]
+custom = true
+level = "L2"
+resource = "template:arn:aws:memorydb:{region}:{account}:cluster/{ClusterName}"
+
+[ops.UpdateCluster]
+custom = true
+level = "L2"
+resource = "template:arn:aws:memorydb:{region}:{account}:cluster/{ClusterName}"
+permissions = [
+  { action = "memorydb:UpdateCluster" },
+  { action = "memorydb:UpdateCluster", resource = "arn:aws:memorydb:{region}:{account}:acl/{ACLName}", check = "if-sent" },
+  { action = "memorydb:UpdateCluster", resource = "arn:aws:memorydb:{region}:{account}:parametergroup/{ParameterGroupName}", check = "if-sent" },
+]
+
+[ops.DeleteCluster]
+custom = true
+level = "L2"
+resource = "template:arn:aws:memorydb:{region}:{account}:cluster/{ClusterName}"
+
+[ops.CreateUser]
+custom = true
+level = "L2"
+resource = "template:arn:aws:memorydb:{region}:{account}:user/{UserName}"
+
+[ops.DescribeUsers]
+custom = true
+level = "L2"
+resource = "template:arn:aws:memorydb:{region}:{account}:user/{UserName}"
+
+[ops.UpdateUser]
+custom = true
+level = "L2"
+resource = "template:arn:aws:memorydb:{region}:{account}:user/{UserName}"
+
+[ops.DeleteUser]
+custom = true
+level = "L2"
+resource = "template:arn:aws:memorydb:{region}:{account}:user/{UserName}"
+
+[ops.CreateACL]
+custom = true
+level = "L2"
+resource = "template:arn:aws:memorydb:{region}:{account}:acl/{ACLName}"
+permissions = [
+  { action = "memorydb:CreateACL" },
+  { action = "memorydb:CreateACL", resource = "arn:aws:memorydb:{region}:{account}:user/{UserNames[]}", check = "if-sent" },
+]
+
+[ops.DescribeACLs]
+custom = true
+level = "L2"
+resource = "template:arn:aws:memorydb:{region}:{account}:acl/{ACLName}"
+
+[ops.UpdateACL]
+custom = true
+level = "L2"
+resource = "template:arn:aws:memorydb:{region}:{account}:acl/{ACLName}"
+permissions = [
+  { action = "memorydb:UpdateACL" },
+  { action = "memorydb:UpdateACL", resource = "arn:aws:memorydb:{region}:{account}:user/{UserNamesToAdd[]}", check = "if-sent" },
+]
+
+[ops.DeleteACL]
+custom = true
+level = "L2"
+resource = "template:arn:aws:memorydb:{region}:{account}:acl/{ACLName}"
+
+[ops.CreateSubnetGroup]
+custom = true
+level = "L2"
+resource = "template:arn:aws:memorydb:{region}:{account}:subnetgroup/{SubnetGroupName}"
+
+[ops.DescribeSubnetGroups]
+custom = true
+level = "L2"
+resource = "template:arn:aws:memorydb:{region}:{account}:subnetgroup/{SubnetGroupName}"
+
+[ops.UpdateSubnetGroup]
+custom = true
+level = "L2"
+resource = "template:arn:aws:memorydb:{region}:{account}:subnetgroup/{SubnetGroupName}"
+
+[ops.DeleteSubnetGroup]
+custom = true
+level = "L2"
+resource = "template:arn:aws:memorydb:{region}:{account}:subnetgroup/{SubnetGroupName}"
+
+[ops.CreateParameterGroup]
+custom = true
+level = "L2"
+resource = "template:arn:aws:memorydb:{region}:{account}:parametergroup/{ParameterGroupName}"
+
+[ops.DescribeParameterGroups]
+custom = true
+level = "L2"
+resource = "template:arn:aws:memorydb:{region}:{account}:parametergroup/{ParameterGroupName}"
+
+[ops.UpdateParameterGroup]
+custom = true
+level = "L2"
+resource = "template:arn:aws:memorydb:{region}:{account}:parametergroup/{ParameterGroupName}"
+
+[ops.DeleteParameterGroup]
+custom = true
+level = "L2"
+resource = "template:arn:aws:memorydb:{region}:{account}:parametergroup/{ParameterGroupName}"
+
+[ops.ResetParameterGroup]
+custom = true
+level = "L2"
+resource = "template:arn:aws:memorydb:{region}:{account}:parametergroup/{ParameterGroupName}"
+
+[ops.DescribeParameters]
+custom = true
+level = "L2"
+resource = "template:arn:aws:memorydb:{region}:{account}:parametergroup/{ParameterGroupName}"
+
+[ops.DescribeEngineVersions]
+custom = true
+level = "L2"
+
+[ops.TagResource]
+custom = true
+level = "L2"
+resource = "template:{ResourceArn}"
+
+[ops.UntagResource]
+custom = true
+level = "L2"
+resource = "template:{ResourceArn}"
+
+[ops.ListTags]
+custom = true
+level = "L2"
+resource = "template:{ResourceArn}"

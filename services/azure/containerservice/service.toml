@@ -3,9 +3,14 @@ cloud = "azure"
 name = "containerservice"
 display = "Azure Kubernetes Service clusters (control plane)"
 tier = "T1"
-engines = ["crud"]
+engines = ["crud", "compute"]
 owners = ["@mcle/azure"]
 facade = "custom"
+known_gaps = [
+  "With `--kubernetes`, clusters run k3s 1.37 whatever version was asked for, without node pools of their own, and their contents are not kept across state export and import",
+  "Only certificate kubeconfigs: Microsoft Entra ID, `kubelogin` and monitoring-user credentials are not emulated; user and admin credentials are both the administrator's",
+  "Stop and Start change `powerState` only; a running cluster keeps running",
+]
 protocol = "arm"
 case_insensitive_paths = true
 

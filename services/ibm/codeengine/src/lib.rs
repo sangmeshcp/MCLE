@@ -4,6 +4,7 @@
 pub mod gen;
 
 mod functions;
+mod workloads;
 
 use mcle_cloud_ibm::access::not_found;
 use mcle_cloud_ibm::records::{self, conflict, Kind, Records};
@@ -55,11 +56,13 @@ pub struct CodeEngine {
     host: Host,
 }
 
+struct Facade(Arc<CodeEngine>);
+
 pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
-    Arc::new(CodeEngine {
+    Arc::new(Facade(Arc::new(CodeEngine {
         records: Records::new(host),
         host: host.clone(),
-    })
+    })))
 }
 
 pub(crate) fn bad(msg: impl Into<String>) -> CloudError {
@@ -76,7 +79,7 @@ pub(crate) fn valid_name(n: &str, max: usize) -> bool {
             .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-')
 }
 
-fn strip(v: &Value) -> Value {
+pub(crate) fn strip(v: &Value) -> Value {
     let mut v = v.clone();
     if let Some(m) = v.as_object_mut() {
         m.retain(|k, _| !k.starts_with('_'));
@@ -274,6 +277,9 @@ impl CodeEngine {
             );
         }
         let v = Value::Object(v);
+        if std::ptr::eq(w, &APPS) {
+            self.check_app(r.ctx, &v)?;
+        }
         let key = format!("{pid}/{name}");
         if self.records.find(r.ctx, w.kind, &key).is_some() {
             return Err(conflict(format!("{} {name} already exists", w.kind.noun))
@@ -313,6 +319,11 @@ impl CodeEngine {
             "status",
         ] {
             patch.remove(k);
+        }
+        if std::ptr::eq(w, &APPS) {
+            let mut merged = cur.clone();
+            records::merge(&mut merged, &Value::Object(patch.clone()));
+            self.check_app(r.ctx, &merged)?;
         }
         let tag = self.etag();
         let (v, ()) = self.records.modify(r.ctx, w.kind, key, |x| {
@@ -403,7 +414,7 @@ impl CodeEngine {
 }
 
 #[async_trait::async_trait]
-impl ServiceFacade for CodeEngine {
+impl ServiceFacade for Facade {
     fn manifest(&self) -> &'static ServiceManifest {
         &gen::MANIFEST
     }
@@ -414,7 +425,13 @@ impl ServiceFacade for CodeEngine {
         &gen::OPS
     }
     fn inspector(&self) -> Option<&dyn Inspector> {
-        Some(self)
+        Some(self.0.as_ref())
+    }
+
+    fn restored(&self, sandboxes: &[SandboxId]) {
+        if let Ok(rt) = tokio::runtime::Handle::try_current() {
+            rt.spawn(self.0.clone().resume(sandboxes.to_vec()));
+        }
     }
 
     async fn dispatch(
@@ -433,8 +450,12 @@ impl ServiceFacade for CodeEngine {
             .next()
             .unwrap_or_default()
             .to_ascii_lowercase();
+        let engine = &self.0;
         if host.ends_with(".codeengine.appdomain.cloud") {
-            return self.invoke(ctx, &input, &host).await;
+            if let Some(out) = engine.serve_app(ctx, &input, &host).await {
+                return Ok(out);
+            }
+            return engine.invoke(ctx, &input, &host).await;
         }
         if meta.name.starts_with("invoke_function") {
             return Err(CloudError::not_implemented("ibm", &input.path));
@@ -444,7 +465,51 @@ impl ServiceFacade for CodeEngine {
             region: records::region(ctx, &input),
             input: &input,
         };
-        self.handle(&r, meta.name)
+        if meta.name.ends_with("job_run") || meta.name.ends_with("job_runs") {
+            return engine.job_runs(&r, meta.name, &input).await;
+        }
+        // What is about to change or go, to start or stop what runs for it.
+        let project = input.param("project_id").or(input.param("id"));
+        let project = project.unwrap_or_default().to_string();
+        let name = match meta.name {
+            "create_app" => input.body["name"].as_str().unwrap_or_default(),
+            _ => input.param("name").unwrap_or_default(),
+        };
+        let key = format!("{project}/{name}");
+        let gone: Vec<(String, Value)> = match meta.name {
+            "delete_app" => engine
+                .records
+                .find(ctx, &APP, &key)
+                .map(|v| (key.clone(), v))
+                .into_iter()
+                .collect(),
+            "delete_project" => engine
+                .records
+                .children(ctx, &APP, "project_id", &project)
+                .into_iter()
+                .filter_map(|v| Some((format!("{project}/{}", v["name"].as_str()?), v)))
+                .collect(),
+            _ => Vec::new(),
+        };
+        match meta.name {
+            "delete_job" => {
+                engine.records.get(ctx, &JOB, &key)?;
+                engine.remove_runs(&r, &project, Some(name)).await;
+            }
+            "delete_project" => {
+                engine.project(&r, &project)?;
+                engine.remove_runs(&r, &project, None).await;
+            }
+            _ => {}
+        }
+        let out = engine.handle(&r, meta.name)?;
+        for (key, v) in gone {
+            engine.remove_app(&ctx.sandbox, &key, &v).await;
+        }
+        if matches!(meta.name, "create_app" | "update_app") {
+            engine.apply_app(&ctx.sandbox, &key).await?;
+        }
+        Ok(out)
     }
 }
 
@@ -461,7 +526,7 @@ impl CodeEngine {
 
 impl Inspector for CodeEngine {
     fn invocations(&self, sb: &SandboxId) -> Vec<(String, InspectedInvocation)> {
-        mcle_runtime::Functions::global()
+        mcle_runtime::Functions::of(&self.host)
             .history(&CloudId::IBM, "codeengine", sb)
             .into_iter()
             .map(|i| {
@@ -478,6 +543,6 @@ impl Inspector for CodeEngine {
     }
 
     fn forget(&self, sb: Option<&SandboxId>) {
-        mcle_runtime::Functions::global().forget_history(&CloudId::IBM, "codeengine", sb);
+        mcle_runtime::Functions::of(&self.host).forget_history(&CloudId::IBM, "codeengine", sb);
     }
 }

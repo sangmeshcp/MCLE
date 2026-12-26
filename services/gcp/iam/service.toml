@@ -171,40 +171,40 @@ custom = true
 level = "L1"
 
 [ops."organizations.roles.create"]
+level = "L2"
 crud = "organization_role:create"
-level = "L1"
 
 [ops."organizations.roles.get"]
+level = "L2"
 crud = "organization_role:read"
-level = "L1"
 
 [ops."organizations.roles.list"]
+level = "L2"
 crud = "organization_role:list"
-level = "L1"
 
 [ops."organizations.roles.patch"]
+level = "L2"
 crud = "organization_role:update"
-level = "L1"
 
 [ops."organizations.roles.delete"]
 crud = "organization_role:delete"
 level = "L1"
 
 [ops."projects.roles.create"]
+level = "L2"
 crud = "project_role:create"
-level = "L1"
 
 [ops."projects.roles.get"]
+level = "L2"
 crud = "project_role:read"
-level = "L1"
 
 [ops."projects.roles.list"]
+level = "L2"
 crud = "project_role:list"
-level = "L1"
 
 [ops."projects.roles.patch"]
+level = "L2"
 crud = "project_role:update"
-level = "L1"
 
 [ops."projects.roles.delete"]
 crud = "project_role:delete"

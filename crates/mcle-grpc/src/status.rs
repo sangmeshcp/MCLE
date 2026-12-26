@@ -48,6 +48,10 @@ impl Code {
         NAMES.iter().find(|(n, _)| *n == name).map(|(_, c)| *c)
     }
 
+    pub fn from_number(n: u8) -> Option<Code> {
+        NAMES.get(usize::from(n)).map(|(_, c)| *c)
+    }
+
     pub fn name(self) -> &'static str {
         NAMES[self as usize].0
     }
@@ -104,6 +108,26 @@ impl Status {
                 .to_string(),
             details: envelope["details"].as_array().cloned().unwrap_or_default(),
         }
+    }
+
+    /// The status a server sent in `headers` (its trailers, or a trailers-only response), and
+    /// the serialized `google.rpc.Status` of its details. `None` without `grpc-status`.
+    pub fn from_wire(headers: &http::HeaderMap) -> Option<(Status, Option<Vec<u8>>)> {
+        use base64::Engine as _;
+        let text = |name: &str| headers.get(name).and_then(|v| v.to_str().ok());
+        let code = text("grpc-status")?;
+        let code = code
+            .parse()
+            .ok()
+            .and_then(Code::from_number)
+            .unwrap_or(Code::Unknown);
+        let message = mcle_sdk::util::percent_decode(text("grpc-message").unwrap_or_default());
+        let details = text("grpc-status-details-bin").and_then(|v| {
+            base64::engine::general_purpose::STANDARD_NO_PAD
+                .decode(v.trim_end_matches('='))
+                .ok()
+        });
+        Some((Status::new(code, message), details))
     }
 
     /// `grpc-message` is percent-encoded UTF-8.

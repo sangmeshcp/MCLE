@@ -1,6 +1,7 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
 // verifies(L1): datasets.insert, datasets.get, datasets.list, datasets.patch, datasets.update, datasets.delete, tables.insert, tables.get, tables.list, tables.patch, tables.update, tables.delete
+// verifies(L1): tables.getIamPolicy, tables.setIamPolicy, tables.testIamPermissions
 
 use mcle_testkit::TestServer;
 use serde_json::{json, Value};
@@ -76,4 +77,60 @@ async fn datasets_and_tables() {
     assert_eq!(s.json("GET", &one, &[], &Value::Null).await.status, 404);
     assert_eq!(s.json("DELETE", &d, &[], &Value::Null).await.status, 204);
     assert_eq!(s.json("GET", &d, &[], &Value::Null).await.status, 404);
+}
+
+#[tokio::test]
+async fn table_policies_and_queries_without_an_engine() {
+    let s = server().await;
+    s.json(
+        "POST",
+        DS,
+        &[],
+        &json!({"datasetReference": {"datasetId": "d1"}}),
+    )
+    .await;
+    let t = format!("{DS}/d1/tables");
+    s.json(
+        "POST",
+        &t,
+        &[],
+        &json!({"tableReference": {"tableId": "t"}}),
+    )
+    .await;
+    let policy = json!({"policy": {"bindings": [
+        {"role": "roles/bigquery.dataViewer", "members": ["user:a@example.com"]}]}});
+    let r = s
+        .json("POST", &format!("{t}/t:setIamPolicy"), &[], &policy)
+        .await;
+    assert_eq!(r.status, 200, "{}", r.text());
+    let r = s
+        .json("POST", &format!("{t}/t:getIamPolicy"), &[], &json!({}))
+        .await;
+    assert_eq!(r.json()["bindings"][0]["role"], "roles/bigquery.dataViewer");
+    let ask = json!({"permissions": ["bigquery.tables.getData"]});
+    let r = s
+        .json("POST", &format!("{t}/t:testIamPermissions"), &[], &ask)
+        .await;
+    assert_eq!(r.status, 200, "{}", r.text());
+
+    let queries = DS.replace("datasets", "queries");
+    let r = s
+        .json("POST", &queries, &[], &json!({"query": "SELECT 1"}))
+        .await;
+    assert_eq!(r.status, 501);
+    assert!(r.text().contains("--sidecars"), "{}", r.text());
+
+    let mut body = String::from("{\"query\":");
+    body.push_str(&"[".repeat(30_000));
+    body.push_str(&"]".repeat(30_000));
+    body.push('}');
+    let r = s
+        .request(
+            "POST",
+            &queries,
+            &[("content-type", "application/json")],
+            body,
+        )
+        .await;
+    assert_eq!(r.status, 400, "{}", r.text());
 }

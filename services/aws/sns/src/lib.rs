@@ -5,6 +5,7 @@ pub mod gen;
 
 mod publish;
 mod sms;
+mod topics;
 
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
 use mcle_engine_mail::MailEngine;
@@ -48,8 +49,12 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
         sms: Store::new(host.state.clone(), "sns-sms-attributes"),
         host: host.clone(),
     });
-    let handler = f.clone();
+    // The bus belongs to the host the facade holds, so the facade is held weakly.
+    let handler = Arc::downgrade(&f);
     mcle_engine_pubsub::relay::on(host, "sns", "aws:sns:Publish", move |ctx, input| {
+        let Some(handler) = handler.upgrade() else {
+            return Ok(());
+        };
         handler.publish(ctx, input).map(|_| ())
     });
     f
@@ -93,6 +98,9 @@ impl ServiceFacade for Sns {
             )
         {
             return self.custom(ctx, meta.name, &input);
+        }
+        if let Some(out) = self.topic_op(ctx, meta.name, &input)? {
+            return Ok(out);
         }
         self.before_crud(ctx, meta.name, &input)?;
         let keep = input.clone();

@@ -33,6 +33,9 @@ custom = true
 [ops.zone]
 custom = true
 
+[ops.universeDomain]
+custom = true
+
 [ops.listServiceAccounts]
 custom = true
 

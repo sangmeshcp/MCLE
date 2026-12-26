@@ -20,9 +20,11 @@ level = "L1"
 plane = "control"
 
 [ops.create_bucket]
+level = "L2"
 custom = true
 
 [ops.delete_bucket]
+level = "L2"
 custom = true
 
 [ops.delete_bucket_lifecycle]
@@ -42,6 +44,7 @@ level = "L2"
 custom = true
 
 [ops.get_bucket_versioning]
+level = "L2"
 custom = true
 
 [ops.get_object]
@@ -53,6 +56,7 @@ plane = "data"
 custom = true
 
 [ops.head_bucket]
+level = "L2"
 custom = true
 
 [ops.head_object]
@@ -61,9 +65,11 @@ level = "L2"
 plane = "data"
 
 [ops.list_buckets]
+level = "L2"
 custom = true
 
 [ops.list_buckets_extended]
+level = "L2"
 custom = true
 
 [ops.list_object_versions]
@@ -84,6 +90,7 @@ level = "L2"
 custom = true
 
 [ops.put_bucket_versioning]
+level = "L2"
 custom = true
 
 [ops.put_object]
