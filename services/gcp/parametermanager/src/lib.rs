@@ -401,8 +401,8 @@ impl ParameterManager {
         let b = &input.body;
         let out = match op.rsplit('.').next().unwrap_or_default() {
             "create" => {
-                let id = either(input, "parameterVersionId", "parameter_version_id")
-                    .unwrap_or_default();
+                let id =
+                    either(input, "parameterVersionId", "parameter_version_id").unwrap_or_default();
                 if !valid_id(id) {
                     return Err(invalid(format!("Invalid parameter version id [{id}].")));
                 }

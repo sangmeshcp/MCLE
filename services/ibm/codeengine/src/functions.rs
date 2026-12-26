@@ -6,8 +6,8 @@ use mcle_cloud_ibm::records::{self, conflict, Kind};
 use mcle_runtime::{Flavor, Functions, Invocation};
 use mcle_sdk::{Body, CloudError, OpInput, OpOutput, RequestContext};
 use serde_json::{json, Map, Value};
-use std::sync::Arc;
 use std::collections::BTreeMap;
+use std::sync::Arc;
 use std::time::Duration;
 
 pub(crate) static FUNCTION: Kind = Kind::new("codeengine.function", "Function");

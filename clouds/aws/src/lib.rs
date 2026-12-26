@@ -698,7 +698,6 @@ fn in_session_sandbox(host: &Host, mut head: RequestHead) -> RequestHead {
     head
 }
 
-
 /// The sandbox of the Cognito pool, client or identity an unsigned request names.
 fn identity_sandbox(host: &Host, head: &RequestHead, body: &Value) -> Option<SandboxId> {
     let registered = |id: &str| mcle_engine_directory::sandbox_of(host, id);

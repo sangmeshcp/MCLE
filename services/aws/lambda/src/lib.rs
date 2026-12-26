@@ -23,8 +23,8 @@ use mcle_sdk::{CloudId, Inspector, SandboxId};
 use serde_json::{json, Map, Value};
 use sha2::{Digest, Sha256};
 use std::sync::Arc;
-use time::format_description::well_known::Rfc3339;
 use std::time::Duration;
+use time::format_description::well_known::Rfc3339;
 
 const CODE_NS: &str = "lambda-code";
 /// The access key of the session each function last used for its execution role.

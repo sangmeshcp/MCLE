@@ -146,9 +146,12 @@ fn rows(holes: &[Placeholder<'_>], input: &OpInput, scope: &Scope) -> Vec<Vec<Va
         .collect()
 }
 
+/// The condition keys and values of one check.
+type Context = Vec<(&'static str, String)>;
+
 struct Collected {
     out: Vec<Needed>,
-    seen: HashSet<(usize, Option<String>, Vec<(&'static str, String)>)>,
+    seen: HashSet<(usize, Option<String>, Context)>,
     resources: HashSet<String>,
 }
 
@@ -368,7 +371,10 @@ mod tests {
         let read = |i: &OpInput| needed(&SCOPED, i, &scope()).unwrap().remove(0).context;
         assert_eq!(
             read(&body(json!({"Namespace": "app"}))),
-            [("s:fixed", "x".to_string()), ("s:namespace", "app".to_string())]
+            [
+                ("s:fixed", "x".to_string()),
+                ("s:namespace", "app".to_string())
+            ]
         );
         assert_eq!(read(&body(json!({}))), [("s:fixed", "x".to_string())]);
     }

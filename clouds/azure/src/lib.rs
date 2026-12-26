@@ -595,7 +595,10 @@ mod tests {
     #[test]
     fn every_data_plane_host_is_detected() {
         for (suffix, service) in DATA_PLANES {
-            let host = format!("name{}{suffix}", if suffix.starts_with('.') { "" } else { "." });
+            let host = format!(
+                "name{}{suffix}",
+                if suffix.starts_with('.') { "" } else { "." }
+            );
             let detected = RULES.iter().any(|rule| match rule {
                 DetectionRule::HostSuffix(s) => host.ends_with(s),
                 DetectionRule::HostContains(s) => host.contains(s),

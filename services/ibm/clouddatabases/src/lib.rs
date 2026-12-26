@@ -332,7 +332,10 @@ impl CloudDatabases {
         } else {
             user
         };
-        let database = ep.as_ref().filter(|e| e.external).map(|e| e.database.as_str());
+        let database = ep
+            .as_ref()
+            .filter(|e| e.external)
+            .map(|e| e.database.as_str());
         let conn = databases::connection(
             inst,
             &host,

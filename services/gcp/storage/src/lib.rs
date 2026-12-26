@@ -288,7 +288,8 @@ impl Storage {
         Ok(OpOutput::json(match op {
             // The service agent that publishes a bucket's notifications.
             "projects.serviceAccount.get" => {
-                let number = mcle_cloud_gcp::project_number(input.param("projectId").unwrap_or_default());
+                let number =
+                    mcle_cloud_gcp::project_number(input.param("projectId").unwrap_or_default());
                 json!({
                     "kind": "storage#serviceAccount",
                     "email_address": format!("service-{number}@gs-project-accounts.iam.gserviceaccount.com"),
@@ -485,7 +486,6 @@ fn check_metageneration(input: &OpInput, body: &Value) -> Result<(), CloudError>
     }
     Ok(())
 }
-
 
 #[async_trait::async_trait]
 impl ServiceFacade for Storage {

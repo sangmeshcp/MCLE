@@ -579,7 +579,10 @@ mod tests {
                 "logs",
             ),
             ("ingest.us-south.monitoring.cloud.ibm.com", "monitoring"),
-            ("ingest.prws.us-south.monitoring.cloud.ibm.com", "monitoring"),
+            (
+                "ingest.prws.us-south.monitoring.cloud.ibm.com",
+                "monitoring",
+            ),
             ("api.metadata.cloud.ibm.com", "metadata"),
         ] {
             assert_eq!(hint(host).as_deref(), Some(service), "{host}");

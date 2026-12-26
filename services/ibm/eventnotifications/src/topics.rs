@@ -420,7 +420,8 @@ impl EventNotifications {
 fn function_host(url: &str) -> Option<&str> {
     let rest = url.split_once("://")?.1;
     let host = rest.split(['/', '?', '#']).next()?;
-    host.ends_with(".codeengine.appdomain.cloud").then_some(host)
+    host.ends_with(".codeengine.appdomain.cloud")
+        .then_some(host)
 }
 
 #[cfg(test)]
