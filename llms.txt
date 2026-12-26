@@ -82,7 +82,7 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - App Configuration stores (control plane) (`appconfiguration`): 17 of 29 operations at L2 or above, 0 at L1
 - Application Insights components (control plane) (`appinsights`): 14 of 21 operations at L2 or above, 0 at L1
 - Application Insights telemetry ingestion (data plane) (`appinsightsdata`): 1 of 2 operations at L2 or above, 1 at L1
-- Resource Manager (generic ARM) (`arm`): 25 of 103 operations at L2 or above, 6 at L1
+- Resource Manager (generic ARM) (`arm`): 26 of 103 operations at L2 or above, 5 at L1
 - Authorization (RBAC role assignments and definitions) (`authorization`): 17 of 25 operations at L2 or above, 0 at L1
 - Blob storage (data plane) (`blob`): 21 of 73 operations at L2 or above, 0 at L1
 - Cognitive Services accounts (control plane) (`cognitiveservices`): 15 of 99 operations at L2 or above, 0 at L1

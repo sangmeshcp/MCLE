@@ -24,6 +24,7 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 - **Azure SQL database policies** (retention, geo-backup, security alerts, encryption) are
   checked against their limits and their database (L2), short-term retention sets
   `earliestRestoreDate`, and the 2014 encryption API's `status` is served.
+- Azure subscription-wide lists of generic resource types (`list_all`) are L2.
 - **Amazon OpenSearch Service**: domains, access policies, tags and versions; with
   `--sidecars` or `MCLE_EXTERNAL_OPENSEARCH_URL` each domain's endpoint reaches a real
   OpenSearch through MCLE, judged under `--iam enforce`. See

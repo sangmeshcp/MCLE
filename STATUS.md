@@ -70,7 +70,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [App Configuration stores (control plane)](#azure-appconfiguration) | T0 | custom | 29 | 12 | 0 | 17 | 0 | 29/29 |
 | azure | [Application Insights components (control plane)](#azure-appinsights) | T0 | custom | 21 | 7 | 0 | 14 | 0 | 21/21 |
 | azure | [Application Insights telemetry ingestion (data plane)](#azure-appinsightsdata) | T0 | custom | 2 | 0 | 1 | 1 | 0 | 2/2 |
-| azure | [Resource Manager (generic ARM)](#azure-arm) | T0 | custom | 103 | 72 | 6 | 25 | 0 | 103/103 |
+| azure | [Resource Manager (generic ARM)](#azure-arm) | T0 | custom | 103 | 72 | 5 | 26 | 0 | 103/103 |
 | azure | [Authorization (RBAC role assignments and definitions)](#azure-authorization) | T0 | custom | 25 | 8 | 0 | 17 | 0 | 25/25 |
 | azure | [Blob storage (data plane)](#azure-blob) | T0 | custom | 73 | 52 | 0 | 21 | 0 | 73/73 |
 | azure | [Cognitive Services accounts (control plane)](#azure-cognitiveservices) | T2 | custom | 99 | 84 | 0 | 15 | 0 | 99/99 |
@@ -5258,7 +5258,7 @@ Resource Manager (generic ARM) — `mcle-svc-azure-arm` — spec `specs/azure/ap
 | `Resources_GetById` | L0 | — | `{resourceType}/read` | — | none | control |
 | `Resources_List` | L2 | ✔ | `Microsoft.Resources/subscriptions/resources/read` | custom | none | control |
 | `Resources_ListByResourceGroup` | L2 | ✔ | `Microsoft.Resources/subscriptions/resourceGroups/resources/read` | custom | none | control |
-| `Resources_ListBySubscriptionAndType` | L1 | ✔ | `{resourceType}/read` | custom | none | control |
+| `Resources_ListBySubscriptionAndType` | L2 | ✔ | `{resourceType}/read` | custom | none | control |
 | `Resources_MoveResources` | L0 | — | `Microsoft.Resources/subscriptions/resourceGroups/action` | — | action | control |
 | `Resources_Update` | L2 | ✔ | `{resourceType}/write` | custom | update | control |
 | `Resources_UpdateById` | L0 | — | `{resourceType}/write` | — | update | control |

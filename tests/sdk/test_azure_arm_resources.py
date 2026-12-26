@@ -1,6 +1,7 @@
 # verifies(L2): azure/arm: ResourceGroups_CreateOrUpdate, ResourceGroups_Get, ResourceGroups_CheckExistence, ResourceGroups_Update, ResourceGroups_List, ResourceGroups_Delete
 # verifies(L2): azure/arm: Resources_CreateOrUpdate, Resources_Get, Resources_CheckExistence, Resources_Update, Resources_Delete
 # verifies(L2): azure/arm: Resources_List, Resources_ListByResourceGroup, Providers_List
+# verifies(L2): azure/arm: Resources_ListBySubscriptionAndType
 # verifies(L1): azure/arm: Providers_Get, Providers_Register
 """Resource groups, untyped resources and providers, through the Resource Manager SDK."""
 import uuid
@@ -8,7 +9,10 @@ import uuid
 import pytest
 from azure.core.exceptions import HttpResponseError, ResourceNotFoundError
 from azure.core.pipeline.policies import SansIOHTTPPolicy
+from azure.mgmt.network import NetworkManagementClient
 from azure.mgmt.resource.resources import ResourceManagementClient
+
+from azure_iam import Enforced, holder, https  # noqa: F401
 
 SUB = "00000000-0000-0000-0000-000000000000"
 
@@ -87,3 +91,26 @@ def test_providers(client):
     assert "Microsoft.Storage" in listed
     assert client.providers.get("Microsoft.Storage").registration_state == "Registered"
     assert client.providers.register("Microsoft.Storage").namespace == "Microsoft.Storage"
+
+
+def test_resources_by_type(mcle, client):
+    """A management client's subscription-wide list of a generic type."""
+    network = NetworkManagementClient(_UnusedCredential(), SUB, base_url=mcle, authentication_policy=_Bearer())
+    run = uuid.uuid4().hex[:8]
+    for group in (f"rg-a-{run}", f"rg-b-{run}"):
+        client.resource_groups.create_or_update(group, {"location": "eastus"})
+        network.public_ip_addresses.begin_create_or_update(group, f"ip-{group}", {"location": "eastus"}).result()
+    network.network_security_groups.begin_create_or_update(f"rg-a-{run}", f"nsg-{run}", {"location": "eastus"}).result()
+    listed = [ip.name for ip in network.public_ip_addresses.list_all() if run in ip.name]
+    assert sorted(listed) == [f"ip-rg-a-{run}", f"ip-rg-b-{run}"]
+    assert [n.name for n in network.network_security_groups.list_all() if run in n.name] == [f"nsg-{run}"]
+
+
+def test_resources_by_type_access(https, monkeypatch):
+    reader = holder(https, monkeypatch, "Reader", NetworkManagementClient)
+    nobody = holder(https, monkeypatch, "Key Vault Secrets User", NetworkManagementClient)
+    with Enforced(https[0]):
+        list(reader.public_ip_addresses.list_all())
+        with pytest.raises(HttpResponseError) as e:
+            list(nobody.public_ip_addresses.list_all())
+        assert e.value.status_code == 403

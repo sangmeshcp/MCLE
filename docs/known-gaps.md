@@ -13,7 +13,7 @@ This page cannot list everything that is missing:
 | Cloud | Services | Operations | L0 | L1 |
 |---|---|---|---|---|
 | AWS | 55 | 4400 | 3056 | 5 |
-| Azure | 44 | 2250 | 1434 | 22 |
+| Azure | 44 | 2250 | 1434 | 21 |
 | Google Cloud | 41 | 2931 | 2294 | 81 |
 | Oracle Cloud | 30 | 506 | 1 | 8 |
 | IBM Cloud | 28 | 457 | 0 | 44 |
@@ -362,7 +362,7 @@ This page cannot list everything that is missing:
 
 ### Resource Manager (generic ARM) (`azure/arm`)
 
-**L1** (6): `Metadata_Endpoints`, `Providers_Get`, `Providers_Register`, `Resources_ListBySubscriptionAndType`, `Subscriptions_Get`, `Subscriptions_List`
+**L1** (5): `Metadata_Endpoints`, `Providers_Get`, `Providers_Register`, `Subscriptions_Get`, `Subscriptions_List`
 
 **L0** (72): `DeploymentOperations_GetAtManagementGroupScope`, `DeploymentOperations_GetAtScope`, `DeploymentOperations_GetAtSubscriptionScope`, `DeploymentOperations_GetAtTenantScope`, `DeploymentOperations_ListAtManagementGroupScope`, `DeploymentOperations_ListAtScope`, `DeploymentOperations_ListAtSubscriptionScope`, `DeploymentOperations_ListAtTenantScope`, `Deployments_CalculateTemplateHash`, `Deployments_CancelAtManagementGroupScope`, `Deployments_CancelAtScope`, `Deployments_CancelAtSubscriptionScope`, `Deployments_CancelAtTenantScope`, `Deployments_CheckExistenceAtManagementGroupScope`, `Deployments_CheckExistenceAtScope`, `Deployments_CheckExistenceAtSubscriptionScope`, `Deployments_CheckExistenceAtTenantScope`, `Deployments_CreateOrUpdateAtManagementGroupScope`, `Deployments_CreateOrUpdateAtScope`, `Deployments_CreateOrUpdateAtSubscriptionScope`, `Deployments_CreateOrUpdateAtTenantScope`, `Deployments_DeleteAtManagementGroupScope`, `Deployments_DeleteAtScope`, `Deployments_DeleteAtSubscriptionScope`, `Deployments_DeleteAtTenantScope`, `Deployments_ExportTemplateAtManagementGroupScope`, `Deployments_ExportTemplateAtScope`, `Deployments_ExportTemplateAtSubscriptionScope`, `Deployments_ExportTemplateAtTenantScope`, `Deployments_GetAtManagementGroupScope`, `Deployments_GetAtScope`, `Deployments_GetAtSubscriptionScope`, `Deployments_GetAtTenantScope`, `Deployments_ListAtManagementGroupScope`, `Deployments_ListAtScope`, `Deployments_ListAtSubscriptionScope`, `Deployments_ListAtTenantScope`, `Deployments_ValidateAtManagementGroupScope`, `Deployments_ValidateAtScope`, `Deployments_ValidateAtSubscriptionScope`, `Deployments_ValidateAtTenantScope`, `Deployments_WhatIfAtManagementGroupScope`, `Deployments_WhatIfAtSubscriptionScope`, `Deployments_WhatIfAtTenantScope`, `Operations_List`, `ProviderResourceTypes_List`, `Providers_GetAtTenantScope`, `Providers_ListAtTenantScope`, `Providers_ProviderPermissions`, `Providers_RegisterAtManagementGroupScope`, `Providers_Unregister`, `ResourceGroups_ExportTemplate`, `Resources_CheckExistenceById`, `Resources_CreateOrUpdateById`, `Resources_DeleteById`, `Resources_GetById`, `Resources_MoveResources`, `Resources_UpdateById`, `Resources_ValidateMoveResources`, `Subscriptions_CheckZonePeers`, `Subscriptions_ListLocations`, `Tags_CreateOrUpdate`, `Tags_CreateOrUpdateAtScope`, `Tags_CreateOrUpdateValue`, `Tags_Delete`, `Tags_DeleteAtScope`, `Tags_DeleteValue`, `Tags_GetAtScope`, `Tags_List`, `Tags_UpdateAtScope`, `Tenants_List`, `checkResourceName`
 

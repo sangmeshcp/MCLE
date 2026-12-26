@@ -43,3 +43,10 @@ Many Azure and AWS operations stored what they were sent (L1) or were not implem
 - Replication links stay L1: none can be made, since a replica needs the data.
 - Geo-backup can be disabled on any database. **[VERIFY]** whether Azure allows it outside data
   warehouses, and the code `UnsupportedDatabaseOperation` for pausing one that is not.
+
+### Left at L1
+
+- Consumption budgets: a budget's work is to watch spend, and there is none.
+- Log Analytics `GET` queries and metadata, and Application Insights `/v2/track`, behave like
+  their L2 siblings but no official SDK in the test set calls them.
+- ARM subscriptions, provider get and register, and cloud metadata: fixed answers.

@@ -4616,7 +4616,7 @@
     {"cloud": "azure", "service": "arm", "operation": "Resources_GetById", "level": "L0"},
     {"cloud": "azure", "service": "arm", "operation": "Resources_List", "level": "L2"},
     {"cloud": "azure", "service": "arm", "operation": "Resources_ListByResourceGroup", "level": "L2"},
-    {"cloud": "azure", "service": "arm", "operation": "Resources_ListBySubscriptionAndType", "level": "L1"},
+    {"cloud": "azure", "service": "arm", "operation": "Resources_ListBySubscriptionAndType", "level": "L2"},
     {"cloud": "azure", "service": "arm", "operation": "Resources_MoveResources", "level": "L0"},
     {"cloud": "azure", "service": "arm", "operation": "Resources_Update", "level": "L2"},
     {"cloud": "azure", "service": "arm", "operation": "Resources_UpdateById", "level": "L0"},
