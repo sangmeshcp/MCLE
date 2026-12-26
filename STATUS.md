@@ -46,7 +46,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [Lambda](#aws-lambda) | T0 | custom | 99 | 53 | 0 | 46 | 0 | 99/99 |
 | aws | [CloudWatch Logs](#aws-logs) | T0 | custom | 118 | 79 | 0 | 39 | 0 | 118/118 |
 | aws | [MemoryDB](#aws-memorydb) | T2 | custom | 45 | 19 | 0 | 26 | 0 | 45/45 |
-| aws | [OpenSearch Service](#aws-opensearch) | T2 | custom | 103 | 91 | 0 | 12 | 0 | 103/103 |
+| aws | [OpenSearch Service](#aws-opensearch) | T2 | custom | 111 | 99 | 0 | 12 | 0 | 111/111 |
 | aws | [OpenSearch Service domain endpoints](#aws-opensearchdata) | T2 | custom | 7 | 0 | 0 | 7 | 0 | 7/7 |
 | aws | [Organizations](#aws-organizations) | T0 | custom | 64 | 27 | 0 | 37 | 0 | 64/64 |
 | aws | [EventBridge Pipes](#aws-pipes) | T1 | custom | 10 | 0 | 0 | 10 | 0 | 10/10 |
@@ -3622,7 +3622,7 @@ MemoryDB — `mcle-svc-aws-memorydb` — spec `specs/aws/api/memorydb.json` (smi
 
 ### aws-opensearch
 
-OpenSearch Service — `mcle-svc-aws-opensearch` — spec `specs/aws/api/opensearch.json` (smithy, aws/api-models-aws@81e275e7532ce51dbbd1af7b0c15491dc4d39b16 @ 2021-01-01), protocol `restJson1`
+OpenSearch Service — `mcle-svc-aws-opensearch` — spec `specs/aws/api/opensearch.json` (smithy, aws/api-models-aws@2db75858fb106a3570a7f936172e785c7b2f12c1 @ 2021-01-01), protocol `restJson1`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -3636,11 +3636,14 @@ OpenSearch Service — `mcle-svc-aws-opensearch` — spec `specs/aws/api/opensea
 | `AttachDataSource` | L0 | — | `es:AttachDataSource` | — | none | control |
 | `AuthorizeVpcEndpointAccess` | L0 | — | `es:AuthorizeVpcEndpointAccess` | — | none | control |
 | `CancelDomainConfigChange` | L0 | — | `es:CancelDomainConfigChange` | — | none | control |
+| `CancelIngestionJob` | L0 | — | `es:CancelIngestionJob` | — | none | control |
 | `CancelServiceSoftwareUpdate` | L0 | — | `es:CancelServiceSoftwareUpdate` | — | none | control |
 | `CompareDomainConfiguration` | L0 | — | `es:CompareDomainConfiguration` | — | none | control |
 | `CreateApplication` | L0 | — | `es:CreateApplication` | — | none | control |
 | `CreateDomain` | L2 | ✔ | `es:CreateDomain` | custom | none | control |
 | `CreateIndex` | L0 | — | `es:CreateIndex` | — | none | control |
+| `CreateIngestionJob` | L0 | — | `es:CreateIngestionJob` | — | none | control |
+| `CreateIngestionStream` | L0 | — | `es:CreateIngestionStream` | — | none | control |
 | `CreateOutboundConnection` | L0 | — | `es:CreateOutboundConnection` | — | none | control |
 | `CreatePackage` | L0 | — | `es:CreatePackage` | — | none | control |
 | `CreateVpcEndpoint` | L0 | — | `es:CreateVpcEndpoint` | — | none | control |
@@ -3650,6 +3653,7 @@ OpenSearch Service — `mcle-svc-aws-opensearch` — spec `specs/aws/api/opensea
 | `DeleteDomain` | L2 | ✔ | `es:DeleteDomain` | custom | none | control |
 | `DeleteInboundConnection` | L0 | — | `es:DeleteInboundConnection` | — | none | control |
 | `DeleteIndex` | L0 | — | `es:DeleteIndex` | — | none | control |
+| `DeleteIngestionStream` | L0 | — | `es:DeleteIngestionStream` | — | none | control |
 | `DeleteOutboundConnection` | L0 | — | `es:DeleteOutboundConnection` | — | none | control |
 | `DeletePackage` | L0 | — | `es:DeletePackage` | — | none | control |
 | `DeleteVpcEndpoint` | L0 | — | `es:DeleteVpcEndpoint` | — | none | control |
@@ -3684,6 +3688,8 @@ OpenSearch Service — `mcle-svc-aws-opensearch` — spec `specs/aws/api/opensea
 | `GetDirectQueryDataSource` | L0 | — | `es:GetDirectQueryDataSource` | — | none | control |
 | `GetDomainMaintenanceStatus` | L0 | — | `es:GetDomainMaintenanceStatus` | — | none | control |
 | `GetIndex` | L0 | — | `es:GetIndex` | — | none | control |
+| `GetIngestionJob` | L0 | — | `es:GetIngestionJob` | — | none | control |
+| `GetIngestionStream` | L0 | — | `es:GetIngestionStream` | — | none | control |
 | `GetMigration` | L0 | — | `es:GetMigration` | — | none | control |
 | `GetPackageVersionHistory` | L0 | — | `es:GetPackageVersionHistory` | — | none | control |
 | `GetUpgradeHistory` | L0 | — | `es:GetUpgradeHistory` | — | none | control |
@@ -3696,6 +3702,8 @@ OpenSearch Service — `mcle-svc-aws-opensearch` — spec `specs/aws/api/opensea
 | `ListDomainMaintenances` | L0 | — | `es:ListDomainMaintenances` | — | none | control |
 | `ListDomainNames` | L2 | ✔ | `es:ListDomainNames` | custom | none | control |
 | `ListDomainsForPackage` | L0 | — | `es:ListDomainsForPackage` | — | none | control |
+| `ListIngestionJobs` | L0 | — | `es:ListIngestionJobs` | — | none | control |
+| `ListIngestionStreams` | L0 | — | `es:ListIngestionStreams` | — | none | control |
 | `ListInsights` | L0 | — | `es:ListInsights` | — | none | control |
 | `ListInstanceTypeDetails` | L0 | — | `es:ListInstanceTypeDetails` | — | none | control |
 | `ListMigrations` | L0 | — | `es:ListMigrations` | — | none | control |
@@ -7713,7 +7721,7 @@ BigQuery — `mcle-svc-gcp-bigquery` — spec `specs/gcp/api/bigquery.v2.json` (
 
 ### gcp-bigtable
 
-Bigtable — `mcle-svc-gcp-bigtable` — spec `specs/gcp/api/bigtableadmin.v2.json` (discovery, googleapis/google-api-go-client@630c9a7a1cf641faa51c4fc59c4117752d54ef04 (bigtableadmin/v2) @ v2), protocol `gcpRest`
+Bigtable — `mcle-svc-gcp-bigtable` — spec `specs/gcp/api/bigtableadmin.v2.json` (discovery, googleapis/google-api-go-client@e0f566e061fdf8ff5063e01b4aee31e142d91ab1 (bigtableadmin/v2) @ v2), protocol `gcpRest`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -10414,7 +10422,7 @@ Service Usage — `mcle-svc-gcp-serviceusage` — spec `specs/gcp/api/serviceusa
 
 ### gcp-spanner
 
-Spanner — `mcle-svc-gcp-spanner` — spec `specs/gcp/api/spanner.v1.json` (discovery, googleapis/google-api-go-client@630c9a7a1cf641faa51c4fc59c4117752d54ef04 (spanner/v1) @ v1), protocol `gcpRest`
+Spanner — `mcle-svc-gcp-spanner` — spec `specs/gcp/api/spanner.v1.json` (discovery, googleapis/google-api-go-client@e0f566e061fdf8ff5063e01b4aee31e142d91ab1 (spanner/v1) @ v1), protocol `gcpRest`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
