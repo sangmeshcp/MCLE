@@ -462,6 +462,63 @@ fn run_true_is_fast() {
     );
 }
 
+/// The targets of DESIGN.md §1.4, with 16 instances started at once.
+#[test]
+fn budget_of_parallel_instances() {
+    let dir = std::env::temp_dir().join(format!("mcle-budget-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let mut running = Vec::new();
+    let mut slowest = 0;
+    for i in 0..16 {
+        let file = dir.join(format!("{i}.json"));
+        let started = Instant::now();
+        let child = mcle()
+            .args(["start", "--port", "0", "--port-file"])
+            .arg(&file)
+            .stdout(std::process::Stdio::null())
+            .stderr(std::process::Stdio::null())
+            .spawn()
+            .unwrap();
+        running.push(Kill(child));
+        while std::fs::read(&file).map_or(true, |b| b.is_empty()) {
+            assert!(started.elapsed().as_secs() < 30, "instance {i} not ready");
+            std::thread::sleep(std::time::Duration::from_millis(2));
+        }
+        slowest = slowest.max(started.elapsed().as_millis());
+    }
+    let ports: std::collections::HashSet<_> = (0..16)
+        .map(|i| std::fs::read_to_string(dir.join(format!("{i}.json"))).unwrap())
+        .collect();
+    assert_eq!(ports.len(), 16);
+    std::fs::remove_dir_all(&dir).unwrap();
+    let resident = running
+        .iter()
+        .filter_map(|c| resident_mb(c.0.id()))
+        .max()
+        .unwrap_or(0);
+    println!("slowest cold start {slowest} ms, largest idle memory {resident} MB");
+    if !cfg!(debug_assertions) {
+        assert!(slowest < 150, "cold start took {slowest} ms");
+        assert!(resident < 80, "an idle instance holds {resident} MB");
+    }
+}
+
+struct Kill(std::process::Child);
+
+impl Drop for Kill {
+    fn drop(&mut self) {
+        let _ = self.0.kill();
+        let _ = self.0.wait();
+    }
+}
+
+/// `None` where there is no `/proc`.
+fn resident_mb(pid: u32) -> Option<u64> {
+    let status = std::fs::read_to_string(format!("/proc/{pid}/status")).ok()?;
+    let line = status.lines().find(|l| l.starts_with("VmRSS:"))?;
+    Some(line.split_whitespace().nth(1)?.parse::<u64>().ok()? / 1024)
+}
+
 #[test]
 fn env_prints_exports() {
     let out = mcle()

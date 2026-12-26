@@ -291,7 +291,11 @@ jobs:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
-      - run: cargo test --release -p mcle-cli --test e2e run_true_is_fast
+      - run: |
+          set -o pipefail
+          cargo test --release -p mcle-cli --test e2e run_true_is_fast
+          cargo test --release -p mcle-cli --test e2e budget_ -- --nocapture | tee budget.txt
+          grep "cold start" budget.txt >> "$GITHUB_STEP_SUMMARY"
 
   package:
     runs-on: ubuntu-latest
