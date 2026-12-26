@@ -259,6 +259,9 @@ impl DynamoDb {
         let (count, bytes) = self.items.stats(&ctx.sandbox, &t.container);
         b["ItemCount"] = json!(count);
         b["TableSizeBytes"] = json!(bytes);
+        let on_demand = b["BillingModeSummary"]["BillingMode"] == "PAY_PER_REQUEST"
+            || b["BillingMode"] == "PAY_PER_REQUEST";
+        fill_warm_throughput(&mut b, on_demand);
         for field in ["GlobalSecondaryIndexes", "LocalSecondaryIndexes"] {
             if let Some(a) = b[field].as_array_mut() {
                 for i in a.iter_mut() {
@@ -277,6 +280,7 @@ impl DynamoDb {
                         if i.get("ProvisionedThroughput").is_none() {
                             i["ProvisionedThroughput"] = json!({"ReadCapacityUnits": 0, "WriteCapacityUnits": 0, "NumberOfDecreasesToday": 0});
                         }
+                        fill_warm_throughput(i, on_demand);
                     }
                 }
             }
@@ -533,6 +537,24 @@ impl DynamoDb {
         v["TableDescription"] = self.describe(ctx, &rec.body);
         Ok(())
     }
+}
+
+/// What a table or index can serve at once: as asked for, but never less than its provisioned
+/// capacity or, on demand, than what every new table starts with.
+fn fill_warm_throughput(v: &mut Value, on_demand: bool) {
+    let mut warm = json!({"Status": "ACTIVE"});
+    for (unit, capacity, least) in [
+        ("ReadUnitsPerSecond", "ReadCapacityUnits", 12_000),
+        ("WriteUnitsPerSecond", "WriteCapacityUnits", 4_000),
+    ] {
+        let floor = match on_demand {
+            true => least,
+            false => v["ProvisionedThroughput"][capacity].as_i64().unwrap_or(0),
+        };
+        let asked = v["WarmThroughput"][unit].as_i64().unwrap_or(0);
+        warm[unit] = json!(asked.max(floor));
+    }
+    v["WarmThroughput"] = warm;
 }
 
 #[async_trait::async_trait]

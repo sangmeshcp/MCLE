@@ -32,6 +32,7 @@ def test_topic_attributes_and_tags(clients):
     arn = sns.create_topic(Name="t1")["TopicArn"]
     sns.set_topic_attributes(TopicArn=arn, AttributeName="DisplayName", AttributeValue="Orders")
     attrs = sns.get_topic_attributes(TopicArn=arn)["Attributes"]
+    assert attrs["Owner"] == arn.split(":")[4]
     assert attrs["DisplayName"] == "Orders"
     assert attrs["TopicArn"] == arn
     sns.set_topic_attributes(TopicArn=arn, AttributeName="DisplayName", AttributeValue="Other")

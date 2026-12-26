@@ -214,6 +214,10 @@ These are stricter under `--iam enforce`:
 
 ### Fixed
 
+- SNS topics report their `Owner`, and DynamoDB tables and indexes the warm throughput their
+  capacity gives them.
+- Deleting an Azure virtual machine together with its network interface frees the interface's
+  public IP address.
 - Firehose: descriptions return the `CustomTimeZone` that was sent, so Terraform's AWS provider 5.x no longer
   plans the same change every time.
 - CloudFormation: a stack update started just as the previous operation finished could run twice, and a

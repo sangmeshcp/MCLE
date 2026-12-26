@@ -53,3 +53,28 @@ def test_table_tags(ddb):
     missing = arn.replace("tagged", "missing")
     assert code(ddb.tag_resource, ResourceArn=missing, Tags=[{"Key": "a", "Value": "b"}]) == "ResourceNotFoundException"
     assert code(ddb.list_tags_of_resource, ResourceArn=missing) == "ResourceNotFoundException"
+
+
+def test_warm_throughput(ddb):
+    def index(name, **kw):
+        return {"IndexName": name, "KeySchema": [{"AttributeName": "pk", "KeyType": "HASH"}],
+                "Projection": {"ProjectionType": "ALL"}, **kw}
+
+    def warm(d):
+        w = d["WarmThroughput"]
+        return w["ReadUnitsPerSecond"], w["WriteUnitsPerSecond"], w["Status"]
+
+    made = make(ddb, "demand", GlobalSecondaryIndexes=[
+        index("plain"), index("ready", WarmThroughput={"ReadUnitsPerSecond": 15000, "WriteUnitsPerSecond": 5000})])
+    assert warm(made) == (12000, 4000, "ACTIVE")
+    assert [warm(i) for i in made["GlobalSecondaryIndexes"]] == [(12000, 4000, "ACTIVE"), (15000, 5000, "ACTIVE")]
+
+    units = {"ReadCapacityUnits": 3, "WriteCapacityUnits": 2}
+    ddb.create_table(TableName="fixed", ProvisionedThroughput=units,
+                     KeySchema=[{"AttributeName": "pk", "KeyType": "HASH"}],
+                     AttributeDefinitions=[{"AttributeName": "pk", "AttributeType": "S"}])
+    added = ddb.update_table(TableName="fixed", GlobalSecondaryIndexUpdates=[
+        {"Create": index("late", ProvisionedThroughput=units)}])["TableDescription"]
+    assert warm(added) == (3, 2, "ACTIVE") and warm(added["GlobalSecondaryIndexes"][0]) == (3, 2, "ACTIVE")
+    ddb.update_table(TableName="fixed", WarmThroughput={"ReadUnitsPerSecond": 100, "WriteUnitsPerSecond": 50})
+    assert warm(ddb.describe_table(TableName="fixed")["Table"]) == (100, 50, "ACTIVE")

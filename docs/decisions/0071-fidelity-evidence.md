@@ -24,4 +24,10 @@ levels, but not what proves them, and the targets of DESIGN.md §1.4 were only p
 - A release's fidelity page is the one in its tag.
 - Failures from the nightly run are leads: each is fixed with an SDK test or a fixture of our own,
   or recorded as a known gap.
+- The first run found that SNS topics had no `Owner` and that DynamoDB tables and indexes reported
+  the wrong warm throughput or none. Both are fixed.
+- The SQS tests that import a queue keep failing, on purpose. The provider imports only
+  `https://sqs.<region>.…` addresses, and MCLE returns local ones: some SDKs send their requests
+  to the address of the queue, which would then be the real AWS. Importing by the AWS address
+  works.
 - Only the AWS provider is wired up. `azurerm` and `google` need their own settings.

@@ -120,6 +120,7 @@ impl Sns {
                 let mut body = rec.body.clone();
                 body["Attributes"]["SubscriptionsConfirmed"] = json!(confirmed.to_string());
                 body["Attributes"]["SubscriptionsPending"] = json!(pending.to_string());
+                body["Attributes"]["Owner"] = json!(arn.split(':').nth(4).unwrap_or_default());
                 if body != rec.body {
                     self.generic.engine().replace(&ctx.sandbox, rec, body)?;
                 }
