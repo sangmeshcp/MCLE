@@ -42,6 +42,19 @@ By default, any well-formed JWT is accepted. To accept only tokens from issuers 
 Tokens must then come from a listed issuer, carry a valid RS256 or ES256 signature from that
 issuer's keys, and be unexpired.
 
+## Google Cloud accounts, keys and workload identity pools
+
+- A disabled or deleted service account gets no new tokens, and under `--iam enforce` the
+  tokens it already holds are refused. A deleted one can be restored for 30 days.
+- Token requests are refused for a key that is disabled, deleted or outside its validity. A key
+  MCLE issued or you uploaded must also have signed the request.
+- Accounts and keys MCLE has never seen are accepted as before.
+- When a token exchange names a workload identity pool you have created, the pool and provider
+  must be enabled, and an OIDC provider's issuer, audience, `attributeMapping` and
+  `attributeCondition` are applied. Signatures are checked against the provider's `jwksJson`,
+  or `MCLE_OIDC_JWKS`. SAML and X.509 providers can be created but exchange nothing.
+- Exchanges naming a pool MCLE does not have are accepted as before.
+
 ## Access control
 
 How these identities are authorized is covered in [Configuration: IAM](configuration.md#iam).

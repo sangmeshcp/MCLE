@@ -126,7 +126,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Cloud DNS](#gcp-dns) | T0 | custom | 51 | 37 | 0 | 14 | 0 | 51/51 |
 | gcp | [Eventarc](#gcp-eventarc) | T1 | custom | 66 | 61 | 0 | 5 | 0 | 66/66 |
 | gcp | [Firestore (Native mode)](#gcp-firestore) | T0 | custom | 60 | 44 | 0 | 16 | 0 | 60/60 |
-| gcp | [IAM (service accounts and keys)](#gcp-iam) | T0 | custom | 147 | 113 | 14 | 20 | 0 | 147/147 |
+| gcp | [IAM (service accounts and keys)](#gcp-iam) | T0 | custom | 147 | 100 | 2 | 45 | 0 | 147/147 |
 | gcp | [IAM Service Account Credentials](#gcp-iamcredentials) | T0 | custom | 7 | 5 | 0 | 2 | 0 | 7/7 |
 | gcp | [IAM v2 (deny policies)](#gcp-iamv2) | T0 | custom | 6 | 0 | 0 | 6 | 0 | 6/6 |
 | gcp | [Identity Platform (Firebase Authentication)](#gcp-identitytoolkit) | T1 | custom | 45 | 27 | 0 | 18 | 0 | 45/45 |
@@ -9454,12 +9454,12 @@ IAM (service accounts and keys) — `mcle-svc-gcp-iam` — spec `specs/gcp/api/i
 | `organizations.locations.workloadIdentityPools.get` | L0 | — | `iam.workloadIdentityPools.get` | — | none | control |
 | `organizations.locations.workloadIdentityPools.list` | L0 | — | `iam.workloadIdentityPools.list` | — | none | control |
 | `organizations.locations.workloadIdentityPools.patch` | L0 | — | `iam.workloadIdentityPools.update` | — | update | control |
-| `organizations.roles.create` | L2 | ✔ | `iam.roles.create` | organization_role:Create | none | control |
-| `organizations.roles.delete` | L1 | ✔ | `iam.roles.delete` | organization_role:Delete | none | control |
-| `organizations.roles.get` | L2 | ✔ | `iam.roles.get` | organization_role:Read | none | control |
-| `organizations.roles.list` | L2 | ✔ | `iam.roles.list` | organization_role:List | none | control |
-| `organizations.roles.patch` | L2 | ✔ | `iam.roles.update` | organization_role:Update | none | control |
-| `organizations.roles.undelete` | L0 | — | `iam.roles.undelete` | — | none | control |
+| `organizations.roles.create` | L2 | ✔ | `iam.roles.create` | custom | none | control |
+| `organizations.roles.delete` | L2 | ✔ | `iam.roles.delete` | custom | none | control |
+| `organizations.roles.get` | L2 | ✔ | `iam.roles.get` | custom | none | control |
+| `organizations.roles.list` | L2 | ✔ | `iam.roles.list` | custom | none | control |
+| `organizations.roles.patch` | L2 | ✔ | `iam.roles.update` | custom | none | control |
+| `organizations.roles.undelete` | L2 | ✔ | `iam.roles.undelete` | custom | none | control |
 | `permissions.queryTestablePermissions` | L0 | — | `iam.permissions.queryTestablePermissions` | — | none | control |
 | `projects.locations.oauthClients.create` | L0 | — | `iam.oauthClients.create` | — | none | control |
 | `projects.locations.oauthClients.credentials.create` | L0 | — | `iam.credentials.create` | — | none | control |
@@ -9473,11 +9473,11 @@ IAM (service accounts and keys) — `mcle-svc-gcp-iam` — spec `specs/gcp/api/i
 | `projects.locations.oauthClients.patch` | L0 | — | `iam.oauthClients.update` | — | none | control |
 | `projects.locations.oauthClients.undelete` | L0 | — | `iam.oauthClients.undelete` | — | none | control |
 | `projects.locations.workloadIdentityPools.addAttestationRule` | L0 | — | `iam.workloadIdentityPools.addAttestationRule` | — | action | control |
-| `projects.locations.workloadIdentityPools.create` | L1 | ✔ | `iam.workloadIdentityPools.create` | workload_identity_pool:Create | create | control |
-| `projects.locations.workloadIdentityPools.delete` | L1 | ✔ | `iam.workloadIdentityPools.delete` | workload_identity_pool:Delete | delete | control |
-| `projects.locations.workloadIdentityPools.get` | L1 | ✔ | `iam.workloadIdentityPools.get` | workload_identity_pool:Read | none | control |
+| `projects.locations.workloadIdentityPools.create` | L2 | ✔ | `iam.workloadIdentityPools.create` | custom | create | control |
+| `projects.locations.workloadIdentityPools.delete` | L2 | ✔ | `iam.workloadIdentityPools.delete` | custom | delete | control |
+| `projects.locations.workloadIdentityPools.get` | L2 | ✔ | `iam.workloadIdentityPools.get` | custom | none | control |
 | `projects.locations.workloadIdentityPools.getIamPolicy` | L0 | — | `iam.workloadIdentityPools.getIamPolicy` | — | none | control |
-| `projects.locations.workloadIdentityPools.list` | L1 | ✔ | `iam.workloadIdentityPools.list` | workload_identity_pool:List | none | control |
+| `projects.locations.workloadIdentityPools.list` | L2 | ✔ | `iam.workloadIdentityPools.list` | custom | none | control |
 | `projects.locations.workloadIdentityPools.listAttestationRules` | L1 | ✔ | `iam.workloadIdentityPools.listAttestationRules` | custom | none | control |
 | `projects.locations.workloadIdentityPools.namespaces.create` | L0 | — | `iam.namespaces.create` | — | create | control |
 | `projects.locations.workloadIdentityPools.namespaces.delete` | L0 | — | `iam.namespaces.delete` | — | delete | control |
@@ -9498,54 +9498,54 @@ IAM (service accounts and keys) — `mcle-svc-gcp-iam` — spec `specs/gcp/api/i
 | `projects.locations.workloadIdentityPools.namespaces.operations.get` | L0 | — | `iam.operations.get` | — | action | control |
 | `projects.locations.workloadIdentityPools.namespaces.patch` | L0 | — | `iam.namespaces.update` | — | update | control |
 | `projects.locations.workloadIdentityPools.namespaces.undelete` | L0 | — | `iam.namespaces.undelete` | — | action | control |
-| `projects.locations.workloadIdentityPools.operations.get` | L0 | — | `iam.operations.get` | — | action | control |
-| `projects.locations.workloadIdentityPools.patch` | L1 | ✔ | `iam.workloadIdentityPools.update` | workload_identity_pool:Update | update | control |
-| `projects.locations.workloadIdentityPools.providers.create` | L1 | ✔ | `iam.workloadIdentityPoolProviders.create` | workload_identity_pool_provider:Create | create | control |
-| `projects.locations.workloadIdentityPools.providers.delete` | L1 | ✔ | `iam.workloadIdentityPoolProviders.delete` | workload_identity_pool_provider:Delete | delete | control |
-| `projects.locations.workloadIdentityPools.providers.get` | L1 | ✔ | `iam.workloadIdentityPoolProviders.get` | workload_identity_pool_provider:Read | none | control |
+| `projects.locations.workloadIdentityPools.operations.get` | L2 | ✔ | `iam.workloadIdentityPools.get` | custom | action | control |
+| `projects.locations.workloadIdentityPools.patch` | L2 | ✔ | `iam.workloadIdentityPools.update` | custom | update | control |
+| `projects.locations.workloadIdentityPools.providers.create` | L2 | ✔ | `iam.workloadIdentityPoolProviders.create` | custom | create | control |
+| `projects.locations.workloadIdentityPools.providers.delete` | L2 | ✔ | `iam.workloadIdentityPoolProviders.delete` | custom | delete | control |
+| `projects.locations.workloadIdentityPools.providers.get` | L2 | ✔ | `iam.workloadIdentityPoolProviders.get` | custom | none | control |
 | `projects.locations.workloadIdentityPools.providers.keys.create` | L0 | — | `iam.keys.create` | — | create | control |
 | `projects.locations.workloadIdentityPools.providers.keys.delete` | L0 | — | `iam.keys.delete` | — | delete | control |
 | `projects.locations.workloadIdentityPools.providers.keys.get` | L0 | — | `iam.keys.get` | — | none | control |
 | `projects.locations.workloadIdentityPools.providers.keys.list` | L0 | — | `iam.keys.list` | — | none | control |
 | `projects.locations.workloadIdentityPools.providers.keys.operations.get` | L0 | — | `iam.operations.get` | — | action | control |
 | `projects.locations.workloadIdentityPools.providers.keys.undelete` | L0 | — | `iam.keys.undelete` | — | action | control |
-| `projects.locations.workloadIdentityPools.providers.list` | L1 | ✔ | `iam.workloadIdentityPoolProviders.list` | workload_identity_pool_provider:List | none | control |
-| `projects.locations.workloadIdentityPools.providers.operations.get` | L0 | — | `iam.operations.get` | — | action | control |
-| `projects.locations.workloadIdentityPools.providers.patch` | L1 | ✔ | `iam.workloadIdentityPoolProviders.update` | workload_identity_pool_provider:Update | update | control |
-| `projects.locations.workloadIdentityPools.providers.undelete` | L0 | — | `iam.providers.undelete` | — | action | control |
+| `projects.locations.workloadIdentityPools.providers.list` | L2 | ✔ | `iam.workloadIdentityPoolProviders.list` | custom | none | control |
+| `projects.locations.workloadIdentityPools.providers.operations.get` | L2 | ✔ | `iam.workloadIdentityPoolProviders.get` | custom | action | control |
+| `projects.locations.workloadIdentityPools.providers.patch` | L2 | ✔ | `iam.workloadIdentityPoolProviders.update` | custom | update | control |
+| `projects.locations.workloadIdentityPools.providers.undelete` | L2 | ✔ | `iam.workloadIdentityPoolProviders.undelete` | custom | action | control |
 | `projects.locations.workloadIdentityPools.removeAttestationRule` | L0 | — | `iam.workloadIdentityPools.removeAttestationRule` | — | action | control |
 | `projects.locations.workloadIdentityPools.setAttestationRules` | L0 | — | `iam.workloadIdentityPools.setAttestationRules` | — | action | control |
 | `projects.locations.workloadIdentityPools.setIamPolicy` | L0 | — | `iam.workloadIdentityPools.setIamPolicy` | — | none | control |
 | `projects.locations.workloadIdentityPools.testIamPermissions` | L0 | — | `iam.workloadIdentityPools.testIamPermissions` | — | none | control |
-| `projects.locations.workloadIdentityPools.undelete` | L0 | — | `iam.workloadIdentityPools.undelete` | — | action | control |
-| `projects.roles.create` | L2 | ✔ | `iam.roles.create` | project_role:Create | none | control |
-| `projects.roles.delete` | L1 | ✔ | `iam.roles.delete` | project_role:Delete | none | control |
-| `projects.roles.get` | L2 | ✔ | `iam.roles.get` | project_role:Read | none | control |
-| `projects.roles.list` | L2 | ✔ | `iam.roles.list` | project_role:List | none | control |
-| `projects.roles.patch` | L2 | ✔ | `iam.roles.update` | project_role:Update | none | control |
-| `projects.roles.undelete` | L0 | — | `iam.roles.undelete` | — | none | control |
+| `projects.locations.workloadIdentityPools.undelete` | L2 | ✔ | `iam.workloadIdentityPools.undelete` | custom | action | control |
+| `projects.roles.create` | L2 | ✔ | `iam.roles.create` | custom | none | control |
+| `projects.roles.delete` | L2 | ✔ | `iam.roles.delete` | custom | none | control |
+| `projects.roles.get` | L2 | ✔ | `iam.roles.get` | custom | none | control |
+| `projects.roles.list` | L2 | ✔ | `iam.roles.list` | custom | none | control |
+| `projects.roles.patch` | L2 | ✔ | `iam.roles.update` | custom | none | control |
+| `projects.roles.undelete` | L2 | ✔ | `iam.roles.undelete` | custom | none | control |
 | `projects.serviceAccounts.actAs` | L1 | ✔ | `iam.serviceAccounts.actAs` | custom | none | control |
 | `projects.serviceAccounts.create` | L2 | ✔ | `iam.serviceAccounts.create` | custom | none | control |
 | `projects.serviceAccounts.delete` | L2 | ✔ | `iam.serviceAccounts.delete` | custom | none | control |
-| `projects.serviceAccounts.disable` | L0 | — | `iam.serviceAccounts.disable` | — | none | control |
-| `projects.serviceAccounts.enable` | L0 | — | `iam.serviceAccounts.enable` | — | none | control |
+| `projects.serviceAccounts.disable` | L2 | ✔ | `iam.serviceAccounts.disable` | custom | none | control |
+| `projects.serviceAccounts.enable` | L2 | ✔ | `iam.serviceAccounts.enable` | custom | none | control |
 | `projects.serviceAccounts.get` | L2 | ✔ | `iam.serviceAccounts.get` | custom | none | control |
 | `projects.serviceAccounts.getIamPolicy` | L2 | ✔ | `iam.serviceAccounts.getIamPolicy` | custom | none | control |
 | `projects.serviceAccounts.keys.create` | L2 | ✔ | `iam.serviceAccountKeys.create` | custom | none | control |
 | `projects.serviceAccounts.keys.delete` | L2 | ✔ | `iam.serviceAccountKeys.delete` | custom | none | control |
-| `projects.serviceAccounts.keys.disable` | L0 | — | `iam.keys.disable` | — | none | control |
-| `projects.serviceAccounts.keys.enable` | L0 | — | `iam.keys.enable` | — | none | control |
+| `projects.serviceAccounts.keys.disable` | L2 | ✔ | `iam.serviceAccountKeys.disable` | custom | none | control |
+| `projects.serviceAccounts.keys.enable` | L2 | ✔ | `iam.serviceAccountKeys.enable` | custom | none | control |
 | `projects.serviceAccounts.keys.get` | L2 | ✔ | `iam.serviceAccountKeys.get` | custom | none | control |
 | `projects.serviceAccounts.keys.list` | L2 | ✔ | `iam.serviceAccountKeys.list` | custom | none | control |
-| `projects.serviceAccounts.keys.upload` | L0 | — | `iam.keys.upload` | — | none | control |
+| `projects.serviceAccounts.keys.upload` | L2 | ✔ | `iam.serviceAccountKeys.create` | custom | none | control |
 | `projects.serviceAccounts.list` | L2 | ✔ | `iam.serviceAccounts.list` | custom | none | control |
 | `projects.serviceAccounts.patch` | L2 | ✔ | `iam.serviceAccounts.update` | custom | none | control |
 | `projects.serviceAccounts.setIamPolicy` | L2 | ✔ | `iam.serviceAccounts.setIamPolicy` | custom | none | control |
 | `projects.serviceAccounts.signBlob` | L0 | — | `iam.serviceAccounts.signBlob` | — | none | control |
 | `projects.serviceAccounts.signJwt` | L0 | — | `iam.serviceAccounts.signJwt` | — | none | control |
 | `projects.serviceAccounts.testIamPermissions` | L2 | ✔ | `none:testIamPermissions` | custom | none | control |
-| `projects.serviceAccounts.undelete` | L0 | — | `iam.serviceAccounts.undelete` | — | none | control |
-| `projects.serviceAccounts.update` | L0 | — | `iam.serviceAccounts.update` | — | none | control |
+| `projects.serviceAccounts.undelete` | L2 | ✔ | `iam.serviceAccounts.undelete` | custom | none | control |
+| `projects.serviceAccounts.update` | L2 | ✔ | `iam.serviceAccounts.update` | custom | none | control |
 | `roles.get` | L0 | — | `iam.roles.get` | — | none | control |
 | `roles.list` | L0 | — | `iam.roles.list` | — | none | control |
 | `roles.queryGrantableRoles` | L0 | — | `iam.roles.queryGrantableRoles` | — | none | control |

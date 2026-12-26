@@ -9,6 +9,12 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Added
 
+- **Google Cloud IAM** (L2): disabling, deleting and restoring service accounts; disabling,
+  enabling and uploading keys; deleting and restoring custom roles; and workload identity pools
+  and providers that govern token exchange. See [Identity](docs/identity.md) and
+  [decision 0070](docs/decisions/0070-gcp-ibm-oci-depth.md). Changed: pool and provider ids
+  must be 4 to 32 characters, deleted pools, providers and roles are kept as the real service
+  keeps them, and `roles.list` omits `includedPermissions` unless `view=FULL`.
 - **Amazon OpenSearch Service**: domains, access policies, tags and versions; with
   `--sidecars` or `MCLE_EXTERNAL_OPENSEARCH_URL` each domain's endpoint reaches a real
   OpenSearch through MCLE, judged under `--iam enforce`. See

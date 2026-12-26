@@ -3,10 +3,10 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
-use mcle_cloud_gcp::tokens;
+use mcle_cloud_gcp::{identity, tokens};
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
-    ServiceFacade, ServiceManifest,
+    SandboxId, ServiceFacade, ServiceManifest,
 };
 use serde_json::{json, Value};
 use std::sync::Arc;
@@ -26,16 +26,19 @@ fn field<'a>(input: &'a OpInput, k: &str) -> Option<&'a str> {
 }
 
 impl OAuth2 {
-    fn token(&self, input: &OpInput) -> OpOutput {
+    fn token(&self, sb: &SandboxId, input: &OpInput) -> OpOutput {
         match field(input, "grant_type") {
             Some(JWT_BEARER) => {
-                let Some(claims) = field(input, "assertion").and_then(mcle_identity::jwt_claims)
-                else {
+                let assertion = field(input, "assertion").unwrap_or_default();
+                let Some(claims) = mcle_identity::jwt_claims(assertion) else {
                     return tokens::oauth_error("invalid_grant", "Invalid JWT assertion.");
                 };
                 let Some(email) = claims["iss"].as_str() else {
                     return tokens::oauth_error("invalid_grant", "JWT assertion has no iss claim.");
                 };
+                if let Err(why) = identity::check_assertion(&self.host, sb, email, assertion) {
+                    return tokens::oauth_error("invalid_grant", why);
+                }
                 if let Some(aud) = claims["target_audience"].as_str() {
                     return OpOutput::json(
                         json!({"id_token": tokens::id_token(&self.host, email, aud)}),
@@ -108,7 +111,7 @@ impl ServiceFacade for OAuth2 {
         use gen::op::*;
         let _: &Value = &input.body;
         match op {
-            TOKEN => Ok(self.token(&input)),
+            TOKEN => Ok(self.token(&ctx.sandbox, &input)),
             TOKENINFO | TOKENINFO_POST => Ok(self.tokeninfo(&input)),
             CERTS => Ok(OpOutput::json(tokens::jwks())),
             _ => Err(CloudError::not_implemented(&ctx.service, &ctx.op)),

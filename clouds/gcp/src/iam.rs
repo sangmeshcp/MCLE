@@ -7,7 +7,7 @@
 //! "IAM not modelled" and allows all. IAM v2 deny policies attached to a project are checked
 //! first and apply whether or not allow policies exist.
 
-use crate::cel;
+use crate::{cel, identity};
 use mcle_sdk::{
     AuthzEvaluator, AuthzRequest, CloudError, CloudId, Decision, Host, OpInput, OpOutput,
     PolicySet, RequestContext, SandboxId, Scope, Store,
@@ -47,20 +47,17 @@ pub fn remove_names(host: &Host, sb: &SandboxId, key: &str) {
     parents(host).delete(sb, key);
 }
 
-fn custom_roles(host: &Host) -> Store<Value> {
+/// Custom roles by name (`projects/p/roles/r`, `organizations/o/roles/r`). A deleted role keeps
+/// its record with `"deleted": true`.
+pub fn custom_roles(host: &Host) -> Store<Value> {
     Store::new(host.state.clone(), ROLES_NS)
 }
 
-/// Records a custom role (`projects/p/roles/r`, `organizations/o/roles/r`) as it now stands.
 pub fn put_role(host: &Host, sb: &SandboxId, role: &Value) -> Result<(), CloudError> {
     if let Some(name) = role["name"].as_str() {
         custom_roles(host).put(sb, name, role)?;
     }
     Ok(())
-}
-
-pub fn remove_role(host: &Host, sb: &SandboxId, name: &str) {
-    custom_roles(host).delete(sb, name);
 }
 
 fn is_custom(role: &str) -> bool {
@@ -234,6 +231,18 @@ fn role_permissions(role: &str) -> Option<&'static [&'static str]> {
             "iam.serviceAccountKeys.*",
             "iam.serviceAccounts.get",
             "iam.serviceAccounts.list",
+        ],
+        "roles/iam.roleAdmin" => &["iam.roles.*", "resourcemanager.projects.get"],
+        "roles/iam.roleViewer" => &["iam.roles.get", "iam.roles.list"],
+        "roles/iam.workloadIdentityPoolAdmin" => &[
+            "iam.workloadIdentityPools.*",
+            "iam.workloadIdentityPoolProviders.*",
+        ],
+        "roles/iam.workloadIdentityPoolViewer" => &[
+            "iam.workloadIdentityPools.get",
+            "iam.workloadIdentityPools.list",
+            "iam.workloadIdentityPoolProviders.get",
+            "iam.workloadIdentityPoolProviders.list",
         ],
         "roles/resourcemanager.projectIamAdmin" => &[
             "resourcemanager.projects.getIamPolicy",
@@ -898,6 +907,21 @@ fn evaluated_name(host: &Host, sb: &SandboxId, named: Option<&str>, project: &st
     }
 }
 
+impl GcpEvaluator {
+    /// Why `member`'s credentials no longer work at all.
+    fn unusable(&self, sb: &SandboxId, member: &str) -> Option<String> {
+        if let Some(email) = member.strip_prefix("serviceAccount:") {
+            let why = match identity::blocked(&self.host, sb, email)? {
+                identity::Blocked::Disabled => "disabled",
+                identity::Blocked::Deleted => "deleted",
+            };
+            return Some(format!("service account {email} is {why}"));
+        }
+        identity::pool_blocks(&self.host, sb, member)
+            .then(|| format!("the workload identity pool of {member} is disabled or deleted"))
+    }
+}
+
 impl AuthzEvaluator for GcpEvaluator {
     fn cloud(&self) -> CloudId {
         CloudId::GCP
@@ -918,6 +942,12 @@ impl AuthzEvaluator for GcpEvaluator {
         let member = req.principal.id.as_str();
         // A missing bucket is judged by the request's project too, so it can still be a 404.
         let unplaced = unplaced_bucket(&self.host, &sb, &resource);
+        if let Some(reason) = self.unusable(&sb, member) {
+            return Decision::Deny {
+                reason,
+                matched: Vec::new(),
+            };
+        }
         let deny = |name: &str| denied(&self.host, &sb, member, name, &req.action);
         if let Some(policy) = deny(&resource).or_else(|| unplaced.then(|| deny(&project))?) {
             return Decision::Deny {

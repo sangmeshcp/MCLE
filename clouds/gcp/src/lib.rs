@@ -4,6 +4,7 @@ pub mod cel;
 pub mod emulator;
 pub mod hash;
 pub mod iam;
+pub mod identity;
 pub mod telemetry;
 pub mod tokens;
 

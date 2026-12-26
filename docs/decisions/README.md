@@ -69,3 +69,4 @@ choice is not obvious from the code or DESIGN.md, or when a `[VERIFY]` item is c
 | [0063](0063-google-data-engines.md) | Bigtable, Spanner and BigQuery on emulators |
 | [0067](0067-engine-databases.md) | OpenSearch, MemoryDB and Azure MySQL Flexible Server |
 | [0064](0064-function-containers.md) | Function containers: where RFC 0009 was departed from |
+| [0070](0070-gcp-ibm-oci-depth.md) | Depth for Google Cloud, IBM Cloud and OCI |

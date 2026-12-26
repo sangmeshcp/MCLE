@@ -5,7 +5,7 @@ mod rsa_signer;
 mod signer;
 
 pub use oidc::federated_claims;
-pub use rsa_signer::{shared_signer, RsaSigner};
+pub use rsa_signer::{shared_signer, verify_rs256, RsaSigner};
 pub use signer::JwtSigner;
 
 use base64::engine::general_purpose::{STANDARD, URL_SAFE_NO_PAD};
