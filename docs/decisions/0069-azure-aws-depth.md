@@ -1,0 +1,27 @@
+# 0069 — Azure and AWS depth: from stored to behaving
+
+Date: 2026-12-26 · Status: accepted
+
+## Context
+
+Many Azure and AWS operations stored what they were sent (L1) or were not implemented (L0).
+
+## Decisions
+
+### Azure virtual machines and disks
+
+- No machine is run. State, references and ownership are what behaves.
+- Network interfaces and public IP addresses stay generic ARM resources. Compute links an
+  interface to its machine; `arm` refuses to delete one in use and checks what it points at.
+- A virtual machine may be created without an interface, which Azure refuses, so that machines
+  stored before this change and minimal tests keep working.
+- Platform image references are not checked: MCLE has no image catalogue.
+- The size list is a small subset, and only the `Standard_`/`Basic_` prefix is enforced, so that
+  a real size outside the list is not refused.
+- `vmSizes` and the disk resize, hibernate and attach error codes follow Azure's documented
+  messages where known. **[VERIFY]** against a real subscription: the codes
+  `OperationNotAllowed` for disk shrink and online resize, `InvalidParameter` for a missing
+  image, `NicInUse` for an interface already attached, and that `restart` of a deallocated
+  machine starts it.
+- `azure-mgmt-compute` and `azure-mgmt-network` are added to the SDK test requirements (floor
+  `37.0.1` and `29.0.0`), as in [0044](0044-azure-management-test-sdks.md). Test-only.

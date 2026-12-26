@@ -68,4 +68,5 @@ choice is not obvious from the code or DESIGN.md, or when a `[VERIFY]` item is c
 | [0062](0062-ibm-test-clients.md) | IBM's own clients as test dependencies |
 | [0063](0063-google-data-engines.md) | Bigtable, Spanner and BigQuery on emulators |
 | [0067](0067-engine-databases.md) | OpenSearch, MemoryDB and Azure MySQL Flexible Server |
+| [0069](0069-azure-aws-depth.md) | Azure and AWS depth: from stored to behaving |
 | [0064](0064-function-containers.md) | Function containers: where RFC 0009 was departed from |

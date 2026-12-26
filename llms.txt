@@ -87,7 +87,7 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - Blob storage (data plane) (`blob`): 21 of 73 operations at L2 or above, 0 at L1
 - Cognitive Services accounts (control plane) (`cognitiveservices`): 15 of 99 operations at L2 or above, 0 at L1
 - Communication Services and Email Communication Services (control plane) (`communication`): 20 of 23 operations at L2 or above, 0 at L1
-- Azure virtual machines and managed disks (control plane) (`compute`): 0 of 38 operations at L2 or above, 22 at L1
+- Azure virtual machines and managed disks (control plane) (`compute`): 27 of 38 operations at L2 or above, 0 at L1
 - Consumption budgets (`consumption`): 0 of 29 operations at L2 or above, 4 at L1
 - Container Apps and managed environments (control plane) (`containerapps`): 25 of 46 operations at L2 or above, 1 at L1
 - Container Instances (`containerinstance`): 20 of 21 operations at L2 or above, 1 at L1

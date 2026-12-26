@@ -98,6 +98,7 @@ nav:
       - Container registries: services/registry.md
       - Logs, metrics and traces: services/telemetry.md
       - DNS and load balancers: services/networking.md
+      - Virtual machines and disks: services/virtual-machines.md
       - CloudFormation: services/cloudformation.md
       - ARM template deployments: services/arm-deployments.md
       - Model APIs: services/ai.md

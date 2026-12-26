@@ -9,6 +9,11 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Added
 
+- **Azure virtual machines and managed disks** behave (L2), with no machine started: power
+  states and instance view, disk attach and detach with `managedBy`, resize rules, delete
+  options, checks on the interfaces, disks and images referred to, sizes, list by location
+  and `attachDetachDataDisks`. Network interfaces and public IP addresses in use cannot be
+  deleted. See [Virtual machines](docs/services/virtual-machines.md).
 - **Amazon OpenSearch Service**: domains, access policies, tags and versions; with
   `--sidecars` or `MCLE_EXTERNAL_OPENSEARCH_URL` each domain's endpoint reaches a real
   OpenSearch through MCLE, judged under `--iam enforce`. See

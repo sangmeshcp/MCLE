@@ -12,8 +12,8 @@ This page cannot list everything that is missing:
 
 | Cloud | Services | Operations | L0 | L1 |
 |---|---|---|---|---|
-| AWS | 55 | 4393 | 3049 | 5 |
-| Azure | 44 | 2250 | 1440 | 84 |
+| AWS | 55 | 4400 | 3056 | 5 |
+| Azure | 44 | 2250 | 1435 | 62 |
 | Google Cloud | 41 | 2931 | 2294 | 81 |
 | Oracle Cloud | 30 | 506 | 1 | 8 |
 | IBM Cloud | 28 | 457 | 0 | 44 |
@@ -390,9 +390,7 @@ This page cannot list everything that is missing:
 
 ### Azure virtual machines and managed disks (control plane) (`azure/compute`)
 
-**L1** (22): `Disks_CreateOrUpdate`, `Disks_Delete`, `Disks_Get`, `Disks_List`, `Disks_ListByResourceGroup`, `Disks_Update`, `VirtualMachineExtensions_CreateOrUpdate`, `VirtualMachineExtensions_Delete`, `VirtualMachineExtensions_Get`, `VirtualMachineExtensions_List`, `VirtualMachineExtensions_Update`, `VirtualMachines_CreateOrUpdate`, `VirtualMachines_Deallocate`, `VirtualMachines_Delete`, `VirtualMachines_Get`, `VirtualMachines_InstanceView`, `VirtualMachines_List`, `VirtualMachines_ListAll`, `VirtualMachines_PowerOff`, `VirtualMachines_Restart`, `VirtualMachines_Start`, `VirtualMachines_Update`
-
-**L0** (16): `Disks_GrantAccess`, `Disks_RevokeAccess`, `VirtualMachines_AssessPatches`, `VirtualMachines_AttachDetachDataDisks`, `VirtualMachines_Capture`, `VirtualMachines_ConvertToManagedDisks`, `VirtualMachines_Generalize`, `VirtualMachines_InstallPatches`, `VirtualMachines_ListAvailableSizes`, `VirtualMachines_ListByLocation`, `VirtualMachines_PerformMaintenance`, `VirtualMachines_Reapply`, `VirtualMachines_Redeploy`, `VirtualMachines_Reimage`, `VirtualMachines_RetrieveBootDiagnosticsData`, `VirtualMachines_SimulateEviction`
+**L0** (11): `Disks_GrantAccess`, `Disks_RevokeAccess`, `VirtualMachines_AssessPatches`, `VirtualMachines_Capture`, `VirtualMachines_ConvertToManagedDisks`, `VirtualMachines_Generalize`, `VirtualMachines_InstallPatches`, `VirtualMachines_PerformMaintenance`, `VirtualMachines_Reimage`, `VirtualMachines_RetrieveBootDiagnosticsData`, `VirtualMachines_SimulateEviction`
 
 ### Consumption budgets (`azure/consumption`)
 

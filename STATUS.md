@@ -75,7 +75,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Blob storage (data plane)](#azure-blob) | T0 | custom | 73 | 52 | 0 | 21 | 0 | 73/73 |
 | azure | [Cognitive Services accounts (control plane)](#azure-cognitiveservices) | T2 | custom | 99 | 84 | 0 | 15 | 0 | 99/99 |
 | azure | [Communication Services and Email Communication Services (control plane)](#azure-communication) | T2 | custom | 23 | 3 | 0 | 20 | 0 | 23/23 |
-| azure | [Azure virtual machines and managed disks (control plane)](#azure-compute) | T1 | custom | 38 | 16 | 22 | 0 | 0 | 38/38 |
+| azure | [Azure virtual machines and managed disks (control plane)](#azure-compute) | T1 | custom | 38 | 11 | 0 | 27 | 0 | 38/38 |
 | azure | [Consumption budgets](#azure-consumption) | T2 | generic | 29 | 25 | 4 | 0 | 0 | 29/29 |
 | azure | [Container Apps and managed environments (control plane)](#azure-containerapps) | T1 | custom | 46 | 20 | 1 | 25 | 0 | 46/46 |
 | azure | [Container Instances](#azure-containerinstance) | T1 | custom | 21 | 0 | 1 | 20 | 0 | 21/21 |
@@ -5533,44 +5533,44 @@ Azure virtual machines and managed disks (control plane) — `mcle-svc-azure-com
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `Disks_CreateOrUpdate` | L1 | ✔ | `Microsoft.Compute/disks/write` | disk:Upsert | create | control |
-| `Disks_Delete` | L1 | ✔ | `Microsoft.Compute/disks/delete` | disk:Delete | delete | control |
-| `Disks_Get` | L1 | ✔ | `Microsoft.Compute/disks/read` | disk:Read | none | control |
+| `Disks_CreateOrUpdate` | L2 | ✔ | `Microsoft.Compute/disks/write` | disk:Upsert | create | control |
+| `Disks_Delete` | L2 | ✔ | `Microsoft.Compute/disks/delete` | disk:Delete | delete | control |
+| `Disks_Get` | L2 | ✔ | `Microsoft.Compute/disks/read` | disk:Read | none | control |
 | `Disks_GrantAccess` | L0 | — | `Microsoft.Compute/disks/beginGetAccess/action` | — | action | control |
-| `Disks_List` | L1 | ✔ | `Microsoft.Compute/disks/read` | disk:List | none | control |
-| `Disks_ListByResourceGroup` | L1 | ✔ | `Microsoft.Compute/disks/read` | disk:List | none | control |
+| `Disks_List` | L2 | ✔ | `Microsoft.Compute/disks/read` | disk:List | none | control |
+| `Disks_ListByResourceGroup` | L2 | ✔ | `Microsoft.Compute/disks/read` | disk:List | none | control |
 | `Disks_RevokeAccess` | L0 | — | `Microsoft.Compute/disks/endGetAccess/action` | — | action | control |
-| `Disks_Update` | L1 | ✔ | `Microsoft.Compute/disks/write` | disk:Update | update | control |
-| `VirtualMachineExtensions_CreateOrUpdate` | L1 | ✔ | `Microsoft.Compute/virtualMachines/extensions/write` | extension:Upsert | create | control |
-| `VirtualMachineExtensions_Delete` | L1 | ✔ | `Microsoft.Compute/virtualMachines/extensions/delete` | extension:Delete | delete | control |
-| `VirtualMachineExtensions_Get` | L1 | ✔ | `Microsoft.Compute/virtualMachines/extensions/read` | extension:Read | none | control |
-| `VirtualMachineExtensions_List` | L1 | ✔ | `Microsoft.Compute/virtualMachines/extensions/read` | extension:List | none | control |
-| `VirtualMachineExtensions_Update` | L1 | ✔ | `Microsoft.Compute/virtualMachines/extensions/write` | extension:Update | update | control |
+| `Disks_Update` | L2 | ✔ | `Microsoft.Compute/disks/write` | disk:Update | update | control |
+| `VirtualMachineExtensions_CreateOrUpdate` | L2 | ✔ | `Microsoft.Compute/virtualMachines/extensions/write` | extension:Upsert | create | control |
+| `VirtualMachineExtensions_Delete` | L2 | ✔ | `Microsoft.Compute/virtualMachines/extensions/delete` | extension:Delete | delete | control |
+| `VirtualMachineExtensions_Get` | L2 | ✔ | `Microsoft.Compute/virtualMachines/extensions/read` | extension:Read | none | control |
+| `VirtualMachineExtensions_List` | L2 | ✔ | `Microsoft.Compute/virtualMachines/extensions/read` | extension:List | none | control |
+| `VirtualMachineExtensions_Update` | L2 | ✔ | `Microsoft.Compute/virtualMachines/extensions/write` | extension:Update | update | control |
 | `VirtualMachines_AssessPatches` | L0 | — | `Microsoft.Compute/virtualMachines/assessPatches/action` | — | action | control |
-| `VirtualMachines_AttachDetachDataDisks` | L0 | — | `Microsoft.Compute/virtualMachines/attachDetachDataDisks/action` | — | action | control |
+| `VirtualMachines_AttachDetachDataDisks` | L2 | ✔ | `Microsoft.Compute/virtualMachines/attachDetachDataDisks/action` | custom | action | control |
 | `VirtualMachines_Capture` | L0 | — | `Microsoft.Compute/virtualMachines/capture/action` | — | action | control |
 | `VirtualMachines_ConvertToManagedDisks` | L0 | — | `Microsoft.Compute/virtualMachines/convertToManagedDisks/action` | — | action | control |
-| `VirtualMachines_CreateOrUpdate` | L1 | ✔ | `Microsoft.Compute/virtualMachines/write` | virtual_machine:Upsert | create | control |
-| `VirtualMachines_Deallocate` | L1 | ✔ | `Microsoft.Compute/virtualMachines/deallocate/action` | custom | action | control |
-| `VirtualMachines_Delete` | L1 | ✔ | `Microsoft.Compute/virtualMachines/delete` | virtual_machine:Delete | delete | control |
+| `VirtualMachines_CreateOrUpdate` | L2 | ✔ | `Microsoft.Compute/virtualMachines/write` | virtual_machine:Upsert | create | control |
+| `VirtualMachines_Deallocate` | L2 | ✔ | `Microsoft.Compute/virtualMachines/deallocate/action` | custom | action | control |
+| `VirtualMachines_Delete` | L2 | ✔ | `Microsoft.Compute/virtualMachines/delete` | virtual_machine:Delete | delete | control |
 | `VirtualMachines_Generalize` | L0 | — | `Microsoft.Compute/virtualMachines/generalize/action` | — | none | control |
-| `VirtualMachines_Get` | L1 | ✔ | `Microsoft.Compute/virtualMachines/read` | virtual_machine:Read | none | control |
+| `VirtualMachines_Get` | L2 | ✔ | `Microsoft.Compute/virtualMachines/read` | virtual_machine:Read | none | control |
 | `VirtualMachines_InstallPatches` | L0 | — | `Microsoft.Compute/virtualMachines/installPatches/action` | — | action | control |
-| `VirtualMachines_InstanceView` | L1 | ✔ | `Microsoft.Compute/virtualMachines/instanceView/read` | custom | none | control |
-| `VirtualMachines_List` | L1 | ✔ | `Microsoft.Compute/virtualMachines/read` | virtual_machine:List | none | control |
-| `VirtualMachines_ListAll` | L1 | ✔ | `Microsoft.Compute/virtualMachines/read` | virtual_machine:List | none | control |
-| `VirtualMachines_ListAvailableSizes` | L0 | — | `Microsoft.Compute/virtualMachines/vmSizes/read` | — | none | control |
-| `VirtualMachines_ListByLocation` | L0 | — | `Microsoft.Compute/locations/virtualMachines/read` | — | none | control |
+| `VirtualMachines_InstanceView` | L2 | ✔ | `Microsoft.Compute/virtualMachines/instanceView/read` | custom | none | control |
+| `VirtualMachines_List` | L2 | ✔ | `Microsoft.Compute/virtualMachines/read` | virtual_machine:List | none | control |
+| `VirtualMachines_ListAll` | L2 | ✔ | `Microsoft.Compute/virtualMachines/read` | virtual_machine:List | none | control |
+| `VirtualMachines_ListAvailableSizes` | L2 | ✔ | `Microsoft.Compute/virtualMachines/vmSizes/read` | custom | none | control |
+| `VirtualMachines_ListByLocation` | L2 | ✔ | `Microsoft.Compute/locations/virtualMachines/read` | custom | none | control |
 | `VirtualMachines_PerformMaintenance` | L0 | — | `Microsoft.Compute/virtualMachines/performMaintenance/action` | — | action | control |
-| `VirtualMachines_PowerOff` | L1 | ✔ | `Microsoft.Compute/virtualMachines/powerOff/action` | custom | action | control |
-| `VirtualMachines_Reapply` | L0 | — | `Microsoft.Compute/virtualMachines/reapply/action` | — | action | control |
-| `VirtualMachines_Redeploy` | L0 | — | `Microsoft.Compute/virtualMachines/redeploy/action` | — | action | control |
+| `VirtualMachines_PowerOff` | L2 | ✔ | `Microsoft.Compute/virtualMachines/powerOff/action` | custom | action | control |
+| `VirtualMachines_Reapply` | L2 | ✔ | `Microsoft.Compute/virtualMachines/reapply/action` | custom | action | control |
+| `VirtualMachines_Redeploy` | L2 | ✔ | `Microsoft.Compute/virtualMachines/redeploy/action` | custom | action | control |
 | `VirtualMachines_Reimage` | L0 | — | `Microsoft.Compute/virtualMachines/reimage/action` | — | action | control |
-| `VirtualMachines_Restart` | L1 | ✔ | `Microsoft.Compute/virtualMachines/restart/action` | custom | action | control |
+| `VirtualMachines_Restart` | L2 | ✔ | `Microsoft.Compute/virtualMachines/restart/action` | custom | action | control |
 | `VirtualMachines_RetrieveBootDiagnosticsData` | L0 | — | `Microsoft.Compute/virtualMachines/retrieveBootDiagnosticsData/action` | — | none | control |
 | `VirtualMachines_SimulateEviction` | L0 | — | `Microsoft.Compute/virtualMachines/simulateEviction/action` | — | none | control |
-| `VirtualMachines_Start` | L1 | ✔ | `Microsoft.Compute/virtualMachines/start/action` | custom | action | control |
-| `VirtualMachines_Update` | L1 | ✔ | `Microsoft.Compute/virtualMachines/write` | virtual_machine:Update | update | control |
+| `VirtualMachines_Start` | L2 | ✔ | `Microsoft.Compute/virtualMachines/start/action` | custom | action | control |
+| `VirtualMachines_Update` | L2 | ✔ | `Microsoft.Compute/virtualMachines/write` | virtual_machine:Update | update | control |
 
 ### azure-consumption
 

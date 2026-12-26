@@ -99,3 +99,5 @@ google-genai==1.47.0
 google-cloud-bigtable==2.27.0
 google-cloud-spanner==3.50.0
 kubernetes==31.0.0
+azure-mgmt-compute==37.0.1
+azure-mgmt-network==29.0.0
