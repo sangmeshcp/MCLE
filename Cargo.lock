@@ -4723,6 +4723,7 @@ dependencies = [
  "base64 0.22.1",
  "bytes",
  "mcle-cloud-oci",
+ "mcle-engine-pubsub",
  "mcle-engine-registry",
  "mcle-runtime",
  "mcle-sdk",
