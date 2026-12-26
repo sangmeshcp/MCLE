@@ -5,5 +5,10 @@ python3 run_as.py service python3 service.py &
 service=$!
 python3 run_as.py worker python3 worker.py &
 worker=$!
-trap 'kill "$service" "$worker" 2>/dev/null || true' EXIT
+dispatcher=
+if [ -f dispatcher.py ]; then
+  python3 run_as.py dispatcher python3 dispatcher.py &
+  dispatcher=$!
+fi
+trap 'kill "$service" "$worker" $dispatcher 2>/dev/null || true' EXIT
 python3 check.py
