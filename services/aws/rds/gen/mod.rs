@@ -338,6 +338,43 @@ const PERMISSIONS_4: &[Permission] = &[
         context: &[("iam:PassedToService", "rds.amazonaws.com")],
     },
 ];
+const PERMISSIONS_5: &[Permission] = &[
+    Permission {
+        action: IamAction("rds:RestoreDBClusterFromSnapshot"),
+        resource: "cluster:{DBClusterIdentifier}",
+        check: Check::Always,
+        context: &[],
+    },
+    Permission {
+        action: IamAction("iam:PassRole"),
+        resource: "arn:aws:iam::{account}:role/{DomainIAMRoleName}",
+        check: Check::IfSent,
+        context: &[("iam:PassedToService", "rds.amazonaws.com")],
+    },
+];
+const PERMISSIONS_6: &[Permission] = &[
+    Permission {
+        action: IamAction("rds:RestoreDBInstanceFromDBSnapshot"),
+        resource: "db:{DBInstanceIdentifier}",
+        check: Check::Always,
+        context: &[],
+    },
+    Permission {
+        action: IamAction("iam:PassRole"),
+        resource: "arn:aws:iam::{account}:role/{DomainIAMRoleName}",
+        check: Check::IfSent,
+        context: &[("iam:PassedToService", "rds.amazonaws.com")],
+    },
+    Permission {
+        action: IamAction("iam:PassRole"),
+        resource: TEMPLATE_654FBC7E067C3861,
+        check: Check::IfSent,
+        context: &[
+            ("iam:PassedToService", "ec2.amazonaws.com"),
+            ("mcle:instance-profile", "true"),
+        ],
+    },
+];
 pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "AddDBClusterToDBClusterGroup",
@@ -462,8 +499,10 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "CopyDBClusterParameterGroup",
         iam_action: IamAction("rds:CopyDBClusterParameterGroup"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template(
+            "cluster-pg:{TargetDBClusterParameterGroupIdentifier}",
+        ),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -474,8 +513,10 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "CopyDBClusterSnapshot",
         iam_action: IamAction("rds:CopyDBClusterSnapshot"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template(
+            "cluster-snapshot:{TargetDBClusterSnapshotIdentifier}",
+        ),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -486,8 +527,8 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "CopyDBParameterGroup",
         iam_action: IamAction("rds:CopyDBParameterGroup"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("pg:{TargetDBParameterGroupIdentifier}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -498,8 +539,8 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "CopyDBSnapshot",
         iam_action: IamAction("rds:CopyDBSnapshot"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("snapshot:{TargetDBSnapshotIdentifier}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1651,7 +1692,7 @@ pub static OPS: [OpMeta; 193] = [
         name: "DescribeEvents",
         iam_action: IamAction("rds:DescribeEvents"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1723,7 +1764,7 @@ pub static OPS: [OpMeta; 193] = [
         name: "DescribeOrderableDBInstanceOptions",
         iam_action: IamAction("rds:DescribeOrderableDBInstanceOptions"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -2214,8 +2255,8 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "PromoteReadReplica",
         iam_action: IamAction("rds:PromoteReadReplica"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("db:{DBInstanceIdentifier}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -2250,8 +2291,8 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "RebootDBCluster",
         iam_action: IamAction("rds:RebootDBCluster"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("cluster:{DBClusterIdentifier}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -2406,14 +2447,14 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "RestoreDBClusterFromSnapshot",
         iam_action: IamAction("rds:RestoreDBClusterFromSnapshot"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("cluster:{DBClusterIdentifier}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
-        permissions: &[],
+        permissions: PERMISSIONS_5,
     },
     OpMeta {
         name: "RestoreDBClusterGroupFromSnapshot",
@@ -2454,14 +2495,14 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "RestoreDBInstanceFromDBSnapshot",
         iam_action: IamAction("rds:RestoreDBInstanceFromDBSnapshot"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("db:{DBInstanceIdentifier}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
-        permissions: &[],
+        permissions: PERMISSIONS_6,
     },
     OpMeta {
         name: "RestoreDBInstanceFromS3",
@@ -3436,5 +3477,5 @@ pub static ROUTES: RouteTable = RouteTable {
 };
 
 pub static CRUD_RESOURCES: [CrudResource; 1] = [
-    CrudResource { type_name: "db", hints: &[("arn_output", "DBInstanceArn"), ("arn_template", "arn:{partition}:rds:{region}:{account}:db:{name}"), ("display", "RDS"), ("id_field", "DBInstanceArn"), ("name_output", ""), ("xml.item.AssociatedRoles", "DBInstanceRole"), ("xml.item.AvailabilityZones", "AvailabilityZone"), ("xml.item.DBClusterMembers", "DBClusterMember"), ("xml.item.DBClusterOptionGroupMemberships", "DBClusterOptionGroup"), ("xml.item.DBClusterParameterGroups", "DBClusterParameterGroup"), ("xml.item.DBClusterSnapshots", "DBClusterSnapshot"), ("xml.item.DBClusters", "DBCluster"), ("xml.item.DBEngineVersions", "DBEngineVersion"), ("xml.item.DBInstanceAutomatedBackupsReplications", "DBInstanceAutomatedBackupsReplication"), ("xml.item.DBInstances", "DBInstance"), ("xml.item.DBParameterGroups", "DBParameterGroup"), ("xml.item.DBSecurityGroups", "DBSecurityGroup"), ("xml.item.DBSnapshots", "DBSnapshot"), ("xml.item.DBSubnetGroups", "DBSubnetGroup"), ("xml.item.DomainMemberships", "DomainMembership"), ("xml.item.OptionGroupMemberships", "OptionGroupMembership"), ("xml.item.Parameters", "Parameter"), ("xml.item.ProcessorFeatures", "ProcessorFeature"), ("xml.item.ReadReplicaDBClusterIdentifiers", "ReadReplicaDBClusterIdentifier"), ("xml.item.ReadReplicaDBInstanceIdentifiers", "ReadReplicaDBInstanceIdentifier"), ("xml.item.ReadReplicaIdentifiers", "ReadReplicaIdentifier"), ("xml.item.StatusInfos", "DBInstanceStatusInfo"), ("xml.item.Subnets", "Subnet"), ("xml.item.SupportedCharacterSets", "CharacterSet"), ("xml.item.SupportedNcharCharacterSets", "CharacterSet"), ("xml.item.SupportedTimezones", "Timezone"), ("xml.item.TagList", "Tag"), ("xml.item.ValidUpgradeTarget", "UpgradeTarget"), ("xml.item.VpcSecurityGroups", "VpcSecurityGroupMembership"), ("xml.ns", "http://rds.amazonaws.com/doc/2014-10-31/"), ("xml_ops", "AddTagsToResource,CreateDBCluster,CreateDBClusterParameterGroup,CreateDBClusterSnapshot,CreateDBInstance,CreateDBInstanceReadReplica,CreateDBParameterGroup,CreateDBSnapshot,CreateDBSubnetGroup,DeleteDBCluster,DeleteDBClusterParameterGroup,DeleteDBClusterSnapshot,DeleteDBInstance,DeleteDBParameterGroup,DeleteDBSnapshot,DeleteDBSubnetGroup,DescribeDBClusterParameterGroups,DescribeDBClusterParameters,DescribeDBClusterSnapshots,DescribeDBClusters,DescribeDBEngineVersions,DescribeDBInstances,DescribeDBParameterGroups,DescribeDBParameters,DescribeDBSnapshots,DescribeDBSubnetGroups,FailoverDBCluster,ListTagsForResource,ModifyDBCluster,ModifyDBClusterParameterGroup,ModifyDBInstance,ModifyDBParameterGroup,ModifyDBSubnetGroup,RebootDBInstance,RemoveTagsFromResource,ResetDBClusterParameterGroup,ResetDBParameterGroup,StartDBCluster,StartDBInstance,StopDBCluster,StopDBInstance")] },
+    CrudResource { type_name: "db", hints: &[("arn_output", "DBInstanceArn"), ("arn_template", "arn:{partition}:rds:{region}:{account}:db:{name}"), ("display", "RDS"), ("id_field", "DBInstanceArn"), ("name_output", ""), ("xml.item.AssociatedRoles", "DBInstanceRole"), ("xml.item.AvailabilityZones", "AvailabilityZone"), ("xml.item.AvailableAdditionalStorageVolumesOptions", "AvailableAdditionalStorageVolumesOption"), ("xml.item.AvailableProcessorFeatures", "AvailableProcessorFeature"), ("xml.item.DBClusterMembers", "DBClusterMember"), ("xml.item.DBClusterOptionGroupMemberships", "DBClusterOptionGroup"), ("xml.item.DBClusterParameterGroups", "DBClusterParameterGroup"), ("xml.item.DBClusterSnapshots", "DBClusterSnapshot"), ("xml.item.DBClusters", "DBCluster"), ("xml.item.DBEngineVersions", "DBEngineVersion"), ("xml.item.DBInstanceAutomatedBackupsReplications", "DBInstanceAutomatedBackupsReplication"), ("xml.item.DBInstances", "DBInstance"), ("xml.item.DBParameterGroups", "DBParameterGroup"), ("xml.item.DBSecurityGroups", "DBSecurityGroup"), ("xml.item.DBSnapshots", "DBSnapshot"), ("xml.item.DBSubnetGroups", "DBSubnetGroup"), ("xml.item.DomainMemberships", "DomainMembership"), ("xml.item.EventCategories", "EventCategory"), ("xml.item.Events", "Event"), ("xml.item.OptionGroupMemberships", "OptionGroupMembership"), ("xml.item.OrderableDBInstanceOptions", "OrderableDBInstanceOption"), ("xml.item.Parameters", "Parameter"), ("xml.item.ProcessorFeatures", "ProcessorFeature"), ("xml.item.ReadReplicaDBClusterIdentifiers", "ReadReplicaDBClusterIdentifier"), ("xml.item.ReadReplicaDBInstanceIdentifiers", "ReadReplicaDBInstanceIdentifier"), ("xml.item.ReadReplicaIdentifiers", "ReadReplicaIdentifier"), ("xml.item.StatusInfos", "DBInstanceStatusInfo"), ("xml.item.Subnets", "Subnet"), ("xml.item.SupportedCharacterSets", "CharacterSet"), ("xml.item.SupportedNcharCharacterSets", "CharacterSet"), ("xml.item.SupportedTimezones", "Timezone"), ("xml.item.TagList", "Tag"), ("xml.item.ValidUpgradeTarget", "UpgradeTarget"), ("xml.item.VpcSecurityGroups", "VpcSecurityGroupMembership"), ("xml.ns", "http://rds.amazonaws.com/doc/2014-10-31/"), ("xml_ops", "AddTagsToResource,CopyDBClusterParameterGroup,CopyDBClusterSnapshot,CopyDBParameterGroup,CopyDBSnapshot,CreateDBCluster,CreateDBClusterParameterGroup,CreateDBClusterSnapshot,CreateDBInstance,CreateDBInstanceReadReplica,CreateDBParameterGroup,CreateDBSnapshot,CreateDBSubnetGroup,DeleteDBCluster,DeleteDBClusterParameterGroup,DeleteDBClusterSnapshot,DeleteDBInstance,DeleteDBParameterGroup,DeleteDBSnapshot,DeleteDBSubnetGroup,DescribeDBClusterParameterGroups,DescribeDBClusterParameters,DescribeDBClusterSnapshots,DescribeDBClusters,DescribeDBEngineVersions,DescribeDBInstances,DescribeDBParameterGroups,DescribeDBParameters,DescribeDBSnapshots,DescribeDBSubnetGroups,DescribeEvents,DescribeOrderableDBInstanceOptions,FailoverDBCluster,ListTagsForResource,ModifyDBCluster,ModifyDBClusterParameterGroup,ModifyDBInstance,ModifyDBParameterGroup,ModifyDBSubnetGroup,PromoteReadReplica,RebootDBCluster,RebootDBInstance,RemoveTagsFromResource,ResetDBClusterParameterGroup,ResetDBParameterGroup,RestoreDBClusterFromSnapshot,RestoreDBInstanceFromDBSnapshot,StartDBCluster,StartDBInstance,StopDBCluster,StopDBInstance")] },
 ];

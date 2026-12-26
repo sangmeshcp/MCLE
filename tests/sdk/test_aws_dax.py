@@ -1,10 +1,16 @@
 # verifies(L2): aws/dax: CreateSubnetGroup, DescribeSubnetGroups, UpdateSubnetGroup, DeleteSubnetGroup
 # verifies(L2): aws/dax: CreateParameterGroup, DescribeParameterGroups, UpdateParameterGroup, DeleteParameterGroup, DescribeParameters, DescribeDefaultParameters
 # verifies(L2): aws/dax: CreateCluster, DescribeClusters, UpdateCluster, DeleteCluster, IncreaseReplicationFactor, DecreaseReplicationFactor, RebootNode
-# verifies(L2): aws/dax: TagResource, UntagResource, ListTags
+# verifies(L2): aws/dax: TagResource, UntagResource, ListTags, DescribeEvents
+import contextlib
+import datetime
+import json
+
 import boto3
 import pytest
 from botocore.exceptions import ClientError
+
+from conftest import start
 
 ROLE = "arn:aws:iam::000000000000:role/dax"
 
@@ -109,3 +115,36 @@ def test_tags(dax):
     assert dax.list_tags(ResourceName=arn)["Tags"] == [{"Key": "team", "Value": "a"}]
     assert code(dax.list_tags, ResourceName=arn + "-missing") == "ClusterNotFoundFault"
     assert code(dax.list_tags, ResourceName="not-an-arn") == "InvalidARNFault"
+
+
+def test_events(dax):
+    dax.create_parameter_group(ParameterGroupName="pg1")
+    dax.update_parameter_group(ParameterGroupName="pg1", ParameterNameValues=[
+        {"ParameterName": "query-ttl-millis", "ParameterValue": "1000"}])
+    events = dax.describe_events()["Events"]
+    assert [(e["SourceName"], e["SourceType"], e["Message"]) for e in events] == [
+        ("pg1", "PARAMETER_GROUP", "Parameter group created."),
+        ("pg1", "PARAMETER_GROUP", "Parameter group updated.")]
+    assert isinstance(events[0]["Date"], datetime.datetime)
+    assert dax.describe_events(SourceType="CLUSTER")["Events"] == []
+    past = datetime.datetime(2000, 1, 1, tzinfo=datetime.timezone.utc)
+    assert dax.describe_events(EndTime=past)["Events"] == []
+    assert code(dax.describe_events, SourceName="pg1") == "InvalidParameterValueException"
+
+
+def test_events_access():
+    with contextlib.contextmanager(start)({"MCLE_IAM": "enforce"}) as url:
+        def client(name, key="test", secret="x"):
+            return boto3.client(name, endpoint_url=url, region_name="us-east-1",
+                                aws_access_key_id=key, aws_secret_access_key=secret)
+
+        iam = client("iam")
+        keys = {}
+        for user, action in (("reader", "dax:DescribeEvents"), ("other", "dax:DescribeClusters")):
+            iam.create_user(UserName=user)
+            iam.put_user_policy(UserName=user, PolicyName="p", PolicyDocument=json.dumps({
+                "Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Action": action, "Resource": "*"}]}))
+            key = iam.create_access_key(UserName=user)["AccessKey"]
+            keys[user] = client("dax", key["AccessKeyId"], key["SecretAccessKey"])
+        assert keys["reader"].describe_events()["Events"] == []
+        assert code(keys["other"].describe_events) in ("AccessDeniedException", "AccessDenied")

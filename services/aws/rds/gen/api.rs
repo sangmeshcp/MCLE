@@ -85,29 +85,29 @@ pub trait Api: Send + Sync {
     async fn copy_db_cluster_parameter_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CopyDBClusterParameterGroupMessage>,
+    ) -> Result<CopyDBClusterParameterGroupResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn copy_db_cluster_snapshot(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CopyDBClusterSnapshotMessage>,
+    ) -> Result<CopyDBClusterSnapshotResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn copy_db_parameter_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CopyDBParameterGroupMessage>,
+    ) -> Result<CopyDBParameterGroupResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn copy_db_snapshot(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CopyDBSnapshotMessage>,
+    ) -> Result<CopyDBSnapshotResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn copy_option_group(
@@ -778,8 +778,8 @@ pub trait Api: Send + Sync {
     async fn describe_events(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeEventsMessage>,
+    ) -> Result<EventsMessage, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_export_tasks(
@@ -820,8 +820,8 @@ pub trait Api: Send + Sync {
     async fn describe_orderable_db_instance_options(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeOrderableDBInstanceOptionsMessage>,
+    ) -> Result<OrderableDBInstanceOptionsMessage, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_pending_maintenance_actions(
@@ -1107,8 +1107,8 @@ pub trait Api: Send + Sync {
     async fn promote_read_replica(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PromoteReadReplicaMessage>,
+    ) -> Result<PromoteReadReplicaResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn promote_read_replica_db_cluster(
@@ -1128,8 +1128,8 @@ pub trait Api: Send + Sync {
     async fn reboot_db_cluster(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RebootDBClusterMessage>,
+    ) -> Result<RebootDBClusterResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn reboot_db_instance(
@@ -1219,8 +1219,8 @@ pub trait Api: Send + Sync {
     async fn restore_db_cluster_from_snapshot(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RestoreDBClusterFromSnapshotMessage>,
+    ) -> Result<RestoreDBClusterFromSnapshotResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn restore_db_cluster_group_from_snapshot(
@@ -1247,8 +1247,8 @@ pub trait Api: Send + Sync {
     async fn restore_db_instance_from_db_snapshot(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RestoreDBInstanceFromDBSnapshotMessage>,
+    ) -> Result<RestoreDBInstanceFromDBSnapshotResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn restore_db_instance_from_s3(
@@ -1458,28 +1458,28 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::COPY_DB_CLUSTER_PARAMETER_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CopyDBClusterParameterGroupMessage = decode(&input.body)?;
             encode(
                 api.copy_db_cluster_parameter_group(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::COPY_DB_CLUSTER_SNAPSHOT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CopyDBClusterSnapshotMessage = decode(&input.body)?;
             encode(
                 api.copy_db_cluster_snapshot(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::COPY_DB_PARAMETER_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CopyDBParameterGroupMessage = decode(&input.body)?;
             encode(
                 api.copy_db_parameter_group(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::COPY_DB_SNAPSHOT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CopyDBSnapshotMessage = decode(&input.body)?;
             encode(
                 api.copy_db_snapshot(ctx, Request { body, raw: input })
                     .await?,
@@ -2148,7 +2148,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_EVENTS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeEventsMessage = decode(&input.body)?;
             encode(
                 api.describe_events(ctx, Request { body, raw: input })
                     .await?,
@@ -2190,7 +2190,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_ORDERABLE_DB_INSTANCE_OPTIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeOrderableDBInstanceOptionsMessage = decode(&input.body)?;
             encode(
                 api.describe_orderable_db_instance_options(ctx, Request { body, raw: input })
                     .await?,
@@ -2477,7 +2477,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROMOTE_READ_REPLICA => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PromoteReadReplicaMessage = decode(&input.body)?;
             encode(
                 api.promote_read_replica(ctx, Request { body, raw: input })
                     .await?,
@@ -2498,7 +2498,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::REBOOT_DB_CLUSTER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RebootDBClusterMessage = decode(&input.body)?;
             encode(
                 api.reboot_db_cluster(ctx, Request { body, raw: input })
                     .await?,
@@ -2589,7 +2589,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::RESTORE_DB_CLUSTER_FROM_SNAPSHOT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RestoreDBClusterFromSnapshotMessage = decode(&input.body)?;
             encode(
                 api.restore_db_cluster_from_snapshot(ctx, Request { body, raw: input })
                     .await?,
@@ -2617,7 +2617,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::RESTORE_DB_INSTANCE_FROM_DB_SNAPSHOT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RestoreDBInstanceFromDBSnapshotMessage = decode(&input.body)?;
             encode(
                 api.restore_db_instance_from_db_snapshot(ctx, Request { body, raw: input })
                     .await?,

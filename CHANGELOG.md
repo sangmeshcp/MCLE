@@ -13,6 +13,9 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Added
 
+- **Amazon RDS and DAX**: events, orderable instance options, snapshot and parameter group
+  copies, restore from a snapshot (settings only, no data), cluster reboot and read replica
+  promotion (L2).
 - **Amazon ECS**: capacity providers, cluster settings updates and `ListClusters`, task
   definition families and deletion, and `UntagResource`. Tags now work on task definitions,
   services and capacity providers too (L2).

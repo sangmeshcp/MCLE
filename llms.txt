@@ -34,7 +34,7 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - CloudWatch (`cloudwatch`): 15 of 59 operations at L2 or above, 0 at L1
 - Cognito identity pools (`cognitoidentity`): 9 of 23 operations at L2 or above, 0 at L1
 - Cognito user pools (`cognitoidp`): 69 of 169 operations at L2 or above, 0 at L1
-- DynamoDB Accelerator (`dax`): 20 of 21 operations at L2 or above, 1 at L1
+- DynamoDB Accelerator (`dax`): 21 of 21 operations at L2 or above, 0 at L1
 - DynamoDB (`dynamodb`): 22 of 62 operations at L2 or above, 0 at L1
 - DynamoDB Streams (`dynamodbstreams`): 4 of 4 operations at L2 or above, 0 at L1
 - EC2 (`ec2`): 76 of 869 operations at L2 or above, 0 at L1
@@ -59,7 +59,7 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - OpenSearch Service domain endpoints (`opensearchdata`): 7 of 7 operations at L2 or above, 0 at L1
 - Organizations (`organizations`): 37 of 64 operations at L2 or above, 0 at L1
 - EventBridge Pipes (`pipes`): 10 of 10 operations at L2 or above, 0 at L1
-- RDS (`rds`): 39 of 193 operations at L2 or above, 2 at L1
+- RDS (`rds`): 49 of 193 operations at L2 or above, 2 at L1
 - Route 53 (`route53`): 10 of 83 operations at L2 or above, 0 at L1
 - S3 (`s3`): 69 of 115 operations at L2 or above, 0 at L1
 - S3 Control (`s3control`): 3 of 97 operations at L2 or above, 0 at L1

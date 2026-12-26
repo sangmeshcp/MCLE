@@ -75,6 +75,58 @@ pub struct AvailabilityZone {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct AvailableAdditionalStorageVolumesOption {
+    #[serde(rename = "MaxIops", skip_serializing_if = "Option::is_none")]
+    pub max_iops: Option<i64>,
+    #[serde(rename = "MaxIopsPerGib", skip_serializing_if = "Option::is_none")]
+    pub max_iops_per_gib: Option<f64>,
+    #[serde(rename = "MaxStorageSize", skip_serializing_if = "Option::is_none")]
+    pub max_storage_size: Option<i64>,
+    #[serde(
+        rename = "MaxStorageThroughput",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_storage_throughput: Option<i64>,
+    #[serde(rename = "MinIops", skip_serializing_if = "Option::is_none")]
+    pub min_iops: Option<i64>,
+    #[serde(rename = "MinIopsPerGib", skip_serializing_if = "Option::is_none")]
+    pub min_iops_per_gib: Option<f64>,
+    #[serde(rename = "MinStorageSize", skip_serializing_if = "Option::is_none")]
+    pub min_storage_size: Option<i64>,
+    #[serde(
+        rename = "MinStorageThroughput",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub min_storage_throughput: Option<i64>,
+    #[serde(rename = "StorageType", skip_serializing_if = "Option::is_none")]
+    pub storage_type: Option<String>,
+    #[serde(rename = "SupportsIops", skip_serializing_if = "Option::is_none")]
+    pub supports_iops: Option<bool>,
+    #[serde(
+        rename = "SupportsStorageAutoscaling",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub supports_storage_autoscaling: Option<bool>,
+    #[serde(
+        rename = "SupportsStorageThroughput",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub supports_storage_throughput: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AvailableProcessorFeature {
+    #[serde(rename = "AllowedValues", skip_serializing_if = "Option::is_none")]
+    pub allowed_values: Option<String>,
+    #[serde(rename = "DefaultValue", skip_serializing_if = "Option::is_none")]
+    pub default_value: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct CertificateDetails {
     #[serde(rename = "CAIdentifier", skip_serializing_if = "Option::is_none")]
     pub ca_identifier: Option<String>,
@@ -153,6 +205,145 @@ pub struct ClusterPendingModifiedValues {
         skip_serializing_if = "Option::is_none"
     )]
     pub vpc_networking_enabled: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CopyDBClusterParameterGroupMessage {
+    #[serde(
+        rename = "SourceDBClusterParameterGroupIdentifier",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub source_db_cluster_parameter_group_identifier: Option<String>,
+    #[serde(rename = "Tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<Tag>>,
+    #[serde(
+        rename = "TargetDBClusterParameterGroupDescription",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub target_db_cluster_parameter_group_description: Option<String>,
+    #[serde(
+        rename = "TargetDBClusterParameterGroupIdentifier",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub target_db_cluster_parameter_group_identifier: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CopyDBClusterParameterGroupResult {
+    #[serde(
+        rename = "DBClusterParameterGroup",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub db_cluster_parameter_group: Option<Box<DBClusterParameterGroup>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CopyDBClusterSnapshotMessage {
+    #[serde(rename = "CopyTags", skip_serializing_if = "Option::is_none")]
+    pub copy_tags: Option<bool>,
+    #[serde(rename = "KmsKeyId", skip_serializing_if = "Option::is_none")]
+    pub kms_key_id: Option<String>,
+    #[serde(rename = "PreSignedUrl", skip_serializing_if = "Option::is_none")]
+    pub pre_signed_url: Option<String>,
+    #[serde(
+        rename = "SourceDBClusterSnapshotIdentifier",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub source_db_cluster_snapshot_identifier: Option<String>,
+    #[serde(rename = "Tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<Tag>>,
+    #[serde(
+        rename = "TargetDBClusterSnapshotIdentifier",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub target_db_cluster_snapshot_identifier: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CopyDBClusterSnapshotResult {
+    #[serde(rename = "DBClusterSnapshot", skip_serializing_if = "Option::is_none")]
+    pub db_cluster_snapshot: Option<Box<DBClusterSnapshot>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CopyDBParameterGroupMessage {
+    #[serde(
+        rename = "SourceDBParameterGroupIdentifier",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub source_db_parameter_group_identifier: Option<String>,
+    #[serde(rename = "Tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<Tag>>,
+    #[serde(
+        rename = "TargetDBParameterGroupDescription",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub target_db_parameter_group_description: Option<String>,
+    #[serde(
+        rename = "TargetDBParameterGroupIdentifier",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub target_db_parameter_group_identifier: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CopyDBParameterGroupResult {
+    #[serde(rename = "DBParameterGroup", skip_serializing_if = "Option::is_none")]
+    pub db_parameter_group: Option<Box<DBParameterGroup>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CopyDBSnapshotMessage {
+    #[serde(rename = "CopyOptionGroup", skip_serializing_if = "Option::is_none")]
+    pub copy_option_group: Option<bool>,
+    #[serde(rename = "CopyTags", skip_serializing_if = "Option::is_none")]
+    pub copy_tags: Option<bool>,
+    #[serde(rename = "KmsKeyId", skip_serializing_if = "Option::is_none")]
+    pub kms_key_id: Option<String>,
+    #[serde(rename = "OptionGroupName", skip_serializing_if = "Option::is_none")]
+    pub option_group_name: Option<String>,
+    #[serde(rename = "PreSignedUrl", skip_serializing_if = "Option::is_none")]
+    pub pre_signed_url: Option<String>,
+    #[serde(
+        rename = "SnapshotAvailabilityZone",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub snapshot_availability_zone: Option<String>,
+    #[serde(rename = "SnapshotTarget", skip_serializing_if = "Option::is_none")]
+    pub snapshot_target: Option<String>,
+    #[serde(
+        rename = "SourceDBSnapshotIdentifier",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub source_db_snapshot_identifier: Option<String>,
+    #[serde(rename = "TagSpecifications", skip_serializing_if = "Option::is_none")]
+    pub tag_specifications: Option<Vec<TagSpecification>>,
+    #[serde(rename = "Tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<Tag>>,
+    #[serde(
+        rename = "TargetCustomAvailabilityZone",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub target_custom_availability_zone: Option<String>,
+    #[serde(
+        rename = "TargetDBSnapshotIdentifier",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub target_db_snapshot_identifier: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CopyDBSnapshotResult {
+    #[serde(rename = "DBSnapshot", skip_serializing_if = "Option::is_none")]
+    pub db_snapshot: Option<Box<DBSnapshot>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -2267,6 +2458,23 @@ pub struct DBSubnetGroupMessage {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DataGroupRestoreConfiguration {
+    #[serde(
+        rename = "AdditionalEncryptionContext",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub additional_encryption_context: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(
+        rename = "DataGroupIdentifier",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub data_group_identifier: Option<String>,
+    #[serde(rename = "KmsKeyId", skip_serializing_if = "Option::is_none")]
+    pub kms_key_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DeleteDBClusterMessage {
     #[serde(
         rename = "DBClusterIdentifier",
@@ -2598,6 +2806,55 @@ pub struct DescribeDBSubnetGroupsMessage {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DescribeEventsMessage {
+    #[serde(rename = "Duration", skip_serializing_if = "Option::is_none")]
+    pub duration: Option<i64>,
+    #[serde(rename = "EndTime", skip_serializing_if = "Option::is_none")]
+    pub end_time: Option<serde_json::Value>,
+    #[serde(rename = "EventCategories", skip_serializing_if = "Option::is_none")]
+    pub event_categories: Option<Vec<String>>,
+    #[serde(rename = "Filters", skip_serializing_if = "Option::is_none")]
+    pub filters: Option<Vec<Filter>>,
+    #[serde(rename = "Marker", skip_serializing_if = "Option::is_none")]
+    pub marker: Option<String>,
+    #[serde(rename = "MaxRecords", skip_serializing_if = "Option::is_none")]
+    pub max_records: Option<i64>,
+    #[serde(rename = "SourceIdentifier", skip_serializing_if = "Option::is_none")]
+    pub source_identifier: Option<String>,
+    #[serde(rename = "SourceType", skip_serializing_if = "Option::is_none")]
+    pub source_type: Option<String>,
+    #[serde(rename = "StartTime", skip_serializing_if = "Option::is_none")]
+    pub start_time: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeOrderableDBInstanceOptionsMessage {
+    #[serde(
+        rename = "AvailabilityZoneGroup",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub availability_zone_group: Option<String>,
+    #[serde(rename = "DBInstanceClass", skip_serializing_if = "Option::is_none")]
+    pub db_instance_class: Option<String>,
+    #[serde(rename = "Engine", skip_serializing_if = "Option::is_none")]
+    pub engine: Option<String>,
+    #[serde(rename = "EngineVersion", skip_serializing_if = "Option::is_none")]
+    pub engine_version: Option<String>,
+    #[serde(rename = "Filters", skip_serializing_if = "Option::is_none")]
+    pub filters: Option<Vec<Filter>>,
+    #[serde(rename = "LicenseModel", skip_serializing_if = "Option::is_none")]
+    pub license_model: Option<String>,
+    #[serde(rename = "Marker", skip_serializing_if = "Option::is_none")]
+    pub marker: Option<String>,
+    #[serde(rename = "MaxRecords", skip_serializing_if = "Option::is_none")]
+    pub max_records: Option<i64>,
+    #[serde(rename = "Vpc", skip_serializing_if = "Option::is_none")]
+    pub vpc: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DomainMembership {
     #[serde(rename = "AuthSecretArn", skip_serializing_if = "Option::is_none")]
     pub auth_secret_arn: Option<String>,
@@ -2624,6 +2881,32 @@ pub struct Endpoint {
     pub hosted_zone_id: Option<String>,
     #[serde(rename = "Port", skip_serializing_if = "Option::is_none")]
     pub port: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Event {
+    #[serde(rename = "Date", skip_serializing_if = "Option::is_none")]
+    pub date: Option<serde_json::Value>,
+    #[serde(rename = "EventCategories", skip_serializing_if = "Option::is_none")]
+    pub event_categories: Option<Vec<String>>,
+    #[serde(rename = "Message", skip_serializing_if = "Option::is_none")]
+    pub message: Option<String>,
+    #[serde(rename = "SourceArn", skip_serializing_if = "Option::is_none")]
+    pub source_arn: Option<String>,
+    #[serde(rename = "SourceIdentifier", skip_serializing_if = "Option::is_none")]
+    pub source_identifier: Option<String>,
+    #[serde(rename = "SourceType", skip_serializing_if = "Option::is_none")]
+    pub source_type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct EventsMessage {
+    #[serde(rename = "Events", skip_serializing_if = "Option::is_none")]
+    pub events: Option<Vec<Event>>,
+    #[serde(rename = "Marker", skip_serializing_if = "Option::is_none")]
+    pub marker: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -3216,6 +3499,176 @@ pub struct OptionGroupMembership {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct OrderableDBInstanceOption {
+    #[serde(
+        rename = "AvailabilityZoneGroup",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub availability_zone_group: Option<String>,
+    #[serde(rename = "AvailabilityZones", skip_serializing_if = "Option::is_none")]
+    pub availability_zones: Option<Vec<AvailabilityZone>>,
+    #[serde(
+        rename = "AvailableAdditionalStorageVolumesOptions",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub available_additional_storage_volumes_options:
+        Option<Vec<AvailableAdditionalStorageVolumesOption>>,
+    #[serde(
+        rename = "AvailableProcessorFeatures",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub available_processor_features: Option<Vec<AvailableProcessorFeature>>,
+    #[serde(rename = "DBInstanceClass", skip_serializing_if = "Option::is_none")]
+    pub db_instance_class: Option<String>,
+    #[serde(rename = "Engine", skip_serializing_if = "Option::is_none")]
+    pub engine: Option<String>,
+    #[serde(rename = "EngineVersion", skip_serializing_if = "Option::is_none")]
+    pub engine_version: Option<String>,
+    #[serde(rename = "LicenseModel", skip_serializing_if = "Option::is_none")]
+    pub license_model: Option<String>,
+    #[serde(
+        rename = "MaxIopsPerDbInstance",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_iops_per_db_instance: Option<i64>,
+    #[serde(rename = "MaxIopsPerGib", skip_serializing_if = "Option::is_none")]
+    pub max_iops_per_gib: Option<f64>,
+    #[serde(rename = "MaxStorageSize", skip_serializing_if = "Option::is_none")]
+    pub max_storage_size: Option<i64>,
+    #[serde(
+        rename = "MaxStorageThroughputPerDbInstance",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_storage_throughput_per_db_instance: Option<i64>,
+    #[serde(
+        rename = "MaxStorageThroughputPerIops",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_storage_throughput_per_iops: Option<f64>,
+    #[serde(
+        rename = "MinIopsPerDbInstance",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub min_iops_per_db_instance: Option<i64>,
+    #[serde(rename = "MinIopsPerGib", skip_serializing_if = "Option::is_none")]
+    pub min_iops_per_gib: Option<f64>,
+    #[serde(rename = "MinStorageSize", skip_serializing_if = "Option::is_none")]
+    pub min_storage_size: Option<i64>,
+    #[serde(
+        rename = "MinStorageThroughputPerDbInstance",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub min_storage_throughput_per_db_instance: Option<i64>,
+    #[serde(
+        rename = "MinStorageThroughputPerIops",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub min_storage_throughput_per_iops: Option<f64>,
+    #[serde(rename = "MultiAZCapable", skip_serializing_if = "Option::is_none")]
+    pub multi_az_capable: Option<bool>,
+    #[serde(rename = "OutpostCapable", skip_serializing_if = "Option::is_none")]
+    pub outpost_capable: Option<bool>,
+    #[serde(rename = "ReadReplicaCapable", skip_serializing_if = "Option::is_none")]
+    pub read_replica_capable: Option<bool>,
+    #[serde(rename = "StorageType", skip_serializing_if = "Option::is_none")]
+    pub storage_type: Option<String>,
+    #[serde(
+        rename = "SupportedActivityStreamModes",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub supported_activity_stream_modes: Option<Vec<String>>,
+    #[serde(
+        rename = "SupportedEngineModes",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub supported_engine_modes: Option<Vec<String>>,
+    #[serde(
+        rename = "SupportedNetworkTypes",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub supported_network_types: Option<Vec<String>>,
+    #[serde(
+        rename = "SupportsAdditionalStorageVolumes",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub supports_additional_storage_volumes: Option<bool>,
+    #[serde(rename = "SupportsClusters", skip_serializing_if = "Option::is_none")]
+    pub supports_clusters: Option<bool>,
+    #[serde(
+        rename = "SupportsDBClusterGroup",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub supports_db_cluster_group: Option<bool>,
+    #[serde(
+        rename = "SupportsDedicatedLogVolume",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub supports_dedicated_log_volume: Option<bool>,
+    #[serde(
+        rename = "SupportsEnhancedMonitoring",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub supports_enhanced_monitoring: Option<bool>,
+    #[serde(
+        rename = "SupportsGlobalDatabases",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub supports_global_databases: Option<bool>,
+    #[serde(
+        rename = "SupportsHttpEndpoint",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub supports_http_endpoint: Option<bool>,
+    #[serde(
+        rename = "SupportsIAMDatabaseAuthentication",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub supports_iam_database_authentication: Option<bool>,
+    #[serde(rename = "SupportsIops", skip_serializing_if = "Option::is_none")]
+    pub supports_iops: Option<bool>,
+    #[serde(
+        rename = "SupportsKerberosAuthentication",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub supports_kerberos_authentication: Option<bool>,
+    #[serde(
+        rename = "SupportsPerformanceInsights",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub supports_performance_insights: Option<bool>,
+    #[serde(
+        rename = "SupportsStorageAutoscaling",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub supports_storage_autoscaling: Option<bool>,
+    #[serde(
+        rename = "SupportsStorageEncryption",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub supports_storage_encryption: Option<bool>,
+    #[serde(
+        rename = "SupportsStorageThroughput",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub supports_storage_throughput: Option<bool>,
+    #[serde(rename = "Vpc", skip_serializing_if = "Option::is_none")]
+    pub vpc: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct OrderableDBInstanceOptionsMessage {
+    #[serde(rename = "Marker", skip_serializing_if = "Option::is_none")]
+    pub marker: Option<String>,
+    #[serde(
+        rename = "OrderableDBInstanceOptions",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub orderable_db_instance_options: Option<Vec<OrderableDBInstanceOption>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Outpost {
     #[serde(rename = "Arn", skip_serializing_if = "Option::is_none")]
     pub arn: Option<String>,
@@ -3360,6 +3813,35 @@ pub struct ProcessorFeature {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct PromoteReadReplicaMessage {
+    #[serde(
+        rename = "BackupRetentionPeriod",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub backup_retention_period: Option<i64>,
+    #[serde(
+        rename = "DBInstanceIdentifier",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub db_instance_identifier: Option<String>,
+    #[serde(
+        rename = "PreferredBackupWindow",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub preferred_backup_window: Option<String>,
+    #[serde(rename = "TagSpecifications", skip_serializing_if = "Option::is_none")]
+    pub tag_specifications: Option<Vec<TagSpecification>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PromoteReadReplicaResult {
+    #[serde(rename = "DBInstance", skip_serializing_if = "Option::is_none")]
+    pub db_instance: Option<Box<DBInstance>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct RdsCustomClusterConfiguration {
     #[serde(
         rename = "InterconnectSubnetId",
@@ -3373,6 +3855,23 @@ pub struct RdsCustomClusterConfiguration {
         skip_serializing_if = "Option::is_none"
     )]
     pub transit_gateway_multicast_domain_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RebootDBClusterMessage {
+    #[serde(
+        rename = "DBClusterIdentifier",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub db_cluster_identifier: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RebootDBClusterResult {
+    #[serde(rename = "DBCluster", skip_serializing_if = "Option::is_none")]
+    pub db_cluster: Option<Box<DBCluster>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -3429,6 +3928,331 @@ pub struct ResetDBParameterGroupMessage {
     pub parameters: Option<Vec<Parameter>>,
     #[serde(rename = "ResetAllParameters", skip_serializing_if = "Option::is_none")]
     pub reset_all_parameters: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RestoreDBClusterFromSnapshotMessage {
+    #[serde(rename = "AssociatedRoles", skip_serializing_if = "Option::is_none")]
+    pub associated_roles: Option<Vec<DBClusterAssociatedRole>>,
+    #[serde(rename = "AvailabilityZones", skip_serializing_if = "Option::is_none")]
+    pub availability_zones: Option<Vec<String>>,
+    #[serde(rename = "BacktrackWindow", skip_serializing_if = "Option::is_none")]
+    pub backtrack_window: Option<i64>,
+    #[serde(
+        rename = "BackupRetentionPeriod",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub backup_retention_period: Option<i64>,
+    #[serde(rename = "CopyTagsToSnapshot", skip_serializing_if = "Option::is_none")]
+    pub copy_tags_to_snapshot: Option<bool>,
+    #[serde(
+        rename = "DBClusterIdentifier",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub db_cluster_identifier: Option<String>,
+    #[serde(
+        rename = "DBClusterInstanceClass",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub db_cluster_instance_class: Option<String>,
+    #[serde(
+        rename = "DBClusterParameterGroupName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub db_cluster_parameter_group_name: Option<String>,
+    #[serde(rename = "DBSubnetGroupName", skip_serializing_if = "Option::is_none")]
+    pub db_subnet_group_name: Option<String>,
+    #[serde(
+        rename = "DataGroupRestoreConfigurations",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub data_group_restore_configurations: Option<Vec<DataGroupRestoreConfiguration>>,
+    #[serde(rename = "DatabaseName", skip_serializing_if = "Option::is_none")]
+    pub database_name: Option<String>,
+    #[serde(rename = "DeletionProtection", skip_serializing_if = "Option::is_none")]
+    pub deletion_protection: Option<bool>,
+    #[serde(rename = "Domain", skip_serializing_if = "Option::is_none")]
+    pub domain: Option<String>,
+    #[serde(rename = "DomainIAMRoleName", skip_serializing_if = "Option::is_none")]
+    pub domain_iam_role_name: Option<String>,
+    #[serde(
+        rename = "EnableCloudwatchLogsExports",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_cloudwatch_logs_exports: Option<Vec<String>>,
+    #[serde(
+        rename = "EnableIAMDatabaseAuthentication",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_iam_database_authentication: Option<bool>,
+    #[serde(
+        rename = "EnableInternetAccessGateway",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_internet_access_gateway: Option<bool>,
+    #[serde(
+        rename = "EnablePerformanceInsights",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_performance_insights: Option<bool>,
+    #[serde(
+        rename = "EnableVPCNetworking",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_vpc_networking: Option<bool>,
+    #[serde(rename = "Engine", skip_serializing_if = "Option::is_none")]
+    pub engine: Option<String>,
+    #[serde(
+        rename = "EngineLifecycleSupport",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub engine_lifecycle_support: Option<String>,
+    #[serde(rename = "EngineMode", skip_serializing_if = "Option::is_none")]
+    pub engine_mode: Option<String>,
+    #[serde(rename = "EngineVersion", skip_serializing_if = "Option::is_none")]
+    pub engine_version: Option<String>,
+    #[serde(rename = "Iops", skip_serializing_if = "Option::is_none")]
+    pub iops: Option<i64>,
+    #[serde(rename = "KmsKeyId", skip_serializing_if = "Option::is_none")]
+    pub kms_key_id: Option<String>,
+    #[serde(rename = "MonitoringInterval", skip_serializing_if = "Option::is_none")]
+    pub monitoring_interval: Option<i64>,
+    #[serde(rename = "MonitoringRoleArn", skip_serializing_if = "Option::is_none")]
+    pub monitoring_role_arn: Option<String>,
+    #[serde(rename = "NetworkType", skip_serializing_if = "Option::is_none")]
+    pub network_type: Option<String>,
+    #[serde(rename = "OptionGroupName", skip_serializing_if = "Option::is_none")]
+    pub option_group_name: Option<String>,
+    #[serde(
+        rename = "PerformanceInsightsKMSKeyId",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub performance_insights_kms_key_id: Option<String>,
+    #[serde(
+        rename = "PerformanceInsightsRetentionPeriod",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub performance_insights_retention_period: Option<i64>,
+    #[serde(rename = "Port", skip_serializing_if = "Option::is_none")]
+    pub port: Option<i64>,
+    #[serde(
+        rename = "PreferredBackupWindow",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub preferred_backup_window: Option<String>,
+    #[serde(rename = "PubliclyAccessible", skip_serializing_if = "Option::is_none")]
+    pub publicly_accessible: Option<bool>,
+    #[serde(
+        rename = "RdsCustomClusterConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub rds_custom_cluster_configuration: Option<Box<RdsCustomClusterConfiguration>>,
+    #[serde(
+        rename = "ScalingConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub scaling_configuration: Option<Box<ScalingConfiguration>>,
+    #[serde(
+        rename = "ServerlessV2ScalingConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub serverless_v2_scaling_configuration: Option<Box<ServerlessV2ScalingConfiguration>>,
+    #[serde(rename = "SnapshotIdentifier", skip_serializing_if = "Option::is_none")]
+    pub snapshot_identifier: Option<String>,
+    #[serde(rename = "StorageType", skip_serializing_if = "Option::is_none")]
+    pub storage_type: Option<String>,
+    #[serde(rename = "TagSpecifications", skip_serializing_if = "Option::is_none")]
+    pub tag_specifications: Option<Vec<TagSpecification>>,
+    #[serde(rename = "Tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<Tag>>,
+    #[serde(
+        rename = "VpcSecurityGroupIds",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub vpc_security_group_ids: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RestoreDBClusterFromSnapshotResult {
+    #[serde(rename = "DBCluster", skip_serializing_if = "Option::is_none")]
+    pub db_cluster: Option<Box<DBCluster>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RestoreDBInstanceFromDBSnapshotMessage {
+    #[serde(
+        rename = "AdditionalStorageVolumes",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub additional_storage_volumes: Option<Vec<AdditionalStorageVolume>>,
+    #[serde(rename = "AllocatedStorage", skip_serializing_if = "Option::is_none")]
+    pub allocated_storage: Option<i64>,
+    #[serde(
+        rename = "AutoMinorVersionUpgrade",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub auto_minor_version_upgrade: Option<bool>,
+    #[serde(rename = "AvailabilityZone", skip_serializing_if = "Option::is_none")]
+    pub availability_zone: Option<String>,
+    #[serde(
+        rename = "BackupRetentionPeriod",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub backup_retention_period: Option<i64>,
+    #[serde(rename = "BackupTarget", skip_serializing_if = "Option::is_none")]
+    pub backup_target: Option<String>,
+    #[serde(
+        rename = "CACertificateIdentifier",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ca_certificate_identifier: Option<String>,
+    #[serde(rename = "CopyTagsToSnapshot", skip_serializing_if = "Option::is_none")]
+    pub copy_tags_to_snapshot: Option<bool>,
+    #[serde(
+        rename = "CustomIamInstanceProfile",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub custom_iam_instance_profile: Option<String>,
+    #[serde(
+        rename = "DBCapacityReservationIdentifier",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub db_capacity_reservation_identifier: Option<String>,
+    #[serde(
+        rename = "DBClusterSnapshotIdentifier",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub db_cluster_snapshot_identifier: Option<String>,
+    #[serde(rename = "DBInstanceClass", skip_serializing_if = "Option::is_none")]
+    pub db_instance_class: Option<String>,
+    #[serde(
+        rename = "DBInstanceIdentifier",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub db_instance_identifier: Option<String>,
+    #[serde(rename = "DBName", skip_serializing_if = "Option::is_none")]
+    pub db_name: Option<String>,
+    #[serde(
+        rename = "DBParameterGroupName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub db_parameter_group_name: Option<String>,
+    #[serde(
+        rename = "DBSnapshotIdentifier",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub db_snapshot_identifier: Option<String>,
+    #[serde(rename = "DBSubnetGroupName", skip_serializing_if = "Option::is_none")]
+    pub db_subnet_group_name: Option<String>,
+    #[serde(rename = "DedicatedLogVolume", skip_serializing_if = "Option::is_none")]
+    pub dedicated_log_volume: Option<bool>,
+    #[serde(rename = "DeletionProtection", skip_serializing_if = "Option::is_none")]
+    pub deletion_protection: Option<bool>,
+    #[serde(rename = "Domain", skip_serializing_if = "Option::is_none")]
+    pub domain: Option<String>,
+    #[serde(
+        rename = "DomainAuthSecretArn",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub domain_auth_secret_arn: Option<String>,
+    #[serde(rename = "DomainDnsIps", skip_serializing_if = "Option::is_none")]
+    pub domain_dns_ips: Option<Vec<String>>,
+    #[serde(rename = "DomainFqdn", skip_serializing_if = "Option::is_none")]
+    pub domain_fqdn: Option<String>,
+    #[serde(rename = "DomainIAMRoleName", skip_serializing_if = "Option::is_none")]
+    pub domain_iam_role_name: Option<String>,
+    #[serde(rename = "DomainOu", skip_serializing_if = "Option::is_none")]
+    pub domain_ou: Option<String>,
+    #[serde(
+        rename = "EnableCloudwatchLogsExports",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_cloudwatch_logs_exports: Option<Vec<String>>,
+    #[serde(
+        rename = "EnableCustomerOwnedIp",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_customer_owned_ip: Option<bool>,
+    #[serde(
+        rename = "EnableIAMDatabaseAuthentication",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_iam_database_authentication: Option<bool>,
+    #[serde(rename = "Engine", skip_serializing_if = "Option::is_none")]
+    pub engine: Option<String>,
+    #[serde(
+        rename = "EngineLifecycleSupport",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub engine_lifecycle_support: Option<String>,
+    #[serde(rename = "Iops", skip_serializing_if = "Option::is_none")]
+    pub iops: Option<i64>,
+    #[serde(rename = "KmsKeyId", skip_serializing_if = "Option::is_none")]
+    pub kms_key_id: Option<String>,
+    #[serde(rename = "LicenseModel", skip_serializing_if = "Option::is_none")]
+    pub license_model: Option<String>,
+    #[serde(
+        rename = "ManageMasterUserPassword",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub manage_master_user_password: Option<bool>,
+    #[serde(
+        rename = "MasterUserSecretKmsKeyId",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub master_user_secret_kms_key_id: Option<String>,
+    #[serde(rename = "MultiAZ", skip_serializing_if = "Option::is_none")]
+    pub multi_az: Option<bool>,
+    #[serde(rename = "NetworkType", skip_serializing_if = "Option::is_none")]
+    pub network_type: Option<String>,
+    #[serde(rename = "OptionGroupName", skip_serializing_if = "Option::is_none")]
+    pub option_group_name: Option<String>,
+    #[serde(rename = "Port", skip_serializing_if = "Option::is_none")]
+    pub port: Option<i64>,
+    #[serde(
+        rename = "PreferredBackupWindow",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub preferred_backup_window: Option<String>,
+    #[serde(rename = "ProcessorFeatures", skip_serializing_if = "Option::is_none")]
+    pub processor_features: Option<Vec<ProcessorFeature>>,
+    #[serde(rename = "PubliclyAccessible", skip_serializing_if = "Option::is_none")]
+    pub publicly_accessible: Option<bool>,
+    #[serde(rename = "StorageThroughput", skip_serializing_if = "Option::is_none")]
+    pub storage_throughput: Option<i64>,
+    #[serde(rename = "StorageType", skip_serializing_if = "Option::is_none")]
+    pub storage_type: Option<String>,
+    #[serde(rename = "TagSpecifications", skip_serializing_if = "Option::is_none")]
+    pub tag_specifications: Option<Vec<TagSpecification>>,
+    #[serde(rename = "Tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<Tag>>,
+    #[serde(rename = "TdeCredentialArn", skip_serializing_if = "Option::is_none")]
+    pub tde_credential_arn: Option<String>,
+    #[serde(
+        rename = "TdeCredentialPassword",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub tde_credential_password: Option<String>,
+    #[serde(
+        rename = "UseDefaultProcessorFeatures",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub use_default_processor_features: Option<bool>,
+    #[serde(
+        rename = "VpcSecurityGroupIds",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub vpc_security_group_ids: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RestoreDBInstanceFromDBSnapshotResult {
+    #[serde(rename = "DBInstance", skip_serializing_if = "Option::is_none")]
+    pub db_instance: Option<Box<DBInstance>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

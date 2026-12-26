@@ -25,7 +25,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [CloudWatch](#aws-cloudwatch) | T0 | custom | 59 | 44 | 0 | 15 | 0 | 59/59 |
 | aws | [Cognito identity pools](#aws-cognitoidentity) | T1 | custom | 23 | 14 | 0 | 9 | 0 | 23/23 |
 | aws | [Cognito user pools](#aws-cognitoidp) | T1 | custom | 169 | 100 | 0 | 69 | 0 | 169/169 |
-| aws | [DynamoDB Accelerator](#aws-dax) | T2 | custom | 21 | 0 | 1 | 20 | 0 | 21/21 |
+| aws | [DynamoDB Accelerator](#aws-dax) | T2 | custom | 21 | 0 | 0 | 21 | 0 | 21/21 |
 | aws | [DynamoDB](#aws-dynamodb) | T0 | custom | 62 | 40 | 0 | 22 | 0 | 62/62 |
 | aws | [DynamoDB Streams](#aws-dynamodbstreams) | T0 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
 | aws | [EC2](#aws-ec2) | T0 | custom | 869 | 793 | 0 | 76 | 0 | 869/869 |
@@ -50,7 +50,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [OpenSearch Service domain endpoints](#aws-opensearchdata) | T2 | custom | 7 | 0 | 0 | 7 | 0 | 7/7 |
 | aws | [Organizations](#aws-organizations) | T0 | custom | 64 | 27 | 0 | 37 | 0 | 64/64 |
 | aws | [EventBridge Pipes](#aws-pipes) | T1 | custom | 10 | 0 | 0 | 10 | 0 | 10/10 |
-| aws | [RDS](#aws-rds) | T0 | custom | 193 | 152 | 2 | 39 | 0 | 193/193 |
+| aws | [RDS](#aws-rds) | T0 | custom | 193 | 142 | 2 | 49 | 0 | 193/193 |
 | aws | [Route 53](#aws-route53) | T0 | custom | 83 | 73 | 0 | 10 | 0 | 83/83 |
 | aws | [S3](#aws-s3) | T0 | custom | 115 | 46 | 0 | 69 | 0 | 115/115 |
 | aws | [S3 Control](#aws-s3control) | T1 | custom | 97 | 94 | 0 | 3 | 0 | 97/97 |
@@ -1420,7 +1420,7 @@ DynamoDB Accelerator — `mcle-svc-aws-dax` — spec `specs/aws/api/dax.json` (s
 | `DeleteSubnetGroup` | L2 | ✔ | `dax:DeleteSubnetGroup` | custom | none | control |
 | `DescribeClusters` | L2 | ✔ | `dax:DescribeClusters` | custom | none | control |
 | `DescribeDefaultParameters` | L2 | ✔ | `dax:DescribeDefaultParameters` | custom | none | control |
-| `DescribeEvents` | L1 | ✔ | `dax:DescribeEvents` | custom | none | control |
+| `DescribeEvents` | L2 | ✔ | `dax:DescribeEvents` | custom | none | control |
 | `DescribeParameterGroups` | L2 | ✔ | `dax:DescribeParameterGroups` | custom | none | control |
 | `DescribeParameters` | L2 | ✔ | `dax:DescribeParameters` | custom | none | control |
 | `DescribeSubnetGroups` | L2 | ✔ | `dax:DescribeSubnetGroups` | custom | none | control |
@@ -3848,10 +3848,10 @@ RDS — `mcle-svc-aws-rds` — spec `specs/aws/api/rds.json` (smithy, aws/api-mo
 | `BacktrackDBCluster` | L0 | — | `rds:BacktrackDBCluster` | — | none | control |
 | `CancelDBCapacityReservation` | L0 | — | `rds:CancelDBCapacityReservation` | — | none | control |
 | `CancelExportTask` | L0 | — | `rds:CancelExportTask` | — | none | control |
-| `CopyDBClusterParameterGroup` | L0 | — | `rds:CopyDBClusterParameterGroup` | — | none | control |
-| `CopyDBClusterSnapshot` | L0 | — | `rds:CopyDBClusterSnapshot` | — | none | control |
-| `CopyDBParameterGroup` | L0 | — | `rds:CopyDBParameterGroup` | — | none | control |
-| `CopyDBSnapshot` | L0 | — | `rds:CopyDBSnapshot` | — | none | control |
+| `CopyDBClusterParameterGroup` | L2 | ✔ | `rds:CopyDBClusterParameterGroup` | custom | none | control |
+| `CopyDBClusterSnapshot` | L2 | ✔ | `rds:CopyDBClusterSnapshot` | custom | none | control |
+| `CopyDBParameterGroup` | L2 | ✔ | `rds:CopyDBParameterGroup` | custom | none | control |
+| `CopyDBSnapshot` | L2 | ✔ | `rds:CopyDBSnapshot` | custom | none | control |
 | `CopyOptionGroup` | L0 | — | `rds:CopyOptionGroup` | — | none | control |
 | `CreateBlueGreenDeployment` | L0 | — | `rds:CreateBlueGreenDeployment` | — | none | control |
 | `CreateBranch` | L0 | — | `rds:CreateBranch` | — | none | control |
@@ -3947,13 +3947,13 @@ RDS — `mcle-svc-aws-rds` — spec `specs/aws/api/rds.json` (smithy, aws/api-mo
 | `DescribeEngineDefaultParameters` | L0 | — | `rds:DescribeEngineDefaultParameters` | — | none | control |
 | `DescribeEventCategories` | L0 | — | `rds:DescribeEventCategories` | — | none | control |
 | `DescribeEventSubscriptions` | L0 | — | `rds:DescribeEventSubscriptions` | — | none | control |
-| `DescribeEvents` | L0 | — | `rds:DescribeEvents` | — | none | control |
+| `DescribeEvents` | L2 | ✔ | `rds:DescribeEvents` | custom | none | control |
 | `DescribeExportTasks` | L0 | — | `rds:DescribeExportTasks` | — | none | control |
 | `DescribeGlobalClusters` | L0 | — | `rds:DescribeGlobalClusters` | — | none | control |
 | `DescribeIntegrations` | L0 | — | `rds:DescribeIntegrations` | — | none | control |
 | `DescribeOptionGroupOptions` | L0 | — | `rds:DescribeOptionGroupOptions` | — | none | control |
 | `DescribeOptionGroups` | L0 | — | `rds:DescribeOptionGroups` | — | none | control |
-| `DescribeOrderableDBInstanceOptions` | L0 | — | `rds:DescribeOrderableDBInstanceOptions` | — | none | control |
+| `DescribeOrderableDBInstanceOptions` | L2 | ✔ | `rds:DescribeOrderableDBInstanceOptions` | custom | none | control |
 | `DescribePendingMaintenanceActions` | L0 | — | `rds:DescribePendingMaintenanceActions` | — | none | control |
 | `DescribeReservedDBInstances` | L0 | — | `rds:DescribeReservedDBInstances` | — | none | control |
 | `DescribeReservedDBInstancesOfferings` | L0 | — | `rds:DescribeReservedDBInstancesOfferings` | — | none | control |
@@ -3994,10 +3994,10 @@ RDS — `mcle-svc-aws-rds` — spec `specs/aws/api/rds.json` (smithy, aws/api-mo
 | `ModifyOptionGroup` | L0 | — | `rds:ModifyOptionGroup` | — | none | control |
 | `ModifyTenantDatabase` | L0 | — | `rds:ModifyTenantDatabase` | — | none | control |
 | `MoveDataGroup` | L0 | — | `rds:MoveDataGroup` | — | none | control |
-| `PromoteReadReplica` | L0 | — | `rds:PromoteReadReplica` | — | none | control |
+| `PromoteReadReplica` | L2 | ✔ | `rds:PromoteReadReplica` | custom | none | control |
 | `PromoteReadReplicaDBCluster` | L0 | — | `rds:PromoteReadReplicaDBCluster` | — | none | control |
 | `PurchaseReservedDBInstancesOffering` | L0 | — | `rds:PurchaseReservedDBInstancesOffering` | — | none | control |
-| `RebootDBCluster` | L0 | — | `rds:RebootDBCluster` | — | none | control |
+| `RebootDBCluster` | L2 | ✔ | `rds:RebootDBCluster` | custom | none | control |
 | `RebootDBInstance` | L2 | ✔ | `rds:RebootDBInstance` | custom | none | control |
 | `RebootDBShardGroup` | L0 | — | `rds:RebootDBShardGroup` | — | none | control |
 | `RegisterDBProxyTargets` | L0 | — | `rds:RegisterDBProxyTargets` | — | none | control |
@@ -4010,11 +4010,11 @@ RDS — `mcle-svc-aws-rds` — spec `specs/aws/api/rds.json` (smithy, aws/api-mo
 | `ResetDBClusterParameterGroup` | L2 | ✔ | `rds:ResetDBClusterParameterGroup` | custom | none | control |
 | `ResetDBParameterGroup` | L2 | ✔ | `rds:ResetDBParameterGroup` | custom | none | control |
 | `RestoreDBClusterFromS3` | L0 | — | `rds:RestoreDBClusterFromS3` | — | none | control |
-| `RestoreDBClusterFromSnapshot` | L0 | — | `rds:RestoreDBClusterFromSnapshot` | — | none | control |
+| `RestoreDBClusterFromSnapshot` | L2 | ✔ | `rds:RestoreDBClusterFromSnapshot` | custom | none | control |
 | `RestoreDBClusterGroupFromSnapshot` | L0 | — | `rds:RestoreDBClusterGroupFromSnapshot` | — | none | control |
 | `RestoreDBClusterGroupToPointInTime` | L0 | — | `rds:RestoreDBClusterGroupToPointInTime` | — | none | control |
 | `RestoreDBClusterToPointInTime` | L0 | — | `rds:RestoreDBClusterToPointInTime` | — | none | control |
-| `RestoreDBInstanceFromDBSnapshot` | L0 | — | `rds:RestoreDBInstanceFromDBSnapshot` | — | none | control |
+| `RestoreDBInstanceFromDBSnapshot` | L2 | ✔ | `rds:RestoreDBInstanceFromDBSnapshot` | custom | none | control |
 | `RestoreDBInstanceFromS3` | L0 | — | `rds:RestoreDBInstanceFromS3` | — | none | control |
 | `RestoreDBInstanceToPointInTime` | L0 | — | `rds:RestoreDBInstanceToPointInTime` | — | none | control |
 | `ResyncIntegration` | L0 | — | `rds:ResyncIntegration` | — | none | control |

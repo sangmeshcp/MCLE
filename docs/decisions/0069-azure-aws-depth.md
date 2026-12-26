@@ -60,3 +60,13 @@ Many Azure and AWS operations stored what they were sent (L1) or were not implem
   made-up or always empty data.
 - [VERIFY] The error codes of these operations, that `DeleteTaskDefinitions` reports a refused
   revision in `failures`, and that `ListTaskDefinitionFamilies` counts `ALL` by default.
+
+## Amazon RDS, DAX and Application Auto Scaling
+
+- A restore copies settings only. With a running database behind the engine it is refused
+  rather than returning an empty one as the restored data.
+- `DescribeDBParameters`, `DescribeDBClusterParameters` and `DescribeScalingActivities` stay
+  L1: MCLE has no engine parameter catalogue and performs no scaling.
+- [VERIFY] The wording and categories of events, `MaxRecords` limits (100 for events, 10,000
+  for orderable options), the DAX `MaxResults` range, which class options are offered per
+  engine, and the error codes of the refusals.

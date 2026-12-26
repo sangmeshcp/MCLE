@@ -149,11 +149,26 @@ emulated.
 
 ## DynamoDB Accelerator
 
-DAX subnet groups, parameter groups and clusters are control plane only (L1). A cluster is
+DAX subnet groups, parameter groups and clusters are control plane only. A cluster is
 `available` once created and reports one node per replica, with discovery and node
 endpoints on port 8111. Nothing listens on those endpoints: point the DAX client at the
 DynamoDB endpoint instead. Only `query-ttl-millis` and `record-ttl-millis` can be set in a
 parameter group.
+
+`DescribeEvents` lists the changes made to clusters and groups, for 14 days.
+
+## Amazon RDS records
+
+- `DescribeEvents` lists what calls did to instances, clusters, snapshots and parameter groups,
+  for 14 days (the last hour unless you ask for more). There are no events of MCLE's own, such
+  as backups or maintenance.
+- `DescribeOrderableDBInstanceOptions` answers from a fixed list of common instance classes for
+  the engine versions `DescribeDBEngineVersions` lists. AWS offers many more.
+- Snapshots and parameter groups can be copied within an account and region. Restoring a
+  snapshot creates an instance or cluster with its settings and **no data**, so it is refused
+  when the engine has a sidecar or external server.
+- A read replica can be promoted unless it shares its source's running server.
+- `DescribeDBParameters` shows the parameters you set, not the engine's defaults.
 
 DocumentDB and Neptune clients sign as `rds` and share its API, so MCLE's RDS operations answer
 them, and the report lists their calls under `rds`.
