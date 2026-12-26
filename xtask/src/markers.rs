@@ -69,6 +69,36 @@ pub fn verified(entry: &ServiceEntry) -> BTreeMap<String, String> {
     out
 }
 
+/// Operations of a service that a test with an official SDK proves, by level.
+pub fn sdk_verified(entry: &ServiceEntry) -> BTreeMap<String, String> {
+    let key = format!("{}/{}:", entry.toml.service.cloud, entry.toml.service.name);
+    let mut py = Vec::new();
+    files(&root().join("tests").join("sdk"), "py", &mut py);
+    let mut out: BTreeMap<String, String> = BTreeMap::new();
+    for f in py {
+        for line in std::fs::read_to_string(&f).unwrap_or_default().lines() {
+            let Some((level, rest)) = parse_line(line) else {
+                continue;
+            };
+            for op in rest.strip_prefix(&key).unwrap_or_default().split(',') {
+                let best = out.entry(op.trim().to_string()).or_default();
+                if level_rank(&level) > level_rank(best) {
+                    *best = level.clone();
+                }
+            }
+        }
+    }
+    out
+}
+
+/// The `cloud/service` of each marker in a file outside a service's own directory.
+pub fn marked_services(text: &str) -> Vec<String> {
+    text.lines()
+        .filter_map(|l| parse_line(l)?.1.split_once(':'))
+        .map(|(service, _)| service.trim().to_string())
+        .collect()
+}
+
 pub fn satisfies(have: Option<&String>, need: &str) -> bool {
     have.is_some_and(|h| level_rank(h) >= level_rank(need))
 }

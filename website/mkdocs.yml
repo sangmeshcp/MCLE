@@ -104,6 +104,7 @@ nav:
   - Reference:
       - Compatibility: compatibility.md
       - Service status: reference/status.md
+      - Fidelity report: fidelity.md
       - Known gaps: known-gaps.md
       - Changelog: reference/changelog.md
   - Development:

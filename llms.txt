@@ -13,6 +13,7 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - [Testing and CI](https://sangmeshcp.github.io/MCLE/testing/)
 - [Guidance for coding agents](https://sangmeshcp.github.io/MCLE/agents/)
 - [Migrating from LocalStack](https://sangmeshcp.github.io/MCLE/migrating-from-localstack/)
+- [Fidelity report: what is tested, per service](https://sangmeshcp.github.io/MCLE/fidelity/)
 - [Known gaps: operations at L0 and L1](https://sangmeshcp.github.io/MCLE/known-gaps/)
 - [Level of every operation](https://sangmeshcp.github.io/MCLE/reference/status/)
 - [Level of every operation, as JSON](https://sangmeshcp.github.io/MCLE/coverage/coverage.json)
