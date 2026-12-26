@@ -21,6 +21,18 @@ Left at L0 or L1:
 | `projects.serviceAccounts.actAs` | A permission, not a public method. |
 | `workloadIdentityPools.listAttestationRules` | Attestation rules cannot be set, so the list is empty. |
 
+## Spanner
+
+- Administration is L2 without an engine. Backups copy the recorded schema, which is the whole
+  database when nothing can write rows. While an engine is configured, `backups.create` and
+  `databases.restore` are refused, as MCLE cannot copy rows out of the emulator.
+- Data operations and sessions stay L1: they behave only with the emulator, which the tests run
+  where CI has Docker ([decision 0063](0063-google-data-engines.md)).
+- Instance display names must be 4 to 30 characters when sent, and processing units multiples of
+  100 below 1000 and of 1000 above.
+- Backup schedules, instance partitions, database roles and custom instance configurations stay
+  at L0: nothing would run or enforce them.
+
 [VERIFY] The token endpoint's messages for disabled accounts and keys, the status of
 `generateAccessToken` for a disabled account, the permission `keys.upload` needs
 (`iam.serviceAccountKeys.create` here), and the refusal codes of repeated role and pool

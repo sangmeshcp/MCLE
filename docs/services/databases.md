@@ -337,8 +337,12 @@ on the project, because MCLE does not parse which tables it names. A statement o
 single `SELECT` or `WITH`, or a job with a destination table, also needs
 `tables.updateData`, `create` and `delete`.
 
-**What is not real.** No persistence, replication, autoscaling, backups or performance
-behaviour. The Spanner emulator runs one read-write transaction at a time (others are aborted
+**Spanner backups.** `backups.create`, `copy` and `databases.restore` work without an emulator
+and carry the database's schema, which is then all there is. While an emulator is configured,
+creating a backup and restoring are refused, because the rows could not come along.
+
+**What is not real.** No persistence, replication, autoscaling or performance behaviour, and no
+backups of rows. The Spanner emulator runs one read-write transaction at a time (others are aborted
 and retried), has no query plans, and MCLE does not send `RetryInfo` with `ABORTED`, so clients
 back off on their own schedule. The BigQuery emulator is a community project with its own SQL
 engine: check results that matter against BigQuery. MCLE implements query jobs only, not load,

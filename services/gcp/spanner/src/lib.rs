@@ -4,7 +4,9 @@
 pub mod gen;
 
 mod admin;
+mod backups;
 mod data;
+mod lists;
 
 use mcle_cloud_gcp::emulator::{self, Records};
 use mcle_engine_crud::CrudEngine;

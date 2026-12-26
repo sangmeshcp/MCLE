@@ -9,6 +9,10 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Added
 
+- **Spanner administration** (L2): instances, databases, IAM policies and operations, plus
+  backups, copies and restore of a database's schema, drop protection and list filters. Backups
+  are refused while an engine holds rows. See
+  [decision 0070](docs/decisions/0070-gcp-ibm-oci-depth.md).
 - **Google Cloud IAM** (L2): disabling, deleting and restoring service accounts; disabling,
   enabling and uploading keys; deleting and restoring custom roles; and workload identity pools
   and providers that govern token exchange. See [Identity](docs/identity.md) and

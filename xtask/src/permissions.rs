@@ -92,9 +92,11 @@ fn method_of<'a>(resource: &'a Value, op: &str) -> Option<&'a Value> {
     })
 }
 
-/// A parameter, or a member of the request body; `[]` steps into an array.
+/// A parameter (the path's `{projectsId}` and the like come from `flatPath`), or a member of the
+/// request body; `[]` steps into an array.
 fn discovery_path(document: &Value, method: &Value, key: &str) -> Result<(), String> {
-    if method["parameters"][key].is_object() {
+    let in_path = |p: &str| p.contains(&format!("{{{key}}}"));
+    if method["parameters"][key].is_object() || method["flatPath"].as_str().is_some_and(in_path) {
         return Ok(());
     }
     let mut at = &method["request"];
