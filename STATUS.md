@@ -207,7 +207,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | oci | [Vault Secret Retrieval](#oci-secrets) | T0 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
 | oci | [Streaming](#oci-streaming) | T0 | custom | 19 | 0 | 0 | 19 | 0 | 19/19 |
 | oci | [Vault Secrets](#oci-vault) | T0 | custom | 10 | 0 | 0 | 10 | 0 | 10/10 |
-| oci | [Work Requests](#oci-workrequests) | T1 | custom | 3 | 0 | 3 | 0 | 0 | 3/3 |
+| oci | [Work Requests](#oci-workrequests) | T1 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
 
 ## Not yet implemented (by phase)
 
@@ -12143,7 +12143,7 @@ Work Requests — `mcle-svc-oci-workrequests` — spec `specs/oci/api/workreques
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `GetWorkRequest` | L1 | ✔ | `WORKREQUEST_READ` | custom | none | control |
-| `ListWorkRequestErrors` | L1 | ✔ | `WORKREQUEST_READ` | custom | none | control |
-| `ListWorkRequestLogs` | L1 | ✔ | `WORKREQUEST_READ` | custom | none | control |
+| `GetWorkRequest` | L2 | ✔ | `WORKREQUEST_READ` | custom | none | control |
+| `ListWorkRequestErrors` | L2 | ✔ | `WORKREQUEST_READ` | custom | none | control |
+| `ListWorkRequestLogs` | L2 | ✔ | `WORKREQUEST_READ` | custom | none | control |
 

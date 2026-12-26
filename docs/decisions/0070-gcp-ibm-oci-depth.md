@@ -53,6 +53,27 @@ Left at L0 or L1:
   real service lets `patch` omit the etag.
 - `secrets.create` and Scheduler's `jobs.run` stay L1 for the reasons in decision 0058.
 
+## IBM and OCI
+
+This replaces the `gcp/iam` role and pool rows of decision 0058, and its `oci/workrequests`
+level. OCI Work Requests are now L2: other services record them and the OCI SDK reads them.
+MCLE's policy language knows the permission as resource type `workrequests`, so a policy grants
+it through `all-resources`; [VERIFY] how OCI names it.
+
+Left at L1:
+
+| Operations | Why |
+|---|---|
+| `ibm/atracker` (10) | No event is ever routed to a target. |
+| `ibm/usermanagement` (2) | There are no invited users, so the list is empty. |
+| `ibm/cos` retention and object lock (4), `ibm/cosconfig` `update_bucket_config` | Stored, not enforced. |
+| `ibm/containers` (7) | No Python client in the test requirements. IBM's Go `container-services-go-sdk` would be a new dependency. |
+| `ibm/watsonx` (7) | Needs `ibm-watsonx-ai`, which is not a test requirement. |
+| `ibm/logs`, `ibm/monitoring`, `ibm/clouddatabases`, `ibm/iampolicymanagement` `list_roles` | As in decisions 0058 and 0062. |
+| `oci/functions` work requests (3) | The Functions client of the OCI SDK has no call for them. |
+| `oci/objectstorage` `ListRetentionRules` | Retention rules cannot be made or enforced. |
+| `oci/artifacts` `UpdateContainerRepository` | As in decision 0058. |
+
 [VERIFY] The token endpoint's messages for disabled accounts and keys, the status of
 `generateAccessToken` for a disabled account, the permission `keys.upload` needs
 (`iam.serviceAccountKeys.create` here), and the refusal codes of repeated role and pool

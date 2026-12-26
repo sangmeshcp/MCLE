@@ -10542,8 +10542,8 @@
     {"cloud": "oci", "service": "vault", "operation": "ScheduleSecretDeletion", "level": "L2"},
     {"cloud": "oci", "service": "vault", "operation": "ScheduleSecretVersionDeletion", "level": "L2"},
     {"cloud": "oci", "service": "vault", "operation": "UpdateSecret", "level": "L2"},
-    {"cloud": "oci", "service": "workrequests", "operation": "GetWorkRequest", "level": "L1"},
-    {"cloud": "oci", "service": "workrequests", "operation": "ListWorkRequestErrors", "level": "L1"},
-    {"cloud": "oci", "service": "workrequests", "operation": "ListWorkRequestLogs", "level": "L1"}
+    {"cloud": "oci", "service": "workrequests", "operation": "GetWorkRequest", "level": "L2"},
+    {"cloud": "oci", "service": "workrequests", "operation": "ListWorkRequestErrors", "level": "L2"},
+    {"cloud": "oci", "service": "workrequests", "operation": "ListWorkRequestLogs", "level": "L2"}
   ]
 }

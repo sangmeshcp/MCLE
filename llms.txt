@@ -197,7 +197,7 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - Vault Secret Retrieval (`secrets`): 3 of 3 operations at L2 or above, 0 at L1
 - Streaming (`streaming`): 19 of 19 operations at L2 or above, 0 at L1
 - Vault Secrets (`vault`): 10 of 10 operations at L2 or above, 0 at L1
-- Work Requests (`workrequests`): 0 of 3 operations at L2 or above, 3 at L1
+- Work Requests (`workrequests`): 3 of 3 operations at L2 or above, 0 at L1
 
 ## IBM Cloud services
 

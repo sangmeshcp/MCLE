@@ -11,6 +11,7 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 - **BigQuery**: table IAM policies, cancelling and deleting jobs and the project's service
   account at L2; routines are stored (L1), and a dataset holding them needs `deleteContents`.
+- **OCI Work Requests** (L2), read through the OCI SDK.
 - **Cloud Monitoring dashboards** (L2): a display name and at most one layout are required,
   `patch` replaces the dashboard and fails with `ABORTED` on a stale etag, and `validateOnly`
   stores nothing.
