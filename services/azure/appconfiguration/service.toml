@@ -32,6 +32,10 @@ defaults = '{"properties":{"provisioningState":"Succeeded"}}'
 [ops.ConfigurationStores_Create]
 crud = "store:upsert"
 level = "L2"
+# Stores are not soft-deleted here, so there is never one to recover.
+[ops.ConfigurationStores_GetDeleted]
+custom = true
+level = "L1"
 [ops.ConfigurationStores_Get]
 crud = "store:read"
 level = "L2"

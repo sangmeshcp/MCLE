@@ -278,6 +278,15 @@ impl ServiceFacade for AzureFunctions {
         }
         match meta.name {
             "Kudu_ZipDeploy" | "Kudu_Publish" => self.deploy(ctx, &site, &input),
+            "Kudu_ListDeployments" | "Kudu_ListDeploymentsUnprefixed" => {
+                // Only the latest deployment is kept.
+                let latest = self
+                    .host
+                    .state
+                    .get(CODE_NS, &ctx.sandbox, &site.id.to_ascii_lowercase())
+                    .map(|v| v["deployment"].clone());
+                Ok(OpOutput::json(latest.into_iter().collect()))
+            }
             "Kudu_GetLatestDeployment" | "Kudu_GetDeployment" => {
                 let d = self
                     .host

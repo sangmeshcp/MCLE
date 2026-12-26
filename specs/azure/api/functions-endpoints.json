@@ -22,6 +22,18 @@
     "description": "Deploys an artifact to the function app (OneDeploy)."
    }
   },
+  "/api/deployments": {
+   "get": {
+    "operationId": "Kudu_ListDeployments",
+    "description": "All deployments."
+   }
+  },
+  "/deployments": {
+   "get": {
+    "operationId": "Kudu_ListDeploymentsUnprefixed",
+    "description": "All deployments, on the path without /api."
+   }
+  },
   "/api/deployments/latest": {
    "get": {
     "operationId": "Kudu_GetLatestDeployment",

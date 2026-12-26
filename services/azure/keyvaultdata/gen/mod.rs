@@ -75,16 +75,17 @@ pub mod op {
     pub const UPDATE_KEY: OpId = OpId(55);
     pub const UPDATE_KEY_ROTATION_POLICY: OpId = OpId(56);
     pub const UPDATE_SECRET: OpId = OpId(57);
-    pub const DECRYPT: OpId = OpId(58);
-    pub const ENCRYPT: OpId = OpId(59);
-    pub const RELEASE: OpId = OpId(60);
-    pub const SIGN: OpId = OpId(61);
-    pub const UNWRAP_KEY: OpId = OpId(62);
-    pub const VERIFY: OpId = OpId(63);
-    pub const WRAP_KEY: OpId = OpId(64);
+    pub const VAULT_ENDPOINT: OpId = OpId(58);
+    pub const DECRYPT: OpId = OpId(59);
+    pub const ENCRYPT: OpId = OpId(60);
+    pub const RELEASE: OpId = OpId(61);
+    pub const SIGN: OpId = OpId(62);
+    pub const UNWRAP_KEY: OpId = OpId(63);
+    pub const VERIFY: OpId = OpId(64);
+    pub const WRAP_KEY: OpId = OpId(65);
 }
 
-pub static OPS: [OpMeta; 65] = [
+pub static OPS: [OpMeta; 66] = [
     OpMeta {
         name: "BackupCertificate",
         iam_action: IamAction("Microsoft.KeyVault/vaults/certificates/write"),
@@ -782,6 +783,18 @@ pub static OPS: [OpMeta; 65] = [
         permissions: &[],
     },
     OpMeta {
+        name: "VaultEndpoint",
+        iam_action: IamAction("none:unauthenticated"),
+        resource: ResourceExtractor::Template("{host}"),
+        level: FidelityLevel::L1,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "decrypt",
         iam_action: IamAction("Microsoft.KeyVault/vaults/keys/decrypt/action"),
         resource: ResourceExtractor::Template("{host}/keys/{key-name}"),
@@ -1337,8 +1350,8 @@ pub static ROUTES: RouteTable = RouteTable {
         Route {
             op: OpId(58),
             matcher: RouteMatch::Rest {
-                method: "POST",
-                path: "/keys/{key-name}/{key-version}/decrypt",
+                method: "GET",
+                path: "/",
                 query: &[],
             },
         },
@@ -1346,7 +1359,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(59),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/keys/{key-name}/{key-version}/encrypt",
+                path: "/keys/{key-name}/{key-version}/decrypt",
                 query: &[],
             },
         },
@@ -1354,7 +1367,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(60),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/keys/{key-name}/{key-version}/release",
+                path: "/keys/{key-name}/{key-version}/encrypt",
                 query: &[],
             },
         },
@@ -1362,7 +1375,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(61),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/keys/{key-name}/{key-version}/sign",
+                path: "/keys/{key-name}/{key-version}/release",
                 query: &[],
             },
         },
@@ -1370,7 +1383,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(62),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/keys/{key-name}/{key-version}/unwrapkey",
+                path: "/keys/{key-name}/{key-version}/sign",
                 query: &[],
             },
         },
@@ -1378,12 +1391,20 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(63),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/keys/{key-name}/{key-version}/verify",
+                path: "/keys/{key-name}/{key-version}/unwrapkey",
                 query: &[],
             },
         },
         Route {
             op: OpId(64),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/keys/{key-name}/{key-version}/verify",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(65),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/keys/{key-name}/{key-version}/wrapkey",

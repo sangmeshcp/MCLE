@@ -300,11 +300,11 @@ impl Tables {
     }
 
     fn registry(account: &str) -> String {
-        format!("azure-tables/{account}")
+        mcle_cloud_azure::storage_keys::table_registry(account)
     }
 
     fn container(account: &str, table: &str) -> String {
-        format!("azure-table/{account}/{}", table.to_ascii_lowercase())
+        mcle_cloud_azure::storage_keys::table(account, table)
     }
 
     fn table(&self, sb: &SandboxId, account: &str, name: &str) -> Option<Record> {

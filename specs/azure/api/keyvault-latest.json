@@ -6,7 +6,13 @@
   },
   "x-mcle-excerpt": "MCLE-authored: the 7.4 secrets and keys specs get the current version with an empty {secret-version}/{key-version} segment (GET /secrets/{name}/), which clients send; MCLE's router drops the trailing slash, so these declare that request explicitly.",
   "paths": {
-    "/secrets/{secret-name}": {
+    "/": {
+   "get": {
+    "operationId": "VaultEndpoint",
+    "x-mcle-iam-action": "none:unauthenticated"
+   }
+  },
+  "/secrets/{secret-name}": {
       "get": {
         "operationId": "GetCurrentSecret",
         "x-mcle-iam-action": "Microsoft.KeyVault/vaults/secrets/getSecret/action",

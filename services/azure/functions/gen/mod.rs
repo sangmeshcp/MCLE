@@ -25,11 +25,13 @@ pub mod op {
     pub const HOST_GET_STATUS: OpId = OpId(5);
     pub const KUDU_GET_DEPLOYMENT: OpId = OpId(6);
     pub const KUDU_GET_LATEST_DEPLOYMENT: OpId = OpId(7);
-    pub const KUDU_PUBLISH: OpId = OpId(8);
-    pub const KUDU_ZIP_DEPLOY: OpId = OpId(9);
+    pub const KUDU_LIST_DEPLOYMENTS: OpId = OpId(8);
+    pub const KUDU_LIST_DEPLOYMENTS_UNPREFIXED: OpId = OpId(9);
+    pub const KUDU_PUBLISH: OpId = OpId(10);
+    pub const KUDU_ZIP_DEPLOY: OpId = OpId(11);
 }
 
-pub static OPS: [OpMeta; 10] = [
+pub static OPS: [OpMeta; 12] = [
     OpMeta {
         name: "Functions_InvokeDelete",
         iam_action: IamAction("none:function-key"),
@@ -116,6 +118,30 @@ pub static OPS: [OpMeta; 10] = [
     },
     OpMeta {
         name: "Kudu_GetLatestDeployment",
+        iam_action: IamAction("Microsoft.Web/sites/deployments/Read"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Data,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "Kudu_ListDeployments",
+        iam_action: IamAction("Microsoft.Web/sites/deployments/Read"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Data,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "Kudu_ListDeploymentsUnprefixed",
         iam_action: IamAction("Microsoft.Web/sites/deployments/Read"),
         resource: ResourceExtractor::Scope,
         level: FidelityLevel::L2,
@@ -222,13 +248,29 @@ pub static ROUTES: RouteTable = RouteTable {
         Route {
             op: OpId(8),
             matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/api/deployments",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(9),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/deployments",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(10),
+            matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/api/publish",
                 query: &[],
             },
         },
         Route {
-            op: OpId(9),
+            op: OpId(11),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/api/zipdeploy",

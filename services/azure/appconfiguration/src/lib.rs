@@ -300,6 +300,10 @@ impl ServiceFacade for AppConfiguration {
             "Operations_CheckNameAvailability" | "Operations_RegionalCheckNameAvailability" => {
                 return Ok(OpOutput::json(self.name_available(ctx, &input)));
             }
+            "ConfigurationStores_GetDeleted" => {
+                return Err(CloudError::not_found("The deleted store was not found.")
+                    .with_code("ResourceNotFound"));
+            }
             n if n.starts_with("KeyValues_") => return self.key_value(ctx, n, &input),
             _ => {}
         }
