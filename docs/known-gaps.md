@@ -12,7 +12,7 @@ This page cannot list everything that is missing:
 
 | Cloud | Services | Operations | L0 | L1 |
 |---|---|---|---|---|
-| AWS | 55 | 4393 | 3049 | 5 |
+| AWS | 55 | 4400 | 3056 | 5 |
 | Azure | 44 | 2250 | 1440 | 84 |
 | Google Cloud | 41 | 2931 | 2294 | 81 |
 | Oracle Cloud | 30 | 506 | 1 | 8 |
