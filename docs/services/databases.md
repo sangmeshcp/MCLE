@@ -210,6 +210,17 @@ mcle start --sidecars docker
 
 Sidecars need a container runtime and are never started in CI paths unless enabled.
 
+## Azure SQL database policies
+
+Short-term and long-term retention, geo-backup, security alert and transparent data encryption
+policies exist from the moment a database does, belong to it and check what they are given
+(retention 1 to 35 days, 7 for Basic; long-term periods up to ten years). The short-term
+retention sets the database's `earliestRestoreDate`. No backups are taken, nothing is
+encrypted and no alert is raised. Only data warehouse databases can be paused.
+
+Firewall rules, auditing, elastic pools and failover groups have no SQL-specific behaviour:
+they are stored as generic resources.
+
 ## Amazon OpenSearch Service
 
 Domains are created, described, updated, tagged and deleted through the OpenSearch Service API

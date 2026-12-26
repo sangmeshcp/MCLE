@@ -13,7 +13,7 @@ This page cannot list everything that is missing:
 | Cloud | Services | Operations | L0 | L1 |
 |---|---|---|---|---|
 | AWS | 55 | 4400 | 3056 | 5 |
-| Azure | 44 | 2250 | 1434 | 40 |
+| Azure | 44 | 2250 | 1434 | 22 |
 | Google Cloud | 41 | 2931 | 2294 | 81 |
 | Oracle Cloud | 30 | 506 | 1 | 8 |
 | IBM Cloud | 28 | 457 | 0 | 44 |
@@ -535,7 +535,7 @@ This page cannot list everything that is missing:
 
 ### Azure SQL servers, databases and their policies (`azure/sql`)
 
-**L1** (20): `BackupShortTermRetentionPolicies_CreateOrUpdate`, `BackupShortTermRetentionPolicies_Get`, `BackupShortTermRetentionPolicies_ListByDatabase`, `BackupShortTermRetentionPolicies_Update`, `DatabaseSecurityAlertPolicies_CreateOrUpdate`, `DatabaseSecurityAlertPolicies_Get`, `DatabaseSecurityAlertPolicies_ListByDatabase`, `Databases_Pause`, `Databases_Resume`, `GeoBackupPolicies_CreateOrUpdate`, `GeoBackupPolicies_Get`, `GeoBackupPolicies_List`, `LongTermRetentionPolicies_CreateOrUpdate`, `LongTermRetentionPolicies_Get`, `LongTermRetentionPolicies_ListByDatabase`, `ReplicationLinks_Get`, `ReplicationLinks_ListByDatabase`, `TransparentDataEncryptions_CreateOrUpdate`, `TransparentDataEncryptions_Get`, `TransparentDataEncryptions_ListByDatabase`
+**L1** (2): `ReplicationLinks_Get`, `ReplicationLinks_ListByDatabase`
 
 **L0** (17): `Databases_Export`, `Databases_Failover`, `Databases_Import`, `Databases_ListByElasticPool`, `Databases_ListInaccessibleByServer`, `Databases_Rename`, `Databases_UpgradeDataWarehouse`, `ReplicationLinks_CreateOrUpdate`, `ReplicationLinks_Delete`, `ReplicationLinks_Failover`, `ReplicationLinks_FailoverAllowDataLoss`, `ReplicationLinks_ListByServer`, `ReplicationLinks_Update`, `Servers_ImportDatabase`, `Servers_RefreshStatus`, `TransparentDataEncryptions_Resume`, `TransparentDataEncryptions_Suspend`
 

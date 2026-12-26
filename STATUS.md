@@ -105,7 +105,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Queue storage (data plane)](#azure-queue) | T0 | custom | 16 | 0 | 1 | 15 | 0 | 16/16 |
 | azure | [Azure Cache for Redis (control plane)](#azure-redis) | T0 | custom | 41 | 25 | 0 | 16 | 0 | 41/41 |
 | azure | [Service Bus (namespaces, queues, topics, subscriptions)](#azure-servicebus) | T0 | custom | 70 | 29 | 0 | 41 | 0 | 70/70 |
-| azure | [Azure SQL servers, databases and their policies](#azure-sql) | T0 | custom | 49 | 17 | 20 | 12 | 0 | 49/49 |
+| azure | [Azure SQL servers, databases and their policies](#azure-sql) | T0 | custom | 49 | 17 | 2 | 30 | 0 | 49/49 |
 | azure | [Storage accounts and blob containers (control plane)](#azure-storage) | T0 | custom | 116 | 86 | 1 | 29 | 0 | 116/116 |
 | azure | [Table storage (data plane)](#azure-tables) | T0 | custom | 14 | 0 | 1 | 13 | 0 | 14/14 |
 | azure | [Azure App Service web and function apps (control plane)](#azure-web) | T1 | custom | 459 | 418 | 0 | 41 | 0 | 459/459 |
@@ -6900,13 +6900,13 @@ Azure SQL servers, databases and their policies — `mcle-svc-azure-sql` — spe
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `BackupShortTermRetentionPolicies_CreateOrUpdate` | L1 | ✔ | `Microsoft.Sql/servers/databases/backupShortTermRetentionPolicies/write` | short_term_retention_policy:Upsert | create | control |
-| `BackupShortTermRetentionPolicies_Get` | L1 | ✔ | `Microsoft.Sql/servers/databases/backupShortTermRetentionPolicies/read` | short_term_retention_policy:Read | none | control |
-| `BackupShortTermRetentionPolicies_ListByDatabase` | L1 | ✔ | `Microsoft.Sql/servers/databases/backupShortTermRetentionPolicies/read` | short_term_retention_policy:List | none | control |
-| `BackupShortTermRetentionPolicies_Update` | L1 | ✔ | `Microsoft.Sql/servers/databases/backupShortTermRetentionPolicies/write` | short_term_retention_policy:Update | update | control |
-| `DatabaseSecurityAlertPolicies_CreateOrUpdate` | L1 | ✔ | `Microsoft.Sql/servers/databases/securityAlertPolicies/write` | security_alert_policy:Upsert | none | control |
-| `DatabaseSecurityAlertPolicies_Get` | L1 | ✔ | `Microsoft.Sql/servers/databases/securityAlertPolicies/read` | security_alert_policy:Read | none | control |
-| `DatabaseSecurityAlertPolicies_ListByDatabase` | L1 | ✔ | `Microsoft.Sql/servers/databases/securityAlertPolicies/read` | security_alert_policy:List | none | control |
+| `BackupShortTermRetentionPolicies_CreateOrUpdate` | L2 | ✔ | `Microsoft.Sql/servers/databases/backupShortTermRetentionPolicies/write` | short_term_retention_policy:Upsert | create | control |
+| `BackupShortTermRetentionPolicies_Get` | L2 | ✔ | `Microsoft.Sql/servers/databases/backupShortTermRetentionPolicies/read` | short_term_retention_policy:Read | none | control |
+| `BackupShortTermRetentionPolicies_ListByDatabase` | L2 | ✔ | `Microsoft.Sql/servers/databases/backupShortTermRetentionPolicies/read` | short_term_retention_policy:List | none | control |
+| `BackupShortTermRetentionPolicies_Update` | L2 | ✔ | `Microsoft.Sql/servers/databases/backupShortTermRetentionPolicies/write` | short_term_retention_policy:Update | update | control |
+| `DatabaseSecurityAlertPolicies_CreateOrUpdate` | L2 | ✔ | `Microsoft.Sql/servers/databases/securityAlertPolicies/write` | security_alert_policy:Upsert | none | control |
+| `DatabaseSecurityAlertPolicies_Get` | L2 | ✔ | `Microsoft.Sql/servers/databases/securityAlertPolicies/read` | security_alert_policy:Read | none | control |
+| `DatabaseSecurityAlertPolicies_ListByDatabase` | L2 | ✔ | `Microsoft.Sql/servers/databases/securityAlertPolicies/read` | security_alert_policy:List | none | control |
 | `Databases_CreateOrUpdate` | L2 | ✔ | `Microsoft.Sql/servers/databases/write` | database:Upsert | create | control |
 | `Databases_Delete` | L2 | ✔ | `Microsoft.Sql/servers/databases/delete` | database:Delete | delete | control |
 | `Databases_Export` | L0 | — | `Microsoft.Sql/servers/databases/export/action` | — | action | control |
@@ -6916,17 +6916,17 @@ Azure SQL servers, databases and their policies — `mcle-svc-azure-sql` — spe
 | `Databases_ListByElasticPool` | L0 | — | `Microsoft.Sql/servers/elasticPools/databases/read` | — | none | control |
 | `Databases_ListByServer` | L2 | ✔ | `Microsoft.Sql/servers/databases/read` | database:List | none | control |
 | `Databases_ListInaccessibleByServer` | L0 | — | `Microsoft.Sql/servers/inaccessibleDatabases/read` | — | none | control |
-| `Databases_Pause` | L1 | ✔ | `Microsoft.Sql/servers/databases/pause/action` | custom | action | control |
+| `Databases_Pause` | L2 | ✔ | `Microsoft.Sql/servers/databases/pause/action` | custom | action | control |
 | `Databases_Rename` | L0 | — | `Microsoft.Sql/servers/databases/move/action` | — | none | control |
-| `Databases_Resume` | L1 | ✔ | `Microsoft.Sql/servers/databases/resume/action` | custom | action | control |
+| `Databases_Resume` | L2 | ✔ | `Microsoft.Sql/servers/databases/resume/action` | custom | action | control |
 | `Databases_Update` | L2 | ✔ | `Microsoft.Sql/servers/databases/write` | database:Update | update | control |
 | `Databases_UpgradeDataWarehouse` | L0 | — | `Microsoft.Sql/servers/databases/upgradeDataWarehouse/action` | — | action | control |
-| `GeoBackupPolicies_CreateOrUpdate` | L1 | ✔ | `Microsoft.Sql/servers/databases/geoBackupPolicies/write` | geo_backup_policy:Upsert | none | control |
-| `GeoBackupPolicies_Get` | L1 | ✔ | `Microsoft.Sql/servers/databases/geoBackupPolicies/read` | geo_backup_policy:Read | none | control |
-| `GeoBackupPolicies_List` | L1 | ✔ | `Microsoft.Sql/servers/databases/geoBackupPolicies/read` | geo_backup_policy:List | none | control |
-| `LongTermRetentionPolicies_CreateOrUpdate` | L1 | ✔ | `Microsoft.Sql/servers/databases/backupLongTermRetentionPolicies/write` | long_term_retention_policy:Upsert | create | control |
-| `LongTermRetentionPolicies_Get` | L1 | ✔ | `Microsoft.Sql/servers/databases/backupLongTermRetentionPolicies/read` | long_term_retention_policy:Read | none | control |
-| `LongTermRetentionPolicies_ListByDatabase` | L1 | ✔ | `Microsoft.Sql/servers/databases/backupLongTermRetentionPolicies/read` | long_term_retention_policy:List | none | control |
+| `GeoBackupPolicies_CreateOrUpdate` | L2 | ✔ | `Microsoft.Sql/servers/databases/geoBackupPolicies/write` | geo_backup_policy:Upsert | none | control |
+| `GeoBackupPolicies_Get` | L2 | ✔ | `Microsoft.Sql/servers/databases/geoBackupPolicies/read` | geo_backup_policy:Read | none | control |
+| `GeoBackupPolicies_List` | L2 | ✔ | `Microsoft.Sql/servers/databases/geoBackupPolicies/read` | geo_backup_policy:List | none | control |
+| `LongTermRetentionPolicies_CreateOrUpdate` | L2 | ✔ | `Microsoft.Sql/servers/databases/backupLongTermRetentionPolicies/write` | long_term_retention_policy:Upsert | create | control |
+| `LongTermRetentionPolicies_Get` | L2 | ✔ | `Microsoft.Sql/servers/databases/backupLongTermRetentionPolicies/read` | long_term_retention_policy:Read | none | control |
+| `LongTermRetentionPolicies_ListByDatabase` | L2 | ✔ | `Microsoft.Sql/servers/databases/backupLongTermRetentionPolicies/read` | long_term_retention_policy:List | none | control |
 | `ReplicationLinks_CreateOrUpdate` | L0 | — | `Microsoft.Sql/servers/databases/replicationLinks/write` | — | create | control |
 | `ReplicationLinks_Delete` | L0 | — | `Microsoft.Sql/servers/databases/replicationLinks/delete` | — | delete | control |
 | `ReplicationLinks_Failover` | L0 | — | `Microsoft.Sql/servers/databases/replicationLinks/failover/action` | — | action | control |
@@ -6944,9 +6944,9 @@ Azure SQL servers, databases and their policies — `mcle-svc-azure-sql` — spe
 | `Servers_ListByResourceGroup` | L2 | ✔ | `Microsoft.Sql/servers/read` | server:List | none | control |
 | `Servers_RefreshStatus` | L0 | — | `Microsoft.Sql/servers/refreshExternalGovernanceStatus/action` | — | action | control |
 | `Servers_Update` | L2 | ✔ | `Microsoft.Sql/servers/write` | server:Update | update | control |
-| `TransparentDataEncryptions_CreateOrUpdate` | L1 | ✔ | `Microsoft.Sql/servers/databases/transparentDataEncryption/write` | transparent_data_encryption:Upsert | create | control |
-| `TransparentDataEncryptions_Get` | L1 | ✔ | `Microsoft.Sql/servers/databases/transparentDataEncryption/read` | transparent_data_encryption:Read | none | control |
-| `TransparentDataEncryptions_ListByDatabase` | L1 | ✔ | `Microsoft.Sql/servers/databases/transparentDataEncryption/read` | transparent_data_encryption:List | none | control |
+| `TransparentDataEncryptions_CreateOrUpdate` | L2 | ✔ | `Microsoft.Sql/servers/databases/transparentDataEncryption/write` | transparent_data_encryption:Upsert | create | control |
+| `TransparentDataEncryptions_Get` | L2 | ✔ | `Microsoft.Sql/servers/databases/transparentDataEncryption/read` | transparent_data_encryption:Read | none | control |
+| `TransparentDataEncryptions_ListByDatabase` | L2 | ✔ | `Microsoft.Sql/servers/databases/transparentDataEncryption/read` | transparent_data_encryption:List | none | control |
 | `TransparentDataEncryptions_Resume` | L0 | — | `Microsoft.Sql/servers/databases/transparentDataEncryption/resume/action` | — | action | control |
 | `TransparentDataEncryptions_Suspend` | L0 | — | `Microsoft.Sql/servers/databases/transparentDataEncryption/suspend/action` | — | action | control |
 

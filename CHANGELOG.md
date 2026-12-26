@@ -7,6 +7,10 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ## [Unreleased]
 
+### Changed
+
+- Pausing or resuming an Azure SQL database that is not a data warehouse is refused.
+
 ### Added
 
 - **Azure virtual machines and managed disks** behave (L2), with no machine started: power
@@ -17,6 +21,9 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 - **Azure Load Balancer** behaves (L2), with no traffic forwarded: references between children
   and to public IPs and subnets are checked, back references are filled in, rules that clash
   are refused and `If-Match` is honoured. See [networking](docs/services/networking.md).
+- **Azure SQL database policies** (retention, geo-backup, security alerts, encryption) are
+  checked against their limits and their database (L2), short-term retention sets
+  `earliestRestoreDate`, and the 2014 encryption API's `status` is served.
 - **Amazon OpenSearch Service**: domains, access policies, tags and versions; with
   `--sidecars` or `MCLE_EXTERNAL_OPENSEARCH_URL` each domain's endpoint reaches a real
   OpenSearch through MCLE, judged under `--iam enforce`. See

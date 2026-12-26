@@ -35,3 +35,11 @@ Many Azure and AWS operations stored what they were sent (L1) or were not implem
 - Deleting a load balancer, pool or NAT rule that interfaces joined removes the membership.
 - **[VERIFY]** the codes `RulesUseSameFrontendPortAndProtocol` and `PublicIPAndLBSkuDontMatch`,
   and that Azure does not refuse to delete a pool that interfaces are in.
+
+### Azure SQL
+
+- Firewall rules, auditing, elastic pools and failover groups are not in the vendored
+  specification, so they stay generic resources.
+- Replication links stay L1: none can be made, since a replica needs the data.
+- Geo-backup can be disabled on any database. **[VERIFY]** whether Azure allows it outside data
+  warehouses, and the code `UnsupportedDatabaseOperation` for pausing one that is not.
