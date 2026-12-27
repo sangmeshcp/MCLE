@@ -84,7 +84,8 @@ def test_tables(storage, mcle):
 
 def test_probes(mcle):
     vault = requests.get(f"{mcle}/", headers={"Host": "probe.vault.azure.net"})
-    assert vault.status_code == 401 and "vault.azure.net" in vault.headers["WWW-Authenticate"]
+    assert vault.status_code == 401
+    assert vault.headers["WWW-Authenticate"].endswith(' resource="https://vault.azure.net"')
     stores = AppConfigurationManagementClient(_Unused(), SUB, **arm(mcle)).configuration_stores
     with pytest.raises(ResourceNotFoundError):
         stores.get_deleted("eastus", "gone")
