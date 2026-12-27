@@ -4,6 +4,13 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct AbacStatus {
+    #[serde(rename = "Status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct AbortIncompleteMultipartUpload {
     #[serde(
         rename = "DaysAfterInitiation",
@@ -102,6 +109,51 @@ pub struct AnalyticsS3BucketDestination {
     pub format: Option<String>,
     #[serde(rename = "Prefix", skip_serializing_if = "Option::is_none")]
     pub prefix: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AnnotationTableConfiguration {
+    #[serde(rename = "ConfigurationState", skip_serializing_if = "Option::is_none")]
+    pub configuration_state: Option<String>,
+    #[serde(
+        rename = "EncryptionConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub encryption_configuration: Option<Box<MetadataTableEncryptionConfiguration>>,
+    #[serde(rename = "Role", skip_serializing_if = "Option::is_none")]
+    pub role: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AnnotationTableConfigurationResult {
+    #[serde(rename = "ConfigurationState", skip_serializing_if = "Option::is_none")]
+    pub configuration_state: Option<String>,
+    #[serde(rename = "Error", skip_serializing_if = "Option::is_none")]
+    pub error: Option<Box<ErrorDetails>>,
+    #[serde(rename = "Role", skip_serializing_if = "Option::is_none")]
+    pub role: Option<String>,
+    #[serde(rename = "TableArn", skip_serializing_if = "Option::is_none")]
+    pub table_arn: Option<String>,
+    #[serde(rename = "TableName", skip_serializing_if = "Option::is_none")]
+    pub table_name: Option<String>,
+    #[serde(rename = "TableStatus", skip_serializing_if = "Option::is_none")]
+    pub table_status: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AnnotationTableConfigurationUpdates {
+    #[serde(rename = "ConfigurationState", skip_serializing_if = "Option::is_none")]
+    pub configuration_state: Option<String>,
+    #[serde(
+        rename = "EncryptionConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub encryption_configuration: Option<Box<MetadataTableEncryptionConfiguration>>,
+    #[serde(rename = "Role", skip_serializing_if = "Option::is_none")]
+    pub role: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -600,6 +652,27 @@ pub struct CreateBucketConfiguration {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct CreateBucketMetadataConfigurationRequest {
+    #[serde(rename = "Bucket", skip_serializing_if = "Option::is_none")]
+    pub bucket: Option<String>,
+    #[serde(rename = "ChecksumAlgorithm", skip_serializing_if = "Option::is_none")]
+    pub checksum_algorithm: Option<String>,
+    #[serde(rename = "ContentMD5", skip_serializing_if = "Option::is_none")]
+    pub content_md5: Option<String>,
+    #[serde(
+        rename = "ExpectedBucketOwner",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub expected_bucket_owner: Option<String>,
+    #[serde(
+        rename = "MetadataConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub metadata_configuration: Option<Box<MetadataConfiguration>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct CreateBucketOutput {
     #[serde(rename = "BucketArn", skip_serializing_if = "Option::is_none")]
     pub bucket_arn: Option<String>,
@@ -889,6 +962,18 @@ pub struct DeleteBucketLifecycleRequest {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DeleteBucketMetadataConfigurationRequest {
+    #[serde(rename = "Bucket", skip_serializing_if = "Option::is_none")]
+    pub bucket: Option<String>,
+    #[serde(
+        rename = "ExpectedBucketOwner",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub expected_bucket_owner: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DeleteBucketMetricsConfigurationRequest {
     #[serde(rename = "Bucket", skip_serializing_if = "Option::is_none")]
     pub bucket: Option<String>,
@@ -1154,6 +1239,17 @@ pub struct Destination {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DestinationResult {
+    #[serde(rename = "TableBucketArn", skip_serializing_if = "Option::is_none")]
+    pub table_bucket_arn: Option<String>,
+    #[serde(rename = "TableBucketType", skip_serializing_if = "Option::is_none")]
+    pub table_bucket_type: Option<String>,
+    #[serde(rename = "TableNamespace", skip_serializing_if = "Option::is_none")]
+    pub table_namespace: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct EncryptionConfiguration {
     #[serde(rename = "ReplicaKmsKeyID", skip_serializing_if = "Option::is_none")]
     pub replica_kms_key_id: Option<String>,
@@ -1175,6 +1271,15 @@ pub struct Error {
     pub message: Option<String>,
     #[serde(rename = "VersionId", skip_serializing_if = "Option::is_none")]
     pub version_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ErrorDetails {
+    #[serde(rename = "ErrorCode", skip_serializing_if = "Option::is_none")]
+    pub error_code: Option<String>,
+    #[serde(rename = "ErrorMessage", skip_serializing_if = "Option::is_none")]
+    pub error_message: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1211,6 +1316,25 @@ pub struct FilterRule {
     pub name: Option<String>,
     #[serde(rename = "Value", skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetBucketAbacOutput {
+    #[serde(rename = "AbacStatus", skip_serializing_if = "Option::is_none")]
+    pub abac_status: Option<Box<AbacStatus>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetBucketAbacRequest {
+    #[serde(rename = "Bucket", skip_serializing_if = "Option::is_none")]
+    pub bucket: Option<String>,
+    #[serde(
+        rename = "ExpectedBucketOwner",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub expected_bucket_owner: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1430,6 +1554,38 @@ pub struct GetBucketLoggingRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub expected_bucket_owner: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetBucketMetadataConfigurationOutput {
+    #[serde(
+        rename = "GetBucketMetadataConfigurationResult",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub get_bucket_metadata_configuration_result: Option<Box<GetBucketMetadataConfigurationResult>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetBucketMetadataConfigurationRequest {
+    #[serde(rename = "Bucket", skip_serializing_if = "Option::is_none")]
+    pub bucket: Option<String>,
+    #[serde(
+        rename = "ExpectedBucketOwner",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub expected_bucket_owner: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetBucketMetadataConfigurationResult {
+    #[serde(
+        rename = "MetadataConfigurationResult",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub metadata_configuration_result: Option<Box<MetadataConfigurationResult>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -2236,6 +2392,79 @@ pub struct InventorySchedule {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct InventoryTableConfiguration {
+    #[serde(rename = "ConfigurationState", skip_serializing_if = "Option::is_none")]
+    pub configuration_state: Option<String>,
+    #[serde(
+        rename = "EncryptionConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub encryption_configuration: Option<Box<MetadataTableEncryptionConfiguration>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InventoryTableConfigurationResult {
+    #[serde(rename = "ConfigurationState", skip_serializing_if = "Option::is_none")]
+    pub configuration_state: Option<String>,
+    #[serde(rename = "Error", skip_serializing_if = "Option::is_none")]
+    pub error: Option<Box<ErrorDetails>>,
+    #[serde(rename = "TableArn", skip_serializing_if = "Option::is_none")]
+    pub table_arn: Option<String>,
+    #[serde(rename = "TableName", skip_serializing_if = "Option::is_none")]
+    pub table_name: Option<String>,
+    #[serde(rename = "TableStatus", skip_serializing_if = "Option::is_none")]
+    pub table_status: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InventoryTableConfigurationUpdates {
+    #[serde(rename = "ConfigurationState", skip_serializing_if = "Option::is_none")]
+    pub configuration_state: Option<String>,
+    #[serde(
+        rename = "EncryptionConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub encryption_configuration: Option<Box<MetadataTableEncryptionConfiguration>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct JournalTableConfiguration {
+    #[serde(
+        rename = "EncryptionConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub encryption_configuration: Option<Box<MetadataTableEncryptionConfiguration>>,
+    #[serde(rename = "RecordExpiration", skip_serializing_if = "Option::is_none")]
+    pub record_expiration: Option<Box<RecordExpiration>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct JournalTableConfigurationResult {
+    #[serde(rename = "Error", skip_serializing_if = "Option::is_none")]
+    pub error: Option<Box<ErrorDetails>>,
+    #[serde(rename = "RecordExpiration", skip_serializing_if = "Option::is_none")]
+    pub record_expiration: Option<Box<RecordExpiration>>,
+    #[serde(rename = "TableArn", skip_serializing_if = "Option::is_none")]
+    pub table_arn: Option<String>,
+    #[serde(rename = "TableName", skip_serializing_if = "Option::is_none")]
+    pub table_name: Option<String>,
+    #[serde(rename = "TableStatus", skip_serializing_if = "Option::is_none")]
+    pub table_status: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct JournalTableConfigurationUpdates {
+    #[serde(rename = "RecordExpiration", skip_serializing_if = "Option::is_none")]
+    pub record_expiration: Option<Box<RecordExpiration>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct LambdaFunctionConfiguration {
     #[serde(rename = "Events", skip_serializing_if = "Option::is_none")]
     pub events: Option<Vec<String>>,
@@ -2832,6 +3061,57 @@ pub struct LoggingEnabled {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct MetadataConfiguration {
+    #[serde(
+        rename = "AnnotationTableConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub annotation_table_configuration: Option<Box<AnnotationTableConfiguration>>,
+    #[serde(
+        rename = "InventoryTableConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub inventory_table_configuration: Option<Box<InventoryTableConfiguration>>,
+    #[serde(
+        rename = "JournalTableConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub journal_table_configuration: Option<Box<JournalTableConfiguration>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MetadataConfigurationResult {
+    #[serde(
+        rename = "AnnotationTableConfigurationResult",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub annotation_table_configuration_result: Option<Box<AnnotationTableConfigurationResult>>,
+    #[serde(rename = "DestinationResult", skip_serializing_if = "Option::is_none")]
+    pub destination_result: Option<Box<DestinationResult>>,
+    #[serde(
+        rename = "InventoryTableConfigurationResult",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub inventory_table_configuration_result: Option<Box<InventoryTableConfigurationResult>>,
+    #[serde(
+        rename = "JournalTableConfigurationResult",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub journal_table_configuration_result: Option<Box<JournalTableConfigurationResult>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MetadataTableEncryptionConfiguration {
+    #[serde(rename = "KmsKeyArn", skip_serializing_if = "Option::is_none")]
+    pub kms_key_arn: Option<String>,
+    #[serde(rename = "SseAlgorithm", skip_serializing_if = "Option::is_none")]
+    pub sse_algorithm: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Metrics {
     #[serde(rename = "EventThreshold", skip_serializing_if = "Option::is_none")]
     pub event_threshold: Option<Box<ReplicationTimeValue>>,
@@ -3090,6 +3370,24 @@ pub struct PublicAccessBlockConfiguration {
         skip_serializing_if = "Option::is_none"
     )]
     pub restrict_public_buckets: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PutBucketAbacRequest {
+    #[serde(rename = "AbacStatus", skip_serializing_if = "Option::is_none")]
+    pub abac_status: Option<Box<AbacStatus>>,
+    #[serde(rename = "Bucket", skip_serializing_if = "Option::is_none")]
+    pub bucket: Option<String>,
+    #[serde(rename = "ChecksumAlgorithm", skip_serializing_if = "Option::is_none")]
+    pub checksum_algorithm: Option<String>,
+    #[serde(rename = "ContentMD5", skip_serializing_if = "Option::is_none")]
+    pub content_md5: Option<String>,
+    #[serde(
+        rename = "ExpectedBucketOwner",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub expected_bucket_owner: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -3773,6 +4071,15 @@ pub struct QueueConfiguration {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct RecordExpiration {
+    #[serde(rename = "Days", skip_serializing_if = "Option::is_none")]
+    pub days: Option<i64>,
+    #[serde(rename = "Expiration", skip_serializing_if = "Option::is_none")]
+    pub expiration: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Redirect {
     #[serde(rename = "HostName", skip_serializing_if = "Option::is_none")]
     pub host_name: Option<String>,
@@ -4095,6 +4402,69 @@ pub struct Transition {
     pub days: Option<i64>,
     #[serde(rename = "StorageClass", skip_serializing_if = "Option::is_none")]
     pub storage_class: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateBucketMetadataAnnotationTableConfigurationRequest {
+    #[serde(
+        rename = "AnnotationTableConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub annotation_table_configuration: Option<Box<AnnotationTableConfigurationUpdates>>,
+    #[serde(rename = "Bucket", skip_serializing_if = "Option::is_none")]
+    pub bucket: Option<String>,
+    #[serde(rename = "ChecksumAlgorithm", skip_serializing_if = "Option::is_none")]
+    pub checksum_algorithm: Option<String>,
+    #[serde(rename = "ContentMD5", skip_serializing_if = "Option::is_none")]
+    pub content_md5: Option<String>,
+    #[serde(
+        rename = "ExpectedBucketOwner",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub expected_bucket_owner: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateBucketMetadataInventoryTableConfigurationRequest {
+    #[serde(rename = "Bucket", skip_serializing_if = "Option::is_none")]
+    pub bucket: Option<String>,
+    #[serde(rename = "ChecksumAlgorithm", skip_serializing_if = "Option::is_none")]
+    pub checksum_algorithm: Option<String>,
+    #[serde(rename = "ContentMD5", skip_serializing_if = "Option::is_none")]
+    pub content_md5: Option<String>,
+    #[serde(
+        rename = "ExpectedBucketOwner",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub expected_bucket_owner: Option<String>,
+    #[serde(
+        rename = "InventoryTableConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub inventory_table_configuration: Option<Box<InventoryTableConfigurationUpdates>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateBucketMetadataJournalTableConfigurationRequest {
+    #[serde(rename = "Bucket", skip_serializing_if = "Option::is_none")]
+    pub bucket: Option<String>,
+    #[serde(rename = "ChecksumAlgorithm", skip_serializing_if = "Option::is_none")]
+    pub checksum_algorithm: Option<String>,
+    #[serde(rename = "ContentMD5", skip_serializing_if = "Option::is_none")]
+    pub content_md5: Option<String>,
+    #[serde(
+        rename = "ExpectedBucketOwner",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub expected_bucket_owner: Option<String>,
+    #[serde(
+        rename = "JournalTableConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub journal_table_configuration: Option<Box<JournalTableConfigurationUpdates>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

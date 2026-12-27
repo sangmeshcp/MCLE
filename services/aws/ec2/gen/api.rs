@@ -330,8 +330,8 @@ pub trait Api: Send + Sync {
     async fn attach_volume(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<AttachVolumeRequest>,
+    ) -> Result<VolumeAttachment, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn attach_vpn_gateway(
@@ -1261,8 +1261,8 @@ pub trait Api: Send + Sync {
     async fn create_volume(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateVolumeRequest>,
+    ) -> Result<Volume, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_vpc(
@@ -1541,8 +1541,8 @@ pub trait Api: Send + Sync {
     async fn delete_key_pair(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteKeyPairRequest>,
+    ) -> Result<DeleteKeyPairResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_launch_template(
@@ -2031,7 +2031,7 @@ pub trait Api: Send + Sync {
     async fn delete_volume(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteVolumeRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -2794,8 +2794,8 @@ pub trait Api: Send + Sync {
     async fn describe_key_pairs(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeKeyPairsRequest>,
+    ) -> Result<DescribeKeyPairsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_launch_template_versions(
@@ -3494,8 +3494,8 @@ pub trait Api: Send + Sync {
     async fn describe_volumes_modifications(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeVolumesModificationsRequest>,
+    ) -> Result<DescribeVolumesModificationsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_vpc_attribute(
@@ -3662,8 +3662,8 @@ pub trait Api: Send + Sync {
     async fn detach_volume(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DetachVolumeRequest>,
+    ) -> Result<VolumeAttachment, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn detach_vpn_gateway(
@@ -4824,8 +4824,8 @@ pub trait Api: Send + Sync {
     async fn import_key_pair(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ImportKeyPairRequest>,
+    ) -> Result<ImportKeyPairResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn import_snapshot(
@@ -5384,8 +5384,8 @@ pub trait Api: Send + Sync {
     async fn modify_volume(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ModifyVolumeRequest>,
+    ) -> Result<ModifyVolumeResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn modify_volume_attribute(
@@ -6450,7 +6450,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ATTACH_VOLUME => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AttachVolumeRequest = decode(&input.body)?;
             encode(api.attach_volume(ctx, Request { body, raw: input }).await?)
         }
         super::op::ATTACH_VPN_GATEWAY => {
@@ -7396,7 +7396,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_VOLUME => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateVolumeRequest = decode(&input.body)?;
             encode(api.create_volume(ctx, Request { body, raw: input }).await?)
         }
         super::op::CREATE_VPC => {
@@ -7670,7 +7670,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_KEY_PAIR => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteKeyPairRequest = decode(&input.body)?;
             encode(
                 api.delete_key_pair(ctx, Request { body, raw: input })
                     .await?,
@@ -8181,7 +8181,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_VOLUME => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteVolumeRequest = decode(&input.body)?;
             encode(api.delete_volume(ctx, Request { body, raw: input }).await?)
         }
         super::op::DELETE_VPC => {
@@ -8971,7 +8971,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_KEY_PAIRS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeKeyPairsRequest = decode(&input.body)?;
             encode(
                 api.describe_key_pairs(ctx, Request { body, raw: input })
                     .await?,
@@ -9713,7 +9713,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_VOLUMES_MODIFICATIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeVolumesModificationsRequest = decode(&input.body)?;
             encode(
                 api.describe_volumes_modifications(ctx, Request { body, raw: input })
                     .await?,
@@ -9881,7 +9881,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DETACH_VOLUME => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DetachVolumeRequest = decode(&input.body)?;
             encode(api.detach_volume(ctx, Request { body, raw: input }).await?)
         }
         super::op::DETACH_VPN_GATEWAY => {
@@ -11088,7 +11088,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::IMPORT_KEY_PAIR => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ImportKeyPairRequest = decode(&input.body)?;
             encode(
                 api.import_key_pair(ctx, Request { body, raw: input })
                     .await?,
@@ -11654,7 +11654,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::MODIFY_VOLUME => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ModifyVolumeRequest = decode(&input.body)?;
             encode(api.modify_volume(ctx, Request { body, raw: input }).await?)
         }
         super::op::MODIFY_VOLUME_ATTRIBUTE => {

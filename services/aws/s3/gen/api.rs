@@ -43,7 +43,7 @@ pub trait Api: Send + Sync {
     async fn create_bucket_metadata_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<CreateBucketMetadataConfigurationRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -120,7 +120,7 @@ pub trait Api: Send + Sync {
     async fn delete_bucket_metadata_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteBucketMetadataConfigurationRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -211,8 +211,8 @@ pub trait Api: Send + Sync {
     async fn get_bucket_abac(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetBucketAbacRequest>,
+    ) -> Result<GetBucketAbacOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_bucket_accelerate_configuration(
@@ -295,8 +295,8 @@ pub trait Api: Send + Sync {
     async fn get_bucket_metadata_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetBucketMetadataConfigurationRequest>,
+    ) -> Result<GetBucketMetadataConfigurationOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_bucket_metadata_table_configuration(
@@ -554,7 +554,7 @@ pub trait Api: Send + Sync {
     async fn put_bucket_abac(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<PutBucketAbacRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -771,21 +771,21 @@ pub trait Api: Send + Sync {
     async fn update_bucket_metadata_annotation_table_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<UpdateBucketMetadataAnnotationTableConfigurationRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_bucket_metadata_inventory_table_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<UpdateBucketMetadataInventoryTableConfigurationRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_bucket_metadata_journal_table_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<UpdateBucketMetadataJournalTableConfigurationRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -864,7 +864,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.create_bucket(ctx, Request { body, raw: input }).await?)
         }
         super::op::CREATE_BUCKET_METADATA_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateBucketMetadataConfigurationRequest = decode(&input.body)?;
             encode(
                 api.create_bucket_metadata_configuration(ctx, Request { body, raw: input })
                     .await?,
@@ -941,7 +941,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_BUCKET_METADATA_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteBucketMetadataConfigurationRequest = decode(&input.body)?;
             encode(
                 api.delete_bucket_metadata_configuration(ctx, Request { body, raw: input })
                     .await?,
@@ -1029,7 +1029,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_BUCKET_ABAC => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetBucketAbacRequest = decode(&input.body)?;
             encode(
                 api.get_bucket_abac(ctx, Request { body, raw: input })
                     .await?,
@@ -1113,7 +1113,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_BUCKET_METADATA_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetBucketMetadataConfigurationRequest = decode(&input.body)?;
             encode(
                 api.get_bucket_metadata_configuration(ctx, Request { body, raw: input })
                     .await?,
@@ -1354,7 +1354,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.list_parts(ctx, Request { body, raw: input }).await?)
         }
         super::op::PUT_BUCKET_ABAC => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutBucketAbacRequest = decode(&input.body)?;
             encode(
                 api.put_bucket_abac(ctx, Request { body, raw: input })
                     .await?,
@@ -1565,7 +1565,8 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_BUCKET_METADATA_ANNOTATION_TABLE_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateBucketMetadataAnnotationTableConfigurationRequest =
+                decode(&input.body)?;
             encode(
                 api.update_bucket_metadata_annotation_table_configuration(
                     ctx,
@@ -1575,7 +1576,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_BUCKET_METADATA_INVENTORY_TABLE_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateBucketMetadataInventoryTableConfigurationRequest = decode(&input.body)?;
             encode(
                 api.update_bucket_metadata_inventory_table_configuration(
                     ctx,
@@ -1585,7 +1586,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_BUCKET_METADATA_JOURNAL_TABLE_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateBucketMetadataJournalTableConfigurationRequest = decode(&input.body)?;
             encode(
                 api.update_bucket_metadata_journal_table_configuration(
                     ctx,

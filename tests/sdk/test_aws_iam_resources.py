@@ -211,7 +211,7 @@ def test_unknown_conditions_never_allow(url):
     queue = sqs.create_queue(QueueName="cond")["QueueUrl"]
     send = lambda creds: lambda: client(url, "sqs", **creds).send_message(QueueUrl=queue, MessageBody="m")
     allow = {"Effect": "Allow", "Action": "sqs:SendMessage", "Resource": "*"}
-    for condition in ({"IpAddress": {"aws:SourceIp": "10.0.0.0/8"}}, {"Bool": {"aws:MultiFactorAuthPresent": "true"}},
+    for condition in ({"IpAddress": {"aws:SourceIp": "10.0.0.0/8"}}, {"Bool": {"aws:ViaAWSService": "true"}},
                       {"StringNotEquals": {"aws:SourceVpc": "v"}}):
         for effect in ("Allow", "Deny"):
             statements = [{**allow, "Effect": effect, "Condition": condition}] + ([allow] if effect == "Deny" else [])

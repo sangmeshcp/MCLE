@@ -34,6 +34,17 @@ pub mod op {
     pub const ISSUE_WORKLOAD_IDENTITY_CONTEXT: OpId = OpId(14);
 }
 
+const PERMISSIONS_0: &[Permission] = &[Permission {
+    action: IamAction("sts:AssumeRole"),
+    resource: "{RoleArn}",
+    check: Check::Always,
+    context: &[
+        ("mcle:secret:mfa-code", "{TokenCode}"),
+        ("mcle:secret:mfa-serial", "{SerialNumber}"),
+        ("sts:ExternalId", "{ExternalId}"),
+        ("sts:RoleSessionName", "{RoleSessionName}"),
+    ],
+}];
 pub static OPS: [OpMeta; 15] = [
     OpMeta {
         name: "AssumeRole",
@@ -45,7 +56,7 @@ pub static OPS: [OpMeta; 15] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
-        permissions: &[],
+        permissions: PERMISSIONS_0,
     },
     OpMeta {
         name: "AssumeRoleWithSAML",

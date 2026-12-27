@@ -6,6 +6,9 @@ tier = "T0"
 engines = ["crud", "kvdoc"]
 owners = ["@mcle/aws"]
 facade = "custom"
+known_gaps = [
+    "Global tables (2019.11.21) replicate at once, so replicas never lag and never conflict; multi-Region strong consistency and witnesses are refused, and there is no replica auto scaling.",
+]
 
 [service.api]
 source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"

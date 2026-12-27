@@ -40,8 +40,6 @@ On the `main` branch and in no release yet: 0.2.0 has none of what is listed her
 ### Changed
 
 - `iam:ListPolicies` returns AWS managed policies too, as AWS does; pass `Scope=Local` for your own.
-- DynamoDB global table replicas (`ReplicaUpdates`) are refused. They used to be ignored, and
-  Terraform waited for them until it timed out.
 - Pausing or resuming an Azure SQL database that is not a data warehouse is refused.
 - Google Cloud: `generateIdToken` returns `email` and `email_verified` only with `includeEmail`,
   and an ID token's (and `userinfo`'s) `sub` is the account's `uniqueId`, or a value derived from
@@ -54,6 +52,25 @@ On the `main` branch and in no release yet: 0.2.0 has none of what is listed her
 
 ### Added
 
+- **AWS IAM** (L2): SAML providers, server and signing certificates, SSH public keys and virtual
+  MFA devices with a working TOTP check. `GetSessionToken` and `AssumeRole` take an MFA code.
+  `aws:MultiFactorAuthPresent`, `aws:MultiFactorAuthAge` and the `Numeric*` condition operators are
+  judged as on AWS. `DeleteUser` is refused while the user still has keys, policies, groups or
+  devices.
+- **Changed, `MCLE_IAM=enforce`:** a role's trust policy now has to allow `sts:AssumeRole`, with
+  its conditions (MFA, `sts:ExternalId`). It was not judged before, so a caller with an identity
+  policy could assume any role in the account. `GetSessionToken` with an access key needs no
+  permission.
+- **DynamoDB global tables** (version 2019.11.21): `UpdateTable` adds and removes replicas, and a
+  write in any region shows in all of them, with their streams. Terraform `replica` blocks work.
+- **Amazon S3** bucket ABAC (L2): when enabled, the bucket's tags count as `aws:ResourceTag` and
+  `s3:BucketTag`, and they are changed through S3 Control. Bucket metadata configurations (L1)
+  are stored and validated; no tables are produced.
+- **Amazon EventBridge** custom event buses (L2), with their own rules, permissions and tags,
+  `EnableRule`, `DisableRule` and `ListRuleNamesByTarget`.
+- **Amazon EC2** EBS volumes with attach, detach and modify, and imported key pairs (L2). Terminating
+  an instance now keeps volumes that are not set to be deleted with it.
+- **Amazon RDS and DAX** events are kept for 14 days by the emulator's clock, as on AWS.
 - **`mcle run --proxy`**: your command gets the HTTPS proxy and a temporary CA, so SDKs and
   CLIs with their default endpoints reach MCLE. The reference apps run this way.
 - **Recording scenarios** for Azure Key Vault, Google Secret Manager, OCI Notifications and IBM

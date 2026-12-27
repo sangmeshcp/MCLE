@@ -166,6 +166,9 @@ fn secret_name(name: &str) -> bool {
         "connectionstring",
         "customerkey",
         "sastoken",
+        "stringseed",
+        "tokencode",
+        "authenticationcode",
     ];
     const HARMLESS: &[&str] = &[
         "nexttoken",

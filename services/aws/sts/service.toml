@@ -6,6 +6,11 @@ tier = "T0"
 engines = []
 owners = ["@mcle/aws"]
 facade = "custom"
+known_gaps = [
+    "Credentials from GetSessionToken without an MFA code can still call IAM and STS operations.",
+    "Trust policy conditions on keys MCLE does not know, such as aws:PrincipalOrgID or sts:SourceIdentity, are not met.",
+    "AssumeRole of a role MCLE does not hold is judged by the caller's own policies only.",
+]
 
 [service.api]
 source = "aws/api-models-aws@a9108237cbd60de04f78683a4b17bc8908a259d6"
@@ -25,6 +30,9 @@ iam_action = "none:unauthenticated"
 [ops.AssumeRole]
 custom = true
 resource = "template:{RoleArn}"
+permissions = [
+  { action = "sts:AssumeRole", resource = "{RoleArn}", context = { "mcle:secret:mfa-serial" = "{SerialNumber}", "mcle:secret:mfa-code" = "{TokenCode}", "sts:ExternalId" = "{ExternalId}", "sts:RoleSessionName" = "{RoleSessionName}" } },
+]
 
 [ops.AssumeRoleWithWebIdentity]
 custom = true

@@ -35,7 +35,11 @@ pub struct Explain {
     pub also: Vec<Explain>,
 }
 
-fn judged(request: AuthzRequest, decision: Decision, mode: IamMode) -> Explain {
+fn judged(mut request: AuthzRequest, decision: Decision, mode: IamMode) -> Explain {
+    // For the evaluator alone, such as a one-time code: never kept or explained.
+    request
+        .context
+        .retain(|k, _| !k.starts_with("mcle:secret:"));
     let allow = decision.is_allow();
     let label = match (mode, allow) {
         (IamMode::Off, _) => "off",

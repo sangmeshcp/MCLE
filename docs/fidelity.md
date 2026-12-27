@@ -15,7 +15,7 @@ There is no single score. It would need weights for operations and services, and
 
 | Cloud | Services | Modelled | Functional | | SDK-tested | L3 | Terraform types |
 |---|---|---|---|---|---|---|---|
-| AWS | 55 | 4408 | 1425 | 32% | 1425 | 0 | 155 |
+| AWS | 55 | 4408 | 1479 | 33% | 1479 | 0 | 168 |
 | Azure | 44 | 2255 | 809 | 35% | 809 | 0 | 66 |
 | Google Cloud | 41 | 2934 | 672 | 22% | 671 | 0 | 64 |
 | Oracle Cloud | 30 | 506 | 500 | 98% | 500 | 0 | 60 |
@@ -52,19 +52,19 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Cognito identity pools | 23 | 9 | 39% | 9 | 1 |
 | Cognito user pools | 169 | 69 | 40% | 69 | 3 |
 | DynamoDB Accelerator | 21 | 21 | 100% | 21 | 1 |
-| DynamoDB | 62 | 22 | 35% | 22 | 1 |
+| DynamoDB | 62 | 22 | 35% | 22 | 2 |
 | DynamoDB Streams | 4 | 4 | 100% | 4 | 0 |
-| EC2 | 869 | 76 | 8% | 76 | 19 |
+| EC2 | 869 | 85 | 9% | 85 | 22 |
 | Elastic Container Registry | 62 | 22 | 35% | 22 | 2 |
 | Elastic Container Service | 89 | 29 | 32% | 29 | 4 |
 | Elastic Kubernetes Service | 70 | 41 | 58% | 41 | 5 |
 | ElastiCache | 77 | 36 | 46% | 36 | 7 |
 | Elastic Load Balancing v2 | 51 | 23 | 45% | 23 | 3 |
-| EventBridge | 58 | 24 | 41% | 24 | 4 |
+| EventBridge | 58 | 34 | 58% | 34 | 6 |
 | API Gateway invoke URLs | 14 | 14 | 100% | 14 | 0 |
 | Data Firehose | 12 | 10 | 83% | 10 | 1 |
 | Application Load Balancer and Lambda function URL endpoints | 12 | 12 | 100% | 12 | 0 |
-| IAM | 211 | 110 | 52% | 110 | 19 |
+| IAM | 211 | 143 | 67% | 143 | 24 |
 | EC2 Instance Metadata Service (IMDSv2) | 8 | 8 | 100% | 8 | 0 |
 | Amazon MSK | 73 | 11 | 15% | 11 | 1 |
 | Kinesis Data Streams | 57 | 34 | 59% | 34 | 0 |
@@ -78,7 +78,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | EventBridge Pipes | 10 | 10 | 100% | 10 | 1 |
 | RDS | 193 | 49 | 25% | 49 | 4 |
 | Route 53 | 83 | 10 | 12% | 10 | 2 |
-| S3 | 115 | 81 | 70% | 81 | 15 |
+| S3 | 115 | 83 | 72% | 83 | 17 |
 | S3 Control | 97 | 3 | 3% | 3 | 0 |
 | EventBridge Scheduler | 12 | 12 | 100% | 12 | 2 |
 | Secrets Manager | 26 | 15 | 57% | 15 | 3 |

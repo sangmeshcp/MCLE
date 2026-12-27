@@ -155,8 +155,8 @@ pub trait Api: Send + Sync {
     async fn create_saml_provider(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateSAMLProviderRequest>,
+    ) -> Result<CreateSAMLProviderResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_service_linked_role(
@@ -183,8 +183,8 @@ pub trait Api: Send + Sync {
     async fn create_virtual_mfa_device(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateVirtualMFADeviceRequest>,
+    ) -> Result<CreateVirtualMFADeviceResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_workload_identity_provider(
@@ -211,7 +211,7 @@ pub trait Api: Send + Sync {
     async fn deactivate_mfa_device(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeactivateMFADeviceRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -309,21 +309,21 @@ pub trait Api: Send + Sync {
     async fn delete_saml_provider(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteSAMLProviderRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_ssh_public_key(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteSSHPublicKeyRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_server_certificate(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteServerCertificateRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -344,7 +344,7 @@ pub trait Api: Send + Sync {
     async fn delete_signing_certificate(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteSigningCertificateRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -372,7 +372,7 @@ pub trait Api: Send + Sync {
     async fn delete_virtual_mfa_device(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteVirtualMFADeviceRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -470,7 +470,7 @@ pub trait Api: Send + Sync {
     async fn enable_mfa_device(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<EnableMFADeviceRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -631,8 +631,8 @@ pub trait Api: Send + Sync {
     async fn get_mfa_device(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetMFADeviceRequest>,
+    ) -> Result<GetMFADeviceResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_open_id_connect_provider(
@@ -694,22 +694,22 @@ pub trait Api: Send + Sync {
     async fn get_saml_provider(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetSAMLProviderRequest>,
+    ) -> Result<GetSAMLProviderResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_ssh_public_key(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetSSHPublicKeyRequest>,
+    ) -> Result<GetSSHPublicKeyResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_server_certificate(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetServerCertificateRequest>,
+    ) -> Result<GetServerCertificateResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_service_last_accessed_details(
@@ -876,8 +876,8 @@ pub trait Api: Send + Sync {
     async fn list_mfa_device_tags(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListMFADeviceTagsRequest>,
+    ) -> Result<ListMFADeviceTagsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_mfa_devices(
@@ -960,15 +960,15 @@ pub trait Api: Send + Sync {
     async fn list_saml_provider_tags(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListSAMLProviderTagsRequest>,
+    ) -> Result<ListSAMLProviderTagsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_saml_providers(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListSAMLProvidersRequest>,
+    ) -> Result<ListSAMLProvidersResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_ssh_public_keys(
@@ -981,15 +981,15 @@ pub trait Api: Send + Sync {
     async fn list_server_certificate_tags(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListServerCertificateTagsRequest>,
+    ) -> Result<ListServerCertificateTagsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_server_certificates(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListServerCertificatesRequest>,
+    ) -> Result<ListServerCertificatesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_service_specific_credentials(
@@ -1170,7 +1170,7 @@ pub trait Api: Send + Sync {
     async fn resync_mfa_device(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<ResyncMFADeviceRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -1219,7 +1219,7 @@ pub trait Api: Send + Sync {
     async fn tag_mfa_device(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<TagMFADeviceRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -1247,14 +1247,14 @@ pub trait Api: Send + Sync {
     async fn tag_saml_provider(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<TagSAMLProviderRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn tag_server_certificate(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<TagServerCertificateRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -1289,7 +1289,7 @@ pub trait Api: Send + Sync {
     async fn untag_mfa_device(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<UntagMFADeviceRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -1317,14 +1317,14 @@ pub trait Api: Send + Sync {
     async fn untag_saml_provider(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<UntagSAMLProviderRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn untag_server_certificate(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<UntagServerCertificateRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -1422,21 +1422,21 @@ pub trait Api: Send + Sync {
     async fn update_saml_provider(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateSAMLProviderRequest>,
+    ) -> Result<UpdateSAMLProviderResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_ssh_public_key(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<UpdateSSHPublicKeyRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_server_certificate(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<UpdateServerCertificateRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -1450,7 +1450,7 @@ pub trait Api: Send + Sync {
     async fn update_signing_certificate(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<UpdateSigningCertificateRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -1471,22 +1471,22 @@ pub trait Api: Send + Sync {
     async fn upload_ssh_public_key(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UploadSSHPublicKeyRequest>,
+    ) -> Result<UploadSSHPublicKeyResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn upload_server_certificate(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UploadServerCertificateRequest>,
+    ) -> Result<UploadServerCertificateResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn upload_signing_certificate(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UploadSigningCertificateRequest>,
+    ) -> Result<UploadSigningCertificateResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
 }
@@ -1642,7 +1642,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.create_role(ctx, Request { body, raw: input }).await?)
         }
         super::op::CREATE_SAML_PROVIDER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateSAMLProviderRequest = decode(&input.body)?;
             encode(
                 api.create_saml_provider(ctx, Request { body, raw: input })
                     .await?,
@@ -1667,7 +1667,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.create_user(ctx, Request { body, raw: input }).await?)
         }
         super::op::CREATE_VIRTUAL_MFA_DEVICE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateVirtualMFADeviceRequest = decode(&input.body)?;
             encode(
                 api.create_virtual_mfa_device(ctx, Request { body, raw: input })
                     .await?,
@@ -1698,7 +1698,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DEACTIVATE_MFA_DEVICE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeactivateMFADeviceRequest = decode(&input.body)?;
             encode(
                 api.deactivate_mfa_device(ctx, Request { body, raw: input })
                     .await?,
@@ -1787,21 +1787,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_SAML_PROVIDER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteSAMLProviderRequest = decode(&input.body)?;
             encode(
                 api.delete_saml_provider(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_SSH_PUBLIC_KEY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteSSHPublicKeyRequest = decode(&input.body)?;
             encode(
                 api.delete_ssh_public_key(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_SERVER_CERTIFICATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteServerCertificateRequest = decode(&input.body)?;
             encode(
                 api.delete_server_certificate(ctx, Request { body, raw: input })
                     .await?,
@@ -1822,7 +1822,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_SIGNING_CERTIFICATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteSigningCertificateRequest = decode(&input.body)?;
             encode(
                 api.delete_signing_certificate(ctx, Request { body, raw: input })
                     .await?,
@@ -1847,7 +1847,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_VIRTUAL_MFA_DEVICE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteVirtualMFADeviceRequest = decode(&input.body)?;
             encode(
                 api.delete_virtual_mfa_device(ctx, Request { body, raw: input })
                     .await?,
@@ -1960,7 +1960,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ENABLE_MFA_DEVICE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: EnableMFADeviceRequest = decode(&input.body)?;
             encode(
                 api.enable_mfa_device(ctx, Request { body, raw: input })
                     .await?,
@@ -2124,7 +2124,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_MFA_DEVICE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetMFADeviceRequest = decode(&input.body)?;
             encode(
                 api.get_mfa_device(ctx, Request { body, raw: input })
                     .await?,
@@ -2181,21 +2181,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_SAML_PROVIDER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetSAMLProviderRequest = decode(&input.body)?;
             encode(
                 api.get_saml_provider(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_SSH_PUBLIC_KEY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetSSHPublicKeyRequest = decode(&input.body)?;
             encode(
                 api.get_ssh_public_key(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_SERVER_CERTIFICATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetServerCertificateRequest = decode(&input.body)?;
             encode(
                 api.get_server_certificate(ctx, Request { body, raw: input })
                     .await?,
@@ -2369,7 +2369,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_MFA_DEVICE_TAGS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListMFADeviceTagsRequest = decode(&input.body)?;
             encode(
                 api.list_mfa_device_tags(ctx, Request { body, raw: input })
                     .await?,
@@ -2447,14 +2447,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.list_roles(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_SAML_PROVIDER_TAGS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListSAMLProviderTagsRequest = decode(&input.body)?;
             encode(
                 api.list_saml_provider_tags(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::LIST_SAML_PROVIDERS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListSAMLProvidersRequest = decode(&input.body)?;
             encode(
                 api.list_saml_providers(ctx, Request { body, raw: input })
                     .await?,
@@ -2468,14 +2468,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_SERVER_CERTIFICATE_TAGS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListServerCertificateTagsRequest = decode(&input.body)?;
             encode(
                 api.list_server_certificate_tags(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::LIST_SERVER_CERTIFICATES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListServerCertificatesRequest = decode(&input.body)?;
             encode(
                 api.list_server_certificates(ctx, Request { body, raw: input })
                     .await?,
@@ -2663,7 +2663,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::RESYNC_MFA_DEVICE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ResyncMFADeviceRequest = decode(&input.body)?;
             encode(
                 api.resync_mfa_device(ctx, Request { body, raw: input })
                     .await?,
@@ -2712,7 +2712,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::TAG_MFA_DEVICE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TagMFADeviceRequest = decode(&input.body)?;
             encode(
                 api.tag_mfa_device(ctx, Request { body, raw: input })
                     .await?,
@@ -2734,14 +2734,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.tag_role(ctx, Request { body, raw: input }).await?)
         }
         super::op::TAG_SAML_PROVIDER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TagSAMLProviderRequest = decode(&input.body)?;
             encode(
                 api.tag_saml_provider(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::TAG_SERVER_CERTIFICATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TagServerCertificateRequest = decode(&input.body)?;
             encode(
                 api.tag_server_certificate(ctx, Request { body, raw: input })
                     .await?,
@@ -2773,7 +2773,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UNTAG_MFA_DEVICE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UntagMFADeviceRequest = decode(&input.body)?;
             encode(
                 api.untag_mfa_device(ctx, Request { body, raw: input })
                     .await?,
@@ -2795,14 +2795,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.untag_role(ctx, Request { body, raw: input }).await?)
         }
         super::op::UNTAG_SAML_PROVIDER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UntagSAMLProviderRequest = decode(&input.body)?;
             encode(
                 api.untag_saml_provider(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::UNTAG_SERVER_CERTIFICATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UntagServerCertificateRequest = decode(&input.body)?;
             encode(
                 api.untag_server_certificate(ctx, Request { body, raw: input })
                     .await?,
@@ -2891,21 +2891,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_SAML_PROVIDER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateSAMLProviderRequest = decode(&input.body)?;
             encode(
                 api.update_saml_provider(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::UPDATE_SSH_PUBLIC_KEY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateSSHPublicKeyRequest = decode(&input.body)?;
             encode(
                 api.update_ssh_public_key(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::UPDATE_SERVER_CERTIFICATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateServerCertificateRequest = decode(&input.body)?;
             encode(
                 api.update_server_certificate(ctx, Request { body, raw: input })
                     .await?,
@@ -2919,7 +2919,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_SIGNING_CERTIFICATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateSigningCertificateRequest = decode(&input.body)?;
             encode(
                 api.update_signing_certificate(ctx, Request { body, raw: input })
                     .await?,
@@ -2940,21 +2940,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPLOAD_SSH_PUBLIC_KEY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UploadSSHPublicKeyRequest = decode(&input.body)?;
             encode(
                 api.upload_ssh_public_key(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::UPLOAD_SERVER_CERTIFICATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UploadServerCertificateRequest = decode(&input.body)?;
             encode(
                 api.upload_server_certificate(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::UPLOAD_SIGNING_CERTIFICATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UploadSigningCertificateRequest = decode(&input.body)?;
             encode(
                 api.upload_signing_certificate(ctx, Request { body, raw: input })
                     .await?,

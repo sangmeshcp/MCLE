@@ -3,7 +3,7 @@
 
 use crate::{account, no_such_entity, required, url_encode, Iam};
 use mcle_cloud_aws::authz::{evaluate_documents, AwsEvaluator};
-use mcle_cloud_aws::{keys, managed};
+use mcle_cloud_aws::{keys, managed, mfa};
 use mcle_sdk::error::ErrorKind;
 use mcle_sdk::{CloudError, CrudRecord, CrudTarget, Decision, OpInput, RequestContext, Store};
 use serde_json::{json, Map, Value};
@@ -18,20 +18,20 @@ pub fn stamp(t: OffsetDateTime) -> String {
     t.format(&Rfc3339).unwrap_or_default()
 }
 
-fn conflict(code: &str, msg: impl Into<String>) -> CloudError {
+pub fn conflict(code: &str, msg: impl Into<String>) -> CloudError {
     CloudError::new(ErrorKind::Conflict, msg.into()).with_code(code)
 }
 
-fn exists(msg: String) -> CloudError {
+pub fn exists(msg: String) -> CloudError {
     conflict("EntityAlreadyExists", msg)
 }
 
-fn array(v: &Value) -> Vec<Value> {
+pub fn array(v: &Value) -> Vec<Value> {
     v.as_array().cloned().unwrap_or_default()
 }
 
 /// A stored record as IAM returns it.
-fn view(r: &CrudRecord) -> Value {
+pub fn view(r: &CrudRecord) -> Value {
     let mut b = r.body.clone();
     if let Some(o) = b.as_object_mut() {
         o.retain(|k, _| !k.starts_with('_'));
@@ -41,7 +41,7 @@ fn view(r: &CrudRecord) -> Value {
 }
 
 /// One page of `items` under `member`, honouring `MaxItems` and `Marker`.
-fn page(input: &OpInput, member: &str, items: Vec<Value>) -> Value {
+pub fn page(input: &OpInput, member: &str, items: Vec<Value>) -> Value {
     let size = input
         .body_str("MaxItems")
         .and_then(|n| n.parse().ok())
@@ -170,7 +170,7 @@ impl Iam {
         Ok(())
     }
 
-    fn all(&self, ctx: &RequestContext, kind: &str) -> Vec<CrudRecord> {
+    pub fn all(&self, ctx: &RequestContext, kind: &str) -> Vec<CrudRecord> {
         let account = account(ctx);
         let mut v = self.generic.engine().list(&ctx.sandbox, kind, &account);
         v.retain(|r| r.parent == account);
@@ -834,8 +834,6 @@ impl Iam {
                 }
                 json!({})
             }
-            // None can be created here; Terraform asks before it deletes a user.
-            "ListVirtualMFADevices" => json!({"VirtualMFADevices": [], "IsTruncated": false}),
             "ListAccountAliases" => page(
                 input,
                 "AccountAliases",
@@ -895,6 +893,12 @@ impl Iam {
                     Some(v) if v == "v2Token" => 2,
                     _ => 1,
                 };
+                let devices = mfa::list(&self.host, &ctx.sandbox, &account(ctx));
+                let in_use = devices.iter().filter(|d| d.user_id.is_some()).count();
+                let certificates =
+                    Store::<Value>::new(self.host.state.clone(), "aws-iam-server-cert")
+                        .list(&ctx.sandbox, &format!("{}/", account(ctx)))
+                        .len();
                 // Rendered as a map: see `dispatch`.
                 let entries: Vec<Value> = [
                     ("Users", count("user")),
@@ -903,9 +907,9 @@ impl Iam {
                     ("Policies", count("policy")),
                     ("InstanceProfiles", count("instance_profile")),
                     ("Providers", count("oidc_provider")),
-                    ("ServerCertificates", 0),
-                    ("MFADevices", 0),
-                    ("MFADevicesInUse", 0),
+                    ("ServerCertificates", certificates),
+                    ("MFADevices", devices.len()),
+                    ("MFADevicesInUse", in_use),
                     ("AccountMFAEnabled", 0),
                     ("AccountAccessKeysPresent", 0),
                     ("AccountPasswordPresent", 1),
@@ -939,7 +943,7 @@ impl Iam {
                 self.simulate(ctx, input, Some(arn))?
             }
             "SimulateCustomPolicy" => self.simulate(ctx, input, None)?,
-            _ => return Err(CloudError::not_implemented(&ctx.service, &ctx.op)),
+            _ => return self.credentials(ctx, op, input),
         })
     }
 }
