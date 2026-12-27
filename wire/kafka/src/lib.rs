@@ -1,5 +1,6 @@
 //! Kafka protocol server over the log engine. Topics are logs keyed `kafka/{topic}`.
 
+mod admin;
 mod check;
 mod group;
 
@@ -12,7 +13,7 @@ use kafka_protocol::records::{
 };
 use mcle_engine_log::{Config, LogEngine, LogError, NewRecord};
 use mcle_sdk::{Host, SandboxId, WireServer};
-use serde_json::{json, Value};
+use serde_json::{json, Map, Value};
 use std::sync::atomic::{AtomicI64, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
@@ -39,6 +40,7 @@ const ILLEGAL_SASL_STATE: i16 = 34;
 const UNSUPPORTED_VERSION: i16 = 35;
 const TOPIC_ALREADY_EXISTS: i16 = 36;
 const INVALID_PARTITIONS: i16 = 37;
+const INVALID_CONFIG: i16 = 40;
 const INVALID_REQUEST: i16 = 42;
 const UNSUPPORTED_COMPRESSION_TYPE: i16 = 76;
 
@@ -257,6 +259,10 @@ fn supported(k: ApiKey) -> Option<(i16, i16)> {
         ApiKey::DeleteTopics => (1, 6),
         ApiKey::InitProducerId => (0, 4),
         ApiKey::SaslAuthenticate => (0, 2),
+        ApiKey::DescribeConfigs => (1, 4),
+        ApiKey::AlterConfigs => (0, 2),
+        ApiKey::CreatePartitions => (0, 3),
+        ApiKey::IncrementalAlterConfigs => (0, 1),
         _ => return None,
     })
 }
@@ -413,6 +419,16 @@ impl Broker {
                 ResponseKind::CreateTopics(self.create_topics(&sb, r, version))
             }
             RequestKind::DeleteTopics(r) => ResponseKind::DeleteTopics(self.delete_topics(&sb, r)),
+            RequestKind::DescribeConfigs(r) => {
+                ResponseKind::DescribeConfigs(self.describe_configs(&sb, r))
+            }
+            RequestKind::AlterConfigs(r) => ResponseKind::AlterConfigs(self.alter_configs(&sb, r)),
+            RequestKind::IncrementalAlterConfigs(r) => {
+                ResponseKind::IncrementalAlterConfigs(self.incremental_alter_configs(&sb, r))
+            }
+            RequestKind::CreatePartitions(r) => {
+                ResponseKind::CreatePartitions(self.create_partitions(&sb, r))
+            }
             RequestKind::Produce(r) => {
                 let acks = r.acks;
                 let out = self.produce(&sb, r, version);
@@ -565,7 +581,7 @@ impl Broker {
             .collect()
     }
 
-    fn create(&self, sb: &SandboxId, name: &str, partitions: i32, retention: Option<u64>) -> i16 {
+    fn create(&self, sb: &SandboxId, name: &str, partitions: i32, cfg: Config) -> i16 {
         if !valid_topic(name) {
             return INVALID_TOPIC;
         }
@@ -574,10 +590,6 @@ impl Broker {
         if n <= 0 || n > 10_000 {
             return INVALID_PARTITIONS;
         }
-        let cfg = Config {
-            retention,
-            ..Config::default()
-        };
         match self
             .logs
             .create(sb, &key(name), vec![Value::Null; n as usize], cfg)
@@ -630,7 +642,7 @@ impl Broker {
                     t.error_code = if !valid_topic(&name) {
                         INVALID_TOPIC
                     } else if r.allow_auto_topic_creation {
-                        self.create(sb, &name, -1, Some(DEFAULT_RETENTION_SECS))
+                        self.create(sb, &name, -1, admin::config(Map::new()))
                     } else {
                         UNKNOWN_TOPIC_OR_PARTITION
                     };
@@ -673,15 +685,13 @@ impl Broker {
             .into_iter()
             .map(|t| {
                 let name = t.name.0.to_string();
-                let retention = t
+                // Settings MCLE does not know are dropped, as they were before it kept any.
+                let set: Map<String, Value> = t
                     .configs
                     .iter()
-                    .find(|c| c.name.as_str() == "retention.ms")
-                    .and_then(|c| c.value.as_ref())
-                    .and_then(|v| v.parse::<i64>().ok())
-                    .map_or(Some(DEFAULT_RETENTION_SECS), |ms| {
-                        (ms >= 0).then(|| (ms as u64).div_ceil(1000))
-                    });
+                    .filter(|c| admin::known(&c.name))
+                    .filter_map(|c| Some((c.name.to_string(), json!(c.value.as_deref()?))))
+                    .collect();
                 let partitions = if t.num_partitions == -1 && !t.assignments.is_empty() {
                     t.assignments.len() as i32
                 } else {
@@ -698,7 +708,7 @@ impl Broker {
                         NONE
                     }
                 } else {
-                    self.create(sb, &name, partitions, retention)
+                    self.create(sb, &name, partitions, admin::config(set))
                 };
                 if version >= 5 {
                     res.num_partitions = if partitions == -1 { 1 } else { partitions };

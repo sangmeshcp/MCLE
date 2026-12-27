@@ -227,6 +227,7 @@ mcle start --sidecars docker
   and carries `connection` credentials. MongoDB, etcd and RabbitMQ are control plane
   only. The Cloud Databases v5 API (`/v5/ibm/...`) serves deployment info, users, connections,
   scaling groups, autoscaling, allowlists, configuration, backups and tasks; changes finish at once.
+  The two v4 reads the Terraform provider's `ibm_database` makes are served too.
 
 Sidecars need a container runtime and are never started in CI paths unless enabled.
 

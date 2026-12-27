@@ -12,7 +12,28 @@ pub struct Request<T> {
 
 #[async_trait::async_trait]
 pub trait Api: Send + Sync {
+    async fn add_worker_pool_zone(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn create_cluster(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_worker_pool(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_worker_pool(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -47,6 +68,27 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn get_worker(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_worker_pool(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_cluster_albs(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn list_clusters(
         &self,
         ctx: &RequestContext,
@@ -54,7 +96,63 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn list_worker_pools(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_workers(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn patch_worker_pool(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn remove_cluster(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn remove_worker_pool_zone(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn resize_worker_pool(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn set_worker_pool_labels(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn set_worker_pool_operating_system(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn set_worker_pool_taints(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -85,10 +183,31 @@ pub async fn dispatch<A: Api + ?Sized>(
             .map_err(|e| CloudError::internal(e.to_string()))
     }
     match op {
+        super::op::ADD_WORKER_POOL_ZONE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.add_worker_pool_zone(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::CREATE_CLUSTER => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.create_cluster(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_WORKER_POOL => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_worker_pool(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_WORKER_POOL => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_worker_pool(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -117,14 +236,85 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::GET_WORKER => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.get_worker(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::GET_WORKER_POOL => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_worker_pool(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_CLUSTER_ALBS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_cluster_albs(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::LIST_CLUSTERS => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.list_clusters(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::LIST_WORKER_POOLS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_worker_pools(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_WORKERS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.list_workers(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::PATCH_WORKER_POOL => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.patch_worker_pool(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::REMOVE_CLUSTER => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.remove_cluster(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::REMOVE_WORKER_POOL_ZONE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.remove_worker_pool_zone(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::RESIZE_WORKER_POOL => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.resize_worker_pool(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::SET_WORKER_POOL_LABELS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.set_worker_pool_labels(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::SET_WORKER_POOL_OPERATING_SYSTEM => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.set_worker_pool_operating_system(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::SET_WORKER_POOL_TAINTS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.set_worker_pool_taints(ctx, Request { body, raw: input })
                     .await?,
             )
         }

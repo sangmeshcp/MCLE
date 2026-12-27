@@ -19,7 +19,9 @@ toolchain fails the test: these are the only proof of the levels claimed below."
 # verifies(L2): ibm/appconfiguration: update_property, update_property_values, delete_property
 # verifies(L2): ibm/cosconfig: get_bucket_config
 # verifies(L2): ibm/containers: create_cluster, get_cluster, get_vpc_cluster, list_clusters, remove_cluster
-# verifies(L2): ibm/containers: get_kubeconfig
+# verifies(L2): ibm/containers: get_kubeconfig, list_cluster_albs, create_worker_pool, get_worker_pool, list_workers
+# verifies(L2): ibm/containers: get_worker, add_worker_pool_zone, remove_worker_pool_zone, resize_worker_pool
+# verifies(L2): ibm/containers: patch_worker_pool, set_worker_pool_labels, set_worker_pool_taints, delete_worker_pool
 import os
 import shutil
 import subprocess
@@ -59,6 +61,8 @@ def run_go(name, url=None):
     "TestBucketConfigAccess",
     "TestContainersClusters",
     "TestContainersAccess",
+    "TestContainersWorkerPools",
+    "TestContainersWorkerPoolAccess",
 ])
 def test_ibm_go_sdk(name):
     run_go(name)

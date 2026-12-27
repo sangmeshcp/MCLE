@@ -8,6 +8,10 @@ owners = ["@mcle/ibm"]
 facade = "custom"
 signing_name = "resource-controller"
 protocol = "ibmRest"
+known_gaps = [
+    "Event Streams instances have no service of their own: topics are served over the Kafka protocol only, and the admin REST API at `kafka_http_url` is not served",
+    "All Event Streams instances share one Kafka broker and one set of topics, in the default sandbox; the broker does not check the token or enforce IAM",
+]
 
 [service.api]
 source = "IBM Cloud Resource Controller API v2"

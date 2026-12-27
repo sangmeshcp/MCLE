@@ -147,6 +147,7 @@
 /services/ibm/appconfiguration/ @mcle/ibm
 /services/ibm/atracker/ @mcle/ibm
 /services/ibm/cbr/ @mcle/ibm
+/services/ibm/cis/ @mcle/ibm
 /services/ibm/cloudant/ @mcle/ibm
 /services/ibm/clouddatabases/ @mcle/ibm
 /services/ibm/codeengine/ @mcle/ibm
@@ -163,6 +164,7 @@
 /services/ibm/iampolicymanagement/ @mcle/ibm
 /services/ibm/kms/ @mcle/ibm
 /services/ibm/logs/ @mcle/ibm
+/services/ibm/logs-router/ @mcle/ibm
 /services/ibm/monitoring/ @mcle/ibm
 /services/ibm/resourcecontroller/ @mcle/ibm
 /services/ibm/resourcemanager/ @mcle/ibm

@@ -223,15 +223,20 @@ all five providers, against both the current and the previous major version.
 | `hashicorp/azurerm` | 5.x, 4.x | 63 of 63 | 50 |
 | `hashicorp/google` | 8.x, 7.x | 64 of 64 | 50 |
 | `oracle/oci` | 9.x, 8.x | 60 of 60, plus 18 examples from Oracle's published modules | 50 |
-| `IBM-Cloud/ibm` | 2.x, 1.x | 52 of 52 | 42 |
+| `IBM-Cloud/ibm` | 2.x, 1.x | 59 of 59 | 49 |
 | `Azure/azapi` | 2.x | `azapi_resource`, `azapi_update_resource`, `azapi_resource_action`, and the `azapi_resource` and `azapi_resource_list` data sources | |
 
 The counts are from the latest recorded run against the current major version.
 
-Eight of the most-used IBM types have no fixture yet: `ibm_cis_domain`,
+One of the most-used IBM types has no fixture: `ibm_function_namespace`. It belongs to IBM Cloud
+Functions, which IBM has withdrawn, so MCLE does not emulate it (see
+[0077](decisions/0077-ibm-terraform-types.md)). The fixtures for `ibm_cis_domain`,
 `ibm_cis_dns_record`, `ibm_container_vpc_cluster`, `ibm_container_vpc_worker_pool`,
-`ibm_database`, `ibm_event_streams_topic`, `ibm_function_namespace` and
-`ibm_logs_router_target`.
+`ibm_database`, `ibm_event_streams_topic` and `ibm_logs_router_target` have been run with
+provider 1.x only so far.
+
+`ibm_event_streams_topic` creates its topic over the Kafka protocol, so it needs the Kafka port
+(it fails under `--no-kafka`). The topic is in MCLE's one Kafka broker, in the default sandbox.
 
 `azapi` sends each resource to Azure Resource Manager at the API version named in its `type`,
 for example `Microsoft.Storage/storageAccounts@2023-05-01`. A resource works when MCLE serves
@@ -248,7 +253,7 @@ Provider-specific behavior is described in the decision records:
 - Azure: [0017](decisions/0017-azurerm-terraform.md)
 - Google Cloud: [0018](decisions/0018-google-terraform.md)
 - OCI: [0019](decisions/0019-oci-terraform.md)
-- IBM Cloud: [0020](decisions/0020-ibm-terraform.md)
+- IBM Cloud: [0020](decisions/0020-ibm-terraform.md) and [0077](decisions/0077-ibm-terraform-types.md)
 
 ## Running the fixture suite
 

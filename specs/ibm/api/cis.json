@@ -1,0 +1,64 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "IBM Cloud Internet Services API (excerpt)",
+  "version": "1"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: IBM publishes no redistributable OpenAPI. Operation ids, paths and fields follow cloud.ibm.com/apidocs/cis and the IBM SDKs (networking-go-sdk zonesv1 and dnsrecordsv1) used by the Terraform provider. IAM action names are not confirmed against IBM's role catalog.",
+ "paths": {
+  "/v1/{crn}/zones": {
+   "get": {
+    "operationId": "list_zones",
+    "x-mcle-iam-action": "internet-svcs.zones.read"
+   },
+   "post": {
+    "operationId": "create_zone",
+    "x-mcle-iam-action": "internet-svcs.zones.manage"
+   }
+  },
+  "/v1/{crn}/zones/{zone_identifier}": {
+   "get": {
+    "operationId": "get_zone",
+    "x-mcle-iam-action": "internet-svcs.zones.read"
+   },
+   "patch": {
+    "operationId": "update_zone",
+    "x-mcle-iam-action": "internet-svcs.zones.update"
+   },
+   "delete": {
+    "operationId": "delete_zone",
+    "x-mcle-iam-action": "internet-svcs.zones.manage"
+   }
+  },
+  "/v1/{crn}/zones/{zone_identifier}/activation_check": {
+   "put": {
+    "operationId": "zone_activation_check",
+    "x-mcle-iam-action": "internet-svcs.zones.update"
+   }
+  },
+  "/v1/{crn}/zones/{zone_identifier}/dns_records": {
+   "get": {
+    "operationId": "list_all_dns_records",
+    "x-mcle-iam-action": "internet-svcs.zones.read"
+   },
+   "post": {
+    "operationId": "create_dns_record",
+    "x-mcle-iam-action": "internet-svcs.zones.update"
+   }
+  },
+  "/v1/{crn}/zones/{zone_identifier}/dns_records/{dnsrecord_identifier}": {
+   "get": {
+    "operationId": "get_dns_record",
+    "x-mcle-iam-action": "internet-svcs.zones.read"
+   },
+   "put": {
+    "operationId": "update_dns_record",
+    "x-mcle-iam-action": "internet-svcs.zones.update"
+   },
+   "delete": {
+    "operationId": "delete_dns_record",
+    "x-mcle-iam-action": "internet-svcs.zones.update"
+   }
+  }
+ }
+}

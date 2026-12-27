@@ -182,6 +182,36 @@ fn layout(k: ApiKey) -> Option<&'static [Field]> {
         ],
         ApiKey::InitProducerId => &[all!(Str), all!(I32), since!(3, I64), since!(3, I16)],
         ApiKey::SaslAuthenticate => &[all!(Bytes)],
+        ApiKey::DescribeConfigs => &[
+            all!(Array(&[all!(I8), all!(Str), all!(List(&Str))])),
+            since!(1, I8),
+            since!(3, I8),
+        ],
+        ApiKey::AlterConfigs => &[
+            all!(Array(&[
+                all!(I8),
+                all!(Str),
+                all!(Array(&[all!(Str), all!(Str)])),
+            ])),
+            all!(I8),
+        ],
+        ApiKey::IncrementalAlterConfigs => &[
+            all!(Array(&[
+                all!(I8),
+                all!(Str),
+                all!(Array(&[all!(Str), all!(I8), all!(Str)])),
+            ])),
+            all!(I8),
+        ],
+        ApiKey::CreatePartitions => &[
+            all!(Array(&[
+                all!(Str),
+                all!(I32),
+                all!(Array(&[all!(List(&I32))])),
+            ])),
+            all!(I32),
+            all!(I8),
+        ],
         _ => return None,
     })
 }

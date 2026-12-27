@@ -81,3 +81,4 @@ choice is not obvious from the code or DESIGN.md, or when a `[VERIFY]` item is c
 | [0074](0074-aws-gaps-after-0071.md) | The AWS gaps left open after the fidelity runs |
 | [0075](0075-reach-proxy-parity-gcs.md) | `run --proxy`, parity scenarios for four clouds, the GCS XML API |
 | [0076](0076-gcp-identity-claims.md) | Google identity claims, project numbers and function catch-all routes |
+| [0077](0077-ibm-terraform-types.md) | The IBM Terraform types that had no fixture |

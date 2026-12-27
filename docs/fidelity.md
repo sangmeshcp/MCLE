@@ -19,7 +19,7 @@ There is no single score. It would need weights for operations and services, and
 | Azure | 44 | 2255 | 809 | 35% | 809 | 0 | 66 |
 | Google Cloud | 41 | 2934 | 672 | 22% | 671 | 0 | 64 |
 | Oracle Cloud | 30 | 506 | 500 | 98% | 500 | 0 | 60 |
-| IBM Cloud | 28 | 458 | 427 | 93% | 427 | 0 | 52 |
+| IBM Cloud | 30 | 490 | 450 | 91% | 450 | 0 | 59 |
 
 ## Speed and size
 
@@ -229,28 +229,30 @@ CI builds a release binary for every change and fails if one of these is missed,
 | App Configuration | 29 | 29 | 100% | 29 | 0 |
 | Activity Tracker Event Routing | 10 | 0 | 0% | 0 | 2 |
 | Context Based Restrictions | 11 | 11 | 100% | 11 | 2 |
+| Internet Services | 11 | 11 | 100% | 11 | 2 |
 | Cloudant | 24 | 24 | 100% | 24 | 0 |
-| Cloud Databases | 25 | 23 | 92% | 23 | 0 |
+| Cloud Databases | 27 | 23 | 85% | 23 | 1 |
 | Code Engine | 34 | 34 | 100% | 34 | 3 |
 | Container Registry | 12 | 12 | 100% | 12 | 1 |
-| Kubernetes Service | 7 | 6 | 85% | 6 | 0 |
+| Kubernetes Service | 21 | 18 | 85% | 18 | 2 |
 | Cloud Object Storage | 30 | 26 | 86% | 26 | 2 |
 | Cloud Object Storage Resource Configuration | 2 | 1 | 50% | 1 | 2 |
 | DNS Services | 14 | 14 | 100% | 14 | 3 |
 | Event Notifications | 22 | 22 | 100% | 22 | 1 |
-| Global Catalog | 3 | 3 | 100% | 3 | 16 |
-| Global Search and Tagging | 6 | 6 | 100% | 6 | 35 |
+| Global Catalog | 3 | 3 | 100% | 3 | 17 |
+| Global Search and Tagging | 6 | 6 | 100% | 6 | 37 |
 | IAM Access Groups | 9 | 9 | 100% | 9 | 3 |
-| IAM Identity (token endpoint) | 15 | 15 | 100% | 15 | 50 |
+| IAM Identity (token endpoint) | 15 | 15 | 100% | 15 | 53 |
 | IAM Policy Management | 11 | 10 | 90% | 10 | 5 |
 | Key Protect | 11 | 11 | 100% | 11 | 2 |
 | Cloud Logs (ingestion and query) | 2 | 0 | 0% | 0 | 0 |
+| Logs Routing | 5 | 0 | 0% | 0 | 1 |
 | Cloud Monitoring (Prometheus remote write and query API) | 8 | 0 | 0% | 0 | 0 |
-| Resource Controller | 14 | 14 | 100% | 14 | 16 |
-| Resource Manager | 7 | 7 | 100% | 7 | 18 |
+| Resource Controller | 14 | 14 | 100% | 14 | 18 |
+| Resource Manager | 7 | 7 | 100% | 7 | 19 |
 | Secrets Manager | 17 | 17 | 100% | 17 | 3 |
 | Transit Gateway | 11 | 11 | 100% | 11 | 2 |
 | User Management | 2 | 0 | 0% | 0 | 1 |
-| VPC Infrastructure | 110 | 110 | 100% | 110 | 19 |
+| VPC Infrastructure | 110 | 110 | 100% | 110 | 21 |
 | VPC Instance Metadata (instance identity) | 4 | 4 | 100% | 4 | 0 |
 | watsonx.ai (inference) | 8 | 8 | 100% | 8 | 0 |
