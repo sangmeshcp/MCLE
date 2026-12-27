@@ -15,7 +15,7 @@ There is no single score. It would need weights for operations and services, and
 
 | Cloud | Services | Modelled | Functional | | SDK-tested | L3 | Terraform types |
 |---|---|---|---|---|---|---|---|
-| AWS | 55 | 4408 | 1458 | 33% | 1453 | 0 | 160 |
+| AWS | 55 | 4408 | 1458 | 33% | 1453 | 0 | 161 |
 | Azure | 44 | 2253 | 807 | 35% | 807 | 0 | 66 |
 | Google Cloud | 41 | 2932 | 671 | 22% | 663 | 0 | 64 |
 | Oracle Cloud | 30 | 506 | 500 | 98% | 500 | 0 | 60 |
@@ -52,7 +52,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Cognito identity pools | 23 | 9 | 39% | 9 | 1 |
 | Cognito user pools | 169 | 69 | 40% | 69 | 3 |
 | DynamoDB Accelerator | 21 | 21 | 100% | 21 | 1 |
-| DynamoDB | 62 | 22 | 35% | 22 | 1 |
+| DynamoDB | 62 | 22 | 35% | 22 | 2 |
 | DynamoDB Streams | 4 | 4 | 100% | 4 | 0 |
 | EC2 | 869 | 76 | 8% | 76 | 19 |
 | Elastic Container Registry | 62 | 22 | 35% | 22 | 2 |

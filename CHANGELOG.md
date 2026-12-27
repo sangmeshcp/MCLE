@@ -10,8 +10,6 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 ### Changed
 
 - `iam:ListPolicies` returns AWS managed policies too, as AWS does; pass `Scope=Local` for your own.
-- DynamoDB global table replicas (`ReplicaUpdates`) are refused. They used to be ignored, and
-  Terraform waited for them until it timed out.
 - Pausing or resuming an Azure SQL database that is not a data warehouse is refused.
 
 ### Added
@@ -20,6 +18,8 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
   MFA devices with a working TOTP check. `GetSessionToken` and `AssumeRole` take an MFA code, and
   `aws:MultiFactorAuthPresent` is judged for temporary credentials. `DeleteUser` is refused while
   the user still has keys, policies, groups or devices, as on AWS.
+- **DynamoDB global tables** (version 2019.11.21): `UpdateTable` adds and removes replicas, and a
+  write in any region shows in all of them, with their streams. Terraform `replica` blocks work.
 - **`mcle record` and `mcle parity check`**: record the calls a command makes to your real cloud
   account, with secrets and identifiers removed, and compare the emulator's answers with them.
   See [Recording a real cloud](docs/record-and-parity.md). No operation is L3 yet.

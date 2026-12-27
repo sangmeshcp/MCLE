@@ -6,6 +6,7 @@ pub mod gen;
 mod attr;
 mod expr;
 mod items;
+mod replicas;
 
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
 use mcle_engine_kvdoc::KvdocEngine;
@@ -259,6 +260,9 @@ impl DynamoDb {
             return b;
         };
         let t = Table::from_record(rec);
+        if let Some(o) = b.as_object_mut() {
+            o.retain(|k, _| !k.starts_with('_'));
+        }
         let (count, bytes) = self.items.stats(&ctx.sandbox, &t.container);
         b["ItemCount"] = json!(count);
         b["TableSizeBytes"] = json!(bytes);
@@ -288,21 +292,42 @@ impl DynamoDb {
                 }
             }
         }
+        if !replicas::regions(&t.record.body).is_empty() {
+            b["Replicas"] = json!(self.replica_descriptions(ctx, &t.record.id, &t.record.body));
+        }
         b
     }
 
+    /// Turns on a stream of the kvdoc container and records its ARN and label in `body`.
+    pub(crate) fn start_stream(
+        &self,
+        ctx: &RequestContext,
+        container: &str,
+        arn: &str,
+        body: &mut Value,
+    ) -> Result<(), CloudError> {
+        self.items
+            .set_stream(&ctx.sandbox, container, true)
+            .map_err(|e| invalid(e.message))?;
+        let label = self.stream_label();
+        body["LatestStreamArn"] = json!(format!("{arn}/stream/{label}"));
+        body["LatestStreamLabel"] = json!(label);
+        Ok(())
+    }
+
     fn update_table(&self, ctx: &RequestContext, body: &Value) -> Result<Value, CloudError> {
-        if body["ReplicaUpdates"]
-            .as_array()
-            .is_some_and(|u| !u.is_empty())
-        {
+        let _tables = self.tables.lock().unwrap_or_else(|e| e.into_inner());
+        let name = body["TableName"].as_str().unwrap_or_default();
+        if body["MultiRegionConsistency"] == "STRONG" {
             return Err(CloudError::new(
                 ErrorKind::NotImplemented,
-                "MCLE: global table replicas (ReplicaUpdates) are not supported.",
+                "MCLE: global tables with multi-Region strong consistency are not supported.",
             ));
         }
-        let _tables = self.tables.lock().unwrap_or_else(|e| e.into_inner());
-        let t = self.table(ctx, body["TableName"].as_str().unwrap_or_default())?;
+        if let Some(updates) = body["ReplicaUpdates"].as_array() {
+            self.update_replicas(ctx, name, updates)?;
+        }
+        let t = self.table(ctx, name)?;
         let mut b = t.record.body.clone();
         if let Some(defs) = body["AttributeDefinitions"].as_array() {
             let mut all: Vec<Value> = b["AttributeDefinitions"]
@@ -345,15 +370,19 @@ impl DynamoDb {
             if !on && t.stream.is_none() {
                 return Err(invalid("Table already has stream disabled"));
             }
-            self.items
-                .set_stream(&ctx.sandbox, &t.container, on)
-                .map_err(|e| invalid(e.message))?;
-            b["StreamSpecification"] = spec.clone();
-            if on {
-                let label = self.stream_label();
-                b["LatestStreamLabel"] = json!(label);
-                b["LatestStreamArn"] = json!(format!("{}/stream/{label}", t.arn));
+            if !on && !replicas::regions(&b).is_empty() {
+                return Err(invalid(
+                    "The stream of a global table replica cannot be disabled",
+                ));
             }
+            if on {
+                self.start_stream(ctx, &t.container, &t.arn, &mut b)?;
+            } else {
+                self.items
+                    .set_stream(&ctx.sandbox, &t.container, false)
+                    .map_err(|e| invalid(e.message))?;
+            }
+            b["StreamSpecification"] = spec.clone();
         }
         if let Some(updates) = body["GlobalSecondaryIndexUpdates"].as_array() {
             let mut gsis: Vec<Value> = b["GlobalSecondaryIndexes"]
@@ -399,6 +428,9 @@ impl DynamoDb {
         if body.get("GlobalSecondaryIndexUpdates").is_some() {
             self.reindex(ctx, &t2)?;
         }
+        if body.get("ReplicaUpdates").is_none() {
+            self.share_settings(ctx, &rec)?;
+        }
         Ok(json!({"TableDescription": self.describe(ctx, &rec.body)}))
     }
 
@@ -435,7 +467,8 @@ impl DynamoDb {
             json!({"TimeToLiveStatus": "DISABLED"})
         };
         let rec = self.save(ctx, t.record, b)?;
-        self.reindex(ctx, &Table::from_record(rec))?;
+        self.reindex(ctx, &Table::from_record(rec.clone()))?;
+        self.share_settings(ctx, &rec)?;
         Ok(json!({"TimeToLiveSpecification": spec}))
     }
 
@@ -541,12 +574,7 @@ impl DynamoDb {
             }
         }
         if b["StreamSpecification"]["StreamEnabled"] == true {
-            self.items
-                .set_stream(&ctx.sandbox, &t.container, true)
-                .map_err(|e| invalid(e.message))?;
-            let label = self.stream_label();
-            b["LatestStreamLabel"] = json!(label);
-            b["LatestStreamArn"] = json!(format!("{}/stream/{label}", t.arn));
+            self.start_stream(ctx, &t.container, &t.arn, &mut b)?;
         }
         let rec = self.save(ctx, t.record, b)?;
         v["TableDescription"] = self.describe(ctx, &rec.body);
@@ -610,6 +638,7 @@ impl ServiceFacade for DynamoDb {
             return Ok(OpOutput::json(self.items_op(ctx, meta.name, &body)?));
         }
         let table = body["TableName"].as_str().unwrap_or_default().to_string();
+        let mut group = Vec::new();
         if meta.name == "CreateTable" {
             self.create_check(&body)?;
         }
@@ -618,6 +647,7 @@ impl ServiceFacade for DynamoDb {
             if t.record.body["DeletionProtectionEnabled"] == true {
                 return Err(invalid("Resource cannot be deleted as it is currently protected against deletion. Disable deletion protection first."));
             }
+            group = replicas::regions(&t.record.body);
         }
         let mut out = self.generic.serve(ctx, meta, input).await?;
         match meta.name {
@@ -649,8 +679,12 @@ impl ServiceFacade for DynamoDb {
                 }
             }
             "DeleteTable" => {
-                self.items
-                    .drop_container(&ctx.sandbox, &Self::table_id(ctx, &table));
+                let id = Self::table_id(ctx, &table);
+                if !group.is_empty() {
+                    let _tables = self.tables.lock().unwrap_or_else(|e| e.into_inner());
+                    self.leave_group(ctx, &id, &group)?;
+                }
+                self.items.drop_container(&ctx.sandbox, &id);
                 if let mcle_sdk::io::Body::Json(v) = &mut out.body {
                     v["TableDescription"]["TableStatus"] = json!("DELETING");
                 }

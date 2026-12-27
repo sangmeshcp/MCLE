@@ -99,7 +99,9 @@ def test_changes_made_at_once_are_all_kept(ddb):
     assert at_once(lambda n: {"Delete": {"IndexName": n}}) == set()
 
 
-def test_replicas_are_refused(ddb):
+def test_strongly_consistent_replicas_are_refused(ddb):
+    # Eventually consistent replicas are covered in test_aws_dynamodb_global.py.
     make(ddb, "global")
-    assert code(ddb.update_table, TableName="global",
+    assert code(ddb.update_table, TableName="global", MultiRegionConsistency="STRONG",
                 ReplicaUpdates=[{"Create": {"RegionName": "eu-west-1"}}]) == "NotImplementedException"
+    assert "Replicas" not in ddb.describe_table(TableName="global")["Table"]
