@@ -14,7 +14,7 @@ This page cannot list everything that is missing:
 |---|---|---|---|---|
 | AWS | 55 | 4408 | 2977 | 6 |
 | Azure | 44 | 2253 | 1422 | 24 |
-| Google Cloud | 41 | 2932 | 2233 | 28 |
+| Google Cloud | 41 | 2934 | 2233 | 29 |
 | Oracle Cloud | 30 | 506 | 1 | 5 |
 | IBM Cloud | 28 | 457 | 0 | 44 |
 
@@ -700,6 +700,10 @@ This page cannot list everything that is missing:
 **Known differences**
 
 - Widgets, filters and layout contents are stored as sent and not validated
+
+### OAuth 2.0 token endpoint (`gcp/oauth2`)
+
+**L1** (1): `tokeninfoV2`
 
 ### Parameter Manager (`gcp/parametermanager`)
 

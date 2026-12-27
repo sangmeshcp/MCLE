@@ -21,10 +21,12 @@ pub mod op {
     pub const TOKEN: OpId = OpId(1);
     pub const TOKENINFO: OpId = OpId(2);
     pub const TOKENINFO_POST: OpId = OpId(3);
-    pub const USERINFO: OpId = OpId(4);
+    pub const TOKENINFO_V2: OpId = OpId(4);
+    pub const TOKENINFO_V2_POST: OpId = OpId(5);
+    pub const USERINFO: OpId = OpId(6);
 }
 
-pub static OPS: [OpMeta; 5] = [
+pub static OPS: [OpMeta; 7] = [
     OpMeta {
         name: "certs",
         iam_action: IamAction("none:unauthenticated"),
@@ -63,6 +65,30 @@ pub static OPS: [OpMeta; 5] = [
     },
     OpMeta {
         name: "tokeninfoPost",
+        iam_action: IamAction("none:unauthenticated"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "tokeninfoV2",
+        iam_action: IamAction("none:unauthenticated"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L1,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "tokeninfoV2Post",
         iam_action: IamAction("none:unauthenticated"),
         resource: ResourceExtractor::Scope,
         level: FidelityLevel::L2,
@@ -124,6 +150,22 @@ pub static ROUTES: RouteTable = RouteTable {
         },
         Route {
             op: OpId(4),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/oauth2/v2/tokeninfo",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(5),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/oauth2/v2/tokeninfo",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(6),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/v1/userinfo",

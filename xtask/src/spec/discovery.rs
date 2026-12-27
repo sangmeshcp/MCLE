@@ -50,6 +50,12 @@ fn walk(res: &Value, chain: &mut Vec<String>, out: &mut Vec<IrOp>, service: &str
             } else {
                 "none"
             };
+            // `path?key` in an MCLE excerpt: routed only when the request has that query key,
+            // which a cloud adapter may add itself.
+            let (path, query) = match path.split_once('?') {
+                Some((p, q)) => (p, vec![q.to_string()]),
+                None => (path, vec![]),
+            };
             let full = format!("/{base}{}", path.trim_start_matches('/'));
             let name = id
                 .strip_prefix(&format!("{service}."))
@@ -80,7 +86,7 @@ fn walk(res: &Value, chain: &mut Vec<String>, out: &mut Vec<IrOp>, service: &str
                 matcher: Matcher::Rest {
                     method: method.into(),
                     path: full.clone(),
-                    query: vec![],
+                    query,
                 },
                 iam_action: iam,
                 crud_guess: match (&leaf, verb) {

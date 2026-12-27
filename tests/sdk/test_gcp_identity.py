@@ -1,4 +1,5 @@
 # verifies(L2): gcp/oauth2: token, tokeninfo, certs
+# verifies(L2): gcp/oauth2: tokeninfoV2Post
 # verifies(L2): gcp/metadata: ping, projectId, serviceAccountEmail, serviceAccountToken, serviceAccount, universeDomain
 # verifies(L2): gcp/sts: token
 # verifies(L2): gcp/iamcredentials: projects.serviceAccounts.generateAccessToken
@@ -19,7 +20,8 @@ from conftest import start
 from google.api_core.client_options import ClientOptions
 from google.auth import identity_pool, impersonated_credentials
 from google.auth.transport.requests import Request
-from google.cloud import iam_credentials_v1, secretmanager
+from google.cloud import iam_credentials_v1, resourcemanager_v3, secretmanager
+from googleapiclient.discovery import build
 from google.oauth2 import credentials as oauth2_credentials
 from google.oauth2 import id_token, service_account
 
@@ -141,6 +143,15 @@ def verified_claims(url, token, audience):
     return id_token.verify_token(token, Request(), audience, certs_url=f"{url}/oauth2/v3/certs")
 
 
+def user_credentials(url, scope=""):
+    token = requests.post(f"{url}/token", data={"grant_type": "refresh_token", "refresh_token": "r", "scope": scope})
+    return oauth2_credentials.Credentials(token.json()["access_token"])
+
+
+def rest_client(cls, url):
+    return cls(transport="rest", credentials=user_credentials(url), client_options=ClientOptions(api_endpoint=url))
+
+
 def test_compute_metadata_with_google_auth(fresh_mcle):
     hostport = fresh_mcle.split("://", 1)[1]
     env = {"PATH": os.environ.get("PATH", ""), "HOME": "/nonexistent",
@@ -169,6 +180,8 @@ print(json.dumps(out, default=str))
     assert number.isdigit() and len(number) == 12
     assert str(out["id"]).isdigit()
     assert out["zone"] == f"projects/{number}/zones/us-central1-a"
+    project = rest_client(resourcemanager_v3.ProjectsClient, fresh_mcle).get_project(name="projects/mcle-project")
+    assert project.name == f"projects/{number}"
     assert out["accounts"].splitlines() == ["default/", f"{email}/"]
     assert out["scopes"].splitlines() == out["info"]["scopes"] == SCOPES
     claims = verified_claims(fresh_mcle, out["token"], "https://svc.example")
@@ -181,19 +194,59 @@ print(json.dumps(out, default=str))
 
 
 def test_generate_id_token(fresh_mcle):
-    token = requests.post(f"{fresh_mcle}/token", data={"grant_type": "refresh_token", "refresh_token": "r"})
-    creds = oauth2_credentials.Credentials(token.json()["access_token"])
+    creds = user_credentials(fresh_mcle)
     target = "invoker@p.iam.gserviceaccount.com"
-    request = {"name": f"projects/-/serviceAccounts/{target}", "audience": "https://svc.example",
-               "include_email": True}
-
     client = iam_credentials_v1.IAMCredentialsClient(
         transport="rest", credentials=creds, client_options=ClientOptions(api_endpoint=fresh_mcle))
-    claims = verified_claims(fresh_mcle, client.generate_id_token(request=request).token, "https://svc.example")
+
+    def claims_of(email, **options):
+        request = {"name": f"projects/-/serviceAccounts/{email}", "audience": "https://svc.example", **options}
+        return verified_claims(fresh_mcle, client.generate_id_token(request=request).token, "https://svc.example")
+
+    claims = claims_of(target, include_email=True)
     assert claims["email"] == target and claims["email_verified"] is True
     assert claims["iss"] == "https://accounts.google.com"
     assert claims["exp"] - claims["iat"] == 3600
+    for options in ({}, {"include_email": False}):
+        without = claims_of(target, **options)
+        assert "email" not in without and "email_verified" not in without
+        assert without["sub"] == claims["sub"]
+    assert claims["sub"].isdigit() and len(claims["sub"]) == 21
+    assert claims_of("other@p.iam.gserviceaccount.com")["sub"] != claims["sub"]
+
+    iam = build("iam", "v1", credentials=creds, static_discovery=True,
+                client_options=ClientOptions(api_endpoint=fresh_mcle))
+    account = iam.projects().serviceAccounts().create(name="projects/p", body={"accountId": "registered"}).execute()
+    assert claims_of(account["email"])["sub"] == account["uniqueId"]
+
     anonymous = requests.post(f"{fresh_mcle}/v1/projects/-/serviceAccounts/{target}:generateIdToken",
                               json={"audience": "https://svc.example"})
     assert anonymous.status_code == 401
     assert logged(fresh_mcle, "iamcredentials") == {"projects.serviceAccounts.generateIdToken"}
+
+
+def test_tokeninfo_v2_with_the_discovery_client(fresh_mcle):
+    def tokeninfo(scope):
+        creds = user_credentials(fresh_mcle, scope)
+        api = build("oauth2", "v2", credentials=creds, static_discovery=True,
+                    client_options=ClientOptions(api_endpoint=fresh_mcle))
+        return creds.token, api.tokeninfo(access_token=creds.token).execute()
+
+    token, info = tokeninfo("openid email")
+    assert set(info) == {"issued_to", "audience", "user_id", "scope", "expires_in", "email", "verified_email"}
+    assert info["email"] == info["audience"] == info["issued_to"] == "mcle-user@example.com"
+    assert info["scope"] == "openid email" and info["verified_email"] is True
+    assert 3500 < info["expires_in"] <= 3600
+    userinfo = requests.get(f"{fresh_mcle}/v1/userinfo", headers={
+        "Authorization": f"Bearer {token}", "Host": "openidconnect.googleapis.com"}).json()
+    assert info["user_id"] == userinfo["sub"]
+    _, info = tokeninfo("https://www.googleapis.com/auth/cloud-platform")
+    assert "email" not in info and "verified_email" not in info
+    assert "tokeninfoV2Post" in logged(fresh_mcle, "oauth2")
+
+
+def test_unknown_path_is_not_taken_for_a_function_call(fresh_mcle):
+    r = requests.post(f"{fresh_mcle}/oauth2/v2/nothing", headers={"x-goog-api-client": "test"})
+    assert r.status_code == 501
+    log = requests.get(f"{fresh_mcle}/_mcle/requests").json()
+    assert [e["service"] for e in log if e["level"] == "L0"] == ["<unknown>"]

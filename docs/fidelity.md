@@ -17,7 +17,7 @@ There is no single score. It would need weights for operations and services, and
 |---|---|---|---|---|---|---|---|
 | AWS | 55 | 4408 | 1425 | 32% | 1425 | 0 | 155 |
 | Azure | 44 | 2253 | 807 | 35% | 807 | 0 | 66 |
-| Google Cloud | 41 | 2932 | 671 | 22% | 670 | 0 | 64 |
+| Google Cloud | 41 | 2934 | 672 | 22% | 671 | 0 | 64 |
 | Oracle Cloud | 30 | 506 | 500 | 98% | 500 | 0 | 60 |
 | IBM Cloud | 28 | 457 | 413 | 90% | 413 | 0 | 52 |
 
@@ -170,7 +170,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Compute Engine metadata server | 12 | 12 | 100% | 12 | 0 |
 | Cloud Monitoring | 56 | 18 | 32% | 18 | 2 |
 | Cloud Monitoring dashboards (v1) | 18 | 5 | 27% | 5 | 1 |
-| OAuth 2.0 token endpoint | 5 | 5 | 100% | 4 | 0 |
+| OAuth 2.0 token endpoint | 7 | 6 | 85% | 5 | 0 |
 | Parameter Manager | 24 | 11 | 45% | 11 | 0 |
 | Pub/Sub | 47 | 22 | 46% | 22 | 3 |
 | Memorystore for Redis | 47 | 6 | 12% | 6 | 1 |

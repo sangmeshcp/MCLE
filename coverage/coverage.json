@@ -8928,6 +8928,8 @@
     {"cloud": "gcp", "service": "oauth2", "operation": "token", "level": "L2"},
     {"cloud": "gcp", "service": "oauth2", "operation": "tokeninfo", "level": "L2"},
     {"cloud": "gcp", "service": "oauth2", "operation": "tokeninfoPost", "level": "L2"},
+    {"cloud": "gcp", "service": "oauth2", "operation": "tokeninfoV2", "level": "L1"},
+    {"cloud": "gcp", "service": "oauth2", "operation": "tokeninfoV2Post", "level": "L2"},
     {"cloud": "gcp", "service": "oauth2", "operation": "userinfo", "level": "L2"},
     {"cloud": "gcp", "service": "parametermanager", "operation": "projects.locations.get", "level": "L0"},
     {"cloud": "gcp", "service": "parametermanager", "operation": "projects.locations.list", "level": "L0"},

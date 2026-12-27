@@ -11,70 +11,70 @@
     "get": {
      "id": "run.invoke.get",
      "httpMethod": "GET",
-     "flatPath": "{path+}",
+     "flatPath": "{path+}?mcle.functionHost",
      "path": "{+path}",
      "description": "Calls the service addressed by the request host."
     },
     "getRoot": {
      "id": "run.invoke.getRoot",
      "httpMethod": "GET",
-     "flatPath": "",
+     "flatPath": "?mcle.functionHost",
      "path": "",
      "description": "Calls the service addressed by the request host."
     },
     "post": {
      "id": "run.invoke.post",
      "httpMethod": "POST",
-     "flatPath": "{path+}",
+     "flatPath": "{path+}?mcle.functionHost",
      "path": "{+path}",
      "description": "Calls the service addressed by the request host."
     },
     "postRoot": {
      "id": "run.invoke.postRoot",
      "httpMethod": "POST",
-     "flatPath": "",
+     "flatPath": "?mcle.functionHost",
      "path": "",
      "description": "Calls the service addressed by the request host."
     },
     "put": {
      "id": "run.invoke.put",
      "httpMethod": "PUT",
-     "flatPath": "{path+}",
+     "flatPath": "{path+}?mcle.functionHost",
      "path": "{+path}",
      "description": "Calls the service addressed by the request host."
     },
     "putRoot": {
      "id": "run.invoke.putRoot",
      "httpMethod": "PUT",
-     "flatPath": "",
+     "flatPath": "?mcle.functionHost",
      "path": "",
      "description": "Calls the service addressed by the request host."
     },
     "patch": {
      "id": "run.invoke.patch",
      "httpMethod": "PATCH",
-     "flatPath": "{path+}",
+     "flatPath": "{path+}?mcle.functionHost",
      "path": "{+path}",
      "description": "Calls the service addressed by the request host."
     },
     "patchRoot": {
      "id": "run.invoke.patchRoot",
      "httpMethod": "PATCH",
-     "flatPath": "",
+     "flatPath": "?mcle.functionHost",
      "path": "",
      "description": "Calls the service addressed by the request host."
     },
     "delete": {
      "id": "run.invoke.delete",
      "httpMethod": "DELETE",
-     "flatPath": "{path+}",
+     "flatPath": "{path+}?mcle.functionHost",
      "path": "{+path}",
      "description": "Calls the service addressed by the request host."
     },
     "deleteRoot": {
      "id": "run.invoke.deleteRoot",
      "httpMethod": "DELETE",
-     "flatPath": "",
+     "flatPath": "?mcle.functionHost",
      "path": "",
      "description": "Calls the service addressed by the request host."
     }

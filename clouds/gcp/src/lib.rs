@@ -152,6 +152,7 @@ static RULES: &[DetectionRule] = &[
     DetectionRule::PathPrefix("/v1/token"),
     DetectionRule::PathPrefix("/token"),
     DetectionRule::PathPrefix("/tokeninfo"),
+    DetectionRule::PathPrefix("/oauth2/v2/tokeninfo"),
     DetectionRule::PathPrefix("/oauth2/v3/certs"),
     DetectionRule::PathPrefix("/identitytoolkit.googleapis.com/"),
     DetectionRule::PathPrefix("/securetoken.googleapis.com/"),
@@ -184,10 +185,13 @@ pub fn digits(host: &Host, n: usize) -> String {
 /// The number of project `id`. Every service must give the same one: clients read it from one
 /// API and address the project by it in another.
 pub fn project_number(id: &str) -> String {
-    let h = id.bytes().fold(1_469_598_103_934_665_603u64, |h, b| {
+    format!("{:012}", fnv1a(id) % 1_000_000_000_000)
+}
+
+fn fnv1a(s: &str) -> u64 {
+    s.bytes().fold(1_469_598_103_934_665_603u64, |h, b| {
         (h ^ b as u64).wrapping_mul(1_099_511_628_211)
-    });
-    format!("{:012}", h % 1_000_000_000_000)
+    })
 }
 
 pub fn ts(t: time::OffsetDateTime) -> String {
@@ -203,6 +207,19 @@ fn project_from_path(path: &str) -> Option<String> {
     }
     None
 }
+
+fn host_name(head: &RequestHead) -> Option<&str> {
+    let host = if head.host.is_empty() {
+        head.header("host")?
+    } else {
+        &head.host
+    };
+    Some(host.split(':').next().unwrap_or(host))
+}
+
+/// The query key the Cloud Run and Cloud Functions catch-all routes require, so that a path
+/// nothing else serves stays unrouted unless the request names a function's own host.
+const FUNCTION_HOST_ROUTE: &str = "mcle.functionHost";
 
 /// The API a `<api>.googleapis.com` request is for, matched against services' signing names.
 /// Requests whose body is user data: function invocations and source archive uploads.
@@ -223,12 +240,7 @@ fn opaque_body(head: &RequestHead) -> bool {
 }
 
 pub fn api_host(head: &RequestHead) -> Option<&str> {
-    let host = if head.host.is_empty() {
-        head.header("host")?
-    } else {
-        &head.host
-    };
-    let host = host.split(':').next().unwrap_or(host);
+    let host = host_name(head)?;
     // Function endpoints are served by Cloud Functions.
     if host.ends_with(".a.run.app") || host.ends_with(".cloudfunctions.net") {
         return Some("cloudfunctions");
@@ -298,7 +310,11 @@ impl CloudAdapter for GcpAdapter {
         RouteRequest {
             method: &head.method,
             path: &head.path,
-            query_keys: Vec::new(),
+            query_keys: host_name(head)
+                .filter(|h| h.ends_with(".run.app") || h.ends_with(".cloudfunctions.net"))
+                .map(|_| FUNCTION_HOST_ROUTE)
+                .into_iter()
+                .collect(),
             target: None,
             action: None,
             service_hint: api_host(head),

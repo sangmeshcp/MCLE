@@ -77,3 +77,4 @@ choice is not obvious from the code or DESIGN.md, or when a `[VERIFY]` item is c
 | [0070](0070-gcp-ibm-oci-depth.md) | Depth for Google Cloud, IBM Cloud and OCI |
 | [0071](0071-fidelity-evidence.md) | Fidelity report, budgets and provider acceptance tests |
 | [0072](0072-record-and-parity.md) | Record and parity: what is modelled, kept and counted as L3 |
+| [0076](0076-gcp-identity-claims.md) | Google identity claims, project numbers and function catch-all routes |

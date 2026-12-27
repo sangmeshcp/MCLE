@@ -30,70 +30,70 @@
     "get": {
      "id": "cloudfunctions.invoke.get",
      "httpMethod": "GET",
-     "flatPath": "{path+}",
+     "flatPath": "{path+}?mcle.functionHost",
      "path": "{+path}",
      "description": "Calls the function addressed by the request host."
     },
     "getRoot": {
      "id": "cloudfunctions.invoke.getRoot",
      "httpMethod": "GET",
-     "flatPath": "",
+     "flatPath": "?mcle.functionHost",
      "path": "",
      "description": "Calls the function addressed by the request host at its root path."
     },
     "post": {
      "id": "cloudfunctions.invoke.post",
      "httpMethod": "POST",
-     "flatPath": "{path+}",
+     "flatPath": "{path+}?mcle.functionHost",
      "path": "{+path}",
      "description": "Calls the function addressed by the request host."
     },
     "postRoot": {
      "id": "cloudfunctions.invoke.postRoot",
      "httpMethod": "POST",
-     "flatPath": "",
+     "flatPath": "?mcle.functionHost",
      "path": "",
      "description": "Calls the function addressed by the request host at its root path."
     },
     "put": {
      "id": "cloudfunctions.invoke.put",
      "httpMethod": "PUT",
-     "flatPath": "{path+}",
+     "flatPath": "{path+}?mcle.functionHost",
      "path": "{+path}",
      "description": "Calls the function addressed by the request host."
     },
     "putRoot": {
      "id": "cloudfunctions.invoke.putRoot",
      "httpMethod": "PUT",
-     "flatPath": "",
+     "flatPath": "?mcle.functionHost",
      "path": "",
      "description": "Calls the function addressed by the request host at its root path."
     },
     "patch": {
      "id": "cloudfunctions.invoke.patch",
      "httpMethod": "PATCH",
-     "flatPath": "{path+}",
+     "flatPath": "{path+}?mcle.functionHost",
      "path": "{+path}",
      "description": "Calls the function addressed by the request host."
     },
     "patchRoot": {
      "id": "cloudfunctions.invoke.patchRoot",
      "httpMethod": "PATCH",
-     "flatPath": "",
+     "flatPath": "?mcle.functionHost",
      "path": "",
      "description": "Calls the function addressed by the request host at its root path."
     },
     "delete": {
      "id": "cloudfunctions.invoke.delete",
      "httpMethod": "DELETE",
-     "flatPath": "{path+}",
+     "flatPath": "{path+}?mcle.functionHost",
      "path": "{+path}",
      "description": "Calls the function addressed by the request host."
     },
     "deleteRoot": {
      "id": "cloudfunctions.invoke.deleteRoot",
      "httpMethod": "DELETE",
-     "flatPath": "",
+     "flatPath": "?mcle.functionHost",
      "path": "",
      "description": "Calls the function addressed by the request host at its root path."
     }
