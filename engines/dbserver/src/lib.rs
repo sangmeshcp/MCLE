@@ -4,7 +4,7 @@
 //! a Docker-compatible CLI (`MCLE_SIDECARS`), or an instance the user already runs
 //! (`MCLE_EXTERNAL_<ENGINE>_URL`). With neither, facades keep their placeholder endpoints.
 
-use mcle_runtime::container::{self, remove, run, CliBackend};
+use mcle_runtime::container::{self, remove, run, run_input, CliBackend};
 use mcle_sdk::traits::{ContainerSpec, ImageRef, PortMap};
 use mcle_sdk::Host;
 use std::collections::{BTreeSet, HashMap};
@@ -170,19 +170,6 @@ pub enum Control {
     Start,
     Stop,
     Restart,
-}
-
-/// `exec` arguments that run `sql` as root, taking the password from the CLI's environment.
-fn mysql_exec(id: &str, sql: String) -> [String; 7] {
-    ["-e", "MYSQL_PWD", id, "mysql", "-uroot", "-e", &sql].map(str::to_string)
-}
-
-/// Runs the container CLI with `MYSQL_PWD` set, for `exec -e MYSQL_PWD` to pass on.
-async fn run_as(cli: &std::path::Path, args: &[String], password: &str) -> Result<(), String> {
-    let env = [("MYSQL_PWD", std::path::Path::new(password))];
-    mcle_runtime::container::run_env(cli, args, &env)
-        .await
-        .map(|_| ())
 }
 
 /// A login on a Redis or Valkey server.
@@ -535,7 +522,7 @@ impl DbServers {
                         ep.user.replace('\'', "''")
                     ));
                 }
-                args.extend(mysql_exec(id, sql));
+                return mysql(id, &ep.password, sql).run(cli).await;
             }
             Engine::SqlServer => {
                 let ident = name.replace(']', "]]");
@@ -543,12 +530,11 @@ impl DbServers {
                     "IF DB_ID(N'{}') IS NULL CREATE DATABASE [{ident}];",
                     name.replace('\'', "''")
                 );
-                args.extend([id.clone()]);
-                args.extend(sqlcmd(&srv.admin, &sql));
+                return sqlcmd(id, &srv.admin, &sql).run(cli).await;
             }
             _ => return Ok(()),
         }
-        run_as(cli, &args, &ep.password).await
+        run(cli, &args).await.map(|_| ())
     }
 
     /// Drops a database from the MySQL server started for `key`; other engines keep theirs.
@@ -561,9 +547,7 @@ impl DbServers {
             return Ok(());
         };
         let sql = format!("DROP DATABASE IF EXISTS `{}`;", name.replace('`', "``"));
-        let mut args = vec!["exec".to_string()];
-        args.extend(mysql_exec(id, sql));
-        run_as(cli, &args, &srv.endpoint.password).await
+        mysql(id, &srv.endpoint.password, sql).run(cli).await
     }
 
     /// Stops, starts or restarts the container of `key`, keeping its data, and waits for a
@@ -613,27 +597,24 @@ impl DbServers {
         };
         let ep = &srv.endpoint;
         let lit = password.replace('\'', "''");
-        let mut args = vec!["exec".to_string()];
-        match srv.engine {
+        let exec = match srv.engine {
             Engine::Postgres => {
                 let ident = user.replace('"', "\"\"");
                 let sql = format!(
                     "DO $mcle$ BEGIN CREATE ROLE \"{ident}\" LOGIN SUPERUSER PASSWORD '{lit}'; \
                      EXCEPTION WHEN duplicate_object THEN ALTER ROLE \"{ident}\" WITH LOGIN PASSWORD '{lit}'; \
-                     END $mcle$;"
+                     END $mcle$;\n"
                 );
-                args.extend([
-                    id.clone(),
-                    "psql".into(),
-                    "-v".into(),
-                    "ON_ERROR_STOP=1".into(),
-                    "-U".into(),
-                    ep.user.clone(),
-                    "-d".into(),
-                    "postgres".into(),
-                    "-c".into(),
-                    sql,
-                ]);
+                let command = [
+                    "psql",
+                    "-v",
+                    "ON_ERROR_STOP=1",
+                    "-U",
+                    &ep.user,
+                    "-d",
+                    "postgres",
+                ];
+                Exec::new(id, None, &command, sql)
             }
             Engine::Mysql => {
                 let u = format!("'{}'@'%'", user.replace('\'', "''"));
@@ -641,7 +622,7 @@ impl DbServers {
                     "CREATE USER IF NOT EXISTS {u} IDENTIFIED BY '{lit}'; \
                      ALTER USER {u} IDENTIFIED BY '{lit}'; GRANT ALL ON *.* TO {u} WITH GRANT OPTION;"
                 );
-                args.extend(mysql_exec(id, sql));
+                mysql(id, &ep.password, sql)
             }
             Engine::SqlServer => {
                 let login = user.replace(']', "]]");
@@ -652,12 +633,15 @@ impl DbServers {
                      ELSE ALTER LOGIN [{login}] WITH PASSWORD = N'{lit}'; \
                      ALTER SERVER ROLE sysadmin ADD MEMBER [{login}];"
                 );
-                args.push(id.clone());
-                args.extend(sqlcmd(&srv.admin, &sql));
+                sqlcmd(id, &srv.admin, &sql)
             }
             _ => return Ok(()),
-        }
-        run_as(cli, &args, &ep.password).await
+        };
+        // A client quotes the statement it could not run.
+        exec.run(cli).await.map_err(|e| match password {
+            "" => e,
+            secret => e.replace(&lit, "***").replace(secret, "***"),
+        })
     }
 
     /// Makes the logins of the Redis or Valkey server started for `key` exactly `users`. The
@@ -829,6 +813,7 @@ impl DbServers {
                 reference: plan.image.clone(),
                 auth: None,
             },
+            entrypoint: plan.entrypoint.clone(),
             command: plan.args.clone(),
             env: plan.env.iter().cloned().collect(),
             labels: [("mcle.key".to_string(), key.to_string())].into(),
@@ -884,12 +869,15 @@ impl DbServers {
         let mut checks = 0u32;
         loop {
             if probe(spec.engine, host, host_port).await {
-                if plan.setup.is_empty() {
+                let Some(setup) = &plan.setup else {
                     return Ok(host_port);
+                };
+                let mut setup = setup.clone();
+                // Where [`Exec::new`] put the id it did not have yet.
+                if let Some(at) = setup.args.iter_mut().find(|a| a.is_empty()) {
+                    *at = id.to_string();
                 }
-                let mut exec = vec!["exec".to_string(), id.to_string()];
-                exec.extend(plan.setup.iter().cloned());
-                if run(cli, &exec).await.is_ok() {
+                if setup.run(cli).await.is_ok() {
                     return Ok(host_port);
                 }
             }
@@ -966,16 +954,57 @@ fn free(address: Option<u8>) {
 struct Plan {
     image: String,
     env: Vec<(String, String)>,
+    /// Replaces the image's entrypoint; empty keeps it.
+    entrypoint: Vec<String>,
     args: Vec<String>,
     /// Command run in the container once it answers, until it succeeds.
-    setup: Vec<String>,
+    setup: Option<Exec>,
     user: String,
     password: String,
     admin: String,
 }
 
-fn sqlcmd(sa: &str, sql: &str) -> Vec<String> {
-    [
+/// A command run in a container. Its arguments, which others on the machine can read, hold no
+/// secret: a password goes in the CLI's environment, for `exec -e` to pass on, and a statement
+/// holding one goes to standard input.
+#[derive(Clone)]
+struct Exec {
+    args: Vec<String>,
+    env: Option<(&'static str, String)>,
+    input: String,
+}
+
+impl Exec {
+    /// `secret` is the variable the command reads its password from, and its value.
+    fn new(
+        id: &str,
+        secret: Option<(&'static str, &str)>,
+        command: &[&str],
+        input: String,
+    ) -> Exec {
+        let mut args: Vec<String> = ["exec", "-i"].map(String::from).to_vec();
+        if let Some((variable, _)) = secret {
+            args.extend(["-e", variable].map(String::from));
+        }
+        args.push(id.to_string());
+        args.extend(command.iter().map(|c| c.to_string()));
+        Exec {
+            args,
+            env: secret.map(|(variable, value)| (variable, value.to_string())),
+            input,
+        }
+    }
+
+    async fn run(&self, cli: &std::path::Path) -> Result<(), String> {
+        let env: Vec<(&str, &str)> = self.env.iter().map(|(k, v)| (*k, v.as_str())).collect();
+        run_input(cli, &self.args, &env, &self.input)
+            .await
+            .map(|_| ())
+    }
+}
+
+fn sqlcmd(id: &str, sa: &str, sql: &str) -> Exec {
+    let command = [
         "/opt/mssql-tools18/bin/sqlcmd",
         "-C",
         "-b",
@@ -983,13 +1012,37 @@ fn sqlcmd(sa: &str, sql: &str) -> Vec<String> {
         "localhost",
         "-U",
         "sa",
-        "-P",
-        sa,
-        "-Q",
-        sql,
-    ]
-    .map(String::from)
-    .to_vec()
+    ];
+    Exec::new(
+        id,
+        Some(("SQLCMDPASSWORD", sa)),
+        &command,
+        format!("{sql}\nGO\n"),
+    )
+}
+
+fn mysql(id: &str, root: &str, sql: String) -> Exec {
+    let command = ["mysql", "-uroot"];
+    Exec::new(id, Some(("MYSQL_PWD", root)), &command, sql + "\n")
+}
+
+/// Starts Redis or Valkey with its password read from standard input, so that it is on no
+/// command line. The image's entrypoint, where it has one, still drops root.
+const REDIS_WITH_PASSWORD: &str = r#"s=redis-server
+command -v valkey-server >/dev/null && s=valkey-server
+e=
+command -v docker-entrypoint.sh >/dev/null && e=docker-entrypoint.sh
+exec $e $s - "$@" <<EOF
+requirepass "$MCLE_REDIS_PASSWORD"
+EOF"#;
+
+/// `value` inside a double-quoted word of a Redis configuration file.
+fn redis_quoted(value: &str) -> String {
+    value
+        .replace('\\', "\\\\")
+        .replace('"', "\\\"")
+        .replace('\n', "\\n")
+        .replace('\r', "\\r")
 }
 
 fn numbers(v: &str) -> Vec<u32> {
@@ -1005,7 +1058,8 @@ fn plan(spec: &Spec, image: Option<&str>) -> Plan {
     let (major, minor) = (n.first().copied(), n.get(1).copied());
     let mut env: Vec<(String, String)> = Vec::new();
     let mut args = Vec::new();
-    let mut setup = Vec::new();
+    let mut entrypoint = Vec::new();
+    let mut setup = None;
     let mut admin = String::new();
     let mut user = spec.user.clone();
     let mut password = spec.password.clone();
@@ -1085,7 +1139,8 @@ fn plan(spec: &Spec, image: Option<&str>) -> Plan {
                 ));
             }
             if password != sa {
-                setup = sqlcmd(&sa, &sql);
+                // The container's id is known only once it runs.
+                setup = Some(sqlcmd("", &sa, &sql));
             }
             admin = sa;
             let year = match major {
@@ -1098,7 +1153,10 @@ fn plan(spec: &Spec, image: Option<&str>) -> Plan {
         }
         Engine::Redis => {
             if !password.is_empty() {
-                args = vec!["--requirepass".into(), password.clone()];
+                env.push(("MCLE_REDIS_PASSWORD".into(), redis_quoted(&password)));
+                entrypoint = ["sh", "-c", REDIS_WITH_PASSWORD, "sh"]
+                    .map(String::from)
+                    .to_vec();
             }
             if spec.cluster_mode {
                 args.extend(["--cluster-enabled".into(), "yes".into()]);
@@ -1166,6 +1224,7 @@ fn plan(spec: &Spec, image: Option<&str>) -> Plan {
     Plan {
         image: image.map(str::to_string).unwrap_or(default_image),
         env,
+        entrypoint,
         args,
         setup,
         user,
@@ -1397,8 +1456,22 @@ mod tests {
         );
         assert_eq!(
             (p.image.as_str(), p.args.join(" ")),
-            ("my/redis:1", "--requirepass tok".into())
+            ("my/redis:1", String::new())
         );
+        assert!(p
+            .env
+            .contains(&("MCLE_REDIS_PASSWORD".into(), "tok".into())));
+        assert_eq!(redis_quoted("a\"b\\c\n"), "a\\\"b\\\\c\\n");
+        // No password a caller chose is in an argument of the container or of its setup.
+        for engine in Engine::ALL {
+            let p = plan(&Spec::new(engine).user("app").password("Secr3t-pw"), None);
+            let setup = p.setup.map(|s| s.args).unwrap_or_default();
+            let words = p.entrypoint.iter().chain(&p.args).chain(&setup);
+            assert!(
+                words.into_iter().all(|w| !w.contains("Secr3t")),
+                "{engine:?}"
+            );
+        }
         let p = plan(
             &Spec::new(Engine::Mysql)
                 .user("app")
@@ -1576,7 +1649,7 @@ mod tests {
         stand_in(
             &cli,
             format!(
-                "#!/bin/sh\necho \"$@\" >> {log}\ncase \"$1\" in\n  run) echo c0ffee ;;\n  port) echo 127.0.0.1:{port} ;;\n  ps) echo 'dead1 999999999'; echo 'mine {pid}' ;;\nesac\n",
+                "#!/bin/sh\necho \"$@\" >> {log}\ncase \"$1\" in\n  run) echo c0ffee\n    for a; do case \"$a\" in --env-file=*) cat \"${{a#--env-file=}}\" >> {log}.env ;; esac; done ;;\n  port) echo 127.0.0.1:{port} ;;\n  ps) echo 'dead1 999999999'; echo 'mine {pid}'; echo 'far1 999999999 elsewhere/pid:[1]' ;;\nesac\n",
                 log = log.display(),
                 pid = std::process::id()
             ),
@@ -1598,9 +1671,56 @@ mod tests {
         assert!(
             lines[0].contains("mcle.key=sb/cache/a") && lines[0].contains("-p 127.0.0.1::6379")
         );
-        assert!(lines[0].ends_with("valkey/valkey:7.2-alpine --requirepass tok"));
+        assert!(!calls.contains("tok"), "{calls}");
+        assert!(calls.contains("--entrypoint=sh") && calls.contains("exec $e $s -"));
+        let env = std::fs::read_to_string(dir.join("log.env")).unwrap();
+        assert!(env.lines().any(|l| l == "MCLE_REDIS_PASSWORD=tok"), "{env}");
+        assert!(
+            !calls.contains("far1"),
+            "another machine's container: {calls}"
+        );
         assert!(lines.contains(&"rm -f -v c0ffee"));
         assert!(lines.contains(&"rm -f -v dead1"));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// Passwords are given to the client on standard input or in its environment.
+    #[cfg(unix)]
+    #[tokio::test]
+    async fn statements_holding_a_password_are_not_arguments() {
+        let dir = std::env::temp_dir().join(format!("mcle-dbserver-stdin-{}", now_nanos()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let (log, input, env) = (dir.join("log"), dir.join("in"), dir.join("env"));
+        let cli = dir.join("docker");
+        stand_in(
+            &cli,
+            format!(
+                "#!/bin/sh\necho \"$@\" >> {}\ncat >> {}\necho \"$MYSQL_PWD$SQLCMDPASSWORD\" >> {}\n",
+                log.display(),
+                input.display(),
+                env.display()
+            ),
+        );
+        for exec in [
+            mysql(
+                "c1",
+                "r00t-pw",
+                "ALTER USER a IDENTIFIED BY 'n3w-pw';".into(),
+            ),
+            sqlcmd("c1", "r00t-pw", "ALTER LOGIN a WITH PASSWORD = 'n3w-pw';"),
+        ] {
+            exec.run(&cli).await.unwrap();
+        }
+        let read = |p| std::fs::read_to_string(p).unwrap();
+        let log = read(&log);
+        assert!(!log.contains("-pw"), "{log}");
+        assert!(
+            log.starts_with("exec -i -e MYSQL_PWD c1 mysql -uroot\n"),
+            "{log}"
+        );
+        assert_eq!(read(&input).matches("n3w-pw").count(), 2);
+        assert!(read(&input).ends_with("\nGO\n"));
+        assert_eq!(read(&env), "r00t-pw\nr00t-pw\n");
         let _ = std::fs::remove_dir_all(&dir);
     }
 }

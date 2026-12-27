@@ -209,6 +209,16 @@ level = "L2"
 custom = true
 level = "L2"
 
+[ops.UpdateCurrentSecret]
+iam_action = "Microsoft.KeyVault/vaults/secrets/writeMetadata/action"
+custom = true
+level = "L2"
+
+[ops.UpdateCurrentKey]
+iam_action = "Microsoft.KeyVault/vaults/keys/update/action"
+custom = true
+level = "L2"
+
 [ops.GetCertificates]
 iam_action = "Microsoft.KeyVault/vaults/certificates/read"
 custom = true

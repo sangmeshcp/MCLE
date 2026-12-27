@@ -8,6 +8,8 @@ pub mod identity;
 pub mod lists;
 pub mod telemetry;
 pub mod tokens;
+pub mod uploads;
+pub mod xml;
 
 pub mod flows;
 
@@ -239,6 +241,22 @@ fn opaque_body(head: &RequestHead) -> bool {
             .is_some_and(|p| p.ends_with("functions:uploadSource"))
 }
 
+/// The metadata of a Cloud Storage upload, which names the object IAM judges it on.
+fn upload_metadata(head: &RequestHead, raw: &[u8]) -> Option<Value> {
+    if !head.path.starts_with("/upload/storage/v1/") || head.method != "POST" {
+        return None;
+    }
+    let resumable = mcle_sdk::util::parse_query(&head.query)
+        .iter()
+        .any(|(k, v)| k == "uploadType" && v == "resumable");
+    let raw = uploads::decompressed(&head.headers, resumable, raw).ok()?;
+    match uploads::multipart(&head.headers, &raw) {
+        Some(parts) => serde_json::from_slice(parts.metadata).ok(),
+        None if resumable => serde_json::from_slice(&raw).ok(),
+        None => None,
+    }
+}
+
 pub fn api_host(head: &RequestHead) -> Option<&str> {
     let host = host_name(head)?;
     // Function endpoints are served by Cloud Functions.
@@ -294,7 +312,7 @@ impl CloudAdapter for GcpAdapter {
     }
 
     fn normalize_head(&self, head: RequestHead) -> RequestHead {
-        method_override(publisher_models(mount(head)))
+        xml::normalize(method_override(publisher_models(mount(head))))
     }
 
     fn sandbox_hint(&self, head: &RequestHead, _body: &Value) -> Option<mcle_sdk::SandboxId> {
@@ -321,7 +339,17 @@ impl CloudAdapter for GcpAdapter {
         }
     }
 
+    fn request_protocol(&self, head: &RequestHead, manifest_protocol: &str) -> String {
+        match head.header(xml::HEADER) {
+            Some(_) => xml::PROTOCOL.into(),
+            None => manifest_protocol.into(),
+        }
+    }
+
     fn parse_body(&self, head: &RequestHead, raw: &Bytes) -> Result<Value, CloudError> {
+        if let Some(metadata) = upload_metadata(head, raw) {
+            return Ok(metadata);
+        }
         if raw.is_empty() || head.path.starts_with("/upload/") || opaque_body(head) {
             return Ok(Value::Null);
         }
@@ -366,6 +394,15 @@ impl CloudAdapter for GcpAdapter {
                 },
                 id: tokens::member(&t.subject),
                 claims: serde_json::json!({"email": t.subject, "scope": t.scope}),
+                ..Default::default()
+            };
+        }
+        if let (None, Some(email)) = (head.header("authorization"), xml::signer(head)) {
+            return Principal {
+                cloud: Some(CloudId::GCP),
+                kind: "serviceAccount".into(),
+                id: tokens::member(&email),
+                claims: serde_json::json!({"email": email}),
                 ..Default::default()
             };
         }
@@ -433,7 +470,10 @@ impl CloudAdapter for GcpAdapter {
         "x-mcle-request-id"
     }
 
-    fn render_output(&self, _ctx: &RequestContext, _protocol: &str, out: OpOutput) -> OpOutput {
+    fn render_output(&self, _ctx: &RequestContext, protocol: &str, out: OpOutput) -> OpOutput {
+        if protocol == xml::PROTOCOL {
+            return xml::render_output(out);
+        }
         if matches!(out.body, Body::Json(_)) {
             out.with_header("content-type", "application/json; charset=UTF-8")
         } else {
@@ -441,7 +481,10 @@ impl CloudAdapter for GcpAdapter {
         }
     }
 
-    fn render_error(&self, _ctx: &RequestContext, _protocol: &str, err: &CloudError) -> OpOutput {
+    fn render_error(&self, _ctx: &RequestContext, protocol: &str, err: &CloudError) -> OpOutput {
+        if protocol == xml::PROTOCOL {
+            return xml::render_error(err);
+        }
         let (_, status) = canonical(err.kind);
         let status = if err.code.is_empty() {
             status

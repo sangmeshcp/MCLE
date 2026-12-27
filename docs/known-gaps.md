@@ -13,7 +13,7 @@ This page cannot list everything that is missing:
 | Cloud | Services | Operations | L0 | L1 |
 |---|---|---|---|---|
 | AWS | 55 | 4408 | 2977 | 6 |
-| Azure | 44 | 2253 | 1422 | 24 |
+| Azure | 44 | 2255 | 1422 | 24 |
 | Google Cloud | 41 | 2934 | 2233 | 29 |
 | Oracle Cloud | 30 | 506 | 1 | 5 |
 | IBM Cloud | 28 | 458 | 0 | 31 |
@@ -773,7 +773,10 @@ This page cannot list everything that is missing:
 **Known differences**
 
 - gRPC (google.storage.v2): no MoveObject, RestoreObject or LockBucketRetentionPolicy, no appendable objects, object ACLs, KMS or customer-supplied keys, and no soft delete
+- XML API: only GET, HEAD, PUT and DELETE of an object, on storage.googleapis.com or with a V4 signed URL; no listing, bucket, multipart, copy or resumable requests
+- Signed URLs: the signature is not verified, only the expiry; V2 and HMAC-signed URLs do not name a caller
 - gRPC: QueryWriteStatus on a resumable upload already finalized answers NOT_FOUND; write chunks need not be multiples of 256 KiB
+- gRPC: IAM is checked when a resumable upload starts, not on its later calls: the upload id is the credential, as for a session URI
 
 ### Security Token Service (workload identity federation) (`gcp/sts`)
 

@@ -184,6 +184,16 @@ async fn listen(cfg: Builder) -> Result<mcle_gateway::RunningGateway, String> {
         .serve(SocketAddr::from((Ipv4Addr::LOCALHOST, 0)))
         .await
         .map_err(|e| e.to_string())?;
+    // Containers of an instance whose process was killed before it could remove them.
+    let sidecars = |e| format!("MCLE_SIDECARS: {e}");
+    DbServers::of(running.gateway.host())
+        .reap_orphans()
+        .await
+        .map_err(sidecars)?;
+    Functions::of(running.gateway.host())
+        .reap_orphans()
+        .await
+        .map_err(sidecars)?;
     Functions::of(running.gateway.host()).serving(
         running.addr,
         &running.gateway.host().config().public_base_url,

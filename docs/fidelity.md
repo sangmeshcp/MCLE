@@ -16,7 +16,7 @@ There is no single score. It would need weights for operations and services, and
 | Cloud | Services | Modelled | Functional | | SDK-tested | L3 | Terraform types |
 |---|---|---|---|---|---|---|---|
 | AWS | 55 | 4408 | 1425 | 32% | 1425 | 0 | 155 |
-| Azure | 44 | 2253 | 807 | 35% | 807 | 0 | 66 |
+| Azure | 44 | 2255 | 809 | 35% | 809 | 0 | 66 |
 | Google Cloud | 41 | 2934 | 672 | 22% | 671 | 0 | 64 |
 | Oracle Cloud | 30 | 506 | 500 | 98% | 500 | 0 | 60 |
 | IBM Cloud | 28 | 458 | 427 | 93% | 427 | 0 | 52 |
@@ -122,7 +122,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Azure Functions host: zip deploy and HTTP triggers (data plane) | 12 | 12 | 100% | 12 | 0 |
 | Microsoft Graph (app registrations, users and groups) | 29 | 29 | 100% | 29 | 0 |
 | Key Vault vaults (control plane) | 48 | 11 | 22% | 11 | 2 |
-| Key Vault secrets, keys and certificate contacts (data plane) | 66 | 36 | 54% | 36 | 2 |
+| Key Vault secrets, keys and certificate contacts (data plane) | 68 | 38 | 55% | 38 | 2 |
 | Azure Load Balancer (control plane) | 27 | 23 | 85% | 23 | 2 |
 | Log Analytics workspaces (control plane) | 84 | 14 | 16% | 14 | 2 |
 | Log Analytics query (data plane) | 7 | 3 | 42% | 3 | 0 |

@@ -8,7 +8,10 @@ owners = ["@mcle/gcp"]
 facade = "custom"
 known_gaps = [
   "gRPC (google.storage.v2): no MoveObject, RestoreObject or LockBucketRetentionPolicy, no appendable objects, object ACLs, KMS or customer-supplied keys, and no soft delete",
+  "XML API: only GET, HEAD, PUT and DELETE of an object, on storage.googleapis.com or with a V4 signed URL; no listing, bucket, multipart, copy or resumable requests",
+  "Signed URLs: the signature is not verified, only the expiry; V2 and HMAC-signed URLs do not name a caller",
   "gRPC: QueryWriteStatus on a resumable upload already finalized answers NOT_FOUND; write chunks need not be multiples of 256 KiB",
+  "gRPC: IAM is checked when a resumable upload starts, not on its later calls: the upload id is the credential, as for a session URI",
 ]
 
 [service.api]
@@ -72,12 +75,16 @@ level = "L2"
 
 [ops."objects.insert"]
 iam_action = "storage.objects.create"
+resource = "template:projects/_/buckets/{bucket}/objects/{name}"
+permissions = [{ action = "storage.objects.create", resource = "projects/_/buckets/{bucket}/objects/{name}" }]
 custom = true
 level = "L2"
 plane = "data"
 
 [ops."objects.insert.media"]
 iam_action = "storage.objects.create"
+resource = "template:projects/_/buckets/{bucket}/objects/{name}"
+permissions = [{ action = "storage.objects.create", resource = "projects/_/buckets/{bucket}/objects/{name}" }]
 custom = true
 level = "L2"
 plane = "data"
@@ -150,10 +157,12 @@ custom = true
 level = "L2"
 plane = "data"
 
+# The session URI is the credential for the data, as in Cloud Storage: the upload was judged,
+# on the object's name, when the session started.
 [extra_ops."objects.insert.resumable"]
 method = "PUT"
 path = "/upload/storage/v1/b/{bucket}/o"
-iam_action = "storage.objects.create"
+iam_action = "none:uploadSession"
 
 [ops."objects.insert.resumable"]
 custom = true

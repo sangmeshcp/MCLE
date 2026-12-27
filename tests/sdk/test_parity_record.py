@@ -104,11 +104,11 @@ def environment(cloud):
     return env
 
 
-def record(cloud, tmp_path, name, command, expect=0):
+def record(cloud, tmp_path, name, command, expect=0, extra=None):
     out = tmp_path / "recording.jsonl"
     run = subprocess.run(
         [_binary(), "record", "--cloud", name, "--out", str(out), "--yes", "--", *command],
-        env=environment(cloud), capture_output=True, text=True, timeout=120,
+        env=environment(cloud) | (extra or {}), capture_output=True, text=True, timeout=120,
         stdin=subprocess.DEVNULL)
     assert run.returncode == expect, run.stderr
     return out, run
@@ -131,9 +131,57 @@ def test_aws_scenario(cloud, tmp_path, scenario):
                       [sys.executable, os.path.join(SCENARIOS, f"{scenario}.py")])
     calls = checked(out)
     assert "NOT DELETED" not in run.stdout, run.stdout
+    every_case_is_recorded(scenario, calls)
+
+
+def signed_in(tmp_path, scenario):
+    """Dummy sign-in settings of the cloud the scenario is for, pointed at the stand-in."""
+    if scenario == "keyvaultdata":
+        return "azure", {"AZURE_KEYVAULT_URL": "https://parity-vault.vault.azure.net",
+                         "AZURE_TENANT_ID": "00000000-0000-0000-0000-000000000001",
+                         "AZURE_CLIENT_ID": "00000000-0000-0000-0000-0000000000c1",
+                         "AZURE_CLIENT_SECRET": SECRET_KEY}
+    if scenario == "secretmanager":
+        adc = tmp_path / "adc.json"
+        adc.write_text(json.dumps({"type": "authorized_user", "client_id": "parity",
+                                   "client_secret": SECRET_KEY, "refresh_token": SECRET_KEY}))
+        return "gcp", {"GOOGLE_APPLICATION_CREDENTIALS": str(adc),
+                       "GOOGLE_CLOUD_PROJECT": "parity-project"}
+    if scenario == "ons":
+        from cryptography.hazmat.primitives import serialization
+        from cryptography.hazmat.primitives.asymmetric import rsa
+
+        key = tmp_path / "key.pem"
+        key.write_bytes(rsa.generate_private_key(public_exponent=65537, key_size=2048).private_bytes(
+            serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8,
+            serialization.NoEncryption()))
+        config = tmp_path / "oci-config"
+        config.write_text(
+            "[DEFAULT]\ntenancy=ocid1.tenancy.oc1..realtenancy\nuser=ocid1.user.oc1..realuser\n"
+            f"fingerprint={':'.join(['00'] * 16)}\nkey_file={key}\nregion=us-ashburn-1\n")
+        return "oci", {"OCI_CONFIG_FILE": str(config),
+                       "OCI_COMPARTMENT_ID": "ocid1.compartment.oc1..realcompartment"}
+    return "ibm", {"IBMCLOUD_API_KEY": SECRET_KEY, "IBMCLOUD_ACCOUNT_ID": "0123456789abcdef" * 2}
+
+
+@pytest.mark.parametrize("scenario", ["keyvaultdata", "secretmanager", "ons", "resourcemanager"])
+def test_scenario(cloud, tmp_path, scenario):
+    name, settings = signed_in(tmp_path, scenario)
+    settings["PARITY_SETTLE_SECONDS"] = "0"
+    out, run = record(cloud, tmp_path, name,
+                      [sys.executable, os.path.join(SCENARIOS, f"{scenario}.py")], extra=settings)
+    calls = checked(out)
+    assert "NOT DELETED" not in run.stdout, run.stdout
+    for real in ("parity-vault", "parity-project", "realtenancy", "realcompartment", "0123456789abcdef" * 2):
+        assert real not in out.read_text(), f"{real} is in the recording"
+    every_case_is_recorded(scenario, calls)
+
+
+def every_case_is_recorded(scenario, calls):
     with open(os.path.join(SCENARIOS, f"{scenario}.py")) as f:
         marked = [op.strip() for line in f if line.startswith("verifies(L3)")
                   for op in line.split(":", 2)[2].split(",")]
+    assert marked
     for mark in marked:
         op, *errors = mark.split("!")
         assert any(c["op"] == op and c["status"] < 300 for c in calls), f"{op} has no success"

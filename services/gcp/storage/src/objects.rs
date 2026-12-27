@@ -2,7 +2,7 @@
 //! engine's ETag is the generation, so `ifGenerationMatch` is an atomic conditional write.
 
 use base64::Engine as _;
-use mcle_cloud_gcp::{hash, ts};
+use mcle_cloud_gcp::{hash, ts, uploads, xml};
 use mcle_engine_crud::CrudEngine;
 use mcle_engine_object::{
     parse_range, Conditions, Entry, ListQuery, NewObject, ObjectEngine, ObjectError, Upload,
@@ -30,8 +30,6 @@ pub const OBJECT_FIELDS: [&str; 10] = [
     "eventBasedHold",
 ];
 const MAX_COMPOSE: usize = 32;
-/// Largest compressed upload accepted once decompressed.
-const MAX_INFLATED: usize = 512 << 20;
 
 pub fn error(kind: ErrorKind, status: u16, msg: impl Into<String>) -> CloudError {
     CloudError::new(kind, msg).with_status(status)
@@ -77,66 +75,106 @@ fn header<'a>(input: &'a OpInput, name: &str) -> Option<&'a str> {
         .map(|(_, v)| v.as_str())
 }
 
-/// The request with its body decompressed. Google's Java client compresses multipart uploads and
-/// the metadata that starts a resumable one; the object itself is what was compressed. For a
-/// plain media upload the header describes the object, so the body is kept.
+/// The request with its body decompressed (see `uploads::decompressed`).
 fn decompressed(input: &OpInput) -> Result<Cow<'_, OpInput>, CloudError> {
-    let gzip =
-        header(input, "content-encoding").is_some_and(|e| e.trim().eq_ignore_ascii_case("gzip"));
-    let wrapped = input.query("uploadType") == Some("resumable")
-        || header(input, "content-type").is_some_and(|t| t.starts_with("multipart/related"));
-    if !gzip || !wrapped || !input.path.starts_with("/upload/") || input.raw.is_empty() {
+    if !input.path.starts_with("/upload/") || header(input, xml::HEADER).is_some() {
         return Ok(Cow::Borrowed(input));
     }
-    let raw = mcle_wire_gzip::gunzip(&input.raw, MAX_INFLATED)
+    let resumable = input.query("uploadType") == Some("resumable");
+    let raw = uploads::decompressed(&input.headers, resumable, &input.raw)
         .map_err(|e| invalid(format!("The request body could not be decompressed: {e}")))?;
-    let mut input = input.clone();
-    input.raw = raw.into();
-    Ok(Cow::Owned(input))
+    Ok(match raw {
+        Cow::Borrowed(_) => Cow::Borrowed(input),
+        Cow::Owned(raw) => {
+            let mut input = input.clone();
+            input.raw = raw.into();
+            Cow::Owned(input)
+        }
+    })
 }
 
 /// The JSON part and the media part of a `multipart/related` upload.
 fn multipart(input: &OpInput) -> Option<(Value, Vec<u8>, Option<String>)> {
-    let ct = header(input, "content-type")?;
-    let boundary = ct
-        .split(';')
-        .find_map(|p| p.trim().strip_prefix("boundary="))?
-        .trim_matches('"');
-    let delim = format!("--{boundary}");
-    let raw = &input.raw[..];
-    let mut parts = Vec::new();
-    let mut rest = raw;
-    while let Some(i) = find(rest, delim.as_bytes()) {
-        rest = &rest[i + delim.len()..];
-        if rest.starts_with(b"--") {
-            break;
-        }
-        let end = find(rest, delim.as_bytes()).unwrap_or(rest.len());
-        parts.push(&rest[..end]);
-    }
-    let split = |p: &[u8]| -> (String, Vec<u8>) {
-        let p = p.strip_prefix(b"\r\n").unwrap_or(p);
-        let sep = find(p, b"\r\n\r\n").unwrap_or(0);
-        let head = String::from_utf8_lossy(&p[..sep]).to_string();
-        let mut body = p[(sep + 4).min(p.len())..].to_vec();
-        if body.ends_with(b"\r\n") {
-            body.truncate(body.len() - 2);
-        }
-        (head, body)
-    };
-    let (_, meta) = split(parts.first()?);
-    let (media_head, media) = split(parts.get(1)?);
-    let media_type = media_head.lines().find_map(|l| {
-        let (k, v) = l.split_once(':')?;
-        k.trim()
-            .eq_ignore_ascii_case("content-type")
-            .then(|| v.trim().to_string())
-    });
-    Some((serde_json::from_slice(&meta).ok()?, media, media_type))
+    let parts = uploads::multipart(&input.headers, &input.raw)?;
+    Some((
+        serde_json::from_slice(parts.metadata).ok()?,
+        parts.media.to_vec(),
+        parts.media_type,
+    ))
 }
 
-fn find(hay: &[u8], needle: &[u8]) -> Option<usize> {
-    hay.windows(needle.len()).position(|w| w == needle)
+/// The metadata an XML API upload carries in its headers, once its checksum agrees.
+fn xml_fields(input: &OpInput) -> Result<Value, CloudError> {
+    let md5 = B64.encode(hash::md5(&input.raw));
+    let crc32c = B64.encode(hash::crc32c(&input.raw).to_be_bytes());
+    let mut fields = Map::new();
+    let mut metadata = Map::new();
+    for (name, value) in &input.headers {
+        let name = name.to_ascii_lowercase();
+        if let Some(key) = name.strip_prefix("x-goog-meta-") {
+            metadata.insert(key.to_string(), json!(value));
+            continue;
+        }
+        let field = match name.as_str() {
+            "content-md5" if value.trim() != md5 => return Err(bad_digest()),
+            "x-goog-hash" => {
+                let wrong = value.split(',').any(|h| match h.trim().split_once('=') {
+                    Some(("md5", v)) => v != md5,
+                    Some(("crc32c", v)) => v != crc32c,
+                    _ => false,
+                });
+                if wrong {
+                    return Err(bad_digest());
+                }
+                continue;
+            }
+            "content-type" => "contentType",
+            "content-encoding" => "contentEncoding",
+            "content-language" => "contentLanguage",
+            "content-disposition" => "contentDisposition",
+            "cache-control" => "cacheControl",
+            "x-goog-storage-class" => "storageClass",
+            _ => continue,
+        };
+        fields.insert(field.into(), json!(value));
+    }
+    if !metadata.is_empty() {
+        fields.insert("metadata".into(), Value::Object(metadata));
+    }
+    Ok(Value::Object(fields))
+}
+
+fn bad_digest() -> CloudError {
+    invalid("The Content-MD5 or checksum you specified did not match what we received.")
+        .with_code("BadDigest")
+}
+
+/// A signed URL names when it was made and how long it lasts.
+fn check_expiry(input: &OpInput, now: OffsetDateTime) -> Result<(), CloudError> {
+    let (Some(date), Some(expires)) = (input.query("X-Goog-Date"), input.query("X-Goog-Expires"))
+    else {
+        return match input.query("X-Goog-Algorithm") {
+            Some(_) => Err(invalid("A signed URL needs X-Goog-Date and X-Goog-Expires")
+                .with_code("AuthorizationQueryParametersError")),
+            None => Ok(()),
+        };
+    };
+    let signed = time::PrimitiveDateTime::parse(
+        date,
+        time::macros::format_description!("[year][month][day]T[hour][minute][second]Z"),
+    );
+    let lasts = expires
+        .parse::<i64>()
+        .ok()
+        .filter(|s| (0..=604_800).contains(s));
+    let (Ok(signed), Some(lasts)) = (signed, lasts) else {
+        return Err(invalid("Invalid X-Goog-Date or X-Goog-Expires")
+            .with_code("AuthorizationQueryParametersError"));
+    };
+    if signed.assume_utc() + time::Duration::seconds(lasts) < now {
+        return Err(invalid("Request has expired").with_code("ExpiredToken"));
+    }
+    Ok(())
 }
 
 fn query_u64(input: &OpInput, name: &str) -> Result<Option<u64>, CloudError> {
@@ -571,6 +609,10 @@ impl Objects {
         self.sweep(ctx, b);
         let name = input.param("object").unwrap_or_default().to_string();
         let gen = input.query("generation").filter(|g| !g.is_empty());
+        let from_xml = header(input, xml::HEADER).is_some();
+        if from_xml {
+            check_expiry(input, self.clock_now())?;
+        }
         match op {
             "objects.insert" | "objects.insert.media" => self.insert(ctx, b, input),
             "objects.insert.resumable" => self.resumable(ctx, b, input),
@@ -582,7 +624,12 @@ impl Objects {
                     Err(false) => return Err(failed()),
                 }
                 if op == "objects.download" || input.query("alt") == Some("media") {
-                    return self.media(input, v);
+                    let modified = v.modified;
+                    let mut out = self.media(input, v)?;
+                    if from_xml {
+                        xml_response(input, modified, &mut out);
+                    }
+                    return Ok(out);
                 }
                 Ok(OpOutput::json(self.view(ctx, b, &name, &v, None)))
             }
@@ -677,7 +724,8 @@ impl Objects {
         input: &OpInput,
     ) -> Result<OpOutput, CloudError> {
         let input = &*decompressed(input)?;
-        let (meta, data, media_type) = match multipart(input) {
+        let from_xml = header(input, xml::HEADER).is_some();
+        let (meta, data, media_type) = match multipart(input).filter(|_| !from_xml) {
             Some(parts) => parts,
             None if !input.path.starts_with("/upload/") => (input.body.clone(), Vec::new(), None),
             None if input.query("uploadType") == Some("resumable") => {
@@ -690,6 +738,9 @@ impl Objects {
             ),
         };
         let mut fields = meta.clone();
+        if from_xml {
+            fields = xml_fields(input)?;
+        }
         if fields.get("contentType").is_none_or(Value::is_null) {
             if let Some(t) = media_type {
                 fields["contentType"] = json!(t);
@@ -1070,6 +1121,26 @@ impl Objects {
             }
         }
         Ok(OpOutput::json(body))
+    }
+}
+
+fn xml_response(input: &OpInput, modified: OffsetDateTime, out: &mut OpOutput) {
+    let format = time::macros::format_description!(
+        "[weekday repr:short], [day] [month repr:short] [year] [hour]:[minute]:[second] GMT"
+    );
+    if let Ok(date) = modified.to_offset(time::UtcOffset::UTC).format(format) {
+        out.headers.push(("last-modified".into(), date));
+    }
+    if let (Some(kind), Body::Bytes { content_type, .. }) =
+        (input.query("response-content-type"), &mut out.body)
+    {
+        *content_type = kind.to_string();
+    }
+    if let Some(value) = input.query("response-content-disposition") {
+        out.headers
+            .retain(|(k, _)| !k.eq_ignore_ascii_case("content-disposition"));
+        out.headers
+            .push(("content-disposition".into(), value.to_string()));
     }
 }
 

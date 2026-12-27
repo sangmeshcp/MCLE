@@ -1,4 +1,5 @@
 # verifies(L2): azure/keyvaultdata: SetSecret, GetSecret, UpdateSecret, GetSecrets, GetSecretVersions
+# verifies(L2): azure/keyvaultdata: UpdateCurrentSecret
 # verifies(L2): azure/keyvaultdata: DeleteSecret, GetDeletedSecret, GetDeletedSecrets, RecoverDeletedSecret, PurgeDeletedSecret
 import time
 
@@ -40,6 +41,16 @@ def test_versions_and_enabled_state(kv):
     assert kv.get_secret("app").value == "two"
     kv.update_secret_properties("app", first.properties.version, enabled=True)
     assert kv.get_secret("app", first.properties.version).value == "one"
+
+
+def test_update_without_a_version_changes_the_latest(kv):
+    first = kv.set_secret("cur", "one", tags={"a": "1"})
+    second = kv.set_secret("cur", "two")
+    updated = kv.update_secret_properties("cur", tags={"b": "2"})
+    assert updated.version == second.properties.version and updated.tags == {"b": "2"}
+    assert kv.get_secret("cur", first.properties.version).properties.tags == {"a": "1"}
+    with pytest.raises(ResourceNotFoundError):
+        kv.update_secret_properties("never-made", tags={"b": "2"})
 
 
 def test_soft_delete_recover_and_purge(kv):

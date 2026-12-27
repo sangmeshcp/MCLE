@@ -5592,6 +5592,8 @@
     {"cloud": "azure", "service": "keyvaultdata", "operation": "UpdateCertificateIssuer", "level": "L0"},
     {"cloud": "azure", "service": "keyvaultdata", "operation": "UpdateCertificateOperation", "level": "L0"},
     {"cloud": "azure", "service": "keyvaultdata", "operation": "UpdateCertificatePolicy", "level": "L0"},
+    {"cloud": "azure", "service": "keyvaultdata", "operation": "UpdateCurrentKey", "level": "L2"},
+    {"cloud": "azure", "service": "keyvaultdata", "operation": "UpdateCurrentSecret", "level": "L2"},
     {"cloud": "azure", "service": "keyvaultdata", "operation": "UpdateKey", "level": "L2"},
     {"cloud": "azure", "service": "keyvaultdata", "operation": "UpdateKeyRotationPolicy", "level": "L2"},
     {"cloud": "azure", "service": "keyvaultdata", "operation": "UpdateSecret", "level": "L2"},

@@ -548,7 +548,7 @@ async fn remote_env(url: &str) -> Result<Vec<(String, String)>> {
             })
             .and_then(|d| mcle_gateway::tls::LocalCa::load_or_create(Some(&d)).ok());
         match local {
-            Some(ca) => env.extend(crate::trust_env(&ca)),
+            Some(ca) => env.extend(crate::trust_env(&ca, None)),
             None => eprintln!(
                 "mcle: HTTPS clients will not trust {url}; its CA is not in the local CA directory"
             ),

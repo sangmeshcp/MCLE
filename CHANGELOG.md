@@ -19,6 +19,24 @@ On the `main` branch and in no release yet: 0.2.0 has none of what is listed her
   `dataplatform.cloud.ibm.com` host. A space no longer reports an empty `compute` list, which the
   client could not read.
 
+### Containers (`--sidecars`)
+
+- An embedded instance removes, when it starts, the containers that a killed one left.
+- Containers are labelled with the machine and process namespace that made them, and one made
+  elsewhere is no longer removed as an orphan when a container engine is shared.
+- Redis and SQL Server passwords, and the statements that create database users, are no longer
+  on any command line: they go in the environment or on standard input. A Redis or Valkey image
+  set by `MCLE_SIDECAR_IMAGE_REDIS` needs `sh` when a password is set.
+
+### Cloud Storage: XML API and signed URLs
+
+- `GET`, `HEAD`, `PUT` and `DELETE` of an object work over the XML API on
+  `storage.googleapis.com` (use `mcle run --proxy`), and V4 signed URLs work there and on the
+  emulator's address. Signatures are not verified; expiry is.
+- With `MCLE_IAM=enforce` an upload is judged on the object's name, so conditions and denies on
+  object names apply to it. Grants on the bucket or project work as before.
+- The Node.js storage client's paths without `/storage/v1` are accepted.
+
 ### Changed
 
 - `iam:ListPolicies` returns AWS managed policies too, as AWS does; pass `Scope=Local` for your own.
@@ -36,6 +54,12 @@ On the `main` branch and in no release yet: 0.2.0 has none of what is listed her
 
 ### Added
 
+- **`mcle run --proxy`**: your command gets the HTTPS proxy and a temporary CA, so SDKs and
+  CLIs with their default endpoints reach MCLE. The reference apps run this way.
+- **Recording scenarios** for Azure Key Vault, Google Secret Manager, OCI Notifications and IBM
+  Resource Manager, next to the AWS ones.
+- **Azure Key Vault**: updating a secret or key without naming a version changes the latest, as
+  SDKs ask for it. It used to fail as not implemented.
 - **`mcle record` and `mcle parity check`**: record the calls a command makes to your real cloud
   account, with secrets and identifiers removed, and compare the emulator's answers with them.
   See [Recording a real cloud](docs/record-and-parity.md). No operation is L3 yet.

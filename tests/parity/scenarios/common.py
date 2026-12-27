@@ -39,6 +39,25 @@ class Cleanup:
         return False
 
 
+def expect_failure(code, code_of, call, *args, **kwargs):
+    """As `expect_error`, for SDKs whose errors are not botocore's: `code_of` reads the code."""
+    try:
+        call(*args, **kwargs)
+    except Exception as e:  # noqa: BLE001 - `code_of` decides whether it was the one
+        found = code_of(e)
+        if found != code:
+            raise AssertionError(f"expected {code}, got {found or type(e).__name__}") from e
+        return
+    raise AssertionError(f"expected {code}")
+
+
+def required(name, what):
+    value = os.environ.get(name)
+    if not value:
+        raise SystemExit(f"set {name} to {what}")
+    return value
+
+
 def expect_error(code, call, **kwargs):
     from botocore.exceptions import ClientError
 
