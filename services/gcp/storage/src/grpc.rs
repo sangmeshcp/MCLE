@@ -768,8 +768,7 @@ impl Storage {
         Ok(json!({"uploadId": format!("{bucket}/{id}")}))
     }
 
-    /// The JSON API's status query, which also authorizes the caller for the session: the bytes
-    /// persisted.
+    /// The JSON API's status query: the bytes persisted.
     async fn status(
         &self,
         ctx: &RequestContext,

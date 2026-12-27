@@ -13,6 +13,8 @@ The documentation is also published at <https://sangmeshcp.github.io/MCLE/>.
 | [Permissions per operation](permissions.md) | Declaring every check an operation needs under `--iam enforce` |
 | [Testing and CI](testing.md) | `mcle run`, coverage reports, sandboxes, fault injection, state snapshots, GitHub Actions |
 | [Terraform](terraform.md) | `mcle tf`, supported providers and versions, the fixture suite |
+| [Recording a real cloud](record-and-parity.md) | `mcle record` and `mcle parity check` |
+| [Test libraries](test-libraries.md) | Python, Go, Java, .NET, Node.js and Rust helpers |
 | [Coding agents](agents.md) | Instructions to give a coding agent that tests with MCLE |
 | [Migrating from LocalStack](migrating-from-localstack.md) | Settings, init hooks, IDs, persistence and what is missing |
 | [Identity](identity.md) | Token, metadata and federation endpoints; CI identity tokens |
@@ -26,6 +28,7 @@ The documentation is also published at <https://sangmeshcp.github.io/MCLE/>.
 | [Object storage](services/storage.md) | Versioning, multipart uploads, notifications and lifecycle |
 | [Messaging and streaming](services/messaging.md) | Queues, topics, streams, Kafka and AMQP |
 | [Event connectors](services/connectors.md) | EventBridge Scheduler and other services that move events |
+| [Workflows](services/workflows.md) | Step Functions and Google Workflows |
 | [Functions](services/functions.md) | Running function code and its triggers |
 | [Containers](services/containers.md) | Running container services and jobs |
 | [Kubernetes](services/kubernetes.md) | Real clusters for EKS, AKS, GKE, OKE and IKS (`--kubernetes`) |
@@ -48,6 +51,7 @@ The documentation is also published at <https://sangmeshcp.github.io/MCLE/>.
 |---|---|
 | [STATUS.md](../STATUS.md) | Every service and operation with its fidelity level (generated) |
 | [CHANGELOG.md](../CHANGELOG.md) | Notable changes in each release |
+| [Fidelity report](fidelity.md) | Per service, what works and what proves it (generated) |
 | [Known gaps](known-gaps.md) | Every operation at L0 or L1 (generated) |
 | [coverage.json](../coverage/coverage.json), [llms.txt](../llms.txt) | Fidelity levels and a documentation index for tools (generated) |
 | [Examples](../examples) | Small programs for each cloud, run in CI |

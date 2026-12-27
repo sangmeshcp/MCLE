@@ -63,18 +63,14 @@ fn prove(cases: &Cases, recording: &str) -> (BTreeSet<String>, Vec<String>) {
                 missing.push(format!("{op}: no call answered {error}"));
             }
         }
-        if of
+        // An allowance is legitimate; it only keeps the operation below L3.
+        let allowed = of
             .iter()
-            .any(|c| c["allow"].as_array().is_some_and(|a| !a.is_empty()))
-        {
-            missing.push(format!("{op}: has an allowance"));
+            .any(|c| c["allow"].as_array().is_some_and(|a| !a.is_empty()));
+        if missing.is_empty() && !allowed {
+            proven.insert(op.clone());
         }
-        match missing.is_empty() {
-            true => {
-                proven.insert(op.clone());
-            }
-            false => lacking.extend(missing),
-        }
+        lacking.extend(missing);
     }
     (proven, lacking)
 }
@@ -121,7 +117,8 @@ mod tests {
         assert_eq!(lacking, ["Get: no call answered Missing"]);
 
         let allowed = call("Put", 204, r#","allow":[{"path":"x","why":"y"}]"#);
-        let (proven, _) = prove(&cases(), &[get, missing, allowed].join("\n"));
+        let (proven, lacking) = prove(&cases(), &[get, missing, allowed].join("\n"));
+        assert!(lacking.is_empty());
         assert_eq!(proven, BTreeSet::from(["Get".to_string()]));
     }
 

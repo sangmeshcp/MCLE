@@ -2,6 +2,7 @@
 //! (RFC 0019). The proxy passes their bytes on unchanged and never holds credentials of its
 //! own.
 
+use crate::certs::{certificate_env, CertificateDir};
 use crate::tf::{read_head, Upstream};
 use anyhow::{anyhow, bail, Context, Result};
 use base64::Engine;
@@ -200,14 +201,17 @@ impl Proxy {
             to_client.shutdown().await.ok();
         };
         tokio::join!(up, down);
+        // Calls the server never answered.
+        let unanswered = std::mem::take(&mut lock(&stream).waiting).len();
+        lock(&self.captured).lost += u32::try_from(unanswered).unwrap_or(u32::MAX);
     }
 
     fn give_up(&self, stream: &mut Stream) {
         stream.lost = true;
         stream.requests = Vec::new();
         stream.responses = Vec::new();
-        stream.waiting.clear();
-        lock(&self.captured).lost += 1;
+        let calls = std::mem::take(&mut stream.waiting).len().max(1);
+        lock(&self.captured).lost += u32::try_from(calls).unwrap_or(u32::MAX);
     }
 
     fn sent(&self, host: &str, stream: &mut Stream, bytes: &[u8]) {
@@ -259,12 +263,6 @@ impl Proxy {
                         return self.give_up(stream);
                     };
                     call.response = response;
-                    // A challenge asks the client to sign in; it is not the call's outcome.
-                    if call.response.status == 401
-                        && call.response.header("www-authenticate").is_some()
-                    {
-                        continue;
-                    }
                     let mut captured = lock(&self.captured);
                     if captured.calls.len() < MAX_CALLS {
                         captured.calls.push((order, call));
@@ -293,46 +291,8 @@ async fn refuse(conn: &mut TcpStream, host: &str, error: std::io::Error) -> std:
         .await
 }
 
-/// A directory of our own for the CA certificate. The key stays in memory.
-struct CertificateDir(PathBuf);
-
-impl CertificateDir {
-    fn new() -> std::io::Result<Self> {
-        let path = std::env::temp_dir().join(format!("mcle-record-{}", uuid::Uuid::new_v4()));
-        let mut builder = std::fs::DirBuilder::new();
-        #[cfg(unix)]
-        {
-            use std::os::unix::fs::DirBuilderExt;
-            builder.mode(0o700);
-        }
-        builder.create(&path)?;
-        Ok(Self(path))
-    }
-}
-
-impl Drop for CertificateDir {
-    fn drop(&mut self) {
-        for file in ["bundle.pem", "ca.pem"] {
-            std::fs::remove_file(self.0.join(file)).ok();
-        }
-        std::fs::remove_dir(&self.0).ok();
-    }
-}
-
 fn child_env(proxy: &str, ca: &Path, bundle: &Path) -> Vec<(&'static str, String)> {
-    let bundle = bundle.display().to_string();
-    let mut env = vec![("NODE_EXTRA_CA_CERTS", ca.display().to_string())];
-    env.extend(
-        [
-            "SSL_CERT_FILE",
-            "REQUESTS_CA_BUNDLE",
-            "CURL_CA_BUNDLE",
-            "AWS_CA_BUNDLE",
-            "GRPC_DEFAULT_SSL_ROOTS_FILE_PATH",
-            "CLOUDSDK_CORE_CUSTOM_CA_CERTS_FILE",
-        ]
-        .map(|name| (name, bundle.clone())),
-    );
+    let mut env = certificate_env(ca, bundle);
     env.extend(["HTTPS_PROXY", "https_proxy"].map(|name| (name, proxy.to_string())));
     env.extend(["NO_PROXY", "no_proxy"].map(|name| (name, NOT_PROXIED.to_string())));
     env
@@ -439,7 +399,7 @@ async fn record(args: RecordArgs) -> Result<ExitCode> {
     let recording = redact::record(&args.cloud, &recorded, &exchanges);
     if lost + recording.skipped > 0 {
         eprintln!(
-            "mcle: {} calls are left out: no model describes them, or they were too large",
+            "mcle: {} calls are left out: no model describes them, or they could not be read whole",
             lost + recording.skipped
         );
     }

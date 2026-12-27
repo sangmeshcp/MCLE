@@ -4,6 +4,9 @@
 > v0.2: CI, build-system, Terraform testing · **v0.3: day-1 service breadth, IAM enforcement, streaming, functions, open extension model**
 > **Owner:** Sang
 > **Language:** Rust (stable, edition 2021+)
+>
+> Notes marked **As built** say what exists, what was decided differently and what is open
+> (checked against the code, December 2026). The text around them is the design intent.
 
 ---
 
@@ -186,6 +189,12 @@ mcle/
 └── tests/{sdk,terraform,parity,e2e}/
 ```
 
+> **As built.** The layout follows this, with these differences. Added crates: `mcle-grpc`, `mcle-s3`,
+> `mcle-parity` and `mcle-embed`. Engines `aigateway`, `compute`, `dbserver`, `directory`, `kvdoc`,
+> `schedule` and `upstream` were added. Test libraries are in `integrations/<language>`. Open:
+> `plugins-external/`, `tests/e2e/`, and the Jenkins, Tekton, Bazel and Gradle integrations. End-to-end tests of the CLI are in
+> `crates/mcle-cli/tests/e2e.rs`.
+
 ---
 
 ## 6. Extension model
@@ -322,6 +331,14 @@ Port map is printed by `mcle env` and exposed at `/_mcle/info`.
 ### 7.5 Internal endpoints
 `/_mcle/{health,ready,info,reset,state/export,state/import,lro,ca.pem,sandboxes,faults,report,mailbox,iam/explain}`.
 
+> **As built.** The registry is served on its own port, 5000, not under `/v2/` on 4700
+> ([0035](docs/decisions/0035-registry.md)). Kafka and AMQP are MCLE's own servers
+> ([0032](docs/decisions/0032-kafka-wire.md), [0033](docs/decisions/0033-amqp-wire.md)), with no
+> broker sidecar; AMQP serves TLS on 5672, not on 5671. gRPC is served for some Google services
+> ([RFC 0008](rfcs/0008-gcp-grpc-transport.md)), and WebSocket upgrades for API Gateway
+> ([RFC 0015](rfcs/0015-connection-upgrades.md)). The current `/_mcle` endpoints are listed in
+> [Configuration](docs/configuration.md#management-api).
+
 ---
 
 ## 8. Shared core (`mcle-core`)
@@ -359,6 +376,9 @@ Typed `CloudEvent { id, source: ResourceId, kind, time, data, sandbox }` over an
 
 ### 8.6 Errors
 `CloudError { code, message, http_status, retryable, details }`, rendered natively per adapter (AWS XML/JSON `__type`, Azure `{"error":…}`, GCP `{"error":…}`/gRPC `Status`, OCI `{"code","message"}`, IBM `{"errors":[…],"trace"}` `[VERIFY]`), plus native request-id headers.
+
+> **As built.** State is saved as versioned snapshot files
+> ([0006](docs/decisions/0006-persistence-snapshots.md)); blobs are not content-addressed on disk.
 
 ---
 
@@ -402,6 +422,11 @@ pub trait AuthzEvaluator: Send + Sync {
 
 - **Action catalogs** are vendored data (`specs/<cloud>/iam/`): AWS service authorization reference, Azure provider operations + built-in roles, GCP permissions + predefined roles, OCI verb/permission tables, IBM service actions/roles `[VERIFY sources + licenses]`. Every `OpMeta.iam_action` must exist in the catalog (lint).
 
+> **As built.** The evaluators, including the "Later" column, are in place
+> ([0025](docs/decisions/0025-iam-enforce.md), [0026](docs/decisions/0026-iam-guardrails.md)), and an
+> operation can require several permissions ([RFC 0018](rfcs/0018-several-permissions-per-operation.md)).
+> Open: `MCLE_VERIFY_SIGNATURES`; signatures are not checked.
+
 ---
 
 ## 10. Client redirection
@@ -419,6 +444,10 @@ Preference: **env vars → CLI wrapper → custom-cloud config → DNS**.
 | Registries | `docker login` via each cloud's token flow (`aws ecr get-login-password`, `az acr login`, …) | — | — |
 
 `mcle env <cloud>|--all` prints exports (incl. wire-protocol endpoints and port map).
+
+> **As built.** Clients are redirected with `mcle env`, `mcle exec` and `mcle run`, and Terraform with
+> `mcle tf` ([0021](docs/decisions/0021-mcle-tf.md)). The `mcle aws`, `mcle az`, `mcle gcloud`,
+> `mcle oci` and `mcle ibmcloud` wrappers are not built.
 
 ---
 
@@ -445,6 +474,12 @@ Each engine is a crate with a trait in `mcle-sdk`, one in-process implementation
 | relational / cache / search | provisioning + connection info; data plane is a **real engine container** | Postgres, MySQL, SQL Server, Oracle Free `[VERIFY]`, Db2, Valkey, MongoDB, OpenSearch, CouchDB |
 
 **No-Docker fallback for relational/cache/search:** control plane works; data plane connects to a user-supplied instance (`MCLE_EXTERNAL_POSTGRES_URL`, `…_REDIS_URL`, …) — fits CI systems that already provide service containers.
+
+> **As built.** The `engines/` directory is the current list. Sidecars exist for PostgreSQL, MySQL,
+> SQL Server, Valkey, Memcached, OpenSearch and the Bigtable, Spanner and BigQuery emulators
+> ([0037](docs/decisions/0037-dbserver.md), [0063](docs/decisions/0063-google-data-engines.md),
+> [0067](docs/decisions/0067-engine-databases.md)). There are none for MongoDB, CouchDB, Db2 or Oracle,
+> and Redpanda and the Cosmos, Pub/Sub and Firestore emulators are not used.
 
 ---
 
@@ -501,6 +536,12 @@ Each engine is a crate with a trait in `mcle-sdk`, one in-process implementation
 - KMS-encrypted secrets/objects/queues decrypt only with permission under `enforce`.
 - Registry images → runnable by functions/containers/k8s.
 
+> **As built.** Levels per operation are in [STATUS.md](STATUS.md) and the counts in the
+> [fidelity report](docs/fidelity.md). L3 is defined as a passing
+> [recording of the real cloud](docs/record-and-parity.md)
+> ([RFC 0019](rfcs/0019-record-and-parity.md), [0072](docs/decisions/0072-record-and-parity.md));
+> no operation is at L3 yet. The tables above are targets, not a statement of what is supported.
+
 ---
 
 ## 13. Functions and compute (`mcle-runtime`)
@@ -535,6 +576,14 @@ Covers: Lambda event source mappings (SQS, Kinesis, DynamoDB Streams, Kafka/MSK)
 - Node groups/pools are L1 (reflected as k3s node labels).
 - Container services (ECS tasks, Container Apps, Cloud Run, Container Instances, Code Engine apps) run as containers on the backend with ingress via the gateway.
 
+> **As built.** Function processes and containers, triggers, container workloads and k3s clusters
+> exist ([0030](docs/decisions/0030-functions-runtime.md), [RFC 0009](rfcs/0009-container-runtime.md),
+> [0064](docs/decisions/0064-function-containers.md), [0065](docs/decisions/0065-container-workloads.md),
+> [0066](docs/decisions/0066-kubernetes.md)). Containers and clusters need `--sidecars` (clusters also
+> `--kubernetes`) and are off by default, so "container by default when Docker is available" was not
+> adopted. Node pools are not reflected as k3s node labels. `mcle logs fn` is not built; use
+> `mcle inspect invocations`.
+
 ---
 
 ## 14. Code generation
@@ -567,6 +616,9 @@ Read-after-write returns stored input + server-generated fields (IDs, ARNs, time
 - Protocol (de)serializers are handwritten per protocol family in `clouds/<cloud>` (AWS: restXml, restJson1, awsJson1_0/1_1, awsQuery, ec2Query, rpcv2Cbor; Azure ARM/data-plane REST; GCP JSON REST + gRPC; OCI/IBM REST).
 - A service answers every protocol its spec declares and every API version it ships specs for; the request's protocol and version are on `RequestContext` (RFC 0003).
 - Compile-time budget: features per service; CI builds `all` nightly, per-PR builds only changed services + core.
+
+> **As built.** Some OCI and IBM Cloud specs are hand-written excerpts
+> ([0003](docs/decisions/0003-vendored-specs.md), [0016](docs/decisions/0016-upstream-tracking.md)).
 
 ---
 
@@ -622,6 +674,13 @@ Static musl binaries (linux x86_64/arm64), macOS universal (no Windows until req
 | Testcontainers | Go, Java, Python, Node, Rust, .NET modules |
 Each has an e2e workflow in its own CI. Marketplace mirrors as required `[VERIFY publishing rules]`.
 
+> **As built.** `mcle run` has no `--functions` flag; `MCLE_FUNCTIONS` sets the mode. Faults inject
+> errors and latency ([fault injection](docs/testing.md#fault-injection)); the other kinds in §15.5 are
+> open. A seed file creates AWS buckets, secrets, parameters, queues and topics, and sends other
+> requests as written. Of §15.8, the GitHub action, Buildkite plugin, CircleCI orb source, GitLab
+> template, Compose file, Helm chart and test libraries exist; Jenkins, Tekton and a Rust Testcontainers
+> module are open.
+
 ---
 
 ## 16. Build-system integration
@@ -637,6 +696,10 @@ Each has an e2e workflow in its own CI. Marketplace mirrors as required `[VERIFY
 
 ### 16.2 Other tools
 Gradle plugin + JUnit 5 extension; Maven/Testcontainers; Pants, Buck2, Nx/Turborepo, Make/Just via `mcle run` recipes in `examples/`.
+
+> **As built.** Of §16, the JUnit 5 extension and a Testcontainers module for Java exist
+> ([test libraries](docs/test-libraries.md#java)). The Bazel rules, the Gradle plugin and recipes for
+> the other tools are not built; `mcle run` is the way to use MCLE from them.
 
 ---
 
@@ -666,6 +729,15 @@ Runs terraform with `HTTPS_PROXY` at a built-in CONNECT proxy: cloud hosts (the 
 3. `mcle run --state-import … --iam enforce --faults … --strict -- <integration tests>`.
 4. Report shows every API touched, its fidelity, IAM decisions, and injected faults.
 
+> **As built.** `mcle tf` exists; use `mcle tf --terraform tofu` for OpenTofu.
+> [`mcle tf check`](docs/terraform.md#check-a-configuration) runs init, validate, plan, apply, a second
+> plan that must be empty, `terraform test`, destroy and a leftover-state check. MCLE's own fixtures
+> run through `tests/terraform/run.py`. The `s3` backend works
+> ([Terraform](docs/terraform.md#state-backends)); the other backends have no test. CloudFormation
+> ([RFC 0013](rfcs/0013-stack-engine.md)) and ARM deployments are built. Coverage results are
+> `coverage/terraform/results-<cloud>.json`. Provider acceptance tests run nightly
+> ([0071](docs/decisions/0071-fidelity-evidence.md)).
+
 ---
 
 ## 18. Testing strategy
@@ -683,6 +755,10 @@ Runs terraform with `HTTPS_PROXY` at a built-in CONNECT proxy: cloud hosts (the 
 | Reference apps | `examples/reference-app/<cloud>` end-to-end | the golden path works |
 
 Rules: every L2 op has ≥ 1 SDK test + snapshot; every manifest claim is test-backed; tests hermetic (random ports, temp dirs, no egress).
+
+> **As built.** Protocol snapshot tests with `insta` are not used. Parity is recorded with
+> `mcle record` and checked with `mcle parity check`
+> ([record and parity](docs/record-and-parity.md)); no recording is committed yet.
 
 ---
 
@@ -741,6 +817,12 @@ WS-IAM, WS-Secrets, WS-Object, WS-Messaging first (most services depend on them)
 
 **Reference app (per cloud):** an HTTP service + worker that reads config & a secret, writes an object, gets an event, enqueues a message, a function consumes it, produces to a Kafka-compatible stream, a consumer writes to KV and a relational DB, everything logs/metrics to telemetry, images pulled from the cloud registry, all provisioned by Terraform with least-privilege IAM.
 
+> **As built.** The project is in P2 (see [STATUS.md](STATUS.md)). Parts of P3 and P4 already exist:
+> CI connectors, `mcle tf`, faults, seeding, sandboxes, reference apps
+> ([0068](docs/decisions/0068-reference-apps.md)), the docs site, budgets and signed releases. Open for
+> the 1.0 gate: eight of the IBM top-50 Terraform types, `bazel test` and the Buildkite and CircleCI
+> runs of the reference apps, the external-plugin example (§6.6 is not built) and `mcle-sdk` 1.0.
+
 ---
 
 ## 20. Engineering conventions
@@ -763,11 +845,11 @@ See `AGENTS.md` at the repo root (`CLAUDE.md` imports it).
 ## 22. Open decisions (for Sang)
 
 1. ~~**Name + licence**~~ — **Decided:** name MCLE, licence Apache-2.0 (docs/decisions/0002-licence.md).
-2. **Default ports** — HTTP `4700`, Kafka `9092`, AMQP `5672`; or offset Kafka/AMQP to avoid clashing with real local brokers?
-3. **Kafka/AMQP** — native protocol servers in core (proposed) vs. Redpanda/broker sidecars only.
-4. **Relational/cache data planes** — sidecar containers + external-URL mode (proposed) vs. embedded engines (e.g. PGlite-style) for no-Docker CI.
-5. **Default IAM mode** — `audit` (proposed) vs. `enforce`.
-6. **Plugin ABI beyond Rust** — out-of-process HTTP/gRPC in 1.0 (proposed); WASM components post-1.0?
+2. **Default ports** — HTTP `4700`, Kafka `9092`, AMQP `5672`; or offset Kafka/AMQP to avoid clashing with real local brokers? *Built with these defaults; ports are flags.*
+3. **Kafka/AMQP** — native protocol servers in core (proposed) vs. Redpanda/broker sidecars only. *Built as native servers (docs/decisions/0032, 0033).*
+4. **Relational/cache data planes** — sidecar containers + external-URL mode (proposed) vs. embedded engines (e.g. PGlite-style) for no-Docker CI. *Built as proposed (docs/decisions/0037).*
+5. **Default IAM mode** — `audit` (proposed) vs. `enforce`. *Built as `audit`.*
+6. **Plugin ABI beyond Rust** — out-of-process HTTP/gRPC in 1.0 (proposed); WASM components post-1.0? *Open; neither is built.*
 7. ~~**Persistence backend**~~ — **Decided:** versioned snapshot files; optional `redb` backend later on concrete need (docs/decisions/0006-persistence-snapshots.md).
 8. **Release scope** — single 1.0 for all five clouds vs. per-cloud 1.0s (e.g. AWS + Azure + GCP first, OCI + IBM as 1.1).
 9. **Repo/org names** for marketplace integrations and BCR module.

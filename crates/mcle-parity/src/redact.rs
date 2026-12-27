@@ -27,6 +27,12 @@ pub const KINDS: &[&str] = &[
     "name",
 ];
 
+/// The length in `bytes:<n>`, which stands for a body that is not text.
+pub fn byte_count(inner: &str) -> Option<usize> {
+    let n = inner.strip_prefix("bytes:")?.parse().ok()?;
+    (n <= crate::message::MAX_BODY).then_some(n)
+}
+
 /// The text before the first placeholder in `s`, the placeholder, and the rest.
 pub fn next_placeholder(s: &str) -> Option<(&str, &str, &str)> {
     let mut from = 0;
@@ -36,7 +42,10 @@ pub fn next_placeholder(s: &str) -> Option<(&str, &str, &str)> {
             let numbered = inner.split_once(':').is_some_and(|(kind, n)| {
                 KINDS.contains(&kind) && !n.is_empty() && n.bytes().all(|b| b.is_ascii_digit())
             });
-            if numbered || matches!(inner, "endpoint" | "secret" | "time") {
+            if numbered
+                || byte_count(inner).is_some()
+                || matches!(inner, "endpoint" | "secret" | "time" | "epoch" | "epoch-ms")
+            {
                 return Some((&s[..open], &s[open..=close], &s[close + 1..]));
             }
         }
@@ -134,6 +143,7 @@ fn flat(name: &str) -> String {
 fn secret_name(name: &str) -> bool {
     let n = flat(name);
     const PARTS: &[&str] = &[
+        "pwd",
         "password",
         "passwd",
         "passphrase",
@@ -445,7 +455,10 @@ impl Redactor {
         let mut out = s.to_string();
         let mut from = 0;
         while let Some(at) = out[from..].find('@').map(|i| i + from) {
-            let start = out[..at].rfind(|c| !part(c)).map_or(0, |i| i + 1);
+            let start = out[..at]
+                .char_indices()
+                .rfind(|(_, c)| !part(*c))
+                .map_or(0, |(i, c)| i + c.len_utf8());
             let end = out[at + 1..]
                 .find(|c| !part(c))
                 .map_or(out.len(), |i| at + 1 + i);
@@ -520,6 +533,10 @@ impl Redactor {
         }
         if shape.is_some_and(|sh| sh.values.iter().any(|v| v.as_str() == Some(s))) {
             return s.to_string();
+        }
+        // A checksum of a secret lets anyone test guesses at it.
+        if checksum_name(name) {
+            return self.placeholder("value", s);
         }
         if time_like(s) {
             return "<time>".into();
@@ -626,15 +643,22 @@ impl Redactor {
             Value::Null => return Value::Null,
             _ => {}
         }
+        let ms = |n: &serde_json::Number| n.as_f64().is_some_and(|n| n.abs() >= 1e11);
+        let time = |n| if ms(n) { "<epoch-ms>" } else { "<epoch>" };
         if shape.kind == "timestamp" {
-            return "<time>".into();
+            return match v {
+                Value::Number(n) => time(n).into(),
+                _ => "<time>".into(),
+            };
         }
         if let Value::Number(n) = v {
             let text = n.to_string();
             return if self.taint.contains(&text) {
                 SECRET.into()
+            } else if checksum_name(cx.name) {
+                self.placeholder("value", &text).into()
             } else if time_name(cx.name) && epoch(&text) {
-                "<time>".into()
+                time(n).into()
             } else if n.as_u64().is_some() && text.len() >= 12 {
                 self.placeholder("account", &text).into()
             } else {
@@ -698,10 +722,10 @@ impl Redactor {
                 self.identify(k)
             }
             Direction::Response => {
-                if shape.is_some_and(|s| s.values.iter().any(|v| v.as_str() == Some(k)))
-                    || self.sent.contains(k)
-                {
+                if shape.is_some_and(|s| s.values.iter().any(|v| v.as_str() == Some(k))) {
                     k.to_string()
+                } else if self.sent.contains(k) {
+                    self.identify(k)
                 } else {
                     match self.known.get(k) {
                         Some(p) => p.clone(),
@@ -732,7 +756,7 @@ impl Redactor {
                         && (name.ends_with("ChecksumAlgorithm")
                             || checksum_name(name)
                                 && model.shape(target).values.is_empty()
-                                && o[name].as_str().is_some_and(|c| c.len() > 16))
+                                && (o[name].is_string() || o[name].is_number()))
                     {
                         continue;
                     }
@@ -910,8 +934,14 @@ fn taint_members(model: &Model, shape: &str, v: &Value, secret: bool, taint: &mu
     }
 }
 
+/// Asks the client to sign in; it is not the call's outcome.
+fn challenge(e: &Exchange) -> bool {
+    e.response.status == 401 && e.response.header("www-authenticate").is_some()
+}
+
 /// Redacts the calls of one run, in the order they were made.
 pub fn record(cloud: &str, recorded: &str, exchanges: &[Exchange]) -> Recording {
+    // Calls that are not kept still say what is secret.
     let calls: Vec<Option<Call<'_>>> = exchanges.iter().map(|e| understand(cloud, e)).collect();
     // Every secret is known before anything is written, so that an earlier call cannot
     // carry what a later one shows to be secret.
@@ -929,8 +959,17 @@ pub fn record(cloud: &str, recorded: &str, exchanges: &[Exchange]) -> Recording 
         }
     }
     let mut redactor = Redactor::new(taint);
-    let entries = calls.iter().flatten().map(|c| redactor.entry(c)).collect();
-    let skipped = u32::try_from(calls.iter().filter(|c| c.is_none()).count()).unwrap_or(u32::MAX);
+    let mut entries = Vec::new();
+    let mut skipped = 0;
+    for (exchange, call) in exchanges.iter().zip(&calls) {
+        match call {
+            _ if challenge(exchange) => {}
+            Some(c) if !exchange.request.unreadable && !exchange.response.unreadable => {
+                entries.push(redactor.entry(c));
+            }
+            _ => skipped += 1,
+        }
+    }
     Recording {
         fixture: Fixture {
             header: Header {

@@ -36,6 +36,10 @@ described with each service under [Services](services/index.md).
 | `--dns-port` | `MCLE_DNS_PORT` | `5353` (`start`); a free port (`run`, `tf`, `--port 0`) | UDP and TCP port for the DNS server. `0` picks a free port. |
 | `--no-dns` | `MCLE_NO_DNS` | off | Do not serve DNS. |
 | `--otlp-endpoint` | `MCLE_OTLP_ENDPOINT` | — | Export ingested logs, metrics and traces over OTLP/HTTP (JSON) to this `http://` collector (see [Logs, metrics and alarms](services/telemetry.md#logs-metrics-and-alarms)). |
+| `--sidecars` | `MCLE_SIDECARS` | off | Container CLI that runs database servers, and in [Unreleased](../CHANGELOG.md#unreleased) also functions and containers (see [Databases](services/databases.md#databases-and-caches)). |
+| `--kubernetes` | `MCLE_KUBERNETES` | off | Real clusters as privileged containers; needs `--sidecars`. Not in 0.2.0 (see [Kubernetes](services/kubernetes.md)). |
+| `--seed-file` | `MCLE_SEED_FILE` | — | Create the resources of a seed file at startup (see [Seeding](#seeding-and-resetting)). |
+| `--init-dir` | `MCLE_INIT_DIR` | — | Run the files of a directory, in sorted order, once listening (see [Init hooks](migrating-from-localstack.md#init-hooks)). |
 | — | `MCLE_AI_URL` | — | Local OpenAI-compatible server for model calls, with `MCLE_AI_MODEL_MAP`, `MCLE_AI_API_KEY`, `MCLE_AI_ALLOW_REMOTE` and `MCLE_AI_CAPTURE` (see [Model APIs](services/ai.md#a-local-server)). |
 
 ## Background instances
@@ -59,7 +63,8 @@ state left behind by a crash never affects a process that reused the ID. `mcle s
 
 ## Other commands
 
-`mcle run` and `mcle tf` add coverage settings ([Testing and CI](testing.md)). `mcle tf` also
+`mcle run` and `mcle tf` add coverage settings ([Testing and CI](testing.md)). `mcle run --proxy`
+adds the HTTPS proxy and a temporary CA ([details](testing.md#sdks-and-clis-with-their-default-endpoints)). `mcle tf` also
 adds Terraform settings ([Terraform](terraform.md)).
 
 The client commands (`mcle env`, `wait`, `healthcheck`, `report`) find a running instance
@@ -154,6 +159,8 @@ The CA's private key never leaves `--ca-dir`. To trust the CA:
 - `mcle ca export --out mcle-ca.pem` writes the CA certificate for anything else, such as a
   JVM trust store or the macOS keychain.
 - `GET /_mcle/ca.pem` serves the same certificate from a running instance.
+
+`mcle env` also exports `MCLE_CA_CERT`, the path of the certificate, for your own scripts.
 
 The Azure identity libraries require HTTPS. Use `--no-tls` only when no client needs it.
 
@@ -265,6 +272,9 @@ on the default sandbox ([Sandboxes](testing.md#sandboxes)).
 | `GET`, `DELETE /_mcle/ai/calls` | The model requests captured for assertions. |
 | `GET /_mcle/report?format=md\|json\|junit` | Coverage report. |
 | `GET /_mcle/lro`, `GET /_mcle/lro/<id>` | Long-running operations. |
+| `POST /_mcle/iam/mode` | Change the IAM mode, for example `{"mode": "enforce"}`. |
+| `POST /_mcle/clock/advance` | Move a `fixed:` clock forward, for example `{"ms": 60000}`. `{"ms": 0}` reads the time. With the real clock a move is refused (`409`; in 0.2.0 it did nothing). |
+| `GET /_mcle/dlq` | Events between services that could not be delivered. |
 | `GET /_mcle/iam/explain?request_id=<id>` | The IAM decision for a request. |
 
 ### Seeding and resetting

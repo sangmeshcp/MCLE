@@ -91,7 +91,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Azure Functions host: zip deploy and HTTP triggers (data plane)](#azure-functions) | T0 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
 | azure | [Microsoft Graph (app registrations, users and groups)](#azure-graph) | T1 | custom | 29 | 0 | 0 | 29 | 0 | 29/29 |
 | azure | [Key Vault vaults (control plane)](#azure-keyvault) | T0 | custom | 48 | 37 | 0 | 11 | 0 | 48/48 |
-| azure | [Key Vault secrets, keys and certificate contacts (data plane)](#azure-keyvaultdata) | T0 | custom | 66 | 29 | 1 | 36 | 0 | 66/66 |
+| azure | [Key Vault secrets, keys and certificate contacts (data plane)](#azure-keyvaultdata) | T0 | custom | 68 | 29 | 1 | 38 | 0 | 68/68 |
 | azure | [Azure Load Balancer (control plane)](#azure-loadbalancer) | T1 | custom | 27 | 4 | 0 | 23 | 0 | 27/27 |
 | azure | [Log Analytics workspaces (control plane)](#azure-loganalytics) | T0 | custom | 84 | 70 | 0 | 14 | 0 | 84/84 |
 | azure | [Log Analytics query (data plane)](#azure-loganalyticsdata) | T0 | custom | 7 | 0 | 4 | 3 | 0 | 7/7 |
@@ -134,7 +134,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Compute Engine metadata server](#gcp-metadata) | T0 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
 | gcp | [Cloud Monitoring](#gcp-monitoring) | T0 | custom | 56 | 38 | 0 | 18 | 0 | 56/56 |
 | gcp | [Cloud Monitoring dashboards (v1)](#gcp-monitoringv1) | T2 | custom | 18 | 13 | 0 | 5 | 0 | 18/18 |
-| gcp | [OAuth 2.0 token endpoint](#gcp-oauth2) | T0 | custom | 5 | 0 | 0 | 5 | 0 | 5/5 |
+| gcp | [OAuth 2.0 token endpoint](#gcp-oauth2) | T0 | custom | 7 | 0 | 1 | 6 | 0 | 7/7 |
 | gcp | [Parameter Manager](#gcp-parametermanager) | T0 | custom | 24 | 13 | 0 | 11 | 0 | 24/24 |
 | gcp | [Pub/Sub](#gcp-pubsub) | T0 | custom | 47 | 25 | 0 | 22 | 0 | 47/47 |
 | gcp | [Memorystore for Redis](#gcp-redis) | T0 | custom | 47 | 41 | 0 | 6 | 0 | 47/47 |
@@ -157,7 +157,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [Cloud Databases](#ibm-clouddatabases) | T0 | custom | 25 | 0 | 2 | 23 | 0 | 25/25 |
 | ibm | [Code Engine](#ibm-codeengine) | T0 | custom | 34 | 0 | 0 | 34 | 0 | 34/34 |
 | ibm | [Container Registry](#ibm-containerregistry) | T0 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
-| ibm | [Kubernetes Service](#ibm-containers) | T2 | custom | 7 | 0 | 7 | 0 | 0 | 7/7 |
+| ibm | [Kubernetes Service](#ibm-containers) | T2 | custom | 7 | 0 | 1 | 6 | 0 | 7/7 |
 | ibm | [Cloud Object Storage](#ibm-cos) | T0 | custom | 30 | 0 | 4 | 26 | 0 | 30/30 |
 | ibm | [Cloud Object Storage Resource Configuration](#ibm-cosconfig) | T0 | custom | 2 | 0 | 1 | 1 | 0 | 2/2 |
 | ibm | [DNS Services](#ibm-dnssvcs) | T0 | custom | 14 | 0 | 0 | 14 | 0 | 14/14 |
@@ -177,7 +177,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [User Management](#ibm-usermanagement) | T1 | custom | 2 | 0 | 2 | 0 | 0 | 2/2 |
 | ibm | [VPC Infrastructure](#ibm-vpc) | T1 | custom | 110 | 0 | 0 | 110 | 0 | 110/110 |
 | ibm | [VPC Instance Metadata (instance identity)](#ibm-vpcmetadata) | T0 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
-| ibm | [watsonx.ai (inference)](#ibm-watsonx) | T1 | custom | 7 | 0 | 7 | 0 | 0 | 7/7 |
+| ibm | [watsonx.ai (inference)](#ibm-watsonx) | T1 | custom | 8 | 0 | 0 | 8 | 0 | 8/8 |
 | oci | [API Gateway](#oci-apigateway) | T1 | custom | 13 | 0 | 0 | 13 | 0 | 13/13 |
 | oci | [Artifacts and Container Registry](#oci-artifacts) | T0 | custom | 9 | 0 | 1 | 8 | 0 | 9/9 |
 | oci | [Auth Service (X.509 federation)](#oci-auth) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
@@ -6381,6 +6381,8 @@ Key Vault secrets, keys and certificate contacts (data plane) — `mcle-svc-azur
 | `UpdateCertificateIssuer` | L0 | — | `Microsoft.KeyVault/vaults/certificatecas/write` | custom | none | data |
 | `UpdateCertificateOperation` | L0 | — | `Microsoft.KeyVault/vaults/certificates/write` | custom | none | data |
 | `UpdateCertificatePolicy` | L0 | — | `Microsoft.KeyVault/vaults/certificates/write` | custom | none | data |
+| `UpdateCurrentKey` | L2 | ✔ | `Microsoft.KeyVault/vaults/keys/update/action` | custom | none | data |
+| `UpdateCurrentSecret` | L2 | ✔ | `Microsoft.KeyVault/vaults/secrets/writeMetadata/action` | custom | none | data |
 | `UpdateKey` | L2 | ✔ | `Microsoft.KeyVault/vaults/keys/update/action` | custom | none | data |
 | `UpdateKeyRotationPolicy` | L2 | ✔ | `Microsoft.KeyVault/vaults/keys/rotationPolicy/write` | custom | none | data |
 | `UpdateSecret` | L2 | ✔ | `Microsoft.KeyVault/vaults/secrets/writeMetadata/action` | custom | none | data |
@@ -10018,6 +10020,8 @@ OAuth 2.0 token endpoint — `mcle-svc-gcp-oauth2` — spec `specs/gcp/api/oauth
 | `token` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 | `tokeninfo` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 | `tokeninfoPost` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+| `tokeninfoV2` | L1 | ✔ | `none:unauthenticated` | custom | none | control |
+| `tokeninfoV2Post` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 | `userinfo` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 
 ### gcp-parametermanager
@@ -10706,7 +10710,7 @@ Cloud Storage — `mcle-svc-gcp-storage` — spec `specs/gcp/api/storage.v1.json
 | `objects.getIamPolicy` | L0 | — | `storage.objects.getIamPolicy` | — | none | control |
 | `objects.insert` | L2 | ✔ | `storage.objects.create` | custom | none | data |
 | `objects.insert.media` | L2 | ✔ | `storage.objects.create` | custom | none | data |
-| `objects.insert.resumable` | L2 | ✔ | `storage.objects.create` | custom | none | data |
+| `objects.insert.resumable` | L2 | ✔ | `none:uploadSession` | custom | none | data |
 | `objects.list` | L2 | ✔ | `storage.objects.list` | custom | none | data |
 | `objects.move` | L0 | — | `storage.objects.move` | — | none | control |
 | `objects.patch` | L2 | ✔ | `storage.objects.update` | custom | none | data |
@@ -10990,13 +10994,13 @@ Kubernetes Service — `mcle-svc-ibm-containers` — spec `specs/ibm/api/contain
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `create_cluster` | L1 | ✔ | `containers-kubernetes.cluster.create` | custom | none | control |
-| `get_cluster` | L1 | ✔ | `containers-kubernetes.cluster.read` | custom | none | control |
-| `get_kubeconfig` | L1 | ✔ | `containers-kubernetes.cluster.operate` | custom | none | control |
+| `create_cluster` | L2 | ✔ | `containers-kubernetes.cluster.create` | custom | none | control |
+| `get_cluster` | L2 | ✔ | `containers-kubernetes.cluster.read` | custom | none | control |
+| `get_kubeconfig` | L2 | ✔ | `containers-kubernetes.cluster.operate` | custom | none | control |
 | `get_rbac_status` | L1 | ✔ | `containers-kubernetes.cluster.read` | custom | none | control |
-| `get_vpc_cluster` | L1 | ✔ | `containers-kubernetes.cluster.read` | custom | none | control |
-| `list_clusters` | L1 | ✔ | `containers-kubernetes.cluster.read` | custom | none | control |
-| `remove_cluster` | L1 | ✔ | `containers-kubernetes.cluster.delete` | custom | none | control |
+| `get_vpc_cluster` | L2 | ✔ | `containers-kubernetes.cluster.read` | custom | none | control |
+| `list_clusters` | L2 | ✔ | `containers-kubernetes.cluster.read` | custom | none | control |
+| `remove_cluster` | L2 | ✔ | `containers-kubernetes.cluster.delete` | custom | none | control |
 
 ### ibm-cos
 
@@ -11435,13 +11439,14 @@ watsonx.ai (inference) — `mcle-svc-ibm-watsonx` — spec `specs/ibm/api/watson
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `get_space` | L1 | ✔ | `pm-20.space.read` | custom | none | data |
-| `list_foundation_model_specs` | L1 | ✔ | `none:unauthenticated` | custom | none | data |
-| `text_chat` | L1 | ✔ | `pm-20.text.chat` | custom | none | data |
-| `text_chat_stream` | L1 | ✔ | `pm-20.text.chat` | custom | none | data |
-| `text_embeddings` | L1 | ✔ | `pm-20.text.embed` | custom | none | data |
-| `text_generation` | L1 | ✔ | `pm-20.text.generate` | custom | none | data |
-| `text_generation_stream` | L1 | ✔ | `pm-20.text.generate` | custom | none | data |
+| `get_project` | L2 | ✔ | `pm-20.project.read` | custom | none | data |
+| `get_space` | L2 | ✔ | `pm-20.space.read` | custom | none | data |
+| `list_foundation_model_specs` | L2 | ✔ | `none:unauthenticated` | custom | none | data |
+| `text_chat` | L2 | ✔ | `pm-20.text.chat` | custom | none | data |
+| `text_chat_stream` | L2 | ✔ | `pm-20.text.chat` | custom | none | data |
+| `text_embeddings` | L2 | ✔ | `pm-20.text.embed` | custom | none | data |
+| `text_generation` | L2 | ✔ | `pm-20.text.generate` | custom | none | data |
+| `text_generation_stream` | L2 | ✔ | `pm-20.text.generate` | custom | none | data |
 
 ### oci-apigateway
 

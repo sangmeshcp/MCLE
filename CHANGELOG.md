@@ -7,17 +7,60 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ## [Unreleased]
 
+On the `main` branch and in no release yet: 0.2.0 has none of what is listed here.
+
+### IBM Cloud: Kubernetes Service and watsonx.ai
+
+- `ibm/containers` is L2, tested with IBM's Go client, except `getRBACStatus`. A cluster now
+  reports `lifecycle` without `--kubernetes`; the v2 clients read the master's state from it.
+- `ibm/watsonx` is L2, tested with `ibm-watsonx-ai` on its ordinary IBM Cloud URL. It has a
+  requirements file and CI job of its own.
+- watsonx: project lookup (`GET /v2/projects/{id}`), and both lookups on the
+  `dataplatform.cloud.ibm.com` host. A space no longer reports an empty `compute` list, which the
+  client could not read.
+
+### Containers (`--sidecars`)
+
+- An embedded instance removes, when it starts, the containers that a killed one left.
+- Containers are labelled with the machine and process namespace that made them, and one made
+  elsewhere is no longer removed as an orphan when a container engine is shared.
+- Redis and SQL Server passwords, and the statements that create database users, are no longer
+  on any command line: they go in the environment or on standard input. A Redis or Valkey image
+  set by `MCLE_SIDECAR_IMAGE_REDIS` needs `sh` when a password is set.
+
+### Cloud Storage: XML API and signed URLs
+
+- `GET`, `HEAD`, `PUT` and `DELETE` of an object work over the XML API on
+  `storage.googleapis.com` (use `mcle run --proxy`), and V4 signed URLs work there and on the
+  emulator's address. Signatures are not verified; expiry is.
+- With `MCLE_IAM=enforce` an upload is judged on the object's name, so conditions and denies on
+  object names apply to it. Grants on the bucket or project work as before.
+- The Node.js storage client's paths without `/storage/v1` are accepted.
+
 ### Changed
 
 - `iam:ListPolicies` returns AWS managed policies too, as AWS does; pass `Scope=Local` for your own.
 - Pausing or resuming an Azure SQL database that is not a data warehouse is refused.
+- Google Cloud: `generateIdToken` returns `email` and `email_verified` only with `includeEmail`,
+  and an ID token's (and `userinfo`'s) `sub` is the account's `uniqueId`, or a value derived from
+  its email, instead of changing between calls.
+- Google Cloud: the metadata server reports the same project number as Resource Manager.
+- Google Cloud: a path that no service serves is reported as unrouted, not as a call to a Cloud
+  Function or Cloud Run service. Those take requests only on their own hosts.
+- Google Cloud: `/oauth2/v2/tokeninfo`, which Google's discovery-based clients call, is served
+  ([0076](docs/decisions/0076-gcp-identity-claims.md)).
 
 ### Added
 
 - **AWS IAM** (L2): SAML providers, server and signing certificates, SSH public keys and virtual
-  MFA devices with a working TOTP check. `GetSessionToken` and `AssumeRole` take an MFA code, and
-  `aws:MultiFactorAuthPresent` is judged for temporary credentials. `DeleteUser` is refused while
-  the user still has keys, policies, groups or devices, as on AWS.
+  MFA devices with a working TOTP check. `GetSessionToken` and `AssumeRole` take an MFA code.
+  `aws:MultiFactorAuthPresent`, `aws:MultiFactorAuthAge` and the `Numeric*` condition operators are
+  judged as on AWS. `DeleteUser` is refused while the user still has keys, policies, groups or
+  devices.
+- **Changed, `MCLE_IAM=enforce`:** a role's trust policy now has to allow `sts:AssumeRole`, with
+  its conditions (MFA, `sts:ExternalId`). It was not judged before, so a caller with an identity
+  policy could assume any role in the account. `GetSessionToken` with an access key needs no
+  permission.
 - **DynamoDB global tables** (version 2019.11.21): `UpdateTable` adds and removes replicas, and a
   write in any region shows in all of them, with their streams. Terraform `replica` blocks work.
 - **Amazon S3** bucket ABAC (L2): when enabled, the bucket's tags count as `aws:ResourceTag` and
@@ -28,6 +71,12 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 - **Amazon EC2** EBS volumes with attach, detach and modify, and imported key pairs (L2). Terminating
   an instance now keeps volumes that are not set to be deleted with it.
 - **Amazon RDS and DAX** events are kept for 14 days by the emulator's clock, as on AWS.
+- **`mcle run --proxy`**: your command gets the HTTPS proxy and a temporary CA, so SDKs and
+  CLIs with their default endpoints reach MCLE. The reference apps run this way.
+- **Recording scenarios** for Azure Key Vault, Google Secret Manager, OCI Notifications and IBM
+  Resource Manager, next to the AWS ones.
+- **Azure Key Vault**: updating a secret or key without naming a version changes the latest, as
+  SDKs ask for it. It used to fail as not implemented.
 - **`mcle record` and `mcle parity check`**: record the calls a command makes to your real cloud
   account, with secrets and identifiers removed, and compare the emulator's answers with them.
   See [Recording a real cloud](docs/record-and-parity.md). No operation is L3 yet.

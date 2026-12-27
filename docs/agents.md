@@ -30,8 +30,8 @@ MCLE emulates AWS, Azure, Google Cloud, Oracle Cloud and IBM Cloud on one local 
 | Client | What to do |
 |---|---|
 | Python Secret Manager, KMS, Tasks, Logging, Monitoring, Trace | For gRPC, pass a transport with a channel to the emulator, as in [Getting started](getting-started.md#grpc). There is no emulator variable. |
-| Node.js `@google-cloud/storage` | Remove `STORAGE_EMULATOR_HOST` and pass `apiEndpoint`. With the variable set, the client leaves out `/storage/v1`. |
-| Go `cloud.google.com/go/storage` | Use `storage.NewGRPCClient`, or create the HTTP client with `storage.WithJSONReads()`, as MCLE does not serve the XML API on the emulator host. |
+| Node.js `@google-cloud/storage` | Nothing. With the variable set the client leaves out `/storage/v1`, and MCLE accepts those paths (tested with the paths, not with the client). |
+| Go `cloud.google.com/go/storage` | Use `storage.NewGRPCClient`, or create the HTTP client with `storage.WithJSONReads()`, as MCLE serves the XML API on `storage.googleapis.com` (under `mcle run --proxy`) and for signed URLs, not for plain paths on the emulator host. |
 
 The [examples](https://github.com/sangmeshcp/MCLE/tree/main/examples) show each of these in
 working programs.

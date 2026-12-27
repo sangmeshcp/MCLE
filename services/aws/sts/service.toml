@@ -8,6 +8,8 @@ owners = ["@mcle/aws"]
 facade = "custom"
 known_gaps = [
     "Credentials from GetSessionToken without an MFA code can still call IAM and STS operations.",
+    "Trust policy conditions on keys MCLE does not know, such as aws:PrincipalOrgID or sts:SourceIdentity, are not met.",
+    "AssumeRole of a role MCLE does not hold is judged by the caller's own policies only.",
 ]
 
 [service.api]

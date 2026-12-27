@@ -40,6 +40,20 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn tokeninfo_v2(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn tokeninfo_v2_post(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn userinfo(
         &self,
         ctx: &RequestContext,
@@ -87,6 +101,17 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.tokeninfo_post(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::TOKENINFO_V2 => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.tokeninfo_v2(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::TOKENINFO_V2_POST => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.tokeninfo_v2_post(ctx, Request { body, raw: input })
                     .await?,
             )
         }

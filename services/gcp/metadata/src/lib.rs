@@ -3,7 +3,7 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
-use mcle_cloud_gcp::{tokens, DEFAULT_PROJECT};
+use mcle_cloud_gcp::{project_number, tokens, DEFAULT_PROJECT};
 use mcle_sdk::{
     Body, CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext,
     RouteTable, ServiceFacade, ServiceManifest,
@@ -11,7 +11,6 @@ use mcle_sdk::{
 use serde_json::json;
 use std::sync::Arc;
 
-const NUMERIC_PROJECT: &str = "123456789012";
 const SCOPE: &str = "https://www.googleapis.com/auth/cloud-platform";
 
 pub struct Metadata {
@@ -78,9 +77,12 @@ impl ServiceFacade for Metadata {
         let out = match op {
             PING => text("computeMetadata/\n"),
             PROJECT_ID => text(DEFAULT_PROJECT),
-            NUMERIC_PROJECT_ID => text(NUMERIC_PROJECT),
+            NUMERIC_PROJECT_ID => text(project_number(DEFAULT_PROJECT)),
             INSTANCE_ID => text("1234567890123456789"),
-            ZONE => text(format!("projects/{NUMERIC_PROJECT}/zones/us-central1-a")),
+            ZONE => text(format!(
+                "projects/{}/zones/us-central1-a",
+                project_number(DEFAULT_PROJECT)
+            )),
             UNIVERSE_DOMAIN => text("googleapis.com"),
             LIST_SERVICE_ACCOUNTS => text(format!("default/\n{}/\n", self.email)),
             SERVICE_ACCOUNT => {
@@ -112,7 +114,14 @@ impl ServiceFacade for Metadata {
                 let aud = input
                     .query("audience")
                     .ok_or_else(|| CloudError::invalid("non-empty audience parameter required"))?;
-                text(tokens::id_token(&self.host, &self.email, aud))
+                // [VERIFY] which identity formats carry `email` on Compute Engine (decision 0076).
+                text(tokens::id_token(
+                    &self.host,
+                    &ctx.sandbox,
+                    &self.email,
+                    aud,
+                    true,
+                ))
             }
             _ => return Err(CloudError::not_implemented(&ctx.service, &ctx.op)),
         };

@@ -41,6 +41,8 @@ const PERMISSIONS_0: &[Permission] = &[Permission {
     context: &[
         ("mcle:secret:mfa-code", "{TokenCode}"),
         ("mcle:secret:mfa-serial", "{SerialNumber}"),
+        ("sts:ExternalId", "{ExternalId}"),
+        ("sts:RoleSessionName", "{RoleSessionName}"),
     ],
 }];
 pub static OPS: [OpMeta; 15] = [

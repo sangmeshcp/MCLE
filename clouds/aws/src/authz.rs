@@ -1265,15 +1265,27 @@ mod tests {
         assert_eq!(holds("NumericLessThan", json!("60")), Some(false));
         assert_eq!(holds("NumericLessThanEquals", json!(60)), Some(true));
         assert_eq!(holds("NumericGreaterThan", json!(59.5)), Some(true));
-        assert_eq!(holds("NumericGreaterThanEquals", json!([100, 60])), Some(true));
+        assert_eq!(
+            holds("NumericGreaterThanEquals", json!([100, 60])),
+            Some(true)
+        );
         assert_eq!(holds("NumericLessThanIfExists", json!("3600")), Some(true));
         assert_eq!(holds("NumericLessThan", json!("soon")), None);
 
         let none = BTreeMap::new();
         let absent = |op: &str, key: &str| condition_holds(op, key, &json!(1), &none);
-        assert_eq!(absent("NumericLessThan", "aws:MultiFactorAuthAge"), Some(false));
-        assert_eq!(absent("NumericLessThanIfExists", "aws:MultiFactorAuthAge"), Some(true));
-        assert_eq!(absent("NumericNotEquals", "aws:MultiFactorAuthAge"), Some(true));
+        assert_eq!(
+            absent("NumericLessThan", "aws:MultiFactorAuthAge"),
+            Some(false)
+        );
+        assert_eq!(
+            absent("NumericLessThanIfExists", "aws:MultiFactorAuthAge"),
+            Some(true)
+        );
+        assert_eq!(
+            absent("NumericNotEquals", "aws:MultiFactorAuthAge"),
+            Some(true)
+        );
         assert_eq!(absent("NumericLessThan", "s3:max-keys"), None);
     }
 

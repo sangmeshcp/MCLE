@@ -14,6 +14,8 @@ pub struct Message {
     /// Names in lower case.
     pub headers: Vec<(String, String)>,
     pub body: Vec<u8>,
+    /// The body could not be decoded, so `body` is not what was sent.
+    pub unreadable: bool,
 }
 
 impl Message {
@@ -594,7 +596,7 @@ fn payload(model: &Model, shape: &str, body: &[u8]) -> Option<Value> {
     match s.kind.as_str() {
         "blob" | "string" => Some(match std::str::from_utf8(body) {
             Ok(t) => t.into(),
-            Err(_) => Value::Null,
+            Err(_) => format!("<bytes:{}>", body.len()).into(),
         }),
         _ if model.protocol == "restXml" => {
             parse_xml(body).and_then(|el| from_xml(model, shape, &el, 0))
@@ -603,6 +605,15 @@ fn payload(model: &Model, shape: &str, body: &[u8]) -> Option<Value> {
             .ok()
             .and_then(|v| from_json(model, shape, &v, 0)),
     }
+}
+
+/// The only member of an output whose document is that member itself (S3's `LocationConstraint`).
+fn unwrapped<'a>(output: &'a Shape, root: &Element) -> Option<(&'a str, &'a str)> {
+    let mut members = output.members.iter().filter(|(_, m)| m.location.is_none());
+    let (name, m) = members.next()?;
+    let only = members.next().is_none() && !m.flat;
+    let is_root = root.name == m.xml.as_deref().unwrap_or(name) && root.children.is_empty();
+    (only && is_root).then_some((name.as_str(), m.shape.as_str()))
 }
 
 /// Members of a successful response.
@@ -661,7 +672,13 @@ pub fn decode_response(model: &Model, name: &str, op: &Op, msg: &Message) -> Val
     }
     if body_members && !msg.body.is_empty() {
         let body = match model.protocol.as_str() {
-            "restXml" => parse_xml(&msg.body).and_then(|el| from_xml(model, shape, &el, 0)),
+            "restXml" => parse_xml(&msg.body).and_then(|el| match unwrapped(s, &el) {
+                Some((name, target)) => {
+                    let v = from_xml(model, target, &el, 0)?;
+                    Some(Map::from_iter([(name.to_string(), v)]).into())
+                }
+                None => from_xml(model, shape, &el, 0),
+            }),
             _ => serde_json::from_slice(&msg.body)
                 .ok()
                 .and_then(|v| from_json(model, shape, &v, 0)),

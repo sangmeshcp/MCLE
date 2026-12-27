@@ -1,5 +1,7 @@
 # Event connectors
 
+Not in 0.2.0: this is in [Unreleased](../../CHANGELOG.md#unreleased).
+
 Services that move events between other services. Each delivery is an ordinary call made as the
 role the resource names, so IAM modes, faults, `--strict` and the coverage report apply to it,
 and the request log shows which schedule caused it.

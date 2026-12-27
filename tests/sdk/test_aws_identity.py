@@ -1,5 +1,6 @@
 # verifies(L2): aws/sts: GetCallerIdentity, AssumeRole, AssumeRoleWithWebIdentity, GetSessionToken
 # verifies(L2): aws/imds: PutToken, ListRoles, GetRoleCredentials
+# verifies(L2): aws/imds: GetInstanceId, GetRegion, GetAvailabilityZone, GetIamInfo, GetIdentityDocument
 import base64
 import json
 import os
@@ -8,7 +9,10 @@ import sys
 
 import boto3
 import pytest
+import requests
 from botocore.exceptions import ClientError
+from botocore.utils import IMDSFetcher, InstanceMetadataFetcher, InstanceMetadataRegionFetcher
+from conftest import start
 
 
 def client(url, **creds):
@@ -73,3 +77,48 @@ def test_default_credential_chain_uses_instance_metadata(mcle):
     method, arn = out.stdout.split()
     assert method == "iam-role"
     assert arn == "arn:aws:sts::000000000000:assumed-role/mcle-instance-role/i-0mcle00000000000"
+
+
+@pytest.fixture
+def fresh_mcle():
+    """An emulator of its own, so that the request log holds only this test's calls."""
+    yield from start()
+
+
+def test_instance_metadata_with_botocore(fresh_mcle):
+    env = {"AWS_EC2_METADATA_SERVICE_ENDPOINT": fresh_mcle}
+    imds = IMDSFetcher(base_url=fresh_mcle, env=env)
+    token = imds._fetch_metadata_token()
+
+    # botocore has no public getter for these paths; its IMDS client makes the requests.
+    def get(path):
+        r = imds._get_request(path, imds._default_retry, token)
+        assert r.status_code == 200
+        return r.text
+
+    assert InstanceMetadataRegionFetcher(base_url=fresh_mcle, env=env).retrieve_region() == "us-east-1"
+    instance = get("latest/meta-data/instance-id")
+    region = get("latest/meta-data/placement/region")
+    zone = get("latest/meta-data/placement/availability-zone/")
+    assert instance == "i-0mcle00000000000"
+    assert region == "us-east-1"
+    assert zone == region + "a"
+
+    creds = InstanceMetadataFetcher(base_url=fresh_mcle, env=env).retrieve_iam_role_credentials()
+    who = client(fresh_mcle, aws_access_key_id=creds["access_key"], aws_secret_access_key=creds["secret_key"],
+                 aws_session_token=creds["token"]).get_caller_identity()
+    assert who["Arn"] == f"arn:aws:sts::{who['Account']}:assumed-role/{creds['role_name']}/{instance}"
+
+    info = json.loads(get("latest/meta-data/iam/info"))
+    assert info["Code"] == "Success"
+    assert info["InstanceProfileArn"] == f"arn:aws:iam::{who['Account']}:instance-profile/{creds['role_name']}"
+    assert info["InstanceProfileId"].startswith("AIPA")
+
+    doc = json.loads(get("latest/dynamic/instance-identity/document"))
+    assert (doc["accountId"], doc["instanceId"]) == (who["Account"], instance)
+    assert (doc["region"], doc["availabilityZone"]) == (region, zone)
+    assert doc["instanceType"] and doc["imageId"].startswith("ami-")
+
+    log = requests.get(f"{fresh_mcle}/_mcle/requests").json()
+    assert {e["op"] for e in log if e["service"] == "imds" and e["status"] == 200} >= {
+        "PutToken", "GetAvailabilityZone", "GetInstanceId", "GetRegion", "GetIamInfo", "GetIdentityDocument"}

@@ -71,19 +71,25 @@ else
     "$terraform" output -json > outputs.json
 fi
 
-# `mcle tf` runs any command, not only Terraform: the app gets the same HTTPS proxy and CA, so
-# its SDKs call the cloud's real host names, and the state the Terraform runs left behind.
+# The app is not Terraform: `mcle run --proxy` gives it the same HTTPS proxy and CA, so its SDKs
+# call the cloud's real host names. It continues from the state the Terraform runs left, and
+# hands its own on to the next run.
 export OUTPUTS="$work/outputs.json"
+app() {
+    "$mcle" run --proxy --iam enforce "$@" --state-import .mcle/state.json \
+        --artifacts-dir .mcle/app -- sh drive.sh
+    cp .mcle/app/state.json .mcle/state.json
+}
 if [ "$cloud" = ibm ]; then
     # MCLE serves Cloud Logs and Cloud Monitoring at L1, which --strict=L2 rejects. So the app
     # runs strictly without them, then again with them and without --strict.
     export REFAPP_SKIP_TELEMETRY=1
-    mcle_tf --terraform sh -- drive.sh
+    app --strict=L2
     unset REFAPP_SKIP_TELEMETRY
     printf '!!!\n!!! NOW WITH LOGS AND METRICS, WITHOUT --strict: they are L1 in MCLE.\n!!!\n' >&2
-    "$mcle" tf --iam enforce --terraform sh -- drive.sh
+    app
 else
-    mcle_tf --terraform sh -- drive.sh
+    app --strict=L2
 fi
 [ -n "$sdk" ] || mcle_tf -- destroy -auto-approve -input=false
 

@@ -8,6 +8,8 @@ pub mod identity;
 pub mod lists;
 pub mod telemetry;
 pub mod tokens;
+pub mod uploads;
+pub mod xml;
 
 pub mod flows;
 
@@ -152,6 +154,7 @@ static RULES: &[DetectionRule] = &[
     DetectionRule::PathPrefix("/v1/token"),
     DetectionRule::PathPrefix("/token"),
     DetectionRule::PathPrefix("/tokeninfo"),
+    DetectionRule::PathPrefix("/oauth2/v2/tokeninfo"),
     DetectionRule::PathPrefix("/oauth2/v3/certs"),
     DetectionRule::PathPrefix("/identitytoolkit.googleapis.com/"),
     DetectionRule::PathPrefix("/securetoken.googleapis.com/"),
@@ -184,10 +187,13 @@ pub fn digits(host: &Host, n: usize) -> String {
 /// The number of project `id`. Every service must give the same one: clients read it from one
 /// API and address the project by it in another.
 pub fn project_number(id: &str) -> String {
-    let h = id.bytes().fold(1_469_598_103_934_665_603u64, |h, b| {
+    format!("{:012}", fnv1a(id) % 1_000_000_000_000)
+}
+
+fn fnv1a(s: &str) -> u64 {
+    s.bytes().fold(1_469_598_103_934_665_603u64, |h, b| {
         (h ^ b as u64).wrapping_mul(1_099_511_628_211)
-    });
-    format!("{:012}", h % 1_000_000_000_000)
+    })
 }
 
 pub fn ts(t: time::OffsetDateTime) -> String {
@@ -203,6 +209,19 @@ fn project_from_path(path: &str) -> Option<String> {
     }
     None
 }
+
+fn host_name(head: &RequestHead) -> Option<&str> {
+    let host = if head.host.is_empty() {
+        head.header("host")?
+    } else {
+        &head.host
+    };
+    Some(host.split(':').next().unwrap_or(host))
+}
+
+/// The query key the Cloud Run and Cloud Functions catch-all routes require, so that a path
+/// nothing else serves stays unrouted unless the request names a function's own host.
+const FUNCTION_HOST_ROUTE: &str = "mcle.functionHost";
 
 /// The API a `<api>.googleapis.com` request is for, matched against services' signing names.
 /// Requests whose body is user data: function invocations and source archive uploads.
@@ -222,13 +241,24 @@ fn opaque_body(head: &RequestHead) -> bool {
             .is_some_and(|p| p.ends_with("functions:uploadSource"))
 }
 
+/// The metadata of a Cloud Storage upload, which names the object IAM judges it on.
+fn upload_metadata(head: &RequestHead, raw: &[u8]) -> Option<Value> {
+    if !head.path.starts_with("/upload/storage/v1/") || head.method != "POST" {
+        return None;
+    }
+    let resumable = mcle_sdk::util::parse_query(&head.query)
+        .iter()
+        .any(|(k, v)| k == "uploadType" && v == "resumable");
+    let raw = uploads::decompressed(&head.headers, resumable, raw).ok()?;
+    match uploads::multipart(&head.headers, &raw) {
+        Some(parts) => serde_json::from_slice(parts.metadata).ok(),
+        None if resumable => serde_json::from_slice(&raw).ok(),
+        None => None,
+    }
+}
+
 pub fn api_host(head: &RequestHead) -> Option<&str> {
-    let host = if head.host.is_empty() {
-        head.header("host")?
-    } else {
-        &head.host
-    };
-    let host = host.split(':').next().unwrap_or(host);
+    let host = host_name(head)?;
     // Function endpoints are served by Cloud Functions.
     if host.ends_with(".a.run.app") || host.ends_with(".cloudfunctions.net") {
         return Some("cloudfunctions");
@@ -282,7 +312,7 @@ impl CloudAdapter for GcpAdapter {
     }
 
     fn normalize_head(&self, head: RequestHead) -> RequestHead {
-        method_override(publisher_models(mount(head)))
+        xml::normalize(method_override(publisher_models(mount(head))))
     }
 
     fn sandbox_hint(&self, head: &RequestHead, _body: &Value) -> Option<mcle_sdk::SandboxId> {
@@ -298,14 +328,28 @@ impl CloudAdapter for GcpAdapter {
         RouteRequest {
             method: &head.method,
             path: &head.path,
-            query_keys: Vec::new(),
+            query_keys: host_name(head)
+                .filter(|h| h.ends_with(".run.app") || h.ends_with(".cloudfunctions.net"))
+                .map(|_| FUNCTION_HOST_ROUTE)
+                .into_iter()
+                .collect(),
             target: None,
             action: None,
             service_hint: api_host(head),
         }
     }
 
+    fn request_protocol(&self, head: &RequestHead, manifest_protocol: &str) -> String {
+        match head.header(xml::HEADER) {
+            Some(_) => xml::PROTOCOL.into(),
+            None => manifest_protocol.into(),
+        }
+    }
+
     fn parse_body(&self, head: &RequestHead, raw: &Bytes) -> Result<Value, CloudError> {
+        if let Some(metadata) = upload_metadata(head, raw) {
+            return Ok(metadata);
+        }
         if raw.is_empty() || head.path.starts_with("/upload/") || opaque_body(head) {
             return Ok(Value::Null);
         }
@@ -350,6 +394,15 @@ impl CloudAdapter for GcpAdapter {
                 },
                 id: tokens::member(&t.subject),
                 claims: serde_json::json!({"email": t.subject, "scope": t.scope}),
+                ..Default::default()
+            };
+        }
+        if let (None, Some(email)) = (head.header("authorization"), xml::signer(head)) {
+            return Principal {
+                cloud: Some(CloudId::GCP),
+                kind: "serviceAccount".into(),
+                id: tokens::member(&email),
+                claims: serde_json::json!({"email": email}),
                 ..Default::default()
             };
         }
@@ -417,7 +470,10 @@ impl CloudAdapter for GcpAdapter {
         "x-mcle-request-id"
     }
 
-    fn render_output(&self, _ctx: &RequestContext, _protocol: &str, out: OpOutput) -> OpOutput {
+    fn render_output(&self, _ctx: &RequestContext, protocol: &str, out: OpOutput) -> OpOutput {
+        if protocol == xml::PROTOCOL {
+            return xml::render_output(out);
+        }
         if matches!(out.body, Body::Json(_)) {
             out.with_header("content-type", "application/json; charset=UTF-8")
         } else {
@@ -425,7 +481,10 @@ impl CloudAdapter for GcpAdapter {
         }
     }
 
-    fn render_error(&self, _ctx: &RequestContext, _protocol: &str, err: &CloudError) -> OpOutput {
+    fn render_error(&self, _ctx: &RequestContext, protocol: &str, err: &CloudError) -> OpOutput {
+        if protocol == xml::PROTOCOL {
+            return xml::render_error(err);
+        }
         let (_, status) = canonical(err.kind);
         let status = if err.code.is_empty() {
             status

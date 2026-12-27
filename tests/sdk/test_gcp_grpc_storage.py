@@ -499,6 +499,8 @@ def test_iam_enforce_judges_the_full_name():
         with pytest.raises(ex.PermissionDenied):
             c.start_resumable_write(request={"write_object_spec": spec("grpc-iam-a", "new")})
         write(c, "grpc-iam-b", "new", b"x")
+        # An upload is judged on the object's name, not only on its bucket.
+        write(c, "grpc-iam-a", "made-by-upload", b"x")
         upload = c.start_resumable_write(request={"write_object_spec": spec("grpc-iam-b", "r")}).upload_id
 
         # A copy needs the source to be readable as well as the destination writable.

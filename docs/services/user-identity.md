@@ -1,5 +1,7 @@
 # User sign-up and sign-in
 
+Not in 0.2.0: this is in [Unreleased](../../CHANGELOG.md#unreleased).
+
 MCLE runs the identity services an application uses for its own users. For the credentials of
 workloads and CI jobs, see [Identity](../identity.md).
 

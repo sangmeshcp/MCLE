@@ -524,7 +524,7 @@ impl KeyVaultData {
                     .ok_or_else(|| Self::not_found(kind, &name, &vault))?;
                 view.render(kind, &name, v, true)
             }
-            "UpdateSecret" | "UpdateKey" => {
+            "UpdateSecret" | "UpdateKey" | "UpdateCurrentSecret" | "UpdateCurrentKey" => {
                 let r = self.live(ctx, &vault, kind, &name)?;
                 let mut body = r.body.clone();
                 let versions = body["versions"]

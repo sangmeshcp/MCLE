@@ -8,7 +8,7 @@ use crate::resolve::resolve;
 use anyhow::{bail, Context, Result};
 use serde::Deserialize;
 use serde_json::{json, Map, Value};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 #[derive(Debug, Default, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -109,7 +109,9 @@ fn smithy_shape(shapes: &Map<String, Value>, m: &mut Model, id: &str) -> Value {
                 if let Some(n) = text(v, "smithy.api#jsonName").filter(|n| n != name) {
                     mem.insert("wire".into(), n.into());
                 }
-                if let Some(n) = text(v, "smithy.api#xmlName").filter(|n| n != name) {
+                // The root of a payload is named after its shape unless this says otherwise.
+                let payload = has(v, "smithy.api#httpPayload");
+                if let Some(n) = text(v, "smithy.api#xmlName").filter(|n| payload || n != name) {
                     mem.insert("xml".into(), n.into());
                 }
                 for (tr, loc) in [
@@ -645,10 +647,18 @@ fn render(e: &ServiceEntry, cfg: &Config) -> Result<String> {
         };
         mem[mark.as_str()] = true.into();
     }
+    let lists: BTreeSet<String> = m
+        .shapes
+        .iter()
+        .filter(|(_, s)| s.get("type").and_then(Value::as_str) == Some("list"))
+        .map(|(name, _)| name.clone())
+        .collect();
     for shape in m.shapes.values_mut() {
         let members = shape.get_mut("members").and_then(Value::as_object_mut);
         for (name, mem) in members.into_iter().flatten() {
-            if cfg.secret_names.contains(name) {
+            let ty = mem.get("shape").and_then(Value::as_str).unwrap_or("");
+            let plain = ty != "bool" && !lists.contains(ty);
+            if plain && cfg.secret_names.contains(name) {
                 mem["secret"] = true.into();
             }
         }
@@ -664,6 +674,11 @@ fn render(e: &ServiceEntry, cfg: &Config) -> Result<String> {
         let Some((input, output)) = m.ops.get(&op.name) else {
             continue;
         };
+        // An excerpt may name an operation without saying what it carries.
+        let excerpt = api.format == "openapi";
+        if excerpt && input.is_none() && output.is_none() && !cfg.ops.contains_key(&op.name) {
+            continue;
+        }
         let routes: Vec<Value> = std::iter::once(&op.matcher)
             .chain(op.alt_matchers.iter())
             .filter_map(|r| match r {

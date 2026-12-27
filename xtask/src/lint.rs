@@ -68,7 +68,8 @@ pub fn run() -> Result<()> {
             }
             if op.level != "L0" && !satisfies(v.get(&op.name), &op.level) {
                 let need = match op.level.as_str() {
-                    "L3" => "a parity recording of its `verifies(L3)` cases".to_string(),
+                    "L3" => "a parity recording of its `verifies(L3)` cases, without an allowance"
+                        .to_string(),
                     l => format!("a `verifies({l})` test marker"),
                 };
                 errors.push(format!(

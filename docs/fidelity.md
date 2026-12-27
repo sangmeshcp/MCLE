@@ -15,11 +15,11 @@ There is no single score. It would need weights for operations and services, and
 
 | Cloud | Services | Modelled | Functional | | SDK-tested | L3 | Terraform types |
 |---|---|---|---|---|---|---|---|
-| AWS | 55 | 4408 | 1479 | 33% | 1474 | 0 | 168 |
-| Azure | 44 | 2253 | 807 | 35% | 807 | 0 | 66 |
-| Google Cloud | 41 | 2932 | 671 | 22% | 663 | 0 | 64 |
+| AWS | 55 | 4408 | 1479 | 33% | 1479 | 0 | 168 |
+| Azure | 44 | 2255 | 809 | 35% | 809 | 0 | 66 |
+| Google Cloud | 41 | 2934 | 672 | 22% | 671 | 0 | 64 |
 | Oracle Cloud | 30 | 506 | 500 | 98% | 500 | 0 | 60 |
-| IBM Cloud | 28 | 457 | 413 | 90% | 413 | 0 | 52 |
+| IBM Cloud | 28 | 458 | 427 | 93% | 427 | 0 | 52 |
 
 ## Speed and size
 
@@ -65,7 +65,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Data Firehose | 12 | 10 | 83% | 10 | 1 |
 | Application Load Balancer and Lambda function URL endpoints | 12 | 12 | 100% | 12 | 0 |
 | IAM | 211 | 143 | 67% | 143 | 24 |
-| EC2 Instance Metadata Service (IMDSv2) | 8 | 8 | 100% | 3 | 0 |
+| EC2 Instance Metadata Service (IMDSv2) | 8 | 8 | 100% | 8 | 0 |
 | Amazon MSK | 73 | 11 | 15% | 11 | 1 |
 | Kinesis Data Streams | 57 | 34 | 59% | 34 | 0 |
 | Key Management Service | 56 | 39 | 69% | 39 | 2 |
@@ -122,7 +122,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Azure Functions host: zip deploy and HTTP triggers (data plane) | 12 | 12 | 100% | 12 | 0 |
 | Microsoft Graph (app registrations, users and groups) | 29 | 29 | 100% | 29 | 0 |
 | Key Vault vaults (control plane) | 48 | 11 | 22% | 11 | 2 |
-| Key Vault secrets, keys and certificate contacts (data plane) | 66 | 36 | 54% | 36 | 2 |
+| Key Vault secrets, keys and certificate contacts (data plane) | 68 | 38 | 55% | 38 | 2 |
 | Azure Load Balancer (control plane) | 27 | 23 | 85% | 23 | 2 |
 | Log Analytics workspaces (control plane) | 84 | 14 | 16% | 14 | 2 |
 | Log Analytics query (data plane) | 7 | 3 | 42% | 3 | 0 |
@@ -163,14 +163,14 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Eventarc | 66 | 5 | 7% | 5 | 1 |
 | Firestore (Native mode) | 60 | 16 | 26% | 16 | 0 |
 | IAM (service accounts and keys) | 147 | 45 | 30% | 45 | 6 |
-| IAM Service Account Credentials | 7 | 2 | 28% | 1 | 0 |
+| IAM Service Account Credentials | 7 | 2 | 28% | 2 | 0 |
 | IAM v2 (deny policies) | 6 | 6 | 100% | 6 | 1 |
 | Identity Platform (Firebase Authentication) | 45 | 18 | 40% | 18 | 0 |
 | Cloud Logging | 254 | 15 | 5% | 15 | 2 |
-| Compute Engine metadata server | 12 | 12 | 100% | 6 | 0 |
+| Compute Engine metadata server | 12 | 12 | 100% | 12 | 0 |
 | Cloud Monitoring | 56 | 18 | 32% | 18 | 2 |
 | Cloud Monitoring dashboards (v1) | 18 | 5 | 27% | 5 | 1 |
-| OAuth 2.0 token endpoint | 5 | 5 | 100% | 4 | 0 |
+| OAuth 2.0 token endpoint | 7 | 6 | 85% | 5 | 0 |
 | Parameter Manager | 24 | 11 | 45% | 11 | 0 |
 | Pub/Sub | 47 | 22 | 46% | 22 | 3 |
 | Memorystore for Redis | 47 | 6 | 12% | 6 | 1 |
@@ -233,7 +233,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Cloud Databases | 25 | 23 | 92% | 23 | 0 |
 | Code Engine | 34 | 34 | 100% | 34 | 3 |
 | Container Registry | 12 | 12 | 100% | 12 | 1 |
-| Kubernetes Service | 7 | 0 | 0% | 0 | 0 |
+| Kubernetes Service | 7 | 6 | 85% | 6 | 0 |
 | Cloud Object Storage | 30 | 26 | 86% | 26 | 2 |
 | Cloud Object Storage Resource Configuration | 2 | 1 | 50% | 1 | 2 |
 | DNS Services | 14 | 14 | 100% | 14 | 3 |
@@ -253,4 +253,4 @@ CI builds a release binary for every change and fails if one of these is missed,
 | User Management | 2 | 0 | 0% | 0 | 1 |
 | VPC Infrastructure | 110 | 110 | 100% | 110 | 19 |
 | VPC Instance Metadata (instance identity) | 4 | 4 | 100% | 4 | 0 |
-| watsonx.ai (inference) | 7 | 0 | 0% | 0 | 0 |
+| watsonx.ai (inference) | 8 | 8 | 100% | 8 | 0 |

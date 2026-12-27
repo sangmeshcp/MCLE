@@ -13,10 +13,10 @@ This page cannot list everything that is missing:
 | Cloud | Services | Operations | L0 | L1 |
 |---|---|---|---|---|
 | AWS | 55 | 4408 | 2918 | 11 |
-| Azure | 44 | 2253 | 1422 | 24 |
-| Google Cloud | 41 | 2932 | 2233 | 28 |
+| Azure | 44 | 2255 | 1422 | 24 |
+| Google Cloud | 41 | 2934 | 2233 | 29 |
 | Oracle Cloud | 30 | 506 | 1 | 5 |
-| IBM Cloud | 28 | 457 | 0 | 44 |
+| IBM Cloud | 28 | 458 | 0 | 31 |
 
 ## AWS
 
@@ -355,8 +355,9 @@ This page cannot list everything that is missing:
 
 **Known differences**
 
-- A role trust policy that requires MFA is met only by MFA session credentials, not by a code sent with AssumeRole itself.
-- With long-term access keys, a condition on aws:MultiFactorAuthPresent without IfExists is treated as unjudged: it allows nothing and a Deny with it applies.
+- Credentials from GetSessionToken without an MFA code can still call IAM and STS operations.
+- Trust policy conditions on keys MCLE does not know, such as aws:PrincipalOrgID or sts:SourceIdentity, are not met.
+- AssumeRole of a role MCLE does not hold is judged by the caller's own policies only.
 
 ### Resource Groups Tagging API (`aws/tagging`)
 
@@ -732,6 +733,10 @@ This page cannot list everything that is missing:
 
 - Widgets, filters and layout contents are stored as sent and not validated
 
+### OAuth 2.0 token endpoint (`gcp/oauth2`)
+
+**L1** (1): `tokeninfoV2`
+
 ### Parameter Manager (`gcp/parametermanager`)
 
 **L0** (13): `projects.locations.get`, `projects.locations.list`, `projects.locations.templates.create`, `projects.locations.templates.delete`, `projects.locations.templates.get`, `projects.locations.templates.list`, `projects.locations.templates.patch`, `projects.locations.templates.versions.create`, `projects.locations.templates.versions.delete`, `projects.locations.templates.versions.get`, `projects.locations.templates.versions.list`, `projects.locations.templates.versions.patch`, `projects.locations.templates.versions.render`
@@ -800,7 +805,10 @@ This page cannot list everything that is missing:
 **Known differences**
 
 - gRPC (google.storage.v2): no MoveObject, RestoreObject or LockBucketRetentionPolicy, no appendable objects, object ACLs, KMS or customer-supplied keys, and no soft delete
+- XML API: only GET, HEAD, PUT and DELETE of an object, on storage.googleapis.com or with a V4 signed URL; no listing, bucket, multipart, copy or resumable requests
+- Signed URLs: the signature is not verified, only the expiry; V2 and HMAC-signed URLs do not name a caller
 - gRPC: QueryWriteStatus on a resumable upload already finalized answers NOT_FOUND; write chunks need not be multiples of 256 KiB
+- gRPC: IAM is checked when a resumable upload starts, not on its later calls: the upload id is the credential, as for a session URI
 
 ### Security Token Service (workload identity federation) (`gcp/sts`)
 
@@ -906,13 +914,16 @@ This page cannot list everything that is missing:
 
 ### Kubernetes Service (`ibm/containers`)
 
-**L1** (7): `create_cluster`, `get_cluster`, `get_kubeconfig`, `get_rbac_status`, `get_vpc_cluster`, `list_clusters`, `remove_cluster`
+**L1** (1): `get_rbac_status`
 
 **Known differences**
 
 - With `--kubernetes`, clusters run k3s 1.37 whatever version was asked for, without node pools of their own, and their contents are not kept across state export and import
 - No worker pools, add-ons, ALBs or classic clusters; IBM's OIDC auth provider is not emulated, so a kubeconfig without `admin` holds the caller's IAM token, which expires
 - Without `--kubernetes`, clusters are records and `applyRBACAndGetKubeconfig` returns 501
+- The classic list, `GET /v1/clusters` (`GetClusters` in IBM's Go client), is not served; `/v2/vpc/getClusters` is
+- `getClusters` returns every cluster: its `location` and `provider` filters and the resource group header are ignored
+- `getRBACStatus` is L1: IBM's client has no call for it
 
 ### Cloud Object Storage (`ibm/cos`)
 
@@ -944,13 +955,11 @@ This page cannot list everything that is missing:
 
 ### watsonx.ai (inference) (`ibm/watsonx`)
 
-**L1** (7): `get_space`, `list_foundation_model_specs`, `text_chat`, `text_chat_stream`, `text_embeddings`, `text_generation`, `text_generation_stream`
-
 **Known differences**
 
 - No model runs: without `MCLE_AI_URL` or a scripted rule the answer is a stub that depends only on the request, so nothing about model quality or behaviour can be tested
 - Token counts are estimates from the length of the text
 - Streams are built in full before the first byte is sent, so their timing is not incremental
 - Only chat, text generation, embeddings and a static model list; no deployments, prompt templates, tuning, reranking, moderations or project management
-- Any project or space ID is accepted; IAM judges a project as the service instance
-- L1: the `ibm-watsonx-ai` client caps `ibm-cos-sdk` below the version MCLE's COS tests require, so it is not part of the SDK test suite
+- Any project or space ID is accepted and looks the same; neither is a record that can be created, listed or deleted. IAM judges a project as the service instance
+- A space or project reports no compute instance, so client calls that need one are not served

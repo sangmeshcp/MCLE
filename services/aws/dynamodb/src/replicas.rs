@@ -287,9 +287,7 @@ impl DynamoDb {
                     )));
                 }
                 if !removed.contains(&region)
-                    && self
-                        .record_at(ctx, &id_in(&t.record.id, &region))
-                        .is_some()
+                    && self.record_at(ctx, &id_in(&t.record.id, &region)).is_some()
                 {
                     return Err(invalid(format!(
                         "A table named '{}' already exists in region {region}",

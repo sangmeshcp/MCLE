@@ -87,9 +87,13 @@ impl ServiceFacade for IamCredentials {
                 let aud = input
                     .body_str("audience")
                     .ok_or_else(|| CloudError::invalid("audience is required"))?;
-                Ok(OpOutput::json(
-                    json!({"token": tokens::id_token(&self.host, &sa, aud)}),
-                ))
+                Ok(OpOutput::json(json!({"token": tokens::id_token(
+                    &self.host,
+                    &ctx.sandbox,
+                    &sa,
+                    aud,
+                    input.body["includeEmail"].as_bool().unwrap_or(false),
+                )})))
             }
             _ => Err(CloudError::not_implemented(&ctx.service, &ctx.op)),
         }
