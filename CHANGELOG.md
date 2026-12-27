@@ -54,6 +54,11 @@ On the `main` branch and in no release yet: 0.2.0 has none of what is listed her
 
 ### Changed
 
+- **With `MCLE_IAM=enforce`, AWS** calls that passed before can now be refused: a role's trust policy now has to allow `sts:AssumeRole`, with
+  its conditions (MFA, `sts:ExternalId`). It was not judged before, so a caller with an identity
+  policy could assume any role in the account. `GetSessionToken` with an access key needs no
+  permission.
+- IBM Cloud: creating a Kubernetes Service cluster needs a VPC, a subnet and at least one worker.
 - `iam:ListPolicies` returns AWS managed policies too, as AWS does; pass `Scope=Local` for your own.
 - Pausing or resuming an Azure SQL database that is not a data warehouse is refused.
 - Google Cloud: `generateIdToken` returns `email` and `email_verified` only with `includeEmail`,
@@ -72,10 +77,6 @@ On the `main` branch and in no release yet: 0.2.0 has none of what is listed her
   `aws:MultiFactorAuthPresent`, `aws:MultiFactorAuthAge` and the `Numeric*` condition operators are
   judged as on AWS. `DeleteUser` is refused while the user still has keys, policies, groups or
   devices.
-- **Changed, `MCLE_IAM=enforce`:** a role's trust policy now has to allow `sts:AssumeRole`, with
-  its conditions (MFA, `sts:ExternalId`). It was not judged before, so a caller with an identity
-  policy could assume any role in the account. `GetSessionToken` with an access key needs no
-  permission.
 - **DynamoDB global tables** (version 2019.11.21): `UpdateTable` adds and removes replicas, and a
   write in any region shows in all of them, with their streams. Terraform `replica` blocks work.
 - **Amazon S3** bucket ABAC (L2): when enabled, the bucket's tags count as `aws:ResourceTag` and
