@@ -244,6 +244,10 @@ These are stricter under `--iam enforce`:
   capacity gives them.
 - Deleting an Azure virtual machine together with its network interface frees the interface's
   public IP address.
+- Cloud Monitoring's alignment periods end at the requested end time. They were aligned to the
+  clock, so one period could be split in two.
+- IBM Event Notifications topics list their subscriptions with every field. The Terraform provider
+  crashed on the missing ones.
 - AWS Lambda functions run with their execution role's credentials.
 - Gaps found by the reference apps under `--iam enforce` and `--strict=L2`, on Google Cloud
   (Cloud Storage service agent, Parameter Manager names, project numbers in IAM, `userinfo`),

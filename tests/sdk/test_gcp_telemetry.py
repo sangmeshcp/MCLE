@@ -131,6 +131,8 @@ def test_monitoring_time_series(mcle, project):
                  aggregation_alignmentPeriod="600s", aggregation_perSeriesAligner="ALIGN_MEAN",
                  aggregation_crossSeriesReducer="REDUCE_MAX", aggregation_groupByFields=["resource.type"])
     assert [(s["resource"]["type"], s["points"][0]["value"]["doubleValue"]) for s in agg] == [("global", 30.0)]
+    assert agg[0]["points"][0]["interval"] == {
+        "startTime": rfc(now + 1 - 600), "endTime": window["interval_endTime"]}
     heads = series('metric.type="custom.googleapis.com/app/latency"', view="HEADERS")
     assert sorted(s["metric"]["labels"]["host"] for s in heads) == ["a", "b"] and not heads[0]["points"]
     ints = series('metric.type="custom.googleapis.com/app/requests"')

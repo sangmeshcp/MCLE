@@ -95,15 +95,18 @@ resource "ibm_code_engine_function" "consume" {
 
 # --- topic ---------------------------------------------------------------
 
+# The provider requires a source to have a description, though its documentation does not say so.
 resource "ibm_en_source" "orders" {
   instance_guid = ibm_resource_instance.app["events"].guid
   name          = "refapp-orders"
+  description   = "New orders"
   enabled       = true
 }
 
 resource "ibm_en_topic" "orders" {
   instance_guid = ibm_resource_instance.app["events"].guid
   name          = "refapp-orders"
+  description   = "New orders"
 
   sources {
     id = ibm_en_source.orders.source_id
@@ -117,6 +120,7 @@ resource "ibm_en_topic" "orders" {
 resource "ibm_en_destination_webhook" "consume" {
   instance_guid = ibm_resource_instance.app["events"].guid
   name          = "refapp-consume"
+  description   = "The consume function"
   type          = "webhook"
 
   config {
@@ -130,6 +134,7 @@ resource "ibm_en_destination_webhook" "consume" {
 resource "ibm_en_subscription_webhook" "consume" {
   instance_guid  = ibm_resource_instance.app["events"].guid
   name           = "refapp-consume"
+  description    = "New orders to the consume function"
   topic_id       = ibm_en_topic.orders.topic_id
   destination_id = ibm_en_destination_webhook.consume.destination_id
 }
@@ -191,9 +196,9 @@ locals {
 }
 
 resource "ibm_iam_service_policy" "app" {
-  for_each       = local.grants
-  iam_service_id = ibm_iam_service_id.app[each.value.who].id
-  roles          = [each.value.role]
+  for_each = local.grants
+  iam_id   = ibm_iam_service_id.app[each.value.who].iam_id
+  roles    = [each.value.role]
 
   resources {
     service              = each.value.service

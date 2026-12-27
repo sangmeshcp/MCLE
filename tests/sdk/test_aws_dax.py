@@ -121,6 +121,7 @@ def test_events(dax):
     dax.create_parameter_group(ParameterGroupName="pg1")
     dax.update_parameter_group(ParameterGroupName="pg1", ParameterNameValues=[
         {"ParameterName": "query-ttl-millis", "ParameterValue": "1000"}])
+    # Events of one second stay in order.
     events = dax.describe_events()["Events"]
     assert [(e["SourceName"], e["SourceType"], e["Message"]) for e in events] == [
         ("pg1", "PARAMETER_GROUP", "Parameter group created."),

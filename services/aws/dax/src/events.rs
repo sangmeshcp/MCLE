@@ -39,7 +39,9 @@ impl Dax {
         let Some(source) = result[wrap][field].as_str() else {
             return;
         };
-        let name = self.host.ids.uuid().to_string();
+        // Events are listed by id: `Date` has whole seconds, which do not order them.
+        let nanos = self.host.clock.now().unix_timestamp_nanos();
+        let name = format!("{nanos:020}-{}", self.host.ids.uuid());
         let body = json!({
             "SourceName": source, "SourceType": source_type, "Message": message,
             "Date": self.host.clock.now().unix_timestamp(),

@@ -122,7 +122,13 @@ impl EventNotifications {
             .children(ctx, &SUBSCRIPTION, "/_instance", guid)
             .into_iter()
             .filter(|s| s["topic_id"] == id)
-            .map(|s| json!({"id": s["id"], "name": s["name"], "destination_id": s["destination_id"], "destination_type": s["destination_type"]}))
+            .map(|s| {
+                let mut item = view(&s);
+                if let Some(o) = item.as_object_mut() {
+                    o.retain(|k, _| k != "attributes" && k != "created_at");
+                }
+                item
+            })
             .collect();
         let sources = self.sources_view(ctx, guid, &t["sources"]);
         let mut v = view(t);

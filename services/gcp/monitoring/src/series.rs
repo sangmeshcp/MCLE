@@ -671,7 +671,9 @@ impl Monitoring {
             let mut vt = d["valueType"].as_str().unwrap_or("DOUBLE").to_string();
             let points: BTreeMap<i64, (i64, f64)> = match period {
                 Some(p) if aligner != "ALIGN_NONE" => {
-                    let first = (start.min(end - p)).div_euclid(p) * p;
+                    // Periods end at the requested end time, and each excludes its start.
+                    let periods = ((end - start).max(1) as u64).div_ceil(p as u64) as i64;
+                    let first = end - periods * p;
                     let (stat, scale) = aligner_stat(aligner, p)
                         .ok_or_else(|| invalid(format!("Unsupported aligner {aligner}.")))?;
                     vt = match aligner {
@@ -680,11 +682,11 @@ impl Monitoring {
                         _ => "DOUBLE".into(),
                     };
                     self.telemetry
-                        .buckets(&ctx.sandbox, &m.id, first, end + 1, p)
+                        .buckets(&ctx.sandbox, &m.id, first + 1, end + 1, p)
                         .iter()
                         .filter_map(|b: &Bucket| {
                             b.stat(stat)
-                                .map(|v| (b.start_ms + p, (b.start_ms, v * scale)))
+                                .map(|v| (b.start_ms - 1 + p, (b.start_ms - 1, v * scale)))
                         })
                         .collect()
                 }

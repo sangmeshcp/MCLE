@@ -33,8 +33,8 @@ Each of these was built without a way to check it against the cloud. **[VERIFY]*
 - That OCI needs no policy for Notifications to invoke a subscribed function.
 - That an IBM Event Notifications webhook may post to a Code Engine function URL without
   authentication.
-- IBM's `main.tf` was checked against the provider's documentation and source, not applied:
-  the provider could not be downloaded. CI's `reference-apps (ibm)` job is its first run.
+- IBM's `main.tf` passes with provider 1.89.0. It found that a topic's subscriptions lacked fields
+  the provider reads without checking.
 
 ## Open questions for the owner
 
