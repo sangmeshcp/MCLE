@@ -526,7 +526,6 @@ impl AwsEvaluator {
             .map(|r| r.body)
     }
 
-    /// Resolves the request's resource for services that keep resource policies.
     /// The role `sts:AssumeRole` names, with its trust policy as the resource policy.
     fn role_trust(&self, sb: &SandboxId, resource: &str) -> Option<Target> {
         let account = resource.strip_prefix("arn:aws:iam::")?.split(':').next()?;
@@ -558,6 +557,7 @@ impl AwsEvaluator {
         })
     }
 
+    /// Resolves the request's resource for services that keep resource policies.
     fn target(
         &self,
         sb: &SandboxId,
@@ -1205,21 +1205,27 @@ impl AwsEvaluator {
                     arn: who,
                     account: &account,
                 };
-                target.policy.as_ref().is_some_and(|doc| {
-                    let found = evaluate_resource_policy(
-                        "trust",
+                target.policy.as_ref().map_or((None, vec![]), |doc| {
+                    evaluate_resource_policy(
+                        &format!("{}#policy", target.arn),
                         doc,
                         &caller,
                         action,
                         resource.as_deref(),
                         &ctx,
-                    );
-                    !found.1.is_empty()
+                    )
                 })
             };
             // `arn` is the session's own, which a trust policy may name too.
-            let direct = !allows.is_empty() || names(arn);
-            if !direct && !names(&root) {
+            let (deny, by_session) = names(arn);
+            if let Some(at) = deny {
+                return Decision::Deny {
+                    reason: "explicit deny in a resource-based policy".into(),
+                    matched: vec![at],
+                };
+            }
+            let direct = !allows.is_empty() || !by_session.is_empty();
+            if !direct && names(&root).1.is_empty() {
                 return Decision::Deny {
                     reason: "the role's trust policy does not allow sts:AssumeRole".into(),
                     matched: vec![format!("{}#policy", target.arn)],

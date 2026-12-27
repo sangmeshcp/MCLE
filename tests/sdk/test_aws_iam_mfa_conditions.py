@@ -179,6 +179,23 @@ def test_the_trust_policy_decides_who_assumes(url):
     assert not assume(external)
 
 
+def test_a_trust_policy_can_deny_one_session(url):
+    eve = User(url, "eve", statement("sts:AssumeRole"))
+    role(url, "first", None, statement("sts:AssumeRole"))
+    first = "arn:aws:iam::000000000000:role/first"
+    session = "arn:aws:sts::000000000000:assumed-role/first/blocked"
+    trust = document(statement("sts:AssumeRole", Principal={"AWS": first}),
+                     statement("sts:AssumeRole", effect="Deny", Principal={"AWS": session}))
+    second = client(url, "iam").create_role(RoleName="second", AssumeRolePolicyDocument=trust)["Role"]["Arn"]
+
+    def chained(name):
+        creds = eve.client("sts").assume_role(RoleArn=first, RoleSessionName=name)["Credentials"]
+        return works(lambda: eve.client("sts", creds).assume_role(RoleArn=second, RoleSessionName="s"))
+
+    assert chained("allowed")
+    assert not chained("blocked")
+
+
 def test_mfa_age_runs_out(url):
     """Last in the file: it moves the module's clock."""
     user = User(url, "old", statement("sqs:ListQueues", {"NumericLessThan": {AGE: 600}}))
