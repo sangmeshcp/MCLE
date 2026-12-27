@@ -36,6 +36,8 @@ pub fn verified(entry: &ServiceEntry) -> BTreeMap<String, String> {
         if op.is_empty() {
             return;
         }
+        // Only a recording proves L3.
+        let lvl = if level_rank(lvl) > 2 { "L2" } else { lvl };
         let e = out.entry(op).or_insert_with(|| lvl.to_string());
         if level_rank(lvl) > level_rank(e) {
             *e = lvl.to_string();
@@ -65,6 +67,10 @@ pub fn verified(entry: &ServiceEntry) -> BTreeMap<String, String> {
                 }
             }
         }
+    }
+    let service = &entry.toml.service;
+    for op in crate::fixtures::level3(&service.cloud, &service.name).0 {
+        out.insert(op, "L3".to_string());
     }
     out
 }

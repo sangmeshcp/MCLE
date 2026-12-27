@@ -42,6 +42,28 @@ fn every_recording_passes() {
     );
 }
 
+/// Recordings of real clouds, `tests/parity/<cloud>/<service>.jsonl`.
+#[test]
+fn committed_recordings_pass() {
+    let parity = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/parity");
+    for cloud in ["aws", "azure", "gcp", "oci", "ibm"] {
+        let Ok(entries) = std::fs::read_dir(parity.join(cloud)) else {
+            continue;
+        };
+        for entry in entries {
+            let path = entry.unwrap().path();
+            let out = check(&path);
+            assert!(
+                out.status.success(),
+                "{}:\n{}{}",
+                path.display(),
+                String::from_utf8_lossy(&out.stdout),
+                String::from_utf8_lossy(&out.stderr)
+            );
+        }
+    }
+}
+
 #[test]
 fn differences_and_unused_allowances_fail() {
     let dir = std::env::temp_dir().join(format!("mcle-parity-cli-{}", std::process::id()));

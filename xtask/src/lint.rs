@@ -18,6 +18,12 @@ pub fn run() -> Result<()> {
         {
             errors.push(format!("{id}: empty entry in `known_gaps`"));
         }
+        let (_, lacking) = crate::fixtures::level3(&e.toml.service.cloud, &e.toml.service.name);
+        errors.extend(
+            lacking
+                .into_iter()
+                .map(|m| format!("{id}: its parity recording lacks {m}")),
+        );
         for k in &r.unknown_overrides {
             errors.push(format!(
                 "{id}: [ops.{k}] does not match any operation in the spec"
@@ -61,9 +67,13 @@ pub fn run() -> Result<()> {
                 ));
             }
             if op.level != "L0" && !satisfies(v.get(&op.name), &op.level) {
+                let need = match op.level.as_str() {
+                    "L3" => "a parity recording of its `verifies(L3)` cases".to_string(),
+                    l => format!("a `verifies({l})` test marker"),
+                };
                 errors.push(format!(
-                    "{id}/{}: claims {} without a `verifies({})` test marker",
-                    op.name, op.level, op.level
+                    "{id}/{}: claims {} without {need}",
+                    op.name, op.level
                 ));
             }
             if op.emits.iter().any(|x| x.trim().is_empty()) {
