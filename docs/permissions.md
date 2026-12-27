@@ -21,7 +21,27 @@ A non-empty list replaces the default check, so the operation's own permission i
 | `action` | The IAM action, `service:Action`, or for Google Cloud `service.resource.verb`. |
 | `resource` | A template over the request. Omitted: the operation's own `resource` (which then has to be declared, as `scope`, `template:`, `path:`, `body:` or `query:`). Empty: no resource. |
 | `check` | `always` (default): a value the request lacks is `*`. `if-sent`: only when the request sends every value named. `deny-only`: as `if-sent`, and only an explicit deny refuses. |
-| `context` | Condition keys added to this check. A value `{Name}` is read from the request, as in a template; the key is left out when the request has no value. |
+| `context` | Condition keys added to this check. A value `{Name}` is read from the request, as in a template; the key is left out when the request has no value. A key starting `mcle:secret:` reaches the evaluator only and is never kept or explained. |
+
+## AWS role trust policies and MFA
+
+`sts:AssumeRole` is judged against the role's trust policy, which has to allow the caller, also in
+the role's own account. A trust policy that names the caller's account leaves the decision to the
+caller's own policies as well; one that names a user or role of that account by ARN is enough by
+itself. Root and unsigned requests are not held to it, and a role MCLE does not hold has none.
+`GetSessionToken` with an access key needs no permission.
+
+| Request made with | `aws:MultiFactorAuthPresent` | `aws:MultiFactorAuthAge` |
+|---|---|---|
+| Access key | absent | absent |
+| `GetSessionToken` with a code | `true` | seconds since the code was accepted |
+| Any other temporary credentials | `false` | absent |
+| The `AssumeRole` call itself, with a valid code | `true` | `0` |
+
+Credentials from `AssumeRole` carry no MFA information, so require MFA in the trust policy. To
+require it in a permissions policy, use `GetSessionToken`. Because access keys have neither key, a
+`Deny` with `Bool` does not apply to them; use `BoolIfExists`. The `Bool`, `Null` and `Numeric*`
+operators work, with `IfExists`.
 
 ## Templates
 

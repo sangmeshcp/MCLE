@@ -1,0 +1,6 @@
+# For watsonx_client.py only, in an environment of its own: ibm-watsonx-ai needs
+# ibm-cos-sdk<2.15, and requirements.txt tests 2.15 and later.
+ibm-watsonx-ai==1.9.2
+ibm-cos-sdk==2.14.3
+pytest==9.2.0
+requests==2.34.2

@@ -1371,6 +1371,7 @@ dependencies = [
  "mcle-svc-ibm-appconfiguration",
  "mcle-svc-ibm-atracker",
  "mcle-svc-ibm-cbr",
+ "mcle-svc-ibm-cis",
  "mcle-svc-ibm-cloudant",
  "mcle-svc-ibm-clouddatabases",
  "mcle-svc-ibm-codeengine",
@@ -1387,6 +1388,7 @@ dependencies = [
  "mcle-svc-ibm-iampolicymanagement",
  "mcle-svc-ibm-kms",
  "mcle-svc-ibm-logs",
+ "mcle-svc-ibm-logs-router",
  "mcle-svc-ibm-monitoring",
  "mcle-svc-ibm-resourcecontroller",
  "mcle-svc-ibm-resourcemanager",
@@ -1488,6 +1490,7 @@ dependencies = [
  "mcle-s3",
  "mcle-sdk",
  "quick-xml",
+ "ring",
  "serde",
  "serde_json",
  "time",
@@ -2289,12 +2292,14 @@ name = "mcle-svc-aws-ec2"
 version = "0.2.0"
 dependencies = [
  "async-trait",
+ "base64 0.22.1",
  "mcle-cloud-aws",
  "mcle-engine-crud",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
  "serde_json",
+ "sha2 0.10.9",
  "time",
  "tokio",
 ]
@@ -2456,6 +2461,7 @@ name = "mcle-svc-aws-iam"
 version = "0.2.0"
 dependencies = [
  "async-trait",
+ "base64 0.22.1",
  "mcle-cloud-aws",
  "mcle-engine-crud",
  "mcle-sdk",
@@ -4245,6 +4251,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-ibm-cis"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-ibm",
+ "mcle-engine-dns",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-ibm-cloudant"
 version = "0.2.0"
 dependencies = [
@@ -4476,6 +4496,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-ibm-logs-router"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-ibm",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-ibm-monitoring"
 version = "0.2.0"
 dependencies = [
@@ -4499,6 +4532,7 @@ dependencies = [
  "mcle-engine-crud",
  "mcle-sdk",
  "mcle-testkit",
+ "mcle-wire-kafka",
  "serde",
  "serde_json",
  "tokio",

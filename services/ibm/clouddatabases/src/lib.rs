@@ -175,6 +175,11 @@ fn default_autoscaling() -> Value {
             },
             "rate": {"increase_percent": 10, "period_seconds": 900, "limit_mb_per_member": 3_670_016, "units": "mb"},
         },
+        // The Terraform provider cannot read a deployment whose conditions lack `cpu`.
+        "cpu": {
+            "scalers": {},
+            "rate": {"increase_percent": 10, "period_seconds": 900, "limit_count_per_member": 30, "units": "count"},
+        },
         "memory": {
             "scalers": {"io_utilization": {"enabled": false, "over_period": "30m", "above_percent": 45}},
             "rate": {"increase_percent": 10, "period_seconds": 900, "limit_mb_per_member": 200_448, "units": "mb"},
@@ -390,6 +395,12 @@ impl CloudDatabases {
         let (inst, kind) = self.deployment(ctx, input.param("id").unwrap_or_default())?;
         let crn = inst["crn"].clone();
         match op {
+            "get_deployment_v4" => ok(json!({"deployment": {
+                "id": crn, "name": inst["name"], "type": kind, "version": databases::version(&inst),
+                "admin_username": ADMIN,
+                "platform_options": {"key_protect_key_id": "", "disk_encryption_key_crn": "", "backup_encryption_key_crn": ""},
+            }})),
+            "get_configuration_schema" => ok(json!({"schema": {}})),
             "get_deployment_info" => ok(json!({"deployment": {
                 "id": crn, "name": inst["name"], "type": kind, "version": databases::version(&inst),
                 "platform_options": {"key_protect_key_id": "", "disk_encryption_key_crn": "", "backup_encryption_key_crn": ""},

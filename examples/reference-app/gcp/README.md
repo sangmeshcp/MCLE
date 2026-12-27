@@ -36,6 +36,5 @@ parameter by a condition. The function's account has no role at all.
 - A real gen2 function trigger also needs `roles/run.invoker` for its service account on the
   function's Cloud Run service. MCLE does not list functions as Run services, so
   `google_cloud_run_service_iam_member` is left out.
-- Metrics are written with the Monitoring REST API: the Python client uses gRPC, which MCLE
-  does not serve.
+- Metrics are written with the Monitoring REST API, not the Python client.
 - Images pulled from the cloud registry are not part of this app.

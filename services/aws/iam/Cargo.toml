@@ -9,6 +9,7 @@ publish.workspace = true
 time.workspace = true
 serde.workspace = true
 serde_json.workspace = true
+base64.workspace = true
 mcle-cloud-aws.workspace = true
 mcle-engine-crud.workspace = true
 mcle-sdk.workspace = true

@@ -51,6 +51,14 @@ fn live(host: &Host, sb: &SandboxId, id: &str) -> Option<Value> {
         .find(|a| named(a, id))
 }
 
+/// The stable unique id of the account `email`: IAM's `uniqueId` when it has one there,
+/// otherwise 21 digits derived from the email.
+pub fn unique_id(host: &Host, sb: &SandboxId, email: &str) -> String {
+    live(host, sb, email)
+        .and_then(|a| a["uniqueId"].as_str().map(str::to_string))
+        .unwrap_or_else(|| format!("1{:020}", crate::fnv1a(email)))
+}
+
 pub fn blocked(host: &Host, sb: &SandboxId, id: &str) -> Option<Blocked> {
     if let Some(a) = live(host, sb, id) {
         return (a["disabled"] == true).then_some(Blocked::Disabled);

@@ -2,11 +2,19 @@
 
 use super::*;
 use bytes::{Bytes as Buf, BytesMut};
+use kafka_protocol::messages::alter_configs_request::{AlterConfigsResource, AlterableConfig};
+use kafka_protocol::messages::create_partitions_request::{
+    CreatePartitionsAssignment, CreatePartitionsTopic,
+};
 use kafka_protocol::messages::create_topics_request::{
     CreatableReplicaAssignment, CreatableTopic, CreatableTopicConfig,
 };
 use kafka_protocol::messages::delete_topics_request::DeleteTopicState;
+use kafka_protocol::messages::describe_configs_request::DescribeConfigsResource;
 use kafka_protocol::messages::fetch_request::{FetchPartition, FetchTopic, ForgottenTopic};
+use kafka_protocol::messages::incremental_alter_configs_request::{
+    AlterConfigsResource as IncrementalResource, AlterableConfig as IncrementalConfig,
+};
 use kafka_protocol::messages::join_group_request::JoinGroupRequestProtocol;
 use kafka_protocol::messages::leave_group_request::MemberIdentity;
 use kafka_protocol::messages::list_offsets_request::{ListOffsetsPartition, ListOffsetsTopic};
@@ -72,6 +80,32 @@ fn sample(k: ApiKey, v: i16) -> RequestKind {
             }
             RequestKind::Fetch(r)
         }
+        ApiKey::DescribeConfigs => RequestKind::DescribeConfigs(with! { DescribeConfigsRequest;
+            resources: vec![with! { DescribeConfigsResource;
+                resource_name: s("t"),
+                configuration_keys: Some(vec![s("retention.ms")]),
+            }],
+        }),
+        ApiKey::AlterConfigs => RequestKind::AlterConfigs(with! { AlterConfigsRequest;
+            resources: vec![with! { AlterConfigsResource;
+                resource_name: s("t"),
+                configs: vec![with! { AlterableConfig; name: s("retention.ms"), value: Some(s("1")) }],
+            }],
+        }),
+        ApiKey::IncrementalAlterConfigs => {
+            RequestKind::IncrementalAlterConfigs(with! { IncrementalAlterConfigsRequest;
+                resources: vec![with! { IncrementalResource;
+                    resource_name: s("t"),
+                    configs: vec![with! { IncrementalConfig; name: s("retention.ms"), value: Some(s("1")) }],
+                }],
+            })
+        }
+        ApiKey::CreatePartitions => RequestKind::CreatePartitions(with! { CreatePartitionsRequest;
+            topics: vec![with! { CreatePartitionsTopic;
+                name: t(),
+                assignments: Some(vec![with! { CreatePartitionsAssignment; broker_ids: vec![BrokerId(0)] }]),
+            }],
+        }),
         ApiKey::ListOffsets => RequestKind::ListOffsets(with! { ListOffsetsRequest;
             topics: vec![with! { ListOffsetsTopic;
                 name: t(),

@@ -34,6 +34,30 @@ fn op_state(kind: &str) -> Value {
         "description": format!("Completed {kind} instance operation")})
 }
 
+/// Where an Event Streams instance's clients connect: MCLE's one Kafka listener, whose port
+/// changes between runs, so it is read when asked for. `None` for any other service.
+fn event_streams(host: &Host, inst: &Value) -> Option<Value> {
+    if inst["resource_id"] != "messagehub" {
+        return None;
+    }
+    let guid = inst["guid"].as_str().unwrap_or_default();
+    let region = inst["region_id"].as_str().unwrap_or("us-south");
+    let brokers: Vec<String> = mcle_wire_kafka::listening(host)
+        .map(|l| l.address)
+        .into_iter()
+        .collect();
+    // The admin REST API at this address is not served: see the service's known gaps.
+    let admin = format!("https://{guid}.svc01.{region}.eventstreams.cloud.ibm.com");
+    Some(json!({"kafka_brokers_sasl": brokers, "kafka_http_url": admin}))
+}
+
+fn with_endpoints(host: &Host, mut inst: Value) -> Value {
+    if let Some(e) = event_streams(host, &inst) {
+        inst["extensions"] = e;
+    }
+    inst
+}
+
 fn live(v: &Value) -> bool {
     v["state"] != "removed"
 }
@@ -171,6 +195,14 @@ impl ResourceController {
             creds["cos_hmac_keys"] =
                 json!({"access_key_id": &raw[..32], "secret_access_key": &raw[16..64]});
         }
+        if let Some(Value::Object(at)) = event_streams(self.records.host(), &inst) {
+            creds["kafka_admin_url"] = at["kafka_http_url"].clone();
+            for (k, v) in at {
+                creds[k] = v;
+            }
+            creds["user"] = json!("token");
+            creds["password"] = creds["apikey"].clone();
+        }
         let now = self.records.now();
         let body = json!({
             "id": crn, "guid": guid, "crn": crn, "url": format!("/v2/resource_keys/{guid}"), "name": name,
@@ -287,10 +319,20 @@ impl ResourceController {
         let set = |kind: &Kind, id: &str, patch: Value| self.records.patch(ctx, kind, id, &patch);
         Ok(match op {
             "create_resource_instance" => {
-                OpOutput::json_status(201, self.create_instance(ctx, input)?)
+                let inst = self.create_instance(ctx, input)?;
+                OpOutput::json_status(201, with_endpoints(self.records.host(), inst))
             }
-            "list_resource_instances" => OpOutput::json(self.list(ctx, &INSTANCE, input)),
-            "get_resource_instance" => OpOutput::json(self.records.get(ctx, &INSTANCE, iid)?),
+            "list_resource_instances" => {
+                let mut page = self.list(ctx, &INSTANCE, input);
+                for inst in page["resources"].as_array_mut().into_iter().flatten() {
+                    *inst = with_endpoints(self.records.host(), inst.take());
+                }
+                OpOutput::json(page)
+            }
+            "get_resource_instance" => {
+                let inst = self.records.get(ctx, &INSTANCE, iid)?;
+                OpOutput::json(with_endpoints(self.records.host(), inst))
+            }
             "update_resource_instance" => {
                 let cur = self.records.get(ctx, &INSTANCE, iid)?;
                 if !live(&cur) {
@@ -303,7 +345,10 @@ impl ResourceController {
                         patch[k] = v.clone();
                     }
                 }
-                OpOutput::json(set(&INSTANCE, iid, patch)?)
+                OpOutput::json(with_endpoints(
+                    self.records.host(),
+                    set(&INSTANCE, iid, patch)?,
+                ))
             }
             "delete_resource_instance" => {
                 self.remove(ctx, &INSTANCE, iid)?;

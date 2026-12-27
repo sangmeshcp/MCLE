@@ -25,26 +25,28 @@ pub mod op {
     pub const GET_ALLOWLIST: OpId = OpId(5);
     pub const GET_AUTOSCALING_CONDITIONS: OpId = OpId(6);
     pub const GET_BACKUP_INFO: OpId = OpId(7);
-    pub const GET_CONNECTION: OpId = OpId(8);
-    pub const GET_DEFAULT_SCALING_GROUPS: OpId = OpId(9);
-    pub const GET_DEPLOYMENT_INFO: OpId = OpId(10);
-    pub const GET_PITR_DATA: OpId = OpId(11);
-    pub const GET_TASK: OpId = OpId(12);
-    pub const LIST_DEPLOYABLES: OpId = OpId(13);
-    pub const LIST_DEPLOYMENT_BACKUPS: OpId = OpId(14);
-    pub const LIST_DEPLOYMENT_SCALING_GROUPS: OpId = OpId(15);
-    pub const LIST_DEPLOYMENT_TASKS: OpId = OpId(16);
-    pub const LIST_REGIONS: OpId = OpId(17);
-    pub const LIST_REMOTES: OpId = OpId(18);
-    pub const SET_ALLOWLIST: OpId = OpId(19);
-    pub const SET_AUTOSCALING_CONDITIONS: OpId = OpId(20);
-    pub const SET_DEPLOYMENT_SCALING_GROUP: OpId = OpId(21);
-    pub const START_ONDEMAND_BACKUP: OpId = OpId(22);
-    pub const UPDATE_DATABASE_CONFIGURATION: OpId = OpId(23);
-    pub const UPDATE_USER: OpId = OpId(24);
+    pub const GET_CONFIGURATION_SCHEMA: OpId = OpId(8);
+    pub const GET_CONNECTION: OpId = OpId(9);
+    pub const GET_DEFAULT_SCALING_GROUPS: OpId = OpId(10);
+    pub const GET_DEPLOYMENT_INFO: OpId = OpId(11);
+    pub const GET_DEPLOYMENT_V4: OpId = OpId(12);
+    pub const GET_PITR_DATA: OpId = OpId(13);
+    pub const GET_TASK: OpId = OpId(14);
+    pub const LIST_DEPLOYABLES: OpId = OpId(15);
+    pub const LIST_DEPLOYMENT_BACKUPS: OpId = OpId(16);
+    pub const LIST_DEPLOYMENT_SCALING_GROUPS: OpId = OpId(17);
+    pub const LIST_DEPLOYMENT_TASKS: OpId = OpId(18);
+    pub const LIST_REGIONS: OpId = OpId(19);
+    pub const LIST_REMOTES: OpId = OpId(20);
+    pub const SET_ALLOWLIST: OpId = OpId(21);
+    pub const SET_AUTOSCALING_CONDITIONS: OpId = OpId(22);
+    pub const SET_DEPLOYMENT_SCALING_GROUP: OpId = OpId(23);
+    pub const START_ONDEMAND_BACKUP: OpId = OpId(24);
+    pub const UPDATE_DATABASE_CONFIGURATION: OpId = OpId(25);
+    pub const UPDATE_USER: OpId = OpId(26);
 }
 
-pub static OPS: [OpMeta; 25] = [
+pub static OPS: [OpMeta; 27] = [
     OpMeta {
         name: "add_allowlist_entry",
         iam_action: IamAction("databases.allowlist.update"),
@@ -146,6 +148,18 @@ pub static OPS: [OpMeta; 25] = [
         permissions: &[],
     },
     OpMeta {
+        name: "get_configuration_schema",
+        iam_action: IamAction("databases.deployment.read"),
+        resource: ResourceExtractor::Template("deployments/{id}"),
+        level: FidelityLevel::L1,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "get_connection",
         iam_action: IamAction("databases.connection.read"),
         resource: ResourceExtractor::Template(
@@ -176,6 +190,18 @@ pub static OPS: [OpMeta; 25] = [
         iam_action: IamAction("databases.deployment.read"),
         resource: ResourceExtractor::Template("deployments/{id}"),
         level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "get_deployment_v4",
+        iam_action: IamAction("databases.deployment.read"),
+        resource: ResourceExtractor::Template("deployments/{id}"),
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -362,23 +388,25 @@ pub static ROUTES: RouteTable = RouteTable { case_insensitive: false, routes: &[
     Route { op: OpId(5), matcher: RouteMatch::Rest { method: "GET", path: "/v5/ibm/deployments/{id}/allowlists/ip_addresses", query: &[] } },
     Route { op: OpId(6), matcher: RouteMatch::Rest { method: "GET", path: "/v5/ibm/deployments/{id}/groups/{group_id}/autoscaling", query: &[] } },
     Route { op: OpId(7), matcher: RouteMatch::Rest { method: "GET", path: "/v5/ibm/backups/{backup_id}", query: &[] } },
-    Route { op: OpId(8), matcher: RouteMatch::Rest { method: "GET", path: "/v5/ibm/deployments/{id}/users/{user_type}/{user_id}/connections/{endpoint_type}", query: &[] } },
-    Route { op: OpId(9), matcher: RouteMatch::Rest { method: "GET", path: "/v5/ibm/deployables/{type}/groups", query: &[] } },
-    Route { op: OpId(10), matcher: RouteMatch::Rest { method: "GET", path: "/v5/ibm/deployments/{id}", query: &[] } },
-    Route { op: OpId(11), matcher: RouteMatch::Rest { method: "GET", path: "/v5/ibm/deployments/{id}/point_in_time_recovery_data", query: &[] } },
-    Route { op: OpId(12), matcher: RouteMatch::Rest { method: "GET", path: "/v5/ibm/tasks/{id}", query: &[] } },
-    Route { op: OpId(13), matcher: RouteMatch::Rest { method: "GET", path: "/v5/ibm/deployables", query: &[] } },
-    Route { op: OpId(14), matcher: RouteMatch::Rest { method: "GET", path: "/v5/ibm/deployments/{id}/backups", query: &[] } },
-    Route { op: OpId(15), matcher: RouteMatch::Rest { method: "GET", path: "/v5/ibm/deployments/{id}/groups", query: &[] } },
-    Route { op: OpId(16), matcher: RouteMatch::Rest { method: "GET", path: "/v5/ibm/deployments/{id}/tasks", query: &[] } },
-    Route { op: OpId(17), matcher: RouteMatch::Rest { method: "GET", path: "/v5/ibm/regions", query: &[] } },
-    Route { op: OpId(18), matcher: RouteMatch::Rest { method: "GET", path: "/v5/ibm/deployments/{id}/remotes", query: &[] } },
-    Route { op: OpId(19), matcher: RouteMatch::Rest { method: "PUT", path: "/v5/ibm/deployments/{id}/allowlists/ip_addresses", query: &[] } },
-    Route { op: OpId(20), matcher: RouteMatch::Rest { method: "PATCH", path: "/v5/ibm/deployments/{id}/groups/{group_id}/autoscaling", query: &[] } },
-    Route { op: OpId(21), matcher: RouteMatch::Rest { method: "PATCH", path: "/v5/ibm/deployments/{id}/groups/{group_id}", query: &[] } },
-    Route { op: OpId(22), matcher: RouteMatch::Rest { method: "POST", path: "/v5/ibm/deployments/{id}/backups", query: &[] } },
-    Route { op: OpId(23), matcher: RouteMatch::Rest { method: "PATCH", path: "/v5/ibm/deployments/{id}/configuration", query: &[] } },
-    Route { op: OpId(24), matcher: RouteMatch::Rest { method: "PATCH", path: "/v5/ibm/deployments/{id}/users/{user_type}/{username}", query: &[] } },
+    Route { op: OpId(8), matcher: RouteMatch::Rest { method: "GET", path: "/v4/ibm/deployments/{id}/configuration/schema", query: &[] } },
+    Route { op: OpId(9), matcher: RouteMatch::Rest { method: "GET", path: "/v5/ibm/deployments/{id}/users/{user_type}/{user_id}/connections/{endpoint_type}", query: &[] } },
+    Route { op: OpId(10), matcher: RouteMatch::Rest { method: "GET", path: "/v5/ibm/deployables/{type}/groups", query: &[] } },
+    Route { op: OpId(11), matcher: RouteMatch::Rest { method: "GET", path: "/v5/ibm/deployments/{id}", query: &[] } },
+    Route { op: OpId(12), matcher: RouteMatch::Rest { method: "GET", path: "/v4/ibm/deployments/{id}", query: &[] } },
+    Route { op: OpId(13), matcher: RouteMatch::Rest { method: "GET", path: "/v5/ibm/deployments/{id}/point_in_time_recovery_data", query: &[] } },
+    Route { op: OpId(14), matcher: RouteMatch::Rest { method: "GET", path: "/v5/ibm/tasks/{id}", query: &[] } },
+    Route { op: OpId(15), matcher: RouteMatch::Rest { method: "GET", path: "/v5/ibm/deployables", query: &[] } },
+    Route { op: OpId(16), matcher: RouteMatch::Rest { method: "GET", path: "/v5/ibm/deployments/{id}/backups", query: &[] } },
+    Route { op: OpId(17), matcher: RouteMatch::Rest { method: "GET", path: "/v5/ibm/deployments/{id}/groups", query: &[] } },
+    Route { op: OpId(18), matcher: RouteMatch::Rest { method: "GET", path: "/v5/ibm/deployments/{id}/tasks", query: &[] } },
+    Route { op: OpId(19), matcher: RouteMatch::Rest { method: "GET", path: "/v5/ibm/regions", query: &[] } },
+    Route { op: OpId(20), matcher: RouteMatch::Rest { method: "GET", path: "/v5/ibm/deployments/{id}/remotes", query: &[] } },
+    Route { op: OpId(21), matcher: RouteMatch::Rest { method: "PUT", path: "/v5/ibm/deployments/{id}/allowlists/ip_addresses", query: &[] } },
+    Route { op: OpId(22), matcher: RouteMatch::Rest { method: "PATCH", path: "/v5/ibm/deployments/{id}/groups/{group_id}/autoscaling", query: &[] } },
+    Route { op: OpId(23), matcher: RouteMatch::Rest { method: "PATCH", path: "/v5/ibm/deployments/{id}/groups/{group_id}", query: &[] } },
+    Route { op: OpId(24), matcher: RouteMatch::Rest { method: "POST", path: "/v5/ibm/deployments/{id}/backups", query: &[] } },
+    Route { op: OpId(25), matcher: RouteMatch::Rest { method: "PATCH", path: "/v5/ibm/deployments/{id}/configuration", query: &[] } },
+    Route { op: OpId(26), matcher: RouteMatch::Rest { method: "PATCH", path: "/v5/ibm/deployments/{id}/users/{user_type}/{username}", query: &[] } },
 ] };
 
 pub static CRUD_RESOURCES: [CrudResource; 0] = [];

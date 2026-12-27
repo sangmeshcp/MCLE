@@ -20,6 +20,39 @@ interfere.
 For pytest, Go and Rust helpers that manage the emulator for you, see
 [Test libraries](test-libraries.md).
 
+## SDKs and CLIs with their default endpoints
+
+Most Azure, Google Cloud, OCI and IBM SDKs read no endpoint variable. `mcle run --proxy` gives
+your command the HTTPS proxy that `mcle tf` gives Terraform, so they call the cloud's real host
+names and still reach MCLE, with no change to your code:
+
+```sh
+mcle run --proxy -- pytest tests/
+mcle run --proxy -- python app.py
+```
+
+The command gets:
+
+- `HTTPS_PROXY`, pointing at a proxy that MCLE runs on the loopback address. Hosts of the
+  enabled clouds go to the emulator. Every other host is reached as before, through the proxy
+  you already had (`http://` only) or directly.
+- A certificate authority made for this run. Its key stays in memory, and the certificates are
+  written to a directory only you can read, removed when the command exits. `SSL_CERT_FILE`,
+  `REQUESTS_CA_BUNDLE`, `AWS_CA_BUNDLE`, `CURL_CA_BUNDLE`, `GRPC_DEFAULT_SSL_ROOTS_FILE_PATH`,
+  `NODE_EXTRA_CA_CERTS` and the Google Cloud and OCI CLI settings name them. Pass `--ca-dir`
+  to use a CA that you already trust instead.
+- The variables `mcle tf` sets for each cloud's sign-in, such as `GOOGLE_OAUTH_ACCESS_TOKEN`,
+  `IC_API_KEY` and `OCI_CONFIG_FILE` (a generated config and key).
+- No `AWS_ENDPOINT_URL`: AWS clients use their real host names too.
+
+A client that ignores `HTTPS_PROXY` is not redirected and tries the real cloud, with the dummy
+credentials above if it reads them. Check the coverage report for the calls you expect. Node
+reads the proxy variables only from version 22.21 and 24, where `NODE_USE_ENV_PROXY`, which
+MCLE sets, is supported; some Node SDKs need the proxy set in code. A JVM does not read these
+certificate variables: import the CA into a trust store. On macOS, Go uses the keychain.
+
+`--proxy` needs TLS, so it cannot be used with `--no-tls`.
+
 ## Coverage report
 
 MCLE records every operation your code calls, along with the fidelity level at which it is
@@ -39,7 +72,8 @@ mcle run --artifacts-dir mcle-report -- pytest tests/
 | `report.xml` | JUnit XML, for CI test-result viewers. |
 | `state.json` | A snapshot of the emulator state when the command finished. |
 
-`--artifacts on-failure` writes them only when the command fails.
+`--artifacts on-failure` writes them only when the command fails. `MCLE_ARTIFACTS_DIR` sets
+the directory too.
 
 To fail the build on gaps, add `--strict`. MCLE then exits with code `10`:
 

@@ -5,9 +5,9 @@ Names, HTTP endpoints and APIs that cloud resources get are served locally.
 ## DNS
 
 `mcle start` serves DNS on port 5353 over UDP and TCP (a free port under `mcle run` and
-`mcle tf`; `ports.dns` in `/_mcle/info`, `MCLE_DNS` from `mcle env`). It answers
+`mcle tf`; `ports.dns` in `/_mcle/info`, `MCLE_DNS` under `mcle run` and `mcle exec`). It answers
 authoritatively for every zone created through Route 53, Azure DNS and Private DNS, Cloud DNS,
-OCI DNS and IBM DNS Services, public and private alike, and resolves `*.localhost` to
+OCI DNS, IBM DNS Services and IBM Cloud Internet Services, public and private alike, and resolves `*.localhost` to
 `127.0.0.1` and `::1`. Names outside those zones get `REFUSED`: the server does not recurse, so
 point only the test domains at it.
 
@@ -20,6 +20,11 @@ served, with wildcard names, `NXDOMAIN` with the zone's SOA, and truncation over
 alias records are served as CNAMEs to their target. Changes are visible as soon as the API call
 returns. The server answers from the default sandbox. See
 [0040](../decisions/0040-dns-server.md).
+
+IBM Cloud Internet Services (CIS) serves zones (domains) and their DNS records on
+`api.cis.cloud.ibm.com`, tested with IBM's Python SDK and the Terraform provider. A zone stays
+`pending`, as nothing checks its delegation, and `proxied` records answer with their own content.
+No other CIS feature is emulated.
 
 ## Load balancers and function URLs
 

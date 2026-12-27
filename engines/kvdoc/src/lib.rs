@@ -249,6 +249,9 @@ struct Container {
     /// Sequence numbers start above this after the stream is (re-)enabled.
     #[serde(default)]
     stream_start: u64,
+    /// Containers every change here is also applied to.
+    #[serde(default)]
+    peers: Vec<String>,
 }
 
 pub struct KvdocEngine {
@@ -464,11 +467,86 @@ impl KvdocEngine {
                 }
                 if old.is_some() || new.is_some() {
                     self.record(sb, &container, old.as_ref(), new.as_ref(), false);
+                    self.replicate(sb, &container, &key, new.as_ref())
+                        .map_err(WriteError::Store)?;
                 }
             }
             out.push(Written { old, new });
         }
         Ok(out)
+    }
+
+    /// Applies a change of `container`'s record at `key` to its peers. A peer's stream shows the
+    /// change as an ordinary write, never as an expiry.
+    fn replicate(
+        &self,
+        sb: &SandboxId,
+        container: &str,
+        key: &str,
+        new: Option<&Record>,
+    ) -> Result<(), CloudError> {
+        let peers = self.containers.get(sb, container).unwrap_or_default().peers;
+        let Some(suffix) = key.strip_prefix(container) else {
+            return Ok(());
+        };
+        for peer in peers {
+            let key = format!("{peer}{suffix}");
+            let old = self.items.get(sb, &key);
+            match new {
+                Some(r) => self.items.put(sb, &key, r)?,
+                None => {
+                    self.items.delete(sb, &key);
+                }
+            }
+            if old.is_some() || new.is_some() {
+                self.record(sb, &peer, old.as_ref(), new, false);
+            }
+        }
+        Ok(())
+    }
+
+    /// Keeps `replica` and `source`, and every container already linked to `source`, in step:
+    /// `replica` receives the records `source` holds now, without stream records, and from then
+    /// on a change to any of them is applied to all, atomically with the write that made it.
+    pub fn link(&self, sb: &SandboxId, source: &str, replica: &str) -> Result<(), CloudError> {
+        let _g = WRITE.lock();
+        let prefix = format!("{source}{SEP}");
+        for (key, r) in self.items.list(sb, &prefix) {
+            let suffix = &key[source.len()..];
+            self.items.put(sb, &format!("{replica}{suffix}"), &r)?;
+        }
+        let mut group = self.containers.get(sb, source).unwrap_or_default().peers;
+        group.push(source.to_string());
+        group.retain(|c| c != replica);
+        group.push(replica.to_string());
+        self.set_peers(sb, &group)
+    }
+
+    fn set_peers(&self, sb: &SandboxId, group: &[String]) -> Result<(), CloudError> {
+        for member in group {
+            let mut c = self.containers.get(sb, member).unwrap_or_default();
+            c.peers = group.iter().filter(|p| *p != member).cloned().collect();
+            self.containers.put(sb, member, &c)?;
+        }
+        Ok(())
+    }
+
+    /// Takes `container` out of its group; it keeps its records.
+    pub fn unlink(&self, sb: &SandboxId, container: &str) -> Result<(), CloudError> {
+        let _g = WRITE.lock();
+        self.detach(sb, container)
+    }
+
+    fn detach(&self, sb: &SandboxId, container: &str) -> Result<(), CloudError> {
+        let Some(mut c) = self.containers.get(sb, container) else {
+            return Ok(());
+        };
+        let rest = std::mem::take(&mut c.peers);
+        if rest.is_empty() {
+            return Ok(());
+        }
+        self.containers.put(sb, container, &c)?;
+        self.set_peers(sb, &rest)
     }
 
     /// Recomputes every record's index keys and expiry, without recording changes.
@@ -497,6 +575,7 @@ impl KvdocEngine {
             if r.expires.is_some_and(|t| t <= now) {
                 self.items.delete(sb, &key);
                 self.record(sb, container, Some(&r), None, true);
+                let _ = self.replicate(sb, container, &key, None);
                 gone.push(r);
             }
         }
@@ -506,6 +585,7 @@ impl KvdocEngine {
     /// Removes a container's records and stream.
     pub fn drop_container(&self, sb: &SandboxId, container: &str) {
         let _g = WRITE.lock();
+        let _ = self.detach(sb, container);
         for (key, _) in self.items.list(sb, &format!("{container}{SEP}")) {
             self.items.delete(sb, &key);
         }
@@ -690,6 +770,34 @@ mod tests {
             e.get(&sb, "t", &Key::S("k".into()), None).unwrap().doc["n"],
             3
         );
+    }
+
+    // verifies(L2)
+    #[test]
+    fn linked_containers_stay_in_step_until_unlinked() {
+        let e = engine();
+        let sb = SandboxId::default();
+        let in_c = |c: &str, pk: &str| {
+            let mut w = put(pk, None, json!({"in": c}));
+            w.container = c.into();
+            w
+        };
+        e.write(&sb, vec![in_c("a", "old")]).unwrap();
+        e.set_stream(&sb, "b", true).unwrap();
+        e.link(&sb, "a", "b").unwrap();
+        e.link(&sb, "b", "c").unwrap();
+        assert!(e.changes(&sb, "b", 0, 10).is_empty());
+        assert_eq!(e.all(&sb, "c").len(), 1);
+        e.write(&sb, vec![in_c("c", "new")]).unwrap();
+        for container in ["a", "b", "c"] {
+            assert_eq!(e.all(&sb, container).len(), 2, "{container}");
+        }
+        assert_eq!(e.changes(&sb, "b", 0, 10).len(), 1);
+        e.drop_container(&sb, "a");
+        e.unlink(&sb, "c").unwrap();
+        e.write(&sb, vec![in_c("b", "last")]).unwrap();
+        assert_eq!(e.all(&sb, "c").len(), 2);
+        assert!(e.all(&sb, "a").is_empty());
     }
 
     // verifies(L2)

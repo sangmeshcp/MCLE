@@ -27,7 +27,8 @@ operation, and there is one implementation of each. Consequences:
 destination object and get on each source, for both transports. `xtask` now checks declared paths
 against Discovery specs and accepts Google's `service.resource.verb` permission names.
 
-`objects.insert` is still judged on the bucket, over both transports.
+`objects.insert` was still judged on the bucket, over both transports; decision 0075 judges it on
+the object's name.
 
 ## Uploads
 

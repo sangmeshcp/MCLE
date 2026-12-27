@@ -42,6 +42,12 @@
     "x-mcle-iam-action": "none:unauthenticated"
    }
   },
+  "/v2/projects/{project_id}": {
+   "get": {
+    "operationId": "get_project",
+    "x-mcle-iam-action": "pm-20.project.read"
+   }
+  },
   "/v2/spaces/{space_id}": {
    "get": {
     "operationId": "get_space",

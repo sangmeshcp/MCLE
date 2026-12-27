@@ -32,3 +32,11 @@ custom = true
 
 [ops.tokeninfoPost]
 custom = true
+
+# The official discovery client only sends POST, so no SDK test can prove GET.
+[ops.tokeninfoV2]
+custom = true
+level = "L1"
+
+[ops.tokeninfoV2Post]
+custom = true

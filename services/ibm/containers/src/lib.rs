@@ -7,12 +7,13 @@
 pub mod gen;
 
 mod kubeconfig;
+mod pools;
 
-use mcle_cloud_ibm::access::not_found;
 use mcle_cloud_ibm::records::{self, conflict, Kind, Records};
 use mcle_cloud_ibm::CLUSTER_KIND;
 use mcle_engine_compute::cluster::{ClusterOwner, ClusterPhase, Gateway};
 use mcle_engine_compute::{Compute, ComputeEngine};
+use mcle_sdk::error::ErrorKind;
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
     SandboxId, ServiceFacade, ServiceManifest, Store,
@@ -87,6 +88,11 @@ fn start(host: &Host, sandbox: &SandboxId, id: &str) {
     Compute::of(host).create_cluster(sandbox, &key(id), json!({"id": id}), owner);
 }
 
+/// IBM's clients look for these words to tell a deleted resource from a failed call.
+fn missing(message: &str) -> CloudError {
+    CloudError::new(ErrorKind::NotFound, message).with_code("not_found")
+}
+
 fn valid_name(n: &str) -> bool {
     n.len() <= 32
         && n.starts_with(|c: char| c.is_ascii_alphabetic())
@@ -103,25 +109,60 @@ impl Containers {
                 let all = self.records.all(ctx, &CLUSTER).into_iter();
                 all.into_iter().find(|c| c["name"] == named)
             })
-            .ok_or_else(|| not_found("Cluster", named))
+            .ok_or_else(|| missing("The specified cluster could not be found."))
     }
 
-    /// The record with the state of the cluster MCLE runs for it, if it runs one.
+    /// The record with what follows from its worker pools, and the state of the cluster MCLE
+    /// runs for it if it runs one.
     fn view(&self, ctx: &RequestContext, mut c: Value) -> Value {
         let id = c["id"].as_str().unwrap_or_default().to_string();
-        let Some(status) = Compute::of(&self.host).cluster_status(&ctx.sandbox, &key(&id)) else {
-            return c;
+        let pools = self.pools(ctx, &id);
+        let (mut workers, mut vpcs, mut zones) = (0, Vec::new(), Vec::new());
+        for p in &pools {
+            let in_pool = p["zones"].as_array().cloned().unwrap_or_default();
+            workers += pools::size(p) * in_pool.len() as u64;
+            if !vpcs.contains(&p["vpcID"]) {
+                vpcs.push(p["vpcID"].clone());
+            }
+            for z in in_pool {
+                if !zones.contains(&z["id"]) {
+                    zones.push(z["id"].clone());
+                }
+            }
+        }
+        if !pools.is_empty() {
+            c["workerCount"] = json!(workers);
+            c["vpcs"] = json!(vpcs);
+            c["workerZones"] = json!(zones);
+        }
+        self.states(ctx, &id, &mut c);
+        if c["state"] == "normal" {
+            let name = c["name"].as_str().unwrap_or_default().to_ascii_lowercase();
+            let region = c["region"].as_str().unwrap_or_default();
+            let host = format!("{name}-{id}-0000.{region}.containers.appdomain.cloud");
+            c["ingress"] = json!({"hostname": host, "secretName": format!("{name}-{id}-0000")});
+        }
+        c["features"] = json!({"keyProtectEnabled": false, "pullSecretApplied": true});
+        c
+    }
+
+    fn states(&self, ctx: &RequestContext, id: &str, c: &mut Value) {
+        let Some(status) = Compute::of(&self.host).cluster_status(&ctx.sandbox, &key(id)) else {
+            return;
         };
-        let (state, health, message) = match status.phase {
-            ClusterPhase::Creating => ("deploying", "unknown", "Deploying".to_string()),
-            ClusterPhase::Ready => ("normal", "normal", "Ready".to_string()),
-            ClusterPhase::Failed(why) => ("deploy_failed", "error", why),
+        let (state, master, health, message) = match status.phase {
+            ClusterPhase::Creating => {
+                let message = "Deploying".to_string();
+                ("deploying", "deploying", "unavailable", message)
+            }
+            ClusterPhase::Ready => ("normal", "deployed", "normal", "Ready".to_string()),
+            ClusterPhase::Failed(why) => ("deploy_failed", "deploy_failed", "error", why),
         };
         c["state"] = json!(state);
-        c["masterState"] = json!(state);
+        c["masterState"] = json!(master);
         c["masterStatus"] = json!(message);
         c["masterHealth"] = json!(health);
-        c["lifecycle"] = json!({"masterState": state, "masterStatus": message,
+        c["lifecycle"] = json!({"masterState": master, "masterStatus": message,
             "masterHealth": health, "masterStatusModifiedDate": c["createdDate"],
             "modifiedDate": c["createdDate"]});
         let url = if status.endpoint.is_empty() {
@@ -135,7 +176,6 @@ impl Containers {
         c["serviceEndpoints"] = json!({"publicServiceEndpointEnabled": true,
             "publicServiceEndpointURL": url, "privateServiceEndpointEnabled": false,
             "privateServiceEndpointURL": ""});
-        c
     }
 
     fn create(&self, ctx: &RequestContext, input: &OpInput) -> Result<Value, CloudError> {
@@ -165,7 +205,17 @@ impl Containers {
             .unwrap_or(VERSION);
         let crn =
             format!("crn:v1:bluemix:public:containers-kubernetes:{region}:a/{account}:{id}::");
-        let workers = b["workerPool"]["workerCount"].as_u64().unwrap_or(0);
+        if b["workerPool"]["workerCount"].as_u64() == Some(0) {
+            return Err(records::invalid("A cluster needs at least one worker."));
+        }
+        if b["workerPool"]["zones"]
+            .as_array()
+            .is_none_or(Vec::is_empty)
+        {
+            return Err(records::invalid("At least one zone is required."));
+        }
+        // Unlike a pool added later, which gets its zones afterwards, this one has them.
+        let pool = self.new_pool(ctx, &id, "default", &b["workerPool"])?;
         let now = self.records.now();
         let cluster = json!({
             "id": id,
@@ -179,15 +229,21 @@ impl Containers {
             "masterKubeVersion": version,
             "targetVersion": version,
             "createdDate": now,
-            "workerCount": workers,
             "podSubnet": b["podSubnet"].as_str().filter(|s| !s.is_empty()).unwrap_or("172.17.0.0/18"),
             "serviceSubnet": b["serviceSubnet"].as_str().filter(|s| !s.is_empty()).unwrap_or("172.21.0.0/16"),
+            "serviceEndpoints": {"publicServiceEndpointEnabled": b["disablePublicServiceEndpoint"] != true,
+                "publicServiceEndpointURL": "", "privateServiceEndpointEnabled": false,
+                "privateServiceEndpointURL": ""},
             "state": "normal",
             "masterState": "deployed",
             "masterStatus": "Ready",
             "masterHealth": "normal",
+            // The v2 clients read the master's state only from here.
+            "lifecycle": {"masterState": "deployed", "masterStatus": "Ready",
+                "masterHealth": "normal", "masterStatusModifiedDate": now, "modifiedDate": now},
         });
         self.records.create(ctx, &CLUSTER, &id, cluster)?;
+        self.store_pool(ctx, &pool)?;
         start(&self.host, &ctx.sandbox, &id);
         Ok(json!({"clusterID": id}))
     }
@@ -214,6 +270,7 @@ impl Containers {
                 let c = self.cluster(ctx, input.param("idOrName").unwrap_or_default())?;
                 let id = c["id"].as_str().unwrap_or_default();
                 self.records.delete(ctx, &CLUSTER, id)?;
+                self.drop_pools(ctx, id);
                 Compute::of(&self.host).delete_cluster(&ctx.sandbox, &key(id));
                 OpOutput::empty(204)
             }
@@ -222,6 +279,40 @@ impl Containers {
                 OpOutput::json(json!({"synchronized": true, "error": false}))
             }
             "get_kubeconfig" => self.kubeconfig(ctx, input)?,
+            "list_cluster_albs" => {
+                let c = self.cluster(ctx, query)?;
+                OpOutput::json(json!({"id": c["id"], "region": c["region"], "alb": []}))
+            }
+            "create_worker_pool" => {
+                OpOutput::json_status(201, self.create_worker_pool(ctx, input)?)
+            }
+            "get_worker_pool" => OpOutput::json(self.get_worker_pool(ctx, input)?),
+            "list_worker_pools" => OpOutput::json(self.list_worker_pools(ctx, input)?),
+            "list_workers" => OpOutput::json(self.list_workers(ctx, input)?),
+            "get_worker" => OpOutput::json(self.get_worker(ctx, input)?),
+            "add_worker_pool_zone" => {
+                self.add_zone(ctx, input)?;
+                OpOutput::empty(201)
+            }
+            "remove_worker_pool_zone" => {
+                self.remove_zone(ctx, input)?;
+                OpOutput::empty(204)
+            }
+            "patch_worker_pool" => {
+                self.patch_worker_pool(ctx, input)?;
+                OpOutput::empty(202)
+            }
+            "delete_worker_pool" => {
+                self.delete_worker_pool(ctx, input)?;
+                OpOutput::empty(204)
+            }
+            "resize_worker_pool"
+            | "set_worker_pool_labels"
+            | "set_worker_pool_taints"
+            | "set_worker_pool_operating_system" => {
+                self.set_on_pool(ctx, op, input)?;
+                OpOutput::empty(202)
+            }
             _ => return Err(CloudError::not_implemented("containers", op)),
         })
     }

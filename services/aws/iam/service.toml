@@ -6,6 +6,13 @@ tier = "T0"
 engines = ["crud"]
 owners = ["@mcle/aws"]
 facade = "custom"
+known_gaps = [
+    "CreateVirtualMFADevice returns the base32 seed but no QR code image.",
+    "MFA codes may be used more than once; AWS refuses a reused code.",
+    "UploadServerCertificate and UploadSigningCertificate do not check signatures, chains or that the private key matches (no KeyPairMismatch).",
+    "Deleting a server certificate that a load balancer uses is not refused.",
+    "SAML providers are stored; there is no AssumeRoleWithSAML.",
+]
 
 [service.api]
 source = "aws/api-models-aws@3d711031c80d8b198bf8f308d4e5cb446b28954b"
@@ -551,9 +558,6 @@ level = "L2"
 [ops.SetSecurityTokenServicePreferences]
 custom = true
 level = "L2"
-[ops.ListVirtualMFADevices]
-custom = true
-level = "L1"
 [ops.GetAccountSummary]
 custom = true
 level = "L2"
@@ -562,6 +566,136 @@ custom = true
 level = "L2"
 [ops.SimulatePrincipalPolicy]
 resource = "template:{PolicySourceArn}"
+custom = true
+level = "L2"
+
+[ops.CreateSAMLProvider]
+resource = "template:saml-provider/{Name}"
+custom = true
+level = "L2"
+[ops.GetSAMLProvider]
+resource = "template:{SAMLProviderArn}"
+custom = true
+level = "L2"
+[ops.UpdateSAMLProvider]
+resource = "template:{SAMLProviderArn}"
+custom = true
+level = "L2"
+[ops.DeleteSAMLProvider]
+resource = "template:{SAMLProviderArn}"
+custom = true
+level = "L2"
+[ops.ListSAMLProviders]
+custom = true
+level = "L2"
+[ops.TagSAMLProvider]
+resource = "template:{SAMLProviderArn}"
+custom = true
+level = "L2"
+[ops.UntagSAMLProvider]
+resource = "template:{SAMLProviderArn}"
+custom = true
+level = "L2"
+[ops.ListSAMLProviderTags]
+resource = "template:{SAMLProviderArn}"
+custom = true
+level = "L2"
+[ops.UploadServerCertificate]
+resource = "template:server-certificate/{ServerCertificateName}"
+custom = true
+level = "L2"
+[ops.GetServerCertificate]
+resource = "template:server-certificate/{ServerCertificateName}"
+custom = true
+level = "L2"
+[ops.ListServerCertificates]
+custom = true
+level = "L2"
+[ops.DeleteServerCertificate]
+resource = "template:server-certificate/{ServerCertificateName}"
+custom = true
+level = "L2"
+[ops.UpdateServerCertificate]
+resource = "template:server-certificate/{ServerCertificateName}"
+custom = true
+level = "L2"
+[ops.TagServerCertificate]
+resource = "template:server-certificate/{ServerCertificateName}"
+custom = true
+level = "L2"
+[ops.UntagServerCertificate]
+resource = "template:server-certificate/{ServerCertificateName}"
+custom = true
+level = "L2"
+[ops.ListServerCertificateTags]
+resource = "template:server-certificate/{ServerCertificateName}"
+custom = true
+level = "L2"
+[ops.UploadSigningCertificate]
+resource = "template:user/{UserName}"
+custom = true
+level = "L2"
+[ops.UpdateSigningCertificate]
+resource = "template:user/{UserName}"
+custom = true
+level = "L2"
+[ops.DeleteSigningCertificate]
+resource = "template:user/{UserName}"
+custom = true
+level = "L2"
+[ops.UploadSSHPublicKey]
+resource = "template:user/{UserName}"
+custom = true
+level = "L2"
+[ops.GetSSHPublicKey]
+resource = "template:user/{UserName}"
+custom = true
+level = "L2"
+[ops.UpdateSSHPublicKey]
+resource = "template:user/{UserName}"
+custom = true
+level = "L2"
+[ops.DeleteSSHPublicKey]
+resource = "template:user/{UserName}"
+custom = true
+level = "L2"
+[ops.CreateVirtualMFADevice]
+resource = "template:mfa/{VirtualMFADeviceName}"
+custom = true
+level = "L2"
+[ops.DeleteVirtualMFADevice]
+resource = "template:{SerialNumber}"
+custom = true
+level = "L2"
+[ops.EnableMFADevice]
+resource = "template:user/{UserName}"
+custom = true
+level = "L2"
+[ops.DeactivateMFADevice]
+resource = "template:user/{UserName}"
+custom = true
+level = "L2"
+[ops.ResyncMFADevice]
+resource = "template:user/{UserName}"
+custom = true
+level = "L2"
+[ops.ListVirtualMFADevices]
+custom = true
+level = "L2"
+[ops.GetMFADevice]
+resource = "template:user/{UserName}"
+custom = true
+level = "L2"
+[ops.TagMFADevice]
+resource = "template:{SerialNumber}"
+custom = true
+level = "L2"
+[ops.UntagMFADevice]
+resource = "template:{SerialNumber}"
+custom = true
+level = "L2"
+[ops.ListMFADeviceTags]
+resource = "template:{SerialNumber}"
 custom = true
 level = "L2"
 

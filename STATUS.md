@@ -28,17 +28,17 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [DynamoDB Accelerator](#aws-dax) | T2 | custom | 21 | 0 | 0 | 21 | 0 | 21/21 |
 | aws | [DynamoDB](#aws-dynamodb) | T0 | custom | 62 | 40 | 0 | 22 | 0 | 62/62 |
 | aws | [DynamoDB Streams](#aws-dynamodbstreams) | T0 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
-| aws | [EC2](#aws-ec2) | T0 | custom | 869 | 793 | 0 | 76 | 0 | 869/869 |
+| aws | [EC2](#aws-ec2) | T0 | custom | 869 | 784 | 0 | 85 | 0 | 869/869 |
 | aws | [Elastic Container Registry](#aws-ecr) | T0 | custom | 62 | 40 | 0 | 22 | 0 | 62/62 |
 | aws | [Elastic Container Service](#aws-ecs) | T0 | custom | 89 | 59 | 1 | 29 | 0 | 89/89 |
 | aws | [Elastic Kubernetes Service](#aws-eks) | T1 | custom | 70 | 29 | 0 | 41 | 0 | 70/70 |
 | aws | [ElastiCache](#aws-elasticache) | T0 | custom | 77 | 41 | 0 | 36 | 0 | 77/77 |
 | aws | [Elastic Load Balancing v2](#aws-elbv2) | T0 | custom | 51 | 28 | 0 | 23 | 0 | 51/51 |
-| aws | [EventBridge](#aws-events) | T0 | custom | 58 | 34 | 0 | 24 | 0 | 58/58 |
+| aws | [EventBridge](#aws-events) | T0 | custom | 58 | 24 | 0 | 34 | 0 | 58/58 |
 | aws | [API Gateway invoke URLs](#aws-executeapi) | T1 | custom | 14 | 0 | 0 | 14 | 0 | 14/14 |
 | aws | [Data Firehose](#aws-firehose) | T1 | custom | 12 | 2 | 0 | 10 | 0 | 12/12 |
 | aws | [Application Load Balancer and Lambda function URL endpoints](#aws-httpendpoints) | T1 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
-| aws | [IAM](#aws-iam) | T0 | custom | 211 | 99 | 2 | 110 | 0 | 211/211 |
+| aws | [IAM](#aws-iam) | T0 | custom | 211 | 67 | 1 | 143 | 0 | 211/211 |
 | aws | [EC2 Instance Metadata Service (IMDSv2)](#aws-imds) | T0 | custom | 8 | 0 | 0 | 8 | 0 | 8/8 |
 | aws | [Amazon MSK](#aws-kafka) | T1 | custom | 73 | 62 | 0 | 11 | 0 | 73/73 |
 | aws | [Kinesis Data Streams](#aws-kinesis) | T0 | custom | 57 | 23 | 0 | 34 | 0 | 57/57 |
@@ -52,7 +52,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [EventBridge Pipes](#aws-pipes) | T1 | custom | 10 | 0 | 0 | 10 | 0 | 10/10 |
 | aws | [RDS](#aws-rds) | T0 | custom | 193 | 142 | 2 | 49 | 0 | 193/193 |
 | aws | [Route 53](#aws-route53) | T0 | custom | 83 | 73 | 0 | 10 | 0 | 83/83 |
-| aws | [S3](#aws-s3) | T0 | custom | 115 | 34 | 0 | 81 | 0 | 115/115 |
+| aws | [S3](#aws-s3) | T0 | custom | 115 | 26 | 6 | 83 | 0 | 115/115 |
 | aws | [S3 Control](#aws-s3control) | T1 | custom | 97 | 94 | 0 | 3 | 0 | 97/97 |
 | aws | [EventBridge Scheduler](#aws-scheduler) | T1 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
 | aws | [Secrets Manager](#aws-secretsmanager) | T0 | custom | 26 | 11 | 0 | 15 | 0 | 26/26 |
@@ -91,7 +91,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Azure Functions host: zip deploy and HTTP triggers (data plane)](#azure-functions) | T0 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
 | azure | [Microsoft Graph (app registrations, users and groups)](#azure-graph) | T1 | custom | 29 | 0 | 0 | 29 | 0 | 29/29 |
 | azure | [Key Vault vaults (control plane)](#azure-keyvault) | T0 | custom | 48 | 37 | 0 | 11 | 0 | 48/48 |
-| azure | [Key Vault secrets, keys and certificate contacts (data plane)](#azure-keyvaultdata) | T0 | custom | 66 | 29 | 1 | 36 | 0 | 66/66 |
+| azure | [Key Vault secrets, keys and certificate contacts (data plane)](#azure-keyvaultdata) | T0 | custom | 68 | 29 | 1 | 38 | 0 | 68/68 |
 | azure | [Azure Load Balancer (control plane)](#azure-loadbalancer) | T1 | custom | 27 | 4 | 0 | 23 | 0 | 27/27 |
 | azure | [Log Analytics workspaces (control plane)](#azure-loganalytics) | T0 | custom | 84 | 70 | 0 | 14 | 0 | 84/84 |
 | azure | [Log Analytics query (data plane)](#azure-loganalyticsdata) | T0 | custom | 7 | 0 | 4 | 3 | 0 | 7/7 |
@@ -134,7 +134,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Compute Engine metadata server](#gcp-metadata) | T0 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
 | gcp | [Cloud Monitoring](#gcp-monitoring) | T0 | custom | 56 | 38 | 0 | 18 | 0 | 56/56 |
 | gcp | [Cloud Monitoring dashboards (v1)](#gcp-monitoringv1) | T2 | custom | 18 | 13 | 0 | 5 | 0 | 18/18 |
-| gcp | [OAuth 2.0 token endpoint](#gcp-oauth2) | T0 | custom | 5 | 0 | 0 | 5 | 0 | 5/5 |
+| gcp | [OAuth 2.0 token endpoint](#gcp-oauth2) | T0 | custom | 7 | 0 | 1 | 6 | 0 | 7/7 |
 | gcp | [Parameter Manager](#gcp-parametermanager) | T0 | custom | 24 | 13 | 0 | 11 | 0 | 24/24 |
 | gcp | [Pub/Sub](#gcp-pubsub) | T0 | custom | 47 | 25 | 0 | 22 | 0 | 47/47 |
 | gcp | [Memorystore for Redis](#gcp-redis) | T0 | custom | 47 | 41 | 0 | 6 | 0 | 47/47 |
@@ -153,11 +153,12 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [App Configuration](#ibm-appconfiguration) | T0 | custom | 29 | 0 | 0 | 29 | 0 | 29/29 |
 | ibm | [Activity Tracker Event Routing](#ibm-atracker) | T1 | custom | 10 | 0 | 10 | 0 | 0 | 10/10 |
 | ibm | [Context Based Restrictions](#ibm-cbr) | T1 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
+| ibm | [Internet Services](#ibm-cis) | T1 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
 | ibm | [Cloudant](#ibm-cloudant) | T0 | custom | 24 | 0 | 0 | 24 | 0 | 24/24 |
-| ibm | [Cloud Databases](#ibm-clouddatabases) | T0 | custom | 25 | 0 | 2 | 23 | 0 | 25/25 |
+| ibm | [Cloud Databases](#ibm-clouddatabases) | T0 | custom | 27 | 0 | 4 | 23 | 0 | 27/27 |
 | ibm | [Code Engine](#ibm-codeengine) | T0 | custom | 34 | 0 | 0 | 34 | 0 | 34/34 |
 | ibm | [Container Registry](#ibm-containerregistry) | T0 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
-| ibm | [Kubernetes Service](#ibm-containers) | T2 | custom | 7 | 0 | 7 | 0 | 0 | 7/7 |
+| ibm | [Kubernetes Service](#ibm-containers) | T2 | custom | 21 | 0 | 3 | 18 | 0 | 21/21 |
 | ibm | [Cloud Object Storage](#ibm-cos) | T0 | custom | 30 | 0 | 4 | 26 | 0 | 30/30 |
 | ibm | [Cloud Object Storage Resource Configuration](#ibm-cosconfig) | T0 | custom | 2 | 0 | 1 | 1 | 0 | 2/2 |
 | ibm | [DNS Services](#ibm-dnssvcs) | T0 | custom | 14 | 0 | 0 | 14 | 0 | 14/14 |
@@ -169,6 +170,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [IAM Policy Management](#ibm-iampolicymanagement) | T0 | custom | 11 | 0 | 1 | 10 | 0 | 11/11 |
 | ibm | [Key Protect](#ibm-kms) | T0 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
 | ibm | [Cloud Logs (ingestion and query)](#ibm-logs) | T0 | custom | 2 | 0 | 2 | 0 | 0 | 2/2 |
+| ibm | [Logs Routing](#ibm-logs-router) | T1 | custom | 5 | 0 | 5 | 0 | 0 | 5/5 |
 | ibm | [Cloud Monitoring (Prometheus remote write and query API)](#ibm-monitoring) | T0 | custom | 8 | 0 | 8 | 0 | 0 | 8/8 |
 | ibm | [Resource Controller](#ibm-resourcecontroller) | T0 | custom | 14 | 0 | 0 | 14 | 0 | 14/14 |
 | ibm | [Resource Manager](#ibm-resourcemanager) | T1 | custom | 7 | 0 | 0 | 7 | 0 | 7/7 |
@@ -177,7 +179,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [User Management](#ibm-usermanagement) | T1 | custom | 2 | 0 | 2 | 0 | 0 | 2/2 |
 | ibm | [VPC Infrastructure](#ibm-vpc) | T1 | custom | 110 | 0 | 0 | 110 | 0 | 110/110 |
 | ibm | [VPC Instance Metadata (instance identity)](#ibm-vpcmetadata) | T0 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
-| ibm | [watsonx.ai (inference)](#ibm-watsonx) | T1 | custom | 7 | 0 | 7 | 0 | 0 | 7/7 |
+| ibm | [watsonx.ai (inference)](#ibm-watsonx) | T1 | custom | 8 | 0 | 0 | 8 | 0 | 8/8 |
 | oci | [API Gateway](#oci-apigateway) | T1 | custom | 13 | 0 | 0 | 13 | 0 | 13/13 |
 | oci | [Artifacts and Container Registry](#oci-artifacts) | T0 | custom | 9 | 0 | 1 | 8 | 0 | 9/9 |
 | oci | [Auth Service (X.509 federation)](#oci-auth) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
@@ -1564,7 +1566,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `AttachInternetGateway` | L2 | ✔ | `ec2:AttachInternetGateway` | custom | none | control |
 | `AttachNetworkInterface` | L0 | — | `ec2:AttachNetworkInterface` | — | none | control |
 | `AttachVerifiedAccessTrustProvider` | L0 | — | `ec2:AttachVerifiedAccessTrustProvider` | — | none | control |
-| `AttachVolume` | L0 | — | `ec2:AttachVolume` | — | none | control |
+| `AttachVolume` | L2 | ✔ | `ec2:AttachVolume` | custom | none | control |
 | `AttachVpnGateway` | L0 | — | `ec2:AttachVpnGateway` | — | none | control |
 | `AuthorizeClientVpnIngress` | L0 | — | `ec2:AuthorizeClientVpnIngress` | — | none | control |
 | `AuthorizeSecurityGroupEgress` | L2 | ✔ | `ec2:AuthorizeSecurityGroupEgress` | custom | none | control |
@@ -1697,7 +1699,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `CreateVirtualEdgeNetworkGatewayRouteTableAssociation` | L0 | — | `ec2:CreateVirtualEdgeNetworkGatewayRouteTableAssociation` | — | none | control |
 | `CreateVirtualEdgeNetworkGatewayRoutes` | L0 | — | `ec2:CreateVirtualEdgeNetworkGatewayRoutes` | — | none | control |
 | `CreateVirtualEdgeNetworkRouteServerPeer` | L0 | — | `ec2:CreateVirtualEdgeNetworkRouteServerPeer` | — | none | control |
-| `CreateVolume` | L0 | — | `ec2:CreateVolume` | — | none | control |
+| `CreateVolume` | L2 | ✔ | `ec2:CreateVolume` | custom | none | control |
 | `CreateVpc` | L2 | ✔ | `ec2:CreateVpc` | vpc:Create | none | control |
 | `CreateVpcBlockPublicAccessExclusion` | L0 | — | `ec2:CreateVpcBlockPublicAccessExclusion` | — | none | control |
 | `CreateVpcEncryptionControl` | L0 | — | `ec2:CreateVpcEncryptionControl` | — | none | control |
@@ -1737,7 +1739,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `DeleteIpamResourceDiscovery` | L0 | — | `ec2:DeleteIpamResourceDiscovery` | — | none | control |
 | `DeleteIpamRoutingPolicyRegistration` | L0 | — | `ec2:DeleteIpamRoutingPolicyRegistration` | — | none | control |
 | `DeleteIpamScope` | L0 | — | `ec2:DeleteIpamScope` | — | none | control |
-| `DeleteKeyPair` | L0 | — | `ec2:DeleteKeyPair` | — | none | control |
+| `DeleteKeyPair` | L2 | ✔ | `ec2:DeleteKeyPair` | custom | none | control |
 | `DeleteLaunchTemplate` | L2 | ✔ | `ec2:DeleteLaunchTemplate` | custom | none | control |
 | `DeleteLaunchTemplateVersions` | L2 | ✔ | `ec2:DeleteLaunchTemplateVersions` | custom | none | control |
 | `DeleteLocalGatewayRoute` | L0 | — | `ec2:DeleteLocalGatewayRoute` | — | none | control |
@@ -1807,7 +1809,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `DeleteVirtualEdgeNetworkGatewayRouteTableAssociation` | L0 | — | `ec2:DeleteVirtualEdgeNetworkGatewayRouteTableAssociation` | — | none | control |
 | `DeleteVirtualEdgeNetworkGatewayRoutes` | L0 | — | `ec2:DeleteVirtualEdgeNetworkGatewayRoutes` | — | none | control |
 | `DeleteVirtualEdgeNetworkRouteServerPeer` | L0 | — | `ec2:DeleteVirtualEdgeNetworkRouteServerPeer` | — | none | control |
-| `DeleteVolume` | L0 | — | `ec2:DeleteVolume` | — | none | control |
+| `DeleteVolume` | L2 | ✔ | `ec2:DeleteVolume` | custom | none | control |
 | `DeleteVpc` | L2 | ✔ | `ec2:DeleteVpc` | vpc:Delete | none | control |
 | `DeleteVpcBlockPublicAccessExclusion` | L0 | — | `ec2:DeleteVpcBlockPublicAccessExclusion` | — | none | control |
 | `DeleteVpcEncryptionControl` | L0 | — | `ec2:DeleteVpcEncryptionControl` | — | none | control |
@@ -1916,7 +1918,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `DescribeIpamScopes` | L0 | — | `ec2:DescribeIpamScopes` | — | none | control |
 | `DescribeIpams` | L0 | — | `ec2:DescribeIpams` | — | none | control |
 | `DescribeIpv6Pools` | L0 | — | `ec2:DescribeIpv6Pools` | — | none | control |
-| `DescribeKeyPairs` | L0 | — | `ec2:DescribeKeyPairs` | — | none | control |
+| `DescribeKeyPairs` | L2 | ✔ | `ec2:DescribeKeyPairs` | custom | none | control |
 | `DescribeLaunchTemplateVersions` | L2 | ✔ | `ec2:DescribeLaunchTemplateVersions` | custom | none | control |
 | `DescribeLaunchTemplates` | L2 | ✔ | `ec2:DescribeLaunchTemplates` | custom | none | control |
 | `DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociations` | L0 | — | `ec2:DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociations` | — | none | control |
@@ -2016,7 +2018,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `DescribeVolumeAttribute` | L0 | — | `ec2:DescribeVolumeAttribute` | — | none | control |
 | `DescribeVolumeStatus` | L0 | — | `ec2:DescribeVolumeStatus` | — | none | control |
 | `DescribeVolumes` | L2 | ✔ | `ec2:DescribeVolumes` | volume:List | none | control |
-| `DescribeVolumesModifications` | L0 | — | `ec2:DescribeVolumesModifications` | — | none | control |
+| `DescribeVolumesModifications` | L2 | ✔ | `ec2:DescribeVolumesModifications` | custom | none | control |
 | `DescribeVpcAttribute` | L2 | ✔ | `ec2:DescribeVpcAttribute` | custom | none | control |
 | `DescribeVpcBlockPublicAccessExclusions` | L0 | — | `ec2:DescribeVpcBlockPublicAccessExclusions` | — | none | control |
 | `DescribeVpcBlockPublicAccessOptions` | L0 | — | `ec2:DescribeVpcBlockPublicAccessOptions` | — | none | control |
@@ -2040,7 +2042,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `DetachInternetGateway` | L2 | ✔ | `ec2:DetachInternetGateway` | custom | none | control |
 | `DetachNetworkInterface` | L0 | — | `ec2:DetachNetworkInterface` | — | none | control |
 | `DetachVerifiedAccessTrustProvider` | L0 | — | `ec2:DetachVerifiedAccessTrustProvider` | — | none | control |
-| `DetachVolume` | L0 | — | `ec2:DetachVolume` | — | none | control |
+| `DetachVolume` | L2 | ✔ | `ec2:DetachVolume` | custom | none | control |
 | `DetachVpnGateway` | L0 | — | `ec2:DetachVpnGateway` | — | none | control |
 | `DisableAddressTransfer` | L0 | — | `ec2:DisableAddressTransfer` | — | none | control |
 | `DisableAllowedImagesSettings` | L0 | — | `ec2:DisableAllowedImagesSettings` | — | none | control |
@@ -2206,7 +2208,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `ImportClientVpnClientCertificateRevocationList` | L0 | — | `ec2:ImportClientVpnClientCertificateRevocationList` | — | none | control |
 | `ImportImage` | L0 | — | `ec2:ImportImage` | — | none | control |
 | `ImportInstance` | L0 | — | `ec2:ImportInstance` | — | none | control |
-| `ImportKeyPair` | L0 | — | `ec2:ImportKeyPair` | — | none | control |
+| `ImportKeyPair` | L2 | ✔ | `ec2:ImportKeyPair` | custom | none | control |
 | `ImportSnapshot` | L0 | — | `ec2:ImportSnapshot` | — | none | control |
 | `ImportVolume` | L0 | — | `ec2:ImportVolume` | — | none | control |
 | `ListImagesInRecycleBin` | L0 | — | `ec2:ListImagesInRecycleBin` | — | none | control |
@@ -2286,7 +2288,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `ModifyVerifiedAccessInstance` | L0 | — | `ec2:ModifyVerifiedAccessInstance` | — | none | control |
 | `ModifyVerifiedAccessInstanceLoggingConfiguration` | L0 | — | `ec2:ModifyVerifiedAccessInstanceLoggingConfiguration` | — | none | control |
 | `ModifyVerifiedAccessTrustProvider` | L0 | — | `ec2:ModifyVerifiedAccessTrustProvider` | — | none | control |
-| `ModifyVolume` | L0 | — | `ec2:ModifyVolume` | — | none | control |
+| `ModifyVolume` | L2 | ✔ | `ec2:ModifyVolume` | custom | none | control |
 | `ModifyVolumeAttribute` | L0 | — | `ec2:ModifyVolumeAttribute` | — | none | control |
 | `ModifyVpcAttribute` | L2 | ✔ | `ec2:ModifyVpcAttribute` | custom | none | control |
 | `ModifyVpcBlockPublicAccessExclusion` | L0 | — | `ec2:ModifyVpcBlockPublicAccessExclusion` | — | none | control |
@@ -2785,7 +2787,7 @@ EventBridge — `mcle-svc-aws-events` — spec `specs/aws/api/events.json` (smit
 | `CreateArchive` | L0 | — | `events:CreateArchive` | — | none | control |
 | `CreateConnection` | L2 | ✔ | `events:CreateConnection` | custom | none | control |
 | `CreateEndpoint` | L0 | — | `events:CreateEndpoint` | — | none | control |
-| `CreateEventBus` | L0 | — | `events:CreateEventBus` | — | none | control |
+| `CreateEventBus` | L2 | ✔ | `events:CreateEventBus` | custom | none | control |
 | `CreatePartnerEventSource` | L0 | — | `events:CreatePartnerEventSource` | — | none | control |
 | `DeactivateEventSource` | L0 | — | `events:DeactivateEventSource` | — | none | control |
 | `DeauthorizeConnection` | L2 | ✔ | `events:DeauthorizeConnection` | custom | none | control |
@@ -2793,40 +2795,40 @@ EventBridge — `mcle-svc-aws-events` — spec `specs/aws/api/events.json` (smit
 | `DeleteArchive` | L0 | — | `events:DeleteArchive` | — | none | control |
 | `DeleteConnection` | L2 | ✔ | `events:DeleteConnection` | custom | none | control |
 | `DeleteEndpoint` | L0 | — | `events:DeleteEndpoint` | — | none | control |
-| `DeleteEventBus` | L0 | — | `events:DeleteEventBus` | — | none | control |
+| `DeleteEventBus` | L2 | ✔ | `events:DeleteEventBus` | custom | none | control |
 | `DeletePartnerEventSource` | L0 | — | `events:DeletePartnerEventSource` | — | none | control |
 | `DeleteRule` | L2 | ✔ | `events:DeleteRule` | rule:Delete | none | control |
 | `DescribeApiDestination` | L2 | ✔ | `events:DescribeApiDestination` | custom | none | control |
 | `DescribeArchive` | L0 | — | `events:DescribeArchive` | — | none | control |
 | `DescribeConnection` | L2 | ✔ | `events:DescribeConnection` | custom | none | control |
 | `DescribeEndpoint` | L0 | — | `events:DescribeEndpoint` | — | none | control |
-| `DescribeEventBus` | L0 | — | `events:DescribeEventBus` | — | none | control |
+| `DescribeEventBus` | L2 | ✔ | `events:DescribeEventBus` | custom | none | control |
 | `DescribeEventSource` | L0 | — | `events:DescribeEventSource` | — | none | control |
 | `DescribePartnerEventSource` | L0 | — | `events:DescribePartnerEventSource` | — | none | control |
 | `DescribeReplay` | L0 | — | `events:DescribeReplay` | — | none | control |
 | `DescribeRule` | L2 | ✔ | `events:DescribeRule` | rule:Read | none | control |
-| `DisableRule` | L0 | — | `events:DisableRule` | — | none | control |
-| `EnableRule` | L0 | — | `events:EnableRule` | — | none | control |
+| `DisableRule` | L2 | ✔ | `events:DisableRule` | custom | none | control |
+| `EnableRule` | L2 | ✔ | `events:EnableRule` | custom | none | control |
 | `InvokeApiDestination` | L2 | ✔ | `events:InvokeApiDestination` | custom | none | data |
 | `ListApiDestinations` | L2 | ✔ | `events:ListApiDestinations` | custom | none | control |
 | `ListArchives` | L0 | — | `events:ListArchives` | — | none | control |
 | `ListConnections` | L2 | ✔ | `events:ListConnections` | custom | none | control |
 | `ListEndpoints` | L0 | — | `events:ListEndpoints` | — | none | control |
-| `ListEventBuses` | L0 | — | `events:ListEventBuses` | — | none | control |
+| `ListEventBuses` | L2 | ✔ | `events:ListEventBuses` | custom | none | control |
 | `ListEventSources` | L0 | — | `events:ListEventSources` | — | none | control |
 | `ListPartnerEventSourceAccounts` | L0 | — | `events:ListPartnerEventSourceAccounts` | — | none | control |
 | `ListPartnerEventSources` | L0 | — | `events:ListPartnerEventSources` | — | none | control |
 | `ListReplays` | L0 | — | `events:ListReplays` | — | none | control |
-| `ListRuleNamesByTarget` | L0 | — | `events:ListRuleNamesByTarget` | — | none | control |
+| `ListRuleNamesByTarget` | L2 | ✔ | `events:ListRuleNamesByTarget` | custom | none | control |
 | `ListRules` | L2 | ✔ | `events:ListRules` | rule:List | none | control |
 | `ListTagsForResource` | L2 | ✔ | `events:ListTagsForResource` | rule:Read | none | control |
 | `ListTargetsByRule` | L2 | ✔ | `events:ListTargetsByRule` | rule:Read | none | control |
 | `PutEvents` | L2 | ✔ | `events:PutEvents` | custom | none | data |
 | `PutPartnerEvents` | L0 | — | `events:PutPartnerEvents` | — | none | control |
-| `PutPermission` | L0 | — | `events:PutPermission` | — | none | control |
+| `PutPermission` | L2 | ✔ | `events:PutPermission` | custom | none | control |
 | `PutRule` | L2 | ✔ | `events:PutRule` | rule:Upsert | none | control |
 | `PutTargets` | L2 | ✔ | `events:PutTargets` | rule:Update | none | control |
-| `RemovePermission` | L0 | — | `events:RemovePermission` | — | none | control |
+| `RemovePermission` | L2 | ✔ | `events:RemovePermission` | custom | none | control |
 | `RemoveTargets` | L2 | ✔ | `events:RemoveTargets` | rule:Update | none | control |
 | `StartReplay` | L0 | — | `events:StartReplay` | — | none | control |
 | `TagResource` | L2 | ✔ | `events:TagResource` | rule:Update | none | control |
@@ -2836,7 +2838,7 @@ EventBridge — `mcle-svc-aws-events` — spec `specs/aws/api/events.json` (smit
 | `UpdateArchive` | L0 | — | `events:UpdateArchive` | — | none | control |
 | `UpdateConnection` | L2 | ✔ | `events:UpdateConnection` | custom | none | control |
 | `UpdateEndpoint` | L0 | — | `events:UpdateEndpoint` | — | none | control |
-| `UpdateEventBus` | L0 | — | `events:UpdateEventBus` | — | none | control |
+| `UpdateEventBus` | L2 | ✔ | `events:UpdateEventBus` | custom | none | control |
 
 ### aws-executeapi
 
@@ -2923,15 +2925,15 @@ IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-mo
 | `CreatePolicy` | L2 | ✔ | `iam:CreatePolicy` | policy:Create | none | control |
 | `CreatePolicyVersion` | L2 | ✔ | `iam:CreatePolicyVersion` | custom | none | control |
 | `CreateRole` | L2 | ✔ | `iam:CreateRole` | role:Create | none | control |
-| `CreateSAMLProvider` | L0 | — | `iam:CreateSAMLProvider` | — | none | control |
+| `CreateSAMLProvider` | L2 | ✔ | `iam:CreateSAMLProvider` | custom | none | control |
 | `CreateServiceLinkedRole` | L2 | ✔ | `iam:CreateServiceLinkedRole` | custom | none | control |
 | `CreateServiceSpecificCredential` | L0 | — | `iam:CreateServiceSpecificCredential` | — | none | control |
 | `CreateUser` | L2 | ✔ | `iam:CreateUser` | user:Create | none | control |
-| `CreateVirtualMFADevice` | L0 | — | `iam:CreateVirtualMFADevice` | — | none | control |
+| `CreateVirtualMFADevice` | L2 | ✔ | `iam:CreateVirtualMFADevice` | custom | none | control |
 | `CreateWorkloadIdentityProvider` | L0 | — | `iam:CreateWorkloadIdentityProvider` | — | none | control |
 | `CreateWorkloadIdentityProviderOutboundSigner` | L0 | — | `iam:CreateWorkloadIdentityProviderOutboundSigner` | — | none | control |
 | `CreateWorkloadIdentityTemplate` | L0 | — | `iam:CreateWorkloadIdentityTemplate` | — | none | control |
-| `DeactivateMFADevice` | L0 | — | `iam:DeactivateMFADevice` | — | none | control |
+| `DeactivateMFADevice` | L2 | ✔ | `iam:DeactivateMFADevice` | custom | none | control |
 | `DeleteAccessKey` | L2 | ✔ | `iam:DeleteAccessKey` | custom | none | control |
 | `DeleteAccountAlias` | L2 | ✔ | `iam:DeleteAccountAlias` | custom | none | control |
 | `DeleteAccountPasswordPolicy` | L2 | ✔ | `iam:DeleteAccountPasswordPolicy` | custom | none | control |
@@ -2945,16 +2947,16 @@ IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-mo
 | `DeleteRole` | L2 | ✔ | `iam:DeleteRole` | role:Delete | none | control |
 | `DeleteRolePermissionsBoundary` | L2 | ✔ | `iam:DeleteRolePermissionsBoundary` | custom | none | control |
 | `DeleteRolePolicy` | L2 | ✔ | `iam:DeleteRolePolicy` | custom | none | control |
-| `DeleteSAMLProvider` | L0 | — | `iam:DeleteSAMLProvider` | — | none | control |
-| `DeleteSSHPublicKey` | L0 | — | `iam:DeleteSSHPublicKey` | — | none | control |
-| `DeleteServerCertificate` | L0 | — | `iam:DeleteServerCertificate` | — | none | control |
+| `DeleteSAMLProvider` | L2 | ✔ | `iam:DeleteSAMLProvider` | custom | none | control |
+| `DeleteSSHPublicKey` | L2 | ✔ | `iam:DeleteSSHPublicKey` | custom | none | control |
+| `DeleteServerCertificate` | L2 | ✔ | `iam:DeleteServerCertificate` | custom | none | control |
 | `DeleteServiceLinkedRole` | L2 | ✔ | `iam:DeleteServiceLinkedRole` | custom | none | control |
 | `DeleteServiceSpecificCredential` | L0 | — | `iam:DeleteServiceSpecificCredential` | — | none | control |
-| `DeleteSigningCertificate` | L0 | — | `iam:DeleteSigningCertificate` | — | none | control |
+| `DeleteSigningCertificate` | L2 | ✔ | `iam:DeleteSigningCertificate` | custom | none | control |
 | `DeleteUser` | L2 | ✔ | `iam:DeleteUser` | user:Delete | none | control |
 | `DeleteUserPermissionsBoundary` | L2 | ✔ | `iam:DeleteUserPermissionsBoundary` | custom | none | control |
 | `DeleteUserPolicy` | L2 | ✔ | `iam:DeleteUserPolicy` | custom | none | control |
-| `DeleteVirtualMFADevice` | L0 | — | `iam:DeleteVirtualMFADevice` | — | none | control |
+| `DeleteVirtualMFADevice` | L2 | ✔ | `iam:DeleteVirtualMFADevice` | custom | none | control |
 | `DeleteWorkloadIdentityProvider` | L0 | — | `iam:DeleteWorkloadIdentityProvider` | — | none | control |
 | `DeleteWorkloadIdentityProviderOutboundSigner` | L0 | — | `iam:DeleteWorkloadIdentityProviderOutboundSigner` | — | none | control |
 | `DeleteWorkloadIdentityProviderResourcePolicy` | L0 | — | `iam:DeleteWorkloadIdentityProviderResourcePolicy` | — | none | control |
@@ -2968,7 +2970,7 @@ IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-mo
 | `DisableOrganizationsRootSessions` | L0 | — | `iam:DisableOrganizationsRootSessions` | — | none | control |
 | `DisableOutboundWebIdentityFederation` | L0 | — | `iam:DisableOutboundWebIdentityFederation` | — | none | control |
 | `DisableWorkloadIdentityProviderOutboundSigner` | L0 | — | `iam:DisableWorkloadIdentityProviderOutboundSigner` | — | none | control |
-| `EnableMFADevice` | L0 | — | `iam:EnableMFADevice` | — | none | control |
+| `EnableMFADevice` | L2 | ✔ | `iam:EnableMFADevice` | custom | none | control |
 | `EnableOrganizationLevelResources` | L0 | — | `iam:EnableOrganizationLevelResources` | — | none | control |
 | `EnableOrganizationsRootCredentialsManagement` | L0 | — | `iam:EnableOrganizationsRootCredentialsManagement` | — | none | control |
 | `EnableOrganizationsRootSessions` | L0 | — | `iam:EnableOrganizationsRootSessions` | — | none | control |
@@ -2991,7 +2993,7 @@ IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-mo
 | `GetHumanReadableSummary` | L0 | — | `iam:GetHumanReadableSummary` | — | none | control |
 | `GetInstanceProfile` | L2 | ✔ | `iam:GetInstanceProfile` | custom | none | control |
 | `GetLoginProfile` | L2 | ✔ | `iam:GetLoginProfile` | custom | none | control |
-| `GetMFADevice` | L0 | — | `iam:GetMFADevice` | — | none | control |
+| `GetMFADevice` | L2 | ✔ | `iam:GetMFADevice` | custom | none | control |
 | `GetOpenIDConnectProvider` | L2 | ✔ | `iam:GetOpenIDConnectProvider` | oidc_provider:Read | none | control |
 | `GetOrganizationsAccessReport` | L0 | — | `iam:GetOrganizationsAccessReport` | — | none | control |
 | `GetOutboundWebIdentityFederationInfo` | L0 | — | `iam:GetOutboundWebIdentityFederationInfo` | — | none | control |
@@ -3000,9 +3002,9 @@ IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-mo
 | `GetRole` | L2 | ✔ | `iam:GetRole` | role:Read | none | control |
 | `GetRolePolicy` | L2 | ✔ | `iam:GetRolePolicy` | custom | none | control |
 | `GetRoleTemplateVersion` | L0 | — | `iam:GetRoleTemplateVersion` | — | none | control |
-| `GetSAMLProvider` | L0 | — | `iam:GetSAMLProvider` | — | none | control |
-| `GetSSHPublicKey` | L0 | — | `iam:GetSSHPublicKey` | — | none | control |
-| `GetServerCertificate` | L0 | — | `iam:GetServerCertificate` | — | none | control |
+| `GetSAMLProvider` | L2 | ✔ | `iam:GetSAMLProvider` | custom | none | control |
+| `GetSSHPublicKey` | L2 | ✔ | `iam:GetSSHPublicKey` | custom | none | control |
+| `GetServerCertificate` | L2 | ✔ | `iam:GetServerCertificate` | custom | none | control |
 | `GetServiceLastAccessedDetails` | L0 | — | `iam:GetServiceLastAccessedDetails` | — | none | control |
 | `GetServiceLastAccessedDetailsWithEntities` | L0 | — | `iam:GetServiceLastAccessedDetailsWithEntities` | — | none | control |
 | `GetServiceLinkedRoleDeletionStatus` | L2 | ✔ | `iam:GetServiceLinkedRoleDeletionStatus` | custom | none | control |
@@ -3026,7 +3028,7 @@ IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-mo
 | `ListInstanceProfileTags` | L2 | ✔ | `iam:ListInstanceProfileTags` | custom | none | control |
 | `ListInstanceProfiles` | L2 | ✔ | `iam:ListInstanceProfiles` | instance_profile:List | none | control |
 | `ListInstanceProfilesForRole` | L2 | ✔ | `iam:ListInstanceProfilesForRole` | custom | none | control |
-| `ListMFADeviceTags` | L0 | — | `iam:ListMFADeviceTags` | — | none | control |
+| `ListMFADeviceTags` | L2 | ✔ | `iam:ListMFADeviceTags` | custom | none | control |
 | `ListMFADevices` | L2 | ✔ | `iam:ListMFADevices` | custom | none | control |
 | `ListOpenIDConnectProviderTags` | L2 | ✔ | `iam:ListOpenIDConnectProviderTags` | oidc_provider:Read | none | control |
 | `ListOpenIDConnectProviders` | L2 | ✔ | `iam:ListOpenIDConnectProviders` | oidc_provider:List | none | control |
@@ -3038,17 +3040,17 @@ IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-mo
 | `ListRolePolicies` | L2 | ✔ | `iam:ListRolePolicies` | custom | none | control |
 | `ListRoleTags` | L2 | ✔ | `iam:ListRoleTags` | custom | none | control |
 | `ListRoles` | L2 | ✔ | `iam:ListRoles` | role:List | none | control |
-| `ListSAMLProviderTags` | L0 | — | `iam:ListSAMLProviderTags` | — | none | control |
-| `ListSAMLProviders` | L0 | — | `iam:ListSAMLProviders` | — | none | control |
+| `ListSAMLProviderTags` | L2 | ✔ | `iam:ListSAMLProviderTags` | custom | none | control |
+| `ListSAMLProviders` | L2 | ✔ | `iam:ListSAMLProviders` | custom | none | control |
 | `ListSSHPublicKeys` | L2 | ✔ | `iam:ListSSHPublicKeys` | custom | none | control |
-| `ListServerCertificateTags` | L0 | — | `iam:ListServerCertificateTags` | — | none | control |
-| `ListServerCertificates` | L0 | — | `iam:ListServerCertificates` | — | none | control |
+| `ListServerCertificateTags` | L2 | ✔ | `iam:ListServerCertificateTags` | custom | none | control |
+| `ListServerCertificates` | L2 | ✔ | `iam:ListServerCertificates` | custom | none | control |
 | `ListServiceSpecificCredentials` | L2 | ✔ | `iam:ListServiceSpecificCredentials` | custom | none | control |
 | `ListSigningCertificates` | L2 | ✔ | `iam:ListSigningCertificates` | custom | none | control |
 | `ListUserPolicies` | L2 | ✔ | `iam:ListUserPolicies` | custom | none | control |
 | `ListUserTags` | L2 | ✔ | `iam:ListUserTags` | custom | none | control |
 | `ListUsers` | L2 | ✔ | `iam:ListUsers` | user:List | none | control |
-| `ListVirtualMFADevices` | L1 | ✔ | `iam:ListVirtualMFADevices` | custom | none | control |
+| `ListVirtualMFADevices` | L2 | ✔ | `iam:ListVirtualMFADevices` | custom | none | control |
 | `ListWorkloadIdentityProviderOutboundSigners` | L0 | — | `iam:ListWorkloadIdentityProviderOutboundSigners` | — | none | control |
 | `ListWorkloadIdentityProviderTags` | L0 | — | `iam:ListWorkloadIdentityProviderTags` | — | none | control |
 | `ListWorkloadIdentityProviders` | L0 | — | `iam:ListWorkloadIdentityProviders` | — | none | control |
@@ -3068,29 +3070,29 @@ IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-mo
 | `RemoveRoleFromInstanceProfile` | L2 | ✔ | `iam:RemoveRoleFromInstanceProfile` | custom | none | control |
 | `RemoveUserFromGroup` | L2 | ✔ | `iam:RemoveUserFromGroup` | custom | none | control |
 | `ResetServiceSpecificCredential` | L0 | — | `iam:ResetServiceSpecificCredential` | — | none | control |
-| `ResyncMFADevice` | L0 | — | `iam:ResyncMFADevice` | — | none | control |
+| `ResyncMFADevice` | L2 | ✔ | `iam:ResyncMFADevice` | custom | none | control |
 | `SendDelegationToken` | L0 | — | `iam:SendDelegationToken` | — | none | control |
 | `SetDefaultPolicyVersion` | L2 | ✔ | `iam:SetDefaultPolicyVersion` | custom | none | control |
 | `SetSecurityTokenServicePreferences` | L2 | ✔ | `iam:SetSecurityTokenServicePreferences` | custom | none | control |
 | `SimulateCustomPolicy` | L2 | ✔ | `iam:SimulateCustomPolicy` | custom | none | control |
 | `SimulatePrincipalPolicy` | L2 | ✔ | `iam:SimulatePrincipalPolicy` | custom | none | control |
 | `TagInstanceProfile` | L2 | ✔ | `iam:TagInstanceProfile` | custom | none | control |
-| `TagMFADevice` | L0 | — | `iam:TagMFADevice` | — | none | control |
+| `TagMFADevice` | L2 | ✔ | `iam:TagMFADevice` | custom | none | control |
 | `TagOpenIDConnectProvider` | L2 | ✔ | `iam:TagOpenIDConnectProvider` | custom | none | control |
 | `TagPolicy` | L2 | ✔ | `iam:TagPolicy` | custom | none | control |
 | `TagRole` | L2 | ✔ | `iam:TagRole` | custom | none | control |
-| `TagSAMLProvider` | L0 | — | `iam:TagSAMLProvider` | — | none | control |
-| `TagServerCertificate` | L0 | — | `iam:TagServerCertificate` | — | none | control |
+| `TagSAMLProvider` | L2 | ✔ | `iam:TagSAMLProvider` | custom | none | control |
+| `TagServerCertificate` | L2 | ✔ | `iam:TagServerCertificate` | custom | none | control |
 | `TagUser` | L2 | ✔ | `iam:TagUser` | custom | none | control |
 | `TagWorkloadIdentityProvider` | L0 | — | `iam:TagWorkloadIdentityProvider` | — | none | control |
 | `TagWorkloadIdentityTemplate` | L0 | — | `iam:TagWorkloadIdentityTemplate` | — | none | control |
 | `UntagInstanceProfile` | L2 | ✔ | `iam:UntagInstanceProfile` | custom | none | control |
-| `UntagMFADevice` | L0 | — | `iam:UntagMFADevice` | — | none | control |
+| `UntagMFADevice` | L2 | ✔ | `iam:UntagMFADevice` | custom | none | control |
 | `UntagOpenIDConnectProvider` | L2 | ✔ | `iam:UntagOpenIDConnectProvider` | custom | none | control |
 | `UntagPolicy` | L2 | ✔ | `iam:UntagPolicy` | custom | none | control |
 | `UntagRole` | L2 | ✔ | `iam:UntagRole` | custom | none | control |
-| `UntagSAMLProvider` | L0 | — | `iam:UntagSAMLProvider` | — | none | control |
-| `UntagServerCertificate` | L0 | — | `iam:UntagServerCertificate` | — | none | control |
+| `UntagSAMLProvider` | L2 | ✔ | `iam:UntagSAMLProvider` | custom | none | control |
+| `UntagServerCertificate` | L2 | ✔ | `iam:UntagServerCertificate` | custom | none | control |
 | `UntagUser` | L2 | ✔ | `iam:UntagUser` | custom | none | control |
 | `UntagWorkloadIdentityProvider` | L0 | — | `iam:UntagWorkloadIdentityProvider` | — | none | control |
 | `UntagWorkloadIdentityTemplate` | L0 | — | `iam:UntagWorkloadIdentityTemplate` | — | none | control |
@@ -3104,16 +3106,16 @@ IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-mo
 | `UpdateOpenIDConnectProviderThumbprint` | L2 | ✔ | `iam:UpdateOpenIDConnectProviderThumbprint` | custom | none | control |
 | `UpdateRole` | L2 | ✔ | `iam:UpdateRole` | role:Update | none | control |
 | `UpdateRoleDescription` | L2 | ✔ | `iam:UpdateRoleDescription` | custom | none | control |
-| `UpdateSAMLProvider` | L0 | — | `iam:UpdateSAMLProvider` | — | none | control |
-| `UpdateSSHPublicKey` | L0 | — | `iam:UpdateSSHPublicKey` | — | none | control |
-| `UpdateServerCertificate` | L0 | — | `iam:UpdateServerCertificate` | — | none | control |
+| `UpdateSAMLProvider` | L2 | ✔ | `iam:UpdateSAMLProvider` | custom | none | control |
+| `UpdateSSHPublicKey` | L2 | ✔ | `iam:UpdateSSHPublicKey` | custom | none | control |
+| `UpdateServerCertificate` | L2 | ✔ | `iam:UpdateServerCertificate` | custom | none | control |
 | `UpdateServiceSpecificCredential` | L0 | — | `iam:UpdateServiceSpecificCredential` | — | none | control |
-| `UpdateSigningCertificate` | L0 | — | `iam:UpdateSigningCertificate` | — | none | control |
+| `UpdateSigningCertificate` | L2 | ✔ | `iam:UpdateSigningCertificate` | custom | none | control |
 | `UpdateUser` | L2 | ✔ | `iam:UpdateUser` | custom | none | control |
 | `UpdateWorkloadIdentityProviderOutboundSigner` | L0 | — | `iam:UpdateWorkloadIdentityProviderOutboundSigner` | — | none | control |
-| `UploadSSHPublicKey` | L0 | — | `iam:UploadSSHPublicKey` | — | none | control |
-| `UploadServerCertificate` | L0 | — | `iam:UploadServerCertificate` | — | none | control |
-| `UploadSigningCertificate` | L0 | — | `iam:UploadSigningCertificate` | — | none | control |
+| `UploadSSHPublicKey` | L2 | ✔ | `iam:UploadSSHPublicKey` | custom | none | control |
+| `UploadServerCertificate` | L2 | ✔ | `iam:UploadServerCertificate` | custom | none | control |
+| `UploadSigningCertificate` | L2 | ✔ | `iam:UploadSigningCertificate` | custom | none | control |
 
 ### aws-imds
 
@@ -4140,7 +4142,7 @@ S3 — `mcle-svc-aws-s3` — spec `specs/aws/api/s3.json` (smithy, aws/api-model
 | `CompleteMultipartUpload` | L2 | ✔ | `s3:PutObject` | custom | none | data |
 | `CopyObject` | L2 | ✔ | `s3:CopyObject` | custom | none | data |
 | `CreateBucket` | L2 | ✔ | `s3:CreateBucket` | bucket:Create | none | control |
-| `CreateBucketMetadataConfiguration` | L0 | — | `s3:CreateBucketMetadataConfiguration` | — | none | control |
+| `CreateBucketMetadataConfiguration` | L1 | ✔ | `s3:CreateBucketMetadataTableConfiguration` | custom | none | control |
 | `CreateBucketMetadataTableConfiguration` | L0 | — | `s3:CreateBucketMetadataTableConfiguration` | — | none | control |
 | `CreateMultipartUpload` | L2 | ✔ | `s3:PutObject` | custom | none | data |
 | `CreateSession` | L0 | — | `s3:CreateSession` | — | none | control |
@@ -4151,7 +4153,7 @@ S3 — `mcle-svc-aws-s3` — spec `specs/aws/api/s3.json` (smithy, aws/api-model
 | `DeleteBucketIntelligentTieringConfiguration` | L2 | ✔ | `s3:PutIntelligentTieringConfiguration` | custom | none | control |
 | `DeleteBucketInventoryConfiguration` | L2 | ✔ | `s3:PutInventoryConfiguration` | custom | none | control |
 | `DeleteBucketLifecycle` | L2 | ✔ | `s3:PutLifecycleConfiguration` | bucket:Update | none | control |
-| `DeleteBucketMetadataConfiguration` | L0 | — | `s3:DeleteBucketMetadataConfiguration` | — | none | control |
+| `DeleteBucketMetadataConfiguration` | L1 | ✔ | `s3:DeleteBucketMetadataTableConfiguration` | custom | none | control |
 | `DeleteBucketMetadataTableConfiguration` | L0 | — | `s3:DeleteBucketMetadataTableConfiguration` | — | none | control |
 | `DeleteBucketMetricsConfiguration` | L2 | ✔ | `s3:PutMetricsConfiguration` | custom | none | control |
 | `DeleteBucketOwnershipControls` | L2 | ✔ | `s3:PutBucketOwnershipControls` | bucket:Update | none | control |
@@ -4164,7 +4166,7 @@ S3 — `mcle-svc-aws-s3` — spec `specs/aws/api/s3.json` (smithy, aws/api-model
 | `DeleteObjectTagging` | L2 | ✔ | `s3:DeleteObjectTagging` | custom | none | data |
 | `DeleteObjects` | L2 | ✔ | `s3:DeleteObject` | custom | none | data |
 | `DeletePublicAccessBlock` | L2 | ✔ | `s3:PutBucketPublicAccessBlock` | bucket:Update | none | control |
-| `GetBucketAbac` | L0 | — | `s3:GetBucketAbac` | — | none | control |
+| `GetBucketAbac` | L2 | ✔ | `s3:GetBucketAbac` | custom | none | control |
 | `GetBucketAccelerateConfiguration` | L2 | ✔ | `s3:GetAccelerateConfiguration` | bucket:Read | none | control |
 | `GetBucketAcl` | L2 | ✔ | `s3:GetBucketAcl` | bucket:Read | none | control |
 | `GetBucketAnalyticsConfiguration` | L2 | ✔ | `s3:GetAnalyticsConfiguration` | custom | none | control |
@@ -4176,7 +4178,7 @@ S3 — `mcle-svc-aws-s3` — spec `specs/aws/api/s3.json` (smithy, aws/api-model
 | `GetBucketLifecycleConfiguration` | L2 | ✔ | `s3:GetLifecycleConfiguration` | bucket:Read | none | control |
 | `GetBucketLocation` | L2 | ✔ | `s3:GetBucketLocation` | bucket:Read | none | control |
 | `GetBucketLogging` | L2 | ✔ | `s3:GetBucketLogging` | bucket:Read | none | control |
-| `GetBucketMetadataConfiguration` | L0 | — | `s3:GetBucketMetadataConfiguration` | — | none | control |
+| `GetBucketMetadataConfiguration` | L1 | ✔ | `s3:GetBucketMetadataTableConfiguration` | custom | none | control |
 | `GetBucketMetadataTableConfiguration` | L0 | — | `s3:GetBucketMetadataTableConfiguration` | — | none | control |
 | `GetBucketMetricsConfiguration` | L2 | ✔ | `s3:GetMetricsConfiguration` | custom | none | control |
 | `GetBucketNotificationConfiguration` | L2 | ✔ | `s3:GetBucketNotification` | bucket:Read | none | control |
@@ -4213,7 +4215,7 @@ S3 — `mcle-svc-aws-s3` — spec `specs/aws/api/s3.json` (smithy, aws/api-model
 | `ListObjects` | L2 | ✔ | `s3:ListBucket` | custom | none | data |
 | `ListObjectsV2` | L2 | ✔ | `s3:ListBucket` | custom | none | data |
 | `ListParts` | L2 | ✔ | `s3:ListMultipartUploadParts` | custom | none | data |
-| `PutBucketAbac` | L0 | — | `s3:PutBucketAbac` | — | none | control |
+| `PutBucketAbac` | L2 | ✔ | `s3:PutBucketAbac` | custom | none | control |
 | `PutBucketAccelerateConfiguration` | L2 | ✔ | `s3:PutAccelerateConfiguration` | bucket:Update | none | control |
 | `PutBucketAcl` | L2 | ✔ | `s3:PutBucketAcl` | bucket:Update | none | control |
 | `PutBucketAnalyticsConfiguration` | L2 | ✔ | `s3:PutAnalyticsConfiguration` | custom | none | control |
@@ -4244,9 +4246,9 @@ S3 — `mcle-svc-aws-s3` — spec `specs/aws/api/s3.json` (smithy, aws/api-model
 | `RenameObject` | L0 | — | `s3:RenameObject` | — | none | control |
 | `RestoreObject` | L0 | — | `s3:RestoreObject` | — | none | control |
 | `SelectObjectContent` | L0 | — | `s3:SelectObjectContent` | — | none | control |
-| `UpdateBucketMetadataAnnotationTableConfiguration` | L0 | — | `s3:UpdateBucketMetadataAnnotationTableConfiguration` | — | none | control |
-| `UpdateBucketMetadataInventoryTableConfiguration` | L0 | — | `s3:UpdateBucketMetadataInventoryTableConfiguration` | — | none | control |
-| `UpdateBucketMetadataJournalTableConfiguration` | L0 | — | `s3:UpdateBucketMetadataJournalTableConfiguration` | — | none | control |
+| `UpdateBucketMetadataAnnotationTableConfiguration` | L1 | ✔ | `s3:UpdateBucketMetadataAnnotationTableConfiguration` | custom | none | control |
+| `UpdateBucketMetadataInventoryTableConfiguration` | L1 | ✔ | `s3:UpdateBucketMetadataInventoryTableConfiguration` | custom | none | control |
+| `UpdateBucketMetadataJournalTableConfiguration` | L1 | ✔ | `s3:UpdateBucketMetadataJournalTableConfiguration` | custom | none | control |
 | `UpdateObjectEncryption` | L0 | — | `s3:UpdateObjectEncryption` | — | none | control |
 | `UploadPart` | L2 | ✔ | `s3:PutObject` | custom | none | data |
 | `UploadPartCopy` | L2 | ✔ | `s3:UploadPartCopy` | custom | none | data |
@@ -6381,6 +6383,8 @@ Key Vault secrets, keys and certificate contacts (data plane) — `mcle-svc-azur
 | `UpdateCertificateIssuer` | L0 | — | `Microsoft.KeyVault/vaults/certificatecas/write` | custom | none | data |
 | `UpdateCertificateOperation` | L0 | — | `Microsoft.KeyVault/vaults/certificates/write` | custom | none | data |
 | `UpdateCertificatePolicy` | L0 | — | `Microsoft.KeyVault/vaults/certificates/write` | custom | none | data |
+| `UpdateCurrentKey` | L2 | ✔ | `Microsoft.KeyVault/vaults/keys/update/action` | custom | none | data |
+| `UpdateCurrentSecret` | L2 | ✔ | `Microsoft.KeyVault/vaults/secrets/writeMetadata/action` | custom | none | data |
 | `UpdateKey` | L2 | ✔ | `Microsoft.KeyVault/vaults/keys/update/action` | custom | none | data |
 | `UpdateKeyRotationPolicy` | L2 | ✔ | `Microsoft.KeyVault/vaults/keys/rotationPolicy/write` | custom | none | data |
 | `UpdateSecret` | L2 | ✔ | `Microsoft.KeyVault/vaults/secrets/writeMetadata/action` | custom | none | data |
@@ -10018,6 +10022,8 @@ OAuth 2.0 token endpoint — `mcle-svc-gcp-oauth2` — spec `specs/gcp/api/oauth
 | `token` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 | `tokeninfo` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 | `tokeninfoPost` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+| `tokeninfoV2` | L1 | ✔ | `none:unauthenticated` | custom | none | control |
+| `tokeninfoV2Post` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 | `userinfo` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 
 ### gcp-parametermanager
@@ -10706,7 +10712,7 @@ Cloud Storage — `mcle-svc-gcp-storage` — spec `specs/gcp/api/storage.v1.json
 | `objects.getIamPolicy` | L0 | — | `storage.objects.getIamPolicy` | — | none | control |
 | `objects.insert` | L2 | ✔ | `storage.objects.create` | custom | none | data |
 | `objects.insert.media` | L2 | ✔ | `storage.objects.create` | custom | none | data |
-| `objects.insert.resumable` | L2 | ✔ | `storage.objects.create` | custom | none | data |
+| `objects.insert.resumable` | L2 | ✔ | `none:uploadSession` | custom | none | data |
 | `objects.list` | L2 | ✔ | `storage.objects.list` | custom | none | data |
 | `objects.move` | L0 | — | `storage.objects.move` | — | none | control |
 | `objects.patch` | L2 | ✔ | `storage.objects.update` | custom | none | data |
@@ -10861,6 +10867,24 @@ Context Based Restrictions — `mcle-svc-ibm-cbr` — spec `specs/ibm/api/cbr.js
 | `replace_rule` | L2 | ✔ | `context-based-restrictions.policy.update` | custom | none | control |
 | `replace_zone` | L2 | ✔ | `context-based-restrictions.zone.update` | custom | none | control |
 
+### ibm-cis
+
+Internet Services — `mcle-svc-ibm-cis` — spec `specs/ibm/api/cis.json` (openapi, MCLE-authored excerpt (IBM Cloud Internet Services API) @ 1), protocol `ibmRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `create_dns_record` | L2 | ✔ | `internet-svcs.zones.update` | custom | none | control |
+| `create_zone` | L2 | ✔ | `internet-svcs.zones.manage` | custom | none | control |
+| `delete_dns_record` | L2 | ✔ | `internet-svcs.zones.update` | custom | none | control |
+| `delete_zone` | L2 | ✔ | `internet-svcs.zones.manage` | custom | none | control |
+| `get_dns_record` | L2 | ✔ | `internet-svcs.zones.read` | custom | none | control |
+| `get_zone` | L2 | ✔ | `internet-svcs.zones.read` | custom | none | control |
+| `list_all_dns_records` | L2 | ✔ | `internet-svcs.zones.read` | custom | none | control |
+| `list_zones` | L2 | ✔ | `internet-svcs.zones.read` | custom | none | control |
+| `update_dns_record` | L2 | ✔ | `internet-svcs.zones.update` | custom | none | control |
+| `update_zone` | L2 | ✔ | `internet-svcs.zones.update` | custom | none | control |
+| `zone_activation_check` | L2 | ✔ | `internet-svcs.zones.update` | custom | none | control |
+
 ### ibm-cloudant
 
 Cloudant — `mcle-svc-ibm-cloudant` — spec `specs/ibm/api/cloudant.json` (openapi, MCLE-authored excerpt (IBM Cloudant API) @ 1), protocol `ibmRest`
@@ -10906,9 +10930,11 @@ Cloud Databases — `mcle-svc-ibm-clouddatabases` — spec `specs/ibm/api/cloudd
 | `get_allowlist` | L2 | ✔ | `databases.allowlist.read` | custom | none | control |
 | `get_autoscaling_conditions` | L2 | ✔ | `databases.autoscaling.read` | custom | none | control |
 | `get_backup_info` | L2 | ✔ | `databases.backups.read` | custom | none | control |
+| `get_configuration_schema` | L1 | ✔ | `databases.deployment.read` | custom | none | control |
 | `get_connection` | L2 | ✔ | `databases.connection.read` | custom | none | control |
 | `get_default_scaling_groups` | L2 | ✔ | `databases.groups.read` | custom | none | control |
 | `get_deployment_info` | L2 | ✔ | `databases.deployment.read` | custom | none | control |
+| `get_deployment_v4` | L1 | ✔ | `databases.deployment.read` | custom | none | control |
 | `get_pitr_data` | L2 | ✔ | `databases.deployment.read` | custom | none | control |
 | `get_task` | L2 | ✔ | `databases.tasks.read` | custom | none | control |
 | `list_deployables` | L2 | ✔ | `databases.deployables.read` | custom | none | control |
@@ -10990,13 +11016,27 @@ Kubernetes Service — `mcle-svc-ibm-containers` — spec `specs/ibm/api/contain
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `create_cluster` | L1 | ✔ | `containers-kubernetes.cluster.create` | custom | none | control |
-| `get_cluster` | L1 | ✔ | `containers-kubernetes.cluster.read` | custom | none | control |
-| `get_kubeconfig` | L1 | ✔ | `containers-kubernetes.cluster.operate` | custom | none | control |
+| `add_worker_pool_zone` | L2 | ✔ | `containers-kubernetes.cluster.update` | custom | none | control |
+| `create_cluster` | L2 | ✔ | `containers-kubernetes.cluster.create` | custom | none | control |
+| `create_worker_pool` | L2 | ✔ | `containers-kubernetes.cluster.update` | custom | none | control |
+| `delete_worker_pool` | L2 | ✔ | `containers-kubernetes.cluster.update` | custom | none | control |
+| `get_cluster` | L2 | ✔ | `containers-kubernetes.cluster.read` | custom | none | control |
+| `get_kubeconfig` | L2 | ✔ | `containers-kubernetes.cluster.operate` | custom | none | control |
 | `get_rbac_status` | L1 | ✔ | `containers-kubernetes.cluster.read` | custom | none | control |
-| `get_vpc_cluster` | L1 | ✔ | `containers-kubernetes.cluster.read` | custom | none | control |
-| `list_clusters` | L1 | ✔ | `containers-kubernetes.cluster.read` | custom | none | control |
-| `remove_cluster` | L1 | ✔ | `containers-kubernetes.cluster.delete` | custom | none | control |
+| `get_vpc_cluster` | L2 | ✔ | `containers-kubernetes.cluster.read` | custom | none | control |
+| `get_worker` | L2 | ✔ | `containers-kubernetes.cluster.read` | custom | none | control |
+| `get_worker_pool` | L2 | ✔ | `containers-kubernetes.cluster.read` | custom | none | control |
+| `list_cluster_albs` | L2 | ✔ | `containers-kubernetes.cluster.read` | custom | none | control |
+| `list_clusters` | L2 | ✔ | `containers-kubernetes.cluster.read` | custom | none | control |
+| `list_worker_pools` | L1 | ✔ | `containers-kubernetes.cluster.read` | custom | none | control |
+| `list_workers` | L2 | ✔ | `containers-kubernetes.cluster.read` | custom | none | control |
+| `patch_worker_pool` | L2 | ✔ | `containers-kubernetes.cluster.update` | custom | none | control |
+| `remove_cluster` | L2 | ✔ | `containers-kubernetes.cluster.delete` | custom | none | control |
+| `remove_worker_pool_zone` | L2 | ✔ | `containers-kubernetes.cluster.update` | custom | none | control |
+| `resize_worker_pool` | L2 | ✔ | `containers-kubernetes.cluster.update` | custom | none | control |
+| `set_worker_pool_labels` | L2 | ✔ | `containers-kubernetes.cluster.update` | custom | none | control |
+| `set_worker_pool_operating_system` | L1 | ✔ | `containers-kubernetes.cluster.update` | custom | none | control |
+| `set_worker_pool_taints` | L2 | ✔ | `containers-kubernetes.cluster.update` | custom | none | control |
 
 ### ibm-cos
 
@@ -11199,6 +11239,18 @@ Cloud Logs (ingestion and query) — `mcle-svc-ibm-logs` — spec `specs/ibm/api
 |---|---|---|---|---|---|---|
 | `IngestSingles` | L1 | ✔ | `logs.logs-data.write` | custom | none | data |
 | `Query` | L1 | ✔ | `logs.logs-data.read` | custom | none | data |
+
+### ibm-logs-router
+
+Logs Routing — `mcle-svc-ibm-logs-router` — spec `specs/ibm/api/logs-router.json` (openapi, MCLE-authored excerpt (IBM Cloud Logs Routing API v3) @ 3.0.0), protocol `ibmRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `create_target` | L1 | ✔ | `logs-router.target.create` | custom | none | control |
+| `delete_target` | L1 | ✔ | `logs-router.target.delete` | custom | none | control |
+| `get_target` | L1 | ✔ | `logs-router.target.read` | custom | none | control |
+| `list_targets` | L1 | ✔ | `logs-router.target.list` | custom | none | control |
+| `update_target` | L1 | ✔ | `logs-router.target.update` | custom | none | control |
 
 ### ibm-monitoring
 
@@ -11435,13 +11487,14 @@ watsonx.ai (inference) — `mcle-svc-ibm-watsonx` — spec `specs/ibm/api/watson
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `get_space` | L1 | ✔ | `pm-20.space.read` | custom | none | data |
-| `list_foundation_model_specs` | L1 | ✔ | `none:unauthenticated` | custom | none | data |
-| `text_chat` | L1 | ✔ | `pm-20.text.chat` | custom | none | data |
-| `text_chat_stream` | L1 | ✔ | `pm-20.text.chat` | custom | none | data |
-| `text_embeddings` | L1 | ✔ | `pm-20.text.embed` | custom | none | data |
-| `text_generation` | L1 | ✔ | `pm-20.text.generate` | custom | none | data |
-| `text_generation_stream` | L1 | ✔ | `pm-20.text.generate` | custom | none | data |
+| `get_project` | L2 | ✔ | `pm-20.project.read` | custom | none | data |
+| `get_space` | L2 | ✔ | `pm-20.space.read` | custom | none | data |
+| `list_foundation_model_specs` | L2 | ✔ | `none:unauthenticated` | custom | none | data |
+| `text_chat` | L2 | ✔ | `pm-20.text.chat` | custom | none | data |
+| `text_chat_stream` | L2 | ✔ | `pm-20.text.chat` | custom | none | data |
+| `text_embeddings` | L2 | ✔ | `pm-20.text.embed` | custom | none | data |
+| `text_generation` | L2 | ✔ | `pm-20.text.generate` | custom | none | data |
+| `text_generation_stream` | L2 | ✔ | `pm-20.text.generate` | custom | none | data |
 
 ### oci-apigateway
 

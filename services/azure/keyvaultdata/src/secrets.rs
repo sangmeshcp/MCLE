@@ -233,7 +233,7 @@ impl KeyVaultData {
                 }
                 view.secret(&name, &wire(v), true)
             }
-            "UpdateSecret" => {
+            "UpdateSecret" | "UpdateCurrentSecret" => {
                 let (rec, s) = self.live_secret(sb, vault, &name)?;
                 let v = Self::pick(&s, wanted).ok_or_else(|| not_found(&name, vault))?;
                 let mut meta = Map::new();

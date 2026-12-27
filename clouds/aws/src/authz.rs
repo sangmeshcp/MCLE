@@ -2,10 +2,11 @@
 //!
 //! Identity-based policies (managed, customer and the built-ins below, and inline policies of
 //! the calling IAM role or user, as stored by the `iam` service) and the resource policies of
-//! S3 buckets, SQS queues, SNS topics, KMS keys and Secrets Manager secrets. Explicit deny
+//! S3 buckets, SQS queues, SNS topics, KMS keys and Secrets Manager secrets, and the trust
+//! policies of IAM roles for `sts:AssumeRole`. Explicit deny
 //! wins, then any allow, else implicit deny; cross-account access needs the resource policy
 //! to allow it too. Supports wildcards, `NotAction`/`NotResource`/`NotPrincipal` and the
-//! common string/ARN/bool condition operators with `IfExists`.
+//! common string/ARN/bool/numeric condition operators with `IfExists`.
 //!
 //! Resources are matched as ARNs only (see `arn`). Where MCLE cannot tell which resource a
 //! request is about, or what a condition key holds or an operator means, nothing is allowed on
@@ -19,6 +20,11 @@ use mcle_sdk::{
 };
 use serde_json::Value;
 use std::collections::BTreeMap;
+
+/// Where `sts:AssumeRole` puts the MFA serial and code for this evaluator. The IAM layer does not
+/// keep `mcle:secret:` context.
+const MFA_SERIAL: &str = "mcle:secret:mfa-serial";
+const MFA_CODE: &str = "mcle:secret:mfa-code";
 
 pub struct AwsEvaluator {
     crud: CrudEngine,
@@ -159,11 +165,46 @@ fn known_key(key: &str) -> bool {
         "aws:principalarn",
         "aws:requestedregion",
         "aws:resourceaccount",
+        "aws:multifactorauthage",
+        "aws:multifactorauthpresent",
         "iam:passedtoservice",
+        "sts:externalid",
+        "sts:rolesessionname",
     ]
     .contains(&key.as_str())
         || key.starts_with("aws:principaltag/")
         || key.starts_with("aws:resourcetag/")
+        || key.starts_with("s3:buckettag/")
+}
+
+/// The values a condition compares with; policies may write numbers and booleans bare.
+fn wanted(v: &Value) -> Vec<String> {
+    let one = |v: &Value| match v {
+        Value::String(s) => Some(s.clone()),
+        Value::Bool(b) => Some(b.to_string()),
+        Value::Number(n) => Some(n.to_string()),
+        _ => None,
+    };
+    match v {
+        Value::Array(a) => a.iter().filter_map(one).collect(),
+        v => one(v).into_iter().collect(),
+    }
+}
+
+/// `None` when either side is not a number.
+fn numeric(op: &str, actual: &str, want: &[String]) -> Option<bool> {
+    let actual: f64 = actual.parse().ok()?;
+    let want: Vec<f64> = want.iter().map(|w| w.parse().ok()).collect::<Option<_>>()?;
+    let any = |f: &dyn Fn(f64) -> bool| want.iter().any(|&w| f(w));
+    Some(match op {
+        "NumericEquals" => any(&|w| actual == w),
+        "NumericNotEquals" => !any(&|w| actual == w),
+        "NumericLessThan" => any(&|w| actual < w),
+        "NumericLessThanEquals" => any(&|w| actual <= w),
+        "NumericGreaterThan" => any(&|w| actual > w),
+        "NumericGreaterThanEquals" => any(&|w| actual >= w),
+        _ => return None,
+    })
 }
 
 /// `None` when MCLE cannot judge the condition.
@@ -184,13 +225,17 @@ fn condition_holds(
         .iter()
         .find(|(k, _)| k.eq_ignore_ascii_case(key))
         .map(|(_, v)| v.as_str());
-    let want = strings(Some(expected));
+    let want = wanted(expected);
     let Some(actual) = actual else {
         if !known_key(key) {
             return None;
         }
-        return Some(if_exists || op.contains("Not") || op == "Null" && want.contains(&"true"));
+        let null = op == "Null" && want.iter().any(|w| w == "true");
+        return Some(if_exists || op.contains("Not") || null);
     };
+    if op.starts_with("Numeric") {
+        return numeric(op, actual, &want);
+    }
     let any = |f: &dyn Fn(&str) -> bool| want.iter().any(|w| f(w));
     Some(match op {
         "StringEquals" | "ArnEquals" => any(&|w| w == actual),
@@ -443,6 +488,21 @@ struct Target {
     tags: Vec<(String, String)>,
 }
 
+/// A bucket's tags, which count only while ABAC is enabled on it. They are kept as
+/// `PutBucketTagging` sent them (`TagSet.Tag`) or as a list (`TagSet`).
+fn bucket_abac_tags(bucket: &Value) -> Vec<(String, String)> {
+    if bucket["AbacStatus"] != "Enabled" {
+        return Vec::new();
+    }
+    let set = &bucket["Tagging"]["TagSet"];
+    match set.get("Tag").unwrap_or(set) {
+        one @ Value::Object(o) if o.contains_key("Key") => {
+            tag_pairs(Some(&Value::Array(vec![one.clone()])))
+        }
+        list => tag_pairs(Some(list)),
+    }
+}
+
 fn tag_pairs(v: Option<&Value>) -> Vec<(String, String)> {
     match v {
         Some(Value::Array(a)) => a
@@ -464,6 +524,37 @@ impl AwsEvaluator {
             .into_iter()
             .find(|r| r.body.get(field).and_then(Value::as_str) == Some(arn))
             .map(|r| r.body)
+    }
+
+    /// The role `sts:AssumeRole` names, with its trust policy as the resource policy.
+    fn role_trust(&self, sb: &SandboxId, resource: &str) -> Option<Target> {
+        let account = resource.strip_prefix("arn:aws:iam::")?.split(':').next()?;
+        let name = resource.split_once(":role/")?.1.rsplit('/').next()?;
+        let role = self.crud.get(sb, "role", &format!("{account}/{name}"))?;
+        let mut trust = role
+            .body
+            .get("AssumeRolePolicyDocument")
+            .and_then(parse_doc)
+            .unwrap_or_default();
+        // A trust policy names no resource: it is about its own role.
+        let statements = match trust.get_mut("Statement") {
+            Some(Value::Array(a)) => a.iter_mut().collect(),
+            Some(one) => vec![one],
+            None => vec![],
+        };
+        for s in statements {
+            if let Some(s) = s.as_object_mut() {
+                if !s.contains_key("NotResource") {
+                    s.insert("Resource".into(), Value::String("*".into()));
+                }
+            }
+        }
+        Some(Target {
+            arn: resource.to_string(),
+            account: account.to_string(),
+            policy: Some(trust),
+            tags: tag_pairs(role.body.get("Tags")),
+        })
     }
 
     /// Resolves the request's resource for services that keep resource policies.
@@ -490,7 +581,7 @@ impl AwsEvaluator {
                             .as_ref()
                             .and_then(|b| b.get("Policy"))
                             .and_then(parse_doc),
-                        tags: tag_pairs(body.as_ref().and_then(|b| b.get("Tags"))),
+                        tags: body.as_ref().map(bucket_abac_tags).unwrap_or_default(),
                     });
                 }
                 "sqs" => {
@@ -558,6 +649,7 @@ impl AwsEvaluator {
                         tags: tag_pairs(body.body.get("Tags")),
                     });
                 }
+                "sts" => return self.role_trust(sb, resource),
                 _ => return None,
             };
         let body = self.find(sb, ty, field, &arn);
@@ -833,6 +925,19 @@ impl AwsEvaluator {
                 matched: vec![],
             };
         }
+        // A user needs no permission for `GetSessionToken` with an access key, and no policy
+        // refuses it.
+        if req.action == "sts:GetSessionToken"
+            && req
+                .principal
+                .access_key
+                .as_deref()
+                .is_some_and(|k| crate::sessions::lookup(&self.host, k).is_none())
+        {
+            return Decision::Allow {
+                matched: vec!["no permission needed".into()],
+            };
+        }
         let arn = req.principal.id.as_str();
         let (account, region) = match &req.scope {
             Scope::Aws { account, region } => (account.clone(), region.clone()),
@@ -895,6 +1000,8 @@ impl AwsEvaluator {
                 .and_then(|r| crate::arn::resource_arn(&req.action, &req.scope, r))
         });
         let mut ctx = req.context.clone();
+        let serial = ctx.remove(MFA_SERIAL);
+        let code = ctx.remove(MFA_CODE);
         // A request's own `iam:PassRole` need names the service. The internal call that checks a
         // stack's role does not, and only CloudFormation makes it.
         if service == "iam" && req.action == "iam:PassRole" {
@@ -907,6 +1014,9 @@ impl AwsEvaluator {
             ctx.insert("aws:ResourceAccount".into(), t.account.clone());
             for (k, v) in &t.tags {
                 ctx.insert(format!("aws:ResourceTag/{k}"), v.clone());
+                if service == "s3" {
+                    ctx.insert(format!("s3:BucketTag/{k}"), v.clone());
+                }
             }
         }
 
@@ -937,6 +1047,15 @@ impl AwsEvaluator {
             };
         }
         if let Some(s) = &session {
+            // Only temporary credentials carry the MFA keys, as on AWS.
+            ctx.insert(
+                "aws:MultiFactorAuthPresent".into(),
+                s.mfa_at.is_some().to_string(),
+            );
+            if let Some(at) = s.mfa_at {
+                let age = self.host.clock.now().unix_timestamp() - at;
+                ctx.insert("aws:MultiFactorAuthAge".into(), age.max(0).to_string());
+            }
             for (k, v) in &s.tags {
                 ctx.insert(format!("aws:PrincipalTag/{k}"), v.clone());
             }
@@ -957,6 +1076,22 @@ impl AwsEvaluator {
                     kind: "session policy",
                     docs,
                 });
+            }
+        }
+
+        if let (Some(serial), Some(code)) = (serial, code) {
+            if req.action == "sts:AssumeRole"
+                && crate::mfa::accepts(
+                    &self.host,
+                    &sb,
+                    &account,
+                    &serial,
+                    &code,
+                    req.principal.claims["user_id"].as_str(),
+                )
+            {
+                ctx.insert("aws:MultiFactorAuthPresent".into(), "true".into());
+                ctx.insert("aws:MultiFactorAuthAge".into(), "0".into());
             }
         }
 
@@ -1062,6 +1197,48 @@ impl AwsEvaluator {
             };
         }
         let cross_account = target.account != account && !target.account.is_empty();
+        // Unlike other resource policies, a role's trust policy has to allow the caller even in
+        // the role's own account. Naming the caller's account leaves it to the caller's policies.
+        if action == "sts:AssumeRole" && service == "sts" && kind != "root" {
+            let names = |who: &str| {
+                let caller = Caller {
+                    arn: who,
+                    account: &account,
+                };
+                target.policy.as_ref().map_or((None, vec![]), |doc| {
+                    evaluate_resource_policy(
+                        &format!("{}#policy", target.arn),
+                        doc,
+                        &caller,
+                        action,
+                        resource.as_deref(),
+                        &ctx,
+                    )
+                })
+            };
+            // `arn` is the session's own, which a trust policy may name too.
+            let (deny, by_session) = names(arn);
+            if let Some(at) = deny {
+                return Decision::Deny {
+                    reason: "explicit deny in a resource-based policy".into(),
+                    matched: vec![at],
+                };
+            }
+            let direct = !allows.is_empty() || !by_session.is_empty();
+            if !direct && names(&root).1.is_empty() {
+                return Decision::Deny {
+                    reason: "the role's trust policy does not allow sts:AssumeRole".into(),
+                    matched: vec![format!("{}#policy", target.arn)],
+                };
+            }
+            let d = match identity {
+                Decision::Deny { .. } if direct && !cross_account => Decision::Allow {
+                    matched: vec![format!("{}#policy", target.arn)],
+                },
+                d => d,
+            };
+            return apply_limits(d, &limits, action, resource.as_deref(), &ctx);
+        }
         let d = match (identity, allows.is_empty(), cross_account) {
             (Decision::Allow { mut matched }, false, _) => {
                 matched.extend(allows);
@@ -1084,6 +1261,39 @@ impl AwsEvaluator {
 mod tests {
     use super::*;
     use serde_json::json;
+
+    #[test]
+    fn numeric_operators() {
+        let ctx = BTreeMap::from([("aws:MultiFactorAuthAge".to_string(), "60".to_string())]);
+        let holds = |op: &str, v: Value| condition_holds(op, "aws:MultiFactorAuthAge", &v, &ctx);
+        assert_eq!(holds("NumericEquals", json!(60)), Some(true));
+        assert_eq!(holds("NumericNotEquals", json!("60")), Some(false));
+        assert_eq!(holds("NumericLessThan", json!("60")), Some(false));
+        assert_eq!(holds("NumericLessThanEquals", json!(60)), Some(true));
+        assert_eq!(holds("NumericGreaterThan", json!(59.5)), Some(true));
+        assert_eq!(
+            holds("NumericGreaterThanEquals", json!([100, 60])),
+            Some(true)
+        );
+        assert_eq!(holds("NumericLessThanIfExists", json!("3600")), Some(true));
+        assert_eq!(holds("NumericLessThan", json!("soon")), None);
+
+        let none = BTreeMap::new();
+        let absent = |op: &str, key: &str| condition_holds(op, key, &json!(1), &none);
+        assert_eq!(
+            absent("NumericLessThan", "aws:MultiFactorAuthAge"),
+            Some(false)
+        );
+        assert_eq!(
+            absent("NumericLessThanIfExists", "aws:MultiFactorAuthAge"),
+            Some(true)
+        );
+        assert_eq!(
+            absent("NumericNotEquals", "aws:MultiFactorAuthAge"),
+            Some(true)
+        );
+        assert_eq!(absent("NumericLessThan", "s3:max-keys"), None);
+    }
 
     #[test]
     fn many_stars_take_milliseconds() {

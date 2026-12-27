@@ -56,6 +56,7 @@ choice is not obvious from the code or DESIGN.md, or when a `[VERIFY]` item is c
 | [0049](0049-mail.md) | Mail engine limits and behaviour |
 | [0050](0050-gcp-permission-names.md) | Google Cloud permission names |
 | [0051](0051-resource-scoped-access.md) | Resource-scoped access in AWS, Azure, OCI and IBM Cloud |
+| [0052](0052-workflows.md) | Workflow engine facades: where MCLE differs |
 | [0053](0053-declared-permissions.md) | Several permissions per operation: choices and what is not checked |
 | [0054](0054-user-identity.md) | End-user identity: what is not confirmed against live clouds |
 | [0055](0055-event-connectors.md) | Event connectors: time zones, shared calls, egress |
@@ -68,9 +69,16 @@ choice is not obvious from the code or DESIGN.md, or when a `[VERIFY]` item is c
 | [0062](0062-ibm-test-clients.md) | IBM's own clients as test dependencies |
 | [0063](0063-google-data-engines.md) | Bigtable, Spanner and BigQuery on emulators |
 | [0064](0064-function-containers.md) | Function containers: where RFC 0009 was departed from |
+| [0065](0065-container-workloads.md) | Container workloads |
+| [0066](0066-kubernetes.md) | Kubernetes clusters and the Azure Functions host |
 | [0067](0067-engine-databases.md) | OpenSearch, MemoryDB and Azure MySQL Flexible Server |
 | [0068](0068-reference-apps.md) | The reference apps, and the gaps they found |
 | [0069](0069-azure-aws-depth.md) | Azure and AWS depth: from stored to behaving |
 | [0070](0070-gcp-ibm-oci-depth.md) | Depth for Google Cloud, IBM Cloud and OCI |
 | [0071](0071-fidelity-evidence.md) | Fidelity report, budgets and provider acceptance tests |
 | [0072](0072-record-and-parity.md) | Record and parity: what is modelled, kept and counted as L3 |
+| [0073](0073-ibm-clients.md) | IBM Cloud clients for Kubernetes Service and watsonx.ai |
+| [0074](0074-aws-gaps-after-0071.md) | The AWS gaps left open after the fidelity runs |
+| [0075](0075-reach-proxy-parity-gcs.md) | `run --proxy`, parity scenarios for four clouds, the GCS XML API |
+| [0076](0076-gcp-identity-claims.md) | Google identity claims, project numbers and function catch-all routes |
+| [0077](0077-ibm-terraform-types.md) | The IBM Terraform types that had no fixture |

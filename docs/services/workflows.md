@@ -1,0 +1,36 @@
+# Workflows
+
+Step Functions state machines and Google Workflows run inside MCLE. Each task is an ordinary
+call to the emulator, made as the execution role or service account, so IAM modes, faults,
+`--strict` and the coverage report apply to it. The design is
+[RFC 0012](../../rfcs/0012-workflow-engine.md); where MCLE differs from the clouds is in
+[decision 0052](../decisions/0052-workflows.md).
+
+Waits and timeouts run on the MCLE clock. With `--clock fixed:...`,
+`POST /_mcle/clock/advance` moves them forward.
+
+## AWS Step Functions
+
+Standard and Express state machines with JSONPath definitions.
+
+- **Task resources:** Lambda functions, activities, and the `arn:aws:states:::` integrations
+  for Lambda `invoke`, SQS `sendMessage`, SNS `publish`, EventBridge `putEvents`, DynamoDB
+  `getItem`, `putItem`, `updateItem` and `deleteItem`, and nested `startExecution`. A limited
+  list of `aws-sdk:` actions works too. Any other resource is refused.
+- `.waitForTaskToken` works where AWS offers it on these integrations, and `.sync` for nested
+  executions.
+- For `StartSyncExecution`, turn off the SDK's host prefix (`inject_host_prefix=False` in
+  boto3).
+- `GetActivityTask` waits 5 seconds for a task, not 60.
+- JSONata, distributed Map, aliases, redrive and `TestState` are not implemented.
+
+## Google Workflows
+
+Workflows in YAML or JSON, run through the Workflow Executions API.
+
+- The `googleapis` connectors are a limited list; any other connector, host or function is
+  refused at deployment.
+- Callbacks (`events.create_callback_endpoint`), revision history and step history are not
+  implemented.
+
+See [known gaps](../known-gaps.md) and [STATUS.md](../../STATUS.md) for each operation.

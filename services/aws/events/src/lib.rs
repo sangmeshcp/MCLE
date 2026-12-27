@@ -4,6 +4,7 @@
 pub mod gen;
 
 mod bus;
+mod buses;
 mod destinations;
 
 use destinations::Destinations;
@@ -81,6 +82,14 @@ impl ServiceFacade for Events {
                 .await
                 .map(OpOutput::json);
         }
+        if buses::handles(meta.name, &input) {
+            return self.bus_op(ctx, meta.name, &input).map(OpOutput::json);
+        }
+        let mut input = input;
+        self.qualify(ctx, meta.name, &mut input)?;
+        if matches!(meta.name, "ListRules" | "EnableRule" | "DisableRule") {
+            return self.rule_op(ctx, meta, input).await.map(OpOutput::json);
+        }
         if meta.crud.is_none() {
             return self.custom(ctx, meta.name, &input).map(OpOutput::json);
         }
@@ -99,15 +108,9 @@ impl ServiceFacade for Events {
         }
         match meta.name {
             "TagResource" => self.tag_resource(ctx, meta, input).await,
-            "ListRules" => {
-                let prefix = input.body_str("NamePrefix").unwrap_or_default().to_string();
+            "DescribeRule" => {
                 let mut out = self.generic.serve(ctx, meta, input).await?;
-                if let Body::Json(v) = &mut out.body {
-                    if let Some(rules) = v.get_mut("Rules").and_then(|r| r.as_array_mut()) {
-                        rules
-                            .retain(|r| r["Name"].as_str().is_some_and(|n| n.starts_with(&prefix)));
-                    }
-                }
+                Self::unqualify(&mut out);
                 Ok(out)
             }
             _ => self.generic.serve(ctx, meta, input).await,

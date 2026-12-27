@@ -41,7 +41,7 @@ impl OAuth2 {
                 }
                 if let Some(aud) = claims["target_audience"].as_str() {
                     return OpOutput::json(
-                        json!({"id_token": tokens::id_token(&self.host, email, aud)}),
+                        json!({"id_token": tokens::id_token(&self.host, sb, email, aud, true)}),
                     );
                 }
                 let (tok, _) =
@@ -70,6 +70,33 @@ impl OAuth2 {
         }
     }
 
+    /// The v2 API's shape, with the members its discovery document declares.
+    fn tokeninfo_v2(&self, sb: &SandboxId, input: &OpInput) -> OpOutput {
+        let now = self.host.clock.now().unix_timestamp();
+        match field(input, "access_token").and_then(|t| tokens::lookup(&self.host, t)) {
+            Some(t) if t.expires_at > now => {
+                let email = t.subject.trim_start_matches("user:");
+                let mut out = json!({
+                    "issued_to": email,
+                    "audience": email,
+                    "user_id": identity::unique_id(&self.host, sb, email),
+                    "scope": t.scope,
+                    "expires_in": t.expires_at - now,
+                });
+                let email_scope = t
+                    .scope
+                    .split_whitespace()
+                    .any(|s| s == "email" || s == "https://www.googleapis.com/auth/userinfo.email");
+                if email_scope {
+                    out["email"] = email.into();
+                    out["verified_email"] = true.into();
+                }
+                OpOutput::json(out)
+            }
+            _ => tokens::oauth_error("invalid_token", "Invalid Value"),
+        }
+    }
+
     fn tokeninfo(&self, input: &OpInput) -> OpOutput {
         let now = self.host.clock.now().unix_timestamp();
         match field(input, "access_token").and_then(|t| tokens::lookup(&self.host, t)) {
@@ -92,11 +119,11 @@ impl OAuth2 {
 }
 
 /// openidconnect.googleapis.com's answer about the caller of the bearer token.
-fn userinfo(ctx: &RequestContext) -> OpOutput {
+fn userinfo(host: &Host, ctx: &RequestContext) -> OpOutput {
     let Some((_, email)) = ctx.principal.id.split_once(':') else {
         return tokens::oauth_error("invalid_token", "Invalid Credentials");
     };
-    let sub = mcle_cloud_gcp::project_number(email);
+    let sub = identity::unique_id(host, &ctx.sandbox, email);
     OpOutput::json(json!({"sub": sub, "email": email, "email_verified": true}))
 }
 
@@ -122,8 +149,9 @@ impl ServiceFacade for OAuth2 {
         match op {
             TOKEN => Ok(self.token(&ctx.sandbox, &input)),
             TOKENINFO | TOKENINFO_POST => Ok(self.tokeninfo(&input)),
+            TOKENINFO_V2 | TOKENINFO_V2_POST => Ok(self.tokeninfo_v2(&ctx.sandbox, &input)),
             CERTS => Ok(OpOutput::json(tokens::jwks())),
-            USERINFO => Ok(userinfo(ctx)),
+            USERINFO => Ok(userinfo(&self.host, ctx)),
             _ => Err(CloudError::not_implemented(&ctx.service, &ctx.op)),
         }
     }

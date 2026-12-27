@@ -6,6 +6,10 @@ tier = "T0"
 engines = ["crud"]
 owners = ["@mcle/aws"]
 facade = "custom"
+known_gaps = [
+    "Volumes are records only: no data, no snapshots (a SnapshotId is reported missing), and attaching and modifying complete at once.",
+    "CreateKeyPair is not implemented (import a public key instead), and RunInstances does not check KeyName or create volumes from BlockDeviceMapping.",
+]
 
 [service.api]
 source = "aws/api-models-aws@2db75858fb106a3570a7f936172e785c7b2f12c1"
@@ -267,6 +271,7 @@ not_found_code = "InvalidInstanceID.NotFound"
 
 [crud.resources.volume]
 display = "EC2"
+xml_ops = "CreateVolume,DeleteVolume,ModifyVolume,AttachVolume,DetachVolume,DescribeVolumesModifications"
 id_template = "vol-{rand17}"
 id_output = "VolumeId"
 id_field = "VolumeId"
@@ -279,6 +284,20 @@ defaults = '{"Tags":[]}'
 "list_ids.DescribeVolumes" = "VolumeId=VolumeId"
 not_found_code = "InvalidVolume.NotFound"
 
+
+[crud.resources.key_pair]
+display = "EC2"
+xml_ops = "ImportKeyPair,DescribeKeyPairs,DeleteKeyPair"
+id_template = "key-{rand17}"
+id_output = "KeyPairId"
+id_field = "KeyPairId"
+arn_template = "arn:{partition}:ec2:{region}:{account}:key-pair/{name}"
+arn_output = "_arn"
+name_output = ""
+returns = "record"
+list_field = "KeyPairs"
+defaults = '{"Tags":[]}'
+not_found_code = "InvalidKeyPair.NotFound"
 
 [crud.resources.vpc_endpoint]
 display = "EC2"
@@ -695,3 +714,56 @@ permissions = [
   { action = "iam:PassRole", resource = "{IamInstanceProfile.Arn}", check = "if-sent", context = { "iam:PassedToService" = "ec2.amazonaws.com", "mcle:instance-profile" = "true" } },
   { action = "iam:PassRole", resource = "arn:aws:iam::{account}:instance-profile/{IamInstanceProfile.Name}", check = "if-sent", context = { "iam:PassedToService" = "ec2.amazonaws.com", "mcle:instance-profile" = "true" } },
 ]
+
+[ops.CreateVolume]
+resource = "template:volume/*"
+custom = true
+level = "L2"
+
+[ops.DeleteVolume]
+resource = "template:volume/{VolumeId}"
+custom = true
+level = "L2"
+
+[ops.ModifyVolume]
+resource = "template:volume/{VolumeId}"
+custom = true
+level = "L2"
+
+[ops.AttachVolume]
+resource = "template:volume/{VolumeId}"
+custom = true
+level = "L2"
+permissions = [
+  { action = "ec2:AttachVolume", resource = "arn:aws:ec2:{region}:{account}:volume/{VolumeId}" },
+  { action = "ec2:AttachVolume", resource = "arn:aws:ec2:{region}:{account}:instance/{InstanceId}", check = "if-sent" },
+]
+
+[ops.DetachVolume]
+resource = "template:volume/{VolumeId}"
+custom = true
+level = "L2"
+permissions = [
+  { action = "ec2:DetachVolume", resource = "arn:aws:ec2:{region}:{account}:volume/{VolumeId}" },
+  { action = "ec2:DetachVolume", resource = "arn:aws:ec2:{region}:{account}:instance/{InstanceId}", check = "if-sent" },
+]
+
+[ops.DescribeVolumesModifications]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.ImportKeyPair]
+resource = "template:key-pair/{KeyName}"
+custom = true
+level = "L2"
+
+[ops.DescribeKeyPairs]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.DeleteKeyPair]
+resource = "template:key-pair/{KeyName}"
+custom = true
+level = "L2"

@@ -31,7 +31,7 @@ export MCLE_EXTERNAL_POSTGRES_URL=postgres://postgres:secret@localhost:5432/post
 expect PostgreSQL on port 5432.
 
 The runner applies the Terraform with `mcle tf` and checks that a second plan is empty. It runs
-the app inside `mcle tf` as well, so the SDKs keep the cloud's real host names, then asserts the
+the app under `mcle run --proxy`, so the SDKs keep the cloud's real host names, then asserts the
 object, the key-value item, the database row, a log line and a metric, and destroys everything.
 Every step runs with `--iam enforce --strict=L2`, so a missing permission or an emulation gap
 fails the run. One exception: IBM's logs and metrics ([why](ibm/README.md)).

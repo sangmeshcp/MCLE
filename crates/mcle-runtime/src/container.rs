@@ -6,12 +6,16 @@ use mcle_sdk::traits::{Container, ContainerSpec, ExecutionBackend, Network};
 use std::path::{Path, PathBuf};
 use std::process::Stdio;
 use std::sync::atomic::{AtomicU64, Ordering};
+use tokio::io::AsyncWriteExt;
 use tokio::process::Command;
 
 /// Set on everything MCLE creates; nothing without it is ever removed.
 pub const LABEL: &str = "mcle.sidecar";
 /// The process that created a container.
 pub const OWNER: &str = "mcle.owner";
+/// Where that process's id means something: a container CLI may be shared by several machines
+/// or process namespaces, and a process of another cannot be seen from this one.
+pub const PLACE: &str = "mcle.place";
 /// Unique to one start, so that a failed one can be cleaned up.
 const START: &str = "mcle.start";
 /// Networks carry their owner in their name, which every CLI lists the same way.
@@ -49,6 +53,43 @@ pub async fn run_env(cli: &Path, args: &[String], env: &[(&str, &Path)]) -> Resu
     Ok(String::from_utf8_lossy(&out.stdout).into_owned())
 }
 
+/// As [`run_env`], writing `input` to the CLI's standard input: for what must not be on a
+/// command line, such as a statement holding a password (`exec -i`).
+pub async fn run_input(
+    cli: &Path,
+    args: &[String],
+    env: &[(&str, &str)],
+    input: &str,
+) -> Result<String, String> {
+    let cannot = |e: std::io::Error| format!("cannot run {}: {e}", cli.display());
+    let mut child = Command::new(cli)
+        .args(args)
+        .envs(env.iter().copied())
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .map_err(cannot)?;
+    let stdin = child.stdin.take();
+    let written = async {
+        if let Some(mut stdin) = stdin {
+            // A command that exits without reading it all is judged by its status.
+            let _ = stdin.write_all(input.as_bytes()).await;
+        }
+    };
+    let (_, out) = tokio::join!(written, child.wait_with_output());
+    let out = out.map_err(cannot)?;
+    if !out.status.success() {
+        return Err(format!(
+            "{} {} failed: {}",
+            cli.display(),
+            args.first().map(String::as_str).unwrap_or_default(),
+            String::from_utf8_lossy(&out.stderr).trim()
+        ));
+    }
+    Ok(String::from_utf8_lossy(&out.stdout).into_owned())
+}
+
 /// Removes containers and their anonymous volumes.
 pub async fn remove(cli: &Path, ids: &[String]) {
     let mut args = vec!["rm".to_string(), "-f".to_string(), "-v".to_string()];
@@ -70,18 +111,36 @@ fn alive(pid: &str) -> bool {
     }
 }
 
-/// `list` prints an identifier and an owner per line; returns those whose owner has gone.
+/// This machine and process namespace; empty where it cannot be told.
+pub fn place() -> String {
+    let host = std::fs::read_to_string("/proc/sys/kernel/hostname").unwrap_or_default();
+    let namespace = std::fs::read_link("/proc/self/ns/pid")
+        .map(|p| p.display().to_string())
+        .unwrap_or_default();
+    format!("{}/{namespace}", host.trim())
+        .chars()
+        .filter(|c| !c.is_whitespace())
+        .collect()
+}
+
+/// `list` prints an identifier, an owner and a place per line; returns those whose owner has
+/// gone. A container made elsewhere is left alone; one with no place is from an older version.
 async fn stale(cli: &Path, owner: &str, list: &[&str]) -> Result<Vec<String>, String> {
     let filter = format!("label={LABEL}=1");
-    let format = format!("{{{{.ID}}}} {{{{.Label \"{OWNER}\"}}}}");
+    let format = format!("{{{{.ID}}}} {{{{.Label \"{OWNER}\"}}}} {{{{.Label \"{PLACE}\"}}}}");
     let mut args: Vec<String> = list.iter().map(|s| s.to_string()).collect();
     args.extend(["--filter".into(), filter, "--format".into(), format]);
     let out = run(cli, &args).await?;
+    let here = place();
     Ok(out
         .lines()
         .filter_map(|l| {
-            let (id, by) = l.split_once(' ').unwrap_or((l, ""));
-            (by != owner && !alive(by)).then(|| id.to_string())
+            let mut fields = l.split(' ');
+            let id = fields.next().unwrap_or_default();
+            let by = fields.next().unwrap_or_default();
+            let at = fields.next().unwrap_or_default();
+            let ours = at.is_empty() || at == here;
+            (ours && by != owner && !alive(by)).then(|| id.to_string())
         })
         .filter(|id| !id.is_empty())
         .collect())
@@ -211,6 +270,8 @@ impl CliBackend {
             format!("{LABEL}=1"),
             "--label".into(),
             format!("{OWNER}={}", self.owner),
+            "--label".into(),
+            format!("{PLACE}={}", place()),
         ]
     }
 

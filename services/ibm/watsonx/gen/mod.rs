@@ -17,21 +17,34 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
 
 pub mod op {
     use mcle_sdk::OpId;
-    pub const GET_SPACE: OpId = OpId(0);
-    pub const LIST_FOUNDATION_MODEL_SPECS: OpId = OpId(1);
-    pub const TEXT_CHAT: OpId = OpId(2);
-    pub const TEXT_CHAT_STREAM: OpId = OpId(3);
-    pub const TEXT_EMBEDDINGS: OpId = OpId(4);
-    pub const TEXT_GENERATION: OpId = OpId(5);
-    pub const TEXT_GENERATION_STREAM: OpId = OpId(6);
+    pub const GET_PROJECT: OpId = OpId(0);
+    pub const GET_SPACE: OpId = OpId(1);
+    pub const LIST_FOUNDATION_MODEL_SPECS: OpId = OpId(2);
+    pub const TEXT_CHAT: OpId = OpId(3);
+    pub const TEXT_CHAT_STREAM: OpId = OpId(4);
+    pub const TEXT_EMBEDDINGS: OpId = OpId(5);
+    pub const TEXT_GENERATION: OpId = OpId(6);
+    pub const TEXT_GENERATION_STREAM: OpId = OpId(7);
 }
 
-pub static OPS: [OpMeta; 7] = [
+pub static OPS: [OpMeta; 8] = [
+    OpMeta {
+        name: "get_project",
+        iam_action: IamAction("pm-20.project.read"),
+        resource: ResourceExtractor::Template("projects/{project_id}/spaces/{space_id}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Data,
+        crud: None,
+        permissions: &[],
+    },
     OpMeta {
         name: "get_space",
         iam_action: IamAction("pm-20.space.read"),
         resource: ResourceExtractor::Template("projects/{project_id}/spaces/{space_id}"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -43,7 +56,7 @@ pub static OPS: [OpMeta; 7] = [
         name: "list_foundation_model_specs",
         iam_action: IamAction("none:unauthenticated"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -55,7 +68,7 @@ pub static OPS: [OpMeta; 7] = [
         name: "text_chat",
         iam_action: IamAction("pm-20.text.chat"),
         resource: ResourceExtractor::Template("projects/{project_id}/spaces/{space_id}"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -67,7 +80,7 @@ pub static OPS: [OpMeta; 7] = [
         name: "text_chat_stream",
         iam_action: IamAction("pm-20.text.chat"),
         resource: ResourceExtractor::Template("projects/{project_id}/spaces/{space_id}"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -79,7 +92,7 @@ pub static OPS: [OpMeta; 7] = [
         name: "text_embeddings",
         iam_action: IamAction("pm-20.text.embed"),
         resource: ResourceExtractor::Template("projects/{project_id}/spaces/{space_id}"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -91,7 +104,7 @@ pub static OPS: [OpMeta; 7] = [
         name: "text_generation",
         iam_action: IamAction("pm-20.text.generate"),
         resource: ResourceExtractor::Template("projects/{project_id}/spaces/{space_id}"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -103,7 +116,7 @@ pub static OPS: [OpMeta; 7] = [
         name: "text_generation_stream",
         iam_action: IamAction("pm-20.text.generate"),
         resource: ResourceExtractor::Template("projects/{project_id}/spaces/{space_id}"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -120,7 +133,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(0),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/v2/spaces/{space_id}",
+                path: "/v2/projects/{project_id}",
                 query: &[],
             },
         },
@@ -128,15 +141,15 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(1),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/ml/v1/foundation_model_specs",
+                path: "/v2/spaces/{space_id}",
                 query: &[],
             },
         },
         Route {
             op: OpId(2),
             matcher: RouteMatch::Rest {
-                method: "POST",
-                path: "/ml/v1/text/chat",
+                method: "GET",
+                path: "/ml/v1/foundation_model_specs",
                 query: &[],
             },
         },
@@ -144,7 +157,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(3),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/ml/v1/text/chat_stream",
+                path: "/ml/v1/text/chat",
                 query: &[],
             },
         },
@@ -152,7 +165,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(4),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/ml/v1/text/embeddings",
+                path: "/ml/v1/text/chat_stream",
                 query: &[],
             },
         },
@@ -160,12 +173,20 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(5),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/ml/v1/text/generation",
+                path: "/ml/v1/text/embeddings",
                 query: &[],
             },
         },
         Route {
             op: OpId(6),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/ml/v1/text/generation",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(7),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/ml/v1/text/generation_stream",

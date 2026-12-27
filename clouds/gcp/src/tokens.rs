@@ -1,5 +1,6 @@
 //! OAuth access tokens issued by the token, metadata, STS and IAM Credentials endpoints.
 
+use crate::identity;
 use mcle_sdk::{Host, SandboxId, Store};
 use serde::{Deserialize, Serialize};
 
@@ -45,18 +46,27 @@ pub fn member(subject: &str) -> String {
 
 /// Signed OIDC ID token for `subject`, as returned by the token, metadata and
 /// IAM Credentials endpoints.
-pub fn id_token(host: &Host, subject: &str, audience: &str) -> String {
+pub fn id_token(
+    host: &Host,
+    sb: &SandboxId,
+    subject: &str,
+    audience: &str,
+    include_email: bool,
+) -> String {
     let now = host.clock.now().unix_timestamp();
-    sign(&serde_json::json!({
+    let mut claims = serde_json::json!({
         "iss": "https://accounts.google.com",
         "aud": audience,
         "azp": subject,
-        "sub": format!("1{:020}", host.ids.next_u64()),
-        "email": subject,
-        "email_verified": true,
+        "sub": identity::unique_id(host, sb, subject),
         "iat": now,
         "exp": now + LIFETIME_SECS,
-    }))
+    });
+    if include_email {
+        claims["email"] = subject.into();
+        claims["email_verified"] = true.into();
+    }
+    sign(&claims)
 }
 
 fn signer() -> Option<std::sync::Arc<mcle_identity::RsaSigner>> {

@@ -4,7 +4,7 @@
     "title": "IBM Cloud Databases API v5 (excerpt)",
     "version": "5"
   },
-  "x-mcle-excerpt": "MCLE-authored excerpt: IBM publishes no redistributable OpenAPI for Cloud Databases. Operation ids, paths and fields follow cloud.ibm.com/apidocs/cloud-databases-api/cloud-databases-api-v5 and the cloud-databases-go-sdk.",
+  "x-mcle-excerpt": "MCLE-authored excerpt: IBM publishes no redistributable OpenAPI for Cloud Databases. Operation ids, paths and fields follow cloud.ibm.com/apidocs/cloud-databases-api/cloud-databases-api-v5 and the cloud-databases-go-sdk. The two /v4 paths are those the Terraform provider still calls through IBM-Cloud/bluemix-go (api/icd/icdv4).",
   "paths": {
     "/v5/ibm/deployables": {
       "get": {
@@ -142,6 +142,38 @@
       "delete": {
         "operationId": "delete_allowlist_entry",
         "x-mcle-iam-action": "databases.allowlist.update"
+      }
+    },
+    "/v4/ibm/deployments/{id}": {
+      "get": {
+        "operationId": "get_deployment_v4",
+        "x-mcle-iam-action": "databases.deployment.read",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/v4/ibm/deployments/{id}/configuration/schema": {
+      "get": {
+        "operationId": "get_configuration_schema",
+        "x-mcle-iam-action": "databases.deployment.read",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
       }
     }
   }

@@ -17,21 +17,35 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
 
 pub mod op {
     use mcle_sdk::OpId;
-    pub const CREATE_CLUSTER: OpId = OpId(0);
-    pub const GET_CLUSTER: OpId = OpId(1);
-    pub const GET_KUBECONFIG: OpId = OpId(2);
-    pub const GET_RBAC_STATUS: OpId = OpId(3);
-    pub const GET_VPC_CLUSTER: OpId = OpId(4);
-    pub const LIST_CLUSTERS: OpId = OpId(5);
-    pub const REMOVE_CLUSTER: OpId = OpId(6);
+    pub const ADD_WORKER_POOL_ZONE: OpId = OpId(0);
+    pub const CREATE_CLUSTER: OpId = OpId(1);
+    pub const CREATE_WORKER_POOL: OpId = OpId(2);
+    pub const DELETE_WORKER_POOL: OpId = OpId(3);
+    pub const GET_CLUSTER: OpId = OpId(4);
+    pub const GET_KUBECONFIG: OpId = OpId(5);
+    pub const GET_RBAC_STATUS: OpId = OpId(6);
+    pub const GET_VPC_CLUSTER: OpId = OpId(7);
+    pub const GET_WORKER: OpId = OpId(8);
+    pub const GET_WORKER_POOL: OpId = OpId(9);
+    pub const LIST_CLUSTER_ALBS: OpId = OpId(10);
+    pub const LIST_CLUSTERS: OpId = OpId(11);
+    pub const LIST_WORKER_POOLS: OpId = OpId(12);
+    pub const LIST_WORKERS: OpId = OpId(13);
+    pub const PATCH_WORKER_POOL: OpId = OpId(14);
+    pub const REMOVE_CLUSTER: OpId = OpId(15);
+    pub const REMOVE_WORKER_POOL_ZONE: OpId = OpId(16);
+    pub const RESIZE_WORKER_POOL: OpId = OpId(17);
+    pub const SET_WORKER_POOL_LABELS: OpId = OpId(18);
+    pub const SET_WORKER_POOL_OPERATING_SYSTEM: OpId = OpId(19);
+    pub const SET_WORKER_POOL_TAINTS: OpId = OpId(20);
 }
 
-pub static OPS: [OpMeta; 7] = [
+pub static OPS: [OpMeta; 21] = [
     OpMeta {
-        name: "create_cluster",
-        iam_action: IamAction("containers-kubernetes.cluster.create"),
-        resource: ResourceExtractor::BodyField("name"),
-        level: FidelityLevel::L1,
+        name: "add_worker_pool_zone",
+        iam_action: IamAction("containers-kubernetes.cluster.update"),
+        resource: ResourceExtractor::BodyField("cluster"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -40,10 +54,46 @@ pub static OPS: [OpMeta; 7] = [
         permissions: &[],
     },
     OpMeta {
+        name: "create_cluster",
+        iam_action: IamAction("containers-kubernetes.cluster.create"),
+        resource: ResourceExtractor::BodyField("name"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "create_worker_pool",
+        iam_action: IamAction("containers-kubernetes.cluster.update"),
+        resource: ResourceExtractor::BodyField("cluster"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "delete_worker_pool",
+        iam_action: IamAction("containers-kubernetes.cluster.update"),
+        resource: ResourceExtractor::PathParam("idOrName"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "get_cluster",
         iam_action: IamAction("containers-kubernetes.cluster.read"),
         resource: ResourceExtractor::QueryParam("cluster"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -55,7 +105,7 @@ pub static OPS: [OpMeta; 7] = [
         name: "get_kubeconfig",
         iam_action: IamAction("containers-kubernetes.cluster.operate"),
         resource: ResourceExtractor::BodyField("cluster"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -79,7 +129,43 @@ pub static OPS: [OpMeta; 7] = [
         name: "get_vpc_cluster",
         iam_action: IamAction("containers-kubernetes.cluster.read"),
         resource: ResourceExtractor::QueryParam("cluster"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "get_worker",
+        iam_action: IamAction("containers-kubernetes.cluster.read"),
+        resource: ResourceExtractor::QueryParam("cluster"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "get_worker_pool",
+        iam_action: IamAction("containers-kubernetes.cluster.read"),
+        resource: ResourceExtractor::QueryParam("cluster"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "list_cluster_albs",
+        iam_action: IamAction("containers-kubernetes.cluster.read"),
+        resource: ResourceExtractor::QueryParam("cluster"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -91,6 +177,18 @@ pub static OPS: [OpMeta; 7] = [
         name: "list_clusters",
         iam_action: IamAction("containers-kubernetes.cluster.read"),
         resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "list_worker_pools",
+        iam_action: IamAction("containers-kubernetes.cluster.read"),
+        resource: ResourceExtractor::QueryParam("cluster"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -100,13 +198,97 @@ pub static OPS: [OpMeta; 7] = [
         permissions: &[],
     },
     OpMeta {
-        name: "remove_cluster",
-        iam_action: IamAction("containers-kubernetes.cluster.delete"),
-        resource: ResourceExtractor::PathParam("idOrName"),
-        level: FidelityLevel::L1,
+        name: "list_workers",
+        iam_action: IamAction("containers-kubernetes.cluster.read"),
+        resource: ResourceExtractor::QueryParam("cluster"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "patch_worker_pool",
+        iam_action: IamAction("containers-kubernetes.cluster.update"),
+        resource: ResourceExtractor::PathParam("idOrName"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "remove_cluster",
+        iam_action: IamAction("containers-kubernetes.cluster.delete"),
+        resource: ResourceExtractor::PathParam("idOrName"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "remove_worker_pool_zone",
+        iam_action: IamAction("containers-kubernetes.cluster.update"),
+        resource: ResourceExtractor::PathParam("idOrName"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "resize_worker_pool",
+        iam_action: IamAction("containers-kubernetes.cluster.update"),
+        resource: ResourceExtractor::BodyField("cluster"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "set_worker_pool_labels",
+        iam_action: IamAction("containers-kubernetes.cluster.update"),
+        resource: ResourceExtractor::BodyField("cluster"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "set_worker_pool_operating_system",
+        iam_action: IamAction("containers-kubernetes.cluster.update"),
+        resource: ResourceExtractor::BodyField("cluster"),
+        level: FidelityLevel::L1,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "set_worker_pool_taints",
+        iam_action: IamAction("containers-kubernetes.cluster.update"),
+        resource: ResourceExtractor::BodyField("cluster"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
         permissions: &[],
@@ -120,15 +302,15 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(0),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/global/v2/vpc/createCluster",
+                path: "/global/v2/vpc/createWorkerPoolZone",
                 query: &[],
             },
         },
         Route {
             op: OpId(1),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/global/v2/getCluster",
+                method: "POST",
+                path: "/global/v2/vpc/createCluster",
                 query: &[],
             },
         },
@@ -136,15 +318,15 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(2),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/global/v2/applyRBACAndGetKubeconfig",
+                path: "/global/v2/vpc/createWorkerPool",
                 query: &[],
             },
         },
         Route {
             op: OpId(3),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/global/v2/getRBACStatus",
+                method: "DELETE",
+                path: "/global/v1/clusters/{idOrName}/workerpools/{poolidOrName}",
                 query: &[],
             },
         },
@@ -152,12 +334,60 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(4),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/global/v2/vpc/getCluster",
+                path: "/global/v2/getCluster",
                 query: &[],
             },
         },
         Route {
             op: OpId(5),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/global/v2/applyRBACAndGetKubeconfig",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(6),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/global/v2/getRBACStatus",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(7),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/global/v2/vpc/getCluster",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(8),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/global/v2/vpc/getWorker",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(9),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/global/v2/vpc/getWorkerPool",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(10),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/global/v2/alb/getClusterAlbs",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(11),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/global/v2/vpc/getClusters",
@@ -165,10 +395,74 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(6),
+            op: OpId(12),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/global/v2/vpc/getWorkerPools",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(13),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/global/v2/vpc/getWorkers",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(14),
+            matcher: RouteMatch::Rest {
+                method: "PATCH",
+                path: "/global/v1/clusters/{idOrName}/workerpools/{poolidOrName}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(15),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
                 path: "/global/v1/clusters/{idOrName}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(16),
+            matcher: RouteMatch::Rest {
+                method: "DELETE",
+                path: "/global/v1/clusters/{idOrName}/workerpools/{poolidOrName}/zones/{zoneid}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(17),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/global/v2/resizeWorkerPool",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(18),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/global/v2/setWorkerPoolLabels",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(19),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/global/v2/setWorkerPoolOperatingSystem",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(20),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/global/v2/setWorkerPoolTaints",
                 query: &[],
             },
         },

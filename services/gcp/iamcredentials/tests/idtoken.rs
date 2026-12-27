@@ -38,4 +38,18 @@ async fn id_tokens_and_auth_required() {
             Some("sa@p.iam.gserviceaccount.com")
         )
     );
+    let r = s
+        .request(
+            "POST",
+            path,
+            &[
+                ("content-type", "application/json"),
+                ("authorization", "Bearer x.eyJlbWFpbCI6ImEifQ."),
+            ],
+            r#"{"audience":"https://run.app"}"#,
+        )
+        .await;
+    let without = mcle_identity::jwt_claims(r.json()["token"].as_str().unwrap()).unwrap();
+    assert!(without.get("email").is_none() && without.get("email_verified").is_none());
+    assert_eq!(without["sub"], claims["sub"]);
 }

@@ -20,6 +20,14 @@ Tokens MCLE issues are JWTs with the claims the real cloud puts in them, such as
 object and app IDs. Code that reads its own identity from a token works as it does in
 production.
 
+To change the identity the metadata servers hand out, set these where MCLE runs:
+
+| Variable | Default | What it names |
+|---|---|---|
+| `MCLE_AWS_INSTANCE_ROLE` | `mcle-instance-role` | The IMDS instance role. |
+| `MCLE_AZURE_MI_CLIENT_ID` | a built-in id | The client ID of the managed identity. |
+| `MCLE_GCP_SERVICE_ACCOUNT` | a built-in address | The metadata server's service account. |
+
 ## Federation with CI identity tokens
 
 Every federation endpoint accepts OIDC tokens from CI systems such as GitHub Actions and GitLab

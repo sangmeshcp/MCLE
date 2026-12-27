@@ -205,6 +205,21 @@ pub struct AttachInternetGatewayRequest {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct AttachVolumeRequest {
+    #[serde(rename = "Device", skip_serializing_if = "Option::is_none")]
+    pub device: Option<String>,
+    #[serde(rename = "DryRun", skip_serializing_if = "Option::is_none")]
+    pub dry_run: Option<bool>,
+    #[serde(rename = "EbsCardIndex", skip_serializing_if = "Option::is_none")]
+    pub ebs_card_index: Option<i64>,
+    #[serde(rename = "InstanceId", skip_serializing_if = "Option::is_none")]
+    pub instance_id: Option<String>,
+    #[serde(rename = "VolumeId", skip_serializing_if = "Option::is_none")]
+    pub volume_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct AttachmentEnaSrdSpecification {
     #[serde(rename = "EnaSrdEnabled", skip_serializing_if = "Option::is_none")]
     pub ena_srd_enabled: Option<bool>,
@@ -981,6 +996,56 @@ pub struct CreateTransitGatewayVpcAttachmentResult {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct CreateVolumeRequest {
+    #[serde(rename = "AvailabilityZone", skip_serializing_if = "Option::is_none")]
+    pub availability_zone: Option<String>,
+    #[serde(rename = "AvailabilityZoneId", skip_serializing_if = "Option::is_none")]
+    pub availability_zone_id: Option<String>,
+    #[serde(rename = "ClientToken", skip_serializing_if = "Option::is_none")]
+    pub client_token: Option<String>,
+    #[serde(rename = "DryRun", skip_serializing_if = "Option::is_none")]
+    pub dry_run: Option<bool>,
+    #[serde(rename = "Encrypted", skip_serializing_if = "Option::is_none")]
+    pub encrypted: Option<bool>,
+    #[serde(rename = "Iops", skip_serializing_if = "Option::is_none")]
+    pub iops: Option<i64>,
+    #[serde(rename = "KmsKeyId", skip_serializing_if = "Option::is_none")]
+    pub kms_key_id: Option<String>,
+    #[serde(rename = "MultiAttachEnabled", skip_serializing_if = "Option::is_none")]
+    pub multi_attach_enabled: Option<bool>,
+    #[serde(
+        rename = "MultiAvailabilityZoneConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub multi_availability_zone_configuration:
+        Option<Box<MultiAvailabilityZoneVolumeConfigurationRequest>>,
+    #[serde(rename = "Operator", skip_serializing_if = "Option::is_none")]
+    pub operator: Option<Box<OperatorRequest>>,
+    #[serde(rename = "OutpostArn", skip_serializing_if = "Option::is_none")]
+    pub outpost_arn: Option<String>,
+    #[serde(rename = "Size", skip_serializing_if = "Option::is_none")]
+    pub size: Option<i64>,
+    #[serde(rename = "SnapshotId", skip_serializing_if = "Option::is_none")]
+    pub snapshot_id: Option<String>,
+    #[serde(rename = "TagSpecifications", skip_serializing_if = "Option::is_none")]
+    pub tag_specifications: Option<Vec<TagSpecification>>,
+    #[serde(rename = "Throughput", skip_serializing_if = "Option::is_none")]
+    pub throughput: Option<i64>,
+    #[serde(rename = "TrimOnAttach", skip_serializing_if = "Option::is_none")]
+    pub trim_on_attach: Option<String>,
+    #[serde(
+        rename = "VolumeInitializationRate",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub volume_initialization_rate: Option<i64>,
+    #[serde(rename = "VolumePlacement", skip_serializing_if = "Option::is_none")]
+    pub volume_placement: Option<Box<VolumePlacement>>,
+    #[serde(rename = "VolumeType", skip_serializing_if = "Option::is_none")]
+    pub volume_type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct CreateVpcEndpointRequest {
     #[serde(rename = "ClientToken", skip_serializing_if = "Option::is_none")]
     pub client_token: Option<String>,
@@ -1118,6 +1183,26 @@ pub struct DeleteInternetGatewayRequest {
     pub dry_run: Option<bool>,
     #[serde(rename = "InternetGatewayId", skip_serializing_if = "Option::is_none")]
     pub internet_gateway_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteKeyPairRequest {
+    #[serde(rename = "DryRun", skip_serializing_if = "Option::is_none")]
+    pub dry_run: Option<bool>,
+    #[serde(rename = "KeyName", skip_serializing_if = "Option::is_none")]
+    pub key_name: Option<String>,
+    #[serde(rename = "KeyPairId", skip_serializing_if = "Option::is_none")]
+    pub key_pair_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteKeyPairResult {
+    #[serde(rename = "KeyPairId", skip_serializing_if = "Option::is_none")]
+    pub key_pair_id: Option<String>,
+    #[serde(rename = "Return", skip_serializing_if = "Option::is_none")]
+    pub r#return: Option<bool>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1326,6 +1411,15 @@ pub struct DeleteTransitGatewayVpcAttachmentResult {
         skip_serializing_if = "Option::is_none"
     )]
     pub transit_gateway_vpc_attachment: Option<Box<TransitGatewayVpcAttachment>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteVolumeRequest {
+    #[serde(rename = "DryRun", skip_serializing_if = "Option::is_none")]
+    pub dry_run: Option<bool>,
+    #[serde(rename = "VolumeId", skip_serializing_if = "Option::is_none")]
+    pub volume_id: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1540,6 +1634,28 @@ pub struct DescribeInternetGatewaysResult {
     pub internet_gateways: Option<Vec<InternetGateway>>,
     #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
     pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeKeyPairsRequest {
+    #[serde(rename = "DryRun", skip_serializing_if = "Option::is_none")]
+    pub dry_run: Option<bool>,
+    #[serde(rename = "Filters", skip_serializing_if = "Option::is_none")]
+    pub filters: Option<Vec<Filter>>,
+    #[serde(rename = "IncludePublicKey", skip_serializing_if = "Option::is_none")]
+    pub include_public_key: Option<bool>,
+    #[serde(rename = "KeyNames", skip_serializing_if = "Option::is_none")]
+    pub key_names: Option<Vec<String>>,
+    #[serde(rename = "KeyPairIds", skip_serializing_if = "Option::is_none")]
+    pub key_pair_ids: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeKeyPairsResult {
+    #[serde(rename = "KeyPairs", skip_serializing_if = "Option::is_none")]
+    pub key_pairs: Option<Vec<KeyPairInfo>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1901,6 +2017,38 @@ pub struct DescribeTransitGatewaysResult {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DescribeVolumesModificationsRequest {
+    #[serde(rename = "DryRun", skip_serializing_if = "Option::is_none")]
+    pub dry_run: Option<bool>,
+    #[serde(rename = "Filters", skip_serializing_if = "Option::is_none")]
+    pub filters: Option<Vec<Filter>>,
+    #[serde(
+        rename = "IncludeManagedResources",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub include_managed_resources: Option<bool>,
+    #[serde(rename = "MaxResults", skip_serializing_if = "Option::is_none")]
+    pub max_results: Option<i64>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(rename = "VolumeIds", skip_serializing_if = "Option::is_none")]
+    pub volume_ids: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeVolumesModificationsResult {
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(
+        rename = "VolumesModifications",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub volumes_modifications: Option<Vec<VolumeModification>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DescribeVolumesRequest {
     #[serde(rename = "DryRun", skip_serializing_if = "Option::is_none")]
     pub dry_run: Option<bool>,
@@ -2012,6 +2160,21 @@ pub struct DetachInternetGatewayRequest {
     pub internet_gateway_id: Option<String>,
     #[serde(rename = "VpcId", skip_serializing_if = "Option::is_none")]
     pub vpc_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DetachVolumeRequest {
+    #[serde(rename = "Device", skip_serializing_if = "Option::is_none")]
+    pub device: Option<String>,
+    #[serde(rename = "DryRun", skip_serializing_if = "Option::is_none")]
+    pub dry_run: Option<bool>,
+    #[serde(rename = "Force", skip_serializing_if = "Option::is_none")]
+    pub force: Option<bool>,
+    #[serde(rename = "InstanceId", skip_serializing_if = "Option::is_none")]
+    pub instance_id: Option<String>,
+    #[serde(rename = "VolumeId", skip_serializing_if = "Option::is_none")]
+    pub volume_id: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -2580,6 +2743,32 @@ pub struct IgwFirewall {
     pub firewall_arn: Option<String>,
     #[serde(rename = "Status", skip_serializing_if = "Option::is_none")]
     pub status: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ImportKeyPairRequest {
+    #[serde(rename = "DryRun", skip_serializing_if = "Option::is_none")]
+    pub dry_run: Option<bool>,
+    #[serde(rename = "KeyName", skip_serializing_if = "Option::is_none")]
+    pub key_name: Option<String>,
+    #[serde(rename = "PublicKeyMaterial", skip_serializing_if = "Option::is_none")]
+    pub public_key_material: Option<String>,
+    #[serde(rename = "TagSpecifications", skip_serializing_if = "Option::is_none")]
+    pub tag_specifications: Option<Vec<TagSpecification>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ImportKeyPairResult {
+    #[serde(rename = "KeyFingerprint", skip_serializing_if = "Option::is_none")]
+    pub key_fingerprint: Option<String>,
+    #[serde(rename = "KeyName", skip_serializing_if = "Option::is_none")]
+    pub key_name: Option<String>,
+    #[serde(rename = "KeyPairId", skip_serializing_if = "Option::is_none")]
+    pub key_pair_id: Option<String>,
+    #[serde(rename = "Tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<Tag>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -3717,6 +3906,25 @@ pub struct Ipv6Range {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct KeyPairInfo {
+    #[serde(rename = "CreateTime", skip_serializing_if = "Option::is_none")]
+    pub create_time: Option<serde_json::Value>,
+    #[serde(rename = "KeyFingerprint", skip_serializing_if = "Option::is_none")]
+    pub key_fingerprint: Option<String>,
+    #[serde(rename = "KeyName", skip_serializing_if = "Option::is_none")]
+    pub key_name: Option<String>,
+    #[serde(rename = "KeyPairId", skip_serializing_if = "Option::is_none")]
+    pub key_pair_id: Option<String>,
+    #[serde(rename = "KeyType", skip_serializing_if = "Option::is_none")]
+    pub key_type: Option<String>,
+    #[serde(rename = "PublicKey", skip_serializing_if = "Option::is_none")]
+    pub public_key: Option<String>,
+    #[serde(rename = "Tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<Tag>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct LastError {
     #[serde(rename = "Code", skip_serializing_if = "Option::is_none")]
     pub code: Option<String>,
@@ -4830,6 +5038,40 @@ pub struct ModifyTransitGatewayVpcAttachmentResult {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ModifyVolumeRequest {
+    #[serde(rename = "DryRun", skip_serializing_if = "Option::is_none")]
+    pub dry_run: Option<bool>,
+    #[serde(rename = "Iops", skip_serializing_if = "Option::is_none")]
+    pub iops: Option<i64>,
+    #[serde(rename = "MultiAttachEnabled", skip_serializing_if = "Option::is_none")]
+    pub multi_attach_enabled: Option<bool>,
+    #[serde(
+        rename = "MultiAvailabilityZoneConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub multi_availability_zone_configuration:
+        Option<Box<MultiAvailabilityZoneVolumeConfigurationModifyRequest>>,
+    #[serde(rename = "Size", skip_serializing_if = "Option::is_none")]
+    pub size: Option<i64>,
+    #[serde(rename = "Throughput", skip_serializing_if = "Option::is_none")]
+    pub throughput: Option<i64>,
+    #[serde(rename = "TrimOnAttach", skip_serializing_if = "Option::is_none")]
+    pub trim_on_attach: Option<String>,
+    #[serde(rename = "VolumeId", skip_serializing_if = "Option::is_none")]
+    pub volume_id: Option<String>,
+    #[serde(rename = "VolumeType", skip_serializing_if = "Option::is_none")]
+    pub volume_type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ModifyVolumeResult {
+    #[serde(rename = "VolumeModification", skip_serializing_if = "Option::is_none")]
+    pub volume_modification: Option<Box<VolumeModification>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ModifyVpcAttributeRequest {
     #[serde(rename = "EnableDnsHostnames", skip_serializing_if = "Option::is_none")]
     pub enable_dns_hostnames: Option<Box<AttributeBooleanValue>>,
@@ -4915,6 +5157,20 @@ pub struct MultiAvailabilityZoneVolumeConfiguration {
         skip_serializing_if = "Option::is_none"
     )]
     pub standby_availability_zones: Option<Vec<StandbyVolumeAvailabilityZone>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MultiAvailabilityZoneVolumeConfigurationModifyRequest {
+    #[serde(rename = "ConfigurationType", skip_serializing_if = "Option::is_none")]
+    pub configuration_type: Option<String>,
+    #[serde(rename = "ForceDetachStandby", skip_serializing_if = "Option::is_none")]
+    pub force_detach_standby: Option<bool>,
+    #[serde(
+        rename = "StandbyAvailabilityZones",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub standby_availability_zones: Option<Vec<StandbyVolumeAvailabilityZoneRequest>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -7137,6 +7393,70 @@ pub struct VolumeAttachment {
     pub state: Option<String>,
     #[serde(rename = "TrimState", skip_serializing_if = "Option::is_none")]
     pub trim_state: Option<String>,
+    #[serde(rename = "VolumeId", skip_serializing_if = "Option::is_none")]
+    pub volume_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VolumeModification {
+    #[serde(rename = "EndTime", skip_serializing_if = "Option::is_none")]
+    pub end_time: Option<serde_json::Value>,
+    #[serde(rename = "ModificationState", skip_serializing_if = "Option::is_none")]
+    pub modification_state: Option<String>,
+    #[serde(rename = "Operator", skip_serializing_if = "Option::is_none")]
+    pub operator: Option<Box<OperatorResponse>>,
+    #[serde(rename = "OriginalIops", skip_serializing_if = "Option::is_none")]
+    pub original_iops: Option<i64>,
+    #[serde(
+        rename = "OriginalMultiAttachEnabled",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub original_multi_attach_enabled: Option<bool>,
+    #[serde(
+        rename = "OriginalMultiAvailabilityZoneConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub original_multi_availability_zone_configuration:
+        Option<Box<MultiAvailabilityZoneVolumeConfiguration>>,
+    #[serde(rename = "OriginalSize", skip_serializing_if = "Option::is_none")]
+    pub original_size: Option<i64>,
+    #[serde(rename = "OriginalThroughput", skip_serializing_if = "Option::is_none")]
+    pub original_throughput: Option<i64>,
+    #[serde(
+        rename = "OriginalTrimOnAttach",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub original_trim_on_attach: Option<String>,
+    #[serde(rename = "OriginalVolumeType", skip_serializing_if = "Option::is_none")]
+    pub original_volume_type: Option<String>,
+    #[serde(rename = "Progress", skip_serializing_if = "Option::is_none")]
+    pub progress: Option<i64>,
+    #[serde(rename = "StartTime", skip_serializing_if = "Option::is_none")]
+    pub start_time: Option<serde_json::Value>,
+    #[serde(rename = "StatusMessage", skip_serializing_if = "Option::is_none")]
+    pub status_message: Option<String>,
+    #[serde(rename = "TargetIops", skip_serializing_if = "Option::is_none")]
+    pub target_iops: Option<i64>,
+    #[serde(
+        rename = "TargetMultiAttachEnabled",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub target_multi_attach_enabled: Option<bool>,
+    #[serde(
+        rename = "TargetMultiAvailabilityZoneConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub target_multi_availability_zone_configuration:
+        Option<Box<MultiAvailabilityZoneVolumeConfiguration>>,
+    #[serde(rename = "TargetSize", skip_serializing_if = "Option::is_none")]
+    pub target_size: Option<i64>,
+    #[serde(rename = "TargetThroughput", skip_serializing_if = "Option::is_none")]
+    pub target_throughput: Option<i64>,
+    #[serde(rename = "TargetTrimOnAttach", skip_serializing_if = "Option::is_none")]
+    pub target_trim_on_attach: Option<String>,
+    #[serde(rename = "TargetVolumeType", skip_serializing_if = "Option::is_none")]
+    pub target_volume_type: Option<String>,
     #[serde(rename = "VolumeId", skip_serializing_if = "Option::is_none")]
     pub volume_id: Option<String>,
 }

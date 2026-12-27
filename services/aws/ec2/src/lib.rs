@@ -5,6 +5,7 @@
 pub mod gen;
 mod launch_template;
 mod transit_gateway;
+mod volumes;
 mod vpc_endpoint;
 
 use mcle_cloud_aws::{query, xml};
@@ -258,7 +259,14 @@ impl Ec2 {
                 recs.retain(|r| ids.iter().any(|i| r.body[field] == i.as_str()));
             }
         }
-        let f = filters(input);
+        let mut f = filters(input);
+        if ty == "volume" {
+            for (name, _) in &mut f {
+                if name == "status" {
+                    *name = "state".into();
+                }
+            }
+        }
         recs.retain(|r| matches(&r.body, &f));
         self.shaper
             .render(ctx, res, CrudVerb::List, CrudResult::Many(&recs))
@@ -599,6 +607,12 @@ impl Ec2 {
         if op.contains("LaunchTemplate") {
             return self.launch_template(ctx, op, input);
         }
+        if op.contains("Volume") {
+            return self.volume(ctx, op, input);
+        }
+        if op.contains("KeyPair") {
+            return self.key_pair(ctx, op, input);
+        }
         if op.contains("TransitGateway") {
             return self.transit_gateway(ctx, op, input);
         }
@@ -832,7 +846,15 @@ impl Ec2 {
                         .unwrap_or_default()
                     {
                         if let Some(v) = m.pointer("/Ebs/VolumeId").and_then(Value::as_str) {
-                            if let Some(vol) = self.get(ctx, "volume", v) {
+                            let Some(vol) = self.get(ctx, "volume", v) else {
+                                continue;
+                            };
+                            if m["Ebs"]["DeleteOnTermination"] == false {
+                                let mut kept = vol.body.clone();
+                                kept["State"] = json!("available");
+                                kept["Attachments"] = json!([]);
+                                self.save(ctx, vol, kept)?;
+                            } else {
                                 self.generic
                                     .engine()
                                     .delete(&ctx.sandbox, "volume", &vol.id);
@@ -853,6 +875,7 @@ impl Ec2 {
                                 .delete(&ctx.sandbox, "network_interface", &e.id);
                         }
                     }
+                    body["BlockDeviceMappings"] = json!([]);
                     self.save(ctx, rec, body)?;
                     out.push(json!({"InstanceId": id, "CurrentState": {"Code": 48, "Name": "terminated"}, "PreviousState": previous}));
                 }

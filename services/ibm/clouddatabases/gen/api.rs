@@ -68,6 +68,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn get_configuration_schema(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn get_connection(
         &self,
         ctx: &RequestContext,
@@ -83,6 +90,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_deployment_info(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_deployment_v4(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -264,6 +278,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::GET_CONFIGURATION_SCHEMA => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_configuration_schema(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::GET_CONNECTION => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -282,6 +303,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.get_deployment_info(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_DEPLOYMENT_V4 => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_deployment_v4(ctx, Request { body, raw: input })
                     .await?,
             )
         }

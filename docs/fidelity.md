@@ -15,11 +15,11 @@ There is no single score. It would need weights for operations and services, and
 
 | Cloud | Services | Modelled | Functional | | SDK-tested | L3 | Terraform types |
 |---|---|---|---|---|---|---|---|
-| AWS | 55 | 4408 | 1425 | 32% | 1420 | 0 | 155 |
-| Azure | 44 | 2253 | 807 | 35% | 807 | 0 | 66 |
-| Google Cloud | 41 | 2932 | 671 | 22% | 663 | 0 | 64 |
+| AWS | 55 | 4408 | 1479 | 33% | 1479 | 0 | 168 |
+| Azure | 44 | 2255 | 809 | 35% | 809 | 0 | 66 |
+| Google Cloud | 41 | 2934 | 672 | 22% | 671 | 0 | 64 |
 | Oracle Cloud | 30 | 506 | 500 | 98% | 500 | 0 | 60 |
-| IBM Cloud | 28 | 457 | 413 | 90% | 413 | 0 | 52 |
+| IBM Cloud | 30 | 490 | 450 | 91% | 450 | 0 | 59 |
 
 ## Speed and size
 
@@ -52,20 +52,20 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Cognito identity pools | 23 | 9 | 39% | 9 | 1 |
 | Cognito user pools | 169 | 69 | 40% | 69 | 3 |
 | DynamoDB Accelerator | 21 | 21 | 100% | 21 | 1 |
-| DynamoDB | 62 | 22 | 35% | 22 | 1 |
+| DynamoDB | 62 | 22 | 35% | 22 | 2 |
 | DynamoDB Streams | 4 | 4 | 100% | 4 | 0 |
-| EC2 | 869 | 76 | 8% | 76 | 19 |
+| EC2 | 869 | 85 | 9% | 85 | 22 |
 | Elastic Container Registry | 62 | 22 | 35% | 22 | 2 |
 | Elastic Container Service | 89 | 29 | 32% | 29 | 4 |
 | Elastic Kubernetes Service | 70 | 41 | 58% | 41 | 5 |
 | ElastiCache | 77 | 36 | 46% | 36 | 7 |
 | Elastic Load Balancing v2 | 51 | 23 | 45% | 23 | 3 |
-| EventBridge | 58 | 24 | 41% | 24 | 4 |
+| EventBridge | 58 | 34 | 58% | 34 | 6 |
 | API Gateway invoke URLs | 14 | 14 | 100% | 14 | 0 |
 | Data Firehose | 12 | 10 | 83% | 10 | 1 |
 | Application Load Balancer and Lambda function URL endpoints | 12 | 12 | 100% | 12 | 0 |
-| IAM | 211 | 110 | 52% | 110 | 19 |
-| EC2 Instance Metadata Service (IMDSv2) | 8 | 8 | 100% | 3 | 0 |
+| IAM | 211 | 143 | 67% | 143 | 24 |
+| EC2 Instance Metadata Service (IMDSv2) | 8 | 8 | 100% | 8 | 0 |
 | Amazon MSK | 73 | 11 | 15% | 11 | 1 |
 | Kinesis Data Streams | 57 | 34 | 59% | 34 | 0 |
 | Key Management Service | 56 | 39 | 69% | 39 | 2 |
@@ -78,7 +78,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | EventBridge Pipes | 10 | 10 | 100% | 10 | 1 |
 | RDS | 193 | 49 | 25% | 49 | 4 |
 | Route 53 | 83 | 10 | 12% | 10 | 2 |
-| S3 | 115 | 81 | 70% | 81 | 15 |
+| S3 | 115 | 83 | 72% | 83 | 17 |
 | S3 Control | 97 | 3 | 3% | 3 | 0 |
 | EventBridge Scheduler | 12 | 12 | 100% | 12 | 2 |
 | Secrets Manager | 26 | 15 | 57% | 15 | 3 |
@@ -122,7 +122,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Azure Functions host: zip deploy and HTTP triggers (data plane) | 12 | 12 | 100% | 12 | 0 |
 | Microsoft Graph (app registrations, users and groups) | 29 | 29 | 100% | 29 | 0 |
 | Key Vault vaults (control plane) | 48 | 11 | 22% | 11 | 2 |
-| Key Vault secrets, keys and certificate contacts (data plane) | 66 | 36 | 54% | 36 | 2 |
+| Key Vault secrets, keys and certificate contacts (data plane) | 68 | 38 | 55% | 38 | 2 |
 | Azure Load Balancer (control plane) | 27 | 23 | 85% | 23 | 2 |
 | Log Analytics workspaces (control plane) | 84 | 14 | 16% | 14 | 2 |
 | Log Analytics query (data plane) | 7 | 3 | 42% | 3 | 0 |
@@ -163,14 +163,14 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Eventarc | 66 | 5 | 7% | 5 | 1 |
 | Firestore (Native mode) | 60 | 16 | 26% | 16 | 0 |
 | IAM (service accounts and keys) | 147 | 45 | 30% | 45 | 6 |
-| IAM Service Account Credentials | 7 | 2 | 28% | 1 | 0 |
+| IAM Service Account Credentials | 7 | 2 | 28% | 2 | 0 |
 | IAM v2 (deny policies) | 6 | 6 | 100% | 6 | 1 |
 | Identity Platform (Firebase Authentication) | 45 | 18 | 40% | 18 | 0 |
 | Cloud Logging | 254 | 15 | 5% | 15 | 2 |
-| Compute Engine metadata server | 12 | 12 | 100% | 6 | 0 |
+| Compute Engine metadata server | 12 | 12 | 100% | 12 | 0 |
 | Cloud Monitoring | 56 | 18 | 32% | 18 | 2 |
 | Cloud Monitoring dashboards (v1) | 18 | 5 | 27% | 5 | 1 |
-| OAuth 2.0 token endpoint | 5 | 5 | 100% | 4 | 0 |
+| OAuth 2.0 token endpoint | 7 | 6 | 85% | 5 | 0 |
 | Parameter Manager | 24 | 11 | 45% | 11 | 0 |
 | Pub/Sub | 47 | 22 | 46% | 22 | 3 |
 | Memorystore for Redis | 47 | 6 | 12% | 6 | 1 |
@@ -229,28 +229,30 @@ CI builds a release binary for every change and fails if one of these is missed,
 | App Configuration | 29 | 29 | 100% | 29 | 0 |
 | Activity Tracker Event Routing | 10 | 0 | 0% | 0 | 2 |
 | Context Based Restrictions | 11 | 11 | 100% | 11 | 2 |
+| Internet Services | 11 | 11 | 100% | 11 | 2 |
 | Cloudant | 24 | 24 | 100% | 24 | 0 |
-| Cloud Databases | 25 | 23 | 92% | 23 | 0 |
+| Cloud Databases | 27 | 23 | 85% | 23 | 1 |
 | Code Engine | 34 | 34 | 100% | 34 | 3 |
 | Container Registry | 12 | 12 | 100% | 12 | 1 |
-| Kubernetes Service | 7 | 0 | 0% | 0 | 0 |
+| Kubernetes Service | 21 | 18 | 85% | 18 | 2 |
 | Cloud Object Storage | 30 | 26 | 86% | 26 | 2 |
 | Cloud Object Storage Resource Configuration | 2 | 1 | 50% | 1 | 2 |
 | DNS Services | 14 | 14 | 100% | 14 | 3 |
 | Event Notifications | 22 | 22 | 100% | 22 | 1 |
-| Global Catalog | 3 | 3 | 100% | 3 | 16 |
-| Global Search and Tagging | 6 | 6 | 100% | 6 | 35 |
+| Global Catalog | 3 | 3 | 100% | 3 | 17 |
+| Global Search and Tagging | 6 | 6 | 100% | 6 | 37 |
 | IAM Access Groups | 9 | 9 | 100% | 9 | 3 |
-| IAM Identity (token endpoint) | 15 | 15 | 100% | 15 | 50 |
+| IAM Identity (token endpoint) | 15 | 15 | 100% | 15 | 53 |
 | IAM Policy Management | 11 | 10 | 90% | 10 | 5 |
 | Key Protect | 11 | 11 | 100% | 11 | 2 |
 | Cloud Logs (ingestion and query) | 2 | 0 | 0% | 0 | 0 |
+| Logs Routing | 5 | 0 | 0% | 0 | 1 |
 | Cloud Monitoring (Prometheus remote write and query API) | 8 | 0 | 0% | 0 | 0 |
-| Resource Controller | 14 | 14 | 100% | 14 | 16 |
-| Resource Manager | 7 | 7 | 100% | 7 | 18 |
+| Resource Controller | 14 | 14 | 100% | 14 | 18 |
+| Resource Manager | 7 | 7 | 100% | 7 | 19 |
 | Secrets Manager | 17 | 17 | 100% | 17 | 3 |
 | Transit Gateway | 11 | 11 | 100% | 11 | 2 |
 | User Management | 2 | 0 | 0% | 0 | 1 |
-| VPC Infrastructure | 110 | 110 | 100% | 110 | 19 |
+| VPC Infrastructure | 110 | 110 | 100% | 110 | 21 |
 | VPC Instance Metadata (instance identity) | 4 | 4 | 100% | 4 | 0 |
-| watsonx.ai (inference) | 7 | 0 | 0% | 0 | 0 |
+| watsonx.ai (inference) | 8 | 8 | 100% | 8 | 0 |
