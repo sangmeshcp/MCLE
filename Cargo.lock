@@ -1945,6 +1945,7 @@ dependencies = [
 name = "mcle-parity"
 version = "0.2.0"
 dependencies = [
+ "base64 0.22.1",
  "mcle-s3",
  "mcle-sdk",
  "mcle-wire-gzip",

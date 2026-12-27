@@ -229,6 +229,27 @@ fn a_secret_named_or_hidden_elsewhere_is_replaced() {
 }
 
 #[test]
+fn a_secret_in_another_encoding_is_replaced() {
+    // `correct horse/battery`, too much like prose for the scan to notice.
+    for copy in [
+        "Y29ycmVjdCBob3JzZS9iYXR0ZXJ5",
+        "correct%20horse%2Fbattery",
+        "see correct horse/battery",
+    ] {
+        let exchanges = [sqs(
+            "CreateQueue",
+            &format!(
+                r#"{{"QueueName":"q","tags":{{"password":"correct horse/battery","note":"{copy}"}}}}"#
+            ),
+            200,
+            "{}",
+        )];
+        let out = text(&record("aws", TIME, &exchanges));
+        assert!(!out.contains(copy), "{out}");
+    }
+}
+
+#[test]
 fn a_secret_in_a_map_key_is_not_named_in_the_refusal() {
     let request = serde_json::json!({"QueueName": "q", "tags": {UNSEEN: "x"}}).to_string();
     let r = record("aws", TIME, &[sqs("CreateQueue", &request, 200, "{}")]);

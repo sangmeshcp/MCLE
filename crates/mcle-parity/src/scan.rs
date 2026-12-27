@@ -1,8 +1,11 @@
 //! The last look before a recording is written: known secret values, key formats and strings
 //! too random to be anything a person chose.
 
+use crate::codec::encode_segment;
 use crate::fixture::{Entry, Fixture};
 use crate::message::Exchange;
+use base64::engine::general_purpose::{STANDARD, STANDARD_NO_PAD, URL_SAFE, URL_SAFE_NO_PAD};
+use base64::Engine;
 use serde_json::Value;
 use std::collections::BTreeSet;
 
@@ -17,8 +20,20 @@ const SUBSTRING: usize = 8;
 
 impl Taint {
     pub fn add(&mut self, value: &str) {
-        if !value.is_empty() && value != "<secret>" {
-            self.values.insert(value.to_string());
+        if value.is_empty() || value == "<secret>" {
+            return;
+        }
+        self.values.insert(value.to_string());
+        if value.len() >= SUBSTRING {
+            self.values.insert(encode_segment(value, false));
+            for engine in [STANDARD, STANDARD_NO_PAD, URL_SAFE, URL_SAFE_NO_PAD] {
+                self.values.insert(engine.encode(value));
+                if let Ok(Ok(plain)) = engine.decode(value).map(String::from_utf8) {
+                    if plain.len() >= SUBSTRING {
+                        self.values.insert(plain);
+                    }
+                }
+            }
         }
     }
 
@@ -100,6 +115,10 @@ impl Taint {
             }
         } else {
             self.add(rest.trim());
+            let user = STANDARD.decode(rest.trim()).map(String::from_utf8);
+            if let (true, Ok(Ok(user))) = (scheme.eq_ignore_ascii_case("basic"), user) {
+                self.add(user.split_once(':').map_or(&user, |(_, password)| password));
+            }
         }
     }
 }
