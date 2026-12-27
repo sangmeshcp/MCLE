@@ -15,7 +15,7 @@ There is no single score. It would need weights for operations and services, and
 
 | Cloud | Services | Modelled | Functional | | SDK-tested | L3 | Terraform types |
 |---|---|---|---|---|---|---|---|
-| AWS | 55 | 4408 | 1460 | 33% | 1455 | 0 | 163 |
+| AWS | 55 | 4408 | 1470 | 33% | 1465 | 0 | 165 |
 | Azure | 44 | 2253 | 807 | 35% | 807 | 0 | 66 |
 | Google Cloud | 41 | 2932 | 671 | 22% | 663 | 0 | 64 |
 | Oracle Cloud | 30 | 506 | 500 | 98% | 500 | 0 | 60 |
@@ -60,7 +60,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Elastic Kubernetes Service | 70 | 41 | 58% | 41 | 5 |
 | ElastiCache | 77 | 36 | 46% | 36 | 7 |
 | Elastic Load Balancing v2 | 51 | 23 | 45% | 23 | 3 |
-| EventBridge | 58 | 24 | 41% | 24 | 4 |
+| EventBridge | 58 | 34 | 58% | 34 | 6 |
 | API Gateway invoke URLs | 14 | 14 | 100% | 14 | 0 |
 | Data Firehose | 12 | 10 | 83% | 10 | 1 |
 | Application Load Balancer and Lambda function URL endpoints | 12 | 12 | 100% | 12 | 0 |

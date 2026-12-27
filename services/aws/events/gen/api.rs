@@ -57,8 +57,8 @@ pub trait Api: Send + Sync {
     async fn create_event_bus(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateEventBusRequest>,
+    ) -> Result<CreateEventBusResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_partner_event_source(
@@ -113,7 +113,7 @@ pub trait Api: Send + Sync {
     async fn delete_event_bus(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteEventBusRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -162,8 +162,8 @@ pub trait Api: Send + Sync {
     async fn describe_event_bus(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeEventBusRequest>,
+    ) -> Result<DescribeEventBusResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_event_source(
@@ -197,14 +197,14 @@ pub trait Api: Send + Sync {
     async fn disable_rule(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DisableRuleRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn enable_rule(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<EnableRuleRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -246,8 +246,8 @@ pub trait Api: Send + Sync {
     async fn list_event_buses(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListEventBusesRequest>,
+    ) -> Result<ListEventBusesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_event_sources(
@@ -281,8 +281,8 @@ pub trait Api: Send + Sync {
     async fn list_rule_names_by_target(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListRuleNamesByTargetRequest>,
+    ) -> Result<ListRuleNamesByTargetResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_rules(
@@ -323,7 +323,7 @@ pub trait Api: Send + Sync {
     async fn put_permission(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<PutPermissionRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -344,7 +344,7 @@ pub trait Api: Send + Sync {
     async fn remove_permission(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<RemovePermissionRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -414,8 +414,8 @@ pub trait Api: Send + Sync {
     async fn update_event_bus(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateEventBusRequest>,
+    ) -> Result<UpdateEventBusResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
 }
@@ -482,7 +482,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_EVENT_BUS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateEventBusRequest = decode(&input.body)?;
             encode(
                 api.create_event_bus(ctx, Request { body, raw: input })
                     .await?,
@@ -538,7 +538,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_EVENT_BUS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteEventBusRequest = decode(&input.body)?;
             encode(
                 api.delete_event_bus(ctx, Request { body, raw: input })
                     .await?,
@@ -584,7 +584,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_EVENT_BUS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeEventBusRequest = decode(&input.body)?;
             encode(
                 api.describe_event_bus(ctx, Request { body, raw: input })
                     .await?,
@@ -616,11 +616,11 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.describe_rule(ctx, Request { body, raw: input }).await?)
         }
         super::op::DISABLE_RULE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DisableRuleRequest = decode(&input.body)?;
             encode(api.disable_rule(ctx, Request { body, raw: input }).await?)
         }
         super::op::ENABLE_RULE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: EnableRuleRequest = decode(&input.body)?;
             encode(api.enable_rule(ctx, Request { body, raw: input }).await?)
         }
         super::op::INVOKE_API_DESTINATION => {
@@ -656,7 +656,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_EVENT_BUSES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListEventBusesRequest = decode(&input.body)?;
             encode(
                 api.list_event_buses(ctx, Request { body, raw: input })
                     .await?,
@@ -688,7 +688,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.list_replays(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_RULE_NAMES_BY_TARGET => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListRuleNamesByTargetRequest = decode(&input.body)?;
             encode(
                 api.list_rule_names_by_target(ctx, Request { body, raw: input })
                     .await?,
@@ -724,7 +724,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_PERMISSION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutPermissionRequest = decode(&input.body)?;
             encode(
                 api.put_permission(ctx, Request { body, raw: input })
                     .await?,
@@ -739,7 +739,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.put_targets(ctx, Request { body, raw: input }).await?)
         }
         super::op::REMOVE_PERMISSION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RemovePermissionRequest = decode(&input.body)?;
             encode(
                 api.remove_permission(ctx, Request { body, raw: input })
                     .await?,
@@ -803,7 +803,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_EVENT_BUS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateEventBusRequest = decode(&input.body)?;
             encode(
                 api.update_event_bus(ctx, Request { body, raw: input })
                     .await?,

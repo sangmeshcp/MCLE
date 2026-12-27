@@ -34,7 +34,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [Elastic Kubernetes Service](#aws-eks) | T1 | custom | 70 | 29 | 0 | 41 | 0 | 70/70 |
 | aws | [ElastiCache](#aws-elasticache) | T0 | custom | 77 | 41 | 0 | 36 | 0 | 77/77 |
 | aws | [Elastic Load Balancing v2](#aws-elbv2) | T0 | custom | 51 | 28 | 0 | 23 | 0 | 51/51 |
-| aws | [EventBridge](#aws-events) | T0 | custom | 58 | 34 | 0 | 24 | 0 | 58/58 |
+| aws | [EventBridge](#aws-events) | T0 | custom | 58 | 24 | 0 | 34 | 0 | 58/58 |
 | aws | [API Gateway invoke URLs](#aws-executeapi) | T1 | custom | 14 | 0 | 0 | 14 | 0 | 14/14 |
 | aws | [Data Firehose](#aws-firehose) | T1 | custom | 12 | 2 | 0 | 10 | 0 | 12/12 |
 | aws | [Application Load Balancer and Lambda function URL endpoints](#aws-httpendpoints) | T1 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
@@ -2785,7 +2785,7 @@ EventBridge — `mcle-svc-aws-events` — spec `specs/aws/api/events.json` (smit
 | `CreateArchive` | L0 | — | `events:CreateArchive` | — | none | control |
 | `CreateConnection` | L2 | ✔ | `events:CreateConnection` | custom | none | control |
 | `CreateEndpoint` | L0 | — | `events:CreateEndpoint` | — | none | control |
-| `CreateEventBus` | L0 | — | `events:CreateEventBus` | — | none | control |
+| `CreateEventBus` | L2 | ✔ | `events:CreateEventBus` | custom | none | control |
 | `CreatePartnerEventSource` | L0 | — | `events:CreatePartnerEventSource` | — | none | control |
 | `DeactivateEventSource` | L0 | — | `events:DeactivateEventSource` | — | none | control |
 | `DeauthorizeConnection` | L2 | ✔ | `events:DeauthorizeConnection` | custom | none | control |
@@ -2793,40 +2793,40 @@ EventBridge — `mcle-svc-aws-events` — spec `specs/aws/api/events.json` (smit
 | `DeleteArchive` | L0 | — | `events:DeleteArchive` | — | none | control |
 | `DeleteConnection` | L2 | ✔ | `events:DeleteConnection` | custom | none | control |
 | `DeleteEndpoint` | L0 | — | `events:DeleteEndpoint` | — | none | control |
-| `DeleteEventBus` | L0 | — | `events:DeleteEventBus` | — | none | control |
+| `DeleteEventBus` | L2 | ✔ | `events:DeleteEventBus` | custom | none | control |
 | `DeletePartnerEventSource` | L0 | — | `events:DeletePartnerEventSource` | — | none | control |
 | `DeleteRule` | L2 | ✔ | `events:DeleteRule` | rule:Delete | none | control |
 | `DescribeApiDestination` | L2 | ✔ | `events:DescribeApiDestination` | custom | none | control |
 | `DescribeArchive` | L0 | — | `events:DescribeArchive` | — | none | control |
 | `DescribeConnection` | L2 | ✔ | `events:DescribeConnection` | custom | none | control |
 | `DescribeEndpoint` | L0 | — | `events:DescribeEndpoint` | — | none | control |
-| `DescribeEventBus` | L0 | — | `events:DescribeEventBus` | — | none | control |
+| `DescribeEventBus` | L2 | ✔ | `events:DescribeEventBus` | custom | none | control |
 | `DescribeEventSource` | L0 | — | `events:DescribeEventSource` | — | none | control |
 | `DescribePartnerEventSource` | L0 | — | `events:DescribePartnerEventSource` | — | none | control |
 | `DescribeReplay` | L0 | — | `events:DescribeReplay` | — | none | control |
 | `DescribeRule` | L2 | ✔ | `events:DescribeRule` | rule:Read | none | control |
-| `DisableRule` | L0 | — | `events:DisableRule` | — | none | control |
-| `EnableRule` | L0 | — | `events:EnableRule` | — | none | control |
+| `DisableRule` | L2 | ✔ | `events:DisableRule` | custom | none | control |
+| `EnableRule` | L2 | ✔ | `events:EnableRule` | custom | none | control |
 | `InvokeApiDestination` | L2 | ✔ | `events:InvokeApiDestination` | custom | none | data |
 | `ListApiDestinations` | L2 | ✔ | `events:ListApiDestinations` | custom | none | control |
 | `ListArchives` | L0 | — | `events:ListArchives` | — | none | control |
 | `ListConnections` | L2 | ✔ | `events:ListConnections` | custom | none | control |
 | `ListEndpoints` | L0 | — | `events:ListEndpoints` | — | none | control |
-| `ListEventBuses` | L0 | — | `events:ListEventBuses` | — | none | control |
+| `ListEventBuses` | L2 | ✔ | `events:ListEventBuses` | custom | none | control |
 | `ListEventSources` | L0 | — | `events:ListEventSources` | — | none | control |
 | `ListPartnerEventSourceAccounts` | L0 | — | `events:ListPartnerEventSourceAccounts` | — | none | control |
 | `ListPartnerEventSources` | L0 | — | `events:ListPartnerEventSources` | — | none | control |
 | `ListReplays` | L0 | — | `events:ListReplays` | — | none | control |
-| `ListRuleNamesByTarget` | L0 | — | `events:ListRuleNamesByTarget` | — | none | control |
+| `ListRuleNamesByTarget` | L2 | ✔ | `events:ListRuleNamesByTarget` | custom | none | control |
 | `ListRules` | L2 | ✔ | `events:ListRules` | rule:List | none | control |
 | `ListTagsForResource` | L2 | ✔ | `events:ListTagsForResource` | rule:Read | none | control |
 | `ListTargetsByRule` | L2 | ✔ | `events:ListTargetsByRule` | rule:Read | none | control |
 | `PutEvents` | L2 | ✔ | `events:PutEvents` | custom | none | data |
 | `PutPartnerEvents` | L0 | — | `events:PutPartnerEvents` | — | none | control |
-| `PutPermission` | L0 | — | `events:PutPermission` | — | none | control |
+| `PutPermission` | L2 | ✔ | `events:PutPermission` | custom | none | control |
 | `PutRule` | L2 | ✔ | `events:PutRule` | rule:Upsert | none | control |
 | `PutTargets` | L2 | ✔ | `events:PutTargets` | rule:Update | none | control |
-| `RemovePermission` | L0 | — | `events:RemovePermission` | — | none | control |
+| `RemovePermission` | L2 | ✔ | `events:RemovePermission` | custom | none | control |
 | `RemoveTargets` | L2 | ✔ | `events:RemoveTargets` | rule:Update | none | control |
 | `StartReplay` | L0 | — | `events:StartReplay` | — | none | control |
 | `TagResource` | L2 | ✔ | `events:TagResource` | rule:Update | none | control |
@@ -2836,7 +2836,7 @@ EventBridge — `mcle-svc-aws-events` — spec `specs/aws/api/events.json` (smit
 | `UpdateArchive` | L0 | — | `events:UpdateArchive` | — | none | control |
 | `UpdateConnection` | L2 | ✔ | `events:UpdateConnection` | custom | none | control |
 | `UpdateEndpoint` | L0 | — | `events:UpdateEndpoint` | — | none | control |
-| `UpdateEventBus` | L0 | — | `events:UpdateEventBus` | — | none | control |
+| `UpdateEventBus` | L2 | ✔ | `events:UpdateEventBus` | custom | none | control |
 
 ### aws-executeapi
 

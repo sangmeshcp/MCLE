@@ -12,7 +12,7 @@ This page cannot list everything that is missing:
 
 | Cloud | Services | Operations | L0 | L1 |
 |---|---|---|---|---|
-| AWS | 55 | 4408 | 2937 | 11 |
+| AWS | 55 | 4408 | 2927 | 11 |
 | Azure | 44 | 2253 | 1422 | 24 |
 | Google Cloud | 41 | 2932 | 2233 | 28 |
 | Oracle Cloud | 30 | 506 | 1 | 5 |
@@ -146,10 +146,12 @@ This page cannot list everything that is missing:
 
 ### EventBridge (`aws/events`)
 
-**L0** (34): `ActivateEventSource`, `CancelReplay`, `CreateArchive`, `CreateEndpoint`, `CreateEventBus`, `CreatePartnerEventSource`, `DeactivateEventSource`, `DeleteArchive`, `DeleteEndpoint`, `DeleteEventBus`, `DeletePartnerEventSource`, `DescribeArchive`, `DescribeEndpoint`, `DescribeEventBus`, `DescribeEventSource`, `DescribePartnerEventSource`, `DescribeReplay`, `DisableRule`, `EnableRule`, `ListArchives`, `ListEndpoints`, `ListEventBuses`, `ListEventSources`, `ListPartnerEventSourceAccounts`, `ListPartnerEventSources`, `ListReplays`, `ListRuleNamesByTarget`, `PutPartnerEvents`, `PutPermission`, `RemovePermission`, `StartReplay`, `UpdateArchive`, `UpdateEndpoint`, `UpdateEventBus`
+**L0** (24): `ActivateEventSource`, `CancelReplay`, `CreateArchive`, `CreateEndpoint`, `CreatePartnerEventSource`, `DeactivateEventSource`, `DeleteArchive`, `DeleteEndpoint`, `DeletePartnerEventSource`, `DescribeArchive`, `DescribeEndpoint`, `DescribeEventSource`, `DescribePartnerEventSource`, `DescribeReplay`, `ListArchives`, `ListEndpoints`, `ListEventSources`, `ListPartnerEventSourceAccounts`, `ListPartnerEventSources`, `ListReplays`, `PutPartnerEvents`, `StartReplay`, `UpdateArchive`, `UpdateEndpoint`
 
 **Known differences**
 
+- A rule on a custom event bus is authorised as rule/<name>, without the bus name in its ARN.
+- Bus resource policies are stored and not judged; a rule cannot deliver to another event bus, and partner event sources are refused.
 - API destinations reach only loopback addresses, localhost names and MCLE's own endpoints.
 - Connection secrets are kept in MCLE's state, not in Secrets Manager, and no SecretArn is returned.
 - Private connectivity and customer KMS keys for connections are rejected.

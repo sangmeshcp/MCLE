@@ -8,7 +8,7 @@ use std::time::Duration;
 use time::format_description::well_known::Rfc3339;
 use time::OffsetDateTime;
 
-fn scope(ctx: &RequestContext) -> (String, String) {
+pub(crate) fn scope(ctx: &RequestContext) -> (String, String) {
     match &ctx.scope {
         Scope::Aws { account, region } => (account.clone(), region.clone()),
         _ => ("000000000000".into(), "us-east-1".into()),
@@ -33,7 +33,7 @@ pub(crate) fn check_pattern(p: &str) -> Result<Value, CloudError> {
 }
 
 /// `name` of a bus given by name or ARN.
-fn bus_name(v: Option<&str>) -> &str {
+pub(crate) fn bus_name(v: Option<&str>) -> &str {
     match v {
         None | Some("") => "default",
         Some(s) => s.rsplit_once("event-bus/").map_or(s, |(_, n)| n),
@@ -193,7 +193,7 @@ impl Events {
                 if !filter::matches(&pattern, &event) {
                     continue;
                 }
-                let rule = rb["Name"].as_str().unwrap_or(&r.name);
+                let rule = crate::buses::short(rb["Name"].as_str().unwrap_or(&r.name));
                 for t in rb["Targets"].as_array().into_iter().flatten() {
                     self.deliver(ctx, t, &event, rule, &id);
                 }

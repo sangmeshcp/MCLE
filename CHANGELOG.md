@@ -23,6 +23,8 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 - **Amazon S3** bucket ABAC (L2): when enabled, the bucket's tags count as `aws:ResourceTag` and
   `s3:BucketTag`, and they are changed through S3 Control. Bucket metadata configurations (L1)
   are stored and validated; no tables are produced.
+- **Amazon EventBridge** custom event buses (L2), with their own rules, permissions and tags,
+  `EnableRule`, `DisableRule` and `ListRuleNamesByTarget`.
 - **Amazon RDS and DAX** events are kept for 14 days by the emulator's clock, as on AWS.
 - **`mcle record` and `mcle parity check`**: record the calls a command makes to your real cloud
   account, with secrets and identifiers removed, and compare the emulator's answers with them.
