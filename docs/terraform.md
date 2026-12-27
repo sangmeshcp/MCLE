@@ -219,7 +219,7 @@ all five providers, against both the current and the previous major version.
 
 | Provider | Versions tested | Fixtures passing | Of the [most-used 50](../coverage/terraform/top50.toml) |
 |---|---|---|---|
-| `hashicorp/aws` | 6.x, 5.x | 157 of 157 | 50 |
+| `hashicorp/aws` | 6.x, 5.x | 170 of 170 | 50 |
 | `hashicorp/azurerm` | 5.x, 4.x | 63 of 63 | 50 |
 | `hashicorp/google` | 8.x, 7.x | 64 of 64 | 50 |
 | `oracle/oci` | 9.x, 8.x | 60 of 60, plus 18 examples from Oracle's published modules | 50 |

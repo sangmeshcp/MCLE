@@ -675,6 +675,44 @@
       }
     },
     {
+      "resource": "aws_cloudwatch_event_bus",
+      "ok": true,
+      "ops": {
+        "aws/events": [
+          "CreateEventBus",
+          "DeleteEventBus",
+          "DeleteRule",
+          "DescribeEventBus",
+          "DescribeRule",
+          "ListTagsForResource",
+          "ListTargetsByRule",
+          "PutRule",
+          "PutTargets",
+          "RemoveTargets"
+        ],
+        "aws/sqs": [
+          "CreateQueue",
+          "DeleteQueue",
+          "GetQueueAttributes",
+          "ListQueueTags"
+        ]
+      }
+    },
+    {
+      "resource": "aws_cloudwatch_event_bus_policy",
+      "ok": true,
+      "ops": {
+        "aws/events": [
+          "CreateEventBus",
+          "DeleteEventBus",
+          "DescribeEventBus",
+          "ListTagsForResource",
+          "PutPermission",
+          "RemovePermission"
+        ]
+      }
+    },
+    {
       "resource": "aws_cloudwatch_event_connection",
       "ok": true,
       "ops": {
@@ -1033,6 +1071,33 @@
           "DescribeTable",
           "DescribeTimeToLive",
           "ListTagsOfResource"
+        ]
+      }
+    },
+    {
+      "resource": "aws_dynamodb_table_replica",
+      "ok": true,
+      "ops": {
+        "aws/dynamodb": [
+          "CreateTable",
+          "DeleteTable",
+          "DescribeContinuousBackups",
+          "DescribeTable",
+          "DescribeTimeToLive",
+          "ListTagsOfResource",
+          "UpdateContinuousBackups",
+          "UpdateTable"
+        ]
+      }
+    },
+    {
+      "resource": "aws_ebs_volume",
+      "ok": true,
+      "ops": {
+        "aws/ec2": [
+          "CreateVolume",
+          "DeleteVolume",
+          "DescribeVolumes"
         ]
       }
     },
@@ -1695,6 +1760,28 @@
       }
     },
     {
+      "resource": "aws_iam_saml_provider",
+      "ok": true,
+      "ops": {
+        "aws/iam": [
+          "CreateSAMLProvider",
+          "DeleteSAMLProvider",
+          "GetSAMLProvider"
+        ]
+      }
+    },
+    {
+      "resource": "aws_iam_server_certificate",
+      "ok": true,
+      "ops": {
+        "aws/iam": [
+          "DeleteServerCertificate",
+          "GetServerCertificate",
+          "UploadServerCertificate"
+        ]
+      }
+    },
+    {
       "resource": "aws_iam_service_linked_role",
       "ok": true,
       "ops": {
@@ -1703,6 +1790,21 @@
           "DeleteServiceLinkedRole",
           "GetRole",
           "GetServiceLinkedRoleDeletionStatus"
+        ]
+      }
+    },
+    {
+      "resource": "aws_iam_signing_certificate",
+      "ok": true,
+      "ops": {
+        "aws/iam": [
+          "CreateUser",
+          "DeleteSigningCertificate",
+          "DeleteUser",
+          "GetUser",
+          "ListGroupsForUser",
+          "ListSigningCertificates",
+          "UploadSigningCertificate"
         ]
       }
     },
@@ -1771,6 +1873,33 @@
       }
     },
     {
+      "resource": "aws_iam_user_ssh_key",
+      "ok": true,
+      "ops": {
+        "aws/iam": [
+          "CreateUser",
+          "DeleteSSHPublicKey",
+          "DeleteUser",
+          "GetSSHPublicKey",
+          "GetUser",
+          "ListGroupsForUser",
+          "UploadSSHPublicKey"
+        ]
+      }
+    },
+    {
+      "resource": "aws_iam_virtual_mfa_device",
+      "ok": true,
+      "ops": {
+        "aws/iam": [
+          "CreateVirtualMFADevice",
+          "DeleteVirtualMFADevice",
+          "ListMFADeviceTags",
+          "ListVirtualMFADevices"
+        ]
+      }
+    },
+    {
       "resource": "aws_instance",
       "ok": true,
       "ops": {
@@ -1814,6 +1943,17 @@
           "DescribeVpcAttribute",
           "DescribeVpcs",
           "DetachInternetGateway"
+        ]
+      }
+    },
+    {
+      "resource": "aws_key_pair",
+      "ok": true,
+      "ops": {
+        "aws/ec2": [
+          "DeleteKeyPair",
+          "DescribeKeyPairs",
+          "ImportKeyPair"
         ]
       }
     },
@@ -2368,6 +2508,32 @@
       }
     },
     {
+      "resource": "aws_s3_bucket_abac",
+      "ok": true,
+      "ops": {
+        "aws/s3": [
+          "CreateBucket",
+          "DeleteBucket",
+          "GetBucketAbac",
+          "GetBucketAccelerateConfiguration",
+          "GetBucketAcl",
+          "GetBucketCors",
+          "GetBucketEncryption",
+          "GetBucketLifecycleConfiguration",
+          "GetBucketLogging",
+          "GetBucketPolicy",
+          "GetBucketReplication",
+          "GetBucketRequestPayment",
+          "GetBucketTagging",
+          "GetBucketVersioning",
+          "GetBucketWebsite",
+          "GetObjectLockConfiguration",
+          "HeadBucket",
+          "PutBucketAbac"
+        ]
+      }
+    },
+    {
       "resource": "aws_s3_bucket_acl",
       "ok": true,
       "ops": {
@@ -2445,6 +2611,33 @@
           "GetObjectLockConfiguration",
           "HeadBucket",
           "PutBucketLifecycleConfiguration"
+        ]
+      }
+    },
+    {
+      "resource": "aws_s3_bucket_metadata_configuration",
+      "ok": true,
+      "ops": {
+        "aws/s3": [
+          "CreateBucket",
+          "CreateBucketMetadataConfiguration",
+          "DeleteBucket",
+          "DeleteBucketMetadataConfiguration",
+          "GetBucketAccelerateConfiguration",
+          "GetBucketAcl",
+          "GetBucketCors",
+          "GetBucketEncryption",
+          "GetBucketLifecycleConfiguration",
+          "GetBucketLogging",
+          "GetBucketMetadataConfiguration",
+          "GetBucketPolicy",
+          "GetBucketReplication",
+          "GetBucketRequestPayment",
+          "GetBucketTagging",
+          "GetBucketVersioning",
+          "GetBucketWebsite",
+          "GetObjectLockConfiguration",
+          "HeadBucket"
         ]
       }
     },
@@ -3062,6 +3255,26 @@
           "DescribeSubnets",
           "DescribeVpcAttribute",
           "DescribeVpcs"
+        ]
+      }
+    },
+    {
+      "resource": "aws_volume_attachment",
+      "ok": true,
+      "ops": {
+        "aws/ec2": [
+          "AttachVolume",
+          "CreateVolume",
+          "DeleteVolume",
+          "DescribeInstanceAttribute",
+          "DescribeInstanceCreditSpecifications",
+          "DescribeInstanceTypes",
+          "DescribeInstances",
+          "DescribeTags",
+          "DescribeVolumes",
+          "DetachVolume",
+          "RunInstances",
+          "TerminateInstances"
         ]
       }
     },
