@@ -124,6 +124,15 @@ jobs:
       - id: sdk
         continue-on-error: true
         run: pytest tests/sdk -q
+      # Its client cannot share the environment above (tests/sdk/requirements-watsonx.txt).
+      - id: watsonx
+        if: matrix.clients == 'latest'
+        continue-on-error: true
+        run: |
+          python -m venv "$RUNNER_TEMP/watsonx"
+          "$RUNNER_TEMP/watsonx/bin/pip" install -r tests/sdk/requirements-watsonx.txt
+          "$RUNNER_TEMP/watsonx/bin/pip" install --upgrade ibm-watsonx-ai
+          "$RUNNER_TEMP/watsonx/bin/pytest" tests/sdk/watsonx_client.py -q
       - id: terraform
         continue-on-error: true
         env:
@@ -145,12 +154,14 @@ jobs:
           provider ibm "~> 1.0" ""
           exit $status
       - name: Report
-        if: steps.sdk.outcome != 'success' || steps.terraform.outcome != 'success'
+        if: >-
+          steps.sdk.outcome != 'success' || steps.terraform.outcome != 'success' ||
+          steps.watsonx.outcome == 'failure'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           title="Client canary failing (${{ matrix.clients }} clients)"
-          body="SDK: ${{ steps.sdk.outcome }} · Terraform: ${{ steps.terraform.outcome }} · run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          body="SDK: ${{ steps.sdk.outcome }} · watsonx: ${{ steps.watsonx.outcome }} · Terraform: ${{ steps.terraform.outcome }} · run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           n=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&labels=client-canary" --jq ".[] | select(.title == \"$title\") | .number" | head -1)
           if [ -z "$n" ]; then
             gh api "repos/$GITHUB_REPOSITORY/issues" -f title="$title" -f body="$body" -f "labels[]=client-canary" >/dev/null

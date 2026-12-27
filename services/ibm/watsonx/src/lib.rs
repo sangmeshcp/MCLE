@@ -205,11 +205,19 @@ impl ServiceFacade for Watsonx {
             "text_generation_stream" => self.generate(ctx, &input, true).await,
             "text_embeddings" => self.embed(ctx, &input).await,
             "list_foundation_model_specs" => Ok(model_list(&input)),
+            // Every ID exists. `compute` is left out: the client reads its first entry.
             "get_space" => {
                 let id = input.param("space_id").unwrap_or_default();
                 Ok(OpOutput::json(json!({
                     "metadata": {"id": id},
-                    "entity": {"name": id, "compute": [], "status": {"state": "active"}},
+                    "entity": {"name": id, "status": {"state": "active"}},
+                })))
+            }
+            "get_project" => {
+                let id = input.param("project_id").unwrap_or_default();
+                Ok(OpOutput::json(json!({
+                    "metadata": {"guid": id},
+                    "entity": {"name": id, "storage": {"type": "bmcos_object_storage"}},
                 })))
             }
             name => Err(CloudError::not_implemented(&ctx.service, name)),

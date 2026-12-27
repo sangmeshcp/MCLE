@@ -13,8 +13,8 @@ known_gaps = [
   "Token counts are estimates from the length of the text",
   "Streams are built in full before the first byte is sent, so their timing is not incremental",
   "Only chat, text generation, embeddings and a static model list; no deployments, prompt templates, tuning, reranking, moderations or project management",
-  "Any project or space ID is accepted; IAM judges a project as the service instance",
-  "L1: the `ibm-watsonx-ai` client caps `ibm-cos-sdk` below the version MCLE's COS tests require, so it is not part of the SDK test suite",
+  "Any project or space ID is accepted and looks the same; neither is a record that can be created, listed or deleted. IAM judges a project as the service instance",
+  "A space or project reports no compute instance, so client calls that need one are not served",
 ]
 
 [service.api]
@@ -29,35 +29,40 @@ plane = "data"
 
 [ops.text_chat]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:projects/{project_id}/spaces/{space_id}"
 
 [ops.text_chat_stream]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:projects/{project_id}/spaces/{space_id}"
 
 [ops.text_generation]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:projects/{project_id}/spaces/{space_id}"
 
 [ops.text_generation_stream]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:projects/{project_id}/spaces/{space_id}"
 
 [ops.text_embeddings]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:projects/{project_id}/spaces/{space_id}"
 
 [ops.list_foundation_model_specs]
 custom = true
-level = "L1"
+level = "L2"
 
-# The `ibm-watsonx-ai` client looks its space up before it calls a model.
+# The `ibm-watsonx-ai` client looks its space or project up before it calls a model.
 [ops.get_space]
 custom = true
-level = "L1"
+level = "L2"
+resource = "template:projects/{project_id}/spaces/{space_id}"
+
+[ops.get_project]
+custom = true
+level = "L2"
 resource = "template:projects/{project_id}/spaces/{space_id}"

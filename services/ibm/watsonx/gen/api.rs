@@ -12,6 +12,13 @@ pub struct Request<T> {
 
 #[async_trait::async_trait]
 pub trait Api: Send + Sync {
+    async fn get_project(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn get_space(
         &self,
         ctx: &RequestContext,
@@ -85,6 +92,10 @@ pub async fn dispatch<A: Api + ?Sized>(
             .map_err(|e| CloudError::internal(e.to_string()))
     }
     match op {
+        super::op::GET_PROJECT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.get_project(ctx, Request { body, raw: input }).await?)
+        }
         super::op::GET_SPACE => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.get_space(ctx, Request { body, raw: input }).await?)
