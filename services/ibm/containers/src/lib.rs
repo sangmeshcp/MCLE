@@ -112,16 +112,19 @@ impl Containers {
         let Some(status) = Compute::of(&self.host).cluster_status(&ctx.sandbox, &key(&id)) else {
             return c;
         };
-        let (state, health, message) = match status.phase {
-            ClusterPhase::Creating => ("deploying", "unknown", "Deploying".to_string()),
-            ClusterPhase::Ready => ("normal", "normal", "Ready".to_string()),
-            ClusterPhase::Failed(why) => ("deploy_failed", "error", why),
+        let (state, master, health, message) = match status.phase {
+            ClusterPhase::Creating => {
+                let message = "Deploying".to_string();
+                ("deploying", "deploying", "unavailable", message)
+            }
+            ClusterPhase::Ready => ("normal", "deployed", "normal", "Ready".to_string()),
+            ClusterPhase::Failed(why) => ("deploy_failed", "deploy_failed", "error", why),
         };
         c["state"] = json!(state);
-        c["masterState"] = json!(state);
+        c["masterState"] = json!(master);
         c["masterStatus"] = json!(message);
         c["masterHealth"] = json!(health);
-        c["lifecycle"] = json!({"masterState": state, "masterStatus": message,
+        c["lifecycle"] = json!({"masterState": master, "masterStatus": message,
             "masterHealth": health, "masterStatusModifiedDate": c["createdDate"],
             "modifiedDate": c["createdDate"]});
         let url = if status.endpoint.is_empty() {

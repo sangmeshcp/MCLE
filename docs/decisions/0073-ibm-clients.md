@@ -20,8 +20,9 @@ Both are test dependencies only, approved for that.
 - The client's paths agree with `specs/ibm/api/containers.json`: its base URL ends in `/global`.
 - The client has no call for `getRBACStatus`, which stays L1.
 - Its v2 cluster shape carries the master's state only in `lifecycle`. MCLE sent that only with
-  `--kubernetes`; it now always does. The values without it (`deployed`, `Ready`, `normal`)
-  repeat the flat fields MCLE already sent [VERIFY].
+  `--kubernetes`; it now always does. `masterState` and
+  `masterHealth` take values IBM's API reference lists, with and without `--kubernetes`; the
+  text of `masterStatus` (`Ready`) is not listed there [VERIFY].
 - The client requires an `X-Auth-Refresh-Token` for `ApplyRBACAndGetKubeconfig` and an
   `X-Auth-Resource-Group` for `VpcCreateCluster`. MCLE ignores the first and does not log it.
 - It discards the kubeconfig body, so its test checks status and content type. The content is

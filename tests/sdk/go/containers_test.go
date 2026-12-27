@@ -171,7 +171,7 @@ func TestContainersKubeconfig(t *testing.T) {
 		}
 	}
 	if !strings.HasPrefix(*got.MasterURL, "https://127.0.0.1:") ||
-		*got.ServiceEndpoints.PublicServiceEndpointURL != *got.MasterURL || *got.Lifecycle.MasterState != "normal" {
+		*got.ServiceEndpoints.PublicServiceEndpointURL != *got.MasterURL || *got.Lifecycle.MasterState != "deployed" {
 		t.Fatal(*got.MasterURL, *got.Lifecycle.MasterState)
 	}
 	// The client discards the body of a kubeconfig, so only its type shows here.
