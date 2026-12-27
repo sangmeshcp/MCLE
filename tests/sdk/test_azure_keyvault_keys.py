@@ -1,4 +1,5 @@
 # verifies(L2): azure/keyvaultdata: CreateKey, GetKey, GetCurrentKey, UpdateKey, GetKeys, GetKeyVersions, RotateKey, ImportKey
+# verifies(L2): azure/keyvaultdata: UpdateCurrentKey
 # verifies(L2): azure/keyvaultdata: encrypt, decrypt, sign, verify, wrapKey, unwrapKey, GetRandomBytes
 # verifies(L2): azure/keyvaultdata: DeleteKey, GetDeletedKey, GetDeletedKeys, RecoverDeletedKey, PurgeDeletedKey
 import hashlib
@@ -94,6 +95,17 @@ def test_ec_keys_and_random(kc, mcle_https):
     p384 = kc.create_ec_key("ec384", curve="P-384")
     assert len(p384.key.x) == 48
     assert len(kc.get_random_bytes(32)) == 32
+
+
+def test_update_without_a_version_changes_the_latest(kc):
+    first = kc.create_ec_key("cur")
+    second = kc.create_ec_key("cur")
+    updated = kc.update_key_properties("cur", tags={"b": "2"})
+    assert updated.properties.version == second.properties.version
+    assert updated.properties.tags == {"b": "2"}
+    assert not kc.get_key("cur", first.properties.version).properties.tags
+    with pytest.raises(ResourceNotFoundError):
+        kc.update_key_properties("never-made", tags={"b": "2"})
 
 
 def test_import_and_soft_delete(kc, mcle_https):

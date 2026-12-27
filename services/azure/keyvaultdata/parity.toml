@@ -19,3 +19,9 @@ recoverableDays = "number"
 output = "SecretBundle"
 [ops.GetCurrentKey]
 output = "KeyBundle"
+[ops.UpdateCurrentSecret]
+input = "SecretUpdateParameters"
+output = "SecretBundle"
+[ops.UpdateCurrentKey]
+input = "KeyUpdateParameters"
+output = "KeyBundle"

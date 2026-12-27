@@ -18,6 +18,10 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 - **`mcle run --proxy`**: your command gets the HTTPS proxy and a temporary CA, so SDKs and
   CLIs with their default endpoints reach MCLE. The reference apps run this way.
+- **Recording scenarios** for Azure Key Vault, Google Secret Manager, OCI Notifications and IBM
+  Resource Manager, next to the AWS ones.
+- **Azure Key Vault**: updating a secret or key without naming a version changes the latest, as
+  SDKs ask for it. It used to fail as not implemented.
 - **`mcle record` and `mcle parity check`**: record the calls a command makes to your real cloud
   account, with secrets and identifiers removed, and compare the emulator's answers with them.
   See [Recording a real cloud](docs/record-and-parity.md). No operation is L3 yet.
