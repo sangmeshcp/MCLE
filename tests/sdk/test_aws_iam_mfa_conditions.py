@@ -190,7 +190,7 @@ def test_a_trust_policy_can_deny_one_session(url):
 
     def chained(name):
         creds = eve.client("sts").assume_role(RoleArn=first, RoleSessionName=name)["Credentials"]
-        return works(lambda: eve.client("sts", creds).assume_role(RoleArn=second, RoleSessionName="s"))
+        return works(lambda: eve.client("sts", creds).assume_role(RoleArn=second, RoleSessionName="s1"))
 
     assert chained("allowed")
     assert not chained("blocked")
