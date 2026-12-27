@@ -68,8 +68,10 @@ iam_action = "Microsoft.Storage/storageAccounts/queueServices/queues/messages/wr
 custom = true
 level = "L2"
 
+# Azure accepts `messages/delete` or `messages/process/action`; the built-in roles that can
+# delete hold the second.
 [ops.MessageId_Delete]
-iam_action = "Microsoft.Storage/storageAccounts/queueServices/queues/messages/delete"
+iam_action = "Microsoft.Storage/storageAccounts/queueServices/queues/messages/process/action"
 custom = true
 level = "L2"
 

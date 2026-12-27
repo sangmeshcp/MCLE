@@ -81,6 +81,7 @@ nav:
       - Testing and CI: testing.md
       - Test libraries: test-libraries.md
       - Terraform: terraform.md
+      - Reference apps: reference-apps.md
       - Coding agents: agents.md
       - Migrating from LocalStack: migrating-from-localstack.md
   - Services:

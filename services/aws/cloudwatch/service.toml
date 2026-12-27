@@ -76,6 +76,9 @@ level = "L2"
 
 [ops.PutMetricData]
 iam_action = "cloudwatch:PutMetricData"
+permissions = [
+  { action = "cloudwatch:PutMetricData", resource = "", context = { "cloudwatch:namespace" = "{Namespace}" } },
+]
 custom = true
 level = "L2"
 

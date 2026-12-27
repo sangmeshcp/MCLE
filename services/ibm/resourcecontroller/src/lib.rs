@@ -199,7 +199,15 @@ impl ResourceController {
         let password = self.records.uuid().replace('-', "");
         let (user, password) =
             databases::login(self.records.host(), ctx, inst, &ep, &user, &password).await?;
-        let mut conn = databases::connection(inst, &ep.host, ep.port, &user, Some(&password), true);
+        let mut conn = databases::connection(
+            inst,
+            &ep.host,
+            ep.port,
+            &user,
+            Some(&password),
+            true,
+            ep.external.then_some(ep.database.as_str()),
+        );
         let crn = inst["crn"].as_str().unwrap_or_default();
         let region = inst["region_id"].as_str().unwrap_or("us-south");
         let creds = conn.as_object_mut().map(std::mem::take).unwrap_or_default();

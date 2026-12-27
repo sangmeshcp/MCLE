@@ -10,7 +10,7 @@ pub const REGIONS: [&str; 10] = [
 ];
 
 /// `(name, display name, plans, global)`: a global service deploys to `global` only.
-pub const SERVICES: [(&str, &str, &[&str], bool); 14] = [
+pub const SERVICES: [(&str, &str, &[&str], bool); 16] = [
     (
         "cloud-object-storage",
         "Cloud Object Storage",
@@ -80,6 +80,13 @@ pub const SERVICES: [(&str, &str, &[&str], bool); 14] = [
         false,
     ),
     ("logs", "Cloud Logs", &["standard"], false),
+    ("cloudantnosqldb", "Cloudant", &["lite", "standard"], false),
+    (
+        "sysdig-monitor",
+        "Cloud Monitoring",
+        &["lite", "graduated-tier"],
+        false,
+    ),
 ];
 
 fn locations(global: bool) -> Vec<&'static str> {
@@ -206,6 +213,10 @@ pub fn extensions(service: &str, location: &str, guid: &str) -> Value {
                 "private": format!("https://{guid}.private.{location}.secrets-manager.appdomain.cloud"),
             }})
         }
+        // The Terraform provider adds the scheme itself.
+        "cloudantnosqldb" => json!({"endpoints": {
+            "public": format!("{guid}-bluemix.cloudantnosqldb.appdomain.cloud"),
+        }}),
         _ => json!({}),
     }
 }

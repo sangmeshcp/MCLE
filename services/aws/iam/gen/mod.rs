@@ -2035,7 +2035,7 @@ pub static OPS: [OpMeta; 211] = [
         name: "ListVirtualMFADevices",
         iam_action: IamAction("iam:ListVirtualMFADevices"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,

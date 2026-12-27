@@ -26,12 +26,14 @@ static KINDS: [Kind; 2] = [
 
 /// Notifications: topics and their subscriptions.
 pub struct Notifications {
+    host: Host,
     ocids: Ocids,
     pusher: Pusher,
 }
 
 pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
     let f = Arc::new(Notifications {
+        host: host.clone(),
         ocids: Ocids::new(host),
         pusher: Pusher::new(host, "ons"),
     });
@@ -106,7 +108,8 @@ impl Notifications {
         self.ocids.create(ctx, &KINDS[0], b).map(ocid::one)
     }
 
-    /// Delivers to the topic's HTTPS subscriptions; other protocols are accepted and not sent.
+    /// Delivers to the topic's HTTPS and function subscriptions; other protocols are accepted
+    /// and not sent.
     fn publish(&self, ctx: &RequestContext, input: &OpInput) -> Result<OpOutput, CloudError> {
         let topic = input.param("topicId").unwrap_or_default();
         let body = input.body["body"].as_str().unwrap_or_default();
@@ -135,10 +138,22 @@ impl Notifications {
         let at = self.ocids.now();
         for sub in self.ocids.all(ctx, &KINDS[1], None) {
             let protocol = sub["protocol"].as_str().unwrap_or_default();
-            if sub["topicId"] != topic
-                || sub["lifecycleState"] == "DELETED"
-                || !matches!(protocol, "HTTPS" | "CUSTOM_HTTPS")
-            {
+            if sub["topicId"] != topic || sub["lifecycleState"] == "DELETED" {
+                continue;
+            }
+            if protocol == "ORACLE_FUNCTIONS" {
+                let function = sub["endpoint"].as_str().unwrap_or_default();
+                relay::send(
+                    &self.host,
+                    ctx,
+                    &ctx.scope,
+                    "oci:functions:Invoke",
+                    function,
+                    json!({"functionId": function, "body": body}),
+                );
+                continue;
+            }
+            if !matches!(protocol, "HTTPS" | "CUSTOM_HTTPS") {
                 continue;
             }
             let mut headers = vec![

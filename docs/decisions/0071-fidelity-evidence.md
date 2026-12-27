@@ -29,8 +29,10 @@ levels, but not what proves them, and the targets of DESIGN.md §1.4 were only p
 - The runs of IAM and S3 found more: no IAM groups, tags or policy versions, few AWS managed
   policies, objects without their encryption and no bucket region. All are fixed. A DynamoDB test
   found that two index changes made at once could undo each other, also fixed.
+- After the fixes 63 of 76 IAM tests and 56 of 69 S3 tests pass. The rest need what is left out.
 - Left out for now: IAM SAML providers, server and signing certificates, SSH keys, virtual MFA
-  devices and service-specific credentials; S3 directory buckets, metadata tables and ABAC; and
+  devices and service-specific credentials; S3 directory buckets (which also
+  fails five tests that list bucket settings), metadata tables and ABAC; and
   DynamoDB replicas, which are refused. An access key's last use is not tracked.
 - AWS managed policy documents are approximations written for MCLE, not copies. A name MCLE does
   not know is refused with `NoSuchEntity`.

@@ -91,6 +91,16 @@ fn managed_view(p: &managed::Managed, attached: usize) -> Value {
     })
 }
 
+/// The id a simulation gives the policy behind an evaluator label (`<arn>#<sid>` or
+/// `user/ann/inline/p#<sid>`).
+fn source_policy(label: &str) -> String {
+    let policy = label.rsplit_once('#').map_or(label, |(p, _)| p);
+    match policy.split('/').collect::<Vec<_>>()[..] {
+        [kind, name, "inline", p] => format!("{kind}_{name}_{p}"),
+        _ => policy.rsplit('/').next().unwrap_or_default().to_string(),
+    }
+}
+
 /// The name AWS gives the service-linked role of `service`.
 fn linked_role_name(service: &str) -> String {
     let label = service.trim_end_matches(".amazonaws.com");
@@ -387,8 +397,7 @@ impl Iam {
                     "EvalResourceName": resource,
                     "MissingContextValues": [],
                     "MatchedStatements": matched.iter().map(|m| json!({
-                        "SourcePolicyId": m.rsplit_once('#').map_or(m.as_str(), |(p, _)| p)
-                            .rsplit('/').next(),
+                        "SourcePolicyId": source_policy(m),
                         "SourcePolicyType": "IAM Policy",
                     })).collect::<Vec<_>>(),
                 });
@@ -825,6 +834,8 @@ impl Iam {
                 }
                 json!({})
             }
+            // None can be created here; Terraform asks before it deletes a user.
+            "ListVirtualMFADevices" => json!({"VirtualMFADevices": [], "IsTruncated": false}),
             "ListAccountAliases" => page(
                 input,
                 "AccountAliases",

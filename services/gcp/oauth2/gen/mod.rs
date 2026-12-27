@@ -21,9 +21,10 @@ pub mod op {
     pub const TOKEN: OpId = OpId(1);
     pub const TOKENINFO: OpId = OpId(2);
     pub const TOKENINFO_POST: OpId = OpId(3);
+    pub const USERINFO: OpId = OpId(4);
 }
 
-pub static OPS: [OpMeta; 4] = [
+pub static OPS: [OpMeta; 5] = [
     OpMeta {
         name: "certs",
         iam_action: IamAction("none:unauthenticated"),
@@ -72,6 +73,18 @@ pub static OPS: [OpMeta; 4] = [
         crud: None,
         permissions: &[],
     },
+    OpMeta {
+        name: "userinfo",
+        iam_action: IamAction("none:unauthenticated"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
 ];
 
 pub static ROUTES: RouteTable = RouteTable {
@@ -106,6 +119,14 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/tokeninfo",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(4),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/v1/userinfo",
                 query: &[],
             },
         },

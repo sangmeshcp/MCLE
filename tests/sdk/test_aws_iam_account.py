@@ -5,7 +5,7 @@
 # verifies(L2): aws/iam: UpdateOpenIDConnectProviderThumbprint, AddClientIDToOpenIDConnectProvider, RemoveClientIDFromOpenIDConnectProvider
 # verifies(L2): aws/iam: CreatePolicyVersion, SetDefaultPolicyVersion, DeletePolicyVersion, ListPolicyVersions, GetPolicyVersion
 # verifies(L2): aws/iam: UpdateUser, UpdateRoleDescription, UpdateAccessKey, CreateLoginProfile, GetLoginProfile, UpdateLoginProfile, DeleteLoginProfile
-# verifies(L1): aws/iam: GetAccessKeyLastUsed
+# verifies(L1): aws/iam: GetAccessKeyLastUsed, ListVirtualMFADevices
 # verifies(L2): aws/iam: CreateServiceLinkedRole, DeleteServiceLinkedRole, GetServiceLinkedRoleDeletionStatus
 # verifies(L2): aws/iam: CreateAccountAlias, DeleteAccountAlias, ListAccountAliases, GetAccountSummary, SetSecurityTokenServicePreferences
 # verifies(L2): aws/iam: UpdateAccountPasswordPolicy, GetAccountPasswordPolicy, DeleteAccountPasswordPolicy
@@ -204,6 +204,7 @@ def test_account_settings(iam):
 
     iam.create_user(UserName="u")
     iam.set_security_token_service_preferences(GlobalEndpointTokenVersion="v2Token")
+    assert iam.list_virtual_mfa_devices()["VirtualMFADevices"] == []
     summary = iam.get_account_summary()["SummaryMap"]
     assert summary["Users"] == 1 and summary["GlobalEndpointTokenVersion"] == 2
 
@@ -226,7 +227,7 @@ def test_simulation(iam):
     iam.put_user_permissions_boundary(UserName="u", PermissionsBoundary=cap)
     got = iam.simulate_principal_policy(PolicySourceArn=user, ActionNames=["sqs:SendMessage", "sns:Publish"])
     assert decisions(got) == [("sqs:SendMessage", "allowed"), ("sns:Publish", "implicitDeny")]
-    assert got["EvaluationResults"][0]["MatchedStatements"][0]["SourcePolicyId"] == "p"
+    assert got["EvaluationResults"][0]["MatchedStatements"][0]["SourcePolicyId"] == "group_g_p"
     assert code(iam.simulate_principal_policy, PolicySourceArn=user + "x", ActionNames=["a:b"]) == "NoSuchEntity"
 
 

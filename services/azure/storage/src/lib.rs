@@ -1,5 +1,6 @@
 #![forbid(unsafe_code)]
 
+mod data_resources;
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
@@ -28,6 +29,7 @@ const ROTATION: &str = "key_rotation";
 pub struct Storage {
     generic: GenericCrudFacade,
     objects: ObjectEngine,
+    data: data_resources::DataResources,
     host: Host,
 }
 
@@ -45,6 +47,7 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
             shaper,
         ),
         objects: ObjectEngine::new(host),
+        data: data_resources::DataResources::new(host),
         host: host.clone(),
     })
 }
@@ -273,6 +276,12 @@ impl Storage {
             return self.service_properties(sb, op, account, input);
         }
         let acct = self.account(sb, account)?;
+        if op.starts_with("Queue_") {
+            return self.data.queue(sb, op, account, input);
+        }
+        if op.starts_with("Table_") {
+            return self.data.table(sb, op, account, input);
+        }
         Ok(match op {
             "StorageAccounts_ListKeys" => OpOutput::json(self.keys(sb, account)),
             "StorageAccounts_RegenerateKey" => {

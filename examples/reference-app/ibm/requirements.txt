@@ -1,0 +1,8 @@
+ibm-code-engine-sdk
+ibm-cos-sdk
+ibm-eventnotifications
+ibm-platform-services
+ibm-secrets-manager-sdk
+ibmcloudant<0.11.13
+kafka-python
+pg8000

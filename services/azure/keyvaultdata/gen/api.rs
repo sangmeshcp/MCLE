@@ -418,6 +418,13 @@ pub trait Api: Send + Sync {
     ) -> Result<SecretBundle, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn vault_endpoint(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn decrypt(
         &self,
         ctx: &RequestContext,
@@ -851,6 +858,13 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::UPDATE_SECRET => {
             let body: SecretUpdateParameters = decode(&input.body)?;
             encode(api.update_secret(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VAULT_ENDPOINT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.vault_endpoint(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::DECRYPT => {
             let body: KeyOperationsParameters = decode(&input.body)?;

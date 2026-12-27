@@ -16,8 +16,8 @@ There is no single score. It would need weights for operations and services, and
 | Cloud | Services | Modelled | Functional | | SDK-tested | L3 | Terraform types |
 |---|---|---|---|---|---|---|---|
 | AWS | 55 | 4400 | 1425 | 32% | 1420 | 0 | 155 |
-| Azure | 44 | 2250 | 795 | 35% | 795 | 0 | 66 |
-| Google Cloud | 41 | 2931 | 669 | 22% | 661 | 0 | 64 |
+| Azure | 44 | 2253 | 807 | 35% | 807 | 0 | 66 |
+| Google Cloud | 41 | 2932 | 671 | 22% | 663 | 0 | 64 |
 | Oracle Cloud | 30 | 506 | 500 | 98% | 500 | 0 | 60 |
 | IBM Cloud | 28 | 457 | 413 | 90% | 413 | 0 | 52 |
 
@@ -119,10 +119,10 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Event Grid (topics and event subscriptions) | 170 | 28 | 16% | 28 | 0 |
 | Event Grid publishing (data plane) | 1 | 1 | 100% | 1 | 0 |
 | Event Hubs (namespaces, event hubs, consumer groups) | 40 | 27 | 67% | 27 | 2 |
-| Azure Functions host: zip deploy and HTTP triggers (data plane) | 10 | 10 | 100% | 10 | 0 |
+| Azure Functions host: zip deploy and HTTP triggers (data plane) | 12 | 12 | 100% | 12 | 0 |
 | Microsoft Graph (app registrations, users and groups) | 29 | 29 | 100% | 29 | 0 |
 | Key Vault vaults (control plane) | 48 | 11 | 22% | 11 | 2 |
-| Key Vault secrets, keys and certificate contacts (data plane) | 65 | 36 | 55% | 36 | 2 |
+| Key Vault secrets, keys and certificate contacts (data plane) | 66 | 36 | 54% | 36 | 2 |
 | Azure Load Balancer (control plane) | 27 | 23 | 85% | 23 | 2 |
 | Log Analytics workspaces (control plane) | 84 | 14 | 16% | 14 | 2 |
 | Log Analytics query (data plane) | 7 | 3 | 42% | 3 | 0 |
@@ -137,7 +137,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Azure Cache for Redis (control plane) | 41 | 16 | 39% | 16 | 1 |
 | Service Bus (namespaces, queues, topics, subscriptions) | 70 | 41 | 58% | 41 | 4 |
 | Azure SQL servers, databases and their policies | 49 | 30 | 61% | 30 | 2 |
-| Storage accounts and blob containers (control plane) | 116 | 29 | 25% | 29 | 5 |
+| Storage accounts and blob containers (control plane) | 116 | 39 | 33% | 39 | 5 |
 | Table storage (data plane) | 14 | 13 | 92% | 13 | 0 |
 | Azure App Service web and function apps (control plane) | 459 | 41 | 8% | 41 | 2 |
 
@@ -170,7 +170,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Compute Engine metadata server | 12 | 12 | 100% | 6 | 0 |
 | Cloud Monitoring | 56 | 18 | 32% | 18 | 2 |
 | Cloud Monitoring dashboards (v1) | 18 | 5 | 27% | 5 | 1 |
-| OAuth 2.0 token endpoint | 4 | 4 | 100% | 3 | 0 |
+| OAuth 2.0 token endpoint | 5 | 5 | 100% | 4 | 0 |
 | Parameter Manager | 24 | 11 | 45% | 11 | 0 |
 | Pub/Sub | 47 | 22 | 46% | 22 | 3 |
 | Memorystore for Redis | 47 | 6 | 12% | 6 | 1 |
@@ -181,7 +181,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Service Usage | 10 | 6 | 60% | 6 | 1 |
 | Spanner | 101 | 44 | 43% | 44 | 2 |
 | Cloud SQL | 92 | 21 | 22% | 21 | 3 |
-| Cloud Storage | 90 | 25 | 27% | 25 | 4 |
+| Cloud Storage | 90 | 26 | 28% | 26 | 4 |
 | Security Token Service (workload identity federation) | 5 | 1 | 20% | 1 | 0 |
 | Serverless VPC Access | 8 | 5 | 62% | 5 | 1 |
 | Workflow Executions | 10 | 4 | 40% | 4 | 0 |

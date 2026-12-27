@@ -38,7 +38,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [API Gateway invoke URLs](#aws-executeapi) | T1 | custom | 14 | 0 | 0 | 14 | 0 | 14/14 |
 | aws | [Data Firehose](#aws-firehose) | T1 | custom | 12 | 2 | 0 | 10 | 0 | 12/12 |
 | aws | [Application Load Balancer and Lambda function URL endpoints](#aws-httpendpoints) | T1 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
-| aws | [IAM](#aws-iam) | T0 | custom | 211 | 100 | 1 | 110 | 0 | 211/211 |
+| aws | [IAM](#aws-iam) | T0 | custom | 211 | 99 | 2 | 110 | 0 | 211/211 |
 | aws | [EC2 Instance Metadata Service (IMDSv2)](#aws-imds) | T0 | custom | 8 | 0 | 0 | 8 | 0 | 8/8 |
 | aws | [Amazon MSK](#aws-kafka) | T1 | custom | 73 | 62 | 0 | 11 | 0 | 73/73 |
 | aws | [Kinesis Data Streams](#aws-kinesis) | T0 | custom | 57 | 23 | 0 | 34 | 0 | 57/57 |
@@ -67,7 +67,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [WAF](#aws-wafv2) | T1 | custom | 64 | 34 | 0 | 30 | 0 | 64/64 |
 | azure | [API Management (control plane)](#azure-apimanagement) | T2 | custom | 59 | 21 | 0 | 38 | 0 | 59/59 |
 | azure | [App Configuration key-values, labels and snapshots (data plane)](#azure-appconfigdata) | T0 | custom | 21 | 0 | 0 | 21 | 0 | 21/21 |
-| azure | [App Configuration stores (control plane)](#azure-appconfiguration) | T0 | custom | 29 | 12 | 0 | 17 | 0 | 29/29 |
+| azure | [App Configuration stores (control plane)](#azure-appconfiguration) | T0 | custom | 29 | 10 | 2 | 17 | 0 | 29/29 |
 | azure | [Application Insights components (control plane)](#azure-appinsights) | T0 | custom | 21 | 7 | 0 | 14 | 0 | 21/21 |
 | azure | [Application Insights telemetry ingestion (data plane)](#azure-appinsightsdata) | T0 | custom | 2 | 0 | 1 | 1 | 0 | 2/2 |
 | azure | [Resource Manager (generic ARM)](#azure-arm) | T0 | custom | 103 | 72 | 5 | 26 | 0 | 103/103 |
@@ -88,10 +88,10 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Event Grid (topics and event subscriptions)](#azure-eventgrid) | T0 | custom | 170 | 142 | 0 | 28 | 0 | 170/170 |
 | azure | [Event Grid publishing (data plane)](#azure-eventgriddata) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
 | azure | [Event Hubs (namespaces, event hubs, consumer groups)](#azure-eventhub) | T0 | custom | 40 | 13 | 0 | 27 | 0 | 40/40 |
-| azure | [Azure Functions host: zip deploy and HTTP triggers (data plane)](#azure-functions) | T0 | custom | 10 | 0 | 0 | 10 | 0 | 10/10 |
+| azure | [Azure Functions host: zip deploy and HTTP triggers (data plane)](#azure-functions) | T0 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
 | azure | [Microsoft Graph (app registrations, users and groups)](#azure-graph) | T1 | custom | 29 | 0 | 0 | 29 | 0 | 29/29 |
 | azure | [Key Vault vaults (control plane)](#azure-keyvault) | T0 | custom | 48 | 37 | 0 | 11 | 0 | 48/48 |
-| azure | [Key Vault secrets, keys and certificate contacts (data plane)](#azure-keyvaultdata) | T0 | custom | 65 | 29 | 0 | 36 | 0 | 65/65 |
+| azure | [Key Vault secrets, keys and certificate contacts (data plane)](#azure-keyvaultdata) | T0 | custom | 66 | 29 | 1 | 36 | 0 | 66/66 |
 | azure | [Azure Load Balancer (control plane)](#azure-loadbalancer) | T1 | custom | 27 | 4 | 0 | 23 | 0 | 27/27 |
 | azure | [Log Analytics workspaces (control plane)](#azure-loganalytics) | T0 | custom | 84 | 70 | 0 | 14 | 0 | 84/84 |
 | azure | [Log Analytics query (data plane)](#azure-loganalyticsdata) | T0 | custom | 7 | 0 | 4 | 3 | 0 | 7/7 |
@@ -106,7 +106,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Azure Cache for Redis (control plane)](#azure-redis) | T0 | custom | 41 | 25 | 0 | 16 | 0 | 41/41 |
 | azure | [Service Bus (namespaces, queues, topics, subscriptions)](#azure-servicebus) | T0 | custom | 70 | 29 | 0 | 41 | 0 | 70/70 |
 | azure | [Azure SQL servers, databases and their policies](#azure-sql) | T0 | custom | 49 | 17 | 2 | 30 | 0 | 49/49 |
-| azure | [Storage accounts and blob containers (control plane)](#azure-storage) | T0 | custom | 116 | 86 | 1 | 29 | 0 | 116/116 |
+| azure | [Storage accounts and blob containers (control plane)](#azure-storage) | T0 | custom | 116 | 76 | 1 | 39 | 0 | 116/116 |
 | azure | [Table storage (data plane)](#azure-tables) | T0 | custom | 14 | 0 | 1 | 13 | 0 | 14/14 |
 | azure | [Azure App Service web and function apps (control plane)](#azure-web) | T1 | custom | 459 | 418 | 0 | 41 | 0 | 459/459 |
 | gcp | [Vertex AI (publisher models)](#gcp-aiplatform) | T1 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
@@ -134,7 +134,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Compute Engine metadata server](#gcp-metadata) | T0 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
 | gcp | [Cloud Monitoring](#gcp-monitoring) | T0 | custom | 56 | 38 | 0 | 18 | 0 | 56/56 |
 | gcp | [Cloud Monitoring dashboards (v1)](#gcp-monitoringv1) | T2 | custom | 18 | 13 | 0 | 5 | 0 | 18/18 |
-| gcp | [OAuth 2.0 token endpoint](#gcp-oauth2) | T0 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
+| gcp | [OAuth 2.0 token endpoint](#gcp-oauth2) | T0 | custom | 5 | 0 | 0 | 5 | 0 | 5/5 |
 | gcp | [Parameter Manager](#gcp-parametermanager) | T0 | custom | 24 | 13 | 0 | 11 | 0 | 24/24 |
 | gcp | [Pub/Sub](#gcp-pubsub) | T0 | custom | 47 | 25 | 0 | 22 | 0 | 47/47 |
 | gcp | [Memorystore for Redis](#gcp-redis) | T0 | custom | 47 | 41 | 0 | 6 | 0 | 47/47 |
@@ -145,7 +145,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Service Usage](#gcp-serviceusage) | T1 | custom | 10 | 4 | 0 | 6 | 0 | 10/10 |
 | gcp | [Spanner](#gcp-spanner) | T1 | custom | 101 | 39 | 18 | 44 | 0 | 101/101 |
 | gcp | [Cloud SQL](#gcp-sql) | T0 | custom | 92 | 71 | 0 | 21 | 0 | 92/92 |
-| gcp | [Cloud Storage](#gcp-storage) | T0 | custom | 90 | 65 | 0 | 25 | 0 | 90/90 |
+| gcp | [Cloud Storage](#gcp-storage) | T0 | custom | 90 | 63 | 1 | 26 | 0 | 90/90 |
 | gcp | [Security Token Service (workload identity federation)](#gcp-sts) | T0 | custom | 5 | 4 | 0 | 1 | 0 | 5/5 |
 | gcp | [Serverless VPC Access](#gcp-vpcaccess) | T1 | custom | 8 | 3 | 0 | 5 | 0 | 8/8 |
 | gcp | [Workflow Executions](#gcp-workflowexecutions) | T1 | custom | 10 | 6 | 0 | 4 | 0 | 10/10 |
@@ -3048,7 +3048,7 @@ IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-mo
 | `ListUserPolicies` | L2 | ✔ | `iam:ListUserPolicies` | custom | none | control |
 | `ListUserTags` | L2 | ✔ | `iam:ListUserTags` | custom | none | control |
 | `ListUsers` | L2 | ✔ | `iam:ListUsers` | user:List | none | control |
-| `ListVirtualMFADevices` | L0 | — | `iam:ListVirtualMFADevices` | — | none | control |
+| `ListVirtualMFADevices` | L1 | ✔ | `iam:ListVirtualMFADevices` | custom | none | control |
 | `ListWorkloadIdentityProviderOutboundSigners` | L0 | — | `iam:ListWorkloadIdentityProviderOutboundSigners` | — | none | control |
 | `ListWorkloadIdentityProviderTags` | L0 | — | `iam:ListWorkloadIdentityProviderTags` | — | none | control |
 | `ListWorkloadIdentityProviders` | L0 | — | `iam:ListWorkloadIdentityProviders` | — | none | control |
@@ -5105,12 +5105,12 @@ App Configuration stores (control plane) — `mcle-svc-azure-appconfiguration` �
 | `ConfigurationStores_Create` | L2 | ✔ | `Microsoft.AppConfiguration/configurationStores/write` | store:Upsert | create | control |
 | `ConfigurationStores_Delete` | L2 | ✔ | `Microsoft.AppConfiguration/configurationStores/delete` | store:Delete | delete | control |
 | `ConfigurationStores_Get` | L2 | ✔ | `Microsoft.AppConfiguration/configurationStores/read` | store:Read | none | control |
-| `ConfigurationStores_GetDeleted` | L0 | — | `Microsoft.AppConfiguration/locations/deletedConfigurationStores/read` | — | none | control |
+| `ConfigurationStores_GetDeleted` | L1 | ✔ | `Microsoft.AppConfiguration/locations/deletedConfigurationStores/read` | custom | none | control |
 | `ConfigurationStores_List` | L2 | ✔ | `Microsoft.AppConfiguration/configurationStores/read` | store:List | none | control |
 | `ConfigurationStores_ListByResourceGroup` | L2 | ✔ | `Microsoft.AppConfiguration/configurationStores/read` | store:List | none | control |
 | `ConfigurationStores_ListDeleted` | L0 | — | `Microsoft.AppConfiguration/deletedConfigurationStores/read` | — | none | control |
 | `ConfigurationStores_ListKeys` | L2 | ✔ | `Microsoft.AppConfiguration/configurationStores/listKeys/action` | custom | none | control |
-| `ConfigurationStores_PurgeDeleted` | L0 | — | `Microsoft.AppConfiguration/locations/deletedConfigurationStores/purge/action` | — | action | control |
+| `ConfigurationStores_PurgeDeleted` | L1 | ✔ | `Microsoft.AppConfiguration/locations/deletedConfigurationStores/purge/action` | custom | action | control |
 | `ConfigurationStores_RegenerateKey` | L2 | ✔ | `Microsoft.AppConfiguration/configurationStores/regenerateKey/action` | custom | none | control |
 | `ConfigurationStores_Update` | L2 | ✔ | `Microsoft.AppConfiguration/configurationStores/write` | store:Update | update | control |
 | `KeyValues_CreateOrUpdate` | L2 | ✔ | `Microsoft.AppConfiguration/configurationStores/keyValues/write` | custom | none | control |
@@ -6216,6 +6216,8 @@ Azure Functions host: zip deploy and HTTP triggers (data plane) — `mcle-svc-az
 | `Host_GetStatus` | L2 | ✔ | `none:function-key` | custom | none | data |
 | `Kudu_GetDeployment` | L2 | ✔ | `Microsoft.Web/sites/deployments/Read` | custom | none | data |
 | `Kudu_GetLatestDeployment` | L2 | ✔ | `Microsoft.Web/sites/deployments/Read` | custom | none | data |
+| `Kudu_ListDeployments` | L2 | ✔ | `Microsoft.Web/sites/deployments/Read` | custom | none | data |
+| `Kudu_ListDeploymentsUnprefixed` | L2 | ✔ | `Microsoft.Web/sites/deployments/Read` | custom | none | data |
 | `Kudu_Publish` | L2 | ✔ | `Microsoft.Web/sites/publish/Action` | custom | none | data |
 | `Kudu_ZipDeploy` | L2 | ✔ | `Microsoft.Web/sites/publish/Action` | custom | none | data |
 
@@ -6374,6 +6376,7 @@ Key Vault secrets, keys and certificate contacts (data plane) — `mcle-svc-azur
 | `UpdateKey` | L2 | ✔ | `Microsoft.KeyVault/vaults/keys/update/action` | custom | none | data |
 | `UpdateKeyRotationPolicy` | L2 | ✔ | `Microsoft.KeyVault/vaults/keys/rotationPolicy/write` | custom | none | data |
 | `UpdateSecret` | L2 | ✔ | `Microsoft.KeyVault/vaults/secrets/writeMetadata/action` | custom | none | data |
+| `VaultEndpoint` | L1 | ✔ | `none:unauthenticated` | custom | none | control |
 | `decrypt` | L2 | ✔ | `Microsoft.KeyVault/vaults/keys/decrypt/action` | custom | none | data |
 | `encrypt` | L2 | ✔ | `Microsoft.KeyVault/vaults/keys/encrypt/action` | custom | none | data |
 | `release` | L0 | — | `Microsoft.KeyVault/vaults/keys/release/action` | custom | none | data |
@@ -6752,7 +6755,7 @@ Queue storage (data plane) — `mcle-svc-azure-queue` — spec `specs/azure/api/
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `MessageId_Delete` | L2 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/queues/messages/delete` | custom | none | data |
+| `MessageId_Delete` | L2 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/queues/messages/process/action` | custom | none | data |
 | `MessageId_Update` | L2 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/queues/messages/write` | custom | none | data |
 | `Messages_Clear` | L2 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/queues/messages/delete` | custom | none | data |
 | `Messages_Dequeue` | L2 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/queues/messages/process/action` | custom | none | data |
@@ -7031,11 +7034,11 @@ Storage accounts and blob containers (control plane) — `mcle-svc-azure-storage
 | `QueueServices_GetServiceProperties` | L2 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/read` | custom | none | control |
 | `QueueServices_List` | L2 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/read` | custom | none | control |
 | `QueueServices_SetServiceProperties` | L2 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/write` | custom | none | control |
-| `Queue_Create` | L0 | — | `Microsoft.Storage/storageAccounts/queueServices/queues/write` | — | none | control |
-| `Queue_Delete` | L0 | — | `Microsoft.Storage/storageAccounts/queueServices/queues/delete` | — | none | control |
-| `Queue_Get` | L0 | — | `Microsoft.Storage/storageAccounts/queueServices/queues/read` | — | none | control |
-| `Queue_List` | L0 | — | `Microsoft.Storage/storageAccounts/queueServices/queues/read` | — | none | control |
-| `Queue_Update` | L0 | — | `Microsoft.Storage/storageAccounts/queueServices/queues/write` | — | none | control |
+| `Queue_Create` | L2 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/queues/write` | custom | none | control |
+| `Queue_Delete` | L2 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/queues/delete` | custom | none | control |
+| `Queue_Get` | L2 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/queues/read` | custom | none | control |
+| `Queue_List` | L2 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/queues/read` | custom | none | control |
+| `Queue_Update` | L2 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/queues/write` | custom | none | control |
 | `Skus_List` | L0 | — | `Microsoft.Storage/skus/read` | — | none | control |
 | `StorageAccounts_AbortHierarchicalNamespaceMigration` | L0 | — | `Microsoft.Storage/storageAccounts/aborthnsonmigration/action` | — | action | control |
 | `StorageAccounts_CheckNameAvailability` | L2 | ✔ | `Microsoft.Storage/checkNameAvailability/action` | custom | none | control |
@@ -7066,11 +7069,11 @@ Storage accounts and blob containers (control plane) — `mcle-svc-azure-storage
 | `TableServices_GetServiceProperties` | L2 | ✔ | `Microsoft.Storage/storageAccounts/tableServices/read` | custom | none | control |
 | `TableServices_List` | L2 | ✔ | `Microsoft.Storage/storageAccounts/tableServices/read` | custom | none | control |
 | `TableServices_SetServiceProperties` | L2 | ✔ | `Microsoft.Storage/storageAccounts/tableServices/write` | custom | none | control |
-| `Table_Create` | L0 | — | `Microsoft.Storage/storageAccounts/tableServices/tables/write` | — | none | control |
-| `Table_Delete` | L0 | — | `Microsoft.Storage/storageAccounts/tableServices/tables/delete` | — | none | control |
-| `Table_Get` | L0 | — | `Microsoft.Storage/storageAccounts/tableServices/tables/read` | — | none | control |
-| `Table_List` | L0 | — | `Microsoft.Storage/storageAccounts/tableServices/tables/read` | — | none | control |
-| `Table_Update` | L0 | — | `Microsoft.Storage/storageAccounts/tableServices/tables/write` | — | none | control |
+| `Table_Create` | L2 | ✔ | `Microsoft.Storage/storageAccounts/tableServices/tables/write` | custom | none | control |
+| `Table_Delete` | L2 | ✔ | `Microsoft.Storage/storageAccounts/tableServices/tables/delete` | custom | none | control |
+| `Table_Get` | L2 | ✔ | `Microsoft.Storage/storageAccounts/tableServices/tables/read` | custom | none | control |
+| `Table_List` | L2 | ✔ | `Microsoft.Storage/storageAccounts/tableServices/tables/read` | custom | none | control |
+| `Table_Update` | L2 | ✔ | `Microsoft.Storage/storageAccounts/tableServices/tables/write` | custom | none | control |
 | `Usages_ListByLocation` | L0 | — | `Microsoft.Storage/locations/usages/read` | — | none | control |
 
 ### azure-tables
@@ -10007,6 +10010,7 @@ OAuth 2.0 token endpoint — `mcle-svc-gcp-oauth2` — spec `specs/gcp/api/oauth
 | `token` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 | `tokeninfo` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 | `tokeninfoPost` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+| `userinfo` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 
 ### gcp-parametermanager
 
@@ -10628,7 +10632,7 @@ Cloud Storage — `mcle-svc-gcp-storage` — spec `specs/gcp/api/storage.v1.json
 | `anywhereCaches.disable` | L0 | — | `storage.anywhereCaches.disable` | — | none | control |
 | `anywhereCaches.get` | L0 | — | `storage.anywhereCaches.get` | — | none | control |
 | `anywhereCaches.insert` | L0 | — | `storage.anywhereCaches.insert` | — | none | control |
-| `anywhereCaches.list` | L0 | — | `storage.anywhereCaches.list` | — | none | control |
+| `anywhereCaches.list` | L1 | ✔ | `storage.anywhereCaches.list` | custom | none | control |
 | `anywhereCaches.resume` | L0 | — | `storage.anywhereCaches.resume` | — | none | control |
 | `anywhereCaches.update` | L0 | — | `storage.anywhereCaches.update` | — | none | control |
 | `bucketAccessControls.delete` | L0 | — | `storage.bucketAccessControls.delete` | — | none | control |
@@ -10709,7 +10713,7 @@ Cloud Storage — `mcle-svc-gcp-storage` — spec `specs/gcp/api/storage.v1.json
 | `projects.hmacKeys.get` | L0 | — | `storage.hmacKeys.get` | — | none | control |
 | `projects.hmacKeys.list` | L0 | — | `storage.hmacKeys.list` | — | none | control |
 | `projects.hmacKeys.update` | L0 | — | `storage.hmacKeys.update` | — | none | control |
-| `projects.serviceAccount.get` | L0 | — | `storage.serviceAccount.get` | — | none | control |
+| `projects.serviceAccount.get` | L2 | ✔ | `resourcemanager.projects.get` | custom | none | control |
 | `rapidCaches.disable` | L0 | — | `storage.rapidCaches.disable` | — | none | control |
 | `rapidCaches.get` | L0 | — | `storage.rapidCaches.get` | — | none | control |
 | `rapidCaches.insert` | L0 | — | `storage.rapidCaches.insert` | — | none | control |

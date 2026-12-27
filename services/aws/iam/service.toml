@@ -551,6 +551,9 @@ level = "L2"
 [ops.SetSecurityTokenServicePreferences]
 custom = true
 level = "L2"
+[ops.ListVirtualMFADevices]
+custom = true
+level = "L1"
 [ops.GetAccountSummary]
 custom = true
 level = "L2"

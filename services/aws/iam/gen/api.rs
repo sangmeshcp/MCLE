@@ -1030,8 +1030,8 @@ pub trait Api: Send + Sync {
     async fn list_virtual_mfa_devices(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListVirtualMFADevicesRequest>,
+    ) -> Result<ListVirtualMFADevicesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_workload_identity_provider_outbound_signers(
@@ -2514,7 +2514,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.list_users(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_VIRTUAL_MFA_DEVICES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListVirtualMFADevicesRequest = decode(&input.body)?;
             encode(
                 api.list_virtual_mfa_devices(ctx, Request { body, raw: input })
                     .await?,

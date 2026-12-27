@@ -54,6 +54,11 @@ gRPC calls. Errors you inject with fault rules do not count.
 
 A running instance serves the same report at `mcle report --format md|json|junit`.
 
+## Whole applications
+
+[Reference apps](reference-apps.md) show one application per cloud, provisioned by Terraform and
+tested end to end.
+
 ## Sandboxes
 
 A sandbox is an isolated set of resources inside one emulator. Use one sandbox per test to run

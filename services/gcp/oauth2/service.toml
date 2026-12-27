@@ -18,6 +18,9 @@ version = "v1"
 level = "L2"
 plane = "control"
 
+[ops.userinfo]
+custom = true
+
 [ops.token]
 custom = true
 

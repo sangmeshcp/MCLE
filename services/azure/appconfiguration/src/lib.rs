@@ -300,6 +300,11 @@ impl ServiceFacade for AppConfiguration {
             "Operations_CheckNameAvailability" | "Operations_RegionalCheckNameAvailability" => {
                 return Ok(OpOutput::json(self.name_available(ctx, &input)));
             }
+            "ConfigurationStores_PurgeDeleted" => return Ok(OpOutput::empty(200)),
+            "ConfigurationStores_GetDeleted" => {
+                return Err(CloudError::not_found("The deleted store was not found.")
+                    .with_code("ResourceNotFound"));
+            }
             n if n.starts_with("KeyValues_") => return self.key_value(ctx, n, &input),
             _ => {}
         }
@@ -357,6 +362,13 @@ impl ServiceFacade for AppConfiguration {
                         "https://{}.azconfig.io",
                         Self::store_name(&id).to_ascii_lowercase()
                     ));
+                    // Terraform sends an empty object for no customer-managed key.
+                    let encryption = &body["properties"]["encryption"]["keyVaultProperties"];
+                    if encryption.as_object().is_some_and(|o| o.is_empty()) {
+                        if let Some(props) = body["properties"].as_object_mut() {
+                            props.remove("encryption");
+                        }
+                    }
                     if body["properties"]["creationDate"].is_null() {
                         body["properties"]["creationDate"] =
                             body["systemData"]["createdAt"].clone();

@@ -78,6 +78,12 @@ pub mod op {
     pub const UPDATE_RESOURCE_METRICS_CONFIGURATION: OpId = OpId(58);
 }
 
+const PERMISSIONS_0: &[Permission] = &[Permission {
+    action: IamAction("cloudwatch:PutMetricData"),
+    resource: "",
+    check: Check::Always,
+    context: &[("cloudwatch:namespace", "{Namespace}")],
+}];
 pub static OPS: [OpMeta; 59] = [
     OpMeta {
         name: "AssociateDatasetKmsKey",
@@ -662,7 +668,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
-        permissions: &[],
+        permissions: PERMISSIONS_0,
     },
     OpMeta {
         name: "PutMetricDataQueryDefinition",

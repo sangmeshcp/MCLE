@@ -91,6 +91,15 @@ impl OAuth2 {
     }
 }
 
+/// openidconnect.googleapis.com's answer about the caller of the bearer token.
+fn userinfo(ctx: &RequestContext) -> OpOutput {
+    let Some((_, email)) = ctx.principal.id.split_once(':') else {
+        return tokens::oauth_error("invalid_token", "Invalid Credentials");
+    };
+    let sub = mcle_cloud_gcp::project_number(email);
+    OpOutput::json(json!({"sub": sub, "email": email, "email_verified": true}))
+}
+
 #[async_trait::async_trait]
 impl ServiceFacade for OAuth2 {
     fn manifest(&self) -> &'static ServiceManifest {
@@ -114,6 +123,7 @@ impl ServiceFacade for OAuth2 {
             TOKEN => Ok(self.token(&ctx.sandbox, &input)),
             TOKENINFO | TOKENINFO_POST => Ok(self.tokeninfo(&input)),
             CERTS => Ok(OpOutput::json(tokens::jwks())),
+            USERINFO => Ok(userinfo(ctx)),
             _ => Err(CloudError::not_implemented(&ctx.service, &ctx.op)),
         }
     }

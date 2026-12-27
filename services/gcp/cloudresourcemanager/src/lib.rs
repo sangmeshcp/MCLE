@@ -57,7 +57,7 @@ impl ServiceFacade for ResourceManager {
         ) {
             return out;
         }
-        let number = project_number(&id);
+        let number = mcle_cloud_gcp::project_number(&id);
         Ok(OpOutput::json(match meta.name {
             "projects.get" => json!({
                 "projectNumber": number, "projectId": id, "lifecycleState": "ACTIVE", "name": id,
