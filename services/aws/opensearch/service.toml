@@ -17,7 +17,7 @@ known_gaps = [
 ]
 
 [service.api]
-source = "aws/api-models-aws@81e275e7532ce51dbbd1af7b0c15491dc4d39b16"
+source = "aws/api-models-aws@2db75858fb106a3570a7f936172e785c7b2f12c1"
 format = "smithy"
 spec = "specs/aws/api/opensearch.json"
 version = "2021-01-01"
