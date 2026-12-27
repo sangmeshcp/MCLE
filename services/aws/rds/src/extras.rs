@@ -7,7 +7,7 @@ use time::format_description::well_known::Rfc3339;
 use time::OffsetDateTime;
 
 const EVENT: &str = "db-event";
-/// How long events can be described, in minutes.
+/// How long events are kept and can be described, in minutes.
 const RETENTION: i64 = 14 * 24 * 60;
 
 const AURORA_CLASSES: &[&str] = &[
@@ -131,6 +131,7 @@ impl Rds {
             "db-cluster-snapshot" => CLUSTER_SNAPSHOT.arn_segment,
             _ => PARAMETER_GROUP.arn_segment,
         };
+        self.prune_events(ctx);
         let (account, region) = account_region(ctx);
         let name = self.host.ids.uuid().to_string();
         let body = json!({
@@ -145,6 +146,17 @@ impl Rds {
         };
         if let Err(e) = self.engine.create(&ctx.sandbox, EVENT, &target, body) {
             tracing::warn!("RDS event not recorded: {e}");
+        }
+    }
+
+    /// Drops the events older than AWS keeps them.
+    fn prune_events(&self, ctx: &RequestContext) {
+        let oldest = self.host.clock.now() - time::Duration::minutes(RETENTION);
+        for r in self.engine.list(&ctx.sandbox, EVENT, &parent(ctx)) {
+            let at = OffsetDateTime::parse(str_of(&r.body, "Date"), &Rfc3339);
+            if at.is_ok_and(|at| at < oldest) {
+                self.engine.delete(&ctx.sandbox, EVENT, &r.id);
+            }
         }
     }
 
@@ -168,6 +180,7 @@ impl Rds {
                 })
                 .transpose()
         };
+        self.prune_events(ctx);
         let now: OffsetDateTime = self.host.clock.now();
         let end = time("EndTime")?.unwrap_or(now);
         let minutes = int_of(b, "Duration").unwrap_or(60).clamp(0, RETENTION);

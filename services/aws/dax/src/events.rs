@@ -39,6 +39,7 @@ impl Dax {
         let Some(source) = result[wrap][field].as_str() else {
             return;
         };
+        self.prune_events(ctx);
         // Events are listed by id: `Date` has whole seconds, which do not order them.
         let nanos = self.host.clock.now().unix_timestamp_nanos();
         let name = format!("{nanos:020}-{}", self.host.ids.uuid());
@@ -56,11 +57,22 @@ impl Dax {
         }
     }
 
+    /// Drops the events older than AWS keeps them.
+    fn prune_events(&self, ctx: &RequestContext) {
+        let oldest = self.host.clock.now().unix_timestamp() - RETENTION * 60;
+        for r in self.engine.list(&ctx.sandbox, EVENT, &parent(ctx)) {
+            if r.body["Date"].as_i64().is_some_and(|at| at < oldest) {
+                self.engine.delete(&ctx.sandbox, EVENT, &r.id);
+            }
+        }
+    }
+
     pub(crate) fn describe_events(
         &self,
         ctx: &RequestContext,
         b: &Value,
     ) -> Result<Value, CloudError> {
+        self.prune_events(ctx);
         let invalid = |msg: &str| fault("InvalidParameterValueException", msg);
         let now = self.host.clock.now().unix_timestamp();
         let time = |key: &str| b[key].as_f64().map(|t| t as i64);
