@@ -7,6 +7,15 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ## [Unreleased]
 
+### Containers (`--sidecars`)
+
+- An embedded instance removes, when it starts, the containers that a killed one left.
+- Containers are labelled with the machine and process namespace that made them, and one made
+  elsewhere is no longer removed as an orphan when a container engine is shared.
+- Redis and SQL Server passwords, and the statements that create database users, are no longer
+  on any command line: they go in the environment or on standard input. A Redis or Valkey image
+  set by `MCLE_SIDECAR_IMAGE_REDIS` needs `sh` when a password is set.
+
 ### Cloud Storage: XML API and signed URLs
 
 - `GET`, `HEAD`, `PUT` and `DELETE` of an object work over the XML API on
