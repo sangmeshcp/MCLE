@@ -7,6 +7,15 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ## [Unreleased]
 
+### Cloud Storage: XML API and signed URLs
+
+- `GET`, `HEAD`, `PUT` and `DELETE` of an object work over the XML API on
+  `storage.googleapis.com` (use `mcle run --proxy`), and V4 signed URLs work there and on the
+  emulator's address. Signatures are not verified; expiry is.
+- With `MCLE_IAM=enforce` an upload is judged on the object's name, so conditions and denies on
+  object names apply to it. Grants on the bucket or project work as before.
+- The Node.js storage client's paths without `/storage/v1` are accepted.
+
 ### Changed
 
 - `iam:ListPolicies` returns AWS managed policies too, as AWS does; pass `Scope=Local` for your own.

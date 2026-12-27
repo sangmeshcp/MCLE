@@ -769,6 +769,8 @@ This page cannot list everything that is missing:
 **Known differences**
 
 - gRPC (google.storage.v2): no MoveObject, RestoreObject or LockBucketRetentionPolicy, no appendable objects, object ACLs, KMS or customer-supplied keys, and no soft delete
+- XML API: only GET, HEAD, PUT and DELETE of an object, on storage.googleapis.com or with a V4 signed URL; no listing, bucket, multipart, copy or resumable requests
+- Signed URLs: the signature is not verified, only the expiry; V2 and HMAC-signed URLs do not name a caller
 - gRPC: QueryWriteStatus on a resumable upload already finalized answers NOT_FOUND; write chunks need not be multiples of 256 KiB
 
 ### Security Token Service (workload identity federation) (`gcp/sts`)

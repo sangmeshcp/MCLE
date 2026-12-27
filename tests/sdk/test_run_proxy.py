@@ -35,6 +35,27 @@ for transport in ("grpc", "rest"):
     client.add_secret_version(parent=secret.name, payload={"data": b"hello"})
     latest = client.access_secret_version(name=secret.name + "/versions/latest")
     assert latest.payload.data == b"hello"
+
+# A V4 signed URL at the default host, used with no SDK.
+import datetime
+import requests
+from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.asymmetric import rsa
+from google.cloud import storage
+from google.oauth2 import service_account
+key = rsa.generate_private_key(public_exponent=65537, key_size=2048).private_bytes(
+    serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption())
+signer = service_account.Credentials.from_service_account_info(
+    {"client_email": "s@p.iam.gserviceaccount.com", "private_key": key.decode(), "token_uri": "x:"})
+os.environ.pop("STORAGE_EMULATOR_HOST", None)
+client = storage.Client()
+client.create_bucket("proxy-signed")
+blob = client.bucket("proxy-signed").blob("a/b")
+sign = lambda method: blob.generate_signed_url(version="v4", method=method, credentials=signer,
+                                                expiration=datetime.timedelta(minutes=5))
+assert sign("PUT").startswith("https://storage.googleapis.com/proxy-signed/a/b?")
+requests.put(sign("PUT"), data=b"hello").raise_for_status()
+assert requests.get(sign("GET")).content == b"hello"
 """
 
 OCI = """
@@ -95,6 +116,7 @@ def run(tmp_path, program, *flags, proxy=True):
     env = {k: v for k, v in os.environ.items()
            if not k.startswith(dropped) and k.lower() not in ("https_proxy", "http_proxy", "all_proxy")}
     env["HOME"] = str(tmp_path)
+    env["NETRC"] = os.devnull
     env.pop("XDG_DATA_HOME", None)
     report = tmp_path / "report"
     command = [_binary(), "run", *(["--proxy"] if proxy else []), "--artifacts-dir", str(report),
@@ -106,7 +128,7 @@ def run(tmp_path, program, *flags, proxy=True):
 
 @pytest.mark.parametrize("program,services", [
     (AZURE, ("keyvaultdata", "arm")),
-    (GCP, ("secretmanager",)),
+    (GCP, ("secretmanager", "storage")),
     (OCI, ("ons",)),
     (IBM, ("resourcemanager",)),
     (AWS, ("s3",)),

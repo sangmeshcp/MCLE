@@ -10708,7 +10708,7 @@ Cloud Storage — `mcle-svc-gcp-storage` — spec `specs/gcp/api/storage.v1.json
 | `objects.getIamPolicy` | L0 | — | `storage.objects.getIamPolicy` | — | none | control |
 | `objects.insert` | L2 | ✔ | `storage.objects.create` | custom | none | data |
 | `objects.insert.media` | L2 | ✔ | `storage.objects.create` | custom | none | data |
-| `objects.insert.resumable` | L2 | ✔ | `storage.objects.create` | custom | none | data |
+| `objects.insert.resumable` | L2 | ✔ | `none:uploadSession` | custom | none | data |
 | `objects.list` | L2 | ✔ | `storage.objects.list` | custom | none | data |
 | `objects.move` | L0 | — | `storage.objects.move` | — | none | control |
 | `objects.patch` | L2 | ✔ | `storage.objects.update` | custom | none | data |

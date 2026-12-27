@@ -140,6 +140,12 @@ const PERMISSIONS_1: &[Permission] = &[
         context: &[],
     },
 ];
+const PERMISSIONS_2: &[Permission] = &[Permission {
+    action: IamAction("storage.objects.create"),
+    resource: "projects/_/buckets/{bucket}/objects/{name}",
+    check: Check::Always,
+    context: &[],
+}];
 pub static OPS: [OpMeta; 90] = [
     OpMeta {
         name: "anywhereCaches.disable",
@@ -948,30 +954,30 @@ pub static OPS: [OpMeta; 90] = [
     OpMeta {
         name: "objects.insert",
         iam_action: IamAction("storage.objects.create"),
-        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}/objects/{name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
-        permissions: &[],
+        permissions: PERMISSIONS_2,
     },
     OpMeta {
         name: "objects.insert.media",
         iam_action: IamAction("storage.objects.create"),
-        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}/objects/{name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
-        permissions: &[],
+        permissions: PERMISSIONS_2,
     },
     OpMeta {
         name: "objects.insert.resumable",
-        iam_action: IamAction("storage.objects.create"),
+        iam_action: IamAction("none:uploadSession"),
         resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
