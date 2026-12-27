@@ -10,7 +10,7 @@ service's manifest. CI rejects any level above L0 that a test doesn't back.
 | **L0** | Recognized, but not emulated. Returns HTTP 501 in the cloud's error format. | — |
 | **L1 — CRUD** | Resources can be created, read, listed, updated and deleted. Shapes, identifiers and errors are native. | Rust tests against the wire protocol |
 | **L2 — Functional** | Behaves as the cloud does, e.g. versions, states, lifecycles and side effects. | Tests that use the official SDKs |
-| **L3 — Parity** | Matches recorded responses from the real cloud. No operation is at L3 yet. | Parity fixtures |
+| **L3 — Parity** | Matches recorded responses from the real cloud. No operation is at L3 yet. | [Parity recordings](record-and-parity.md) |
 
 [STATUS.md](../STATUS.md) shows the level of every operation and is regenerated from the code.
 The [coverage report](testing.md#coverage-report) tells you which levels your own code relies

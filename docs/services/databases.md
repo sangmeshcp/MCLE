@@ -96,8 +96,9 @@ FirestoreClient(transport="rest", credentials=AnonymousCredentials(),
   composite and ancestor filters, projections, `distinctOn`, cursors and aggregations.
 
 Transactions are accepted and commits are atomic, but reads in a transaction do not lock.
-The gRPC transport, listeners and real-time updates, GQL queries and Datastore property
-transforms are not emulated.
+The gRPC transport works too ([how to connect](../getting-started.md#grpc)), and listeners
+(`on_snapshot`) work over gRPC only. GQL queries and Datastore property transforms are not
+emulated.
 
 ## IBM Cloudant
 

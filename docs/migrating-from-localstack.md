@@ -136,11 +136,10 @@ operations that are missing inside the services MCLE does have.
 Calls to a service MCLE does not have fail as not implemented (boto3 raises a `ClientError`
 with code `NotImplementedException`), and `--strict` exits `10`. Among them:
 
-- **Compute and integration:** EventBridge Scheduler and Pipes, SWF, Batch,
-  AppSync, Elastic Beanstalk, classic Elastic Load Balancing.
-- **Data:** OpenSearch, Athena, Glue, Redshift, Firehose, MSK, Amazon MQ, EFS.
-- **Everything else:** Cognito, Bedrock, Transcribe, Config,
-  CodeBuild, X-Ray, Resource Groups Tagging, Route 53 Resolver.
+- **Compute and integration:** SWF, Batch, AppSync, Elastic Beanstalk, classic Elastic Load
+  Balancing.
+- **Data:** Athena, Glue, Redshift, Amazon MQ, EFS.
+- **Everything else:** Transcribe, Config, CodeBuild, X-Ray, Route 53 Resolver.
 
 This list is not complete. Versions up to 0.1.0 answer some of these calls from S3 instead,
 usually with `404 NoSuchBucket`.
@@ -152,12 +151,12 @@ and fails on anything else, so check a CDK, SAM or Serverless Framework app agai
 
 | Area | MCLE |
 |---|---|
-| Lambda runtimes | Python, Node.js and `provided.*`, run as local processes. No Java, .NET or Ruby, and no container images ([Functions](services/functions.md)). |
-| ECS, EKS, EC2 | Control plane only. No containers, clusters or instances run. |
+| Lambda runtimes | Python, Node.js and `provided.*` run as local processes. Other runtimes and container images need `--sidecars`, which is not in 0.2.0 ([Functions](services/functions.md#containers)). |
+| ECS, EKS, EC2 | EC2 instances never run. ECS tasks run only with `--sidecars` and EKS clusters only with `--kubernetes`, neither in 0.2.0 ([Containers](services/containers.md), [Kubernetes](services/kubernetes.md)). |
 | RDS, ElastiCache | A database or cache server runs only with `--sidecars` ([Databases](services/databases.md)). |
 | API Gateway | HTTP, REST and WebSocket APIs, on their own hostnames. No VTL templates or `_user_request_` paths ([Networking](services/networking.md)). |
 | Email and SMS | SES (v1 and v2) and SNS SMS are captured, never sent, and read from `/_mcle/mailbox`, not LocalStack's `/_aws/ses`. No SMTP ([Email and SMS](services/mail.md)). |
 | Web console | None. |
-| Testcontainers module | None. |
+| Testcontainers module | No drop-in for LocalStack's. MCLE has its own [test libraries](test-libraries.md), some of which start it in a container. |
 | Persistence | `--state-dir` and local named snapshots; no remote Cloud Pods. |
 | Windows | No native binary. |

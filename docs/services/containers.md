@@ -1,7 +1,8 @@
 # Containers
 
 `mcle start --sidecars docker` (or `podman`, or `MCLE_SIDECARS`) lets these services run your
-containers. It is off by default.
+containers. It is off by default. Running containers is not in 0.2.0; it is in
+[Unreleased](../../CHANGELOG.md#unreleased).
 
 > **Rootful Docker or Podman on Linux.** The Docker CI job runs containers of every service below.
 > Podman has not been tried, and Docker Desktop and rootless engines are not expected to work.
@@ -82,4 +83,4 @@ These work with or without `--sidecars`:
   variables or execution tasks API. Azure: no Container Apps jobs, revisions or log streaming.
   Code Engine: no secret or config map references and no job run logs. OCI: no hostnames.
 - Logs of container groups and container instances are kept in memory: 2,000 lines a container.
-- Kubernetes (EKS, GKE, AKS, IKS, OKE) is not built.
+- Kubernetes clusters (EKS, GKE, AKS, IKS, OKE) are separate: see [Kubernetes](kubernetes.md).

@@ -21,7 +21,7 @@ config = json.loads(parameters.get_parameter_version(name=os.environ["CONFIG"]).
 token = secrets.access_secret_version(name=os.environ["TOKEN_SECRET"]).payload.data.decode()
 
 
-# Cloud Monitoring's Python client is gRPC only, which MCLE does not serve: use its REST API.
+# Cloud Monitoring's Python client is gRPC only and takes no endpoint variable: use its REST API.
 def count(metric):
     now = datetime.now(timezone.utc).isoformat()
     series = {

@@ -7,6 +7,8 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ## [Unreleased]
 
+On the `main` branch and in no release yet: 0.2.0 has none of what is listed here.
+
 ### Changed
 
 - `iam:ListPolicies` returns AWS managed policies too, as AWS does; pass `Scope=Local` for your own.

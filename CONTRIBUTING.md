@@ -37,6 +37,9 @@ python3 -m venv .venv && .venv/bin/pip install -r tests/sdk/requirements.txt
 cargo build -p mcle-cli && .venv/bin/pytest tests/sdk -k aws
 ```
 
+`cargo test -p mcle-svc-<cloud>-<service>` runs one service's tests. [AGENTS.md](AGENTS.md)
+lists the other commands: Terraform fixtures, reference apps and parity checks.
+
 Before you push, run the same checks as CI:
 
 ```sh
@@ -72,13 +75,19 @@ By contributing, you agree that your contributions are licensed under the
 |---|---|
 | `crates/mcle-sdk` | The plugin API. The only crate plugins must depend on (plus engines they use). |
 | `crates/mcle-core`, `mcle-gateway`, `mcle-iam`, `mcle-identity`, `mcle-persist`, `mcle-runtime` | Cloud-agnostic core. |
-| `engines/*` | Semantics shared across clouds: `crud` (generic resource lifecycle) and `secrets` (versions, stages, deletion). |
+| `crates/mcle-cli`, `mcle-bundle` | The `mcle` binary; the generated registry of plugins. |
+| `crates/mcle-grpc`, `mcle-s3`, `mcle-parity`, `mcle-embed`, `mcle-testkit` | The gRPC transport, the S3 API shared by S3 and IBM COS, parity recordings, the in-process Rust library and test helpers. |
+| `engines/*` | Semantics shared across clouds, such as `crud` (generic resource lifecycle), `object`, `queue`, `pubsub`, `log`, `kms`, `secrets`, `stack` and `workflow`. |
+| `wire/*` | Non-HTTP listeners: Kafka, AMQP, the OCI distribution API (registry) and DNS. |
 | `clouds/<cloud>` | One `CloudAdapter` per cloud: detection, errors, LRO rendering, CRUD shaper. |
 | `services/<cloud>/<svc>` | Service facades: `service.toml`, generated `gen/` (`mod.rs` routes + op metadata, `shapes.rs` serde types, `api.rs` typed trait), `src/`, `tests/`. |
 | `specs/` | Vendored API specs and IAM catalogs (see `specs/specs.lock`). |
 | `xtask/` | Codegen, bundle, status, lints, scaffolding. |
 | `tests/sdk` | Official-SDK tests (pytest); `requirements-floor.txt` pins the oldest supported SDKs. `tests/sdk/go` holds IBM's Go SDKs, pinned in `go.mod`, run by `test_ibm_go_clients.py`. |
 | `tests/terraform` | One fixture per Terraform resource type (`<cloud>/<type>.tf`), the runner `run.py` and published-module cases (`modules.py`). |
+| `tests/parity` | Scenarios and recordings of the real clouds, the proof for L3 ([record and parity](docs/record-and-parity.md)). |
+| `examples` | One flow per cloud with the official SDKs; `examples/reference-app` holds the [reference apps](docs/reference-apps.md). |
+| `integrations` | CI connectors, Compose, Helm and the test libraries. |
 | `tests/acceptance` | Runs a Terraform provider's own acceptance tests against MCLE (`run.py aws iam`); nightly in CI, reported but not required. |
 | `coverage/terraform` | `top50.toml` (the tested resource types) and the runners' last results. |
 | `docs/decisions` | Decision records ([index](docs/decisions/README.md)). |
