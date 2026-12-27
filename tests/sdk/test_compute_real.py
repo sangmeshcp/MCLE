@@ -12,7 +12,7 @@ from conftest import start
 
 REAL = os.environ.get("MCLE_TEST_SIDECARS")
 pytestmark = pytest.mark.skipif(not REAL, reason="set MCLE_TEST_SIDECARS=docker or podman")
-IMAGE = "public.ecr.aws/docker/library/python:3.13-alpine"
+IMAGE = "docker.io/library/python:3.13-alpine"
 SERVE = ["python3", "-m", "http.server", "8080"]
 SAY = ["python3", "-c", "print('workload-ran', flush=True)"]
 LABELLED = ["ps", "-aq", "--filter", "label=mcle.sidecar=1"]
