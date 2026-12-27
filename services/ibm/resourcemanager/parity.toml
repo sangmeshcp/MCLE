@@ -1,0 +1,48 @@
+# What `mcle record` may keep of this service (RFC 0019). The vendored excerpt has no shapes.
+# [VERIFY] member names and hosts against the vendor's API reference before the first real
+# recording.
+hosts = ["resource-controller.cloud.ibm.com"]
+
+[shapes.ResourceGroupPrototype]
+name = "string"
+account_id = "string"
+
+[shapes.ResourceGroupUpdate]
+name = "string"
+state = "string"
+
+[shapes.ResourceGroupCreated]
+id = "string"
+crn = "string"
+
+[shapes.ResourceGroup]
+id = "string"
+crn = "string"
+account_id = "string"
+name = "string"
+state = "string"
+default = "bool"
+quota_id = "string"
+quota_url = "string"
+payment_methods_url = "string"
+resource_linkages = "[string]"
+resource_quotas = "[document]"
+teams_url = "string"
+created_at = "timestamp"
+updated_at = "timestamp"
+
+[shapes.ResourceGroups]
+resources = "[ResourceGroup]"
+
+[ops.create_resource_group]
+input = "ResourceGroupPrototype"
+output = "ResourceGroupCreated"
+[ops.get_resource_group]
+output = "ResourceGroup"
+[ops.update_resource_group]
+input = "ResourceGroupUpdate"
+output = "ResourceGroup"
+[ops.list_resource_groups]
+output = "ResourceGroups"
+query = { account_id = "string", name = "string" }
+[ops.delete_resource_group]

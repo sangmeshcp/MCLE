@@ -1449,6 +1449,7 @@ dependencies = [
  "mcle-engine-telemetry",
  "mcle-gateway",
  "mcle-grpc",
+ "mcle-parity",
  "mcle-persist",
  "mcle-runtime",
  "mcle-sdk",

@@ -36,6 +36,17 @@ pub struct PersistArgs {
     init_on_restore: bool,
 }
 
+impl PersistArgs {
+    /// Nothing is read from or written to disk.
+    pub fn none() -> Self {
+        Self {
+            state_dir: None,
+            state_interval_ms: 5000,
+            init_on_restore: false,
+        }
+    }
+}
+
 struct Disk {
     dir: StateDir,
     store: Arc<TrackedStore>,

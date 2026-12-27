@@ -1,0 +1,5 @@
+{"mcle_parity":1,"cloud":"ibm","recorded":"2026-01-02T03:04:05Z"}
+{"service":"resourcemanager","op":"create_resource_group","at":0,"request":{"body":{"name":"parity-r1","account_id":"<account:1>"}},"status":201,"response":{"id":"<id:2>","crn":"crn:v1:bluemix:public:resource-controller::a/<id:3>::resource-group:<id:2>"}}
+{"service":"resourcemanager","op":"get_resource_group","at":500,"request":{"id":"<id:2>"},"status":200,"response":{"id":"<id:2>","name":"parity-r1","account_id":"<id:3>","state":"ACTIVE","default":false,"created_at":"<time>","updated_at":"<time>","crn":"crn:v1:bluemix:public:resource-controller::a/<id:3>::resource-group:<id:2>","payment_methods_url":"/v2/resource_groups/<id:2>/<value:1>","quota_id":"<id:4>","quota_url":"/v2/<value:2>/<id:4>","resource_linkages":[],"teams_url":"/v2/resource_groups/<id:2>/<value:3>"}}
+{"service":"resourcemanager","op":"delete_resource_group","at":900,"request":{"id":"<id:2>"},"status":204,"response":{}}
+{"service":"resourcemanager","op":"get_resource_group","at":1200,"request":{"id":"<id:2>"},"status":404,"error":"not_found","response":{}}

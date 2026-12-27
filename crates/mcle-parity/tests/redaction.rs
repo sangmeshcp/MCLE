@@ -493,35 +493,31 @@ fn oci_and_ibm_authored_models() {
     assert_eq!(e.request["body"]["name"], "parity-r1");
     assert_eq!(e.response["lifecycleState"], "ACTIVE");
 
+    let account = "791f5fb10986423e97aa8512f18b7e65";
     let ibm = [call(
-        "0f5e1c8a-2b3d-4e5f-8a9b-0c1d2e3f4a5b.us-south.secrets-manager.appdomain.cloud",
+        "resource-controller.cloud.ibm.com",
         "POST",
-        "/api/v2/secrets",
+        "/v2/resource_groups",
         (
             &[("authorization", &format!("Bearer {RANDOM}{RANDOM}"))],
-            &format!(
-                r#"{{"name":"parity-r1","secret_type":"username_password","username":"admin",
-                    "password":"{PASSWORD}","data":{{"k":"{RANDOM}"}}}}"#
-            ),
+            &format!(r#"{{"name":"parity-r1","account_id":"{account}","apikey":"{PASSWORD}"}}"#),
         ),
         (
             201,
             &[],
             &format!(
-                r#"{{"id":"a1b2c3d4-0000-1111-2222-333344445555","name":"parity-r1","password":"{PASSWORD}",
-                    "created_by":"IBMid-12345678ABCD",
-                    "crn":"crn:v1:bluemix:public:secrets-manager:us-south:a/791f5fb10986423e97aa8512f18b7e65:0f5e1c8a-2b3d-4e5f-8a9b-0c1d2e3f4a5b:secret:a1b2c3d4-0000-1111-2222-333344445555"}}"#
+                r#"{{"id":"0f5e1c8a-2b3d-4e5f-8a9b-0c1d2e3f4a5b","owner":"IBMid-12345678ABCD",
+                    "crn":"crn:v1:bluemix:public:resource-controller::a/{account}::resource-group:0f5e1c8a-2b3d-4e5f-8a9b-0c1d2e3f4a5b"}}"#
             ),
         ),
     )];
     let r = record("ibm", TIME, &ibm);
     let out = text(&r);
     assert_clean(&out);
-    for private in ["IBMid", "791f5fb1", "0f5e1c8a", "admin"] {
+    for private in ["IBMid", "791f5fb1", "0f5e1c8a"] {
         assert!(!out.contains(private), "{private} in {out}");
     }
-    assert_eq!(r.fixture.entries[0].op, "create_secret");
-    assert_eq!(r.fixture.entries[0].host["instance"], "<name:1>");
+    assert_eq!(r.fixture.entries[0].op, "create_resource_group");
 }
 
 #[test]

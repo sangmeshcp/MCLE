@@ -5,6 +5,6 @@ pub(crate) static MODELS: &[&str] = &[
     include_str!("aws-sqs.json"),
     include_str!("azure-keyvaultdata.json"),
     include_str!("gcp-secretmanager.json"),
-    include_str!("ibm-secretsmanager.json"),
+    include_str!("ibm-resourcemanager.json"),
     include_str!("oci-ons.json"),
 ];

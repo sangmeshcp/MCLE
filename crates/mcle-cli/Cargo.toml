@@ -28,6 +28,7 @@ mcle-engine-aigateway.workspace = true
 mcle-engine-dbserver.workspace = true
 mcle-engine-telemetry.workspace = true
 mcle-gateway.workspace = true
+mcle-parity.workspace = true
 mcle-persist.workspace = true
 mcle-runtime.workspace = true
 mcle-sdk.workspace = true

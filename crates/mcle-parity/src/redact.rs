@@ -782,7 +782,14 @@ impl Redactor {
         let host = call
             .host
             .iter()
-            .map(|(k, v)| (k.clone(), self.placeholder("name", v)))
+            .map(|(k, v)| {
+                // An id in a host is replayed as one.
+                let kind = match v.len() == 36 && uuid_at(v) {
+                    true => "id",
+                    false => "name",
+                };
+                (k.clone(), self.placeholder(kind, v))
+            })
             .collect();
         let input = op.input.as_deref().unwrap_or("unit");
         let request = self.value(model, input, &call.request, cx(Direction::Request));

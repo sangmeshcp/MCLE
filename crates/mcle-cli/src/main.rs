@@ -5,6 +5,7 @@ mod compat;
 mod daemon;
 mod doctor;
 mod inspect;
+mod parity;
 mod persist;
 mod provision;
 mod seed;
@@ -176,6 +177,11 @@ enum Cmd {
     Iam {
         #[command(subcommand)]
         cmd: IamCmd,
+    },
+    /// Check the emulator against recordings of a real cloud.
+    Parity {
+        #[command(subcommand)]
+        cmd: parity::ParityCmd,
     },
     /// Print the local CA certificate (PEM) that HTTPS on the shared port uses.
     Ca {
@@ -1047,6 +1053,7 @@ async fn main() -> ExitCode {
         Cmd::Services { filter, json } => services::run(filter.as_deref(), json),
         Cmd::Doctor => doctor::run().await,
         Cmd::Inspect { cmd } => inspect::run(cmd).await,
+        Cmd::Parity { cmd } => parity::run(cmd).await,
         Cmd::Run {
             server,
             strict,

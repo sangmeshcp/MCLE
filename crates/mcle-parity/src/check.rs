@@ -82,7 +82,8 @@ impl Replay {
             "id" => format!("00000000-0000-4000-8000-{number:012}"),
             "ip" => format!("192.0.2.{}", number % 256),
             "email" => format!("user{number}@example.invalid"),
-            "secret" => "Parity-secret-1".into(),
+            // Valid as base64 too.
+            "secret" => "UGFyaXR5cw==".into(),
             "time" => self
                 .recorded
                 .format(&time::format_description::well_known::Rfc3339)
