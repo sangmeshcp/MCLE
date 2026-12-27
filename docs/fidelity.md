@@ -19,7 +19,7 @@ There is no single score. It would need weights for operations and services, and
 | Azure | 44 | 2253 | 807 | 35% | 807 | 0 | 66 |
 | Google Cloud | 41 | 2932 | 671 | 22% | 663 | 0 | 64 |
 | Oracle Cloud | 30 | 506 | 500 | 98% | 500 | 0 | 60 |
-| IBM Cloud | 28 | 457 | 413 | 90% | 413 | 0 | 52 |
+| IBM Cloud | 28 | 458 | 427 | 93% | 427 | 0 | 52 |
 
 ## Speed and size
 
@@ -233,7 +233,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Cloud Databases | 25 | 23 | 92% | 23 | 0 |
 | Code Engine | 34 | 34 | 100% | 34 | 3 |
 | Container Registry | 12 | 12 | 100% | 12 | 1 |
-| Kubernetes Service | 7 | 0 | 0% | 0 | 0 |
+| Kubernetes Service | 7 | 6 | 85% | 6 | 0 |
 | Cloud Object Storage | 30 | 26 | 86% | 26 | 2 |
 | Cloud Object Storage Resource Configuration | 2 | 1 | 50% | 1 | 2 |
 | DNS Services | 14 | 14 | 100% | 14 | 3 |
@@ -253,4 +253,4 @@ CI builds a release binary for every change and fails if one of these is missed,
 | User Management | 2 | 0 | 0% | 0 | 1 |
 | VPC Infrastructure | 110 | 110 | 100% | 110 | 19 |
 | VPC Instance Metadata (instance identity) | 4 | 4 | 100% | 4 | 0 |
-| watsonx.ai (inference) | 7 | 0 | 0% | 0 | 0 |
+| watsonx.ai (inference) | 8 | 8 | 100% | 8 | 0 |

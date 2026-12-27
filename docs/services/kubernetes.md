@@ -38,6 +38,12 @@ aws --endpoint-url http://localhost:4700 eks update-kubeconfig --name dev
 kubectl get nodes
 ```
 
+For IBM, set the service URL of IBM's Go client (`IBM-Cloud/container-services-go-sdk`) to
+`http://localhost:4700/global`. Its `VpcCreateCluster`, `VpcGetCluster`, `VpcGetClusters`,
+`GetCluster`, `RemoveCluster` and `ApplyRBACAndGetKubeconfig` are tested, with and without
+`--kubernetes`. It discards the body of a kubeconfig, so read that from the HTTP API. Its classic
+`GetClusters` is not served.
+
 `aws eks get-token` run by `kubectl` must reach MCLE too: keep `AWS_ENDPOINT_URL` (or
 `mcle env`) set in that shell.
 

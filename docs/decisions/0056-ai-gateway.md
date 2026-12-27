@@ -27,7 +27,8 @@ RFC 0014 left four open questions, and its implementation took choices the RFC d
 - watsonx.ai stays L1. `ibm-watsonx-ai` (1.9.2 and earlier) requires `ibm-cos-sdk<2.15`, and the
   SDK suite pins and tests 2.15, so the client is not in the suite. It was run by hand: chat,
   generation, embeddings and the model list work with `Credentials(instance_id="openshift",
-  version="5.1")` and a deployment space.
+  version="5.1")` and a deployment space. [0073](0073-ibm-clients.md) replaces this: the client
+  now runs in a CI job of its own.
 - IBM action names (`pm-20.text.*`) and the Azure and OCI permission names are [VERIFY].
 - The Terraform checks RFC 0014 lists were not run.
 - A call through a Bedrock inference profile declares a second permission (RFC 0018) on

@@ -209,7 +209,7 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - Cloud Databases (`clouddatabases`): 23 of 25 operations at L2 or above, 2 at L1
 - Code Engine (`codeengine`): 34 of 34 operations at L2 or above, 0 at L1
 - Container Registry (`containerregistry`): 12 of 12 operations at L2 or above, 0 at L1
-- Kubernetes Service (`containers`): 0 of 7 operations at L2 or above, 7 at L1
+- Kubernetes Service (`containers`): 6 of 7 operations at L2 or above, 1 at L1
 - Cloud Object Storage (`cos`): 26 of 30 operations at L2 or above, 4 at L1
 - Cloud Object Storage Resource Configuration (`cosconfig`): 1 of 2 operations at L2 or above, 1 at L1
 - DNS Services (`dnssvcs`): 14 of 14 operations at L2 or above, 0 at L1
@@ -229,4 +229,4 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - User Management (`usermanagement`): 0 of 2 operations at L2 or above, 2 at L1
 - VPC Infrastructure (`vpc`): 110 of 110 operations at L2 or above, 0 at L1
 - VPC Instance Metadata (instance identity) (`vpcmetadata`): 4 of 4 operations at L2 or above, 0 at L1
-- watsonx.ai (inference) (`watsonx`): 0 of 7 operations at L2 or above, 7 at L1
+- watsonx.ai (inference) (`watsonx`): 8 of 8 operations at L2 or above, 0 at L1
