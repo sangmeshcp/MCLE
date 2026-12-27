@@ -2290,12 +2290,14 @@ name = "mcle-svc-aws-ec2"
 version = "0.2.0"
 dependencies = [
  "async-trait",
+ "base64 0.22.1",
  "mcle-cloud-aws",
  "mcle-engine-crud",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
  "serde_json",
+ "sha2 0.10.9",
  "time",
  "tokio",
 ]

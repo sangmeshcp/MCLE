@@ -25,6 +25,8 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
   are stored and validated; no tables are produced.
 - **Amazon EventBridge** custom event buses (L2), with their own rules, permissions and tags,
   `EnableRule`, `DisableRule` and `ListRuleNamesByTarget`.
+- **Amazon EC2** EBS volumes with attach, detach and modify, and imported key pairs (L2). Terminating
+  an instance now keeps volumes that are not set to be deleted with it.
 - **Amazon RDS and DAX** events are kept for 14 days by the emulator's clock, as on AWS.
 - **`mcle record` and `mcle parity check`**: record the calls a command makes to your real cloud
   account, with secrets and identifiers removed, and compare the emulator's answers with them.

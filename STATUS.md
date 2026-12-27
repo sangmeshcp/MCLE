@@ -28,7 +28,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [DynamoDB Accelerator](#aws-dax) | T2 | custom | 21 | 0 | 0 | 21 | 0 | 21/21 |
 | aws | [DynamoDB](#aws-dynamodb) | T0 | custom | 62 | 40 | 0 | 22 | 0 | 62/62 |
 | aws | [DynamoDB Streams](#aws-dynamodbstreams) | T0 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
-| aws | [EC2](#aws-ec2) | T0 | custom | 869 | 793 | 0 | 76 | 0 | 869/869 |
+| aws | [EC2](#aws-ec2) | T0 | custom | 869 | 784 | 0 | 85 | 0 | 869/869 |
 | aws | [Elastic Container Registry](#aws-ecr) | T0 | custom | 62 | 40 | 0 | 22 | 0 | 62/62 |
 | aws | [Elastic Container Service](#aws-ecs) | T0 | custom | 89 | 59 | 1 | 29 | 0 | 89/89 |
 | aws | [Elastic Kubernetes Service](#aws-eks) | T1 | custom | 70 | 29 | 0 | 41 | 0 | 70/70 |
@@ -1564,7 +1564,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `AttachInternetGateway` | L2 | ✔ | `ec2:AttachInternetGateway` | custom | none | control |
 | `AttachNetworkInterface` | L0 | — | `ec2:AttachNetworkInterface` | — | none | control |
 | `AttachVerifiedAccessTrustProvider` | L0 | — | `ec2:AttachVerifiedAccessTrustProvider` | — | none | control |
-| `AttachVolume` | L0 | — | `ec2:AttachVolume` | — | none | control |
+| `AttachVolume` | L2 | ✔ | `ec2:AttachVolume` | custom | none | control |
 | `AttachVpnGateway` | L0 | — | `ec2:AttachVpnGateway` | — | none | control |
 | `AuthorizeClientVpnIngress` | L0 | — | `ec2:AuthorizeClientVpnIngress` | — | none | control |
 | `AuthorizeSecurityGroupEgress` | L2 | ✔ | `ec2:AuthorizeSecurityGroupEgress` | custom | none | control |
@@ -1697,7 +1697,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `CreateVirtualEdgeNetworkGatewayRouteTableAssociation` | L0 | — | `ec2:CreateVirtualEdgeNetworkGatewayRouteTableAssociation` | — | none | control |
 | `CreateVirtualEdgeNetworkGatewayRoutes` | L0 | — | `ec2:CreateVirtualEdgeNetworkGatewayRoutes` | — | none | control |
 | `CreateVirtualEdgeNetworkRouteServerPeer` | L0 | — | `ec2:CreateVirtualEdgeNetworkRouteServerPeer` | — | none | control |
-| `CreateVolume` | L0 | — | `ec2:CreateVolume` | — | none | control |
+| `CreateVolume` | L2 | ✔ | `ec2:CreateVolume` | custom | none | control |
 | `CreateVpc` | L2 | ✔ | `ec2:CreateVpc` | vpc:Create | none | control |
 | `CreateVpcBlockPublicAccessExclusion` | L0 | — | `ec2:CreateVpcBlockPublicAccessExclusion` | — | none | control |
 | `CreateVpcEncryptionControl` | L0 | — | `ec2:CreateVpcEncryptionControl` | — | none | control |
@@ -1737,7 +1737,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `DeleteIpamResourceDiscovery` | L0 | — | `ec2:DeleteIpamResourceDiscovery` | — | none | control |
 | `DeleteIpamRoutingPolicyRegistration` | L0 | — | `ec2:DeleteIpamRoutingPolicyRegistration` | — | none | control |
 | `DeleteIpamScope` | L0 | — | `ec2:DeleteIpamScope` | — | none | control |
-| `DeleteKeyPair` | L0 | — | `ec2:DeleteKeyPair` | — | none | control |
+| `DeleteKeyPair` | L2 | ✔ | `ec2:DeleteKeyPair` | custom | none | control |
 | `DeleteLaunchTemplate` | L2 | ✔ | `ec2:DeleteLaunchTemplate` | custom | none | control |
 | `DeleteLaunchTemplateVersions` | L2 | ✔ | `ec2:DeleteLaunchTemplateVersions` | custom | none | control |
 | `DeleteLocalGatewayRoute` | L0 | — | `ec2:DeleteLocalGatewayRoute` | — | none | control |
@@ -1807,7 +1807,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `DeleteVirtualEdgeNetworkGatewayRouteTableAssociation` | L0 | — | `ec2:DeleteVirtualEdgeNetworkGatewayRouteTableAssociation` | — | none | control |
 | `DeleteVirtualEdgeNetworkGatewayRoutes` | L0 | — | `ec2:DeleteVirtualEdgeNetworkGatewayRoutes` | — | none | control |
 | `DeleteVirtualEdgeNetworkRouteServerPeer` | L0 | — | `ec2:DeleteVirtualEdgeNetworkRouteServerPeer` | — | none | control |
-| `DeleteVolume` | L0 | — | `ec2:DeleteVolume` | — | none | control |
+| `DeleteVolume` | L2 | ✔ | `ec2:DeleteVolume` | custom | none | control |
 | `DeleteVpc` | L2 | ✔ | `ec2:DeleteVpc` | vpc:Delete | none | control |
 | `DeleteVpcBlockPublicAccessExclusion` | L0 | — | `ec2:DeleteVpcBlockPublicAccessExclusion` | — | none | control |
 | `DeleteVpcEncryptionControl` | L0 | — | `ec2:DeleteVpcEncryptionControl` | — | none | control |
@@ -1916,7 +1916,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `DescribeIpamScopes` | L0 | — | `ec2:DescribeIpamScopes` | — | none | control |
 | `DescribeIpams` | L0 | — | `ec2:DescribeIpams` | — | none | control |
 | `DescribeIpv6Pools` | L0 | — | `ec2:DescribeIpv6Pools` | — | none | control |
-| `DescribeKeyPairs` | L0 | — | `ec2:DescribeKeyPairs` | — | none | control |
+| `DescribeKeyPairs` | L2 | ✔ | `ec2:DescribeKeyPairs` | custom | none | control |
 | `DescribeLaunchTemplateVersions` | L2 | ✔ | `ec2:DescribeLaunchTemplateVersions` | custom | none | control |
 | `DescribeLaunchTemplates` | L2 | ✔ | `ec2:DescribeLaunchTemplates` | custom | none | control |
 | `DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociations` | L0 | — | `ec2:DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociations` | — | none | control |
@@ -2016,7 +2016,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `DescribeVolumeAttribute` | L0 | — | `ec2:DescribeVolumeAttribute` | — | none | control |
 | `DescribeVolumeStatus` | L0 | — | `ec2:DescribeVolumeStatus` | — | none | control |
 | `DescribeVolumes` | L2 | ✔ | `ec2:DescribeVolumes` | volume:List | none | control |
-| `DescribeVolumesModifications` | L0 | — | `ec2:DescribeVolumesModifications` | — | none | control |
+| `DescribeVolumesModifications` | L2 | ✔ | `ec2:DescribeVolumesModifications` | custom | none | control |
 | `DescribeVpcAttribute` | L2 | ✔ | `ec2:DescribeVpcAttribute` | custom | none | control |
 | `DescribeVpcBlockPublicAccessExclusions` | L0 | — | `ec2:DescribeVpcBlockPublicAccessExclusions` | — | none | control |
 | `DescribeVpcBlockPublicAccessOptions` | L0 | — | `ec2:DescribeVpcBlockPublicAccessOptions` | — | none | control |
@@ -2040,7 +2040,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `DetachInternetGateway` | L2 | ✔ | `ec2:DetachInternetGateway` | custom | none | control |
 | `DetachNetworkInterface` | L0 | — | `ec2:DetachNetworkInterface` | — | none | control |
 | `DetachVerifiedAccessTrustProvider` | L0 | — | `ec2:DetachVerifiedAccessTrustProvider` | — | none | control |
-| `DetachVolume` | L0 | — | `ec2:DetachVolume` | — | none | control |
+| `DetachVolume` | L2 | ✔ | `ec2:DetachVolume` | custom | none | control |
 | `DetachVpnGateway` | L0 | — | `ec2:DetachVpnGateway` | — | none | control |
 | `DisableAddressTransfer` | L0 | — | `ec2:DisableAddressTransfer` | — | none | control |
 | `DisableAllowedImagesSettings` | L0 | — | `ec2:DisableAllowedImagesSettings` | — | none | control |
@@ -2206,7 +2206,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `ImportClientVpnClientCertificateRevocationList` | L0 | — | `ec2:ImportClientVpnClientCertificateRevocationList` | — | none | control |
 | `ImportImage` | L0 | — | `ec2:ImportImage` | — | none | control |
 | `ImportInstance` | L0 | — | `ec2:ImportInstance` | — | none | control |
-| `ImportKeyPair` | L0 | — | `ec2:ImportKeyPair` | — | none | control |
+| `ImportKeyPair` | L2 | ✔ | `ec2:ImportKeyPair` | custom | none | control |
 | `ImportSnapshot` | L0 | — | `ec2:ImportSnapshot` | — | none | control |
 | `ImportVolume` | L0 | — | `ec2:ImportVolume` | — | none | control |
 | `ListImagesInRecycleBin` | L0 | — | `ec2:ListImagesInRecycleBin` | — | none | control |
@@ -2286,7 +2286,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `ModifyVerifiedAccessInstance` | L0 | — | `ec2:ModifyVerifiedAccessInstance` | — | none | control |
 | `ModifyVerifiedAccessInstanceLoggingConfiguration` | L0 | — | `ec2:ModifyVerifiedAccessInstanceLoggingConfiguration` | — | none | control |
 | `ModifyVerifiedAccessTrustProvider` | L0 | — | `ec2:ModifyVerifiedAccessTrustProvider` | — | none | control |
-| `ModifyVolume` | L0 | — | `ec2:ModifyVolume` | — | none | control |
+| `ModifyVolume` | L2 | ✔ | `ec2:ModifyVolume` | custom | none | control |
 | `ModifyVolumeAttribute` | L0 | — | `ec2:ModifyVolumeAttribute` | — | none | control |
 | `ModifyVpcAttribute` | L2 | ✔ | `ec2:ModifyVpcAttribute` | custom | none | control |
 | `ModifyVpcBlockPublicAccessExclusion` | L0 | — | `ec2:ModifyVpcBlockPublicAccessExclusion` | — | none | control |
