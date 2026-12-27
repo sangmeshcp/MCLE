@@ -208,7 +208,10 @@ impl Containers {
         if b["workerPool"]["workerCount"].as_u64() == Some(0) {
             return Err(records::invalid("A cluster needs at least one worker."));
         }
-        if b["workerPool"]["zones"].as_array().is_none_or(Vec::is_empty) {
+        if b["workerPool"]["zones"]
+            .as_array()
+            .is_none_or(Vec::is_empty)
+        {
             return Err(records::invalid("At least one zone is required."));
         }
         // Unlike a pool added later, which gets its zones afterwards, this one has them.
@@ -280,7 +283,9 @@ impl Containers {
                 let c = self.cluster(ctx, query)?;
                 OpOutput::json(json!({"id": c["id"], "region": c["region"], "alb": []}))
             }
-            "create_worker_pool" => OpOutput::json_status(201, self.create_worker_pool(ctx, input)?),
+            "create_worker_pool" => {
+                OpOutput::json_status(201, self.create_worker_pool(ctx, input)?)
+            }
             "get_worker_pool" => OpOutput::json(self.get_worker_pool(ctx, input)?),
             "list_worker_pools" => OpOutput::json(self.list_worker_pools(ctx, input)?),
             "list_workers" => OpOutput::json(self.list_workers(ctx, input)?),

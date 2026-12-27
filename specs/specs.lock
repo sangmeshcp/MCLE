@@ -3090,3 +3090,11 @@ ref = "e0f566e061fdf8ff5063e01b4aee31e142d91ab1"
 license = "BSD-3-Clause"
 license_file = "specs/LICENSES/google-api-go-client.BSD-3-Clause.txt"
 status = "vendored"
+
+[[spec]]
+path = "specs/ibm/api/cis.json"
+source = "https://cloud.ibm.com/apidocs/cis (verified against, no OpenAPI published)"
+format = "openapi"
+ref = "UNPINNED"
+license = "IBM docs terms (not redistributable)"
+status = "excerpt"

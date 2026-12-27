@@ -155,6 +155,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("ibm", "appconfiguration", "ibm-appconfiguration"),
     ("ibm", "atracker", "ibm-atracker"),
     ("ibm", "cbr", "ibm-cbr"),
+    ("ibm", "cis", "ibm-cis"),
     ("ibm", "cloudant", "ibm-cloudant"),
     ("ibm", "clouddatabases", "ibm-clouddatabases"),
     ("ibm", "codeengine", "ibm-codeengine"),
@@ -631,6 +632,8 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
             .push(mcle_svc_ibm_atracker::facade(host, &*adapter));
         #[cfg(feature = "ibm-cbr")]
         p.services.push(mcle_svc_ibm_cbr::facade(host, &*adapter));
+        #[cfg(feature = "ibm-cis")]
+        p.services.push(mcle_svc_ibm_cis::facade(host, &*adapter));
         #[cfg(feature = "ibm-cloudant")]
         p.services
             .push(mcle_svc_ibm_cloudant::facade(host, &*adapter));

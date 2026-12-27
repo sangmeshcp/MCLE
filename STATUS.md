@@ -153,11 +153,12 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [App Configuration](#ibm-appconfiguration) | T0 | custom | 29 | 0 | 0 | 29 | 0 | 29/29 |
 | ibm | [Activity Tracker Event Routing](#ibm-atracker) | T1 | custom | 10 | 0 | 10 | 0 | 0 | 10/10 |
 | ibm | [Context Based Restrictions](#ibm-cbr) | T1 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
+| ibm | [Internet Services](#ibm-cis) | T1 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
 | ibm | [Cloudant](#ibm-cloudant) | T0 | custom | 24 | 0 | 0 | 24 | 0 | 24/24 |
-| ibm | [Cloud Databases](#ibm-clouddatabases) | T0 | custom | 25 | 0 | 2 | 23 | 0 | 25/25 |
+| ibm | [Cloud Databases](#ibm-clouddatabases) | T0 | custom | 27 | 0 | 4 | 23 | 0 | 27/27 |
 | ibm | [Code Engine](#ibm-codeengine) | T0 | custom | 34 | 0 | 0 | 34 | 0 | 34/34 |
 | ibm | [Container Registry](#ibm-containerregistry) | T0 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
-| ibm | [Kubernetes Service](#ibm-containers) | T2 | custom | 7 | 0 | 1 | 6 | 0 | 7/7 |
+| ibm | [Kubernetes Service](#ibm-containers) | T2 | custom | 21 | 0 | 3 | 18 | 0 | 21/21 |
 | ibm | [Cloud Object Storage](#ibm-cos) | T0 | custom | 30 | 0 | 4 | 26 | 0 | 30/30 |
 | ibm | [Cloud Object Storage Resource Configuration](#ibm-cosconfig) | T0 | custom | 2 | 0 | 1 | 1 | 0 | 2/2 |
 | ibm | [DNS Services](#ibm-dnssvcs) | T0 | custom | 14 | 0 | 0 | 14 | 0 | 14/14 |
@@ -10863,6 +10864,24 @@ Context Based Restrictions — `mcle-svc-ibm-cbr` — spec `specs/ibm/api/cbr.js
 | `replace_rule` | L2 | ✔ | `context-based-restrictions.policy.update` | custom | none | control |
 | `replace_zone` | L2 | ✔ | `context-based-restrictions.zone.update` | custom | none | control |
 
+### ibm-cis
+
+Internet Services — `mcle-svc-ibm-cis` — spec `specs/ibm/api/cis.json` (openapi, MCLE-authored excerpt (IBM Cloud Internet Services API) @ 1), protocol `ibmRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `create_dns_record` | L2 | ✔ | `internet-svcs.zones.update` | custom | none | control |
+| `create_zone` | L2 | ✔ | `internet-svcs.zones.manage` | custom | none | control |
+| `delete_dns_record` | L2 | ✔ | `internet-svcs.zones.update` | custom | none | control |
+| `delete_zone` | L2 | ✔ | `internet-svcs.zones.manage` | custom | none | control |
+| `get_dns_record` | L2 | ✔ | `internet-svcs.zones.read` | custom | none | control |
+| `get_zone` | L2 | ✔ | `internet-svcs.zones.read` | custom | none | control |
+| `list_all_dns_records` | L2 | ✔ | `internet-svcs.zones.read` | custom | none | control |
+| `list_zones` | L2 | ✔ | `internet-svcs.zones.read` | custom | none | control |
+| `update_dns_record` | L2 | ✔ | `internet-svcs.zones.update` | custom | none | control |
+| `update_zone` | L2 | ✔ | `internet-svcs.zones.update` | custom | none | control |
+| `zone_activation_check` | L2 | ✔ | `internet-svcs.zones.update` | custom | none | control |
+
 ### ibm-cloudant
 
 Cloudant — `mcle-svc-ibm-cloudant` — spec `specs/ibm/api/cloudant.json` (openapi, MCLE-authored excerpt (IBM Cloudant API) @ 1), protocol `ibmRest`
@@ -10908,9 +10927,11 @@ Cloud Databases — `mcle-svc-ibm-clouddatabases` — spec `specs/ibm/api/cloudd
 | `get_allowlist` | L2 | ✔ | `databases.allowlist.read` | custom | none | control |
 | `get_autoscaling_conditions` | L2 | ✔ | `databases.autoscaling.read` | custom | none | control |
 | `get_backup_info` | L2 | ✔ | `databases.backups.read` | custom | none | control |
+| `get_configuration_schema` | L1 | ✔ | `databases.deployment.read` | custom | none | control |
 | `get_connection` | L2 | ✔ | `databases.connection.read` | custom | none | control |
 | `get_default_scaling_groups` | L2 | ✔ | `databases.groups.read` | custom | none | control |
 | `get_deployment_info` | L2 | ✔ | `databases.deployment.read` | custom | none | control |
+| `get_deployment_v4` | L1 | ✔ | `databases.deployment.read` | custom | none | control |
 | `get_pitr_data` | L2 | ✔ | `databases.deployment.read` | custom | none | control |
 | `get_task` | L2 | ✔ | `databases.tasks.read` | custom | none | control |
 | `list_deployables` | L2 | ✔ | `databases.deployables.read` | custom | none | control |
@@ -10992,13 +11013,27 @@ Kubernetes Service — `mcle-svc-ibm-containers` — spec `specs/ibm/api/contain
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
+| `add_worker_pool_zone` | L2 | ✔ | `containers-kubernetes.cluster.update` | custom | none | control |
 | `create_cluster` | L2 | ✔ | `containers-kubernetes.cluster.create` | custom | none | control |
+| `create_worker_pool` | L2 | ✔ | `containers-kubernetes.cluster.update` | custom | none | control |
+| `delete_worker_pool` | L2 | ✔ | `containers-kubernetes.cluster.update` | custom | none | control |
 | `get_cluster` | L2 | ✔ | `containers-kubernetes.cluster.read` | custom | none | control |
 | `get_kubeconfig` | L2 | ✔ | `containers-kubernetes.cluster.operate` | custom | none | control |
 | `get_rbac_status` | L1 | ✔ | `containers-kubernetes.cluster.read` | custom | none | control |
 | `get_vpc_cluster` | L2 | ✔ | `containers-kubernetes.cluster.read` | custom | none | control |
+| `get_worker` | L2 | ✔ | `containers-kubernetes.cluster.read` | custom | none | control |
+| `get_worker_pool` | L2 | ✔ | `containers-kubernetes.cluster.read` | custom | none | control |
+| `list_cluster_albs` | L2 | ✔ | `containers-kubernetes.cluster.read` | custom | none | control |
 | `list_clusters` | L2 | ✔ | `containers-kubernetes.cluster.read` | custom | none | control |
+| `list_worker_pools` | L1 | ✔ | `containers-kubernetes.cluster.read` | custom | none | control |
+| `list_workers` | L2 | ✔ | `containers-kubernetes.cluster.read` | custom | none | control |
+| `patch_worker_pool` | L2 | ✔ | `containers-kubernetes.cluster.update` | custom | none | control |
 | `remove_cluster` | L2 | ✔ | `containers-kubernetes.cluster.delete` | custom | none | control |
+| `remove_worker_pool_zone` | L2 | ✔ | `containers-kubernetes.cluster.update` | custom | none | control |
+| `resize_worker_pool` | L2 | ✔ | `containers-kubernetes.cluster.update` | custom | none | control |
+| `set_worker_pool_labels` | L2 | ✔ | `containers-kubernetes.cluster.update` | custom | none | control |
+| `set_worker_pool_operating_system` | L1 | ✔ | `containers-kubernetes.cluster.update` | custom | none | control |
+| `set_worker_pool_taints` | L2 | ✔ | `containers-kubernetes.cluster.update` | custom | none | control |
 
 ### ibm-cos
 

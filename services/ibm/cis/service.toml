@@ -1,0 +1,82 @@
+[service]
+cloud = "ibm"
+name = "cis"
+display = "Internet Services"
+tier = "T1"
+engines = ["crud", "dns"]
+owners = ["@mcle/ibm"]
+facade = "custom"
+protocol = "ibmRest"
+signing_name = "cis"
+known_gaps = [
+    "Only zones and DNS records: no domain settings, load balancers, firewall, rate limits, certificates, page rules or edge functions",
+    "A zone stays `pending`: MCLE does not check delegation. Its records resolve on MCLE's DNS server all the same",
+    "`proxied` is stored only: names resolve to the record's own content, and there is no proxy or cache",
+    "LOC records are stored but not served over DNS",
+    "Zone import and export and batch record changes are not implemented",
+]
+
+[service.api]
+source = "MCLE-authored excerpt (IBM Cloud Internet Services API)"
+format = "openapi"
+spec = "specs/ibm/api/cis.json"
+version = "1"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[ops.create_dns_record]
+custom = true
+resource = "path:crn"
+level = "L2"
+
+[ops.create_zone]
+custom = true
+resource = "path:crn"
+level = "L2"
+
+[ops.delete_dns_record]
+custom = true
+resource = "path:crn"
+level = "L2"
+
+[ops.delete_zone]
+custom = true
+resource = "path:crn"
+level = "L2"
+
+[ops.get_dns_record]
+custom = true
+resource = "path:crn"
+level = "L2"
+
+[ops.get_zone]
+custom = true
+resource = "path:crn"
+level = "L2"
+
+[ops.list_all_dns_records]
+custom = true
+resource = "path:crn"
+level = "L2"
+
+[ops.list_zones]
+custom = true
+resource = "path:crn"
+level = "L2"
+
+[ops.update_dns_record]
+custom = true
+resource = "path:crn"
+level = "L2"
+
+[ops.update_zone]
+custom = true
+resource = "path:crn"
+level = "L2"
+
+[ops.zone_activation_check]
+custom = true
+resource = "path:crn"
+level = "L2"

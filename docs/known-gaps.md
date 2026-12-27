@@ -16,7 +16,7 @@ This page cannot list everything that is missing:
 | Azure | 44 | 2253 | 1422 | 24 |
 | Google Cloud | 41 | 2934 | 2233 | 29 |
 | Oracle Cloud | 30 | 506 | 1 | 5 |
-| IBM Cloud | 28 | 458 | 0 | 31 |
+| IBM Cloud | 29 | 485 | 0 | 35 |
 
 ## AWS
 
@@ -865,12 +865,23 @@ This page cannot list everything that is missing:
 
 **L1** (10): `create_route`, `create_target`, `delete_route`, `delete_target`, `get_route`, `get_target`, `list_routes`, `list_targets`, `replace_route`, `replace_target`
 
-### Cloud Databases (`ibm/clouddatabases`)
-
-**L1** (2): `delete_database_user`, `update_database_configuration`
+### Internet Services (`ibm/cis`)
 
 **Known differences**
 
+- Only zones and DNS records: no domain settings, load balancers, firewall, rate limits, certificates, page rules or edge functions
+- A zone stays `pending`: MCLE does not check delegation. Its records resolve on MCLE's DNS server all the same
+- `proxied` is stored only: names resolve to the record's own content, and there is no proxy or cache
+- LOC records are stored but not served over DNS
+- Zone import and export and batch record changes are not implemented
+
+### Cloud Databases (`ibm/clouddatabases`)
+
+**L1** (4): `delete_database_user`, `get_configuration_schema`, `get_deployment_v4`, `update_database_configuration`
+
+**Known differences**
+
+- `get_configuration_schema` returns an empty schema: the settings and their limits are not listed
 - Databases for Elasticsearch run OpenSearch 2.19.9, which reports version 7.10.2, over plain HTTP and without checking logins; a warning in the log says so
 - Allowlists, scaling groups and autoscaling conditions are stored and returned; they do not restrict connections or resize a database server
 - Backups are records only: nothing is copied and nothing can be restored from them
@@ -879,7 +890,7 @@ This page cannot list everything that is missing:
 
 ### Kubernetes Service (`ibm/containers`)
 
-**L1** (1): `get_rbac_status`
+**L1** (3): `get_rbac_status`, `list_worker_pools`, `set_worker_pool_operating_system`
 
 **Known differences**
 
@@ -913,6 +924,13 @@ This page cannot list everything that is missing:
 ### Cloud Monitoring (Prometheus remote write and query API) (`ibm/monitoring`)
 
 **L1** (8): `LabelValues`, `Labels`, `QueryGet`, `QueryPost`, `QueryRangeGet`, `QueryRangePost`, `RemoteWrite`, `Series`
+
+### Resource Controller (`ibm/resourcecontroller`)
+
+**Known differences**
+
+- Event Streams instances have no service of their own: topics are served over the Kafka protocol only, and the admin REST API at `kafka_http_url` is not served
+- All Event Streams instances share one Kafka broker and one set of topics, in the default sandbox; the broker does not check the token or enforce IAM
 
 ### User Management (`ibm/usermanagement`)
 

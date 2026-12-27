@@ -38,17 +38,16 @@ fn valid_flavor(f: &str) -> bool {
     let mut parts = f.split('.');
     let family = parts.next().unwrap_or_default();
     let shape = parts.next().and_then(|s| s.split_once('x'));
-    !family.is_empty() && shape.is_some_and(|(c, m)| c.parse::<u32>().is_ok() && m.parse::<u32>().is_ok())
+    !family.is_empty()
+        && shape.is_some_and(|(c, m)| c.parse::<u32>().is_ok() && m.parse::<u32>().is_ok())
 }
 
 fn count(v: &Value) -> Result<u64, CloudError> {
-    v.as_u64()
-        .filter(|n| *n <= MAX_PER_ZONE)
-        .ok_or_else(|| {
-            records::invalid(format!(
-                "The number of workers per zone must be from 0 to {MAX_PER_ZONE}."
-            ))
-        })
+    v.as_u64().filter(|n| *n <= MAX_PER_ZONE).ok_or_else(|| {
+        records::invalid(format!(
+            "The number of workers per zone must be from 0 to {MAX_PER_ZONE}."
+        ))
+    })
 }
 
 fn labels(v: &Value) -> Result<Value, CloudError> {
@@ -83,11 +82,16 @@ impl Containers {
     pub(crate) fn pools(&self, ctx: &RequestContext, cluster: &str) -> Vec<Value> {
         let mut pools = self.records.children(ctx, &POOL, "clusterID", cluster);
         pools.sort_by(|a, b| {
-            (text(a, "poolName") != DEFAULT_POOL, text(a, "createdDate"), text(a, "poolName")).cmp(&(
-                text(b, "poolName") != DEFAULT_POOL,
-                text(b, "createdDate"),
-                text(b, "poolName"),
-            ))
+            (
+                text(a, "poolName") != DEFAULT_POOL,
+                text(a, "createdDate"),
+                text(a, "poolName"),
+            )
+                .cmp(&(
+                    text(b, "poolName") != DEFAULT_POOL,
+                    text(b, "createdDate"),
+                    text(b, "poolName"),
+                ))
         });
         pools
     }
@@ -153,7 +157,9 @@ impl Containers {
         }
         let flavor = text(b, "flavor");
         if !valid_flavor(flavor) {
-            return Err(records::invalid(format!("Unknown worker flavor `{flavor}`.")));
+            return Err(records::invalid(format!(
+                "Unknown worker flavor `{flavor}`."
+            )));
         }
         let requested = b["zones"].as_array().map_or(&[][..], Vec::as_slice);
         let mut list: Vec<Value> = Vec::new();
@@ -164,10 +170,7 @@ impl Containers {
             }
             list.push(z);
         }
-        let id = format!(
-            "{cluster}-{}",
-            &self.records.uuid().replace('-', "")[..7]
-        );
+        let id = format!("{cluster}-{}", &self.records.uuid().replace('-', "")[..7]);
         let operating_system = Some(text(b, "operatingSystem"))
             .filter(|s| !s.is_empty())
             .unwrap_or(OPERATING_SYSTEM);
@@ -187,7 +190,10 @@ impl Containers {
         if let Some(kms) = b["workerVolumeEncryption"].as_object() {
             pool["workerVolumeEncryption"] = Value::Object(kms.clone());
         }
-        if let Some(disk) = b["secondaryStorageOption"].as_str().filter(|s| !s.is_empty()) {
+        if let Some(disk) = b["secondaryStorageOption"]
+            .as_str()
+            .filter(|s| !s.is_empty())
+        {
             pool["secondaryStorageOption"] = json!({"name": disk});
         }
         Ok(pool)
@@ -230,7 +236,9 @@ impl Containers {
         let cid = text(&cluster, "id").to_string();
         let name = text(b, "name");
         if self.pool(ctx, &cid, name).is_ok() {
-            return Err(conflict(format!("A worker pool named {name} already exists.")));
+            return Err(conflict(format!(
+                "A worker pool named {name} already exists."
+            )));
         }
         // IBM's Go client sends the encryption settings flat, the Terraform provider nested.
         let mut b = b.clone();
@@ -381,11 +389,7 @@ impl Containers {
         self.drop_pool(ctx, cid, text(&pool, "id"))
     }
 
-    pub(crate) fn add_zone(
-        &self,
-        ctx: &RequestContext,
-        input: &OpInput,
-    ) -> Result<(), CloudError> {
+    pub(crate) fn add_zone(&self, ctx: &RequestContext, input: &OpInput) -> Result<(), CloudError> {
         let b = &input.body;
         // The Go client sends `workerpool`, the Terraform provider `workerPoolID`.
         let named = Some(text(b, "workerpool"))
