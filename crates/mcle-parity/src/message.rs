@@ -115,9 +115,21 @@ fn chunked(rest: &[u8]) -> Result<(Vec<u8>, usize), Parsed> {
 }
 
 /// Undoes the codings a body may still carry.
-fn decode(headers: &[(String, String)], mut body: Vec<u8>) -> Vec<u8> {
+fn decode(headers: &mut Vec<(String, String)>, mut body: Vec<u8>) -> Vec<u8> {
     if mcle_s3::chunked::is_chunked(headers) {
         body = mcle_s3::chunked::decode(&body).unwrap_or_default();
+        // The framing is gone, so the header that announced it goes too.
+        for (name, value) in headers.iter_mut() {
+            if name == "content-encoding" {
+                let rest: Vec<&str> = value
+                    .split(',')
+                    .map(str::trim)
+                    .filter(|v| *v != "aws-chunked")
+                    .collect();
+                *value = rest.join(",");
+            }
+        }
+        headers.retain(|(name, value)| name != "content-encoding" || !value.is_empty());
     }
     let gzip = headers
         .iter()
@@ -139,12 +151,14 @@ pub fn request(buf: &[u8]) -> Result<(Message, usize), Parsed> {
     };
     let (path, query) = split_target(target);
     let (raw, taken) = body(&headers, &buf[used..], false, false)?;
+    let mut headers = headers;
+    let body = decode(&mut headers, raw);
     let message = Message {
         method,
         path,
         query,
         status: 0,
-        body: decode(&headers, raw),
+        body,
         headers,
     };
     Ok((message, used + taken))
@@ -167,9 +181,11 @@ pub fn response(buf: &[u8], method: &str, closed: bool) -> Result<(Message, usiz
         true => (Vec::new(), 0),
         false => body(&headers, &buf[used..], true, closed)?,
     };
+    let mut headers = headers;
+    let body = decode(&mut headers, raw);
     let message = Message {
         status,
-        body: decode(&headers, raw),
+        body,
         headers,
         ..Message::default()
     };

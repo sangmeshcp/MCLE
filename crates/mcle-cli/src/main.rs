@@ -8,6 +8,7 @@ mod inspect;
 mod parity;
 mod persist;
 mod provision;
+mod record;
 mod seed;
 mod services;
 mod tf;
@@ -178,6 +179,8 @@ enum Cmd {
         #[command(subcommand)]
         cmd: IamCmd,
     },
+    /// Run a command against your real cloud account and record its calls.
+    Record(record::RecordArgs),
     /// Check the emulator against recordings of a real cloud.
     Parity {
         #[command(subcommand)]
@@ -1053,6 +1056,7 @@ async fn main() -> ExitCode {
         Cmd::Services { filter, json } => services::run(filter.as_deref(), json),
         Cmd::Doctor => doctor::run().await,
         Cmd::Inspect { cmd } => inspect::run(cmd).await,
+        Cmd::Record(args) => record::run(args).await,
         Cmd::Parity { cmd } => parity::run(cmd).await,
         Cmd::Run {
             server,

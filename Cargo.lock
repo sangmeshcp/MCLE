@@ -1464,8 +1464,10 @@ dependencies = [
  "serde_json",
  "time",
  "tokio",
+ "tokio-rustls",
  "tracing",
  "tracing-subscriber",
+ "uuid",
 ]
 
 [[package]]

@@ -723,10 +723,13 @@ impl Redactor {
                 for name in names {
                     let member = s.members.get(name);
                     let target = member.map_or("string", |m| m.shape.as_str());
+                    // A checksum and the name of its algorithm describe the bytes sent,
+                    // which a replay makes anew.
                     if cx.direction == Direction::Request
-                        && checksum_name(name)
-                        && model.shape(target).values.is_empty()
-                        && o[name].as_str().is_some_and(|c| c.len() > 16)
+                        && (name.ends_with("ChecksumAlgorithm")
+                            || checksum_name(name)
+                                && model.shape(target).values.is_empty()
+                                && o[name].as_str().is_some_and(|c| c.len() > 16))
                     {
                         continue;
                     }

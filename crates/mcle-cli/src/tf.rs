@@ -72,7 +72,31 @@ impl Upstream {
         })
     }
 
-    fn bypass(&self, host: &str) -> bool {
+    /// A tunnel to `target` through this proxy, its reply consumed.
+    pub async fn connect(&self, target: &str) -> std::io::Result<TcpStream> {
+        let mut s = self.request_tunnel(target).await?;
+        let head = read_head(&mut s).await?;
+        let status = String::from_utf8_lossy(&head);
+        if status.split_whitespace().nth(1) != Some("200") {
+            return Err(std::io::Error::other(
+                "the upstream proxy refused the tunnel",
+            ));
+        }
+        Ok(s)
+    }
+
+    async fn request_tunnel(&self, target: &str) -> std::io::Result<TcpStream> {
+        let mut s = TcpStream::connect(&self.addr).await?;
+        let mut req = format!("CONNECT {target} HTTP/1.1\r\nHost: {target}\r\n");
+        if let Some(a) = &self.auth {
+            req.push_str(&format!("Proxy-Authorization: Basic {a}\r\n"));
+        }
+        req.push_str("\r\n");
+        s.write_all(req.as_bytes()).await?;
+        Ok(s)
+    }
+
+    pub fn bypass(&self, host: &str) -> bool {
         self.no_proxy.iter().any(|p| {
             p == "*"
                 || host == p.trim_start_matches('.')
@@ -113,7 +137,7 @@ pub async fn listen(
     Ok(addr)
 }
 
-async fn read_head(conn: &mut TcpStream) -> std::io::Result<Vec<u8>> {
+pub async fn read_head(conn: &mut TcpStream) -> std::io::Result<Vec<u8>> {
     let mut head = Vec::with_capacity(512);
     let mut byte = [0u8; 1];
     while !head.ends_with(b"\r\n\r\n") {
@@ -151,14 +175,8 @@ async fn tunnel(
             .await?;
         s
     } else if let Some(up) = upstream.filter(|u| !u.bypass(host)) {
-        let mut s = TcpStream::connect(&up.addr).await?;
-        let mut req = format!("CONNECT {target} HTTP/1.1\r\nHost: {target}\r\n");
-        if let Some(a) = &up.auth {
-            req.push_str(&format!("Proxy-Authorization: Basic {a}\r\n"));
-        }
-        req.push_str("\r\n");
-        s.write_all(req.as_bytes()).await?;
-        s
+        // The proxy's reply is the client's.
+        up.request_tunnel(&target).await?
     } else {
         match TcpStream::connect(&target).await {
             Ok(s) => {
