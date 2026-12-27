@@ -128,11 +128,12 @@ def test_a_container_per_server_follows_its_state(tmp_path):
     fake = socketserver.ThreadingTCPServer(("0.0.0.0", 0), Greets)
     fake.daemon_threads = True
     threading.Thread(target=fake.serve_forever, daemon=True).start()
-    calls = tmp_path / "calls"
+    # `sent` holds what the client read from standard input: no statement is an argument.
+    calls, sent = tmp_path / "calls", tmp_path / "sent"
     cli = tmp_path / "docker"
     cli.write_text(f'#!/bin/sh\necho "$@ PWD_SET=${{MYSQL_PWD:+yes}}" >> {calls}\ncase "$1" in\n'
                    f'  run) echo c0ffee ;;\n  port) echo 127.0.0.1:{fake.server_address[1]} ;;\n'
-                   f'  inspect) echo true ;;\nesac\n')
+                   f'  inspect) echo true ;;\n  exec) cat >> {sent} ;;\nesac\n')
     cli.chmod(0o755)
 
     def ran(verb):
@@ -157,8 +158,9 @@ def test_a_container_per_server_follows_its_state(tmp_path):
         db.databases.begin_create_or_update(RG, "one", "app", Database()).result()
         db.databases.begin_delete(RG, "one", "app").result()
         statements = ran("exec")
-        assert any("CREATE DATABASE IF NOT EXISTS `app`" in c for c in statements), statements
-        assert any("DROP DATABASE IF EXISTS `app`" in c for c in statements), statements
+        assert "CREATE DATABASE IF NOT EXISTS `app`" in sent.read_text()
+        assert "DROP DATABASE IF EXISTS `app`" in sent.read_text()
+        assert not any("DATABASE" in c for c in statements), statements
         assert all("PWD_SET=yes" in c for c in statements), statements
         assert PASSWORD not in calls.read_text()
 
