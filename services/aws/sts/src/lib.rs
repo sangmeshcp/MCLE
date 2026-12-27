@@ -104,18 +104,21 @@ impl Sts {
             }
         };
         let caller = ctx.principal.claims["user_id"].as_str();
-        let now = self.host.clock.now().unix_timestamp();
-        mfa::get(&self.host, &ctx.sandbox, &account(ctx), serial)
-            .filter(|d| d.user_id.is_some() && d.user_id.as_deref() == caller)
-            .filter(|d| mfa::verify(d, code, now))
-            .map(|_| true)
-            .ok_or_else(|| {
-                CloudError::new(
-                    ErrorKind::AccessDenied,
-                    "MultiFactorAuthentication failed with invalid MFA one time pass code.",
-                )
-                .with_code("AccessDenied")
-            })
+        if mfa::accepts(
+            &self.host,
+            &ctx.sandbox,
+            &account(ctx),
+            serial,
+            code,
+            caller,
+        ) {
+            return Ok(true);
+        }
+        Err(CloudError::new(
+            ErrorKind::AccessDenied,
+            "MultiFactorAuthentication failed with invalid MFA one time pass code.",
+        )
+        .with_code("AccessDenied"))
     }
 
     fn assume(
@@ -171,8 +174,8 @@ impl Sts {
         let mut s = sessions::mint(&self.host, &acct, &arn, &user_id, duration(input)?);
         s.role_arn = Some(role_arn.to_string());
         let caller = self.caller_session(ctx);
-        // MFA carries through role chaining.
-        s.mfa = self.check_mfa(ctx, input)? || caller.as_ref().is_some_and(|c| c.mfa);
+        // A code only has to be right: the role's credentials carry no MFA information.
+        self.check_mfa(ctx, input)?;
         s.sandbox = caller.and_then(|c| c.sandbox);
         s.policy = input.body_str("Policy").map(str::to_string);
         s.policy_arns = list(&input.body["PolicyArns"])
@@ -255,7 +258,7 @@ impl ServiceFacade for Sts {
                 );
                 // The new credentials are held to whatever the calling ones were.
                 let caller = self.caller_session(ctx);
-                s.mfa = mfa || caller.as_ref().is_some_and(|c| c.mfa);
+                s.mfa_at = mfa.then(|| self.host.clock.now().unix_timestamp());
                 s.sandbox = caller.as_ref().and_then(|c| c.sandbox.clone());
                 s.role_arn = caller.and_then(|c| c.role_arn).or_else(|| {
                     let given = &ctx.principal.claims[targets::ROLE_ARN_CLAIM];

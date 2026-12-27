@@ -61,6 +61,22 @@ pub fn list(host: &Host, sb: &SandboxId, account: &str) -> Vec<Device> {
         .collect()
 }
 
+/// Whether `code` is a current one of the device `serial`, assigned to the user `user_id` of
+/// `account`.
+pub fn accepts(
+    host: &Host,
+    sb: &SandboxId,
+    account: &str,
+    serial: &str,
+    code: &str,
+    user_id: Option<&str>,
+) -> bool {
+    let now = host.clock.now().unix_timestamp();
+    get(host, sb, account, serial)
+        .filter(|d| d.user_id.is_some() && d.user_id.as_deref() == user_id)
+        .is_some_and(|d| verify(&d, code, now))
+}
+
 /// RFC 4648 base32 without padding.
 pub fn base32(data: &[u8]) -> String {
     const ALPHABET: &[u8; 32] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";

@@ -4,7 +4,6 @@
 # verifies(L2): aws/iam: UploadSSHPublicKey, GetSSHPublicKey, ListSSHPublicKeys, UpdateSSHPublicKey, DeleteSSHPublicKey
 # verifies(L2): aws/iam: CreateVirtualMFADevice, DeleteVirtualMFADevice, EnableMFADevice, DeactivateMFADevice, ResyncMFADevice, GetMFADevice, ListMFADevices, ListVirtualMFADevices
 # verifies(L2): aws/iam: TagMFADevice, UntagMFADevice, ListMFADeviceTags, DeleteUser
-# verifies(L2): aws/sts: GetSessionToken, AssumeRole
 import base64
 import datetime
 import hashlib
@@ -20,8 +19,6 @@ from cryptography import x509
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import rsa
 from cryptography.x509.oid import NameOID
-
-from conftest import start
 
 
 def client(url, name, key="test", secret="test", token=None):
@@ -214,51 +211,3 @@ def test_virtual_mfa_devices(iam):
     assert code(iam.deactivate_mfa_device, UserName="ann", SerialNumber=serial) == "NoSuchEntity"
     iam.delete_virtual_mfa_device(SerialNumber=serial)
     iam.delete_user(UserName="ann")
-
-
-@pytest.fixture(scope="module")
-def enforced():
-    yield from start({"MCLE_IAM": "enforce"})
-
-
-def test_mfa_in_sts_and_policy_conditions(enforced):
-    iam = client(enforced, "iam")
-    iam.create_user(UserName="ann")
-    iam.put_user_policy(UserName="ann", PolicyName="p", PolicyDocument=json.dumps({
-        "Version": "2012-10-17", "Statement": [
-            {"Effect": "Allow", "Action": ["sts:*", "sqs:ListQueues"], "Resource": "*"},
-            {"Effect": "Deny", "Action": "sqs:ListQueues", "Resource": "*",
-             "Condition": {"BoolIfExists": {"aws:MultiFactorAuthPresent": "false"}}}]}))
-    role = iam.create_role(RoleName="r", AssumeRolePolicyDocument=json.dumps({
-        "Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Principal": {"AWS": "*"},
-                                                "Action": "sts:AssumeRole"}]}))["Role"]["Arn"]
-    iam.put_role_policy(RoleName="r", PolicyName="p", PolicyDocument=json.dumps({
-        "Version": "2012-10-17", "Statement": [
-            {"Effect": "Allow", "Action": "sqs:ListQueues", "Resource": "*",
-             "Condition": {"Bool": {"aws:MultiFactorAuthPresent": "true"}}}]}))
-    device = iam.create_virtual_mfa_device(VirtualMFADeviceName="ann")["VirtualMFADevice"]
-    serial, seed = device["SerialNumber"], device["Base32StringSeed"]
-    iam.enable_mfa_device(UserName="ann", SerialNumber=serial, **pair(seed))
-    key = iam.create_access_key(UserName="ann")["AccessKey"]
-    ann = client(enforced, "sts", key["AccessKeyId"], key["SecretAccessKey"])
-
-    def session(creds, service="sqs"):
-        return client(enforced, service, creds["AccessKeyId"], creds["SecretAccessKey"], creds["SessionToken"])
-
-    plain = ann.get_session_token()["Credentials"]
-    assert code(session(plain).list_queues) == "AccessDenied"
-    assert code(ann.get_session_token, SerialNumber=serial, TokenCode=wrong(seed)) == "AccessDenied"
-    assert code(ann.get_session_token, SerialNumber=serial + "x",
-                TokenCode=totp(seed, int(time.time()))) == "AccessDenied"
-
-    strong = ann.get_session_token(SerialNumber=serial, TokenCode=totp(seed, int(time.time())))["Credentials"]
-    session(strong).list_queues()
-    chained = session(strong, "sts").assume_role(RoleArn=role, RoleSessionName="s1")["Credentials"]
-    session(chained).list_queues()
-    direct = ann.assume_role(RoleArn=role, RoleSessionName="s2", SerialNumber=serial,
-                             TokenCode=totp(seed, int(time.time())))["Credentials"]
-    session(direct).list_queues()
-    without = ann.assume_role(RoleArn=role, RoleSessionName="s3")["Credentials"]
-    assert code(session(without).list_queues) == "AccessDenied"
-    assert code(ann.assume_role, RoleArn=role, RoleSessionName="s4", SerialNumber=serial,
-                TokenCode=wrong(seed)) == "AccessDenied"

@@ -262,6 +262,76 @@ impl DynamoDb {
         self.set_regions(ctx, &t.record.id, &group)
     }
 
+    /// Refuses `ReplicaUpdates` of which any entry cannot be applied, so none is.
+    pub(crate) fn check_replicas(
+        &self,
+        ctx: &RequestContext,
+        name: &str,
+        updates: &[Value],
+    ) -> Result<(), CloudError> {
+        let t = self.table(ctx, name)?;
+        let here = region_of(&t.record.id).to_string();
+        let mut group = regions(&t.record.body);
+        let mut removed = Vec::new();
+        for u in updates {
+            let region = |r: &Value| r["RegionName"].as_str().unwrap_or_default().to_string();
+            if let Some(c) = u.get("Create") {
+                let region = region(c);
+                if !valid_region(&region) {
+                    return Err(invalid(format!("Region {region} is not supported")));
+                }
+                if region == here || group.contains(&region) {
+                    return Err(invalid(format!(
+                        "Failed to create a new replica of table: '{}' because one or more replicas already existed as tables. Region: {region}",
+                        t.name
+                    )));
+                }
+                if !removed.contains(&region)
+                    && self
+                        .record_at(ctx, &id_in(&t.record.id, &region))
+                        .is_some()
+                {
+                    return Err(invalid(format!(
+                        "A table named '{}' already exists in region {region}",
+                        t.name
+                    )));
+                }
+                if t.stream.as_deref().is_some_and(|v| v != VIEW) {
+                    return Err(invalid(
+                        "Global tables require the stream view type NEW_AND_OLD_IMAGES",
+                    ));
+                }
+                group.push(region);
+                continue;
+            }
+            let Some(change) = u.get("Delete").or_else(|| u.get("Update")) else {
+                return Err(invalid("ReplicaUpdates must name Create, Update or Delete"));
+            };
+            let region = region(change);
+            if !group.contains(&region) {
+                return Err(invalid(format!(
+                    "Replica specified in the Replica Update or Replica Delete action of the request was not found. Region: {region}"
+                )));
+            }
+            if u.get("Delete").is_some() {
+                if region == here {
+                    return Err(invalid(
+                        "Cannot delete the replica in the region the request is made in",
+                    ));
+                }
+                if self
+                    .record_at(ctx, &id_in(&t.record.id, &region))
+                    .is_some_and(|r| r.body["DeletionProtectionEnabled"] == true)
+                {
+                    return Err(invalid("The replica is protected against deletion"));
+                }
+                group.retain(|r| *r != region);
+                removed.push(region);
+            }
+        }
+        Ok(())
+    }
+
     /// Applies `ReplicaUpdates`. The caller holds the tables lock.
     pub(crate) fn update_replicas(
         &self,

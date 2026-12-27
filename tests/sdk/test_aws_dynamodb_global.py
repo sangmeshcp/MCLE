@@ -124,3 +124,24 @@ def test_settings_are_shared_and_refusals(regions):
     # Only the region that expired the item says the service removed it.
     assert records(east, make, "us-east-1")[-1] == ("REMOVE", "gone", True)
     assert records(west, make, "us-west-2")[-1] == ("REMOVE", "gone", False)
+
+
+def test_a_refused_update_changes_nothing(sandbox):
+    url, sb = sandbox
+    ddb = boto3.client("dynamodb", endpoint_url=url, region_name="us-east-1",
+                       aws_access_key_id=sb["access_key"], aws_secret_access_key="x")
+    ddb.create_table(TableName="atomic", BillingMode="PAY_PER_REQUEST",
+                     AttributeDefinitions=[{"AttributeName": "k", "AttributeType": "S"}],
+                     KeySchema=[{"AttributeName": "k", "KeyType": "HASH"}])
+    add = {"Create": {"RegionName": "eu-west-1"}}
+    for extra in ({"BillingMode": "PAY_PER_REQUEST"}, {"DeletionProtectionEnabled": True},
+                  {"StreamSpecification": {"StreamEnabled": False}}):
+        with pytest.raises(ClientError) as e:
+            ddb.update_table(TableName="atomic", ReplicaUpdates=[add], **extra)
+        assert e.value.response["Error"]["Code"] == "ValidationException"
+    with pytest.raises(ClientError):
+        ddb.update_table(TableName="atomic",
+                         ReplicaUpdates=[add, {"Delete": {"RegionName": "ap-south-1"}}])
+    table = ddb.describe_table(TableName="atomic")["Table"]
+    assert "Replicas" not in table and "StreamSpecification" not in table
+    assert not table.get("DeletionProtectionEnabled")

@@ -7,8 +7,7 @@ engines = []
 owners = ["@mcle/aws"]
 facade = "custom"
 known_gaps = [
-    "A role trust policy that requires MFA is met only by MFA session credentials, not by a code sent with AssumeRole itself.",
-    "With long-term access keys, a condition on aws:MultiFactorAuthPresent without IfExists is treated as unjudged: it allows nothing and a Deny with it applies.",
+    "Credentials from GetSessionToken without an MFA code can still call IAM and STS operations.",
 ]
 
 [service.api]
@@ -29,6 +28,9 @@ iam_action = "none:unauthenticated"
 [ops.AssumeRole]
 custom = true
 resource = "template:{RoleArn}"
+permissions = [
+  { action = "sts:AssumeRole", resource = "{RoleArn}", context = { "mcle:secret:mfa-serial" = "{SerialNumber}", "mcle:secret:mfa-code" = "{TokenCode}", "sts:ExternalId" = "{ExternalId}", "sts:RoleSessionName" = "{RoleSessionName}" } },
+]
 
 [ops.AssumeRoleWithWebIdentity]
 custom = true

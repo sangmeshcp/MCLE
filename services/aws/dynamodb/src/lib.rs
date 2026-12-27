@@ -325,6 +325,24 @@ impl DynamoDb {
             ));
         }
         if let Some(updates) = body["ReplicaUpdates"].as_array() {
+            // One kind of change per call; refused before anything is applied.
+            const OTHERS: &[&str] = &[
+                "AttributeDefinitions",
+                "BillingMode",
+                "DeletionProtectionEnabled",
+                "TableClass",
+                "ProvisionedThroughput",
+                "OnDemandThroughput",
+                "WarmThroughput",
+                "StreamSpecification",
+                "GlobalSecondaryIndexUpdates",
+            ];
+            if let Some(other) = OTHERS.iter().find(|k| body.get(**k).is_some()) {
+                return Err(invalid(format!(
+                    "ReplicaUpdates cannot be requested together with {other}"
+                )));
+            }
+            self.check_replicas(ctx, name, updates)?;
             self.update_replicas(ctx, name, updates)?;
         }
         let t = self.table(ctx, name)?;

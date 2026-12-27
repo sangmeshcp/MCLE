@@ -293,7 +293,7 @@ impl CloudAdapter for AwsAdapter {
                         tags: vec![],
                         sandbox: None,
                         role_arn: None,
-                        mfa: false,
+                        mfa_at: None,
                     })
                 });
                 let account = numeric_account(&s.access_key)
