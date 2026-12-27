@@ -115,9 +115,10 @@ fn chunked(rest: &[u8]) -> Result<(Vec<u8>, usize), Parsed> {
 }
 
 /// Undoes the codings a body may still carry.
-fn decode(headers: &mut Vec<(String, String)>, mut body: Vec<u8>) -> Vec<u8> {
+/// `None` if they cannot be undone.
+fn decode(headers: &mut Vec<(String, String)>, mut body: Vec<u8>) -> Option<Vec<u8>> {
     if mcle_s3::chunked::is_chunked(headers) {
-        body = mcle_s3::chunked::decode(&body).unwrap_or_default();
+        body = mcle_s3::chunked::decode(&body)?;
         // The framing is gone, so the header that announced it goes too.
         for (name, value) in headers.iter_mut() {
             if name == "content-encoding" {
@@ -135,10 +136,9 @@ fn decode(headers: &mut Vec<(String, String)>, mut body: Vec<u8>) -> Vec<u8> {
         .iter()
         .any(|(k, v)| k == "content-encoding" && v.contains("gzip"));
     if gzip && !body.is_empty() {
-        // Unreadable is as good as absent: nothing of it is recorded.
-        body = mcle_wire_gzip::gunzip(&body, MAX_BODY).unwrap_or_default();
+        body = mcle_wire_gzip::gunzip(&body, MAX_BODY).ok()?;
     }
-    body
+    Some(body)
 }
 
 /// The next request in `buf`, and how many bytes it took.
@@ -158,7 +158,8 @@ pub fn request(buf: &[u8]) -> Result<(Message, usize), Parsed> {
         path,
         query,
         status: 0,
-        body,
+        unreadable: body.is_none(),
+        body: body.unwrap_or_default(),
         headers,
     };
     Ok((message, used + taken))
@@ -167,6 +168,13 @@ pub fn request(buf: &[u8]) -> Result<(Message, usize), Parsed> {
 /// The next response in `buf`. `closed` says the server has ended the stream, which ends a
 /// response without a length.
 pub fn response(buf: &[u8], method: &str, closed: bool) -> Result<(Message, usize), Parsed> {
+    read_response(buf, method, closed).map_err(|e| match closed {
+        true => Parsed::Lost,
+        false => e,
+    })
+}
+
+fn read_response(buf: &[u8], method: &str, closed: bool) -> Result<(Message, usize), Parsed> {
     let (start, headers, used) = head(buf)?;
     let status: u16 = start
         .split(' ')
@@ -185,7 +193,8 @@ pub fn response(buf: &[u8], method: &str, closed: bool) -> Result<(Message, usiz
     let body = decode(&mut headers, raw);
     let message = Message {
         status,
-        body,
+        unreadable: body.is_none(),
+        body: body.unwrap_or_default(),
         headers,
         ..Message::default()
     };
@@ -212,6 +221,19 @@ mod tests {
             (r.body.as_slice(), used),
             (b"abc".as_slice(), chunked.len())
         );
+        for cut in [30, chunked.len() - 2] {
+            assert_eq!(
+                response(&chunked[..cut], "GET", false).unwrap_err(),
+                Parsed::Partial
+            );
+            assert_eq!(
+                response(&chunked[..cut], "GET", true).unwrap_err(),
+                Parsed::Lost
+            );
+        }
+        let bad = b"HTTP/1.1 200 OK\r\nContent-Encoding: gzip\r\nContent-Length: 2\r\n\r\nhi";
+        let (r, used) = response(bad, "GET", false).unwrap();
+        assert!(r.unreadable && r.body.is_empty() && used == bad.len());
         let head = b"HTTP/1.1 200 OK\r\nContent-Length: 9\r\n\r\n";
         assert_eq!(response(head, "HEAD", false).unwrap().1, head.len());
     }

@@ -200,14 +200,17 @@ impl Proxy {
             to_client.shutdown().await.ok();
         };
         tokio::join!(up, down);
+        // Calls the server never answered.
+        let unanswered = std::mem::take(&mut lock(&stream).waiting).len();
+        lock(&self.captured).lost += u32::try_from(unanswered).unwrap_or(u32::MAX);
     }
 
     fn give_up(&self, stream: &mut Stream) {
         stream.lost = true;
         stream.requests = Vec::new();
         stream.responses = Vec::new();
-        stream.waiting.clear();
-        lock(&self.captured).lost += 1;
+        let calls = std::mem::take(&mut stream.waiting).len().max(1);
+        lock(&self.captured).lost += u32::try_from(calls).unwrap_or(u32::MAX);
     }
 
     fn sent(&self, host: &str, stream: &mut Stream, bytes: &[u8]) {
@@ -259,12 +262,6 @@ impl Proxy {
                         return self.give_up(stream);
                     };
                     call.response = response;
-                    // A challenge asks the client to sign in; it is not the call's outcome.
-                    if call.response.status == 401
-                        && call.response.header("www-authenticate").is_some()
-                    {
-                        continue;
-                    }
                     let mut captured = lock(&self.captured);
                     if captured.calls.len() < MAX_CALLS {
                         captured.calls.push((order, call));
@@ -439,7 +436,7 @@ async fn record(args: RecordArgs) -> Result<ExitCode> {
     let recording = redact::record(&args.cloud, &recorded, &exchanges);
     if lost + recording.skipped > 0 {
         eprintln!(
-            "mcle: {} calls are left out: no model describes them, or they were too large",
+            "mcle: {} calls are left out: no model describes them, or they could not be read whole",
             lost + recording.skipped
         );
     }

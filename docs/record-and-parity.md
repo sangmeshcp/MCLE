@@ -40,7 +40,8 @@ Only what a model of the service names. Models exist for:
 
 Every other host, including sign-in services, is passed through without being read. Members a
 model does not name, error messages, `Authorization`, cookies, tokens and signatures are never
-written. Secrets become `<secret>`, identifiers become numbered placeholders such as
+written, nor are checksums, which would let anyone test guesses at a secret. A body that is not text
+is kept only as its length. Secrets become `<secret>`, identifiers become numbered placeholders such as
 `<account:1>`, and a last scan refuses to write the file if something looks like a secret. It
 names the member and not the value.
 

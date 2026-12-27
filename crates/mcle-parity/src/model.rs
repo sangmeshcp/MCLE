@@ -166,7 +166,7 @@ fn label_ok(label: &str, value: &str) -> bool {
     }
 }
 
-/// `us-east-1`, `eu-frankfurt-1`, `us-south`.
+/// `us-east-1`, `eu-frankfurt-1`, `us-south`. A closed list: what passes is written as it is.
 pub fn is_region(s: &str) -> bool {
     const AREAS: &[&str] = &[
         "us", "eu", "ap", "ca", "sa", "me", "af", "il", "mx", "uk", "jp", "au", "br", "cn", "in",
@@ -202,6 +202,35 @@ pub fn is_region(s: &str) -> bool {
                     | "tokyo"
                     | "sydney"
                     | "mumbai"
+                    | "toronto"
+                    | "montreal"
+                    | "sanjose"
+                    | "chicago"
+                    | "saopaulo"
+                    | "vinhedo"
+                    | "santiago"
+                    | "amsterdam"
+                    | "zurich"
+                    | "madrid"
+                    | "milan"
+                    | "paris"
+                    | "marseille"
+                    | "stockholm"
+                    | "cardiff"
+                    | "newport"
+                    | "osaka"
+                    | "seoul"
+                    | "chuncheon"
+                    | "singapore"
+                    | "melbourne"
+                    | "hyderabad"
+                    | "jerusalem"
+                    | "jeddah"
+                    | "dubai"
+                    | "abudhabi"
+                    | "johannesburg"
+                    | "queretaro"
+                    | "monterrey"
                     | "de"
                     | "gb"
                     | "es"

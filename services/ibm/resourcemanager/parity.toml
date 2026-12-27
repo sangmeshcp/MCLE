@@ -44,5 +44,5 @@ input = "ResourceGroupUpdate"
 output = "ResourceGroup"
 [ops.list_resource_groups]
 output = "ResourceGroups"
-query = { account_id = "string", name = "string" }
+query = { account_id = "string", name = "string", default = "bool" }
 [ops.delete_resource_group]

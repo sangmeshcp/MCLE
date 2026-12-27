@@ -15,6 +15,9 @@ pub struct Taint {
     values: BTreeSet<String>,
 }
 
+/// Cookies as short as `1` or `on` say nothing.
+const COOKIE: usize = 4;
+
 /// Shorter secrets are only matched as whole values: as substrings they would match anything.
 const SUBSTRING: usize = 8;
 
@@ -38,6 +41,22 @@ impl Taint {
     }
 
     pub fn contains(&self, s: &str) -> bool {
+        let mut text = s.to_string();
+        // A URL within a URL is encoded twice.
+        for _ in 0..3 {
+            if self.holds(&text) {
+                return true;
+            }
+            let decoded = percent_decode(&text);
+            if decoded == text {
+                return false;
+            }
+            text = decoded;
+        }
+        self.holds(&text)
+    }
+
+    fn holds(&self, s: &str) -> bool {
         self.values.contains(s)
             || self
                 .values
@@ -50,7 +69,7 @@ impl Taint {
         for (name, value) in &exchange.request.headers {
             match name.as_str() {
                 "authorization" | "proxy-authorization" => self.add_authorization(value),
-                "cookie" => self.add_cookies(value),
+                "cookie" => value.split(';').for_each(|c| self.add_cookie(c)),
                 "x-amz-security-token"
                 | "x-goog-api-key"
                 | "x-api-key"
@@ -64,7 +83,8 @@ impl Taint {
         }
         for (name, value) in &exchange.response.headers {
             if name == "set-cookie" {
-                self.add_cookies(value);
+                // What follows the first pair are attributes.
+                self.add_cookie(value.split(';').next().unwrap_or(value));
             }
         }
         for (name, value) in &exchange.request.query {
@@ -89,12 +109,11 @@ impl Taint {
         }
     }
 
-    fn add_cookies(&mut self, value: &str) {
-        for part in value.split(';') {
-            if let Some((_, v)) = part.split_once('=') {
-                if v.len() >= SUBSTRING {
-                    self.add(v.trim());
-                }
+    fn add_cookie(&mut self, pair: &str) {
+        if let Some((_, v)) = pair.split_once('=') {
+            let v = v.trim().trim_matches('"');
+            if v.len() >= COOKIE {
+                self.add(v);
             }
         }
     }
@@ -121,6 +140,26 @@ impl Taint {
             }
         }
     }
+}
+
+fn percent_decode(s: &str) -> String {
+    let b = s.as_bytes();
+    let hex = |i: usize| b.get(i).and_then(|c| char::from(*c).to_digit(16));
+    let mut out = Vec::with_capacity(b.len());
+    let mut i = 0;
+    while i < b.len() {
+        match (b[i], hex(i + 1), hex(i + 2)) {
+            (b'%', Some(high), Some(low)) => {
+                out.push(u8::try_from(high * 16 + low).unwrap_or(b'%'));
+                i += 3;
+            }
+            (c, ..) => {
+                out.push(c);
+                i += 1;
+            }
+        }
+    }
+    String::from_utf8_lossy(&out).into_owned()
 }
 
 fn entropy(s: &str) -> f64 {

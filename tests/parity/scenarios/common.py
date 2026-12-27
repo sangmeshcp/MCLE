@@ -46,6 +46,7 @@ def expect_error(code, call, **kwargs):
         call(**kwargs)
     except ClientError as e:
         found = e.response["Error"]["Code"]
-        print(f"expected error {code}: got {found}")
+        if found != code:
+            raise AssertionError(f"expected {code}, got {found}") from e
         return
     raise AssertionError(f"expected {code}")

@@ -3,7 +3,7 @@
 use crate::codec::{self, Message};
 use crate::fixture::{Entry, Fixture};
 use crate::model::{self, Model};
-use crate::redact::{next_placeholder, time_like};
+use crate::redact::{byte_count, next_placeholder, time_like};
 use serde_json::{Map, Value};
 use std::collections::BTreeMap;
 
@@ -72,6 +72,9 @@ impl Replay {
         let inner = placeholder.trim_start_matches('<').trim_end_matches('>');
         let (kind, n) = inner.split_once(':').unwrap_or((inner, "0"));
         let number: u32 = n.parse().unwrap_or(0);
+        if let Some(n) = byte_count(inner) {
+            return "x".repeat(n);
+        }
         match kind {
             "endpoint" => self.seeds.base_url.clone(),
             "account" => self.seeds.account.clone(),
@@ -92,6 +95,31 @@ impl Replay {
         }
     }
 
+    /// Holds the numbered placeholders of a request to the values that are sent for them.
+    fn bind(&mut self, v: &Value) {
+        match v {
+            Value::String(s) => {
+                let mut rest = s.as_str();
+                while let Some((_, placeholder, after)) = next_placeholder(rest) {
+                    let numbered = placeholder.contains(':') && !placeholder.starts_with("<bytes:");
+                    if numbered && !self.bindings.contains_key(placeholder) {
+                        let value = self.default_for(placeholder);
+                        self.bindings.insert(placeholder.to_string(), value);
+                    }
+                    rest = after;
+                }
+            }
+            Value::Array(a) => a.iter().for_each(|x| self.bind(x)),
+            Value::Object(o) => {
+                for (k, x) in o {
+                    self.bind(&Value::String(k.clone()));
+                    self.bind(x);
+                }
+            }
+            _ => {}
+        }
+    }
+
     fn text(&self, s: &str) -> String {
         let mut out = String::new();
         let mut rest = s;
@@ -109,6 +137,8 @@ impl Replay {
 
     fn fill(&self, v: &Value) -> Value {
         match v {
+            Value::String(s) if s == "<epoch>" => self.recorded.unix_timestamp().into(),
+            Value::String(s) if s == "<epoch-ms>" => (self.recorded.unix_timestamp() * 1000).into(),
             Value::String(s) => self.text(s).into(),
             Value::Array(a) => Value::Array(a.iter().map(|x| self.fill(x)).collect()),
             Value::Object(o) => Value::Object(
@@ -126,7 +156,11 @@ impl Replay {
     }
 
     /// The request of an entry, with placeholders filled from the answers so far.
-    pub fn request(&self, e: &Entry) -> Result<Send, String> {
+    pub fn request(&mut self, e: &Entry) -> Result<Send, String> {
+        self.bind(&e.request);
+        for v in e.host.values().chain(e.headers.values()) {
+            self.bind(&Value::String(v.clone()));
+        }
         let model = self.model(e)?;
         let op = model
             .ops
@@ -229,8 +263,13 @@ impl Replay {
     ) {
         match (expected, actual) {
             (Value::String(s), a) if s == "<secret>" && !a.is_null() => {}
-            (Value::String(s), Value::Number(_)) if s == "<time>" => {}
+            (Value::String(s), Value::Number(n))
+                if s == "<epoch>" && n.as_f64().is_some_and(|n| n.abs() < 1e11)
+                    || s == "<epoch-ms>" && n.as_f64().is_some_and(|n| n.abs() >= 1e11) => {}
             (Value::String(s), Value::String(a)) if s == "<time>" && time_like(a) => {}
+            (Value::String(s), a) if matches!(s.as_str(), "<time>" | "<epoch>" | "<epoch-ms>") => {
+                out.push((path.into(), format!("recorded `{s}`, got {a}")));
+            }
             (Value::String(s), Value::String(a)) => {
                 if !matches(s, a, &mut self.bindings) {
                     out.push((path.into(), format!("recorded `{s}`, got `{a}`")));
@@ -269,7 +308,10 @@ impl Replay {
             actual.iter().map(|(k, v)| (k.as_str(), v)).collect();
         for (k, e) in expected {
             let name = self.text(k);
-            let found = left.remove(name.as_str()).or_else(|| {
+            let direct = left.contains_key(name.as_str())
+                && (next_placeholder(k).is_none() || matches(k, &name, &mut self.bindings));
+            let direct = direct.then(|| left.remove(name.as_str())).flatten();
+            let found = direct.or_else(|| {
                 // A key that is itself a placeholder binds to the one key that fits.
                 let fits = left
                     .keys()
@@ -350,6 +392,11 @@ fn matches(expected: &str, actual: &str, bindings: &mut BTreeMap<String, String>
     if placeholder == "<secret>" || placeholder == "<time>" {
         return ends(actual).any(|i| matches(after, &actual[i..], bindings));
     }
+    if let Some(n) = byte_count(placeholder.trim_matches(['<', '>'])) {
+        return actual
+            .get(n..)
+            .is_some_and(|rest| matches(after, rest, bindings));
+    }
     if placeholder == "<endpoint>" {
         let Some(rest) = actual
             .strip_prefix("http://")
@@ -381,6 +428,7 @@ fn ends(s: &str) -> impl Iterator<Item = usize> + '_ {
 }
 
 #[cfg(test)]
+#[allow(clippy::unwrap_used)]
 mod tests {
     use super::*;
 
@@ -402,5 +450,77 @@ mod tests {
         ));
         assert!(path_is("response.Items[*].Id", "response.Items[3].Id"));
         assert!(!path_is("response.Items", "response.Items[0]"));
+    }
+
+    fn replay(entries: &str) -> (Fixture, Replay) {
+        let header = r#"{"mcle_parity":1,"cloud":"aws","recorded":"2026-01-02T03:04:05Z"}"#;
+        let fixture = Fixture::parse(&format!("{header}\n{entries}")).unwrap();
+        let replay = Replay::new(&fixture, Seeds::default()).unwrap();
+        (fixture, replay)
+    }
+
+    fn answer(body: &str, headers: &[(&str, &str)]) -> Message {
+        Message {
+            status: 200,
+            headers: headers
+                .iter()
+                .map(|(k, v)| (k.to_string(), v.to_string()))
+                .collect(),
+            body: body.as_bytes().to_vec(),
+            ..Message::default()
+        }
+    }
+
+    #[test]
+    fn what_was_sent_is_what_must_come_back() {
+        let (f, mut r) = replay(
+            r#"{"service":"sqs","op":"ListQueueTags","request":{"QueueUrl":"<email:1>"},"status":200,"response":{"Tags":{"<email:1>":"<value:1>","<value:1>":"<value:1>"}}}"#,
+        );
+        r.request(&f.entries[0]).unwrap();
+        let good = r#"{"Tags":{"user1@example.invalid":"x","x":"x"}}"#;
+        r.compare(0, &f.entries[0], &answer(good, &[])).unwrap();
+        assert_eq!(r.differences, []);
+
+        for bad in [
+            r#"{"Tags":{"other@example.invalid":"x","x":"x"}}"#,
+            r#"{"Tags":{"user1@example.invalid":"parity1","parity1":"different"}}"#,
+        ] {
+            let mut r = Replay::new(&f, Seeds::default()).unwrap();
+            r.request(&f.entries[0]).unwrap();
+            r.compare(0, &f.entries[0], &answer(bad, &[])).unwrap();
+            assert!(!r.differences.is_empty(), "{bad}");
+        }
+    }
+
+    #[test]
+    fn bodies_times_and_bare_documents() {
+        let (f, mut r) = replay(concat!(
+            r#"{"service":"s3","op":"PutObject","request":{"Bucket":"b","Key":"k","Body":"<bytes:5>"},"status":200,"response":{}}"#,
+            "\n",
+            r#"{"service":"s3","op":"GetObject","request":{"Bucket":"b","Key":"k"},"status":200,"response":{"Body":"<bytes:5>","LastModified":"<time>"}}"#,
+            "\n",
+            r#"{"service":"s3","op":"GetBucketLocation","request":{"Bucket":"b"},"status":200,"response":{"LocationConstraint":"eu-west-1"}}"#,
+            "\n",
+            r#"{"service":"s3","op":"PutBucketLifecycleConfiguration","request":{"Bucket":"b","LifecycleConfiguration":{"Rules":[]}},"status":200,"response":{}}"#,
+        ));
+        assert_eq!(r.request(&f.entries[0]).unwrap().message.body.len(), 5);
+        let get = |r: &mut Replay, body: &str, time: &str| {
+            r.differences.clear();
+            let a = answer(body, &[("last-modified", time)]);
+            r.compare(1, &f.entries[1], &a).unwrap();
+            r.differences.len()
+        };
+        assert_eq!(get(&mut r, "xxxxx", "Fri, 02 Jan 2026 03:04:05 GMT"), 0);
+        assert_eq!(get(&mut r, "xxxx", "Fri, 02 Jan 2026 03:04:05 GMT"), 1);
+        assert_eq!(get(&mut r, "xxxxx", "not-a-date"), 1);
+
+        for (region, differences) in [("eu-west-1", 0), ("us-west-2", 1)] {
+            r.differences.clear();
+            let xml = format!("<LocationConstraint>{region}</LocationConstraint>");
+            r.compare(2, &f.entries[2], &answer(&xml, &[])).unwrap();
+            assert_eq!(r.differences.len(), differences, "{region}");
+        }
+        let body = r.request(&f.entries[3]).unwrap().message.body;
+        assert!(body.starts_with(b"<LifecycleConfiguration"));
     }
 }
