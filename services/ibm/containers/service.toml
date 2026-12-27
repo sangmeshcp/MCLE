@@ -59,3 +59,71 @@ custom = true
 [ops.get_rbac_status]
 resource = "query:cluster"
 custom = true
+
+[ops.list_cluster_albs]
+level = "L2"
+resource = "query:cluster"
+custom = true
+
+[ops.get_worker_pool]
+level = "L2"
+resource = "query:cluster"
+custom = true
+
+[ops.list_worker_pools]
+resource = "query:cluster"
+custom = true
+
+[ops.list_workers]
+level = "L2"
+resource = "query:cluster"
+custom = true
+
+[ops.get_worker]
+level = "L2"
+resource = "query:cluster"
+custom = true
+
+[ops.create_worker_pool]
+level = "L2"
+resource = "body:cluster"
+custom = true
+
+[ops.add_worker_pool_zone]
+level = "L2"
+resource = "body:cluster"
+custom = true
+
+[ops.resize_worker_pool]
+level = "L2"
+resource = "body:cluster"
+custom = true
+
+[ops.set_worker_pool_labels]
+level = "L2"
+resource = "body:cluster"
+custom = true
+
+[ops.set_worker_pool_taints]
+level = "L2"
+resource = "body:cluster"
+custom = true
+
+[ops.set_worker_pool_operating_system]
+resource = "body:cluster"
+custom = true
+
+[ops.patch_worker_pool]
+level = "L2"
+resource = "path:idOrName"
+custom = true
+
+[ops.delete_worker_pool]
+level = "L2"
+resource = "path:idOrName"
+custom = true
+
+[ops.remove_worker_pool_zone]
+level = "L2"
+resource = "path:idOrName"
+custom = true

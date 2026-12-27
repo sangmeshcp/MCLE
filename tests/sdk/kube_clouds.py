@@ -132,9 +132,26 @@ def iks(url, method, path, headers, **kw):
     return requests.request(method, f"{url}/global{path}", headers={**headers, "Host": CE_HOST}, **kw)
 
 
+def iks_network(url, headers, name):
+    """A VPC and one subnet for a cluster, which cannot be made without them."""
+    def post(path, body):
+        r = requests.post(f"{url}/v1/{path}?version=2024-01-01&generation=2", json=body,
+                          headers={**headers, "Host": "us-south.iaas.cloud.ibm.com"})
+        assert r.status_code == 201, r.text
+        return r.json()["id"]
+
+    name = f"net-{name}-{uuid.uuid4().hex[:6]}".lower()
+    vpc = post("vpcs", {"name": name})
+    subnet = post("subnets", {"name": name, "vpc": {"id": vpc}, "zone": {"name": "us-south-1"},
+                              "total_ipv4_address_count": 16})
+    return vpc, [{"id": "us-south-1", "subnetID": subnet}]
+
+
 def iks_create(url, headers, name):
+    vpc, zones = iks_network(url, headers, name)
     r = iks(url, "POST", "/v2/vpc/createCluster", headers, json={
-        "name": name, "provider": "vpc-gen2", "workerPool": {"workerCount": 1, "flavor": "bx2.4x16"}})
+        "name": name, "provider": "vpc-gen2",
+        "workerPool": {"workerCount": 1, "flavor": "bx2.4x16", "vpcID": vpc, "zones": zones}})
     assert r.status_code == 201, r.text
     return r.json()["clusterID"]
 
