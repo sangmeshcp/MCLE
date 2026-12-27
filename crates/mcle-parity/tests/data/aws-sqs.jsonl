@@ -1,0 +1,8 @@
+{"mcle_parity":1,"cloud":"aws","recorded":"2026-01-02T03:04:05Z"}
+{"service":"sqs","op":"CreateQueue","at":0,"region":"us-east-1","request":{"QueueName":"parity-r1-q","Attributes":{"VisibilityTimeout":"45"}},"status":200,"response":{"QueueUrl":"<endpoint>/<account:1>/parity-r1-q"}}
+{"service":"sqs","op":"GetQueueAttributes","at":500,"region":"us-east-1","request":{"QueueUrl":"<endpoint>/<account:1>/parity-r1-q","AttributeNames":["QueueArn","VisibilityTimeout"]},"status":200,"response":{"Attributes":{"QueueArn":"arn:aws:sqs:us-east-1:<account:1>:parity-r1-q","VisibilityTimeout":"45"}}}
+{"service":"sqs","op":"SendMessage","at":900,"region":"us-east-1","request":{"QueueUrl":"<endpoint>/<account:1>/parity-r1-q","MessageBody":"hello there"},"status":200,"response":{"MessageId":"<id:1>","MD5OfMessageBody":"<id:2>"}}
+{"service":"sqs","op":"ReceiveMessage","at":1200,"region":"us-east-1","request":{"QueueUrl":"<endpoint>/<account:1>/parity-r1-q"},"status":200,"response":{"Messages":[{"MessageId":"<id:1>","ReceiptHandle":"<value:1>","MD5OfBody":"<id:2>","Body":"hello there"}]}}
+{"service":"sqs","op":"DeleteMessage","at":1500,"region":"us-east-1","request":{"QueueUrl":"<endpoint>/<account:1>/parity-r1-q","ReceiptHandle":"<value:1>"},"status":200,"response":{}}
+{"service":"sqs","op":"DeleteQueue","at":2000,"region":"us-east-1","request":{"QueueUrl":"<endpoint>/<account:1>/parity-r1-q"},"status":200,"response":{}}
+{"service":"sqs","op":"GetQueueUrl","at":2500,"region":"us-east-1","request":{"QueueName":"parity-r1-none"},"status":400,"error":"QueueDoesNotExist","response":{},"allow":[{"path":"status","why":"invented example: the emulator answers 404 where the recording says 400"}]}

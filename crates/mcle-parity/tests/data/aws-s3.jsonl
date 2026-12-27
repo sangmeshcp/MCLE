@@ -1,0 +1,8 @@
+{"mcle_parity":1,"cloud":"aws","recorded":"2026-01-02T03:04:05Z"}
+{"service":"s3","op":"CreateBucket","at":0,"region":"us-east-1","request":{"Bucket":"parity-r1-b"},"status":200,"response":{}}
+{"service":"s3","op":"PutObject","at":500,"region":"us-east-1","request":{"Bucket":"parity-r1-b","Key":"dir/a key","Body":"object body","ContentType":"text/plain","Metadata":{"note":"mine"}},"status":200,"response":{"ETag":"\"<id:1>\"","ServerSideEncryption":"AES256"}}
+{"service":"s3","op":"GetObject","at":900,"region":"us-east-1","request":{"Bucket":"parity-r1-b","Key":"dir/a key"},"status":200,"response":{"Body":"object body","ContentType":"text/plain","ContentLength":11,"Metadata":{"note":"mine"},"ETag":"\"<id:1>\"","ServerSideEncryption":"AES256","LastModified":"<time>","AcceptRanges":"<value:1>"}}
+{"service":"s3","op":"ListObjectsV2","at":1000,"region":"us-east-1","request":{"Bucket":"parity-r1-b"},"status":200,"response":{"Name":"parity-r1-b","Contents":[{"Key":"dir/a key","Size":11,"ETag":"\"<id:1>\"","LastModified":"<time>","StorageClass":"STANDARD"}],"IsTruncated":false,"KeyCount":1,"MaxKeys":1000,"Prefix":""}}
+{"service":"s3","op":"DeleteObject","at":1200,"region":"us-east-1","request":{"Bucket":"parity-r1-b","Key":"dir/a key"},"status":204,"response":{}}
+{"service":"s3","op":"DeleteBucket","at":1500,"region":"us-east-1","request":{"Bucket":"parity-r1-b"},"status":204,"response":{}}
+{"service":"s3","op":"ListObjectsV2","at":2000,"region":"us-east-1","request":{"Bucket":"parity-r1-b"},"status":404,"error":"NoSuchBucket","response":{}}

@@ -1,0 +1,21 @@
+# What `mcle record` may keep of this service (RFC 0019).
+hosts = ["{vault}.vault.azure.net"]
+# Secret values, plaintexts, key material and backups all travel as these.
+# Lists named `value` are not secret as a whole; their items are looked at one by one.
+secret_names = ["value", "pwd", "d", "dp", "dq", "qi", "p", "q", "k", "key_hsm"]
+
+# Its base is defined in a file that is not vendored.
+[shapes.SecretAttributes]
+enabled = "bool"
+nbf = "timestamp"
+exp = "timestamp"
+created = "timestamp"
+updated = "timestamp"
+recoveryLevel = "string"
+recoverableDays = "number"
+
+# Reads of the latest version, which the spec folds into the versioned ones.
+[ops.GetCurrentSecret]
+output = "SecretBundle"
+[ops.GetCurrentKey]
+output = "KeyBundle"

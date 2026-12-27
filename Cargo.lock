@@ -1449,6 +1449,7 @@ dependencies = [
  "mcle-engine-telemetry",
  "mcle-gateway",
  "mcle-grpc",
+ "mcle-parity",
  "mcle-persist",
  "mcle-runtime",
  "mcle-sdk",
@@ -1463,8 +1464,10 @@ dependencies = [
  "serde_json",
  "time",
  "tokio",
+ "tokio-rustls",
  "tracing",
  "tracing-subscriber",
+ "uuid",
 ]
 
 [[package]]
@@ -1936,6 +1939,20 @@ dependencies = [
  "ring",
  "rsa",
  "serde_json",
+]
+
+[[package]]
+name = "mcle-parity"
+version = "0.2.0"
+dependencies = [
+ "base64 0.22.1",
+ "mcle-s3",
+ "mcle-sdk",
+ "mcle-wire-gzip",
+ "quick-xml",
+ "serde",
+ "serde_json",
+ "time",
 ]
 
 [[package]]

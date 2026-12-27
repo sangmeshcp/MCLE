@@ -1,0 +1,17 @@
+{"cloud":"oci","hosts":["notification.{region}.oraclecloud.com","notification.{region}.oci.oraclecloud.com"],"protocol":"restJson1","service":"ons","signing":"","target_prefix":null,"version":"20181201",
+"ops":{
+"CreateTopic":{"in":"CreateTopic.input","out":"Topic","routes":[{"method":"POST","path":"/20181201/topics","query":[]}]},
+"DeleteTopic":{"routes":[{"method":"DELETE","path":"/20181201/topics/{topicId}","query":[]}]},
+"GetTopic":{"out":"Topic","routes":[{"method":"GET","path":"/20181201/topics/{topicId}","query":[]}]},
+"ListTopics":{"in":"ListTopics.input","out":"[Topic]","routes":[{"method":"GET","path":"/20181201/topics","query":[]}]},
+"UpdateTopic":{"in":"UpdateTopic.input","out":"Topic","routes":[{"method":"PUT","path":"/20181201/topics/{topicId}","query":[]}]}
+},
+"shapes":{
+"CreateTopic.input":{"members":{"body":{"in":"payload","shape":"TopicDetails"}},"type":"struct"},
+"ListTopics.input":{"members":{"compartmentId":{"in":"query","shape":"string"},"name":{"in":"query","shape":"string"}},"type":"struct"},
+"Topic":{"members":{"apiEndpoint":{"shape":"string"},"compartmentId":{"shape":"string"},"definedTags":{"shape":"document"},"description":{"shape":"string"},"etag":{"shape":"string"},"freeformTags":{"shape":"{string}"},"lifecycleState":{"shape":"string"},"name":{"shape":"string"},"shortTopicId":{"shape":"string"},"timeCreated":{"shape":"timestamp"},"topicId":{"shape":"string"}},"type":"struct"},
+"TopicDetails":{"members":{"compartmentId":{"shape":"string"},"description":{"shape":"string"},"freeformTags":{"shape":"{string}"},"name":{"shape":"string"}},"type":"struct"},
+"UpdateTopic.input":{"members":{"body":{"in":"payload","shape":"TopicDetails"}},"type":"struct"},
+"[Topic]":{"member":"Topic","type":"list"},
+"{string}":{"key":"string","type":"map","value":"string"}
+}}

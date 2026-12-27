@@ -1,0 +1,35 @@
+# What `mcle record` may keep of this service (RFC 0019). The vendored excerpt has no shapes.
+# [VERIFY] member names against the vendor's API reference before the first real recording.
+hosts = ["notification.{region}.oraclecloud.com", "notification.{region}.oci.oraclecloud.com"]
+
+[shapes.TopicDetails]
+name = "string"
+compartmentId = "string"
+description = "string"
+freeformTags = "{string}"
+
+[shapes.Topic]
+name = "string"
+topicId = "string"
+compartmentId = "string"
+description = "string"
+lifecycleState = "string"
+timeCreated = "timestamp"
+etag = "string"
+apiEndpoint = "string"
+shortTopicId = "string"
+freeformTags = "{string}"
+definedTags = "document"
+
+[ops.CreateTopic]
+input = "TopicDetails"
+output = "Topic"
+[ops.GetTopic]
+output = "Topic"
+[ops.UpdateTopic]
+input = "TopicDetails"
+output = "Topic"
+[ops.ListTopics]
+output = "[Topic]"
+query = { compartmentId = "string", name = "string" }
+[ops.DeleteTopic]

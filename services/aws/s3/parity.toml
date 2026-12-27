@@ -1,0 +1,12 @@
+# What `mcle record` may keep of this service (RFC 0019).
+hosts = [
+  "s3.{region}.amazonaws.com",
+  "{Bucket}.s3.{region}.amazonaws.com",
+  "s3.amazonaws.com",
+  "{Bucket}.s3.amazonaws.com",
+]
+
+[mark]
+"PutObjectRequest.Metadata" = "payload"
+"HeadObjectOutput.Metadata" = "payload"
+"GetObjectOutput.Metadata" = "payload"

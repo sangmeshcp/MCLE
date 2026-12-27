@@ -4,6 +4,7 @@ mod azure;
 mod bundle;
 mod deps;
 mod dist;
+mod fixtures;
 mod gcp;
 mod gen;
 mod ibm;
@@ -12,6 +13,7 @@ mod lint;
 mod manifest;
 mod markers;
 mod oci;
+mod parity;
 mod permissions;
 mod pins;
 mod proto;
@@ -43,7 +45,7 @@ Commands:
                            --write updates them and retains operations removed upstream
   ci                       all of: codegen --check, bundle --check, status --check, check-deps, doc release pins, lint-manifests
   tf-test --cloud C        (P3) Terraform check pipeline
-  parity-record            (P4) record parity fixtures against a real account
+  parity-record            (moved) use `mcle record`, see docs/record-and-parity.md
 ";
 
 fn arg(args: &[String], name: &str) -> Option<String> {

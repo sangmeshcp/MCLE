@@ -1,0 +1,5 @@
+{"mcle_parity":1,"cloud":"oci","recorded":"2026-01-02T03:04:05Z"}
+{"service":"ons","op":"CreateTopic","at":0,"region":"us-ashburn-1","request":{"body":{"name":"parity-r1","compartmentId":"<ocid:1>"}},"status":200,"response":{"name":"parity-r1","topicId":"<ocid:2>","compartmentId":"<ocid:1>","lifecycleState":"ACTIVE","apiEndpoint":"<value:1>","definedTags":"<secret>","etag":"<value:2>","freeformTags":{},"shortTopicId":"<value:3>","timeCreated":"<time>"}}
+{"service":"ons","op":"GetTopic","at":500,"region":"us-ashburn-1","request":{"topicId":"<ocid:2>"},"status":200,"response":{"name":"parity-r1","topicId":"<ocid:2>","compartmentId":"<ocid:1>","lifecycleState":"ACTIVE","apiEndpoint":"<value:1>","definedTags":"<secret>","etag":"<value:2>","freeformTags":{},"shortTopicId":"<value:3>","timeCreated":"<time>"}}
+{"service":"ons","op":"DeleteTopic","at":900,"region":"us-ashburn-1","request":{"topicId":"<ocid:2>"},"status":204,"response":{}}
+{"service":"ons","op":"GetTopic","at":1200,"region":"us-ashburn-1","request":{"topicId":"<ocid:2>"},"status":404,"error":"NotAuthorizedOrNotFound","response":{}}

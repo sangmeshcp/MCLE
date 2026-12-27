@@ -16,6 +16,9 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Added
 
+- **`mcle record` and `mcle parity check`**: record the calls a command makes to your real cloud
+  account, with secrets and identifiers removed, and compare the emulator's answers with them.
+  See [Recording a real cloud](docs/record-and-parity.md). No operation is L3 yet.
 - **AWS IAM** (L2): groups with their policies and members, tags, policy versions, renaming users,
   console password records, service-linked roles, account aliases, the password policy, the account
   summary, OIDC provider changes, and `SimulatePrincipalPolicy` and `SimulateCustomPolicy`. Group

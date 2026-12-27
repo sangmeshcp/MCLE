@@ -45,6 +45,7 @@ mcle-wire-dns = { path = "wire/dns" }
 mcle-wire-kafka = { path = "wire/kafka" }
 mcle-wire-oci-distribution = { path = "wire/oci-distribution" }
 mcle-engine-queue = { path = "engines/queue" }
+mcle-parity = { path = "crates/mcle-parity" }
 mcle-s3 = { path = "crates/mcle-s3" }
 mcle-engine-secrets = { path = "engines/secrets" }
 mcle-engine-kms = { path = "engines/kms" }
