@@ -83,8 +83,9 @@ fn text(r: &Recording) -> String {
 }
 
 fn assert_clean(recording: &str) {
-    for secret in [AKID, SIGNATURE, SESSION, PASSWORD, RANDOM, "123456789012"] {
-        assert!(!recording.contains(secret), "{secret} in {recording}");
+    let private = [AKID, SIGNATURE, SESSION, PASSWORD, RANDOM, "123456789012"];
+    for (i, value) in private.into_iter().enumerate() {
+        assert!(!recording.contains(value), "number {i} in {recording}");
     }
 }
 
