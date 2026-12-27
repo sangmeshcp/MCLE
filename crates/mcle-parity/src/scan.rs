@@ -347,7 +347,7 @@ mod tests {
 
     #[test]
     fn finds_keys_and_passes_names() {
-        for secret in [
+        for (i, secret) in [
             "AKIAIOSFODNN7EXAMPLE",
             "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
             "-----BEGIN PRIVATE KEY-----",
@@ -355,8 +355,11 @@ mod tests {
             "postgres://u:hunter2@db/x",
             "key is d8Kq2Lm9Zx4Vb7Nc1Pw6Ty3R",
             "password=hunter2",
-        ] {
-            assert!(finding(secret).is_some(), "missed {secret}");
+        ]
+        .into_iter()
+        .enumerate()
+        {
+            assert!(finding(secret).is_some(), "missed number {i}");
         }
         for plain in [
             "parity-run1-queue",
