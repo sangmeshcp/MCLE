@@ -82,6 +82,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn cancel_ingestion_job(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn cancel_service_software_update(
         &self,
         ctx: &RequestContext,
@@ -111,6 +118,20 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_index(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_ingestion_job(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_ingestion_stream(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -174,6 +195,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_index(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_ingestion_stream(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -418,6 +446,20 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn get_ingestion_job(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_ingestion_stream(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn get_migration(
         &self,
         ctx: &RequestContext,
@@ -496,6 +538,20 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_domains_for_package(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_ingestion_jobs(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_ingestion_streams(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -824,6 +880,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::CANCEL_INGESTION_JOB => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.cancel_ingestion_job(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::CANCEL_SERVICE_SOFTWARE_UPDATE => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -852,6 +915,20 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::CREATE_INDEX => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.create_index(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::CREATE_INGESTION_JOB => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_ingestion_job(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_INGESTION_STREAM => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_ingestion_stream(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::CREATE_OUTBOUND_CONNECTION => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -909,6 +986,13 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::DELETE_INDEX => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.delete_index(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::DELETE_INGESTION_STREAM => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_ingestion_stream(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::DELETE_OUTBOUND_CONNECTION => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -1145,6 +1229,20 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.get_index(ctx, Request { body, raw: input }).await?)
         }
+        super::op::GET_INGESTION_JOB => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_ingestion_job(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_INGESTION_STREAM => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_ingestion_stream(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::GET_MIGRATION => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.get_migration(ctx, Request { body, raw: input }).await?)
@@ -1223,6 +1321,20 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.list_domains_for_package(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_INGESTION_JOBS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_ingestion_jobs(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_INGESTION_STREAMS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_ingestion_streams(ctx, Request { body, raw: input })
                     .await?,
             )
         }

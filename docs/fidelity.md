@@ -15,7 +15,7 @@ There is no single score. It would need weights for operations and services, and
 
 | Cloud | Services | Modelled | Functional | | SDK-tested | L3 | Terraform types |
 |---|---|---|---|---|---|---|---|
-| AWS | 55 | 4400 | 1425 | 32% | 1420 | 0 | 155 |
+| AWS | 55 | 4408 | 1425 | 32% | 1420 | 0 | 155 |
 | Azure | 44 | 2253 | 807 | 35% | 807 | 0 | 66 |
 | Google Cloud | 41 | 2932 | 671 | 22% | 663 | 0 | 64 |
 | Oracle Cloud | 30 | 506 | 500 | 98% | 500 | 0 | 60 |
@@ -72,7 +72,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Lambda | 99 | 46 | 46% | 46 | 3 |
 | CloudWatch Logs | 118 | 39 | 33% | 39 | 4 |
 | MemoryDB | 45 | 26 | 57% | 26 | 0 |
-| OpenSearch Service | 103 | 12 | 11% | 12 | 0 |
+| OpenSearch Service | 111 | 12 | 10% | 12 | 0 |
 | OpenSearch Service domain endpoints | 7 | 7 | 100% | 7 | 0 |
 | Organizations | 64 | 37 | 57% | 37 | 0 |
 | EventBridge Pipes | 10 | 10 | 100% | 10 | 1 |

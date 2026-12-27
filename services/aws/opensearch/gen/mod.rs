@@ -27,99 +27,107 @@ pub mod op {
     pub const ATTACH_DATA_SOURCE: OpId = OpId(7);
     pub const AUTHORIZE_VPC_ENDPOINT_ACCESS: OpId = OpId(8);
     pub const CANCEL_DOMAIN_CONFIG_CHANGE: OpId = OpId(9);
-    pub const CANCEL_SERVICE_SOFTWARE_UPDATE: OpId = OpId(10);
-    pub const COMPARE_DOMAIN_CONFIGURATION: OpId = OpId(11);
-    pub const CREATE_APPLICATION: OpId = OpId(12);
-    pub const CREATE_DOMAIN: OpId = OpId(13);
-    pub const CREATE_INDEX: OpId = OpId(14);
-    pub const CREATE_OUTBOUND_CONNECTION: OpId = OpId(15);
-    pub const CREATE_PACKAGE: OpId = OpId(16);
-    pub const CREATE_VPC_ENDPOINT: OpId = OpId(17);
-    pub const DELETE_APPLICATION: OpId = OpId(18);
-    pub const DELETE_DATA_SOURCE: OpId = OpId(19);
-    pub const DELETE_DIRECT_QUERY_DATA_SOURCE: OpId = OpId(20);
-    pub const DELETE_DOMAIN: OpId = OpId(21);
-    pub const DELETE_INBOUND_CONNECTION: OpId = OpId(22);
-    pub const DELETE_INDEX: OpId = OpId(23);
-    pub const DELETE_OUTBOUND_CONNECTION: OpId = OpId(24);
-    pub const DELETE_PACKAGE: OpId = OpId(25);
-    pub const DELETE_VPC_ENDPOINT: OpId = OpId(26);
-    pub const DEREGISTER_CAPABILITY: OpId = OpId(27);
-    pub const DESCRIBE_DATA_SOURCE_ATTACHMENT: OpId = OpId(28);
-    pub const DESCRIBE_DOMAIN: OpId = OpId(29);
-    pub const DESCRIBE_DOMAIN_AUTO_TUNES: OpId = OpId(30);
-    pub const DESCRIBE_DOMAIN_CHANGE_PROGRESS: OpId = OpId(31);
-    pub const DESCRIBE_DOMAIN_CONFIG: OpId = OpId(32);
-    pub const DESCRIBE_DOMAIN_HEALTH: OpId = OpId(33);
-    pub const DESCRIBE_DOMAIN_NODES: OpId = OpId(34);
-    pub const DESCRIBE_DOMAIN_REPLICATION: OpId = OpId(35);
-    pub const DESCRIBE_DOMAINS: OpId = OpId(36);
-    pub const DESCRIBE_DRY_RUN_PROGRESS: OpId = OpId(37);
-    pub const DESCRIBE_INBOUND_CONNECTIONS: OpId = OpId(38);
-    pub const DESCRIBE_INSIGHT_DETAILS: OpId = OpId(39);
-    pub const DESCRIBE_INSTANCE_TYPE_LIMITS: OpId = OpId(40);
-    pub const DESCRIBE_OUTBOUND_CONNECTIONS: OpId = OpId(41);
-    pub const DESCRIBE_PACKAGES: OpId = OpId(42);
-    pub const DESCRIBE_RESERVED_INSTANCE_OFFERINGS: OpId = OpId(43);
-    pub const DESCRIBE_RESERVED_INSTANCES: OpId = OpId(44);
-    pub const DESCRIBE_VPC_ENDPOINTS: OpId = OpId(45);
-    pub const DETACH_DATA_SOURCE: OpId = OpId(46);
-    pub const DISSOCIATE_PACKAGE: OpId = OpId(47);
-    pub const DISSOCIATE_PACKAGES: OpId = OpId(48);
-    pub const FAILOVER_REPLICATION: OpId = OpId(49);
-    pub const GET_APPLICATION: OpId = OpId(50);
-    pub const GET_CAPABILITY: OpId = OpId(51);
-    pub const GET_COMPATIBLE_VERSIONS: OpId = OpId(52);
-    pub const GET_DATA_SOURCE: OpId = OpId(53);
-    pub const GET_DEFAULT_APPLICATION_SETTING: OpId = OpId(54);
-    pub const GET_DIRECT_QUERY_DATA_SOURCE: OpId = OpId(55);
-    pub const GET_DOMAIN_MAINTENANCE_STATUS: OpId = OpId(56);
-    pub const GET_INDEX: OpId = OpId(57);
-    pub const GET_MIGRATION: OpId = OpId(58);
-    pub const GET_PACKAGE_VERSION_HISTORY: OpId = OpId(59);
-    pub const GET_UPGRADE_HISTORY: OpId = OpId(60);
-    pub const GET_UPGRADE_STATUS: OpId = OpId(61);
-    pub const INSIGHT_FEEDBACK: OpId = OpId(62);
-    pub const LIST_APPLICATIONS: OpId = OpId(63);
-    pub const LIST_DATA_SOURCE_ATTACHMENTS: OpId = OpId(64);
-    pub const LIST_DATA_SOURCES: OpId = OpId(65);
-    pub const LIST_DIRECT_QUERY_DATA_SOURCES: OpId = OpId(66);
-    pub const LIST_DOMAIN_MAINTENANCES: OpId = OpId(67);
-    pub const LIST_DOMAIN_NAMES: OpId = OpId(68);
-    pub const LIST_DOMAINS_FOR_PACKAGE: OpId = OpId(69);
-    pub const LIST_INSIGHTS: OpId = OpId(70);
-    pub const LIST_INSTANCE_TYPE_DETAILS: OpId = OpId(71);
-    pub const LIST_MIGRATIONS: OpId = OpId(72);
-    pub const LIST_PACKAGES_FOR_DOMAIN: OpId = OpId(73);
-    pub const LIST_SCHEDULED_ACTIONS: OpId = OpId(74);
-    pub const LIST_TAGS: OpId = OpId(75);
-    pub const LIST_VERSIONS: OpId = OpId(76);
-    pub const LIST_VPC_ENDPOINT_ACCESS: OpId = OpId(77);
-    pub const LIST_VPC_ENDPOINTS: OpId = OpId(78);
-    pub const LIST_VPC_ENDPOINTS_FOR_DOMAIN: OpId = OpId(79);
-    pub const PURCHASE_RESERVED_INSTANCE_OFFERING: OpId = OpId(80);
-    pub const PUT_DEFAULT_APPLICATION_SETTING: OpId = OpId(81);
-    pub const REGISTER_CAPABILITY: OpId = OpId(82);
-    pub const REJECT_INBOUND_CONNECTION: OpId = OpId(83);
-    pub const REMOVE_REPLICATION_PEER: OpId = OpId(84);
-    pub const REMOVE_TAGS: OpId = OpId(85);
-    pub const REVOKE_VPC_ENDPOINT_ACCESS: OpId = OpId(86);
-    pub const ROLLBACK_SERVICE_SOFTWARE_UPDATE: OpId = OpId(87);
-    pub const START_DOMAIN_MAINTENANCE: OpId = OpId(88);
-    pub const START_MIGRATION: OpId = OpId(89);
-    pub const START_SERVICE_SOFTWARE_UPDATE: OpId = OpId(90);
-    pub const SWITCHOVER_REPLICATION: OpId = OpId(91);
-    pub const UPDATE_APPLICATION: OpId = OpId(92);
-    pub const UPDATE_CLONE: OpId = OpId(93);
-    pub const UPDATE_DATA_SOURCE: OpId = OpId(94);
-    pub const UPDATE_DIRECT_QUERY_DATA_SOURCE: OpId = OpId(95);
-    pub const UPDATE_DOMAIN_CONFIG: OpId = OpId(96);
-    pub const UPDATE_INDEX: OpId = OpId(97);
-    pub const UPDATE_PACKAGE: OpId = OpId(98);
-    pub const UPDATE_PACKAGE_SCOPE: OpId = OpId(99);
-    pub const UPDATE_SCHEDULED_ACTION: OpId = OpId(100);
-    pub const UPDATE_VPC_ENDPOINT: OpId = OpId(101);
-    pub const UPGRADE_DOMAIN: OpId = OpId(102);
+    pub const CANCEL_INGESTION_JOB: OpId = OpId(10);
+    pub const CANCEL_SERVICE_SOFTWARE_UPDATE: OpId = OpId(11);
+    pub const COMPARE_DOMAIN_CONFIGURATION: OpId = OpId(12);
+    pub const CREATE_APPLICATION: OpId = OpId(13);
+    pub const CREATE_DOMAIN: OpId = OpId(14);
+    pub const CREATE_INDEX: OpId = OpId(15);
+    pub const CREATE_INGESTION_JOB: OpId = OpId(16);
+    pub const CREATE_INGESTION_STREAM: OpId = OpId(17);
+    pub const CREATE_OUTBOUND_CONNECTION: OpId = OpId(18);
+    pub const CREATE_PACKAGE: OpId = OpId(19);
+    pub const CREATE_VPC_ENDPOINT: OpId = OpId(20);
+    pub const DELETE_APPLICATION: OpId = OpId(21);
+    pub const DELETE_DATA_SOURCE: OpId = OpId(22);
+    pub const DELETE_DIRECT_QUERY_DATA_SOURCE: OpId = OpId(23);
+    pub const DELETE_DOMAIN: OpId = OpId(24);
+    pub const DELETE_INBOUND_CONNECTION: OpId = OpId(25);
+    pub const DELETE_INDEX: OpId = OpId(26);
+    pub const DELETE_INGESTION_STREAM: OpId = OpId(27);
+    pub const DELETE_OUTBOUND_CONNECTION: OpId = OpId(28);
+    pub const DELETE_PACKAGE: OpId = OpId(29);
+    pub const DELETE_VPC_ENDPOINT: OpId = OpId(30);
+    pub const DEREGISTER_CAPABILITY: OpId = OpId(31);
+    pub const DESCRIBE_DATA_SOURCE_ATTACHMENT: OpId = OpId(32);
+    pub const DESCRIBE_DOMAIN: OpId = OpId(33);
+    pub const DESCRIBE_DOMAIN_AUTO_TUNES: OpId = OpId(34);
+    pub const DESCRIBE_DOMAIN_CHANGE_PROGRESS: OpId = OpId(35);
+    pub const DESCRIBE_DOMAIN_CONFIG: OpId = OpId(36);
+    pub const DESCRIBE_DOMAIN_HEALTH: OpId = OpId(37);
+    pub const DESCRIBE_DOMAIN_NODES: OpId = OpId(38);
+    pub const DESCRIBE_DOMAIN_REPLICATION: OpId = OpId(39);
+    pub const DESCRIBE_DOMAINS: OpId = OpId(40);
+    pub const DESCRIBE_DRY_RUN_PROGRESS: OpId = OpId(41);
+    pub const DESCRIBE_INBOUND_CONNECTIONS: OpId = OpId(42);
+    pub const DESCRIBE_INSIGHT_DETAILS: OpId = OpId(43);
+    pub const DESCRIBE_INSTANCE_TYPE_LIMITS: OpId = OpId(44);
+    pub const DESCRIBE_OUTBOUND_CONNECTIONS: OpId = OpId(45);
+    pub const DESCRIBE_PACKAGES: OpId = OpId(46);
+    pub const DESCRIBE_RESERVED_INSTANCE_OFFERINGS: OpId = OpId(47);
+    pub const DESCRIBE_RESERVED_INSTANCES: OpId = OpId(48);
+    pub const DESCRIBE_VPC_ENDPOINTS: OpId = OpId(49);
+    pub const DETACH_DATA_SOURCE: OpId = OpId(50);
+    pub const DISSOCIATE_PACKAGE: OpId = OpId(51);
+    pub const DISSOCIATE_PACKAGES: OpId = OpId(52);
+    pub const FAILOVER_REPLICATION: OpId = OpId(53);
+    pub const GET_APPLICATION: OpId = OpId(54);
+    pub const GET_CAPABILITY: OpId = OpId(55);
+    pub const GET_COMPATIBLE_VERSIONS: OpId = OpId(56);
+    pub const GET_DATA_SOURCE: OpId = OpId(57);
+    pub const GET_DEFAULT_APPLICATION_SETTING: OpId = OpId(58);
+    pub const GET_DIRECT_QUERY_DATA_SOURCE: OpId = OpId(59);
+    pub const GET_DOMAIN_MAINTENANCE_STATUS: OpId = OpId(60);
+    pub const GET_INDEX: OpId = OpId(61);
+    pub const GET_INGESTION_JOB: OpId = OpId(62);
+    pub const GET_INGESTION_STREAM: OpId = OpId(63);
+    pub const GET_MIGRATION: OpId = OpId(64);
+    pub const GET_PACKAGE_VERSION_HISTORY: OpId = OpId(65);
+    pub const GET_UPGRADE_HISTORY: OpId = OpId(66);
+    pub const GET_UPGRADE_STATUS: OpId = OpId(67);
+    pub const INSIGHT_FEEDBACK: OpId = OpId(68);
+    pub const LIST_APPLICATIONS: OpId = OpId(69);
+    pub const LIST_DATA_SOURCE_ATTACHMENTS: OpId = OpId(70);
+    pub const LIST_DATA_SOURCES: OpId = OpId(71);
+    pub const LIST_DIRECT_QUERY_DATA_SOURCES: OpId = OpId(72);
+    pub const LIST_DOMAIN_MAINTENANCES: OpId = OpId(73);
+    pub const LIST_DOMAIN_NAMES: OpId = OpId(74);
+    pub const LIST_DOMAINS_FOR_PACKAGE: OpId = OpId(75);
+    pub const LIST_INGESTION_JOBS: OpId = OpId(76);
+    pub const LIST_INGESTION_STREAMS: OpId = OpId(77);
+    pub const LIST_INSIGHTS: OpId = OpId(78);
+    pub const LIST_INSTANCE_TYPE_DETAILS: OpId = OpId(79);
+    pub const LIST_MIGRATIONS: OpId = OpId(80);
+    pub const LIST_PACKAGES_FOR_DOMAIN: OpId = OpId(81);
+    pub const LIST_SCHEDULED_ACTIONS: OpId = OpId(82);
+    pub const LIST_TAGS: OpId = OpId(83);
+    pub const LIST_VERSIONS: OpId = OpId(84);
+    pub const LIST_VPC_ENDPOINT_ACCESS: OpId = OpId(85);
+    pub const LIST_VPC_ENDPOINTS: OpId = OpId(86);
+    pub const LIST_VPC_ENDPOINTS_FOR_DOMAIN: OpId = OpId(87);
+    pub const PURCHASE_RESERVED_INSTANCE_OFFERING: OpId = OpId(88);
+    pub const PUT_DEFAULT_APPLICATION_SETTING: OpId = OpId(89);
+    pub const REGISTER_CAPABILITY: OpId = OpId(90);
+    pub const REJECT_INBOUND_CONNECTION: OpId = OpId(91);
+    pub const REMOVE_REPLICATION_PEER: OpId = OpId(92);
+    pub const REMOVE_TAGS: OpId = OpId(93);
+    pub const REVOKE_VPC_ENDPOINT_ACCESS: OpId = OpId(94);
+    pub const ROLLBACK_SERVICE_SOFTWARE_UPDATE: OpId = OpId(95);
+    pub const START_DOMAIN_MAINTENANCE: OpId = OpId(96);
+    pub const START_MIGRATION: OpId = OpId(97);
+    pub const START_SERVICE_SOFTWARE_UPDATE: OpId = OpId(98);
+    pub const SWITCHOVER_REPLICATION: OpId = OpId(99);
+    pub const UPDATE_APPLICATION: OpId = OpId(100);
+    pub const UPDATE_CLONE: OpId = OpId(101);
+    pub const UPDATE_DATA_SOURCE: OpId = OpId(102);
+    pub const UPDATE_DIRECT_QUERY_DATA_SOURCE: OpId = OpId(103);
+    pub const UPDATE_DOMAIN_CONFIG: OpId = OpId(104);
+    pub const UPDATE_INDEX: OpId = OpId(105);
+    pub const UPDATE_PACKAGE: OpId = OpId(106);
+    pub const UPDATE_PACKAGE_SCOPE: OpId = OpId(107);
+    pub const UPDATE_SCHEDULED_ACTION: OpId = OpId(108);
+    pub const UPDATE_VPC_ENDPOINT: OpId = OpId(109);
+    pub const UPGRADE_DOMAIN: OpId = OpId(110);
 }
 
 const PERMISSIONS_0: &[Permission] = &[
@@ -156,7 +164,7 @@ const PERMISSIONS_2: &[Permission] = &[
         context: &[("iam:PassedToService", "es.amazonaws.com")],
     },
 ];
-pub static OPS: [OpMeta; 103] = [
+pub static OPS: [OpMeta; 111] = [
     OpMeta {
         name: "AcceptInboundConnection",
         iam_action: IamAction("es:AcceptInboundConnection"),
@@ -278,6 +286,18 @@ pub static OPS: [OpMeta; 103] = [
         permissions: &[],
     },
     OpMeta {
+        name: "CancelIngestionJob",
+        iam_action: IamAction("es:CancelIngestionJob"),
+        resource: ResourceExtractor::PathParam("IngestionJobId"),
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "CancelServiceSoftwareUpdate",
         iam_action: IamAction("es:CancelServiceSoftwareUpdate"),
         resource: ResourceExtractor::Scope,
@@ -328,6 +348,30 @@ pub static OPS: [OpMeta; 103] = [
     OpMeta {
         name: "CreateIndex",
         iam_action: IamAction("es:CreateIndex"),
+        resource: ResourceExtractor::PathParam("DomainName"),
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "CreateIngestionJob",
+        iam_action: IamAction("es:CreateIngestionJob"),
+        resource: ResourceExtractor::PathParam("DomainName"),
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "CreateIngestionStream",
+        iam_action: IamAction("es:CreateIngestionStream"),
         resource: ResourceExtractor::PathParam("DomainName"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
@@ -441,6 +485,18 @@ pub static OPS: [OpMeta; 103] = [
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "DeleteIngestionStream",
+        iam_action: IamAction("es:DeleteIngestionStream"),
+        resource: ResourceExtractor::PathParam("IngestionStreamId"),
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
         permissions: &[],
@@ -854,6 +910,30 @@ pub static OPS: [OpMeta; 103] = [
         permissions: &[],
     },
     OpMeta {
+        name: "GetIngestionJob",
+        iam_action: IamAction("es:GetIngestionJob"),
+        resource: ResourceExtractor::PathParam("IngestionJobId"),
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "GetIngestionStream",
+        iam_action: IamAction("es:GetIngestionStream"),
+        resource: ResourceExtractor::PathParam("IngestionStreamId"),
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "GetMigration",
         iam_action: IamAction("es:GetMigration"),
         resource: ResourceExtractor::PathParam("migrationId"),
@@ -993,6 +1073,30 @@ pub static OPS: [OpMeta; 103] = [
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "ListIngestionJobs",
+        iam_action: IamAction("es:ListIngestionJobs"),
+        resource: ResourceExtractor::PathParam("DomainName"),
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "ListIngestionStreams",
+        iam_action: IamAction("es:ListIngestionStreams"),
+        resource: ResourceExtractor::PathParam("DomainName"),
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
         permissions: &[],
@@ -1406,99 +1510,107 @@ pub static ROUTES: RouteTable = RouteTable { case_insensitive: false, routes: &[
     Route { op: OpId(7), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/application/{id}/attachDataSource", query: &[] } },
     Route { op: OpId(8), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/domain/{DomainName}/authorizeVpcEndpointAccess", query: &[] } },
     Route { op: OpId(9), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/domain/{DomainName}/config/cancel", query: &[] } },
-    Route { op: OpId(10), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/serviceSoftwareUpdate/cancel", query: &[] } },
-    Route { op: OpId(11), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/compareDomainConfiguration", query: &[] } },
-    Route { op: OpId(12), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/application", query: &[] } },
-    Route { op: OpId(13), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/domain", query: &[] } },
-    Route { op: OpId(14), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/domain/{DomainName}/index", query: &[] } },
-    Route { op: OpId(15), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/cc/outboundConnection", query: &[] } },
-    Route { op: OpId(16), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/packages", query: &[] } },
-    Route { op: OpId(17), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/vpcEndpoints", query: &[] } },
-    Route { op: OpId(18), matcher: RouteMatch::Rest { method: "DELETE", path: "/2021-01-01/opensearch/application/{id}", query: &[] } },
-    Route { op: OpId(19), matcher: RouteMatch::Rest { method: "DELETE", path: "/2021-01-01/opensearch/domain/{DomainName}/dataSource/{Name}", query: &[] } },
-    Route { op: OpId(20), matcher: RouteMatch::Rest { method: "DELETE", path: "/2021-01-01/opensearch/directQueryDataSource/{DataSourceName}", query: &[] } },
-    Route { op: OpId(21), matcher: RouteMatch::Rest { method: "DELETE", path: "/2021-01-01/opensearch/domain/{DomainName}", query: &[] } },
-    Route { op: OpId(22), matcher: RouteMatch::Rest { method: "DELETE", path: "/2021-01-01/opensearch/cc/inboundConnection/{ConnectionId}", query: &[] } },
-    Route { op: OpId(23), matcher: RouteMatch::Rest { method: "DELETE", path: "/2021-01-01/opensearch/domain/{DomainName}/index/{IndexName}", query: &[] } },
-    Route { op: OpId(24), matcher: RouteMatch::Rest { method: "DELETE", path: "/2021-01-01/opensearch/cc/outboundConnection/{ConnectionId}", query: &[] } },
-    Route { op: OpId(25), matcher: RouteMatch::Rest { method: "DELETE", path: "/2021-01-01/packages/{PackageID}", query: &[] } },
-    Route { op: OpId(26), matcher: RouteMatch::Rest { method: "DELETE", path: "/2021-01-01/opensearch/vpcEndpoints/{VpcEndpointId}", query: &[] } },
-    Route { op: OpId(27), matcher: RouteMatch::Rest { method: "DELETE", path: "/2021-01-01/opensearch/application/{applicationId}/capability/deregister/{capabilityName}", query: &[] } },
-    Route { op: OpId(28), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/application/{id}/describeDataSourceAttachment", query: &[] } },
-    Route { op: OpId(29), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/domain/{DomainName}", query: &[] } },
-    Route { op: OpId(30), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/domain/{DomainName}/autoTunes", query: &[] } },
-    Route { op: OpId(31), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/domain/{DomainName}/progress", query: &[] } },
-    Route { op: OpId(32), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/domain/{DomainName}/config", query: &[] } },
-    Route { op: OpId(33), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/domain/{DomainName}/health", query: &[] } },
-    Route { op: OpId(34), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/domain/{DomainName}/nodes", query: &[] } },
-    Route { op: OpId(35), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/domain/{DomainName}/replication", query: &[] } },
-    Route { op: OpId(36), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/domain-info", query: &[] } },
-    Route { op: OpId(37), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/domain/{DomainName}/dryRun", query: &[] } },
-    Route { op: OpId(38), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/cc/inboundConnection/search", query: &[] } },
-    Route { op: OpId(39), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/insight-details", query: &[] } },
-    Route { op: OpId(40), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/instanceTypeLimits/{EngineVersion}/{InstanceType}", query: &[] } },
-    Route { op: OpId(41), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/cc/outboundConnection/search", query: &[] } },
-    Route { op: OpId(42), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/packages/describe", query: &[] } },
-    Route { op: OpId(43), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/reservedInstanceOfferings", query: &[] } },
-    Route { op: OpId(44), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/reservedInstances", query: &[] } },
-    Route { op: OpId(45), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/vpcEndpoints/describe", query: &[] } },
-    Route { op: OpId(46), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/application/{id}/detachDataSource", query: &[] } },
-    Route { op: OpId(47), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/packages/dissociate/{PackageID}/{DomainName}", query: &[] } },
-    Route { op: OpId(48), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/packages/dissociateMultiple", query: &[] } },
-    Route { op: OpId(49), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/domain/{DomainName}/replication/failover", query: &[] } },
-    Route { op: OpId(50), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/application/{id}", query: &[] } },
-    Route { op: OpId(51), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/application/{applicationId}/capability/{capabilityName}", query: &[] } },
-    Route { op: OpId(52), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/compatibleVersions", query: &[] } },
-    Route { op: OpId(53), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/domain/{DomainName}/dataSource/{Name}", query: &[] } },
-    Route { op: OpId(54), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/defaultApplicationSetting", query: &[] } },
-    Route { op: OpId(55), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/directQueryDataSource/{DataSourceName}", query: &[] } },
-    Route { op: OpId(56), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/domain/{DomainName}/domainMaintenance", query: &["maintenanceId"] } },
-    Route { op: OpId(57), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/domain/{DomainName}/index/{IndexName}", query: &[] } },
-    Route { op: OpId(58), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/app-migrations/{migrationId}", query: &[] } },
-    Route { op: OpId(59), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/packages/{PackageID}/history", query: &[] } },
-    Route { op: OpId(60), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/upgradeDomain/{DomainName}/history", query: &[] } },
-    Route { op: OpId(61), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/upgradeDomain/{DomainName}/status", query: &[] } },
-    Route { op: OpId(62), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/insight-feedback", query: &[] } },
-    Route { op: OpId(63), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/list-applications", query: &[] } },
-    Route { op: OpId(64), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/application/{id}/listDataSourceAttachments", query: &[] } },
-    Route { op: OpId(65), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/domain/{DomainName}/dataSource", query: &[] } },
-    Route { op: OpId(66), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/directQueryDataSource", query: &[] } },
-    Route { op: OpId(67), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/domain/{DomainName}/domainMaintenances", query: &[] } },
-    Route { op: OpId(68), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/domain", query: &[] } },
-    Route { op: OpId(69), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/packages/{PackageID}/domains", query: &[] } },
-    Route { op: OpId(70), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/insights", query: &[] } },
-    Route { op: OpId(71), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/instanceTypeDetails/{EngineVersion}", query: &[] } },
-    Route { op: OpId(72), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/app-migrations", query: &["applicationId"] } },
-    Route { op: OpId(73), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/domain/{DomainName}/packages", query: &[] } },
-    Route { op: OpId(74), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/domain/{DomainName}/scheduledActions", query: &[] } },
-    Route { op: OpId(75), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/tags", query: &["arn"] } },
-    Route { op: OpId(76), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/versions", query: &[] } },
-    Route { op: OpId(77), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/domain/{DomainName}/listVpcEndpointAccess", query: &[] } },
-    Route { op: OpId(78), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/vpcEndpoints", query: &[] } },
-    Route { op: OpId(79), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/domain/{DomainName}/vpcEndpoints", query: &[] } },
-    Route { op: OpId(80), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/purchaseReservedInstanceOffering", query: &[] } },
-    Route { op: OpId(81), matcher: RouteMatch::Rest { method: "PUT", path: "/2021-01-01/opensearch/defaultApplicationSetting", query: &[] } },
-    Route { op: OpId(82), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/application/{applicationId}/capability/register", query: &[] } },
-    Route { op: OpId(83), matcher: RouteMatch::Rest { method: "PUT", path: "/2021-01-01/opensearch/cc/inboundConnection/{ConnectionId}/reject", query: &[] } },
-    Route { op: OpId(84), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/domain/{DomainName}/replication/removePeer", query: &[] } },
-    Route { op: OpId(85), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/tags-removal", query: &[] } },
-    Route { op: OpId(86), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/domain/{DomainName}/revokeVpcEndpointAccess", query: &[] } },
-    Route { op: OpId(87), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/serviceSoftwareUpdate/rollback", query: &[] } },
-    Route { op: OpId(88), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/domain/{DomainName}/domainMaintenance", query: &[] } },
-    Route { op: OpId(89), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/app-migrations", query: &[] } },
-    Route { op: OpId(90), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/serviceSoftwareUpdate/start", query: &[] } },
-    Route { op: OpId(91), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/domain/{DomainName}/replication/switchover", query: &[] } },
-    Route { op: OpId(92), matcher: RouteMatch::Rest { method: "PUT", path: "/2021-01-01/opensearch/application/{id}", query: &[] } },
-    Route { op: OpId(93), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/domain/{DomainName}/clone", query: &[] } },
-    Route { op: OpId(94), matcher: RouteMatch::Rest { method: "PUT", path: "/2021-01-01/opensearch/domain/{DomainName}/dataSource/{Name}", query: &[] } },
-    Route { op: OpId(95), matcher: RouteMatch::Rest { method: "PUT", path: "/2021-01-01/opensearch/directQueryDataSource/{DataSourceName}", query: &[] } },
-    Route { op: OpId(96), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/domain/{DomainName}/config", query: &[] } },
-    Route { op: OpId(97), matcher: RouteMatch::Rest { method: "PUT", path: "/2021-01-01/opensearch/domain/{DomainName}/index/{IndexName}", query: &[] } },
-    Route { op: OpId(98), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/packages/update", query: &[] } },
-    Route { op: OpId(99), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/packages/updateScope", query: &[] } },
-    Route { op: OpId(100), matcher: RouteMatch::Rest { method: "PUT", path: "/2021-01-01/opensearch/domain/{DomainName}/scheduledAction/update", query: &[] } },
-    Route { op: OpId(101), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/vpcEndpoints/update", query: &[] } },
-    Route { op: OpId(102), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/upgradeDomain", query: &[] } },
+    Route { op: OpId(10), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/domain/{DomainName}/ingestionJob/{IngestionJobId}/cancel", query: &[] } },
+    Route { op: OpId(11), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/serviceSoftwareUpdate/cancel", query: &[] } },
+    Route { op: OpId(12), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/compareDomainConfiguration", query: &[] } },
+    Route { op: OpId(13), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/application", query: &[] } },
+    Route { op: OpId(14), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/domain", query: &[] } },
+    Route { op: OpId(15), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/domain/{DomainName}/index", query: &[] } },
+    Route { op: OpId(16), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/domain/{DomainName}/ingestionJob", query: &[] } },
+    Route { op: OpId(17), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/domain/{DomainName}/ingestionStream", query: &[] } },
+    Route { op: OpId(18), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/cc/outboundConnection", query: &[] } },
+    Route { op: OpId(19), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/packages", query: &[] } },
+    Route { op: OpId(20), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/vpcEndpoints", query: &[] } },
+    Route { op: OpId(21), matcher: RouteMatch::Rest { method: "DELETE", path: "/2021-01-01/opensearch/application/{id}", query: &[] } },
+    Route { op: OpId(22), matcher: RouteMatch::Rest { method: "DELETE", path: "/2021-01-01/opensearch/domain/{DomainName}/dataSource/{Name}", query: &[] } },
+    Route { op: OpId(23), matcher: RouteMatch::Rest { method: "DELETE", path: "/2021-01-01/opensearch/directQueryDataSource/{DataSourceName}", query: &[] } },
+    Route { op: OpId(24), matcher: RouteMatch::Rest { method: "DELETE", path: "/2021-01-01/opensearch/domain/{DomainName}", query: &[] } },
+    Route { op: OpId(25), matcher: RouteMatch::Rest { method: "DELETE", path: "/2021-01-01/opensearch/cc/inboundConnection/{ConnectionId}", query: &[] } },
+    Route { op: OpId(26), matcher: RouteMatch::Rest { method: "DELETE", path: "/2021-01-01/opensearch/domain/{DomainName}/index/{IndexName}", query: &[] } },
+    Route { op: OpId(27), matcher: RouteMatch::Rest { method: "DELETE", path: "/2021-01-01/opensearch/domain/{DomainName}/ingestionStream/{IngestionStreamId}", query: &[] } },
+    Route { op: OpId(28), matcher: RouteMatch::Rest { method: "DELETE", path: "/2021-01-01/opensearch/cc/outboundConnection/{ConnectionId}", query: &[] } },
+    Route { op: OpId(29), matcher: RouteMatch::Rest { method: "DELETE", path: "/2021-01-01/packages/{PackageID}", query: &[] } },
+    Route { op: OpId(30), matcher: RouteMatch::Rest { method: "DELETE", path: "/2021-01-01/opensearch/vpcEndpoints/{VpcEndpointId}", query: &[] } },
+    Route { op: OpId(31), matcher: RouteMatch::Rest { method: "DELETE", path: "/2021-01-01/opensearch/application/{applicationId}/capability/deregister/{capabilityName}", query: &[] } },
+    Route { op: OpId(32), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/application/{id}/describeDataSourceAttachment", query: &[] } },
+    Route { op: OpId(33), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/domain/{DomainName}", query: &[] } },
+    Route { op: OpId(34), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/domain/{DomainName}/autoTunes", query: &[] } },
+    Route { op: OpId(35), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/domain/{DomainName}/progress", query: &[] } },
+    Route { op: OpId(36), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/domain/{DomainName}/config", query: &[] } },
+    Route { op: OpId(37), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/domain/{DomainName}/health", query: &[] } },
+    Route { op: OpId(38), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/domain/{DomainName}/nodes", query: &[] } },
+    Route { op: OpId(39), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/domain/{DomainName}/replication", query: &[] } },
+    Route { op: OpId(40), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/domain-info", query: &[] } },
+    Route { op: OpId(41), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/domain/{DomainName}/dryRun", query: &[] } },
+    Route { op: OpId(42), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/cc/inboundConnection/search", query: &[] } },
+    Route { op: OpId(43), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/insight-details", query: &[] } },
+    Route { op: OpId(44), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/instanceTypeLimits/{EngineVersion}/{InstanceType}", query: &[] } },
+    Route { op: OpId(45), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/cc/outboundConnection/search", query: &[] } },
+    Route { op: OpId(46), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/packages/describe", query: &[] } },
+    Route { op: OpId(47), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/reservedInstanceOfferings", query: &[] } },
+    Route { op: OpId(48), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/reservedInstances", query: &[] } },
+    Route { op: OpId(49), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/vpcEndpoints/describe", query: &[] } },
+    Route { op: OpId(50), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/application/{id}/detachDataSource", query: &[] } },
+    Route { op: OpId(51), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/packages/dissociate/{PackageID}/{DomainName}", query: &[] } },
+    Route { op: OpId(52), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/packages/dissociateMultiple", query: &[] } },
+    Route { op: OpId(53), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/domain/{DomainName}/replication/failover", query: &[] } },
+    Route { op: OpId(54), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/application/{id}", query: &[] } },
+    Route { op: OpId(55), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/application/{applicationId}/capability/{capabilityName}", query: &[] } },
+    Route { op: OpId(56), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/compatibleVersions", query: &[] } },
+    Route { op: OpId(57), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/domain/{DomainName}/dataSource/{Name}", query: &[] } },
+    Route { op: OpId(58), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/defaultApplicationSetting", query: &[] } },
+    Route { op: OpId(59), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/directQueryDataSource/{DataSourceName}", query: &[] } },
+    Route { op: OpId(60), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/domain/{DomainName}/domainMaintenance", query: &["maintenanceId"] } },
+    Route { op: OpId(61), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/domain/{DomainName}/index/{IndexName}", query: &[] } },
+    Route { op: OpId(62), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/domain/{DomainName}/ingestionJob/{IngestionJobId}", query: &[] } },
+    Route { op: OpId(63), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/domain/{DomainName}/ingestionStream/{IngestionStreamId}", query: &[] } },
+    Route { op: OpId(64), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/app-migrations/{migrationId}", query: &[] } },
+    Route { op: OpId(65), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/packages/{PackageID}/history", query: &[] } },
+    Route { op: OpId(66), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/upgradeDomain/{DomainName}/history", query: &[] } },
+    Route { op: OpId(67), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/upgradeDomain/{DomainName}/status", query: &[] } },
+    Route { op: OpId(68), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/insight-feedback", query: &[] } },
+    Route { op: OpId(69), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/list-applications", query: &[] } },
+    Route { op: OpId(70), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/application/{id}/listDataSourceAttachments", query: &[] } },
+    Route { op: OpId(71), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/domain/{DomainName}/dataSource", query: &[] } },
+    Route { op: OpId(72), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/directQueryDataSource", query: &[] } },
+    Route { op: OpId(73), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/domain/{DomainName}/domainMaintenances", query: &[] } },
+    Route { op: OpId(74), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/domain", query: &[] } },
+    Route { op: OpId(75), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/packages/{PackageID}/domains", query: &[] } },
+    Route { op: OpId(76), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/domain/{DomainName}/ingestionJobs", query: &[] } },
+    Route { op: OpId(77), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/domain/{DomainName}/ingestionStreams", query: &[] } },
+    Route { op: OpId(78), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/insights", query: &[] } },
+    Route { op: OpId(79), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/instanceTypeDetails/{EngineVersion}", query: &[] } },
+    Route { op: OpId(80), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/app-migrations", query: &["applicationId"] } },
+    Route { op: OpId(81), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/domain/{DomainName}/packages", query: &[] } },
+    Route { op: OpId(82), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/domain/{DomainName}/scheduledActions", query: &[] } },
+    Route { op: OpId(83), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/tags", query: &["arn"] } },
+    Route { op: OpId(84), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/versions", query: &[] } },
+    Route { op: OpId(85), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/domain/{DomainName}/listVpcEndpointAccess", query: &[] } },
+    Route { op: OpId(86), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/vpcEndpoints", query: &[] } },
+    Route { op: OpId(87), matcher: RouteMatch::Rest { method: "GET", path: "/2021-01-01/opensearch/domain/{DomainName}/vpcEndpoints", query: &[] } },
+    Route { op: OpId(88), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/purchaseReservedInstanceOffering", query: &[] } },
+    Route { op: OpId(89), matcher: RouteMatch::Rest { method: "PUT", path: "/2021-01-01/opensearch/defaultApplicationSetting", query: &[] } },
+    Route { op: OpId(90), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/application/{applicationId}/capability/register", query: &[] } },
+    Route { op: OpId(91), matcher: RouteMatch::Rest { method: "PUT", path: "/2021-01-01/opensearch/cc/inboundConnection/{ConnectionId}/reject", query: &[] } },
+    Route { op: OpId(92), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/domain/{DomainName}/replication/removePeer", query: &[] } },
+    Route { op: OpId(93), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/tags-removal", query: &[] } },
+    Route { op: OpId(94), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/domain/{DomainName}/revokeVpcEndpointAccess", query: &[] } },
+    Route { op: OpId(95), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/serviceSoftwareUpdate/rollback", query: &[] } },
+    Route { op: OpId(96), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/domain/{DomainName}/domainMaintenance", query: &[] } },
+    Route { op: OpId(97), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/app-migrations", query: &[] } },
+    Route { op: OpId(98), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/serviceSoftwareUpdate/start", query: &[] } },
+    Route { op: OpId(99), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/domain/{DomainName}/replication/switchover", query: &[] } },
+    Route { op: OpId(100), matcher: RouteMatch::Rest { method: "PUT", path: "/2021-01-01/opensearch/application/{id}", query: &[] } },
+    Route { op: OpId(101), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/domain/{DomainName}/clone", query: &[] } },
+    Route { op: OpId(102), matcher: RouteMatch::Rest { method: "PUT", path: "/2021-01-01/opensearch/domain/{DomainName}/dataSource/{Name}", query: &[] } },
+    Route { op: OpId(103), matcher: RouteMatch::Rest { method: "PUT", path: "/2021-01-01/opensearch/directQueryDataSource/{DataSourceName}", query: &[] } },
+    Route { op: OpId(104), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/domain/{DomainName}/config", query: &[] } },
+    Route { op: OpId(105), matcher: RouteMatch::Rest { method: "PUT", path: "/2021-01-01/opensearch/domain/{DomainName}/index/{IndexName}", query: &[] } },
+    Route { op: OpId(106), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/packages/update", query: &[] } },
+    Route { op: OpId(107), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/packages/updateScope", query: &[] } },
+    Route { op: OpId(108), matcher: RouteMatch::Rest { method: "PUT", path: "/2021-01-01/opensearch/domain/{DomainName}/scheduledAction/update", query: &[] } },
+    Route { op: OpId(109), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/vpcEndpoints/update", query: &[] } },
+    Route { op: OpId(110), matcher: RouteMatch::Rest { method: "POST", path: "/2021-01-01/opensearch/upgradeDomain", query: &[] } },
 ] };
 
 pub static CRUD_RESOURCES: [CrudResource; 0] = [];
