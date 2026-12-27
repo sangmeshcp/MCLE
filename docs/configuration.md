@@ -59,7 +59,8 @@ state left behind by a crash never affects a process that reused the ID. `mcle s
 
 ## Other commands
 
-`mcle run` and `mcle tf` add coverage settings ([Testing and CI](testing.md)). `mcle tf` also
+`mcle run` and `mcle tf` add coverage settings ([Testing and CI](testing.md)). `mcle run --proxy`
+adds the HTTPS proxy and a temporary CA ([details](testing.md#sdks-and-clis-with-their-default-endpoints)). `mcle tf` also
 adds Terraform settings ([Terraform](terraform.md)).
 
 The client commands (`mcle env`, `wait`, `healthcheck`, `report`) find a running instance

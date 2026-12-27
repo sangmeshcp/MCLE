@@ -1,5 +1,6 @@
 #![forbid(unsafe_code)]
 
+mod certs;
 mod client;
 mod compat;
 mod daemon;
@@ -109,6 +110,10 @@ enum Cmd {
         /// When to write artifacts: always | on-failure.
         #[arg(long, default_value = "always")]
         artifacts: String,
+        /// Also give the command the HTTPS proxy and temporary CA that `mcle tf` gives, so
+        /// that SDKs and CLIs using their default endpoints reach the emulator.
+        #[arg(long)]
+        proxy: bool,
         #[arg(trailing_var_arg = true, required = true)]
         command: Vec<String>,
     },
@@ -344,6 +349,10 @@ struct ServerArgs {
     compat: Option<compat::Compat>,
     #[command(flatten)]
     persist: persist::PersistArgs,
+    /// Set by `mcle run --proxy`: the CA is made for this run and its certificates, never its
+    /// key, are written here.
+    #[arg(skip)]
+    temporary_ca: Option<PathBuf>,
 }
 
 enum Failure {
@@ -523,7 +532,10 @@ async fn start_server(a: &ServerArgs, default_port: u16) -> Result<RunningGatewa
             static_json,
             seed: a.seed,
             tls: (!a.no_tls).then(|| TlsSettings {
-                ca_dir: a.ca_dir.clone().or_else(mcle_gateway::tls::default_dir),
+                ca_dir: match &a.temporary_ca {
+                    Some(_) => a.ca_dir.clone(),
+                    None => a.ca_dir.clone().or_else(mcle_gateway::tls::default_dir),
+                },
                 extra_hosts: a
                     .public_host
                     .iter()
@@ -572,7 +584,7 @@ async fn start_server(a: &ServerArgs, default_port: u16) -> Result<RunningGatewa
     gw.set_provisioner(Arc::new(provision::StartupHooks {
         gateway: Arc::downgrade(&gw),
         base_url: format!("http://{}", loopback(running.addr)),
-        env: env_pairs(&gw),
+        env: env_pairs_in(&gw, a.temporary_ca.as_deref()),
         state_import: a.state_import.clone(),
         seed_file: a.seed_file.clone(),
         init_dir: a.init_dir.clone(),
@@ -592,7 +604,7 @@ async fn start_server(a: &ServerArgs, default_port: u16) -> Result<RunningGatewa
             }
         }
         if let Some(dir) = &a.init_dir {
-            let env = env_pairs(&running.gateway);
+            let env = env_pairs_in(&running.gateway, a.temporary_ca.as_deref());
             if let Err(e) = seed::run_init_dir(&running.gateway, &base_url, &env, dir).await {
                 stop(running).await;
                 return Err(Failure::Config(format!("--init-dir: {e}")));
@@ -672,6 +684,11 @@ fn failure_code(f: Failure) -> ExitCode {
 }
 
 fn env_pairs(gw: &Gateway) -> Vec<(String, String)> {
+    env_pairs_in(gw, None)
+}
+
+/// `ephemeral` receives the trust bundle when the CA has no directory of its own.
+fn env_pairs_in(gw: &Gateway, ephemeral: Option<&std::path::Path>) -> Vec<(String, String)> {
     let base = gw.host().config().public_base_url;
     let mut out = vec![("MCLE_ENDPOINT".to_string(), base.clone())];
     for a in gw.adapters() {
@@ -704,17 +721,21 @@ fn env_pairs(gw: &Gateway) -> Vec<(String, String)> {
         out.push(("MCLE_DNS".to_string(), format!("{host}:{p}")));
     }
     if let Some(ca) = gw.ca() {
-        out.extend(trust_env(&ca));
+        out.extend(trust_env(&ca, ephemeral));
     }
     out
 }
 
 // Variables that make common TLS stacks trust the local CA while keeping the roots the
 // process already trusts (the bundle is the current trust store plus the MCLE CA).
-fn trust_env(ca: &mcle_gateway::tls::LocalCa) -> Vec<(String, String)> {
+fn trust_env(
+    ca: &mcle_gateway::tls::LocalCa,
+    ephemeral: Option<&std::path::Path>,
+) -> Vec<(String, String)> {
     let dir = ca
         .dir
         .clone()
+        .or_else(|| ephemeral.map(PathBuf::from))
         .unwrap_or_else(|| std::env::temp_dir().join(format!("mcle-ca-{}", std::process::id())));
     let bundle = match ca.write_bundle(&dir, mcle_gateway::tls::system_bundle().as_deref()) {
         Ok(b) => b,
@@ -753,6 +774,7 @@ async fn run_child(
     artifacts_dir: Option<PathBuf>,
     artifacts: String,
     command: Vec<String>,
+    proxy: bool,
     terraform_state: Option<PathBuf>,
 ) -> ExitCode {
     let strict = match strict.as_deref().map(Strict::parse) {
@@ -762,6 +784,20 @@ async fn run_child(
             return failure_code(Failure::Config("bad --strict (expected L1 or L2)".into()))
         }
     };
+    let mut server = server;
+    // Removed when this function returns, after the command has exited.
+    let certificates = if proxy {
+        if server.no_tls {
+            return failure_code(Failure::Config("--proxy needs TLS: remove --no-tls".into()));
+        }
+        match certs::CertificateDir::new() {
+            Ok(d) => Some(d),
+            Err(e) => return failure_code(Failure::Config(format!("--proxy: certificate: {e}"))),
+        }
+    } else {
+        None
+    };
+    server.temporary_ca = certificates.as_ref().map(|d| d.0.clone());
     let running = match start_server(&server, 0).await {
         Ok(r) => r,
         Err(f) => return failure_code(f),
@@ -770,9 +806,9 @@ async fn run_child(
     let Some((prog, args)) = command.split_first() else {
         return failure_code(Failure::Config("missing command after --".into()));
     };
-    let mut env = env_pairs(&gw);
-    if terraform_state.is_some() {
-        match terraform_env(&running).await {
+    let mut env = env_pairs_in(&gw, server.temporary_ca.as_deref());
+    if terraform_state.is_some() || proxy {
+        match terraform_env(&running, server.temporary_ca.as_deref()).await {
             Ok(extra) => {
                 // AWS clients reach their real hostnames, S3 buckets included, through the proxy.
                 env.retain(|(k, _)| k != "AWS_ENDPOINT_URL");
@@ -780,7 +816,16 @@ async fn run_child(
             }
             Err(e) => {
                 stop(running).await;
-                return failure_code(Failure::Bind(format!("terraform proxy: {e}")));
+                return failure_code(Failure::Bind(format!("proxy: {e}")));
+            }
+        }
+    }
+    if let Some(dir) = &certificates {
+        match proxy_trust_env(&gw, &dir.0) {
+            Ok(extra) => env.extend(extra),
+            Err(e) => {
+                stop(running).await;
+                return failure_code(Failure::Config(format!("--proxy: certificate: {e}")));
             }
         }
     }
@@ -883,7 +928,7 @@ async fn run_tf_check(
     };
     let gw = running.gateway.clone();
     let mut env = env_pairs(&gw);
-    match terraform_env(&running).await {
+    match terraform_env(&running, None).await {
         Ok(extra) => {
             env.retain(|(k, _)| k != "AWS_ENDPOINT_URL");
             env.extend(extra);
@@ -961,12 +1006,34 @@ fn loopback(mut addr: SocketAddr) -> SocketAddr {
     addr
 }
 
-async fn terraform_env(running: &RunningGateway) -> std::io::Result<Vec<(String, String)>> {
+/// The bundle of the roots in use and the CA, and every variable that names it.
+fn proxy_trust_env(gw: &Gateway, dir: &std::path::Path) -> std::io::Result<Vec<(String, String)>> {
+    let ca = gw
+        .ca()
+        .ok_or_else(|| std::io::Error::other("no CA to serve TLS with"))?;
+    let bundle = ca.write_bundle(dir, mcle_gateway::tls::system_bundle().as_deref())?;
+    let mut env: Vec<(String, String)> = certs::certificate_env(&dir.join("ca.pem"), &bundle)
+        .into_iter()
+        .map(|(name, value)| (name.to_string(), value))
+        .collect();
+    env.push((
+        "MCLE_CA_CERT".into(),
+        dir.join("ca.pem").display().to_string(),
+    ));
+    // Node reads the proxy variables only when told to.
+    env.push(("NODE_USE_ENV_PROXY".into(), "1".into()));
+    Ok(env)
+}
+
+async fn terraform_env(
+    running: &RunningGateway,
+    state_dir: Option<&std::path::Path>,
+) -> std::io::Result<Vec<(String, String)>> {
     let gw = running.gateway.clone();
     let proxy = tf::listen(gw.clone(), loopback(running.addr), tf::Upstream::from_env()).await?;
-    let state_dir = gw
-        .ca()
-        .and_then(|c| c.dir.clone())
+    let state_dir = state_dir
+        .map(PathBuf::from)
+        .or_else(|| gw.ca().and_then(|c| c.dir.clone()))
         .unwrap_or_else(|| std::env::temp_dir().join(format!("mcle-tf-{}", std::process::id())));
     let url = format!("http://{proxy}");
     let mut env = vec![
@@ -1036,7 +1103,7 @@ async fn main() -> ExitCode {
             if daemon.daemon_id.is_some() {
                 let mut ports = ports_doc(&running);
                 ports["local"] = json!(format!("http://{}", loopback(running.addr)));
-                let env = env_pairs(&running.gateway);
+                let env = env_pairs_in(&running.gateway, a.temporary_ca.as_deref());
                 if let Err(e) = daemon::publish(&daemon.name, &ports, &env) {
                     stop(running).await;
                     return failure_code(Failure::Config(format!("{e:#}")));
@@ -1063,10 +1130,20 @@ async fn main() -> ExitCode {
             strict,
             artifacts_dir,
             artifacts,
+            proxy,
             command,
         } => {
             init_logging(&server.log_format);
-            run_child(server, strict, artifacts_dir, artifacts, command, None).await
+            run_child(
+                server,
+                strict,
+                artifacts_dir,
+                artifacts,
+                command,
+                proxy,
+                None,
+            )
+            .await
         }
         Cmd::Tf {
             server,
@@ -1101,6 +1178,7 @@ async fn main() -> ExitCode {
                 artifacts_dir,
                 artifacts,
                 command,
+                false,
                 Some(state),
             )
             .await
@@ -1132,7 +1210,7 @@ async fn main() -> ExitCode {
             if !no_tls {
                 let dir = ca_dir.or_else(mcle_gateway::tls::default_dir);
                 match mcle_gateway::tls::LocalCa::load_or_create(dir.as_deref()) {
-                    Ok(ca) => trust_env(&ca)
+                    Ok(ca) => trust_env(&ca, None)
                         .into_iter()
                         .for_each(|(k, v)| println!("export {k}={v}")),
                     Err(e) => eprintln!("mcle: CA unavailable: {e}"),

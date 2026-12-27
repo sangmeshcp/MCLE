@@ -16,6 +16,8 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Added
 
+- **`mcle run --proxy`**: your command gets the HTTPS proxy and a temporary CA, so SDKs and
+  CLIs with their default endpoints reach MCLE. The reference apps run this way.
 - **`mcle record` and `mcle parity check`**: record the calls a command makes to your real cloud
   account, with secrets and identifiers removed, and compare the emulator's answers with them.
   See [Recording a real cloud](docs/record-and-parity.md). No operation is L3 yet.

@@ -2,6 +2,7 @@
 //! (RFC 0019). The proxy passes their bytes on unchanged and never holds credentials of its
 //! own.
 
+use crate::certs::{certificate_env, CertificateDir};
 use crate::tf::{read_head, Upstream};
 use anyhow::{anyhow, bail, Context, Result};
 use base64::Engine;
@@ -293,46 +294,8 @@ async fn refuse(conn: &mut TcpStream, host: &str, error: std::io::Error) -> std:
         .await
 }
 
-/// A directory of our own for the CA certificate. The key stays in memory.
-struct CertificateDir(PathBuf);
-
-impl CertificateDir {
-    fn new() -> std::io::Result<Self> {
-        let path = std::env::temp_dir().join(format!("mcle-record-{}", uuid::Uuid::new_v4()));
-        let mut builder = std::fs::DirBuilder::new();
-        #[cfg(unix)]
-        {
-            use std::os::unix::fs::DirBuilderExt;
-            builder.mode(0o700);
-        }
-        builder.create(&path)?;
-        Ok(Self(path))
-    }
-}
-
-impl Drop for CertificateDir {
-    fn drop(&mut self) {
-        for file in ["bundle.pem", "ca.pem"] {
-            std::fs::remove_file(self.0.join(file)).ok();
-        }
-        std::fs::remove_dir(&self.0).ok();
-    }
-}
-
 fn child_env(proxy: &str, ca: &Path, bundle: &Path) -> Vec<(&'static str, String)> {
-    let bundle = bundle.display().to_string();
-    let mut env = vec![("NODE_EXTRA_CA_CERTS", ca.display().to_string())];
-    env.extend(
-        [
-            "SSL_CERT_FILE",
-            "REQUESTS_CA_BUNDLE",
-            "CURL_CA_BUNDLE",
-            "AWS_CA_BUNDLE",
-            "GRPC_DEFAULT_SSL_ROOTS_FILE_PATH",
-            "CLOUDSDK_CORE_CUSTOM_CA_CERTS_FILE",
-        ]
-        .map(|name| (name, bundle.clone())),
-    );
+    let mut env = certificate_env(ca, bundle);
     env.extend(["HTTPS_PROXY", "https_proxy"].map(|name| (name, proxy.to_string())));
     env.extend(["NO_PROXY", "no_proxy"].map(|name| (name, NOT_PROXIED.to_string())));
     env
