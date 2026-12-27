@@ -186,6 +186,9 @@ impl Containers {
             "masterState": "deployed",
             "masterStatus": "Ready",
             "masterHealth": "normal",
+            // The v2 clients read the master's state only from here.
+            "lifecycle": {"masterState": "deployed", "masterStatus": "Ready",
+                "masterHealth": "normal", "masterStatusModifiedDate": now, "modifiedDate": now},
         });
         self.records.create(ctx, &CLUSTER, &id, cluster)?;
         start(&self.host, &ctx.sandbox, &id);

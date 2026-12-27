@@ -3,7 +3,7 @@
 Each test starts an emulator and runs one test function of tests/sdk/go against it. A missing Go
 toolchain fails the test: these are the only proof of the levels claimed below."""
 # The client of each service: IBM/cloud-databases-go-sdk, IBM/appconfiguration-go-admin-sdk and
-# IBM/ibm-cos-sdk-go-config, at the versions pinned in go/go.mod.
+# IBM/ibm-cos-sdk-go-config and IBM-Cloud/container-services-go-sdk, at the versions pinned in go/go.mod.
 #
 # verifies(L2): ibm/clouddatabases: list_deployables, list_regions, get_deployment_info, create_database_user, update_user
 # verifies(L2): ibm/clouddatabases: get_connection, complete_connection, list_remotes, list_deployment_tasks, get_task
@@ -18,6 +18,8 @@ toolchain fails the test: these are the only proof of the levels claimed below."
 # verifies(L2): ibm/appconfiguration: delete_feature, toggle_feature, list_properties, create_property, get_property
 # verifies(L2): ibm/appconfiguration: update_property, update_property_values, delete_property
 # verifies(L2): ibm/cosconfig: get_bucket_config
+# verifies(L2): ibm/containers: create_cluster, get_cluster, get_vpc_cluster, list_clusters, remove_cluster
+# verifies(L2): ibm/containers: get_kubeconfig
 import os
 import shutil
 import subprocess
@@ -25,15 +27,16 @@ from pathlib import Path
 
 import pytest
 
+from compute_fake import emulator, linux
 from conftest import start
 
 GO_DIR = Path(__file__).parent / "go"
 
 
-def run_go(name):
+def run_go(name, url=None):
     go = shutil.which("go")
     assert go, "Go is required to run IBM's Go SDK tests (see tests/sdk/go/go.mod)"
-    for url in start():
+    for url in [url] if url else start():
         r = subprocess.run(
             [go, "test", "-mod=readonly", "-count=1", "-v", "-run", f"^{name}$", "."],
             cwd=GO_DIR, env={**os.environ, "MCLE_URL": url, "NO_PROXY": "localhost,127.0.0.1"},
@@ -54,6 +57,14 @@ def run_go(name):
     "TestConfigurationAccess",
     "TestBucketConfig",
     "TestBucketConfigAccess",
+    "TestContainersClusters",
+    "TestContainersAccess",
 ])
 def test_ibm_go_sdk(name):
     run_go(name)
+
+
+@linux
+def test_ibm_go_sdk_kubeconfig(tmp_path):
+    for e in emulator(tmp_path, {"MCLE_KUBERNETES": "1"}):
+        run_go("TestContainersKubeconfig", e.url)

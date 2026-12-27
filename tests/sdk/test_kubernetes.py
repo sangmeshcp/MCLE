@@ -2,8 +2,7 @@
 # verifies(L2): azure/containerservice: ManagedClusters_CreateOrUpdate, ManagedClusters_ListClusterAdminCredentials
 # verifies(L2): gcp/container: projects.locations.clusters.create, projects.locations.clusters.get, projects.locations.operations.get
 # verifies(L2): oci/containerengine: CreateCluster, GetCluster, CreateKubeconfig, GetWorkRequest
-# verifies(L1): ibm/containers: create_cluster, get_cluster, get_vpc_cluster, list_clusters, remove_cluster
-# verifies(L1): ibm/containers: get_kubeconfig, get_rbac_status
+# verifies(L1): ibm/containers: get_rbac_status
 """Kubernetes with `--kubernetes` (RFC 0009) against a stand-in container CLI: what starts, what
 each cloud reports, its credentials and tokens, and what is left behind. Real clusters are in
 test_kubernetes_real.py."""
