@@ -52,7 +52,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [EventBridge Pipes](#aws-pipes) | T1 | custom | 10 | 0 | 0 | 10 | 0 | 10/10 |
 | aws | [RDS](#aws-rds) | T0 | custom | 193 | 142 | 2 | 49 | 0 | 193/193 |
 | aws | [Route 53](#aws-route53) | T0 | custom | 83 | 73 | 0 | 10 | 0 | 83/83 |
-| aws | [S3](#aws-s3) | T0 | custom | 115 | 34 | 0 | 81 | 0 | 115/115 |
+| aws | [S3](#aws-s3) | T0 | custom | 115 | 26 | 6 | 83 | 0 | 115/115 |
 | aws | [S3 Control](#aws-s3control) | T1 | custom | 97 | 94 | 0 | 3 | 0 | 97/97 |
 | aws | [EventBridge Scheduler](#aws-scheduler) | T1 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
 | aws | [Secrets Manager](#aws-secretsmanager) | T0 | custom | 26 | 11 | 0 | 15 | 0 | 26/26 |
@@ -4140,7 +4140,7 @@ S3 — `mcle-svc-aws-s3` — spec `specs/aws/api/s3.json` (smithy, aws/api-model
 | `CompleteMultipartUpload` | L2 | ✔ | `s3:PutObject` | custom | none | data |
 | `CopyObject` | L2 | ✔ | `s3:CopyObject` | custom | none | data |
 | `CreateBucket` | L2 | ✔ | `s3:CreateBucket` | bucket:Create | none | control |
-| `CreateBucketMetadataConfiguration` | L0 | — | `s3:CreateBucketMetadataConfiguration` | — | none | control |
+| `CreateBucketMetadataConfiguration` | L1 | ✔ | `s3:CreateBucketMetadataTableConfiguration` | custom | none | control |
 | `CreateBucketMetadataTableConfiguration` | L0 | — | `s3:CreateBucketMetadataTableConfiguration` | — | none | control |
 | `CreateMultipartUpload` | L2 | ✔ | `s3:PutObject` | custom | none | data |
 | `CreateSession` | L0 | — | `s3:CreateSession` | — | none | control |
@@ -4151,7 +4151,7 @@ S3 — `mcle-svc-aws-s3` — spec `specs/aws/api/s3.json` (smithy, aws/api-model
 | `DeleteBucketIntelligentTieringConfiguration` | L2 | ✔ | `s3:PutIntelligentTieringConfiguration` | custom | none | control |
 | `DeleteBucketInventoryConfiguration` | L2 | ✔ | `s3:PutInventoryConfiguration` | custom | none | control |
 | `DeleteBucketLifecycle` | L2 | ✔ | `s3:PutLifecycleConfiguration` | bucket:Update | none | control |
-| `DeleteBucketMetadataConfiguration` | L0 | — | `s3:DeleteBucketMetadataConfiguration` | — | none | control |
+| `DeleteBucketMetadataConfiguration` | L1 | ✔ | `s3:DeleteBucketMetadataTableConfiguration` | custom | none | control |
 | `DeleteBucketMetadataTableConfiguration` | L0 | — | `s3:DeleteBucketMetadataTableConfiguration` | — | none | control |
 | `DeleteBucketMetricsConfiguration` | L2 | ✔ | `s3:PutMetricsConfiguration` | custom | none | control |
 | `DeleteBucketOwnershipControls` | L2 | ✔ | `s3:PutBucketOwnershipControls` | bucket:Update | none | control |
@@ -4164,7 +4164,7 @@ S3 — `mcle-svc-aws-s3` — spec `specs/aws/api/s3.json` (smithy, aws/api-model
 | `DeleteObjectTagging` | L2 | ✔ | `s3:DeleteObjectTagging` | custom | none | data |
 | `DeleteObjects` | L2 | ✔ | `s3:DeleteObject` | custom | none | data |
 | `DeletePublicAccessBlock` | L2 | ✔ | `s3:PutBucketPublicAccessBlock` | bucket:Update | none | control |
-| `GetBucketAbac` | L0 | — | `s3:GetBucketAbac` | — | none | control |
+| `GetBucketAbac` | L2 | ✔ | `s3:GetBucketAbac` | custom | none | control |
 | `GetBucketAccelerateConfiguration` | L2 | ✔ | `s3:GetAccelerateConfiguration` | bucket:Read | none | control |
 | `GetBucketAcl` | L2 | ✔ | `s3:GetBucketAcl` | bucket:Read | none | control |
 | `GetBucketAnalyticsConfiguration` | L2 | ✔ | `s3:GetAnalyticsConfiguration` | custom | none | control |
@@ -4176,7 +4176,7 @@ S3 — `mcle-svc-aws-s3` — spec `specs/aws/api/s3.json` (smithy, aws/api-model
 | `GetBucketLifecycleConfiguration` | L2 | ✔ | `s3:GetLifecycleConfiguration` | bucket:Read | none | control |
 | `GetBucketLocation` | L2 | ✔ | `s3:GetBucketLocation` | bucket:Read | none | control |
 | `GetBucketLogging` | L2 | ✔ | `s3:GetBucketLogging` | bucket:Read | none | control |
-| `GetBucketMetadataConfiguration` | L0 | — | `s3:GetBucketMetadataConfiguration` | — | none | control |
+| `GetBucketMetadataConfiguration` | L1 | ✔ | `s3:GetBucketMetadataTableConfiguration` | custom | none | control |
 | `GetBucketMetadataTableConfiguration` | L0 | — | `s3:GetBucketMetadataTableConfiguration` | — | none | control |
 | `GetBucketMetricsConfiguration` | L2 | ✔ | `s3:GetMetricsConfiguration` | custom | none | control |
 | `GetBucketNotificationConfiguration` | L2 | ✔ | `s3:GetBucketNotification` | bucket:Read | none | control |
@@ -4213,7 +4213,7 @@ S3 — `mcle-svc-aws-s3` — spec `specs/aws/api/s3.json` (smithy, aws/api-model
 | `ListObjects` | L2 | ✔ | `s3:ListBucket` | custom | none | data |
 | `ListObjectsV2` | L2 | ✔ | `s3:ListBucket` | custom | none | data |
 | `ListParts` | L2 | ✔ | `s3:ListMultipartUploadParts` | custom | none | data |
-| `PutBucketAbac` | L0 | — | `s3:PutBucketAbac` | — | none | control |
+| `PutBucketAbac` | L2 | ✔ | `s3:PutBucketAbac` | custom | none | control |
 | `PutBucketAccelerateConfiguration` | L2 | ✔ | `s3:PutAccelerateConfiguration` | bucket:Update | none | control |
 | `PutBucketAcl` | L2 | ✔ | `s3:PutBucketAcl` | bucket:Update | none | control |
 | `PutBucketAnalyticsConfiguration` | L2 | ✔ | `s3:PutAnalyticsConfiguration` | custom | none | control |
@@ -4244,9 +4244,9 @@ S3 — `mcle-svc-aws-s3` — spec `specs/aws/api/s3.json` (smithy, aws/api-model
 | `RenameObject` | L0 | — | `s3:RenameObject` | — | none | control |
 | `RestoreObject` | L0 | — | `s3:RestoreObject` | — | none | control |
 | `SelectObjectContent` | L0 | — | `s3:SelectObjectContent` | — | none | control |
-| `UpdateBucketMetadataAnnotationTableConfiguration` | L0 | — | `s3:UpdateBucketMetadataAnnotationTableConfiguration` | — | none | control |
-| `UpdateBucketMetadataInventoryTableConfiguration` | L0 | — | `s3:UpdateBucketMetadataInventoryTableConfiguration` | — | none | control |
-| `UpdateBucketMetadataJournalTableConfiguration` | L0 | — | `s3:UpdateBucketMetadataJournalTableConfiguration` | — | none | control |
+| `UpdateBucketMetadataAnnotationTableConfiguration` | L1 | ✔ | `s3:UpdateBucketMetadataAnnotationTableConfiguration` | custom | none | control |
+| `UpdateBucketMetadataInventoryTableConfiguration` | L1 | ✔ | `s3:UpdateBucketMetadataInventoryTableConfiguration` | custom | none | control |
+| `UpdateBucketMetadataJournalTableConfiguration` | L1 | ✔ | `s3:UpdateBucketMetadataJournalTableConfiguration` | custom | none | control |
 | `UpdateObjectEncryption` | L0 | — | `s3:UpdateObjectEncryption` | — | none | control |
 | `UploadPart` | L2 | ✔ | `s3:PutObject` | custom | none | data |
 | `UploadPartCopy` | L2 | ✔ | `s3:UploadPartCopy` | custom | none | data |

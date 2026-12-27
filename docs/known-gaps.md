@@ -12,7 +12,7 @@ This page cannot list everything that is missing:
 
 | Cloud | Services | Operations | L0 | L1 |
 |---|---|---|---|---|
-| AWS | 55 | 4408 | 2945 | 5 |
+| AWS | 55 | 4408 | 2937 | 11 |
 | Azure | 44 | 2253 | 1422 | 24 |
 | Google Cloud | 41 | 2932 | 2233 | 28 |
 | Oracle Cloud | 30 | 506 | 1 | 5 |
@@ -263,7 +263,14 @@ This page cannot list everything that is missing:
 
 ### S3 (`aws/s3`)
 
-**L0** (34): `CreateBucketMetadataConfiguration`, `CreateBucketMetadataTableConfiguration`, `CreateSession`, `DeleteBucketMetadataConfiguration`, `DeleteBucketMetadataTableConfiguration`, `DeleteObjectAnnotation`, `GetBucketAbac`, `GetBucketDefaultStorageClass`, `GetBucketMetadataConfiguration`, `GetBucketMetadataTableConfiguration`, `GetBucketPolicyStatus`, `GetObjectAcl`, `GetObjectAnnotation`, `GetObjectAttributes`, `GetObjectLegalHold`, `GetObjectRetention`, `GetObjectTorrent`, `GetPart`, `ListDirectoryBuckets`, `ListObjectAnnotations`, `PutBucketAbac`, `PutBucketDefaultStorageClass`, `PutObjectAcl`, `PutObjectAnnotation`, `PutObjectLegalHold`, `PutObjectRetention`, `RenameObject`, `RestoreObject`, `SelectObjectContent`, `UpdateBucketMetadataAnnotationTableConfiguration`, `UpdateBucketMetadataInventoryTableConfiguration`, `UpdateBucketMetadataJournalTableConfiguration`, `UpdateObjectEncryption`, `WriteGetObjectResponse`
+**L1** (6): `CreateBucketMetadataConfiguration`, `DeleteBucketMetadataConfiguration`, `GetBucketMetadataConfiguration`, `UpdateBucketMetadataAnnotationTableConfiguration`, `UpdateBucketMetadataInventoryTableConfiguration`, `UpdateBucketMetadataJournalTableConfiguration`
+
+**L0** (26): `CreateBucketMetadataTableConfiguration`, `CreateSession`, `DeleteBucketMetadataTableConfiguration`, `DeleteObjectAnnotation`, `GetBucketDefaultStorageClass`, `GetBucketMetadataTableConfiguration`, `GetBucketPolicyStatus`, `GetObjectAcl`, `GetObjectAnnotation`, `GetObjectAttributes`, `GetObjectLegalHold`, `GetObjectRetention`, `GetObjectTorrent`, `GetPart`, `ListDirectoryBuckets`, `ListObjectAnnotations`, `PutBucketDefaultStorageClass`, `PutObjectAcl`, `PutObjectAnnotation`, `PutObjectLegalHold`, `PutObjectRetention`, `RenameObject`, `RestoreObject`, `SelectObjectContent`, `UpdateObjectEncryption`, `WriteGetObjectResponse`
+
+**Known differences**
+
+- S3 Metadata configurations are stored and validated; no tables, journal or inventory rows are produced.
+- ABAC judges aws:ResourceTag and s3:BucketTag from the bucket's tags; object tags are not judged.
 
 ### S3 Control (`aws/s3control`)
 

@@ -20,6 +20,9 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
   the user still has keys, policies, groups or devices, as on AWS.
 - **DynamoDB global tables** (version 2019.11.21): `UpdateTable` adds and removes replicas, and a
   write in any region shows in all of them, with their streams. Terraform `replica` blocks work.
+- **Amazon S3** bucket ABAC (L2): when enabled, the bucket's tags count as `aws:ResourceTag` and
+  `s3:BucketTag`, and they are changed through S3 Control. Bucket metadata configurations (L1)
+  are stored and validated; no tables are produced.
 - **`mcle record` and `mcle parity check`**: record the calls a command makes to your real cloud
   account, with secrets and identifiers removed, and compare the emulator's answers with them.
   See [Recording a real cloud](docs/record-and-parity.md). No operation is L3 yet.

@@ -15,7 +15,7 @@ There is no single score. It would need weights for operations and services, and
 
 | Cloud | Services | Modelled | Functional | | SDK-tested | L3 | Terraform types |
 |---|---|---|---|---|---|---|---|
-| AWS | 55 | 4408 | 1458 | 33% | 1453 | 0 | 161 |
+| AWS | 55 | 4408 | 1460 | 33% | 1455 | 0 | 163 |
 | Azure | 44 | 2253 | 807 | 35% | 807 | 0 | 66 |
 | Google Cloud | 41 | 2932 | 671 | 22% | 663 | 0 | 64 |
 | Oracle Cloud | 30 | 506 | 500 | 98% | 500 | 0 | 60 |
@@ -78,7 +78,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | EventBridge Pipes | 10 | 10 | 100% | 10 | 1 |
 | RDS | 193 | 49 | 25% | 49 | 4 |
 | Route 53 | 83 | 10 | 12% | 10 | 2 |
-| S3 | 115 | 81 | 70% | 81 | 15 |
+| S3 | 115 | 83 | 72% | 83 | 17 |
 | S3 Control | 97 | 3 | 3% | 3 | 0 |
 | EventBridge Scheduler | 12 | 12 | 100% | 12 | 2 |
 | Secrets Manager | 26 | 15 | 57% | 15 | 3 |

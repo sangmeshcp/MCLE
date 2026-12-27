@@ -5,6 +5,7 @@ pub mod gen;
 
 mod acl;
 mod configs;
+mod metadata;
 mod notify;
 
 use base64::engine::general_purpose::STANDARD as B64;
@@ -436,7 +437,10 @@ impl ServiceFacade for S3 {
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
         let bucket_write = input.param("Key").is_none()
-            && (meta.name.starts_with("Put") || meta.name.starts_with("Delete"));
+            && ["Put", "Delete", "Create", "Update"]
+                .iter()
+                .any(|verb| meta.name.starts_with(verb))
+            && meta.name != "CreateBucket";
         let _guard = match bucket_write {
             true => Some(self.bucket_writes.lock().await),
             false => None,
@@ -513,6 +517,32 @@ impl ServiceFacade for S3 {
                 engine.replace(&ctx.sandbox, rec, body)?;
             }
             return Ok(out);
+        }
+        if metadata::handles(meta.name) {
+            let bucket = input.param("Bucket").unwrap_or_default().to_string();
+            let engine = self.generic.engine();
+            let rec = engine
+                .get(&ctx.sandbox, "bucket", &record_id(ctx, &bucket))
+                .ok_or_else(no_such_bucket)?;
+            let (account, region) = scope(ctx);
+            let (body, out) =
+                metadata::handle(meta.name, &input, &rec.body, (&account, &region, &bucket))?;
+            if let Some(body) = body {
+                engine.replace(&ctx.sandbox, rec, body)?;
+            }
+            return Ok(out);
+        }
+        if matches!(meta.name, "PutBucketTagging" | "DeleteBucketTagging") {
+            let id = record_id(ctx, input.param("Bucket").unwrap_or_default());
+            let rec = self.generic.engine().get(&ctx.sandbox, "bucket", &id);
+            if rec.is_some_and(|r| r.body["AbacStatus"] == "Enabled") {
+                return Err(err(
+                    ErrorKind::InvalidArgument,
+                    "InvalidRequest",
+                    "With ABAC enabled, bucket tags are changed with TagResource and UntagResource",
+                )
+                .with_status(400));
+            }
         }
         if meta.name == "PutBucketAcl" {
             let id = record_id(ctx, input.param("Bucket").unwrap_or_default());

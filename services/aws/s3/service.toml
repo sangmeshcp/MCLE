@@ -6,6 +6,10 @@ tier = "T0"
 engines = ["crud", "object"]
 owners = ["@mcle/aws"]
 facade = "custom"
+known_gaps = [
+    "S3 Metadata configurations are stored and validated; no tables, journal or inventory rows are produced.",
+    "ABAC judges aws:ResourceTag and s3:BucketTag from the bucket's tags; object tags are not judged.",
+]
 
 [service.api]
 source = "aws/api-models-aws@a9108237cbd60de04f78683a4b17bc8908a259d6"
@@ -552,3 +556,43 @@ level = "L2"
 iam_action = "s3:PutMetricsConfiguration"
 custom = true
 level = "L2"
+
+[ops.PutBucketAbac]
+iam_action = "s3:PutBucketAbac"
+custom = true
+level = "L2"
+
+[ops.GetBucketAbac]
+iam_action = "s3:GetBucketAbac"
+custom = true
+level = "L2"
+
+[ops.CreateBucketMetadataConfiguration]
+iam_action = "s3:CreateBucketMetadataTableConfiguration"
+custom = true
+level = "L1"
+
+[ops.GetBucketMetadataConfiguration]
+iam_action = "s3:GetBucketMetadataTableConfiguration"
+custom = true
+level = "L1"
+
+[ops.DeleteBucketMetadataConfiguration]
+iam_action = "s3:DeleteBucketMetadataTableConfiguration"
+custom = true
+level = "L1"
+
+[ops.UpdateBucketMetadataJournalTableConfiguration]
+iam_action = "s3:UpdateBucketMetadataJournalTableConfiguration"
+custom = true
+level = "L1"
+
+[ops.UpdateBucketMetadataInventoryTableConfiguration]
+iam_action = "s3:UpdateBucketMetadataInventoryTableConfiguration"
+custom = true
+level = "L1"
+
+[ops.UpdateBucketMetadataAnnotationTableConfiguration]
+iam_action = "s3:UpdateBucketMetadataAnnotationTableConfiguration"
+custom = true
+level = "L1"

@@ -164,6 +164,7 @@ fn known_key(key: &str) -> bool {
     .contains(&key.as_str())
         || key.starts_with("aws:principaltag/")
         || key.starts_with("aws:resourcetag/")
+        || key.starts_with("s3:buckettag/")
 }
 
 /// `None` when MCLE cannot judge the condition.
@@ -443,6 +444,21 @@ struct Target {
     tags: Vec<(String, String)>,
 }
 
+/// A bucket's tags, which count only while ABAC is enabled on it. They are kept as
+/// `PutBucketTagging` sent them (`TagSet.Tag`) or as a list (`TagSet`).
+fn bucket_abac_tags(bucket: &Value) -> Vec<(String, String)> {
+    if bucket["AbacStatus"] != "Enabled" {
+        return Vec::new();
+    }
+    let set = &bucket["Tagging"]["TagSet"];
+    match set.get("Tag").unwrap_or(set) {
+        one @ Value::Object(o) if o.contains_key("Key") => {
+            tag_pairs(Some(&Value::Array(vec![one.clone()])))
+        }
+        list => tag_pairs(Some(list)),
+    }
+}
+
 fn tag_pairs(v: Option<&Value>) -> Vec<(String, String)> {
     match v {
         Some(Value::Array(a)) => a
@@ -490,7 +506,7 @@ impl AwsEvaluator {
                             .as_ref()
                             .and_then(|b| b.get("Policy"))
                             .and_then(parse_doc),
-                        tags: tag_pairs(body.as_ref().and_then(|b| b.get("Tags"))),
+                        tags: body.as_ref().map(bucket_abac_tags).unwrap_or_default(),
                     });
                 }
                 "sqs" => {
@@ -907,6 +923,9 @@ impl AwsEvaluator {
             ctx.insert("aws:ResourceAccount".into(), t.account.clone());
             for (k, v) in &t.tags {
                 ctx.insert(format!("aws:ResourceTag/{k}"), v.clone());
+                if service == "s3" {
+                    ctx.insert(format!("s3:BucketTag/{k}"), v.clone());
+                }
             }
         }
 
