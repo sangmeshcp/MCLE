@@ -157,7 +157,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [Cloud Databases](#ibm-clouddatabases) | T0 | custom | 25 | 0 | 2 | 23 | 0 | 25/25 |
 | ibm | [Code Engine](#ibm-codeengine) | T0 | custom | 34 | 0 | 0 | 34 | 0 | 34/34 |
 | ibm | [Container Registry](#ibm-containerregistry) | T0 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
-| ibm | [Kubernetes Service](#ibm-containers) | T2 | custom | 7 | 0 | 7 | 0 | 0 | 7/7 |
+| ibm | [Kubernetes Service](#ibm-containers) | T2 | custom | 7 | 0 | 1 | 6 | 0 | 7/7 |
 | ibm | [Cloud Object Storage](#ibm-cos) | T0 | custom | 30 | 0 | 4 | 26 | 0 | 30/30 |
 | ibm | [Cloud Object Storage Resource Configuration](#ibm-cosconfig) | T0 | custom | 2 | 0 | 1 | 1 | 0 | 2/2 |
 | ibm | [DNS Services](#ibm-dnssvcs) | T0 | custom | 14 | 0 | 0 | 14 | 0 | 14/14 |
@@ -177,7 +177,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [User Management](#ibm-usermanagement) | T1 | custom | 2 | 0 | 2 | 0 | 0 | 2/2 |
 | ibm | [VPC Infrastructure](#ibm-vpc) | T1 | custom | 110 | 0 | 0 | 110 | 0 | 110/110 |
 | ibm | [VPC Instance Metadata (instance identity)](#ibm-vpcmetadata) | T0 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
-| ibm | [watsonx.ai (inference)](#ibm-watsonx) | T1 | custom | 7 | 0 | 7 | 0 | 0 | 7/7 |
+| ibm | [watsonx.ai (inference)](#ibm-watsonx) | T1 | custom | 8 | 0 | 0 | 8 | 0 | 8/8 |
 | oci | [API Gateway](#oci-apigateway) | T1 | custom | 13 | 0 | 0 | 13 | 0 | 13/13 |
 | oci | [Artifacts and Container Registry](#oci-artifacts) | T0 | custom | 9 | 0 | 1 | 8 | 0 | 9/9 |
 | oci | [Auth Service (X.509 federation)](#oci-auth) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
@@ -10990,13 +10990,13 @@ Kubernetes Service — `mcle-svc-ibm-containers` — spec `specs/ibm/api/contain
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `create_cluster` | L1 | ✔ | `containers-kubernetes.cluster.create` | custom | none | control |
-| `get_cluster` | L1 | ✔ | `containers-kubernetes.cluster.read` | custom | none | control |
-| `get_kubeconfig` | L1 | ✔ | `containers-kubernetes.cluster.operate` | custom | none | control |
+| `create_cluster` | L2 | ✔ | `containers-kubernetes.cluster.create` | custom | none | control |
+| `get_cluster` | L2 | ✔ | `containers-kubernetes.cluster.read` | custom | none | control |
+| `get_kubeconfig` | L2 | ✔ | `containers-kubernetes.cluster.operate` | custom | none | control |
 | `get_rbac_status` | L1 | ✔ | `containers-kubernetes.cluster.read` | custom | none | control |
-| `get_vpc_cluster` | L1 | ✔ | `containers-kubernetes.cluster.read` | custom | none | control |
-| `list_clusters` | L1 | ✔ | `containers-kubernetes.cluster.read` | custom | none | control |
-| `remove_cluster` | L1 | ✔ | `containers-kubernetes.cluster.delete` | custom | none | control |
+| `get_vpc_cluster` | L2 | ✔ | `containers-kubernetes.cluster.read` | custom | none | control |
+| `list_clusters` | L2 | ✔ | `containers-kubernetes.cluster.read` | custom | none | control |
+| `remove_cluster` | L2 | ✔ | `containers-kubernetes.cluster.delete` | custom | none | control |
 
 ### ibm-cos
 
@@ -11435,13 +11435,14 @@ watsonx.ai (inference) — `mcle-svc-ibm-watsonx` — spec `specs/ibm/api/watson
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `get_space` | L1 | ✔ | `pm-20.space.read` | custom | none | data |
-| `list_foundation_model_specs` | L1 | ✔ | `none:unauthenticated` | custom | none | data |
-| `text_chat` | L1 | ✔ | `pm-20.text.chat` | custom | none | data |
-| `text_chat_stream` | L1 | ✔ | `pm-20.text.chat` | custom | none | data |
-| `text_embeddings` | L1 | ✔ | `pm-20.text.embed` | custom | none | data |
-| `text_generation` | L1 | ✔ | `pm-20.text.generate` | custom | none | data |
-| `text_generation_stream` | L1 | ✔ | `pm-20.text.generate` | custom | none | data |
+| `get_project` | L2 | ✔ | `pm-20.project.read` | custom | none | data |
+| `get_space` | L2 | ✔ | `pm-20.space.read` | custom | none | data |
+| `list_foundation_model_specs` | L2 | ✔ | `none:unauthenticated` | custom | none | data |
+| `text_chat` | L2 | ✔ | `pm-20.text.chat` | custom | none | data |
+| `text_chat_stream` | L2 | ✔ | `pm-20.text.chat` | custom | none | data |
+| `text_embeddings` | L2 | ✔ | `pm-20.text.embed` | custom | none | data |
+| `text_generation` | L2 | ✔ | `pm-20.text.generate` | custom | none | data |
+| `text_generation_stream` | L2 | ✔ | `pm-20.text.generate` | custom | none | data |
 
 ### oci-apigateway
 

@@ -141,21 +141,32 @@ GENERIC. Under `--iam enforce`, compartment policies on `generative-ai-chat`,
 
 ## IBM watsonx.ai
 
-Chat, text generation (both with and without streaming), embeddings and the foundation model
-list, at L1: tested over HTTP, not yet in CI with the official client. The `ibm-watsonx-ai` client only knows IBM's own hosts and Cloud Pak for Data, so point it
-at MCLE as the latter, over HTTPS with MCLE's certificate authority (`/_mcle/ca.pem`) and a
-deployment space:
+Chat and text generation (both with and without streaming), embeddings, the foundation model list
+and the space and project lookups, tested with `ibm-watsonx-ai`. The client keeps its IBM Cloud
+URL. It needs a proxy that sends IBM Cloud hosts to MCLE, which [`mcle tf`](../terraform.md)
+provides to whatever program it is told to run:
 
-```python
-credentials = Credentials(url="https://localhost:4700", token=token, instance_id="openshift",
-                          version="5.1", verify="mcle-ca.pem")
-api = APIClient(credentials, space_id="my-space")
+```sh
+mcle tf --terraform python3 -- app.py
 ```
 
-Under `--iam enforce` the calls need `pm-20.text.chat`, `.generate` or `.embed` (the `Writer`
-role has them). A policy picks a project by `serviceInstance`, or a space by `resourceType`
-`space` and `resource`. Context-based restrictions on `pm-20` apply. The action names are
-MCLE's own.
+```python
+credentials = Credentials(url="https://us-south.ml.cloud.ibm.com", api_key=os.environ["IC_API_KEY"])
+model = ModelInference(model_id="ibm/granite-3-8b-instruct", credentials=credentials, space_id="my-space")
+model.chat(messages=[{"role": "user", "content": "hello"}])
+```
+
+`mcle tf` also sets the certificate variables, and keeps state in `.mcle/state.json`. Requests to
+hosts that are not a cloud's still go to the internet. Scripted rules are at
+`$MCLE_ENDPOINT/_mcle/ai/rules`.
+
+The client caps `ibm-cos-sdk` below 2.15, so it cannot be installed beside a newer COS client.
+
+Any space or project ID is accepted. Under `--iam enforce` the model calls need `pm-20.text.chat`,
+`.generate` or `.embed` (the `Writer` role has them), and the lookup the client makes first needs
+`pm-20.space.read` or `pm-20.project.read` (`Viewer` has them). A policy picks a project by
+`serviceInstance`, or a space by `resourceType` `space` and `resource`. Context-based
+restrictions on `pm-20` apply. The action names are MCLE's own.
 
 ## What is not emulated
 

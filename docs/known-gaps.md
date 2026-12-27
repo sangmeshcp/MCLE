@@ -16,7 +16,7 @@ This page cannot list everything that is missing:
 | Azure | 44 | 2253 | 1422 | 24 |
 | Google Cloud | 41 | 2932 | 2233 | 28 |
 | Oracle Cloud | 30 | 506 | 1 | 5 |
-| IBM Cloud | 28 | 457 | 0 | 44 |
+| IBM Cloud | 28 | 458 | 0 | 31 |
 
 ## AWS
 
@@ -875,13 +875,16 @@ This page cannot list everything that is missing:
 
 ### Kubernetes Service (`ibm/containers`)
 
-**L1** (7): `create_cluster`, `get_cluster`, `get_kubeconfig`, `get_rbac_status`, `get_vpc_cluster`, `list_clusters`, `remove_cluster`
+**L1** (1): `get_rbac_status`
 
 **Known differences**
 
 - With `--kubernetes`, clusters run k3s 1.37 whatever version was asked for, without node pools of their own, and their contents are not kept across state export and import
 - No worker pools, add-ons, ALBs or classic clusters; IBM's OIDC auth provider is not emulated, so a kubeconfig without `admin` holds the caller's IAM token, which expires
 - Without `--kubernetes`, clusters are records and `applyRBACAndGetKubeconfig` returns 501
+- The classic list, `GET /v1/clusters` (`GetClusters` in IBM's Go client), is not served; `/v2/vpc/getClusters` is
+- `getClusters` returns every cluster: its `location` and `provider` filters and the resource group header are ignored
+- `getRBACStatus` is L1: IBM's client has no call for it
 
 ### Cloud Object Storage (`ibm/cos`)
 
@@ -913,13 +916,11 @@ This page cannot list everything that is missing:
 
 ### watsonx.ai (inference) (`ibm/watsonx`)
 
-**L1** (7): `get_space`, `list_foundation_model_specs`, `text_chat`, `text_chat_stream`, `text_embeddings`, `text_generation`, `text_generation_stream`
-
 **Known differences**
 
 - No model runs: without `MCLE_AI_URL` or a scripted rule the answer is a stub that depends only on the request, so nothing about model quality or behaviour can be tested
 - Token counts are estimates from the length of the text
 - Streams are built in full before the first byte is sent, so their timing is not incremental
 - Only chat, text generation, embeddings and a static model list; no deployments, prompt templates, tuning, reranking, moderations or project management
-- Any project or space ID is accepted; IAM judges a project as the service instance
-- L1: the `ibm-watsonx-ai` client caps `ibm-cos-sdk` below the version MCLE's COS tests require, so it is not part of the SDK test suite
+- Any project or space ID is accepted and looks the same; neither is a record that can be created, listed or deleted. IAM judges a project as the service instance
+- A space or project reports no compute instance, so client calls that need one are not served

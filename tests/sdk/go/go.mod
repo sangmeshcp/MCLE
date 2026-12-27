@@ -4,6 +4,7 @@ module github.com/sangmeshcp/MCLE/tests/sdk/go
 go 1.26.6
 
 require (
+	github.com/IBM-Cloud/container-services-go-sdk v0.0.0-20250409011111-61af13302654
 	github.com/IBM/appconfiguration-go-admin-sdk v0.10.0
 	github.com/IBM/cloud-databases-go-sdk v0.8.3
 	github.com/IBM/go-sdk-core/v5 v5.25.4

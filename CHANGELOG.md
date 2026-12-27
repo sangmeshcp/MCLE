@@ -7,6 +7,16 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ## [Unreleased]
 
+### IBM Cloud: Kubernetes Service and watsonx.ai
+
+- `ibm/containers` is L2, tested with IBM's Go client, except `getRBACStatus`. A cluster now
+  reports `lifecycle` without `--kubernetes`; the v2 clients read the master's state from it.
+- `ibm/watsonx` is L2, tested with `ibm-watsonx-ai` on its ordinary IBM Cloud URL. It has a
+  requirements file and CI job of its own.
+- watsonx: project lookup (`GET /v2/projects/{id}`), and both lookups on the
+  `dataplatform.cloud.ibm.com` host. A space no longer reports an empty `compute` list, which the
+  client could not read.
+
 ### Changed
 
 - `iam:ListPolicies` returns AWS managed policies too, as AWS does; pass `Scope=Local` for your own.

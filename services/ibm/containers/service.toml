@@ -10,6 +10,9 @@ known_gaps = [
   "With `--kubernetes`, clusters run k3s 1.37 whatever version was asked for, without node pools of their own, and their contents are not kept across state export and import",
   "No worker pools, add-ons, ALBs or classic clusters; IBM's OIDC auth provider is not emulated, so a kubeconfig without `admin` holds the caller's IAM token, which expires",
   "Without `--kubernetes`, clusters are records and `applyRBACAndGetKubeconfig` returns 501",
+  "The classic list, `GET /v1/clusters` (`GetClusters` in IBM's Go client), is not served; `/v2/vpc/getClusters` is",
+  "`getClusters` returns every cluster: its `location` and `provider` filters and the resource group header are ignored",
+  "`getRBACStatus` is L1: IBM's client has no call for it",
 ]
 protocol = "ibmRest"
 signing_name = "containers"
@@ -25,25 +28,31 @@ level = "L1"
 plane = "control"
 
 [ops.create_cluster]
+level = "L2"
 resource = "body:name"
 custom = true
 
 [ops.get_cluster]
+level = "L2"
 resource = "query:cluster"
 custom = true
 
 [ops.get_vpc_cluster]
+level = "L2"
 resource = "query:cluster"
 custom = true
 
 [ops.list_clusters]
+level = "L2"
 custom = true
 
 [ops.remove_cluster]
+level = "L2"
 resource = "path:idOrName"
 custom = true
 
 [ops.get_kubeconfig]
+level = "L2"
 resource = "body:cluster"
 custom = true
 

@@ -53,6 +53,21 @@ jobs:
       - run: pip install -r tests/sdk/requirements.txt
       - run: pytest tests/sdk -q
 
+  # IBM's watsonx.ai client, apart from `sdk`: it cannot be installed beside the COS client that
+  # the main suite tests.
+  sdk-watsonx:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: cargo build -p mcle-cli
+      - run: pip install -r tests/sdk/requirements-watsonx.txt
+      - run: pytest tests/sdk/watsonx_client.py -q
+
   # The programs under examples/, each under `mcle run --strict=L2`.
   examples:
     runs-on: ubuntu-latest

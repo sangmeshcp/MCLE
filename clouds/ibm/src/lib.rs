@@ -101,7 +101,7 @@ pub fn api_host(head: &RequestHead) -> Option<&str> {
             "cos"
         });
     }
-    host.split('.').find(|l| {
+    let label = host.split('.').find(|l| {
         // `tags.` is Global Tagging's host prefix, `ingest`/`ingress` are those of the
         // Monitoring and Logs ingestion endpoints (`prws` of Monitoring's remote write).
         !matches!(
@@ -109,7 +109,12 @@ pub fn api_host(head: &RequestHead) -> Option<&str> {
             "api" | "private" | "direct" | "public" | "tags" | "ingest" | "ingress" | "prws"
         ) && !is_region(l)
             && !(l.len() == 36 && l.matches('-').count() == 4)
-    })
+    });
+    // watsonx clients look their space or project up on the data platform's host.
+    match label {
+        Some("dataplatform" | "dai") => Some("ml"),
+        l => l,
+    }
 }
 
 fn head_is_function(head: &RequestHead) -> bool {
