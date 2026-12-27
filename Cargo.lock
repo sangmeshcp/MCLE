@@ -4499,6 +4499,7 @@ dependencies = [
  "mcle-engine-crud",
  "mcle-sdk",
  "mcle-testkit",
+ "mcle-wire-kafka",
  "serde",
  "serde_json",
  "tokio",
