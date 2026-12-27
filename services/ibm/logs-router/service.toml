@@ -1,0 +1,43 @@
+[service]
+cloud = "ibm"
+name = "logs-router"
+display = "Logs Routing"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/ibm"]
+facade = "custom"
+protocol = "ibmRest"
+signing_name = "logs-router"
+known_gaps = [
+    "Only v3 targets: no routes, settings, destination queries or migration, and no v1 tenants",
+    "No logs are routed: a target is a record, and its `write_status` is always `success`",
+    "The destination must be an IBM Cloud Logs CRN; it is not checked to exist, and no service authorization is required",
+]
+
+[service.api]
+source = "MCLE-authored excerpt (IBM Cloud Logs Routing API v3)"
+format = "openapi"
+spec = "specs/ibm/api/logs-router.json"
+version = "3.0.0"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[ops.list_targets]
+custom = true
+
+[ops.create_target]
+custom = true
+
+[ops.get_target]
+custom = true
+resource = "path:id"
+
+[ops.update_target]
+custom = true
+resource = "path:id"
+
+[ops.delete_target]
+custom = true
+resource = "path:id"

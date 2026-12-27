@@ -19,7 +19,7 @@ There is no single score. It would need weights for operations and services, and
 | Azure | 44 | 2253 | 807 | 35% | 807 | 0 | 66 |
 | Google Cloud | 41 | 2934 | 672 | 22% | 671 | 0 | 64 |
 | Oracle Cloud | 30 | 506 | 500 | 98% | 500 | 0 | 60 |
-| IBM Cloud | 29 | 485 | 450 | 92% | 450 | 0 | 58 |
+| IBM Cloud | 30 | 490 | 450 | 91% | 450 | 0 | 59 |
 
 ## Speed and size
 
@@ -246,6 +246,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | IAM Policy Management | 11 | 10 | 90% | 10 | 5 |
 | Key Protect | 11 | 11 | 100% | 11 | 2 |
 | Cloud Logs (ingestion and query) | 2 | 0 | 0% | 0 | 0 |
+| Logs Routing | 5 | 0 | 0% | 0 | 1 |
 | Cloud Monitoring (Prometheus remote write and query API) | 8 | 0 | 0% | 0 | 0 |
 | Resource Controller | 14 | 14 | 100% | 14 | 18 |
 | Resource Manager | 7 | 7 | 100% | 7 | 19 |

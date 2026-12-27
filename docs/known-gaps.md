@@ -16,7 +16,7 @@ This page cannot list everything that is missing:
 | Azure | 44 | 2253 | 1422 | 24 |
 | Google Cloud | 41 | 2934 | 2233 | 29 |
 | Oracle Cloud | 30 | 506 | 1 | 5 |
-| IBM Cloud | 29 | 485 | 0 | 35 |
+| IBM Cloud | 30 | 490 | 0 | 40 |
 
 ## AWS
 
@@ -920,6 +920,16 @@ This page cannot list everything that is missing:
 ### Cloud Logs (ingestion and query) (`ibm/logs`)
 
 **L1** (2): `IngestSingles`, `Query`
+
+### Logs Routing (`ibm/logs-router`)
+
+**L1** (5): `create_target`, `delete_target`, `get_target`, `list_targets`, `update_target`
+
+**Known differences**
+
+- Only v3 targets: no routes, settings, destination queries or migration, and no v1 tenants
+- No logs are routed: a target is a record, and its `write_status` is always `success`
+- The destination must be an IBM Cloud Logs CRN; it is not checked to exist, and no service authorization is required
 
 ### Cloud Monitoring (Prometheus remote write and query API) (`ibm/monitoring`)
 

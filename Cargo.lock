@@ -1388,6 +1388,7 @@ dependencies = [
  "mcle-svc-ibm-iampolicymanagement",
  "mcle-svc-ibm-kms",
  "mcle-svc-ibm-logs",
+ "mcle-svc-ibm-logs-router",
  "mcle-svc-ibm-monitoring",
  "mcle-svc-ibm-resourcecontroller",
  "mcle-svc-ibm-resourcemanager",
@@ -4487,6 +4488,19 @@ dependencies = [
  "serde",
  "serde_json",
  "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-ibm-logs-router"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-ibm",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
  "tokio",
 ]
 

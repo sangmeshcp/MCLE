@@ -172,6 +172,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("ibm", "iampolicymanagement", "ibm-iampolicymanagement"),
     ("ibm", "kms", "ibm-kms"),
     ("ibm", "logs", "ibm-logs"),
+    ("ibm", "logs-router", "ibm-logs-router"),
     ("ibm", "monitoring", "ibm-monitoring"),
     ("ibm", "resourcecontroller", "ibm-resourcecontroller"),
     ("ibm", "resourcemanager", "ibm-resourcemanager"),
@@ -679,6 +680,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         p.services.push(mcle_svc_ibm_kms::facade(host, &*adapter));
         #[cfg(feature = "ibm-logs")]
         p.services.push(mcle_svc_ibm_logs::facade(host, &*adapter));
+        #[cfg(feature = "ibm-logs-router")]
+        p.services
+            .push(mcle_svc_ibm_logs_router::facade(host, &*adapter));
         #[cfg(feature = "ibm-monitoring")]
         p.services
             .push(mcle_svc_ibm_monitoring::facade(host, &*adapter));

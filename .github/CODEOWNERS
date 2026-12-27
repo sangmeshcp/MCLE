@@ -164,6 +164,7 @@
 /services/ibm/iampolicymanagement/ @mcle/ibm
 /services/ibm/kms/ @mcle/ibm
 /services/ibm/logs/ @mcle/ibm
+/services/ibm/logs-router/ @mcle/ibm
 /services/ibm/monitoring/ @mcle/ibm
 /services/ibm/resourcecontroller/ @mcle/ibm
 /services/ibm/resourcemanager/ @mcle/ibm

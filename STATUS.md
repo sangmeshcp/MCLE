@@ -170,6 +170,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [IAM Policy Management](#ibm-iampolicymanagement) | T0 | custom | 11 | 0 | 1 | 10 | 0 | 11/11 |
 | ibm | [Key Protect](#ibm-kms) | T0 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
 | ibm | [Cloud Logs (ingestion and query)](#ibm-logs) | T0 | custom | 2 | 0 | 2 | 0 | 0 | 2/2 |
+| ibm | [Logs Routing](#ibm-logs-router) | T1 | custom | 5 | 0 | 5 | 0 | 0 | 5/5 |
 | ibm | [Cloud Monitoring (Prometheus remote write and query API)](#ibm-monitoring) | T0 | custom | 8 | 0 | 8 | 0 | 0 | 8/8 |
 | ibm | [Resource Controller](#ibm-resourcecontroller) | T0 | custom | 14 | 0 | 0 | 14 | 0 | 14/14 |
 | ibm | [Resource Manager](#ibm-resourcemanager) | T1 | custom | 7 | 0 | 0 | 7 | 0 | 7/7 |
@@ -11236,6 +11237,18 @@ Cloud Logs (ingestion and query) — `mcle-svc-ibm-logs` — spec `specs/ibm/api
 |---|---|---|---|---|---|---|
 | `IngestSingles` | L1 | ✔ | `logs.logs-data.write` | custom | none | data |
 | `Query` | L1 | ✔ | `logs.logs-data.read` | custom | none | data |
+
+### ibm-logs-router
+
+Logs Routing — `mcle-svc-ibm-logs-router` — spec `specs/ibm/api/logs-router.json` (openapi, MCLE-authored excerpt (IBM Cloud Logs Routing API v3) @ 3.0.0), protocol `ibmRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `create_target` | L1 | ✔ | `logs-router.target.create` | custom | none | control |
+| `delete_target` | L1 | ✔ | `logs-router.target.delete` | custom | none | control |
+| `get_target` | L1 | ✔ | `logs-router.target.read` | custom | none | control |
+| `list_targets` | L1 | ✔ | `logs-router.target.list` | custom | none | control |
+| `update_target` | L1 | ✔ | `logs-router.target.update` | custom | none | control |
 
 ### ibm-monitoring
 

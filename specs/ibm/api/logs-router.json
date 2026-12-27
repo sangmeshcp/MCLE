@@ -1,0 +1,34 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "IBM Cloud Logs Routing API v3 (excerpt)",
+  "version": "3.0.0"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: IBM publishes no redistributable OpenAPI. Operation ids, paths and fields follow cloud.ibm.com/apidocs/logs-router and the IBM SDK (platform-services-go-sdk logsrouterv3) used by the Terraform provider. IAM action names are not confirmed against IBM's role catalog.",
+ "paths": {
+  "/v3/targets": {
+   "get": {
+    "operationId": "list_targets",
+    "x-mcle-iam-action": "logs-router.target.list"
+   },
+   "post": {
+    "operationId": "create_target",
+    "x-mcle-iam-action": "logs-router.target.create"
+   }
+  },
+  "/v3/targets/{id}": {
+   "get": {
+    "operationId": "get_target",
+    "x-mcle-iam-action": "logs-router.target.read"
+   },
+   "patch": {
+    "operationId": "update_target",
+    "x-mcle-iam-action": "logs-router.target.update"
+   },
+   "delete": {
+    "operationId": "delete_target",
+    "x-mcle-iam-action": "logs-router.target.delete"
+   }
+  }
+ }
+}

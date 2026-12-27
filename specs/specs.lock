@@ -3098,3 +3098,11 @@ format = "openapi"
 ref = "UNPINNED"
 license = "IBM docs terms (not redistributable)"
 status = "excerpt"
+
+[[spec]]
+path = "specs/ibm/api/logs-router.json"
+source = "https://cloud.ibm.com/apidocs/logs-router (verified against, no OpenAPI published)"
+format = "openapi"
+ref = "UNPINNED"
+license = "IBM docs terms (not redistributable)"
+status = "excerpt"
