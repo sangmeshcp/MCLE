@@ -83,8 +83,9 @@ fn text(r: &Recording) -> String {
 }
 
 fn assert_clean(recording: &str) {
-    for secret in [AKID, SIGNATURE, SESSION, PASSWORD, RANDOM, "123456789012"] {
-        assert!(!recording.contains(secret), "{secret} in {recording}");
+    let private = [AKID, SIGNATURE, SESSION, PASSWORD, RANDOM, "123456789012"];
+    for (i, value) in private.into_iter().enumerate() {
+        assert!(!recording.contains(value), "number {i} in {recording}");
     }
 }
 
@@ -234,6 +235,8 @@ fn a_secret_in_another_encoding_is_replaced() {
     for copy in [
         "Y29ycmVjdCBob3JzZS9iYXR0ZXJ5",
         "correct%20horse%2Fbattery",
+        "correct%20horse%2fbattery",
+        "correct%2520horse%252Fbattery",
         "see correct horse/battery",
     ] {
         let exchanges = [sqs(
@@ -435,7 +438,7 @@ fn azure_secret_values_and_vault_names() {
     assert_eq!(e.request["body"]["value"], "<secret>");
     assert_eq!(e.response["value"], "<secret>");
     assert_eq!(e.response["id"], "<endpoint>/secrets/parity-r1/<id:1>");
-    assert_eq!(e.response["attributes"]["created"], "<time>");
+    assert_eq!(e.response["attributes"]["created"], "<epoch>");
 }
 
 #[test]
@@ -569,4 +572,140 @@ fn files_are_private_and_refused_whole() {
     assert_eq!(read.unwrap().entries.len(), 1);
     std::fs::remove_file(&path).unwrap();
     std::fs::remove_dir(&dir).unwrap();
+}
+
+#[test]
+fn text_before_an_email_address_may_be_anything() {
+    let request = r#"{"QueueUrl":"q","MessageBody":"—alice@example.com, é bob@example.com"}"#;
+    let r = record("aws", TIME, &[sqs("SendMessage", request, 200, "{}")]);
+    assert_eq!(
+        r.fixture.entries[0].request["MessageBody"],
+        "—<email:1>, é <email:2>"
+    );
+}
+
+#[test]
+fn identifiers_in_echoed_map_keys_are_replaced() {
+    let tags = r#""123456789012":"a","alice@example.com":"b","team":"c""#;
+    let exchanges = [
+        sqs(
+            "CreateQueue",
+            &format!(r#"{{"QueueName":"q","tags":{{{tags}}}}}"#),
+            200,
+            "{}",
+        ),
+        sqs(
+            "ListQueueTags",
+            r#"{"QueueUrl":"q"}"#,
+            200,
+            &format!(r#"{{"Tags":{{{tags}}}}}"#),
+        ),
+    ];
+    let r = record("aws", TIME, &exchanges);
+    let out = text(&r);
+    assert!(
+        !out.contains("123456789012") && !out.contains("alice"),
+        "{out}"
+    );
+    assert_eq!(r.fixture.entries[1].response["Tags"]["team"], "c");
+}
+
+#[test]
+fn cookies_and_calls_that_are_not_kept_still_say_what_is_secret() {
+    let request = r#"{"QueueName":"q","tags":{"a":"abc123","b":"bluebird","c":"tulip9","d":"/"}}"#;
+    let mut kept = sqs("CreateQueue", request, 200, "{}");
+    kept.request
+        .headers
+        .push(("cookie".into(), "session=abc123".into()));
+    let mut challenge = sqs("ListQueues", "{}", 401, "{}");
+    challenge.response.headers.extend([
+        ("www-authenticate".into(), "Bearer".into()),
+        ("set-cookie".into(), "s=bluebird; Path=/".into()),
+    ]);
+    let mut unreadable = sqs(
+        "CreateQueue",
+        r#"{"QueueName":"r","tags":{"password":"tulip9"}}"#,
+        200,
+        "",
+    );
+    unreadable.response.unreadable = true;
+    let r = record("aws", TIME, &[kept, challenge, unreadable]);
+    assert_eq!((r.fixture.entries.len(), r.skipped), (1, 1));
+    let tags = &r.fixture.entries[0].request["tags"];
+    assert_eq!((&tags["a"], &tags["b"], &tags["c"]), {
+        let s = &serde_json::Value::from("<secret>");
+        (&s.clone(), &s.clone(), &s.clone())
+    });
+    assert_eq!(tags["d"], "/");
+}
+
+#[test]
+fn issuer_passwords_are_secret_and_lists_are_compared() {
+    let host = "real-vault.vault.azure.net";
+    let exchanges = [
+        call(
+            host,
+            "PUT",
+            "/certificates/issuers/i?api-version=7.5",
+            (
+                &[],
+                r#"{"provider":"Test","credentials":{"account_id":"a","pwd":"bluebird"}}"#,
+            ),
+            (200, &[], "{}"),
+        ),
+        call(
+            host,
+            "GET",
+            "/secrets?api-version=7.5",
+            (&[], ""),
+            (
+                200,
+                &[],
+                r#"{"value":[{"id":"https://real-vault.vault.azure.net/secrets/s","attributes":{"enabled":true,"exp":1800000000}}]}"#,
+            ),
+        ),
+    ];
+    let r = record("azure", TIME, &exchanges);
+    let out = text(&r);
+    assert!(
+        !out.contains("bluebird") && !out.contains("real-vault"),
+        "{out}"
+    );
+    let item = &r.fixture.entries[1].response["value"][0]["attributes"];
+    assert_eq!(
+        (&item["enabled"], &item["exp"]),
+        (&true.into(), &"<epoch>".into())
+    );
+}
+
+#[test]
+fn checksums_of_secrets_are_not_kept() {
+    let base = "/v1/projects/p/secrets/s";
+    let exchanges = [
+        call(
+            "secretmanager.googleapis.com",
+            "POST",
+            &format!("{base}:addVersion"),
+            (
+                &[],
+                r#"{"payload":{"data":"Ymx1ZWJpcmQ=","dataCrc32c":"638834786"}}"#,
+            ),
+            (200, &[], "{}"),
+        ),
+        call(
+            "secretmanager.googleapis.com",
+            "GET",
+            &format!("{base}/versions/1:access"),
+            (&[], ""),
+            (
+                200,
+                &[],
+                r#"{"payload":{"data":"Ymx1ZWJpcmQ=","dataCrc32c":"1638834786"}}"#,
+            ),
+        ),
+    ];
+    let r = record("gcp", TIME, &exchanges);
+    assert!(!text(&r).contains("638834786"), "{}", text(&r));
+    let sent = &r.fixture.entries[0].request["body"]["payload"];
+    assert_eq!(sent, &serde_json::json!({"data": "<secret>"}));
 }

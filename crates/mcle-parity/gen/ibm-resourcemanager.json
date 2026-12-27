@@ -2,9 +2,7 @@
 "ops":{
 "create_resource_group":{"in":"create_resource_group.input","out":"ResourceGroupCreated","routes":[{"method":"POST","path":"/v2/resource_groups","query":[]}]},
 "delete_resource_group":{"routes":[{"method":"DELETE","path":"/v2/resource_groups/{id}","query":[]}]},
-"get_quota_definition":{"routes":[{"method":"GET","path":"/v2/quota_definitions/{id}","query":[]}]},
 "get_resource_group":{"out":"ResourceGroup","routes":[{"method":"GET","path":"/v2/resource_groups/{id}","query":[]}]},
-"list_quota_definitions":{"routes":[{"method":"GET","path":"/v2/quota_definitions","query":[]}]},
 "list_resource_groups":{"in":"list_resource_groups.input","out":"ResourceGroups","routes":[{"method":"GET","path":"/v2/resource_groups","query":[]}]},
 "update_resource_group":{"in":"update_resource_group.input","out":"ResourceGroup","routes":[{"method":"PATCH","path":"/v2/resource_groups/{id}","query":[]}]}
 },
@@ -18,6 +16,6 @@
 "[document]":{"member":"document","type":"list"},
 "[string]":{"member":"string","type":"list"},
 "create_resource_group.input":{"members":{"body":{"in":"payload","shape":"ResourceGroupPrototype"}},"type":"struct"},
-"list_resource_groups.input":{"members":{"account_id":{"in":"query","shape":"string"},"name":{"in":"query","shape":"string"}},"type":"struct"},
+"list_resource_groups.input":{"members":{"account_id":{"in":"query","shape":"string"},"default":{"in":"query","shape":"bool"},"name":{"in":"query","shape":"string"}},"type":"struct"},
 "update_resource_group.input":{"members":{"body":{"in":"payload","shape":"ResourceGroupUpdate"}},"type":"struct"}
 }}

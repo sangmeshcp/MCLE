@@ -1,15 +1,9 @@
 {"cloud":"oci","hosts":["notification.{region}.oraclecloud.com","notification.{region}.oci.oraclecloud.com"],"protocol":"restJson1","service":"ons","signing":"","target_prefix":null,"version":"20181201",
 "ops":{
-"CreateSubscription":{"routes":[{"method":"POST","path":"/20181201/subscriptions","query":[]}]},
 "CreateTopic":{"in":"CreateTopic.input","out":"Topic","routes":[{"method":"POST","path":"/20181201/topics","query":[]}]},
-"DeleteSubscription":{"routes":[{"method":"DELETE","path":"/20181201/subscriptions/{subscriptionId}","query":[]}]},
 "DeleteTopic":{"routes":[{"method":"DELETE","path":"/20181201/topics/{topicId}","query":[]}]},
-"GetSubscription":{"routes":[{"method":"GET","path":"/20181201/subscriptions/{subscriptionId}","query":[]}]},
 "GetTopic":{"out":"Topic","routes":[{"method":"GET","path":"/20181201/topics/{topicId}","query":[]}]},
-"ListSubscriptions":{"routes":[{"method":"GET","path":"/20181201/subscriptions","query":[]}]},
 "ListTopics":{"in":"ListTopics.input","out":"[Topic]","routes":[{"method":"GET","path":"/20181201/topics","query":[]}]},
-"PublishMessage":{"routes":[{"method":"POST","path":"/20181201/topics/{topicId}/messages","query":[]}]},
-"UpdateSubscription":{"routes":[{"method":"PUT","path":"/20181201/subscriptions/{subscriptionId}","query":[]}]},
 "UpdateTopic":{"in":"UpdateTopic.input","out":"Topic","routes":[{"method":"PUT","path":"/20181201/topics/{topicId}","query":[]}]}
 },
 "shapes":{

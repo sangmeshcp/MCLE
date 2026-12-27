@@ -100,7 +100,7 @@ def environment(cloud):
     env.update(HTTPS_PROXY=proxy.url, https_proxy=proxy.url, SSL_CERT_FILE=ca, NO_PROXY="",
                no_proxy="", AWS_ACCESS_KEY_ID=ACCESS_KEY, AWS_SECRET_ACCESS_KEY=SECRET_KEY,
                AWS_REGION="us-east-1", AWS_CONFIG_FILE=os.devnull,
-               AWS_SHARED_CREDENTIALS_FILE=os.devnull)
+               AWS_SHARED_CREDENTIALS_FILE=os.devnull, NETRC=os.devnull)
     return env
 
 
