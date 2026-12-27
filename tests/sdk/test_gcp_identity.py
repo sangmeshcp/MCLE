@@ -2,6 +2,8 @@
 # verifies(L2): gcp/metadata: ping, projectId, serviceAccountEmail, serviceAccountToken, serviceAccount, universeDomain
 # verifies(L2): gcp/sts: token
 # verifies(L2): gcp/iamcredentials: projects.serviceAccounts.generateAccessToken
+# verifies(L2): gcp/iamcredentials: projects.serviceAccounts.generateIdToken
+# verifies(L2): gcp/metadata: numericProjectId, instanceId, zone, listServiceAccounts, serviceAccountScopes, serviceAccountIdentity
 import base64
 import json
 import os
@@ -13,11 +15,13 @@ import pytest
 import requests
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import rsa
+from conftest import start
 from google.api_core.client_options import ClientOptions
 from google.auth import identity_pool, impersonated_credentials
 from google.auth.transport.requests import Request
-from google.cloud import secretmanager
-from google.oauth2 import service_account
+from google.cloud import iam_credentials_v1, secretmanager
+from google.oauth2 import credentials as oauth2_credentials
+from google.oauth2 import id_token, service_account
 
 SCOPES = ["https://www.googleapis.com/auth/cloud-platform"]
 
@@ -120,3 +124,76 @@ def test_id_token_verifies_with_served_certs(mcle):
     assert claims["email"] == "mcle-default@mcle-project.iam.gserviceaccount.com"
     with pytest.raises(jwt.InvalidAudienceError):
         jwt.decode(token, key, algorithms=["RS256"], audience="https://other.example")
+
+
+@pytest.fixture
+def fresh_mcle():
+    """An emulator of its own, so that the request log holds only this test's calls."""
+    yield from start()
+
+
+def logged(url, service):
+    log = requests.get(f"{url}/_mcle/requests").json()
+    return {e["op"] for e in log if e["service"] == service and e["status"] == 200}
+
+
+def verified_claims(url, token, audience):
+    return id_token.verify_token(token, Request(), audience, certs_url=f"{url}/oauth2/v3/certs")
+
+
+def test_compute_metadata_with_google_auth(fresh_mcle):
+    hostport = fresh_mcle.split("://", 1)[1]
+    env = {"PATH": os.environ.get("PATH", ""), "HOME": "/nonexistent",
+           "GCE_METADATA_HOST": hostport, "GCE_METADATA_IP": hostport}
+    # google-auth reads the metadata host when it is imported, hence the subprocess. Paths it has
+    # no helper for go through its `_metadata.get`.
+    code = """
+import json
+from google.auth.compute_engine import IDTokenCredentials, _metadata
+from google.auth.transport.requests import Request
+r = Request()
+out = {k: _metadata.get(r, p) for k, p in {
+    "number": "project/numeric-project-id", "id": "instance/id", "zone": "instance/zone",
+    "accounts": "instance/service-accounts/", "scopes": "instance/service-accounts/default/scopes"}.items()}
+out["info"] = _metadata.get_service_account_info(r)
+c = IDTokenCredentials(r, "https://svc.example", use_metadata_identity_endpoint=True)
+c.refresh(r)
+out["token"] = c.token
+print(json.dumps(out, default=str))
+"""
+    done = subprocess.run([sys.executable, "-c", code], env=env, capture_output=True, text=True, check=True)
+    out = json.loads(done.stdout)
+    email = out["info"]["email"]
+    assert email == "mcle-default@mcle-project.iam.gserviceaccount.com"
+    number = str(out["number"])
+    assert number.isdigit() and len(number) == 12
+    assert str(out["id"]).isdigit()
+    assert out["zone"] == f"projects/{number}/zones/us-central1-a"
+    assert out["accounts"].splitlines() == ["default/", f"{email}/"]
+    assert out["scopes"].splitlines() == out["info"]["scopes"] == SCOPES
+    claims = verified_claims(fresh_mcle, out["token"], "https://svc.example")
+    assert claims["iss"] == "https://accounts.google.com"
+    assert claims["email"] == email
+    assert claims["exp"] - claims["iat"] == 3600
+    assert logged(fresh_mcle, "metadata") >= {
+        "numericProjectId", "instanceId", "zone", "listServiceAccounts", "serviceAccountScopes",
+        "serviceAccountIdentity"}
+
+
+def test_generate_id_token(fresh_mcle):
+    token = requests.post(f"{fresh_mcle}/token", data={"grant_type": "refresh_token", "refresh_token": "r"})
+    creds = oauth2_credentials.Credentials(token.json()["access_token"])
+    target = "invoker@p.iam.gserviceaccount.com"
+    request = {"name": f"projects/-/serviceAccounts/{target}", "audience": "https://svc.example",
+               "include_email": True}
+
+    client = iam_credentials_v1.IAMCredentialsClient(
+        transport="rest", credentials=creds, client_options=ClientOptions(api_endpoint=fresh_mcle))
+    claims = verified_claims(fresh_mcle, client.generate_id_token(request=request).token, "https://svc.example")
+    assert claims["email"] == target and claims["email_verified"] is True
+    assert claims["iss"] == "https://accounts.google.com"
+    assert claims["exp"] - claims["iat"] == 3600
+    anonymous = requests.post(f"{fresh_mcle}/v1/projects/-/serviceAccounts/{target}:generateIdToken",
+                              json={"audience": "https://svc.example"})
+    assert anonymous.status_code == 401
+    assert logged(fresh_mcle, "iamcredentials") == {"projects.serviceAccounts.generateIdToken"}
