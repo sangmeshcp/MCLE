@@ -11,6 +11,7 @@ pub mod eventstream;
 pub mod http_event;
 pub mod keys;
 pub mod managed;
+pub mod mfa;
 pub mod orgs;
 pub mod outbound;
 pub mod query;
@@ -292,6 +293,7 @@ impl CloudAdapter for AwsAdapter {
                         tags: vec![],
                         sandbox: None,
                         role_arn: None,
+                        mfa: false,
                     })
                 });
                 let account = numeric_account(&s.access_key)

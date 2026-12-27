@@ -15,7 +15,7 @@ There is no single score. It would need weights for operations and services, and
 
 | Cloud | Services | Modelled | Functional | | SDK-tested | L3 | Terraform types |
 |---|---|---|---|---|---|---|---|
-| AWS | 55 | 4408 | 1425 | 32% | 1420 | 0 | 155 |
+| AWS | 55 | 4408 | 1458 | 33% | 1453 | 0 | 160 |
 | Azure | 44 | 2253 | 807 | 35% | 807 | 0 | 66 |
 | Google Cloud | 41 | 2932 | 671 | 22% | 663 | 0 | 64 |
 | Oracle Cloud | 30 | 506 | 500 | 98% | 500 | 0 | 60 |
@@ -64,7 +64,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | API Gateway invoke URLs | 14 | 14 | 100% | 14 | 0 |
 | Data Firehose | 12 | 10 | 83% | 10 | 1 |
 | Application Load Balancer and Lambda function URL endpoints | 12 | 12 | 100% | 12 | 0 |
-| IAM | 211 | 110 | 52% | 110 | 19 |
+| IAM | 211 | 143 | 67% | 143 | 24 |
 | EC2 Instance Metadata Service (IMDSv2) | 8 | 8 | 100% | 3 | 0 |
 | Amazon MSK | 73 | 11 | 15% | 11 | 1 |
 | Kinesis Data Streams | 57 | 34 | 59% | 34 | 0 |

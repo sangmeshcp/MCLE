@@ -4,7 +4,8 @@
 pub mod gen;
 
 use mcle_cloud_aws::targets;
-use mcle_cloud_aws::{query, sessions};
+use mcle_cloud_aws::{mfa, query, sessions};
+use mcle_sdk::error::ErrorKind;
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
     Scope, ServiceFacade, ServiceManifest,
@@ -90,6 +91,33 @@ impl Sts {
         sessions::lookup(&self.host, key)
     }
 
+    /// Whether the request carried an MFA code, which must then be that of a device assigned to
+    /// the calling user.
+    fn check_mfa(&self, ctx: &RequestContext, input: &OpInput) -> Result<bool, CloudError> {
+        let (serial, code) = match (input.body_str("SerialNumber"), input.body_str("TokenCode")) {
+            (None, None) => return Ok(false),
+            (Some(s), Some(c)) => (s, c),
+            _ => {
+                return Err(validation(
+                    "SerialNumber and TokenCode must be given together",
+                ))
+            }
+        };
+        let caller = ctx.principal.claims["user_id"].as_str();
+        let now = self.host.clock.now().unix_timestamp();
+        mfa::get(&self.host, &ctx.sandbox, &account(ctx), serial)
+            .filter(|d| d.user_id.is_some() && d.user_id.as_deref() == caller)
+            .filter(|d| mfa::verify(d, code, now))
+            .map(|_| true)
+            .ok_or_else(|| {
+                CloudError::new(
+                    ErrorKind::AccessDenied,
+                    "MultiFactorAuthentication failed with invalid MFA one time pass code.",
+                )
+                .with_code("AccessDenied")
+            })
+    }
+
     fn assume(
         &self,
         ctx: &RequestContext,
@@ -142,7 +170,10 @@ impl Sts {
         let user_id = format!("{role_id}:{session}");
         let mut s = sessions::mint(&self.host, &acct, &arn, &user_id, duration(input)?);
         s.role_arn = Some(role_arn.to_string());
-        s.sandbox = self.caller_session(ctx).and_then(|c| c.sandbox);
+        let caller = self.caller_session(ctx);
+        // MFA carries through role chaining.
+        s.mfa = self.check_mfa(ctx, input)? || caller.as_ref().is_some_and(|c| c.mfa);
+        s.sandbox = caller.and_then(|c| c.sandbox);
         s.policy = input.body_str("Policy").map(str::to_string);
         s.policy_arns = list(&input.body["PolicyArns"])
             .iter()
@@ -214,6 +245,7 @@ impl ServiceFacade for Sts {
                     .as_str()
                     .unwrap_or(&acct)
                     .to_string();
+                let mfa = self.check_mfa(ctx, &input)?;
                 let mut s = sessions::mint(
                     &self.host,
                     &acct,
@@ -223,6 +255,7 @@ impl ServiceFacade for Sts {
                 );
                 // The new credentials are held to whatever the calling ones were.
                 let caller = self.caller_session(ctx);
+                s.mfa = mfa || caller.as_ref().is_some_and(|c| c.mfa);
                 s.sandbox = caller.as_ref().and_then(|c| c.sandbox.clone());
                 s.role_arn = caller.and_then(|c| c.role_arn).or_else(|| {
                     let given = &ctx.principal.claims[targets::ROLE_ARN_CLAIM];

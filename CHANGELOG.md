@@ -16,6 +16,10 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Added
 
+- **AWS IAM** (L2): SAML providers, server and signing certificates, SSH public keys and virtual
+  MFA devices with a working TOTP check. `GetSessionToken` and `AssumeRole` take an MFA code, and
+  `aws:MultiFactorAuthPresent` is judged for temporary credentials. `DeleteUser` is refused while
+  the user still has keys, policies, groups or devices, as on AWS.
 - **`mcle record` and `mcle parity check`**: record the calls a command makes to your real cloud
   account, with secrets and identifiers removed, and compare the emulator's answers with them.
   See [Recording a real cloud](docs/record-and-parity.md). No operation is L3 yet.

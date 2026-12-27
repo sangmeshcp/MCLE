@@ -32,6 +32,10 @@ pub struct Session {
     /// The role ARN the session was asked for. A role of that name at another path is not it.
     #[serde(default)]
     pub role_arn: Option<String>,
+    /// Whether an MFA code was checked when the credentials, or the ones that asked for them,
+    /// were issued.
+    #[serde(default)]
+    pub mfa: bool,
 }
 
 fn store(host: &Host) -> Store<Session> {
@@ -59,6 +63,7 @@ pub fn mint(host: &Host, account: &str, arn: &str, user_id: &str, duration_secs:
         tags: vec![],
         sandbox: None,
         role_arn: None,
+        mfa: false,
     };
     save(host, &s);
     s

@@ -38,7 +38,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [API Gateway invoke URLs](#aws-executeapi) | T1 | custom | 14 | 0 | 0 | 14 | 0 | 14/14 |
 | aws | [Data Firehose](#aws-firehose) | T1 | custom | 12 | 2 | 0 | 10 | 0 | 12/12 |
 | aws | [Application Load Balancer and Lambda function URL endpoints](#aws-httpendpoints) | T1 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
-| aws | [IAM](#aws-iam) | T0 | custom | 211 | 99 | 2 | 110 | 0 | 211/211 |
+| aws | [IAM](#aws-iam) | T0 | custom | 211 | 67 | 1 | 143 | 0 | 211/211 |
 | aws | [EC2 Instance Metadata Service (IMDSv2)](#aws-imds) | T0 | custom | 8 | 0 | 0 | 8 | 0 | 8/8 |
 | aws | [Amazon MSK](#aws-kafka) | T1 | custom | 73 | 62 | 0 | 11 | 0 | 73/73 |
 | aws | [Kinesis Data Streams](#aws-kinesis) | T0 | custom | 57 | 23 | 0 | 34 | 0 | 57/57 |
@@ -2923,15 +2923,15 @@ IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-mo
 | `CreatePolicy` | L2 | ✔ | `iam:CreatePolicy` | policy:Create | none | control |
 | `CreatePolicyVersion` | L2 | ✔ | `iam:CreatePolicyVersion` | custom | none | control |
 | `CreateRole` | L2 | ✔ | `iam:CreateRole` | role:Create | none | control |
-| `CreateSAMLProvider` | L0 | — | `iam:CreateSAMLProvider` | — | none | control |
+| `CreateSAMLProvider` | L2 | ✔ | `iam:CreateSAMLProvider` | custom | none | control |
 | `CreateServiceLinkedRole` | L2 | ✔ | `iam:CreateServiceLinkedRole` | custom | none | control |
 | `CreateServiceSpecificCredential` | L0 | — | `iam:CreateServiceSpecificCredential` | — | none | control |
 | `CreateUser` | L2 | ✔ | `iam:CreateUser` | user:Create | none | control |
-| `CreateVirtualMFADevice` | L0 | — | `iam:CreateVirtualMFADevice` | — | none | control |
+| `CreateVirtualMFADevice` | L2 | ✔ | `iam:CreateVirtualMFADevice` | custom | none | control |
 | `CreateWorkloadIdentityProvider` | L0 | — | `iam:CreateWorkloadIdentityProvider` | — | none | control |
 | `CreateWorkloadIdentityProviderOutboundSigner` | L0 | — | `iam:CreateWorkloadIdentityProviderOutboundSigner` | — | none | control |
 | `CreateWorkloadIdentityTemplate` | L0 | — | `iam:CreateWorkloadIdentityTemplate` | — | none | control |
-| `DeactivateMFADevice` | L0 | — | `iam:DeactivateMFADevice` | — | none | control |
+| `DeactivateMFADevice` | L2 | ✔ | `iam:DeactivateMFADevice` | custom | none | control |
 | `DeleteAccessKey` | L2 | ✔ | `iam:DeleteAccessKey` | custom | none | control |
 | `DeleteAccountAlias` | L2 | ✔ | `iam:DeleteAccountAlias` | custom | none | control |
 | `DeleteAccountPasswordPolicy` | L2 | ✔ | `iam:DeleteAccountPasswordPolicy` | custom | none | control |
@@ -2945,16 +2945,16 @@ IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-mo
 | `DeleteRole` | L2 | ✔ | `iam:DeleteRole` | role:Delete | none | control |
 | `DeleteRolePermissionsBoundary` | L2 | ✔ | `iam:DeleteRolePermissionsBoundary` | custom | none | control |
 | `DeleteRolePolicy` | L2 | ✔ | `iam:DeleteRolePolicy` | custom | none | control |
-| `DeleteSAMLProvider` | L0 | — | `iam:DeleteSAMLProvider` | — | none | control |
-| `DeleteSSHPublicKey` | L0 | — | `iam:DeleteSSHPublicKey` | — | none | control |
-| `DeleteServerCertificate` | L0 | — | `iam:DeleteServerCertificate` | — | none | control |
+| `DeleteSAMLProvider` | L2 | ✔ | `iam:DeleteSAMLProvider` | custom | none | control |
+| `DeleteSSHPublicKey` | L2 | ✔ | `iam:DeleteSSHPublicKey` | custom | none | control |
+| `DeleteServerCertificate` | L2 | ✔ | `iam:DeleteServerCertificate` | custom | none | control |
 | `DeleteServiceLinkedRole` | L2 | ✔ | `iam:DeleteServiceLinkedRole` | custom | none | control |
 | `DeleteServiceSpecificCredential` | L0 | — | `iam:DeleteServiceSpecificCredential` | — | none | control |
-| `DeleteSigningCertificate` | L0 | — | `iam:DeleteSigningCertificate` | — | none | control |
+| `DeleteSigningCertificate` | L2 | ✔ | `iam:DeleteSigningCertificate` | custom | none | control |
 | `DeleteUser` | L2 | ✔ | `iam:DeleteUser` | user:Delete | none | control |
 | `DeleteUserPermissionsBoundary` | L2 | ✔ | `iam:DeleteUserPermissionsBoundary` | custom | none | control |
 | `DeleteUserPolicy` | L2 | ✔ | `iam:DeleteUserPolicy` | custom | none | control |
-| `DeleteVirtualMFADevice` | L0 | — | `iam:DeleteVirtualMFADevice` | — | none | control |
+| `DeleteVirtualMFADevice` | L2 | ✔ | `iam:DeleteVirtualMFADevice` | custom | none | control |
 | `DeleteWorkloadIdentityProvider` | L0 | — | `iam:DeleteWorkloadIdentityProvider` | — | none | control |
 | `DeleteWorkloadIdentityProviderOutboundSigner` | L0 | — | `iam:DeleteWorkloadIdentityProviderOutboundSigner` | — | none | control |
 | `DeleteWorkloadIdentityProviderResourcePolicy` | L0 | — | `iam:DeleteWorkloadIdentityProviderResourcePolicy` | — | none | control |
@@ -2968,7 +2968,7 @@ IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-mo
 | `DisableOrganizationsRootSessions` | L0 | — | `iam:DisableOrganizationsRootSessions` | — | none | control |
 | `DisableOutboundWebIdentityFederation` | L0 | — | `iam:DisableOutboundWebIdentityFederation` | — | none | control |
 | `DisableWorkloadIdentityProviderOutboundSigner` | L0 | — | `iam:DisableWorkloadIdentityProviderOutboundSigner` | — | none | control |
-| `EnableMFADevice` | L0 | — | `iam:EnableMFADevice` | — | none | control |
+| `EnableMFADevice` | L2 | ✔ | `iam:EnableMFADevice` | custom | none | control |
 | `EnableOrganizationLevelResources` | L0 | — | `iam:EnableOrganizationLevelResources` | — | none | control |
 | `EnableOrganizationsRootCredentialsManagement` | L0 | — | `iam:EnableOrganizationsRootCredentialsManagement` | — | none | control |
 | `EnableOrganizationsRootSessions` | L0 | — | `iam:EnableOrganizationsRootSessions` | — | none | control |
@@ -2991,7 +2991,7 @@ IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-mo
 | `GetHumanReadableSummary` | L0 | — | `iam:GetHumanReadableSummary` | — | none | control |
 | `GetInstanceProfile` | L2 | ✔ | `iam:GetInstanceProfile` | custom | none | control |
 | `GetLoginProfile` | L2 | ✔ | `iam:GetLoginProfile` | custom | none | control |
-| `GetMFADevice` | L0 | — | `iam:GetMFADevice` | — | none | control |
+| `GetMFADevice` | L2 | ✔ | `iam:GetMFADevice` | custom | none | control |
 | `GetOpenIDConnectProvider` | L2 | ✔ | `iam:GetOpenIDConnectProvider` | oidc_provider:Read | none | control |
 | `GetOrganizationsAccessReport` | L0 | — | `iam:GetOrganizationsAccessReport` | — | none | control |
 | `GetOutboundWebIdentityFederationInfo` | L0 | — | `iam:GetOutboundWebIdentityFederationInfo` | — | none | control |
@@ -3000,9 +3000,9 @@ IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-mo
 | `GetRole` | L2 | ✔ | `iam:GetRole` | role:Read | none | control |
 | `GetRolePolicy` | L2 | ✔ | `iam:GetRolePolicy` | custom | none | control |
 | `GetRoleTemplateVersion` | L0 | — | `iam:GetRoleTemplateVersion` | — | none | control |
-| `GetSAMLProvider` | L0 | — | `iam:GetSAMLProvider` | — | none | control |
-| `GetSSHPublicKey` | L0 | — | `iam:GetSSHPublicKey` | — | none | control |
-| `GetServerCertificate` | L0 | — | `iam:GetServerCertificate` | — | none | control |
+| `GetSAMLProvider` | L2 | ✔ | `iam:GetSAMLProvider` | custom | none | control |
+| `GetSSHPublicKey` | L2 | ✔ | `iam:GetSSHPublicKey` | custom | none | control |
+| `GetServerCertificate` | L2 | ✔ | `iam:GetServerCertificate` | custom | none | control |
 | `GetServiceLastAccessedDetails` | L0 | — | `iam:GetServiceLastAccessedDetails` | — | none | control |
 | `GetServiceLastAccessedDetailsWithEntities` | L0 | — | `iam:GetServiceLastAccessedDetailsWithEntities` | — | none | control |
 | `GetServiceLinkedRoleDeletionStatus` | L2 | ✔ | `iam:GetServiceLinkedRoleDeletionStatus` | custom | none | control |
@@ -3026,7 +3026,7 @@ IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-mo
 | `ListInstanceProfileTags` | L2 | ✔ | `iam:ListInstanceProfileTags` | custom | none | control |
 | `ListInstanceProfiles` | L2 | ✔ | `iam:ListInstanceProfiles` | instance_profile:List | none | control |
 | `ListInstanceProfilesForRole` | L2 | ✔ | `iam:ListInstanceProfilesForRole` | custom | none | control |
-| `ListMFADeviceTags` | L0 | — | `iam:ListMFADeviceTags` | — | none | control |
+| `ListMFADeviceTags` | L2 | ✔ | `iam:ListMFADeviceTags` | custom | none | control |
 | `ListMFADevices` | L2 | ✔ | `iam:ListMFADevices` | custom | none | control |
 | `ListOpenIDConnectProviderTags` | L2 | ✔ | `iam:ListOpenIDConnectProviderTags` | oidc_provider:Read | none | control |
 | `ListOpenIDConnectProviders` | L2 | ✔ | `iam:ListOpenIDConnectProviders` | oidc_provider:List | none | control |
@@ -3038,17 +3038,17 @@ IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-mo
 | `ListRolePolicies` | L2 | ✔ | `iam:ListRolePolicies` | custom | none | control |
 | `ListRoleTags` | L2 | ✔ | `iam:ListRoleTags` | custom | none | control |
 | `ListRoles` | L2 | ✔ | `iam:ListRoles` | role:List | none | control |
-| `ListSAMLProviderTags` | L0 | — | `iam:ListSAMLProviderTags` | — | none | control |
-| `ListSAMLProviders` | L0 | — | `iam:ListSAMLProviders` | — | none | control |
+| `ListSAMLProviderTags` | L2 | ✔ | `iam:ListSAMLProviderTags` | custom | none | control |
+| `ListSAMLProviders` | L2 | ✔ | `iam:ListSAMLProviders` | custom | none | control |
 | `ListSSHPublicKeys` | L2 | ✔ | `iam:ListSSHPublicKeys` | custom | none | control |
-| `ListServerCertificateTags` | L0 | — | `iam:ListServerCertificateTags` | — | none | control |
-| `ListServerCertificates` | L0 | — | `iam:ListServerCertificates` | — | none | control |
+| `ListServerCertificateTags` | L2 | ✔ | `iam:ListServerCertificateTags` | custom | none | control |
+| `ListServerCertificates` | L2 | ✔ | `iam:ListServerCertificates` | custom | none | control |
 | `ListServiceSpecificCredentials` | L2 | ✔ | `iam:ListServiceSpecificCredentials` | custom | none | control |
 | `ListSigningCertificates` | L2 | ✔ | `iam:ListSigningCertificates` | custom | none | control |
 | `ListUserPolicies` | L2 | ✔ | `iam:ListUserPolicies` | custom | none | control |
 | `ListUserTags` | L2 | ✔ | `iam:ListUserTags` | custom | none | control |
 | `ListUsers` | L2 | ✔ | `iam:ListUsers` | user:List | none | control |
-| `ListVirtualMFADevices` | L1 | ✔ | `iam:ListVirtualMFADevices` | custom | none | control |
+| `ListVirtualMFADevices` | L2 | ✔ | `iam:ListVirtualMFADevices` | custom | none | control |
 | `ListWorkloadIdentityProviderOutboundSigners` | L0 | — | `iam:ListWorkloadIdentityProviderOutboundSigners` | — | none | control |
 | `ListWorkloadIdentityProviderTags` | L0 | — | `iam:ListWorkloadIdentityProviderTags` | — | none | control |
 | `ListWorkloadIdentityProviders` | L0 | — | `iam:ListWorkloadIdentityProviders` | — | none | control |
@@ -3068,29 +3068,29 @@ IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-mo
 | `RemoveRoleFromInstanceProfile` | L2 | ✔ | `iam:RemoveRoleFromInstanceProfile` | custom | none | control |
 | `RemoveUserFromGroup` | L2 | ✔ | `iam:RemoveUserFromGroup` | custom | none | control |
 | `ResetServiceSpecificCredential` | L0 | — | `iam:ResetServiceSpecificCredential` | — | none | control |
-| `ResyncMFADevice` | L0 | — | `iam:ResyncMFADevice` | — | none | control |
+| `ResyncMFADevice` | L2 | ✔ | `iam:ResyncMFADevice` | custom | none | control |
 | `SendDelegationToken` | L0 | — | `iam:SendDelegationToken` | — | none | control |
 | `SetDefaultPolicyVersion` | L2 | ✔ | `iam:SetDefaultPolicyVersion` | custom | none | control |
 | `SetSecurityTokenServicePreferences` | L2 | ✔ | `iam:SetSecurityTokenServicePreferences` | custom | none | control |
 | `SimulateCustomPolicy` | L2 | ✔ | `iam:SimulateCustomPolicy` | custom | none | control |
 | `SimulatePrincipalPolicy` | L2 | ✔ | `iam:SimulatePrincipalPolicy` | custom | none | control |
 | `TagInstanceProfile` | L2 | ✔ | `iam:TagInstanceProfile` | custom | none | control |
-| `TagMFADevice` | L0 | — | `iam:TagMFADevice` | — | none | control |
+| `TagMFADevice` | L2 | ✔ | `iam:TagMFADevice` | custom | none | control |
 | `TagOpenIDConnectProvider` | L2 | ✔ | `iam:TagOpenIDConnectProvider` | custom | none | control |
 | `TagPolicy` | L2 | ✔ | `iam:TagPolicy` | custom | none | control |
 | `TagRole` | L2 | ✔ | `iam:TagRole` | custom | none | control |
-| `TagSAMLProvider` | L0 | — | `iam:TagSAMLProvider` | — | none | control |
-| `TagServerCertificate` | L0 | — | `iam:TagServerCertificate` | — | none | control |
+| `TagSAMLProvider` | L2 | ✔ | `iam:TagSAMLProvider` | custom | none | control |
+| `TagServerCertificate` | L2 | ✔ | `iam:TagServerCertificate` | custom | none | control |
 | `TagUser` | L2 | ✔ | `iam:TagUser` | custom | none | control |
 | `TagWorkloadIdentityProvider` | L0 | — | `iam:TagWorkloadIdentityProvider` | — | none | control |
 | `TagWorkloadIdentityTemplate` | L0 | — | `iam:TagWorkloadIdentityTemplate` | — | none | control |
 | `UntagInstanceProfile` | L2 | ✔ | `iam:UntagInstanceProfile` | custom | none | control |
-| `UntagMFADevice` | L0 | — | `iam:UntagMFADevice` | — | none | control |
+| `UntagMFADevice` | L2 | ✔ | `iam:UntagMFADevice` | custom | none | control |
 | `UntagOpenIDConnectProvider` | L2 | ✔ | `iam:UntagOpenIDConnectProvider` | custom | none | control |
 | `UntagPolicy` | L2 | ✔ | `iam:UntagPolicy` | custom | none | control |
 | `UntagRole` | L2 | ✔ | `iam:UntagRole` | custom | none | control |
-| `UntagSAMLProvider` | L0 | — | `iam:UntagSAMLProvider` | — | none | control |
-| `UntagServerCertificate` | L0 | — | `iam:UntagServerCertificate` | — | none | control |
+| `UntagSAMLProvider` | L2 | ✔ | `iam:UntagSAMLProvider` | custom | none | control |
+| `UntagServerCertificate` | L2 | ✔ | `iam:UntagServerCertificate` | custom | none | control |
 | `UntagUser` | L2 | ✔ | `iam:UntagUser` | custom | none | control |
 | `UntagWorkloadIdentityProvider` | L0 | — | `iam:UntagWorkloadIdentityProvider` | — | none | control |
 | `UntagWorkloadIdentityTemplate` | L0 | — | `iam:UntagWorkloadIdentityTemplate` | — | none | control |
@@ -3104,16 +3104,16 @@ IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-mo
 | `UpdateOpenIDConnectProviderThumbprint` | L2 | ✔ | `iam:UpdateOpenIDConnectProviderThumbprint` | custom | none | control |
 | `UpdateRole` | L2 | ✔ | `iam:UpdateRole` | role:Update | none | control |
 | `UpdateRoleDescription` | L2 | ✔ | `iam:UpdateRoleDescription` | custom | none | control |
-| `UpdateSAMLProvider` | L0 | — | `iam:UpdateSAMLProvider` | — | none | control |
-| `UpdateSSHPublicKey` | L0 | — | `iam:UpdateSSHPublicKey` | — | none | control |
-| `UpdateServerCertificate` | L0 | — | `iam:UpdateServerCertificate` | — | none | control |
+| `UpdateSAMLProvider` | L2 | ✔ | `iam:UpdateSAMLProvider` | custom | none | control |
+| `UpdateSSHPublicKey` | L2 | ✔ | `iam:UpdateSSHPublicKey` | custom | none | control |
+| `UpdateServerCertificate` | L2 | ✔ | `iam:UpdateServerCertificate` | custom | none | control |
 | `UpdateServiceSpecificCredential` | L0 | — | `iam:UpdateServiceSpecificCredential` | — | none | control |
-| `UpdateSigningCertificate` | L0 | — | `iam:UpdateSigningCertificate` | — | none | control |
+| `UpdateSigningCertificate` | L2 | ✔ | `iam:UpdateSigningCertificate` | custom | none | control |
 | `UpdateUser` | L2 | ✔ | `iam:UpdateUser` | custom | none | control |
 | `UpdateWorkloadIdentityProviderOutboundSigner` | L0 | — | `iam:UpdateWorkloadIdentityProviderOutboundSigner` | — | none | control |
-| `UploadSSHPublicKey` | L0 | — | `iam:UploadSSHPublicKey` | — | none | control |
-| `UploadServerCertificate` | L0 | — | `iam:UploadServerCertificate` | — | none | control |
-| `UploadSigningCertificate` | L0 | — | `iam:UploadSigningCertificate` | — | none | control |
+| `UploadSSHPublicKey` | L2 | ✔ | `iam:UploadSSHPublicKey` | custom | none | control |
+| `UploadServerCertificate` | L2 | ✔ | `iam:UploadServerCertificate` | custom | none | control |
+| `UploadSigningCertificate` | L2 | ✔ | `iam:UploadSigningCertificate` | custom | none | control |
 
 ### aws-imds
 

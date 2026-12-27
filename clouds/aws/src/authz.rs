@@ -937,6 +937,9 @@ impl AwsEvaluator {
             };
         }
         if let Some(s) = &session {
+            // Only temporary credentials carry the key, as on AWS. Its absence is not in
+            // `known_key`, so a condition on it with long-term keys stays unjudged and strict.
+            ctx.insert("aws:MultiFactorAuthPresent".into(), s.mfa.to_string());
             for (k, v) in &s.tags {
                 ctx.insert(format!("aws:PrincipalTag/{k}"), v.clone());
             }

@@ -3,7 +3,9 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod credentials;
 mod more;
+mod pem;
 
 use mcle_cloud_aws::{authz, keys, query, xml};
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
@@ -305,21 +307,9 @@ impl Iam {
                 }
                 json!({"PolicyRoles": roles, "PolicyUsers": users, "PolicyGroups": groups, "IsTruncated": false})
             }
-            // Users here have no SSH keys, certificates or MFA devices.
-            "ListSSHPublicKeys"
-            | "ListServiceSpecificCredentials"
-            | "ListSigningCertificates"
-            | "ListMFADevices" => {
+            "ListServiceSpecificCredentials" => {
                 self.load(ctx, "user", required(input, "UserName")?)?;
-                let member = match op {
-                    "ListSSHPublicKeys" => "SSHPublicKeys",
-                    "ListServiceSpecificCredentials" => {
-                        return Ok(json!({"ServiceSpecificCredentials": []}))
-                    }
-                    "ListSigningCertificates" => "Certificates",
-                    _ => "MFADevices",
-                };
-                json!({ member: [], "IsTruncated": false })
+                json!({"ServiceSpecificCredentials": []})
             }
             "GetInstanceProfile" => {
                 let name = required(input, "InstanceProfileName")?;
@@ -552,6 +542,10 @@ impl ServiceFacade for Iam {
             .is_some_and(|a| a.contains(":iam::aws:policy/"));
         if meta.crud.is_some() && !(meta.name == "GetPolicy" && managed) {
             let mut input = input;
+            if meta.name == "DeleteUser" {
+                let _records = self.records.lock().unwrap_or_else(|e| e.into_inner());
+                self.user_deletable(ctx, required(&input, "UserName")?)?;
+            }
             if meta.name == "CreateOpenIDConnectProvider" {
                 // Kept and returned without its scheme.
                 let url = input

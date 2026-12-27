@@ -12,7 +12,7 @@ This page cannot list everything that is missing:
 
 | Cloud | Services | Operations | L0 | L1 |
 |---|---|---|---|---|
-| AWS | 55 | 4408 | 2977 | 6 |
+| AWS | 55 | 4408 | 2945 | 5 |
 | Azure | 44 | 2253 | 1422 | 24 |
 | Google Cloud | 41 | 2932 | 2233 | 28 |
 | Oracle Cloud | 30 | 506 | 1 | 5 |
@@ -172,9 +172,17 @@ This page cannot list everything that is missing:
 
 ### IAM (`aws/iam`)
 
-**L1** (2): `GetAccessKeyLastUsed`, `ListVirtualMFADevices`
+**L1** (1): `GetAccessKeyLastUsed`
 
-**L0** (99): `AcceptDelegationRequest`, `AcquireRole`, `AssociateDelegationRequest`, `ChangePassword`, `CreateDelegationRequest`, `CreateSAMLProvider`, `CreateServiceSpecificCredential`, `CreateVirtualMFADevice`, `CreateWorkloadIdentityProvider`, `CreateWorkloadIdentityProviderOutboundSigner`, `CreateWorkloadIdentityTemplate`, `DeactivateMFADevice`, `DeleteSAMLProvider`, `DeleteSSHPublicKey`, `DeleteServerCertificate`, `DeleteServiceSpecificCredential`, `DeleteSigningCertificate`, `DeleteVirtualMFADevice`, `DeleteWorkloadIdentityProvider`, `DeleteWorkloadIdentityProviderOutboundSigner`, `DeleteWorkloadIdentityProviderResourcePolicy`, `DeleteWorkloadIdentityTemplate`, `DeleteWorkloadIdentityTemplateAttestationPolicy`, `DisableOrganizationLevelResources`, `DisableOrganizationsRootCredentialsManagement`, `DisableOrganizationsRootSessions`, `DisableOutboundWebIdentityFederation`, `DisableWorkloadIdentityProviderOutboundSigner`, `EnableMFADevice`, `EnableOrganizationLevelResources`, `EnableOrganizationsRootCredentialsManagement`, `EnableOrganizationsRootSessions`, `EnableOutboundWebIdentityFederation`, `EnableWorkloadIdentityProviderOutboundSigner`, `GenerateCredentialReport`, `GenerateOrganizationsAccessReport`, `GenerateServiceLastAccessedDetails`, `GetAccountAuthorizationDetails`, `GetAccountProperties`, `GetContextKeysForCustomPolicy`, `GetContextKeysForPrincipalPolicy`, `GetCredentialReport`, `GetDelegationRequest`, `GetHumanReadableSummary`, `GetMFADevice`, `GetOrganizationsAccessReport`, `GetOutboundWebIdentityFederationInfo`, `GetRoleTemplateVersion`, `GetSAMLProvider`, `GetSSHPublicKey`, `GetServerCertificate`, `GetServiceLastAccessedDetails`, `GetServiceLastAccessedDetailsWithEntities`, `GetWorkloadIdentityProvider`, `GetWorkloadIdentityProviderDeletionStatus`, `GetWorkloadIdentityProviderResourcePolicy`, `GetWorkloadIdentityTemplate`, `GetWorkloadIdentityTemplateAttestationPolicy`, `ListDelegationRequests`, `ListMFADeviceTags`, `ListOrganizationsFeatures`, `ListPoliciesGrantingServiceAccess`, `ListSAMLProviderTags`, `ListSAMLProviders`, `ListServerCertificateTags`, `ListServerCertificates`, `ListWorkloadIdentityProviderOutboundSigners`, `ListWorkloadIdentityProviderTags`, `ListWorkloadIdentityProviders`, `ListWorkloadIdentityTemplateTags`, `ListWorkloadIdentityTemplates`, `PutAccountProperties`, `PutWorkloadIdentityProviderResourcePolicy`, `PutWorkloadIdentityTemplateAttestationPolicy`, `RejectDelegationRequest`, `ResetServiceSpecificCredential`, `ResyncMFADevice`, `SendDelegationToken`, `TagMFADevice`, `TagSAMLProvider`, `TagServerCertificate`, `TagWorkloadIdentityProvider`, `TagWorkloadIdentityTemplate`, `UntagMFADevice`, `UntagSAMLProvider`, `UntagServerCertificate`, `UntagWorkloadIdentityProvider`, `UntagWorkloadIdentityTemplate`, `UpdateDelegationRequest`, `UpdateOpenIDConnectProvider`, `UpdateSAMLProvider`, `UpdateSSHPublicKey`, `UpdateServerCertificate`, `UpdateServiceSpecificCredential`, `UpdateSigningCertificate`, `UpdateWorkloadIdentityProviderOutboundSigner`, `UploadSSHPublicKey`, `UploadServerCertificate`, `UploadSigningCertificate`
+**L0** (67): `AcceptDelegationRequest`, `AcquireRole`, `AssociateDelegationRequest`, `ChangePassword`, `CreateDelegationRequest`, `CreateServiceSpecificCredential`, `CreateWorkloadIdentityProvider`, `CreateWorkloadIdentityProviderOutboundSigner`, `CreateWorkloadIdentityTemplate`, `DeleteServiceSpecificCredential`, `DeleteWorkloadIdentityProvider`, `DeleteWorkloadIdentityProviderOutboundSigner`, `DeleteWorkloadIdentityProviderResourcePolicy`, `DeleteWorkloadIdentityTemplate`, `DeleteWorkloadIdentityTemplateAttestationPolicy`, `DisableOrganizationLevelResources`, `DisableOrganizationsRootCredentialsManagement`, `DisableOrganizationsRootSessions`, `DisableOutboundWebIdentityFederation`, `DisableWorkloadIdentityProviderOutboundSigner`, `EnableOrganizationLevelResources`, `EnableOrganizationsRootCredentialsManagement`, `EnableOrganizationsRootSessions`, `EnableOutboundWebIdentityFederation`, `EnableWorkloadIdentityProviderOutboundSigner`, `GenerateCredentialReport`, `GenerateOrganizationsAccessReport`, `GenerateServiceLastAccessedDetails`, `GetAccountAuthorizationDetails`, `GetAccountProperties`, `GetContextKeysForCustomPolicy`, `GetContextKeysForPrincipalPolicy`, `GetCredentialReport`, `GetDelegationRequest`, `GetHumanReadableSummary`, `GetOrganizationsAccessReport`, `GetOutboundWebIdentityFederationInfo`, `GetRoleTemplateVersion`, `GetServiceLastAccessedDetails`, `GetServiceLastAccessedDetailsWithEntities`, `GetWorkloadIdentityProvider`, `GetWorkloadIdentityProviderDeletionStatus`, `GetWorkloadIdentityProviderResourcePolicy`, `GetWorkloadIdentityTemplate`, `GetWorkloadIdentityTemplateAttestationPolicy`, `ListDelegationRequests`, `ListOrganizationsFeatures`, `ListPoliciesGrantingServiceAccess`, `ListWorkloadIdentityProviderOutboundSigners`, `ListWorkloadIdentityProviderTags`, `ListWorkloadIdentityProviders`, `ListWorkloadIdentityTemplateTags`, `ListWorkloadIdentityTemplates`, `PutAccountProperties`, `PutWorkloadIdentityProviderResourcePolicy`, `PutWorkloadIdentityTemplateAttestationPolicy`, `RejectDelegationRequest`, `ResetServiceSpecificCredential`, `SendDelegationToken`, `TagWorkloadIdentityProvider`, `TagWorkloadIdentityTemplate`, `UntagWorkloadIdentityProvider`, `UntagWorkloadIdentityTemplate`, `UpdateDelegationRequest`, `UpdateOpenIDConnectProvider`, `UpdateServiceSpecificCredential`, `UpdateWorkloadIdentityProviderOutboundSigner`
+
+**Known differences**
+
+- CreateVirtualMFADevice returns the base32 seed but no QR code image.
+- MFA codes may be used more than once; AWS refuses a reused code.
+- UploadServerCertificate and UploadSigningCertificate do not check signatures, chains or that the private key matches (no KeyPairMismatch).
+- Deleting a server certificate that a load balancer uses is not refused.
+- SAML providers are stored; there is no AssumeRoleWithSAML.
 
 ### Amazon MSK (`aws/kafka`)
 
@@ -326,6 +334,11 @@ This page cannot list everything that is missing:
 ### Security Token Service (`aws/sts`)
 
 **L0** (11): `AssumeRoleWithSAML`, `AssumeRoot`, `DecodeAuthorizationMessage`, `GetAccessKeyInfo`, `GetCertificate`, `GetDelegatedAccessToken`, `GetFederationToken`, `GetScopedCredentials`, `GetTrustBundles`, `GetWebIdentityToken`, `IssueWorkloadIdentityContext`
+
+**Known differences**
+
+- A role trust policy that requires MFA is met only by MFA session credentials, not by a code sent with AssumeRole itself.
+- With long-term access keys, a condition on aws:MultiFactorAuthPresent without IfExists is treated as unjudged: it allows nothing and a Deny with it applies.
 
 ### Resource Groups Tagging API (`aws/tagging`)
 

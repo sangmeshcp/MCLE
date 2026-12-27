@@ -48,7 +48,7 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - API Gateway invoke URLs (`executeapi`): 14 of 14 operations at L2 or above, 0 at L1
 - Data Firehose (`firehose`): 10 of 12 operations at L2 or above, 0 at L1
 - Application Load Balancer and Lambda function URL endpoints (`httpendpoints`): 12 of 12 operations at L2 or above, 0 at L1
-- IAM (`iam`): 110 of 211 operations at L2 or above, 2 at L1
+- IAM (`iam`): 143 of 211 operations at L2 or above, 1 at L1
 - EC2 Instance Metadata Service (IMDSv2) (`imds`): 8 of 8 operations at L2 or above, 0 at L1
 - Amazon MSK (`kafka`): 11 of 73 operations at L2 or above, 0 at L1
 - Kinesis Data Streams (`kinesis`): 34 of 57 operations at L2 or above, 0 at L1
