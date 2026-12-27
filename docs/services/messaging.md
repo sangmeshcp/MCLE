@@ -43,6 +43,14 @@ TLS clients (`SSL`, `SASL_SSL`) use the same port and trust the local CA. SASL `
 `OAUTHBEARER` accept any credentials. A `PLAIN` user name that is a sandbox access key selects
 that sandbox.
 
+Kafka admin clients can create and delete topics, add partitions, and read and change topic
+settings. Only `retention.ms` changes what a topic does; the others are stored.
+
+An IBM Event Streams instance's service credentials name this broker in `kafka_brokers_sasl`,
+with `token` and the API key as the login, so a client set up for Event Streams connects
+unchanged (with the local CA). All instances share the broker's topics, IAM is not enforced on
+them, and the admin REST API at `kafka_http_url` is not served.
+
 ## Event Hubs and Service Bus over AMQP
 
 `mcle start` serves AMQP 1.0 on port 5672, for the Event Hubs and Service Bus SDKs. Like Kafka, it uses a free

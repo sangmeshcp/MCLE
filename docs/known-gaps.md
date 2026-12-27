@@ -895,7 +895,10 @@ This page cannot list everything that is missing:
 **Known differences**
 
 - With `--kubernetes`, clusters run k3s 1.37 whatever version was asked for, without node pools of their own, and their contents are not kept across state export and import
-- No worker pools, add-ons, ALBs or classic clusters; IBM's OIDC auth provider is not emulated, so a kubeconfig without `admin` holds the caller's IAM token, which expires
+- Worker pools and workers are records: no VPC server stands behind a worker, and a VPC or subnet a cluster uses can still be deleted
+- No add-ons, classic clusters or pool autoscaling; the list of a cluster's ALBs is always empty
+- `list_worker_pools` and `set_worker_pool_operating_system` are L1: IBM's Go client decodes the pool list as a single pool and has no call for the second
+- IBM's OIDC auth provider is not emulated, so a kubeconfig without `admin` holds the caller's IAM token, which expires
 - Without `--kubernetes`, clusters are records and `applyRBACAndGetKubeconfig` returns 501
 - The classic list, `GET /v1/clusters` (`GetClusters` in IBM's Go client), is not served; `/v2/vpc/getClusters` is
 - `getClusters` returns every cluster: its `location` and `provider` filters and the resource group header are ignored

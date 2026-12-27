@@ -57,6 +57,8 @@ observability services.
   `search "<compartment>[/<group>[/<log>]]" | where … | sort by … | limit n`.
 - IBM Cloud Logs: `/logs/v1/singles` ingestion and `/v1/query` in Lucene or DataPrime
   (`source logs | filter … | orderby … | limit n`), returned as server-sent events.
+- IBM Cloud Logs Routing: v3 targets (`ibm_logs_router_target`) are kept and checked. No logs
+  are routed to them.
 - IBM Cloud Monitoring: Prometheus remote write (snappy and protobuf) and `/prometheus/api/v1`
   `query`, `query_range`, `labels`, `label/<name>/values` and `series`. PromQL supports
   selectors with `=`, `!=`, `=~` and `!~`, range vectors, `rate`, `irate`, `increase`, `delta`,

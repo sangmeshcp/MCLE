@@ -9,6 +9,21 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 On the `main` branch and in no release yet: 0.2.0 has none of what is listed here.
 
+### IBM Cloud: more of the Terraform provider
+
+- Seven more of the most-used `IBM-Cloud/ibm` types run unmodified (tested with provider 1.x):
+  `ibm_container_vpc_cluster`, `ibm_container_vpc_worker_pool`, `ibm_database`,
+  `ibm_event_streams_topic`, `ibm_cis_domain`, `ibm_cis_dns_record` and
+  `ibm_logs_router_target`. `ibm_function_namespace` is not emulated: IBM has withdrawn Cloud
+  Functions.
+- Kubernetes Service clusters have worker pools, zones and workers. Creating a cluster now needs
+  a default pool with a VPC, subnet and at least one worker, as IBM's does.
+- New services `ibm/cis` (zones and DNS records, served by MCLE's DNS server) and
+  `ibm/logs-router` (v3 targets; nothing is routed).
+- Event Streams instances and their service credentials lead Kafka clients to MCLE's broker.
+- Kafka: `DescribeConfigs`, `AlterConfigs`, `IncrementalAlterConfigs` and `CreatePartitions`,
+  for every cloud's clients.
+
 ### IBM Cloud: Kubernetes Service and watsonx.ai
 
 - `ibm/containers` is L2, tested with IBM's Go client, except `getRBACStatus`. A cluster now

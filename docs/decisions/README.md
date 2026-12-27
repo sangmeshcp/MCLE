@@ -79,3 +79,4 @@ choice is not obvious from the code or DESIGN.md, or when a `[VERIFY]` item is c
 | [0072](0072-record-and-parity.md) | Record and parity: what is modelled, kept and counted as L3 |
 | [0073](0073-ibm-clients.md) | IBM Cloud clients for Kubernetes Service and watsonx.ai |
 | [0076](0076-gcp-identity-claims.md) | Google identity claims, project numbers and function catch-all routes |
+| [0077](0077-ibm-terraform-types.md) | The IBM Terraform types that had no fixture |

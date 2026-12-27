@@ -46,6 +46,11 @@ For IBM, set the service URL of IBM's Go client (`IBM-Cloud/container-services-g
 `--kubernetes`. It discards the body of a kubeconfig, so read that from the HTTP API. Its classic
 `GetClusters` is not served.
 
+An IBM cluster has worker pools, starting with `default`. Pools can be added, resized, labelled,
+tainted, spread over zones and removed, but not the last one, and each worker is listed. A
+zone's subnet must be in the pool's VPC. Workers are records: no VPC server is created for them,
+and with `--kubernetes` the pools add no nodes.
+
 `aws eks get-token` run by `kubectl` must reach MCLE too: keep `AWS_ENDPOINT_URL` (or
 `mcle env`) set in that shell.
 
