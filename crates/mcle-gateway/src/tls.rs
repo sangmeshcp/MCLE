@@ -11,6 +11,7 @@ use rustls::server::{ClientHello, ResolvesServerCert};
 use rustls::sign::CertifiedKey;
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 use time::{Duration, OffsetDateTime};
 
@@ -67,6 +68,23 @@ fn write_private(path: &Path, data: &str) -> std::io::Result<()> {
     {
         std::fs::write(path, data)
     }
+}
+
+/// Replaces `path` in one step: instances share a CA directory, and their clients must never
+/// read half a file.
+fn replace(path: &Path, data: &str) -> std::io::Result<()> {
+    static NEXT: AtomicU64 = AtomicU64::new(0);
+    let mut name = path.as_os_str().to_owned();
+    name.push(format!(
+        ".{}-{}.tmp",
+        std::process::id(),
+        NEXT.fetch_add(1, Ordering::Relaxed)
+    ));
+    let staged = PathBuf::from(name);
+    std::fs::write(&staged, data)?;
+    std::fs::rename(&staged, path).inspect_err(|_| {
+        std::fs::remove_file(&staged).ok();
+    })
 }
 
 impl LocalCa {
@@ -157,8 +175,8 @@ impl LocalCa {
         }
         out.push_str(&self.cert_pem);
         let path = dir.join("bundle.pem");
-        std::fs::write(&path, out)?;
-        std::fs::write(dir.join("ca.pem"), &self.cert_pem)?;
+        replace(&path, &out)?;
+        replace(&dir.join("ca.pem"), &self.cert_pem)?;
         Ok(path)
     }
 }
@@ -247,6 +265,29 @@ pub fn server_config(
 #[allow(clippy::unwrap_used, clippy::expect_used)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_bundle_is_never_read_half_written() {
+        let dir = std::env::temp_dir().join(format!("mcle-bundle-{}", std::process::id()));
+        let ca = LocalCa::load_or_create(None).unwrap();
+        let roots = dir.join("roots.pem");
+        std::fs::create_dir_all(&dir).unwrap();
+        std::fs::write(&roots, "# root\n".repeat(50_000)).unwrap();
+        let path = ca.write_bundle(&dir, Some(&roots)).unwrap();
+        std::thread::scope(|s| {
+            let writer = s.spawn(|| {
+                for _ in 0..50 {
+                    ca.write_bundle(&dir, Some(&roots)).unwrap();
+                }
+            });
+            while !writer.is_finished() {
+                assert!(std::fs::read_to_string(&path)
+                    .unwrap()
+                    .ends_with(&ca.cert_pem));
+            }
+        });
+        std::fs::remove_dir_all(&dir).ok();
+    }
 
     #[test]
     fn ca_persists_across_loads() {
