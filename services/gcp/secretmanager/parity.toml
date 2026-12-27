@@ -1,0 +1,5 @@
+# What `mcle record` may keep of this service (RFC 0019).
+hosts = ["secretmanager.googleapis.com"]
+
+[mark]
+"SecretPayload.data" = "secret"

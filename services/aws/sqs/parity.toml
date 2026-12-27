@@ -1,0 +1,11 @@
+# What `mcle record` may keep of this service (RFC 0019).
+hosts = ["sqs.{region}.amazonaws.com"]
+
+[mark]
+"SendMessageRequest.MessageBody" = "payload"
+"SendMessageBatchRequestEntry.MessageBody" = "payload"
+"Message.Body" = "payload"
+"MessageAttributeValue.StringValue" = "payload"
+"MessageAttributeValue.BinaryValue" = "payload"
+"MessageSystemAttributeValue.StringValue" = "payload"
+"MessageSystemAttributeValue.BinaryValue" = "payload"

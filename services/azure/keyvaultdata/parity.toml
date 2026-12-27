@@ -1,0 +1,14 @@
+# What `mcle record` may keep of this service (RFC 0019).
+hosts = ["{vault}.vault.azure.net"]
+# Secret values, plaintexts, key material and backups all travel as these.
+secret_names = ["value", "d", "dp", "dq", "qi", "p", "q", "k", "key_hsm"]
+
+# Its base is defined in a file that is not vendored.
+[shapes.SecretAttributes]
+enabled = "bool"
+nbf = "timestamp"
+exp = "timestamp"
+created = "timestamp"
+updated = "timestamp"
+recoveryLevel = "string"
+recoverableDays = "number"

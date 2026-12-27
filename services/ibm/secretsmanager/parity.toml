@@ -1,0 +1,65 @@
+# What `mcle record` may keep of this service (RFC 0019). The vendored excerpt has no shapes.
+# [VERIFY] member names against the vendor's API reference before the first real recording.
+hosts = ["{instance}.{region}.secrets-manager.appdomain.cloud"]
+
+[shapes.SecretGroupPrototype]
+name = "string"
+description = "string"
+
+[shapes.SecretGroup]
+id = "string"
+name = "string"
+description = "string"
+created_at = "timestamp"
+updated_at = "timestamp"
+
+[shapes.SecretGroups]
+secret_groups = "[SecretGroup]"
+total_count = "number"
+
+[shapes.SecretPrototype]
+name = "string"
+description = "string"
+secret_type = "string"
+secret_group_id = "string"
+payload = "string secret"
+username = "string secret"
+password = "string secret"
+data = "document secret"
+apikey = "string secret"
+labels = "[string]"
+
+[shapes.Secret]
+id = "string"
+name = "string"
+description = "string"
+secret_type = "string"
+secret_group_id = "string"
+state = "number"
+state_description = "string"
+crn = "string"
+created_by = "string"
+created_at = "timestamp"
+updated_at = "timestamp"
+versions_total = "number"
+payload = "string secret"
+username = "string secret"
+password = "string secret"
+data = "document secret"
+apikey = "string secret"
+labels = "[string]"
+
+[ops.create_secret_group]
+input = "SecretGroupPrototype"
+output = "SecretGroup"
+[ops.get_secret_group]
+output = "SecretGroup"
+[ops.list_secret_groups]
+output = "SecretGroups"
+[ops.delete_secret_group]
+[ops.create_secret]
+input = "SecretPrototype"
+output = "Secret"
+[ops.get_secret]
+output = "Secret"
+[ops.delete_secret]

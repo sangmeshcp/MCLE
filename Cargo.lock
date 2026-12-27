@@ -1939,6 +1939,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-parity"
+version = "0.2.0"
+dependencies = [
+ "mcle-s3",
+ "mcle-sdk",
+ "mcle-wire-gzip",
+ "quick-xml",
+ "serde",
+ "serde_json",
+ "time",
+]
+
+[[package]]
 name = "mcle-persist"
 version = "0.2.0"
 dependencies = [
