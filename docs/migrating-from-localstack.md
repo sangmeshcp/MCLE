@@ -141,6 +141,9 @@ with code `NotImplementedException`), and `--strict` exits `10`. Among them:
 - **Data:** Athena, Glue, Redshift, Amazon MQ, EFS.
 - **Everything else:** Transcribe, Config, CodeBuild, X-Ray, Route 53 Resolver.
 
+0.2.0 also lacks EventBridge Scheduler and Pipes, Firehose, MSK, OpenSearch, Cognito, Bedrock
+and Resource Groups Tagging, which are in [Unreleased](../CHANGELOG.md#unreleased).
+
 This list is not complete. Versions up to 0.1.0 answer some of these calls from S3 instead,
 usually with `404 NoSuchBucket`.
 

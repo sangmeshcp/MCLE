@@ -1,5 +1,7 @@
 # Virtual machines and disks
 
+Not in 0.2.0: this is in [Unreleased](../../CHANGELOG.md#unreleased).
+
 ## Azure virtual machines and managed disks
 
 No machine is started. A virtual machine is a record that behaves like Azure's: its power

@@ -2,6 +2,9 @@
 
 Key-value and document databases are emulated in process. Relational databases and caches run as sidecar containers or point at a server you provide. So do OpenSearch domains, and Bigtable, Spanner and BigQuery queries, on emulators.
 
+0.2.0 does not have OpenSearch, MemoryDB, Azure MySQL, Bigtable, Spanner or BigQuery queries;
+they are in [Unreleased](../../CHANGELOG.md#unreleased).
+
 ## DynamoDB
 
 DynamoDB tables keep their items in the `kvdoc` engine. Item writes and reads work through the
