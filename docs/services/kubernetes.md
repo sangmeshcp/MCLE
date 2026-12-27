@@ -1,5 +1,7 @@
 # Kubernetes
 
+Not in 0.2.0: this is in [Unreleased](../../CHANGELOG.md#unreleased).
+
 `mcle start --sidecars docker --kubernetes` (or `podman`; `MCLE_SIDECARS` and
 `MCLE_KUBERNETES=1`) runs a real Kubernetes for every Amazon EKS, Azure AKS, Google GKE,
 Oracle OKE and IBM Cloud Kubernetes Service cluster you create. It is one

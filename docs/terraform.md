@@ -105,16 +105,49 @@ provider "aws" {
 }
 ```
 
+## Check a configuration
+
+`mcle tf check` tests a root module in one run, in an emulator that it starts and stops itself:
+
+1. `init`, `validate` and `plan` (the plan is also read as JSON).
+2. `apply`, then a second `plan` that must be empty.
+3. `terraform test`, when `*.tftest.hcl` or `*.tftest.json` files are in the directory or in `tests/`.
+4. `destroy`, then a check that the emulator holds nothing that was not there before the apply.
+
+```sh
+mcle tf check --dir ./infra --artifacts-dir mcle-artifacts
+```
+
+The first step that fails ends the run. The exit status is Terraform's (2 when the second plan
+shows changes), 1 for leftover state, or 10 for a `--strict` violation in an otherwise passing run.
+
+`check` has its own options (`mcle tf check --help`; `mcle tf --help` does not list the subcommand):
+
+| Option | Effect |
+|---|---|
+| `--dir DIR` | Root module to check. Default: the current directory |
+| `--var k=v`, `--var-file FILE` | Passed to Terraform. Repeatable |
+| `--no-init` | Skip `terraform init` |
+| `--test`, `--no-test` | Run, or skip, `terraform test` |
+| `--keep` | Do not destroy; save the emulator state to the `--state` file |
+| `--allow-non-empty` | Accept leftover state after `destroy` |
+| `--export-state FILE` | Write a state snapshot after the apply, before the destroy |
+
+`--iam`, `--strict`, `--artifacts-dir`, `--artifacts` and `--terraform` work before or after
+`check`. With an artifacts directory, the run writes `tf-check.json`, `tf-check.xml` (JUnit),
+`plan.json` and `iam-audit.json` beside the usual [reports](testing.md#coverage-report).
+
+Unlike the other `mcle tf` commands, `check` does not load the `--state` file: the emulator starts
+empty unless `--state-import` or a seed is given.
+
 ## State backends
 
 Terraform state can be kept in the emulator's S3 with `backend "s3"`, and read back with
 `terraform_remote_state`. Backend blocks work as written, with virtual-hosted or path-style
-bucket addressing. Two things differ from AWS:
-
-- The state bucket must exist before `terraform init`. Create it from a separate configuration
-  that shares the same emulator state file (`--state`).
-- Lock with `use_lockfile = true`. DynamoDB locking (`dynamodb_table`, deprecated by Terraform)
-  is not supported, because DynamoDB item operations are not yet emulated.
+bucket addressing. As on AWS, the state bucket must exist before `terraform init`. Create it from a
+separate configuration that shares the same emulator state file (`--state`). Lock with
+`use_lockfile = true`; a DynamoDB lock table (`dynamodb_table`, deprecated by Terraform) works
+too.
 
 ```hcl
 terraform {
@@ -180,28 +213,34 @@ the install step is the same.
 
 ## Supported providers
 
-On every change, the 50 most-used resource types of each provider go through `init`, `apply`,
-`plan` (which must show no changes) and `destroy`. Each run is checked against the current
-provider major version and the previous one.
+Each resource type with a fixture goes through `init`, `apply`, `plan` (which must show no
+changes) and `destroy`. CI runs the AWS and Azure fixtures on every change. A daily job runs
+all five providers, against both the current and the previous major version.
 
-| Provider | Versions tested | Resource types passing |
-|---|---|---|
-| `hashicorp/aws` | 6.x, 5.x | 50 of 50 |
-| `hashicorp/azurerm` | 5.x, 4.x | 50 of 50 |
-| `hashicorp/google` | 8.x, 7.x | 50 of 50 |
-| `oracle/oci` | 9.x, 8.x | 57 of 57, plus 18 examples from Oracle's published modules |
-| `IBM-Cloud/ibm` | 2.x, 1.x | 50 of 50 |
-| `Azure/azapi` | 2.x | `azapi_resource`, `azapi_update_resource`, `azapi_resource_action`, and the `azapi_resource` and `azapi_resource_list` data sources |
+| Provider | Versions tested | Fixtures passing | Of the [most-used 50](../coverage/terraform/top50.toml) |
+|---|---|---|---|
+| `hashicorp/aws` | 6.x, 5.x | 157 of 157 | 50 |
+| `hashicorp/azurerm` | 5.x, 4.x | 63 of 63 | 50 |
+| `hashicorp/google` | 8.x, 7.x | 64 of 64 | 50 |
+| `oracle/oci` | 9.x, 8.x | 60 of 60, plus 18 examples from Oracle's published modules | 50 |
+| `IBM-Cloud/ibm` | 2.x, 1.x | 52 of 52 | 42 |
+| `Azure/azapi` | 2.x | `azapi_resource`, `azapi_update_resource`, `azapi_resource_action`, and the `azapi_resource` and `azapi_resource_list` data sources | |
+
+The counts are from the latest recorded run against the current major version.
+
+Eight of the most-used IBM types have no fixture yet: `ibm_cis_domain`,
+`ibm_cis_dns_record`, `ibm_container_vpc_cluster`, `ibm_container_vpc_worker_pool`,
+`ibm_database`, `ibm_event_streams_topic`, `ibm_function_namespace` and
+`ibm_logs_router_target`.
 
 `azapi` sends each resource to Azure Resource Manager at the API version named in its `type`,
 for example `Microsoft.Storage/storageAccounts@2023-05-01`. A resource works when MCLE serves
 that resource type at that API version; [STATUS.md](../STATUS.md) lists them.
 
-The tested resource types are listed in
-[`coverage/terraform/top50.toml`](../coverage/terraform/top50.toml), and the latest results per
-type are in `coverage/terraform/results-<cloud>.json`. Resource types outside that list often
-work too, because every operation in each provider's API specification is served at least at
-L1. [STATUS.md](../STATUS.md) shows the level of each operation.
+The latest results per type are in `coverage/terraform/results-<cloud>.json`. Resource types
+without a fixture often work too: operations in each service's vendored specification are
+either emulated or answer as not implemented, and [STATUS.md](../STATUS.md) shows the level of
+each one.
 
 Provider-specific behavior is described in the decision records:
 

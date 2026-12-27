@@ -32,7 +32,8 @@ CLIs and Terraform providers work unchanged, so there's no cloud account, cost o
 - **Wire-compatible by design.** Routes, shapes and errors are generated from each provider's
   published API specifications. Official SDKs and providers see the responses they expect.
 - **Terraform unchanged.** `mcle tf` runs `terraform` against the emulator with plain provider
-  blocks. The 50 most-used resource types of each major provider are tested on every change.
+  blocks. Common resource types of each provider have Terraform fixtures that CI runs
+  ([which and how often](docs/terraform.md#supported-providers)).
 - **Working data planes.** Objects, queues, topics, streams, functions, secrets, keys,
   document databases, container images, logs, metrics and DNS behave as in each cloud, backed
   by shared engines. Kafka, AMQP 1.0 (Event Hubs and Service Bus), the OCI distribution API and
@@ -109,7 +110,14 @@ has. That file is generated from the code and the tests that back each level.
 |---|---|
 | **L1 — CRUD** | Resources can be created, read, listed, updated and deleted with the cloud's native shapes and errors. |
 | **L2 — Functional** | The service behaves as the cloud does, e.g. versions, states and lifecycles. Verified against the official SDKs. |
-| **L3 — Parity** | Verified against recorded responses from the real cloud (planned). |
+| **L3 — Parity** | Matches [recorded responses](docs/record-and-parity.md) from the real cloud. No operation is at L3 yet. |
+
+The [fidelity report](docs/fidelity.md) counts, per service, how many operations work and
+what proves it.
+
+The documentation describes the `main` branch. What is listed under **Unreleased** in the
+[changelog](CHANGELOG.md) is not in `0.2.0`; [build from source](docs/installation.md#from-source)
+to use it.
 
 ## Documentation
 
@@ -124,7 +132,9 @@ The full documentation is at **<https://sangmeshcp.github.io/MCLE/>**.
 | [Terraform](docs/terraform.md) | `mcle tf`, supported providers and versions |
 | [Identity](docs/identity.md) | Token, metadata and federation endpoints for each cloud |
 | [Compatibility](docs/compatibility.md) | Fidelity levels, supported client versions, how upstream API changes are tracked |
-| [Services](docs/services/index.md) | Object storage, messaging, functions, secrets and keys, databases, registries, telemetry, DNS |
+| [Services](docs/services/index.md) | Object storage, messaging, functions, containers, secrets and keys, databases, registries, telemetry, DNS and more |
+| [Reference apps](docs/reference-apps.md) | One application per cloud, from Terraform to telemetry |
+| [Known gaps](docs/known-gaps.md) | Operations that are missing or only partly emulated |
 | [Architecture](DESIGN.md) | Design and extension model |
 | [Decision records](docs/decisions/README.md) | Why things are the way they are |
 

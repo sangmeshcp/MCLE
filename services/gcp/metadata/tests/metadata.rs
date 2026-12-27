@@ -23,7 +23,7 @@ async fn metadata_paths() {
         get(format!("{base}/project/numeric-project-id"))
             .await
             .text(),
-        "123456789012"
+        mcle_cloud_gcp::project_number("mcle-project")
     );
     assert_eq!(
         get(format!("{base}/instance/id")).await.text(),

@@ -129,7 +129,8 @@ pods run the `mcle` binary, set `enableServiceLinks: false` on them.
 
 ## From source
 
-You need the latest stable Rust toolchain ([rustup](https://rustup.rs/)).
+Build from source to use what the [changelog](../CHANGELOG.md#unreleased) lists under
+**Unreleased**. You need the latest stable Rust toolchain ([rustup](https://rustup.rs/)).
 
 ```sh
 git clone https://github.com/sangmeshcp/MCLE.git

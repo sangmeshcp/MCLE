@@ -9,6 +9,10 @@
     "/tokeninfo": {
       "get": { "operationId": "tokeninfo", "x-mcle-iam-action": "none:unauthenticated" },
       "post": { "operationId": "tokeninfoPost", "x-mcle-iam-action": "none:unauthenticated" }
+    },
+    "/oauth2/v2/tokeninfo": {
+      "get": { "operationId": "tokeninfoV2", "x-mcle-iam-action": "none:unauthenticated" },
+      "post": { "operationId": "tokeninfoV2Post", "x-mcle-iam-action": "none:unauthenticated" }
     }
   }
 }

@@ -3,6 +3,7 @@
 `mcle record` writes down the calls a command makes to your real cloud account.
 `mcle parity check` sends them to a fresh emulator and lists where it answers differently.
 The design is [RFC 0019](https://github.com/sangmeshcp/MCLE/blob/main/rfcs/0019-record-and-parity.md).
+Both commands are [Unreleased](../CHANGELOG.md#unreleased): 0.2.0 does not have them.
 
 !!! warning
     `mcle record` uses your real account. The command it runs can create resources and cost

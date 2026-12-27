@@ -1,6 +1,7 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
 // verifies(L2): tokeninfoPost
+// verifies(L1): tokeninfoV2
 use mcle_testkit::TestServer;
 
 #[tokio::test]
@@ -36,6 +37,18 @@ async fn tokeninfo_via_post_and_id_token_grant() {
         .await
         .json();
     assert_eq!(info["email"], "a@p.iam.gserviceaccount.com");
+    let v2 = s
+        .request(
+            "GET",
+            &format!("/oauth2/v2/tokeninfo?access_token={access}"),
+            &[],
+            "",
+        )
+        .await
+        .json();
+    assert_eq!(v2["audience"], "a@p.iam.gserviceaccount.com");
+    assert!(v2["expires_in"].is_u64());
+    assert!(v2.get("email").is_none(), "no email scope");
     let it = "eyJhbGciOiJub25lIn0.eyJpc3MiOiJhQHAuaWFtLmdzZXJ2aWNlYWNjb3VudC5jb20iLCJ0YXJnZXRfYXVkaWVuY2UiOiJodHRwczovL3N2YyJ9.";
     let id = s
         .request(

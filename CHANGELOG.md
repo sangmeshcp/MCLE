@@ -7,6 +7,8 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ## [Unreleased]
 
+On the `main` branch and in no release yet: 0.2.0 has none of what is listed here.
+
 ### IBM Cloud: Kubernetes Service and watsonx.ai
 
 - `ibm/containers` is L2, tested with IBM's Go client, except `getRBACStatus`. A cluster now
@@ -23,6 +25,14 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 - DynamoDB global table replicas (`ReplicaUpdates`) are refused. They used to be ignored, and
   Terraform waited for them until it timed out.
 - Pausing or resuming an Azure SQL database that is not a data warehouse is refused.
+- Google Cloud: `generateIdToken` returns `email` and `email_verified` only with `includeEmail`,
+  and an ID token's (and `userinfo`'s) `sub` is the account's `uniqueId`, or a value derived from
+  its email, instead of changing between calls.
+- Google Cloud: the metadata server reports the same project number as Resource Manager.
+- Google Cloud: a path that no service serves is reported as unrouted, not as a call to a Cloud
+  Function or Cloud Run service. Those take requests only on their own hosts.
+- Google Cloud: `/oauth2/v2/tokeninfo`, which Google's discovery-based clients call, is served
+  ([0076](docs/decisions/0076-gcp-identity-claims.md)).
 
 ### Added
 

@@ -150,7 +150,7 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - Compute Engine metadata server (`metadata`): 12 of 12 operations at L2 or above, 0 at L1
 - Cloud Monitoring (`monitoring`): 18 of 56 operations at L2 or above, 0 at L1
 - Cloud Monitoring dashboards (v1) (`monitoringv1`): 5 of 18 operations at L2 or above, 0 at L1
-- OAuth 2.0 token endpoint (`oauth2`): 5 of 5 operations at L2 or above, 0 at L1
+- OAuth 2.0 token endpoint (`oauth2`): 6 of 7 operations at L2 or above, 1 at L1
 - Parameter Manager (`parametermanager`): 11 of 24 operations at L2 or above, 0 at L1
 - Pub/Sub (`pubsub`): 22 of 47 operations at L2 or above, 0 at L1
 - Memorystore for Redis (`redis`): 6 of 47 operations at L2 or above, 0 at L1

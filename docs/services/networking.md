@@ -5,7 +5,7 @@ Names, HTTP endpoints and APIs that cloud resources get are served locally.
 ## DNS
 
 `mcle start` serves DNS on port 5353 over UDP and TCP (a free port under `mcle run` and
-`mcle tf`; `ports.dns` in `/_mcle/info`, `MCLE_DNS` from `mcle env`). It answers
+`mcle tf`; `ports.dns` in `/_mcle/info`, `MCLE_DNS` under `mcle run` and `mcle exec`). It answers
 authoritatively for every zone created through Route 53, Azure DNS and Private DNS, Cloud DNS,
 OCI DNS and IBM DNS Services, public and private alike, and resolves `*.localhost` to
 `127.0.0.1` and `::1`. Names outside those zones get `REFUSED`: the server does not recurse, so

@@ -1,5 +1,8 @@
 # Reference apps
 
+The apps need the `main` branch: build `mcle` from source. 0.2.0 does not have everything they
+use ([Unreleased](../CHANGELOG.md#unreleased)).
+
 [`examples/reference-app`](../examples/reference-app) holds one small application for each
 cloud: an HTTP service and a worker, written with the cloud's own Python SDKs and provisioned
 by Terraform with least-privilege IAM. Use one as a starting point, or to see how the pieces of

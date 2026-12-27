@@ -39,7 +39,8 @@ mcle run --artifacts-dir mcle-report -- pytest tests/
 | `report.xml` | JUnit XML, for CI test-result viewers. |
 | `state.json` | A snapshot of the emulator state when the command finished. |
 
-`--artifacts on-failure` writes them only when the command fails.
+`--artifacts on-failure` writes them only when the command fails. `MCLE_ARTIFACTS_DIR` sets
+the directory too.
 
 To fail the build on gaps, add `--strict`. MCLE then exits with code `10`:
 
