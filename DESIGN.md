@@ -192,7 +192,8 @@ mcle/
 > **As built.** The layout follows this, with these differences. Added crates: `mcle-grpc`, `mcle-s3`,
 > `mcle-parity` and `mcle-embed`. Engines `aigateway`, `compute`, `dbserver`, `directory`, `kvdoc`,
 > `schedule` and `upstream` were added. Test libraries are in `integrations/<language>`. Open:
-> `plugins-external/`, `tests/e2e/`, and the Jenkins, Tekton, Bazel and Gradle integrations.
+> `plugins-external/`, `tests/e2e/`, and the Jenkins, Tekton, Bazel and Gradle integrations. End-to-end tests of the CLI are in
+> `crates/mcle-cli/tests/e2e.rs`.
 
 ---
 
@@ -677,7 +678,8 @@ Each has an e2e workflow in its own CI. Marketplace mirrors as required `[VERIFY
 > errors and latency ([fault injection](docs/testing.md#fault-injection)); the other kinds in §15.5 are
 > open. A seed file creates AWS buckets, secrets, parameters, queues and topics, and sends other
 > requests as written. Of §15.8, the GitHub action, Buildkite plugin, CircleCI orb source, GitLab
-> template, Compose file, Helm chart and test libraries exist; Jenkins and Tekton are open.
+> template, Compose file, Helm chart and test libraries exist; Jenkins, Tekton and a Rust Testcontainers
+> module are open.
 
 ---
 
@@ -695,7 +697,9 @@ Each has an e2e workflow in its own CI. Marketplace mirrors as required `[VERIFY
 ### 16.2 Other tools
 Gradle plugin + JUnit 5 extension; Maven/Testcontainers; Pants, Buck2, Nx/Turborepo, Make/Just via `mcle run` recipes in `examples/`.
 
-> **As built.** None of §16 is built; `mcle run` is the way to use MCLE from a build tool.
+> **As built.** Of §16, the JUnit 5 extension and a Testcontainers module for Java exist
+> ([test libraries](docs/test-libraries.md#java)). The Bazel rules, the Gradle plugin and recipes for
+> the other tools are not built; `mcle run` is the way to use MCLE from them.
 
 ---
 
@@ -725,9 +729,11 @@ Runs terraform with `HTTPS_PROXY` at a built-in CONNECT proxy: cloud hosts (the 
 3. `mcle run --state-import … --iam enforce --faults … --strict -- <integration tests>`.
 4. Report shows every API touched, its fidelity, IAM decisions, and injected faults.
 
-> **As built.** `mcle tf` exists; use `mcle tf --terraform tofu` for OpenTofu. There is no
-> `mcle tf check`: `tests/terraform/run.py` runs that cycle for MCLE's own fixtures. The `s3` backend
-> works ([Terraform](docs/terraform.md#state-backends)); the other backends have no test. CloudFormation
+> **As built.** `mcle tf` exists; use `mcle tf --terraform tofu` for OpenTofu.
+> [`mcle tf check`](docs/terraform.md#check-a-configuration) runs init, validate, plan, apply, a second
+> plan that must be empty, `terraform test`, destroy and a leftover-state check. MCLE's own fixtures
+> run through `tests/terraform/run.py`. The `s3` backend works
+> ([Terraform](docs/terraform.md#state-backends)); the other backends have no test. CloudFormation
 > ([RFC 0013](rfcs/0013-stack-engine.md)) and ARM deployments are built. Coverage results are
 > `coverage/terraform/results-<cloud>.json`. Provider acceptance tests run nightly
 > ([0071](docs/decisions/0071-fidelity-evidence.md)).

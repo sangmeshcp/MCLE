@@ -105,6 +105,41 @@ provider "aws" {
 }
 ```
 
+## Check a configuration
+
+`mcle tf check` tests a root module in one run, in an emulator that it starts and stops itself:
+
+1. `init`, `validate` and `plan` (the plan is also read as JSON).
+2. `apply`, then a second `plan` that must be empty.
+3. `terraform test`, when `*.tftest.hcl` or `*.tftest.json` files are in the directory or in `tests/`.
+4. `destroy`, then a check that the emulator holds nothing that was not there before the apply.
+
+```sh
+mcle tf check --dir ./infra --artifacts-dir mcle-artifacts
+```
+
+The first step that fails ends the run. The exit status is Terraform's (2 when the second plan
+shows changes), 1 for leftover state, or 10 for a `--strict` violation in an otherwise passing run.
+
+`check` has its own options (`mcle tf check --help`; `mcle tf --help` does not list the subcommand):
+
+| Option | Effect |
+|---|---|
+| `--dir DIR` | Root module to check. Default: the current directory |
+| `--var k=v`, `--var-file FILE` | Passed to Terraform. Repeatable |
+| `--no-init` | Skip `terraform init` |
+| `--test`, `--no-test` | Run, or skip, `terraform test` |
+| `--keep` | Do not destroy; save the emulator state to the `--state` file |
+| `--allow-non-empty` | Accept leftover state after `destroy` |
+| `--export-state FILE` | Write a state snapshot after the apply, before the destroy |
+
+`--iam`, `--strict`, `--artifacts-dir`, `--artifacts` and `--terraform` work before or after
+`check`. With an artifacts directory, the run writes `tf-check.json`, `tf-check.xml` (JUnit),
+`plan.json` and `iam-audit.json` beside the usual [reports](testing.md#coverage-report).
+
+Unlike the other `mcle tf` commands, `check` does not load the `--state` file: the emulator starts
+empty unless `--state-import` or a seed is given.
+
 ## State backends
 
 Terraform state can be kept in the emulator's S3 with `backend "s3"`, and read back with
