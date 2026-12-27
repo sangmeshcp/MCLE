@@ -16,4 +16,5 @@
 - [ ] Every new or raised fidelity level is backed by a `verifies(Lx)` test marker.
 - [ ] Generated files were regenerated with `cargo xtask`, not edited by hand.
 - [ ] User-facing changes are documented in `docs/` and listed in `CHANGELOG.md`.
+- [ ] Each added or changed recording under `tests/parity/` was read line by line for secrets and private names.
 - [ ] Commits are signed off (`git commit -s`).
