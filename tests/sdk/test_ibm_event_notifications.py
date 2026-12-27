@@ -65,6 +65,9 @@ def test_notifications_route_through_topic_rules(en, hook):
 
     got = c.get_topic(guid, topic["id"]).get_result()
     assert got["subscription_count"] == 1 and got["sources"][0]["name"] == "app"
+    listed = got["subscriptions"][0]
+    assert listed["topic_id"] == topic["id"] and listed["destination_type"] == dest["type"]
+    assert listed["description"] == "" and listed["updated_at"]
 
     r = c.send_notifications(guid, body=note(src["id"], "cert", urgent=True))
     assert r.get_status_code() == 202 and r.get_result()["id"] == "n-cert"

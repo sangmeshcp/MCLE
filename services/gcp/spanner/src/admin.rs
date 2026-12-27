@@ -1,8 +1,10 @@
 //! Instance and database administration: MCLE's own records, with each database's schema
 //! mirrored onto the emulator.
 
+use crate::backups::BACKUP;
 use crate::{invalid, Spanner};
 use mcle_cloud_gcp::emulator::{self, exists, update_mask};
+use mcle_cloud_gcp::lists;
 use mcle_cloud_gcp::{iam, ts};
 use mcle_engine_dbserver::Endpoint;
 use mcle_engine_upstream::status_error;
@@ -14,7 +16,7 @@ use std::time::Duration;
 const INSTANCE: &str = "spanner_instance";
 pub(crate) const DATABASE: &str = "spanner_database";
 /// Each database's DDL statements, in order.
-const DDL: &str = "spanner_ddl";
+pub(crate) const DDL: &str = "spanner_ddl";
 const OPERATION: &str = "spanner_operation";
 /// The name each instance has on the emulator.
 const ENGINE: &str = "spanner_engine";
@@ -22,7 +24,7 @@ const ENGINE: &str = "spanner_engine";
 const INSTANCE_ADMIN: &str = "google.spanner.admin.instance.v1.InstanceAdmin";
 const DATABASE_ADMIN: &str = "google.spanner.admin.database.v1.DatabaseAdmin";
 const INSTANCE_TYPES: &str = "type.googleapis.com/google.spanner.admin.instance.v1";
-const DATABASE_TYPES: &str = "type.googleapis.com/google.spanner.admin.database.v1";
+pub(crate) const DATABASE_TYPES: &str = "type.googleapis.com/google.spanner.admin.database.v1";
 const CONFIGS: [&str; 3] = [
     "emulator-config",
     "regional-us-central1",
@@ -32,13 +34,55 @@ const CONFIGS: [&str; 3] = [
 const MAX_STATEMENTS: usize = 10_000;
 
 /// `[a-z][a-z0-9-]*[a-z0-9]` of a length in `range`; databases also take `_`.
-fn valid_id(id: &str, range: std::ops::RangeInclusive<usize>, underscore: bool) -> bool {
+pub(crate) fn valid_id(id: &str, range: std::ops::RangeInclusive<usize>, underscore: bool) -> bool {
     range.contains(&id.len())
         && id.starts_with(|c: char| c.is_ascii_lowercase())
         && id.ends_with(|c: char| c.is_ascii_lowercase() || c.is_ascii_digit())
         && id.bytes().all(|c| {
             c.is_ascii_lowercase() || c.is_ascii_digit() || c == b'-' || underscore && c == b'_'
         })
+}
+
+fn failed_precondition(message: String) -> CloudError {
+    invalid(message).with_code("FAILED_PRECONDITION")
+}
+
+fn display_name(sent: &Value) -> Result<(), CloudError> {
+    match sent.as_str() {
+        Some(name) if !(4..=30).contains(&name.chars().count()) => {
+            Err(invalid("display_name must be between 4 and 30 characters."))
+        }
+        _ => Ok(()),
+    }
+}
+
+/// Below 1000 processing units come in hundreds, above in thousands.
+fn processing_units(units: i64) -> Result<(), CloudError> {
+    let step = if units < 1000 { 100 } else { 1000 };
+    if units % step != 0 {
+        return Err(invalid(format!(
+            "processing_units must be a multiple of {step}."
+        )));
+    }
+    Ok(())
+}
+
+/// Without an engine DDL is not parsed; only what is plainly no schema statement is refused.
+fn check_statements(statements: &[String]) -> Result<(), CloudError> {
+    const VERBS: [&str; 7] = [
+        "CREATE", "ALTER", "DROP", "GRANT", "REVOKE", "ANALYZE", "RENAME",
+    ];
+    let bad = statements.iter().find(|s| {
+        !s.split_whitespace()
+            .next()
+            .is_some_and(|w| VERBS.iter().any(|v| w.eq_ignore_ascii_case(v)))
+    });
+    match bad {
+        Some(s) => Err(invalid(format!(
+            "Error parsing Spanner DDL statement: {s:?} is not a schema statement."
+        ))),
+        None => Ok(()),
+    }
 }
 
 /// The database a `CREATE DATABASE` statement names.
@@ -51,7 +95,7 @@ fn database_id(statement: &str) -> Option<&str> {
         .then(|| id.trim_matches(|c| c == '`' || c == '"'))
 }
 
-fn strings(v: &Value) -> Vec<String> {
+pub(crate) fn strings(v: &Value) -> Vec<String> {
     v.as_array()
         .into_iter()
         .flatten()
@@ -70,24 +114,29 @@ fn succeeded(op: Value) -> Result<Value, CloudError> {
     }
 }
 
-fn instance_of(database: &str) -> &str {
+pub(crate) fn instance_of(database: &str) -> &str {
     database.rsplit_once("/databases/").map_or("", |(i, _)| i)
 }
 
 impl Spanner {
-    fn now(&self) -> String {
+    pub(crate) fn now(&self) -> String {
         ts(self.host.clock.now())
     }
 
     /// A finished long-running operation on `resource`, kept so that it can be read again.
-    fn operation(
+    pub(crate) fn operation(
         &self,
         ctx: &RequestContext,
         resource: &str,
         response: (String, Value),
         metadata: (String, Value),
+        id: Option<&str>,
     ) -> Result<OpOutput, CloudError> {
-        let name = format!("{resource}/operations/_auto_{}", self.host.ids.hex(16));
+        let id = id.map_or_else(
+            || format!("_auto_{}", self.host.ids.hex(16)),
+            str::to_string,
+        );
+        let name = format!("{resource}/operations/{id}");
         let typed = |(kind, mut v): (String, Value)| {
             v["@type"] = json!(kind);
             v
@@ -335,11 +384,15 @@ impl Spanner {
 
         if op.ends_with("IamPolicy") || op.ends_with(".testIamPermissions") {
             let resource = iam::resource_name(input);
-            let (kind, what) = match op.contains(".databases.") {
-                true => (DATABASE, "Database"),
-                false => (INSTANCE, "Instance"),
-            };
-            self.records.get(sb, kind, what, &resource)?;
+            if op.contains(".backups.") {
+                self.backup(sb, &resource)?;
+            } else {
+                let (kind, what) = match op.contains(".databases.") {
+                    true => (DATABASE, "Database"),
+                    false => (INSTANCE, "Instance"),
+                };
+                self.records.get(sb, kind, what, &resource)?;
+            }
             return iam::serve_policy_op(&self.host, ctx, op, &resource, input)
                 .unwrap_or_else(|| Err(CloudError::not_implemented("spanner", op)));
         }
@@ -351,10 +404,25 @@ impl Spanner {
                 "replicas": [{"location": "us-central1", "type": "READ_WRITE", "defaultLeaderLocation": true}],
             })
         };
+        if let Some((_, verb)) = op.split_once(".instances.operations.") {
+            return self.operations_op(ctx, verb, &instance, input);
+        }
+        if let Some((_, verb)) = op.split_once(".databases.operations.") {
+            return self.operations_op(ctx, verb, &database, input);
+        }
+        if let Some((_, verb)) = op.split_once(".backups.operations.") {
+            let backup = format!("{instance}/backups/{}", param("backupsId"));
+            return self.operations_op(ctx, verb, &backup, input);
+        }
+        if let Some((_, verb)) = op.split_once(".instances.backups.") {
+            return self.backup_op(ctx, verb, &instance, input);
+        }
         Ok(match op {
-            "projects.instanceConfigs.list" => OpOutput::json(
-                json!({"instanceConfigs": CONFIGS.iter().map(|c| config(c)).collect::<Vec<_>>()}),
-            ),
+            "projects.instanceConfigs.list" => OpOutput::json(lists::page(
+                input,
+                "instanceConfigs",
+                CONFIGS.iter().map(|c| config(c)).collect(),
+            )?),
             "projects.instanceConfigs.get" => {
                 let id = param("instanceConfigsId");
                 if !CONFIGS.contains(&id) {
@@ -376,10 +444,23 @@ impl Spanner {
                 {
                     return Err(emulator::not_found("Instance config", used));
                 }
+                display_name(&sent["displayName"])?;
                 let nodes = sent["nodeCount"].as_i64().unwrap_or_default();
                 let units = sent["processingUnits"].as_i64().unwrap_or_default();
                 if nodes < 0 || units < 0 || nodes > 1_000_000 || units > 1_000_000_000 {
                     return Err(invalid("Invalid instance capacity."));
+                }
+                if nodes > 0 && units > 0 {
+                    return Err(invalid("Set only one of node_count and processing_units."));
+                }
+                if units > 0 {
+                    processing_units(units)?;
+                }
+                if sent.get("autoscalingConfig").is_some() {
+                    return Err(CloudError::new(
+                        mcle_sdk::error::ErrorKind::NotImplemented,
+                        "MCLE: autoscaling is not implemented.",
+                    ));
                 }
                 let units = match (nodes, units) {
                     (0, 0) => 1000,
@@ -408,6 +489,7 @@ impl Spanner {
                         format!("{INSTANCE_TYPES}.CreateInstanceMetadata"),
                         json!({"startTime": self.now(), "endTime": self.now()}),
                     ),
+                    None,
                 )?
             }
             "projects.instances.get" => {
@@ -420,7 +502,7 @@ impl Spanner {
                     .into_iter()
                     .map(|r| r.body)
                     .collect();
-                OpOutput::json(json!({ "instances": all }))
+                OpOutput::json(lists::page(input, "instances", all)?)
             }
             "projects.instances.patch" => {
                 let rec = self.records.get(sb, INSTANCE, "Instance", &instance)?;
@@ -432,7 +514,10 @@ impl Spanner {
                 let mut updated = rec.body.clone();
                 for f in fields {
                     match f.as_str() {
-                        "displayName" => updated[&f] = sent[&f].clone(),
+                        "displayName" => {
+                            display_name(&sent[&f])?;
+                            updated[&f] = sent[&f].clone();
+                        }
                         "labels" => {
                             updated[&f] = json!(sent[&f].as_object().cloned().unwrap_or_default());
                         }
@@ -445,6 +530,7 @@ impl Spanner {
                                 return Err(invalid("Invalid instance capacity."));
                             }
                             let units = if f == "nodeCount" { n * 1000 } else { n };
+                            processing_units(units)?;
                             updated["processingUnits"] = json!(units);
                             updated["nodeCount"] = json!(units / 1000);
                         }
@@ -462,10 +548,30 @@ impl Spanner {
                         format!("{INSTANCE_TYPES}.UpdateInstanceMetadata"),
                         json!({"startTime": self.now(), "endTime": self.now()}),
                     ),
+                    None,
                 )?
             }
             "projects.instances.delete" => {
                 self.records.get(sb, INSTANCE, "Instance", &instance)?;
+                if !self.backups_of(sb, &instance).is_empty() {
+                    return Err(failed_precondition(format!(
+                        "Cannot delete instance {instance} while it has backups."
+                    )));
+                }
+                let protected = |r: &CrudRecord| r.body["enableDropProtection"] == true;
+                if self
+                    .records
+                    .children(sb, DATABASE, &instance)
+                    .iter()
+                    .any(protected)
+                {
+                    return Err(failed_precondition(format!(
+                        "Cannot delete instance {instance}: a database has drop protection."
+                    )));
+                }
+                for d in self.records.children(sb, BACKUP, &instance) {
+                    self.records.0.delete(sb, BACKUP, &d.id);
+                }
                 for d in self.records.children(sb, DATABASE, &instance) {
                     self.records.0.delete(sb, DATABASE, &d.id);
                     self.records.0.delete(sb, DDL, &d.id);
@@ -489,7 +595,7 @@ impl Spanner {
                     .into_iter()
                     .map(|r| r.body)
                     .collect();
-                OpOutput::json(json!({ "databases": all }))
+                OpOutput::json(lists::page(input, "databases", all)?)
             }
             "projects.instances.databases.getDdl" => {
                 let record = self.records.get(sb, DATABASE, "Database", &database)?;
@@ -505,26 +611,109 @@ impl Spanner {
                     OpOutput::json(json!({"statements": ddl.body["statements"]}))
                 }
             }
+            "projects.instances.databases.patch" => {
+                let record = self.records.get(sb, DATABASE, "Database", &database)?;
+                if update_mask(input) != ["enableDropProtection"] {
+                    return Err(invalid(
+                        "Only enable_drop_protection can be updated: update_mask must name it.",
+                    ));
+                }
+                let mut updated = record.body.clone();
+                let sent = body.get("database").unwrap_or(body);
+                updated["enableDropProtection"] =
+                    json!(sent["enableDropProtection"].as_bool().unwrap_or(false));
+                let record = self.records.0.replace(sb, record, updated)?.body;
+                self.operation(
+                    ctx,
+                    &database,
+                    (format!("{DATABASE_TYPES}.Database"), record),
+                    (
+                        format!("{DATABASE_TYPES}.UpdateDatabaseMetadata"),
+                        json!({"request": {"database": {"name": database}}}),
+                    ),
+                    None,
+                )?
+            }
+            "projects.instances.databases.restore" => self.restore(ctx, &instance, body).await?,
+            "projects.instances.databaseOperations.list" => {
+                self.instance(sb, &instance)?;
+                self.list_operations(sb, &format!("{instance}/databases/"), input)?
+            }
+            "projects.instances.backupOperations.list" => {
+                self.instance(sb, &instance)?;
+                self.list_operations(sb, &format!("{instance}/backups/"), input)?
+            }
             "projects.instances.databases.updateDdl" => {
                 self.update_ddl(ctx, &database, body).await?
             }
             "projects.instances.databases.dropDatabase" => {
-                self.records.get(sb, DATABASE, "Database", &database)?;
+                let record = self.records.get(sb, DATABASE, "Database", &database)?;
+                if record.body["enableDropProtection"] == true {
+                    return Err(failed_precondition(format!(
+                        "Database {database} has drop protection enabled."
+                    )));
+                }
                 self.records.0.delete(sb, DATABASE, &database);
                 self.records.0.delete(sb, DDL, &database);
                 self.sweep().await;
                 OpOutput::json(json!({}))
             }
-            "projects.instances.operations.get" | "projects.instances.databases.operations.get" => {
-                let parent = match op.contains(".databases.") {
-                    true => &database,
-                    false => &instance,
-                };
-                let name = format!("{parent}/operations/{}", param("operationsId"));
-                OpOutput::json(self.records.get(sb, OPERATION, "Operation", &name)?.body)
-            }
             _ => return Err(CloudError::not_implemented("spanner", op)),
         })
+    }
+
+    pub(crate) fn instance(&self, sb: &SandboxId, name: &str) -> Result<Value, CloudError> {
+        Ok(self.records.get(sb, INSTANCE, "Instance", name)?.body)
+    }
+
+    fn list_operations(
+        &self,
+        sb: &SandboxId,
+        prefix: &str,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let all: Vec<Value> = self
+            .records
+            .0
+            .list(sb, OPERATION, prefix)
+            .into_iter()
+            .map(|r| r.body)
+            .collect();
+        lists::page(input, "operations", all).map(OpOutput::json)
+    }
+
+    /// The operations of one resource. They are finished when made, so cancelling changes nothing.
+    fn operations_op(
+        &self,
+        ctx: &RequestContext,
+        verb: &str,
+        resource: &str,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let sb = &ctx.sandbox;
+        if verb == "list" {
+            let all: Vec<Value> = self
+                .records
+                .children(sb, OPERATION, resource)
+                .into_iter()
+                .map(|r| r.body)
+                .collect();
+            return lists::page(input, "operations", all).map(OpOutput::json);
+        }
+        let name = format!(
+            "{resource}/operations/{}",
+            input.param("operationsId").unwrap_or_default()
+        );
+        let record = self.records.get(sb, OPERATION, "Operation", &name)?;
+        Ok(OpOutput::json(match verb {
+            "get" => record.body,
+            "cancel" => json!({}),
+            "delete" => {
+                self.records.0.delete(sb, OPERATION, &name);
+                json!({})
+            }
+            _ => return Err(CloudError::not_implemented("spanner", &ctx.op)),
+        }))
     }
 
     async fn create_database(
@@ -548,6 +737,7 @@ impl Spanner {
             _ => "GOOGLE_STANDARD_SQL",
         };
         let statements = strings(&body["extraStatements"]);
+        check_statements(&statements)?;
         if statements.len() > MAX_STATEMENTS {
             return Err(invalid("Too many statements."));
         }
@@ -592,6 +782,7 @@ impl Spanner {
                 format!("{DATABASE_TYPES}.CreateDatabaseMetadata"),
                 json!({ "database": name }),
             ),
+            None,
         )
     }
 
@@ -605,6 +796,17 @@ impl Spanner {
         let record = self.records.get(sb, DATABASE, "Database", database)?;
         let ddl = self.records.get(sb, DDL, "Database", database)?;
         let added = strings(&body["statements"]);
+        check_statements(&added)?;
+        let operation_id = body["operationId"].as_str().filter(|i| !i.is_empty());
+        if let Some(id) = operation_id {
+            if !valid_id(id, 1..=128, true) {
+                return Err(invalid(format!("Invalid operation_id {id:?}.")));
+            }
+            let name = format!("{database}/operations/{id}");
+            if self.records.0.get(sb, OPERATION, &name).is_some() {
+                return Err(exists("Operation", &name));
+            }
+        }
         let mut statements = strings(&ddl.body["statements"]);
         if added.is_empty() || statements.len() + added.len() > MAX_STATEMENTS {
             return Err(invalid(
@@ -651,6 +853,7 @@ impl Spanner {
                 format!("{DATABASE_TYPES}.UpdateDatabaseDdlMetadata"),
                 json!({"database": database, "statements": added, "commitTimestamps": times}),
             ),
+            operation_id,
         )
     }
 }

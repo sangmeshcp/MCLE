@@ -4,6 +4,8 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod extras;
+
 use mcle_cloud_aws::{query, xml};
 use mcle_engine_crud::CrudEngine;
 use mcle_engine_dbserver::{DbServers, Engine, Spec};
@@ -902,6 +904,8 @@ impl Rds {
             "IAMDatabaseAuthenticationEnabled": inst["IAMDatabaseAuthenticationEnabled"],
             "DbiResourceId": inst["DbiResourceId"],
             "SnapshotTarget": "region",
+            "_class": inst["DBInstanceClass"],
+            "_database": inst["DBName"],
             "OriginalSnapshotCreateTime": self.now(),
             "ProcessorFeatures": [],
         });
@@ -935,6 +939,9 @@ impl Rds {
             "IAMDatabaseAuthenticationEnabled": false,
             "DbClusterResourceId": c["DbClusterResourceId"],
             "StorageType": c["StorageType"],
+            "MasterUsername": c["MasterUsername"],
+            "Port": c["Port"],
+            "_database": c["DatabaseName"],
         });
         self.insert(ctx, CLUSTER_SNAPSHOT, snap, body, b)
     }
@@ -1488,6 +1495,20 @@ impl Rds {
         b: &Value,
         local: Option<&Value>,
     ) -> Result<Value, CloudError> {
+        match op {
+            "DescribeEvents" => return self.describe_events(ctx, b),
+            "DescribeOrderableDBInstanceOptions" => return self.orderable_options(ctx, b),
+            "CopyDBSnapshot" | "CopyDBClusterSnapshot" => return self.copy_snapshot(ctx, op, b),
+            "CopyDBParameterGroup" | "CopyDBClusterParameterGroup" => {
+                return self.copy_parameter_group(ctx, op, b)
+            }
+            "RebootDBCluster" => return self.reboot_cluster(ctx, b),
+            "PromoteReadReplica" => return self.promote(ctx, b),
+            "RestoreDBInstanceFromDBSnapshot" | "RestoreDBClusterFromSnapshot" => {
+                return self.restore(ctx, op, b)
+            }
+            _ => {}
+        }
         if op.contains("DBSubnetGroup") {
             return self.subnet_group(ctx, op, b);
         }
@@ -1561,7 +1582,19 @@ impl Rds {
                 }
             }
         }
+        if op.starts_with("Restore") {
+            let snapshot = self.restored_engine(ctx, op, b)?;
+            let info = engine_info(str_of(&snapshot, "Engine"), None);
+            if info.server.is_some_and(|s| servers.active(s)) {
+                return Err(combination(
+                    "MCLE does not restore data, so it cannot restore into a running database.",
+                ));
+            }
+        }
         let result = self.handle(ctx, op, b, local.as_ref());
+        if let Ok(value) = &result {
+            self.note(ctx, op, value);
+        }
         match (&result, &target) {
             (Err(_), _) => {
                 if let Some(key) = started {

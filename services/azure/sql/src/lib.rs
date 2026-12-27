@@ -3,8 +3,10 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod policies;
+
 use mcle_cloud_azure::global_names;
-use mcle_cloud_azure::shaper::{arm_id, delete_descendants, seed_child};
+use mcle_cloud_azure::shaper::{arm_id, delete_descendants, merge, seed_child};
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
 use mcle_engine_dbserver::{DbServers, Engine, Spec};
 use mcle_sdk::{
@@ -75,42 +77,95 @@ fn unsupported_database_options(body: &Value) -> Result<(), CloudError> {
     .with_code("InvalidParameterValue"))
 }
 
-/// The policies every database has from the moment it exists.
-fn policies(location: &Value) -> [(&'static str, &'static str, Value); 5] {
-    [
-        (
-            "long_term_retention_policy",
-            "backupLongTermRetentionPolicies/default",
-            json!({"properties": {"weeklyRetention": "PT0S", "monthlyRetention": "PT0S",
-                "yearlyRetention": "PT0S", "weekOfYear": 0}}),
-        ),
-        (
-            "short_term_retention_policy",
-            "backupShortTermRetentionPolicies/default",
-            json!({"properties": {"retentionDays": 7, "diffBackupIntervalInHours": 12}}),
-        ),
-        (
-            "geo_backup_policy",
-            "geoBackupPolicies/Default",
-            json!({"location": location, "kind": null,
-                "properties": {"state": "Enabled", "storageType": "Premium"}}),
-        ),
-        (
-            "security_alert_policy",
-            "securityAlertPolicies/Default",
-            json!({"properties": {"state": "Disabled", "disabledAlerts": [""],
-                "emailAddresses": [""], "emailAccountAdmins": false, "retentionDays": 0,
-                "storageEndpoint": "", "creationTime": "0001-01-01T00:00:00Z"}}),
-        ),
-        (
-            "transparent_data_encryption",
-            "transparentDataEncryption/Current",
-            json!({"properties": {"state": "Enabled"}}),
-        ),
-    ]
+fn rename(object: &mut Value, from: &str, to: &str) {
+    if let Some(o) = object.as_object_mut() {
+        if let Some(v) = o.remove(from) {
+            o.insert(to.into(), v);
+        }
+    }
+}
+
+fn missing(kind: &str, id: &str) -> CloudError {
+    CloudError::not_found(format!(
+        "The requested resource of type 'Microsoft.Sql/{kind}' with name '{}' was not found.",
+        id.rsplit('/').next().unwrap_or_default()
+    ))
+    .with_code("ResourceNotFound")
 }
 
 impl Sql {
+    /// `body` with the restore window its short-term retention policy gives it now.
+    fn view_database(&self, ctx: &RequestContext, mut body: Value) -> Value {
+        let engine = self.generic.engine();
+        let id = body["id"].as_str().unwrap_or_default().to_ascii_lowercase();
+        let days = engine
+            .get(
+                &ctx.sandbox,
+                policies::SHORT_TERM,
+                &format!("{id}/backupshorttermretentionpolicies/default"),
+            )
+            .and_then(|r| r.body["properties"]["retentionDays"].as_u64());
+        if let (Some(days), Some(rec)) = (days, engine.get(&ctx.sandbox, DB, &id)) {
+            body["properties"]["earliestRestoreDate"] = json!(policies::earliest_restore(
+                rec.created,
+                self.host.clock.now(),
+                days
+            ));
+        }
+        body
+    }
+
+    /// Check a policy write against its database and fill in the properties it leaves out.
+    fn check_policy(
+        &self,
+        ctx: &RequestContext,
+        resource: &str,
+        id: &str,
+        input: &mut OpInput,
+    ) -> Result<(), CloudError> {
+        let engine = self.generic.engine();
+        let sb = &ctx.sandbox;
+        // `<database>/<collection>/<name>`
+        let db = id.rsplitn(3, '/').nth(2).unwrap_or_default();
+        let database = engine
+            .get(sb, DB, &db.to_ascii_lowercase())
+            .ok_or_else(|| missing("servers/databases", db).with_code("ParentResourceNotFound"))?;
+        let name = id.rsplit('/').next().unwrap_or_default();
+        let (_, suffix, default) = policies::defaults(&database.body["location"])
+            .into_iter()
+            .find(|(ty, ..)| *ty == resource)
+            .ok_or_else(|| CloudError::internal("unknown policy"))?;
+        if !suffix
+            .rsplit('/')
+            .next()
+            .is_some_and(|n| n.eq_ignore_ascii_case(name))
+        {
+            return Err(CloudError::invalid(format!(
+                "Invalid value '{name}' for the policy name."
+            ))
+            .with_code("InvalidParameterValue"));
+        }
+        let mut properties = default["properties"].clone();
+        if input.method.eq_ignore_ascii_case("PATCH") {
+            if let Some(old) = engine.get(sb, resource, &id.to_ascii_lowercase()) {
+                merge(&mut properties, &old.body["properties"]);
+            }
+        }
+        if input.body["properties"].is_object() {
+            merge(&mut properties, &input.body["properties"]);
+        }
+        let sku = database.body["sku"]["name"].as_str().unwrap_or_default();
+        policies::validate(resource, &properties, sku)?;
+        if !input.body.is_object() {
+            input.body = json!({});
+        }
+        input.body["properties"] = properties;
+        if !default["location"].is_null() {
+            input.body["location"] = default["location"].clone();
+        }
+        Ok(())
+    }
+
     fn set_status(
         &self,
         ctx: &RequestContext,
@@ -120,13 +175,14 @@ impl Sql {
         let engine = self.generic.engine();
         let rec = engine
             .get(&ctx.sandbox, DB, &db.to_ascii_lowercase())
-            .ok_or_else(|| {
-                CloudError::not_found(format!(
-                    "The requested resource of type 'Microsoft.Sql/servers/databases' with name '{}' was not found.",
-                    db.rsplit('/').next().unwrap_or_default()
-                ))
-                .with_code("ResourceNotFound")
-            })?;
+            .ok_or_else(|| missing("servers/databases", db))?;
+        let sku = rec.body["sku"]["name"].as_str().unwrap_or_default();
+        if !sku.to_ascii_uppercase().starts_with("DW") {
+            return Err(CloudError::invalid(
+                "Pause and resume are only supported for data warehouse databases.",
+            )
+            .with_code("UnsupportedDatabaseOperation"));
+        }
         let mut body = rec.body.clone();
         body["properties"]["status"] = json!(status);
         Ok(engine.replace(&ctx.sandbox, rec, body)?.body)
@@ -149,7 +205,7 @@ impl ServiceFacade for Sql {
         &self,
         ctx: &RequestContext,
         op: OpId,
-        input: OpInput,
+        mut input: OpInput,
     ) -> Result<OpOutput, CloudError> {
         let meta = gen::OPS
             .get(op.0 as usize)
@@ -196,6 +252,19 @@ impl ServiceFacade for Sql {
                 ))
                 .with_code("ResourceNotFound"));
             }
+        }
+        // The 2014 API spells the encryption state `status`.
+        let old_tde = binding.resource == policies::TDE
+            && input
+                .query("api-version")
+                .is_some_and(|v| v.starts_with("2014"));
+        if old_tde {
+            rename(&mut input.body["properties"], "status", "state");
+        }
+        if policies::is_policy(binding.resource)
+            && matches!(binding.verb, CrudVerb::Upsert | CrudVerb::Update)
+        {
+            self.check_policy(ctx, binding.resource, &id, &mut input)?;
         }
         let mut out = self.generic.serve(ctx, meta, input).await?;
         match (binding.resource, binding.verb) {
@@ -271,15 +340,38 @@ impl ServiceFacade for Sql {
                         .map_err(CloudError::internal)?;
                 }
                 let rec = engine.replace(sb, rec, body)?;
-                out.body = Body::Json(rec.body);
                 if previous.is_none() {
-                    for (ty, suffix, policy) in policies(&location) {
+                    for (ty, suffix, policy) in policies::defaults(&location) {
                         seed_child(engine, sb, ty, &id, suffix, policy)?;
+                    }
+                }
+                out.body = Body::Json(self.view_database(ctx, rec.body));
+            }
+            (DB, CrudVerb::Read) => {
+                if let Body::Json(body) = &mut out.body {
+                    *body = self.view_database(ctx, body.take());
+                }
+            }
+            (DB, CrudVerb::List) => {
+                if let Body::Json(list) = &mut out.body {
+                    for item in list["value"].as_array_mut().into_iter().flatten() {
+                        *item = self.view_database(ctx, item.take());
                     }
                 }
             }
             (DB, CrudVerb::Delete) => delete_descendants(engine, sb, &id),
             _ => {}
+        }
+        if old_tde {
+            if let Body::Json(body) = &mut out.body {
+                if let Some(list) = body["value"].as_array_mut() {
+                    for item in list {
+                        rename(&mut item["properties"], "state", "status");
+                    }
+                } else {
+                    rename(&mut body["properties"], "state", "status");
+                }
+            }
         }
         Ok(out)
     }

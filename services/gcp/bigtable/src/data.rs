@@ -50,6 +50,11 @@ impl Bigtable {
                 return Err(CloudError::not_implemented("bigtable", view));
             }
         }
+        let profile = request["appProfileId"].as_str().unwrap_or_default();
+        if !profile.is_empty() {
+            let table = request["tableName"].as_str().unwrap_or_default();
+            self.check_profile(&ctx.sandbox, table, profile, method)?;
+        }
         if !self.active() {
             // The same message for every table, so a client learns what is missing.
             self.endpoint().await?;

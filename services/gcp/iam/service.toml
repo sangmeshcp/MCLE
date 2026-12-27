@@ -17,46 +17,6 @@ version = "v1"
 level = "L0"
 plane = "control"
 
-[crud.resources.project_role]
-parent_template = "projects/{projectsId}"
-collection = "roles"
-id_body = "roleId"
-id_param = "rolesId"
-create_wrapper = "role"
-list_field = "roles"
-etag = "true"
-defaults = '{"stage": "GA", "includedPermissions": []}'
-
-[crud.resources.organization_role]
-parent_template = "organizations/{organizationsId}"
-collection = "roles"
-id_body = "roleId"
-id_param = "rolesId"
-create_wrapper = "role"
-list_field = "roles"
-etag = "true"
-defaults = '{"stage": "GA", "includedPermissions": []}'
-
-[crud.resources.workload_identity_pool]
-parent_template = "projects/{projectsId}/locations/{locationsId}"
-collection = "workloadIdentityPools"
-id_query = "workloadIdentityPoolId"
-id_param = "workloadIdentityPoolsId"
-list_field = "workloadIdentityPools"
-lro = "true"
-lro_type = "type.googleapis.com/google.iam.v1.WorkloadIdentityPool"
-defaults = '{"state": "ACTIVE", "mode": "FEDERATION_ONLY"}'
-
-[crud.resources.workload_identity_pool_provider]
-parent_template = "projects/{projectsId}/locations/{locationsId}/workloadIdentityPools/{workloadIdentityPoolsId}"
-collection = "providers"
-id_query = "workloadIdentityPoolProviderId"
-id_param = "providersId"
-list_field = "workloadIdentityPoolProviders"
-lro = "true"
-lro_type = "type.googleapis.com/google.iam.v1.WorkloadIdentityPoolProvider"
-defaults = '{"state": "ACTIVE"}'
-
 # Not a Google API method: other services call it to ask whether their caller may act as an
 # account, so the gateway judges `iam.serviceAccounts.actAs` as it does any request.
 [extra_ops."projects.serviceAccounts.actAs"]
@@ -122,90 +82,170 @@ custom = true
 level = "L2"
 
 [ops."projects.locations.workloadIdentityPools.create"]
-crud = "workload_identity_pool:create"
-level = "L1"
+iam_action = "iam.workloadIdentityPools.create"
+custom = true
+level = "L2"
 
 [ops."projects.locations.workloadIdentityPools.get"]
-crud = "workload_identity_pool:read"
-level = "L1"
+iam_action = "iam.workloadIdentityPools.get"
+custom = true
+level = "L2"
 
 [ops."projects.locations.workloadIdentityPools.list"]
-crud = "workload_identity_pool:list"
-level = "L1"
+iam_action = "iam.workloadIdentityPools.list"
+custom = true
+level = "L2"
 
 [ops."projects.locations.workloadIdentityPools.patch"]
-crud = "workload_identity_pool:update"
-level = "L1"
+iam_action = "iam.workloadIdentityPools.update"
+custom = true
+level = "L2"
 
 [ops."projects.locations.workloadIdentityPools.delete"]
-crud = "workload_identity_pool:delete"
-level = "L1"
+iam_action = "iam.workloadIdentityPools.delete"
+custom = true
+level = "L2"
 
 [ops."projects.locations.workloadIdentityPools.providers.create"]
 iam_action = "iam.workloadIdentityPoolProviders.create"
-crud = "workload_identity_pool_provider:create"
-level = "L1"
+custom = true
+level = "L2"
 
 [ops."projects.locations.workloadIdentityPools.providers.get"]
 iam_action = "iam.workloadIdentityPoolProviders.get"
-crud = "workload_identity_pool_provider:read"
-level = "L1"
+custom = true
+level = "L2"
 
 [ops."projects.locations.workloadIdentityPools.providers.list"]
 iam_action = "iam.workloadIdentityPoolProviders.list"
-crud = "workload_identity_pool_provider:list"
-level = "L1"
+custom = true
+level = "L2"
 
 [ops."projects.locations.workloadIdentityPools.providers.patch"]
 iam_action = "iam.workloadIdentityPoolProviders.update"
-crud = "workload_identity_pool_provider:update"
-level = "L1"
+custom = true
+level = "L2"
 
 [ops."projects.locations.workloadIdentityPools.providers.delete"]
 iam_action = "iam.workloadIdentityPoolProviders.delete"
-crud = "workload_identity_pool_provider:delete"
-level = "L1"
+custom = true
+level = "L2"
 
 [ops."projects.locations.workloadIdentityPools.listAttestationRules"]
 custom = true
 level = "L1"
 
 [ops."organizations.roles.create"]
+iam_action = "iam.roles.create"
+custom = true
 level = "L2"
-crud = "organization_role:create"
 
 [ops."organizations.roles.get"]
+iam_action = "iam.roles.get"
+custom = true
 level = "L2"
-crud = "organization_role:read"
 
 [ops."organizations.roles.list"]
+iam_action = "iam.roles.list"
+custom = true
 level = "L2"
-crud = "organization_role:list"
 
 [ops."organizations.roles.patch"]
+iam_action = "iam.roles.update"
+custom = true
 level = "L2"
-crud = "organization_role:update"
 
 [ops."organizations.roles.delete"]
-crud = "organization_role:delete"
-level = "L1"
+iam_action = "iam.roles.delete"
+custom = true
+level = "L2"
 
 [ops."projects.roles.create"]
+iam_action = "iam.roles.create"
+custom = true
 level = "L2"
-crud = "project_role:create"
 
 [ops."projects.roles.get"]
+iam_action = "iam.roles.get"
+custom = true
 level = "L2"
-crud = "project_role:read"
 
 [ops."projects.roles.list"]
+iam_action = "iam.roles.list"
+custom = true
 level = "L2"
-crud = "project_role:list"
 
 [ops."projects.roles.patch"]
+iam_action = "iam.roles.update"
+custom = true
 level = "L2"
-crud = "project_role:update"
 
 [ops."projects.roles.delete"]
-crud = "project_role:delete"
-level = "L1"
+iam_action = "iam.roles.delete"
+custom = true
+level = "L2"
+
+[ops."projects.roles.undelete"]
+iam_action = "iam.roles.undelete"
+custom = true
+level = "L2"
+
+[ops."organizations.roles.undelete"]
+iam_action = "iam.roles.undelete"
+custom = true
+level = "L2"
+
+[ops."projects.locations.workloadIdentityPools.undelete"]
+iam_action = "iam.workloadIdentityPools.undelete"
+custom = true
+level = "L2"
+
+[ops."projects.locations.workloadIdentityPools.operations.get"]
+iam_action = "iam.workloadIdentityPools.get"
+custom = true
+level = "L2"
+
+[ops."projects.locations.workloadIdentityPools.providers.undelete"]
+iam_action = "iam.workloadIdentityPoolProviders.undelete"
+custom = true
+level = "L2"
+
+[ops."projects.locations.workloadIdentityPools.providers.operations.get"]
+iam_action = "iam.workloadIdentityPoolProviders.get"
+custom = true
+level = "L2"
+
+[ops."projects.serviceAccounts.disable"]
+iam_action = "iam.serviceAccounts.disable"
+custom = true
+level = "L2"
+
+[ops."projects.serviceAccounts.enable"]
+iam_action = "iam.serviceAccounts.enable"
+custom = true
+level = "L2"
+
+[ops."projects.serviceAccounts.undelete"]
+iam_action = "iam.serviceAccounts.undelete"
+custom = true
+level = "L2"
+
+[ops."projects.serviceAccounts.update"]
+iam_action = "iam.serviceAccounts.update"
+custom = true
+level = "L2"
+
+[ops."projects.serviceAccounts.keys.disable"]
+iam_action = "iam.serviceAccountKeys.disable"
+custom = true
+level = "L2"
+
+[ops."projects.serviceAccounts.keys.enable"]
+iam_action = "iam.serviceAccountKeys.enable"
+custom = true
+level = "L2"
+
+[ops."projects.serviceAccounts.keys.upload"]
+iam_action = "iam.serviceAccountKeys.create"
+custom = true
+level = "L2"

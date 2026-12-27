@@ -85,6 +85,7 @@ resource = "template:/subscriptions/{subscriptionId}/resourceGroups/{resourceGro
 path = "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{resourcePath+}"
 [ops.Resources_ListBySubscriptionAndType]
 custom = true
+level = "L2"
 
 [ops.Deployments_CreateOrUpdate]
 custom = true

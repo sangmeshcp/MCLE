@@ -7,8 +7,71 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ## [Unreleased]
 
+### Changed
+
+- `iam:ListPolicies` returns AWS managed policies too, as AWS does; pass `Scope=Local` for your own.
+- DynamoDB global table replicas (`ReplicaUpdates`) are refused. They used to be ignored, and
+  Terraform waited for them until it timed out.
+- Pausing or resuming an Azure SQL database that is not a data warehouse is refused.
+
 ### Added
 
+- **AWS IAM** (L2): groups with their policies and members, tags, policy versions, renaming users,
+  console password records, service-linked roles, account aliases, the password policy, the account
+  summary, OIDC provider changes, and `SimulatePrincipalPolicy` and `SimulateCustomPolicy`. Group
+  policies count under `--iam enforce`, and an inactive access key is refused. About 80 more AWS
+  managed policies can be attached and looked up; their documents are approximations.
+- **Amazon S3** (L2): analytics, inventory and intelligent tiering configurations (stored; no
+  reports or tier changes), and `ListBuckets` by prefix, by region and in pages.
+- **[Fidelity report](docs/fidelity.md)**: per service, how many operations work and what proves it.
+- **BigQuery**: table IAM policies, cancelling and deleting jobs and the project's service
+  account at L2; routines are stored (L1), and a dataset holding them needs `deleteContents`.
+- **OCI Work Requests** (L2), read through the OCI SDK.
+- **Cloud Monitoring dashboards** (L2): a display name and at most one layout are required,
+  `patch` replaces the dashboard and fails with `ABORTED` on a stale etag, and `validateOnly`
+  stores nothing.
+- **Bigtable administration** (L2): app profiles (with a `default` one per instance, checked on
+  data calls), backups with copy and restore, and cluster, table and IAM settings. Cluster and
+  instance deletion are refused while backups remain.
+- **Spanner administration** (L2): instances, databases, IAM policies and operations, plus
+  backups, copies and restore of a database's schema, drop protection and list filters. Backups
+  are refused while an engine holds rows. See
+  [decision 0070](docs/decisions/0070-gcp-ibm-oci-depth.md).
+- **Google Cloud IAM** (L2): disabling, deleting and restoring service accounts; disabling,
+  enabling and uploading keys; deleting and restoring custom roles; and workload identity pools
+  and providers that govern token exchange. See [Identity](docs/identity.md) and
+  [decision 0070](docs/decisions/0070-gcp-ibm-oci-depth.md). Changed: pool and provider ids
+  must be 4 to 32 characters, deleted pools, providers and roles are kept as the real service
+  keeps them, and `roles.list` omits `includedPermissions` unless `view=FULL`.
+- **Amazon RDS and DAX**: events, orderable instance options, snapshot and parameter group
+  copies, restore from a snapshot (settings only, no data), cluster reboot and read replica
+  promotion (L2).
+- **Amazon ECS**: capacity providers, cluster settings updates and `ListClusters`, task
+  definition families and deletion, and `UntagResource`. Tags now work on task definitions,
+  services and capacity providers too (L2).
+- **Azure virtual machines and managed disks** behave (L2), with no machine started: power
+  states and instance view, disk attach and detach with `managedBy`, resize rules, delete
+  options, checks on the interfaces, disks and images referred to, sizes, list by location
+  and `attachDetachDataDisks`. Network interfaces and public IP addresses in use cannot be
+  deleted. See [Virtual machines](docs/services/virtual-machines.md).
+- **Azure Load Balancer** behaves (L2), with no traffic forwarded: references between children
+  and to public IPs and subnets are checked, back references are filled in, rules that clash
+  are refused and `If-Match` is honoured. See [networking](docs/services/networking.md).
+- **Azure SQL database policies** (retention, geo-backup, security alerts, encryption) are
+  checked against their limits and their database (L2), short-term retention sets
+  `earliestRestoreDate`, and the 2014 encryption API's `status` is served.
+- Azure subscription-wide lists of generic resource types (`list_all`) are L2.
+- **Reference apps**: one application per cloud under `examples/reference-app`, provisioned by
+  Terraform and run in CI under `--iam enforce --strict=L2`. See
+  [Reference apps](docs/reference-apps.md) and
+  [decision 0068](docs/decisions/0068-reference-apps.md). They added:
+  - Azure Resource Manager queues and tables of a storage account; the built-in App
+    Configuration Data, Storage Queue Data and Storage Table Data roles.
+  - OCI Notifications invokes function subscribers; `target.loggroup.id` and
+    `target.nosql-table.name` in OCI policy conditions.
+  - An IBM Event Notifications webhook to a Code Engine function URL invokes the function;
+    Cloudant and Cloud Monitoring are in the IBM global catalog.
+  - The `cloudwatch:namespace` condition key.
 - **Amazon OpenSearch Service**: domains, access policies, tags and versions; with
   `--sidecars` or `MCLE_EXTERNAL_OPENSEARCH_URL` each domain's endpoint reaches a real
   OpenSearch through MCLE, judged under `--iam enforce`. See
@@ -172,6 +235,25 @@ These are stricter under `--iam enforce`:
 
 ### Fixed
 
+- S3 objects report their encryption: `AES256`, or what the request or the bucket asks for.
+  `HeadBucket` returns the bucket's region.
+- Index, time-to-live and backup changes made to one DynamoDB table at the same time no longer
+  undo each other.
+- IAM OIDC providers return their URL without `https://`, as AWS does.
+- SNS topics report their `Owner`, and DynamoDB tables and indexes the warm throughput their
+  capacity gives them.
+- Deleting an Azure virtual machine together with its network interface frees the interface's
+  public IP address.
+- Cloud Monitoring's alignment periods end at the requested end time. They were aligned to the
+  clock, so one period could be split in two.
+- IBM Event Notifications topics list their subscriptions with every field. The Terraform provider
+  crashed on the missing ones.
+- AWS Lambda functions run with their execution role's credentials.
+- Gaps found by the reference apps under `--iam enforce` and `--strict=L2`, on Google Cloud
+  (Cloud Storage service agent, Parameter Manager names, project numbers in IAM, `userinfo`),
+  Azure (managed identity principal ids, deployments and vault requests that hung or were
+  denied, endless Terraform plan differences), OCI (`use` of logs, metrics and NoSQL rows) and
+  IBM (database name on your own server, the `ingest.prws` Monitoring host).
 - Firehose: descriptions return the `CustomTimeZone` that was sent, so Terraform's AWS provider 5.x no longer
   plans the same change every time.
 - CloudFormation: a stack update started just as the previous operation finished could run twice, and a

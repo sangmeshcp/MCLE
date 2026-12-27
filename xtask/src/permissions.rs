@@ -92,9 +92,11 @@ fn method_of<'a>(resource: &'a Value, op: &str) -> Option<&'a Value> {
     })
 }
 
-/// A parameter, or a member of the request body; `[]` steps into an array.
+/// A parameter (the path's `{projectsId}` and the like come from `flatPath`), or a member of the
+/// request body; `[]` steps into an array.
 fn discovery_path(document: &Value, method: &Value, key: &str) -> Result<(), String> {
-    if method["parameters"][key].is_object() {
+    let in_path = |p: &str| p.contains(&format!("{{{key}}}"));
+    if method["parameters"][key].is_object() || method["flatPath"].as_str().is_some_and(in_path) {
         return Ok(());
     }
     let mut at = &method["request"];
@@ -140,6 +142,24 @@ fn permission(
         return Err("needs a `resource`: the operation's is not declared as a template".into());
     };
     let mut fan: Option<&str> = None;
+    // A context value that is `{name}` is read from the request the same way.
+    for value in p.context.values() {
+        if let Some(key) = value.strip_prefix('{').and_then(|v| v.strip_suffix('}')) {
+            if key.contains(['[', '{']) {
+                return Err(format!("context value `{value}` cannot read a list"));
+            }
+            if !SPECIAL.contains(&key) {
+                match input {
+                    Some(Input::Smithy(input)) => path(shapes, input, protocol, key)?,
+                    Some(Input::Discovery(document, method)) => {
+                        discovery_path(document, method, key)?
+                    }
+                    None if !key.contains('.') => {}
+                    None => return Err("paths can only be checked against a spec".into()),
+                }
+            }
+        }
+    }
     let mut rest = template.as_str();
     while let Some(open) = rest.find('{') {
         let mut depth = 0usize;

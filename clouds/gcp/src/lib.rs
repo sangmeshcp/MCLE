@@ -4,6 +4,8 @@ pub mod cel;
 pub mod emulator;
 pub mod hash;
 pub mod iam;
+pub mod identity;
+pub mod lists;
 pub mod telemetry;
 pub mod tokens;
 
@@ -179,6 +181,15 @@ pub fn digits(host: &Host, n: usize) -> String {
     format!("{}{}", (s.as_bytes()[0] % 9 + b'1') as char, &s[1..])
 }
 
+/// The number of project `id`. Every service must give the same one: clients read it from one
+/// API and address the project by it in another.
+pub fn project_number(id: &str) -> String {
+    let h = id.bytes().fold(1_469_598_103_934_665_603u64, |h, b| {
+        (h ^ b as u64).wrapping_mul(1_099_511_628_211)
+    });
+    format!("{:012}", h % 1_000_000_000_000)
+}
+
 pub fn ts(t: time::OffsetDateTime) -> String {
     t.format(&Rfc3339).unwrap_or_default()
 }
@@ -238,6 +249,8 @@ pub fn api_host(head: &RequestHead) -> Option<&str> {
     };
     label
         .map(service_label)
+        // Terraform and gcloud ask this host who the caller is.
+        .map(|h| if h == "openidconnect" { "oauth2" } else { h })
         // Shared front doors name no service.
         .filter(|h| !matches!(*h, "www" | "content" | "private" | "restricted"))
 }

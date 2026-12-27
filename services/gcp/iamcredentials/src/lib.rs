@@ -3,7 +3,7 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
-use mcle_cloud_gcp::tokens;
+use mcle_cloud_gcp::{identity, tokens};
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
     ServiceFacade, ServiceManifest,
@@ -49,6 +49,21 @@ impl ServiceFacade for IamCredentials {
             .param("serviceAccountsId")
             .ok_or_else(|| CloudError::invalid("service account is required"))?
             .to_string();
+        match identity::blocked(&self.host, &ctx.sandbox, &sa) {
+            Some(identity::Blocked::Deleted) => {
+                return Err(CloudError::not_found(format!(
+                    "Not found; Gaia id not found for email {sa}"
+                )));
+            }
+            Some(identity::Blocked::Disabled) => {
+                return Err(CloudError::new(
+                    mcle_sdk::error::ErrorKind::InvalidArgument,
+                    format!("Service account {sa} is disabled."),
+                )
+                .with_code("FAILED_PRECONDITION"));
+            }
+            None => {}
+        }
         match op {
             PROJECTS_SERVICE_ACCOUNTS_GENERATE_ACCESS_TOKEN => {
                 let scope = match &input.body["scope"] {

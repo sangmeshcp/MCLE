@@ -81,6 +81,7 @@ nav:
       - Testing and CI: testing.md
       - Test libraries: test-libraries.md
       - Terraform: terraform.md
+      - Reference apps: reference-apps.md
       - Coding agents: agents.md
       - Migrating from LocalStack: migrating-from-localstack.md
   - Services:
@@ -98,12 +99,14 @@ nav:
       - Container registries: services/registry.md
       - Logs, metrics and traces: services/telemetry.md
       - DNS and load balancers: services/networking.md
+      - Virtual machines and disks: services/virtual-machines.md
       - CloudFormation: services/cloudformation.md
       - ARM template deployments: services/arm-deployments.md
       - Model APIs: services/ai.md
   - Reference:
       - Compatibility: compatibility.md
       - Service status: reference/status.md
+      - Fidelity report: fidelity.md
       - Known gaps: known-gaps.md
       - Changelog: reference/changelog.md
   - Development:

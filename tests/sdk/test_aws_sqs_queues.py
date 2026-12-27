@@ -95,3 +95,16 @@ def test_tags(sqs):
     assert sqs.list_queue_tags(QueueUrl=url)["Tags"] == {"env": "prod", "team": "a"}
     assert code(sqs.tag_queue, QueueUrl=url + "x", Tags={"a": "b"}) == MISSING
     assert code(sqs.list_queue_tags, QueueUrl=url + "x") == MISSING
+
+
+def test_aws_queue_url_names_the_same_queue(sqs):
+    """Terraform imports a queue only by its address at AWS."""
+    account = sqs.create_queue(QueueName="mine")["QueueUrl"].split("/")[-2]
+    url = f"https://sqs.us-east-1.amazonaws.com/{account}/mine"
+    arn = sqs.get_queue_attributes(QueueUrl=url, AttributeNames=["QueueArn"])["Attributes"]["QueueArn"]
+    assert arn == f"arn:aws:sqs:us-east-1:{account}:mine"
+    sqs.set_queue_attributes(QueueUrl=url, Attributes={"DelaySeconds": "3"})
+    sqs.tag_queue(QueueUrl=url, Tags={"a": "b"})
+    assert sqs.list_queue_tags(QueueUrl=url)["Tags"] == {"a": "b"}
+    sqs.delete_queue(QueueUrl=url)
+    assert code(sqs.get_queue_url, QueueName="mine") == MISSING

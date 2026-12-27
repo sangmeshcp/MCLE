@@ -3,10 +3,13 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
-use mcle_cloud_azure::shaper::{arm_id, delete_descendants};
+mod refs;
+mod rules;
+
+use mcle_cloud_azure::shaper::{arm_id, delete_descendants, overlay, GENERIC_RESOURCE};
 use mcle_engine_crud::{CrudEngine, GenericCrudFacade, NoShaper};
 use mcle_sdk::{
-    Body, CloudAdapter, CloudError, CrudVerb, Host, OpId, OpInput, OpMeta, OpOutput,
+    Body, CloudAdapter, CloudError, CrudRecord, CrudVerb, Host, OpId, OpInput, OpMeta, OpOutput,
     RequestContext, RouteTable, SandboxId, ServiceFacade, ServiceManifest,
 };
 use serde_json::{json, Value};
@@ -25,10 +28,11 @@ const CHILDREN: [(&str, &str); 7] = [
     ("outboundRules", "outboundRules"),
 ];
 
-/// Generic ARM CRUD for load balancers. Frontends, pools, rules and probes live inline on
-/// the load balancer and are also addressable as child resources; both views share one copy.
+/// Load balancers. Frontends, pools, rules and probes live inline on the load balancer and are
+/// also addressable as child resources; both views share one copy. No traffic is forwarded.
 pub struct LoadBalancer {
     generic: GenericCrudFacade,
+    host: Host,
 }
 
 pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
@@ -44,6 +48,7 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
             &gen::CRUD_RESOURCES,
             shaper,
         ),
+        host: host.clone(),
     })
 }
 
@@ -83,25 +88,75 @@ fn host_address(prefix: &str, n: u32) -> Option<String> {
     ))
 }
 
+/// The address prefix of a subnet, whether it was created alone or inline on its network.
 fn subnet_prefix(engine: &CrudEngine, sb: &SandboxId, subnet_id: &str) -> Option<String> {
     let key = subnet_id.to_ascii_lowercase();
-    engine
-        .list_all_with_id_prefix(sb, &key)
-        .into_iter()
-        .find(|r| r.id == key)
-        .and_then(|r| {
-            let p = &r.body["properties"];
-            p["addressPrefix"]
+    let prefix = |p: &Value| {
+        p["addressPrefix"]
+            .as_str()
+            .or_else(|| p["addressPrefixes"][0].as_str())
+            .map(String::from)
+    };
+    if let Some(r) = engine.get(sb, GENERIC_RESOURCE, &key) {
+        return prefix(&r.body["properties"]);
+    }
+    let (network, name) = key.rsplit_once("/subnets/")?;
+    let network = engine.get(sb, GENERIC_RESOURCE, network)?;
+    network.body["properties"]["subnets"]
+        .as_array()?
+        .iter()
+        .find(|s| {
+            s["name"]
                 .as_str()
-                .or_else(|| p["addressPrefixes"][0].as_str())
-                .map(String::from)
+                .is_some_and(|n| n.eq_ignore_ascii_case(name))
         })
+        .and_then(|s| prefix(&s["properties"]))
 }
 
-/// Give each inline child its id, type and state; a dynamic frontend on a subnet gets an
-/// address from that subnet.
-fn normalize(engine: &CrudEngine, sb: &SandboxId, lb_id: &str, body: &mut Value) {
-    let mut dynamic = 0;
+/// Give each inline child its id, type, state and defaults. A dynamic frontend on a subnet
+/// keeps the address it had, or gets a free one from that subnet.
+fn normalize(
+    engine: &CrudEngine,
+    sb: &SandboxId,
+    lb_id: &str,
+    etag: &str,
+    previous: Option<&Value>,
+    body: &mut Value,
+) {
+    let kept = |name: &str, subnet: &str| -> Option<Value> {
+        previous?["properties"]["frontendIPConfigurations"]
+            .as_array()?
+            .iter()
+            .find(|f| {
+                f["name"] == json!(name)
+                    && f["properties"]["subnet"]["id"]
+                        .as_str()
+                        .is_some_and(|s| s.eq_ignore_ascii_case(subnet))
+            })
+            .map(|f| f["properties"]["privateIPAddress"].clone())
+            .filter(|a| !a.is_null())
+    };
+    let mut taken: Vec<String> = body["properties"]["frontendIPConfigurations"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter_map(|f| {
+            f["properties"]["privateIPAddress"]
+                .as_str()
+                .map(String::from)
+        })
+        .collect();
+    taken.extend(
+        previous
+            .and_then(|p| p["properties"]["frontendIPConfigurations"].as_array())
+            .into_iter()
+            .flatten()
+            .filter_map(|f| {
+                f["properties"]["privateIPAddress"]
+                    .as_str()
+                    .map(String::from)
+            }),
+    );
     for (seg, key) in CHILDREN {
         let Some(items) = body["properties"][key].as_array_mut() else {
             continue;
@@ -110,23 +165,49 @@ fn normalize(engine: &CrudEngine, sb: &SandboxId, lb_id: &str, body: &mut Value)
             let name = item["name"].as_str().unwrap_or_default().to_string();
             item["id"] = json!(format!("{lb_id}/{seg}/{name}"));
             item["type"] = json!(format!("Microsoft.Network/loadBalancers/{seg}"));
-            if item["etag"].is_null() {
-                item["etag"] = json!(format!("W/\"{}\"", name.len()));
-            }
+            item["etag"] = json!(etag);
             if !item["properties"].is_object() {
                 item["properties"] = json!({});
             }
             let p = &mut item["properties"];
             p["provisioningState"] = json!("Succeeded");
+            let defaults: &[(&str, Value)] = match key {
+                "loadBalancingRules" => &[
+                    ("idleTimeoutInMinutes", json!(4)),
+                    ("enableFloatingIP", json!(false)),
+                    ("enableTcpReset", json!(false)),
+                    ("loadDistribution", json!("Default")),
+                    ("disableOutboundSnat", json!(false)),
+                ],
+                "inboundNatRules" => &[
+                    ("idleTimeoutInMinutes", json!(4)),
+                    ("enableFloatingIP", json!(false)),
+                    ("enableTcpReset", json!(false)),
+                ],
+                "probes" => &[("intervalInSeconds", json!(15))],
+                _ => &[],
+            };
+            for (k, v) in defaults {
+                if p[*k].is_null() {
+                    p[*k] = v.clone();
+                }
+            }
             if key == "frontendIPConfigurations" && p["privateIPAddress"].is_null() {
-                if let Some(prefix) = p["subnet"]["id"]
-                    .as_str()
-                    .and_then(|s| subnet_prefix(engine, sb, s))
-                {
-                    p["privateIPAddress"] = json!(host_address(&prefix, dynamic));
+                let Some(subnet) = p["subnet"]["id"].as_str().map(String::from) else {
+                    continue;
+                };
+                let address = kept(&name, &subnet).or_else(|| {
+                    let prefix = subnet_prefix(engine, sb, &subnet)?;
+                    let free = (0..)
+                        .map_while(|n| host_address(&prefix, n))
+                        .find(|a| !taken.contains(a))?;
+                    taken.push(free.clone());
+                    Some(json!(free))
+                });
+                if let Some(address) = address {
+                    p["privateIPAddress"] = address;
                     p["privateIPAllocationMethod"] = json!("Dynamic");
                     p["privateIPAddressVersion"] = json!("IPv4");
-                    dynamic += 1;
                 }
             }
         }
@@ -137,7 +218,58 @@ fn not_found(what: &str) -> CloudError {
     CloudError::not_found(format!("{what} was not found.")).with_code("NotFound")
 }
 
+fn lb_not_found(id: &str) -> CloudError {
+    CloudError::not_found(format!(
+        "The Resource 'Microsoft.Network/loadBalancers/{}' was not found.",
+        id.rsplit('/').next().unwrap_or_default()
+    ))
+    .with_code("ResourceNotFound")
+}
+
+/// `If-Match` must name the load balancer's current entity tag.
+fn check_etag(input: &OpInput, current: Option<&Value>) -> Result<(), CloudError> {
+    match input.header("if-match") {
+        Some(want) if want != "*" && current.and_then(|c| c["etag"].as_str()) != Some(want) => {
+            Err(CloudError::conflict(
+                "The precondition given in one or more of the request headers was not met.",
+            )
+            .with_code("PreconditionFailed")
+            .with_status(412))
+        }
+        _ => Ok(()),
+    }
+}
+
 impl LoadBalancer {
+    fn new_etag(&self) -> String {
+        format!("W/\"{}\"", self.host.ids.uuid())
+    }
+
+    /// Normalize `body`, store it on the load balancer's record and relink what it refers to.
+    fn settle(
+        &self,
+        ctx: &RequestContext,
+        rec: CrudRecord,
+        previous: Option<&Value>,
+        mut body: Value,
+    ) -> Result<Value, CloudError> {
+        let engine = self.generic.engine();
+        let sb = &ctx.sandbox;
+        let id = body["id"].as_str().unwrap_or(&rec.id).to_string();
+        let etag = self.new_etag();
+        refs::strip(&mut body);
+        normalize(engine, sb, &id, &etag, previous, &mut body);
+        body["etag"] = json!(etag);
+        let rec = engine.replace(sb, rec, body)?;
+        refs::link(engine, sb, previous, Some(&rec.body))?;
+        Ok(rec.body)
+    }
+
+    fn view(&self, ctx: &RequestContext, mut body: Value) -> Value {
+        refs::decorate(self.generic.engine(), &ctx.sandbox, &mut body);
+        body
+    }
+
     fn child(
         &self,
         ctx: &RequestContext,
@@ -150,68 +282,167 @@ impl LoadBalancer {
         let sb = &ctx.sandbox;
         let rec = engine
             .get(sb, LB, &lb_id.to_ascii_lowercase())
-            .ok_or_else(|| not_found(&format!("Load balancer '{lb_id}'")))?;
-        let items = rec.body["properties"][key]
-            .as_array()
-            .cloned()
-            .unwrap_or_default();
-        let pos = |n: &str| {
-            items.iter().position(|i| {
-                i["name"]
-                    .as_str()
-                    .is_some_and(|x| x.eq_ignore_ascii_case(n))
+            .ok_or_else(|| lb_not_found(&lb_id))?;
+        let previous = rec.body.clone();
+        let display = previous["id"].as_str().unwrap_or(&lb_id).to_string();
+        let find = |body: &Value, n: &str| {
+            body["properties"][key].as_array().and_then(|a| {
+                a.iter().position(|i| {
+                    i["name"]
+                        .as_str()
+                        .is_some_and(|x| x.eq_ignore_ascii_case(n))
+                })
             })
         };
+        let items = |body: &Value| {
+            body["properties"][key]
+                .as_array()
+                .cloned()
+                .unwrap_or_default()
+        };
         match (verb, name) {
-            ("list", _) => Ok(OpOutput::json(json!({"value": items}))),
-            ("get", Some(n)) => pos(&n)
-                .map(|i| OpOutput::json(items[i].clone()))
-                .ok_or_else(|| not_found(&format!("'{n}'"))),
+            ("list", _) => Ok(OpOutput::json(
+                json!({"value": items(&self.view(ctx, previous))}),
+            )),
+            ("get", Some(n)) => {
+                let view = self.view(ctx, previous);
+                find(&view, &n)
+                    .map(|i| OpOutput::json(items(&view)[i].clone()))
+                    .ok_or_else(|| not_found(&format!("'{n}'")))
+            }
             ("put", Some(n)) => {
-                let mut items = items.clone();
+                check_etag(input, Some(&previous))?;
+                let mut body = previous.clone();
+                let mut list = items(&body);
                 let mut item = input.body.clone();
                 item["name"] = json!(n);
-                let created = match pos(&n) {
-                    Some(i) => {
-                        items[i] = item;
-                        false
-                    }
-                    None => {
-                        items.push(item);
-                        true
-                    }
-                };
-                let mut body = rec.body.clone();
-                body["properties"][key] = Value::Array(items);
-                normalize(
-                    engine,
-                    sb,
-                    rec.body["id"].as_str().unwrap_or(&lb_id),
-                    &mut body,
-                );
-                let rec = engine.replace(sb, rec, body)?;
-                let i = rec.body["properties"][key]
-                    .as_array()
-                    .and_then(|a| a.iter().position(|x| x["name"] == json!(n)))
-                    .unwrap_or_default();
+                let at = find(&body, &n);
+                match at {
+                    Some(i) => list[i] = item,
+                    None => list.push(item),
+                }
+                body["properties"][key] = Value::Array(list);
+                rules::validate(engine, sb, &display, &body)?;
+                let stored = self.settle(ctx, rec, Some(&previous), body)?;
+                let view = self.view(ctx, stored);
+                let i = find(&view, &n).unwrap_or_default();
                 Ok(OpOutput::json_status(
-                    if created { 201 } else { 200 },
-                    rec.body["properties"][key][i].clone(),
+                    if at.is_none() { 201 } else { 200 },
+                    items(&view)[i].clone(),
                 ))
             }
             ("delete", Some(n)) => {
-                let Some(i) = pos(&n) else {
+                check_etag(input, Some(&previous))?;
+                let Some(i) = find(&previous, &n) else {
                     return Ok(OpOutput::json_status(204, Value::Null));
                 };
-                let mut items = items.clone();
-                items.remove(i);
-                let mut body = rec.body.clone();
-                body["properties"][key] = Value::Array(items);
-                engine.replace(sb, rec, body)?;
+                let mut body = previous.clone();
+                let mut list = items(&body);
+                list.remove(i);
+                body["properties"][key] = Value::Array(list);
+                rules::validate(engine, sb, &display, &body)?;
+                self.settle(ctx, rec, Some(&previous), body)?;
                 Ok(OpOutput::json_status(200, Value::Null))
             }
             _ => Err(CloudError::invalid("bad path")),
         }
+    }
+
+    /// The network interfaces in any backend pool or NAT rule of the load balancer.
+    fn network_interfaces(&self, ctx: &RequestContext, id: &str) -> Result<OpOutput, CloudError> {
+        let lb = id.rsplit_once('/').map(|(l, _)| l).unwrap_or_default();
+        let engine = self.generic.engine();
+        let sb = &ctx.sandbox;
+        let rec = engine
+            .get(sb, LB, &lb.to_ascii_lowercase())
+            .ok_or_else(|| lb_not_found(lb))?;
+        let prefix = format!("{lb}/").to_ascii_lowercase();
+        let value: Vec<Value> = refs::interfaces(engine, sb, rec.body["id"].as_str().unwrap_or(lb))
+            .into_iter()
+            .filter(|n| {
+                n.body["properties"]["ipConfigurations"]
+                    .to_string()
+                    .to_ascii_lowercase()
+                    .contains(&prefix)
+            })
+            .map(|n| n.body)
+            .collect();
+        Ok(OpOutput::json(json!({ "value": value })))
+    }
+
+    async fn crud(
+        &self,
+        ctx: &RequestContext,
+        meta: &'static OpMeta,
+        id: &str,
+        input: OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let Some(binding) = meta.crud else {
+            return Err(CloudError::not_implemented("loadbalancer", meta.name));
+        };
+        let engine = self.generic.engine();
+        let sb = &ctx.sandbox;
+        let previous = engine.get(sb, LB, &id.to_ascii_lowercase()).map(|r| r.body);
+        match binding.verb {
+            CrudVerb::Upsert => {
+                check_etag(&input, previous.as_ref())?;
+                let mut body = json!({"sku": {"name": "Basic"}, "location": null});
+                overlay(&mut body, &input.body);
+                if let Some(old) = &previous {
+                    let moved = body["location"].as_str().is_some_and(|l| {
+                        Some(l.to_ascii_lowercase().replace(' ', "").as_str())
+                            != old["location"].as_str()
+                    });
+                    if moved {
+                        return Err(CloudError::conflict(
+                            "Changing property 'location' is not allowed.",
+                        )
+                        .with_code("InvalidResourceLocation"));
+                    }
+                    if old["sku"]["name"]
+                        .as_str()
+                        .zip(body["sku"]["name"].as_str())
+                        .is_some_and(|(a, b)| !a.eq_ignore_ascii_case(b))
+                    {
+                        return Err(CloudError::invalid(
+                            "Changing the SKU of a load balancer is not allowed.",
+                        )
+                        .with_code("SkuCannotBeChangedOnUpdate"));
+                    }
+                }
+                rules::validate(engine, sb, id, &body)?;
+            }
+            CrudVerb::Delete => check_etag(&input, previous.as_ref())?,
+            _ => {}
+        }
+        let mut out = self.generic.serve(ctx, meta, input).await?;
+        match binding.verb {
+            CrudVerb::Upsert | CrudVerb::Update => {
+                if let Some(rec) = engine.get(sb, LB, &id.to_ascii_lowercase()) {
+                    let body = rec.body.clone();
+                    let stored = self.settle(ctx, rec, previous.as_ref(), body)?;
+                    out.body = Body::Json(self.view(ctx, stored));
+                }
+            }
+            CrudVerb::Read => {
+                if let Some(body) = previous {
+                    out.body = Body::Json(self.view(ctx, body));
+                }
+            }
+            CrudVerb::List => {
+                if let Body::Json(list) = &mut out.body {
+                    for item in list["value"].as_array_mut().into_iter().flatten() {
+                        *item = self.view(ctx, item.take());
+                    }
+                }
+            }
+            CrudVerb::Delete => {
+                refs::link(engine, sb, previous.as_ref(), None)?;
+                delete_descendants(engine, sb, id);
+            }
+            _ => {}
+        }
+        Ok(out)
     }
 }
 
@@ -237,33 +468,20 @@ impl ServiceFacade for LoadBalancer {
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
         let id = arm_id(&input.path);
-        let Some(binding) = meta.crud else {
-            let verb = match meta.name.rsplit('_').next() {
-                Some("CreateOrUpdate") => "put",
-                Some("Get") => "get",
-                Some("List") => "list",
-                Some("Delete") => "delete",
-                _ => return Err(CloudError::not_implemented("loadbalancer", meta.name)),
-            };
-            return self.child(ctx, verb, &id, &input);
-        };
-        let engine = self.generic.engine();
-        let sb = &ctx.sandbox;
-        let mut out = self.generic.serve(ctx, meta, input).await?;
-        match binding.verb {
-            CrudVerb::Upsert | CrudVerb::Update => {
-                if let Some(rec) = engine.get(sb, LB, &id.to_ascii_lowercase()) {
-                    let mut body = rec.body.clone();
-                    let display = body["id"].as_str().unwrap_or(&id).to_string();
-                    normalize(engine, sb, &display, &mut body);
-                    let rec = engine.replace(sb, rec, body)?;
-                    out.body = Body::Json(rec.body);
-                }
-            }
-            CrudVerb::Delete => delete_descendants(engine, sb, &id),
-            _ => {}
+        if meta.name == "LoadBalancerNetworkInterfaces_List" {
+            return self.network_interfaces(ctx, &id);
         }
-        Ok(out)
+        if meta.crud.is_some() {
+            return self.crud(ctx, meta, &id, input).await;
+        }
+        let verb = match meta.name.rsplit('_').next() {
+            Some("CreateOrUpdate") => "put",
+            Some("Get") => "get",
+            Some("List") => "list",
+            Some("Delete") => "delete",
+            _ => return Err(CloudError::not_implemented("loadbalancer", meta.name)),
+        };
+        self.child(ctx, verb, &id, &input)
     }
 }
 

@@ -8,6 +8,7 @@ mod workloads;
 
 use mcle_cloud_ibm::access::not_found;
 use mcle_cloud_ibm::records::{self, conflict, Kind, Records};
+use mcle_engine_pubsub::relay;
 use mcle_sdk::inspect::InspectedInvocation;
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
@@ -59,10 +60,23 @@ pub struct CodeEngine {
 struct Facade(Arc<CodeEngine>);
 
 pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
-    Arc::new(Facade(Arc::new(CodeEngine {
+    let engine = Arc::new(CodeEngine {
         records: Records::new(host),
         host: host.clone(),
-    })))
+    });
+    // Event Notifications posts to function URLs through the bus, which belongs to the host
+    // the engine holds, so the engine is held weakly.
+    let handler = Arc::downgrade(&engine);
+    relay::on(
+        host,
+        "codeengine",
+        "ibm:codeengine:Invoke",
+        move |ctx, message| match handler.upgrade() {
+            Some(engine) => engine.invoke_detached(ctx, message),
+            None => Ok(()),
+        },
+    );
+    Arc::new(Facade(engine))
 }
 
 pub(crate) fn bad(msg: impl Into<String>) -> CloudError {

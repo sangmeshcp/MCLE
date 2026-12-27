@@ -17,6 +17,15 @@ use std::sync::Arc;
 
 pub const NS: &str = "http://s3.amazonaws.com/doc/2006-03-01/";
 
+/// Server-side encryption reported for objects; the data itself is stored as it came.
+#[derive(Clone, Debug)]
+pub struct Encryption {
+    pub algorithm: String,
+    /// KMS key, for `aws:kms`.
+    pub key: Option<String>,
+    pub bucket_key: bool,
+}
+
 /// What the object API needs to know about a facade's buckets.
 pub trait Buckets: Send + Sync {
     /// The bucket's key in the object engine, or the facade's `NoSuchBucket` error.
@@ -24,6 +33,10 @@ pub trait Buckets: Send + Sync {
     fn versioning(&self, ctx: &RequestContext, bucket: &str) -> Versioning;
     /// The bucket's lifecycle configuration, applied before each object request.
     fn lifecycle(&self, _ctx: &RequestContext, _bucket: &str) -> Option<Value> {
+        None
+    }
+    /// The bucket's default encryption; `None` where the service does not report any.
+    fn encryption(&self, _ctx: &RequestContext, _bucket: &str) -> Option<Encryption> {
         None
     }
     /// Objects created, removed or retagged by a request or by lifecycle expiration.

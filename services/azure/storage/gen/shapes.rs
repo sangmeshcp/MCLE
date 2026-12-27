@@ -715,9 +715,41 @@ pub struct ListContainerItems {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ListQueue {
+    #[serde(rename = "properties", skip_serializing_if = "Option::is_none")]
+    pub properties: Option<Box<ListQueueProperties>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListQueueProperties {
+    #[serde(rename = "metadata", skip_serializing_if = "Option::is_none")]
+    pub metadata: Option<std::collections::BTreeMap<String, String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListQueueResource {
+    #[serde(rename = "nextLink", skip_serializing_if = "Option::is_none")]
+    pub next_link: Option<String>,
+    #[serde(rename = "value", skip_serializing_if = "Option::is_none")]
+    pub value: Option<Vec<ListQueue>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ListQueueServices {
     #[serde(rename = "value", skip_serializing_if = "Option::is_none")]
     pub value: Option<Vec<QueueServiceProperties>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListTableResource {
+    #[serde(rename = "nextLink", skip_serializing_if = "Option::is_none")]
+    pub next_link: Option<String>,
+    #[serde(rename = "value", skip_serializing_if = "Option::is_none")]
+    pub value: Option<Vec<Table>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -975,6 +1007,18 @@ pub type ProvisioningState = String;
 pub type PublicAccess = String;
 
 pub type PublicNetworkAccess = String;
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct QueueProperties {
+    #[serde(
+        rename = "approximateMessageCount",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub approximate_message_count: Option<i64>,
+    #[serde(rename = "metadata", skip_serializing_if = "Option::is_none")]
+    pub metadata: Option<std::collections::BTreeMap<String, String>>,
+}
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -1717,6 +1761,40 @@ pub struct StorageDataCollaborationPolicyProperties {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct StorageQueue {
+    #[serde(rename = "properties", skip_serializing_if = "Option::is_none")]
+    pub properties: Option<Box<QueueProperties>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Table {
+    #[serde(rename = "properties", skip_serializing_if = "Option::is_none")]
+    pub properties: Option<Box<TableProperties>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct TableAccessPolicy {
+    #[serde(rename = "expiryTime", skip_serializing_if = "Option::is_none")]
+    pub expiry_time: Option<String>,
+    #[serde(rename = "permission", skip_serializing_if = "Option::is_none")]
+    pub permission: Option<String>,
+    #[serde(rename = "startTime", skip_serializing_if = "Option::is_none")]
+    pub start_time: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct TableProperties {
+    #[serde(rename = "signedIdentifiers", skip_serializing_if = "Option::is_none")]
+    pub signed_identifiers: Option<Vec<TableSignedIdentifier>>,
+    #[serde(rename = "tableName", skip_serializing_if = "Option::is_none")]
+    pub table_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct TableServiceProperties {
     #[serde(rename = "properties", skip_serializing_if = "Option::is_none")]
     pub properties: Option<Box<TableServicePropertiesProperties>>,
@@ -1727,6 +1805,15 @@ pub struct TableServiceProperties {
 pub struct TableServicePropertiesProperties {
     #[serde(rename = "cors", skip_serializing_if = "Option::is_none")]
     pub cors: Option<Box<CorsRules>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct TableSignedIdentifier {
+    #[serde(rename = "accessPolicy", skip_serializing_if = "Option::is_none")]
+    pub access_policy: Option<Box<TableAccessPolicy>>,
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

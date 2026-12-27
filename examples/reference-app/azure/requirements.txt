@@ -1,0 +1,13 @@
+azure-appconfiguration
+azure-data-tables
+azure-functions
+azure-identity
+azure-keyvault-secrets
+azure-mgmt-authorization
+azure-monitor-opentelemetry-exporter
+azure-monitor-query
+azure-storage-blob
+azure-storage-queue
+kafka-python
+pg8000
+requests

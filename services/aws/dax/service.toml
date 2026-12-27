@@ -66,7 +66,7 @@ level = "L2"
 
 [ops.DescribeEvents]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeParameterGroups]
 custom = true

@@ -414,8 +414,8 @@ pub trait Api: Send + Sync {
     async fn organizations_roles_undelete(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UndeleteRoleRequest>,
+    ) -> Result<Role, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn permissions_query_testable_permissions(
@@ -688,7 +688,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_workload_identity_pools_patch(
@@ -772,7 +772,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_workload_identity_pools_providers_patch(
@@ -785,8 +785,8 @@ pub trait Api: Send + Sync {
     async fn projects_locations_workload_identity_pools_providers_undelete(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UndeleteWorkloadIdentityPoolProviderRequest>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_workload_identity_pools_remove_attestation_rule(
@@ -820,8 +820,8 @@ pub trait Api: Send + Sync {
     async fn projects_locations_workload_identity_pools_undelete(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UndeleteWorkloadIdentityPoolRequest>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_roles_create(
@@ -862,8 +862,8 @@ pub trait Api: Send + Sync {
     async fn projects_roles_undelete(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UndeleteRoleRequest>,
+    ) -> Result<Role, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_service_accounts_act_as(
@@ -890,15 +890,15 @@ pub trait Api: Send + Sync {
     async fn projects_service_accounts_disable(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DisableServiceAccountRequest>,
+    ) -> Result<Empty, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_service_accounts_enable(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<EnableServiceAccountRequest>,
+    ) -> Result<Empty, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_service_accounts_get(
@@ -932,15 +932,15 @@ pub trait Api: Send + Sync {
     async fn projects_service_accounts_keys_disable(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DisableServiceAccountKeyRequest>,
+    ) -> Result<Empty, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_service_accounts_keys_enable(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<EnableServiceAccountKeyRequest>,
+    ) -> Result<Empty, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_service_accounts_keys_get(
@@ -960,8 +960,8 @@ pub trait Api: Send + Sync {
     async fn projects_service_accounts_keys_upload(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UploadServiceAccountKeyRequest>,
+    ) -> Result<ServiceAccountKey, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_service_accounts_list(
@@ -1009,15 +1009,15 @@ pub trait Api: Send + Sync {
     async fn projects_service_accounts_undelete(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UndeleteServiceAccountRequest>,
+    ) -> Result<UndeleteServiceAccountResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_service_accounts_update(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ServiceAccount>,
+    ) -> Result<ServiceAccount, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn roles_get(
@@ -1294,7 +1294,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.organizations_roles_patch(ctx, Request { body, raw: input }).await?)
         }
         super::op::ORGANIZATIONS_ROLES_UNDELETE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UndeleteRoleRequest = decode(&input.body)?;
             encode(api.organizations_roles_undelete(ctx, Request { body, raw: input }).await?)
         }
         super::op::PERMISSIONS_QUERY_TESTABLE_PERMISSIONS => {
@@ -1506,7 +1506,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.projects_locations_workload_identity_pools_providers_patch(ctx, Request { body, raw: input }).await?)
         }
         super::op::PROJECTS_LOCATIONS_WORKLOAD_IDENTITY_POOLS_PROVIDERS_UNDELETE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UndeleteWorkloadIdentityPoolProviderRequest = decode(&input.body)?;
             encode(api.projects_locations_workload_identity_pools_providers_undelete(ctx, Request { body, raw: input }).await?)
         }
         super::op::PROJECTS_LOCATIONS_WORKLOAD_IDENTITY_POOLS_REMOVE_ATTESTATION_RULE => {
@@ -1526,7 +1526,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.projects_locations_workload_identity_pools_test_iam_permissions(ctx, Request { body, raw: input }).await?)
         }
         super::op::PROJECTS_LOCATIONS_WORKLOAD_IDENTITY_POOLS_UNDELETE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UndeleteWorkloadIdentityPoolRequest = decode(&input.body)?;
             encode(api.projects_locations_workload_identity_pools_undelete(ctx, Request { body, raw: input }).await?)
         }
         super::op::PROJECTS_ROLES_CREATE => {
@@ -1550,7 +1550,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.projects_roles_patch(ctx, Request { body, raw: input }).await?)
         }
         super::op::PROJECTS_ROLES_UNDELETE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UndeleteRoleRequest = decode(&input.body)?;
             encode(api.projects_roles_undelete(ctx, Request { body, raw: input }).await?)
         }
         super::op::PROJECTS_SERVICE_ACCOUNTS_ACT_AS => {
@@ -1566,11 +1566,11 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.projects_service_accounts_delete(ctx, Request { body, raw: input }).await?)
         }
         super::op::PROJECTS_SERVICE_ACCOUNTS_DISABLE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DisableServiceAccountRequest = decode(&input.body)?;
             encode(api.projects_service_accounts_disable(ctx, Request { body, raw: input }).await?)
         }
         super::op::PROJECTS_SERVICE_ACCOUNTS_ENABLE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: EnableServiceAccountRequest = decode(&input.body)?;
             encode(api.projects_service_accounts_enable(ctx, Request { body, raw: input }).await?)
         }
         super::op::PROJECTS_SERVICE_ACCOUNTS_GET => {
@@ -1590,11 +1590,11 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.projects_service_accounts_keys_delete(ctx, Request { body, raw: input }).await?)
         }
         super::op::PROJECTS_SERVICE_ACCOUNTS_KEYS_DISABLE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DisableServiceAccountKeyRequest = decode(&input.body)?;
             encode(api.projects_service_accounts_keys_disable(ctx, Request { body, raw: input }).await?)
         }
         super::op::PROJECTS_SERVICE_ACCOUNTS_KEYS_ENABLE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: EnableServiceAccountKeyRequest = decode(&input.body)?;
             encode(api.projects_service_accounts_keys_enable(ctx, Request { body, raw: input }).await?)
         }
         super::op::PROJECTS_SERVICE_ACCOUNTS_KEYS_GET => {
@@ -1606,7 +1606,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.projects_service_accounts_keys_list(ctx, Request { body, raw: input }).await?)
         }
         super::op::PROJECTS_SERVICE_ACCOUNTS_KEYS_UPLOAD => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UploadServiceAccountKeyRequest = decode(&input.body)?;
             encode(api.projects_service_accounts_keys_upload(ctx, Request { body, raw: input }).await?)
         }
         super::op::PROJECTS_SERVICE_ACCOUNTS_LIST => {
@@ -1634,11 +1634,11 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.projects_service_accounts_test_iam_permissions(ctx, Request { body, raw: input }).await?)
         }
         super::op::PROJECTS_SERVICE_ACCOUNTS_UNDELETE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UndeleteServiceAccountRequest = decode(&input.body)?;
             encode(api.projects_service_accounts_undelete(ctx, Request { body, raw: input }).await?)
         }
         super::op::PROJECTS_SERVICE_ACCOUNTS_UPDATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ServiceAccount = decode(&input.body)?;
             encode(api.projects_service_accounts_update(ctx, Request { body, raw: input }).await?)
         }
         super::op::ROLES_GET => {

@@ -19,6 +19,13 @@ version = "7.4"
 level = "L0"
 plane = "data"
 
+# Terraform requests the vault's own URL to learn whether the vault answers.
+[ops.VaultEndpoint]
+iam_action = "none:unauthenticated"
+custom = true
+plane = "control"
+level = "L1"
+
 [ops.SetSecret]
 iam_action = "Microsoft.KeyVault/vaults/secrets/setSecret/action"
 custom = true

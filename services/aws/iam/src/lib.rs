@@ -3,7 +3,9 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
-use mcle_cloud_aws::{authz, keys, query};
+mod more;
+
+use mcle_cloud_aws::{authz, keys, query, xml};
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
 use mcle_sdk::error::ErrorKind;
 use mcle_sdk::{
@@ -71,9 +73,11 @@ fn account(ctx: &RequestContext) -> String {
     }
 }
 
-/// `(kind, name member)` for an operation acting on a role or a user.
+/// `(kind, name member)` for an operation acting on a role, a group or a user.
 fn principal_kind(op: &str) -> (&'static str, &'static str) {
-    if op.contains("User") || op.contains("AccessKey") {
+    if op.contains("Group") {
+        ("group", "GroupName")
+    } else if op.contains("User") || op.contains("AccessKey") {
         ("user", "UserName")
     } else {
         ("role", "RoleName")
@@ -165,38 +169,8 @@ impl Iam {
         let _records = self.records.lock().unwrap_or_else(|e| e.into_inner());
         let (kind, name_field) = principal_kind(op);
         Ok(match op {
-            "GetPolicyVersion" => {
-                let arn = required(input, "PolicyArn")?;
-                let version = input.body_str("VersionId").unwrap_or("v1");
-                let (doc, created) = match self.policy(ctx, arn)? {
-                    Some(p) => (
-                        p.body
-                            .get("_PolicyDocument")
-                            .and_then(Value::as_str)
-                            .unwrap_or("{}")
-                            .to_string(),
-                        p.created,
-                    ),
-                    None => (
-                        authz::managed_policy(arn.rsplit('/').next().unwrap_or_default())
-                            .unwrap_or_default()
-                            .to_string(),
-                        time::OffsetDateTime::UNIX_EPOCH,
-                    ),
-                };
-                if version != "v1" {
-                    return Err(no_such_entity(format!(
-                        "Policy {arn} version {version} does not exist."
-                    )));
-                }
-                json!({"PolicyVersion": {
-                    "Document": url_encode(&doc),
-                    "VersionId": "v1",
-                    "IsDefaultVersion": true,
-                    "CreateDate": created.format(&Rfc3339).unwrap_or_default(),
-                }})
-            }
-            "AttachRolePolicy" | "AttachUserPolicy" | "DetachRolePolicy" | "DetachUserPolicy" => {
+            "AttachRolePolicy" | "AttachGroupPolicy" | "AttachUserPolicy" | "DetachRolePolicy"
+            | "DetachGroupPolicy" | "DetachUserPolicy" => {
                 let name = required(input, name_field)?;
                 let arn = required(input, "PolicyArn")?;
                 let rec = self.load(ctx, kind, name)?;
@@ -223,7 +197,9 @@ impl Iam {
                 self.save(ctx, rec, body)?;
                 json!({})
             }
-            "ListAttachedRolePolicies" | "ListAttachedUserPolicies" => {
+            "ListAttachedRolePolicies"
+            | "ListAttachedGroupPolicies"
+            | "ListAttachedUserPolicies" => {
                 let rec = self.load(ctx, kind, required(input, name_field)?)?;
                 let items: Vec<Value> = rec
                     .body
@@ -236,7 +212,7 @@ impl Iam {
                     .collect();
                 json!({"AttachedPolicies": items, "IsTruncated": false})
             }
-            "PutRolePolicy" | "PutUserPolicy" => {
+            "PutRolePolicy" | "PutGroupPolicy" | "PutUserPolicy" => {
                 let name = required(input, name_field)?;
                 let pname = required(input, "PolicyName")?;
                 let doc = required(input, "PolicyDocument")?;
@@ -256,7 +232,7 @@ impl Iam {
                 self.save(ctx, rec, body)?;
                 json!({})
             }
-            "GetRolePolicy" | "GetUserPolicy" => {
+            "GetRolePolicy" | "GetGroupPolicy" | "GetUserPolicy" => {
                 let name = required(input, name_field)?;
                 let pname = required(input, "PolicyName")?;
                 let rec = self.load(ctx, kind, name)?;
@@ -275,7 +251,7 @@ impl Iam {
                 out.insert("PolicyDocument".into(), json!(url_encode(doc)));
                 Value::Object(out)
             }
-            "DeleteRolePolicy" | "DeleteUserPolicy" => {
+            "DeleteRolePolicy" | "DeleteGroupPolicy" | "DeleteUserPolicy" => {
                 let name = required(input, name_field)?;
                 let pname = required(input, "PolicyName")?;
                 let rec = self.load(ctx, kind, name)?;
@@ -292,7 +268,7 @@ impl Iam {
                 self.save(ctx, rec, body)?;
                 json!({})
             }
-            "ListRolePolicies" | "ListUserPolicies" => {
+            "ListRolePolicies" | "ListGroupPolicies" | "ListUserPolicies" => {
                 let rec = self.load(ctx, kind, required(input, name_field)?)?;
                 let names: Vec<&String> = rec
                     .body
@@ -302,22 +278,16 @@ impl Iam {
                     .unwrap_or_default();
                 json!({"PolicyNames": names, "IsTruncated": false})
             }
-            "ListPolicyVersions" => {
-                let arn = required(input, "PolicyArn")?;
-                let created = match self.policy(ctx, arn)? {
-                    Some(p) => p.created,
-                    None => time::OffsetDateTime::UNIX_EPOCH,
-                };
-                json!({"Versions": [{"VersionId": "v1", "IsDefaultVersion": true, "CreateDate": created.format(&Rfc3339).unwrap_or_default()}], "IsTruncated": false})
-            }
             "ListEntitiesForPolicy" => {
                 let arn = required(input, "PolicyArn")?;
                 self.policy(ctx, arn)?;
                 let mut roles = Vec::new();
                 let mut users = Vec::new();
+                let mut groups = Vec::new();
                 for (kind, out, field) in [
                     ("role", &mut roles, "RoleName"),
                     ("user", &mut users, "UserName"),
+                    ("group", &mut groups, "GroupName"),
                 ] {
                     for r in self
                         .generic
@@ -333,17 +303,15 @@ impl Iam {
                         }
                     }
                 }
-                json!({"PolicyRoles": roles, "PolicyUsers": users, "PolicyGroups": [], "IsTruncated": false})
+                json!({"PolicyRoles": roles, "PolicyUsers": users, "PolicyGroups": groups, "IsTruncated": false})
             }
-            // Users here have no groups, SSH keys, certificates, MFA devices or console passwords.
-            "ListGroupsForUser"
-            | "ListSSHPublicKeys"
+            // Users here have no SSH keys, certificates or MFA devices.
+            "ListSSHPublicKeys"
             | "ListServiceSpecificCredentials"
             | "ListSigningCertificates"
             | "ListMFADevices" => {
                 self.load(ctx, "user", required(input, "UserName")?)?;
                 let member = match op {
-                    "ListGroupsForUser" => "Groups",
                     "ListSSHPublicKeys" => "SSHPublicKeys",
                     "ListServiceSpecificCredentials" => {
                         return Ok(json!({"ServiceSpecificCredentials": []}))
@@ -352,13 +320,6 @@ impl Iam {
                     _ => "MFADevices",
                 };
                 json!({ member: [], "IsTruncated": false })
-            }
-            "GetLoginProfile" | "DeleteLoginProfile" => {
-                let name = required(input, "UserName")?;
-                self.load(ctx, "user", name)?;
-                return Err(no_such_entity(format!(
-                    "Login Profile for User {name} cannot be found."
-                )));
             }
             "GetInstanceProfile" => {
                 let name = required(input, "InstanceProfileName")?;
@@ -503,7 +464,7 @@ impl Iam {
                 self.pass_role(ctx, input)?;
                 json!({})
             }
-            _ => return Err(CloudError::not_implemented(&ctx.service, &ctx.op)),
+            _ => return self.more(ctx, op, input),
         })
     }
 
@@ -586,8 +547,20 @@ impl ServiceFacade for Iam {
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
-        if meta.crud.is_some() {
+        let managed = input
+            .body_str("PolicyArn")
+            .is_some_and(|a| a.contains(":iam::aws:policy/"));
+        if meta.crud.is_some() && !(meta.name == "GetPolicy" && managed) {
             let mut input = input;
+            if meta.name == "CreateOpenIDConnectProvider" {
+                // Kept and returned without its scheme.
+                let url = input
+                    .body_str("Url")
+                    .and_then(|u| u.strip_prefix("https://"));
+                if let Some(url) = url.map(str::to_string) {
+                    input.body["Url"] = json!(url.trim_end_matches('/'));
+                }
+            }
             if matches!(meta.name, "CreateRole" | "CreateUser") {
                 if let Some(arn) = input.body_str("PermissionsBoundary").map(str::to_string) {
                     input.body["PermissionsBoundary"] = self.boundary(ctx, &arn)?;
@@ -595,7 +568,26 @@ impl ServiceFacade for Iam {
             }
             return self.generic.serve(ctx, meta, input).await;
         }
-        let value = self.custom(ctx, meta.name, &input)?;
+        let value = match meta.name {
+            "GetPolicy" => self.get_managed_policy(ctx, required(&input, "PolicyArn")?)?,
+            "ListPolicies" => self.list_policies(ctx, &input),
+            _ => self.custom(ctx, meta.name, &input)?,
+        };
+        if meta.name == "GetAccountSummary" {
+            let style = xml::Style {
+                default_item: "entry",
+                hint: &|_| None,
+                rename: xml::same,
+                wire: false,
+            };
+            return Ok(query::render_with(
+                meta.name,
+                NS,
+                &ctx.request_id,
+                &value,
+                &style,
+            ));
+        }
         Ok(query::render(meta.name, NS, &ctx.request_id, &value))
     }
 }

@@ -10,6 +10,7 @@ pub mod es;
 pub mod eventstream;
 pub mod http_event;
 pub mod keys;
+pub mod managed;
 pub mod orgs;
 pub mod outbound;
 pub mod query;
@@ -226,6 +227,7 @@ impl CloudAdapter for AwsAdapter {
     }
 
     fn normalize_head(&self, head: RequestHead) -> RequestHead {
+        let head = in_session_sandbox(&self.host, head);
         let head = match apigw::api_host(&head.host) {
             Some(host) => {
                 let mut head = head;
@@ -273,8 +275,11 @@ impl CloudAdapter for AwsAdapter {
         let configured = self.host.config().aws_account;
         match head.header("authorization").and_then(parse_sigv4) {
             Some(s) => {
+                let mut key_status = None;
                 let session = sessions::lookup(&self.host, &s.access_key).or_else(|| {
-                    keys::lookup(&self.host, &s.access_key).map(|k| sessions::Session {
+                    let k = keys::lookup(&self.host, &s.access_key)?;
+                    key_status = Some(k.status);
+                    Some(sessions::Session {
                         access_key_id: k.access_key_id,
                         secret_access_key: k.secret_access_key,
                         session_token: String::new(),
@@ -314,6 +319,7 @@ impl CloudAdapter for AwsAdapter {
                         "service": s.service,
                         "date": s.date,
                         "user_id": session.map(|x| x.user_id),
+                        keys::STATUS_CLAIM: key_status,
                     }),
                 }
             }
@@ -680,7 +686,22 @@ fn virtual_bucket(host: &str, signed_s3: bool) -> Option<(String, String)> {
     (!bucket.is_empty()).then(|| (bucket.to_string(), format!("{}{port}", &name[split + 1..])))
 }
 
-/// RPC protocols are told apart by their headers; REST services keep their manifest protocol.
+/// Names the sandbox that the temporary credentials signing this request were issued in, so
+/// that they work without the sandbox header.
+fn in_session_sandbox(host: &Host, mut head: RequestHead) -> RequestHead {
+    if head.header("x-mcle-sandbox").is_none() {
+        let sandbox = head
+            .header("authorization")
+            .and_then(parse_sigv4)
+            .and_then(|s| sessions::lookup(host, &s.access_key))
+            .and_then(|s| s.sandbox);
+        if let Some(sandbox) = sandbox {
+            head.headers.push(("x-mcle-sandbox".into(), sandbox));
+        }
+    }
+    head
+}
+
 /// The sandbox of the Cognito pool, client or identity an unsigned request names.
 fn identity_sandbox(host: &Host, head: &RequestHead, body: &Value) -> Option<SandboxId> {
     let registered = |id: &str| mcle_engine_directory::sandbox_of(host, id);

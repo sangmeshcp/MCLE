@@ -29,7 +29,7 @@ async fn workload_identity_pools_and_providers() {
     assert!(op["name"]
         .as_str()
         .unwrap()
-        .starts_with("projects/p/locations/global/operations/"));
+        .starts_with("projects/p/locations/global/workloadIdentityPools/pool/operations/"));
     assert_eq!(
         op["response"]["@type"],
         "type.googleapis.com/google.iam.v1.WorkloadIdentityPool"
@@ -79,7 +79,7 @@ async fn workload_identity_pools_and_providers() {
     let r = s
         .json(
             "POST",
-            &format!("{providers}?workloadIdentityPoolProviderId=gh"),
+            &format!("{providers}?workloadIdentityPoolProviderId=github"),
             &[],
             &json!({"oidc": {"issuerUri": "https://token.actions.githubusercontent.com"},
                     "attributeMapping": {"google.subject": "assertion.sub"}}),
@@ -87,7 +87,7 @@ async fn workload_identity_pools_and_providers() {
         .await;
     assert_eq!(r.json()["done"], true);
     let p = s
-        .json("GET", &format!("{providers}/gh"), &[], &Value::Null)
+        .json("GET", &format!("{providers}/github"), &[], &Value::Null)
         .await
         .json();
     assert_eq!(p["state"], "ACTIVE");
@@ -96,22 +96,21 @@ async fn workload_identity_pools_and_providers() {
     assert_eq!(l["workloadIdentityPoolProviders"][0]["name"], p["name"]);
     s.json(
         "PATCH",
-        &format!("{providers}/gh?updateMask=displayName"),
+        &format!("{providers}/github?updateMask=displayName"),
         &[],
         &json!({"displayName": "GitHub"}),
     )
     .await;
 
     let r = s
-        .json("DELETE", &format!("{providers}/gh"), &[], &Value::Null)
+        .json("DELETE", &format!("{providers}/github"), &[], &Value::Null)
         .await;
     assert_eq!(r.json()["done"], true);
-    assert_eq!(
-        s.json("GET", &format!("{providers}/gh"), &[], &Value::Null)
-            .await
-            .status,
-        404
-    );
+    let gone = s
+        .json("GET", &format!("{providers}/github"), &[], &Value::Null)
+        .await
+        .json();
+    assert_eq!(gone["state"], "DELETED");
     let l = s.json("GET", POOLS, &[], &Value::Null).await.json();
     assert_eq!(l["workloadIdentityPools"].as_array().unwrap().len(), 1);
     s.json("DELETE", &format!("{POOLS}/pool"), &[], &Value::Null)

@@ -1,0 +1,57 @@
+name: provider-acceptance
+
+# Nightly: a pinned Terraform provider's own acceptance tests against MCLE (docs/decisions/0071).
+# It reports and never gates.
+on:
+  schedule:
+    - cron: "41 2 * * *"
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+  TERRAFORM_VERSION: "1.17.3"
+
+permissions:
+  contents: read
+
+jobs:
+  aws:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        service: [sqs, sns, dynamodb, iam, s3]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-go@v6
+        with:
+          go-version: stable
+          cache: false
+      - run: |
+          base=https://releases.hashicorp.com/terraform/$TERRAFORM_VERSION
+          curl -sfLO "$base/terraform_${TERRAFORM_VERSION}_linux_amd64.zip"
+          curl -sfL "$base/terraform_${TERRAFORM_VERSION}_SHA256SUMS" | grep linux_amd64 | sha256sum -c -
+          unzip -q "terraform_${TERRAFORM_VERSION}_linux_amd64.zip" -d "$RUNNER_TEMP/bin"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - run: cargo build --release -p mcle-cli
+      # The provider and its tests link into one large binary; the runner's disk is nearly full.
+      - run: rm -rf target/release/build target/release/deps && sudo rm -rf /usr/local/lib/android /opt/ghc
+      - run: python3 tests/acceptance/run.py aws ${{ matrix.service }}
+        env:
+          MCLE_BIN: ${{ github.workspace }}/target/release/mcle
+          ACC_WORK: ${{ runner.temp }}/acceptance
+          ACC_RESULTS: ${{ runner.temp }}/results-${{ matrix.service }}.json
+          GOFLAGS: -p=2
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: aws-${{ matrix.service }}
+          path: |
+            ${{ runner.temp }}/results-*.json
+            ${{ runner.temp }}/acceptance/*.log

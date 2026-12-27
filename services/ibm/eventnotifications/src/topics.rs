@@ -1,6 +1,6 @@
 use crate::{bad, view, EventNotifications, DESTINATION};
 use mcle_cloud_ibm::records::{conflict, Kind};
-use mcle_engine_pubsub::{Push, Retry};
+use mcle_engine_pubsub::{relay, Push, Retry};
 use mcle_sdk::{CloudError, OpInput, OpOutput, RequestContext};
 use serde_json::{json, Value};
 
@@ -122,7 +122,13 @@ impl EventNotifications {
             .children(ctx, &SUBSCRIPTION, "/_instance", guid)
             .into_iter()
             .filter(|s| s["topic_id"] == id)
-            .map(|s| json!({"id": s["id"], "name": s["name"], "destination_id": s["destination_id"], "destination_type": s["destination_type"]}))
+            .map(|s| {
+                let mut item = view(&s);
+                if let Some(o) = item.as_object_mut() {
+                    o.retain(|k, _| k != "attributes" && k != "created_at");
+                }
+                item
+            })
             .collect();
         let sources = self.sources_view(ctx, guid, &t["sources"]);
         let mut v = view(t);
@@ -335,6 +341,19 @@ impl EventNotifications {
         for (k, v) in p["custom_headers"].as_object().into_iter().flatten() {
             headers.push((k.to_lowercase(), v.as_str().unwrap_or_default().to_string()));
         }
+        // A function's public URL does not resolve here, so Code Engine is asked directly.
+        let url = p["url"].as_str().unwrap_or_default();
+        if let Some(function) = function_host(url) {
+            relay::send(
+                &self.host,
+                ctx,
+                &ctx.scope,
+                "ibm:codeengine:Invoke",
+                url,
+                json!({"host": function, "body": body}),
+            );
+            return;
+        }
         self.pusher.push(
             &ctx.sandbox,
             Push {
@@ -401,6 +420,14 @@ impl EventNotifications {
             json!({"request_id": self.records.uuid(), "id": n["id"], "source": n["source"], "specversion": n["specversion"]}),
         ))
     }
+}
+
+/// The host of `url` when it is a Code Engine application or function URL.
+fn function_host(url: &str) -> Option<&str> {
+    let rest = url.split_once("://")?.1;
+    let host = rest.split(['/', '?', '#']).next()?;
+    host.ends_with(".codeengine.appdomain.cloud")
+        .then_some(host)
 }
 
 #[cfg(test)]

@@ -3,6 +3,7 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod extras;
 mod spec;
 mod tasks;
 
@@ -234,34 +235,6 @@ impl Ecs {
         Ok(out)
     }
 
-    /// Merges the new tags into the resource's existing ones by key.
-    async fn tag(
-        &self,
-        ctx: &RequestContext,
-        meta: &OpMeta,
-        mut input: OpInput,
-    ) -> Result<OpOutput, CloudError> {
-        let list = gen::OPS
-            .iter()
-            .find(|m| m.name == "ListTagsForResource")
-            .ok_or_else(|| CloudError::internal("ListTagsForResource missing"))?;
-        let mut probe = input.clone();
-        probe.body = json!({"resourceArn": input.body["resourceArn"]});
-        let current = self.generic.serve(ctx, list, probe).await?;
-        let mut merged: Vec<Value> = match current.body {
-            Body::Json(v) => v["tags"].as_array().cloned().unwrap_or_default(),
-            _ => vec![],
-        };
-        for t in input.body["tags"].as_array().cloned().unwrap_or_default() {
-            match merged.iter_mut().find(|m| m["key"] == t["key"]) {
-                Some(slot) => *slot = t,
-                None => merged.push(t),
-            }
-        }
-        input.body["tags"] = Value::Array(merged);
-        self.generic.serve(ctx, meta, input).await
-    }
-
     async fn describe_clusters(
         &self,
         ctx: &RequestContext,
@@ -330,7 +303,19 @@ impl ServiceFacade for Facade {
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
         match meta.name {
             "DescribeClusters" => ecs.describe_clusters(ctx, meta, input).await,
-            "TagResource" => ecs.tag(ctx, meta, input).await,
+            "ListTagsForResource" | "TagResource" | "UntagResource" => {
+                ecs.tags(ctx, meta, input).await
+            }
+            "ListClusters" => ecs.list_clusters(ctx, &input).await,
+            "UpdateCluster" | "UpdateClusterSettings" | "PutClusterCapacityProviders" => {
+                ecs.update_cluster(ctx, meta, input).await
+            }
+            "CreateCapacityProvider" => ecs.create_provider(ctx, &input),
+            "DescribeCapacityProviders" => ecs.describe_providers(ctx, &input),
+            "UpdateCapacityProvider" => ecs.update_provider(ctx, &input),
+            "DeleteCapacityProvider" => ecs.delete_provider(ctx, &input).await,
+            "ListTaskDefinitionFamilies" => ecs.list_families(ctx, &input),
+            "DeleteTaskDefinitions" => ecs.delete_definitions(ctx, &input),
             "DeleteCluster" => {
                 let cluster = input.body["cluster"].as_str().unwrap_or_default();
                 ecs.check_cluster_empty(ctx, cluster)?;

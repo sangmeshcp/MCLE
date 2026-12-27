@@ -493,6 +493,40 @@
       }
     },
     {
+      "resource": "oci_email_email_domain",
+      "ok": true,
+      "ops": {
+        "oci/email": [
+          "CreateEmailDomain",
+          "DeleteEmailDomain",
+          "GetEmailDomain",
+          "GetWorkRequest"
+        ]
+      }
+    },
+    {
+      "resource": "oci_email_sender",
+      "ok": true,
+      "ops": {
+        "oci/email": [
+          "CreateSender",
+          "DeleteSender",
+          "GetSender"
+        ]
+      }
+    },
+    {
+      "resource": "oci_email_suppression",
+      "ok": true,
+      "ops": {
+        "oci/email": [
+          "CreateSuppression",
+          "DeleteSuppression",
+          "GetSuppression"
+        ]
+      }
+    },
+    {
       "resource": "oci_events_rule",
       "ok": true,
       "ops": {

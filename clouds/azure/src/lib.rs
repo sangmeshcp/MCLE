@@ -8,6 +8,7 @@ pub mod monitor;
 pub mod rbac;
 pub mod sas;
 pub mod shaper;
+pub mod storage_keys;
 pub mod storage_props;
 pub mod tokens;
 
@@ -134,6 +135,11 @@ pub fn data_plane(head: &RequestHead) -> Option<&'static str> {
 
 /// The principal kind of a request that carries an account key instead of a token.
 pub(crate) const API_KEY: &str = "apiKey";
+/// The principal kind of a request the service answers without RBAC because it carries no
+/// credential.
+pub(crate) const NO_CREDENTIAL: &str = "noCredential";
+/// The principal kind of a request signed with a function app's publishing credentials.
+pub const PUBLISHING: &str = "publishingCredentials";
 
 pub struct AzureAdapter {
     host: Host,
@@ -154,6 +160,9 @@ static RULES: &[DetectionRule] = &[
     DetectionRule::HostContains(".azure."),
     DetectionRule::HostContains(".windows.net"),
     DetectionRule::HostContains(".azconfig.io"),
+    // Hosts outside `.azure.` and `.windows.net`: a proxy must not let these through.
+    DetectionRule::HostSuffix(".loganalytics.io"),
+    DetectionRule::HostSuffix("services.visualstudio.com"),
     DetectionRule::HostSuffix(".azurewebsites.net"),
     DetectionRule::HostSuffix(".azurecontainerapps.io"),
     DetectionRule::HostSuffix(".azurecontainer.io"),
@@ -265,6 +274,13 @@ fn storage_denial(ctx: &RequestContext) -> OpOutput {
     }
 }
 
+fn basic_user(authorization: &str) -> Option<String> {
+    let value = authorization.strip_prefix("Basic ")?;
+    let raw = base64::Engine::decode(&base64::engine::general_purpose::STANDARD, value).ok()?;
+    let text = String::from_utf8(raw).ok()?;
+    text.split_once(':').map(|(id, _)| id.to_string())
+}
+
 impl CloudAdapter for AzureAdapter {
     fn cloud(&self) -> CloudId {
         CloudId::AZURE
@@ -283,11 +299,7 @@ impl CloudAdapter for AzureAdapter {
             .find(|(k, _)| k == "client_id")
             .map(|(_, v)| v.clone());
         let authorization = head.header("authorization").unwrap_or_default();
-        let basic = authorization.strip_prefix("Basic ").and_then(|v| {
-            let raw = base64::Engine::decode(&base64::engine::general_purpose::STANDARD, v).ok()?;
-            let text = String::from_utf8(raw).ok()?;
-            text.split_once(':').map(|(id, _)| id.to_string())
-        });
+        let basic = basic_user(authorization);
         let bearer_app = bearer(authorization)
             .and_then(jwt_claims)
             .and_then(|c| c["appid"].as_str().map(str::to_string));
@@ -409,6 +421,22 @@ impl CloudAdapter for AzureAdapter {
                     cloud: Some(CloudId::AZURE),
                     ..Principal::anonymous()
                 };
+                // A site's publishing credentials. The service behind them checks the password.
+                if let Some(user) = head
+                    .header("authorization")
+                    .and_then(basic_user)
+                    .filter(|u| u.starts_with('$'))
+                {
+                    p.id = user;
+                    p.kind = PUBLISHING.into();
+                }
+                // No credential at all, where the service does not rest on RBAC: a vault answers
+                // with its sign-in challenge, telemetry is accepted by instrumentation key.
+                if matches!(data_plane(head), Some("vault" | "appinsightsdata"))
+                    && head.header("authorization").is_none()
+                {
+                    p.kind = NO_CREDENTIAL.into();
+                }
                 // An account key: role assignments do not apply to it.
                 if data_plane(head) == Some("openai") && head.header("api-key").is_some() {
                     p.kind = API_KEY.into();
@@ -562,6 +590,22 @@ mod tests {
         let (s, rg) = path_scope("/subscriptions/abc/resourcegroups/RG1/providers/X/y/z");
         assert_eq!(s.as_deref(), Some("abc"));
         assert_eq!(rg.as_deref(), Some("RG1"));
+    }
+
+    #[test]
+    fn every_data_plane_host_is_detected() {
+        for (suffix, service) in DATA_PLANES {
+            let host = format!(
+                "name{}{suffix}",
+                if suffix.starts_with('.') { "" } else { "." }
+            );
+            let detected = RULES.iter().any(|rule| match rule {
+                DetectionRule::HostSuffix(s) => host.ends_with(s),
+                DetectionRule::HostContains(s) => host.contains(s),
+                _ => false,
+            });
+            assert!(detected, "{service}: {host}");
+        }
     }
 
     #[test]

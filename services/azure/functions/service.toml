@@ -34,6 +34,14 @@ custom = true
 iam_action = "Microsoft.Web/sites/deployments/Read"
 custom = true
 
+[ops.Kudu_ListDeployments]
+iam_action = "Microsoft.Web/sites/deployments/Read"
+custom = true
+
+[ops.Kudu_ListDeploymentsUnprefixed]
+iam_action = "Microsoft.Web/sites/deployments/Read"
+custom = true
+
 [ops.Kudu_GetDeployment]
 iam_action = "Microsoft.Web/sites/deployments/Read"
 custom = true

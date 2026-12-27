@@ -394,6 +394,18 @@ impl BigQuery {
                     .collect();
                 json!({"kind": "bigquery#jobList", "jobs": jobs})
             }
+            // Every recorded job has finished, so there is nothing left to stop.
+            "jobs.cancel" => {
+                let job = self.job(ctx, project, input.param("jobsId").unwrap_or_default())?;
+                json!({"kind": "bigquery#jobCancelResponse", "job": job})
+            }
+            "jobs.delete" => {
+                let id = input.param("jobsId").unwrap_or_default();
+                self.job(ctx, project, id)?;
+                self.engine
+                    .delete(&ctx.sandbox, JOB, &format!("{project}:{id}"));
+                return Ok(OpOutput::empty(204));
+            }
             "jobs.query" => {
                 let sql = body["query"].as_str().unwrap_or_default();
                 self.check_query(ctx, project, !read_only(sql)).await?;

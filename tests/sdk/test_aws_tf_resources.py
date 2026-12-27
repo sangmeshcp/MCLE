@@ -40,7 +40,7 @@ def test_dax(sandbox):
               for p in dax.describe_parameters(ParameterGroupName="pg")["Parameters"]}
     assert params == {"query-ttl-millis": "1000", "record-ttl-millis": "300000"}
     assert len(dax.describe_default_parameters()["Parameters"]) == 2
-    assert dax.describe_events()["Events"] == []
+    assert {e["SourceName"] for e in dax.describe_events()["Events"]} == {"sn", "pg"}
     groups = [g["ParameterGroupName"] for g in dax.describe_parameter_groups()["ParameterGroups"]]
     assert groups == ["default.dax1.0", "pg"]
     for call in (lambda: dax.create_parameter_group(ParameterGroupName="default.dax1.0"),

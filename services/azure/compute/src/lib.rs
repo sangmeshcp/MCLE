@@ -3,23 +3,27 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
-use mcle_cloud_azure::shaper::{arm_id, delete_descendants, seed_child};
+mod disks;
+mod sizes;
+mod vm;
+
+use disks::DISK;
+use mcle_cloud_azure::shaper::{arm_id, delete_descendants, descendants, merge};
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
 use mcle_sdk::crud::CrudTarget;
 use mcle_sdk::{
-    Body, CloudAdapter, CloudError, CrudVerb, Host, OpId, OpInput, OpMeta, OpOutput,
-    RequestContext, RouteTable, ServiceFacade, ServiceManifest,
+    Body, CloudAdapter, CloudError, CloudId, CrudVerb, Host, LroBehavior, OpId, OpInput, OpMeta,
+    OpOutput, RequestContext, RouteTable, ServiceFacade, ServiceManifest,
 };
 use serde_json::{json, Value};
 use std::sync::Arc;
+use vm::{invalid_parameter, name_of, VM};
 
-const VM: &str = "virtual_machine";
-const DISK: &str = "disk";
 const POWER: &str = "power_state";
+const EXTENSION: &str = "extension";
 
-/// Generic ARM CRUD for virtual machines, extensions and managed disks. A virtual machine
-/// gets its vmId and an OS disk resource, never returns its admin password, and has a
-/// power state that the start/stop/deallocate actions change.
+/// Virtual machines, extensions and managed disks. No machine is started: the power state,
+/// the disk attachments and the references to other resources are what behaves.
 pub struct Compute {
     generic: GenericCrudFacade,
     host: Host,
@@ -42,177 +46,354 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
     })
 }
 
-fn is_empty(v: &Value) -> bool {
-    match v {
-        Value::Null => true,
-        Value::Object(o) => o.values().all(Value::is_null),
-        _ => false,
-    }
+fn vm_not_found(vm: &str) -> CloudError {
+    CloudError::not_found(format!(
+        "The Resource 'Microsoft.Compute/virtualMachines/{}' was not found.",
+        name_of(vm)
+    ))
+    .with_code("ResourceNotFound")
 }
 
-/// `/subscriptions/{s}/resourceGroups/{rg}` of an ARM id.
-fn resource_group(id: &str) -> String {
-    id.split('/').take(5).collect::<Vec<_>>().join("/")
-}
-
-fn instance_view(state: &str) -> Value {
-    let display = match state {
-        "deallocated" => "VM deallocated",
-        "stopped" => "VM stopped",
-        _ => "VM running",
-    };
-    json!({"statuses": [
-        {"code": "ProvisioningState/succeeded", "level": "Info", "displayStatus": "Provisioning succeeded"},
-        {"code": format!("PowerState/{state}"), "level": "Info", "displayStatus": display}
-    ]})
+fn status(code: &str, display: &str) -> Value {
+    json!({"code": code, "level": "Info", "displayStatus": display})
 }
 
 impl Compute {
-    fn power(
-        &self,
-        ctx: &RequestContext,
-        vm: &str,
-        set: Option<&str>,
-    ) -> Result<String, CloudError> {
+    /// The power state of a virtual machine; a new one runs.
+    fn power(&self, ctx: &RequestContext, vm: &str) -> String {
+        let id = format!("{}/power", vm.to_ascii_lowercase());
+        self.generic
+            .engine()
+            .get(&ctx.sandbox, POWER, &id)
+            .and_then(|r| r.body["state"].as_str().map(String::from))
+            .unwrap_or_else(|| "running".into())
+    }
+
+    /// Record a new power state and move the machine's disks to the matching state.
+    fn set_power(&self, ctx: &RequestContext, vm: &Value, state: &str) -> Result<(), CloudError> {
         let engine = self.generic.engine();
         let sb = &ctx.sandbox;
-        let key = vm.to_ascii_lowercase();
-        if engine.get(sb, VM, &key).is_none() {
-            return Err(CloudError::not_found(format!(
-                "The Resource 'Microsoft.Compute/virtualMachines/{}' was not found.",
-                vm.rsplit('/').next().unwrap_or_default()
-            ))
-            .with_code("ResourceNotFound"));
-        }
-        let id = format!("{key}/power");
-        let current = engine.get(sb, POWER, &id);
-        let state = current
-            .as_ref()
-            .and_then(|r| r.body["state"].as_str().map(String::from))
-            .unwrap_or_else(|| "running".into());
-        let Some(next) = set else { return Ok(state) };
-        let body = json!({"state": next});
-        match current {
+        let id = vm["id"].as_str().unwrap_or_default();
+        let key = id.to_ascii_lowercase();
+        let record = format!("{key}/power");
+        let body = json!({"state": state});
+        match engine.get(sb, POWER, &record) {
             Some(rec) => {
                 engine.replace(sb, rec, body)?;
             }
             None => {
                 let t = CrudTarget {
-                    id,
+                    id: record,
                     name: "power".into(),
                     parent: format!("{key}/"),
                 };
                 engine.create(sb, POWER, &t, body)?;
             }
         }
-        Ok(next.to_string())
-    }
-
-    /// Fill in what Azure computes for a virtual machine, and create its OS disk.
-    fn shape_vm(
-        &self,
-        ctx: &RequestContext,
-        id: &str,
-        previous: Option<&Value>,
-    ) -> Result<Option<Value>, CloudError> {
-        let engine = self.generic.engine();
-        let sb = &ctx.sandbox;
-        let Some(rec) = engine.get(sb, VM, &id.to_ascii_lowercase()) else {
-            return Ok(None);
-        };
-        let name = id.rsplit('/').next().unwrap_or_default().to_string();
-        let mut body = rec.body.clone();
-        let prev = |path: &[&str]| {
-            let mut v = previous?;
-            for k in path {
-                v = v.get(*k)?;
-            }
-            v.as_str().map(String::from)
-        };
-        let p = &mut body["properties"];
-        if let Some(o) = p.as_object_mut() {
-            if o.get("additionalCapabilities").is_some_and(is_empty) {
-                o.remove("additionalCapabilities");
-            }
-        }
-        if let Some(os) = p["osProfile"].as_object_mut() {
-            os.remove("adminPassword");
-            os.remove("customData");
-        }
-        p["vmId"] = json!(prev(&["properties", "vmId"]).unwrap_or_else(|| self
-            .host
-            .ids
-            .uuid()
-            .to_string()));
-        let created = rec
-            .created
-            .format(&time::format_description::well_known::Rfc3339)
-            .unwrap_or_default();
-        p["timeCreated"] = json!(created);
-        let linux = !p["osProfile"]["linuxConfiguration"].is_null();
-        let disk_name = prev(&["properties", "storageProfile", "osDisk", "name"])
-            .or_else(|| {
-                p["storageProfile"]["osDisk"]["name"]
-                    .as_str()
-                    .map(String::from)
-            })
-            .unwrap_or_else(|| format!("{name}_OsDisk_1_{}", self.host.ids.uuid().simple()));
-        let disk_id = format!(
-            "{}/providers/Microsoft.Compute/disks/{disk_name}",
-            resource_group(id)
-        );
-        let os = &mut p["storageProfile"]["osDisk"];
-        os["name"] = json!(disk_name);
-        os["osType"] = json!(if linux { "Linux" } else { "Windows" });
-        if os["diskSizeGB"].is_null() {
-            os["diskSizeGB"] = json!(30);
-        }
-        os["managedDisk"]["id"] = json!(disk_id);
-        let sku = os["managedDisk"]["storageAccountType"]
-            .as_str()
-            .unwrap_or("Standard_LRS")
-            .to_string();
-        let size = os["diskSizeGB"].clone();
-        if engine
-            .get(sb, DISK, &disk_id.to_ascii_lowercase())
-            .is_none()
-        {
-            seed_child(
-                engine,
-                sb,
-                DISK,
-                &format!("{}/providers/Microsoft.Compute", resource_group(id)),
-                &format!("disks/{disk_name}"),
-                json!({"location": body["location"], "tags": {}, "managedBy": body["id"],
-                    "sku": {"name": sku},
-                    "properties": {"osType": if linux { "Linux" } else { "Windows" },
-                        "diskSizeGB": size, "diskState": "Attached", "provisioningState": "Succeeded",
-                        "creationData": {"createOption": "FromImage"}, "timeCreated": created}}),
-            )?;
-        }
-        Ok(Some(engine.replace(sb, rec, body)?.body))
-    }
-
-    /// The OS disk outlives its virtual machine unless its delete option says otherwise.
-    fn release_disk(&self, ctx: &RequestContext, vm: &Value) -> Result<(), CloudError> {
-        let engine = self.generic.engine();
-        let sb = &ctx.sandbox;
-        let os = &vm["properties"]["storageProfile"]["osDisk"];
-        let Some(disk_id) = os["managedDisk"]["id"].as_str() else {
-            return Ok(());
-        };
-        let key = disk_id.to_ascii_lowercase();
-        if os["deleteOption"] == json!("Delete") {
-            engine.delete(sb, DISK, &key);
-        } else if let Some(rec) = engine.get(sb, DISK, &key) {
-            let mut body = rec.body.clone();
-            if let Some(o) = body.as_object_mut() {
-                o.remove("managedBy");
-            }
-            body["properties"]["diskState"] = json!("Unattached");
-            engine.replace(sb, rec, body)?;
+        for (disk, _) in vm::held_disks(vm) {
+            disks::attach(engine, sb, &disk, id, state)?;
         }
         Ok(())
+    }
+
+    fn instance_view(&self, ctx: &RequestContext, vm: &Value) -> Value {
+        let id = vm["id"].as_str().unwrap_or_default();
+        let state = self.power(ctx, id);
+        let display = match state.as_str() {
+            "deallocated" => "VM deallocated",
+            "stopped" => "VM stopped",
+            _ => "VM running",
+        };
+        let ready = || status("ProvisioningState/succeeded", "Provisioning succeeded");
+        let disks: Vec<Value> = vm::held_disks(vm)
+            .iter()
+            .map(|(d, _)| json!({"name": name_of(d), "statuses": [ready()]}))
+            .collect();
+        let extensions: Vec<Value> = descendants(self.generic.engine(), &ctx.sandbox, id)
+            .into_iter()
+            .filter(|r| r.resource_type == EXTENSION)
+            .map(|r| {
+                json!({"name": r.name, "type": format!("{}.{}",
+                        r.body["properties"]["publisher"].as_str().unwrap_or_default(),
+                        r.body["properties"]["type"].as_str().unwrap_or_default()),
+                    "typeHandlerVersion": r.body["properties"]["typeHandlerVersion"],
+                    "statuses": [ready()]})
+            })
+            .collect();
+        let mut view = json!({"statuses": [ready(), status(&format!("PowerState/{state}"), display)],
+            "disks": disks, "extensions": extensions});
+        if let Some(n) = vm["properties"]["osProfile"]["computerName"].as_str() {
+            view["computerName"] = json!(n);
+        }
+        view
+    }
+
+    fn stored_vm(&self, ctx: &RequestContext, id: &str) -> Result<Value, CloudError> {
+        self.generic
+            .engine()
+            .get(&ctx.sandbox, VM, &id.to_ascii_lowercase())
+            .map(|r| r.body)
+            .ok_or_else(|| vm_not_found(id))
+    }
+
+    fn accepted(&self, ctx: &RequestContext, resource: &str) -> OpOutput {
+        if self.host.lro.delay_ms() == 0 {
+            return OpOutput::empty(200);
+        }
+        let op = self.host.lro.start(
+            &ctx.sandbox,
+            CloudId::AZURE,
+            LroBehavior::Action,
+            Some(resource.to_ascii_lowercase()),
+            Value::Null,
+        );
+        let mut out = OpOutput::empty(202);
+        out.headers
+            .extend(mcle_cloud_azure::lro_headers(&op, &ctx.public_base_url));
+        out
+    }
+
+    fn action(
+        &self,
+        ctx: &RequestContext,
+        op: &str,
+        vm: &str,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let body = self.stored_vm(ctx, vm)?;
+        let now = self.power(ctx, vm);
+        let next = match op {
+            "VirtualMachines_Start" | "VirtualMachines_Restart" | "VirtualMachines_Redeploy" => {
+                "running"
+            }
+            // Powering off a deallocated machine leaves it deallocated.
+            "VirtualMachines_PowerOff" if now == "deallocated" => "deallocated",
+            "VirtualMachines_PowerOff" => "stopped",
+            "VirtualMachines_Deallocate" => {
+                let hibernate = input
+                    .query("hibernate")
+                    .is_some_and(|v| v.eq_ignore_ascii_case("true"));
+                let enabled = body["properties"]["additionalCapabilities"]["hibernationEnabled"]
+                    == json!(true);
+                if hibernate && !enabled {
+                    return Err(CloudError::conflict(
+                        "The VM does not support hibernation. Enable it with \
+                         additionalCapabilities.hibernationEnabled.",
+                    )
+                    .with_code("OperationNotAllowed"));
+                }
+                "deallocated"
+            }
+            _ => now.as_str(),
+        };
+        self.set_power(ctx, &body, next)?;
+        Ok(self.accepted(ctx, vm))
+    }
+
+    fn sizes(&self, ctx: &RequestContext, vm: &str) -> Result<OpOutput, CloudError> {
+        self.stored_vm(ctx, vm)?;
+        let value: Vec<Value> = sizes::SIZES
+            .iter()
+            .map(|(name, cores, memory, disks)| {
+                json!({"name": name, "numberOfCores": cores, "memoryInMB": memory,
+                    "maxDataDiskCount": disks, "osDiskSizeInMB": 1047552,
+                    "resourceDiskSizeInMB": memory * 2})
+            })
+            .collect();
+        Ok(OpOutput::json(json!({"value": value})))
+    }
+
+    fn by_location(&self, ctx: &RequestContext, input: &OpInput) -> Result<OpOutput, CloudError> {
+        let sub = input
+            .param("subscriptionId")
+            .ok_or_else(|| CloudError::invalid("missing subscription"))?;
+        let location = input.param("location").unwrap_or_default().to_string();
+        let prefix = format!("/subscriptions/{sub}/").to_ascii_lowercase();
+        let value: Vec<Value> = self
+            .generic
+            .engine()
+            .list(&ctx.sandbox, VM, &prefix)
+            .into_iter()
+            .filter(|r| {
+                r.body["location"]
+                    .as_str()
+                    .is_some_and(|l| l.eq_ignore_ascii_case(&location))
+            })
+            .map(|r| r.body)
+            .collect();
+        Ok(OpOutput::json(json!({"value": value})))
+    }
+
+    /// `attachDetachDataDisks`: change the data disks without rewriting the machine.
+    fn attach_detach(
+        &self,
+        ctx: &RequestContext,
+        vm: &str,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let engine = self.generic.engine();
+        let sb = &ctx.sandbox;
+        let previous = self.stored_vm(ctx, vm)?;
+        let mut next = previous.clone();
+        let mut data: Vec<Value> = vm::data_disks(&previous).into_iter().cloned().collect();
+        let id_of = |d: &Value| {
+            d["managedDisk"]["id"]
+                .as_str()
+                .unwrap_or_default()
+                .to_ascii_lowercase()
+        };
+        for d in input.body["dataDisksToDetach"]
+            .as_array()
+            .into_iter()
+            .flatten()
+        {
+            let disk = d["diskId"]
+                .as_str()
+                .ok_or_else(|| invalid_parameter("Required parameter 'diskId' is missing."))?;
+            let before = data.len();
+            data.retain(|x| id_of(x) != disk.to_ascii_lowercase());
+            if data.len() == before {
+                return Err(invalid_parameter(format!(
+                    "Disk {disk} is not attached to this virtual machine."
+                )));
+            }
+        }
+        for d in input.body["dataDisksToAttach"]
+            .as_array()
+            .into_iter()
+            .flatten()
+        {
+            let disk = d["diskId"]
+                .as_str()
+                .ok_or_else(|| invalid_parameter("Required parameter 'diskId' is missing."))?;
+            if data.iter().any(|x| id_of(x) == disk.to_ascii_lowercase()) {
+                continue;
+            }
+            let lun = d["lun"].as_u64().unwrap_or_else(|| {
+                (0..)
+                    .find(|l| data.iter().all(|x| x["lun"] != json!(l)))
+                    .unwrap_or_default()
+            });
+            let mut item = json!({"lun": lun, "createOption": "Attach",
+                "managedDisk": {"id": disk}, "name": name_of(disk)});
+            for k in ["caching", "deleteOption", "writeAcceleratorEnabled"] {
+                if !d[k].is_null() {
+                    item[k] = d[k].clone();
+                }
+            }
+            data.push(item);
+        }
+        next["properties"]["storageProfile"]["dataDisks"] = Value::Array(data);
+        let power = self.power(ctx, vm);
+        let id = previous["id"].as_str().unwrap_or(vm).to_string();
+        vm::validate(engine, sb, &id, Some(&previous), &next, &power)?;
+        let rec = engine
+            .get(sb, VM, &vm.to_ascii_lowercase())
+            .ok_or_else(|| vm_not_found(vm))?;
+        engine.replace(sb, rec, next)?;
+        let body = vm::shape(&self.host, engine, sb, &id, Some(&previous), &power)?
+            .ok_or_else(|| vm_not_found(vm))?;
+        Ok(OpOutput::json(body["properties"]["storageProfile"].clone()))
+    }
+
+    async fn crud(
+        &self,
+        ctx: &RequestContext,
+        meta: &'static OpMeta,
+        id: &str,
+        input: OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let binding = meta
+            .crud
+            .ok_or_else(|| CloudError::not_implemented("compute", meta.name))?;
+        let engine = self.generic.engine();
+        let sb = &ctx.sandbox;
+        let previous = engine
+            .get(sb, binding.resource, &id.to_ascii_lowercase())
+            .map(|r| r.body);
+        let writes = matches!(binding.verb, CrudVerb::Upsert | CrudVerb::Update)
+            && (binding.verb == CrudVerb::Upsert || previous.is_some());
+        let mut next = input.body.clone();
+        if input.method.eq_ignore_ascii_case("PATCH") {
+            if let Some(old) = &previous {
+                next = old.clone();
+                merge(&mut next, &input.body);
+            }
+        } else if let Some(old) = &previous {
+            if next["location"].is_null() {
+                next["location"] = old["location"].clone();
+            }
+        }
+        let parent = id.rsplit_once('/').map(|(p, _)| p).unwrap_or_default();
+        match binding.resource {
+            VM if writes => {
+                let power = self.power(ctx, id);
+                vm::validate(engine, sb, id, previous.as_ref(), &next, &power)?;
+            }
+            DISK if writes => {
+                let power = previous
+                    .as_ref()
+                    .and_then(disks::owner)
+                    .map(|vm| self.power(ctx, vm));
+                disks::validate(engine, sb, id, previous.as_ref(), &next, power.as_deref())?;
+            }
+            DISK if binding.verb == CrudVerb::Delete => {
+                if let Some(vm) = previous.as_ref().and_then(disks::owner) {
+                    return Err(disks::in_use(id, vm));
+                }
+            }
+            EXTENSION if binding.verb != CrudVerb::Read && binding.verb != CrudVerb::List => {
+                // `<vm>/extensions/<name>`
+                let owner = parent.rsplit_once('/').map(|(v, _)| v).unwrap_or_default();
+                self.stored_vm(ctx, owner).map_err(|e| {
+                    CloudError::not_found(e.message).with_code("ParentResourceNotFound")
+                })?;
+                if self.power(ctx, owner) != "running" {
+                    return Err(CloudError::conflict(
+                        "Cannot modify extensions in the VM when the VM is not running.",
+                    )
+                    .with_code("OperationNotAllowed"));
+                }
+            }
+            _ => {}
+        }
+        let view = input
+            .query("$expand")
+            .is_some_and(|v| v.eq_ignore_ascii_case("instanceView"));
+        let mut out = self.generic.serve(ctx, meta, input).await?;
+        match (binding.resource, binding.verb) {
+            (VM, CrudVerb::Upsert | CrudVerb::Update) => {
+                let power = self.power(ctx, id);
+                if let Some(body) =
+                    vm::shape(&self.host, engine, sb, id, previous.as_ref(), &power)?
+                {
+                    out.body = Body::Json(body);
+                }
+            }
+            (DISK, CrudVerb::Upsert | CrudVerb::Update) => {
+                let ids = self.host.ids.clone();
+                if let Some(body) =
+                    disks::settle(engine, sb, id, previous.as_ref(), || ids.uuid().to_string())?
+                {
+                    out.body = Body::Json(body);
+                }
+            }
+            (VM, CrudVerb::Read) if view => {
+                if let Some(vm) = &previous {
+                    let mut body = vm.clone();
+                    body["properties"]["instanceView"] = self.instance_view(ctx, vm);
+                    out.body = Body::Json(body);
+                }
+            }
+            (VM, CrudVerb::Delete) => {
+                if let Some(vm) = &previous {
+                    vm::release(engine, sb, vm)?;
+                }
+                delete_descendants(engine, sb, id);
+            }
+            _ => {}
+        }
+        Ok(out)
     }
 }
 
@@ -238,56 +419,23 @@ impl ServiceFacade for Compute {
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
         let id = arm_id(&input.path);
-        let vm = id.rsplit_once('/').map(|(v, _)| v).unwrap_or_default();
-        let action = match meta.name {
-            "VirtualMachines_InstanceView" => None,
-            "VirtualMachines_Start" | "VirtualMachines_Restart" => Some("running"),
-            "VirtualMachines_PowerOff" => Some("stopped"),
-            "VirtualMachines_Deallocate" => Some("deallocated"),
-            _ => {
-                return self.crud(ctx, meta, &id, input).await;
+        let parent = id.rsplit_once('/').map(|(v, _)| v).unwrap_or_default();
+        match meta.name {
+            "VirtualMachines_InstanceView" => {
+                let body = self.stored_vm(ctx, parent)?;
+                Ok(OpOutput::json(self.instance_view(ctx, &body)))
             }
-        };
-        let state = self.power(ctx, vm, action)?;
-        Ok(match action {
-            None => OpOutput::json(instance_view(&state)),
-            Some(_) => OpOutput::empty(200),
-        })
-    }
-}
-
-impl Compute {
-    async fn crud(
-        &self,
-        ctx: &RequestContext,
-        meta: &'static OpMeta,
-        id: &str,
-        input: OpInput,
-    ) -> Result<OpOutput, CloudError> {
-        let binding = meta
-            .crud
-            .ok_or_else(|| CloudError::not_implemented("compute", meta.name))?;
-        let engine = self.generic.engine();
-        let sb = &ctx.sandbox;
-        let previous = engine
-            .get(sb, binding.resource, &id.to_ascii_lowercase())
-            .map(|r| r.body);
-        let mut out = self.generic.serve(ctx, meta, input).await?;
-        match (binding.resource, binding.verb) {
-            (VM, CrudVerb::Upsert | CrudVerb::Update) => {
-                if let Some(body) = self.shape_vm(ctx, id, previous.as_ref())? {
-                    out.body = Body::Json(body);
-                }
-            }
-            (VM, CrudVerb::Delete) => {
-                if let Some(vm) = &previous {
-                    self.release_disk(ctx, vm)?;
-                }
-                delete_descendants(engine, sb, id);
-            }
-            _ => {}
+            "VirtualMachines_Start"
+            | "VirtualMachines_Restart"
+            | "VirtualMachines_PowerOff"
+            | "VirtualMachines_Deallocate"
+            | "VirtualMachines_Reapply"
+            | "VirtualMachines_Redeploy" => self.action(ctx, meta.name, parent, &input),
+            "VirtualMachines_ListAvailableSizes" => self.sizes(ctx, parent),
+            "VirtualMachines_ListByLocation" => self.by_location(ctx, &input),
+            "VirtualMachines_AttachDetachDataDisks" => self.attach_detach(ctx, parent, &input),
+            _ => self.crud(ctx, meta, &id, input).await,
         }
-        Ok(out)
     }
 }
 
@@ -298,13 +446,13 @@ mod tests {
     #[test]
     fn helpers() {
         assert_eq!(
-            resource_group(
+            vm::resource_group(
                 "/subscriptions/s/resourceGroups/rg/providers/Microsoft.Compute/virtualMachines/vm"
             ),
             "/subscriptions/s/resourceGroups/rg"
         );
-        assert!(is_empty(&json!({})));
-        assert!(is_empty(&json!({"ultraSSDEnabled": null})));
-        assert!(!is_empty(&json!({"ultraSSDEnabled": false})));
+        assert!(vm::is_empty(&json!({})));
+        assert!(vm::is_empty(&json!({"ultraSSDEnabled": null})));
+        assert!(!vm::is_empty(&json!({"ultraSSDEnabled": false})));
     }
 }

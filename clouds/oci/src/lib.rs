@@ -78,6 +78,17 @@ pub fn ts(t: time::OffsetDateTime) -> String {
     )
 }
 
+/// The one compartment all posted metrics are for. A mixed batch names none, so only a policy
+/// on the tenancy allows it.
+fn metric_compartment(body: &Value) -> Option<String> {
+    let mut all = body["metricData"]
+        .as_array()?
+        .iter()
+        .map(|m| m["compartmentId"].as_str());
+    let first = all.next()??;
+    all.all(|c| c == Some(first)).then(|| first.to_string())
+}
+
 impl CloudAdapter for OciAdapter {
     fn cloud(&self) -> CloudId {
         CloudId::OCI
@@ -161,6 +172,7 @@ impl CloudAdapter for OciAdapter {
                     .or_else(|| input.header("compartment-id"))
                     .map(str::to_string)
             })
+            .or_else(|| metric_compartment(&input.body))
             .unwrap_or_else(|| tenancy.clone());
         Scope::Oci {
             tenancy,

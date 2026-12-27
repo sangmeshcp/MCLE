@@ -150,6 +150,24 @@ pub fn shared_signer(name: &str) -> Option<Arc<RsaSigner>> {
     .clone()
 }
 
+/// Whether the key `(n, e)` signed the RS256 `token`.
+pub fn verify_rs256(token: &str, n: &[u8], e: &[u8]) -> bool {
+    let Some((input, sig)) = token.rsplit_once('.') else {
+        return false;
+    };
+    URL_SAFE_NO_PAD
+        .decode(sig.trim_end_matches('='))
+        .is_ok_and(|sig| {
+            RsaPublicKeyComponents { n, e }
+                .verify(
+                    &signature::RSA_PKCS1_2048_8192_SHA256,
+                    input.as_bytes(),
+                    &sig,
+                )
+                .is_ok()
+        })
+}
+
 #[cfg(test)]
 mod tests {
     #![allow(clippy::unwrap_used)]

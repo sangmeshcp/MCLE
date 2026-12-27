@@ -4,6 +4,36 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct AppProfile {
+    #[serde(
+        rename = "dataBoostIsolationReadOnly",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub data_boost_isolation_read_only: Option<Box<DataBoostIsolationReadOnly>>,
+    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "etag", skip_serializing_if = "Option::is_none")]
+    pub etag: Option<String>,
+    #[serde(
+        rename = "multiClusterRoutingUseAny",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub multi_cluster_routing_use_any: Option<Box<MultiClusterRoutingUseAny>>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "priority", skip_serializing_if = "Option::is_none")]
+    pub priority: Option<String>,
+    #[serde(
+        rename = "singleClusterRouting",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub single_cluster_routing: Option<Box<SingleClusterRouting>>,
+    #[serde(rename = "standardIsolation", skip_serializing_if = "Option::is_none")]
+    pub standard_isolation: Option<Box<StandardIsolation>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct AuditConfig {
     #[serde(rename = "auditLogConfigs", skip_serializing_if = "Option::is_none")]
     pub audit_log_configs: Option<Vec<AuditLogConfig>>,
@@ -57,6 +87,33 @@ pub struct AutoscalingTargets {
         skip_serializing_if = "Option::is_none"
     )]
     pub storage_utilization_gib_per_node: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Backup {
+    #[serde(rename = "backupType", skip_serializing_if = "Option::is_none")]
+    pub backup_type: Option<String>,
+    #[serde(rename = "encryptionInfo", skip_serializing_if = "Option::is_none")]
+    pub encryption_info: Option<Box<EncryptionInfo>>,
+    #[serde(rename = "endTime", skip_serializing_if = "Option::is_none")]
+    pub end_time: Option<String>,
+    #[serde(rename = "expireTime", skip_serializing_if = "Option::is_none")]
+    pub expire_time: Option<String>,
+    #[serde(rename = "hotToStandardTime", skip_serializing_if = "Option::is_none")]
+    pub hot_to_standard_time: Option<String>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "sizeBytes", skip_serializing_if = "Option::is_none")]
+    pub size_bytes: Option<String>,
+    #[serde(rename = "sourceBackup", skip_serializing_if = "Option::is_none")]
+    pub source_backup: Option<String>,
+    #[serde(rename = "sourceTable", skip_serializing_if = "Option::is_none")]
+    pub source_table: Option<String>,
+    #[serde(rename = "startTime", skip_serializing_if = "Option::is_none")]
+    pub start_time: Option<String>,
+    #[serde(rename = "state", skip_serializing_if = "Option::is_none")]
+    pub state: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -205,6 +262,17 @@ pub struct ColumnFamilyStats {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct CopyBackupRequest {
+    #[serde(rename = "backupId", skip_serializing_if = "Option::is_none")]
+    pub backup_id: Option<String>,
+    #[serde(rename = "expireTime", skip_serializing_if = "Option::is_none")]
+    pub expire_time: Option<String>,
+    #[serde(rename = "sourceBackup", skip_serializing_if = "Option::is_none")]
+    pub source_backup: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct CreateInstanceRequest {
     #[serde(rename = "clusters", skip_serializing_if = "Option::is_none")]
     pub clusters: Option<std::collections::BTreeMap<String, Cluster>>,
@@ -225,6 +293,16 @@ pub struct CreateTableRequest {
     pub table: Option<Box<Table>>,
     #[serde(rename = "tableId", skip_serializing_if = "Option::is_none")]
     pub table_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DataBoostIsolationReadOnly {
+    #[serde(
+        rename = "computeBillingOwner",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub compute_billing_owner: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -610,6 +688,26 @@ pub struct Intersection {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ListAppProfilesResponse {
+    #[serde(rename = "appProfiles", skip_serializing_if = "Option::is_none")]
+    pub app_profiles: Option<Vec<AppProfile>>,
+    #[serde(rename = "failedLocations", skip_serializing_if = "Option::is_none")]
+    pub failed_locations: Option<Vec<String>>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListBackupsResponse {
+    #[serde(rename = "backups", skip_serializing_if = "Option::is_none")]
+    pub backups: Option<Vec<Backup>>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ListClustersResponse {
     #[serde(rename = "clusters", skip_serializing_if = "Option::is_none")]
     pub clusters: Option<Vec<Cluster>>,
@@ -665,6 +763,10 @@ pub struct Location {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct MemoryConfig {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Modification {
     #[serde(rename = "create", skip_serializing_if = "Option::is_none")]
     pub create: Option<Box<ColumnFamily>>,
@@ -685,6 +787,15 @@ pub struct ModifyColumnFamiliesRequest {
     pub ignore_warnings: Option<bool>,
     #[serde(rename = "modifications", skip_serializing_if = "Option::is_none")]
     pub modifications: Option<Vec<Modification>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MultiClusterRoutingUseAny {
+    #[serde(rename = "clusterIds", skip_serializing_if = "Option::is_none")]
+    pub cluster_ids: Option<Vec<String>>,
+    #[serde(rename = "rowAffinity", skip_serializing_if = "Option::is_none")]
+    pub row_affinity: Option<Box<RowAffinity>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -726,6 +837,23 @@ pub struct RestoreInfo {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct RestoreTableRequest {
+    #[serde(rename = "backup", skip_serializing_if = "Option::is_none")]
+    pub backup: Option<String>,
+    #[serde(rename = "table", skip_serializing_if = "Option::is_none")]
+    pub table: Option<Box<Table>>,
+    #[serde(rename = "tableId", skip_serializing_if = "Option::is_none")]
+    pub table_id: Option<String>,
+    #[serde(rename = "updateMask", skip_serializing_if = "Option::is_none")]
+    pub update_mask: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RowAffinity {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct SetIamPolicyRequest {
     #[serde(rename = "policy", skip_serializing_if = "Option::is_none")]
     pub policy: Option<Box<Policy>>,
@@ -735,9 +863,30 @@ pub struct SetIamPolicyRequest {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct SingleClusterRouting {
+    #[serde(
+        rename = "allowTransactionalWrites",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub allow_transactional_writes: Option<bool>,
+    #[serde(rename = "clusterId", skip_serializing_if = "Option::is_none")]
+    pub cluster_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Split {
     #[serde(rename = "key", skip_serializing_if = "Option::is_none")]
     pub key: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct StandardIsolation {
+    #[serde(rename = "memoryConfig", skip_serializing_if = "Option::is_none")]
+    pub memory_config: Option<Box<MemoryConfig>>,
+    #[serde(rename = "priority", skip_serializing_if = "Option::is_none")]
+    pub priority: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

@@ -103,6 +103,37 @@ level = "L2"
 custom = true
 level = "L2"
 
+[ops.Queue_Create]
+custom = true
+level = "L2"
+[ops.Queue_Get]
+custom = true
+level = "L2"
+[ops.Queue_Update]
+custom = true
+level = "L2"
+[ops.Queue_Delete]
+custom = true
+level = "L2"
+[ops.Queue_List]
+custom = true
+level = "L2"
+[ops.Table_Create]
+custom = true
+level = "L2"
+[ops.Table_Get]
+custom = true
+level = "L2"
+[ops.Table_Update]
+custom = true
+level = "L2"
+[ops.Table_Delete]
+custom = true
+level = "L2"
+[ops.Table_List]
+custom = true
+level = "L2"
+
 [ops.BlobContainers_Create]
 crud = "container:upsert"
 level = "L2"

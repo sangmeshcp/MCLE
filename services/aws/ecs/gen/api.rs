@@ -29,8 +29,8 @@ pub trait Api: Send + Sync {
     async fn create_capacity_provider(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateCapacityProviderRequest>,
+    ) -> Result<CreateCapacityProviderResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_cluster(
@@ -92,8 +92,8 @@ pub trait Api: Send + Sync {
     async fn delete_capacity_provider(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteCapacityProviderRequest>,
+    ) -> Result<DeleteCapacityProviderResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_cluster(
@@ -141,8 +141,8 @@ pub trait Api: Send + Sync {
     async fn delete_task_definitions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteTaskDefinitionsRequest>,
+    ) -> Result<DeleteTaskDefinitionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_task_set(
@@ -169,8 +169,8 @@ pub trait Api: Send + Sync {
     async fn describe_capacity_providers(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeCapacityProvidersRequest>,
+    ) -> Result<DescribeCapacityProvidersResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_clusters(
@@ -330,8 +330,8 @@ pub trait Api: Send + Sync {
     async fn list_clusters(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListClustersRequest>,
+    ) -> Result<ListClustersResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_container_instances(
@@ -414,8 +414,8 @@ pub trait Api: Send + Sync {
     async fn list_task_definition_families(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListTaskDefinitionFamiliesRequest>,
+    ) -> Result<ListTaskDefinitionFamiliesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_task_definitions(
@@ -463,8 +463,8 @@ pub trait Api: Send + Sync {
     async fn put_cluster_capacity_providers(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutClusterCapacityProvidersRequest>,
+    ) -> Result<PutClusterCapacityProvidersResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn register_container_instance(
@@ -547,29 +547,29 @@ pub trait Api: Send + Sync {
     async fn untag_resource(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UntagResourceRequest>,
+    ) -> Result<UntagResourceResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_capacity_provider(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateCapacityProviderRequest>,
+    ) -> Result<UpdateCapacityProviderResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_cluster(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateClusterRequest>,
+    ) -> Result<UpdateClusterResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_cluster_settings(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateClusterSettingsRequest>,
+    ) -> Result<UpdateClusterSettingsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_container_agent(
@@ -674,7 +674,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_CAPACITY_PROVIDER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateCapacityProviderRequest = decode(&input.body)?;
             encode(
                 api.create_capacity_provider(ctx, Request { body, raw: input })
                     .await?,
@@ -734,7 +734,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_CAPACITY_PROVIDER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteCapacityProviderRequest = decode(&input.body)?;
             encode(
                 api.delete_capacity_provider(ctx, Request { body, raw: input })
                     .await?,
@@ -780,7 +780,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_TASK_DEFINITIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteTaskDefinitionsRequest = decode(&input.body)?;
             encode(
                 api.delete_task_definitions(ctx, Request { body, raw: input })
                     .await?,
@@ -808,7 +808,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_CAPACITY_PROVIDERS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeCapacityProvidersRequest = decode(&input.body)?;
             encode(
                 api.describe_capacity_providers(ctx, Request { body, raw: input })
                     .await?,
@@ -969,7 +969,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_CLUSTERS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListClustersRequest = decode(&input.body)?;
             encode(api.list_clusters(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_CONTAINER_INSTANCES => {
@@ -1041,7 +1041,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_TASK_DEFINITION_FAMILIES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListTaskDefinitionFamiliesRequest = decode(&input.body)?;
             encode(
                 api.list_task_definition_families(ctx, Request { body, raw: input })
                     .await?,
@@ -1087,7 +1087,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_CLUSTER_CAPACITY_PROVIDERS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutClusterCapacityProvidersRequest = decode(&input.body)?;
             encode(
                 api.put_cluster_capacity_providers(ctx, Request { body, raw: input })
                     .await?,
@@ -1159,28 +1159,28 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.tag_resource(ctx, Request { body, raw: input }).await?)
         }
         super::op::UNTAG_RESOURCE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UntagResourceRequest = decode(&input.body)?;
             encode(
                 api.untag_resource(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::UPDATE_CAPACITY_PROVIDER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateCapacityProviderRequest = decode(&input.body)?;
             encode(
                 api.update_capacity_provider(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::UPDATE_CLUSTER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateClusterRequest = decode(&input.body)?;
             encode(
                 api.update_cluster(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::UPDATE_CLUSTER_SETTINGS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateClusterSettingsRequest = decode(&input.body)?;
             encode(
                 api.update_cluster_settings(ctx, Request { body, raw: input })
                     .await?,

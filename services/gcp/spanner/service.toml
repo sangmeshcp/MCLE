@@ -9,9 +9,11 @@ facade = "custom"
 known_gaps = [
     "Data operations need the Spanner emulator (`--sidecars` or `MCLE_EXTERNAL_SPANNER_URL`); without one they answer `UNIMPLEMENTED`",
     "Rows are held by the emulator in memory and are lost when it or MCLE restarts; the schema is replayed from the recorded DDL",
-    "Without an emulator DDL is recorded as sent, without being checked",
+    "Without an emulator DDL is recorded as sent: only statements that are no schema statement are refused",
+    "Over gRPC, `google.longrunning.Operations` calls on finished operations are not mapped; read them over REST",
     "The emulator runs one read-write transaction at a time and has no query plans, backups or IAM of its own",
-    "Backups, instance partitions, database roles and instance configuration changes are not implemented",
+    "Backups copy a database's schema only, and are refused while an engine holds rows; backup schedules never run and are not implemented",
+    "Instance partitions, database roles and custom instance configurations are not implemented",
     "IAM conditions see a session's full name, so match a database with `resource.name.startsWith`",
 ]
 
@@ -28,107 +30,107 @@ plane = "control"
 [ops."projects.instanceConfigs.get"]
 iam_action = "spanner.instanceConfigs.get"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.instanceConfigs.list"]
 iam_action = "spanner.instanceConfigs.list"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.instances.create"]
 iam_action = "spanner.instances.create"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.instances.get"]
 iam_action = "spanner.instances.get"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.instances.list"]
 iam_action = "spanner.instances.list"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.instances.patch"]
 iam_action = "spanner.instances.update"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.instances.delete"]
 iam_action = "spanner.instances.delete"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.instances.getIamPolicy"]
 iam_action = "spanner.instances.getIamPolicy"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.instances.setIamPolicy"]
 iam_action = "spanner.instances.setIamPolicy"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.instances.testIamPermissions"]
 iam_action = "none:testIamPermissions"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.instances.databases.create"]
 iam_action = "spanner.databases.create"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.instances.databases.get"]
 iam_action = "spanner.databases.get"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.instances.databases.list"]
 iam_action = "spanner.databases.list"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.instances.databases.getDdl"]
 iam_action = "spanner.databases.getDdl"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.instances.databases.updateDdl"]
 iam_action = "spanner.databases.updateDdl"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.instances.databases.dropDatabase"]
 iam_action = "spanner.databases.drop"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.instances.databases.getIamPolicy"]
 iam_action = "spanner.databases.getIamPolicy"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.instances.databases.setIamPolicy"]
 iam_action = "spanner.databases.setIamPolicy"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.instances.databases.testIamPermissions"]
 iam_action = "none:testIamPermissions"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.instances.operations.get"]
 iam_action = "spanner.instanceOperations.get"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.instances.databases.operations.get"]
 iam_action = "spanner.databaseOperations.get"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.instances.databases.sessions.create"]
 iam_action = "spanner.sessions.create"
@@ -280,3 +282,133 @@ custom = true
 level = "L1"
 plane = "data"
 resource = "body:session"
+
+[ops."projects.instances.operations.list"]
+iam_action = "spanner.instanceOperations.list"
+custom = true
+level = "L2"
+
+[ops."projects.instances.operations.cancel"]
+iam_action = "spanner.instanceOperations.cancel"
+custom = true
+level = "L2"
+
+[ops."projects.instances.operations.delete"]
+iam_action = "spanner.instanceOperations.delete"
+custom = true
+level = "L2"
+
+[ops."projects.instances.databases.operations.list"]
+iam_action = "spanner.databaseOperations.list"
+custom = true
+level = "L2"
+
+[ops."projects.instances.databases.operations.cancel"]
+iam_action = "spanner.databaseOperations.cancel"
+custom = true
+level = "L2"
+
+[ops."projects.instances.databases.operations.delete"]
+iam_action = "spanner.databaseOperations.delete"
+custom = true
+level = "L2"
+
+[ops."projects.instances.databaseOperations.list"]
+iam_action = "spanner.databaseOperations.list"
+custom = true
+level = "L2"
+
+[ops."projects.instances.backupOperations.list"]
+iam_action = "spanner.backupOperations.list"
+custom = true
+level = "L2"
+
+[ops."projects.instances.backups.operations.get"]
+iam_action = "spanner.backupOperations.get"
+custom = true
+level = "L2"
+
+[ops."projects.instances.backups.operations.list"]
+iam_action = "spanner.backupOperations.list"
+custom = true
+level = "L2"
+
+[ops."projects.instances.backups.operations.cancel"]
+iam_action = "spanner.backupOperations.cancel"
+custom = true
+level = "L2"
+
+[ops."projects.instances.backups.operations.delete"]
+iam_action = "spanner.backupOperations.delete"
+custom = true
+level = "L2"
+
+[ops."projects.instances.databases.patch"]
+iam_action = "spanner.databases.update"
+custom = true
+level = "L2"
+
+[ops."projects.instances.databases.restore"]
+iam_action = "spanner.databases.create"
+custom = true
+level = "L2"
+resource = "template:projects/{projectsId}/instances/{instancesId}"
+permissions = [
+  { action = "spanner.databases.create" },
+  { action = "spanner.backups.restoreDatabase", resource = "{backup}" },
+]
+
+[ops."projects.instances.backups.create"]
+iam_action = "spanner.backups.create"
+custom = true
+level = "L2"
+resource = "template:projects/{projectsId}/instances/{instancesId}"
+permissions = [
+  { action = "spanner.backups.create" },
+  { action = "spanner.databases.createBackup", resource = "{database}" },
+]
+
+[ops."projects.instances.backups.copy"]
+iam_action = "spanner.backups.create"
+custom = true
+level = "L2"
+resource = "template:projects/{projectsId}/instances/{instancesId}"
+permissions = [
+  { action = "spanner.backups.create" },
+  { action = "spanner.backups.copy", resource = "{sourceBackup}" },
+]
+
+[ops."projects.instances.backups.get"]
+iam_action = "spanner.backups.get"
+custom = true
+level = "L2"
+
+[ops."projects.instances.backups.list"]
+iam_action = "spanner.backups.list"
+custom = true
+level = "L2"
+
+[ops."projects.instances.backups.delete"]
+iam_action = "spanner.backups.delete"
+custom = true
+level = "L2"
+
+[ops."projects.instances.backups.getIamPolicy"]
+iam_action = "spanner.backups.getIamPolicy"
+custom = true
+level = "L2"
+
+[ops."projects.instances.backups.setIamPolicy"]
+iam_action = "spanner.backups.setIamPolicy"
+custom = true
+level = "L2"
+
+[ops."projects.instances.backups.patch"]
+iam_action = "spanner.backups.update"
+custom = true
+level = "L2"
+
+[ops."projects.instances.backups.testIamPermissions"]
+iam_action = "none:testIamPermissions"
+custom = true
+level = "L2"

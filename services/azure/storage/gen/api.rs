@@ -540,8 +540,8 @@ pub trait Api: Send + Sync {
     async fn queue_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<StorageQueue>,
+    ) -> Result<StorageQueue, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn queue_delete(
@@ -555,21 +555,21 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<StorageQueue, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn queue_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListQueueResource, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn queue_update(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<StorageQueue>,
+    ) -> Result<StorageQueue, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn skus_list(
@@ -785,8 +785,8 @@ pub trait Api: Send + Sync {
     async fn table_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<Table>,
+    ) -> Result<Table, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn table_delete(
@@ -800,21 +800,21 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Table, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn table_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListTableResource, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn table_update(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<Table>,
+    ) -> Result<Table, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn usages_list_by_location(
@@ -1389,7 +1389,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::QUEUE_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: StorageQueue = decode(&input.body)?;
             encode(api.queue_create(ctx, Request { body, raw: input }).await?)
         }
         super::op::QUEUE_DELETE => {
@@ -1405,7 +1405,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.queue_list(ctx, Request { body, raw: input }).await?)
         }
         super::op::QUEUE_UPDATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: StorageQueue = decode(&input.body)?;
             encode(api.queue_update(ctx, Request { body, raw: input }).await?)
         }
         super::op::SKUS_LIST => {
@@ -1634,7 +1634,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::TABLE_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: Table = decode(&input.body)?;
             encode(api.table_create(ctx, Request { body, raw: input }).await?)
         }
         super::op::TABLE_DELETE => {
@@ -1650,7 +1650,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.table_list(ctx, Request { body, raw: input }).await?)
         }
         super::op::TABLE_UPDATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: Table = decode(&input.body)?;
             encode(api.table_update(ctx, Request { body, raw: input }).await?)
         }
         super::op::USAGES_LIST_BY_LOCATION => {

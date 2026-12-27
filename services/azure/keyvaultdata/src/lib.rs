@@ -714,6 +714,9 @@ impl ServiceFacade for KeyVaultData {
                 ),
             ));
         }
+        if meta.name == "VaultEndpoint" {
+            return Err(CloudError::not_found("Not found.").with_code("NotFound"));
+        }
         self.handle(ctx, meta.name, &input).await
     }
 }

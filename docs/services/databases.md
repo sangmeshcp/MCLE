@@ -149,11 +149,26 @@ emulated.
 
 ## DynamoDB Accelerator
 
-DAX subnet groups, parameter groups and clusters are control plane only (L1). A cluster is
+DAX subnet groups, parameter groups and clusters are control plane only. A cluster is
 `available` once created and reports one node per replica, with discovery and node
 endpoints on port 8111. Nothing listens on those endpoints: point the DAX client at the
 DynamoDB endpoint instead. Only `query-ttl-millis` and `record-ttl-millis` can be set in a
 parameter group.
+
+`DescribeEvents` lists the changes made to clusters and groups, for 14 days.
+
+## Amazon RDS records
+
+- `DescribeEvents` lists what calls did to instances, clusters, snapshots and parameter groups,
+  for 14 days (the last hour unless you ask for more). There are no events of MCLE's own, such
+  as backups or maintenance.
+- `DescribeOrderableDBInstanceOptions` answers from a fixed list of common instance classes for
+  the engine versions `DescribeDBEngineVersions` lists. AWS offers many more.
+- Snapshots and parameter groups can be copied within an account and region. Restoring a
+  snapshot creates an instance or cluster with its settings and **no data**, so it is refused
+  when the engine has a sidecar or external server.
+- A read replica can be promoted unless it shares its source's running server.
+- `DescribeDBParameters` shows the parameters you set, not the engine's defaults.
 
 DocumentDB and Neptune clients sign as `rds` and share its API, so MCLE's RDS operations answer
 them, and the report lists their calls under `rds`.
@@ -170,7 +185,8 @@ nowhere.
 - **External servers.** Set `MCLE_EXTERNAL_POSTGRES_URL`, `MCLE_EXTERNAL_MYSQL_URL`,
   `MCLE_EXTERNAL_SQLSERVER_URL`, `MCLE_EXTERNAL_REDIS_URL` or `MCLE_EXTERNAL_MEMCACHED_URL`
   to `scheme://user:password@host:port/database`. Every created server of that engine
-  returns this endpoint. Databases and users are not created on external servers.
+  returns this endpoint. Databases and users are not created on external servers, and IBM
+  Cloud Databases credentials name the database of your URL.
 - **Sidecars.** `mcle start --sidecars docker` (or `MCLE_SIDECARS=docker`; `podman` works
   too) starts one container per created server and removes it when the server is deleted
   or MCLE stops. Containers left by a MCLE process that died are removed at the next start.
@@ -209,6 +225,17 @@ mcle start --sidecars docker
   scaling groups, autoscaling, allowlists, configuration, backups and tasks; changes finish at once.
 
 Sidecars need a container runtime and are never started in CI paths unless enabled.
+
+## Azure SQL database policies
+
+Short-term and long-term retention, geo-backup, security alert and transparent data encryption
+policies exist from the moment a database does, belong to it and check what they are given
+(retention 1 to 35 days, 7 for Basic; long-term periods up to ten years). The short-term
+retention sets the database's `earliestRestoreDate`. No backups are taken, nothing is
+encrypted and no alert is raised. Only data warehouse databases can be paused.
+
+Firewall rules, auditing, elastic pools and failover groups have no SQL-specific behaviour:
+they are stored as generic resources.
 
 ## Amazon OpenSearch Service
 
@@ -337,8 +364,24 @@ on the project, because MCLE does not parse which tables it names. A statement o
 single `SELECT` or `WITH`, or a job with a destination table, also needs
 `tables.updateData`, `create` and `delete`.
 
-**What is not real.** No persistence, replication, autoscaling, backups or performance
-behaviour. The Spanner emulator runs one read-write transaction at a time (others are aborted
+**BigQuery without the emulator.** Datasets, tables and their IAM policies, and routines, need
+no engine. Routines are stored but queries cannot call them. Row access policies are not
+implemented: MCLE could not filter rows by them. A recorded job has finished, so cancelling it
+changes nothing; deleting it removes MCLE's record.
+
+**Bigtable administration.** Instances, clusters, tables, app profiles, backups, restore and
+IAM policies need no engine. A data call naming an app profile the instance lacks fails, and one
+that does not allow single-row transactions refuses them; routing and priority otherwise have no
+effect. A backup holds the table's schema only (6 hours to 90 days), so creating, copying and
+restoring backups is refused while the data emulator is in use. Authorized views, materialized
+and logical views, schema bundles, table undelete and hot tablets are not implemented.
+
+**Spanner backups.** `backups.create`, `copy` and `databases.restore` work without an emulator
+and carry the database's schema, which is then all there is. While an emulator is configured,
+creating a backup and restoring are refused, because the rows could not come along.
+
+**What is not real.** No persistence, replication, autoscaling or performance behaviour, and no
+backups of rows. The Spanner emulator runs one read-write transaction at a time (others are aborted
 and retried), has no query plans, and MCLE does not send `RetryInfo` with `ABORTED`, so clients
 back off on their own schedule. The BigQuery emulator is a community project with its own SQL
 engine: check results that matter against BigQuery. MCLE implements query jobs only, not load,

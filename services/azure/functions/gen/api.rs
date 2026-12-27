@@ -68,6 +68,20 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn kudu_list_deployments(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn kudu_list_deployments_unprefixed(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn kudu_publish(
         &self,
         ctx: &RequestContext,
@@ -159,6 +173,20 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.kudu_get_latest_deployment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::KUDU_LIST_DEPLOYMENTS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.kudu_list_deployments(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::KUDU_LIST_DEPLOYMENTS_UNPREFIXED => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.kudu_list_deployments_unprefixed(ctx, Request { body, raw: input })
                     .await?,
             )
         }

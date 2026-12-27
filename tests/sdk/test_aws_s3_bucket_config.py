@@ -8,6 +8,13 @@
 # verifies(L2): aws/s3: GetBucketOwnershipControls, PutBucketOwnershipControls, DeleteBucketOwnershipControls
 # verifies(L2): aws/s3: PutBucketMetricsConfiguration, GetBucketMetricsConfiguration
 # verifies(L2): aws/s3: ListBucketMetricsConfigurations, DeleteBucketMetricsConfiguration
+# verifies(L2): aws/s3: PutBucketAnalyticsConfiguration, GetBucketAnalyticsConfiguration
+# verifies(L2): aws/s3: ListBucketAnalyticsConfigurations, DeleteBucketAnalyticsConfiguration
+# verifies(L2): aws/s3: PutBucketInventoryConfiguration, GetBucketInventoryConfiguration
+# verifies(L2): aws/s3: ListBucketInventoryConfigurations, DeleteBucketInventoryConfiguration
+# verifies(L2): aws/s3: PutBucketIntelligentTieringConfiguration, GetBucketIntelligentTieringConfiguration
+# verifies(L2): aws/s3: ListBucketIntelligentTieringConfigurations, DeleteBucketIntelligentTieringConfiguration
+# verifies(L2): aws/s3: ListBuckets, HeadBucket
 import uuid
 
 import boto3
@@ -177,3 +184,62 @@ def test_metrics_configurations(s3, bucket):
     s3.delete_bucket_metrics_configuration(Bucket=bucket, Id="m2")
     assert code(s3.delete_bucket_metrics_configuration, Bucket=bucket, Id="m2") == "NoSuchConfiguration"
     assert sorted(c["Id"] for c in s3.list_bucket_metrics_configurations(Bucket=bucket)["MetricsConfigurationList"]) == ["m1", "m3"]
+
+
+@pytest.mark.parametrize("kind,config", [
+    ("analytics", {"StorageClassAnalysis": {"DataExport": {"OutputSchemaVersion": "V_1", "Destination": {
+        "S3BucketDestination": {"Format": "CSV", "Bucket": "arn:aws:s3:::out"}}}}}),
+    ("inventory", {"Destination": {"S3BucketDestination": {"Bucket": "arn:aws:s3:::out", "Format": "CSV"}},
+                   "IsEnabled": True, "IncludedObjectVersions": "All", "Schedule": {"Frequency": "Daily"}}),
+    ("intelligent_tiering", {"Status": "Enabled", "Tierings": [{"Days": 90, "AccessTier": "ARCHIVE_ACCESS"}]}),
+])
+def test_configurations_by_id(s3, bucket, kind, config):
+    member = "".join(w.title() for w in kind.split("_")) + "Configuration"
+    get = getattr(s3, f"get_bucket_{kind}_configuration")
+    assert code(get, Bucket=bucket, Id="a") == "NoSuchConfiguration"
+    for name in "ab":
+        getattr(s3, f"put_bucket_{kind}_configuration")(Bucket=bucket, Id=name, **{member: {"Id": name, **config}})
+    assert get(Bucket=bucket, Id="a")[member] == {"Id": "a", **config}
+    listed = getattr(s3, f"list_bucket_{kind}_configurations")(Bucket=bucket)
+    assert [c["Id"] for c in listed[member + "List"]] == ["a", "b"]
+    getattr(s3, f"delete_bucket_{kind}_configuration")(Bucket=bucket, Id="a")
+    assert code(get, Bucket=bucket, Id="a") == "NoSuchConfiguration"
+
+
+def test_objects_report_their_encryption(s3, bucket):
+    key = "arn:aws:kms:us-east-1:000000000000:key/k"
+
+    def seen(name):
+        head = s3.head_object(Bucket=bucket, Key=name)
+        return head["ServerSideEncryption"], head.get("SSEKMSKeyId"), head.get("BucketKeyEnabled")
+
+    assert s3.put_object(Bucket=bucket, Key="plain", Body=b"x")["ServerSideEncryption"] == "AES256"
+    assert seen("plain") == ("AES256", None, None)
+    s3.put_object(Bucket=bucket, Key="kms", Body=b"x", ServerSideEncryption="aws:kms", SSEKMSKeyId=key)
+    assert seen("kms") == ("aws:kms", key, None)
+    s3.put_bucket_encryption(Bucket=bucket, ServerSideEncryptionConfiguration={"Rules": [
+        {"ApplyServerSideEncryptionByDefault": {"SSEAlgorithm": "aws:kms", "KMSMasterKeyID": key},
+         "BucketKeyEnabled": True}]})
+    assert seen("plain") == ("AES256", None, None)
+    copied = s3.copy_object(Bucket=bucket, Key="copy", CopySource={"Bucket": bucket, "Key": "plain"})
+    assert copied["ServerSideEncryption"] == "aws:kms" and seen("copy") == ("aws:kms", key, True)
+    up = s3.create_multipart_upload(Bucket=bucket, Key="parts")
+    assert up["SSEKMSKeyId"] == key
+    part = s3.upload_part(Bucket=bucket, Key="parts", UploadId=up["UploadId"], PartNumber=1, Body=b"x")
+    s3.complete_multipart_upload(Bucket=bucket, Key="parts", UploadId=up["UploadId"],
+                                 MultipartUpload={"Parts": [{"PartNumber": 1, "ETag": part["ETag"]}]})
+    assert seen("parts") == ("aws:kms", key, True)
+
+
+def test_listing_buckets(s3):
+    names = [f"list-{n}" for n in "abc"]
+    for name in [*reversed(names), "other"]:
+        s3.create_bucket(Bucket=name)
+    first = s3.list_buckets(Prefix="list-", MaxBuckets=2)
+    assert [b["Name"] for b in first["Buckets"]] == names[:2] and first["Prefix"] == "list-"
+    assert first["Buckets"][0]["BucketArn"] == "arn:aws:s3:::list-a" and first["Buckets"][0]["BucketRegion"] == "us-east-1"
+    rest = s3.list_buckets(Prefix="list-", MaxBuckets=2, ContinuationToken=first["ContinuationToken"])
+    assert [b["Name"] for b in rest["Buckets"]] == names[2:] and "ContinuationToken" not in rest
+    assert s3.list_buckets(BucketRegion="eu-west-1")["Buckets"] == []
+    assert s3.list_buckets()["Owner"]["ID"]
+    assert s3.head_bucket(Bucket="other")["BucketRegion"] == "us-east-1"

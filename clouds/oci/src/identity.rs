@@ -36,6 +36,14 @@ pub fn all(host: &Host, sb: &SandboxId, kind: &str) -> Vec<Value> {
 pub fn permission_needs(permission: &str) -> (String, u8) {
     let (noun, op) = permission.rsplit_once('_').unwrap_or((permission, ""));
     let rank = match op {
+        // The verb tables of the policy reference give these to `use`.
+        _ if matches!(
+            permission,
+            "LOG_CONTENT_PUSH" | "METRIC_WRITE" | "NOSQL_ROWS_INSERT"
+        ) =>
+        {
+            3
+        }
         "INSPECT" => 1,
         "READ" => 2,
         "UPDATE" | "OVERWRITE" | "USE" | "ATTACH" | "DETACH" => 3,
@@ -44,6 +52,9 @@ pub fn permission_needs(permission: &str) -> (String, u8) {
     let ty = match noun {
         "POLICY" => "policies".to_string(),
         "OBJECTSTORAGE_NAMESPACE" => "objectstorage-namespaces".to_string(),
+        // OCI's resource types whose names are not the noun made plural.
+        "LOG_CONTENT" => "log-content".to_string(),
+        "NOSQL_ROWS" => "nosql-rows".to_string(),
         n => format!("{}s", n.to_ascii_lowercase().replace('_', "-")),
     };
     (ty, rank)
@@ -218,6 +229,13 @@ fn target_variable(t: &Target, name: &str) -> Option<Vec<String>> {
         "fn-app" => "fnapp",
         k => k,
     };
+    // A request on a log names the log; its group is on the log's record.
+    if kind == "loggroup" && field == "id" {
+        let group = t.records.iter().find_map(|(_, r)| r["logGroupId"].as_str());
+        if let Some(group) = group {
+            return Some(vec![group.to_string()]);
+        }
+    }
     let prefix = format!("ocid1.{ocid_type}.");
     let id = t.segments.iter().find(|s| s.starts_with(&prefix))?;
     match field {
@@ -495,6 +513,12 @@ impl AuthzEvaluator for OciEvaluator {
                     .as_ref()
                     .and_then(|t| t.segments.get(1))
                     .map(|b| vec![b.clone()]),
+                // Row and table requests may name the table rather than give its OCID.
+                "target.nosql-table.name" if service == "nosql" => target
+                    .as_ref()
+                    .and_then(|t| t.segments.first())
+                    .filter(|n| !n.starts_with("ocid1."))
+                    .map(|n| vec![n.clone()]),
                 "target.object.name" if service == "objectstorage" => target
                     .as_ref()
                     .and_then(|t| t.segments.get(2))

@@ -107,6 +107,62 @@ const BUILT_IN: &[BuiltIn] = &[
         &["Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read"],
     ),
     (
+        "App Configuration Data Owner",
+        "5ae67dd6-50cb-40e7-96ff-dc2bfa4b606b",
+        &[],
+        &[],
+        &[
+            "Microsoft.AppConfiguration/configurationStores/*/read",
+            "Microsoft.AppConfiguration/configurationStores/*/write",
+            "Microsoft.AppConfiguration/configurationStores/*/delete",
+        ],
+    ),
+    (
+        "App Configuration Data Reader",
+        "516239f1-63e1-4d78-a4de-a74fb236a071",
+        &[],
+        &[],
+        &["Microsoft.AppConfiguration/configurationStores/*/read"],
+    ),
+    (
+        "Storage Queue Data Contributor",
+        "974c5e8b-45b9-4653-ba55-5f855dd0fb88",
+        &["Microsoft.Storage/storageAccounts/queueServices/queues/*"],
+        &[],
+        &["Microsoft.Storage/storageAccounts/queueServices/queues/messages/*"],
+    ),
+    (
+        "Storage Queue Data Message Processor",
+        "8a0f0c08-91a1-4084-bc3d-661d67233fed",
+        &[],
+        &[],
+        &[
+            "Microsoft.Storage/storageAccounts/queueServices/queues/messages/read",
+            "Microsoft.Storage/storageAccounts/queueServices/queues/messages/process/action",
+        ],
+    ),
+    (
+        "Storage Queue Data Message Sender",
+        "c6a89b2d-59bc-44d0-9896-0f6e12d7b80a",
+        &[],
+        &[],
+        &["Microsoft.Storage/storageAccounts/queueServices/queues/messages/add/action"],
+    ),
+    (
+        "Storage Table Data Contributor",
+        "0a9a7e1f-b9d0-4cc4-a60d-0319b160aaa3",
+        &["Microsoft.Storage/storageAccounts/tableServices/tables/*"],
+        &[],
+        &["Microsoft.Storage/storageAccounts/tableServices/tables/entities/*"],
+    ),
+    (
+        "Storage Table Data Reader",
+        "76199698-9eea-4c19-bc75-cec21354c6b6",
+        &["Microsoft.Storage/storageAccounts/tableServices/tables/read"],
+        &[],
+        &["Microsoft.Storage/storageAccounts/tableServices/tables/entities/read"],
+    ),
+    (
         "Cognitive Services OpenAI User",
         "5e0bd9bd-7b93-4f28-af87-19fc36ad61bd",
         &["Microsoft.CognitiveServices/*/read"],
@@ -309,7 +365,19 @@ impl AuthzEvaluator for AzureEvaluator {
             return crate::apps::evaluate(&self.host, &sb, &req.principal, needed);
         }
         let service = req.context.get("mcle:service").map(String::as_str);
-        if req.principal.kind == "anonymous" && matches!(service, Some("blob" | "queue")) {
+        if req.principal.kind == crate::NO_CREDENTIAL {
+            return Decision::Allow {
+                matched: vec!["no credential (RBAC does not apply)".into()],
+            };
+        }
+        // Publishing credentials deploy to their own site; the service checks which.
+        if req.principal.kind == crate::PUBLISHING && service == Some("functions") {
+            return Decision::Allow {
+                matched: vec!["publishing credentials (RBAC does not apply)".into()],
+            };
+        }
+        if req.principal.kind == "anonymous" && matches!(service, Some("blob" | "queue" | "tables"))
+        {
             return Decision::Allow {
                 matched: vec!["shared key or SAS (RBAC does not apply)".into()],
             };
@@ -464,10 +532,14 @@ impl AzureEvaluator {
             _ => return Vec::new(),
         };
         let suffix = format!("/{provider}/{}", account.to_ascii_lowercase());
-        let path: Vec<&str> = path
+        let mut path: Vec<&str> = path
             .split('/')
             .filter(|s| !s.is_empty() && *s != "*")
             .collect();
+        // `table(PartitionKey='p',RowKey='r')` is an entity of `table`.
+        if let (Some(first), true) = (path.first_mut(), inner.starts_with("tableServices")) {
+            *first = first.split('(').next().unwrap_or(first);
+        }
         let tail = match (path.is_empty(), inner) {
             (true, _) => String::new(),
             (false, "") => format!("/{}", path.join("/")),

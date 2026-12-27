@@ -6,6 +6,7 @@ pub mod gen;
 use base64::{engine::general_purpose::STANDARD as B64, Engine as _};
 use bytes::Bytes;
 use mcle_cloud_oci::ocid::{defaults, Kind, Ocids};
+use mcle_engine_pubsub::relay;
 use mcle_engine_registry::RegistryEngine;
 use mcle_runtime::{
     Flavor, FunctionImage, Functions as RuntimeFunctions, FunctionsMode, ImageProtocol, Invocation,
@@ -51,10 +52,25 @@ pub struct Functions {
 }
 
 pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
-    Arc::new(Functions {
+    let functions = Arc::new(Functions {
         ocids: Ocids::new(host),
         host: host.clone(),
-    })
+    });
+    // Notifications invokes its function subscribers through the bus, which belongs to the
+    // host the facade holds, so the facade is held weakly.
+    let handler = Arc::downgrade(&functions);
+    relay::on(
+        host,
+        "functions",
+        "oci:functions:Invoke",
+        move |ctx, message| {
+            if let Some(functions) = handler.upgrade() {
+                functions.invoke_detached(ctx, message);
+            }
+            Ok(())
+        },
+    );
+    functions
 }
 
 fn fill(kind: &Kind, b: &mut Map<String, Value>) -> Result<(), CloudError> {
@@ -126,6 +142,27 @@ fn inline_source(f: &Value) -> Option<Vec<u8>> {
 }
 
 impl Functions {
+    fn invoke_detached(self: Arc<Self>, ctx: &RequestContext, message: &Value) {
+        let text = |key: &str| message[key].as_str().unwrap_or_default().to_string();
+        let input = OpInput {
+            method: "POST".into(),
+            path: String::new(),
+            query: Vec::new(),
+            path_params: vec![("functionId".into(), text("functionId"))],
+            headers: vec![("fn-invoke-type".into(), "detached".into())],
+            body: Value::Null,
+            raw: Bytes::from(text("body")),
+        };
+        let ctx = ctx.clone();
+        let Ok(runtime) = tokio::runtime::Handle::try_current() else {
+            return;
+        };
+        // A deleted or broken function loses the message, as a failed delivery does.
+        runtime.spawn(async move {
+            let _ = self.invoke(&ctx, &input).await;
+        });
+    }
+
     async fn invoke(&self, ctx: &RequestContext, input: &OpInput) -> Result<OpOutput, CloudError> {
         let fid = input.param("functionId").unwrap_or_default();
         let f = self.ocids.get(ctx, &KINDS[FUNCTION], fid)?;

@@ -174,3 +174,55 @@ permissions = [
   { action = "iam:PassRole", resource = "{RoleArn}", context = { "iam:PassedToService" = "ecs-tasks.amazonaws.com" } },
 ]
 level = "L1"
+
+[ops.UntagResource]
+resource = "template:{resourceArn}"
+custom = true
+level = "L2"
+
+[ops.ListClusters]
+custom = true
+level = "L2"
+
+[ops.ListTaskDefinitionFamilies]
+custom = true
+level = "L2"
+
+[ops.DeleteTaskDefinitions]
+resource = "template:task-definition/{taskDefinitions[]}"
+custom = true
+level = "L2"
+
+[ops.UpdateCluster]
+resource = "template:cluster/{cluster}"
+crud = "cluster:update"
+level = "L2"
+
+[ops.UpdateClusterSettings]
+resource = "template:cluster/{cluster}"
+crud = "cluster:update"
+level = "L2"
+
+[ops.PutClusterCapacityProviders]
+resource = "template:cluster/{cluster}"
+crud = "cluster:update"
+level = "L2"
+
+[ops.CreateCapacityProvider]
+resource = "template:capacity-provider/{name}"
+custom = true
+level = "L2"
+
+[ops.DescribeCapacityProviders]
+custom = true
+level = "L2"
+
+[ops.UpdateCapacityProvider]
+resource = "template:capacity-provider/{name}"
+custom = true
+level = "L2"
+
+[ops.DeleteCapacityProvider]
+resource = "template:capacity-provider/{capacityProvider}"
+custom = true
+level = "L2"

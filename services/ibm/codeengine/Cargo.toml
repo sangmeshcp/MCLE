@@ -11,6 +11,7 @@ base64.workspace = true
 bytes.workspace = true
 mcle-cloud-ibm.workspace = true
 mcle-engine-compute.workspace = true
+mcle-engine-pubsub.workspace = true
 mcle-runtime.workspace = true
 mcle-sdk.workspace = true
 serde.workspace = true

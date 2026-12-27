@@ -4,6 +4,7 @@
 pub mod gen;
 
 mod query;
+mod routines;
 
 use mcle_cloud_gcp::iam;
 use mcle_engine_crud::CrudEngine;
@@ -143,7 +144,14 @@ impl BigQuery {
         let ds_key = format!("{project}:{ds}");
         let ds_what = format!("Dataset {project}:{ds}");
         let now = self.millis();
-        if op.ends_with("IamPolicy") || op.ends_with(".testIamPermissions") {
+        if op == "projects.getServiceAccount" {
+            let number = mcle_cloud_gcp::project_number(project);
+            return Ok(OpOutput::json(json!({
+                "kind": "bigquery#getServiceAccountResponse",
+                "email": format!("bq-{number}@bigquery-encryption.iam.gserviceaccount.com"),
+            })));
+        }
+        if op.starts_with("tables.") && (op.ends_with("IamPolicy") || op.ends_with("Permissions")) {
             let tbl = input.param("tablesId").unwrap_or_default();
             let key = format!("{ds_key}.{tbl}");
             self.get(ctx, TABLE, &key, &format!("Table {key}"))?;
@@ -212,7 +220,12 @@ impl BigQuery {
             "datasets.delete" => {
                 let rec = self.get(ctx, DATASET, &ds_key, &ds_what)?;
                 let tables = self.engine.list(sb, TABLE, &format!("{ds_key}."));
-                if !tables.is_empty() && input.query("deleteContents") != Some("true") {
+                let routines = self
+                    .engine
+                    .list(sb, routines::ROUTINE, &format!("{ds_key}."));
+                if !(tables.is_empty() && routines.is_empty())
+                    && input.query("deleteContents") != Some("true")
+                {
                     return Err(CloudError::new(
                         ErrorKind::InvalidArgument,
                         format!("Dataset {ds_key} is still in use"),
@@ -221,6 +234,9 @@ impl BigQuery {
                 }
                 for t in tables {
                     self.engine.delete(sb, TABLE, &t.id);
+                }
+                for r in routines {
+                    self.engine.delete(sb, routines::ROUTINE, &r.id);
                 }
                 self.engine.delete(sb, DATASET, &rec.id);
                 return Ok(OpOutput::empty(204));
@@ -297,6 +313,7 @@ impl BigQuery {
                         self.engine.delete(sb, TABLE, &key);
                         return Ok(OpOutput::empty(204));
                     }
+                    _ if op.starts_with("routines.") => return self.routine_op(ctx, op, input),
                     _ => return Err(CloudError::not_implemented("bigquery", op)),
                 }
             }

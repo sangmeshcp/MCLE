@@ -139,6 +139,7 @@ const PLACEHOLDER: &str = "$PASSWORD";
 
 /// The `connection` object of resource key credentials and the Cloud Databases API. Without a
 /// password, composed strings carry a placeholder and `authentication.password` is empty.
+/// `database` is the server's, when it is one of the user's own, which MCLE creates nothing on.
 /// `live` says that a server answers at `host`, which for OpenSearch is over plain HTTP.
 pub fn connection(
     instance: &Value,
@@ -147,7 +148,9 @@ pub fn connection(
     user: &str,
     secret: Option<&str>,
     live: bool,
+    database: Option<&str>,
 ) -> Value {
+    let database = database.filter(|d| !d.is_empty()).unwrap_or(DATABASE);
     let password = secret.unwrap_or(PLACEHOLDER);
     let service = instance["resource_id"].as_str().unwrap_or_default();
     let enc = |s: &str| {
@@ -161,12 +164,12 @@ pub fn connection(
             .collect::<String>()
     };
     let (name, scheme, path, query) = match (engine(service), service) {
-        (Some(Engine::Mysql), _) => ("mysql", "mysql", format!("/{DATABASE}"), ""),
+        (Some(Engine::Mysql), _) => ("mysql", "mysql", format!("/{database}"), ""),
         (Some(Engine::Redis), _) => ("rediss", "redis", "/0".to_string(), ""),
         (_, "databases-for-mongodb") => (
             "mongodb",
             "mongodb",
-            format!("/{DATABASE}"),
+            format!("/{database}"),
             "?authSource=admin",
         ),
         (_, "databases-for-elasticsearch") if live => ("https", "http", "/".to_string(), ""),
@@ -176,7 +179,7 @@ pub fn connection(
         _ => (
             "postgres",
             "postgres",
-            format!("/{DATABASE}"),
+            format!("/{database}"),
             "?sslmode=disable",
         ),
     };
@@ -200,20 +203,20 @@ pub fn connection(
         "certificate": {"name": "", "certificate_base64": ""},
     });
     if matches!(name, "postgres" | "mysql" | "mongodb") {
-        conn["database"] = json!(DATABASE);
+        conn["database"] = json!(database);
     }
     let cli = match name {
         "postgres" => json!({
             "type": "cli", "bin": "psql",
-            "composed": [format!("PGPASSWORD={password} psql 'host={host} port={port} dbname={DATABASE} user={user} sslmode=disable'")],
+            "composed": [format!("PGPASSWORD={password} psql 'host={host} port={port} dbname={database} user={user} sslmode=disable'")],
             "environment": {"PGPASSWORD": secret.unwrap_or_default()},
-            "arguments": [[format!("host={host} port={port} dbname={DATABASE} user={user} sslmode=disable")]],
+            "arguments": [[format!("host={host} port={port} dbname={database} user={user} sslmode=disable")]],
         }),
         "mysql" => json!({
             "type": "cli", "bin": "mysql",
-            "composed": [format!("MYSQL_PWD={password} mysql -u {user} -h {host} -P {port} {DATABASE}")],
+            "composed": [format!("MYSQL_PWD={password} mysql -u {user} -h {host} -P {port} {database}")],
             "environment": {"MYSQL_PWD": secret.unwrap_or_default()},
-            "arguments": [["-u", user, "-h", host, "-P", port.to_string(), DATABASE]],
+            "arguments": [["-u", user, "-h", host, "-P", port.to_string(), database]],
         }),
         "mongodb" => json!({
             "type": "cli", "bin": "mongosh",

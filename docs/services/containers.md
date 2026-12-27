@@ -45,6 +45,18 @@ services, container apps and Code Engine apps stay records, as before.
 - Containers are removed on delete, reset and stop. An import or restart runs services and apps
   again. Jobs are not run again.
 
+## ECS records
+
+These work with or without `--sidecars`:
+
+- Clusters: create, list, describe, delete, settings, capacity providers, tags.
+- Capacity providers of Auto Scaling groups: create, describe, update, delete. `FARGATE` and
+  `FARGATE_SPOT` exist. They are records: nothing places tasks by them or scales a group, and
+  the group is not checked to exist. Managed Instances providers are refused.
+- Task definitions: register, describe, list, list families, deregister, delete (inactive
+  revisions, which stay in `DELETE_IN_PROGRESS`), tags.
+- Services: tags, besides the calls above.
+
 ## Credentials and permissions
 
 - ECS tasks with a task role receive temporary credentials of that role, as

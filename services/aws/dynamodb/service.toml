@@ -28,7 +28,7 @@ arn_template = "arn:{partition}:dynamodb:{region}:{account}:table/{name}"
 arn_output = "TableArn"
 name_output = "TableName"
 generate = "TableId={uuid}"
-defaults = '{"TableStatus":"ACTIVE","ItemCount":0,"TableSizeBytes":0,"DeletionProtectionEnabled":false,"BillingMode":"PROVISIONED","Tags":[],"WarmThroughput":{"ReadUnitsPerSecond":12000,"WriteUnitsPerSecond":4000,"Status":"ACTIVE"},"TableClassSummary":{"TableClass":"STANDARD"}}'
+defaults = '{"TableStatus":"ACTIVE","ItemCount":0,"TableSizeBytes":0,"DeletionProtectionEnabled":false,"BillingMode":"PROVISIONED","Tags":[],"TableClassSummary":{"TableClass":"STANDARD"}}'
 "copy.CreateTable" = "BillingModeSummary.BillingMode=BillingMode"
 redact = "ResourcePolicy"
 created_field = "CreationDateTime"

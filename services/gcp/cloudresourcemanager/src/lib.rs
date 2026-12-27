@@ -20,13 +20,6 @@ pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade
     Arc::new(ResourceManager { host: host.clone() })
 }
 
-fn project_number(id: &str) -> String {
-    let h = id.bytes().fold(1_469_598_103_934_665_603u64, |h, b| {
-        (h ^ b as u64).wrapping_mul(1_099_511_628_211)
-    });
-    format!("{:012}", h % 1_000_000_000_000)
-}
-
 #[async_trait::async_trait]
 impl ServiceFacade for ResourceManager {
     fn manifest(&self) -> &'static ServiceManifest {
@@ -63,7 +56,7 @@ impl ServiceFacade for ResourceManager {
         ) {
             return out;
         }
-        let number = project_number(&id);
+        let number = mcle_cloud_gcp::project_number(&id);
         Ok(OpOutput::json(match meta.name {
             "projects.get" => json!({
                 "projectNumber": number, "projectId": id, "lifecycleState": "ACTIVE", "name": id,

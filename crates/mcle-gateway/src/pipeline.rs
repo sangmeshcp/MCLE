@@ -540,7 +540,9 @@ pub(crate) fn authorize(
                     .iter()
                     .map(|n| {
                         let p = n.permission;
-                        let mut r = request(p.action.0, n.resource.clone(), p.context);
+                        let context: Vec<(&str, &str)> =
+                            n.context.iter().map(|(k, v)| (*k, v.as_str())).collect();
+                        let mut r = request(p.action.0, n.resource.clone(), &context);
                         if p.check == Check::DenyOnly {
                             r.context.insert("mcle:deny-only".into(), "true".into());
                         }

@@ -1,0 +1,10 @@
+google-auth
+google-cloud-firestore
+google-cloud-logging
+google-cloud-parametermanager
+google-cloud-resource-manager
+google-cloud-secret-manager
+google-cloud-storage
+kafka-python
+pg8000
+requests

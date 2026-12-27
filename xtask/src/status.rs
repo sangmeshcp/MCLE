@@ -146,6 +146,10 @@ pub fn run(check: bool) -> Result<()> {
             root().join("docs").join("known-gaps.md"),
             published::known_gaps(&services)?,
         ),
+        (
+            root().join("docs").join("fidelity.md"),
+            published::fidelity(&services)?,
+        ),
     ];
     let mut stale = Vec::new();
     for (p, text) in outputs {

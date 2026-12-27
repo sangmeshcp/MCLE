@@ -57,11 +57,11 @@ async fn instances_and_databases() {
     }
 
     let i = format!("{P}/instances/one");
-    let patch = json!({"instance": {"displayName": "new"}, "fieldMask": "displayName"});
+    let patch = json!({"instance": {"displayName": "newer"}, "fieldMask": "displayName"});
     let r = send("PATCH", i.clone(), patch).await;
-    assert_eq!(r.json()["response"]["displayName"], "new", "{}", r.text());
+    assert_eq!(r.json()["response"]["displayName"], "newer", "{}", r.text());
     let r = send("GET", format!("{P}/instances"), Value::Null).await;
-    assert_eq!(r.json()["instances"][0]["displayName"], "new");
+    assert_eq!(r.json()["instances"][0]["displayName"], "newer");
 
     let d = format!("{i}/databases");
     let create = json!({"createStatement": "CREATE DATABASE `db`",

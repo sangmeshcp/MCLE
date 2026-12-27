@@ -39,7 +39,7 @@ pub static OPS: [OpMeta; 16] = [
     OpMeta {
         name: "MessageId_Delete",
         iam_action: IamAction(
-            "Microsoft.Storage/storageAccounts/queueServices/queues/messages/delete",
+            "Microsoft.Storage/storageAccounts/queueServices/queues/messages/process/action",
         ),
         resource: ResourceExtractor::Template("{host}/{queueName}"),
         level: FidelityLevel::L2,

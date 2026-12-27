@@ -3,6 +3,8 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod events;
+
 use mcle_engine_crud::CrudEngine;
 use mcle_sdk::crud::{CrudRecord, CrudTarget};
 use mcle_sdk::{
@@ -618,7 +620,7 @@ impl Dax {
     fn handle(&self, ctx: &RequestContext, op: &str, b: &Value) -> Result<Value, CloudError> {
         match op {
             "ListTags" | "TagResource" | "UntagResource" => self.tags(ctx, op, b),
-            "DescribeEvents" => Ok(json!({ "Events": [] })),
+            "DescribeEvents" => self.describe_events(ctx, b),
             "DescribeDefaultParameters" | "DescribeParameters" => self.parameter_group(ctx, op, b),
             _ if op.ends_with("SubnetGroup") || op == "DescribeSubnetGroups" => {
                 self.subnet_group(ctx, op, b)
@@ -652,6 +654,8 @@ impl ServiceFacade for Dax {
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
-        self.handle(ctx, meta.name, &input.body).map(OpOutput::json)
+        let out = self.handle(ctx, meta.name, &input.body)?;
+        self.note(ctx, meta.name, &out);
+        Ok(OpOutput::json(out))
     }
 }

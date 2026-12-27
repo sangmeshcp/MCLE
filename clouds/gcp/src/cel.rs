@@ -319,6 +319,53 @@ fn offset(zone: &str) -> Option<UtcOffset> {
     UtcOffset::from_hms(sign * h, sign * m, 0).ok()
 }
 
+fn from_json(v: &serde_json::Value) -> Option<Val> {
+    use serde_json::Value as J;
+    Some(match v {
+        J::String(s) => Val::Str(s.clone()),
+        J::Bool(b) => Val::Bool(*b),
+        J::Number(n) => Val::Int(n.as_i64()?),
+        J::Array(a) => Val::List(a.iter().filter_map(from_json).collect()),
+        J::Object(o) => Val::Map(
+            o.iter()
+                .filter_map(|(k, v)| Some((k.clone(), from_json(v)?)))
+                .collect(),
+        ),
+        J::Null => return None,
+    })
+}
+
+fn to_json(v: Val) -> Option<serde_json::Value> {
+    use serde_json::Value as J;
+    Some(match v {
+        Val::Str(s) => J::String(s),
+        Val::Int(n) => J::from(n),
+        Val::Bool(b) => J::Bool(b),
+        Val::List(a) => J::Array(a.into_iter().filter_map(to_json).collect()),
+        Val::Map(_) | Val::Time(_) => return None,
+    })
+}
+
+/// `expr` over the objects of `vars` (workload identity attribute mappings and conditions);
+/// `None` when MCLE can't say.
+pub fn value(
+    expr: &str,
+    vars: &serde_json::Map<String, serde_json::Value>,
+) -> Option<serde_json::Value> {
+    let vars = vars
+        .iter()
+        .filter_map(|(k, v)| Some((k.clone(), from_json(v)?)))
+        .collect();
+    let mut p = Parser {
+        toks: lex(expr)?,
+        at: 0,
+        nesting: 0,
+        vars: &vars,
+    };
+    let out = p.or()?;
+    (p.at == p.toks.len()).then(|| to_json(out))?
+}
+
 /// Whether `expr` evaluates to `true` in `env`.
 pub fn evaluate(expr: &str, env: &Env) -> bool {
     judge(expr, env) == Some(true)

@@ -22,6 +22,8 @@ pub struct DynamoDb {
     generic: GenericCrudFacade,
     items: KvdocEngine,
     host: Host,
+    /// Held while a table's settings are read, changed and written back.
+    tables: std::sync::Mutex<()>,
 }
 
 pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
@@ -39,6 +41,7 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
         ),
         items: KvdocEngine::new(host),
         host: host.clone(),
+        tables: Default::default(),
     })
 }
 
@@ -259,6 +262,9 @@ impl DynamoDb {
         let (count, bytes) = self.items.stats(&ctx.sandbox, &t.container);
         b["ItemCount"] = json!(count);
         b["TableSizeBytes"] = json!(bytes);
+        let on_demand = b["BillingModeSummary"]["BillingMode"] == "PAY_PER_REQUEST"
+            || b["BillingMode"] == "PAY_PER_REQUEST";
+        fill_warm_throughput(&mut b, on_demand);
         for field in ["GlobalSecondaryIndexes", "LocalSecondaryIndexes"] {
             if let Some(a) = b[field].as_array_mut() {
                 for i in a.iter_mut() {
@@ -277,6 +283,7 @@ impl DynamoDb {
                         if i.get("ProvisionedThroughput").is_none() {
                             i["ProvisionedThroughput"] = json!({"ReadCapacityUnits": 0, "WriteCapacityUnits": 0, "NumberOfDecreasesToday": 0});
                         }
+                        fill_warm_throughput(i, on_demand);
                     }
                 }
             }
@@ -285,6 +292,16 @@ impl DynamoDb {
     }
 
     fn update_table(&self, ctx: &RequestContext, body: &Value) -> Result<Value, CloudError> {
+        if body["ReplicaUpdates"]
+            .as_array()
+            .is_some_and(|u| !u.is_empty())
+        {
+            return Err(CloudError::new(
+                ErrorKind::NotImplemented,
+                "MCLE: global table replicas (ReplicaUpdates) are not supported.",
+            ));
+        }
+        let _tables = self.tables.lock().unwrap_or_else(|e| e.into_inner());
         let t = self.table(ctx, body["TableName"].as_str().unwrap_or_default())?;
         let mut b = t.record.body.clone();
         if let Some(defs) = body["AttributeDefinitions"].as_array() {
@@ -391,6 +408,7 @@ impl DynamoDb {
         op: &str,
         body: &Value,
     ) -> Result<Value, CloudError> {
+        let _tables = self.tables.lock().unwrap_or_else(|e| e.into_inner());
         let t = self.table(ctx, body["TableName"].as_str().unwrap_or_default())?;
         if op == "DescribeTimeToLive" {
             let d = t
@@ -427,6 +445,7 @@ impl DynamoDb {
         op: &str,
         body: &Value,
     ) -> Result<Value, CloudError> {
+        let _tables = self.tables.lock().unwrap_or_else(|e| e.into_inner());
         let name = body["TableName"].as_str().unwrap_or_default();
         let t = self.table(ctx, name).map_err(|e| match e.kind {
             mcle_sdk::error::ErrorKind::NotFound => {
@@ -533,6 +552,24 @@ impl DynamoDb {
         v["TableDescription"] = self.describe(ctx, &rec.body);
         Ok(())
     }
+}
+
+/// What a table or index can serve at once: as asked for, but never less than its provisioned
+/// capacity or, on demand, than what every new table starts with.
+fn fill_warm_throughput(v: &mut Value, on_demand: bool) {
+    let mut warm = json!({"Status": "ACTIVE"});
+    for (unit, capacity, least) in [
+        ("ReadUnitsPerSecond", "ReadCapacityUnits", 12_000),
+        ("WriteUnitsPerSecond", "WriteCapacityUnits", 4_000),
+    ] {
+        let floor = match on_demand {
+            true => least,
+            false => v["ProvisionedThroughput"][capacity].as_i64().unwrap_or(0),
+        };
+        let asked = v["WarmThroughput"][unit].as_i64().unwrap_or(0);
+        warm[unit] = json!(asked.max(floor));
+    }
+    v["WarmThroughput"] = warm;
 }
 
 #[async_trait::async_trait]

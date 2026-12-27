@@ -79,7 +79,7 @@ impl Storage {
             "kind": "storage#bucket",
             "id": name,
             "selfLink": format!("{BASE}/b/{name}"),
-            "projectNumber": project_number(project),
+            "projectNumber": mcle_cloud_gcp::project_number(project),
             "metageneration": "1",
             "location": location,
             "locationType": location_type,
@@ -286,6 +286,19 @@ impl Storage {
         let bucket = input.param("bucket").unwrap_or_default().to_string();
         let sb = &ctx.sandbox;
         Ok(OpOutput::json(match op {
+            // The service agent that publishes a bucket's notifications.
+            "projects.serviceAccount.get" => {
+                let number =
+                    mcle_cloud_gcp::project_number(input.param("projectId").unwrap_or_default());
+                json!({
+                    "kind": "storage#serviceAccount",
+                    "email_address": format!("service-{number}@gs-project-accounts.iam.gserviceaccount.com"),
+                })
+            }
+            "anywhereCaches.list" => {
+                self.bucket(ctx, &bucket)?;
+                json!({"kind": "storage#anywhereCaches"})
+            }
             "buckets.insert" => self.insert_bucket(ctx, input)?,
             "buckets.get" => {
                 let rec = self.bucket(ctx, &bucket)?;
@@ -472,13 +485,6 @@ fn check_metageneration(input: &OpInput, body: &Value) -> Result<(), CloudError>
         }
     }
     Ok(())
-}
-
-fn project_number(project: &str) -> String {
-    let n = project
-        .bytes()
-        .fold(0u64, |h, b| h.wrapping_mul(31).wrapping_add(u64::from(b)));
-    format!("{}", 100_000_000_000 + n % 900_000_000_000)
 }
 
 #[async_trait::async_trait]

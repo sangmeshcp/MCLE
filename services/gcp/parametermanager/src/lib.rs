@@ -96,6 +96,12 @@ fn paged(items: Vec<Value>, input: &OpInput, field: &str) -> Value {
     out
 }
 
+/// Google APIs take a query parameter by its JSON name or its proto name; the Terraform
+/// provider sends the latter here.
+fn either<'a>(input: &'a OpInput, json: &str, proto: &str) -> Option<&'a str> {
+    input.query(json).or_else(|| input.query(proto))
+}
+
 /// The list `filter` subset clients use: `labels.k=v`, `labels.k:*`, `name:x`, `disabled=true`,
 /// joined with `AND`.
 fn filter_matches(filter: Option<&str>, v: &Value) -> bool {
@@ -269,7 +275,7 @@ impl ParameterManager {
         let b = &input.body;
         match op {
             "projects.locations.parameters.create" => {
-                let id = input.query("parameterId").unwrap_or_default();
+                let id = either(input, "parameterId", "parameter_id").unwrap_or_default();
                 if !valid_id(id) {
                     return Err(invalid(format!("Invalid parameter id [{id}].")));
                 }
@@ -395,7 +401,8 @@ impl ParameterManager {
         let b = &input.body;
         let out = match op.rsplit('.').next().unwrap_or_default() {
             "create" => {
-                let id = input.query("parameterVersionId").unwrap_or_default();
+                let id =
+                    either(input, "parameterVersionId", "parameter_version_id").unwrap_or_default();
                 if !valid_id(id) {
                     return Err(invalid(format!("Invalid parameter version id [{id}].")));
                 }
@@ -448,7 +455,7 @@ impl ParameterManager {
             }
             "patch" => {
                 let rev = self.find_version(ctx, &param, vid)?;
-                let mask = input.query("updateMask").unwrap_or("disabled");
+                let mask = either(input, "updateMask", "update_mask").unwrap_or("disabled");
                 if mask.split(',').any(|f| f != "disabled") {
                     return Err(invalid(format!(
                         "Only `disabled` can be updated, not {mask}."

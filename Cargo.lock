@@ -2230,6 +2230,7 @@ dependencies = [
  "serde",
  "serde_json",
  "tokio",
+ "tracing",
 ]
 
 [[package]]
@@ -2526,6 +2527,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2 0.10.9",
+ "time",
  "tokio",
 ]
 
@@ -2639,6 +2641,7 @@ dependencies = [
  "serde_json",
  "time",
  "tokio",
+ "tracing",
 ]
 
 [[package]]
@@ -3503,7 +3506,9 @@ dependencies = [
  "async-trait",
  "mcle-cloud-azure",
  "mcle-engine-crud",
+ "mcle-engine-kvdoc",
  "mcle-engine-object",
+ "mcle-engine-queue",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
@@ -3605,6 +3610,7 @@ dependencies = [
  "mcle-testkit",
  "serde",
  "serde_json",
+ "time",
  "tokio",
  "tracing",
 ]
@@ -3811,7 +3817,6 @@ dependencies = [
  "async-trait",
  "base64 0.22.1",
  "mcle-cloud-gcp",
- "mcle-engine-crud",
  "mcle-sdk",
  "mcle-testkit",
  "rsa",
@@ -4081,6 +4086,7 @@ dependencies = [
  "mcle-testkit",
  "serde",
  "serde_json",
+ "time",
  "tokio",
  "tracing",
 ]
@@ -4257,6 +4263,7 @@ dependencies = [
  "bytes",
  "mcle-cloud-ibm",
  "mcle-engine-compute",
+ "mcle-engine-pubsub",
  "mcle-runtime",
  "mcle-sdk",
  "mcle-testkit",
@@ -4720,6 +4727,7 @@ dependencies = [
  "base64 0.22.1",
  "bytes",
  "mcle-cloud-oci",
+ "mcle-engine-pubsub",
  "mcle-engine-registry",
  "mcle-runtime",
  "mcle-sdk",

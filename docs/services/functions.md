@@ -12,6 +12,10 @@ images, and other Lambda runtimes, run in [containers](#containers) when you tur
 | IBM Code Engine | Inline code or a zip | The function's `codeengine.appdomain.cloud` URL |
 | OCI Functions | A container image, or a pre-built function with a `data:` URL as its source | `InvokeFunction` runs `data:` URL sources, and images with [containers](#containers) on |
 
+A Lambda function's own SDK calls are made as its execution role, when the role exists, so
+`--iam enforce` judges them against the role's policies. A function whose role was never
+created keeps the caller's key.
+
 A Lambda SQS event source mapping receives and deletes messages as the function's execution
 role, so under `--iam enforce` the role needs `sqs:ReceiveMessage` and `sqs:DeleteMessage` on the
 queue. When it does not, messages stay in the queue and the mapping's `LastProcessingResult`

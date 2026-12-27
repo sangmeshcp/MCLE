@@ -154,7 +154,7 @@ fn xml(status: u16, data: String) -> OpOutput {
 }
 
 fn key(account: &str, queue: &str) -> String {
-    format!("azure-queue/{account}/{queue}")
+    mcle_cloud_azure::storage_keys::queue(account, queue)
 }
 
 /// A valid queue name: 3-63 lowercase letters, digits and single hyphens, starting and
