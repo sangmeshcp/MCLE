@@ -24,6 +24,20 @@
       }
     },
     {
+      "resource": "google_bigquery_routine",
+      "ok": true,
+      "ops": {
+        "gcp/bigquery": [
+          "datasets.delete",
+          "datasets.get",
+          "datasets.insert",
+          "routines.delete",
+          "routines.get",
+          "routines.insert"
+        ]
+      }
+    },
+    {
       "resource": "google_bigquery_table",
       "ok": true,
       "ops": {
@@ -34,6 +48,36 @@
           "tables.delete",
           "tables.get",
           "tables.insert"
+        ]
+      }
+    },
+    {
+      "resource": "google_bigtable_app_profile",
+      "ok": true,
+      "ops": {
+        "gcp/bigtable": [
+          "projects.instances.appProfiles.create",
+          "projects.instances.appProfiles.delete",
+          "projects.instances.appProfiles.get",
+          "projects.instances.clusters.list",
+          "projects.instances.create",
+          "projects.instances.delete",
+          "projects.instances.list",
+          "projects.instances.tables.create",
+          "projects.instances.tables.delete",
+          "projects.instances.tables.get"
+        ]
+      }
+    },
+    {
+      "resource": "google_bigtable_instance",
+      "ok": true,
+      "ops": {
+        "gcp/bigtable": [
+          "projects.instances.clusters.list",
+          "projects.instances.create",
+          "projects.instances.delete",
+          "projects.instances.list"
         ]
       }
     },
@@ -99,6 +143,7 @@
           "projects.get"
         ],
         "gcp/storage": [
+          "anywhereCaches.list",
           "buckets.delete",
           "buckets.get",
           "buckets.insert",
@@ -295,6 +340,56 @@
       }
     },
     {
+      "resource": "google_eventarc_trigger",
+      "ok": true,
+      "ops": {
+        "gcp/cloudfunctions": [
+          "projects.locations.functions.create",
+          "projects.locations.functions.delete",
+          "projects.locations.functions.get"
+        ],
+        "gcp/compute": [
+          "projects.get"
+        ],
+        "gcp/eventarc": [
+          "projects.locations.triggers.create",
+          "projects.locations.triggers.delete",
+          "projects.locations.triggers.get"
+        ],
+        "gcp/iam": [
+          "projects.serviceAccounts.actAs",
+          "projects.serviceAccounts.create",
+          "projects.serviceAccounts.delete",
+          "projects.serviceAccounts.get"
+        ],
+        "gcp/pubsub": [
+          "projects.topics.create",
+          "projects.topics.delete"
+        ],
+        "gcp/storage": [
+          "anywhereCaches.list",
+          "buckets.delete",
+          "buckets.get",
+          "buckets.insert",
+          "objects.delete",
+          "objects.get",
+          "objects.insert.media",
+          "objects.list"
+        ]
+      }
+    },
+    {
+      "resource": "google_iam_deny_policy",
+      "ok": true,
+      "ops": {
+        "gcp/iamv2": [
+          "policies.createPolicy",
+          "policies.delete",
+          "policies.get"
+        ]
+      }
+    },
+    {
       "resource": "google_iam_workload_identity_pool",
       "ok": true,
       "ops": {
@@ -363,6 +458,17 @@
       }
     },
     {
+      "resource": "google_logging_metric",
+      "ok": true,
+      "ops": {
+        "gcp/logging": [
+          "projects.metrics.create",
+          "projects.metrics.delete",
+          "projects.metrics.get"
+        ]
+      }
+    },
+    {
       "resource": "google_logging_project_sink",
       "ok": true,
       "ops": {
@@ -385,6 +491,38 @@
       }
     },
     {
+      "resource": "google_monitoring_dashboard",
+      "ok": true,
+      "ops": {
+        "gcp/monitoringv1": [
+          "projects.dashboards.create",
+          "projects.dashboards.delete",
+          "projects.dashboards.get"
+        ]
+      }
+    },
+    {
+      "resource": "google_monitoring_notification_channel",
+      "ok": true,
+      "ops": {
+        "gcp/monitoring": [
+          "projects.notificationChannels.create",
+          "projects.notificationChannels.delete",
+          "projects.notificationChannels.get"
+        ]
+      }
+    },
+    {
+      "resource": "google_project_iam_audit_config",
+      "ok": true,
+      "ops": {
+        "gcp/cloudresourcemanager": [
+          "projects.getIamPolicy",
+          "projects.setIamPolicy"
+        ]
+      }
+    },
+    {
       "resource": "google_project_iam_binding",
       "ok": true,
       "ops": {
@@ -395,7 +533,28 @@
       }
     },
     {
+      "resource": "google_project_iam_custom_role",
+      "ok": true,
+      "ops": {
+        "gcp/iam": [
+          "projects.roles.create",
+          "projects.roles.delete",
+          "projects.roles.get"
+        ]
+      }
+    },
+    {
       "resource": "google_project_iam_member",
+      "ok": true,
+      "ops": {
+        "gcp/cloudresourcemanager": [
+          "projects.getIamPolicy",
+          "projects.setIamPolicy"
+        ]
+      }
+    },
+    {
+      "resource": "google_project_iam_member_condition",
       "ok": true,
       "ops": {
         "gcp/cloudresourcemanager": [
@@ -567,6 +726,32 @@
       }
     },
     {
+      "resource": "google_spanner_database",
+      "ok": true,
+      "ops": {
+        "gcp/spanner": [
+          "projects.instances.create",
+          "projects.instances.databases.create",
+          "projects.instances.databases.dropDatabase",
+          "projects.instances.databases.get",
+          "projects.instances.databases.updateDdl",
+          "projects.instances.delete",
+          "projects.instances.get"
+        ]
+      }
+    },
+    {
+      "resource": "google_spanner_instance",
+      "ok": true,
+      "ops": {
+        "gcp/spanner": [
+          "projects.instances.create",
+          "projects.instances.delete",
+          "projects.instances.get"
+        ]
+      }
+    },
+    {
       "resource": "google_sql_database",
       "ok": true,
       "ops": {
@@ -615,6 +800,7 @@
           "projects.get"
         ],
         "gcp/storage": [
+          "anywhereCaches.list",
           "buckets.delete",
           "buckets.get",
           "buckets.insert",
@@ -630,6 +816,7 @@
           "projects.get"
         ],
         "gcp/storage": [
+          "anywhereCaches.list",
           "buckets.delete",
           "buckets.get",
           "buckets.getIamPolicy",
@@ -647,6 +834,7 @@
           "projects.get"
         ],
         "gcp/storage": [
+          "anywhereCaches.list",
           "buckets.delete",
           "buckets.get",
           "buckets.insert",
@@ -665,6 +853,17 @@
           "projects.locations.connectors.create",
           "projects.locations.connectors.delete",
           "projects.locations.connectors.get"
+        ]
+      }
+    },
+    {
+      "resource": "google_workflows_workflow",
+      "ok": true,
+      "ops": {
+        "gcp/workflows": [
+          "projects.locations.workflows.create",
+          "projects.locations.workflows.delete",
+          "projects.locations.workflows.get"
         ]
       }
     }

@@ -1,6 +1,6 @@
 # RFC 0019: Recording real clouds, and what L3 means
 
-- Status: draft
+- Status: accepted (2026-12-27); not built yet
 - Author: MCLE maintainers
 - Affects: `mcle-cli` (`mcle record`, `mcle parity`), a new crate `mcle-parity`, `xtask`
   (`status` reads fixtures), `tests/parity/`. No change to `mcle-sdk`, engines or the gateway.

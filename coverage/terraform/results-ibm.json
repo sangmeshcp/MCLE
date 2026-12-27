@@ -65,6 +65,37 @@
       }
     },
     {
+      "resource": "ibm_cbr_rule",
+      "ok": true,
+      "ops": {
+        "ibm/cbr": [
+          "create_rule",
+          "create_zone",
+          "delete_rule",
+          "delete_zone",
+          "get_rule",
+          "get_zone"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_cbr_zone",
+      "ok": true,
+      "ops": {
+        "ibm/cbr": [
+          "create_zone",
+          "delete_zone",
+          "get_zone"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ]
+      }
+    },
+    {
       "resource": "ibm_code_engine_app",
       "ok": true,
       "ops": {
