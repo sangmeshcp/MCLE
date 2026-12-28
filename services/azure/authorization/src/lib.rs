@@ -318,7 +318,7 @@ impl ServiceFacade for Authorization {
                     .to_string();
                 self.create_deny(ctx, &scope, &name, &input)
             }
-            DENY_ASSIGNMENTS_GET => {
+            DENY_ASSIGNMENTS_GET | DENY_ASSIGNMENTS_GET_AT_TENANT => {
                 let id = deny_id(&scope, input.param("denyAssignmentId").unwrap_or_default());
                 rbac::deny_assignments(&self.host)
                     .get(sb, &key(&id))
@@ -337,7 +337,8 @@ impl ServiceFacade for Authorization {
             DENY_ASSIGNMENTS_LIST
             | DENY_ASSIGNMENTS_LIST_FOR_RESOURCE_GROUP
             | DENY_ASSIGNMENTS_LIST_FOR_RESOURCE
-            | DENY_ASSIGNMENTS_LIST_FOR_SCOPE => {
+            | DENY_ASSIGNMENTS_LIST_FOR_SCOPE
+            | DENY_ASSIGNMENTS_LIST_AT_TENANT => {
                 let scope = match op {
                     DENY_ASSIGNMENTS_LIST_FOR_RESOURCE => input
                         .path
@@ -349,14 +350,14 @@ impl ServiceFacade for Authorization {
                 };
                 Ok(OpOutput::json(self.list_denies(ctx, &scope, &input)))
             }
-            ROLE_ASSIGNMENTS_CREATE => {
+            ROLE_ASSIGNMENTS_CREATE | ROLE_ASSIGNMENTS_CREATE_AT_TENANT => {
                 let name = input
                     .param("roleAssignmentName")
                     .unwrap_or_default()
                     .to_string();
                 self.create_assignment(ctx, &scope, &name, &input)
             }
-            ROLE_ASSIGNMENTS_GET => {
+            ROLE_ASSIGNMENTS_GET | ROLE_ASSIGNMENTS_GET_AT_TENANT => {
                 let id = assignment_id(
                     &scope,
                     input.param("roleAssignmentName").unwrap_or_default(),
@@ -366,7 +367,7 @@ impl ServiceFacade for Authorization {
                     .map(OpOutput::json)
                     .ok_or_else(|| not_found("RoleAssignment"))
             }
-            ROLE_ASSIGNMENTS_DELETE => {
+            ROLE_ASSIGNMENTS_DELETE | ROLE_ASSIGNMENTS_DELETE_AT_TENANT => {
                 let id = assignment_id(
                     &scope,
                     input.param("roleAssignmentName").unwrap_or_default(),
@@ -378,10 +379,11 @@ impl ServiceFacade for Authorization {
             }
             ROLE_ASSIGNMENTS_LIST_FOR_SCOPE
             | ROLE_ASSIGNMENTS_LIST_FOR_SUBSCRIPTION
-            | ROLE_ASSIGNMENTS_LIST_FOR_RESOURCE_GROUP => {
+            | ROLE_ASSIGNMENTS_LIST_FOR_RESOURCE_GROUP
+            | ROLE_ASSIGNMENTS_LIST_AT_TENANT => {
                 Ok(OpOutput::json(self.list_assignments(ctx, &scope, &input)))
             }
-            ROLE_DEFINITIONS_GET => {
+            ROLE_DEFINITIONS_GET | ROLE_DEFINITIONS_GET_AT_TENANT => {
                 let guid = input.param("roleDefinitionId").unwrap_or_default();
                 rbac::definition(&self.host, sb, guid)
                     .map(|d| {
@@ -389,7 +391,7 @@ impl ServiceFacade for Authorization {
                     })
                     .ok_or_else(|| not_found("RoleDefinition"))
             }
-            ROLE_DEFINITIONS_LIST => {
+            ROLE_DEFINITIONS_LIST | ROLE_DEFINITIONS_LIST_AT_TENANT => {
                 let filter = input.query("$filter").unwrap_or("");
                 let name = filter_value(filter, "roleName eq");
                 let items: Vec<Value> = self

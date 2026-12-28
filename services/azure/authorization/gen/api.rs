@@ -33,6 +33,13 @@ pub trait Api: Send + Sync {
     ) -> Result<DenyAssignment, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn deny_assignments_get_at_tenant(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn deny_assignments_get_by_id(
         &self,
         ctx: &RequestContext,
@@ -45,6 +52,13 @@ pub trait Api: Send + Sync {
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
     ) -> Result<DenyAssignmentListResult, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deny_assignments_list_at_tenant(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn deny_assignments_list_for_resource(
@@ -89,6 +103,13 @@ pub trait Api: Send + Sync {
     ) -> Result<RoleAssignment, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn role_assignments_create_at_tenant(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn role_assignments_create_by_id(
         &self,
         ctx: &RequestContext,
@@ -101,6 +122,13 @@ pub trait Api: Send + Sync {
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
     ) -> Result<RoleAssignment, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn role_assignments_delete_at_tenant(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn role_assignments_delete_by_id(
@@ -117,7 +145,21 @@ pub trait Api: Send + Sync {
     ) -> Result<RoleAssignment, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn role_assignments_get_at_tenant(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn role_assignments_get_by_id(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn role_assignments_list_at_tenant(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -173,6 +215,13 @@ pub trait Api: Send + Sync {
     ) -> Result<RoleDefinition, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn role_definitions_get_at_tenant(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn role_definitions_get_by_id(
         &self,
         ctx: &RequestContext,
@@ -185,6 +234,13 @@ pub trait Api: Send + Sync {
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
     ) -> Result<RoleDefinitionListResult, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn role_definitions_list_at_tenant(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
 }
@@ -232,6 +288,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::DENY_ASSIGNMENTS_GET_AT_TENANT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deny_assignments_get_at_tenant(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::DENY_ASSIGNMENTS_GET_BY_ID => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -243,6 +306,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.deny_assignments_list(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DENY_ASSIGNMENTS_LIST_AT_TENANT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deny_assignments_list_at_tenant(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -288,6 +358,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::ROLE_ASSIGNMENTS_CREATE_AT_TENANT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.role_assignments_create_at_tenant(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::ROLE_ASSIGNMENTS_CREATE_BY_ID => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -299,6 +376,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.role_assignments_delete(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::ROLE_ASSIGNMENTS_DELETE_AT_TENANT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.role_assignments_delete_at_tenant(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -316,10 +400,24 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::ROLE_ASSIGNMENTS_GET_AT_TENANT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.role_assignments_get_at_tenant(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::ROLE_ASSIGNMENTS_GET_BY_ID => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.role_assignments_get_by_id(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::ROLE_ASSIGNMENTS_LIST_AT_TENANT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.role_assignments_list_at_tenant(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -372,6 +470,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::ROLE_DEFINITIONS_GET_AT_TENANT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.role_definitions_get_at_tenant(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::ROLE_DEFINITIONS_GET_BY_ID => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -383,6 +488,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.role_definitions_list(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::ROLE_DEFINITIONS_LIST_AT_TENANT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.role_definitions_list_at_tenant(ctx, Request { body, raw: input })
                     .await?,
             )
         }

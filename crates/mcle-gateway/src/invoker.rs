@@ -145,7 +145,10 @@ async fn dispatch(gw: &Gateway, call: InternalCall) -> Result<OpOutput, CloudErr
             let routed = route(gw, &*adapter, &head, &call.body, &query)
                 .map_err(|m| CloudError::new(ErrorKind::NotImplemented, m))?;
             label = format!("{method} {path}");
-            hint = routed.hint.unwrap_or_else(|| "<unknown>".into());
+            hint = routed
+                .hint
+                .filter(|h| !h.is_empty())
+                .unwrap_or_else(|| "<unknown>".into());
             routed
                 .best
                 .map(|(s, hit)| (s, hit.op, hit.params, Some(head)))

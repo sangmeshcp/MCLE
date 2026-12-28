@@ -20,47 +20,61 @@ pub mod op {
     pub const DENY_ASSIGNMENTS_CREATE: OpId = OpId(0);
     pub const DENY_ASSIGNMENTS_DELETE: OpId = OpId(1);
     pub const DENY_ASSIGNMENTS_GET: OpId = OpId(2);
-    pub const DENY_ASSIGNMENTS_GET_BY_ID: OpId = OpId(3);
-    pub const DENY_ASSIGNMENTS_LIST: OpId = OpId(4);
-    pub const DENY_ASSIGNMENTS_LIST_FOR_RESOURCE: OpId = OpId(5);
-    pub const DENY_ASSIGNMENTS_LIST_FOR_RESOURCE_GROUP: OpId = OpId(6);
-    pub const DENY_ASSIGNMENTS_LIST_FOR_SCOPE: OpId = OpId(7);
-    pub const PERMISSIONS_LIST_FOR_RESOURCE: OpId = OpId(8);
-    pub const PERMISSIONS_LIST_FOR_RESOURCE_GROUP: OpId = OpId(9);
-    pub const ROLE_ASSIGNMENTS_CREATE: OpId = OpId(10);
-    pub const ROLE_ASSIGNMENTS_CREATE_BY_ID: OpId = OpId(11);
-    pub const ROLE_ASSIGNMENTS_DELETE: OpId = OpId(12);
-    pub const ROLE_ASSIGNMENTS_DELETE_BY_ID: OpId = OpId(13);
-    pub const ROLE_ASSIGNMENTS_GET: OpId = OpId(14);
-    pub const ROLE_ASSIGNMENTS_GET_BY_ID: OpId = OpId(15);
-    pub const ROLE_ASSIGNMENTS_LIST_FOR_RESOURCE: OpId = OpId(16);
-    pub const ROLE_ASSIGNMENTS_LIST_FOR_RESOURCE_GROUP: OpId = OpId(17);
-    pub const ROLE_ASSIGNMENTS_LIST_FOR_SCOPE: OpId = OpId(18);
-    pub const ROLE_ASSIGNMENTS_LIST_FOR_SUBSCRIPTION: OpId = OpId(19);
-    pub const ROLE_DEFINITIONS_CREATE_OR_UPDATE: OpId = OpId(20);
-    pub const ROLE_DEFINITIONS_DELETE: OpId = OpId(21);
-    pub const ROLE_DEFINITIONS_GET: OpId = OpId(22);
-    pub const ROLE_DEFINITIONS_GET_BY_ID: OpId = OpId(23);
-    pub const ROLE_DEFINITIONS_LIST: OpId = OpId(24);
+    pub const DENY_ASSIGNMENTS_GET_AT_TENANT: OpId = OpId(3);
+    pub const DENY_ASSIGNMENTS_GET_BY_ID: OpId = OpId(4);
+    pub const DENY_ASSIGNMENTS_LIST: OpId = OpId(5);
+    pub const DENY_ASSIGNMENTS_LIST_AT_TENANT: OpId = OpId(6);
+    pub const DENY_ASSIGNMENTS_LIST_FOR_RESOURCE: OpId = OpId(7);
+    pub const DENY_ASSIGNMENTS_LIST_FOR_RESOURCE_GROUP: OpId = OpId(8);
+    pub const DENY_ASSIGNMENTS_LIST_FOR_SCOPE: OpId = OpId(9);
+    pub const PERMISSIONS_LIST_FOR_RESOURCE: OpId = OpId(10);
+    pub const PERMISSIONS_LIST_FOR_RESOURCE_GROUP: OpId = OpId(11);
+    pub const ROLE_ASSIGNMENTS_CREATE: OpId = OpId(12);
+    pub const ROLE_ASSIGNMENTS_CREATE_AT_TENANT: OpId = OpId(13);
+    pub const ROLE_ASSIGNMENTS_CREATE_BY_ID: OpId = OpId(14);
+    pub const ROLE_ASSIGNMENTS_DELETE: OpId = OpId(15);
+    pub const ROLE_ASSIGNMENTS_DELETE_AT_TENANT: OpId = OpId(16);
+    pub const ROLE_ASSIGNMENTS_DELETE_BY_ID: OpId = OpId(17);
+    pub const ROLE_ASSIGNMENTS_GET: OpId = OpId(18);
+    pub const ROLE_ASSIGNMENTS_GET_AT_TENANT: OpId = OpId(19);
+    pub const ROLE_ASSIGNMENTS_GET_BY_ID: OpId = OpId(20);
+    pub const ROLE_ASSIGNMENTS_LIST_AT_TENANT: OpId = OpId(21);
+    pub const ROLE_ASSIGNMENTS_LIST_FOR_RESOURCE: OpId = OpId(22);
+    pub const ROLE_ASSIGNMENTS_LIST_FOR_RESOURCE_GROUP: OpId = OpId(23);
+    pub const ROLE_ASSIGNMENTS_LIST_FOR_SCOPE: OpId = OpId(24);
+    pub const ROLE_ASSIGNMENTS_LIST_FOR_SUBSCRIPTION: OpId = OpId(25);
+    pub const ROLE_DEFINITIONS_CREATE_OR_UPDATE: OpId = OpId(26);
+    pub const ROLE_DEFINITIONS_DELETE: OpId = OpId(27);
+    pub const ROLE_DEFINITIONS_GET: OpId = OpId(28);
+    pub const ROLE_DEFINITIONS_GET_AT_TENANT: OpId = OpId(29);
+    pub const ROLE_DEFINITIONS_GET_BY_ID: OpId = OpId(30);
+    pub const ROLE_DEFINITIONS_LIST: OpId = OpId(31);
+    pub const ROLE_DEFINITIONS_LIST_AT_TENANT: OpId = OpId(32);
 }
 
-pub static OPS: [OpMeta; 25] = [
+pub static OPS: [OpMeta; 33] = [
     OpMeta { name: "DenyAssignments_Create", iam_action: IamAction("Microsoft.Authorization/denyAssignments/write"), resource: ResourceExtractor::Template("/{scope}/providers/Microsoft.Authorization/denyAssignments/{denyAssignmentId}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "DenyAssignments_Delete", iam_action: IamAction("Microsoft.Authorization/denyAssignments/delete"), resource: ResourceExtractor::Template("/{scope}/providers/Microsoft.Authorization/denyAssignments/{denyAssignmentId}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "DenyAssignments_Get", iam_action: IamAction("Microsoft.Authorization/denyAssignments/read"), resource: ResourceExtractor::Template("/{scope}/providers/Microsoft.Authorization/denyAssignments/{denyAssignmentId}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
+    OpMeta { name: "DenyAssignments_GetAtTenant", iam_action: IamAction("Microsoft.Authorization/denyAssignments/read"), resource: ResourceExtractor::Template("/providers/Microsoft.Authorization/denyAssignments/{denyAssignmentId}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "DenyAssignments_GetById", iam_action: IamAction("Microsoft.Authorization/denyAssignments/read"), resource: ResourceExtractor::PathParam("denyAssignmentId"), level: FidelityLevel::L0, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "DenyAssignments_List", iam_action: IamAction("Microsoft.Authorization/denyAssignments/read"), resource: ResourceExtractor::Template("/subscriptions/{subscriptionId}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
+    OpMeta { name: "DenyAssignments_ListAtTenant", iam_action: IamAction("Microsoft.Authorization/denyAssignments/read"), resource: ResourceExtractor::Scope, level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "DenyAssignments_ListForResource", iam_action: IamAction("Microsoft.Authorization/denyAssignments/read"), resource: ResourceExtractor::Template("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{parentResourcePath}/{resourceType}/{resourceName}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "DenyAssignments_ListForResourceGroup", iam_action: IamAction("Microsoft.Authorization/denyAssignments/read"), resource: ResourceExtractor::Template("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "DenyAssignments_ListForScope", iam_action: IamAction("Microsoft.Authorization/denyAssignments/read"), resource: ResourceExtractor::Template("/{scope}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "Permissions_ListForResource", iam_action: IamAction("Microsoft.Authorization/permissions/read"), resource: ResourceExtractor::Template("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{parentResourcePath}/{resourceType}/{resourceName}"), level: FidelityLevel::L0, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "Permissions_ListForResourceGroup", iam_action: IamAction("Microsoft.Authorization/permissions/read"), resource: ResourceExtractor::Template("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}"), level: FidelityLevel::L0, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "RoleAssignments_Create", iam_action: IamAction("Microsoft.Authorization/roleAssignments/write"), resource: ResourceExtractor::Template("/{scope}/providers/Microsoft.Authorization/roleAssignments/{roleAssignmentName}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
+    OpMeta { name: "RoleAssignments_CreateAtTenant", iam_action: IamAction("Microsoft.Authorization/roleAssignments/write"), resource: ResourceExtractor::Template("/providers/Microsoft.Authorization/roleAssignments/{roleAssignmentName}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "RoleAssignments_CreateById", iam_action: IamAction("Microsoft.Authorization/roleAssignments/write"), resource: ResourceExtractor::PathParam("roleAssignmentId"), level: FidelityLevel::L0, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "RoleAssignments_Delete", iam_action: IamAction("Microsoft.Authorization/roleAssignments/delete"), resource: ResourceExtractor::Template("/{scope}/providers/Microsoft.Authorization/roleAssignments/{roleAssignmentName}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
+    OpMeta { name: "RoleAssignments_DeleteAtTenant", iam_action: IamAction("Microsoft.Authorization/roleAssignments/delete"), resource: ResourceExtractor::Template("/providers/Microsoft.Authorization/roleAssignments/{roleAssignmentName}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "RoleAssignments_DeleteById", iam_action: IamAction("Microsoft.Authorization/roleAssignments/delete"), resource: ResourceExtractor::PathParam("roleAssignmentId"), level: FidelityLevel::L0, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "RoleAssignments_Get", iam_action: IamAction("Microsoft.Authorization/roleAssignments/read"), resource: ResourceExtractor::Template("/{scope}/providers/Microsoft.Authorization/roleAssignments/{roleAssignmentName}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
+    OpMeta { name: "RoleAssignments_GetAtTenant", iam_action: IamAction("Microsoft.Authorization/roleAssignments/read"), resource: ResourceExtractor::Template("/providers/Microsoft.Authorization/roleAssignments/{roleAssignmentName}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "RoleAssignments_GetById", iam_action: IamAction("Microsoft.Authorization/roleAssignments/read"), resource: ResourceExtractor::PathParam("roleAssignmentId"), level: FidelityLevel::L0, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
+    OpMeta { name: "RoleAssignments_ListAtTenant", iam_action: IamAction("Microsoft.Authorization/roleAssignments/read"), resource: ResourceExtractor::Scope, level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "RoleAssignments_ListForResource", iam_action: IamAction("Microsoft.Authorization/roleAssignments/read"), resource: ResourceExtractor::Template("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"), level: FidelityLevel::L0, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "RoleAssignments_ListForResourceGroup", iam_action: IamAction("Microsoft.Authorization/roleAssignments/read"), resource: ResourceExtractor::Template("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "RoleAssignments_ListForScope", iam_action: IamAction("Microsoft.Authorization/roleAssignments/read"), resource: ResourceExtractor::Template("/{scope}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
@@ -68,36 +82,46 @@ pub static OPS: [OpMeta; 25] = [
     OpMeta { name: "RoleDefinitions_CreateOrUpdate", iam_action: IamAction("Microsoft.Authorization/roleDefinitions/write"), resource: ResourceExtractor::Template("/{scope}/providers/Microsoft.Authorization/roleDefinitions/{roleDefinitionId}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "RoleDefinitions_Delete", iam_action: IamAction("Microsoft.Authorization/roleDefinitions/delete"), resource: ResourceExtractor::Template("/{scope}/providers/Microsoft.Authorization/roleDefinitions/{roleDefinitionId}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "RoleDefinitions_Get", iam_action: IamAction("Microsoft.Authorization/roleDefinitions/read"), resource: ResourceExtractor::Template("/{scope}/providers/Microsoft.Authorization/roleDefinitions/{roleDefinitionId}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
+    OpMeta { name: "RoleDefinitions_GetAtTenant", iam_action: IamAction("Microsoft.Authorization/roleDefinitions/read"), resource: ResourceExtractor::Template("/providers/Microsoft.Authorization/roleDefinitions/{roleDefinitionId}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "RoleDefinitions_GetById", iam_action: IamAction("Microsoft.Authorization/roleDefinitions/read"), resource: ResourceExtractor::PathParam("roleId"), level: FidelityLevel::L0, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "RoleDefinitions_List", iam_action: IamAction("Microsoft.Authorization/roleDefinitions/read"), resource: ResourceExtractor::Template("/{scope}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
+    OpMeta { name: "RoleDefinitions_ListAtTenant", iam_action: IamAction("Microsoft.Authorization/roleDefinitions/read"), resource: ResourceExtractor::Scope, level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
 ];
 
 pub static ROUTES: RouteTable = RouteTable { case_insensitive: true, routes: &[
     Route { op: OpId(0), matcher: RouteMatch::Rest { method: "PUT", path: "/{scope+}/providers/Microsoft.Authorization/denyAssignments/{denyAssignmentId}", query: &[] } },
     Route { op: OpId(1), matcher: RouteMatch::Rest { method: "DELETE", path: "/{scope+}/providers/Microsoft.Authorization/denyAssignments/{denyAssignmentId}", query: &[] } },
     Route { op: OpId(2), matcher: RouteMatch::Rest { method: "GET", path: "/{scope+}/providers/Microsoft.Authorization/denyAssignments/{denyAssignmentId}", query: &[] } },
-    Route { op: OpId(3), matcher: RouteMatch::Rest { method: "GET", path: "/{denyAssignmentId}", query: &[] } },
-    Route { op: OpId(4), matcher: RouteMatch::Rest { method: "GET", path: "/subscriptions/{subscriptionId}/providers/Microsoft.Authorization/denyAssignments", query: &[] } },
-    Route { op: OpId(5), matcher: RouteMatch::Rest { method: "GET", path: "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{parentResourcePath}/{resourceType}/{resourceName}/providers/Microsoft.Authorization/denyAssignments", query: &[] } },
-    Route { op: OpId(6), matcher: RouteMatch::Rest { method: "GET", path: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Authorization/denyAssignments", query: &[] } },
-    Route { op: OpId(7), matcher: RouteMatch::Rest { method: "GET", path: "/{scope+}/providers/Microsoft.Authorization/denyAssignments", query: &[] } },
-    Route { op: OpId(8), matcher: RouteMatch::Rest { method: "GET", path: "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{parentResourcePath}/{resourceType}/{resourceName}/providers/Microsoft.Authorization/permissions", query: &[] } },
-    Route { op: OpId(9), matcher: RouteMatch::Rest { method: "GET", path: "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Authorization/permissions", query: &[] } },
-    Route { op: OpId(10), matcher: RouteMatch::Rest { method: "PUT", path: "/{scope+}/providers/Microsoft.Authorization/roleAssignments/{roleAssignmentName}", query: &[] } },
-    Route { op: OpId(11), matcher: RouteMatch::Rest { method: "PUT", path: "/{roleAssignmentId}", query: &[] } },
-    Route { op: OpId(12), matcher: RouteMatch::Rest { method: "DELETE", path: "/{scope+}/providers/Microsoft.Authorization/roleAssignments/{roleAssignmentName}", query: &[] } },
-    Route { op: OpId(13), matcher: RouteMatch::Rest { method: "DELETE", path: "/{roleAssignmentId}", query: &[] } },
-    Route { op: OpId(14), matcher: RouteMatch::Rest { method: "GET", path: "/{scope+}/providers/Microsoft.Authorization/roleAssignments/{roleAssignmentName}", query: &[] } },
-    Route { op: OpId(15), matcher: RouteMatch::Rest { method: "GET", path: "/{roleAssignmentId}", query: &[] } },
-    Route { op: OpId(16), matcher: RouteMatch::Rest { method: "GET", path: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}/providers/Microsoft.Authorization/roleAssignments", query: &[] } },
-    Route { op: OpId(17), matcher: RouteMatch::Rest { method: "GET", path: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Authorization/roleAssignments", query: &[] } },
-    Route { op: OpId(18), matcher: RouteMatch::Rest { method: "GET", path: "/{scope+}/providers/Microsoft.Authorization/roleAssignments", query: &[] } },
-    Route { op: OpId(19), matcher: RouteMatch::Rest { method: "GET", path: "/subscriptions/{subscriptionId}/providers/Microsoft.Authorization/roleAssignments", query: &[] } },
-    Route { op: OpId(20), matcher: RouteMatch::Rest { method: "PUT", path: "/{scope+}/providers/Microsoft.Authorization/roleDefinitions/{roleDefinitionId}", query: &[] } },
-    Route { op: OpId(21), matcher: RouteMatch::Rest { method: "DELETE", path: "/{scope+}/providers/Microsoft.Authorization/roleDefinitions/{roleDefinitionId}", query: &[] } },
-    Route { op: OpId(22), matcher: RouteMatch::Rest { method: "GET", path: "/{scope+}/providers/Microsoft.Authorization/roleDefinitions/{roleDefinitionId}", query: &[] } },
-    Route { op: OpId(23), matcher: RouteMatch::Rest { method: "GET", path: "/{roleId}", query: &["disambiguation_dummy"] } },
-    Route { op: OpId(24), matcher: RouteMatch::Rest { method: "GET", path: "/{scope+}/providers/Microsoft.Authorization/roleDefinitions", query: &[] } },
+    Route { op: OpId(3), matcher: RouteMatch::Rest { method: "GET", path: "/providers/Microsoft.Authorization/denyAssignments/{denyAssignmentId}", query: &[] } },
+    Route { op: OpId(4), matcher: RouteMatch::Rest { method: "GET", path: "/{denyAssignmentId}", query: &[] } },
+    Route { op: OpId(5), matcher: RouteMatch::Rest { method: "GET", path: "/subscriptions/{subscriptionId}/providers/Microsoft.Authorization/denyAssignments", query: &[] } },
+    Route { op: OpId(6), matcher: RouteMatch::Rest { method: "GET", path: "/providers/Microsoft.Authorization/denyAssignments", query: &[] } },
+    Route { op: OpId(7), matcher: RouteMatch::Rest { method: "GET", path: "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{parentResourcePath}/{resourceType}/{resourceName}/providers/Microsoft.Authorization/denyAssignments", query: &[] } },
+    Route { op: OpId(8), matcher: RouteMatch::Rest { method: "GET", path: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Authorization/denyAssignments", query: &[] } },
+    Route { op: OpId(9), matcher: RouteMatch::Rest { method: "GET", path: "/{scope+}/providers/Microsoft.Authorization/denyAssignments", query: &[] } },
+    Route { op: OpId(10), matcher: RouteMatch::Rest { method: "GET", path: "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{parentResourcePath}/{resourceType}/{resourceName}/providers/Microsoft.Authorization/permissions", query: &[] } },
+    Route { op: OpId(11), matcher: RouteMatch::Rest { method: "GET", path: "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Authorization/permissions", query: &[] } },
+    Route { op: OpId(12), matcher: RouteMatch::Rest { method: "PUT", path: "/{scope+}/providers/Microsoft.Authorization/roleAssignments/{roleAssignmentName}", query: &[] } },
+    Route { op: OpId(13), matcher: RouteMatch::Rest { method: "PUT", path: "/providers/Microsoft.Authorization/roleAssignments/{roleAssignmentName}", query: &[] } },
+    Route { op: OpId(14), matcher: RouteMatch::Rest { method: "PUT", path: "/{roleAssignmentId}", query: &[] } },
+    Route { op: OpId(15), matcher: RouteMatch::Rest { method: "DELETE", path: "/{scope+}/providers/Microsoft.Authorization/roleAssignments/{roleAssignmentName}", query: &[] } },
+    Route { op: OpId(16), matcher: RouteMatch::Rest { method: "DELETE", path: "/providers/Microsoft.Authorization/roleAssignments/{roleAssignmentName}", query: &[] } },
+    Route { op: OpId(17), matcher: RouteMatch::Rest { method: "DELETE", path: "/{roleAssignmentId}", query: &[] } },
+    Route { op: OpId(18), matcher: RouteMatch::Rest { method: "GET", path: "/{scope+}/providers/Microsoft.Authorization/roleAssignments/{roleAssignmentName}", query: &[] } },
+    Route { op: OpId(19), matcher: RouteMatch::Rest { method: "GET", path: "/providers/Microsoft.Authorization/roleAssignments/{roleAssignmentName}", query: &[] } },
+    Route { op: OpId(20), matcher: RouteMatch::Rest { method: "GET", path: "/{roleAssignmentId}", query: &[] } },
+    Route { op: OpId(21), matcher: RouteMatch::Rest { method: "GET", path: "/providers/Microsoft.Authorization/roleAssignments", query: &[] } },
+    Route { op: OpId(22), matcher: RouteMatch::Rest { method: "GET", path: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}/providers/Microsoft.Authorization/roleAssignments", query: &[] } },
+    Route { op: OpId(23), matcher: RouteMatch::Rest { method: "GET", path: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Authorization/roleAssignments", query: &[] } },
+    Route { op: OpId(24), matcher: RouteMatch::Rest { method: "GET", path: "/{scope+}/providers/Microsoft.Authorization/roleAssignments", query: &[] } },
+    Route { op: OpId(25), matcher: RouteMatch::Rest { method: "GET", path: "/subscriptions/{subscriptionId}/providers/Microsoft.Authorization/roleAssignments", query: &[] } },
+    Route { op: OpId(26), matcher: RouteMatch::Rest { method: "PUT", path: "/{scope+}/providers/Microsoft.Authorization/roleDefinitions/{roleDefinitionId}", query: &[] } },
+    Route { op: OpId(27), matcher: RouteMatch::Rest { method: "DELETE", path: "/{scope+}/providers/Microsoft.Authorization/roleDefinitions/{roleDefinitionId}", query: &[] } },
+    Route { op: OpId(28), matcher: RouteMatch::Rest { method: "GET", path: "/{scope+}/providers/Microsoft.Authorization/roleDefinitions/{roleDefinitionId}", query: &[] } },
+    Route { op: OpId(29), matcher: RouteMatch::Rest { method: "GET", path: "/providers/Microsoft.Authorization/roleDefinitions/{roleDefinitionId}", query: &[] } },
+    Route { op: OpId(30), matcher: RouteMatch::Rest { method: "GET", path: "/{roleId}", query: &["disambiguation_dummy"] } },
+    Route { op: OpId(31), matcher: RouteMatch::Rest { method: "GET", path: "/{scope+}/providers/Microsoft.Authorization/roleDefinitions", query: &[] } },
+    Route { op: OpId(32), matcher: RouteMatch::Rest { method: "GET", path: "/providers/Microsoft.Authorization/roleDefinitions", query: &[] } },
 ] };
 
 pub static CRUD_RESOURCES: [CrudResource; 0] = [];
