@@ -63,7 +63,7 @@ either refuses the request or says so below.
 - Key Protect import tokens (they need RSA unwrapping) and key version listing.
 - Container Registry image trust, deleted image restore and `private_only` access.
 - Resource Controller aliases, bindings and reclamations.
-- Cloud Internet Services beyond [decision 0077](0077-ibm-wave-7.md).
+- Cloud Internet Services beyond [decision 0077](0077-ibm-terraform-types.md).
 - VPC image export jobs, routing tables, file shares, VPN servers, bare metal and the other
   areas outside this wave's list.
 
