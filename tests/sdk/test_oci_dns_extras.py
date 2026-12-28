@@ -48,7 +48,7 @@ def test_domain_records_views_resolvers_and_steering(mcle, tmp_path):
 
     net = oci.core.VirtualNetworkClient(t.cfg, **kw)
     vcn = net.create_vcn(oci.core.models.CreateVcnDetails(compartment_id=COMP, cidr_block="10.0.0.0/16", display_name="n")).data
-    [resolver] = dns.list_resolvers(COMP).data
+    [resolver] = [r for r in dns.list_resolvers(COMP).data if r.attached_vcn_id == vcn.id]
     assert dns.get_resolver(resolver.id).data.attached_vcn_id == vcn.id
     dns.update_resolver(resolver.id, M.UpdateResolverDetails(attached_views=[M.AttachedViewDetails(view_id=view.id)]))
     assert dns.get_resolver(resolver.id).data.attached_views[0].view_id == view.id

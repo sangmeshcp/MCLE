@@ -242,6 +242,14 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
+            op: OpId(0),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/20181201/applications/{applicationId}/actions/changeCompartment",
+                query: &[],
+            },
+        },
+        Route {
             op: OpId(1),
             matcher: RouteMatch::Rest {
                 method: "POST",
