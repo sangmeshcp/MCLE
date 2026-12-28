@@ -15,8 +15,8 @@ pub trait Api: Send + Sync {
     async fn access_policy_assignment_create_update(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RedisCacheAccessPolicyAssignment>,
+    ) -> Result<RedisCacheAccessPolicyAssignment, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn access_policy_assignment_delete(
@@ -30,21 +30,21 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<RedisCacheAccessPolicyAssignment, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn access_policy_assignment_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<RedisCacheAccessPolicyAssignmentList, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn access_policy_create_update(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RedisCacheAccessPolicy>,
+    ) -> Result<RedisCacheAccessPolicy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn access_policy_delete(
@@ -58,14 +58,14 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<RedisCacheAccessPolicy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn access_policy_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<RedisCacheAccessPolicyList, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn async_operation_status_get(
@@ -324,7 +324,7 @@ pub async fn dispatch<A: Api + ?Sized>(
     }
     match op {
         super::op::ACCESS_POLICY_ASSIGNMENT_CREATE_UPDATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RedisCacheAccessPolicyAssignment = decode(&input.body)?;
             encode(
                 api.access_policy_assignment_create_update(ctx, Request { body, raw: input })
                     .await?,
@@ -352,7 +352,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ACCESS_POLICY_CREATE_UPDATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RedisCacheAccessPolicy = decode(&input.body)?;
             encode(
                 api.access_policy_create_update(ctx, Request { body, raw: input })
                     .await?,

@@ -2,6 +2,12 @@
 #![allow(clippy::all, non_camel_case_types, dead_code, unused_imports)]
 use serde::{Deserialize, Serialize};
 
+pub type AccessPolicyAssignmentProvisioningState = String;
+
+pub type AccessPolicyProvisioningState = String;
+
+pub type AccessPolicyType = String;
+
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct CheckNameAvailabilityParameters {
@@ -24,6 +30,62 @@ pub struct RedisAccessKeys {
     pub primary_key: Option<String>,
     #[serde(rename = "secondaryKey", skip_serializing_if = "Option::is_none")]
     pub secondary_key: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RedisCacheAccessPolicy {
+    #[serde(rename = "properties", skip_serializing_if = "Option::is_none")]
+    pub properties: Option<Box<RedisCacheAccessPolicyProperties>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RedisCacheAccessPolicyAssignment {
+    #[serde(rename = "properties", skip_serializing_if = "Option::is_none")]
+    pub properties: Option<Box<RedisCacheAccessPolicyAssignmentProperties>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RedisCacheAccessPolicyAssignmentList {
+    #[serde(rename = "nextLink", skip_serializing_if = "Option::is_none")]
+    pub next_link: Option<String>,
+    #[serde(rename = "value", skip_serializing_if = "Option::is_none")]
+    pub value: Option<Vec<RedisCacheAccessPolicyAssignment>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RedisCacheAccessPolicyAssignmentProperties {
+    #[serde(rename = "accessPolicyName", skip_serializing_if = "Option::is_none")]
+    pub access_policy_name: Option<String>,
+    #[serde(rename = "objectId", skip_serializing_if = "Option::is_none")]
+    pub object_id: Option<String>,
+    #[serde(rename = "objectIdAlias", skip_serializing_if = "Option::is_none")]
+    pub object_id_alias: Option<String>,
+    #[serde(rename = "provisioningState", skip_serializing_if = "Option::is_none")]
+    pub provisioning_state: Option<Box<AccessPolicyAssignmentProvisioningState>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RedisCacheAccessPolicyList {
+    #[serde(rename = "nextLink", skip_serializing_if = "Option::is_none")]
+    pub next_link: Option<String>,
+    #[serde(rename = "value", skip_serializing_if = "Option::is_none")]
+    pub value: Option<Vec<RedisCacheAccessPolicy>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RedisCacheAccessPolicyProperties {
+    #[serde(rename = "permissions", skip_serializing_if = "Option::is_none")]
+    pub permissions: Option<String>,
+    #[serde(rename = "provisioningState", skip_serializing_if = "Option::is_none")]
+    pub provisioning_state: Option<Box<AccessPolicyProvisioningState>>,
+    #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<Box<AccessPolicyType>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
