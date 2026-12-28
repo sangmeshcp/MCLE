@@ -74,3 +74,131 @@ level = "L2"
 [ops.update_resource_record]
 custom = true
 level = "L2"
+
+[ops.create_custom_resolver]
+custom = true
+level = "L2"
+
+[ops.list_custom_resolvers]
+custom = true
+level = "L2"
+
+[ops.get_custom_resolver]
+custom = true
+level = "L2"
+
+[ops.update_custom_resolver]
+custom = true
+level = "L2"
+
+[ops.delete_custom_resolver]
+custom = true
+level = "L2"
+
+[ops.create_forwarding_rule]
+custom = true
+level = "L2"
+
+[ops.list_forwarding_rules]
+custom = true
+level = "L2"
+
+[ops.get_forwarding_rule]
+custom = true
+level = "L2"
+
+[ops.update_forwarding_rule]
+custom = true
+level = "L2"
+
+[ops.delete_forwarding_rule]
+custom = true
+level = "L2"
+
+[ops.create_pool]
+custom = true
+level = "L2"
+
+[ops.list_pools]
+custom = true
+level = "L2"
+
+[ops.get_pool]
+custom = true
+level = "L2"
+
+[ops.update_pool]
+custom = true
+level = "L2"
+
+[ops.delete_pool]
+custom = true
+level = "L2"
+
+[ops.create_monitor]
+custom = true
+level = "L2"
+
+[ops.list_monitors]
+custom = true
+level = "L2"
+
+[ops.get_monitor]
+custom = true
+level = "L2"
+
+[ops.update_monitor]
+custom = true
+level = "L2"
+
+[ops.delete_monitor]
+custom = true
+level = "L2"
+
+[ops.create_load_balancer]
+custom = true
+level = "L2"
+
+[ops.list_load_balancers]
+custom = true
+level = "L2"
+
+[ops.get_load_balancer]
+custom = true
+level = "L2"
+
+[ops.update_load_balancer]
+custom = true
+level = "L2"
+
+[ops.delete_load_balancer]
+custom = true
+level = "L2"
+
+[ops.add_custom_resolver_location]
+custom = true
+level = "L2"
+
+[ops.update_custom_resolver_location]
+custom = true
+level = "L2"
+
+[ops.delete_custom_resolver_location]
+custom = true
+level = "L2"
+
+[ops.update_cr_locations_order]
+custom = true
+level = "L2"
+
+[ops.clear_custom_resolver_cache]
+custom = true
+level = "L2"
+
+[ops.list_clear_cache_actions]
+custom = true
+level = "L2"
+
+[ops.get_clear_cache_action]
+custom = true
+level = "L2"

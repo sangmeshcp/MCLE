@@ -73,6 +73,164 @@
     "operationId": "delete_permitted_network",
     "x-mcle-iam-action": "dns-svcs.permitted-networks.delete"
    }
+  },
+  "/v1/instances/{instance_id}/custom_resolvers": {
+   "post": {
+    "operationId": "create_custom_resolver",
+    "x-mcle-iam-action": "dns-svcs.custom-resolver.create"
+   },
+   "get": {
+    "operationId": "list_custom_resolvers",
+    "x-mcle-iam-action": "dns-svcs.custom-resolver.list"
+   }
+  },
+  "/v1/instances/{instance_id}/custom_resolvers/{resolver_id}": {
+   "get": {
+    "operationId": "get_custom_resolver",
+    "x-mcle-iam-action": "dns-svcs.custom-resolver.read"
+   },
+   "patch": {
+    "operationId": "update_custom_resolver",
+    "x-mcle-iam-action": "dns-svcs.custom-resolver.update"
+   },
+   "delete": {
+    "operationId": "delete_custom_resolver",
+    "x-mcle-iam-action": "dns-svcs.custom-resolver.delete"
+   }
+  },
+  "/v1/instances/{instance_id}/custom_resolvers/{resolver_id}/forwarding_rules": {
+   "post": {
+    "operationId": "create_forwarding_rule",
+    "x-mcle-iam-action": "dns-svcs.forwarding-rule.create"
+   },
+   "get": {
+    "operationId": "list_forwarding_rules",
+    "x-mcle-iam-action": "dns-svcs.forwarding-rule.list"
+   }
+  },
+  "/v1/instances/{instance_id}/custom_resolvers/{resolver_id}/forwarding_rules/{rule_id}": {
+   "get": {
+    "operationId": "get_forwarding_rule",
+    "x-mcle-iam-action": "dns-svcs.forwarding-rule.read"
+   },
+   "patch": {
+    "operationId": "update_forwarding_rule",
+    "x-mcle-iam-action": "dns-svcs.forwarding-rule.update"
+   },
+   "delete": {
+    "operationId": "delete_forwarding_rule",
+    "x-mcle-iam-action": "dns-svcs.forwarding-rule.delete"
+   }
+  },
+  "/v1/instances/{instance_id}/pools": {
+   "post": {
+    "operationId": "create_pool",
+    "x-mcle-iam-action": "dns-svcs.pool.create"
+   },
+   "get": {
+    "operationId": "list_pools",
+    "x-mcle-iam-action": "dns-svcs.pool.list"
+   }
+  },
+  "/v1/instances/{instance_id}/pools/{pool_id}": {
+   "get": {
+    "operationId": "get_pool",
+    "x-mcle-iam-action": "dns-svcs.pool.read"
+   },
+   "put": {
+    "operationId": "update_pool",
+    "x-mcle-iam-action": "dns-svcs.pool.update"
+   },
+   "delete": {
+    "operationId": "delete_pool",
+    "x-mcle-iam-action": "dns-svcs.pool.delete"
+   }
+  },
+  "/v1/instances/{instance_id}/monitors": {
+   "post": {
+    "operationId": "create_monitor",
+    "x-mcle-iam-action": "dns-svcs.monitor.create"
+   },
+   "get": {
+    "operationId": "list_monitors",
+    "x-mcle-iam-action": "dns-svcs.monitor.list"
+   }
+  },
+  "/v1/instances/{instance_id}/monitors/{monitor_id}": {
+   "get": {
+    "operationId": "get_monitor",
+    "x-mcle-iam-action": "dns-svcs.monitor.read"
+   },
+   "put": {
+    "operationId": "update_monitor",
+    "x-mcle-iam-action": "dns-svcs.monitor.update"
+   },
+   "delete": {
+    "operationId": "delete_monitor",
+    "x-mcle-iam-action": "dns-svcs.monitor.delete"
+   }
+  },
+  "/v1/instances/{instance_id}/dnszones/{dnszone_id}/load_balancers": {
+   "post": {
+    "operationId": "create_load_balancer",
+    "x-mcle-iam-action": "dns-svcs.glb.create"
+   },
+   "get": {
+    "operationId": "list_load_balancers",
+    "x-mcle-iam-action": "dns-svcs.glb.list"
+   }
+  },
+  "/v1/instances/{instance_id}/dnszones/{dnszone_id}/load_balancers/{lb_id}": {
+   "get": {
+    "operationId": "get_load_balancer",
+    "x-mcle-iam-action": "dns-svcs.glb.read"
+   },
+   "put": {
+    "operationId": "update_load_balancer",
+    "x-mcle-iam-action": "dns-svcs.glb.update"
+   },
+   "delete": {
+    "operationId": "delete_load_balancer",
+    "x-mcle-iam-action": "dns-svcs.glb.delete"
+   }
+  },
+  "/v1/instances/{instance_id}/custom_resolvers/{resolver_id}/locations": {
+   "post": {
+    "operationId": "add_custom_resolver_location",
+    "x-mcle-iam-action": "dns-svcs.custom-resolver.update"
+   }
+  },
+  "/v1/instances/{instance_id}/custom_resolvers/{resolver_id}/locations/{location_id}": {
+   "patch": {
+    "operationId": "update_custom_resolver_location",
+    "x-mcle-iam-action": "dns-svcs.custom-resolver.update"
+   },
+   "delete": {
+    "operationId": "delete_custom_resolver_location",
+    "x-mcle-iam-action": "dns-svcs.custom-resolver.update"
+   }
+  },
+  "/v1/instances/{instance_id}/custom_resolvers/{resolver_id}/locations_order": {
+   "put": {
+    "operationId": "update_cr_locations_order",
+    "x-mcle-iam-action": "dns-svcs.custom-resolver.update"
+   }
+  },
+  "/v1/instances/{instance_id}/custom_resolvers/{resolver_id}/clear_cache": {
+   "post": {
+    "operationId": "clear_custom_resolver_cache",
+    "x-mcle-iam-action": "dns-svcs.custom-resolver.update"
+   },
+   "get": {
+    "operationId": "list_clear_cache_actions",
+    "x-mcle-iam-action": "dns-svcs.custom-resolver.read"
+   }
+  },
+  "/v1/instances/{instance_id}/custom_resolvers/{resolver_id}/clear_cache/{action_id}": {
+   "get": {
+    "operationId": "get_clear_cache_action",
+    "x-mcle-iam-action": "dns-svcs.custom-resolver.read"
+   }
   }
  }
 }

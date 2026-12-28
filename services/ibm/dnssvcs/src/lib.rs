@@ -3,6 +3,8 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod resolvers;
+
 use mcle_cloud_ibm::access::not_found;
 use mcle_cloud_ibm::records::{self, conflict, Kind, Records};
 use mcle_engine_dns::{DnsEngine, RecordSet};
@@ -57,7 +59,7 @@ fn page(key: &str, items: Vec<Value>) -> OpOutput {
     let n = items.len();
     OpOutput::json(
         json!({key: items, "offset": 0, "limit": 200, "count": n, "total_count": n,
-        "first": {"href": ""}}),
+        "first": {"href": ""}, "last": {"href": ""}}),
     )
 }
 
@@ -278,6 +280,21 @@ impl DnsSvcs {
 
     fn handle(&self, r: &Req, op: &str) -> Result<OpOutput, CloudError> {
         match op {
+            o if o.ends_with("_pool")
+                || o.ends_with("_pools")
+                || o.ends_with("_monitor")
+                || o.ends_with("_monitors")
+                || o.contains("load_balancer") =>
+            {
+                self.balancing(r, op)
+            }
+            o if o.contains("resolver")
+                || o.contains("forwarding_rule")
+                || o.contains("cr_locations")
+                || o.contains("clear_cache") =>
+            {
+                self.resolvers(r, op)
+            }
             "list_dnszones" => {
                 let zs: Vec<Value> = self
                     .records

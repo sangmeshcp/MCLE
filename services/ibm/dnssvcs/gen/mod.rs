@@ -17,54 +17,150 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
 
 pub mod op {
     use mcle_sdk::OpId;
-    pub const CREATE_DNSZONE: OpId = OpId(0);
-    pub const CREATE_PERMITTED_NETWORK: OpId = OpId(1);
-    pub const CREATE_RESOURCE_RECORD: OpId = OpId(2);
-    pub const DELETE_DNSZONE: OpId = OpId(3);
-    pub const DELETE_PERMITTED_NETWORK: OpId = OpId(4);
-    pub const DELETE_RESOURCE_RECORD: OpId = OpId(5);
-    pub const GET_DNSZONE: OpId = OpId(6);
-    pub const GET_PERMITTED_NETWORK: OpId = OpId(7);
-    pub const GET_RESOURCE_RECORD: OpId = OpId(8);
-    pub const LIST_DNSZONES: OpId = OpId(9);
-    pub const LIST_PERMITTED_NETWORKS: OpId = OpId(10);
-    pub const LIST_RESOURCE_RECORDS: OpId = OpId(11);
-    pub const UPDATE_DNSZONE: OpId = OpId(12);
-    pub const UPDATE_RESOURCE_RECORD: OpId = OpId(13);
+    pub const ADD_CUSTOM_RESOLVER_LOCATION: OpId = OpId(0);
+    pub const CLEAR_CUSTOM_RESOLVER_CACHE: OpId = OpId(1);
+    pub const CREATE_CUSTOM_RESOLVER: OpId = OpId(2);
+    pub const CREATE_DNSZONE: OpId = OpId(3);
+    pub const CREATE_FORWARDING_RULE: OpId = OpId(4);
+    pub const CREATE_LOAD_BALANCER: OpId = OpId(5);
+    pub const CREATE_MONITOR: OpId = OpId(6);
+    pub const CREATE_PERMITTED_NETWORK: OpId = OpId(7);
+    pub const CREATE_POOL: OpId = OpId(8);
+    pub const CREATE_RESOURCE_RECORD: OpId = OpId(9);
+    pub const DELETE_CUSTOM_RESOLVER: OpId = OpId(10);
+    pub const DELETE_CUSTOM_RESOLVER_LOCATION: OpId = OpId(11);
+    pub const DELETE_DNSZONE: OpId = OpId(12);
+    pub const DELETE_FORWARDING_RULE: OpId = OpId(13);
+    pub const DELETE_LOAD_BALANCER: OpId = OpId(14);
+    pub const DELETE_MONITOR: OpId = OpId(15);
+    pub const DELETE_PERMITTED_NETWORK: OpId = OpId(16);
+    pub const DELETE_POOL: OpId = OpId(17);
+    pub const DELETE_RESOURCE_RECORD: OpId = OpId(18);
+    pub const GET_CLEAR_CACHE_ACTION: OpId = OpId(19);
+    pub const GET_CUSTOM_RESOLVER: OpId = OpId(20);
+    pub const GET_DNSZONE: OpId = OpId(21);
+    pub const GET_FORWARDING_RULE: OpId = OpId(22);
+    pub const GET_LOAD_BALANCER: OpId = OpId(23);
+    pub const GET_MONITOR: OpId = OpId(24);
+    pub const GET_PERMITTED_NETWORK: OpId = OpId(25);
+    pub const GET_POOL: OpId = OpId(26);
+    pub const GET_RESOURCE_RECORD: OpId = OpId(27);
+    pub const LIST_CLEAR_CACHE_ACTIONS: OpId = OpId(28);
+    pub const LIST_CUSTOM_RESOLVERS: OpId = OpId(29);
+    pub const LIST_DNSZONES: OpId = OpId(30);
+    pub const LIST_FORWARDING_RULES: OpId = OpId(31);
+    pub const LIST_LOAD_BALANCERS: OpId = OpId(32);
+    pub const LIST_MONITORS: OpId = OpId(33);
+    pub const LIST_PERMITTED_NETWORKS: OpId = OpId(34);
+    pub const LIST_POOLS: OpId = OpId(35);
+    pub const LIST_RESOURCE_RECORDS: OpId = OpId(36);
+    pub const UPDATE_CR_LOCATIONS_ORDER: OpId = OpId(37);
+    pub const UPDATE_CUSTOM_RESOLVER: OpId = OpId(38);
+    pub const UPDATE_CUSTOM_RESOLVER_LOCATION: OpId = OpId(39);
+    pub const UPDATE_DNSZONE: OpId = OpId(40);
+    pub const UPDATE_FORWARDING_RULE: OpId = OpId(41);
+    pub const UPDATE_LOAD_BALANCER: OpId = OpId(42);
+    pub const UPDATE_MONITOR: OpId = OpId(43);
+    pub const UPDATE_POOL: OpId = OpId(44);
+    pub const UPDATE_RESOURCE_RECORD: OpId = OpId(45);
 }
 
-pub static OPS: [OpMeta; 14] = [
+pub static OPS: [OpMeta; 46] = [
+    OpMeta { name: "add_custom_resolver_location", iam_action: IamAction("dns-svcs.custom-resolver.update"), resource: ResourceExtractor::Template("instances/{instance_id}/custom_resolvers/{resolver_id}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
+    OpMeta { name: "clear_custom_resolver_cache", iam_action: IamAction("dns-svcs.custom-resolver.update"), resource: ResourceExtractor::Template("instances/{instance_id}/custom_resolvers/{resolver_id}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
+    OpMeta { name: "create_custom_resolver", iam_action: IamAction("dns-svcs.custom-resolver.create"), resource: ResourceExtractor::Template("instances/{instance_id}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "create_dnszone", iam_action: IamAction("dns-svcs.zones.create"), resource: ResourceExtractor::Template("instances/{instance_id}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
+    OpMeta { name: "create_forwarding_rule", iam_action: IamAction("dns-svcs.forwarding-rule.create"), resource: ResourceExtractor::Template("instances/{instance_id}/custom_resolvers/{resolver_id}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
+    OpMeta { name: "create_load_balancer", iam_action: IamAction("dns-svcs.glb.create"), resource: ResourceExtractor::Template("instances/{instance_id}/dnszones/{dnszone_id}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
+    OpMeta { name: "create_monitor", iam_action: IamAction("dns-svcs.monitor.create"), resource: ResourceExtractor::Template("instances/{instance_id}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "create_permitted_network", iam_action: IamAction("dns-svcs.permitted-networks.create"), resource: ResourceExtractor::Template("instances/{instance_id}/dnszones/{dnszone_id}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
+    OpMeta { name: "create_pool", iam_action: IamAction("dns-svcs.pool.create"), resource: ResourceExtractor::Template("instances/{instance_id}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "create_resource_record", iam_action: IamAction("dns-svcs.resource-records.create"), resource: ResourceExtractor::Template("instances/{instance_id}/dnszones/{dnszone_id}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
+    OpMeta { name: "delete_custom_resolver", iam_action: IamAction("dns-svcs.custom-resolver.delete"), resource: ResourceExtractor::Template("instances/{instance_id}/custom_resolvers/{resolver_id}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
+    OpMeta { name: "delete_custom_resolver_location", iam_action: IamAction("dns-svcs.custom-resolver.update"), resource: ResourceExtractor::Template("instances/{instance_id}/custom_resolvers/{resolver_id}/locations/{location_id}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "delete_dnszone", iam_action: IamAction("dns-svcs.zones.delete"), resource: ResourceExtractor::Template("instances/{instance_id}/dnszones/{dnszone_id}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
+    OpMeta { name: "delete_forwarding_rule", iam_action: IamAction("dns-svcs.forwarding-rule.delete"), resource: ResourceExtractor::Template("instances/{instance_id}/custom_resolvers/{resolver_id}/forwarding_rules/{rule_id}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
+    OpMeta { name: "delete_load_balancer", iam_action: IamAction("dns-svcs.glb.delete"), resource: ResourceExtractor::Template("instances/{instance_id}/dnszones/{dnszone_id}/load_balancers/{lb_id}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
+    OpMeta { name: "delete_monitor", iam_action: IamAction("dns-svcs.monitor.delete"), resource: ResourceExtractor::Template("instances/{instance_id}/monitors/{monitor_id}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "delete_permitted_network", iam_action: IamAction("dns-svcs.permitted-networks.delete"), resource: ResourceExtractor::Template("instances/{instance_id}/dnszones/{dnszone_id}/permitted_networks/{permitted_network_id}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
+    OpMeta { name: "delete_pool", iam_action: IamAction("dns-svcs.pool.delete"), resource: ResourceExtractor::Template("instances/{instance_id}/pools/{pool_id}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "delete_resource_record", iam_action: IamAction("dns-svcs.resource-records.delete"), resource: ResourceExtractor::Template("instances/{instance_id}/dnszones/{dnszone_id}/resource_records/{record_id}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
+    OpMeta { name: "get_clear_cache_action", iam_action: IamAction("dns-svcs.custom-resolver.read"), resource: ResourceExtractor::Template("instances/{instance_id}/custom_resolvers/{resolver_id}/clear_cache/{action_id}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
+    OpMeta { name: "get_custom_resolver", iam_action: IamAction("dns-svcs.custom-resolver.read"), resource: ResourceExtractor::Template("instances/{instance_id}/custom_resolvers/{resolver_id}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "get_dnszone", iam_action: IamAction("dns-svcs.zones.read"), resource: ResourceExtractor::Template("instances/{instance_id}/dnszones/{dnszone_id}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
+    OpMeta { name: "get_forwarding_rule", iam_action: IamAction("dns-svcs.forwarding-rule.read"), resource: ResourceExtractor::Template("instances/{instance_id}/custom_resolvers/{resolver_id}/forwarding_rules/{rule_id}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
+    OpMeta { name: "get_load_balancer", iam_action: IamAction("dns-svcs.glb.read"), resource: ResourceExtractor::Template("instances/{instance_id}/dnszones/{dnszone_id}/load_balancers/{lb_id}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
+    OpMeta { name: "get_monitor", iam_action: IamAction("dns-svcs.monitor.read"), resource: ResourceExtractor::Template("instances/{instance_id}/monitors/{monitor_id}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "get_permitted_network", iam_action: IamAction("dns-svcs.permitted-networks.read"), resource: ResourceExtractor::Template("instances/{instance_id}/dnszones/{dnszone_id}/permitted_networks/{permitted_network_id}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
+    OpMeta { name: "get_pool", iam_action: IamAction("dns-svcs.pool.read"), resource: ResourceExtractor::Template("instances/{instance_id}/pools/{pool_id}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "get_resource_record", iam_action: IamAction("dns-svcs.resource-records.read"), resource: ResourceExtractor::Template("instances/{instance_id}/dnszones/{dnszone_id}/resource_records/{record_id}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
+    OpMeta { name: "list_clear_cache_actions", iam_action: IamAction("dns-svcs.custom-resolver.read"), resource: ResourceExtractor::Template("instances/{instance_id}/custom_resolvers/{resolver_id}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
+    OpMeta { name: "list_custom_resolvers", iam_action: IamAction("dns-svcs.custom-resolver.list"), resource: ResourceExtractor::Template("instances/{instance_id}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "list_dnszones", iam_action: IamAction("dns-svcs.zones.read"), resource: ResourceExtractor::Template("instances/{instance_id}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
+    OpMeta { name: "list_forwarding_rules", iam_action: IamAction("dns-svcs.forwarding-rule.list"), resource: ResourceExtractor::Template("instances/{instance_id}/custom_resolvers/{resolver_id}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
+    OpMeta { name: "list_load_balancers", iam_action: IamAction("dns-svcs.glb.list"), resource: ResourceExtractor::Template("instances/{instance_id}/dnszones/{dnszone_id}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
+    OpMeta { name: "list_monitors", iam_action: IamAction("dns-svcs.monitor.list"), resource: ResourceExtractor::Template("instances/{instance_id}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "list_permitted_networks", iam_action: IamAction("dns-svcs.permitted-networks.read"), resource: ResourceExtractor::Template("instances/{instance_id}/dnszones/{dnszone_id}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
+    OpMeta { name: "list_pools", iam_action: IamAction("dns-svcs.pool.list"), resource: ResourceExtractor::Template("instances/{instance_id}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "list_resource_records", iam_action: IamAction("dns-svcs.resource-records.read"), resource: ResourceExtractor::Template("instances/{instance_id}/dnszones/{dnszone_id}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
+    OpMeta { name: "update_cr_locations_order", iam_action: IamAction("dns-svcs.custom-resolver.update"), resource: ResourceExtractor::Template("instances/{instance_id}/custom_resolvers/{resolver_id}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
+    OpMeta { name: "update_custom_resolver", iam_action: IamAction("dns-svcs.custom-resolver.update"), resource: ResourceExtractor::Template("instances/{instance_id}/custom_resolvers/{resolver_id}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
+    OpMeta { name: "update_custom_resolver_location", iam_action: IamAction("dns-svcs.custom-resolver.update"), resource: ResourceExtractor::Template("instances/{instance_id}/custom_resolvers/{resolver_id}/locations/{location_id}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "update_dnszone", iam_action: IamAction("dns-svcs.zones.update"), resource: ResourceExtractor::Template("instances/{instance_id}/dnszones/{dnszone_id}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
+    OpMeta { name: "update_forwarding_rule", iam_action: IamAction("dns-svcs.forwarding-rule.update"), resource: ResourceExtractor::Template("instances/{instance_id}/custom_resolvers/{resolver_id}/forwarding_rules/{rule_id}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
+    OpMeta { name: "update_load_balancer", iam_action: IamAction("dns-svcs.glb.update"), resource: ResourceExtractor::Template("instances/{instance_id}/dnszones/{dnszone_id}/load_balancers/{lb_id}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
+    OpMeta { name: "update_monitor", iam_action: IamAction("dns-svcs.monitor.update"), resource: ResourceExtractor::Template("instances/{instance_id}/monitors/{monitor_id}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
+    OpMeta { name: "update_pool", iam_action: IamAction("dns-svcs.pool.update"), resource: ResourceExtractor::Template("instances/{instance_id}/pools/{pool_id}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "update_resource_record", iam_action: IamAction("dns-svcs.resource-records.update"), resource: ResourceExtractor::Template("instances/{instance_id}/dnszones/{dnszone_id}/resource_records/{record_id}"), level: FidelityLevel::L2, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::Natural, plane: Plane::Control, crud: None, permissions: &[] },
 ];
 
 pub static ROUTES: RouteTable = RouteTable { case_insensitive: false, routes: &[
-    Route { op: OpId(0), matcher: RouteMatch::Rest { method: "POST", path: "/v1/instances/{instance_id}/dnszones", query: &[] } },
-    Route { op: OpId(1), matcher: RouteMatch::Rest { method: "POST", path: "/v1/instances/{instance_id}/dnszones/{dnszone_id}/permitted_networks", query: &[] } },
-    Route { op: OpId(2), matcher: RouteMatch::Rest { method: "POST", path: "/v1/instances/{instance_id}/dnszones/{dnszone_id}/resource_records", query: &[] } },
-    Route { op: OpId(3), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/instances/{instance_id}/dnszones/{dnszone_id}", query: &[] } },
-    Route { op: OpId(4), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/instances/{instance_id}/dnszones/{dnszone_id}/permitted_networks/{permitted_network_id}", query: &[] } },
-    Route { op: OpId(5), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/instances/{instance_id}/dnszones/{dnszone_id}/resource_records/{record_id}", query: &[] } },
-    Route { op: OpId(6), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instances/{instance_id}/dnszones/{dnszone_id}", query: &[] } },
-    Route { op: OpId(7), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instances/{instance_id}/dnszones/{dnszone_id}/permitted_networks/{permitted_network_id}", query: &[] } },
-    Route { op: OpId(8), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instances/{instance_id}/dnszones/{dnszone_id}/resource_records/{record_id}", query: &[] } },
-    Route { op: OpId(9), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instances/{instance_id}/dnszones", query: &[] } },
-    Route { op: OpId(10), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instances/{instance_id}/dnszones/{dnszone_id}/permitted_networks", query: &[] } },
-    Route { op: OpId(11), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instances/{instance_id}/dnszones/{dnszone_id}/resource_records", query: &[] } },
-    Route { op: OpId(12), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/instances/{instance_id}/dnszones/{dnszone_id}", query: &[] } },
-    Route { op: OpId(13), matcher: RouteMatch::Rest { method: "PUT", path: "/v1/instances/{instance_id}/dnszones/{dnszone_id}/resource_records/{record_id}", query: &[] } },
+    Route { op: OpId(0), matcher: RouteMatch::Rest { method: "POST", path: "/v1/instances/{instance_id}/custom_resolvers/{resolver_id}/locations", query: &[] } },
+    Route { op: OpId(1), matcher: RouteMatch::Rest { method: "POST", path: "/v1/instances/{instance_id}/custom_resolvers/{resolver_id}/clear_cache", query: &[] } },
+    Route { op: OpId(2), matcher: RouteMatch::Rest { method: "POST", path: "/v1/instances/{instance_id}/custom_resolvers", query: &[] } },
+    Route { op: OpId(3), matcher: RouteMatch::Rest { method: "POST", path: "/v1/instances/{instance_id}/dnszones", query: &[] } },
+    Route { op: OpId(4), matcher: RouteMatch::Rest { method: "POST", path: "/v1/instances/{instance_id}/custom_resolvers/{resolver_id}/forwarding_rules", query: &[] } },
+    Route { op: OpId(5), matcher: RouteMatch::Rest { method: "POST", path: "/v1/instances/{instance_id}/dnszones/{dnszone_id}/load_balancers", query: &[] } },
+    Route { op: OpId(6), matcher: RouteMatch::Rest { method: "POST", path: "/v1/instances/{instance_id}/monitors", query: &[] } },
+    Route { op: OpId(7), matcher: RouteMatch::Rest { method: "POST", path: "/v1/instances/{instance_id}/dnszones/{dnszone_id}/permitted_networks", query: &[] } },
+    Route { op: OpId(8), matcher: RouteMatch::Rest { method: "POST", path: "/v1/instances/{instance_id}/pools", query: &[] } },
+    Route { op: OpId(9), matcher: RouteMatch::Rest { method: "POST", path: "/v1/instances/{instance_id}/dnszones/{dnszone_id}/resource_records", query: &[] } },
+    Route { op: OpId(10), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/instances/{instance_id}/custom_resolvers/{resolver_id}", query: &[] } },
+    Route { op: OpId(11), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/instances/{instance_id}/custom_resolvers/{resolver_id}/locations/{location_id}", query: &[] } },
+    Route { op: OpId(12), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/instances/{instance_id}/dnszones/{dnszone_id}", query: &[] } },
+    Route { op: OpId(13), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/instances/{instance_id}/custom_resolvers/{resolver_id}/forwarding_rules/{rule_id}", query: &[] } },
+    Route { op: OpId(14), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/instances/{instance_id}/dnszones/{dnszone_id}/load_balancers/{lb_id}", query: &[] } },
+    Route { op: OpId(15), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/instances/{instance_id}/monitors/{monitor_id}", query: &[] } },
+    Route { op: OpId(16), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/instances/{instance_id}/dnszones/{dnszone_id}/permitted_networks/{permitted_network_id}", query: &[] } },
+    Route { op: OpId(17), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/instances/{instance_id}/pools/{pool_id}", query: &[] } },
+    Route { op: OpId(18), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/instances/{instance_id}/dnszones/{dnszone_id}/resource_records/{record_id}", query: &[] } },
+    Route { op: OpId(19), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instances/{instance_id}/custom_resolvers/{resolver_id}/clear_cache/{action_id}", query: &[] } },
+    Route { op: OpId(20), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instances/{instance_id}/custom_resolvers/{resolver_id}", query: &[] } },
+    Route { op: OpId(21), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instances/{instance_id}/dnszones/{dnszone_id}", query: &[] } },
+    Route { op: OpId(22), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instances/{instance_id}/custom_resolvers/{resolver_id}/forwarding_rules/{rule_id}", query: &[] } },
+    Route { op: OpId(23), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instances/{instance_id}/dnszones/{dnszone_id}/load_balancers/{lb_id}", query: &[] } },
+    Route { op: OpId(24), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instances/{instance_id}/monitors/{monitor_id}", query: &[] } },
+    Route { op: OpId(25), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instances/{instance_id}/dnszones/{dnszone_id}/permitted_networks/{permitted_network_id}", query: &[] } },
+    Route { op: OpId(26), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instances/{instance_id}/pools/{pool_id}", query: &[] } },
+    Route { op: OpId(27), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instances/{instance_id}/dnszones/{dnszone_id}/resource_records/{record_id}", query: &[] } },
+    Route { op: OpId(28), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instances/{instance_id}/custom_resolvers/{resolver_id}/clear_cache", query: &[] } },
+    Route { op: OpId(29), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instances/{instance_id}/custom_resolvers", query: &[] } },
+    Route { op: OpId(30), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instances/{instance_id}/dnszones", query: &[] } },
+    Route { op: OpId(31), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instances/{instance_id}/custom_resolvers/{resolver_id}/forwarding_rules", query: &[] } },
+    Route { op: OpId(32), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instances/{instance_id}/dnszones/{dnszone_id}/load_balancers", query: &[] } },
+    Route { op: OpId(33), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instances/{instance_id}/monitors", query: &[] } },
+    Route { op: OpId(34), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instances/{instance_id}/dnszones/{dnszone_id}/permitted_networks", query: &[] } },
+    Route { op: OpId(35), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instances/{instance_id}/pools", query: &[] } },
+    Route { op: OpId(36), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instances/{instance_id}/dnszones/{dnszone_id}/resource_records", query: &[] } },
+    Route { op: OpId(37), matcher: RouteMatch::Rest { method: "PUT", path: "/v1/instances/{instance_id}/custom_resolvers/{resolver_id}/locations_order", query: &[] } },
+    Route { op: OpId(38), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/instances/{instance_id}/custom_resolvers/{resolver_id}", query: &[] } },
+    Route { op: OpId(39), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/instances/{instance_id}/custom_resolvers/{resolver_id}/locations/{location_id}", query: &[] } },
+    Route { op: OpId(40), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/instances/{instance_id}/dnszones/{dnszone_id}", query: &[] } },
+    Route { op: OpId(41), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/instances/{instance_id}/custom_resolvers/{resolver_id}/forwarding_rules/{rule_id}", query: &[] } },
+    Route { op: OpId(42), matcher: RouteMatch::Rest { method: "PUT", path: "/v1/instances/{instance_id}/dnszones/{dnszone_id}/load_balancers/{lb_id}", query: &[] } },
+    Route { op: OpId(43), matcher: RouteMatch::Rest { method: "PUT", path: "/v1/instances/{instance_id}/monitors/{monitor_id}", query: &[] } },
+    Route { op: OpId(44), matcher: RouteMatch::Rest { method: "PUT", path: "/v1/instances/{instance_id}/pools/{pool_id}", query: &[] } },
+    Route { op: OpId(45), matcher: RouteMatch::Rest { method: "PUT", path: "/v1/instances/{instance_id}/dnszones/{dnszone_id}/resource_records/{record_id}", query: &[] } },
 ] };
 
 pub static CRUD_RESOURCES: [CrudResource; 0] = [];
