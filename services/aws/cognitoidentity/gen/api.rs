@@ -22,8 +22,8 @@ pub trait Api: Send + Sync {
     async fn delete_identities(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteIdentitiesInput>,
+    ) -> Result<DeleteIdentitiesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_identity_pool(
@@ -36,8 +36,8 @@ pub trait Api: Send + Sync {
     async fn describe_identity(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeIdentityInput>,
+    ) -> Result<IdentityDescription, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_identity_pool(
@@ -71,29 +71,29 @@ pub trait Api: Send + Sync {
     async fn get_open_id_token(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetOpenIdTokenInput>,
+    ) -> Result<GetOpenIdTokenResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_open_id_token_for_developer_identity(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetOpenIdTokenForDeveloperIdentityInput>,
+    ) -> Result<GetOpenIdTokenForDeveloperIdentityResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_principal_tag_attribute_map(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetPrincipalTagAttributeMapInput>,
+    ) -> Result<GetPrincipalTagAttributeMapResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_identities(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListIdentitiesInput>,
+    ) -> Result<ListIdentitiesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_identity_pools(
@@ -106,22 +106,22 @@ pub trait Api: Send + Sync {
     async fn list_tags_for_resource(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListTagsForResourceInput>,
+    ) -> Result<ListTagsForResourceResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn lookup_developer_identity(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LookupDeveloperIdentityInput>,
+    ) -> Result<LookupDeveloperIdentityResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn merge_developer_identities(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<MergeDeveloperIdentitiesInput>,
+    ) -> Result<MergeDeveloperIdentitiesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn set_identity_pool_roles(
@@ -134,36 +134,36 @@ pub trait Api: Send + Sync {
     async fn set_principal_tag_attribute_map(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SetPrincipalTagAttributeMapInput>,
+    ) -> Result<SetPrincipalTagAttributeMapResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn tag_resource(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TagResourceInput>,
+    ) -> Result<TagResourceResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn unlink_developer_identity(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<UnlinkDeveloperIdentityInput>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn unlink_identity(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<UnlinkIdentityInput>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn untag_resource(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UntagResourceInput>,
+    ) -> Result<UntagResourceResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_identity_pool(
@@ -205,7 +205,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_IDENTITIES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteIdentitiesInput = decode(&input.body)?;
             encode(
                 api.delete_identities(ctx, Request { body, raw: input })
                     .await?,
@@ -219,7 +219,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_IDENTITY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeIdentityInput = decode(&input.body)?;
             encode(
                 api.describe_identity(ctx, Request { body, raw: input })
                     .await?,
@@ -251,28 +251,28 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_OPEN_ID_TOKEN => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetOpenIdTokenInput = decode(&input.body)?;
             encode(
                 api.get_open_id_token(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_OPEN_ID_TOKEN_FOR_DEVELOPER_IDENTITY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetOpenIdTokenForDeveloperIdentityInput = decode(&input.body)?;
             encode(
                 api.get_open_id_token_for_developer_identity(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_PRINCIPAL_TAG_ATTRIBUTE_MAP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetPrincipalTagAttributeMapInput = decode(&input.body)?;
             encode(
                 api.get_principal_tag_attribute_map(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::LIST_IDENTITIES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListIdentitiesInput = decode(&input.body)?;
             encode(
                 api.list_identities(ctx, Request { body, raw: input })
                     .await?,
@@ -286,21 +286,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_TAGS_FOR_RESOURCE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListTagsForResourceInput = decode(&input.body)?;
             encode(
                 api.list_tags_for_resource(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::LOOKUP_DEVELOPER_IDENTITY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LookupDeveloperIdentityInput = decode(&input.body)?;
             encode(
                 api.lookup_developer_identity(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::MERGE_DEVELOPER_IDENTITIES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: MergeDeveloperIdentitiesInput = decode(&input.body)?;
             encode(
                 api.merge_developer_identities(ctx, Request { body, raw: input })
                     .await?,
@@ -314,32 +314,32 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::SET_PRINCIPAL_TAG_ATTRIBUTE_MAP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SetPrincipalTagAttributeMapInput = decode(&input.body)?;
             encode(
                 api.set_principal_tag_attribute_map(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::TAG_RESOURCE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TagResourceInput = decode(&input.body)?;
             encode(api.tag_resource(ctx, Request { body, raw: input }).await?)
         }
         super::op::UNLINK_DEVELOPER_IDENTITY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UnlinkDeveloperIdentityInput = decode(&input.body)?;
             encode(
                 api.unlink_developer_identity(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::UNLINK_IDENTITY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UnlinkIdentityInput = decode(&input.body)?;
             encode(
                 api.unlink_identity(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::UNTAG_RESOURCE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UntagResourceInput = decode(&input.body)?;
             encode(
                 api.untag_resource(ctx, Request { body, raw: input })
                     .await?,

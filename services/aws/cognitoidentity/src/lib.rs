@@ -6,6 +6,9 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod developer;
+mod roles;
+
 use mcle_cloud_aws::{authz::evaluate_documents, sessions};
 use mcle_engine_crud::CrudEngine;
 use mcle_engine_directory::{signer_name, Directory};
@@ -15,7 +18,7 @@ use mcle_sdk::{
 };
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Map, Value};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Arc;
 
 const POOLS: &str = "cognito-identity-pools";
@@ -29,6 +32,10 @@ const POOL_MEMBERS: &[&str] = &[
     "AllowClassicFlow",
     "CognitoIdentityProviders",
     "IdentityPoolTags",
+    "DeveloperProviderName",
+    "OpenIdConnectProviderARNs",
+    "SamlProviderARNs",
+    "SupportedLoginProviders",
 ];
 
 pub struct Identities {
@@ -53,6 +60,10 @@ struct Pool {
     region: String,
     body: Value,
     roles: Value,
+    #[serde(default)]
+    role_mappings: Value,
+    #[serde(default)]
+    principal_tags: Value,
 }
 
 #[derive(Clone, Serialize, Deserialize)]
@@ -61,6 +72,17 @@ struct Identity {
     /// Login provider to the subject it vouched for.
     logins: BTreeMap<String, String>,
     created: i64,
+    #[serde(default)]
+    modified: i64,
+    /// Developer user ids linked to the identity.
+    #[serde(default)]
+    developer: BTreeSet<String>,
+}
+
+/// A login a token proved.
+struct Login {
+    subject: String,
+    claims: Value,
 }
 
 fn fail(code: &str, message: impl Into<String>) -> CloudError {
@@ -116,9 +138,6 @@ fn check(body: &Value) -> Result<()> {
     if !body["AllowUnauthenticatedIdentities"].is_boolean() {
         return Err(invalid("AllowUnauthenticatedIdentities is required"));
     }
-    if body["AllowClassicFlow"] == true {
-        return Err(invalid("MCLE does not support the classic flow"));
-    }
     for p in body["CognitoIdentityProviders"]
         .as_array()
         .into_iter()
@@ -157,22 +176,31 @@ impl Identities {
         self.pools().put(&ctx.sandbox, id, pool)
     }
 
-    /// The provider and subject of each entry of `Logins`: an ID token of a user pool the
-    /// identity pool trusts, issued to one of its clients.
+    /// What each entry of `Logins` proves: an ID token of a user pool the identity pool
+    /// trusts, or a token this pool issued to a developer identity.
     fn logins(
         &self,
         ctx: &RequestContext,
+        pool_id: &str,
         pool: &Pool,
         logins: &Value,
-    ) -> Result<BTreeMap<String, String>> {
+    ) -> Result<BTreeMap<String, Login>> {
         let refused = || not_authorized("Invalid login token.");
         let mut out = BTreeMap::new();
         for (provider, token) in logins.as_object().unwrap_or(&Map::new()) {
+            if provider == FEDERATED {
+                let claims = self.own_token(ctx, pool_id, token.as_str().unwrap_or_default())?;
+                let subject = claims["sub"].as_str().ok_or_else(refused)?.to_string();
+                out.insert(provider.clone(), Login { subject, claims });
+                continue;
+            }
             let user_pool = provider
                 .strip_prefix("cognito-idp.")
                 .and_then(|p| p.split_once(".amazonaws.com/"))
                 .map(|(_, id)| id)
-                .ok_or_else(|| invalid("MCLE accepts only Cognito user pool logins"))?;
+                .ok_or_else(|| {
+                    invalid("MCLE accepts only Cognito user pool and developer logins")
+                })?;
             self.dir
                 .pool(&ctx.sandbox, user_pool)
                 .map_err(|_| refused())?;
@@ -193,12 +221,49 @@ impl Identities {
             if claims["exp"].as_i64().is_none_or(|e| e <= self.dir.now()) {
                 return Err(not_authorized("Invalid login token. Token expired."));
             }
-            out.insert(
-                provider.clone(),
-                claims["sub"].as_str().ok_or_else(refused)?.to_string(),
-            );
+            let subject = claims["sub"].as_str().ok_or_else(refused)?.to_string();
+            out.insert(provider.clone(), Login { subject, claims });
         }
         Ok(out)
+    }
+
+    /// Checks that the caller's logins are the identity's, linking them to a guest.
+    fn prove(
+        &self,
+        ctx: &RequestContext,
+        id: &str,
+        identity: &mut Identity,
+        pool: &Pool,
+        given: &Value,
+    ) -> Result<BTreeMap<String, Login>> {
+        let mut logins = self.logins(ctx, &identity.pool, pool, given)?;
+        let forbidden = || not_authorized(&format!("Access to Identity '{id}' is forbidden."));
+        // A developer's token names the identity it was issued for.
+        if let Some(own) = logins.remove(FEDERATED) {
+            if own.subject != id || !logins.is_empty() {
+                return Err(forbidden());
+            }
+            return Ok(logins);
+        }
+        if !identity.authenticated() {
+            if !logins.is_empty() {
+                identity.logins = logins
+                    .iter()
+                    .map(|(p, l)| (p.clone(), l.subject.clone()))
+                    .collect();
+                identity.modified = self.dir.now();
+                self.identities().put(&ctx.sandbox, id, identity)?;
+            } else if pool.body["AllowUnauthenticatedIdentities"] != true {
+                return Err(forbidden());
+            }
+        } else if logins.is_empty()
+            || logins
+                .iter()
+                .any(|(p, l)| identity.logins.get(p) != Some(&l.subject))
+        {
+            return Err(forbidden());
+        }
+        Ok(logins)
     }
 
     fn new_identity(
@@ -213,6 +278,8 @@ impl Identities {
             pool: pool_id.to_string(),
             logins,
             created: self.dir.now(),
+            modified: self.dir.now(),
+            developer: BTreeSet::new(),
         };
         self.identities().put(&ctx.sandbox, &id, &identity)?;
         self.dir.register(&ctx.sandbox, &id);
@@ -222,7 +289,14 @@ impl Identities {
     fn get_id(&self, ctx: &RequestContext, body: &Value) -> Result<Value> {
         let pool_id = required(body, "IdentityPoolId")?;
         let pool = self.pool(ctx, pool_id)?;
-        let logins = self.logins(ctx, &pool, &body["Logins"])?;
+        let logins: BTreeMap<String, String> = self
+            .logins(ctx, pool_id, &pool, &body["Logins"])?
+            .into_iter()
+            .map(|(p, l)| (p, l.subject))
+            .collect();
+        if logins.contains_key(FEDERATED) {
+            return Err(not_authorized("Invalid login token."));
+        }
         if logins.is_empty() && pool.body["AllowUnauthenticatedIdentities"] != true {
             return Err(not_authorized(
                 "Unauthenticated access is not supported for this identity pool.",
@@ -294,9 +368,6 @@ impl Identities {
     }
 
     fn credentials(&self, ctx: &RequestContext, body: &Value) -> Result<Value> {
-        if !body["CustomRoleArn"].is_null() {
-            return Err(invalid("MCLE does not support CustomRoleArn"));
-        }
         let id = required(body, "IdentityId")?;
         let unknown = || {
             fail(
@@ -312,28 +383,22 @@ impl Identities {
             .pools()
             .get(&ctx.sandbox, &identity.pool)
             .ok_or_else(unknown)?;
-        let logins = self.logins(ctx, &pool, &body["Logins"])?;
-        let forbidden = || not_authorized(&format!("Access to Identity '{id}' is forbidden."));
-        if identity.logins.is_empty() {
-            if !logins.is_empty() {
-                identity.logins = logins;
-                self.identities().put(&ctx.sandbox, id, &identity)?;
-            } else if pool.body["AllowUnauthenticatedIdentities"] != true {
-                return Err(forbidden());
-            }
-        } else if logins.is_empty()
-            || logins
-                .iter()
-                .any(|(p, s)| identity.logins.get(p) != Some(s))
-        {
-            return Err(forbidden());
-        }
-        let kind = if identity.logins.is_empty() {
-            "unauthenticated"
-        } else {
+        let logins = self.prove(ctx, id, &mut identity, &pool, &body["Logins"])?;
+        let kind = if identity.authenticated() {
             "authenticated"
+        } else {
+            "unauthenticated"
         };
-        let role = pool.roles[kind]
+        let custom = body["CustomRoleArn"].as_str();
+        let chosen = if identity.authenticated() {
+            let all: Vec<_> = logins.iter().collect();
+            roles::authenticated_role(&pool, &all, custom)?
+        } else if custom.is_some() {
+            return Err(invalid("CustomRoleArn needs a role mapping"));
+        } else {
+            pool.roles[kind].clone()
+        };
+        let role = chosen
             .as_str()
             .filter(|r| self.trusted(ctx, &pool, &identity.pool, r, kind))
             .ok_or_else(|| {
@@ -394,6 +459,8 @@ impl ServiceFacade for Identities {
                     region,
                     body,
                     roles: json!({}),
+                    role_mappings: Value::Null,
+                    principal_tags: Value::Null,
                 };
                 self.save(ctx, &id, &pool)?;
                 self.dir.register(&ctx.sandbox, &id);
@@ -455,9 +522,7 @@ impl ServiceFacade for Identities {
                 out
             }
             SET_IDENTITY_POOL_ROLES => {
-                if b["RoleMappings"].as_object().is_some_and(|m| !m.is_empty()) {
-                    return Err(invalid("MCLE does not support RoleMappings"));
-                }
+                roles::check(&b["RoleMappings"])?;
                 let id = required(b, "IdentityPoolId")?;
                 let mut pool = self.pool(ctx, id)?;
                 let roles = b["Roles"]
@@ -469,15 +534,35 @@ impl ServiceFacade for Identities {
                     return Err(invalid("Invalid Roles"));
                 }
                 pool.roles = json!(roles);
+                pool.role_mappings = b["RoleMappings"].clone();
                 self.save(ctx, id, &pool)?;
                 json!({})
             }
             GET_IDENTITY_POOL_ROLES => {
                 let id = required(b, "IdentityPoolId")?;
-                json!({"IdentityPoolId": id, "Roles": self.pool(ctx, id)?.roles})
+                let pool = self.pool(ctx, id)?;
+                let mut out = json!({"IdentityPoolId": id, "Roles": pool.roles});
+                if !pool.role_mappings.is_null() {
+                    out["RoleMappings"] = pool.role_mappings;
+                }
+                out
             }
             GET_ID => self.get_id(ctx, b)?,
             GET_CREDENTIALS_FOR_IDENTITY => self.credentials(ctx, b)?,
+            GET_OPEN_ID_TOKEN => self.open_id_token(ctx, b)?,
+            GET_OPEN_ID_TOKEN_FOR_DEVELOPER_IDENTITY => self.developer_token(ctx, b)?,
+            LOOKUP_DEVELOPER_IDENTITY => self.lookup_developer(ctx, b)?,
+            MERGE_DEVELOPER_IDENTITIES => self.merge_developer(ctx, b)?,
+            UNLINK_DEVELOPER_IDENTITY => self.unlink_developer(ctx, b)?,
+            UNLINK_IDENTITY => self.unlink(ctx, b)?,
+            DESCRIBE_IDENTITY => self.describe_identity(ctx, b)?,
+            LIST_IDENTITIES => self.list_identities(ctx, b)?,
+            DELETE_IDENTITIES => self.delete_identities(ctx, b)?,
+            TAG_RESOURCE => self.tags(ctx, b, "TagResource")?,
+            UNTAG_RESOURCE => self.tags(ctx, b, "UntagResource")?,
+            LIST_TAGS_FOR_RESOURCE => self.tags(ctx, b, "ListTagsForResource")?,
+            GET_PRINCIPAL_TAG_ATTRIBUTE_MAP => self.principal_tags(ctx, b, false)?,
+            SET_PRINCIPAL_TAG_ATTRIBUTE_MAP => self.principal_tags(ctx, b, true)?,
             _ => return Err(CloudError::not_implemented(&ctx.service, &ctx.op)),
         };
         Ok(OpOutput::json(out))

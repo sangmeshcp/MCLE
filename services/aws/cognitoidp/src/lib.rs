@@ -4,6 +4,8 @@
 pub mod gen;
 
 mod auth;
+mod extras;
+mod federation;
 mod oauth;
 mod pools;
 mod srp;
@@ -267,6 +269,32 @@ impl ServiceFacade for Cognito {
             ASSOCIATE_SOFTWARE_TOKEN => self.associate_totp(ctx, b)?,
             VERIFY_SOFTWARE_TOKEN => self.verify_totp(ctx, b)?,
             SET_USER_MFA_PREFERENCE => self.mfa_preference(ctx, b)?,
+
+            ADD_CUSTOM_ATTRIBUTES => self.add_custom_attributes(ctx, b)?,
+            CONFIRM_DEVICE => self.device_op(ctx, b, false, "ConfirmDevice")?,
+            GET_DEVICE => self.device_op(ctx, b, false, "GetDevice")?,
+            LIST_DEVICES => self.device_op(ctx, b, false, "ListDevices")?,
+            FORGET_DEVICE => self.device_op(ctx, b, false, "ForgetDevice")?,
+            UPDATE_DEVICE_STATUS => self.device_op(ctx, b, false, "UpdateDeviceStatus")?,
+            ADMIN_GET_DEVICE => self.device_op(ctx, b, true, "GetDevice")?,
+            ADMIN_LIST_DEVICES => self.device_op(ctx, b, true, "ListDevices")?,
+            ADMIN_FORGET_DEVICE => self.device_op(ctx, b, true, "ForgetDevice")?,
+            ADMIN_UPDATE_DEVICE_STATUS => self.device_op(ctx, b, true, "UpdateDeviceStatus")?,
+            CREATE_IDENTITY_PROVIDER => self.put_provider(ctx, b, false)?,
+            UPDATE_IDENTITY_PROVIDER => self.put_provider(ctx, b, true)?,
+            DESCRIBE_IDENTITY_PROVIDER => self.describe_provider(ctx, b)?,
+            DELETE_IDENTITY_PROVIDER => self.delete_provider(ctx, b)?,
+            LIST_IDENTITY_PROVIDERS => self.list_providers(ctx, b)?,
+            GET_IDENTITY_PROVIDER_BY_IDENTIFIER => self.provider_by_identifier(ctx, b)?,
+            ADMIN_LINK_PROVIDER_FOR_USER => self.link_provider(ctx, b, true)?,
+            ADMIN_DISABLE_PROVIDER_FOR_USER => self.link_provider(ctx, b, false)?,
+            SET_UI_CUSTOMIZATION => self.set_ui(ctx, b)?,
+            GET_UI_CUSTOMIZATION => self.get_ui(ctx, b)?,
+            TAG_RESOURCE => self.tags(ctx, b, "TagResource")?,
+            UNTAG_RESOURCE => self.tags(ctx, b, "UntagResource")?,
+            LIST_TAGS_FOR_RESOURCE => self.tags(ctx, b, "ListTagsForResource")?,
+            GET_USER_ATTRIBUTE_VERIFICATION_CODE => self.attribute_code(ctx, b).await?,
+            VERIFY_USER_ATTRIBUTE => self.verify_attribute(ctx, b)?,
             _ => return Err(CloudError::not_implemented(&ctx.service, &ctx.op)),
         };
         Ok(OpOutput::json(match out {

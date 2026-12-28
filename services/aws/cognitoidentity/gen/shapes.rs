@@ -69,9 +69,36 @@ pub struct Credentials {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DeleteIdentitiesInput {
+    #[serde(
+        rename = "IdentityIdsToDelete",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub identity_ids_to_delete: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteIdentitiesResponse {
+    #[serde(
+        rename = "UnprocessedIdentityIds",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub unprocessed_identity_ids: Option<Vec<UnprocessedIdentityId>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DeleteIdentityPoolInput {
     #[serde(rename = "IdentityPoolId", skip_serializing_if = "Option::is_none")]
     pub identity_pool_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeIdentityInput {
+    #[serde(rename = "IdentityId", skip_serializing_if = "Option::is_none")]
+    pub identity_id: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -139,6 +166,89 @@ pub struct GetIdentityPoolRolesResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct GetOpenIdTokenForDeveloperIdentityInput {
+    #[serde(rename = "IdentityId", skip_serializing_if = "Option::is_none")]
+    pub identity_id: Option<String>,
+    #[serde(rename = "IdentityPoolId", skip_serializing_if = "Option::is_none")]
+    pub identity_pool_id: Option<String>,
+    #[serde(rename = "Logins", skip_serializing_if = "Option::is_none")]
+    pub logins: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "PrincipalTags", skip_serializing_if = "Option::is_none")]
+    pub principal_tags: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "TokenDuration", skip_serializing_if = "Option::is_none")]
+    pub token_duration: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetOpenIdTokenForDeveloperIdentityResponse {
+    #[serde(rename = "IdentityId", skip_serializing_if = "Option::is_none")]
+    pub identity_id: Option<String>,
+    #[serde(rename = "Token", skip_serializing_if = "Option::is_none")]
+    pub token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetOpenIdTokenInput {
+    #[serde(rename = "IdentityId", skip_serializing_if = "Option::is_none")]
+    pub identity_id: Option<String>,
+    #[serde(rename = "Logins", skip_serializing_if = "Option::is_none")]
+    pub logins: Option<std::collections::BTreeMap<String, String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetOpenIdTokenResponse {
+    #[serde(rename = "IdentityId", skip_serializing_if = "Option::is_none")]
+    pub identity_id: Option<String>,
+    #[serde(rename = "Token", skip_serializing_if = "Option::is_none")]
+    pub token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetPrincipalTagAttributeMapInput {
+    #[serde(rename = "IdentityPoolId", skip_serializing_if = "Option::is_none")]
+    pub identity_pool_id: Option<String>,
+    #[serde(
+        rename = "IdentityProviderName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub identity_provider_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetPrincipalTagAttributeMapResponse {
+    #[serde(rename = "IdentityPoolId", skip_serializing_if = "Option::is_none")]
+    pub identity_pool_id: Option<String>,
+    #[serde(
+        rename = "IdentityProviderName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub identity_provider_name: Option<String>,
+    #[serde(rename = "PrincipalTags", skip_serializing_if = "Option::is_none")]
+    pub principal_tags: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "UseDefaults", skip_serializing_if = "Option::is_none")]
+    pub use_defaults: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct IdentityDescription {
+    #[serde(rename = "CreationDate", skip_serializing_if = "Option::is_none")]
+    pub creation_date: Option<serde_json::Value>,
+    #[serde(rename = "IdentityId", skip_serializing_if = "Option::is_none")]
+    pub identity_id: Option<String>,
+    #[serde(rename = "LastModifiedDate", skip_serializing_if = "Option::is_none")]
+    pub last_modified_date: Option<serde_json::Value>,
+    #[serde(rename = "Logins", skip_serializing_if = "Option::is_none")]
+    pub logins: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct IdentityPool {
     #[serde(rename = "AllowClassicFlow", skip_serializing_if = "Option::is_none")]
     pub allow_classic_flow: Option<bool>,
@@ -188,6 +298,30 @@ pub struct IdentityPoolShortDescription {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ListIdentitiesInput {
+    #[serde(rename = "HideDisabled", skip_serializing_if = "Option::is_none")]
+    pub hide_disabled: Option<bool>,
+    #[serde(rename = "IdentityPoolId", skip_serializing_if = "Option::is_none")]
+    pub identity_pool_id: Option<String>,
+    #[serde(rename = "MaxResults", skip_serializing_if = "Option::is_none")]
+    pub max_results: Option<i64>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListIdentitiesResponse {
+    #[serde(rename = "Identities", skip_serializing_if = "Option::is_none")]
+    pub identities: Option<Vec<IdentityDescription>>,
+    #[serde(rename = "IdentityPoolId", skip_serializing_if = "Option::is_none")]
+    pub identity_pool_id: Option<String>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ListIdentityPoolsInput {
     #[serde(rename = "MaxResults", skip_serializing_if = "Option::is_none")]
     pub max_results: Option<i64>,
@@ -206,6 +340,52 @@ pub struct ListIdentityPoolsResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ListTagsForResourceInput {
+    #[serde(rename = "ResourceArn", skip_serializing_if = "Option::is_none")]
+    pub resource_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListTagsForResourceResponse {
+    #[serde(rename = "Tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<std::collections::BTreeMap<String, String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct LookupDeveloperIdentityInput {
+    #[serde(
+        rename = "DeveloperUserIdentifier",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub developer_user_identifier: Option<String>,
+    #[serde(rename = "IdentityId", skip_serializing_if = "Option::is_none")]
+    pub identity_id: Option<String>,
+    #[serde(rename = "IdentityPoolId", skip_serializing_if = "Option::is_none")]
+    pub identity_pool_id: Option<String>,
+    #[serde(rename = "MaxResults", skip_serializing_if = "Option::is_none")]
+    pub max_results: Option<i64>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct LookupDeveloperIdentityResponse {
+    #[serde(
+        rename = "DeveloperUserIdentifierList",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub developer_user_identifier_list: Option<Vec<String>>,
+    #[serde(rename = "IdentityId", skip_serializing_if = "Option::is_none")]
+    pub identity_id: Option<String>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct MappingRule {
     #[serde(rename = "Claim", skip_serializing_if = "Option::is_none")]
     pub claim: Option<String>,
@@ -215,6 +395,35 @@ pub struct MappingRule {
     pub role_arn: Option<String>,
     #[serde(rename = "Value", skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MergeDeveloperIdentitiesInput {
+    #[serde(
+        rename = "DestinationUserIdentifier",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub destination_user_identifier: Option<String>,
+    #[serde(
+        rename = "DeveloperProviderName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub developer_provider_name: Option<String>,
+    #[serde(rename = "IdentityPoolId", skip_serializing_if = "Option::is_none")]
+    pub identity_pool_id: Option<String>,
+    #[serde(
+        rename = "SourceUserIdentifier",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub source_user_identifier: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MergeDeveloperIdentitiesResponse {
+    #[serde(rename = "IdentityId", skip_serializing_if = "Option::is_none")]
+    pub identity_id: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -248,3 +457,100 @@ pub struct SetIdentityPoolRolesInput {
     #[serde(rename = "Roles", skip_serializing_if = "Option::is_none")]
     pub roles: Option<std::collections::BTreeMap<String, String>>,
 }
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SetPrincipalTagAttributeMapInput {
+    #[serde(rename = "IdentityPoolId", skip_serializing_if = "Option::is_none")]
+    pub identity_pool_id: Option<String>,
+    #[serde(
+        rename = "IdentityProviderName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub identity_provider_name: Option<String>,
+    #[serde(rename = "PrincipalTags", skip_serializing_if = "Option::is_none")]
+    pub principal_tags: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "UseDefaults", skip_serializing_if = "Option::is_none")]
+    pub use_defaults: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SetPrincipalTagAttributeMapResponse {
+    #[serde(rename = "IdentityPoolId", skip_serializing_if = "Option::is_none")]
+    pub identity_pool_id: Option<String>,
+    #[serde(
+        rename = "IdentityProviderName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub identity_provider_name: Option<String>,
+    #[serde(rename = "PrincipalTags", skip_serializing_if = "Option::is_none")]
+    pub principal_tags: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "UseDefaults", skip_serializing_if = "Option::is_none")]
+    pub use_defaults: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct TagResourceInput {
+    #[serde(rename = "ResourceArn", skip_serializing_if = "Option::is_none")]
+    pub resource_arn: Option<String>,
+    #[serde(rename = "Tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<std::collections::BTreeMap<String, String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct TagResourceResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UnlinkDeveloperIdentityInput {
+    #[serde(
+        rename = "DeveloperProviderName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub developer_provider_name: Option<String>,
+    #[serde(
+        rename = "DeveloperUserIdentifier",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub developer_user_identifier: Option<String>,
+    #[serde(rename = "IdentityId", skip_serializing_if = "Option::is_none")]
+    pub identity_id: Option<String>,
+    #[serde(rename = "IdentityPoolId", skip_serializing_if = "Option::is_none")]
+    pub identity_pool_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UnlinkIdentityInput {
+    #[serde(rename = "IdentityId", skip_serializing_if = "Option::is_none")]
+    pub identity_id: Option<String>,
+    #[serde(rename = "Logins", skip_serializing_if = "Option::is_none")]
+    pub logins: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "LoginsToRemove", skip_serializing_if = "Option::is_none")]
+    pub logins_to_remove: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UnprocessedIdentityId {
+    #[serde(rename = "ErrorCode", skip_serializing_if = "Option::is_none")]
+    pub error_code: Option<String>,
+    #[serde(rename = "IdentityId", skip_serializing_if = "Option::is_none")]
+    pub identity_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UntagResourceInput {
+    #[serde(rename = "ResourceArn", skip_serializing_if = "Option::is_none")]
+    pub resource_arn: Option<String>,
+    #[serde(rename = "TagKeys", skip_serializing_if = "Option::is_none")]
+    pub tag_keys: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UntagResourceResponse {}
