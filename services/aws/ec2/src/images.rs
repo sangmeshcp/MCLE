@@ -246,7 +246,8 @@ impl Ec2 {
 
     fn register_image(&self, ctx: &RequestContext, input: &OpInput) -> Result<String, CloudError> {
         let b = &input.body;
-        if !b["ImageLocation"].is_null() {
+        // Terraform sends an empty location with every registration.
+        if b["ImageLocation"].as_str().is_some_and(|l| !l.is_empty()) {
             return Err(invalid(
                 "InvalidParameterValue",
                 "MCLE registers EBS-backed images only; ImageLocation is not supported",

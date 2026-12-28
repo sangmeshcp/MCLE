@@ -44,6 +44,10 @@ def test_acls_and_dhcp(sandbox):
     ec2.replace_network_acl_entry(**{**rule, "RuleAction": "deny"})
     entry = [e for e in acls(NetworkAclIds=[acl])[0]["Entries"] if e["RuleNumber"] == 100][0]
     assert entry["RuleAction"] == "deny" and entry["PortRange"] == {"From": 80, "To": 80}
+    found = acls(NetworkAclIds=[acl], Filters=[{"Name": "entry.rule-number", "Values": ["100"]},
+                                               {"Name": "entry.egress", "Values": ["false"]}])
+    assert len(found) == 1
+    assert acls(Filters=[{"Name": "entry.rule-number", "Values": ["4242"]}]) == []
     new = ec2.replace_network_acl_association(
         AssociationId=default["Associations"][0]["NetworkAclAssociationId"], NetworkAclId=acl)["NewAssociationId"]
     assert acls(NetworkAclIds=[acl])[0]["Associations"][0]["NetworkAclAssociationId"] == new

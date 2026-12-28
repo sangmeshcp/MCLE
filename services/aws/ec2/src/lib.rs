@@ -287,6 +287,19 @@ impl Ec2 {
                 }
             }
         }
+        if ty == "network_acl" {
+            for (name, _) in &mut f {
+                *name = match name.as_str() {
+                    "entry.cidr" => "entries.cidr-block".into(),
+                    "entry.ipv6-cidr" => "entries.ipv6-cidr-block".into(),
+                    "association.association-id" => "association.network-acl-association-id".into(),
+                    n => match n.strip_prefix("entry.") {
+                        Some(rest) => format!("entries.{rest}"),
+                        None => continue,
+                    },
+                };
+            }
+        }
         if ty == "volume" {
             for (name, _) in &mut f {
                 if name == "status" {
