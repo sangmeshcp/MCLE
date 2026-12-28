@@ -1533,7 +1533,7 @@ ref = "UNPINNED"
 license = "Microsoft docs terms (not redistributable)"
 status = "excerpt"
 tracks = "https://github.com/Azure/azure-sdk-for-python"
-tracks_ref = "azure-cosmos_4.9.0"
+tracks_ref = "azure-cosmos_4.17.2"
 
 [[spec]]
 path = "specs/gcp/api/firestore.v1.json"
