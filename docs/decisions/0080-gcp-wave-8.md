@@ -54,3 +54,18 @@ This replaces rows of decisions 0058 and 0070.
 
 - Uptime check configs, groups, snoozes, services and SLOs are stored records: no check runs,
   groups list no members and no SLO is computed. REST only is tested for them.
+
+## Firestore administration
+
+- Databases, composite indexes and field overrides are records, for tools that manage them.
+  Queries need no index, TTL deletes nothing, and documents are still served for a database
+  that was never created. `indexes.create` refuses a single-field index, as the service does.
+- [VERIFY] the refusal message for unnecessary indexes and the defaults of a new database.
+
+## Left open
+
+Pub/Sub snapshots, seek and schemas; Cloud Storage HMAC keys, managed folders, folders and
+soft-delete restore; Cloud SQL backups and clones; KMS import jobs; Cloud Tasks buffer;
+Logging exclusions, buckets, views and links; Artifact Registry rules and package patches;
+Resource Manager folders, organizations and tags; Compute `aggregatedList`, `getHealth`,
+managed instance listing and IAM policies.

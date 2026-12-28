@@ -3,12 +3,13 @@ cloud = "gcp"
 name = "firestore"
 display = "Firestore (Native mode)"
 tier = "T0"
-engines = ["kvdoc"]
+engines = ["crud", "kvdoc"]
 owners = ["@mcle/gcp"]
 facade = "custom"
 known_gaps = [
     "`listen` and `write` are served over gRPC only",
     "A resumed `listen` target is reset and sent again in full",
+  "Databases, indexes and field overrides are recorded only: queries need no index, TTL deletes nothing and documents are served for databases never created",
 ]
 
 [service.api]
@@ -111,3 +112,75 @@ iam_action = "datastore.entities.update"
 custom = true
 level = "L2"
 resource = "body:database"
+
+[ops."projects.databases.create"]
+iam_action = "datastore.databases.create"
+custom = true
+plane = "control"
+level = "L2"
+
+[ops."projects.databases.get"]
+iam_action = "datastore.databases.get"
+custom = true
+plane = "control"
+level = "L2"
+
+[ops."projects.databases.list"]
+iam_action = "datastore.databases.list"
+custom = true
+plane = "control"
+level = "L2"
+
+[ops."projects.databases.patch"]
+iam_action = "datastore.databases.update"
+custom = true
+plane = "control"
+level = "L2"
+
+[ops."projects.databases.delete"]
+iam_action = "datastore.databases.delete"
+custom = true
+plane = "control"
+level = "L2"
+
+[ops."projects.databases.collectionGroups.indexes.create"]
+iam_action = "datastore.indexes.create"
+custom = true
+plane = "control"
+level = "L2"
+
+[ops."projects.databases.collectionGroups.indexes.get"]
+iam_action = "datastore.indexes.get"
+custom = true
+plane = "control"
+level = "L2"
+
+[ops."projects.databases.collectionGroups.indexes.list"]
+iam_action = "datastore.indexes.list"
+custom = true
+plane = "control"
+level = "L2"
+
+[ops."projects.databases.collectionGroups.indexes.delete"]
+iam_action = "datastore.indexes.delete"
+custom = true
+plane = "control"
+level = "L2"
+
+[ops."projects.databases.collectionGroups.fields.get"]
+iam_action = "datastore.indexes.get"
+custom = true
+plane = "control"
+level = "L2"
+
+[ops."projects.databases.collectionGroups.fields.list"]
+iam_action = "datastore.indexes.list"
+custom = true
+plane = "control"
+level = "L2"
+
+[ops."projects.databases.collectionGroups.fields.patch"]
+iam_action = "datastore.indexes.update"
+custom = true
+plane = "control"
+level = "L2"
