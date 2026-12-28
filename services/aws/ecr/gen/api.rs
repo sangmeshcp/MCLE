@@ -309,15 +309,15 @@ pub trait Api: Send + Sync {
     async fn put_image_scanning_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutImageScanningConfigurationRequest>,
+    ) -> Result<PutImageScanningConfigurationResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_image_tag_mutability(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutImageTagMutabilityRequest>,
+    ) -> Result<PutImageTagMutabilityResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_lifecycle_policy(
@@ -759,14 +759,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.put_image(ctx, Request { body, raw: input }).await?)
         }
         super::op::PUT_IMAGE_SCANNING_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutImageScanningConfigurationRequest = decode(&input.body)?;
             encode(
                 api.put_image_scanning_configuration(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PUT_IMAGE_TAG_MUTABILITY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutImageTagMutabilityRequest = decode(&input.body)?;
             encode(
                 api.put_image_tag_mutability(ctx, Request { body, raw: input })
                     .await?,
