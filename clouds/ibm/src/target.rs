@@ -109,6 +109,14 @@ pub fn of(host: &Host, sb: &SandboxId, req: &AuthzRequest) -> Target {
                 t.region = Some(region.clone());
             }
         }
+        // A Cloud Logs endpoint names its instance in the host's first label.
+        Some(r) if r.starts_with("logs-host/") => {
+            t.instance = r["logs-host/".len()..]
+                .split('.')
+                .next()
+                .filter(|l| l.len() == 36 && l.matches('-').count() == 4)
+                .map(str::to_string);
+        }
         // `deployments/{crn}/users/…`: a CRN holds a `/` of its own, so it is not split.
         Some(r) if r.starts_with("deployments/crn:") => {
             t.instance = Some(crn_instance(&r["deployments/".len()..]).to_string());

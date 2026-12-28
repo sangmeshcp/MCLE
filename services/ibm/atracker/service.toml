@@ -16,7 +16,7 @@ spec = "specs/ibm/api/atracker.json"
 version = "1"
 
 [defaults]
-level = "L1"
+level = "L2"
 plane = "control"
 
 [ops.create_route]
@@ -48,3 +48,11 @@ custom = true
 
 [ops.replace_target]
 custom = true
+
+[ops.get_settings]
+custom = true
+level = "L2"
+
+[ops.put_settings]
+custom = true
+level = "L2"

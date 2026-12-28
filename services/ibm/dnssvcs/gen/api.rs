@@ -12,7 +12,49 @@ pub struct Request<T> {
 
 #[async_trait::async_trait]
 pub trait Api: Send + Sync {
+    async fn add_custom_resolver_location(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn clear_custom_resolver_cache(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_custom_resolver(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn create_dnszone(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_forwarding_rule(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_load_balancer(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_monitor(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -26,7 +68,28 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn create_pool(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn create_resource_record(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_custom_resolver(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_custom_resolver_location(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -40,7 +103,35 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn delete_forwarding_rule(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_load_balancer(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_monitor(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn delete_permitted_network(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_pool(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -54,7 +145,42 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn get_clear_cache_action(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_custom_resolver(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn get_dnszone(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_forwarding_rule(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_load_balancer(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_monitor(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -68,7 +194,28 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn get_pool(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn get_resource_record(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_clear_cache_actions(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_custom_resolvers(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -82,7 +229,35 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn list_forwarding_rules(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_load_balancers(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_monitors(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn list_permitted_networks(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_pools(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -96,7 +271,56 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn update_cr_locations_order(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_custom_resolver(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_custom_resolver_location(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn update_dnszone(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_forwarding_rule(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_load_balancer(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_monitor(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_pool(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -134,10 +358,52 @@ pub async fn dispatch<A: Api + ?Sized>(
             .map_err(|e| CloudError::internal(e.to_string()))
     }
     match op {
+        super::op::ADD_CUSTOM_RESOLVER_LOCATION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.add_custom_resolver_location(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CLEAR_CUSTOM_RESOLVER_CACHE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.clear_custom_resolver_cache(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_CUSTOM_RESOLVER => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_custom_resolver(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::CREATE_DNSZONE => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.create_dnszone(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_FORWARDING_RULE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_forwarding_rule(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_LOAD_BALANCER => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_load_balancer(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_MONITOR => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_monitor(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -148,10 +414,28 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::CREATE_POOL => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.create_pool(ctx, Request { body, raw: input }).await?)
+        }
         super::op::CREATE_RESOURCE_RECORD => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.create_resource_record(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_CUSTOM_RESOLVER => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_custom_resolver(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_CUSTOM_RESOLVER_LOCATION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_custom_resolver_location(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -162,12 +446,37 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::DELETE_FORWARDING_RULE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_forwarding_rule(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_LOAD_BALANCER => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_load_balancer(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_MONITOR => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_monitor(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::DELETE_PERMITTED_NETWORK => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.delete_permitted_network(ctx, Request { body, raw: input })
                     .await?,
             )
+        }
+        super::op::DELETE_POOL => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.delete_pool(ctx, Request { body, raw: input }).await?)
         }
         super::op::DELETE_RESOURCE_RECORD => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -176,9 +485,41 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::GET_CLEAR_CACHE_ACTION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_clear_cache_action(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_CUSTOM_RESOLVER => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_custom_resolver(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::GET_DNSZONE => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.get_dnszone(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::GET_FORWARDING_RULE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_forwarding_rule(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_LOAD_BALANCER => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_load_balancer(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_MONITOR => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.get_monitor(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_PERMITTED_NETWORK => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -187,6 +528,10 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::GET_POOL => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.get_pool(ctx, Request { body, raw: input }).await?)
+        }
         super::op::GET_RESOURCE_RECORD => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -194,9 +539,41 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::LIST_CLEAR_CACHE_ACTIONS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_clear_cache_actions(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_CUSTOM_RESOLVERS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_custom_resolvers(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::LIST_DNSZONES => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.list_dnszones(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::LIST_FORWARDING_RULES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_forwarding_rules(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_LOAD_BALANCERS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_load_balancers(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_MONITORS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.list_monitors(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_PERMITTED_NETWORKS => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -205,10 +582,35 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::LIST_POOLS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.list_pools(ctx, Request { body, raw: input }).await?)
+        }
         super::op::LIST_RESOURCE_RECORDS => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.list_resource_records(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_CR_LOCATIONS_ORDER => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_cr_locations_order(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_CUSTOM_RESOLVER => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_custom_resolver(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_CUSTOM_RESOLVER_LOCATION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_custom_resolver_location(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -218,6 +620,31 @@ pub async fn dispatch<A: Api + ?Sized>(
                 api.update_dnszone(ctx, Request { body, raw: input })
                     .await?,
             )
+        }
+        super::op::UPDATE_FORWARDING_RULE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_forwarding_rule(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_LOAD_BALANCER => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_load_balancer(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_MONITOR => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_monitor(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_POOL => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.update_pool(ctx, Request { body, raw: input }).await?)
         }
         super::op::UPDATE_RESOURCE_RECORD => {
             let body: serde_json::Value = decode(&input.body)?;

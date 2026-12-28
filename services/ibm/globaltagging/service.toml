@@ -36,3 +36,7 @@ custom = true
 
 [ops.search]
 custom = true
+
+[ops.create_tag]
+custom = true
+level = "L2"

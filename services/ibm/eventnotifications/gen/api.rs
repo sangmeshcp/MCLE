@@ -19,6 +19,27 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn create_integration(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_smtp_configuration(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_smtp_user(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn create_sources(
         &self,
         ctx: &RequestContext,
@@ -27,6 +48,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_subscription(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_template(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -47,6 +75,20 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn delete_smtp_configuration(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_smtp_user(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn delete_source(
         &self,
         ctx: &RequestContext,
@@ -55,6 +97,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_subscription(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_template(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -75,6 +124,27 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn get_integration(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_smtp_configuration(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_smtp_user(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn get_source(
         &self,
         ctx: &RequestContext,
@@ -83,6 +153,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_subscription(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_template(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -103,6 +180,27 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn list_integrations(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_smtp_configurations(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_smtp_users(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn list_sources(
         &self,
         ctx: &RequestContext,
@@ -117,7 +215,28 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn list_templates(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn list_topics(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn replace_integration(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn replace_template(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -146,6 +265,20 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_destination(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_smtp_configuration(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_smtp_user(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -197,6 +330,27 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::CREATE_INTEGRATION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_integration(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_SMTP_CONFIGURATION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_smtp_configuration(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_SMTP_USER => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_smtp_user(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::CREATE_SOURCES => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -211,6 +365,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::CREATE_TEMPLATE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_template(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::CREATE_TOPIC => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.create_topic(ctx, Request { body, raw: input }).await?)
@@ -219,6 +380,20 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.delete_destination(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_SMTP_CONFIGURATION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_smtp_configuration(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_SMTP_USER => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_smtp_user(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -233,6 +408,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::DELETE_TEMPLATE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_template(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::DELETE_TOPIC => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.delete_topic(ctx, Request { body, raw: input }).await?)
@@ -243,6 +425,24 @@ pub async fn dispatch<A: Api + ?Sized>(
                 api.get_destination(ctx, Request { body, raw: input })
                     .await?,
             )
+        }
+        super::op::GET_INTEGRATION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_integration(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_SMTP_CONFIGURATION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_smtp_configuration(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_SMTP_USER => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.get_smtp_user(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_SOURCE => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -255,6 +455,10 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::GET_TEMPLATE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.get_template(ctx, Request { body, raw: input }).await?)
+        }
         super::op::GET_TOPIC => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.get_topic(ctx, Request { body, raw: input }).await?)
@@ -263,6 +467,27 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.list_destinations(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_INTEGRATIONS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_integrations(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_SMTP_CONFIGURATIONS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_smtp_configurations(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_SMTP_USERS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_smtp_users(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -277,9 +502,30 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::LIST_TEMPLATES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_templates(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::LIST_TOPICS => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.list_topics(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::REPLACE_INTEGRATION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.replace_integration(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::REPLACE_TEMPLATE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.replace_template(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::REPLACE_TOPIC => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -303,6 +549,20 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.update_destination(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_SMTP_CONFIGURATION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_smtp_configuration(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_SMTP_USER => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_smtp_user(ctx, Request { body, raw: input })
                     .await?,
             )
         }

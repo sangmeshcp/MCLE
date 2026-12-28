@@ -18,23 +18,41 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
 pub mod op {
     use mcle_sdk::OpId;
     pub const CREATE_KEY: OpId = OpId(0);
-    pub const CREATE_KEY_RING: OpId = OpId(1);
-    pub const DELETE_KEY: OpId = OpId(2);
-    pub const DELETE_KEY_RING: OpId = OpId(3);
-    pub const GET_KEY: OpId = OpId(4);
-    pub const GET_KEY_METADATA: OpId = OpId(5);
-    pub const KEY_ACTION: OpId = OpId(6);
-    pub const LIST_KEY_REGISTRATIONS: OpId = OpId(7);
-    pub const LIST_KEY_RINGS: OpId = OpId(8);
-    pub const LIST_KEYS: OpId = OpId(9);
-    pub const PATCH_KEY: OpId = OpId(10);
+    pub const CREATE_KEY_ALIAS: OpId = OpId(1);
+    pub const CREATE_KEY_RING: OpId = OpId(2);
+    pub const DELETE_KEY: OpId = OpId(3);
+    pub const DELETE_KEY_ALIAS: OpId = OpId(4);
+    pub const DELETE_KEY_RING: OpId = OpId(5);
+    pub const GET_INSTANCE_POLICY: OpId = OpId(6);
+    pub const GET_KEY: OpId = OpId(7);
+    pub const GET_KEY_METADATA: OpId = OpId(8);
+    pub const GET_POLICY: OpId = OpId(9);
+    pub const KEY_ACTION: OpId = OpId(10);
+    pub const LIST_KEY_REGISTRATIONS: OpId = OpId(11);
+    pub const LIST_KEY_RINGS: OpId = OpId(12);
+    pub const LIST_KEYS: OpId = OpId(13);
+    pub const PATCH_KEY: OpId = OpId(14);
+    pub const PUT_INSTANCE_POLICY: OpId = OpId(15);
+    pub const PUT_POLICY: OpId = OpId(16);
 }
 
-pub static OPS: [OpMeta; 11] = [
+pub static OPS: [OpMeta; 17] = [
     OpMeta {
         name: "create_key",
         iam_action: IamAction("kms.secrets.create"),
         resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "create_key_alias",
+        iam_action: IamAction("kms.secrets.patch"),
+        resource: ResourceExtractor::PathParam("alias"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -68,9 +86,33 @@ pub static OPS: [OpMeta; 11] = [
         permissions: &[],
     },
     OpMeta {
+        name: "delete_key_alias",
+        iam_action: IamAction("kms.secrets.patch"),
+        resource: ResourceExtractor::PathParam("alias"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "delete_key_ring",
         iam_action: IamAction("kms.keyrings.delete"),
         resource: ResourceExtractor::PathParam("key_ring_id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "get_instance_policy",
+        iam_action: IamAction("kms.instancepolicies.read"),
+        resource: ResourceExtractor::Scope,
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -94,6 +136,18 @@ pub static OPS: [OpMeta; 11] = [
     OpMeta {
         name: "get_key_metadata",
         iam_action: IamAction("kms.secrets.readmetadata"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "get_policy",
+        iam_action: IamAction("kms.policies.read"),
         resource: ResourceExtractor::PathParam("id"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -163,6 +217,30 @@ pub static OPS: [OpMeta; 11] = [
         crud: None,
         permissions: &[],
     },
+    OpMeta {
+        name: "put_instance_policy",
+        iam_action: IamAction("kms.instancepolicies.write"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "put_policy",
+        iam_action: IamAction("kms.policies.write"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
 ];
 
 pub static ROUTES: RouteTable = RouteTable {
@@ -180,15 +258,15 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(1),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/api/v2/key_rings/{key_ring_id}",
+                path: "/api/v2/keys/{id}/aliases/{alias}",
                 query: &[],
             },
         },
         Route {
             op: OpId(2),
             matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/api/v2/keys/{id}",
+                method: "POST",
+                path: "/api/v2/key_rings/{key_ring_id}",
                 query: &[],
             },
         },
@@ -196,31 +274,31 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(3),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
-                path: "/api/v2/key_rings/{key_ring_id}",
+                path: "/api/v2/keys/{id}",
                 query: &[],
             },
         },
         Route {
             op: OpId(4),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/api/v2/keys/{id}",
+                method: "DELETE",
+                path: "/api/v2/keys/{id}/aliases/{alias}",
                 query: &[],
             },
         },
         Route {
             op: OpId(5),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/api/v2/keys/{id}/metadata",
+                method: "DELETE",
+                path: "/api/v2/key_rings/{key_ring_id}",
                 query: &[],
             },
         },
         Route {
             op: OpId(6),
             matcher: RouteMatch::Rest {
-                method: "POST",
-                path: "/api/v2/keys/{id}/actions/{action}",
+                method: "GET",
+                path: "/api/v2/instance/policies",
                 query: &[],
             },
         },
@@ -228,7 +306,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(7),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/api/v2/keys/{id}/registrations",
+                path: "/api/v2/keys/{id}",
                 query: &[],
             },
         },
@@ -236,7 +314,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(8),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/api/v2/key_rings",
+                path: "/api/v2/keys/{id}/metadata",
                 query: &[],
             },
         },
@@ -244,15 +322,63 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(9),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/api/v2/keys",
+                path: "/api/v2/keys/{id}/policies",
                 query: &[],
             },
         },
         Route {
             op: OpId(10),
             matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/api/v2/keys/{id}/actions/{action}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(11),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/api/v2/keys/{id}/registrations",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(12),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/api/v2/key_rings",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(13),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/api/v2/keys",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(14),
+            matcher: RouteMatch::Rest {
                 method: "PATCH",
                 path: "/api/v2/keys/{id}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(15),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/api/v2/instance/policies",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(16),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/api/v2/keys/{id}/policies",
                 query: &[],
             },
         },

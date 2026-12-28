@@ -46,12 +46,24 @@
       "get": {
         "operationId": "list_images",
         "x-mcle-iam-action": "is.image.read"
+      },
+      "post": {
+        "operationId": "create_image",
+        "x-mcle-iam-action": "is.image.create"
       }
     },
     "/v1/images/{id}": {
       "get": {
         "operationId": "get_image",
         "x-mcle-iam-action": "is.image.read"
+      },
+      "patch": {
+        "operationId": "update_image",
+        "x-mcle-iam-action": "is.image.update"
+      },
+      "delete": {
+        "operationId": "delete_image",
+        "x-mcle-iam-action": "is.image.delete"
       }
     },
     "/v1/instance/profiles": {
@@ -544,6 +556,14 @@
       "get": {
         "operationId": "get_security_group_target",
         "x-mcle-iam-action": "is.security-group.read"
+      },
+      "put": {
+        "operationId": "create_security_group_target_binding",
+        "x-mcle-iam-action": "is.security-group.update"
+      },
+      "delete": {
+        "operationId": "delete_security_group_target_binding",
+        "x-mcle-iam-action": "is.security-group.update"
       }
     },
     "/v1/load_balancers/{load_balancer_id}/pools/{pool_id}/members": {
@@ -553,6 +573,10 @@
       },
       "post": {
         "operationId": "create_load_balancer_pool_member",
+        "x-mcle-iam-action": "is.load-balancer.update"
+      },
+      "put": {
+        "operationId": "replace_load_balancer_pool_members",
         "x-mcle-iam-action": "is.load-balancer.update"
       }
     },
@@ -640,6 +664,480 @@
       "delete": {
         "operationId": "delete_instance_template",
         "x-mcle-iam-action": "is.instance.delete"
+      }
+    },
+    "/v1/instance_groups": {
+      "post": {
+        "operationId": "create_instance_group",
+        "x-mcle-iam-action": "is.instance-group.create"
+      },
+      "get": {
+        "operationId": "list_instance_groups",
+        "x-mcle-iam-action": "is.instance-group.read"
+      }
+    },
+    "/v1/instance_groups/{id}": {
+      "get": {
+        "operationId": "get_instance_group",
+        "x-mcle-iam-action": "is.instance-group.read"
+      },
+      "patch": {
+        "operationId": "update_instance_group",
+        "x-mcle-iam-action": "is.instance-group.update"
+      },
+      "delete": {
+        "operationId": "delete_instance_group",
+        "x-mcle-iam-action": "is.instance-group.delete"
+      }
+    },
+    "/v1/instance_groups/{instance_group_id}/managers": {
+      "post": {
+        "operationId": "create_instance_group_manager",
+        "x-mcle-iam-action": "is.instance-group.update"
+      },
+      "get": {
+        "operationId": "list_instance_group_managers",
+        "x-mcle-iam-action": "is.instance-group.read"
+      }
+    },
+    "/v1/instance_groups/{instance_group_id}/managers/{id}": {
+      "get": {
+        "operationId": "get_instance_group_manager",
+        "x-mcle-iam-action": "is.instance-group.read"
+      },
+      "patch": {
+        "operationId": "update_instance_group_manager",
+        "x-mcle-iam-action": "is.instance-group.update"
+      },
+      "delete": {
+        "operationId": "delete_instance_group_manager",
+        "x-mcle-iam-action": "is.instance-group.update"
+      }
+    },
+    "/v1/instance_groups/{instance_group_id}/managers/{instance_group_manager_id}/policies": {
+      "post": {
+        "operationId": "create_instance_group_manager_policy",
+        "x-mcle-iam-action": "is.instance-group.update"
+      },
+      "get": {
+        "operationId": "list_instance_group_manager_policies",
+        "x-mcle-iam-action": "is.instance-group.read"
+      }
+    },
+    "/v1/instance_groups/{instance_group_id}/managers/{instance_group_manager_id}/policies/{id}": {
+      "get": {
+        "operationId": "get_instance_group_manager_policy",
+        "x-mcle-iam-action": "is.instance-group.read"
+      },
+      "patch": {
+        "operationId": "update_instance_group_manager_policy",
+        "x-mcle-iam-action": "is.instance-group.update"
+      },
+      "delete": {
+        "operationId": "delete_instance_group_manager_policy",
+        "x-mcle-iam-action": "is.instance-group.update"
+      }
+    },
+    "/v1/instance_groups/{instance_group_id}/managers/{instance_group_manager_id}/actions": {
+      "post": {
+        "operationId": "create_instance_group_manager_action",
+        "x-mcle-iam-action": "is.instance-group.update"
+      },
+      "get": {
+        "operationId": "list_instance_group_manager_actions",
+        "x-mcle-iam-action": "is.instance-group.read"
+      }
+    },
+    "/v1/instance_groups/{instance_group_id}/managers/{instance_group_manager_id}/actions/{id}": {
+      "get": {
+        "operationId": "get_instance_group_manager_action",
+        "x-mcle-iam-action": "is.instance-group.read"
+      },
+      "patch": {
+        "operationId": "update_instance_group_manager_action",
+        "x-mcle-iam-action": "is.instance-group.update"
+      },
+      "delete": {
+        "operationId": "delete_instance_group_manager_action",
+        "x-mcle-iam-action": "is.instance-group.update"
+      }
+    },
+    "/v1/instance_groups/{instance_group_id}/memberships": {
+      "get": {
+        "operationId": "list_instance_group_memberships",
+        "x-mcle-iam-action": "is.instance-group.read"
+      },
+      "delete": {
+        "operationId": "delete_instance_group_memberships",
+        "x-mcle-iam-action": "is.instance-group.update"
+      }
+    },
+    "/v1/instance_groups/{instance_group_id}/memberships/{id}": {
+      "get": {
+        "operationId": "get_instance_group_membership",
+        "x-mcle-iam-action": "is.instance-group.read"
+      },
+      "patch": {
+        "operationId": "update_instance_group_membership",
+        "x-mcle-iam-action": "is.instance-group.update"
+      },
+      "delete": {
+        "operationId": "delete_instance_group_membership",
+        "x-mcle-iam-action": "is.instance-group.update"
+      }
+    },
+    "/v1/instance_groups/{instance_group_id}/load_balancer": {
+      "delete": {
+        "operationId": "delete_instance_group_load_balancer",
+        "x-mcle-iam-action": "is.instance-group.update"
+      }
+    },
+    "/v1/vpn_gateways": {
+      "post": {
+        "operationId": "create_vpn_gateway",
+        "x-mcle-iam-action": "is.vpn.create"
+      },
+      "get": {
+        "operationId": "list_vpn_gateways",
+        "x-mcle-iam-action": "is.vpn.read"
+      }
+    },
+    "/v1/vpn_gateways/{id}": {
+      "get": {
+        "operationId": "get_vpn_gateway",
+        "x-mcle-iam-action": "is.vpn.read"
+      },
+      "patch": {
+        "operationId": "update_vpn_gateway",
+        "x-mcle-iam-action": "is.vpn.update"
+      },
+      "delete": {
+        "operationId": "delete_vpn_gateway",
+        "x-mcle-iam-action": "is.vpn.delete"
+      }
+    },
+    "/v1/vpn_gateways/{vpn_gateway_id}/connections": {
+      "post": {
+        "operationId": "create_vpn_gateway_connection",
+        "x-mcle-iam-action": "is.vpn.update"
+      },
+      "get": {
+        "operationId": "list_vpn_gateway_connections",
+        "x-mcle-iam-action": "is.vpn.read"
+      }
+    },
+    "/v1/vpn_gateways/{vpn_gateway_id}/connections/{id}": {
+      "get": {
+        "operationId": "get_vpn_gateway_connection",
+        "x-mcle-iam-action": "is.vpn.read"
+      },
+      "patch": {
+        "operationId": "update_vpn_gateway_connection",
+        "x-mcle-iam-action": "is.vpn.update"
+      },
+      "delete": {
+        "operationId": "delete_vpn_gateway_connection",
+        "x-mcle-iam-action": "is.vpn.update"
+      }
+    },
+    "/v1/vpn_gateways/{vpn_gateway_id}/connections/{id}/local/cidrs": {
+      "get": {
+        "operationId": "list_vpn_gateway_connections_local_cidrs",
+        "x-mcle-iam-action": "is.vpn.read"
+      }
+    },
+    "/v1/vpn_gateways/{vpn_gateway_id}/connections/{id}/local/cidrs/{cidr}": {
+      "put": {
+        "operationId": "add_vpn_gateway_connections_local_cidr",
+        "x-mcle-iam-action": "is.vpn.update"
+      },
+      "get": {
+        "operationId": "check_vpn_gateway_connections_local_cidr",
+        "x-mcle-iam-action": "is.vpn.read"
+      },
+      "delete": {
+        "operationId": "remove_vpn_gateway_connections_local_cidr",
+        "x-mcle-iam-action": "is.vpn.update"
+      }
+    },
+    "/v1/vpn_gateways/{vpn_gateway_id}/connections/{id}/peer/cidrs": {
+      "get": {
+        "operationId": "list_vpn_gateway_connections_peer_cidrs",
+        "x-mcle-iam-action": "is.vpn.read"
+      }
+    },
+    "/v1/vpn_gateways/{vpn_gateway_id}/connections/{id}/peer/cidrs/{cidr}": {
+      "put": {
+        "operationId": "add_vpn_gateway_connections_peer_cidr",
+        "x-mcle-iam-action": "is.vpn.update"
+      },
+      "get": {
+        "operationId": "check_vpn_gateway_connections_peer_cidr",
+        "x-mcle-iam-action": "is.vpn.read"
+      },
+      "delete": {
+        "operationId": "remove_vpn_gateway_connections_peer_cidr",
+        "x-mcle-iam-action": "is.vpn.update"
+      }
+    },
+    "/v1/ike_policies": {
+      "post": {
+        "operationId": "create_ike_policy",
+        "x-mcle-iam-action": "is.vpn.create"
+      },
+      "get": {
+        "operationId": "list_ike_policies",
+        "x-mcle-iam-action": "is.vpn.read"
+      }
+    },
+    "/v1/ike_policies/{id}": {
+      "get": {
+        "operationId": "get_ike_policy",
+        "x-mcle-iam-action": "is.vpn.read"
+      },
+      "patch": {
+        "operationId": "update_ike_policy",
+        "x-mcle-iam-action": "is.vpn.update"
+      },
+      "delete": {
+        "operationId": "delete_ike_policy",
+        "x-mcle-iam-action": "is.vpn.delete"
+      }
+    },
+    "/v1/ike_policies/{id}/connections": {
+      "get": {
+        "operationId": "list_ike_policy_connections",
+        "x-mcle-iam-action": "is.vpn.read"
+      }
+    },
+    "/v1/ipsec_policies": {
+      "post": {
+        "operationId": "create_ipsec_policy",
+        "x-mcle-iam-action": "is.vpn.create"
+      },
+      "get": {
+        "operationId": "list_ipsec_policies",
+        "x-mcle-iam-action": "is.vpn.read"
+      }
+    },
+    "/v1/ipsec_policies/{id}": {
+      "get": {
+        "operationId": "get_ipsec_policy",
+        "x-mcle-iam-action": "is.vpn.read"
+      },
+      "patch": {
+        "operationId": "update_ipsec_policy",
+        "x-mcle-iam-action": "is.vpn.update"
+      },
+      "delete": {
+        "operationId": "delete_ipsec_policy",
+        "x-mcle-iam-action": "is.vpn.delete"
+      }
+    },
+    "/v1/ipsec_policies/{id}/connections": {
+      "get": {
+        "operationId": "list_ipsec_policy_connections",
+        "x-mcle-iam-action": "is.vpn.read"
+      }
+    },
+    "/v1/load_balancers/{load_balancer_id}/listeners/{listener_id}/policies": {
+      "post": {
+        "operationId": "create_load_balancer_listener_policy",
+        "x-mcle-iam-action": "is.load-balancer.update"
+      },
+      "get": {
+        "operationId": "list_load_balancer_listener_policies",
+        "x-mcle-iam-action": "is.load-balancer.read"
+      }
+    },
+    "/v1/load_balancers/{load_balancer_id}/listeners/{listener_id}/policies/{id}": {
+      "get": {
+        "operationId": "get_load_balancer_listener_policy",
+        "x-mcle-iam-action": "is.load-balancer.read"
+      },
+      "patch": {
+        "operationId": "update_load_balancer_listener_policy",
+        "x-mcle-iam-action": "is.load-balancer.update"
+      },
+      "delete": {
+        "operationId": "delete_load_balancer_listener_policy",
+        "x-mcle-iam-action": "is.load-balancer.update"
+      }
+    },
+    "/v1/load_balancers/{load_balancer_id}/listeners/{listener_id}/policies/{policy_id}/rules": {
+      "post": {
+        "operationId": "create_load_balancer_listener_policy_rule",
+        "x-mcle-iam-action": "is.load-balancer.update"
+      },
+      "get": {
+        "operationId": "list_load_balancer_listener_policy_rules",
+        "x-mcle-iam-action": "is.load-balancer.read"
+      }
+    },
+    "/v1/load_balancers/{load_balancer_id}/listeners/{listener_id}/policies/{policy_id}/rules/{id}": {
+      "get": {
+        "operationId": "get_load_balancer_listener_policy_rule",
+        "x-mcle-iam-action": "is.load-balancer.read"
+      },
+      "patch": {
+        "operationId": "update_load_balancer_listener_policy_rule",
+        "x-mcle-iam-action": "is.load-balancer.update"
+      },
+      "delete": {
+        "operationId": "delete_load_balancer_listener_policy_rule",
+        "x-mcle-iam-action": "is.load-balancer.update"
+      }
+    },
+    "/v1/endpoint_gateways": {
+      "post": {
+        "operationId": "create_endpoint_gateway",
+        "x-mcle-iam-action": "is.endpoint-gateway.create"
+      },
+      "get": {
+        "operationId": "list_endpoint_gateways",
+        "x-mcle-iam-action": "is.endpoint-gateway.read"
+      }
+    },
+    "/v1/endpoint_gateways/{id}": {
+      "get": {
+        "operationId": "get_endpoint_gateway",
+        "x-mcle-iam-action": "is.endpoint-gateway.read"
+      },
+      "patch": {
+        "operationId": "update_endpoint_gateway",
+        "x-mcle-iam-action": "is.endpoint-gateway.update"
+      },
+      "delete": {
+        "operationId": "delete_endpoint_gateway",
+        "x-mcle-iam-action": "is.endpoint-gateway.delete"
+      }
+    },
+    "/v1/endpoint_gateways/{endpoint_gateway_id}/ips": {
+      "get": {
+        "operationId": "list_endpoint_gateway_ips",
+        "x-mcle-iam-action": "is.endpoint-gateway.read"
+      }
+    },
+    "/v1/endpoint_gateways/{endpoint_gateway_id}/ips/{id}": {
+      "get": {
+        "operationId": "get_endpoint_gateway_ip",
+        "x-mcle-iam-action": "is.endpoint-gateway.read"
+      },
+      "put": {
+        "operationId": "add_endpoint_gateway_ip",
+        "x-mcle-iam-action": "is.endpoint-gateway.update"
+      },
+      "delete": {
+        "operationId": "remove_endpoint_gateway_ip",
+        "x-mcle-iam-action": "is.endpoint-gateway.update"
+      }
+    },
+    "/v1/public_address_ranges": {
+      "post": {
+        "operationId": "create_public_address_range",
+        "x-mcle-iam-action": "is.public-address-range.create"
+      },
+      "get": {
+        "operationId": "list_public_address_ranges",
+        "x-mcle-iam-action": "is.public-address-range.read"
+      }
+    },
+    "/v1/public_address_ranges/{id}": {
+      "get": {
+        "operationId": "get_public_address_range",
+        "x-mcle-iam-action": "is.public-address-range.read"
+      },
+      "patch": {
+        "operationId": "update_public_address_range",
+        "x-mcle-iam-action": "is.public-address-range.update"
+      },
+      "delete": {
+        "operationId": "delete_public_address_range",
+        "x-mcle-iam-action": "is.public-address-range.delete"
+      }
+    },
+    "/v1/dedicated_hosts": {
+      "post": {
+        "operationId": "create_dedicated_host",
+        "x-mcle-iam-action": "is.dedicated-host.create"
+      },
+      "get": {
+        "operationId": "list_dedicated_hosts",
+        "x-mcle-iam-action": "is.dedicated-host.read"
+      }
+    },
+    "/v1/dedicated_hosts/{id}": {
+      "get": {
+        "operationId": "get_dedicated_host",
+        "x-mcle-iam-action": "is.dedicated-host.read"
+      },
+      "patch": {
+        "operationId": "update_dedicated_host",
+        "x-mcle-iam-action": "is.dedicated-host.update"
+      },
+      "delete": {
+        "operationId": "delete_dedicated_host",
+        "x-mcle-iam-action": "is.dedicated-host.delete"
+      }
+    },
+    "/v1/dedicated_host/groups": {
+      "post": {
+        "operationId": "create_dedicated_host_group",
+        "x-mcle-iam-action": "is.dedicated-host.create"
+      },
+      "get": {
+        "operationId": "list_dedicated_host_groups",
+        "x-mcle-iam-action": "is.dedicated-host.read"
+      }
+    },
+    "/v1/dedicated_host/groups/{id}": {
+      "get": {
+        "operationId": "get_dedicated_host_group",
+        "x-mcle-iam-action": "is.dedicated-host.read"
+      },
+      "patch": {
+        "operationId": "update_dedicated_host_group",
+        "x-mcle-iam-action": "is.dedicated-host.update"
+      },
+      "delete": {
+        "operationId": "delete_dedicated_host_group",
+        "x-mcle-iam-action": "is.dedicated-host.delete"
+      }
+    },
+    "/v1/dedicated_host/profiles": {
+      "get": {
+        "operationId": "list_dedicated_host_profiles",
+        "x-mcle-iam-action": "is.dedicated-host.read"
+      }
+    },
+    "/v1/dedicated_host/profiles/{id}": {
+      "get": {
+        "operationId": "get_dedicated_host_profile",
+        "x-mcle-iam-action": "is.dedicated-host.read"
+      }
+    },
+    "/v1/placement_groups": {
+      "post": {
+        "operationId": "create_placement_group",
+        "x-mcle-iam-action": "is.placement-group.create"
+      },
+      "get": {
+        "operationId": "list_placement_groups",
+        "x-mcle-iam-action": "is.placement-group.read"
+      }
+    },
+    "/v1/placement_groups/{id}": {
+      "get": {
+        "operationId": "get_placement_group",
+        "x-mcle-iam-action": "is.placement-group.read"
+      },
+      "patch": {
+        "operationId": "update_placement_group",
+        "x-mcle-iam-action": "is.placement-group.update"
+      },
+      "delete": {
+        "operationId": "delete_placement_group",
+        "x-mcle-iam-action": "is.placement-group.delete"
       }
     }
   }

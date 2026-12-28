@@ -53,3 +53,23 @@ def test_namespace_errors(icr):
     with pytest.raises(ApiException) as e:
         icr.delete_namespace(name="missing-ns")
     assert e.value.code == 404
+
+
+# verifies(L2): ibm/containerregistry: set_retention_policy, get_retention_policy, list_retention_policies
+# verifies(L2): ibm/containerregistry: get_quota, update_quota, get_settings, update_settings, get_plans, update_plans
+def test_retention_quota_plan_and_settings(icr):
+    icr.create_namespace(name="kept-images")
+    assert icr.get_retention_policy("kept-images").get_result()["images_per_repo"] == -1
+    icr.set_retention_policy("kept-images", images_per_repo=5, retain_untagged=True)
+    assert icr.get_retention_policy("kept-images").get_result()["images_per_repo"] == 5
+    assert icr.list_retention_policies().get_result()["kept-images"]["retain_untagged"] is True
+    with pytest.raises(ApiException) as e:
+        icr.set_retention_policy("nobody", images_per_repo=1)
+    assert e.value.code == 404
+
+    icr.update_quota(storage_megabytes=100)
+    assert icr.get_quota().get_result()["limit"]["storage_bytes"] == 100 * 1048576
+    icr.update_plans(plan="Standard")
+    assert icr.get_plans().get_result()["plan"] == "Standard"
+    icr.update_settings(platform_metrics=True)
+    assert icr.get_settings().get_result()["platform_metrics"] is True

@@ -117,3 +117,35 @@ def test_key_rings(kp):
     assert e.value.status_code == 409
     client.delete_key(key["id"], guid)
     client.delete_key_ring("ring-a", guid, force=True)
+
+
+# verifies(L2): ibm/kms: create_key_alias, delete_key_alias, put_policy, get_policy, put_instance_policy, get_instance_policy
+def test_aliases_and_policies(kp):
+    client, guid = kp
+    kid = create(client, guid, name="aliased", extractable=False)["id"]
+    made = client.create_key_alias(kid, "my-alias", guid).get_result()["resources"][0]
+    assert made["keyId"] == kid and made["alias"] == "my-alias"
+    assert client.get_key("my-alias", guid).get_result()["resources"][0]["id"] == kid
+    with pytest.raises(ApiException) as e:
+        client.create_key_alias(kid, "my-alias", guid)
+    assert e.value.status_code == 409
+    client.delete_key_alias(kid, "my-alias", guid)
+    assert client.get_key(kid, guid).get_result()["resources"][0]["aliases"] == []
+
+    def policies(*resources):
+        return {"metadata": {"collectionType": "application/vnd.ibm.kms.policy+json",
+                             "collectionTotal": len(resources)}, "resources": list(resources)}
+
+    client.put_policy(kid, guid, policies({"type": "application/vnd.ibm.kms.policy+json",
+                                           "rotation": {"enabled": True, "interval_month": 3}}),
+                      policy="rotation")
+    got = client.get_policy(kid, guid, policy="rotation").get_result()["resources"]
+    assert got[0]["rotation"]["interval_month"] == 3
+    with pytest.raises(ApiException) as e:
+        client.put_policy(kid, guid, policies({"dualAuthDelete": {"enabled": True}}))
+    assert e.value.status_code == 501
+
+    client.put_instance_policy(guid, policies({"policy_type": "metrics", "policy_data": {"enabled": True}}),
+                               policy="metrics")
+    got = client.get_instance_policy(guid, policy="metrics").get_result()["resources"]
+    assert got[0]["policy_data"] == {"enabled": True}

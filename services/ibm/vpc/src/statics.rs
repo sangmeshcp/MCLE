@@ -101,13 +101,6 @@ const LB_PROFILES: [(&str, &str); 3] = [
     ("network-private-path", "private_path"),
 ];
 
-fn filtered(r: &Req, items: Vec<Value>) -> Vec<Value> {
-    items
-        .into_iter()
-        .filter(|v| r.input.query("name").is_none_or(|n| v["name"] == n))
-        .collect()
-}
-
 pub(crate) fn regions(r: &Req) -> OpOutput {
     let items = REGIONS
         .iter()
@@ -155,9 +148,8 @@ fn image_entry(r: &Req, i: usize) -> Value {
     })
 }
 
-pub(crate) fn images(r: &Req) -> OpOutput {
-    let items = (0..IMAGES.len()).map(|i| image_entry(r, i)).collect();
-    page(r, "images", filtered(r, items))
+pub(crate) fn image_list(r: &Req) -> Vec<Value> {
+    (0..IMAGES.len()).map(|i| image_entry(r, i)).collect()
 }
 
 pub(crate) fn image(r: &Req, id: &str) -> Result<OpOutput, CloudError> {

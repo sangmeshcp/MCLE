@@ -3,8 +3,10 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod appliances;
 mod compute;
 mod extras;
+mod groups;
 mod lb;
 mod members;
 mod network;
@@ -252,9 +254,214 @@ pub(crate) static TEMPLATE: Kind = kind!(
     true
 );
 
-static KINDS: [&Kind; 19] = [
-    &VPC, &PREFIX, &TABLE, &SUBNET, &SG, &SG_RULE, &ACL, &ACL_RULE, &PGW, &FIP, &KEY, &VOLUME,
-    &INSTANCE, &LB, &POOL, &LISTENER, &SNAPSHOT, &FLOW_LOG, &TEMPLATE,
+pub(crate) static IG: Kind = kind!(
+    "instance_group",
+    "Instance group",
+    "instance_groups",
+    "instance_groups",
+    "instance_group",
+    None,
+    Some(("status", "healthy")),
+    true
+);
+pub(crate) static IG_MANAGER: Kind = kind!(
+    "instance_group_manager",
+    "Instance group manager",
+    "instance_group_managers",
+    "managers",
+    "instance_group_manager",
+    Some(("instance_group_id", &IG)),
+    None,
+    false
+);
+pub(crate) static IG_POLICY: Kind = kind!(
+    "instance_group_manager_policy",
+    "Instance group manager policy",
+    "instance_group_manager_policies",
+    "policies",
+    "instance_group_manager_policy",
+    Some(("instance_group_manager_id", &IG_MANAGER)),
+    None,
+    false
+);
+pub(crate) static IG_ACTION: Kind = kind!(
+    "instance_group_manager_action",
+    "Instance group manager action",
+    "instance_group_manager_actions",
+    "actions",
+    "instance_group_manager_action",
+    Some(("instance_group_manager_id", &IG_MANAGER)),
+    None,
+    false
+);
+pub(crate) static IG_MEMBERSHIP: Kind = kind!(
+    "instance_group_membership",
+    "Instance group membership",
+    "instance_group_memberships",
+    "memberships",
+    "instance_group_membership",
+    Some(("instance_group_id", &IG)),
+    None,
+    false
+);
+pub(crate) static VPN_GATEWAY: Kind = kind!(
+    "vpn_gateway",
+    "VPN gateway",
+    "vpn_gateways",
+    "vpn_gateways",
+    "vpn_gateway",
+    None,
+    None,
+    true
+);
+pub(crate) static VPN_CONNECTION: Kind = kind!(
+    "vpn_gateway_connection",
+    "VPN gateway connection",
+    "vpn_gateway_connections",
+    "connections",
+    "vpn_gateway_connection",
+    Some(("vpn_gateway_id", &VPN_GATEWAY)),
+    Some(("status", "down")),
+    false
+);
+pub(crate) static IKE: Kind = kind!(
+    "ike_policy",
+    "IKE policy",
+    "ike_policies",
+    "ike_policies",
+    "ike_policy",
+    None,
+    None,
+    false
+);
+pub(crate) static IPSEC: Kind = kind!(
+    "ipsec_policy",
+    "IPsec policy",
+    "ipsec_policies",
+    "ipsec_policies",
+    "ipsec_policy",
+    None,
+    None,
+    false
+);
+pub(crate) static LB_POLICY: Kind = kind!(
+    "load_balancer_listener_policy",
+    "Listener policy",
+    "load_balancer_listener_policies",
+    "policies",
+    "load_balancer_listener_policy",
+    Some(("listener_id", &LISTENER)),
+    Some(("provisioning_status", "active")),
+    false
+);
+pub(crate) static LB_RULE: Kind = kind!(
+    "load_balancer_listener_policy_rule",
+    "Listener policy rule",
+    "load_balancer_listener_policy_rules",
+    "rules",
+    "load_balancer_listener_policy_rule",
+    Some(("policy_id", &LB_POLICY)),
+    Some(("provisioning_status", "active")),
+    false
+);
+pub(crate) static ENDPOINT_GATEWAY: Kind = kind!(
+    "endpoint_gateway",
+    "Endpoint gateway",
+    "endpoint_gateways",
+    "endpoint_gateways",
+    "endpoint_gateway",
+    None,
+    None,
+    true
+);
+pub(crate) static ADDRESS_RANGE: Kind = kind!(
+    "public_address_range",
+    "Public address range",
+    "public_address_ranges",
+    "public_address_ranges",
+    "public_address_range",
+    None,
+    None,
+    true
+);
+pub(crate) static DEDICATED_HOST: Kind = kind!(
+    "dedicated_host",
+    "Dedicated host",
+    "dedicated_hosts",
+    "dedicated_hosts",
+    "dedicated_host",
+    None,
+    None,
+    true
+);
+pub(crate) static DEDICATED_GROUP: Kind = kind!(
+    "dedicated_host_group",
+    "Dedicated host group",
+    "dedicated_host_groups",
+    "dedicated_host/groups",
+    "dedicated_host_group",
+    None,
+    None,
+    true
+);
+pub(crate) static PLACEMENT: Kind = kind!(
+    "placement_group",
+    "Placement group",
+    "placement_groups",
+    "placement_groups",
+    "placement_group",
+    None,
+    None,
+    true
+);
+pub(crate) static IMAGE: Kind = kind!(
+    "image",
+    "Image",
+    "images",
+    "images",
+    "image",
+    None,
+    Some(("status", "available")),
+    true
+);
+
+static KINDS: [&Kind; 36] = [
+    &VPC,
+    &PREFIX,
+    &TABLE,
+    &SUBNET,
+    &SG,
+    &SG_RULE,
+    &ACL,
+    &ACL_RULE,
+    &PGW,
+    &FIP,
+    &KEY,
+    &VOLUME,
+    &INSTANCE,
+    &LB,
+    &POOL,
+    &LISTENER,
+    &SNAPSHOT,
+    &FLOW_LOG,
+    &TEMPLATE,
+    &IG,
+    &IG_MANAGER,
+    &IG_POLICY,
+    &IG_ACTION,
+    &IG_MEMBERSHIP,
+    &VPN_GATEWAY,
+    &VPN_CONNECTION,
+    &IKE,
+    &IPSEC,
+    &LB_POLICY,
+    &LB_RULE,
+    &ENDPOINT_GATEWAY,
+    &ADDRESS_RANGE,
+    &DEDICATED_HOST,
+    &DEDICATED_GROUP,
+    &PLACEMENT,
+    &IMAGE,
 ];
 
 /// Fields whose value is a reference to another resource, and the kind it names.
@@ -442,6 +649,12 @@ impl Vpc {
         }
         self.expand(r, &mut body)?;
         let href = match (parent, kind.parent) {
+            // Two levels down, the collection is the request's own path.
+            (Some(_), Some((_, pk))) if pk.parent.is_some() => format!(
+                "{}/{}/{id}",
+                r.base(),
+                r.input.path.trim_start_matches("/v1/")
+            ),
             (Some(p), Some((_, pk))) => format!("{}/{}/{p}/{}/{id}", r.base(), pk.path, kind.path),
             _ => format!("{}/{}/{id}", r.base(), kind.path),
         };
@@ -483,17 +696,33 @@ impl Vpc {
             return Ok(None);
         };
         let id = r.param(p).to_string();
-        self.get(r, pk, &id)?;
+        self.owned(r, pk, &id)?;
         Ok(Some(id))
     }
 
     /// The nested resource `id`, `404` unless it belongs to the request's parent.
     pub(crate) fn owned(&self, r: &Req, kind: &Kind, id: &str) -> Result<Value, CloudError> {
         let v = self.get(r, kind, id)?;
-        match kind.parent {
-            Some((p, _)) if v["_parent"] != r.param(p) => Err(not_found(kind.store.noun, id)),
-            _ => Ok(v),
+        if let Some((p, pk)) = kind.parent {
+            if v["_parent"] != r.param(p) {
+                return Err(not_found(kind.store.noun, id));
+            }
+            self.owned(r, pk, r.param(p))?;
         }
+        Ok(v)
+    }
+
+    /// Removes a record and everything nested under it.
+    pub(crate) fn cascade(&self, r: &Req, kind: &Kind, id: &str) -> Result<(), CloudError> {
+        for child in KINDS.iter().chain([&&MEMBER, &&RESERVED_IP]) {
+            if child.parent.is_some_and(|(_, p)| std::ptr::eq(p, kind)) {
+                for c in self.children(r, child, id) {
+                    self.cascade(r, child, c["id"].as_str().unwrap_or_default())?;
+                }
+            }
+        }
+        self.remove(r, kind, id)?;
+        Ok(())
     }
 
     fn list(&self, r: &Req, kind: &Kind) -> Result<OpOutput, CloudError> {
@@ -516,6 +745,16 @@ impl Vpc {
             })
             .map(|v| self.render(r, kind, &v))
             .collect();
+        let mut items = items;
+        if std::ptr::eq(kind, &IMAGE) {
+            let public = statics::image_list(r);
+            items.extend(
+                public
+                    .into_iter()
+                    .filter(|v| q("name").is_none_or(|n| v["name"] == n))
+                    .filter(|_| q("visibility") != Some("private")),
+            );
+        }
         let key = kind.path.rsplit('/').next().unwrap_or(kind.path);
         Ok(page(r, key, items))
     }
@@ -571,6 +810,45 @@ impl Vpc {
                 .iter()
                 .map(|m| json!({"id": m["id"], "href": m["href"]}))
                 .collect::<Vec<_>>());
+        } else if std::ptr::eq(kind, &IG) {
+            out = self.render_group(r, v);
+        } else if std::ptr::eq(kind, &IG_MANAGER) {
+            for (field, k) in [("policies", &IG_POLICY), ("actions", &IG_ACTION)] {
+                out[field] = json!(self
+                    .children(r, k, id)
+                    .iter()
+                    .map(|c| self.reference(c))
+                    .collect::<Vec<_>>());
+            }
+        } else if std::ptr::eq(kind, &LISTENER) {
+            out["policies"] = json!(self
+                .children(r, &LB_POLICY, id)
+                .iter()
+                .map(|p| json!({"id": p["id"], "href": p["href"]}))
+                .collect::<Vec<_>>());
+        } else if std::ptr::eq(kind, &LB_POLICY) {
+            out["rules"] = json!(self
+                .children(r, &LB_RULE, id)
+                .iter()
+                .map(|p| json!({"id": p["id"], "href": p["href"]}))
+                .collect::<Vec<_>>());
+        } else if std::ptr::eq(kind, &VPN_GATEWAY) {
+            out["connections"] = json!(self
+                .children(r, &VPN_CONNECTION, id)
+                .iter()
+                .map(|c| self.reference(c))
+                .collect::<Vec<_>>());
+        } else if std::ptr::eq(kind, &IKE) {
+            out["connections"] = json!(self.connections_using(r, "ike_policy", id));
+        } else if std::ptr::eq(kind, &IPSEC) {
+            out["connections"] = json!(self.connections_using(r, "ipsec_policy", id));
+        } else if std::ptr::eq(kind, &DEDICATED_GROUP) {
+            out["dedicated_hosts"] = json!(self
+                .all(r, &DEDICATED_HOST)
+                .iter()
+                .filter(|h| h["group"]["id"] == id)
+                .map(|h| self.reference(h))
+                .collect::<Vec<_>>());
         } else if std::ptr::eq(kind, &PREFIX) {
             let has = self.all(r, &SUBNET).iter().any(|s| s["_prefix"] == id);
             out["has_subnets"] = json!(has);
@@ -616,6 +894,37 @@ impl Vpc {
             "vpc.load_balancer_listener" => {
                 self.create_listener(r, body, parent.as_deref().unwrap_or_default())?
             }
+            "vpc.instance_group" => self.create_group(r, body)?,
+            "vpc.instance_group_manager" => {
+                self.create_manager(r, body, parent.as_deref().unwrap_or_default())?
+            }
+            "vpc.instance_group_manager_policy" => {
+                self.create_policy(r, body, parent.as_deref().unwrap_or_default())?
+            }
+            "vpc.instance_group_manager_action" => {
+                self.create_action(r, body, parent.as_deref().unwrap_or_default())?
+            }
+            "vpc.vpn_gateway" => self.create_vpn_gateway(r, body)?,
+            "vpc.vpn_gateway_connection" => {
+                self.create_vpn_connection(r, body, parent.as_deref().unwrap_or_default())?
+            }
+            "vpc.ike_policy" | "vpc.ipsec_policy" => self.create_security_policy(
+                r,
+                if kind.noun == IKE.noun { &IKE } else { &IPSEC },
+                body,
+            )?,
+            "vpc.load_balancer_listener_policy" => {
+                self.create_lb_policy(r, body, parent.as_deref().unwrap_or_default())?
+            }
+            "vpc.load_balancer_listener_policy_rule" => {
+                self.create_lb_rule(r, body, parent.as_deref().unwrap_or_default())?
+            }
+            "vpc.endpoint_gateway" => self.create_endpoint_gateway(r, body)?,
+            "vpc.public_address_range" => self.create_address_range(r, body)?,
+            "vpc.dedicated_host" => self.create_host(r, body)?,
+            "vpc.dedicated_host_group" => self.create_host_group(r, body)?,
+            "vpc.placement_group" => self.create_placement_group(r, body)?,
+            "vpc.image" => self.create_image(r, body)?,
             _ => return Err(CloudError::not_implemented("vpc", kind.noun)),
         };
         Ok(OpOutput::json_status(201, self.render(r, kind, &v)))
@@ -655,22 +964,6 @@ impl Vpc {
             "vpc.vpc" => self.delete_vpc(r, &v)?,
             "vpc.instance" => self.delete_instance(r, &v)?,
             "vpc.public_gateway" => self.delete_pgw(r, &v)?,
-            "vpc.load_balancer" => {
-                for k in [&LISTENER, &POOL] {
-                    for c in self.children(r, k, id) {
-                        let cid = c["id"].as_str().unwrap_or_default();
-                        if std::ptr::eq(k, &POOL) {
-                            self.remove_children(r, &MEMBER, cid)?;
-                        }
-                        self.remove(r, k, cid)?;
-                    }
-                }
-                self.remove(r, kind, id)?;
-            }
-            "vpc.load_balancer_pool" => {
-                self.remove_children(r, &MEMBER, id)?;
-                self.remove(r, kind, id)?;
-            }
             "vpc.subnet" => {
                 self.remove_children(r, &RESERVED_IP, id)?;
                 self.remove(r, kind, id)?;
@@ -686,9 +979,8 @@ impl Vpc {
                 }
                 self.remove(r, kind, id)?;
             }
-            _ => {
-                self.remove(r, kind, id)?;
-            }
+            "vpc.instance_group" => self.drop_group(r, &v)?,
+            _ => self.cascade(r, kind, id)?,
         }
         Ok(OpOutput::empty(if std::ptr::eq(kind, &LB) {
             202
@@ -700,15 +992,27 @@ impl Vpc {
     /// `409` while other resources still use `v`.
     fn check_delete(&self, r: &Req, kind: &Kind, v: &Value) -> Result<(), CloudError> {
         let id = v["id"].as_str().unwrap_or_default();
+        if matches!(
+            kind.store.key,
+            "vpc.instance_template" | "vpc.subnet" | "vpc.load_balancer" | "vpc.load_balancer_pool"
+        ) {
+            self.check_group_use(r, id)?;
+        }
         let users: Vec<(&Kind, &str)> = match kind.store.key {
             "vpc.vpc" => vec![(&SUBNET, "vpc"), (&INSTANCE, "vpc"), (&PGW, "vpc")],
-            "vpc.subnet" => vec![(&INSTANCE, "_subnets"), (&LB, "_subnets")],
+            "vpc.subnet" => vec![
+                (&INSTANCE, "_subnets"),
+                (&LB, "_subnets"),
+                (&VPN_GATEWAY, "subnet"),
+            ],
             "vpc.public_gateway" => vec![(&SUBNET, "public_gateway")],
             "vpc.network_acl" => vec![(&SUBNET, "network_acl")],
             "vpc.vpc_routing_table" => vec![(&SUBNET, "routing_table")],
             "vpc.load_balancer_pool" => vec![(&LISTENER, "default_pool")],
             "vpc.volume" => vec![(&INSTANCE, "_volumes")],
-            "vpc.key" => vec![],
+            "vpc.ike_policy" => vec![(&VPN_CONNECTION, "ike_policy")],
+            "vpc.ipsec_policy" => vec![(&VPN_CONNECTION, "ipsec_policy")],
+            "vpc.dedicated_host_group" => vec![(&DEDICATED_HOST, "group")],
             _ => vec![],
         };
         for (uk, field) in users {
@@ -776,7 +1080,13 @@ impl Vpc {
                 kind,
                 &self.owned(r, kind, &id)?,
             ))),
-            "update" => self.update(r, kind, &id),
+            "update" => match kind.store.key {
+                "vpc.instance_group" => self.update_group(r, &id),
+                "vpc.instance_group_manager" => self.update_manager(r, kind, &id),
+                "vpc.load_balancer_listener_policy" => self.update_lb_policy(r, &id),
+                "vpc.public_address_range" => self.update_address_range(r, &id),
+                _ => self.update(r, kind, &id),
+            },
             "delete" => self.delete(r, kind, &id),
             _ => Err(CloudError::not_implemented("vpc", op)),
         }
@@ -788,8 +1098,7 @@ impl Vpc {
         Ok(Some(match op {
             "list_regions" => statics::regions(r),
             "list_region_zones" => statics::zones(r, r.param("region_name"))?,
-            "list_images" => statics::images(r),
-            "get_image" => statics::image(r, &id)?,
+            "get_image" if self.find(r, &IMAGE, &id).is_none() => statics::image(r, &id)?,
             "list_instance_profiles" => statics::instance_profiles(r),
             "get_instance_profile" => statics::instance_profile(r, r.param("name"))?,
             "list_volume_profiles" => statics::volume_profiles(r),
@@ -835,6 +1144,23 @@ impl Vpc {
             "list_security_group_targets" | "get_security_group_target" => {
                 self.security_group_targets(r, op)?
             }
+            "create_security_group_target_binding" | "delete_security_group_target_binding" => {
+                self.target_binding(r, op)?
+            }
+            "delete_instance_group_membership"
+            | "delete_instance_group_memberships"
+            | "delete_instance_group_load_balancer" => self.change_membership(r, op)?,
+            "replace_load_balancer_pool_members" => self.replace_members(r)?,
+            "list_endpoint_gateway_ips"
+            | "get_endpoint_gateway_ip"
+            | "add_endpoint_gateway_ip"
+            | "remove_endpoint_gateway_ip" => self.endpoint_ips(r, op)?,
+            "list_ike_policy_connections" | "list_ipsec_policy_connections" => {
+                self.policy_connections(r, op)?
+            }
+            "list_dedicated_host_profiles" => self.host_profiles(r, None)?,
+            "get_dedicated_host_profile" => self.host_profiles(r, Some(&id))?,
+            _ if op.contains("_vpn_gateway_connections_") => self.vpn_cidrs(r, op)?,
             _ => return Ok(None),
         }))
     }

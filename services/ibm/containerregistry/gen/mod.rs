@@ -23,15 +23,24 @@ pub mod op {
     pub const DELETE_IMAGE_TAG: OpId = OpId(3);
     pub const DELETE_NAMESPACE: OpId = OpId(4);
     pub const GET_IMAGE_MANIFEST: OpId = OpId(5);
-    pub const INSPECT_IMAGE: OpId = OpId(6);
-    pub const LIST_IMAGE_DIGESTS: OpId = OpId(7);
-    pub const LIST_IMAGES: OpId = OpId(8);
-    pub const LIST_NAMESPACE_DETAILS: OpId = OpId(9);
-    pub const LIST_NAMESPACES: OpId = OpId(10);
-    pub const TAG_IMAGE: OpId = OpId(11);
+    pub const GET_PLANS: OpId = OpId(6);
+    pub const GET_QUOTA: OpId = OpId(7);
+    pub const GET_RETENTION_POLICY: OpId = OpId(8);
+    pub const GET_SETTINGS: OpId = OpId(9);
+    pub const INSPECT_IMAGE: OpId = OpId(10);
+    pub const LIST_IMAGE_DIGESTS: OpId = OpId(11);
+    pub const LIST_IMAGES: OpId = OpId(12);
+    pub const LIST_NAMESPACE_DETAILS: OpId = OpId(13);
+    pub const LIST_NAMESPACES: OpId = OpId(14);
+    pub const LIST_RETENTION_POLICIES: OpId = OpId(15);
+    pub const SET_RETENTION_POLICY: OpId = OpId(16);
+    pub const TAG_IMAGE: OpId = OpId(17);
+    pub const UPDATE_PLANS: OpId = OpId(18);
+    pub const UPDATE_QUOTA: OpId = OpId(19);
+    pub const UPDATE_SETTINGS: OpId = OpId(20);
 }
 
-pub static OPS: [OpMeta; 12] = [
+pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "assign_namespace",
         iam_action: IamAction("container-registry.namespace.update"),
@@ -105,6 +114,54 @@ pub static OPS: [OpMeta; 12] = [
         permissions: &[],
     },
     OpMeta {
+        name: "get_plans",
+        iam_action: IamAction("container-registry.plan.get"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "get_quota",
+        iam_action: IamAction("container-registry.quota.get"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "get_retention_policy",
+        iam_action: IamAction("container-registry.retention.get"),
+        resource: ResourceExtractor::PathParam("namespace"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "get_settings",
+        iam_action: IamAction("container-registry.settings.get"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "inspect_image",
         iam_action: IamAction("container-registry.image.inspect"),
         resource: ResourceExtractor::PathParam("image"),
@@ -165,8 +222,68 @@ pub static OPS: [OpMeta; 12] = [
         permissions: &[],
     },
     OpMeta {
+        name: "list_retention_policies",
+        iam_action: IamAction("container-registry.retention.list"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "set_retention_policy",
+        iam_action: IamAction("container-registry.retention.set"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "tag_image",
         iam_action: IamAction("container-registry.image.tag"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "update_plans",
+        iam_action: IamAction("container-registry.plan.set"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "update_quota",
+        iam_action: IamAction("container-registry.quota.set"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "update_settings",
+        iam_action: IamAction("container-registry.settings.set"),
         resource: ResourceExtractor::Scope,
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -233,15 +350,15 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(6),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/api/v1/images/{image}/json",
+                path: "/api/v1/plans",
                 query: &[],
             },
         },
         Route {
             op: OpId(7),
             matcher: RouteMatch::Rest {
-                method: "POST",
-                path: "/api/v1/images/digests",
+                method: "GET",
+                path: "/api/v1/quotas",
                 query: &[],
             },
         },
@@ -249,7 +366,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(8),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/api/v1/images",
+                path: "/api/v1/retentions/{namespace}",
                 query: &[],
             },
         },
@@ -257,7 +374,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(9),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/api/v1/namespaces/details",
+                path: "/api/v1/settings",
                 query: &[],
             },
         },
@@ -265,7 +382,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(10),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/api/v1/namespaces",
+                path: "/api/v1/images/{image}/json",
                 query: &[],
             },
         },
@@ -273,7 +390,79 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(11),
             matcher: RouteMatch::Rest {
                 method: "POST",
+                path: "/api/v1/images/digests",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(12),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/api/v1/images",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(13),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/api/v1/namespaces/details",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(14),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/api/v1/namespaces",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(15),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/api/v1/retentions",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(16),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/api/v1/retentions",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(17),
+            matcher: RouteMatch::Rest {
+                method: "POST",
                 path: "/api/v1/images/tags",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(18),
+            matcher: RouteMatch::Rest {
+                method: "PATCH",
+                path: "/api/v1/plans",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(19),
+            matcher: RouteMatch::Rest {
+                method: "PATCH",
+                path: "/api/v1/quotas",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(20),
+            matcher: RouteMatch::Rest {
+                method: "PATCH",
+                path: "/api/v1/settings",
                 query: &[],
             },
         },

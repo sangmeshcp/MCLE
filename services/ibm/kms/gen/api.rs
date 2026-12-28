@@ -19,6 +19,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn create_key_alias(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn create_key_ring(
         &self,
         ctx: &RequestContext,
@@ -33,7 +40,21 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn delete_key_alias(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn delete_key_ring(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_instance_policy(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -48,6 +69,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_key_metadata(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_policy(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -89,6 +117,20 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn put_instance_policy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn put_policy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
 }
 
 /// Decodes the JSON body into the op's input type, calls `api`, and encodes the output.
@@ -117,6 +159,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.create_key(ctx, Request { body, raw: input }).await?)
         }
+        super::op::CREATE_KEY_ALIAS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_key_alias(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::CREATE_KEY_RING => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -128,10 +177,24 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.delete_key(ctx, Request { body, raw: input }).await?)
         }
+        super::op::DELETE_KEY_ALIAS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_key_alias(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::DELETE_KEY_RING => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.delete_key_ring(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_INSTANCE_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_instance_policy(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -145,6 +208,10 @@ pub async fn dispatch<A: Api + ?Sized>(
                 api.get_key_metadata(ctx, Request { body, raw: input })
                     .await?,
             )
+        }
+        super::op::GET_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.get_policy(ctx, Request { body, raw: input }).await?)
         }
         super::op::KEY_ACTION => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -171,6 +238,17 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::PATCH_KEY => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.patch_key(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::PUT_INSTANCE_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.put_instance_policy(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::PUT_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.put_policy(ctx, Request { body, raw: input }).await?)
         }
         _ => Err(CloudError::internal("unknown op id")),
     }

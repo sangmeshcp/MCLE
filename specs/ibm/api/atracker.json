@@ -53,6 +53,16 @@
     "operationId": "delete_route",
     "x-mcle-iam-action": "atracker.route.delete"
    }
+  },
+  "/api/v2/settings": {
+   "get": {
+    "operationId": "get_settings",
+    "x-mcle-iam-action": "atracker.setting.get"
+   },
+   "put": {
+    "operationId": "put_settings",
+    "x-mcle-iam-action": "atracker.setting.update"
+   }
   }
  }
 }

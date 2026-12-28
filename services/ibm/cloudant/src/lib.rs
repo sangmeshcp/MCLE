@@ -1,5 +1,6 @@
 #![forbid(unsafe_code)]
 
+mod couch;
 #[path = "../gen/mod.rs"]
 pub mod gen;
 mod mango;
@@ -136,7 +137,12 @@ fn render(r: &Record) -> Value {
         d.insert("_deleted".into(), json!(true));
     }
     for (k, v) in r.doc["body"].as_object().into_iter().flatten() {
-        d.insert(k.clone(), v.clone());
+        let v = if k == "_attachments" {
+            couch::stubs(v)
+        } else {
+            v.clone()
+        };
+        d.insert(k.clone(), v);
     }
     Value::Object(d)
 }
@@ -249,6 +255,26 @@ impl Cloudant {
                 "Only reserved document ids may start with underscore.",
             ));
         }
+        if db.meta.doc["partitioned"] == true
+            && !id.starts_with("_design/")
+            && !delete
+            && !id
+                .split_once(':')
+                .is_some_and(|(p, k)| !p.is_empty() && !k.is_empty())
+        {
+            return Err(fail(
+                400,
+                "illegal_docid",
+                "Doc id must be of form partition:id",
+            ));
+        }
+        let mut body = body;
+        let old = self
+            .kv
+            .get(sb, &db.container(), &Key::S(id.to_string()), None);
+        if !delete {
+            couch::merge_attachments(&mut body, old.as_ref(), rev.as_deref())?;
+        }
         let seq = self.next_seq(sb);
         let out: Arc<Mutex<String>> = Arc::new(Mutex::new(String::new()));
         let o = out.clone();
@@ -333,6 +359,8 @@ impl Cloudant {
                 "features": ["access-ready", "partitioned", "pluggable-storage-engines", "reshard", "scheduler"],
                 "features_flags": [],
             }))),
+            "get_up_information" => Ok(OpOutput::json(json!({"seeds": {}, "status": "ok"}))),
+            "head_up_information" => Ok(OpOutput::empty(200)),
             "get_uuids" => {
                 let n = number(&o, "count").unwrap_or(1).min(1000);
                 Ok(OpOutput::json(json!({
@@ -413,6 +441,8 @@ impl Cloudant {
             "delete_database" => {
                 let db = self.db(sb, &registry, db_name)?;
                 self.kv.drop_container(sb, &db.container());
+                self.kv
+                    .drop_container(sb, &format!("{}/_local", db.container()));
                 let w: Write<'_, OpOutput> = Write {
                     container: registry.clone(),
                     pk: Key::S(db_name.to_string()),
@@ -437,7 +467,17 @@ impl Cloudant {
         input: &OpInput,
         o: &Map<String, Value>,
     ) -> Reply {
-        let doc_id = input.param("doc_id").unwrap_or_default();
+        let mut doc_id = input.param("doc_id").unwrap_or_default().to_string();
+        let design;
+        let op = match couch::document_op(op) {
+            Some(plain) => {
+                design = format!("_design/{}", input.param("ddoc").unwrap_or_default());
+                doc_id.clone_from(&design);
+                plain
+            }
+            None => op,
+        };
+        let doc_id = doc_id.as_str();
         let get = |id: &str| {
             self.kv
                 .get(sb, &db.container(), &Key::S(id.to_string()), None)
@@ -448,7 +488,7 @@ impl Cloudant {
                 .remove("_rev")
                 .and_then(|r| r.as_str().map(str::to_string));
             let deleted = body.remove("_deleted") == Some(json!(true));
-            body.retain(|k, _| !k.starts_with('_'));
+            body.retain(|k, _| !k.starts_with('_') || k == "_attachments");
             (rev, Value::Object(body), deleted)
         };
         match op {
@@ -523,48 +563,7 @@ impl Cloudant {
                 };
                 Ok(out.with_header("ETag", format!("\"{rev}\"")))
             }
-            "post_all_docs" | "get_all_docs" => {
-                let include = flag(o, "include_docs");
-                let row = |r: &Record| {
-                    let Key::S(id) = &r.pk else {
-                        return Value::Null;
-                    };
-                    let mut row = json!({"id": id, "key": id, "value": {"rev": r.doc["rev"]}});
-                    if !live(r) {
-                        row["value"]["deleted"] = json!(true);
-                        row["doc"] = Value::Null;
-                    } else if include {
-                        row["doc"] = render(r);
-                    }
-                    row
-                };
-                let docs = self.docs(sb, db);
-                let total = docs.iter().filter(|r| live(r)).count();
-                if let Some(keys) = o.get("keys").and_then(Value::as_array) {
-                    let rows: Vec<Value> = keys
-                        .iter()
-                        .map(|k| match k.as_str().and_then(get) {
-                            Some(r) => row(&r),
-                            None => json!({"key": k, "error": "not_found"}),
-                        })
-                        .collect();
-                    return Ok(OpOutput::json(json!({"total_rows": total, "rows": rows})));
-                }
-                let mut ids: Vec<Record> = docs.into_iter().filter(live).collect();
-                if let Some(k) = o.get("key") {
-                    ids.retain(|r| matches!(&r.pk, Key::S(id) if Some(id.as_str()) == k.as_str()));
-                }
-                let offset = number(o, "skip").unwrap_or(0);
-                let rows = window(ids, o, |r| match &r.pk {
-                    Key::S(id) => Value::String(id.clone()),
-                    _ => Value::Null,
-                });
-                Ok(OpOutput::json(json!({
-                    "total_rows": total,
-                    "offset": offset,
-                    "rows": rows.iter().map(row).collect::<Vec<_>>(),
-                })))
-            }
+            "post_all_docs" | "get_all_docs" => self.all_docs(sb, db, o, None),
             "post_bulk_docs" => {
                 let mut out = Vec::new();
                 for d in input.body["docs"].as_array().into_iter().flatten() {
@@ -603,7 +602,9 @@ impl Cloudant {
                     .collect();
                 Ok(OpOutput::json(json!({"results": results})))
             }
-            "post_find" | "post_explain" => self.find(sb, db, op == "post_explain", &input.body),
+            "post_find" | "post_explain" => {
+                self.find(sb, db, op == "post_explain", &input.body, None)
+            }
             "post_index" => self.create_index(sb, db, &input.body),
             "get_indexes_information" => {
                 let mut list = vec![
@@ -691,12 +692,64 @@ impl Cloudant {
                     "pending": total - results.len(),
                 })))
             }
-            o => Err(fail(
-                501,
-                "not_implemented",
-                format!("{o} is not implemented"),
-            )),
+            other => self.couch_op(sb, db, other, input, o),
         }
+    }
+
+    fn all_docs(
+        &self,
+        sb: &SandboxId,
+        db: &Db,
+        o: &Map<String, Value>,
+        prefix: Option<&str>,
+    ) -> Reply {
+        let get = |id: &str| {
+            self.kv
+                .get(sb, &db.container(), &Key::S(id.to_string()), None)
+        };
+        let include = flag(o, "include_docs");
+        let row = |r: &Record| {
+            let Key::S(id) = &r.pk else {
+                return Value::Null;
+            };
+            let mut row = json!({"id": id, "key": id, "value": {"rev": r.doc["rev"]}});
+            if !live(r) {
+                row["value"]["deleted"] = json!(true);
+                row["doc"] = Value::Null;
+            } else if include {
+                row["doc"] = render(r);
+            }
+            row
+        };
+        let mut docs = self.docs(sb, db);
+        if let Some(p) = prefix {
+            docs.retain(|r| couch::id_of(r).starts_with(p));
+        }
+        let total = docs.iter().filter(|r| live(r)).count();
+        if let Some(keys) = o.get("keys").and_then(Value::as_array) {
+            let rows: Vec<Value> = keys
+                .iter()
+                .map(|k| match k.as_str().and_then(get) {
+                    Some(r) => row(&r),
+                    None => json!({"key": k, "error": "not_found"}),
+                })
+                .collect();
+            return Ok(OpOutput::json(json!({"total_rows": total, "rows": rows})));
+        }
+        let mut ids: Vec<Record> = docs.into_iter().filter(live).collect();
+        if let Some(k) = o.get("key") {
+            ids.retain(|r| matches!(&r.pk, Key::S(id) if Some(id.as_str()) == k.as_str()));
+        }
+        let offset = number(o, "skip").unwrap_or(0);
+        let rows = window(ids, o, |r| match &r.pk {
+            Key::S(id) => Value::String(id.clone()),
+            _ => Value::Null,
+        });
+        Ok(OpOutput::json(json!({
+            "total_rows": total,
+            "offset": offset,
+            "rows": rows.iter().map(row).collect::<Vec<_>>(),
+        })))
     }
 
     fn update_indexes(
@@ -705,6 +758,19 @@ impl Cloudant {
         db: &Db,
         f: impl FnOnce(&mut Vec<Value>) + 'static,
     ) -> Result<(), OpOutput> {
+        self.update_meta(sb, db, move |doc| {
+            let mut list = doc["indexes"].as_array().cloned().unwrap_or_default();
+            f(&mut list);
+            doc["indexes"] = json!(list);
+        })
+    }
+
+    fn update_meta(
+        &self,
+        sb: &SandboxId,
+        db: &Db,
+        f: impl FnOnce(&mut Value) + 'static,
+    ) -> Result<(), OpOutput> {
         let w: Write<'_, OpOutput> = Write {
             container: db.registry.clone(),
             pk: Key::S(db.name.clone()),
@@ -712,9 +778,7 @@ impl Cloudant {
             decide: Box::new(move |old: Option<&Record>| {
                 let Some(old) = old else { return Err(no_db()) };
                 let mut doc = old.doc.clone();
-                let mut list = doc["indexes"].as_array().cloned().unwrap_or_default();
-                f(&mut list);
-                doc["indexes"] = json!(list);
+                f(&mut doc);
                 Ok(Change::Put {
                     doc,
                     index: BTreeMap::new(),
@@ -722,6 +786,42 @@ impl Cloudant {
                 })
             }),
         };
+        self.apply(sb, w)
+    }
+
+    fn put_raw(
+        &self,
+        sb: &SandboxId,
+        container: &str,
+        id: &str,
+        doc: Value,
+    ) -> Result<(), OpOutput> {
+        let w: Write<'_, OpOutput> = Write {
+            container: container.to_string(),
+            pk: Key::S(id.to_string()),
+            sk: None,
+            decide: Box::new(move |_| {
+                Ok(Change::Put {
+                    doc,
+                    index: BTreeMap::new(),
+                    expires: None,
+                })
+            }),
+        };
+        self.apply(sb, w)
+    }
+
+    fn remove_raw(&self, sb: &SandboxId, container: &str, id: &str) -> Result<(), OpOutput> {
+        let w: Write<'_, OpOutput> = Write {
+            container: container.to_string(),
+            pk: Key::S(id.to_string()),
+            sk: None,
+            decide: Box::new(|_| Ok(Change::Delete)),
+        };
+        self.apply(sb, w)
+    }
+
+    fn apply(&self, sb: &SandboxId, w: Write<'_, OpOutput>) -> Result<(), OpOutput> {
         match self.kv.write(sb, vec![w]) {
             Ok(_) => Ok(()),
             Err(WriteError::Refused(_, e)) => Err(e),
@@ -781,7 +881,14 @@ impl Cloudant {
         })))
     }
 
-    fn find(&self, sb: &SandboxId, db: &Db, explain: bool, b: &Value) -> Reply {
+    fn find(
+        &self,
+        sb: &SandboxId,
+        db: &Db,
+        explain: bool,
+        b: &Value,
+        prefix: Option<&str>,
+    ) -> Reply {
         let selector = b.get("selector").ok_or_else(|| {
             fail(
                 400,
@@ -852,7 +959,7 @@ impl Cloudant {
         let mut docs: Vec<Value> = self
             .docs(sb, db)
             .iter()
-            .filter(|r| live(r))
+            .filter(|r| live(r) && prefix.is_none_or(|p| couch::id_of(r).starts_with(p)))
             .map(render)
             .filter(|d| !matches!(d["_id"].as_str(), Some(id) if id.starts_with("_design/") || id.starts_with("_local/")))
             .filter(|d| index_fields.iter().all(|f| mango::get(d, f).is_some()))

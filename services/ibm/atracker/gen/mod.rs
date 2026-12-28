@@ -22,19 +22,21 @@ pub mod op {
     pub const DELETE_ROUTE: OpId = OpId(2);
     pub const DELETE_TARGET: OpId = OpId(3);
     pub const GET_ROUTE: OpId = OpId(4);
-    pub const GET_TARGET: OpId = OpId(5);
-    pub const LIST_ROUTES: OpId = OpId(6);
-    pub const LIST_TARGETS: OpId = OpId(7);
-    pub const REPLACE_ROUTE: OpId = OpId(8);
-    pub const REPLACE_TARGET: OpId = OpId(9);
+    pub const GET_SETTINGS: OpId = OpId(5);
+    pub const GET_TARGET: OpId = OpId(6);
+    pub const LIST_ROUTES: OpId = OpId(7);
+    pub const LIST_TARGETS: OpId = OpId(8);
+    pub const PUT_SETTINGS: OpId = OpId(9);
+    pub const REPLACE_ROUTE: OpId = OpId(10);
+    pub const REPLACE_TARGET: OpId = OpId(11);
 }
 
-pub static OPS: [OpMeta; 10] = [
+pub static OPS: [OpMeta; 12] = [
     OpMeta {
         name: "create_route",
         iam_action: IamAction("atracker.route.create"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -46,7 +48,7 @@ pub static OPS: [OpMeta; 10] = [
         name: "create_target",
         iam_action: IamAction("atracker.target.create"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -58,7 +60,7 @@ pub static OPS: [OpMeta; 10] = [
         name: "delete_route",
         iam_action: IamAction("atracker.route.delete"),
         resource: ResourceExtractor::PathParam("id"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -70,7 +72,7 @@ pub static OPS: [OpMeta; 10] = [
         name: "delete_target",
         iam_action: IamAction("atracker.target.delete"),
         resource: ResourceExtractor::PathParam("id"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -82,7 +84,19 @@ pub static OPS: [OpMeta; 10] = [
         name: "get_route",
         iam_action: IamAction("atracker.route.read"),
         resource: ResourceExtractor::PathParam("id"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "get_settings",
+        iam_action: IamAction("atracker.setting.get"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -94,7 +108,7 @@ pub static OPS: [OpMeta; 10] = [
         name: "get_target",
         iam_action: IamAction("atracker.target.read"),
         resource: ResourceExtractor::PathParam("id"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -106,7 +120,7 @@ pub static OPS: [OpMeta; 10] = [
         name: "list_routes",
         iam_action: IamAction("atracker.route.list"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -118,7 +132,19 @@ pub static OPS: [OpMeta; 10] = [
         name: "list_targets",
         iam_action: IamAction("atracker.target.list"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "put_settings",
+        iam_action: IamAction("atracker.setting.update"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -130,7 +156,7 @@ pub static OPS: [OpMeta; 10] = [
         name: "replace_route",
         iam_action: IamAction("atracker.route.update"),
         resource: ResourceExtractor::PathParam("id"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -142,7 +168,7 @@ pub static OPS: [OpMeta; 10] = [
         name: "replace_target",
         iam_action: IamAction("atracker.target.update"),
         resource: ResourceExtractor::PathParam("id"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -199,7 +225,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(5),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/api/v2/targets/{id}",
+                path: "/api/v2/settings",
                 query: &[],
             },
         },
@@ -207,7 +233,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(6),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/api/v2/routes",
+                path: "/api/v2/targets/{id}",
                 query: &[],
             },
         },
@@ -215,12 +241,28 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(7),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/api/v2/targets",
+                path: "/api/v2/routes",
                 query: &[],
             },
         },
         Route {
             op: OpId(8),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/api/v2/targets",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(9),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/api/v2/settings",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(10),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/api/v2/routes/{id}",
@@ -228,7 +270,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(9),
+            op: OpId(11),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/api/v2/targets/{id}",

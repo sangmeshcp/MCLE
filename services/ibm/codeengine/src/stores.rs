@@ -7,9 +7,11 @@ use serde_json::{json, Map, Value};
 
 pub(crate) static CONFIG_MAP: Kind = Kind::new("codeengine.config_map", "Config map");
 pub(crate) static SECRET: Kind = Kind::new("codeengine.secret", "Secret");
+static RESOURCE_KEY: Kind = Kind::new("resource-key", "Resource key");
 
 /// Each secret format with the keys it must hold.
-const FORMATS: [(&str, &[&str]); 5] = [
+const FORMATS: [(&str, &[&str]); 6] = [
+    ("service_access", &[]),
     ("generic", &[]),
     ("ssh_auth", &["ssh_key"]),
     ("basic_auth", &["username", "password"]),
@@ -37,6 +39,12 @@ fn entries(data: &Value) -> Result<Map<String, Value>, CloudError> {
     Ok(m)
 }
 
+/// A secret's or config map's values; a `service_access` secret holds its key's credentials.
+pub(crate) fn values(v: &Value) -> Map<String, Value> {
+    let data = v.get("_credentials").unwrap_or(&v["data"]);
+    data.as_object().cloned().unwrap_or_default()
+}
+
 /// Replaces references to config maps and secrets in `run_env_variables` with their values.
 pub(crate) fn inject(
     store: &Store<Value>,
@@ -44,11 +52,15 @@ pub(crate) fn inject(
     v: &mut Value,
 ) -> Result<(), CloudError> {
     let project = v["project_id"].as_str().unwrap_or_default().to_string();
-    let Some(list) = v["run_env_variables"].as_array() else {
+    let mut out = crate::extras::bound_variables(store, sb, v);
+    let list = v["run_env_variables"]
+        .as_array()
+        .cloned()
+        .unwrap_or_default();
+    if list.is_empty() && out.is_empty() {
         return Ok(());
-    };
-    let mut out = Vec::new();
-    for e in list {
+    }
+    for e in &list {
         let kind = match e["type"].as_str() {
             Some("config_map_full_reference" | "config_map_key_reference") => &CONFIG_MAP,
             Some("secret_full_reference" | "secret_key_reference") => &SECRET,
@@ -61,7 +73,7 @@ pub(crate) fn inject(
         let found = store
             .get(sb, &format!("{}/{project}/{name}", kind.key))
             .ok_or_else(|| bad(format!("{} '{name}' does not exist", kind.noun)))?;
-        let data = found["data"].as_object().cloned().unwrap_or_default();
+        let data = values(&found);
         let literal =
             |name: String, value: &Value| json!({"type": "literal", "name": name, "value": value});
         if e["type"]
@@ -86,6 +98,26 @@ pub(crate) fn inject(
 }
 
 impl CodeEngine {
+    /// The credentials of the resource key a `service_access` secret names.
+    fn service_access(&self, r: &Req, access: &Value) -> Result<(Value, Value), CloudError> {
+        let id = access["resource_key"]["id"].as_str().ok_or_else(|| {
+            bad("MCLE needs service_access.resource_key.id: create the resource key first")
+        })?;
+        let guid = id.trim_end_matches(':').rsplit(':').next().unwrap_or(id);
+        let key = self
+            .records
+            .find(r.ctx, &RESOURCE_KEY, guid)
+            .ok_or_else(|| bad(format!("Resource key '{id}' does not exist")))?;
+        let data: Map<String, Value> = key["credentials"]
+            .as_object()
+            .into_iter()
+            .flatten()
+            .filter(|(_, v)| v.is_string())
+            .map(|(k, v)| (k.clone(), v.clone()))
+            .collect();
+        Ok((Value::Object(data), access.clone()))
+    }
+
     /// The five operations on a project's config maps or secrets.
     pub(crate) fn stored(
         &self,
@@ -107,6 +139,9 @@ impl CodeEngine {
                 .find(|(n, _)| *n == f)
                 .ok_or_else(|| bad(format!("MCLE does not support secrets of format '{f}'")))?;
             let data = entries(&body["data"])?;
+            if f == "service_access" {
+                return Ok(f.to_string());
+            }
             if let Some(k) = required.iter().find(|k| !data.contains_key(**k)) {
                 return Err(bad(format!("A {f} secret needs data.{k}")));
             }
@@ -140,6 +175,13 @@ impl CodeEngine {
                 });
                 if secret {
                     v["format"] = json!(format(None)?);
+                }
+                if v["format"] == "service_access" {
+                    let (data, access) = self.service_access(r, &body["service_access"])?;
+                    // Kept for bindings and references, never returned.
+                    v.as_object_mut().map(|m| m.remove("data"));
+                    v["_credentials"] = data;
+                    v["service_access"] = access;
                 }
                 self.records.create(r.ctx, kind, &key(name), v.clone())?;
                 let mut out = view(&v);

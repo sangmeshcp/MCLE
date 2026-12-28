@@ -73,8 +73,20 @@ On the `main` branch and in no release yet: 0.2.0 has none of what is listed her
 
 - Code Engine config maps and secrets; access group and claim rules; locks on API keys and service
   IDs; user invitations.
-- VPC snapshots, flow logs, instance templates and volume attachments.
-<!-- IBM2 -->
+- VPC snapshots, flow logs, instance templates, volume attachments, instance groups, VPN gateways,
+  load balancer listener policies, endpoint gateways, public address ranges, dedicated hosts,
+  placement groups and custom images. VPN connections stay `down`: no traffic is modelled.
+- Code Engine builds (a run fails and says that MCLE builds no images), bindings, domain mappings,
+  data stores and outbound destinations.
+- Secrets Manager locks, automatic rotation and configurations; Cloudant attachments, design and
+  local documents, security and partitions; Event Notifications templates, integrations and SMTP;
+  DNS Services custom resolvers with cache clearing, forwarding rules and load balancers.
+- IAM account settings, trusted profile links and custom roles; Key Protect aliases and policies;
+  Container Registry retention and quotas; Global Tagging `create_tag`.
+- Cloud Logs queries, Activity Tracker Event Routing and Logs Routing are L2, tested with IBM's Go
+  clients.
+- The 50 most-used Terraform types all run. `ibm_code_engine_function` takes the place of
+  `ibm_function_namespace` in that list: IBM has withdrawn Cloud Functions.
 
 ### Building on MCLE
 
@@ -152,6 +164,8 @@ On the `main` branch and in no release yet: 0.2.0 has none of what is listed her
   refused, replication destinations are read-only, and retention rules block writes. `volume-family`
   in a policy grants its resource types.
 - IBM Cloud: bucket protection and Object Lock default retention are enforced in Cloud Object Storage.
+  A partitioned Cloudant database needs `partition:id` document ids, and a Cloud Logs query sees only the
+  records of its own instance.
 - The certificate directory holds a `ca.lock` file, and building MCLE needs Rust 1.90 or newer.
 - IBM Cloud: creating a Kubernetes Service cluster needs a VPC, a subnet and at least one worker.
 - `iam:ListPolicies` returns AWS managed policies too, as AWS does; pass `Scope=Local` for your own.

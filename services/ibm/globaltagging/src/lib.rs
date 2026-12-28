@@ -12,6 +12,8 @@ use serde_json::{json, Value};
 use std::sync::Arc;
 
 static TAGS: Kind = Kind::new("tags", "Tags");
+/// Tags made with `create_tag`, which exist before they are attached to anything.
+static CREATED: Kind = Kind::new("tags.created", "Tag");
 
 /// Tags attached to resources by CRN, by type (`user`, `access`, `service`), and the
 /// search API that reads them back.
@@ -86,6 +88,24 @@ impl GlobalTagging {
         Ok(match op {
             "attach_tag" => OpOutput::json(self.change(ctx, input, true)?),
             "detach_tag" => OpOutput::json(self.change(ctx, input, false)?),
+            "create_tag" => {
+                let tag_type = input.query("tag_type").unwrap_or("user");
+                let names = strs(&input.body["tag_names"]);
+                if names.is_empty() || !matches!(tag_type, "user" | "access") {
+                    return Err(CloudError::invalid(
+                        "tag_names is required and tag_type must be user or access.",
+                    ));
+                }
+                let mut results = Vec::new();
+                for n in names {
+                    let n = n.trim().to_lowercase();
+                    let v = json!({"name": n, "type": tag_type});
+                    self.records
+                        .put(ctx, &CREATED, &format!("{tag_type}/{n}"), &v)?;
+                    results.push(json!({"tag_name": n, "is_error": false}));
+                }
+                OpOutput::json(json!({ "results": results }))
+            }
             "list_tags" => {
                 let ty = field(input.query("tag_type").unwrap_or("user"));
                 let mut names: Vec<String> = match input.query("attached_to") {
@@ -97,6 +117,18 @@ impl GlobalTagging {
                         .flat_map(|e| strs(&e[ty]))
                         .collect(),
                 };
+                if input.query("attached_to").is_none()
+                    && input.query("attached_only") != Some("true")
+                {
+                    let tag_type = input.query("tag_type").unwrap_or("user");
+                    names.extend(
+                        self.records
+                            .all(ctx, &CREATED)
+                            .iter()
+                            .filter(|t| t["type"] == tag_type)
+                            .filter_map(|t| t["name"].as_str().map(str::to_string)),
+                    );
+                }
                 names.sort();
                 names.dedup();
                 let items: Vec<Value> = names.into_iter().map(|n| json!({ "name": n })).collect();
@@ -112,6 +144,10 @@ impl GlobalTagging {
                     .all(ctx, &TAGS)
                     .iter()
                     .any(|e| strs(&e[ty]).iter().any(|t| t == name));
+                let key = format!("{}/{name}", input.query("tag_type").unwrap_or("user"));
+                if !used && self.records.find(ctx, &CREATED, &key).is_some() {
+                    self.records.delete(ctx, &CREATED, &key)?;
+                }
                 OpOutput::json(json!({"results": [{"tag_name": name, "is_error": used}]}))
             }
             "delete_tag_all" => {

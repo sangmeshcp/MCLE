@@ -19,6 +19,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn create_tag(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn delete_tag(
         &self,
         ctx: &RequestContext,
@@ -81,6 +88,10 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::ATTACH_TAG => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.attach_tag(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::CREATE_TAG => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.create_tag(ctx, Request { body, raw: input }).await?)
         }
         super::op::DELETE_TAG => {
             let body: serde_json::Value = decode(&input.body)?;

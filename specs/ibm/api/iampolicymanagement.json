@@ -34,6 +34,10 @@
    "get": {
     "operationId": "list_roles",
     "x-mcle-iam-action": "iam.role.list"
+   },
+   "post": {
+    "operationId": "create_role",
+    "x-mcle-iam-action": "iam.role.create"
    }
   },
   "/v2/policies": {
@@ -58,6 +62,20 @@
    "delete": {
     "operationId": "delete_v2_policy",
     "x-mcle-iam-action": "iam.policy.delete"
+   }
+  },
+  "/v2/roles/{role_id}": {
+   "get": {
+    "operationId": "get_role",
+    "x-mcle-iam-action": "iam.role.read"
+   },
+   "put": {
+    "operationId": "replace_role",
+    "x-mcle-iam-action": "iam.role.update"
+   },
+   "delete": {
+    "operationId": "delete_role",
+    "x-mcle-iam-action": "iam.role.delete"
    }
   }
  }

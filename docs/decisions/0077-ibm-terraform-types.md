@@ -55,3 +55,8 @@ test clients have none for v3. Actions are `logs-router.target.create`, `.read`,
 
 `ibm_database` also reads two v4 paths, and fails on autoscaling conditions that lack `cpu`.
 Both are served now. The configuration schema is returned empty.
+
+## Note, 2026-12-28
+
+IBM withdrew the Cloud Functions service, so the owner replaced `ibm_function_namespace` in
+`coverage/terraform/top50.toml` with `ibm_code_engine_function`, which has a fixture.

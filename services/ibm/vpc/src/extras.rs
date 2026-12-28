@@ -107,6 +107,13 @@ impl Vpc {
                 return Err(invalid(format!("{k} is required")));
             }
         }
+        let mut merged = merged;
+        if let Some(nic) = merged
+            .get_mut("primary_network_interface")
+            .and_then(Value::as_object_mut)
+        {
+            nic.entry("name").or_insert(json!("eth0"));
+        }
         let v = Value::Object(self.skeleton(r, &crate::TEMPLATE, merged, None)?);
         self.put(r, &crate::TEMPLATE, &v)?;
         Ok(v)
