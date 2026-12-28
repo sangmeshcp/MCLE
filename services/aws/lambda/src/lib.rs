@@ -1003,7 +1003,12 @@ impl Lambda {
                 OpOutput::empty(204)
             }
             "AddPermission" | "GetPolicy" | "RemovePermission" => {
-                self.policy(ctx, op, rec, &arn, input)?
+                // A permission on a version or alias is that qualified function's own.
+                let resource = match q.as_deref() {
+                    Some(q) if q != "$LATEST" => format!("{arn}:{q}"),
+                    _ => arn.clone(),
+                };
+                self.policy(ctx, op, rec, &resource, input)?
             }
             _ => return Err(CloudError::not_implemented(&ctx.service, &ctx.op)),
         })
@@ -1031,7 +1036,10 @@ impl Lambda {
                 let b = &input.body;
                 let sid = b["StatementId"].as_str().unwrap_or_default().to_string();
                 let mut statements = rec.body["_policy"].as_array().cloned().unwrap_or_default();
-                if statements.iter().any(|s| s["Sid"] == sid.as_str()) {
+                if statements
+                    .iter()
+                    .any(|s| s["Sid"] == sid.as_str() && s["Resource"] == arn)
+                {
                     return Err(conflict(format!("The statement id ({sid}) provided already exists. Please provide a new statement id, or remove the existing statement.")));
                 }
                 let principal = b["Principal"].as_str().unwrap_or("*");
@@ -1061,8 +1069,14 @@ impl Lambda {
                 OpOutput::json_status(201, json!({ "Statement": statement.to_string() }))
             }
             "GetPolicy" => {
-                let statements = rec.body["_policy"]
-                    .as_array()
+                let statements = Some(
+                    rec.body["_policy"]
+                        .as_array()
+                        .into_iter()
+                        .flatten()
+                        .filter(|s| s["Resource"] == arn)
+                        .collect::<Vec<_>>(),
+                )
                     .filter(|a| !a.is_empty())
                     .ok_or_else(|| {
                         not_found("The resource you requested does not exist.".into())
@@ -1077,7 +1091,7 @@ impl Lambda {
                 let sid = input.param("StatementId").unwrap_or_default();
                 let mut statements = rec.body["_policy"].as_array().cloned().unwrap_or_default();
                 let before = statements.len();
-                statements.retain(|s| s["Sid"] != sid);
+                statements.retain(|s| s["Sid"] != sid || s["Resource"] != arn);
                 if statements.len() == before {
                     return Err(not_found(format!(
                         "Statement {sid} is not found in resource policy."

@@ -1,6 +1,7 @@
 //! Resource types: a property schema each, and the service calls behind it. The schema is the
 //! whole of what a template may say; anything else fails before a resource is created.
 
+mod apigw;
 pub mod custom;
 mod dynamodb;
 mod events;
@@ -10,6 +11,7 @@ mod logs_ssm;
 pub mod nested;
 mod s3;
 mod secrets_kms;
+mod sfn;
 mod sns;
 mod sqs;
 
@@ -116,6 +118,12 @@ pub const TYPES: &[&TypeDef] = &[
     &secrets_kms::KMS_ALIAS,
     &events::RULE,
     &events::REPOSITORY,
+    &apigw::REST_API,
+    &apigw::DEPLOYMENT,
+    &apigw::STAGE,
+    &apigw::HTTP_API,
+    &apigw::HTTP_STAGE,
+    &sfn::STATE_MACHINE,
 ];
 
 pub fn lookup(name: &str) -> Option<&'static TypeDef> {

@@ -8,6 +8,26 @@ Nothing is skipped. A resource type, property, intrinsic function, attribute, pa
 argument or template section that is not listed here fails the request before anything is
 created.
 
+## SAM templates
+
+`Transform: AWS::Serverless-2016-10-31` is expanded into the resource types below, under the logical
+ids SAM uses. `CreateStack` and `UpdateStack` need `CAPABILITY_AUTO_EXPAND`; change sets do not.
+`GetTemplate` returns the expanded template unless `TemplateStage` is `Original`.
+
+| Serverless type | Supported |
+|---|---|
+| `Function` | code from `InlineCode`, an `s3://` `CodeUri` or `ImageUri`; `Policies` (managed names and ARNs, inline, the common policy templates); `AutoPublishAlias`; `Tracing`; `DeadLetterQueue`; events `Api`, `HttpApi`, `SQS`, `SNS`, `S3`, `Schedule`, `EventBridgeRule`, `DynamoDB`, `Kinesis` |
+| `Api` | `StageName`, `Name`, `DefinitionBody`, `Cors`, `Variables`, `BinaryMediaTypes`, `EndpointConfiguration`, `Description`, `Tags` |
+| `HttpApi` | `StageName`, `Name`, `DefinitionBody`, `CorsConfiguration`, `StageVariables`, `Description`, `Tags` |
+| `SimpleTable` | `PrimaryKey`, `ProvisionedThroughput`, `TableName`, `Tags` |
+| `StateMachine` | `Definition`, `DefinitionSubstitutions`, `Role` or `Policies`, `Type`, `Name`, `Tags`, events `Schedule` and `EventBridgeRule` |
+
+`Globals` covers `Function`, `Api`, `HttpApi` and `SimpleTable`. Anything else fails the request:
+`LayerVersion` (MCLE has no Lambda layers), `Application`, `Connector`, `GraphQLApi`,
+`DeploymentPreference`, provisioned concurrency, API authorizers, a local `CodeUri` (run
+`sam package` first) and other properties. `aws cloudformation deploy` and `sam deploy` were not
+run against it.
+
 ## Operations
 
 Create, update and delete stacks, with `OnFailure`, `DisableRollback`, rollback, update
@@ -65,7 +85,7 @@ old one is deleted.
 <!-- types -->
 | Type | Properties | `Fn::GetAtt` |
 |---|---|---|
-| `AWS::S3::Bucket` | `BucketName` (replaces), `AccessControl: Private`, `BucketEncryption{ServerSideEncryptionConfiguration[{ServerSideEncryptionByDefault{SSEAlgorithm: AES256\|aws:kms\|aws:kms:dsse, KMSMasterKeyID}, BucketKeyEnabled}]}`, `VersioningConfiguration{Status: Enabled\|Suspended}`, `PublicAccessBlockConfiguration{BlockPublicAcls, BlockPublicPolicy, IgnorePublicAcls, RestrictPublicBuckets}`, `LifecycleConfiguration{Rules[{Id, Status: Enabled\|Disabled, Prefix, ExpirationInDays, ExpiredObjectDeleteMarker, NoncurrentVersionExpiration{NoncurrentDays}, NoncurrentVersionExpirationInDays, AbortIncompleteMultipartUpload{DaysAfterInitiation}}]}`, `OwnershipControls{Rules[{ObjectOwnership: BucketOwnerEnforced\|BucketOwnerPreferred\|ObjectWriter}]}`, `CorsConfiguration{CorsRules[{Id, AllowedHeaders[], AllowedMethods[], AllowedOrigins[], ExposedHeaders[], MaxAge}]}`, `Tags[{Key, Value}]` | `Arn`, `DomainName`, `RegionalDomainName`, `DualStackDomainName` |
+| `AWS::S3::Bucket` | `BucketName` (replaces), `AccessControl: Private`, `BucketEncryption{ServerSideEncryptionConfiguration[{ServerSideEncryptionByDefault{SSEAlgorithm: AES256\|aws:kms\|aws:kms:dsse, KMSMasterKeyID}, BucketKeyEnabled}]}`, `VersioningConfiguration{Status: Enabled\|Suspended}`, `PublicAccessBlockConfiguration{BlockPublicAcls, BlockPublicPolicy, IgnorePublicAcls, RestrictPublicBuckets}`, `LifecycleConfiguration{Rules[{Id, Status: Enabled\|Disabled, Prefix, ExpirationInDays, ExpiredObjectDeleteMarker, NoncurrentVersionExpiration{NoncurrentDays}, NoncurrentVersionExpirationInDays, AbortIncompleteMultipartUpload{DaysAfterInitiation}}]}`, `OwnershipControls{Rules[{ObjectOwnership: BucketOwnerEnforced\|BucketOwnerPreferred\|ObjectWriter}]}`, `CorsConfiguration{CorsRules[{Id, AllowedHeaders[], AllowedMethods[], AllowedOrigins[], ExposedHeaders[], MaxAge}]}`, `NotificationConfiguration{LambdaConfigurations[{Event, Function, Filter{S3Key{Rules[{Name, Value}]}}}], QueueConfigurations[{Event, Queue, Filter{S3Key{Rules[{Name, Value}]}}}], TopicConfigurations[{Event, Topic, Filter{S3Key{Rules[{Name, Value}]}}}]}`, `Tags[{Key, Value}]` | `Arn`, `DomainName`, `RegionalDomainName`, `DualStackDomainName` |
 | `AWS::S3::BucketPolicy` | `Bucket` (required) (replaces), `PolicyDocument` (required) |  |
 | `AWS::SQS::Queue` | `QueueName` (replaces), `FifoQueue` (replaces), `DelaySeconds`, `MaximumMessageSize`, `MessageRetentionPeriod`, `ReceiveMessageWaitTimeSeconds`, `VisibilityTimeout`, `RedrivePolicy`, `RedriveAllowPolicy`, `ContentBasedDeduplication`, `DeduplicationScope: queue\|messageGroup`, `FifoThroughputLimit: perQueue\|perMessageGroupId`, `KmsMasterKeyId`, `KmsDataKeyReusePeriodSeconds`, `SqsManagedSseEnabled`, `Tags[{Key, Value}]` | `Arn`, `QueueName`, `QueueUrl` |
 | `AWS::SQS::QueuePolicy` | `Queues[]` (required), `PolicyDocument` (required) | `Id` |
@@ -81,7 +101,7 @@ old one is deleted.
 | `AWS::Lambda::Permission` | `FunctionName` (required) (replaces), `Action` (required) (replaces), `Principal` (required) (replaces), `SourceArn` (replaces), `SourceAccount` (replaces), `PrincipalOrgID` (replaces), `EventSourceToken` (replaces), `FunctionUrlAuthType: AWS_IAM\|NONE` (replaces) | `Id` |
 | `AWS::Lambda::Version` | `FunctionName` (required) (replaces), `Description` (replaces), `CodeSha256` (replaces) | `Version`, `FunctionArn` |
 | `AWS::Lambda::Alias` | `FunctionName` (required) (replaces), `Name` (required) (replaces), `FunctionVersion` (required), `Description` | `AliasArn` |
-| `AWS::Lambda::EventSourceMapping` | `FunctionName` (required), `EventSourceArn` (required) (replaces), `BatchSize`, `Enabled`, `MaximumBatchingWindowInSeconds`, `FunctionResponseTypes[]`, `FilterCriteria{Filters[{Pattern}]}`, `ScalingConfig{MaximumConcurrency}` | `Id`, `EventSourceMappingArn` |
+| `AWS::Lambda::EventSourceMapping` | `FunctionName` (required), `EventSourceArn` (required) (replaces), `StartingPosition: LATEST\|TRIM_HORIZON` (replaces), `BatchSize`, `Enabled`, `MaximumBatchingWindowInSeconds`, `FunctionResponseTypes[]`, `FilterCriteria{Filters[{Pattern}]}`, `ScalingConfig{MaximumConcurrency}` | `Id`, `EventSourceMappingArn` |
 | `AWS::Logs::LogGroup` | `LogGroupName` (replaces), `RetentionInDays`, `Tags[{Key, Value}]` | `Arn` |
 | `AWS::SSM::Parameter` | `Name` (replaces), `Type: String\|StringList` (required), `Value` (required), `Description`, `AllowedPattern`, `Tier: Standard\|Advanced\|Intelligent-Tiering`, `Tags` | `Type`, `Value` |
 | `AWS::SecretsManager::Secret` | `Name` (replaces), `Description`, `SecretString`, `GenerateSecretString{SecretStringTemplate, GenerateStringKey, PasswordLength, ExcludeCharacters, ExcludeLowercase, ExcludeUppercase, ExcludeNumbers, ExcludePunctuation, IncludeSpace, RequireEachIncludedType}`, `KmsKeyId`, `Tags[{Key, Value}]` | `Id` |
@@ -89,6 +109,12 @@ old one is deleted.
 | `AWS::KMS::Alias` | `AliasName` (required) (replaces), `TargetKeyId` (required) |  |
 | `AWS::Events::Rule` | `Name` (replaces), `EventBusName: default` (replaces), `Description`, `ScheduleExpression`, `EventPattern`, `State: ENABLED\|DISABLED`, `RoleArn`, `Targets[{Id, Arn, Input, InputPath, RoleArn, InputTransformer{InputPathsMap, InputTemplate}, SqsParameters{MessageGroupId}, DeadLetterConfig{Arn}, RetryPolicy{MaximumRetryAttempts, MaximumEventAgeInSeconds}}]` | `Arn` |
 | `AWS::ECR::Repository` | `RepositoryName` (replaces), `ImageTagMutability: MUTABLE\|IMMUTABLE` (replaces), `ImageScanningConfiguration{ScanOnPush}` (replaces), `EncryptionConfiguration{EncryptionType: AES256\|KMS, KmsKey}` (replaces), `LifecyclePolicy{LifecyclePolicyText}`, `RepositoryPolicyText`, `EmptyOnDelete`, `Tags[{Key, Value}]` | `Arn`, `RepositoryUri` |
+| `AWS::ApiGateway::RestApi` | `Name`, `Description`, `Body`, `BinaryMediaTypes[]`, `EndpointConfiguration{Types[]}`, `Tags[{Key, Value}]` | `RestApiId`, `RootResourceId` |
+| `AWS::ApiGateway::Deployment` | `RestApiId` (required) (replaces), `StageName` (replaces), `Description` (replaces) | `DeploymentId` |
+| `AWS::ApiGateway::Stage` | `RestApiId` (required) (replaces), `StageName` (required) (replaces), `DeploymentId` (required), `Description`, `Variables` |  |
+| `AWS::ApiGatewayV2::Api` | `Name`, `ProtocolType: HTTP` (replaces), `Description`, `Body`, `CorsConfiguration{AllowOrigins[], AllowMethods[], AllowHeaders[], ExposeHeaders[], MaxAge, AllowCredentials}`, `Tags` | `ApiId`, `ApiEndpoint` |
+| `AWS::ApiGatewayV2::Stage` | `ApiId` (required) (replaces), `StageName` (required) (replaces), `AutoDeploy`, `Description`, `StageVariables` |  |
+| `AWS::StepFunctions::StateMachine` | `StateMachineName` (replaces), `StateMachineType: STANDARD\|EXPRESS` (replaces), `Definition`, `DefinitionString`, `DefinitionSubstitutions`, `RoleArn` (required), `Tags[{Key, Value}]` | `Arn`, `Name` |
 | `AWS::CloudFormation::Stack` | `TemplateURL` (required), `Parameters`, `Tags[{Key, Value}]`, `TimeoutInMinutes` | `Outputs.*` |
 | `AWS::CloudFormation::CustomResource`, `Custom::*` | `ServiceToken` (required) (replaces), `ServiceTimeout`, any | any `Data` member |
 | `AWS::CDK::Metadata` | any (records nothing) | |

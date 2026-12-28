@@ -57,6 +57,30 @@ const CORS_RULE: &[Prop] = &[
 ];
 const CORS: &[Prop] = &[p("CorsRules", Kind::List(&Kind::Struct(CORS_RULE))).req()];
 
+const RULE_FILTER: &[Prop] = &[p("Name", Kind::Str).req(), p("Value", Kind::Str).req()];
+const KEY_FILTER: &[Prop] = &[p("Rules", Kind::List(&Kind::Struct(RULE_FILTER))).req()];
+const FILTER: &[Prop] = &[p("S3Key", Kind::Struct(KEY_FILTER)).req()];
+const TO_FUNCTION: &[Prop] = &[
+    p("Event", Kind::Str).req(),
+    p("Function", Kind::Str).req(),
+    p("Filter", Kind::Struct(FILTER)),
+];
+const TO_QUEUE: &[Prop] = &[
+    p("Event", Kind::Str).req(),
+    p("Queue", Kind::Str).req(),
+    p("Filter", Kind::Struct(FILTER)),
+];
+const TO_TOPIC: &[Prop] = &[
+    p("Event", Kind::Str).req(),
+    p("Topic", Kind::Str).req(),
+    p("Filter", Kind::Struct(FILTER)),
+];
+const NOTIFICATION: &[Prop] = &[
+    p("LambdaConfigurations", Kind::List(&Kind::Struct(TO_FUNCTION))),
+    p("QueueConfigurations", Kind::List(&Kind::Struct(TO_QUEUE))),
+    p("TopicConfigurations", Kind::List(&Kind::Struct(TO_TOPIC))),
+];
+
 pub static BUCKET: TypeDef = TypeDef {
     name: "AWS::S3::Bucket",
     props: &[
@@ -71,6 +95,7 @@ pub static BUCKET: TypeDef = TypeDef {
         p("LifecycleConfiguration", Kind::Struct(LIFECYCLE)),
         p("OwnershipControls", Kind::Struct(OWNERSHIP)),
         p("CorsConfiguration", Kind::Struct(CORS)),
+        p("NotificationConfiguration", Kind::Struct(NOTIFICATION)),
         p("Tags", TAGS),
     ],
     attributes: &[
@@ -148,6 +173,31 @@ fn cors_rule(r: &Value) -> Value {
     ] {
         if !r[from].is_null() {
             out.insert(to.into(), r[from].clone());
+        }
+    }
+    Value::Object(out)
+}
+
+/// The request body of `PutBucketNotificationConfiguration`.
+fn notification(c: &Value) -> Value {
+    let mut out = Map::new();
+    for (from, element, target) in [
+        ("LambdaConfigurations", "CloudFunctionConfiguration", ("Function", "CloudFunction")),
+        ("QueueConfigurations", "QueueConfiguration", ("Queue", "Queue")),
+        ("TopicConfigurations", "TopicConfiguration", ("Topic", "Topic")),
+    ] {
+        let entries: Vec<Value> = list(&c[from])
+            .map(|x| {
+                let mut e = json!({"Event": x["Event"], target.1: x[target.0]});
+                let rules = &x["Filter"]["S3Key"]["Rules"];
+                if !rules.is_null() {
+                    e["Filter"] = json!({"S3Key": {"FilterRule": rules}});
+                }
+                e
+            })
+            .collect();
+        if !entries.is_empty() {
+            out.insert(element.into(), Value::Array(entries));
         }
     }
     Value::Object(out)
@@ -249,6 +299,16 @@ async fn configure(api: &Api<'_>, name: &str, old: &Value, new: &Value) -> Resul
                     .map_err(fail)?;
             }
         }
+    }
+    if changed("NotificationConfiguration") {
+        api.s3_xml(
+            "PutBucketNotificationConfiguration",
+            name,
+            "NotificationConfiguration",
+            &notification(&new["NotificationConfiguration"]),
+        )
+        .await
+        .map_err(fail)?;
     }
     if changed("LifecycleConfiguration") {
         match new["LifecycleConfiguration"].get("Rules") {

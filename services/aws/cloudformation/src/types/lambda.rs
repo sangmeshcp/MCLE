@@ -511,6 +511,7 @@ pub static EVENT_SOURCE_MAPPING: TypeDef = TypeDef {
     props: &[
         p("FunctionName", Kind::Str).req(),
         p("EventSourceArn", Kind::Str).req().fixed(),
+        p("StartingPosition", Kind::Enum(&["LATEST", "TRIM_HORIZON"])).fixed(),
         p("BatchSize", Kind::Num),
         p("Enabled", Kind::Bool),
         p("MaximumBatchingWindowInSeconds", Kind::Num),
@@ -537,7 +538,10 @@ fn mapping_value(k: &str, v: &Value) -> Value {
 impl Handler for Mapping {
     async fn create(&self, api: &Api<'_>, props: &Value) -> Result<Physical, StackError> {
         let mut body = Map::new();
-        for k in ["FunctionName", "EventSourceArn"].iter().chain(MAPPING) {
+        for k in ["FunctionName", "EventSourceArn", "StartingPosition"]
+            .iter()
+            .chain(MAPPING)
+        {
             if !props[*k].is_null() {
                 body.insert((*k).into(), mapping_value(k, &props[*k]));
             }
