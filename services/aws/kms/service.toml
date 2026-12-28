@@ -6,6 +6,9 @@ tier = "T0"
 engines = ["crud", "kms"]
 owners = ["@mcle/aws"]
 facade = "custom"
+known_gaps = [
+    "Grants take effect at once; grant constraints are not supported, and a grant token is not needed to use a grant.",
+]
 
 [service.api]
 source = "aws/api-models-aws@b62fee37db08daa9e8155b8217b59c755bf40ea0"
@@ -127,6 +130,31 @@ crud = "alias:update"
 level = "L2"
 [ops.DeleteAlias]
 crud = "alias:delete"
+level = "L2"
+
+[ops.CreateGrant]
+resource = "template:{KeyId}"
+custom = true
+level = "L2"
+
+[ops.ListGrants]
+resource = "template:{KeyId}"
+custom = true
+level = "L2"
+
+[ops.ListRetirableGrants]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.RevokeGrant]
+resource = "template:{KeyId}"
+custom = true
+level = "L2"
+
+[ops.RetireGrant]
+resource = "template:{KeyId}"
+custom = true
 level = "L2"
 
 [ops.Encrypt]
