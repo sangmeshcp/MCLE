@@ -17,21 +17,165 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
 
 pub mod op {
     use mcle_sdk::OpId;
-    pub const CREATE_ZONE: OpId = OpId(0);
-    pub const DELETE_RR_SET: OpId = OpId(1);
-    pub const DELETE_ZONE: OpId = OpId(2);
-    pub const GET_RR_SET: OpId = OpId(3);
-    pub const GET_ZONE: OpId = OpId(4);
-    pub const GET_ZONE_RECORDS: OpId = OpId(5);
-    pub const LIST_ZONES: OpId = OpId(6);
-    pub const PATCH_RR_SET: OpId = OpId(7);
-    pub const PATCH_ZONE_RECORDS: OpId = OpId(8);
-    pub const UPDATE_RR_SET: OpId = OpId(9);
-    pub const UPDATE_ZONE: OpId = OpId(10);
-    pub const UPDATE_ZONE_RECORDS: OpId = OpId(11);
+    pub const CHANGE_RESOLVER_COMPARTMENT: OpId = OpId(0);
+    pub const CHANGE_STEERING_POLICY_COMPARTMENT: OpId = OpId(1);
+    pub const CHANGE_VIEW_COMPARTMENT: OpId = OpId(2);
+    pub const CHANGE_ZONE_COMPARTMENT: OpId = OpId(3);
+    pub const CREATE_RESOLVER_ENDPOINT: OpId = OpId(4);
+    pub const CREATE_STEERING_POLICY: OpId = OpId(5);
+    pub const CREATE_STEERING_POLICY_ATTACHMENT: OpId = OpId(6);
+    pub const CREATE_TSIG_KEY: OpId = OpId(7);
+    pub const CREATE_VIEW: OpId = OpId(8);
+    pub const CREATE_ZONE: OpId = OpId(9);
+    pub const DELETE_DOMAIN_RECORDS: OpId = OpId(10);
+    pub const DELETE_RR_SET: OpId = OpId(11);
+    pub const DELETE_RESOLVER_ENDPOINT: OpId = OpId(12);
+    pub const DELETE_STEERING_POLICY: OpId = OpId(13);
+    pub const DELETE_STEERING_POLICY_ATTACHMENT: OpId = OpId(14);
+    pub const DELETE_TSIG_KEY: OpId = OpId(15);
+    pub const DELETE_VIEW: OpId = OpId(16);
+    pub const DELETE_ZONE: OpId = OpId(17);
+    pub const GET_DOMAIN_RECORDS: OpId = OpId(18);
+    pub const GET_RR_SET: OpId = OpId(19);
+    pub const GET_RESOLVER: OpId = OpId(20);
+    pub const GET_RESOLVER_ENDPOINT: OpId = OpId(21);
+    pub const GET_STEERING_POLICY: OpId = OpId(22);
+    pub const GET_STEERING_POLICY_ATTACHMENT: OpId = OpId(23);
+    pub const GET_TSIG_KEY: OpId = OpId(24);
+    pub const GET_VIEW: OpId = OpId(25);
+    pub const GET_ZONE: OpId = OpId(26);
+    pub const GET_ZONE_RECORDS: OpId = OpId(27);
+    pub const LIST_RESOLVER_ENDPOINTS: OpId = OpId(28);
+    pub const LIST_RESOLVERS: OpId = OpId(29);
+    pub const LIST_STEERING_POLICIES: OpId = OpId(30);
+    pub const LIST_STEERING_POLICY_ATTACHMENTS: OpId = OpId(31);
+    pub const LIST_TSIG_KEYS: OpId = OpId(32);
+    pub const LIST_VIEWS: OpId = OpId(33);
+    pub const LIST_ZONES: OpId = OpId(34);
+    pub const PATCH_DOMAIN_RECORDS: OpId = OpId(35);
+    pub const PATCH_RR_SET: OpId = OpId(36);
+    pub const PATCH_ZONE_RECORDS: OpId = OpId(37);
+    pub const UPDATE_DOMAIN_RECORDS: OpId = OpId(38);
+    pub const UPDATE_RR_SET: OpId = OpId(39);
+    pub const UPDATE_RESOLVER: OpId = OpId(40);
+    pub const UPDATE_RESOLVER_ENDPOINT: OpId = OpId(41);
+    pub const UPDATE_STEERING_POLICY: OpId = OpId(42);
+    pub const UPDATE_STEERING_POLICY_ATTACHMENT: OpId = OpId(43);
+    pub const UPDATE_TSIG_KEY: OpId = OpId(44);
+    pub const UPDATE_VIEW: OpId = OpId(45);
+    pub const UPDATE_ZONE: OpId = OpId(46);
+    pub const UPDATE_ZONE_RECORDS: OpId = OpId(47);
 }
 
-pub static OPS: [OpMeta; 12] = [
+pub static OPS: [OpMeta; 48] = [
+    OpMeta {
+        name: "ChangeResolverCompartment",
+        iam_action: IamAction("DNS_RESOLVER_UPDATE"),
+        resource: ResourceExtractor::Template("{resolverId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "ChangeSteeringPolicyCompartment",
+        iam_action: IamAction("DNS_STEERING_POLICY_UPDATE"),
+        resource: ResourceExtractor::Template("{steeringPolicyId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "ChangeViewCompartment",
+        iam_action: IamAction("DNS_VIEW_UPDATE"),
+        resource: ResourceExtractor::Template("{viewId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "ChangeZoneCompartment",
+        iam_action: IamAction("DNS_ZONE_UPDATE"),
+        resource: ResourceExtractor::Template("{zoneNameOrId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "CreateResolverEndpoint",
+        iam_action: IamAction("DNS_RESOLVER_UPDATE"),
+        resource: ResourceExtractor::Template("{resolverId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "CreateSteeringPolicy",
+        iam_action: IamAction("DNS_STEERING_POLICY_CREATE"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "CreateSteeringPolicyAttachment",
+        iam_action: IamAction("DNS_STEERING_ATTACHMENT_CREATE"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "CreateTsigKey",
+        iam_action: IamAction("DNS_TSIG_KEY_CREATE"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "CreateView",
+        iam_action: IamAction("DNS_VIEW_CREATE"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
     OpMeta {
         name: "CreateZone",
         iam_action: IamAction("DNS_ZONE_CREATE"),
@@ -45,9 +189,81 @@ pub static OPS: [OpMeta; 12] = [
         permissions: &[],
     },
     OpMeta {
+        name: "DeleteDomainRecords",
+        iam_action: IamAction("DNS_RECORD_DELETE"),
+        resource: ResourceExtractor::Template("{zoneNameOrId}/{domain}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "DeleteRRSet",
         iam_action: IamAction("DNS_RECORD_DELETE"),
         resource: ResourceExtractor::Template("{zoneNameOrId}/{domain}/{rtype}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "DeleteResolverEndpoint",
+        iam_action: IamAction("DNS_RESOLVER_UPDATE"),
+        resource: ResourceExtractor::Template("{resolverId}/{resolverEndpointName}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "DeleteSteeringPolicy",
+        iam_action: IamAction("DNS_STEERING_POLICY_DELETE"),
+        resource: ResourceExtractor::Template("{steeringPolicyId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "DeleteSteeringPolicyAttachment",
+        iam_action: IamAction("DNS_STEERING_ATTACHMENT_DELETE"),
+        resource: ResourceExtractor::Template("{steeringPolicyAttachmentId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "DeleteTsigKey",
+        iam_action: IamAction("DNS_TSIG_KEY_DELETE"),
+        resource: ResourceExtractor::Template("{tsigKeyId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "DeleteView",
+        iam_action: IamAction("DNS_VIEW_DELETE"),
+        resource: ResourceExtractor::Template("{viewId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -69,9 +285,93 @@ pub static OPS: [OpMeta; 12] = [
         permissions: &[],
     },
     OpMeta {
+        name: "GetDomainRecords",
+        iam_action: IamAction("DNS_RECORD_READ"),
+        resource: ResourceExtractor::Template("{zoneNameOrId}/{domain}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "GetRRSet",
         iam_action: IamAction("DNS_RECORD_READ"),
         resource: ResourceExtractor::Template("{zoneNameOrId}/{domain}/{rtype}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "GetResolver",
+        iam_action: IamAction("DNS_RESOLVER_READ"),
+        resource: ResourceExtractor::Template("{resolverId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "GetResolverEndpoint",
+        iam_action: IamAction("DNS_RESOLVER_READ"),
+        resource: ResourceExtractor::Template("{resolverId}/{resolverEndpointName}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "GetSteeringPolicy",
+        iam_action: IamAction("DNS_STEERING_POLICY_READ"),
+        resource: ResourceExtractor::Template("{steeringPolicyId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "GetSteeringPolicyAttachment",
+        iam_action: IamAction("DNS_STEERING_ATTACHMENT_READ"),
+        resource: ResourceExtractor::Template("{steeringPolicyAttachmentId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "GetTsigKey",
+        iam_action: IamAction("DNS_TSIG_KEY_READ"),
+        resource: ResourceExtractor::Template("{tsigKeyId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "GetView",
+        iam_action: IamAction("DNS_VIEW_READ"),
+        resource: ResourceExtractor::Template("{viewId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -105,6 +405,78 @@ pub static OPS: [OpMeta; 12] = [
         permissions: &[],
     },
     OpMeta {
+        name: "ListResolverEndpoints",
+        iam_action: IamAction("DNS_RESOLVER_READ"),
+        resource: ResourceExtractor::Template("{resolverId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "ListResolvers",
+        iam_action: IamAction("DNS_RESOLVER_INSPECT"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "ListSteeringPolicies",
+        iam_action: IamAction("DNS_STEERING_POLICY_INSPECT"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "ListSteeringPolicyAttachments",
+        iam_action: IamAction("DNS_STEERING_ATTACHMENT_INSPECT"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "ListTsigKeys",
+        iam_action: IamAction("DNS_TSIG_KEY_INSPECT"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "ListViews",
+        iam_action: IamAction("DNS_VIEW_INSPECT"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "ListZones",
         iam_action: IamAction("DNS_ZONE_INSPECT"),
         resource: ResourceExtractor::Scope,
@@ -112,6 +484,18 @@ pub static OPS: [OpMeta; 12] = [
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "PatchDomainRecords",
+        iam_action: IamAction("DNS_RECORD_UPDATE"),
+        resource: ResourceExtractor::Template("{zoneNameOrId}/{domain}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
         permissions: &[],
@@ -141,9 +525,93 @@ pub static OPS: [OpMeta; 12] = [
         permissions: &[],
     },
     OpMeta {
+        name: "UpdateDomainRecords",
+        iam_action: IamAction("DNS_RECORD_UPDATE"),
+        resource: ResourceExtractor::Template("{zoneNameOrId}/{domain}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "UpdateRRSet",
         iam_action: IamAction("DNS_RECORD_UPDATE"),
         resource: ResourceExtractor::Template("{zoneNameOrId}/{domain}/{rtype}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "UpdateResolver",
+        iam_action: IamAction("DNS_RESOLVER_UPDATE"),
+        resource: ResourceExtractor::Template("{resolverId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "UpdateResolverEndpoint",
+        iam_action: IamAction("DNS_RESOLVER_UPDATE"),
+        resource: ResourceExtractor::Template("{resolverId}/{resolverEndpointName}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "UpdateSteeringPolicy",
+        iam_action: IamAction("DNS_STEERING_POLICY_UPDATE"),
+        resource: ResourceExtractor::Template("{steeringPolicyId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "UpdateSteeringPolicyAttachment",
+        iam_action: IamAction("DNS_STEERING_ATTACHMENT_UPDATE"),
+        resource: ResourceExtractor::Template("{steeringPolicyAttachmentId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "UpdateTsigKey",
+        iam_action: IamAction("DNS_TSIG_KEY_UPDATE"),
+        resource: ResourceExtractor::Template("{tsigKeyId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "UpdateView",
+        iam_action: IamAction("DNS_VIEW_UPDATE"),
+        resource: ResourceExtractor::Template("{viewId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -185,28 +653,156 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(0),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/20180115/zones",
+                path: "/20180115/resolvers/{resolverId}/actions/changeCompartment",
                 query: &[],
             },
         },
         Route {
             op: OpId(1),
             matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/20180115/zones/{zoneNameOrId}/records/{domain}/{rtype}",
+                method: "POST",
+                path: "/20180115/steeringPolicies/{steeringPolicyId}/actions/changeCompartment",
                 query: &[],
             },
         },
         Route {
             op: OpId(2),
             matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/20180115/views/{viewId}/actions/changeCompartment",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(3),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/20180115/zones/{zoneNameOrId}/actions/changeCompartment",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(4),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/20180115/resolvers/{resolverId}/endpoints",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(5),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/20180115/steeringPolicies",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(6),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/20180115/steeringPolicyAttachments",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(7),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/20180115/tsigKeys",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(8),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/20180115/views",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(9),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/20180115/zones",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(10),
+            matcher: RouteMatch::Rest {
+                method: "DELETE",
+                path: "/20180115/zones/{zoneNameOrId}/records/{domain}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(11),
+            matcher: RouteMatch::Rest {
+                method: "DELETE",
+                path: "/20180115/zones/{zoneNameOrId}/records/{domain}/{rtype}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(12),
+            matcher: RouteMatch::Rest {
+                method: "DELETE",
+                path: "/20180115/resolvers/{resolverId}/endpoints/{resolverEndpointName}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(13),
+            matcher: RouteMatch::Rest {
+                method: "DELETE",
+                path: "/20180115/steeringPolicies/{steeringPolicyId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(14),
+            matcher: RouteMatch::Rest {
+                method: "DELETE",
+                path: "/20180115/steeringPolicyAttachments/{steeringPolicyAttachmentId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(15),
+            matcher: RouteMatch::Rest {
+                method: "DELETE",
+                path: "/20180115/tsigKeys/{tsigKeyId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(16),
+            matcher: RouteMatch::Rest {
+                method: "DELETE",
+                path: "/20180115/views/{viewId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(17),
+            matcher: RouteMatch::Rest {
                 method: "DELETE",
                 path: "/20180115/zones/{zoneNameOrId}",
                 query: &[],
             },
         },
         Route {
-            op: OpId(3),
+            op: OpId(18),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20180115/zones/{zoneNameOrId}/records/{domain}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(19),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/20180115/zones/{zoneNameOrId}/records/{domain}/{rtype}",
@@ -214,7 +810,55 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(4),
+            op: OpId(20),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20180115/resolvers/{resolverId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(21),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20180115/resolvers/{resolverId}/endpoints/{resolverEndpointName}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(22),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20180115/steeringPolicies/{steeringPolicyId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(23),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20180115/steeringPolicyAttachments/{steeringPolicyAttachmentId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(24),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20180115/tsigKeys/{tsigKeyId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(25),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20180115/views/{viewId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(26),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/20180115/zones/{zoneNameOrId}",
@@ -222,7 +866,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(5),
+            op: OpId(27),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/20180115/zones/{zoneNameOrId}/records",
@@ -230,7 +874,55 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(6),
+            op: OpId(28),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20180115/resolvers/{resolverId}/endpoints",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(29),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20180115/resolvers",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(30),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20180115/steeringPolicies",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(31),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20180115/steeringPolicyAttachments",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(32),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20180115/tsigKeys",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(33),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20180115/views",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(34),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/20180115/zones",
@@ -238,7 +930,15 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(7),
+            op: OpId(35),
+            matcher: RouteMatch::Rest {
+                method: "PATCH",
+                path: "/20180115/zones/{zoneNameOrId}/records/{domain}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(36),
             matcher: RouteMatch::Rest {
                 method: "PATCH",
                 path: "/20180115/zones/{zoneNameOrId}/records/{domain}/{rtype}",
@@ -246,7 +946,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(8),
+            op: OpId(37),
             matcher: RouteMatch::Rest {
                 method: "PATCH",
                 path: "/20180115/zones/{zoneNameOrId}/records",
@@ -254,7 +954,15 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(9),
+            op: OpId(38),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/20180115/zones/{zoneNameOrId}/records/{domain}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(39),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/20180115/zones/{zoneNameOrId}/records/{domain}/{rtype}",
@@ -262,7 +970,55 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(10),
+            op: OpId(40),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/20180115/resolvers/{resolverId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(41),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/20180115/resolvers/{resolverId}/endpoints/{resolverEndpointName}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(42),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/20180115/steeringPolicies/{steeringPolicyId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(43),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/20180115/steeringPolicyAttachments/{steeringPolicyAttachmentId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(44),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/20180115/tsigKeys/{tsigKeyId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(45),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/20180115/views/{viewId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(46),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/20180115/zones/{zoneNameOrId}",
@@ -270,7 +1026,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(11),
+            op: OpId(47),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/20180115/zones/{zoneNameOrId}/records",
