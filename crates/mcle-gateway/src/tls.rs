@@ -299,7 +299,8 @@ mod tests {
     #[test]
     fn instances_starting_at_once_share_one_ca() {
         for round in 0..20 {
-            let dir = std::env::temp_dir().join(format!("mcle-race-{}-{round}", std::process::id()));
+            let dir =
+                std::env::temp_dir().join(format!("mcle-race-{}-{round}", std::process::id()));
             let barrier = std::sync::Barrier::new(8);
             let certs: Vec<String> = std::thread::scope(|s| {
                 let starts: Vec<_> = (0..8)
@@ -317,7 +318,10 @@ mod tests {
             let pair = KeyPair::from_pem(&key).unwrap();
             let public = rcgen::PublicKeyData::der_bytes(&pair);
             let der = CertificateDer::from_pem_slice(certs[0].as_bytes()).unwrap();
-            assert!(der.windows(public.len()).any(|w| w == public), "round {round}");
+            assert!(
+                der.windows(public.len()).any(|w| w == public),
+                "round {round}"
+            );
             std::fs::remove_dir_all(dir).ok();
         }
     }
