@@ -59,7 +59,8 @@ def test_instances_run_stop_start_and_keep_logs(mcle, tmp_path):
     c.update_container_instance(ci, oci.container_instances.models.UpdateContainerInstanceDetails(display_name="renamed"))
     assert c.get_container_instance(ci).data.display_name == "renamed"
     m = oci.container_instances.models
-    assert c.update_container(cid, m.UpdateContainerDetails(display_name="side")).data.display_name == "side"
+    c.update_container(cid, m.UpdateContainerDetails(display_name="side"))
+    assert c.get_container(cid).data.display_name == "side"
     moved = "ocid1.compartment.oc1..moved"
     c.change_container_instance_compartment(ci, m.ChangeContainerInstanceCompartmentDetails(compartment_id=moved))
     assert c.get_container_instance(ci).data.compartment_id == moved

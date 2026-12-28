@@ -307,9 +307,11 @@ impl ContainerInstances {
                         patch.insert(field.into(), input.body[field].clone());
                     }
                 }
-                self.ocids
+                let c = self
+                    .ocids
                     .update(ctx, &CONTAINER, cid, &Value::Object(patch))?;
-                Ok(OpOutput::json(self.container(ctx, cid)?))
+                let wr = self.ocids.work_request(ctx, &CONTAINER, "UPDATED", &c)?;
+                Ok(OpOutput::empty(202).with_header(WORK_REQUEST, wr))
             }
             "ListContainerInstanceShapes" => Ok(OpOutput::json(json!({"items": [
                 {"name": "CI.Standard.E4.Flex", "processorDescription": "AMD EPYC"},
