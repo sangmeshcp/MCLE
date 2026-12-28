@@ -557,27 +557,6 @@ impl AwsEvaluator {
         })
     }
 
-    /// Resolves the request's resource for services that keep resource policies.
-    fn granted(&self, req: &AuthzRequest) -> bool {
-        let sb = SandboxId(
-            req.context
-                .get("mcle:sandbox")
-                .cloned()
-                .unwrap_or_else(|| "default".into()),
-        );
-        let (account, region) = match &req.scope {
-            Scope::Aws { account, region } => (account.clone(), region.clone()),
-            _ => return false,
-        };
-        let account = req.principal.account.clone().unwrap_or(account);
-        req.resource
-            .as_deref()
-            .and_then(|r| self.target(&sb, "kms", &account, &region, r))
-            .is_some_and(|key| {
-                crate::grants::allows(&self.host, &sb, &key.arn, &req.principal.id, &req.action)
-            })
-    }
-
     /// An event bus and its resource policy, by name or ARN; no name is the default bus.
     fn bus_target(&self, sb: &SandboxId, account: &str, region: &str, bus: &str) -> Target {
         let arn = if bus.starts_with("arn:") {
@@ -604,6 +583,7 @@ impl AwsEvaluator {
         }
     }
 
+    /// Resolves the request's resource for services that keep resource policies.
     fn target(
         &self,
         sb: &SandboxId,
@@ -799,21 +779,6 @@ impl AuthzEvaluator for AwsEvaluator {
             self.single(&partiql_request(req), policies)
         } else {
             self.single(req, policies)
-        };
-        // A grant on a key stands in for a policy that does not mention the caller; it overrides
-        // no explicit deny.
-        let d = match d {
-            Decision::Deny { reason, .. }
-                if req.action.starts_with("kms:")
-                    && (reason.starts_with("no identity-based policy")
-                        || reason.starts_with("no resource-based policy"))
-                    && self.granted(req) =>
-            {
-                Decision::Allow {
-                    matched: vec!["a grant on the key".into()],
-                }
-            }
-            d => d,
         };
         match d {
             // A permission only some requests of the operation use: a deny still refuses it.
@@ -1388,6 +1353,25 @@ impl AwsEvaluator {
                 matched: vec![],
             },
             (d, _, _) => d,
+        };
+        // A grant stands in for a missing policy, within the caller's limits. Explicit denies
+        // have returned by now.
+        let d = match d {
+            Decision::Deny { .. }
+                if service == "kms"
+                    && crate::grants::allows(
+                        &self.host,
+                        &sb,
+                        &target.arn,
+                        &req.principal.id,
+                        action,
+                    ) =>
+            {
+                Decision::Allow {
+                    matched: vec!["a grant on the key".into()],
+                }
+            }
+            d => d,
         };
         apply_limits(d, &limits, action, resource.as_deref(), &ctx)
     }
