@@ -6,11 +6,13 @@ use base64::Engine;
 use mcle_cloud_gcp::{digits, iam, identity, ts};
 use mcle_sdk::error::ErrorKind;
 use mcle_sdk::{CloudError, OpInput, RequestContext};
-use rsa::pkcs8::{EncodePrivateKey, LineEnding};
+use rcgen::{CertificateParams, DistinguishedName, DnType, KeyPair, PKCS_RSA_SHA256};
+use rsa::pkcs8::{EncodePrivateKey, EncodePublicKey, LineEnding};
 use rsa::traits::PublicKeyParts;
-use rsa::{Generate, PrivateKey};
+use rsa::{BoxedUint, Generate, PrivateKey, PublicKey};
 use serde_json::{json, Value};
 use time::format_description::well_known::Rfc3339;
+use time::OffsetDateTime;
 
 fn key_not_found(name: &str) -> CloudError {
     not_found(format!("Key {name} not found."))
@@ -24,6 +26,45 @@ fn check_etag(account: &Value, sent: &Value) -> Result<(), CloudError> {
             "The etag did not match the current service account.",
         )),
         _ => Ok(()),
+    }
+}
+
+/// A self-signed certificate for a key Google would have generated.
+fn certificate(pem: &str, email: &str, now: OffsetDateTime) -> Result<String, CloudError> {
+    let internal = |e: rcgen::Error| CloudError::internal(e.to_string());
+    let pair = KeyPair::from_pem_and_sign_algo(pem, &PKCS_RSA_SHA256).map_err(internal)?;
+    let mut params = CertificateParams::default();
+    params.distinguished_name = DistinguishedName::new();
+    params.distinguished_name.push(DnType::CommonName, email);
+    params.not_before = now;
+    params.not_after = rcgen::date_time_ymd(9999, 12, 31);
+    Ok(params.self_signed(&pair).map_err(internal)?.pem())
+}
+
+/// The `publicKeyData` that `publicKeyType` asks for.
+fn public_key_data(key: &Value, kind: Option<&str>) -> Result<Option<Value>, CloudError> {
+    let number = |field: &str| {
+        let bytes = URL_SAFE_NO_PAD
+            .decode(key[field].as_str().unwrap_or_default())
+            .unwrap_or_default();
+        BoxedUint::from_be_slice_vartime(&bytes)
+    };
+    match kind {
+        None | Some("TYPE_NONE") => Ok(None),
+        // Keys generated before certificates were kept have none.
+        Some("TYPE_X509_PEM_FILE") => Ok(key.get("publicKeyData").cloned()),
+        Some("TYPE_RAW_PUBLIC_KEY") => {
+            let pem = PublicKey::new(number("_n"), number("_e"))
+                .ok()
+                .and_then(|k| k.to_public_key_pem(LineEnding::LF).ok())
+                .ok_or_else(|| CloudError::internal("stored key is not an RSA key"))?;
+            Ok(Some(json!(STANDARD.encode(pem))))
+        }
+        Some(other) => Err(error(
+            ErrorKind::InvalidArgument,
+            "INVALID_ARGUMENT",
+            format!("Invalid value for publicKeyType: {other}"),
+        )),
     }
 }
 
@@ -264,8 +305,10 @@ impl Iam {
             "client_x509_cert_url": format!("https://www.googleapis.com/robot/v1/metadata/x509/{email}"),
             "universe_domain": "googleapis.com",
         });
+        let cert = certificate(&pem, email, self.host.clock.now())?;
         let mut key = json!({
             "name": format!("{}/keys/{key_id}", account_name(&account)),
+            "publicKeyData": STANDARD.encode(cert),
             "keyAlgorithm": algorithm,
             "validAfterTime": ts(self.host.clock.now()),
             "validBeforeTime": "9999-12-31T23:59:59Z",
@@ -393,10 +436,8 @@ impl Iam {
             "keys.get" => {
                 let (_, key) = self.key(ctx, input)?;
                 let mut view = key_view(&key);
-                if input.query("publicKeyType") == Some("TYPE_X509_PEM_FILE") {
-                    if let Some(data) = key.get("publicKeyData") {
-                        view["publicKeyData"] = data.clone();
-                    }
+                if let Some(data) = public_key_data(&key, input.query("publicKeyType"))? {
+                    view["publicKeyData"] = data;
                 }
                 view
             }
