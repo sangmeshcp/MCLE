@@ -5,12 +5,16 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod aliases;
 pub mod asl;
 mod expr;
 mod history;
 mod intrinsics;
+pub mod jsonata;
 mod jsonpath;
+mod states;
 mod tasks;
+mod test_state;
 
 use asl::Diagnostic;
 use history::seconds;
@@ -57,6 +61,8 @@ struct Machine {
     tags: BTreeMap<String, String>,
     versions: BTreeMap<u32, Snapshot>,
     last_version: u32,
+    #[serde(default)]
+    aliases: BTreeMap<String, aliases::Alias>,
 }
 
 #[derive(Clone, Serialize, Deserialize)]
@@ -127,9 +133,15 @@ impl ServiceFacade for StepFunctions {
             "ListStateMachines" => self.list_machines(ctx, body),
             "DescribeStateMachineForExecution" => self.machine_for(ctx, body),
             "ValidateStateMachineDefinition" => validate(body),
+            "TestState" => self.test_state(ctx, &input).await,
             "PublishStateMachineVersion" => self.publish(ctx, body),
             "ListStateMachineVersions" => self.list_versions(ctx, body),
             "DeleteStateMachineVersion" => self.delete_version(ctx, body),
+            "CreateStateMachineAlias" => self.create_alias(ctx, body),
+            "DescribeStateMachineAlias" => self.describe_alias(ctx, body),
+            "UpdateStateMachineAlias" => self.update_alias(ctx, body),
+            "DeleteStateMachineAlias" => self.delete_alias(ctx, body),
+            "ListStateMachineAliases" => self.list_aliases(ctx, body),
             "CreateActivity" => self.create_activity(ctx, body),
             "DescribeActivity" => self.activity(ctx, body).map(|a| {
                 json!({ "activityArn": a.arn, "name": a.name, "creationDate": seconds(a.created_ms),
@@ -309,6 +321,9 @@ fn describe(x: &Execution) -> Value {
     if let Some(v) = x.info.meta["versionArn"].as_str() {
         o["stateMachineVersionArn"] = json!(v);
     }
+    if let Some(v) = x.info.meta["aliasArn"].as_str() {
+        o["stateMachineAliasArn"] = json!(v);
+    }
     o
 }
 
@@ -415,6 +430,7 @@ impl StepFunctions {
             tags: tag_map(&body["tags"]),
             versions: BTreeMap::new(),
             last_version: 0,
+            aliases: BTreeMap::new(),
         };
         if publish {
             m.last_version = 1;
@@ -606,6 +622,12 @@ impl StepFunctions {
         let Some(v) = version else {
             return Err(error("ValidationException", "a version ARN is required"));
         };
+        if m.aliases.values().any(|a| a.uses(v)) {
+            return Err(error(
+                "ConflictException",
+                "Version to be deleted must not be referenced by an alias",
+            ));
+        }
         m.versions.remove(&v);
         self.machines.put(&ctx.sandbox, &m.arn, &m)?;
         Ok(json!({}))
@@ -680,7 +702,22 @@ impl StepFunctions {
     ) -> Result<Execution, CloudError> {
         let body = &input.body;
         let arn_given = required(body, "stateMachineArn")?;
-        let (m, version) = self.machine(&ctx.sandbox, arn_given)?;
+        // An alias picks one of its versions.
+        let alias = aliases::split(arn_given);
+        let (m, version) = match &alias {
+            Some((base, name)) => {
+                let (m, _) = self.machine(&ctx.sandbox, base)?;
+                let chosen = m.aliases.get(name).ok_or_else(|| {
+                    error(
+                        "StateMachineDoesNotExist",
+                        format!("State Machine Does Not Exist: '{arn_given}'"),
+                    )
+                })?;
+                let version = chosen.choose(self.host.ids.uuid().as_u128());
+                (m, Some(version))
+            }
+            None => self.machine(&ctx.sandbox, arn_given)?,
+        };
         if sync && !m.express {
             return Err(error(
                 "StateMachineTypeNotSupported",
@@ -743,6 +780,7 @@ impl StepFunctions {
             "updated_ms": snapshot.date_ms,
             "express": m.express,
             "versionArn": version.map(|v| format!("{}:{v}", m.arn)),
+            "aliasArn": alias.map(|_| arn_given),
         });
         let request = StartRequest {
             id: id.clone(),
@@ -825,7 +863,10 @@ impl StepFunctions {
     }
 
     fn list_executions(&self, ctx: &RequestContext, body: &Value) -> Result<Value, CloudError> {
-        let (m, version) = self.machine(&ctx.sandbox, required(body, "stateMachineArn")?)?;
+        let given = required(body, "stateMachineArn")?;
+        let alias = aliases::split(given);
+        let base = alias.as_ref().map_or(given, |a| a.0.as_str());
+        let (m, version) = self.machine(&ctx.sandbox, base)?;
         if m.express {
             return Err(error(
                 "StateMachineTypeNotSupported",
@@ -840,6 +881,9 @@ impl StepFunctions {
                 && version
                     .as_ref()
                     .is_none_or(|v| x.info.meta["versionArn"] == v.as_str())
+                && alias
+                    .as_ref()
+                    .is_none_or(|_| x.info.meta["aliasArn"] == given)
                 && filter.is_none_or(|f| status_name(x.status) == f)
         });
         all.sort_by(|a, b| (b.info.start_ms, &b.info.id).cmp(&(a.info.start_ms, &a.info.id)));

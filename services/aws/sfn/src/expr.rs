@@ -1,7 +1,7 @@
 //! How compiled ASL expressions are evaluated: paths, payload templates, the I/O processing
 //! fields and Choice rules.
 
-use crate::{intrinsics, jsonpath};
+use crate::{intrinsics, jsonpath, states};
 use mcle_engine_workflow::{Dialect, Env, Vars, WorkflowError};
 use serde_json::{json, Map, Value};
 use sha2::{Digest, Sha256};
@@ -32,7 +32,7 @@ fn runtime(cause: String) -> WorkflowError {
     WorkflowError::fatal("States.Runtime", cause)
 }
 
-fn context_object(env: &Env<'_>) -> Value {
+pub fn context_object(env: &Env<'_>) -> Value {
     let x = env.exec;
     let mut o = json!({
         "Execution": {
@@ -344,6 +344,9 @@ fn error_output(e: &WorkflowError) -> Value {
 
 impl Dialect for Asl {
     fn eval(&self, e: &Value, env: &Env<'_>) -> Result<Value, WorkflowError> {
+        if e["q"] == "n" {
+            return states::eval(e, env, context_object(env));
+        }
         let scope = Scope::new(env, env.data);
         match e["k"].as_str().unwrap_or_default() {
             // A state's effective input: InputPath, then Parameters.
@@ -407,6 +410,9 @@ impl Dialect for Asl {
     }
 
     fn apply(&self, e: &Value, env: &Env<'_>, vars: &mut Vars) -> Result<Value, WorkflowError> {
+        if e["q"] == "n" {
+            return states::apply(e, env, context_object(env), vars);
+        }
         if let Some(error) = env.error {
             // A Catch: the error output lands at ResultPath of the state input.
             let out = error_output(error);
