@@ -141,8 +141,8 @@ pub trait Api: Send + Sync {
     async fn create_key_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateKeyGroupRequest>,
+    ) -> Result<CreateKeyGroupResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_key_value_store(
@@ -155,8 +155,8 @@ pub trait Api: Send + Sync {
     async fn create_monitoring_subscription(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateMonitoringSubscriptionRequest>,
+    ) -> Result<CreateMonitoringSubscriptionResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_origin_access_control(
@@ -176,8 +176,8 @@ pub trait Api: Send + Sync {
     async fn create_public_key(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreatePublicKeyRequest>,
+    ) -> Result<CreatePublicKeyResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_realtime_log_config(
@@ -302,7 +302,7 @@ pub trait Api: Send + Sync {
     async fn delete_key_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteKeyGroupRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -316,8 +316,8 @@ pub trait Api: Send + Sync {
     async fn delete_monitoring_subscription(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteMonitoringSubscriptionRequest>,
+    ) -> Result<DeleteMonitoringSubscriptionResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_origin_access_control(
@@ -337,7 +337,7 @@ pub trait Api: Send + Sync {
     async fn delete_public_key(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeletePublicKeyRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -568,15 +568,15 @@ pub trait Api: Send + Sync {
     async fn get_key_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetKeyGroupRequest>,
+    ) -> Result<GetKeyGroupResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_key_group_config(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetKeyGroupConfigRequest>,
+    ) -> Result<GetKeyGroupConfigResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_managed_certificate_details(
@@ -589,8 +589,8 @@ pub trait Api: Send + Sync {
     async fn get_monitoring_subscription(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetMonitoringSubscriptionRequest>,
+    ) -> Result<GetMonitoringSubscriptionResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_origin_access_control(
@@ -624,15 +624,15 @@ pub trait Api: Send + Sync {
     async fn get_public_key(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetPublicKeyRequest>,
+    ) -> Result<GetPublicKeyResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_public_key_config(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetPublicKeyConfigRequest>,
+    ) -> Result<GetPublicKeyConfigResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_realtime_log_config(
@@ -771,8 +771,8 @@ pub trait Api: Send + Sync {
     async fn list_distributions_by_cache_policy_id(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListDistributionsByCachePolicyIdRequest>,
+    ) -> Result<ListDistributionsByCachePolicyIdResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_distributions_by_connection_function(
@@ -792,15 +792,15 @@ pub trait Api: Send + Sync {
     async fn list_distributions_by_key_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListDistributionsByKeyGroupRequest>,
+    ) -> Result<ListDistributionsByKeyGroupResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_distributions_by_origin_request_policy_id(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListDistributionsByOriginRequestPolicyIdRequest>,
+    ) -> Result<ListDistributionsByOriginRequestPolicyIdResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_distributions_by_owned_resource(
@@ -820,8 +820,8 @@ pub trait Api: Send + Sync {
     async fn list_distributions_by_response_headers_policy_id(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListDistributionsByResponseHeadersPolicyIdRequest>,
+    ) -> Result<ListDistributionsByResponseHeadersPolicyIdResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_distributions_by_trust_store(
@@ -890,8 +890,8 @@ pub trait Api: Send + Sync {
     async fn list_key_groups(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListKeyGroupsRequest>,
+    ) -> Result<ListKeyGroupsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_key_value_stores(
@@ -918,8 +918,8 @@ pub trait Api: Send + Sync {
     async fn list_public_keys(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListPublicKeysRequest>,
+    ) -> Result<ListPublicKeysResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_realtime_log_configs(
@@ -1107,8 +1107,8 @@ pub trait Api: Send + Sync {
     async fn update_key_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateKeyGroupRequest>,
+    ) -> Result<UpdateKeyGroupResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_key_value_store(
@@ -1135,8 +1135,8 @@ pub trait Api: Send + Sync {
     async fn update_public_key(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdatePublicKeyRequest>,
+    ) -> Result<UpdatePublicKeyResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_realtime_log_config(
@@ -1332,7 +1332,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_KEY_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateKeyGroupRequest = decode(&input.body)?;
             encode(
                 api.create_key_group(ctx, Request { body, raw: input })
                     .await?,
@@ -1346,7 +1346,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_MONITORING_SUBSCRIPTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateMonitoringSubscriptionRequest = decode(&input.body)?;
             encode(
                 api.create_monitoring_subscription(ctx, Request { body, raw: input })
                     .await?,
@@ -1367,7 +1367,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_PUBLIC_KEY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreatePublicKeyRequest = decode(&input.body)?;
             encode(
                 api.create_public_key(ctx, Request { body, raw: input })
                     .await?,
@@ -1493,7 +1493,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_KEY_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteKeyGroupRequest = decode(&input.body)?;
             encode(
                 api.delete_key_group(ctx, Request { body, raw: input })
                     .await?,
@@ -1507,7 +1507,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_MONITORING_SUBSCRIPTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteMonitoringSubscriptionRequest = decode(&input.body)?;
             encode(
                 api.delete_monitoring_subscription(ctx, Request { body, raw: input })
                     .await?,
@@ -1528,7 +1528,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_PUBLIC_KEY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeletePublicKeyRequest = decode(&input.body)?;
             encode(
                 api.delete_public_key(ctx, Request { body, raw: input })
                     .await?,
@@ -1759,11 +1759,11 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_KEY_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetKeyGroupRequest = decode(&input.body)?;
             encode(api.get_key_group(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_KEY_GROUP_CONFIG => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetKeyGroupConfigRequest = decode(&input.body)?;
             encode(
                 api.get_key_group_config(ctx, Request { body, raw: input })
                     .await?,
@@ -1777,7 +1777,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_MONITORING_SUBSCRIPTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetMonitoringSubscriptionRequest = decode(&input.body)?;
             encode(
                 api.get_monitoring_subscription(ctx, Request { body, raw: input })
                     .await?,
@@ -1812,14 +1812,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_PUBLIC_KEY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetPublicKeyRequest = decode(&input.body)?;
             encode(
                 api.get_public_key(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_PUBLIC_KEY_CONFIG => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetPublicKeyConfigRequest = decode(&input.body)?;
             encode(
                 api.get_public_key_config(ctx, Request { body, raw: input })
                     .await?,
@@ -1959,7 +1959,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_DISTRIBUTIONS_BY_CACHE_POLICY_ID => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListDistributionsByCachePolicyIdRequest = decode(&input.body)?;
             encode(
                 api.list_distributions_by_cache_policy_id(ctx, Request { body, raw: input })
                     .await?,
@@ -1980,14 +1980,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_DISTRIBUTIONS_BY_KEY_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListDistributionsByKeyGroupRequest = decode(&input.body)?;
             encode(
                 api.list_distributions_by_key_group(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::LIST_DISTRIBUTIONS_BY_ORIGIN_REQUEST_POLICY_ID => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListDistributionsByOriginRequestPolicyIdRequest = decode(&input.body)?;
             encode(
                 api.list_distributions_by_origin_request_policy_id(
                     ctx,
@@ -2011,7 +2011,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_DISTRIBUTIONS_BY_RESPONSE_HEADERS_POLICY_ID => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListDistributionsByResponseHeadersPolicyIdRequest = decode(&input.body)?;
             encode(
                 api.list_distributions_by_response_headers_policy_id(
                     ctx,
@@ -2084,7 +2084,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_KEY_GROUPS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListKeyGroupsRequest = decode(&input.body)?;
             encode(
                 api.list_key_groups(ctx, Request { body, raw: input })
                     .await?,
@@ -2112,7 +2112,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_PUBLIC_KEYS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListPublicKeysRequest = decode(&input.body)?;
             encode(
                 api.list_public_keys(ctx, Request { body, raw: input })
                     .await?,
@@ -2295,7 +2295,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_KEY_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateKeyGroupRequest = decode(&input.body)?;
             encode(
                 api.update_key_group(ctx, Request { body, raw: input })
                     .await?,
@@ -2323,7 +2323,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_PUBLIC_KEY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdatePublicKeyRequest = decode(&input.body)?;
             encode(
                 api.update_public_key(ctx, Request { body, raw: input })
                     .await?,
