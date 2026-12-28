@@ -82,7 +82,7 @@ choice is not obvious from the code or DESIGN.md, or when a `[VERIFY]` item is c
 | [0075](0075-reach-proxy-parity-gcs.md) | `run --proxy`, parity scenarios for four clouds, the GCS XML API |
 | [0076](0076-gcp-identity-claims.md) | Google identity claims, project numbers and function catch-all routes |
 | [0077](0077-ibm-terraform-types.md) | The IBM Terraform types that had no fixture |
-| [0078](0078-aws-wave-8.md) | SAM transform, API Gateway domains, EC2 keys, snapshots and images, PartiQL, KMS grants, cross-account resource policies |
+| [0078](0078-aws-wave-8.md) | SAM transform, API Gateway domains, EC2 keys, images and networking, PartiQL, KMS grants, cross-account resource policies |
 | [0079](0079-azure-wave-8.md) | Azure: Blob and Key Vault data planes, and the most used control-plane gaps |
 | [0080](0080-gcp-wave-8.md) | Google Cloud: API Gateway, Scheduler delivery, Compute, Monitoring, Firestore admin |
 | [0081](0081-ibm-oci-wave-8.md) | IBM and Oracle: Code Engine, VPC, retention, replication, Functions work requests |

@@ -17,7 +17,10 @@ On the `main` branch and in no release yet: 0.2.0 has none of what is listed her
   Map Runs, S3 item readers, batching and result writers, and `RedriveExecution`.
 - DynamoDB: backups and restore, table resource policies, PartiQL.
 - API Gateway: custom domains and mappings, models, request validators. VPC links are records only.
-- EC2: `CreateKeyPair`, EBS snapshots, volumes from block device mappings.
+- EC2: `CreateKeyPair`, EBS snapshots, volumes from block device mappings; machine images with a
+  synthetic public catalog, so `data "aws_ami"` works, and matching SSM public parameters; start, stop
+  and reboot, instance status and attributes; network ACL entries, DHCP options, VPC peering, flow
+  logs, network interfaces, prefix lists, egress-only gateways and regions.
 - IAM: EventBridge bus policies, KMS grants, access shared between accounts, access key last use.
 - Cognito: custom authentication, SMS and email MFA, devices, identity providers, developer
   identities, role mappings.
@@ -136,6 +139,8 @@ On the `main` branch and in no release yet: 0.2.0 has none of what is listed her
 - AWS: `RunInstances` refuses an unknown `KeyName`; API Gateway request validators are enforced, and
   `DeleteRestApi` is refused while a custom domain maps to the API; immutable ECR tags are enforced on
   `PutImage`; deleting a state machine version that an alias names is refused;
+  an instance with `disableApiTermination`, a network ACL in use and a snapshot an image uses cannot be
+  removed; new network ACLs carry the default deny entries;
   `DescribeAutoScalingInstances` reports the real lifecycle state. In Step Functions, `Assign`
   variable names are validated and `Output` in a JSONPath `Catch` is refused.
 - Azure: leased and immutable blobs refuse writes, blob headers MCLE does not implement are refused
