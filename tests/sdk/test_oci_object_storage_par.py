@@ -121,12 +121,13 @@ def test_enforced(os_client):
     c.put_object(ns, "locked", "o", b"1")
     url = par(c, ns, "locked", "ObjectRead", object_name="o").full_path
     nobody = oci.object_storage.ObjectStorageClient(
-        t.cfg, signer=t.principal("nobody", "Allow group {group} to inspect buckets in tenancy"),
+        t.cfg, signer=t.principal("nobody", "Allow group {group} to inspect buckets in tenancy")[1],
         service_endpoint=mcle)
     enforce(mcle)
     try:
         assert error(nobody.create_preauthenticated_request, ns, "locked", M.CreatePreauthenticatedRequestDetails(
             name="n", access_type="AnyObjectRead", time_expires=later(hours=1)))[0] == 404
+        assert nobody.list_buckets(ns, COMP).data
         assert error(nobody.restore_objects, ns, "locked", M.RestoreObjectsDetails(object_name="o"))[0] == 404
         # The URL itself is the grant.
         assert requests.get(url).content == b"1"

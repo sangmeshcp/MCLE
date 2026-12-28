@@ -3,6 +3,7 @@
 mod compute;
 #[path = "../gen/mod.rs"]
 pub mod gen;
+mod pools;
 
 use mcle_cloud_oci::ocid::{self, classify, invalid, one, Kind, Ocids};
 use mcle_sdk::{
@@ -22,11 +23,15 @@ const fn kind(
     Kind::new(noun, plural, param, ocid, ready)
 }
 
-const VCN: usize = 0;
-const SUBNET: usize = 1;
+pub(crate) const VCN: usize = 0;
+pub(crate) const SUBNET: usize = 1;
 const ROUTE_TABLE: usize = 5;
 const SECURITY_LIST: usize = 6;
-const NSG: usize = 7;
+pub(crate) const NSG: usize = 7;
+pub(crate) const IMAGE: usize = 18;
+pub(crate) const CONSOLE_HISTORY: usize = 26;
+pub(crate) const INSTANCE_CONFIGURATION: usize = 27;
+pub(crate) const INSTANCE_POOL: usize = 28;
 const DHCP: usize = 8;
 const DRG: usize = 9;
 const LPG: usize = 11;
@@ -47,7 +52,7 @@ pub(crate) const BACKUP_ASSIGNMENT: usize = 23;
 pub(crate) const VOLUME_BACKUP: usize = 24;
 pub(crate) const BOOT_VOLUME_BACKUP: usize = 25;
 
-pub(crate) static KINDS: [Kind; 26] = [
+pub(crate) static KINDS: [Kind; 29] = [
     kind("Vcn", "Vcns", "vcnId", "vcn", "AVAILABLE"),
     kind("Subnet", "Subnets", "subnetId", "subnet", "AVAILABLE"),
     kind(
@@ -187,6 +192,27 @@ pub(crate) static KINDS: [Kind; 26] = [
         "bootVolumeBackupId",
         "bootvolumebackup",
         "AVAILABLE",
+    ),
+    kind(
+        "ConsoleHistory",
+        "ConsoleHistories",
+        "instanceConsoleHistoryId",
+        "consolehistory",
+        "SUCCEEDED",
+    ),
+    kind(
+        "InstanceConfiguration",
+        "InstanceConfigurations",
+        "instanceConfigurationId",
+        "instanceconfiguration",
+        "ACTIVE",
+    ),
+    kind(
+        "InstancePool",
+        "InstancePools",
+        "instancePoolId",
+        "instancepool",
+        "RUNNING",
     ),
 ];
 
@@ -714,6 +740,9 @@ impl Core {
         op: &str,
         input: &OpInput,
     ) -> Result<OpOutput, CloudError> {
+        if let Some(out) = self.extended(ctx, op, input) {
+            return out;
+        }
         if let Some(out) = self.compute(ctx, op, input) {
             return out;
         }
