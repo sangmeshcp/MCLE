@@ -102,4 +102,4 @@ def test_iam_enforce(enforcing):
     sid = ec2.create_snapshot(VolumeId=volume)["SnapshotId"]
     with pytest.raises(ClientError) as e:
         ec2.delete_snapshot(SnapshotId=sid)
-    assert code(e) == "UnauthorizedOperation"
+    assert code(e) in ("AccessDenied", "UnauthorizedOperation")

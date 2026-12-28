@@ -614,7 +614,14 @@ impl AwsEvaluator {
                     let arn = if resource.starts_with("arn:") {
                         resource.to_string()
                     } else {
-                        arn_of("sqs", resource.rsplit('/').next().unwrap_or(resource))
+                        // A queue URL ends in the owner's account and the queue's name.
+                        let mut parts = resource.trim_end_matches('/').rsplit('/');
+                        let name = parts.next().unwrap_or(resource);
+                        let owner = parts
+                            .next()
+                            .filter(|a| a.len() == 12 && a.bytes().all(|b| b.is_ascii_digit()))
+                            .unwrap_or(account);
+                        format!("arn:aws:sqs:{region}:{owner}:{name}")
                     };
                     (arn, "queue", "QueueArn", &["Attributes", "Policy"], "Tags")
                 }
@@ -686,11 +693,14 @@ impl AwsEvaluator {
                     let arn = if resource.starts_with("arn:") {
                         resource.to_string()
                     } else {
-                        arn_of("dynamodb", &format!("table/{resource}"))
+                        let name = resource.strip_prefix("table/").unwrap_or(resource);
+                        arn_of("dynamodb", &format!("table/{name}"))
                     };
                     let table = arn.split("/index/").next()?.split("/backup/").next()?;
                     let policy = self.find(sb, "table", "TableArn", table)?;
                     let policy = parse_doc(policy.get("_ResourcePolicy")?)?;
+                    // An operation that names no index is on the table itself.
+                    let arn = arn.strip_suffix("/index/*").unwrap_or(&arn).to_string();
                     return Some(Target {
                         account: arn.split(':').nth(4).unwrap_or(account).to_string(),
                         arn,
@@ -1253,8 +1263,8 @@ impl AwsEvaluator {
             };
         }
         let cross_account = target.account != account && !target.account.is_empty();
-        // A bus or table shared with an account is shared with whoever that account allows.
-        if matches!(service, "events" | "dynamodb") && cross_account && allows.is_empty() {
+        // What is shared with an account is shared with whoever that account allows to use it.
+        if service != "sts" && cross_account && allows.is_empty() {
             if let Some(doc) = &target.policy {
                 let caller = Caller {
                     arn: &root,

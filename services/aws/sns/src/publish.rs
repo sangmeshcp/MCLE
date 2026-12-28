@@ -150,6 +150,41 @@ impl Sns {
             })
     }
 
+    fn permission(&self, ctx: &RequestContext, op: &str, b: &Value) -> Result<(), CloudError> {
+        let arn = b["TopicArn"].as_str().unwrap_or_default();
+        let rec = self.topic(ctx, arn)?;
+        let label = b["Label"].as_str().unwrap_or_default();
+        let list = |k: &str| -> Vec<&str> {
+            b[k].as_array()
+                .into_iter()
+                .flatten()
+                .filter_map(Value::as_str)
+                .collect()
+        };
+        let mut body = rec.body.clone();
+        let policy = body["Attributes"]["Policy"].as_str();
+        let changed = if op == "AddPermission" {
+            let (accounts, actions) = (list("AWSAccountId"), list("ActionName"));
+            if label.is_empty() || accounts.is_empty() || actions.is_empty() {
+                return Err(invalid(
+                    "Invalid parameter: Label, AWSAccountId and ActionName are required",
+                ));
+            }
+            mcle_cloud_aws::permission::add(policy, "sns", arn, label, &accounts, &actions)
+                .ok_or_else(|| invalid("Invalid parameter: Statement already exists"))?
+        } else {
+            match mcle_cloud_aws::permission::remove(policy, label) {
+                Some(p) => p,
+                None => return Ok(()),
+            }
+        };
+        body["Attributes"]["Policy"] = json!(changed);
+        self.generic
+            .engine()
+            .replace(&ctx.sandbox, rec, body)?;
+        Ok(())
+    }
+
     fn base(&self, ctx: &RequestContext) -> String {
         ctx.public_base_url.trim_end_matches('/').to_string()
     }
@@ -345,6 +380,10 @@ impl Sns {
                     }
                 }
                 json!({"Successful": ok, "Failed": failed})
+            }
+            "AddPermission" | "RemovePermission" => {
+                self.permission(ctx, op, &input.body)?;
+                json!({})
             }
             "ListSubscriptionsByTopic" => {
                 let topic = input.body_str("TopicArn").unwrap_or_default();

@@ -4,7 +4,7 @@
 pub mod gen;
 
 use mcle_cloud_aws::targets;
-use mcle_cloud_aws::{mfa, query, sessions};
+use mcle_cloud_aws::{keys, mfa, query, sessions};
 use mcle_sdk::error::ErrorKind;
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
@@ -239,6 +239,25 @@ impl ServiceFacade for Sts {
                     .map(str::to_string)
                     .unwrap_or_else(|| acct.clone());
                 json!({"UserId": user_id, "Account": acct, "Arn": ctx.principal.id})
+            }
+            GET_ACCESS_KEY_INFO => {
+                let id = input.body_str("AccessKeyId").unwrap_or_default();
+                if id.len() < 16 && id.len() != 12 {
+                    return Err(CloudError::invalid(format!(
+                        "1 validation error detected: Value '{id}' at 'accessKeyId' failed to satisfy constraint: Member must have length greater than or equal to 16"
+                    ))
+                    .with_code("ValidationError"));
+                }
+                let known = sessions::lookup(&self.host, id)
+                    .map(|s| s.account)
+                    .or_else(|| keys::lookup(&self.host, id).map(|k| k.account));
+                let numeric = (id.len() == 12 && id.bytes().all(|b| b.is_ascii_digit()))
+                    .then(|| id.to_string());
+                // Any other key id belongs to the configured account.
+                let found = known
+                    .or(numeric)
+                    .unwrap_or_else(|| self.host.config().aws_account.to_string());
+                json!({ "Account": found })
             }
             ASSUME_ROLE => self.assume(ctx, &input, false)?,
             ASSUME_ROLE_WITH_WEB_IDENTITY => self.assume(ctx, &input, true)?,

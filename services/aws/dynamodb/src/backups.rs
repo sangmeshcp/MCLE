@@ -297,8 +297,13 @@ impl DynamoDb {
             body: create,
             ..OpInput::default()
         };
-        let mut out = self.generic.serve(ctx, meta, input).await?;
-        self.after_create(ctx, &mut out)?;
+        // The shape of the answer follows the request's operation.
+        let creating = RequestContext {
+            op: "CreateTable".into(),
+            ..ctx.clone()
+        };
+        let mut out = self.generic.serve(&creating, meta, input).await?;
+        self.after_create(&creating, &mut out)?;
         for item in items {
             self.items_op(ctx, "PutItem", &json!({"TableName": target, "Item": item}))?;
         }

@@ -50,8 +50,8 @@ pub trait Api: Send + Sync {
     async fn get_access_key_info(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetAccessKeyInfoRequest>,
+    ) -> Result<GetAccessKeyInfoResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_caller_identity(
@@ -171,7 +171,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_ACCESS_KEY_INFO => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetAccessKeyInfoRequest = decode(&input.body)?;
             encode(
                 api.get_access_key_info(ctx, Request { body, raw: input })
                     .await?,
