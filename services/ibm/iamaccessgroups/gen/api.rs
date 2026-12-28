@@ -12,6 +12,13 @@ pub struct Request<T> {
 
 #[async_trait::async_trait]
 pub trait Api: Send + Sync {
+    async fn add_access_group_rule(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn add_members_to_access_group(
         &self,
         ctx: &RequestContext,
@@ -40,6 +47,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn get_access_group_rule(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn is_member_of_access_group(
         &self,
         ctx: &RequestContext,
@@ -54,6 +68,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn list_access_group_rules(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn list_access_groups(
         &self,
         ctx: &RequestContext,
@@ -61,7 +82,21 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn remove_access_group_rule(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn remove_member_from_access_group(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn replace_access_group_rule(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -99,6 +134,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             .map_err(|e| CloudError::internal(e.to_string()))
     }
     match op {
+        super::op::ADD_ACCESS_GROUP_RULE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.add_access_group_rule(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::ADD_MEMBERS_TO_ACCESS_GROUP => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -127,6 +169,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::GET_ACCESS_GROUP_RULE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_access_group_rule(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::IS_MEMBER_OF_ACCESS_GROUP => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -141,6 +190,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::LIST_ACCESS_GROUP_RULES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_access_group_rules(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::LIST_ACCESS_GROUPS => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -148,10 +204,24 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::REMOVE_ACCESS_GROUP_RULE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.remove_access_group_rule(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::REMOVE_MEMBER_FROM_ACCESS_GROUP => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.remove_member_from_access_group(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::REPLACE_ACCESS_GROUP_RULE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.replace_access_group_rule(ctx, Request { body, raw: input })
                     .await?,
             )
         }

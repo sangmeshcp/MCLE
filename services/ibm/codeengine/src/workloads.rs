@@ -1,5 +1,6 @@
 //! Apps and job runs in containers, where a container engine is configured.
 
+use crate::stores;
 use crate::{bad, strip, CodeEngine, Req, APP, JOB};
 use mcle_cloud_ibm::records::{self, conflict, Kind};
 use mcle_engine_compute::{app, Compute, ComputeEngine, Restart, WorkloadSpec, MAX_JOB_TASKS};
@@ -169,7 +170,10 @@ impl CodeEngine {
     /// Refuses an app MCLE could not run, before it is stored.
     pub(crate) fn check_app(&self, ctx: &RequestContext, body: &Value) -> Result<(), CloudError> {
         if Compute::of(&self.host).available() {
-            app_spec(&ctx.sandbox, body)?;
+            let store: Store<Value> = Store::new(self.host.state.clone(), records::NS);
+            let mut body = body.clone();
+            stores::inject(&store, &ctx.sandbox, &mut body)?;
+            app_spec(&ctx.sandbox, &body)?;
         }
         Ok(())
     }
@@ -177,12 +181,13 @@ impl CodeEngine {
     pub(crate) async fn apply_app(&self, sb: &SandboxId, key: &str) -> Result<(), CloudError> {
         let compute = Compute::of(&self.host);
         let store: Store<Value> = Store::new(self.host.state.clone(), records::NS);
-        let Some(v) = store.get(sb, &format!("{}/{key}", APP.key)) else {
+        let Some(mut v) = store.get(sb, &format!("{}/{key}", APP.key)) else {
             return Ok(());
         };
         if !compute.available() {
             return Ok(());
         }
+        stores::inject(&store, sb, &mut v)?;
         let spec = app_spec(sb, &v)?;
         let port = spec.ingress_port.unwrap_or(8080);
         compute.apply(sb, &workload(key), spec).await?;
@@ -284,7 +289,10 @@ impl CodeEngine {
         run["created_at"] = json!(self.records.now());
         run["href"] = json!(format!("{}/projects/{project}/job_runs/{name}", r.base()));
         run["status"] = json!("pending");
-        let spec = run_spec(&r.ctx.sandbox, &run)?;
+        let store: Store<Value> = Store::new(self.host.state.clone(), records::NS);
+        let mut resolved = run.clone();
+        stores::inject(&store, &r.ctx.sandbox, &mut resolved)?;
+        let spec = run_spec(&r.ctx.sandbox, &resolved)?;
         Compute::of(&self.host)
             .run_job(&r.ctx.sandbox, &workload(&format!("run/{key}")), spec)
             .await?;

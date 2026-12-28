@@ -19,6 +19,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn create_config_map(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn create_function(
         &self,
         ctx: &RequestContext,
@@ -47,7 +54,21 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn create_secret(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn delete_app(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_config_map(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -82,7 +103,21 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn delete_secret(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn get_app(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_config_map(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -111,6 +146,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_project(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_secret(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -194,6 +236,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn list_config_maps(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn list_function_runtimes(
         &self,
         ctx: &RequestContext,
@@ -223,6 +272,27 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_projects(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_secrets(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn replace_config_map(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn replace_secret(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -278,6 +348,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.create_app(ctx, Request { body, raw: input }).await?)
         }
+        super::op::CREATE_CONFIG_MAP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_config_map(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::CREATE_FUNCTION => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -303,9 +380,20 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::CREATE_SECRET => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.create_secret(ctx, Request { body, raw: input }).await?)
+        }
         super::op::DELETE_APP => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.delete_app(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::DELETE_CONFIG_MAP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_config_map(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::DELETE_FUNCTION => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -332,9 +420,20 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::DELETE_SECRET => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.delete_secret(ctx, Request { body, raw: input }).await?)
+        }
         super::op::GET_APP => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.get_app(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::GET_CONFIG_MAP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_config_map(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::GET_FUNCTION => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -351,6 +450,10 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::GET_PROJECT => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.get_project(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::GET_SECRET => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.get_secret(ctx, Request { body, raw: input }).await?)
         }
         super::op::INVOKE_FUNCTION_DELETE => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -426,6 +529,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.list_apps(ctx, Request { body, raw: input }).await?)
         }
+        super::op::LIST_CONFIG_MAPS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_config_maps(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::LIST_FUNCTION_RUNTIMES => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -451,6 +561,24 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::LIST_PROJECTS => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.list_projects(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::LIST_SECRETS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.list_secrets(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::REPLACE_CONFIG_MAP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.replace_config_map(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::REPLACE_SECRET => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.replace_secret(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::UPDATE_APP => {
             let body: serde_json::Value = decode(&input.body)?;

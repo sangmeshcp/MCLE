@@ -103,6 +103,41 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn lock_api_key(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn lock_service_id(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn unlock_api_key(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn unlock_service_id(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_api_key(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn update_profile(
         &self,
         ctx: &RequestContext,
@@ -214,6 +249,38 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.list_service_ids(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LOCK_API_KEY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.lock_api_key(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::LOCK_SERVICE_ID => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.lock_service_id(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UNLOCK_API_KEY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.unlock_api_key(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UNLOCK_SERVICE_ID => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.unlock_service_id(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_API_KEY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_api_key(ctx, Request { body, raw: input })
                     .await?,
             )
         }

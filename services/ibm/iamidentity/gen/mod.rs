@@ -30,11 +30,16 @@ pub mod op {
     pub const LIST_API_KEYS: OpId = OpId(10);
     pub const LIST_PROFILES: OpId = OpId(11);
     pub const LIST_SERVICE_IDS: OpId = OpId(12);
-    pub const UPDATE_PROFILE: OpId = OpId(13);
-    pub const UPDATE_SERVICE_ID: OpId = OpId(14);
+    pub const LOCK_API_KEY: OpId = OpId(13);
+    pub const LOCK_SERVICE_ID: OpId = OpId(14);
+    pub const UNLOCK_API_KEY: OpId = OpId(15);
+    pub const UNLOCK_SERVICE_ID: OpId = OpId(16);
+    pub const UPDATE_API_KEY: OpId = OpId(17);
+    pub const UPDATE_PROFILE: OpId = OpId(18);
+    pub const UPDATE_SERVICE_ID: OpId = OpId(19);
 }
 
-pub static OPS: [OpMeta; 15] = [
+pub static OPS: [OpMeta; 20] = [
     OpMeta {
         name: "create_api_key",
         iam_action: IamAction("iam-identity.apikey.create"),
@@ -192,6 +197,66 @@ pub static OPS: [OpMeta; 15] = [
         permissions: &[],
     },
     OpMeta {
+        name: "lock_api_key",
+        iam_action: IamAction("iam-identity.apikey.update"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "lock_service_id",
+        iam_action: IamAction("iam-identity.serviceid.update"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "unlock_api_key",
+        iam_action: IamAction("iam-identity.apikey.update"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "unlock_service_id",
+        iam_action: IamAction("iam-identity.serviceid.update"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "update_api_key",
+        iam_action: IamAction("iam-identity.apikey.update"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "update_profile",
         iam_action: IamAction("iam-identity.profile.update"),
         resource: ResourceExtractor::PathParam("profile_id"),
@@ -327,13 +392,53 @@ pub static ROUTES: RouteTable = RouteTable {
         Route {
             op: OpId(13),
             matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/v1/apikeys/{id}/lock",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(14),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/v1/serviceids/{id}/lock",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(15),
+            matcher: RouteMatch::Rest {
+                method: "DELETE",
+                path: "/v1/apikeys/{id}/lock",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(16),
+            matcher: RouteMatch::Rest {
+                method: "DELETE",
+                path: "/v1/serviceids/{id}/lock",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(17),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/v1/apikeys/{id}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(18),
+            matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/v1/profiles/{profile_id}",
                 query: &[],
             },
         },
         Route {
-            op: OpId(14),
+            op: OpId(19),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/v1/serviceids/{id}",

@@ -63,3 +63,18 @@ custom = true
 
 [ops.delete_profile]
 custom = true
+
+[ops.update_api_key]
+custom = true
+
+[ops.lock_api_key]
+custom = true
+
+[ops.unlock_api_key]
+custom = true
+
+[ops.lock_service_id]
+custom = true
+
+[ops.unlock_service_id]
+custom = true

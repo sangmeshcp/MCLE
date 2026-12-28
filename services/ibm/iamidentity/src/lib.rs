@@ -20,6 +20,17 @@ pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade
     Arc::new(IamIdentity { host: host.clone() })
 }
 
+fn unlocked(record: &Value) -> Result<(), CloudError> {
+    if record["locked"] == true {
+        return Err(CloudError::new(
+            mcle_sdk::error::ErrorKind::Conflict,
+            "The resource is locked and cannot be changed.",
+        )
+        .with_code("conflict"));
+    }
+    Ok(())
+}
+
 impl IamIdentity {
     /// Service IDs, API keys and trusted profiles.
     fn manage(
@@ -94,8 +105,15 @@ impl IamIdentity {
                 OpOutput::json(out)
             }
             "get" => OpOutput::json(public(get()?)).with_header("etag", "1-mcle"),
+            "lock" | "unlock" => {
+                let mut v = get()?;
+                v["locked"] = json!(meta.name.starts_with("lock"));
+                access::put(h, sb, kind, &id, &v)?;
+                OpOutput::empty(204)
+            }
             "update" => {
                 let mut v = get()?;
+                unlocked(&v)?;
                 for k in ["name", "description"] {
                     if let Some(x) = input.body.get(k) {
                         v[k] = x.clone();
@@ -106,7 +124,7 @@ impl IamIdentity {
                 OpOutput::json(public(v))
             }
             "delete" => {
-                get()?;
+                unlocked(&get()?)?;
                 access::delete(h, sb, kind, &id);
                 OpOutput::empty(204)
             }
