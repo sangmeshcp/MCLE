@@ -54,6 +54,10 @@ PROVIDERS = {
         "tag": "v5.16.0",
         "package": "./internal/services/{}",
         "services": ["storage", "servicebus", "keyvault", "authorization", "managedidentity"],
+        "run": {
+            "authorization": "(_basic|TestAccRoleAssignment_(roleName|builtin|custom|resourceGroupScoped|subscriptionScoped))$",
+            "managedidentity": "(_basic|TestAccFederatedIdentityCredential_sequential)$",
+        },
         # The provider has one test package per resource: these are the pinned ones.
         "packages": {
             s: [f"{s}/resources/{r}" for r in resources.split()] for s, resources in {

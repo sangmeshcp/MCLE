@@ -14,6 +14,37 @@ nightly workflow runs them. It reports and never gates.
   pinned resource.
 - The azurerm tests authenticate with a client secret against MCLE's Entra endpoints.
 
+First results, 2026-12-28, on Linux with Go 1.27.5, Terraform 1.17.3 and a build of MCLE's `main`
+before this wave. The Terraform registry was refused here, so the few other providers the azurerm
+tests use came from `releases.hashicorp.com`, checksums checked, through a local mirror.
+
+| Provider | Service | Passed | Failed | Skipped |
+|---|---|---|---|---|
+| google | storage | 6 | 3 | 2 |
+| google | pubsub | 4 | 1 | 0 |
+| google | resourcemanager | 3 | 1 | 3 |
+| azurerm | storage | 8 | 2 | 0 |
+| azurerm | servicebus | 8 | 0 | 0 |
+| azurerm | keyvault | 6 | 0 | 0 |
+| azurerm | authorization | 4 | 2 | 1 |
+| azurerm | managedidentity | 2 | 1 | 0 |
+
+The skipped Google tests want a billing account, an organization or a project number.
+
+Defects found, left to the services' owners:
+
+| Defect in MCLE | Reproduction |
+|---|---|
+| Compute names a project looked up by number after the number, so a bucket reads back with `project` = `986803206916` | `GET compute.googleapis.com/compute/v1/projects/986803206916`: `name` should be the project id |
+| `storage.objectAccessControls.list` is L0 | `google_storage_object_acl` |
+| `storage.defaultObjectAccessControls.get` is L0 | `google_storage_default_object_acl` |
+| Creating a Pub/Sub schema answers 404 `resource=mcle-project` | `POST pubsub.googleapis.com/v1/projects/mcle-project/schemas?schemaId=s1` with an Avro definition |
+| A service account key has no `publicKeyData` | create a key, then `GET …/keys/{id}?publicKeyType=TYPE_X509_PEM_FILE` |
+| `storage.EncryptionScopes_Get` is L0 | `GET …/storageAccounts/{a}/encryptionScopes/{s}` answers 501 |
+| Role definitions at tenant scope are routed to Blob storage (404 `ContainerNotFound`) | `GET management.azure.com/providers/Microsoft.Authorization/roleDefinitions`, also with `//providers` as the SDK sends it |
+| Built-in role `Log Analytics Reader` is missing | list role definitions with `$filter=roleName eq 'Log Analytics Reader'` |
+| A managed identity's `principalId` is a version 5 UUID; Azure's are version 4 and the provider checks it | `PUT …/userAssignedIdentities/{name}` |
+
 ## A service built out of tree
 
 `examples/external-plugin` is its own Cargo workspace. It registers a service by adding it to
