@@ -44,6 +44,7 @@ pub fn permission_needs(permission: &str) -> (String, u8) {
         {
             3
         }
+        _ if permission.starts_with("RETENTION_RULE_") => 4,
         "INSPECT" => 1,
         "READ" => 2,
         "UPDATE" | "OVERWRITE" | "USE" | "ATTACH" | "DETACH" => 3,
@@ -51,6 +52,8 @@ pub fn permission_needs(permission: &str) -> (String, u8) {
     };
     let ty = match noun {
         "POLICY" => "policies".to_string(),
+        // Retention rules are managed with the bucket.
+        "RETENTION_RULE" => "buckets".to_string(),
         "OBJECTSTORAGE_NAMESPACE" => "objectstorage-namespaces".to_string(),
         // OCI's resource types whose names are not the noun made plural.
         "LOG_CONTENT" => "log-content".to_string(),
@@ -68,7 +71,10 @@ fn family_contains(family: &str, ty: &str) -> bool {
                 matches!(ty, "approved-senders" | "email-domains" | "suppressions")
             }
             "opensearch-family" => ty.starts_with("opensearch-"),
-            "object-family" => matches!(ty, "buckets" | "objects" | "objectstorage-namespaces"),
+            "object-family" => matches!(
+                ty,
+                "buckets" | "objects" | "objectstorage-namespaces" | "objectstorage-work-requests"
+            ),
             "secret-family" => matches!(ty, "secrets" | "secret-bundles"),
             // OCI names these resource types in the singular.
             "generative-ai-family" => ty.starts_with("generative-ai-"),

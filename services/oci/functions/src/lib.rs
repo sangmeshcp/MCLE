@@ -408,8 +408,19 @@ impl Functions {
         op: &str,
         input: &OpInput,
     ) -> Result<OpOutput, CloudError> {
+        if op == "ListWorkRequests" {
+            let compartment = input
+                .query("compartmentId")
+                .ok_or_else(|| mcle_cloud_oci::ocid::invalid("compartmentId is required"))?;
+            let items = self.ocids.work_requests(ctx, Some(compartment));
+            return Ok(OpOutput::json(json!({"items": items})));
+        }
         if let Some(out) = self.ocids.serve_work_requests(ctx, op, input) {
-            return out;
+            // The Functions API wraps errors and logs in a collection.
+            return match op {
+                "GetWorkRequest" => out,
+                _ => out.map(|_| OpOutput::json(json!({"items": []}))),
+            };
         }
         if op == "InvokeFunction" {
             return self.invoke(ctx, input).await;

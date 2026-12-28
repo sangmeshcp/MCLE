@@ -87,6 +87,12 @@
      }
     ]
    }
+  },
+  "/20181201/workRequests": {
+   "get": {
+    "operationId": "ListWorkRequests",
+    "x-mcle-iam-action": "WORK_REQUEST_INSPECT"
+   }
   }
  }
 }

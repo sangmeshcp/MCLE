@@ -36,6 +36,7 @@ level = "L2"
 
 [ops.UpdateContainerRepository]
 custom = true
+level = "L2"
 
 [ops.ListContainerImages]
 custom = true

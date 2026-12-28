@@ -165,6 +165,9 @@ impl Objects {
     /// Applies the bucket's lifecycle policy: expired objects and previous versions are deleted
     /// and stale multipart uploads aborted. Archive and tiering rules change nothing here.
     pub fn sweep(&self, ctx: &RequestContext, b: &Bucket) {
+        if self.replication_source(&ctx.sandbox, b).is_some() {
+            return;
+        }
         let Some(policy) = self.policy(ctx, b) else {
             return;
         };
@@ -172,7 +175,8 @@ impl Objects {
         if let Ok(gone) = self
             .engine
             .expire(&ctx.sandbox, &b.key(), b.versioning, |c| {
-                let hit = expires(&policy, c);
+                let hit = expires(&policy, c)
+                    && !(c.current && self.retains(&ctx.sandbox, b, c.version.modified));
                 if hit && c.current && !c.version.delete_marker {
                     current.borrow_mut().push(c.version.clone());
                 }

@@ -351,6 +351,17 @@ impl Objects {
         let key = b.key();
         let version_id = input.query("versionId").filter(|v| !v.is_empty());
         match op {
+            "PutObject" | "DeleteObject" | "CommitMultipartUpload" => {
+                self.writable(ctx, b, &name)?
+            }
+            "RenameObject" => {
+                for f in ["sourceName", "newName"] {
+                    self.writable(ctx, b, input.body[f].as_str().unwrap_or_default())?;
+                }
+            }
+            _ => {}
+        }
+        match op {
             "PutObject" => {
                 let existed = self.engine.get(sb, &key, &name, None).is_ok();
                 let v = self.write(ctx, b, &name, input)?;
