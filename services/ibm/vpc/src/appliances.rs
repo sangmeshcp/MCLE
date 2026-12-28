@@ -119,6 +119,26 @@ impl Vpc {
         body.entry("establish_mode").or_insert(json!("bidirectional"));
         body.entry("dead_peer_detection")
             .or_insert(json!({"action": "restart", "interval": 2, "timeout": 10}));
+        if peer["ike_identity"].is_null() {
+            peer["ike_identity"] = match peer["address"].as_str() {
+                Some(a) => json!({"type": "ipv4_address", "value": a}),
+                None => json!({"type": "fqdn", "value": peer["fqdn"]}),
+            };
+        }
+        if local["ike_identities"].is_null() {
+            local["ike_identities"] = json!(gw["members"]
+                .as_array()
+                .into_iter()
+                .flatten()
+                .map(|m| json!({"type": "ipv4_address", "value": m["public_ip"]["address"]}))
+                .collect::<Vec<_>>());
+        }
+        if local["cidrs"].is_null() {
+            local["cidrs"] = json!([]);
+        }
+        if peer["cidrs"].is_null() {
+            peer["cidrs"] = json!([]);
+        }
         body.insert("local".into(), local);
         body.insert("peer".into(), peer);
         body.insert("mode".into(), gw["mode"].clone());
