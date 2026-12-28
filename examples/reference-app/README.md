@@ -39,6 +39,18 @@ fails the run. One exception: IBM's logs and metrics ([why](ibm/README.md)).
 Without the database URL the database step is skipped, with a warning at the start and in the
 result. With `CI` set it is an error instead.
 
+## In other CI systems
+
+GitHub Actions runs them on every change (`.github/workflows/ci.yml`). There are also files for
+[CircleCI](../../.circleci/config.yml), [Buildkite](../../.buildkite/pipeline.yml) (both through
+[ci/run.sh](ci/run.sh)) and `bazel test`, **none of which has been run on that system yet**:
+
+```sh
+cd examples/reference-app
+bazel test //:aws --test_env=MCLE_BIN=$PWD/../../target/debug/mcle --test_env=PATH \
+    --test_env=MCLE_EXTERNAL_POSTGRES_URL
+```
+
 ## Common gaps
 
 - What a function prints does not reach the cloud's log service.
