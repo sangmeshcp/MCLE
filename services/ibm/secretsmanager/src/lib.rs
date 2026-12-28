@@ -3,6 +3,8 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod locks;
+
 use mcle_cloud_ibm::access::not_found;
 use mcle_cloud_ibm::records::{self, conflict, Kind, Records};
 use mcle_engine_secrets::{
@@ -19,6 +21,8 @@ use time::OffsetDateTime;
 
 static GROUP: Kind = Kind::new("sm.secret_group", "Secret group");
 static SECRET: Kind = Kind::new("sm.secret", "Secret");
+static CONFIG: Kind = Kind::new("sm.configuration", "Configuration");
+static REGISTRATION: Kind = Kind::new("sm.registration", "Notifications registration");
 
 const CURRENT: &str = "current";
 const PREVIOUS: &str = "previous";
@@ -153,7 +157,8 @@ impl SecretsManager {
             .records
             .find(r.ctx, &SECRET, &r.key(id))
             .ok_or_else(|| not_found("Secret", id))?;
-        self.migrate(r, id, s)
+        let s = self.migrate(r, id, s)?;
+        self.rotate_if_due(r, id, s)
     }
 
     /// Moves versions that records from before the secrets engine kept inline.
@@ -369,8 +374,8 @@ impl SecretsManager {
                 .get("rotation")
                 .cloned()
                 .unwrap_or(json!({"auto_rotate": false}));
-            if s["rotation"]["auto_rotate"] == true {
-                s["next_rotation_date"] = json!(now);
+            if let Some(next) = Self::next_rotation(&s["rotation"], self.host.clock.now())? {
+                s["next_rotation_date"] = json!(next);
             }
             let mut policy = json!({"length": 32, "include_digits": true, "include_symbols": true, "include_uppercase": true});
             records::merge(&mut policy, &body["password_generation_policy"]);
@@ -485,9 +490,16 @@ impl SecretsManager {
             }
         }
         let now = self.now();
+        let next = match patch.get("rotation") {
+            Some(p) => Some(Self::next_rotation(p, self.host.clock.now())?),
+            None => None,
+        };
         let (s, ()) = self.records.modify(r.ctx, &SECRET, &r.key(id), |x| {
             for (k, v) in patch {
                 x[k.as_str()] = v;
+            }
+            if let Some(next) = next {
+                x["next_rotation_date"] = json!(next);
             }
             x["updated_at"] = json!(now);
             Ok(())
@@ -498,6 +510,7 @@ impl SecretsManager {
     fn create_version(&self, r: &Req, id: &str) -> Result<OpOutput, CloudError> {
         let s = self.secret(r, id)?;
         let ty = s["secret_type"].as_str().unwrap_or_default().to_string();
+        self.check_rotation_locks(r, &s)?;
         let data = self.version_data(&ty, &r.input.body)?;
         let now = self.now();
         let v = self.add_version(
@@ -519,6 +532,9 @@ impl SecretsManager {
     fn version_view(&self, s: &Value, v: &Version, with_data: bool) -> Value {
         let mut out = v.meta.clone();
         out["id"] = json!(v.id);
+        if v.payload.is_none() {
+            out["payload_available"] = json!(false);
+        }
         if with_data {
             if let Some(Value::Object(p)) = &v.payload {
                 for (k, x) in p {
@@ -629,12 +645,19 @@ impl SecretsManager {
             "get_secret" => self.get_secret(r, &id, true),
             "get_secret_metadata" => self.get_secret(r, &id, false),
             "update_secret_metadata" => self.update_metadata(r, &id),
-            "delete_secret" => {
-                self.secret(r, &id)?;
-                self.records.delete(r.ctx, &SECRET, &r.key(&id))?;
-                self.versions.purge(&r.ctx.sandbox, &r.key(&id));
-                Ok(OpOutput::empty(204))
-            }
+            "delete_secret" => self.drop_secret(r, &id),
+            "create_configuration" | "list_configurations" | "get_configuration"
+            | "update_configuration" | "delete_configuration" => self.configurations(r, op),
+            "create_notifications_registration"
+            | "get_notifications_registration"
+            | "delete_notifications_registration" => self.registration(r, op),
+            "list_secrets_locks"
+            | "list_secret_locks"
+            | "list_secret_version_locks"
+            | "create_secret_locks_bulk"
+            | "create_secret_version_locks_bulk"
+            | "delete_secret_locks_bulk"
+            | "delete_secret_version_locks_bulk" => self.locks(r, op),
             "get_secret_by_name_type" => {
                 let p = |k: &str| r.input.param(k).unwrap_or_default();
                 let group = self

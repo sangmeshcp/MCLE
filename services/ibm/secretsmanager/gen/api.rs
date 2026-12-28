@@ -12,6 +12,20 @@ pub struct Request<T> {
 
 #[async_trait::async_trait]
 pub trait Api: Send + Sync {
+    async fn create_configuration(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_notifications_registration(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn create_secret(
         &self,
         ctx: &RequestContext,
@@ -26,7 +40,35 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn create_secret_locks_bulk(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn create_secret_version(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_secret_version_locks_bulk(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_configuration(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_notifications_registration(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -41,6 +83,34 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_secret_group(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_secret_locks_bulk(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_secret_version_locks_bulk(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_configuration(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_notifications_registration(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -89,7 +159,28 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn list_configurations(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn list_secret_groups(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_secret_locks(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_secret_version_locks(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -104,6 +195,20 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_secrets(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_secrets_locks(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_configuration(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -155,6 +260,20 @@ pub async fn dispatch<A: Api + ?Sized>(
             .map_err(|e| CloudError::internal(e.to_string()))
     }
     match op {
+        super::op::CREATE_CONFIGURATION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_configuration(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_NOTIFICATIONS_REGISTRATION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_notifications_registration(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::CREATE_SECRET => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.create_secret(ctx, Request { body, raw: input }).await?)
@@ -166,10 +285,38 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::CREATE_SECRET_LOCKS_BULK => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_secret_locks_bulk(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::CREATE_SECRET_VERSION => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.create_secret_version(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_SECRET_VERSION_LOCKS_BULK => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_secret_version_locks_bulk(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_CONFIGURATION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_configuration(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_NOTIFICATIONS_REGISTRATION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_notifications_registration(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -181,6 +328,34 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.delete_secret_group(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_SECRET_LOCKS_BULK => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_secret_locks_bulk(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_SECRET_VERSION_LOCKS_BULK => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_secret_version_locks_bulk(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_CONFIGURATION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_configuration(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_NOTIFICATIONS_REGISTRATION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_notifications_registration(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -223,10 +398,31 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::LIST_CONFIGURATIONS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_configurations(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::LIST_SECRET_GROUPS => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.list_secret_groups(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_SECRET_LOCKS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_secret_locks(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_SECRET_VERSION_LOCKS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_secret_version_locks(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -240,6 +436,20 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::LIST_SECRETS => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.list_secrets(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::LIST_SECRETS_LOCKS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_secrets_locks(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_CONFIGURATION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_configuration(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::UPDATE_SECRET_GROUP => {
             let body: serde_json::Value = decode(&input.body)?;
