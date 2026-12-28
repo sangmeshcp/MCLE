@@ -22,15 +22,15 @@ pub trait Api: Send + Sync {
     async fn completions_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateCompletionRequest>,
+    ) -> Result<CreateCompletionResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn image_generations_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ImageGenerationsRequest>,
+    ) -> Result<GenerateImagesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn transcriptions_create(
@@ -86,14 +86,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::COMPLETIONS_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateCompletionRequest = decode(&input.body)?;
             encode(
                 api.completions_create(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::IMAGE_GENERATIONS_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ImageGenerationsRequest = decode(&input.body)?;
             encode(
                 api.image_generations_create(ctx, Request { body, raw: input })
                     .await?,

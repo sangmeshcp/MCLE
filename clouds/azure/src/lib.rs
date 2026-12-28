@@ -205,6 +205,9 @@ static RULES: &[DetectionRule] = &[
     DetectionRule::PathPattern("/openai/deployments/*/chat/completions"),
     DetectionRule::PathPattern("/openai/deployments/*/embeddings"),
     DetectionRule::PathPattern("/openai/deployments/*/completions"),
+    DetectionRule::PathPattern("/openai/deployments/*/images/generations"),
+    DetectionRule::PathPattern("/openai/deployments/*/audio/transcriptions"),
+    DetectionRule::PathPattern("/openai/deployments/*/audio/translations"),
 ];
 
 pub fn default_code(kind: ErrorKind) -> &'static str {
@@ -388,6 +391,10 @@ impl CloudAdapter for AzureAdapter {
                     .map(|(k, v)| (k, Value::String(v)))
                     .collect(),
             ));
+        }
+        // A file upload, whose parts the service reads itself.
+        if content_type.starts_with("multipart/form-data") {
+            return Ok(Value::Null);
         }
         serde_json::from_slice(raw).map_err(|e| {
             CloudError::invalid(format!(
