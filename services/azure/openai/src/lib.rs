@@ -1,9 +1,10 @@
 #![forbid(unsafe_code)]
-//! Azure OpenAI chat completions and embeddings.
+//! Azure OpenAI chat completions, completions, embeddings, images and audio.
 
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod extra;
 mod request;
 mod response;
 
@@ -150,14 +151,17 @@ impl ServiceFacade for OpenAi {
         input: OpInput,
     ) -> Result<OpOutput, CloudError> {
         let name = self.op_meta(op).name;
-        if !matches!(name, "ChatCompletions_Create" | "embeddings_create") {
-            return Err(CloudError::not_implemented(&ctx.service, name));
-        }
         if input.header(HOP_HEADER).is_some() {
             return Err(invalid("MCLE_AI_URL points back at MCLE"));
         }
         let deployment = input.param("deployment-id").unwrap_or_default().to_string();
         let model = self.model(ctx, &input, &deployment)?;
+        match name {
+            "ImageGenerations_Create" => return self.images(&input),
+            "Transcriptions_Create" => return self.transcription(&input, "transcribe"),
+            "Translations_Create" => return self.transcription(&input, "translate"),
+            _ => {}
+        }
         let embedding = model.contains("embedding");
         if name == "embeddings_create" {
             // A name that says nothing about its model serves both.
@@ -168,6 +172,9 @@ impl ServiceFacade for OpenAi {
         }
         if embedding {
             return Err(unsupported("chatCompletion"));
+        }
+        if name == "Completions_Create" {
+            return self.completions(ctx, &input, &model).await;
         }
         self.chat(ctx, &input, &model).await
     }

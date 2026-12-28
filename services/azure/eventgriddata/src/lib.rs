@@ -182,15 +182,19 @@ pub fn passes(filter: &Value, ev: &Value) -> bool {
 }
 
 impl EventGridData {
-    fn topic(&self, sb: &SandboxId, name: &str, region: Option<&str>) -> Option<CrudRecord> {
-        let suffix = format!("/topics/{}", name.to_ascii_lowercase());
-        self.crud.list(sb, "eg_topic", "").into_iter().find(|r| {
-            r.id.to_ascii_lowercase().ends_with(&suffix)
-                && region.is_none_or(|region| {
-                    let at = r.body["location"].as_str().unwrap_or_default();
-                    at.replace(' ', "").eq_ignore_ascii_case(region)
-                })
-        })
+    /// The topic or domain a publishing host names.
+    fn target(&self, sb: &SandboxId, name: &str, region: Option<&str>) -> Option<CrudRecord> {
+        let find = |kind: &str, collection: &str| {
+            let suffix = format!("/{collection}/{}", name.to_ascii_lowercase());
+            self.crud.list(sb, kind, "").into_iter().find(|r| {
+                r.id.to_ascii_lowercase().ends_with(&suffix)
+                    && region.is_none_or(|region| {
+                        let at = r.body["location"].as_str().unwrap_or_default();
+                        at.replace(' ', "").eq_ignore_ascii_case(region)
+                    })
+            })
+        };
+        find("eg_topic", "topics").or_else(|| find("eg_domain", "domains"))
     }
 
     fn publish(&self, ctx: &RequestContext, input: &OpInput) -> Result<OpOutput, CloudError> {
@@ -200,7 +204,7 @@ impl EventGridData {
         let name = labels.next().unwrap_or_default();
         // `<region>-1`, as in the topic's endpoint.
         let region = labels.next().and_then(|l| l.strip_suffix("-1"));
-        let topic = self.topic(sb, name, region).ok_or_else(|| {
+        let topic = self.target(sb, name, region).ok_or_else(|| {
             CloudError::not_found(format!("The topic {name} could not be found."))
                 .with_code("NotFound")
         })?;
@@ -226,29 +230,50 @@ impl EventGridData {
             &["id", "subject", "eventType", "eventTime", "dataVersion"]
         };
         let topic_id = topic.body["id"].as_str().unwrap_or(&topic.id).to_string();
+        let domain = topic.id.to_ascii_lowercase().contains("/domains/");
+        // Each event with the domain topic it names, empty for a topic's events.
         let mut out = Vec::new();
         for mut ev in events {
             if let Some(f) = required.iter().find(|f| ev[**f].as_str().is_none()) {
                 return Err(bad(format!("Required property '{f}' was not set.")));
             }
+            let mut named = String::new();
+            if domain {
+                // A CloudEvent names its domain topic as its source.
+                let field = if cloud { "source" } else { "topic" };
+                named = ev[field]
+                    .as_str()
+                    .filter(|t| !t.is_empty())
+                    .ok_or_else(|| bad("An event published to a domain must name its topic."))?
+                    .to_ascii_lowercase();
+            }
             if !cloud {
-                ev["topic"] = json!(topic_id);
+                ev["topic"] = match named.as_str() {
+                    "" => json!(topic_id),
+                    _ => json!(format!(
+                        "{topic_id}/topics/{}",
+                        ev["topic"].as_str().unwrap_or_default()
+                    )),
+                };
                 ev["metadataVersion"] = json!("1");
             }
-            out.push(ev);
+            out.push((named, ev));
         }
-        let prefix = format!("{}/eventsubscriptions/", topic.id.to_ascii_lowercase());
+        let base = topic.id.to_ascii_lowercase();
+        let prefix = format!("{base}/eventsubscriptions/");
         let subs: Vec<CrudRecord> = self
             .crud
             .list(sb, "eg_event_subscription", "")
             .into_iter()
-            .filter(|s| s.id.to_ascii_lowercase().starts_with(&prefix))
+            .filter(|s| s.id.to_ascii_lowercase().starts_with(&format!("{base}/")))
             .collect();
         for s in &subs {
-            for ev in out
-                .iter()
-                .filter(|e| passes(&s.body["properties"]["filter"], e))
-            {
+            let id = s.id.to_ascii_lowercase();
+            for (_, ev) in out.iter().filter(|(named, e)| {
+                (id.starts_with(&prefix)
+                    || id.starts_with(&format!("{base}/topics/{named}/eventsubscriptions/")))
+                    && passes(&s.body["properties"]["filter"], e)
+            }) {
                 self.deliver(sb, s, ev, cloud);
             }
         }
@@ -260,6 +285,16 @@ impl EventGridData {
     fn system_event(&self, sb: &SandboxId, input: &Value) {
         let source = input["source"].as_str().unwrap_or_default();
         let ev = &input["event"];
+        // Subscriptions made on the resource itself.
+        let scoped = format!("{source}/providers/microsoft.eventgrid/eventsubscriptions/")
+            .to_ascii_lowercase();
+        for s in self.crud.list(sb, "eg_event_subscription", "") {
+            if s.id.to_ascii_lowercase().starts_with(&scoped)
+                && passes(&s.body["properties"]["filter"], ev)
+            {
+                self.deliver_in_schema(sb, &s, ev);
+            }
+        }
         for topic in self.crud.list(sb, "eg_system_topic", "") {
             let p = &topic.body["properties"];
             if !p["source"]
@@ -278,13 +313,17 @@ impl EventGridData {
                 {
                     continue;
                 }
-                let schema = s.body["properties"]["eventDeliverySchema"].as_str();
-                if schema == Some("CloudEventSchemaV1_0") {
-                    self.deliver(sb, &s, &to_cloud_event(ev), true);
-                } else {
-                    self.deliver(sb, &s, ev, false);
-                }
+                self.deliver_in_schema(sb, &s, ev);
             }
+        }
+    }
+
+    fn deliver_in_schema(&self, sb: &SandboxId, sub: &CrudRecord, ev: &Value) {
+        let schema = sub.body["properties"]["eventDeliverySchema"].as_str();
+        if schema == Some("CloudEventSchemaV1_0") {
+            self.deliver(sb, sub, &to_cloud_event(ev), true);
+        } else {
+            self.deliver(sb, sub, ev, false);
         }
     }
 

@@ -166,15 +166,17 @@ impl MySql {
             p["version"] = json!("8.0.21");
         }
         p["fullyQualifiedDomainName"] = json!(format!("{name}.mysql.database.azure.com"));
+        let given = !password.is_empty();
         let spec = Spec::new(Engine::Mysql)
             .version(p["version"].as_str().unwrap_or("8.0"))
             .user(p["administratorLogin"].as_str().unwrap_or_default())
             .password(password)
             .standard_port();
+        let stopped = p["state"] == "Stopped";
         let servers = self.servers();
-        // A record without its password, such as one from a snapshot, gets no new server.
-        let key = self.key(sb, id).or_else(|| {
-            (created && servers.active(Engine::Mysql)).then(|| {
+        let known = self.key(sb, id);
+        let key = known.clone().or_else(|| {
+            ((created || given) && servers.active(Engine::Mysql)).then(|| {
                 format!(
                     "{}/azure-mysql/{lower}/{}",
                     sb.0,
@@ -182,7 +184,11 @@ impl MySql {
                 )
             })
         });
-        if let Some(key) = &key {
+        // A server loaded from a state snapshot has no container until its password is set again.
+        let starts = key
+            .as_deref()
+            .is_some_and(|k| servers.needs_password(k, Engine::Mysql));
+        if let Some(key) = key.as_ref().filter(|_| given || !starts) {
             if let Some(ep) = servers
                 .ensure(key, &spec)
                 .await
@@ -190,13 +196,32 @@ impl MySql {
             {
                 p["fullyQualifiedDomainName"] = json!(ep.host);
             }
-            if created {
+            if known.is_none() {
                 let target = CrudTarget {
                     id: lower.clone(),
                     name: name.to_string(),
                     parent: String::new(),
                 };
                 engine.create(sb, BACKEND, &target, json!({ "key": key }))?;
+            }
+            if starts {
+                let databases = format!("{lower}/databases/");
+                for database in engine.list(sb, "database", "/") {
+                    if database.id.to_ascii_lowercase().starts_with(&databases) {
+                        servers
+                            .create_database(key, &database.name)
+                            .await
+                            .map_err(CloudError::internal)?;
+                    }
+                }
+                if stopped {
+                    servers
+                        .control(key, Control::Stop)
+                        .await
+                        .map_err(CloudError::internal)?;
+                }
+            }
+            if known.is_none() || starts {
                 self.watch(sb, &lower, key);
             }
         }

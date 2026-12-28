@@ -29,6 +29,36 @@ create_status = "200"
 no_tags = "true"
 no_location = "true"
 
+[crud.resources.linked_service]
+type = "Microsoft.OperationalInsights/workspaces/linkedServices"
+create_status = "200"
+no_tags = "true"
+no_location = "true"
+
+[crud.resources.data_export]
+type = "Microsoft.OperationalInsights/workspaces/dataExports"
+create_status = "200"
+no_tags = "true"
+no_location = "true"
+
+[crud.resources.data_source]
+type = "Microsoft.OperationalInsights/workspaces/dataSources"
+create_status = "200"
+no_location = "true"
+
+[crud.resources.linked_storage]
+type = "Microsoft.OperationalInsights/workspaces/linkedStorageAccounts"
+create_status = "200"
+no_tags = "true"
+no_location = "true"
+
+[crud.resources.table]
+type = "Microsoft.OperationalInsights/workspaces/tables"
+create_status = "200"
+no_tags = "true"
+no_location = "true"
+defaults = '{"properties":{"plan":"Analytics","retentionInDays":30,"totalRetentionInDays":30,"provisioningState":"Succeeded"}}'
+
 [ops.Workspaces_CreateOrUpdate]
 crud = "workspace:upsert"
 level = "L2"
@@ -71,4 +101,67 @@ crud = "saved_search:delete"
 level = "L2"
 [ops.SavedSearches_ListByWorkspace]
 crud = "saved_search:list"
+level = "L2"
+[ops.LinkedServices_CreateOrUpdate]
+crud = "linked_service:upsert"
+level = "L2"
+[ops.LinkedServices_Get]
+crud = "linked_service:read"
+level = "L2"
+[ops.LinkedServices_Delete]
+crud = "linked_service:delete"
+level = "L2"
+[ops.LinkedServices_ListByWorkspace]
+crud = "linked_service:list"
+level = "L2"
+[ops.DataExports_CreateOrUpdate]
+crud = "data_export:upsert"
+level = "L2"
+[ops.DataExports_Get]
+crud = "data_export:read"
+level = "L2"
+[ops.DataExports_Delete]
+crud = "data_export:delete"
+level = "L2"
+[ops.DataExports_ListByWorkspace]
+crud = "data_export:list"
+level = "L2"
+[ops.DataSources_CreateOrUpdate]
+crud = "data_source:upsert"
+level = "L2"
+[ops.DataSources_Get]
+crud = "data_source:read"
+level = "L2"
+[ops.DataSources_Delete]
+crud = "data_source:delete"
+level = "L2"
+[ops.DataSources_ListByWorkspace]
+crud = "data_source:list"
+level = "L2"
+[ops.LinkedStorageAccounts_CreateOrUpdate]
+crud = "linked_storage:upsert"
+level = "L2"
+[ops.LinkedStorageAccounts_Get]
+crud = "linked_storage:read"
+level = "L2"
+[ops.LinkedStorageAccounts_Delete]
+crud = "linked_storage:delete"
+level = "L2"
+[ops.LinkedStorageAccounts_ListByWorkspace]
+crud = "linked_storage:list"
+level = "L2"
+[ops.Tables_CreateOrUpdate]
+crud = "table:upsert"
+level = "L2"
+[ops.Tables_Get]
+crud = "table:read"
+level = "L2"
+[ops.Tables_Delete]
+crud = "table:delete"
+level = "L2"
+[ops.Tables_ListByWorkspace]
+crud = "table:list"
+level = "L2"
+[ops.Tables_Update]
+crud = "table:update"
 level = "L2"

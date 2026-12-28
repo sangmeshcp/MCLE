@@ -141,8 +141,8 @@ pub trait Api: Send + Sync {
     async fn domain_event_subscriptions_create_or_update(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<EventSubscription>,
+    ) -> Result<EventSubscription, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn domain_event_subscriptions_delete(
@@ -156,42 +156,42 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<EventSubscription, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn domain_event_subscriptions_get_delivery_attributes(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<DeliveryAttributeListResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn domain_event_subscriptions_get_full_url(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<EventSubscriptionFullUrl, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn domain_event_subscriptions_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<EventSubscriptionsListResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn domain_event_subscriptions_update(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<EventSubscriptionUpdateParameters>,
+    ) -> Result<EventSubscription, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn domain_topic_event_subscriptions_create_or_update(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<EventSubscription>,
+    ) -> Result<EventSubscription, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn domain_topic_event_subscriptions_delete(
@@ -205,42 +205,42 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<EventSubscription, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn domain_topic_event_subscriptions_get_delivery_attributes(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<DeliveryAttributeListResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn domain_topic_event_subscriptions_get_full_url(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<EventSubscriptionFullUrl, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn domain_topic_event_subscriptions_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<EventSubscriptionsListResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn domain_topic_event_subscriptions_update(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<EventSubscriptionUpdateParameters>,
+    ) -> Result<EventSubscription, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn domain_topics_create_or_update(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<DomainTopic, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn domain_topics_delete(
@@ -254,21 +254,21 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<DomainTopic, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn domain_topics_list_by_domain(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<DomainTopicsListResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn domains_create_or_update(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<Domain>,
+    ) -> Result<Domain, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn domains_delete(
@@ -282,49 +282,49 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Domain, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn domains_list_by_resource_group(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<DomainsListResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn domains_list_by_subscription(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<DomainsListResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn domains_list_shared_access_keys(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<DomainSharedAccessKeys, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn domains_regenerate_key(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DomainRegenerateKeyRequest>,
+    ) -> Result<DomainSharedAccessKeys, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn domains_update(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DomainUpdateParameters>,
+    ) -> Result<Domain, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn event_subscriptions_create_or_update(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<EventSubscription>,
+    ) -> Result<EventSubscription, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn event_subscriptions_delete(
@@ -338,21 +338,21 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<EventSubscription, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn event_subscriptions_get_delivery_attributes(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<DeliveryAttributeListResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn event_subscriptions_get_full_url(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<EventSubscriptionFullUrl, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn event_subscriptions_list_by_domain_topic(
@@ -428,8 +428,8 @@ pub trait Api: Send + Sync {
     async fn event_subscriptions_update(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<EventSubscriptionUpdateParameters>,
+    ) -> Result<EventSubscription, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn extension_topics_get(
@@ -1347,7 +1347,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DOMAIN_EVENT_SUBSCRIPTIONS_CREATE_OR_UPDATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: EventSubscription = decode(&input.body)?;
             encode(
                 api.domain_event_subscriptions_create_or_update(ctx, Request { body, raw: input })
                     .await?,
@@ -1392,14 +1392,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DOMAIN_EVENT_SUBSCRIPTIONS_UPDATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: EventSubscriptionUpdateParameters = decode(&input.body)?;
             encode(
                 api.domain_event_subscriptions_update(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DOMAIN_TOPIC_EVENT_SUBSCRIPTIONS_CREATE_OR_UPDATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: EventSubscription = decode(&input.body)?;
             encode(
                 api.domain_topic_event_subscriptions_create_or_update(
                     ctx,
@@ -1450,7 +1450,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DOMAIN_TOPIC_EVENT_SUBSCRIPTIONS_UPDATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: EventSubscriptionUpdateParameters = decode(&input.body)?;
             encode(
                 api.domain_topic_event_subscriptions_update(ctx, Request { body, raw: input })
                     .await?,
@@ -1485,7 +1485,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DOMAINS_CREATE_OR_UPDATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: Domain = decode(&input.body)?;
             encode(
                 api.domains_create_or_update(ctx, Request { body, raw: input })
                     .await?,
@@ -1524,21 +1524,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DOMAINS_REGENERATE_KEY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DomainRegenerateKeyRequest = decode(&input.body)?;
             encode(
                 api.domains_regenerate_key(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DOMAINS_UPDATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DomainUpdateParameters = decode(&input.body)?;
             encode(
                 api.domains_update(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::EVENT_SUBSCRIPTIONS_CREATE_OR_UPDATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: EventSubscription = decode(&input.body)?;
             encode(
                 api.event_subscriptions_create_or_update(ctx, Request { body, raw: input })
                     .await?,
@@ -1667,7 +1667,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::EVENT_SUBSCRIPTIONS_UPDATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: EventSubscriptionUpdateParameters = decode(&input.body)?;
             encode(
                 api.event_subscriptions_update(ctx, Request { body, raw: input })
                     .await?,

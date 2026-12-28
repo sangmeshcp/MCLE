@@ -4,7 +4,7 @@
     "title": "Key Vault current versions",
     "version": "7.4"
   },
-  "x-mcle-excerpt": "MCLE-authored: the 7.4 secrets and keys specs get or update the current version with an empty {secret-version}/{key-version} segment (GET or PATCH /secrets/{name}/), which clients send; MCLE's router drops the trailing slash, so these declare that request explicitly.",
+  "x-mcle-excerpt": "MCLE-authored: the 7.4 secrets, keys and certificates specs get or update the current version with an empty version segment (GET or PATCH /secrets/{name}/), which clients send; MCLE's router drops the trailing slash, so these declare that request explicitly.",
   "paths": {
     "/": {
    "get": {
@@ -26,6 +26,24 @@
         "x-mcle-iam-action": "Microsoft.KeyVault/vaults/secrets/writeMetadata/action",
         "parameters": [
           { "name": "secret-name", "in": "path", "required": true, "schema": { "type": "string" } },
+          { "name": "api-version", "in": "query", "required": true, "schema": { "type": "string" } }
+        ]
+      }
+    },
+    "/certificates/{certificate-name}": {
+      "get": {
+        "operationId": "GetCurrentCertificate",
+        "x-mcle-iam-action": "Microsoft.KeyVault/vaults/certificates/read",
+        "parameters": [
+          { "name": "certificate-name", "in": "path", "required": true, "schema": { "type": "string" } },
+          { "name": "api-version", "in": "query", "required": true, "schema": { "type": "string" } }
+        ]
+      },
+      "patch": {
+        "operationId": "UpdateCurrentCertificate",
+        "x-mcle-iam-action": "Microsoft.KeyVault/vaults/certificates/write",
+        "parameters": [
+          { "name": "certificate-name", "in": "path", "required": true, "schema": { "type": "string" } },
           { "name": "api-version", "in": "query", "required": true, "schema": { "type": "string" } }
         ]
       }

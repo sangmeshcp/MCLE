@@ -4,7 +4,7 @@
 pub mod gen;
 
 use mcle_cloud_azure::global_names;
-use mcle_cloud_azure::sas::key;
+use mcle_cloud_azure::sas::{current_keys, key, regenerate_keys};
 use mcle_cloud_azure::shaper::{arm_id, delete_descendants};
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
 use mcle_engine_dbserver::{DbServers, Engine, Spec};
@@ -84,9 +84,14 @@ impl ServiceFacade for Redis {
             }
             return Ok(OpOutput::empty(200));
         }
-        if meta.name == "Redis_ListKeys" {
+        if meta.name == "Redis_ListKeys" || meta.name == "Redis_RegenerateKey" {
             let cache = match id.rsplit_once('/') {
-                Some((head, tail)) if tail.eq_ignore_ascii_case("listkeys") => head,
+                Some((head, tail))
+                    if tail.eq_ignore_ascii_case("listkeys")
+                        || tail.eq_ignore_ascii_case("regeneratekey") =>
+                {
+                    head
+                }
                 _ => id.as_str(),
             };
             let name = cache.rsplit('/').next().unwrap_or_default();
@@ -99,9 +104,29 @@ impl ServiceFacade for Redis {
                 ))
                 .with_code("ResourceNotFound"));
             }
-            return Ok(OpOutput::json(
-                json!({"primaryKey": key(cache, 1), "secondaryKey": key(cache, 2)}),
-            ));
+            let keys = if meta.name == "Redis_ListKeys" {
+                current_keys(engine, sb, cache, &[])
+            } else {
+                let kind = match input.body["keyType"].as_str() {
+                    Some("Primary") => "PrimaryKey",
+                    Some("Secondary") => "SecondaryKey",
+                    _ => {
+                        return Err(CloudError::invalid("keyType must be Primary or Secondary.")
+                            .with_code("InvalidRequestBody"))
+                    }
+                };
+                // The running server's password is the first primary key.
+                if kind == "PrimaryKey" && DbServers::of(&self.host).active(Engine::Redis) {
+                    return Err(CloudError::not_implemented(
+                        "redis",
+                        "Redis_RegenerateKey of the primary key with a Redis data plane",
+                    ));
+                }
+                regenerate_keys(engine, sb, cache, &[], &json!({"keyType": kind}))?
+            };
+            return Ok(OpOutput::json(json!({
+                "primaryKey": keys["primaryKey"], "secondaryKey": keys["secondaryKey"],
+            })));
         }
         let binding = meta
             .crud

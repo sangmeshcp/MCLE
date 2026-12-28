@@ -405,6 +405,27 @@ impl ServiceFacade for Storage {
                 .with_code("InvalidResourceName"));
             }
         }
+        if matches!(binding.resource, "file_share" | "encryption_scope")
+            && binding.verb != CrudVerb::List
+        {
+            let lower = id.to_ascii_lowercase();
+            if let Some(end) = lower
+                .find("/fileservices/")
+                .or_else(|| lower.find("/encryptionscopes/"))
+            {
+                self.account(sb, &id[..end])?;
+            }
+            let name = id.rsplit('/').next().unwrap_or_default();
+            if binding.resource == "file_share"
+                && binding.verb == CrudVerb::Upsert
+                && !valid_container_name(name)
+            {
+                return Err(CloudError::invalid(format!(
+                    "The specified resource name {name} is not valid."
+                ))
+                .with_code("InvalidResourceName"));
+            }
+        }
         let mut out = self.generic.serve(ctx, meta, input).await?;
         match (binding.resource, binding.verb) {
             (ACCOUNT, CrudVerb::Upsert | CrudVerb::Update) => {

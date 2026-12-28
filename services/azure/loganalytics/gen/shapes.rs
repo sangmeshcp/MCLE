@@ -2,7 +2,107 @@
 #![allow(clippy::all, non_camel_case_types, dead_code, unused_imports)]
 use serde::{Deserialize, Serialize};
 
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Column {
+    #[serde(rename = "dataTypeHint", skip_serializing_if = "Option::is_none")]
+    pub data_type_hint: Option<Box<ColumnDataTypeHintEnum>>,
+    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "displayName", skip_serializing_if = "Option::is_none")]
+    pub display_name: Option<String>,
+    #[serde(rename = "isDefaultDisplay", skip_serializing_if = "Option::is_none")]
+    pub is_default_display: Option<bool>,
+    #[serde(rename = "isHidden", skip_serializing_if = "Option::is_none")]
+    pub is_hidden: Option<bool>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<Box<ColumnTypeEnum>>,
+}
+
+pub type ColumnDataTypeHintEnum = String;
+
+pub type ColumnTypeEnum = String;
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DataExport {
+    #[serde(rename = "properties", skip_serializing_if = "Option::is_none")]
+    pub properties: Option<Box<DataExportProperties>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DataExportListResult {
+    #[serde(rename = "nextLink", skip_serializing_if = "Option::is_none")]
+    pub next_link: Option<String>,
+    #[serde(rename = "value", skip_serializing_if = "Option::is_none")]
+    pub value: Option<Vec<DataExport>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DataExportProperties {
+    #[serde(rename = "createdDate", skip_serializing_if = "Option::is_none")]
+    pub created_date: Option<String>,
+    #[serde(rename = "dataExportId", skip_serializing_if = "Option::is_none")]
+    pub data_export_id: Option<String>,
+    #[serde(rename = "destination", skip_serializing_if = "Option::is_none")]
+    pub destination: Option<Box<Destination>>,
+    #[serde(rename = "enable", skip_serializing_if = "Option::is_none")]
+    pub enable: Option<bool>,
+    #[serde(rename = "lastModifiedDate", skip_serializing_if = "Option::is_none")]
+    pub last_modified_date: Option<String>,
+    #[serde(rename = "tableNames", skip_serializing_if = "Option::is_none")]
+    pub table_names: Option<Vec<String>>,
+}
+
 pub type DataIngestionStatus = String;
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DataSource {
+    #[serde(rename = "etag", skip_serializing_if = "Option::is_none")]
+    pub etag: Option<String>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<Box<DataSourceKind>>,
+    #[serde(rename = "properties", skip_serializing_if = "Option::is_none")]
+    pub properties: Option<serde_json::Value>,
+    #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<std::collections::BTreeMap<String, String>>,
+}
+
+pub type DataSourceKind = String;
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DataSourceListResult {
+    #[serde(rename = "nextLink", skip_serializing_if = "Option::is_none")]
+    pub next_link: Option<String>,
+    #[serde(rename = "value", skip_serializing_if = "Option::is_none")]
+    pub value: Option<Vec<DataSource>>,
+}
+
+pub type DataSourceType = String;
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Destination {
+    #[serde(rename = "metaData", skip_serializing_if = "Option::is_none")]
+    pub meta_data: Option<Box<DestinationMetaData>>,
+    #[serde(rename = "resourceId", skip_serializing_if = "Option::is_none")]
+    pub resource_id: Option<String>,
+    #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<Box<Type>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DestinationMetaData {
+    #[serde(rename = "eventHubName", skip_serializing_if = "Option::is_none")]
+    pub event_hub_name: Option<String>,
+}
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -25,11 +125,99 @@ pub type IdentityType = String;
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct LinkedService {
+    #[serde(rename = "properties", skip_serializing_if = "Option::is_none")]
+    pub properties: Option<Box<LinkedServiceProperties>>,
+    #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<std::collections::BTreeMap<String, String>>,
+}
+
+pub type LinkedServiceEntityStatus = String;
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct LinkedServiceListResult {
+    #[serde(rename = "nextLink", skip_serializing_if = "Option::is_none")]
+    pub next_link: Option<String>,
+    #[serde(rename = "value", skip_serializing_if = "Option::is_none")]
+    pub value: Option<Vec<LinkedService>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct LinkedServiceProperties {
+    #[serde(rename = "provisioningState", skip_serializing_if = "Option::is_none")]
+    pub provisioning_state: Option<Box<LinkedServiceEntityStatus>>,
+    #[serde(rename = "resourceId", skip_serializing_if = "Option::is_none")]
+    pub resource_id: Option<String>,
+    #[serde(
+        rename = "writeAccessResourceId",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub write_access_resource_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct LinkedStorageAccountsListResult {
+    #[serde(rename = "nextLink", skip_serializing_if = "Option::is_none")]
+    pub next_link: Option<String>,
+    #[serde(rename = "value", skip_serializing_if = "Option::is_none")]
+    pub value: Option<Vec<LinkedStorageAccountsResource>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct LinkedStorageAccountsProperties {
+    #[serde(rename = "dataSourceType", skip_serializing_if = "Option::is_none")]
+    pub data_source_type: Option<Box<DataSourceType>>,
+    #[serde(rename = "storageAccountIds", skip_serializing_if = "Option::is_none")]
+    pub storage_account_ids: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct LinkedStorageAccountsResource {
+    #[serde(rename = "properties", skip_serializing_if = "Option::is_none")]
+    pub properties: Option<Box<LinkedStorageAccountsProperties>>,
+}
+
+pub type OperationalInsightsTableProvisioningState = String;
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct PrivateLinkScopedResource {
     #[serde(rename = "resourceId", skip_serializing_if = "Option::is_none")]
     pub resource_id: Option<String>,
     #[serde(rename = "scopeId", skip_serializing_if = "Option::is_none")]
     pub scope_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RestoredLogs {
+    #[serde(
+        rename = "azureAsyncOperationId",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub azure_async_operation_id: Option<String>,
+    #[serde(rename = "endRestoreTime", skip_serializing_if = "Option::is_none")]
+    pub end_restore_time: Option<String>,
+    #[serde(rename = "sourceTable", skip_serializing_if = "Option::is_none")]
+    pub source_table: Option<String>,
+    #[serde(rename = "startRestoreTime", skip_serializing_if = "Option::is_none")]
+    pub start_restore_time: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ResultStatistics {
+    #[serde(rename = "ingestedRecords", skip_serializing_if = "Option::is_none")]
+    pub ingested_records: Option<i64>,
+    #[serde(rename = "progress", skip_serializing_if = "Option::is_none")]
+    pub progress: Option<f64>,
+    #[serde(rename = "scannedGb", skip_serializing_if = "Option::is_none")]
+    pub scanned_gb: Option<f64>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -69,11 +257,128 @@ pub struct SavedSearchesListResult {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct Schema {
+    #[serde(rename = "categories", skip_serializing_if = "Option::is_none")]
+    pub categories: Option<Vec<String>>,
+    #[serde(rename = "columns", skip_serializing_if = "Option::is_none")]
+    pub columns: Option<Vec<Column>>,
+    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "displayName", skip_serializing_if = "Option::is_none")]
+    pub display_name: Option<String>,
+    #[serde(rename = "labels", skip_serializing_if = "Option::is_none")]
+    pub labels: Option<Vec<String>>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "solutions", skip_serializing_if = "Option::is_none")]
+    pub solutions: Option<Vec<String>>,
+    #[serde(rename = "source", skip_serializing_if = "Option::is_none")]
+    pub source: Option<Box<SourceEnum>>,
+    #[serde(rename = "standardColumns", skip_serializing_if = "Option::is_none")]
+    pub standard_columns: Option<Vec<Column>>,
+    #[serde(rename = "tableSubType", skip_serializing_if = "Option::is_none")]
+    pub table_sub_type: Option<Box<TableSubTypeEnum>>,
+    #[serde(rename = "tableType", skip_serializing_if = "Option::is_none")]
+    pub table_type: Option<Box<TableTypeEnum>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SearchResults {
+    #[serde(
+        rename = "azureAsyncOperationId",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub azure_async_operation_id: Option<String>,
+    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "endSearchTime", skip_serializing_if = "Option::is_none")]
+    pub end_search_time: Option<String>,
+    #[serde(rename = "limit", skip_serializing_if = "Option::is_none")]
+    pub limit: Option<i64>,
+    #[serde(rename = "query", skip_serializing_if = "Option::is_none")]
+    pub query: Option<String>,
+    #[serde(rename = "sourceTable", skip_serializing_if = "Option::is_none")]
+    pub source_table: Option<String>,
+    #[serde(rename = "startSearchTime", skip_serializing_if = "Option::is_none")]
+    pub start_search_time: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct SharedKeys {
     #[serde(rename = "primarySharedKey", skip_serializing_if = "Option::is_none")]
     pub primary_shared_key: Option<String>,
     #[serde(rename = "secondarySharedKey", skip_serializing_if = "Option::is_none")]
     pub secondary_shared_key: Option<String>,
+}
+
+pub type SourceEnum = String;
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Table {
+    #[serde(rename = "properties", skip_serializing_if = "Option::is_none")]
+    pub properties: Option<Box<TableProperties>>,
+}
+
+pub type TablePlanEnum = String;
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct TableProperties {
+    #[serde(
+        rename = "archiveRetentionInDays",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub archive_retention_in_days: Option<i64>,
+    #[serde(
+        rename = "lastPlanModifiedDate",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub last_plan_modified_date: Option<String>,
+    #[serde(rename = "plan", skip_serializing_if = "Option::is_none")]
+    pub plan: Option<Box<TablePlanEnum>>,
+    #[serde(rename = "provisioningState", skip_serializing_if = "Option::is_none")]
+    pub provisioning_state: Option<Box<OperationalInsightsTableProvisioningState>>,
+    #[serde(rename = "restoredLogs", skip_serializing_if = "Option::is_none")]
+    pub restored_logs: Option<Box<RestoredLogs>>,
+    #[serde(rename = "resultStatistics", skip_serializing_if = "Option::is_none")]
+    pub result_statistics: Option<Box<ResultStatistics>>,
+    #[serde(rename = "retentionInDays", skip_serializing_if = "Option::is_none")]
+    pub retention_in_days: Option<i64>,
+    #[serde(
+        rename = "retentionInDaysAsDefault",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub retention_in_days_as_default: Option<bool>,
+    #[serde(rename = "schema", skip_serializing_if = "Option::is_none")]
+    pub schema: Option<Box<Schema>>,
+    #[serde(rename = "searchResults", skip_serializing_if = "Option::is_none")]
+    pub search_results: Option<Box<SearchResults>>,
+    #[serde(
+        rename = "totalRetentionInDays",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub total_retention_in_days: Option<i64>,
+    #[serde(
+        rename = "totalRetentionInDaysAsDefault",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub total_retention_in_days_as_default: Option<bool>,
+}
+
+pub type TableSubTypeEnum = String;
+
+pub type TableTypeEnum = String;
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct TablesListResult {
+    #[serde(rename = "nextLink", skip_serializing_if = "Option::is_none")]
+    pub next_link: Option<String>,
+    #[serde(rename = "value", skip_serializing_if = "Option::is_none")]
+    pub value: Option<Vec<Table>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -84,6 +389,8 @@ pub struct Tag {
     #[serde(rename = "value", skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
 }
+
+pub type Type = String;
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]

@@ -72,14 +72,14 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<BackupAutomaticAndOnDemand, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn backups_automatic_and_on_demand_list_by_server(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<BackupAutomaticAndOnDemandList, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn backups_long_term_retention_check_prerequisites(
@@ -491,7 +491,7 @@ pub trait Api: Send + Sync {
     async fn virtual_endpoints_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<VirtualEndpoint>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -506,20 +506,20 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<VirtualEndpoint, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn virtual_endpoints_list_by_server(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<VirtualEndpointsList, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn virtual_endpoints_update(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<VirtualEndpointResourceForPatch>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -1037,7 +1037,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::VIRTUAL_ENDPOINTS_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: VirtualEndpoint = decode(&input.body)?;
             encode(
                 api.virtual_endpoints_create(ctx, Request { body, raw: input })
                     .await?,
@@ -1065,7 +1065,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::VIRTUAL_ENDPOINTS_UPDATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: VirtualEndpointResourceForPatch = decode(&input.body)?;
             encode(
                 api.virtual_endpoints_update(ctx, Request { body, raw: input })
                     .await?,

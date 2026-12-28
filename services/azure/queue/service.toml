@@ -98,3 +98,4 @@ custom = true
 [ops.Service_GetStatistics]
 iam_action = "Microsoft.Storage/storageAccounts/queueServices/read"
 custom = true
+level = "L2"

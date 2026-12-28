@@ -8,6 +8,10 @@ owners = ["@mcle/azure"]
 facade = "custom"
 protocol = "arm"
 case_insensitive_paths = true
+known_gaps = [
+  "Access policies and their assignments are recorded and do not restrict what a client may do on the cache",
+  "With a Redis data plane, the primary key is the server's password and cannot be regenerated",
+]
 
 [service.api]
 source = "Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.Cache 2024-11-01)"
@@ -33,6 +37,20 @@ no_location = "true"
 type = "Microsoft.Cache/Redis/patchSchedules"
 create_status = "200"
 no_tags = "true"
+
+[crud.resources.access_policy]
+type = "Microsoft.Cache/Redis/accessPolicies"
+create_status = "200"
+no_tags = "true"
+no_location = "true"
+defaults = '{"properties":{"type":"Custom","provisioningState":"Succeeded"}}'
+
+[crud.resources.access_policy_assignment]
+type = "Microsoft.Cache/Redis/accessPolicyAssignments"
+create_status = "200"
+no_tags = "true"
+no_location = "true"
+defaults = '{"properties":{"provisioningState":"Succeeded"}}'
 
 [ops.Redis_Create]
 crud = "redis:upsert"
@@ -82,4 +100,31 @@ level = "L2"
 
 [ops.Redis_CheckNameAvailability]
 custom = true
+level = "L2"
+[ops.Redis_RegenerateKey]
+custom = true
+level = "L2"
+[ops.AccessPolicy_CreateUpdate]
+crud = "access_policy:upsert"
+level = "L2"
+[ops.AccessPolicy_Get]
+crud = "access_policy:read"
+level = "L2"
+[ops.AccessPolicy_Delete]
+crud = "access_policy:delete"
+level = "L2"
+[ops.AccessPolicy_List]
+crud = "access_policy:list"
+level = "L2"
+[ops.AccessPolicyAssignment_CreateUpdate]
+crud = "access_policy_assignment:upsert"
+level = "L2"
+[ops.AccessPolicyAssignment_Get]
+crud = "access_policy_assignment:read"
+level = "L2"
+[ops.AccessPolicyAssignment_Delete]
+crud = "access_policy_assignment:delete"
+level = "L2"
+[ops.AccessPolicyAssignment_List]
+crud = "access_policy_assignment:list"
 level = "L2"

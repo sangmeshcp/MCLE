@@ -37,6 +37,66 @@ type = "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers"
 create_status = "200"
 no_tags = "true"
 
+[crud.resources.sql_stored_procedure]
+delete_status = "204"
+type = "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/storedProcedures"
+create_status = "200"
+no_tags = "true"
+
+[crud.resources.sql_trigger]
+delete_status = "204"
+type = "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/triggers"
+create_status = "200"
+no_tags = "true"
+
+[crud.resources.sql_udf]
+delete_status = "204"
+type = "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/userDefinedFunctions"
+create_status = "200"
+no_tags = "true"
+
+[crud.resources.mongo_database]
+delete_status = "204"
+type = "Microsoft.DocumentDB/databaseAccounts/mongodbDatabases"
+create_status = "200"
+no_tags = "true"
+
+[crud.resources.mongo_collection]
+delete_status = "204"
+type = "Microsoft.DocumentDB/databaseAccounts/mongodbDatabases/collections"
+create_status = "200"
+no_tags = "true"
+
+[crud.resources.gremlin_database]
+delete_status = "204"
+type = "Microsoft.DocumentDB/databaseAccounts/gremlinDatabases"
+create_status = "200"
+no_tags = "true"
+
+[crud.resources.gremlin_graph]
+delete_status = "204"
+type = "Microsoft.DocumentDB/databaseAccounts/gremlinDatabases/graphs"
+create_status = "200"
+no_tags = "true"
+
+[crud.resources.cassandra_keyspace]
+delete_status = "204"
+type = "Microsoft.DocumentDB/databaseAccounts/cassandraKeyspaces"
+create_status = "200"
+no_tags = "true"
+
+[crud.resources.cassandra_table]
+delete_status = "204"
+type = "Microsoft.DocumentDB/databaseAccounts/cassandraKeyspaces/tables"
+create_status = "200"
+no_tags = "true"
+
+[crud.resources.table]
+delete_status = "204"
+type = "Microsoft.DocumentDB/databaseAccounts/tables"
+create_status = "200"
+no_tags = "true"
+
 [ops.DatabaseAccounts_CreateOrUpdate]
 crud = "account:upsert"
 level = "L2"
@@ -96,4 +156,232 @@ crud = "sql_container:delete"
 level = "L2"
 [ops.SqlResources_ListSqlContainers]
 crud = "sql_container:list"
+level = "L2"
+[ops.SqlResources_CreateUpdateSqlStoredProcedure]
+crud = "sql_stored_procedure:upsert"
+level = "L2"
+[ops.SqlResources_GetSqlStoredProcedure]
+crud = "sql_stored_procedure:read"
+level = "L2"
+[ops.SqlResources_DeleteSqlStoredProcedure]
+crud = "sql_stored_procedure:delete"
+level = "L2"
+[ops.SqlResources_ListSqlStoredProcedures]
+crud = "sql_stored_procedure:list"
+level = "L2"
+[ops.SqlResources_CreateUpdateSqlTrigger]
+crud = "sql_trigger:upsert"
+level = "L2"
+[ops.SqlResources_GetSqlTrigger]
+crud = "sql_trigger:read"
+level = "L2"
+[ops.SqlResources_DeleteSqlTrigger]
+crud = "sql_trigger:delete"
+level = "L2"
+[ops.SqlResources_ListSqlTriggers]
+crud = "sql_trigger:list"
+level = "L2"
+[ops.SqlResources_CreateUpdateSqlUserDefinedFunction]
+crud = "sql_udf:upsert"
+level = "L2"
+[ops.SqlResources_GetSqlUserDefinedFunction]
+crud = "sql_udf:read"
+level = "L2"
+[ops.SqlResources_DeleteSqlUserDefinedFunction]
+crud = "sql_udf:delete"
+level = "L2"
+[ops.SqlResources_ListSqlUserDefinedFunctions]
+crud = "sql_udf:list"
+level = "L2"
+[ops.MongoDBResources_CreateUpdateMongoDBDatabase]
+crud = "mongo_database:upsert"
+level = "L2"
+[ops.MongoDBResources_GetMongoDBDatabase]
+crud = "mongo_database:read"
+level = "L2"
+[ops.MongoDBResources_DeleteMongoDBDatabase]
+crud = "mongo_database:delete"
+level = "L2"
+[ops.MongoDBResources_ListMongoDBDatabases]
+crud = "mongo_database:list"
+level = "L2"
+[ops.MongoDBResources_CreateUpdateMongoDBCollection]
+crud = "mongo_collection:upsert"
+level = "L2"
+[ops.MongoDBResources_GetMongoDBCollection]
+crud = "mongo_collection:read"
+level = "L2"
+[ops.MongoDBResources_DeleteMongoDBCollection]
+crud = "mongo_collection:delete"
+level = "L2"
+[ops.MongoDBResources_ListMongoDBCollections]
+crud = "mongo_collection:list"
+level = "L2"
+[ops.GremlinResources_CreateUpdateGremlinDatabase]
+crud = "gremlin_database:upsert"
+level = "L2"
+[ops.GremlinResources_GetGremlinDatabase]
+crud = "gremlin_database:read"
+level = "L2"
+[ops.GremlinResources_DeleteGremlinDatabase]
+crud = "gremlin_database:delete"
+level = "L2"
+[ops.GremlinResources_ListGremlinDatabases]
+crud = "gremlin_database:list"
+level = "L2"
+[ops.GremlinResources_CreateUpdateGremlinGraph]
+crud = "gremlin_graph:upsert"
+level = "L2"
+[ops.GremlinResources_GetGremlinGraph]
+crud = "gremlin_graph:read"
+level = "L2"
+[ops.GremlinResources_DeleteGremlinGraph]
+crud = "gremlin_graph:delete"
+level = "L2"
+[ops.GremlinResources_ListGremlinGraphs]
+crud = "gremlin_graph:list"
+level = "L2"
+[ops.CassandraResources_CreateUpdateCassandraKeyspace]
+crud = "cassandra_keyspace:upsert"
+level = "L2"
+[ops.CassandraResources_GetCassandraKeyspace]
+crud = "cassandra_keyspace:read"
+level = "L2"
+[ops.CassandraResources_DeleteCassandraKeyspace]
+crud = "cassandra_keyspace:delete"
+level = "L2"
+[ops.CassandraResources_ListCassandraKeyspaces]
+crud = "cassandra_keyspace:list"
+level = "L2"
+[ops.CassandraResources_CreateUpdateCassandraTable]
+crud = "cassandra_table:upsert"
+level = "L2"
+[ops.CassandraResources_GetCassandraTable]
+crud = "cassandra_table:read"
+level = "L2"
+[ops.CassandraResources_DeleteCassandraTable]
+crud = "cassandra_table:delete"
+level = "L2"
+[ops.CassandraResources_ListCassandraTables]
+crud = "cassandra_table:list"
+level = "L2"
+[ops.TableResources_CreateUpdateTable]
+crud = "table:upsert"
+level = "L2"
+[ops.TableResources_GetTable]
+crud = "table:read"
+level = "L2"
+[ops.TableResources_DeleteTable]
+crud = "table:delete"
+level = "L2"
+[ops.TableResources_ListTables]
+crud = "table:list"
+level = "L2"
+[ops.SqlResources_GetSqlDatabaseThroughput]
+custom = true
+level = "L2"
+[ops.SqlResources_UpdateSqlDatabaseThroughput]
+custom = true
+level = "L2"
+[ops.SqlResources_MigrateSqlDatabaseToAutoscale]
+custom = true
+level = "L2"
+[ops.SqlResources_MigrateSqlDatabaseToManualThroughput]
+custom = true
+level = "L2"
+[ops.SqlResources_GetSqlContainerThroughput]
+custom = true
+level = "L2"
+[ops.SqlResources_UpdateSqlContainerThroughput]
+custom = true
+level = "L2"
+[ops.SqlResources_MigrateSqlContainerToAutoscale]
+custom = true
+level = "L2"
+[ops.SqlResources_MigrateSqlContainerToManualThroughput]
+custom = true
+level = "L2"
+[ops.MongoDBResources_GetMongoDBDatabaseThroughput]
+custom = true
+level = "L2"
+[ops.MongoDBResources_UpdateMongoDBDatabaseThroughput]
+custom = true
+level = "L2"
+[ops.MongoDBResources_MigrateMongoDBDatabaseToAutoscale]
+custom = true
+level = "L2"
+[ops.MongoDBResources_MigrateMongoDBDatabaseToManualThroughput]
+custom = true
+level = "L2"
+[ops.MongoDBResources_GetMongoDBCollectionThroughput]
+custom = true
+level = "L2"
+[ops.MongoDBResources_UpdateMongoDBCollectionThroughput]
+custom = true
+level = "L2"
+[ops.MongoDBResources_MigrateMongoDBCollectionToAutoscale]
+custom = true
+level = "L2"
+[ops.MongoDBResources_MigrateMongoDBCollectionToManualThroughput]
+custom = true
+level = "L2"
+[ops.TableResources_GetTableThroughput]
+custom = true
+level = "L2"
+[ops.TableResources_UpdateTableThroughput]
+custom = true
+level = "L2"
+[ops.TableResources_MigrateTableToAutoscale]
+custom = true
+level = "L2"
+[ops.TableResources_MigrateTableToManualThroughput]
+custom = true
+level = "L2"
+[ops.CassandraResources_GetCassandraKeyspaceThroughput]
+custom = true
+level = "L2"
+[ops.CassandraResources_UpdateCassandraKeyspaceThroughput]
+custom = true
+level = "L2"
+[ops.CassandraResources_MigrateCassandraKeyspaceToAutoscale]
+custom = true
+level = "L2"
+[ops.CassandraResources_MigrateCassandraKeyspaceToManualThroughput]
+custom = true
+level = "L2"
+[ops.CassandraResources_GetCassandraTableThroughput]
+custom = true
+level = "L2"
+[ops.CassandraResources_UpdateCassandraTableThroughput]
+custom = true
+level = "L2"
+[ops.CassandraResources_MigrateCassandraTableToAutoscale]
+custom = true
+level = "L2"
+[ops.CassandraResources_MigrateCassandraTableToManualThroughput]
+custom = true
+level = "L2"
+[ops.GremlinResources_GetGremlinDatabaseThroughput]
+custom = true
+level = "L2"
+[ops.GremlinResources_UpdateGremlinDatabaseThroughput]
+custom = true
+level = "L2"
+[ops.GremlinResources_MigrateGremlinDatabaseToAutoscale]
+custom = true
+level = "L2"
+[ops.GremlinResources_MigrateGremlinDatabaseToManualThroughput]
+custom = true
+level = "L2"
+[ops.GremlinResources_GetGremlinGraphThroughput]
+custom = true
+level = "L2"
+[ops.GremlinResources_UpdateGremlinGraphThroughput]
+custom = true
+level = "L2"
+[ops.GremlinResources_MigrateGremlinGraphToAutoscale]
+custom = true
+level = "L2"
+[ops.GremlinResources_MigrateGremlinGraphToManualThroughput]
+custom = true
 level = "L2"

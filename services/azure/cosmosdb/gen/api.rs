@@ -15,15 +15,15 @@ pub trait Api: Send + Sync {
     async fn cassandra_resources_create_update_cassandra_keyspace(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CassandraKeyspaceCreateUpdateParameters>,
+    ) -> Result<CassandraKeyspaceGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn cassandra_resources_create_update_cassandra_table(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CassandraTableCreateUpdateParameters>,
+    ) -> Result<CassandraTableGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn cassandra_resources_delete_cassandra_keyspace(
@@ -44,84 +44,84 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<CassandraKeyspaceGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn cassandra_resources_get_cassandra_keyspace_throughput(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ThroughputSettingsGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn cassandra_resources_get_cassandra_table(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<CassandraTableGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn cassandra_resources_get_cassandra_table_throughput(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ThroughputSettingsGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn cassandra_resources_list_cassandra_keyspaces(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<CassandraKeyspaceListResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn cassandra_resources_list_cassandra_tables(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<CassandraTableListResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn cassandra_resources_migrate_cassandra_keyspace_to_autoscale(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ThroughputSettingsGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn cassandra_resources_migrate_cassandra_keyspace_to_manual_throughput(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ThroughputSettingsGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn cassandra_resources_migrate_cassandra_table_to_autoscale(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ThroughputSettingsGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn cassandra_resources_migrate_cassandra_table_to_manual_throughput(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ThroughputSettingsGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn cassandra_resources_update_cassandra_keyspace_throughput(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ThroughputSettingsUpdateParameters>,
+    ) -> Result<ThroughputSettingsGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn cassandra_resources_update_cassandra_table_throughput(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ThroughputSettingsUpdateParameters>,
+    ) -> Result<ThroughputSettingsGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn collection_partition_region_list_metrics(
@@ -330,15 +330,15 @@ pub trait Api: Send + Sync {
     async fn gremlin_resources_create_update_gremlin_database(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GremlinDatabaseCreateUpdateParameters>,
+    ) -> Result<GremlinDatabaseGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn gremlin_resources_create_update_gremlin_graph(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GremlinGraphCreateUpdateParameters>,
+    ) -> Result<GremlinGraphGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn gremlin_resources_delete_gremlin_database(
@@ -359,84 +359,84 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<GremlinDatabaseGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn gremlin_resources_get_gremlin_database_throughput(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ThroughputSettingsGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn gremlin_resources_get_gremlin_graph(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<GremlinGraphGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn gremlin_resources_get_gremlin_graph_throughput(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ThroughputSettingsGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn gremlin_resources_list_gremlin_databases(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<GremlinDatabaseListResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn gremlin_resources_list_gremlin_graphs(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<GremlinGraphListResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn gremlin_resources_migrate_gremlin_database_to_autoscale(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ThroughputSettingsGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn gremlin_resources_migrate_gremlin_database_to_manual_throughput(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ThroughputSettingsGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn gremlin_resources_migrate_gremlin_graph_to_autoscale(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ThroughputSettingsGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn gremlin_resources_migrate_gremlin_graph_to_manual_throughput(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ThroughputSettingsGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn gremlin_resources_update_gremlin_database_throughput(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ThroughputSettingsUpdateParameters>,
+    ) -> Result<ThroughputSettingsGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn gremlin_resources_update_gremlin_graph_throughput(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ThroughputSettingsUpdateParameters>,
+    ) -> Result<ThroughputSettingsGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn locations_get(
@@ -456,15 +456,15 @@ pub trait Api: Send + Sync {
     async fn mongo_db_resources_create_update_mongo_db_collection(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<MongoDBCollectionCreateUpdateParameters>,
+    ) -> Result<MongoDBCollectionGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn mongo_db_resources_create_update_mongo_db_database(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<MongoDBDatabaseCreateUpdateParameters>,
+    ) -> Result<MongoDBDatabaseGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn mongo_db_resources_delete_mongo_db_collection(
@@ -485,84 +485,84 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<MongoDBCollectionGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn mongo_db_resources_get_mongo_db_collection_throughput(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ThroughputSettingsGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn mongo_db_resources_get_mongo_db_database(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<MongoDBDatabaseGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn mongo_db_resources_get_mongo_db_database_throughput(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ThroughputSettingsGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn mongo_db_resources_list_mongo_db_collections(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<MongoDBCollectionListResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn mongo_db_resources_list_mongo_db_databases(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<MongoDBDatabaseListResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn mongo_db_resources_migrate_mongo_db_collection_to_autoscale(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ThroughputSettingsGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn mongo_db_resources_migrate_mongo_db_collection_to_manual_throughput(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ThroughputSettingsGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn mongo_db_resources_migrate_mongo_db_database_to_autoscale(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ThroughputSettingsGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn mongo_db_resources_migrate_mongo_db_database_to_manual_throughput(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ThroughputSettingsGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn mongo_db_resources_update_mongo_db_collection_throughput(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ThroughputSettingsUpdateParameters>,
+    ) -> Result<ThroughputSettingsGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn mongo_db_resources_update_mongo_db_database_throughput(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ThroughputSettingsUpdateParameters>,
+    ) -> Result<ThroughputSettingsGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn operations_list(
@@ -631,22 +631,22 @@ pub trait Api: Send + Sync {
     async fn sql_resources_create_update_sql_stored_procedure(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SqlStoredProcedureCreateUpdateParameters>,
+    ) -> Result<SqlStoredProcedureGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn sql_resources_create_update_sql_trigger(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SqlTriggerCreateUpdateParameters>,
+    ) -> Result<SqlTriggerGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn sql_resources_create_update_sql_user_defined_function(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SqlUserDefinedFunctionCreateUpdateParameters>,
+    ) -> Result<SqlUserDefinedFunctionGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn sql_resources_delete_sql_container(
@@ -702,7 +702,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ThroughputSettingsGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn sql_resources_get_sql_database(
@@ -716,28 +716,28 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ThroughputSettingsGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn sql_resources_get_sql_stored_procedure(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<SqlStoredProcedureGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn sql_resources_get_sql_trigger(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<SqlTriggerGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn sql_resources_get_sql_user_defined_function(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<SqlUserDefinedFunctionGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn sql_resources_list_client_encryption_keys(
@@ -765,70 +765,70 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<SqlStoredProcedureListResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn sql_resources_list_sql_triggers(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<SqlTriggerListResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn sql_resources_list_sql_user_defined_functions(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<SqlUserDefinedFunctionListResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn sql_resources_migrate_sql_container_to_autoscale(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ThroughputSettingsGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn sql_resources_migrate_sql_container_to_manual_throughput(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ThroughputSettingsGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn sql_resources_migrate_sql_database_to_autoscale(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ThroughputSettingsGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn sql_resources_migrate_sql_database_to_manual_throughput(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ThroughputSettingsGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn sql_resources_update_sql_container_throughput(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ThroughputSettingsUpdateParameters>,
+    ) -> Result<ThroughputSettingsGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn sql_resources_update_sql_database_throughput(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ThroughputSettingsUpdateParameters>,
+    ) -> Result<ThroughputSettingsGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn table_resources_create_update_table(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TableCreateUpdateParameters>,
+    ) -> Result<TableGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn table_resources_delete_table(
@@ -842,42 +842,42 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<TableGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn table_resources_get_table_throughput(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ThroughputSettingsGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn table_resources_list_tables(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<TableListResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn table_resources_migrate_table_to_autoscale(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ThroughputSettingsGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn table_resources_migrate_table_to_manual_throughput(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ThroughputSettingsGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn table_resources_update_table_throughput(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ThroughputSettingsUpdateParameters>,
+    ) -> Result<ThroughputSettingsGetResults, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
 }
@@ -905,7 +905,7 @@ pub async fn dispatch<A: Api + ?Sized>(
     }
     match op {
         super::op::CASSANDRA_RESOURCES_CREATE_UPDATE_CASSANDRA_KEYSPACE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CassandraKeyspaceCreateUpdateParameters = decode(&input.body)?;
             encode(
                 api.cassandra_resources_create_update_cassandra_keyspace(
                     ctx,
@@ -915,7 +915,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CASSANDRA_RESOURCES_CREATE_UPDATE_CASSANDRA_TABLE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CassandraTableCreateUpdateParameters = decode(&input.body)?;
             encode(
                 api.cassandra_resources_create_update_cassandra_table(
                     ctx,
@@ -1030,7 +1030,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CASSANDRA_RESOURCES_UPDATE_CASSANDRA_KEYSPACE_THROUGHPUT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ThroughputSettingsUpdateParameters = decode(&input.body)?;
             encode(
                 api.cassandra_resources_update_cassandra_keyspace_throughput(
                     ctx,
@@ -1040,7 +1040,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CASSANDRA_RESOURCES_UPDATE_CASSANDRA_TABLE_THROUGHPUT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ThroughputSettingsUpdateParameters = decode(&input.body)?;
             encode(
                 api.cassandra_resources_update_cassandra_table_throughput(
                     ctx,
@@ -1253,7 +1253,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GREMLIN_RESOURCES_CREATE_UPDATE_GREMLIN_DATABASE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GremlinDatabaseCreateUpdateParameters = decode(&input.body)?;
             encode(
                 api.gremlin_resources_create_update_gremlin_database(
                     ctx,
@@ -1263,7 +1263,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GREMLIN_RESOURCES_CREATE_UPDATE_GREMLIN_GRAPH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GremlinGraphCreateUpdateParameters = decode(&input.body)?;
             encode(
                 api.gremlin_resources_create_update_gremlin_graph(
                     ctx,
@@ -1375,7 +1375,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GREMLIN_RESOURCES_UPDATE_GREMLIN_DATABASE_THROUGHPUT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ThroughputSettingsUpdateParameters = decode(&input.body)?;
             encode(
                 api.gremlin_resources_update_gremlin_database_throughput(
                     ctx,
@@ -1385,7 +1385,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GREMLIN_RESOURCES_UPDATE_GREMLIN_GRAPH_THROUGHPUT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ThroughputSettingsUpdateParameters = decode(&input.body)?;
             encode(
                 api.gremlin_resources_update_gremlin_graph_throughput(
                     ctx,
@@ -1406,7 +1406,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::MONGO_DB_RESOURCES_CREATE_UPDATE_MONGO_DB_COLLECTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: MongoDBCollectionCreateUpdateParameters = decode(&input.body)?;
             encode(
                 api.mongo_db_resources_create_update_mongo_db_collection(
                     ctx,
@@ -1416,7 +1416,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::MONGO_DB_RESOURCES_CREATE_UPDATE_MONGO_DB_DATABASE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: MongoDBDatabaseCreateUpdateParameters = decode(&input.body)?;
             encode(
                 api.mongo_db_resources_create_update_mongo_db_database(
                     ctx,
@@ -1531,7 +1531,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::MONGO_DB_RESOURCES_UPDATE_MONGO_DB_COLLECTION_THROUGHPUT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ThroughputSettingsUpdateParameters = decode(&input.body)?;
             encode(
                 api.mongo_db_resources_update_mongo_db_collection_throughput(
                     ctx,
@@ -1541,7 +1541,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::MONGO_DB_RESOURCES_UPDATE_MONGO_DB_DATABASE_THROUGHPUT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ThroughputSettingsUpdateParameters = decode(&input.body)?;
             encode(
                 api.mongo_db_resources_update_mongo_db_database_throughput(
                     ctx,
@@ -1617,7 +1617,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::SQL_RESOURCES_CREATE_UPDATE_SQL_STORED_PROCEDURE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SqlStoredProcedureCreateUpdateParameters = decode(&input.body)?;
             encode(
                 api.sql_resources_create_update_sql_stored_procedure(
                     ctx,
@@ -1627,14 +1627,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::SQL_RESOURCES_CREATE_UPDATE_SQL_TRIGGER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SqlTriggerCreateUpdateParameters = decode(&input.body)?;
             encode(
                 api.sql_resources_create_update_sql_trigger(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::SQL_RESOURCES_CREATE_UPDATE_SQL_USER_DEFINED_FUNCTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SqlUserDefinedFunctionCreateUpdateParameters = decode(&input.body)?;
             encode(
                 api.sql_resources_create_update_sql_user_defined_function(
                     ctx,
@@ -1823,7 +1823,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::SQL_RESOURCES_UPDATE_SQL_CONTAINER_THROUGHPUT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ThroughputSettingsUpdateParameters = decode(&input.body)?;
             encode(
                 api.sql_resources_update_sql_container_throughput(
                     ctx,
@@ -1833,14 +1833,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::SQL_RESOURCES_UPDATE_SQL_DATABASE_THROUGHPUT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ThroughputSettingsUpdateParameters = decode(&input.body)?;
             encode(
                 api.sql_resources_update_sql_database_throughput(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::TABLE_RESOURCES_CREATE_UPDATE_TABLE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TableCreateUpdateParameters = decode(&input.body)?;
             encode(
                 api.table_resources_create_update_table(ctx, Request { body, raw: input })
                     .await?,
@@ -1892,7 +1892,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::TABLE_RESOURCES_UPDATE_TABLE_THROUGHPUT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ThroughputSettingsUpdateParameters = decode(&input.body)?;
             encode(
                 api.table_resources_update_table_throughput(ctx, Request { body, raw: input })
                     .await?,

@@ -295,8 +295,8 @@ pub trait Api: Send + Sync {
     async fn web_apps_create_or_update_configuration_slot(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SiteConfigResource>,
+    ) -> Result<SiteConfigResource, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn web_apps_create_or_update_domain_ownership_identifier(
@@ -316,15 +316,15 @@ pub trait Api: Send + Sync {
     async fn web_apps_create_or_update_function_secret(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<KeyInfo>,
+    ) -> Result<KeyInfo, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn web_apps_create_or_update_function_secret_slot(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<KeyInfo>,
+    ) -> Result<KeyInfo, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn web_apps_create_or_update_host_name_binding(
@@ -344,15 +344,15 @@ pub trait Api: Send + Sync {
     async fn web_apps_create_or_update_host_secret(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<KeyInfo>,
+    ) -> Result<KeyInfo, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn web_apps_create_or_update_host_secret_slot(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<KeyInfo>,
+    ) -> Result<KeyInfo, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn web_apps_create_or_update_hybrid_connection(
@@ -884,7 +884,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<SiteAuthSettings, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn web_apps_get_auth_settings_v2(
@@ -898,7 +898,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<SiteAuthSettingsV2, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn web_apps_get_auth_settings_v2_without_secrets(
@@ -926,7 +926,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<BackupRequest, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn web_apps_get_backup_status(
@@ -954,7 +954,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<SiteConfigResource, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn web_apps_get_configuration_snapshot(
@@ -1024,7 +1024,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<SiteLogsConfig, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn web_apps_get_domain_ownership_identifier(
@@ -1052,7 +1052,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<CsmPublishingCredentialsPoliciesEntity, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn web_apps_get_function(
@@ -1465,7 +1465,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<CsmPublishingCredentialsPoliciesEntity, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn web_apps_get_site_connection_string_key_vault_reference(
@@ -1731,7 +1731,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<AzureStoragePropertyDictionaryResource, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn web_apps_list_backup_status_secrets(
@@ -1822,7 +1822,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ConnectionStringDictionary, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn web_apps_list_continuous_web_jobs(
@@ -1899,14 +1899,14 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<FunctionSecrets, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn web_apps_list_function_secrets_slot(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<FunctionSecrets, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn web_apps_list_functions(
@@ -1927,7 +1927,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<HostKeys, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn web_apps_list_host_name_bindings(
@@ -2696,14 +2696,14 @@ pub trait Api: Send + Sync {
     async fn web_apps_swap_slot_slot(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<CsmSlotEntity>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn web_apps_swap_slot_with_production(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<CsmSlotEntity>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -2780,8 +2780,8 @@ pub trait Api: Send + Sync {
     async fn web_apps_update_auth_settings_slot(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SiteAuthSettings>,
+    ) -> Result<SiteAuthSettings, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn web_apps_update_auth_settings_v2(
@@ -2794,8 +2794,8 @@ pub trait Api: Send + Sync {
     async fn web_apps_update_auth_settings_v2_slot(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SiteAuthSettingsV2>,
+    ) -> Result<SiteAuthSettingsV2, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn web_apps_update_azure_storage_accounts(
@@ -2808,8 +2808,8 @@ pub trait Api: Send + Sync {
     async fn web_apps_update_azure_storage_accounts_slot(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<AzureStoragePropertyDictionaryResource>,
+    ) -> Result<AzureStoragePropertyDictionaryResource, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn web_apps_update_backup_configuration(
@@ -2822,8 +2822,8 @@ pub trait Api: Send + Sync {
     async fn web_apps_update_backup_configuration_slot(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<BackupRequest>,
+    ) -> Result<BackupRequest, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn web_apps_update_configuration(
@@ -2836,8 +2836,8 @@ pub trait Api: Send + Sync {
     async fn web_apps_update_configuration_slot(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SiteConfigResource>,
+    ) -> Result<SiteConfigResource, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn web_apps_update_connection_strings(
@@ -2850,8 +2850,8 @@ pub trait Api: Send + Sync {
     async fn web_apps_update_connection_strings_slot(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ConnectionStringDictionary>,
+    ) -> Result<ConnectionStringDictionary, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn web_apps_update_diagnostic_logs_config(
@@ -2864,8 +2864,8 @@ pub trait Api: Send + Sync {
     async fn web_apps_update_diagnostic_logs_config_slot(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SiteLogsConfig>,
+    ) -> Result<SiteLogsConfig, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn web_apps_update_domain_ownership_identifier(
@@ -2892,8 +2892,8 @@ pub trait Api: Send + Sync {
     async fn web_apps_update_ftp_allowed_slot(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CsmPublishingCredentialsPoliciesEntity>,
+    ) -> Result<CsmPublishingCredentialsPoliciesEntity, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn web_apps_update_hybrid_connection(
@@ -2962,8 +2962,8 @@ pub trait Api: Send + Sync {
     async fn web_apps_update_scm_allowed_slot(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CsmPublishingCredentialsPoliciesEntity>,
+    ) -> Result<CsmPublishingCredentialsPoliciesEntity, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn web_apps_update_site_push_settings(
@@ -2983,7 +2983,7 @@ pub trait Api: Send + Sync {
     async fn web_apps_update_slot(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<SitePatchResource>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -3527,7 +3527,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::WEB_APPS_CREATE_OR_UPDATE_CONFIGURATION_SLOT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SiteConfigResource = decode(&input.body)?;
             encode(
                 api.web_apps_create_or_update_configuration_slot(ctx, Request { body, raw: input })
                     .await?,
@@ -3554,14 +3554,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::WEB_APPS_CREATE_OR_UPDATE_FUNCTION_SECRET => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: KeyInfo = decode(&input.body)?;
             encode(
                 api.web_apps_create_or_update_function_secret(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::WEB_APPS_CREATE_OR_UPDATE_FUNCTION_SECRET_SLOT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: KeyInfo = decode(&input.body)?;
             encode(
                 api.web_apps_create_or_update_function_secret_slot(
                     ctx,
@@ -3588,14 +3588,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::WEB_APPS_CREATE_OR_UPDATE_HOST_SECRET => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: KeyInfo = decode(&input.body)?;
             encode(
                 api.web_apps_create_or_update_host_secret(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::WEB_APPS_CREATE_OR_UPDATE_HOST_SECRET_SLOT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: KeyInfo = decode(&input.body)?;
             encode(
                 api.web_apps_create_or_update_host_secret_slot(ctx, Request { body, raw: input })
                     .await?,
@@ -6072,14 +6072,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::WEB_APPS_SWAP_SLOT_SLOT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CsmSlotEntity = decode(&input.body)?;
             encode(
                 api.web_apps_swap_slot_slot(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::WEB_APPS_SWAP_SLOT_WITH_PRODUCTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CsmSlotEntity = decode(&input.body)?;
             encode(
                 api.web_apps_swap_slot_with_production(ctx, Request { body, raw: input })
                     .await?,
@@ -6156,7 +6156,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::WEB_APPS_UPDATE_AUTH_SETTINGS_SLOT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SiteAuthSettings = decode(&input.body)?;
             encode(
                 api.web_apps_update_auth_settings_slot(ctx, Request { body, raw: input })
                     .await?,
@@ -6170,7 +6170,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::WEB_APPS_UPDATE_AUTH_SETTINGS_V2_SLOT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SiteAuthSettingsV2 = decode(&input.body)?;
             encode(
                 api.web_apps_update_auth_settings_v2_slot(ctx, Request { body, raw: input })
                     .await?,
@@ -6184,7 +6184,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::WEB_APPS_UPDATE_AZURE_STORAGE_ACCOUNTS_SLOT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AzureStoragePropertyDictionaryResource = decode(&input.body)?;
             encode(
                 api.web_apps_update_azure_storage_accounts_slot(ctx, Request { body, raw: input })
                     .await?,
@@ -6198,7 +6198,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::WEB_APPS_UPDATE_BACKUP_CONFIGURATION_SLOT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: BackupRequest = decode(&input.body)?;
             encode(
                 api.web_apps_update_backup_configuration_slot(ctx, Request { body, raw: input })
                     .await?,
@@ -6212,7 +6212,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::WEB_APPS_UPDATE_CONFIGURATION_SLOT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SiteConfigResource = decode(&input.body)?;
             encode(
                 api.web_apps_update_configuration_slot(ctx, Request { body, raw: input })
                     .await?,
@@ -6226,7 +6226,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::WEB_APPS_UPDATE_CONNECTION_STRINGS_SLOT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ConnectionStringDictionary = decode(&input.body)?;
             encode(
                 api.web_apps_update_connection_strings_slot(ctx, Request { body, raw: input })
                     .await?,
@@ -6240,7 +6240,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::WEB_APPS_UPDATE_DIAGNOSTIC_LOGS_CONFIG_SLOT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SiteLogsConfig = decode(&input.body)?;
             encode(
                 api.web_apps_update_diagnostic_logs_config_slot(ctx, Request { body, raw: input })
                     .await?,
@@ -6271,7 +6271,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::WEB_APPS_UPDATE_FTP_ALLOWED_SLOT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CsmPublishingCredentialsPoliciesEntity = decode(&input.body)?;
             encode(
                 api.web_apps_update_ftp_allowed_slot(ctx, Request { body, raw: input })
                     .await?,
@@ -6344,7 +6344,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::WEB_APPS_UPDATE_SCM_ALLOWED_SLOT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CsmPublishingCredentialsPoliciesEntity = decode(&input.body)?;
             encode(
                 api.web_apps_update_scm_allowed_slot(ctx, Request { body, raw: input })
                     .await?,
@@ -6365,7 +6365,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::WEB_APPS_UPDATE_SLOT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SitePatchResource = decode(&input.body)?;
             encode(
                 api.web_apps_update_slot(ctx, Request { body, raw: input })
                     .await?,

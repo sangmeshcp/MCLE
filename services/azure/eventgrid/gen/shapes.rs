@@ -68,6 +68,181 @@ pub struct DeliveryWithResourceIdentity {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct Domain {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<String>,
+    #[serde(rename = "location", skip_serializing_if = "Option::is_none")]
+    pub location: Option<String>,
+    #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "identity", skip_serializing_if = "Option::is_none")]
+    pub identity: Option<Box<IdentityInfo>>,
+    #[serde(rename = "properties", skip_serializing_if = "Option::is_none")]
+    pub properties: Option<Box<DomainProperties>>,
+    #[serde(rename = "systemData", skip_serializing_if = "Option::is_none")]
+    pub system_data: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DomainProperties {
+    #[serde(
+        rename = "autoCreateTopicWithFirstSubscription",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub auto_create_topic_with_first_subscription: Option<bool>,
+    #[serde(
+        rename = "autoDeleteTopicWithLastSubscription",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub auto_delete_topic_with_last_subscription: Option<bool>,
+    #[serde(
+        rename = "dataResidencyBoundary",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub data_residency_boundary: Option<String>,
+    #[serde(rename = "disableLocalAuth", skip_serializing_if = "Option::is_none")]
+    pub disable_local_auth: Option<bool>,
+    #[serde(rename = "endpoint", skip_serializing_if = "Option::is_none")]
+    pub endpoint: Option<String>,
+    #[serde(rename = "eventTypeInfo", skip_serializing_if = "Option::is_none")]
+    pub event_type_info: Option<Box<EventTypeInfo>>,
+    #[serde(rename = "inboundIpRules", skip_serializing_if = "Option::is_none")]
+    pub inbound_ip_rules: Option<Vec<InboundIpRule>>,
+    #[serde(rename = "inputSchema", skip_serializing_if = "Option::is_none")]
+    pub input_schema: Option<String>,
+    #[serde(rename = "inputSchemaMapping", skip_serializing_if = "Option::is_none")]
+    pub input_schema_mapping: Option<Box<InputSchemaMapping>>,
+    #[serde(rename = "metricResourceId", skip_serializing_if = "Option::is_none")]
+    pub metric_resource_id: Option<String>,
+    #[serde(
+        rename = "minimumTlsVersionAllowed",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub minimum_tls_version_allowed: Option<String>,
+    #[serde(
+        rename = "privateEndpointConnections",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub private_endpoint_connections: Option<Vec<PrivateEndpointConnection>>,
+    #[serde(rename = "provisioningState", skip_serializing_if = "Option::is_none")]
+    pub provisioning_state: Option<String>,
+    #[serde(
+        rename = "publicNetworkAccess",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub public_network_access: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DomainRegenerateKeyRequest {
+    #[serde(rename = "keyName", skip_serializing_if = "Option::is_none")]
+    pub key_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DomainSharedAccessKeys {
+    #[serde(rename = "key1", skip_serializing_if = "Option::is_none")]
+    pub key1: Option<String>,
+    #[serde(rename = "key2", skip_serializing_if = "Option::is_none")]
+    pub key2: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DomainTopic {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<String>,
+    #[serde(rename = "properties", skip_serializing_if = "Option::is_none")]
+    pub properties: Option<Box<DomainTopicProperties>>,
+    #[serde(rename = "systemData", skip_serializing_if = "Option::is_none")]
+    pub system_data: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DomainTopicProperties {
+    #[serde(rename = "provisioningState", skip_serializing_if = "Option::is_none")]
+    pub provisioning_state: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DomainTopicsListResult {
+    #[serde(rename = "nextLink", skip_serializing_if = "Option::is_none")]
+    pub next_link: Option<String>,
+    #[serde(rename = "value", skip_serializing_if = "Option::is_none")]
+    pub value: Option<Vec<DomainTopic>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DomainUpdateParameterProperties {
+    #[serde(
+        rename = "autoCreateTopicWithFirstSubscription",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub auto_create_topic_with_first_subscription: Option<bool>,
+    #[serde(
+        rename = "autoDeleteTopicWithLastSubscription",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub auto_delete_topic_with_last_subscription: Option<bool>,
+    #[serde(
+        rename = "dataResidencyBoundary",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub data_residency_boundary: Option<String>,
+    #[serde(rename = "disableLocalAuth", skip_serializing_if = "Option::is_none")]
+    pub disable_local_auth: Option<bool>,
+    #[serde(rename = "eventTypeInfo", skip_serializing_if = "Option::is_none")]
+    pub event_type_info: Option<Box<EventTypeInfo>>,
+    #[serde(rename = "inboundIpRules", skip_serializing_if = "Option::is_none")]
+    pub inbound_ip_rules: Option<Vec<InboundIpRule>>,
+    #[serde(
+        rename = "minimumTlsVersionAllowed",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub minimum_tls_version_allowed: Option<String>,
+    #[serde(
+        rename = "publicNetworkAccess",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub public_network_access: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DomainUpdateParameters {
+    #[serde(rename = "identity", skip_serializing_if = "Option::is_none")]
+    pub identity: Option<Box<IdentityInfo>>,
+    #[serde(rename = "properties", skip_serializing_if = "Option::is_none")]
+    pub properties: Option<Box<DomainUpdateParameterProperties>>,
+    #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<std::collections::BTreeMap<String, String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DomainsListResult {
+    #[serde(rename = "nextLink", skip_serializing_if = "Option::is_none")]
+    pub next_link: Option<String>,
+    #[serde(rename = "value", skip_serializing_if = "Option::is_none")]
+    pub value: Option<Vec<Domain>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct EventSubscription {
     #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,

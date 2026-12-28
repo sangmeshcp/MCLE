@@ -4,7 +4,10 @@ mod containers;
 mod events;
 #[path = "../gen/mod.rs"]
 pub mod gen;
+mod kinds;
+mod lease;
 mod objects;
+mod service;
 
 use mcle_cloud_azure::storage_props::merge_properties;
 use mcle_engine_crud::{CrudEngine, GenericCrudFacade, NoShaper};
@@ -194,12 +197,19 @@ impl Blob {
         input: &OpInput,
     ) -> Result<OpOutput, CloudError> {
         let host = header(input, "host").unwrap_or_default();
-        let account = host.split('.').next().unwrap_or_default().to_string();
+        let account = host.split('.').next().unwrap_or_default();
+        let account = account
+            .strip_suffix("-secondary")
+            .unwrap_or(account)
+            .to_string();
         let container = input.param("containerName").unwrap_or_default().to_string();
         let name = input.param("blob").unwrap_or_default().to_string();
         let method = input.method.as_str();
         if matches!(op, "Service_GetProperties" | "Service_SetProperties") {
             return self.service_properties(ctx, &account, op, input);
+        }
+        if op.starts_with("Service_") {
+            return self.account_op(ctx, op, &account, input);
         }
         if matches!(
             op,
@@ -207,6 +217,16 @@ impl Blob {
                 | "Container_Delete"
                 | "Container_GetProperties"
                 | "Container_SetMetadata"
+                | "Container_GetAccessPolicy"
+                | "Container_SetAccessPolicy"
+                | "Container_Restore"
+                | "Container_Rename"
+                | "Container_GetAccountInfo"
+                | "Container_AcquireLease"
+                | "Container_ReleaseLease"
+                | "Container_RenewLease"
+                | "Container_ChangeLease"
+                | "Container_BreakLease"
         ) {
             return self.container_op(ctx, op, &account, &container, input);
         }
@@ -220,12 +240,15 @@ impl Blob {
         }
         let c = Container {
             key: Objects::bucket_key(&account, &container),
-            versioning: Objects::versioning(self.engine(), &ctx.sandbox, &account),
+            versioning: self.versioning(ctx, &account),
             account,
             name: container,
         };
         self.objects.adopt_legacy(self.engine(), &ctx.sandbox, &c)?;
         self.objects.sweep(self.engine(), ctx, &c);
+        if op == "Container_FilterBlobs" {
+            return Ok(self.find_by_tags(ctx, &c.account, Some(&c.name), input));
+        }
         let version = input.query("versionid").filter(|v| !v.is_empty());
         let before = (op == "Blob_Delete")
             .then(|| {
@@ -235,7 +258,9 @@ impl Blob {
                     .ok()
             })
             .flatten();
-        let out = self.objects.serve(ctx, op, &c, &name, input)?;
+        let out = self
+            .objects
+            .serve(self.engine(), ctx, op, &c, &name, input)?;
         if !(200..300).contains(&out.status) {
             return Ok(out);
         }
@@ -247,6 +272,10 @@ impl Blob {
             "Blob_Delete" => "DeleteBlob",
             _ => return Ok(out),
         };
+        // Deleting a snapshot leaves the blob.
+        if op == "Blob_Delete" && input.query("snapshot").is_some() {
+            return Ok(out);
+        }
         let created = op != "Blob_Delete";
         let v = if created {
             self.objects
@@ -339,6 +368,9 @@ impl ServiceFacade for Blob {
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
+        if matches!(meta.name, "Service_SubmitBatch" | "Container_SubmitBatch") {
+            return self.batch(ctx, &input).await;
+        }
         self.handle(ctx, meta.name, &input)
     }
 }

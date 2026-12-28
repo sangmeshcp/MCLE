@@ -208,7 +208,7 @@ pub static OPS: [OpMeta; 16] = [
         name: "Service_GetStatistics",
         iam_action: IamAction("Microsoft.Storage/storageAccounts/queueServices/read"),
         resource: ResourceExtractor::Template("{host}"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
