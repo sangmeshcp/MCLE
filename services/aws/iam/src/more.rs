@@ -689,11 +689,12 @@ impl Iam {
                         no_such_entity(format!("The Access Key with id {id} cannot be found."))
                     })?;
                 if op == "GetAccessKeyLastUsed" {
-                    // Use is not tracked; this is the answer for a key that was never used.
-                    return Ok(json!({
-                        "UserName": key.user_name,
-                        "AccessKeyLastUsed": {"ServiceName": "N/A", "Region": "N/A"},
-                    }));
+                    // A key that never signed a request has no date.
+                    let used = match keys::last_use(&self.host, id) {
+                        Some(u) => json!({"LastUsedDate": u.date, "ServiceName": u.service, "Region": u.region}),
+                        None => json!({"ServiceName": "N/A", "Region": "N/A"}),
+                    };
+                    return Ok(json!({"UserName": key.user_name, "AccessKeyLastUsed": used}));
                 }
                 let status = required(input, "Status")?;
                 if !matches!(status, "Active" | "Inactive") {

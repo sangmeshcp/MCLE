@@ -6,6 +6,9 @@ tier = "T0"
 engines = ["crud"]
 owners = ["@mcle/aws"]
 facade = "custom"
+known_gaps = [
+    "DescribeDBParameters and DescribeDBClusterParameters list the parameters set on the group; the engine's default parameters are not listed.",
+]
 
 [service.api]
 source = "aws/api-models-aws@b31319e3813d8737c5930cb477e9edc0857d2df2"
@@ -131,7 +134,7 @@ level = "L2"
 [ops.DescribeDBClusterParameters]
 resource = "template:cluster-pg:{DBClusterParameterGroupName}"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeDBClusterSnapshots]
 resource = "template:cluster-snapshot:{DBClusterSnapshotIdentifier}"
@@ -160,7 +163,7 @@ level = "L2"
 [ops.DescribeDBParameters]
 resource = "template:pg:{DBParameterGroupName}"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeDBSnapshots]
 resource = "template:snapshot:{DBSnapshotIdentifier}"

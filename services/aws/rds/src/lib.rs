@@ -566,6 +566,9 @@ impl Rds {
                     }
                 };
                 let source = str_of(b, "Source");
+                if !matches!(source, "" | "user" | "system" | "engine-default") {
+                    return Err(invalid(&format!("Invalid parameter source: {source}")));
+                }
                 let list: Vec<Value> = params
                     .as_object()
                     .into_iter()
@@ -578,7 +581,7 @@ impl Rds {
                         })
                     })
                     .collect();
-                Ok(json!({ "Parameters": list }))
+                extras::page(list, "Parameters", b, 100)
             }
             o if o.starts_with("Delete") => {
                 self.remove(ctx, kind, name)?;

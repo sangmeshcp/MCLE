@@ -280,6 +280,7 @@ impl CloudAdapter for AwsAdapter {
                 let mut key_status = None;
                 let session = sessions::lookup(&self.host, &s.access_key).or_else(|| {
                     let k = keys::lookup(&self.host, &s.access_key)?;
+                    keys::record_use(&self.host, &s.access_key, &s.service, &s.region);
                     key_status = Some(k.status);
                     Some(sessions::Session {
                         access_key_id: k.access_key_id,
