@@ -1,7 +1,7 @@
 [service]
 cloud = "azure"
 name = "eventgrid"
-display = "Event Grid (topics and event subscriptions)"
+display = "Event Grid (topics, domains and event subscriptions)"
 tier = "T0"
 engines = ["crud"]
 owners = ["@mcle/azure"]
@@ -33,6 +33,21 @@ type = "Microsoft.EventGrid/eventSubscriptions"
 no_tags = "true"
 no_location = "true"
 defaults = '{"properties":{"provisioningState":"Succeeded","eventDeliverySchema":"EventGridSchema","retryPolicy":{"maxDeliveryAttempts":30,"eventTimeToLiveInMinutes":1440},"filter":{"subjectBeginsWith":"","subjectEndsWith":"","isSubjectCaseSensitive":false}}}'
+
+[crud.resources.eg_domain]
+update_status = "201"
+delete_status = "202"
+type = "Microsoft.EventGrid/domains"
+defaults = '{"properties":{"provisioningState":"Succeeded","inputSchema":"EventGridSchema","publicNetworkAccess":"Enabled","disableLocalAuth":false,"minimumTlsVersionAllowed":"1.2","dataResidencyBoundary":"WithinGeopair"}}'
+
+[crud.resources.eg_domain_topic]
+update_status = "201"
+delete_status = "200"
+create_status = "201"
+type = "Microsoft.EventGrid/domains/topics"
+no_tags = "true"
+no_location = "true"
+defaults = '{"properties":{"provisioningState":"Succeeded"}}'
 
 [crud.resources.eg_system_topic]
 type = "Microsoft.EventGrid/systemTopics"
@@ -156,5 +171,133 @@ custom = true
 level = "L2"
 
 [ops.SystemTopicEventSubscriptions_GetDeliveryAttributes]
+custom = true
+level = "L2"
+
+[ops.Domains_CreateOrUpdate]
+crud = "eg_domain:upsert"
+level = "L2"
+
+[ops.Domains_Get]
+crud = "eg_domain:read"
+level = "L2"
+
+[ops.Domains_Update]
+crud = "eg_domain:update"
+level = "L2"
+
+[ops.Domains_Delete]
+crud = "eg_domain:delete"
+level = "L2"
+
+[ops.Domains_ListByResourceGroup]
+crud = "eg_domain:list"
+level = "L2"
+
+[ops.Domains_ListBySubscription]
+crud = "eg_domain:list"
+level = "L2"
+
+[ops.DomainTopics_CreateOrUpdate]
+crud = "eg_domain_topic:upsert"
+level = "L2"
+
+[ops.DomainTopics_Get]
+crud = "eg_domain_topic:read"
+level = "L2"
+
+[ops.DomainTopics_Delete]
+crud = "eg_domain_topic:delete"
+level = "L2"
+
+[ops.DomainTopics_ListByDomain]
+crud = "eg_domain_topic:list"
+level = "L2"
+
+[ops.DomainEventSubscriptions_CreateOrUpdate]
+crud = "eg_event_subscription:upsert"
+level = "L2"
+
+[ops.DomainEventSubscriptions_Get]
+crud = "eg_event_subscription:read"
+level = "L2"
+
+[ops.DomainEventSubscriptions_Update]
+crud = "eg_event_subscription:update"
+level = "L2"
+
+[ops.DomainEventSubscriptions_Delete]
+crud = "eg_event_subscription:delete"
+level = "L2"
+
+[ops.DomainEventSubscriptions_List]
+crud = "eg_event_subscription:list"
+level = "L2"
+
+[ops.DomainTopicEventSubscriptions_CreateOrUpdate]
+crud = "eg_event_subscription:upsert"
+level = "L2"
+
+[ops.DomainTopicEventSubscriptions_Get]
+crud = "eg_event_subscription:read"
+level = "L2"
+
+[ops.DomainTopicEventSubscriptions_Update]
+crud = "eg_event_subscription:update"
+level = "L2"
+
+[ops.DomainTopicEventSubscriptions_Delete]
+crud = "eg_event_subscription:delete"
+level = "L2"
+
+[ops.DomainTopicEventSubscriptions_List]
+crud = "eg_event_subscription:list"
+level = "L2"
+
+[ops.EventSubscriptions_CreateOrUpdate]
+crud = "eg_event_subscription:upsert"
+level = "L2"
+
+[ops.EventSubscriptions_Get]
+crud = "eg_event_subscription:read"
+level = "L2"
+
+[ops.EventSubscriptions_Update]
+crud = "eg_event_subscription:update"
+level = "L2"
+
+[ops.EventSubscriptions_Delete]
+crud = "eg_event_subscription:delete"
+level = "L2"
+
+[ops.Domains_ListSharedAccessKeys]
+custom = true
+level = "L2"
+
+[ops.Domains_RegenerateKey]
+custom = true
+level = "L2"
+
+[ops.DomainEventSubscriptions_GetFullUrl]
+custom = true
+level = "L2"
+
+[ops.DomainEventSubscriptions_GetDeliveryAttributes]
+custom = true
+level = "L2"
+
+[ops.DomainTopicEventSubscriptions_GetFullUrl]
+custom = true
+level = "L2"
+
+[ops.DomainTopicEventSubscriptions_GetDeliveryAttributes]
+custom = true
+level = "L2"
+
+[ops.EventSubscriptions_GetFullUrl]
+custom = true
+level = "L2"
+
+[ops.EventSubscriptions_GetDeliveryAttributes]
 custom = true
 level = "L2"

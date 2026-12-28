@@ -553,6 +553,9 @@ impl AzureEvaluator {
                     let id = r.id.to_ascii_lowercase();
                     // A Cognitive Services host is named by the account's custom subdomain.
                     id.ends_with(&suffix)
+                        // Domains are published to under the same host names as topics.
+                        || (provider == "microsoft.eventgrid/topics"
+                            && id.ends_with(&suffix.replace("/topics/", "/domains/")))
                         || (provider == "microsoft.cognitiveservices/accounts"
                             && r.body["properties"]["customSubDomainName"]
                                 .as_str()
