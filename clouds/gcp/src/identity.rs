@@ -25,6 +25,12 @@ pub fn keys(host: &Host) -> Store<Value> {
 }
 
 /// Workload identity pools and their providers, keyed by resource name.
+/// Active Cloud Storage HMAC keys: access id to service account email. A request names its
+/// key before its sandbox is known, so they are kept together.
+pub fn hmac_keys(host: &Host) -> Store<Value> {
+    Store::new(host.state.clone(), "gcp-hmac")
+}
+
 pub fn pools(host: &Host) -> Store<Value> {
     Store::new(host.state.clone(), "gcp-workload-identity")
 }

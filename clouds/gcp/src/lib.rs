@@ -314,6 +314,14 @@ fn service_label(label: &str) -> &str {
     }
 }
 
+/// The access id of an `Authorization: GOOG4-HMAC-SHA256 Credential=<id>/...` header. The
+/// signature is not verified.
+fn hmac_access_id(header: &str) -> Option<&str> {
+    let rest = header.strip_prefix("GOOG4-HMAC-SHA256 ")?;
+    let credential = rest.split("Credential=").nth(1)?;
+    credential.split(['/', ',']).next()
+}
+
 impl CloudAdapter for GcpAdapter {
     fn cloud(&self) -> CloudId {
         CloudId::GCP
@@ -413,7 +421,18 @@ impl CloudAdapter for GcpAdapter {
                 ..Default::default()
             };
         }
-        if let (None, Some(email)) = (head.header("authorization"), xml::signer(head)) {
+        let signed = head.header("authorization").and_then(hmac_access_id);
+        let hmac_email = signed.and_then(|id| {
+            identity::hmac_keys(&self.host)
+                .get(&Default::default(), id)?
+                .as_str()
+                .map(str::to_string)
+        });
+        let signer = match head.header("authorization") {
+            None => xml::signer(head),
+            Some(_) => hmac_email,
+        };
+        if let Some(email) = signer {
             return Principal {
                 cloud: Some(CloudId::GCP),
                 kind: "serviceAccount".into(),

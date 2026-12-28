@@ -1,6 +1,7 @@
 //! Cloud Storage objects on the shared object engine. Version ids are generations, and the
 //! engine's ETag is the generation, so `ifGenerationMatch` is an atomic conditional write.
 
+use crate::guard;
 use base64::Engine as _;
 use mcle_cloud_gcp::{hash, ts, uploads, xml};
 use mcle_engine_crud::CrudEngine;
@@ -17,7 +18,8 @@ use time::OffsetDateTime;
 const B64: base64::engine::GeneralPurpose = base64::engine::general_purpose::STANDARD;
 const LEGACY: &str = "object";
 /// Object metadata fields a client sets and Cloud Storage keeps as given.
-pub const OBJECT_FIELDS: [&str; 10] = [
+pub const OBJECT_FIELDS: [&str; 11] = [
+    "retention",
     "contentType",
     "contentEncoding",
     "contentLanguage",
@@ -257,6 +259,11 @@ pub struct Bucket {
     pub storage_class: Value,
     pub notifications: Vec<Value>,
     pub lifecycle: Vec<Value>,
+    /// Zero when soft delete is off.
+    pub soft_delete_seconds: i64,
+    pub retention_seconds: Option<i64>,
+    pub default_event_based_hold: bool,
+    pub object_retention: bool,
 }
 
 impl Bucket {
@@ -300,10 +307,13 @@ impl Objects {
             return;
         }
         let hit = std::cell::RefCell::new(Vec::new());
+        let now = self.clock_now();
         let expired = self
             .engine
             .expire(&ctx.sandbox, &b.key(), b.versioning(), |c| {
-                let yes = crate::events::expires(&b.lifecycle, c);
+                let yes = crate::events::expires(&b.lifecycle, c)
+                    && (guard::removable(b, c.key, c.version, now).is_ok()
+                        || (c.current && b.versioning));
                 if yes && !c.version.delete_marker {
                     let at = c.noncurrent_since;
                     hit.borrow_mut()
@@ -322,6 +332,9 @@ impl Objects {
                 "OBJECT_DELETE"
             };
             let when = if archived { Some(self.clock_now()) } else { at };
+            if !archived {
+                self.soft_delete(ctx, b, &name, &v);
+            }
             let res = self.view(ctx, b, &name, &v, when);
             self.notify(ctx, b, event, &name, &res, &[]);
             self.drop_bare_markers(ctx, b, &name);
@@ -452,9 +465,63 @@ impl Objects {
         let _ = self.engine.abort_upload(&ctx.sandbox, &b.key(), id);
     }
 
+    #[allow(clippy::too_many_arguments)]
+    pub(crate) fn put_raw(
+        &self,
+        ctx: &RequestContext,
+        bucket: &str,
+        key: &str,
+        data: Vec<u8>,
+        meta: Value,
+        id: String,
+        versioning: Versioning,
+    ) {
+        let obj = NewObject {
+            data,
+            etag: id.clone(),
+            meta,
+            parts: Vec::new(),
+            id: Some(id),
+        };
+        let _ = self.engine.put(
+            &ctx.sandbox,
+            bucket,
+            key,
+            obj,
+            versioning,
+            &Conditions::default(),
+        );
+    }
+
+    pub(crate) fn raw_entries(&self, ctx: &RequestContext, bucket: &str) -> Vec<(String, Version)> {
+        let q = ListQuery {
+            max: usize::MAX,
+            ..Default::default()
+        };
+        self.engine
+            .list(&ctx.sandbox, bucket, &q)
+            .items
+            .into_iter()
+            .map(|i| (i.key, i.version))
+            .collect()
+    }
+
+    /// The live objects' names.
+    pub(crate) fn names(&self, ctx: &RequestContext, b: &Bucket) -> Vec<String> {
+        self.adopt_legacy(ctx, b);
+        self.raw_entries(ctx, &b.key())
+            .into_iter()
+            .map(|(k, _)| k)
+            .collect()
+    }
+
     pub fn is_empty(&self, ctx: &RequestContext, b: &Bucket) -> bool {
         self.adopt_legacy(ctx, b);
         self.engine.is_empty(&ctx.sandbox, &b.key())
+    }
+
+    pub(crate) fn purge_key(&self, ctx: &RequestContext, bucket: &str) {
+        self.engine.purge(&ctx.sandbox, bucket);
     }
 
     pub fn purge(&self, ctx: &RequestContext, b: &Bucket) {
@@ -486,6 +553,10 @@ impl Objects {
         for (k, val) in fixed.as_object().into_iter().flatten() {
             o.insert(k.clone(), val.clone());
         }
+        if let Some(until) = guard::retained_until(b, v) {
+            o.insert("retentionExpirationTime".into(), json!(ts(until)));
+        }
+        o.remove("retentionStartTime");
         if let Some(t) = deleted {
             o.insert("timeDeleted".into(), json!(ts(t)));
         }
@@ -551,8 +622,17 @@ impl Objects {
         meta.insert("timeCreated".into(), json!(now));
         meta.insert("updated".into(), json!(now));
         meta.insert("timeStorageClassUpdated".into(), json!(now));
+        if b.default_event_based_hold {
+            meta.entry("eventBasedHold").or_insert(json!(true));
+        }
+        if let Some(r) = meta.get("retention") {
+            self.check_retention(b, &Value::Null, r, false)?;
+        }
         let gen = self.generation(ctx, b, name);
         let previous = self.engine.get(&ctx.sandbox, &b.key(), name, None).ok();
+        if let Some(old) = previous.as_ref().filter(|_| !b.versioning) {
+            guard::removable(b, name, old, self.clock_now())?;
+        }
         let obj = NewObject {
             data,
             etag: gen.clone(),
@@ -581,6 +661,9 @@ impl Objects {
             } else {
                 ("OBJECT_DELETE", None)
             };
+            if !b.versioning {
+                self.soft_delete(ctx, b, name, old);
+            }
             let res = self.view(ctx, b, name, old, when);
             self.notify(
                 ctx,
@@ -613,6 +696,10 @@ impl Objects {
         if from_xml {
             check_expiry(input, self.clock_now())?;
         }
+        if matches!(op, "objects.get" | "objects.list") && input.query("softDeleted") == Some("true")
+        {
+            return self.soft_read(ctx, b, input);
+        }
         match op {
             "objects.insert" | "objects.insert.media" => self.insert(ctx, b, input),
             "objects.insert.resumable" => self.resumable(ctx, b, input),
@@ -641,6 +728,12 @@ impl Objects {
                 let now = self.now();
                 let replace = op == "objects.update";
                 let body = &input.body;
+                if let Some(r) = body.get("retention") {
+                    let unlock = input.query("overrideUnlockedRetention") == Some("true");
+                    self.check_retention(b, &current.meta["retention"], r, unlock)?;
+                }
+                let released = current.meta["eventBasedHold"] == json!(true)
+                    && body["eventBasedHold"] == json!(false);
                 let v = self
                     .engine
                     .update_meta(&ctx.sandbox, &b.key(), &name, Some(&current.id), |m| {
@@ -663,11 +756,16 @@ impl Objects {
                                     m["metadata"] = Value::Object(meta);
                                 }
                                 Some(v) => m[f] = v.clone(),
-                                None if replace && !matches!(f, "contentType" | "storageClass") => {
+                                None if replace
+                                    && !matches!(f, "contentType" | "storageClass" | "retention") =>
+                                {
                                     m.as_object_mut().map(|o| o.remove(f));
                                 }
                                 None => {}
                             }
+                        }
+                        if released {
+                            m["retentionStartTime"] = json!(now);
                         }
                         let next = metageneration_of(m) + 1;
                         m["metageneration"] = json!(next.to_string());
@@ -684,6 +782,10 @@ impl Objects {
                     .check(Some(&current), false)
                     .map_err(|_| failed())?;
                 let id = gen.map(|_| current.id.as_str());
+                if id.is_some() || !b.versioning {
+                    guard::removable(b, &name, &current, self.clock_now())?;
+                    self.soft_delete(ctx, b, &name, &current);
+                }
                 self.engine
                     .delete(&ctx.sandbox, &b.key(), &name, id, b.versioning())
                     .map_err(|e| CloudError::internal(format!("{e:?}")))?;
@@ -715,6 +817,201 @@ impl Objects {
                         .delete(&ctx.sandbox, &b.key(), name, Some(&v.id), b.versioning());
             }
         }
+    }
+
+    /// An object's retention may be set or extended; shortening or removing it needs the
+    /// override, and a locked one cannot be.
+    fn check_retention(
+        &self,
+        b: &Bucket,
+        current: &Value,
+        new: &Value,
+        unlock: bool,
+    ) -> Result<(), CloudError> {
+        if !b.object_retention {
+            return Err(invalid("The bucket does not have object retention enabled."));
+        }
+        let parse = |v: &Value| {
+            v["retainUntilTime"].as_str().and_then(|t| {
+                OffsetDateTime::parse(t, &time::format_description::well_known::Rfc3339).ok()
+            })
+        };
+        let removing = new.is_null() || new.as_object().is_some_and(Map::is_empty);
+        let until = parse(new);
+        if !removing
+            && (!matches!(new["mode"].as_str(), Some("Unlocked" | "Locked"))
+                || until.is_none_or(|t| t <= self.clock_now()))
+        {
+            return Err(invalid(
+                "Retention needs a mode of Unlocked or Locked and a retainUntilTime in the future.",
+            ));
+        }
+        let Some(before) = parse(current).filter(|t| *t > self.clock_now()) else {
+            return Ok(());
+        };
+        let weaker = until.is_none_or(|t| t < before);
+        let locked = current["mode"] == "Locked";
+        if locked && (weaker || new["mode"] != "Locked") {
+            return Err(error(
+                ErrorKind::AccessDenied,
+                403,
+                "A locked retention can only be extended.",
+            ));
+        }
+        if weaker && !unlock {
+            return Err(error(
+                ErrorKind::AccessDenied,
+                403,
+                "Shortening or removing retention needs overrideUnlockedRetention=true.",
+            ));
+        }
+        Ok(())
+    }
+
+    fn soft_version(
+        &self,
+        ctx: &RequestContext,
+        b: &Bucket,
+        name: &str,
+        generation: Option<&str>,
+    ) -> Result<Version, CloudError> {
+        let generation = generation.ok_or_else(|| invalid("Required parameter: generation"))?;
+        self.soft_deleted(ctx, b)
+            .into_iter()
+            .find(|(n, v)| n == name && v.id == generation)
+            .map(|(_, v)| v)
+            .ok_or_else(|| no_object(&b.name, name))
+    }
+
+    /// Makes a soft-deleted generation live again, as a new generation.
+    fn restore_version(
+        &self,
+        ctx: &RequestContext,
+        b: &Bucket,
+        name: &str,
+        v: &Version,
+        pre: &Preconditions,
+    ) -> Result<Version, CloudError> {
+        let mut fields = v.meta.clone();
+        if let Some(o) = fields.as_object_mut() {
+            o.remove("retention");
+        }
+        self.write(ctx, b, name, v.data.clone(), &fields, pre, None)
+    }
+
+    /// `objects.restore` and `objects.bulkRestore`.
+    pub(crate) fn restore(
+        &self,
+        ctx: &RequestContext,
+        b: &Bucket,
+        input: &OpInput,
+    ) -> Result<Value, CloudError> {
+        self.adopt_legacy(ctx, b);
+        if let Some(name) = input.param("object") {
+            let v = self.soft_version(ctx, b, name, input.query("generation"))?;
+            let new = self.restore_version(ctx, b, name, &v, &Preconditions::of(input, false)?)?;
+            return Ok(self.view(ctx, b, name, &new, None));
+        }
+        let body = &input.body;
+        if body["matchGlobs"].as_array().is_some_and(|a| !a.is_empty()) {
+            return Err(invalid("matchGlobs is not supported by this emulator."));
+        }
+        let within = |v: &Version| {
+            let at = v.meta["softDeleteTime"].as_str().unwrap_or_default();
+            body["softDeletedAfterTime"].as_str().is_none_or(|t| at > t)
+                && body["softDeletedBeforeTime"].as_str().is_none_or(|t| at < t)
+        };
+        // The newest soft-deleted generation of each name.
+        let mut latest = std::collections::BTreeMap::new();
+        for (name, v) in self.soft_deleted(ctx, b) {
+            if within(&v) {
+                latest.insert(name, v);
+            }
+        }
+        let overwrite = body["allowOverwrite"].as_bool() == Some(true);
+        let mut restored = 0;
+        for (name, v) in latest {
+            if !overwrite && self.engine.get(&ctx.sandbox, &b.key(), &name, None).is_ok() {
+                continue;
+            }
+            self.restore_version(ctx, b, &name, &v, &Preconditions::of(input, false)?)?;
+            restored += 1;
+        }
+        Ok(json!({"totalRestored": restored}))
+    }
+
+    /// `objects.get` and `objects.list` with `softDeleted=true`.
+    fn soft_read(
+        &self,
+        ctx: &RequestContext,
+        b: &Bucket,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        if let Some(name) = input.param("object") {
+            if input.query("alt") == Some("media") {
+                return Err(invalid("A soft-deleted object's data cannot be read."));
+            }
+            let v = self.soft_version(ctx, b, name, input.query("generation"))?;
+            return Ok(OpOutput::json(self.view(ctx, b, name, &v, None)));
+        }
+        let prefix = input.query("prefix").unwrap_or_default();
+        let max = query_u64(input, "maxResults")?.map_or(1000, |n| (n as usize).clamp(1, 1000));
+        let all: Vec<Value> = self
+            .soft_deleted(ctx, b)
+            .into_iter()
+            .filter(|(n, _)| n.starts_with(prefix))
+            .map(|(n, v)| self.view(ctx, b, &n, &v, None))
+            .collect();
+        let start = input
+            .query("pageToken")
+            .and_then(|t| t.parse::<usize>().ok())
+            .unwrap_or(0)
+            .min(all.len());
+        let end = start.saturating_add(max).min(all.len());
+        let mut body = json!({"kind": "storage#objects", "items": all[start..end]});
+        if end < all.len() {
+            body["nextPageToken"] = json!(end.to_string());
+        }
+        Ok(OpOutput::json(body))
+    }
+
+    /// `objects.move`: the source disappears as the destination is written.
+    pub(crate) fn rename(
+        &self,
+        ctx: &RequestContext,
+        b: &Bucket,
+        from: &str,
+        to: &str,
+        input: &OpInput,
+    ) -> Result<Version, CloudError> {
+        self.adopt_legacy(ctx, b);
+        let v = self.version(ctx, b, from, input.query("sourceGeneration"))?;
+        Preconditions::of(input, true)?
+            .check(Some(&v), false)
+            .map_err(|_| failed())?;
+        if from == to {
+            return Err(invalid("The source and destination must differ."));
+        }
+        guard::removable(b, from, &v, self.clock_now())?;
+        let pre = Preconditions::of(input, false)?;
+        let new = self.write(ctx, b, to, v.data.clone(), &v.meta, &pre, None)?;
+        let id = b.versioning.then_some(v.id.as_str());
+        self.engine
+            .delete(&ctx.sandbox, &b.key(), from, id, b.versioning())
+            .map_err(|e| CloudError::internal(format!("{e:?}")))?;
+        let res = self.view(ctx, b, from, &v, None);
+        self.notify(ctx, b, "OBJECT_DELETE", from, &res, &[]);
+        Ok(new)
+    }
+
+    pub(crate) fn resource_of(
+        &self,
+        ctx: &RequestContext,
+        b: &Bucket,
+        name: &str,
+        v: &Version,
+    ) -> Value {
+        self.view(ctx, b, name, v, None)
     }
 
     fn insert(

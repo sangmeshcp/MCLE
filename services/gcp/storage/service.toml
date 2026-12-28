@@ -7,8 +7,11 @@ engines = ["crud", "object"]
 owners = ["@mcle/gcp"]
 facade = "custom"
 known_gaps = [
-  "gRPC (google.storage.v2): no MoveObject, RestoreObject or LockBucketRetentionPolicy, no appendable objects, object ACLs, KMS or customer-supplied keys, and no soft delete",
+  "gRPC (google.storage.v2): no MoveObject, RestoreObject or LockBucketRetentionPolicy, no appendable objects, object ACLs, KMS or customer-supplied keys, holds apply as over JSON but soft-deleted objects cannot be read or restored",
   "XML API: only GET, HEAD, PUT and DELETE of an object, on storage.googleapis.com or with a V4 signed URL; no listing, bucket, multipart, copy or resumable requests",
+  "HMAC keys name the caller of XML API requests; no signature is verified",
+  "Soft-deleted objects count against no quota and are dropped from listings at their hard delete time; objects.bulkRestore refuses matchGlobs",
+  "folders.deleteRecursive, buckets.relocate and rapid and anywhere caches are not implemented; object and bucket ACLs are not implemented",
   "Signed URLs: the signature is not verified, only the expiry; V2 and HMAC-signed URLs do not name a caller",
   "gRPC: QueryWriteStatus on a resumable upload already finalized answers NOT_FOUND; write chunks need not be multiples of 256 KiB",
   "gRPC: IAM is checked when a resumable upload starts, not on its later calls: the upload id is the credential, as for a session URI",
@@ -193,5 +196,119 @@ level = "L2"
 
 [ops."notifications.delete"]
 iam_action = "storage.buckets.update"
+custom = true
+level = "L2"
+
+[ops."projects.hmacKeys.create"]
+resource = "template:projects/{projectId}"
+custom = true
+level = "L2"
+
+[ops."projects.hmacKeys.get"]
+resource = "template:projects/{projectId}"
+custom = true
+level = "L2"
+
+[ops."projects.hmacKeys.list"]
+resource = "template:projects/{projectId}"
+custom = true
+level = "L2"
+
+[ops."projects.hmacKeys.update"]
+resource = "template:projects/{projectId}"
+custom = true
+level = "L2"
+
+[ops."projects.hmacKeys.delete"]
+resource = "template:projects/{projectId}"
+custom = true
+level = "L2"
+
+[ops."managedFolders.insert"]
+custom = true
+level = "L2"
+
+[ops."managedFolders.get"]
+custom = true
+level = "L2"
+
+[ops."managedFolders.list"]
+custom = true
+level = "L2"
+
+[ops."managedFolders.delete"]
+custom = true
+level = "L2"
+
+[ops."managedFolders.getIamPolicy"]
+custom = true
+level = "L2"
+
+[ops."managedFolders.setIamPolicy"]
+custom = true
+level = "L2"
+
+[ops."folders.insert"]
+custom = true
+level = "L2"
+
+[ops."folders.get"]
+custom = true
+level = "L2"
+
+[ops."folders.list"]
+custom = true
+level = "L2"
+
+[ops."folders.delete"]
+custom = true
+level = "L2"
+
+[ops."folders.rename"]
+custom = true
+level = "L2"
+
+[ops."buckets.operations.get"]
+custom = true
+level = "L2"
+
+[ops."buckets.operations.list"]
+custom = true
+level = "L2"
+
+[ops."buckets.getStorageLayout"]
+iam_action = "storage.objects.list"
+custom = true
+level = "L2"
+
+[ops."buckets.lockRetentionPolicy"]
+iam_action = "storage.buckets.update"
+custom = true
+level = "L2"
+
+[ops."buckets.restore"]
+custom = true
+level = "L2"
+
+[ops."objects.restore"]
+custom = true
+level = "L2"
+
+[ops."objects.bulkRestore"]
+custom = true
+level = "L2"
+
+[ops."managedFolders.testIamPermissions"]
+iam_action = "none:testIamPermissions"
+custom = true
+level = "L2"
+
+[ops."objects.move"]
+iam_action = "storage.objects.create"
+resource = "template:projects/_/buckets/{bucket}/objects/{destinationObject}"
+permissions = [
+  { action = "storage.objects.create" },
+  { action = "storage.objects.delete", resource = "projects/_/buckets/{bucket}/objects/{sourceObject}" },
+]
 custom = true
 level = "L2"

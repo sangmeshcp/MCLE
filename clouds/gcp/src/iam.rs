@@ -109,6 +109,12 @@ fn applicable(host: &Host, sb: &SandboxId, resource: &str) -> Vec<String> {
         let bucket = rest.split('/').next().unwrap_or_default();
         let key = format!("projects/_/buckets/{bucket}");
         out.retain(|n| n != "projects/_");
+        // Managed folders above an object apply to it.
+        if let Some((_, object)) = rest.split_once("/objects/") {
+            for (at, _) in object.match_indices('/') {
+                out.push(format!("{key}/managedFolders/{}", &object[..=at]));
+            }
+        }
         for parent in parents(host).get(sb, &key).unwrap_or_default() {
             out.extend(lineage(&parent));
         }
