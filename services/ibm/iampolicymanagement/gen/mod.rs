@@ -119,7 +119,7 @@ pub static OPS: [OpMeta; 11] = [
         name: "list_roles",
         iam_action: IamAction("iam.role.list"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
