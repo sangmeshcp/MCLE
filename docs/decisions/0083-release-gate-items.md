@@ -117,3 +117,12 @@ That needs configuration, a protocol and a callback API, and remains unbuilt.
 - The image tags `cimg/rust:1.90` and `rust:1.90-bookworm`, and that the second has `python3`.
 - That the Bazel rules load and run with a current Bazel.
 - That the container tests pass with the Docker Hub images (no Docker here; the tags exist).
+- That `TYPE_RAW_PUBLIC_KEY` is a `BEGIN PUBLIC KEY` PEM block, as MCLE returns it.
+- That Azure wants a role at `/` to read built-in role definitions at tenant scope, as MCLE does
+  under `--iam enforce`.
+
+Known differences left by these fixes:
+
+- Object and bucket ACLs are kept and returned but grant no access.
+- Some built-in roles that were already listed differ from Microsoft's reference; `Contributor`
+  lacks several of its `notActions`, so it allows more than the real one.
