@@ -14,7 +14,7 @@ from conftest import start
 
 # verifies(L2): gcp/bigquery: tables.getIamPolicy, tables.setIamPolicy, tables.testIamPermissions
 # verifies(L2): gcp/bigquery: jobs.cancel, jobs.delete, projects.getServiceAccount
-# verifies(L1): gcp/bigquery: routines.insert, routines.get, routines.list, routines.update, routines.delete
+# verifies(L2): gcp/bigquery: routines.insert, routines.get, routines.list, routines.update, routines.delete
 
 SQL = "x * 2"
 

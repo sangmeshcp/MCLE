@@ -6,6 +6,7 @@ tier = "T0"
 engines = ["crud", "secrets"]
 owners = ["@mcle/gcp"]
 facade = "custom"
+known_gaps = ["projects.secrets.create accepts a secret without `replication`, which the real service requires"]
 
 [service.api]
 source = "googleapis/google-api-go-client@85feeeb550c661cefcff29a6d8e8348e12e9240c (secretmanager/v1)"
@@ -185,7 +186,7 @@ level = "L2"
 resource = "template:projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}"
 
 [ops."projects.secrets.create"]
-level = "L1"
+level = "L2"
 
 [ops."projects.secrets.list"]
 level = "L2"

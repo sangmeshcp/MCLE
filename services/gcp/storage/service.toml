@@ -33,7 +33,7 @@ level = "L2"
 # No cache can be created, so there are none; Terraform lists them before deleting a bucket.
 [ops."anywhereCaches.list"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."buckets.insert"]
 iam_action = "storage.buckets.create"

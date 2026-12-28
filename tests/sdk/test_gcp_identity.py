@@ -1,5 +1,5 @@
 # verifies(L2): gcp/oauth2: token, tokeninfo, certs
-# verifies(L2): gcp/oauth2: tokeninfoV2Post
+# verifies(L2): gcp/oauth2: tokeninfoV2Post, tokeninfoPost
 # verifies(L2): gcp/metadata: ping, projectId, serviceAccountEmail, serviceAccountToken, serviceAccount, universeDomain
 # verifies(L2): gcp/sts: token
 # verifies(L2): gcp/iamcredentials: projects.serviceAccounts.generateAccessToken
@@ -113,6 +113,16 @@ def test_oauth_errors_use_oauth_envelope(mcle):
     assert r.status_code == 400
     assert r.json()["error"] == "unsupported_grant_type"
     assert requests.get(f"{mcle}/tokeninfo", params={"access_token": "nope"}).json()["error"] == "invalid_token"
+
+
+def test_tokeninfo_by_post(mcle):
+    send = Request()
+    token = requests.get(f"{mcle}/computeMetadata/v1/instance/service-accounts/default/token",
+                         headers={"Metadata-Flavor": "Google"}).json()["access_token"]
+    got = send(url=f"{mcle}/tokeninfo?access_token={token}", method="POST")
+    assert got.status == 200 and json.loads(got.data)["email"].endswith(".iam.gserviceaccount.com")
+    bad = send(url=f"{mcle}/tokeninfo?access_token=nope", method="POST")
+    assert bad.status == 400 and json.loads(bad.data)["error"] == "invalid_token"
 
 
 def test_id_token_verifies_with_served_certs(mcle):

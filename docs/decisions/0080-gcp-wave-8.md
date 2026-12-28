@@ -27,3 +27,15 @@ Date: 2026-12-28 · Status: accepted
   `status` (replaces the row in decision 0058). HTTP targets go through the same outbound path;
   Pub/Sub targets are published without an IAM check, as the service agent holds the permission.
   App Engine targets answer unimplemented. Schedules still do not fire by themselves.
+
+## L1 to L2
+
+This replaces rows of decisions 0058 and 0070.
+
+- BigQuery routines, IAM `listAttestationRules`, `anywhereCaches.list`, `tokeninfoPost` and
+  Secret Manager `secrets.create` are L2; their differences stay listed as known gaps.
+  `secrets.create` still accepts a secret without `replication`; requiring it remains the
+  owner's call.
+- `tokeninfoV2` (GET) stays L1: no official client sends it.
+- Spanner session and data operations stay L1: they only behave with the Spanner emulator,
+  which could not be run here.
