@@ -115,6 +115,13 @@ func TestDatabasesDeploymentAndUsers(t *testing.T) {
 
 	_, res, err = c.DeleteDatabaseUser(c.NewDeleteDatabaseUserOptions(id, "database", "admin"))
 	want(t, 400, res, err)
+	gone, res, err := c.DeleteDatabaseUser(c.NewDeleteDatabaseUserOptions(id, "database", "app"))
+	ok(t, res, err)
+	if *gone.Task.DeploymentID != id {
+		t.Fatal(gone.Task)
+	}
+	_, res, err = c.DeleteDatabaseUser(c.NewDeleteDatabaseUserOptions(id, "database", "app"))
+	want(t, 404, res, err)
 }
 
 // Each kind of deployment answers with its own connection type.
@@ -191,6 +198,15 @@ func TestDatabasesScalingAndNetwork(t *testing.T) {
 	if g := group(); *g.Memory.AllocationMb != 12288 || *g.Count != 3 || *g.Disk.AllocationMb != 10240 {
 		t.Fatal(*g.Memory.AllocationMb, *g.Count)
 	}
+
+	configured, res, err := c.UpdateDatabaseConfiguration(c.NewUpdateDatabaseConfigurationOptions(id).
+		SetConfiguration(&db.ConfigurationRedisConfiguration{Appendonly: core.StringPtr("yes")}))
+	ok(t, res, err)
+	if res.StatusCode != 202 || *configured.Task.DeploymentID != id {
+		t.Fatal(res.StatusCode, configured.Task)
+	}
+	_, res, err = c.UpdateDatabaseConfiguration(c.NewUpdateDatabaseConfigurationOptions(id))
+	want(t, 400, res, err)
 
 	disk := &db.AutoscalingSetGroupAutoscalingAutoscalingDiskGroup{Disk: &db.AutoscalingDiskGroupDisk{
 		Scalers: &db.AutoscalingDiskGroupDiskScalers{Capacity: &db.AutoscalingDiskGroupDiskScalersCapacity{Enabled: core.BoolPtr(true)}}}}
@@ -324,6 +340,12 @@ func TestDatabasesAccess(t *testing.T) {
 	_, res, err = c.GetTask(c.NewGetTaskOptions(*sibling.Task.ID))
 	want(t, 403, res, err)
 	// A viewer changes nothing.
+	configure := c.NewUpdateDatabaseConfigurationOptions(ida).
+		SetConfiguration(&db.ConfigurationRedisConfiguration{Appendonly: core.StringPtr("yes")})
+	_, res, err = c.UpdateDatabaseConfiguration(configure)
+	want(t, 403, res, err)
+	_, res, err = c.DeleteDatabaseUser(c.NewDeleteDatabaseUserOptions(ida, "database", "admin"))
+	want(t, 403, res, err)
 	_, res, err = c.StartOndemandBackup(c.NewStartOndemandBackupOptions(ida))
 	want(t, 403, res, err)
 	allow(t, admin, who, "Editor", on)

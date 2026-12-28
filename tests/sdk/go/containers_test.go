@@ -84,6 +84,17 @@ func TestContainersClusters(t *testing.T) {
 			t.Fatal(*same.ID)
 		}
 	}
+	classic, res, err := c.GetClusters(c.NewGetClustersOptions())
+	ok(t, res, err)
+	if len(classic) == 0 || classic[0].ID == nil || classic[0].Name == nil || classic[0].ResourceGroup == nil ||
+		classic[0].State == nil || classic[0].MasterKubeVersion == nil {
+		t.Fatalf("%+v", classic)
+	}
+	none, res, err := c.GetClusters(c.NewGetClustersOptions().SetXAuthResourceGroup("other-group"))
+	ok(t, res, err)
+	if len(none) != 0 {
+		t.Fatal(len(none))
+	}
 	list, res, err := c.VpcGetClusters(c.NewVpcGetClustersOptions())
 	ok(t, res, err)
 	names := map[string]string{}
@@ -147,6 +158,8 @@ func TestContainersAccess(t *testing.T) {
 	_, res, err = c.GetCluster(c.NewGetClusterOptions("b"))
 	want(t, 403, res, err)
 	_, res, err = c.VpcGetClusters(c.NewVpcGetClustersOptions())
+	want(t, 403, res, err)
+	_, res, err = c.GetClusters(c.NewGetClustersOptions())
 	want(t, 403, res, err)
 	// A viewer creates nothing, removes nothing and gets no kubeconfig.
 	_, res, err = createCluster(c, net, "c")

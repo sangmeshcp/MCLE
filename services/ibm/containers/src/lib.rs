@@ -266,6 +266,22 @@ impl Containers {
                 let all: Vec<Value> = all.into_iter().map(|c| self.view(ctx, c)).collect();
                 OpOutput::json(json!(all))
             }
+            "list_clusters_v1" => {
+                let group = input.header("x-auth-resource-group");
+                let all = self.records.all(ctx, &CLUSTER).into_iter();
+                let all: Vec<Value> = all
+                    .filter(|c| group.is_none_or(|g| c["resourceGroup"] == g))
+                    .map(|c| {
+                        let mut c = self.view(ctx, c);
+                        // The classic shape spells these differently from v2.
+                        c["dataCenter"] = c["workerZones"][0].clone();
+                        c["ingressHostname"] = c["ingress"]["hostname"].clone();
+                        c["ingressSecretName"] = c["ingress"]["secretName"].clone();
+                        c
+                    })
+                    .collect();
+                OpOutput::json(json!(all))
+            }
             "remove_cluster" => {
                 let c = self.cluster(ctx, input.param("idOrName").unwrap_or_default())?;
                 let id = c["id"].as_str().unwrap_or_default();

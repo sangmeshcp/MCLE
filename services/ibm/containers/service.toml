@@ -13,7 +13,6 @@ known_gaps = [
   "`list_worker_pools` and `set_worker_pool_operating_system` are L1: IBM's Go client decodes the pool list as a single pool and has no call for the second",
   "IBM's OIDC auth provider is not emulated, so a kubeconfig without `admin` holds the caller's IAM token, which expires",
   "Without `--kubernetes`, clusters are records and `applyRBACAndGetKubeconfig` returns 501",
-  "The classic list, `GET /v1/clusters` (`GetClusters` in IBM's Go client), is not served; `/v2/vpc/getClusters` is",
   "`getClusters` returns every cluster: its `location` and `provider` filters and the resource group header are ignored",
   "`getRBACStatus` is L1: IBM's client has no call for it",
 ]
@@ -46,6 +45,10 @@ resource = "query:cluster"
 custom = true
 
 [ops.list_clusters]
+level = "L2"
+custom = true
+
+[ops.list_clusters_v1]
 level = "L2"
 custom = true
 

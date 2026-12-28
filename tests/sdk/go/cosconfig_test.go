@@ -91,6 +91,13 @@ func TestBucketConfigAccess(t *testing.T) {
 	ok(t, res, err)
 	_, res, err = c.GetBucketConfig(c.NewGetBucketConfigOptions("bkt-b"))
 	want(t, 403, res, err)
+	// A viewer changes nothing.
+	change := c.NewUpdateBucketConfigOptions("bkt-a").SetBucketPatch(map[string]any{"hard_quota": 5})
+	res, err = c.UpdateBucketConfig(change)
+	want(t, 403, res, err)
+	allow(t, admin, who, "Manager", on)
+	res, err = c.UpdateBucketConfig(change)
+	ok(t, res, err)
 	denyOutside(t, admin, on)
 	_, res, err = c.GetBucketConfig(c.NewGetBucketConfigOptions("bkt-a"))
 	want(t, 403, res, err)

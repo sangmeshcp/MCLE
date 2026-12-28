@@ -28,3 +28,4 @@ level = "L2"
 
 [ops.update_bucket_config]
 custom = true
+level = "L2"

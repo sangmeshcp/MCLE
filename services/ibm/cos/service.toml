@@ -8,6 +8,9 @@ owners = ["@mcle/ibm"]
 facade = "custom"
 protocol = "ibmS3"
 signing_name = "cos"
+known_gaps = [
+  "Protection policies keep objects for the default retention only, on buckets without versioning, and `DeleteObjects` is refused whole; per-object retention, legal holds and Object Lock retention on overwrite are not emulated",
+]
 
 [service.api]
 source = "MCLE-authored excerpt (IBM Cloud Object Storage S3 API)"
@@ -42,6 +45,7 @@ level = "L2"
 
 [ops.get_bucket_protection_configuration]
 custom = true
+level = "L2"
 
 [ops.get_bucket_versioning]
 level = "L2"
@@ -54,6 +58,7 @@ plane = "data"
 
 [ops.get_object_lock_configuration]
 custom = true
+level = "L2"
 
 [ops.head_bucket]
 level = "L2"
@@ -88,6 +93,7 @@ level = "L2"
 
 [ops.put_bucket_protection_configuration]
 custom = true
+level = "L2"
 
 [ops.put_bucket_versioning]
 level = "L2"
@@ -100,6 +106,7 @@ plane = "data"
 
 [ops.put_object_lock_configuration]
 custom = true
+level = "L2"
 
 [ops.delete_objects]
 custom = true

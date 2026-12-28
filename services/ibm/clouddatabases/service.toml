@@ -48,6 +48,7 @@ custom = true
 level = "L2"
 
 [ops.delete_database_user]
+level = "L2"
 custom = true
 
 [ops.get_connection]
@@ -59,6 +60,7 @@ custom = true
 level = "L2"
 
 [ops.update_database_configuration]
+level = "L2"
 custom = true
 
 [ops.list_remotes]

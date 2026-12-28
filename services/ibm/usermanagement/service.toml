@@ -8,6 +8,9 @@ owners = ["@mcle/ibm"]
 facade = "custom"
 protocol = "ibmRest"
 signing_name = "user-management"
+known_gaps = [
+  "Invited users are records: no mail is sent and they cannot sign in; `iam_policy` and `access_groups` on an invitation are refused",
+]
 
 [service.api]
 source = "MCLE-authored excerpt (IBM Cloud User Management API v2)"
@@ -21,6 +24,20 @@ plane = "control"
 
 [ops.get_user_profile]
 custom = true
+level = "L2"
 
 [ops.list_users]
 custom = true
+level = "L2"
+
+[ops.invite_users]
+custom = true
+level = "L2"
+
+[ops.update_user_profile]
+custom = true
+level = "L2"
+
+[ops.remove_user]
+custom = true
+level = "L2"
