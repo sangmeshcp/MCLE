@@ -172,3 +172,48 @@ level = "L2"
 [ops.GetTaggingWorkRequest]
 custom = true
 level = "L2"
+
+[ops.UploadApiKey]
+custom = true
+
+[ops.ListApiKeys]
+custom = true
+
+[ops.DeleteApiKey]
+custom = true
+
+[ops.CreateAuthToken]
+custom = true
+
+[ops.UpdateAuthToken]
+custom = true
+
+[ops.DeleteAuthToken]
+custom = true
+
+[ops.CreateCustomerSecretKey]
+custom = true
+
+[ops.UpdateCustomerSecretKey]
+custom = true
+
+[ops.DeleteCustomerSecretKey]
+custom = true
+
+[ops.CreateSmtpCredential]
+custom = true
+
+[ops.UpdateSmtpCredential]
+custom = true
+
+[ops.DeleteSmtpCredential]
+custom = true
+
+[ops.ListAuthTokens]
+custom = true
+
+[ops.ListCustomerSecretKeys]
+custom = true
+
+[ops.ListSmtpCredentials]
+custom = true

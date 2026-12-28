@@ -235,6 +235,82 @@
         "operationId": "GetTaggingWorkRequest",
         "x-mcle-iam-action": "TAG_NAMESPACE_INSPECT"
       }
+    },
+    "/20160918/users/{userId}/apiKeys": {
+      "post": {
+        "operationId": "UploadApiKey",
+        "x-mcle-iam-action": "USER_APIKEY_ADD"
+      },
+      "get": {
+        "operationId": "ListApiKeys",
+        "x-mcle-iam-action": "USER_READ"
+      }
+    },
+    "/20160918/users/{userId}/apiKeys/{fingerprint}": {
+      "delete": {
+        "operationId": "DeleteApiKey",
+        "x-mcle-iam-action": "USER_APIKEY_REMOVE"
+      }
+    },
+    "/20160918/users/{userId}/authTokens": {
+      "post": {
+        "operationId": "CreateAuthToken",
+        "x-mcle-iam-action": "USER_AUTHTOKEN_ADD"
+      },
+      "get": {
+        "operationId": "ListAuthTokens",
+        "x-mcle-iam-action": "USER_READ"
+      }
+    },
+    "/20160918/users/{userId}/authTokens/{authTokenId}": {
+      "delete": {
+        "operationId": "DeleteAuthToken",
+        "x-mcle-iam-action": "USER_AUTHTOKEN_REMOVE"
+      },
+      "put": {
+        "operationId": "UpdateAuthToken",
+        "x-mcle-iam-action": "USER_AUTHTOKEN_UPDATE"
+      }
+    },
+    "/20160918/users/{userId}/customerSecretKeys": {
+      "post": {
+        "operationId": "CreateCustomerSecretKey",
+        "x-mcle-iam-action": "USER_SECRETKEY_ADD"
+      },
+      "get": {
+        "operationId": "ListCustomerSecretKeys",
+        "x-mcle-iam-action": "USER_READ"
+      }
+    },
+    "/20160918/users/{userId}/customerSecretKeys/{customerSecretKeyId}": {
+      "delete": {
+        "operationId": "DeleteCustomerSecretKey",
+        "x-mcle-iam-action": "USER_SECRETKEY_REMOVE"
+      },
+      "put": {
+        "operationId": "UpdateCustomerSecretKey",
+        "x-mcle-iam-action": "USER_SECRETKEY_UPDATE"
+      }
+    },
+    "/20160918/users/{userId}/smtpCredentials": {
+      "post": {
+        "operationId": "CreateSmtpCredential",
+        "x-mcle-iam-action": "USER_SMTPCRED_ADD"
+      },
+      "get": {
+        "operationId": "ListSmtpCredentials",
+        "x-mcle-iam-action": "USER_READ"
+      }
+    },
+    "/20160918/users/{userId}/smtpCredentials/{smtpCredentialId}": {
+      "delete": {
+        "operationId": "DeleteSmtpCredential",
+        "x-mcle-iam-action": "USER_SMTPCRED_REMOVE"
+      },
+      "put": {
+        "operationId": "UpdateSmtpCredential",
+        "x-mcle-iam-action": "USER_SMTPCRED_UPDATE"
+      }
     }
   }
 }

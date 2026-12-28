@@ -1,5 +1,20 @@
 //! Checksums Object Storage reports for objects (`content-md5`). Not used for security.
 
+/// An API key's fingerprint: the MD5 of its DER public key, as colon-separated hex. `None` when
+/// `pem` is not an RSA public key.
+pub fn key_fingerprint(pem: &str) -> Option<String> {
+    use rsa::pkcs8::{DecodePublicKey, EncodePublicKey};
+    let der = rsa::RsaPublicKey::from_public_key_pem(pem.trim())
+        .ok()?
+        .to_public_key_der()
+        .ok()?;
+    let hex: Vec<String> = md5(der.as_bytes())
+        .iter()
+        .map(|b| format!("{b:02x}"))
+        .collect();
+    Some(hex.join(":"))
+}
+
 /// MD5 (RFC 1321) digest of `data`.
 pub fn md5(data: &[u8]) -> [u8; 16] {
     const S: [u32; 64] = [
