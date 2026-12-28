@@ -1,7 +1,8 @@
-//! EBS volumes and their attachments, and imported key pairs.
+//! EBS volumes and their attachments, snapshots and key pairs.
 
 use crate::{filters, invalid, matches, strings, Ec2};
 use base64::{engine::general_purpose::STANDARD, Engine};
+use ring::digest;
 use mcle_sdk::{CloudError, OpInput, OpOutput, RequestContext};
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
@@ -51,6 +52,34 @@ fn ssh_field(b: &[u8]) -> Option<(&[u8], &[u8])> {
     Some((rest.get(..n)?, &rest[n..]))
 }
 
+fn colons(bytes: &[u8]) -> String {
+    let pairs: Vec<String> = bytes.iter().map(|b| format!("{b:02x}")).collect();
+    pairs.join(":")
+}
+
+/// A new key pair: its public key line, and the private key with its PKCS#8 form.
+#[allow(clippy::type_complexity)]
+fn new_key_pair(b: &Value) -> Result<(String, Option<(String, Vec<u8>)>), CloudError> {
+    if !matches!(b["KeyFormat"].as_str(), None | Some("pem")) {
+        return Err(invalid(
+            "InvalidParameterValue",
+            "MCLE returns private keys in the pem format only",
+        ));
+    }
+    let made = match b["KeyType"].as_str().unwrap_or("rsa") {
+        "rsa" => mcle_identity::rsa_key_pair(),
+        "ed25519" => mcle_identity::ed25519_key_pair(),
+        other => {
+            return Err(invalid(
+                "InvalidParameterValue",
+                &format!("Invalid value '{other}' for KeyType"),
+            ))
+        }
+    };
+    let made = made.ok_or_else(|| CloudError::internal("key generation failed"))?;
+    Ok((made.public, Some((made.private, made.pkcs8))))
+}
+
 /// The type and fingerprint of an OpenSSH public key line. RSA keys are fingerprinted as the MD5 of
 /// their DER form, ED25519 keys as the SHA-256 of their SSH form.
 fn fingerprint(line: &str) -> Option<(&'static str, String)> {
@@ -86,7 +115,115 @@ fn fingerprint(line: &str) -> Option<(&'static str, String)> {
     }
 }
 
+/// One EBS volume an instance is launched with.
+pub(crate) struct Device {
+    pub name: String,
+    pub delete_on_termination: bool,
+    /// The volume record without what the instance decides.
+    pub volume: Value,
+}
+
+const ROOT_DEVICE: &str = "/dev/xvda";
+
+fn device(name: &str, size: u64, kind: &str, delete: bool) -> Device {
+    let mut volume = json!({
+        "Size": size, "VolumeType": kind, "Encrypted": false, "MultiAttachEnabled": false,
+        "Tags": [],
+    });
+    if let Some(iops) = default_iops(kind, size) {
+        volume["Iops"] = json!(iops);
+    }
+    if kind == "gp3" {
+        volume["Throughput"] = json!(125);
+    }
+    Device {
+        name: name.to_string(),
+        delete_on_termination: delete,
+        volume,
+    }
+}
+
 impl Ec2 {
+    /// The volumes `RunInstances` creates: the root volume and what `BlockDeviceMapping` adds or
+    /// changes.
+    pub(crate) fn block_devices(
+        &self,
+        ctx: &RequestContext,
+        b: &Value,
+    ) -> Result<Vec<Device>, CloudError> {
+        let bad = |m: &str| invalid("InvalidBlockDeviceMapping", m);
+        let mut out = vec![device(ROOT_DEVICE, 8, "gp3", true)];
+        let asked = b["BlockDeviceMapping"].as_array().cloned().unwrap_or_default();
+        let mut seen = Vec::new();
+        for m in &asked {
+            let name = m["DeviceName"].as_str().unwrap_or_default();
+            if name.is_empty() || seen.contains(&name) {
+                return Err(bad("Invalid device name in the block device mapping"));
+            }
+            seen.push(name);
+            if !m["VirtualName"].is_null() {
+                return Err(bad("MCLE does not support instance store volumes"));
+            }
+            let root = name == ROOT_DEVICE;
+            if m.get("NoDevice").is_some_and(|v| !v.is_null()) {
+                if root {
+                    return Err(bad("The root device cannot be suppressed"));
+                }
+                continue;
+            }
+            let ebs = &m["Ebs"];
+            let snapshot = match ebs["SnapshotId"].as_str() {
+                Some(id) => Some(self.snapshot_of(ctx, id)?),
+                None => None,
+            };
+            let from = snapshot.as_ref().and_then(|s| number(&s["VolumeSize"]));
+            let size = number(&ebs["VolumeSize"])
+                .or(from)
+                .or(root.then_some(8))
+                .ok_or_else(|| bad("A new volume needs VolumeSize or SnapshotId"))?;
+            if size == 0 || size > 65536 || from.is_some_and(|s| size < s) {
+                return Err(bad("Invalid volume size"));
+            }
+            let kind = ebs["VolumeType"].as_str().unwrap_or("gp2");
+            let kind = if root && ebs["VolumeType"].is_null() {
+                "gp3"
+            } else {
+                kind
+            };
+            if !TYPES.contains(&kind) {
+                return Err(bad(&format!("Invalid volume type: {kind}")));
+            }
+            // Added volumes outlive the instance unless they say otherwise.
+            let delete = match &ebs["DeleteOnTermination"] {
+                Value::Null => root,
+                v => truthy(v),
+            };
+            let mut d = device(name, size, kind, delete);
+            if let Some(iops) = number(&ebs["Iops"]) {
+                d.volume["Iops"] = json!(iops);
+            }
+            if let Some(t) = number(&ebs["Throughput"]) {
+                d.volume["Throughput"] = json!(t);
+            }
+            if truthy(&ebs["Encrypted"]) {
+                d.volume["Encrypted"] = json!(true);
+            }
+            if let Some(k) = ebs["KmsKeyId"].as_str() {
+                d.volume["KmsKeyId"] = json!(k);
+                d.volume["Encrypted"] = json!(true);
+            }
+            if let Some(s) = &snapshot {
+                d.volume["SnapshotId"] = s["SnapshotId"].clone();
+            }
+            if root {
+                out[0] = d;
+            } else {
+                out.push(d);
+            }
+        }
+        Ok(out)
+    }
+
     fn now(&self) -> String {
         self.host.clock.now().format(&Rfc3339).unwrap_or_default()
     }
@@ -115,14 +252,12 @@ impl Ec2 {
                         &format!("Invalid volume type: {kind}"),
                     ));
                 }
-                let snapshot = s("SnapshotId");
-                if !snapshot.is_empty() {
-                    return Err(invalid(
-                        "InvalidSnapshot.NotFound",
-                        &format!("The snapshot '{snapshot}' does not exist."),
-                    ));
-                }
-                let size = number(&b["Size"]).ok_or_else(|| {
+                let snapshot = match s("SnapshotId") {
+                    id if id.is_empty() => None,
+                    id => Some(self.snapshot_of(ctx, &id)?),
+                };
+                let of = |k: &str| snapshot.as_ref().map_or(Value::Null, |s| s[k].clone());
+                let size = number(&b["Size"]).or_else(|| number(&of("VolumeSize"))).ok_or_else(|| {
                     invalid(
                         "MissingParameter",
                         "The request must contain the parameter size or snapshotId",
@@ -134,13 +269,23 @@ impl Ec2 {
                         &format!("Invalid volume size: {size}"),
                     ));
                 }
+                if number(&of("VolumeSize")).is_some_and(|s| size < s) {
+                    return Err(invalid(
+                        "InvalidParameterValue",
+                        "The volume size is smaller than the snapshot",
+                    ));
+                }
                 let id = self.id("vol");
                 let mut v = json!({
                     "VolumeId": id, "Size": size, "VolumeType": kind, "State": "available",
-                    "AvailabilityZone": az, "Encrypted": truthy(&b["Encrypted"]),
+                    "AvailabilityZone": az,
+                    "Encrypted": truthy(&b["Encrypted"]) || truthy(&of("Encrypted")),
                     "MultiAttachEnabled": truthy(&b["MultiAttachEnabled"]),
                     "CreateTime": self.now(), "Tags": Self::tags_of(input), "Attachments": [],
                 });
+                if snapshot.is_some() {
+                    v["SnapshotId"] = of("SnapshotId");
+                }
                 if let Some(iops) = number(&b["Iops"]).or_else(|| default_iops(&kind, size)) {
                     v["Iops"] = json!(iops);
                 }
@@ -340,6 +485,85 @@ impl Ec2 {
         }
     }
 
+    fn snapshot_of(&self, ctx: &RequestContext, id: &str) -> Result<Value, CloudError> {
+        self.get(ctx, "snapshot", id).map(|r| r.body).ok_or_else(|| {
+            invalid(
+                "InvalidSnapshot.NotFound",
+                &format!("The snapshot '{id}' does not exist."),
+            )
+        })
+    }
+
+    /// Snapshots are records of a volume; they hold no data.
+    pub(crate) fn snapshot(
+        &self,
+        ctx: &RequestContext,
+        op: &str,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let b = &input.body;
+        let s = |k: &str| b[k].as_str().unwrap_or_default().to_string();
+        let (account, parent) = Self::parent(ctx);
+        match op {
+            "CreateSnapshot" => {
+                let volume = self.need(ctx, "volume", &s("VolumeId"))?.body;
+                let id = self.id("snap");
+                let mut v = json!({
+                    "SnapshotId": id, "VolumeId": volume["VolumeId"], "VolumeSize": volume["Size"],
+                    "State": "completed", "Progress": "100%", "StartTime": self.now(),
+                    "OwnerId": account, "Description": s("Description"),
+                    "Encrypted": volume["Encrypted"], "StorageTier": "standard",
+                    "Tags": Self::tags_of(input),
+                });
+                if let Some(k) = volume.get("KmsKeyId") {
+                    v["KmsKeyId"] = k.clone();
+                }
+                self.create(ctx, "snapshot", &id, v.clone())?;
+                Ok(self.render(ctx, "snapshot", &v))
+            }
+            "DeleteSnapshot" => {
+                let id = s("SnapshotId");
+                self.snapshot_of(ctx, &id)?;
+                if let Some(r) = self.get(ctx, "snapshot", &id) {
+                    self.generic
+                        .engine()
+                        .delete(&ctx.sandbox, "snapshot", &r.id);
+                }
+                Ok(self.render(ctx, "snapshot", &json!({"Return": true})))
+            }
+            "DescribeSnapshots" => {
+                if !strings(b.get("RestorableBy")).is_empty() {
+                    return Err(invalid(
+                        "InvalidParameterValue",
+                        "MCLE does not support RestorableByUserIds",
+                    ));
+                }
+                let ids = strings(b.get("SnapshotId"));
+                for id in &ids {
+                    self.snapshot_of(ctx, id)?;
+                }
+                let owners = strings(b.get("Owner"));
+                let f = filters(input);
+                let mut found: Vec<Value> = self
+                    .generic
+                    .engine()
+                    .list(&ctx.sandbox, "snapshot", &parent)
+                    .into_iter()
+                    .filter(|r| ids.is_empty() || ids.contains(&r.name))
+                    .map(|r| r.body)
+                    .filter(|_| {
+                        owners.is_empty()
+                            || owners.iter().any(|o| o == "self" || o == &account)
+                    })
+                    .filter(|v| matches(v, &f))
+                    .collect();
+                found.sort_by_key(|v| v["SnapshotId"].as_str().map(str::to_string));
+                Ok(self.render(ctx, "snapshot", &json!({ "Snapshots": found })))
+            }
+            _ => Err(CloudError::not_implemented("ec2", op)),
+        }
+    }
+
     pub(crate) fn key_pair(
         &self,
         ctx: &RequestContext,
@@ -354,7 +578,7 @@ impl Ec2 {
             .list(&ctx.sandbox, "key_pair", &parent);
         keys.sort_by_key(|r| r.body["KeyName"].as_str().map(str::to_string));
         match op {
-            "ImportKeyPair" => {
+            "ImportKeyPair" | "CreateKeyPair" => {
                 let name = b["KeyName"].as_str().unwrap_or_default();
                 if name.is_empty() || name.len() > 255 {
                     return Err(invalid("InvalidParameterValue", "Invalid key name"));
@@ -365,25 +589,39 @@ impl Ec2 {
                         &format!("The keypair '{name}' already exists."),
                     ));
                 }
-                let material = b["PublicKeyMaterial"].as_str().unwrap_or_default();
-                let text = STANDARD
-                    .decode(material)
-                    .ok()
-                    .and_then(|v| String::from_utf8(v).ok())
-                    .unwrap_or_default();
-                let (kind, print) = fingerprint(&text).ok_or_else(|| {
+                let (public, material) = if op == "CreateKeyPair" {
+                    new_key_pair(b)?
+                } else {
+                    let sent = b["PublicKeyMaterial"].as_str().unwrap_or_default();
+                    let text = STANDARD
+                        .decode(sent)
+                        .ok()
+                        .and_then(|v| String::from_utf8(v).ok())
+                        .unwrap_or_default();
+                    (text, None)
+                };
+                let (kind, mut print) = fingerprint(&public).ok_or_else(|| {
                     invalid(
                         "InvalidKey.Format",
                         "Key is not in valid OpenSSH public key format",
                     )
                 })?;
+                // An RSA key EC2 made is fingerprinted by its private half.
+                if let Some(pkcs8) = material.as_ref().map(|m| &m.1).filter(|d| !d.is_empty()) {
+                    let digest = digest::digest(&digest::SHA1_FOR_LEGACY_USE_ONLY, pkcs8);
+                    print = colons(digest.as_ref());
+                }
                 let id = self.id("key");
                 let record = json!({
                     "KeyPairId": id, "KeyName": name, "KeyFingerprint": print, "KeyType": kind,
-                    "PublicKey": text.trim(), "CreateTime": self.now(), "Tags": Self::tags_of(input),
+                    "PublicKey": public.trim(), "CreateTime": self.now(), "Tags": Self::tags_of(input),
                 });
                 self.create(ctx, "key_pair", &id, record.clone())?;
-                let out = json!({"KeyPairId": id, "KeyName": name, "KeyFingerprint": print, "Tags": record["Tags"]});
+                let mut out = json!({"KeyPairId": id, "KeyName": name, "KeyFingerprint": print, "Tags": record["Tags"]});
+                // The private key is returned here and not kept.
+                if let Some((private, _)) = material {
+                    out["KeyMaterial"] = json!(private);
+                }
                 Ok(self.render(ctx, "key_pair", &out))
             }
             "DescribeKeyPairs" => {

@@ -757,8 +757,8 @@ pub trait Api: Send + Sync {
     async fn create_key_pair(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateKeyPairRequest>,
+    ) -> Result<KeyPair, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_launch_template(
@@ -1009,8 +1009,8 @@ pub trait Api: Send + Sync {
     async fn create_snapshot(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateSnapshotRequest>,
+    ) -> Result<Snapshot, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_snapshots(
@@ -1786,7 +1786,7 @@ pub trait Api: Send + Sync {
     async fn delete_snapshot(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteSnapshotRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -3186,8 +3186,8 @@ pub trait Api: Send + Sync {
     async fn describe_snapshots(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeSnapshotsRequest>,
+    ) -> Result<DescribeSnapshotsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_spot_datafeed_subscription(
@@ -6871,7 +6871,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_KEY_PAIR => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateKeyPairRequest = decode(&input.body)?;
             encode(
                 api.create_key_pair(ctx, Request { body, raw: input })
                     .await?,
@@ -7132,7 +7132,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_SNAPSHOT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateSnapshotRequest = decode(&input.body)?;
             encode(
                 api.create_snapshot(ctx, Request { body, raw: input })
                     .await?,
@@ -7924,7 +7924,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_SNAPSHOT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteSnapshotRequest = decode(&input.body)?;
             encode(
                 api.delete_snapshot(ctx, Request { body, raw: input })
                     .await?,
@@ -9381,7 +9381,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_SNAPSHOTS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeSnapshotsRequest = decode(&input.body)?;
             encode(
                 api.describe_snapshots(ctx, Request { body, raw: input })
                     .await?,

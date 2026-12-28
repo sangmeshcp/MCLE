@@ -49,10 +49,14 @@ impl rsa::rand_core::TryRng for SystemRng {
 
 impl rsa::rand_core::TryCryptoRng for SystemRng {}
 
+pub(crate) fn new_rsa(bits: usize) -> Option<rsa::PrivateKey> {
+    rsa::PrivateKey::new(&mut SystemRng, bits).ok()
+}
+
 impl RsaSigner {
     /// A fresh 2048-bit key. `None` only if the system RNG fails.
     pub fn generate(kid: &str) -> Option<Self> {
-        let private = rsa::PrivateKey::new(&mut SystemRng, 2048).ok()?;
+        let private = new_rsa(2048)?;
         let der = private.to_pkcs8_der().ok()?;
         Some(Self {
             key: RsaKeyPair::from_pkcs8(der.as_bytes()).ok()?,

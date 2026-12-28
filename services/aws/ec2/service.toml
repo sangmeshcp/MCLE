@@ -7,8 +7,8 @@ engines = ["crud"]
 owners = ["@mcle/aws"]
 facade = "custom"
 known_gaps = [
-    "Volumes are records only: no data, no snapshots (a SnapshotId is reported missing), and attaching and modifying complete at once.",
-    "CreateKeyPair is not implemented (import a public key instead), and RunInstances does not check KeyName or create volumes from BlockDeviceMapping.",
+    "Volumes and snapshots are records only: they hold no data, and creating, attaching and modifying complete at once. CopySnapshot, CreateSnapshots and snapshot sharing are not implemented.",
+    "CreateKeyPair returns pem only. RunInstances creates the volumes of BlockDeviceMapping but holds no instance store (VirtualName).",
 ]
 
 [service.api]
@@ -285,9 +285,23 @@ defaults = '{"Tags":[]}'
 not_found_code = "InvalidVolume.NotFound"
 
 
+[crud.resources.snapshot]
+display = "EC2"
+xml_ops = "CreateSnapshot,DescribeSnapshots,DeleteSnapshot"
+id_template = "snap-{rand17}"
+id_output = "SnapshotId"
+id_field = "SnapshotId"
+arn_template = "arn:{partition}:ec2:{region}::snapshot/{name}"
+arn_output = "_arn"
+name_output = ""
+returns = "record"
+list_field = "Snapshots"
+defaults = '{"Tags":[]}'
+not_found_code = "InvalidSnapshot.NotFound"
+
 [crud.resources.key_pair]
 display = "EC2"
-xml_ops = "ImportKeyPair,DescribeKeyPairs,DeleteKeyPair"
+xml_ops = "CreateKeyPair,ImportKeyPair,DescribeKeyPairs,DeleteKeyPair"
 id_template = "key-{rand17}"
 id_output = "KeyPairId"
 id_field = "KeyPairId"
@@ -750,6 +764,26 @@ permissions = [
 
 [ops.DescribeVolumesModifications]
 resource = "scope"
+custom = true
+level = "L2"
+
+[ops.CreateKeyPair]
+resource = "template:key-pair/{KeyName}"
+custom = true
+level = "L2"
+
+[ops.CreateSnapshot]
+resource = "template:volume/{VolumeId}"
+custom = true
+level = "L2"
+
+[ops.DescribeSnapshots]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.DeleteSnapshot]
+resource = "template:snapshot/{SnapshotId}"
 custom = true
 level = "L2"
 

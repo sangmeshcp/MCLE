@@ -607,6 +607,9 @@ impl Ec2 {
         if op.contains("LaunchTemplate") {
             return self.launch_template(ctx, op, input);
         }
+        if op.contains("Snapshot") {
+            return self.snapshot(ctx, op, input);
+        }
         if op.contains("Volume") {
             return self.volume(ctx, op, input);
         }
@@ -714,6 +717,21 @@ impl Ec2 {
                         "You have requested more instances than your current instance limit allows.",
                     ));
                 }
+                if let Some(name) = b.get("KeyName").and_then(Value::as_str) {
+                    let known = self
+                        .generic
+                        .engine()
+                        .list(&ctx.sandbox, "key_pair", &parent)
+                        .into_iter()
+                        .any(|k| k.body["KeyName"] == name);
+                    if !known {
+                        return Err(invalid(
+                            "InvalidKeyPair.NotFound",
+                            &format!("The key pair '{name}' does not exist"),
+                        ));
+                    }
+                }
+                let devices = self.block_devices(ctx, b)?;
                 let subnet = match b.get("SubnetId").and_then(Value::as_str) {
                     Some(id) => Some(self.need(ctx, "subnet", id)?),
                     None => None,
@@ -758,7 +776,16 @@ impl Ec2 {
                 let tags = Self::tags_of(input);
                 let mut instances = Vec::new();
                 for n in 0..count {
-                    let (id, vol, eni) = (self.id("i"), self.id("vol"), self.id("eni"));
+                    let (id, eni) = (self.id("i"), self.id("eni"));
+                    let volumes: Vec<(String, &volumes::Device)> =
+                        devices.iter().map(|d| (self.id("vol"), d)).collect();
+                    let mapped: Vec<Value> = volumes
+                        .iter()
+                        .map(|(vol, d)| {
+                            json!({"DeviceName": d.name, "Ebs": {"VolumeId": vol, "Status": "attached",
+                                "DeleteOnTermination": d.delete_on_termination, "AttachTime": now}})
+                        })
+                        .collect();
                     let attach_id = self.id("eni-attach");
                     let d = self.host.ids.pick_alphabet(2, b"0123456789");
                     let ip = format!("10.0.{}.{}", n, 10 + d.parse::<u32>().unwrap_or(0));
@@ -771,7 +798,7 @@ impl Ec2 {
                         "Architecture": "x86_64", "RootDeviceType": "ebs", "RootDeviceName": "/dev/xvda", "VirtualizationType": "hvm",
                         "Hypervisor": "xen", "EbsOptimized": false, "EnaSupport": true, "SourceDestCheck": true, "KeyName": b.get("KeyName").cloned().unwrap_or(Value::Null),
                         "IamInstanceProfile": b.get("IamInstanceProfile").cloned().unwrap_or(Value::Null),
-                        "BlockDeviceMappings": [{"DeviceName": "/dev/xvda", "Ebs": {"VolumeId": vol, "Status": "attached", "DeleteOnTermination": true, "AttachTime": now}}],
+                        "BlockDeviceMappings": mapped,
                         "SecurityGroups": groups,
                         "NetworkInterfaces": [{"NetworkInterfaceId": eni, "SubnetId": b.get("SubnetId").cloned().unwrap_or(Value::Null), "VpcId": vpc_id, "PrivateIpAddress": ip, "PrivateDnsName": dns, "Status": "in-use", "SourceDestCheck": true, "InterfaceType": "interface", "OwnerId": account,
                             "Attachment": {"AttachmentId": attach_id, "DeviceIndex": 0, "Status": "attached", "DeleteOnTermination": true, "AttachTime": now, "NetworkCardIndex": 0},
@@ -784,11 +811,16 @@ impl Ec2 {
                         "Tags": tags, "_reservation": reservation,
                     });
                     self.create(ctx, "instance", &id, inst.clone())?;
-                    self.create(ctx, "volume", &vol, json!({
-                        "VolumeId": vol, "Size": 8, "VolumeType": "gp3", "Iops": 3000, "Throughput": 125, "State": "in-use", "AvailabilityZone": az,
-                        "Encrypted": false, "MultiAttachEnabled": false, "CreateTime": now, "Tags": [],
-                        "Attachments": [{"InstanceId": id, "Device": "/dev/xvda", "State": "attached", "DeleteOnTermination": true, "VolumeId": vol, "AttachTime": now}],
-                    }))?;
+                    for (vol, d) in &volumes {
+                        let mut v = d.volume.clone();
+                        v["VolumeId"] = json!(vol);
+                        v["State"] = json!("in-use");
+                        v["AvailabilityZone"] = az.clone();
+                        v["CreateTime"] = json!(now);
+                        v["Attachments"] = json!([{"InstanceId": id, "Device": d.name, "State": "attached",
+                            "DeleteOnTermination": d.delete_on_termination, "VolumeId": vol, "AttachTime": now}]);
+                        self.create(ctx, "volume", vol, v)?;
+                    }
                     self.create(ctx, "network_interface", &eni, json!({
                         "NetworkInterfaceId": eni, "SubnetId": b.get("SubnetId").cloned().unwrap_or(Value::Null), "VpcId": vpc_id,
                         "AvailabilityZone": az, "PrivateIpAddress": ip, "PrivateDnsName": dns,
