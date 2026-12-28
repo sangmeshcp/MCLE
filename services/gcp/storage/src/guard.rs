@@ -30,10 +30,11 @@ pub(crate) fn removable(
     v: &Version,
     now: OffsetDateTime,
 ) -> Result<(), CloudError> {
-    let refused = |msg: String| {
-        Err(error(ErrorKind::AccessDenied, 403, msg))
-    };
-    for (field, kind) in [("temporaryHold", "Temporary"), ("eventBasedHold", "Event-Based")] {
+    let refused = |msg: String| Err(error(ErrorKind::AccessDenied, 403, msg));
+    for (field, kind) in [
+        ("temporaryHold", "Temporary"),
+        ("eventBasedHold", "Event-Based"),
+    ] {
         if v.meta[field] == json!(true) {
             return refused(format!(
                 "Object '{}/{name}' is under active {kind} hold and cannot be deleted, overwritten or archived until hold is removed.",

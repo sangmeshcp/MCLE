@@ -87,7 +87,9 @@ fn check_sink(sink: &Value) -> Result<(), CloudError> {
         "logging.googleapis.com/organizations/",
     ];
     if !known.iter().any(|p| destination.starts_with(p)) {
-        return Err(invalid(format!("Unsupported sink destination: {destination}")));
+        return Err(invalid(format!(
+            "Unsupported sink destination: {destination}"
+        )));
     }
     check_filter(&sink["filter"])?;
     for e in sink["exclusions"].as_array().into_iter().flatten() {
@@ -293,7 +295,11 @@ impl Logging {
                 "list" if op.ends_with(".logs.list") => {
                     self.view_body(ctx, &view)?;
                     let logs = self.log_names(ctx, &param("projectsId"));
-                    Ok(page(input, "logNames", logs.into_iter().map(Value::from).collect()))
+                    Ok(page(
+                        input,
+                        "logNames",
+                        logs.into_iter().map(Value::from).collect(),
+                    ))
                 }
                 "list" => {
                     let mut all: Vec<Value> = ["_AllLogs", "_Default"]
@@ -343,7 +349,11 @@ impl Logging {
                 "get" => Ok(self.config_record(ctx, OPERATION, &id)?.body),
                 "list" => {
                     let items = self.records(ctx, OPERATION, &format!("{parent}/operations/"));
-                    Ok(page(input, "operations", items.into_iter().map(|r| r.body).collect()))
+                    Ok(page(
+                        input,
+                        "operations",
+                        items.into_iter().map(|r| r.body).collect(),
+                    ))
                 }
                 // Operations are finished when they are answered.
                 _ => {
@@ -409,12 +419,20 @@ impl Logging {
             "get" => Ok(self.config_record(ctx, ty, &id)?.body),
             "list" => {
                 let items = self.records(ctx, ty, &base);
-                Ok(page(input, collection, items.into_iter().map(|r| r.body).collect()))
+                Ok(page(
+                    input,
+                    collection,
+                    items.into_iter().map(|r| r.body).collect(),
+                ))
             }
             "patch" | "update" => {
                 let record = self.config_record(ctx, ty, &id)?;
                 let mut body = record.body.clone();
-                if verb == "update" && ty == SINK && mask.is_empty() && input.body["destination"].is_null() {
+                if verb == "update"
+                    && ty == SINK
+                    && mask.is_empty()
+                    && input.body["destination"].is_null()
+                {
                     return Err(invalid("Sink must have a destination"));
                 }
                 merge(&mut body, &input.body, mask, fields)?;
@@ -560,8 +578,11 @@ impl Logging {
                 if !deleting && body["lifecycleState"] != "DELETE_REQUESTED" {
                     return Err(precondition("The bucket is not deleted."));
                 }
-                body["lifecycleState"] =
-                    json!(if deleting { "DELETE_REQUESTED" } else { "ACTIVE" });
+                body["lifecycleState"] = json!(if deleting {
+                    "DELETE_REQUESTED"
+                } else {
+                    "ACTIVE"
+                });
                 engine.replace(sb, record, body)?;
                 Ok(json!({}))
             }
@@ -579,7 +600,10 @@ impl Logging {
         input: &OpInput,
     ) -> Result<Value, CloudError> {
         let engine = self.generic.engine();
-        let id = format!("{bucket}/links/{}", input.param("linksId").unwrap_or_default());
+        let id = format!(
+            "{bucket}/links/{}",
+            input.param("linksId").unwrap_or_default()
+        );
         match verb {
             "create" => {
                 if held["analyticsEnabled"] != json!(true) {
@@ -610,7 +634,11 @@ impl Logging {
             "get" => Ok(self.config_record(ctx, LINK, &id)?.body),
             "list" => {
                 let items = self.records(ctx, LINK, &format!("{bucket}/links/"));
-                Ok(page(input, "links", items.into_iter().map(|r| r.body).collect()))
+                Ok(page(
+                    input,
+                    "links",
+                    items.into_iter().map(|r| r.body).collect(),
+                ))
             }
             "delete" => {
                 let body = self.config_record(ctx, LINK, &id)?.body;

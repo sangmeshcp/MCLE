@@ -22,7 +22,10 @@ pub(crate) fn name_enums(v: &mut Value) {
         ("type", ["PROTOCOL_BUFFER", "AVRO"]),
         ("encoding", ["JSON", "BINARY"]),
     ] {
-        if let Some(n) = v[field].as_u64().and_then(|n| names.get((n as usize).checked_sub(1)?)) {
+        if let Some(n) = v[field]
+            .as_u64()
+            .and_then(|n| names.get((n as usize).checked_sub(1)?))
+        {
             v[field] = json!(n);
         }
     }
@@ -242,7 +245,9 @@ impl PubSub {
         self.schema(ctx, settings["schema"].as_str().unwrap_or_default())?;
         match settings["encoding"].as_str() {
             Some("JSON" | "BINARY") => Ok(()),
-            _ => Err(invalid("Schema settings need an encoding of JSON or BINARY.")),
+            _ => Err(invalid(
+                "Schema settings need an encoding of JSON or BINARY.",
+            )),
         }
     }
 
@@ -284,7 +289,10 @@ impl PubSub {
             ("googclient_schemaencoding", encoding.to_string()),
             (
                 "googclient_schemarevisionid",
-                matched["revisionId"].as_str().unwrap_or_default().to_string(),
+                matched["revisionId"]
+                    .as_str()
+                    .unwrap_or_default()
+                    .to_string(),
             ),
         ]))
     }
@@ -292,7 +300,12 @@ impl PubSub {
 
 fn decode(message: &Value) -> Result<Vec<u8>, CloudError> {
     base64::engine::general_purpose::STANDARD
-        .decode(message["data"].as_str().or(message.as_str()).unwrap_or_default())
+        .decode(
+            message["data"]
+                .as_str()
+                .or(message.as_str())
+                .unwrap_or_default(),
+        )
         .map_err(|_| invalid("Message data is not valid base64."))
 }
 

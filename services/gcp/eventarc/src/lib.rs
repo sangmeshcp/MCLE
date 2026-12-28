@@ -9,9 +9,9 @@ pub mod gen;
 mod deliver;
 
 use async_trait::async_trait;
+use mcle_cloud_gcp::iam;
 use mcle_cloud_gcp::{ts, EVENTARC_KIND};
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
-use mcle_cloud_gcp::iam;
 use mcle_sdk::crud::CrudTarget;
 use mcle_sdk::{
     CallTarget, CloudAdapter, CloudError, CloudId, Host, InternalCall, OpId, OpInput, OpMeta,
@@ -246,10 +246,10 @@ impl Eventarc {
             _ => "google_api_source",
         };
         if self.generic.engine().get(&ctx.sandbox, ty, &name).is_none() {
-            return Err(CloudError::not_found(format!(
-                "Resource '{name}' was not found"
-            ))
-            .with_code("NOT_FOUND"));
+            return Err(
+                CloudError::not_found(format!("Resource '{name}' was not found"))
+                    .with_code("NOT_FOUND"),
+            );
         }
         iam::serve_policy_op(&self.host, ctx, op, &name, input)
             .unwrap_or_else(|| Err(CloudError::not_implemented("eventarc", op)))

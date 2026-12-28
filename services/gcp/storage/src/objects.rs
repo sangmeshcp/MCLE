@@ -735,8 +735,7 @@ impl Objects {
         if from_xml {
             check_expiry(input, self.clock_now())?;
         }
-        if matches!(op, "objects.get" | "objects.list") && crate::flag(input, "softDeleted")
-        {
+        if matches!(op, "objects.get" | "objects.list") && crate::flag(input, "softDeleted") {
             return self.soft_read(ctx, b, input);
         }
         match op {
@@ -799,7 +798,10 @@ impl Objects {
                                 }
                                 Some(v) => m[f] = v.clone(),
                                 None if replace
-                                    && !matches!(f, "contentType" | "storageClass" | "retention") =>
+                                    && !matches!(
+                                        f,
+                                        "contentType" | "storageClass" | "retention"
+                                    ) =>
                                 {
                                     m.as_object_mut().map(|o| o.remove(f));
                                 }
@@ -871,7 +873,9 @@ impl Objects {
         unlock: bool,
     ) -> Result<(), CloudError> {
         if !b.object_retention {
-            return Err(invalid("The bucket does not have object retention enabled."));
+            return Err(invalid(
+                "The bucket does not have object retention enabled.",
+            ));
         }
         let parse = |v: &Value| {
             v["retainUntilTime"].as_str().and_then(|t| {
@@ -961,7 +965,9 @@ impl Objects {
         let within = |v: &Version| {
             let at = v.meta["softDeleteTime"].as_str().unwrap_or_default();
             body["softDeletedAfterTime"].as_str().is_none_or(|t| at > t)
-                && body["softDeletedBeforeTime"].as_str().is_none_or(|t| at < t)
+                && body["softDeletedBeforeTime"]
+                    .as_str()
+                    .is_none_or(|t| at < t)
         };
         // The newest soft-deleted generation of each name.
         let mut latest = std::collections::BTreeMap::new();

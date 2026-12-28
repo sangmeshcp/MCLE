@@ -39,16 +39,21 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
     });
     // The bus belongs to the host the facade holds, so the facade is held weakly.
     let handler = Arc::downgrade(&facade);
-    mcle_engine_pubsub::relay::on(host, "storage", "gcp:storage:AppendLog", move |ctx, input| {
-        let Some(storage) = handler.upgrade() else {
-            return Ok(());
-        };
-        let text = |k: &str| input[k].as_str().unwrap_or_default();
-        let bucket = storage.object_bucket(ctx, text("bucket"))?;
-        storage
-            .objects
-            .append_line(ctx, bucket, text("object"), text("line"))
-    });
+    mcle_engine_pubsub::relay::on(
+        host,
+        "storage",
+        "gcp:storage:AppendLog",
+        move |ctx, input| {
+            let Some(storage) = handler.upgrade() else {
+                return Ok(());
+            };
+            let text = |k: &str| input[k].as_str().unwrap_or_default();
+            let bucket = storage.object_bucket(ctx, text("bucket"))?;
+            storage
+                .objects
+                .append_line(ctx, bucket, text("object"), text("line"))
+        },
+    );
     facade
 }
 
@@ -421,8 +426,7 @@ impl Storage {
                         name: bucket.clone(),
                         parent: rec.parent.clone(),
                     };
-                    self.engine
-                        .create(sb, extras::SOFT_BUCKET, &target, body)?;
+                    self.engine.create(sb, extras::SOFT_BUCKET, &target, body)?;
                 } else {
                     self.objects.purge_soft(ctx, &ob);
                 }

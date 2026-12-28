@@ -59,9 +59,7 @@ fn listed(input: &OpInput, kind: &str, items: Vec<Value>) -> Value {
 
 impl Storage {
     fn records(&self, ctx: &RequestContext, ty: &str, bucket: &str) -> Vec<CrudRecord> {
-        let mut all = self
-            .engine
-            .list(&ctx.sandbox, ty, &format!("{bucket}/"));
+        let mut all = self.engine.list(&ctx.sandbox, ty, &format!("{bucket}/"));
         all.retain(|r| r.parent == format!("{bucket}/"));
         all.sort_by(|a, b| a.id.cmp(&b.id));
         all
@@ -109,12 +107,21 @@ impl Storage {
         name: &str,
     ) -> Result<CrudRecord, CloudError> {
         self.engine
-            .get(&ctx.sandbox, ty, &format!("{bucket}/{}", folder_name(name)?))
+            .get(
+                &ctx.sandbox,
+                ty,
+                &format!("{bucket}/{}", folder_name(name)?),
+            )
             .ok_or_else(|| not_found(format!("The folder {name} does not exist.")))
     }
 
     /// Whether anything, object or folder, lies under `prefix`.
-    fn occupied(&self, ctx: &RequestContext, bucket: &str, prefix: &str) -> Result<bool, CloudError> {
+    fn occupied(
+        &self,
+        ctx: &RequestContext,
+        bucket: &str,
+        prefix: &str,
+    ) -> Result<bool, CloudError> {
         let b = self.object_bucket(ctx, bucket)?;
         Ok(self
             .objects
@@ -225,7 +232,8 @@ impl Storage {
                     return Err(conflict("The managed folder is not empty."));
                 }
                 self.engine.delete(sb, MANAGED, &record.id);
-                let resource = format!("projects/_/buckets/{bucket}/managedFolders/{}", record.name);
+                let resource =
+                    format!("projects/_/buckets/{bucket}/managedFolders/{}", record.name);
                 iam::set_policy(&self.host, sb, &resource, json!({}))?;
                 return Ok(OpOutput::empty(204));
             }
@@ -234,7 +242,8 @@ impl Storage {
             | "managedFolders.testIamPermissions" => {
                 let name = input.param("managedFolder").unwrap_or_default();
                 let record = self.folder(ctx, MANAGED, &bucket, name)?;
-                let resource = format!("projects/_/buckets/{bucket}/managedFolders/{}", record.name);
+                let resource =
+                    format!("projects/_/buckets/{bucket}/managedFolders/{}", record.name);
                 if op.ends_with("testIamPermissions") {
                     let held: Vec<&str> = input
                         .query
@@ -242,8 +251,14 @@ impl Storage {
                         .filter(|(k, p)| {
                             k == "permissions"
                                 && (!iam::modelled(&self.host, sb)
-                                    || !iam::granted(&self.host, sb, &ctx.principal.id, &resource, p)
-                                        .is_empty())
+                                    || !iam::granted(
+                                        &self.host,
+                                        sb,
+                                        &ctx.principal.id,
+                                        &resource,
+                                        p,
+                                    )
+                                    .is_empty())
                         })
                         .map(|(_, v)| v.as_str())
                         .collect();
@@ -463,10 +478,7 @@ impl Storage {
                     .query("serviceAccountEmail")
                     .filter(|e| e.contains('@'))
                     .ok_or_else(|| invalid("Required parameter: serviceAccountEmail"))?;
-                let access = format!(
-                    "GOOG1E{}",
-                    self.host.ids.alnum(55).to_ascii_uppercase()
-                );
+                let access = format!("GOOG1E{}", self.host.ids.alnum(55).to_ascii_uppercase());
                 let secret = self.host.ids.alnum(40);
                 let now = self.now();
                 let metadata = json!({
@@ -486,10 +498,8 @@ impl Storage {
                     name: access.clone(),
                     parent: parent.clone(),
                 };
-                self.engine
-                    .create(sb, HMAC, &target, metadata.clone())?;
-                identity::hmac_keys(&self.host)
-                    .put(&Default::default(), &access, &json!(email))?;
+                self.engine.create(sb, HMAC, &target, metadata.clone())?;
+                identity::hmac_keys(&self.host).put(&Default::default(), &access, &json!(email))?;
                 json!({"kind": "storage#hmacKey", "secret": secret, "metadata": metadata})
             }
             "projects.hmacKeys.get" => find()?.body,

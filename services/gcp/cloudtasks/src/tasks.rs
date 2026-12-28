@@ -137,7 +137,9 @@ impl Tasks {
     /// in nothing for one chosen here.
     fn buffer(&self, sb: &SandboxId, name: &str, input: &OpInput) -> Result<Value, CloudError> {
         let (queue, id) = name.split_once("/task/").unwrap_or((name, ""));
-        let record = self.queue_record(sb, queue).ok_or_else(|| not_found(queue))?;
+        let record = self
+            .queue_record(sb, queue)
+            .ok_or_else(|| not_found(queue))?;
         let target = &record["httpTarget"];
         if !target.is_object() {
             return Err(invalid("BufferTask needs a queue with an HTTP target.")

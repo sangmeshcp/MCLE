@@ -57,12 +57,15 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
     });
     // The bus belongs to the host the facade holds, so the facade is held weakly.
     let handler = Arc::downgrade(&facade);
-    mcle_engine_pubsub::relay::on(host, "bigquery", "gcp:bigquery:InsertLog", move |ctx, input| {
-        match handler.upgrade() {
+    mcle_engine_pubsub::relay::on(
+        host,
+        "bigquery",
+        "gcp:bigquery:InsertLog",
+        move |ctx, input| match handler.upgrade() {
             Some(bigquery) => bigquery.insert_log(ctx, input),
             None => Ok(()),
-        }
-    });
+        },
+    );
     facade
 }
 
@@ -102,11 +105,7 @@ fn log_schema() -> Value {
 impl BigQuery {
     /// An entry a log sink exports: the table appears in the dataset at the first, and the row
     /// reaches it when a BigQuery emulator runs.
-    fn insert_log(
-        self: &Arc<Self>,
-        ctx: &RequestContext,
-        input: &Value,
-    ) -> Result<(), CloudError> {
+    fn insert_log(self: &Arc<Self>, ctx: &RequestContext, input: &Value) -> Result<(), CloudError> {
         let dataset = input["dataset"].as_str().unwrap_or_default();
         let table = input["table"].as_str().unwrap_or_default();
         let Some((project, ds)) = dataset
@@ -158,7 +157,9 @@ impl BigQuery {
         let (bigquery, ctx) = (self.clone(), ctx.clone());
         runtime.spawn(async move {
             // Without an emulator there is nowhere to keep rows.
-            let _ = bigquery.query_op(&ctx, "tabledata.insertAll", &insert).await;
+            let _ = bigquery
+                .query_op(&ctx, "tabledata.insertAll", &insert)
+                .await;
         });
         Ok(())
     }

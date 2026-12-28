@@ -6,6 +6,7 @@ tier = "T0"
 engines = ["crud", "registry"]
 owners = ["@mcle/gcp"]
 facade = "custom"
+known_gaps = ["Cleanup policies and rules are stored: nothing is cleaned up and downloads are not refused by a rule; files, attachments, language package listings and project settings are not implemented"]
 
 [service.api]
 source = "googleapis/google-api-go-client@630c9a7a1cf641faa51c4fc59c4117752d54ef04 (artifactregistry/v1)"

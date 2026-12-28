@@ -16,7 +16,11 @@ fn invalid(msg: impl Into<String>) -> CloudError {
 }
 
 fn missing(what: &str) -> CloudError {
-    error(ErrorKind::NotFound, "notFound", format!("{what} does not exist."))
+    error(
+        ErrorKind::NotFound,
+        "notFound",
+        format!("{what} does not exist."),
+    )
 }
 
 /// The record without the contents it keeps for restores.
@@ -225,7 +229,10 @@ impl Sql {
                 if op.ends_with("getBackup") {
                     return Ok(shown(record.body));
                 }
-                let instance = record.body["instance"].as_str().unwrap_or_default().to_string();
+                let instance = record.body["instance"]
+                    .as_str()
+                    .unwrap_or_default()
+                    .to_string();
                 if op.ends_with("deleteBackup") {
                     self.engine.delete(sb, BACKUP, &id);
                     return self.operation(ctx, &scoped, "DELETE_BACKUP", &instance);

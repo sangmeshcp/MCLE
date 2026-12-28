@@ -664,9 +664,9 @@ impl Proto {
             "uint64" | "fixed64" => integer(0, u64::MAX.into()),
             "bool" => v.is_boolean(),
             "string" => v.is_string(),
-            "bytes" => v.as_str().is_some_and(|s| {
-                base64::engine::general_purpose::STANDARD.decode(s).is_ok()
-            }),
+            "bytes" => v
+                .as_str()
+                .is_some_and(|s| base64::engine::general_purpose::STANDARD.decode(s).is_ok()),
             _ => match self.enums.get(ty) {
                 Some(values) => match v.as_str() {
                     Some(s) => values.iter().any(|x| x.0 == s),
@@ -816,7 +816,9 @@ mod tests {
                 {"name":"n","type":["null","long"]},{"name":"l","type":{"type":"array","items":"int"}}]}"#,
         )
         .unwrap();
-        assert!(d.check("JSON", br#"{"a":"x","n":{"long":3},"l":[1]}"#).is_ok());
+        assert!(d
+            .check("JSON", br#"{"a":"x","n":{"long":3},"l":[1]}"#)
+            .is_ok());
         assert!(d.check("JSON", br#"{"a":1,"n":null,"l":[]}"#).is_err());
         assert!(d.check("BINARY", &[2, b'x', 2, 6, 2, 2, 0]).is_ok());
         assert!(d.check("BINARY", &[2, b'x', 4]).is_err());
@@ -831,10 +833,15 @@ mod tests {
         )
         .unwrap();
         assert!(d
-            .check("JSON", br#"{"name":"x","n":[1],"in":{"ok":true},"m":{"a":"2"}}"#)
+            .check(
+                "JSON",
+                br#"{"name":"x","n":[1],"in":{"ok":true},"m":{"a":"2"}}"#
+            )
             .is_ok());
         assert!(d.check("JSON", br#"{"nope":1}"#).is_err());
-        let data = [10, 1, b'x', 18, 2, 1, 2, 26, 2, 8, 1, 34, 5, 10, 1, b'a', 16, 2];
+        let data = [
+            10, 1, b'x', 18, 2, 1, 2, 26, 2, 8, 1, 34, 5, 10, 1, b'a', 16, 2,
+        ];
         assert!(d.check("BINARY", &data).is_ok());
         assert!(d.check("BINARY", &[8, 1]).is_err());
         assert!(parse("PROTOCOL_BUFFER", "message A {} message B {}").is_err());
