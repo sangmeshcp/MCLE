@@ -77,3 +77,7 @@ level = "L2"
 [ops.ListContainerInstanceShapes]
 custom = true
 level = "L2"
+
+[ops.ListWorkRequests]
+custom = true
+level = "L2"

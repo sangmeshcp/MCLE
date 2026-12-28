@@ -26,15 +26,16 @@ pub mod op {
     pub const LIST_CONTAINER_INSTANCE_SHAPES: OpId = OpId(6);
     pub const LIST_CONTAINER_INSTANCES: OpId = OpId(7);
     pub const LIST_CONTAINERS: OpId = OpId(8);
-    pub const RESTART_CONTAINER_INSTANCE: OpId = OpId(9);
-    pub const RETRIEVE_LOGS: OpId = OpId(10);
-    pub const START_CONTAINER_INSTANCE: OpId = OpId(11);
-    pub const STOP_CONTAINER_INSTANCE: OpId = OpId(12);
-    pub const UPDATE_CONTAINER: OpId = OpId(13);
-    pub const UPDATE_CONTAINER_INSTANCE: OpId = OpId(14);
+    pub const LIST_WORK_REQUESTS: OpId = OpId(9);
+    pub const RESTART_CONTAINER_INSTANCE: OpId = OpId(10);
+    pub const RETRIEVE_LOGS: OpId = OpId(11);
+    pub const START_CONTAINER_INSTANCE: OpId = OpId(12);
+    pub const STOP_CONTAINER_INSTANCE: OpId = OpId(13);
+    pub const UPDATE_CONTAINER: OpId = OpId(14);
+    pub const UPDATE_CONTAINER_INSTANCE: OpId = OpId(15);
 }
 
-pub static OPS: [OpMeta; 15] = [
+pub static OPS: [OpMeta; 16] = [
     OpMeta {
         name: "ChangeContainerInstanceCompartment",
         iam_action: IamAction("COMPUTE_CONTAINER_INSTANCE_UPDATE"),
@@ -134,6 +135,18 @@ pub static OPS: [OpMeta; 15] = [
     OpMeta {
         name: "ListContainers",
         iam_action: IamAction("COMPUTE_CONTAINER_INSPECT"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "ListWorkRequests",
+        iam_action: IamAction("COMPUTE_CONTAINER_INSTANCE_WORK_REQUEST_READ"),
         resource: ResourceExtractor::Scope,
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -296,8 +309,8 @@ pub static ROUTES: RouteTable = RouteTable {
         Route {
             op: OpId(9),
             matcher: RouteMatch::Rest {
-                method: "POST",
-                path: "/20210415/containerInstances/{containerInstanceId}/actions/restart",
+                method: "GET",
+                path: "/20210415/workRequests",
                 query: &[],
             },
         },
@@ -305,7 +318,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(10),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/20210415/containers/{containerId}/actions/retrieveLogs",
+                path: "/20210415/containerInstances/{containerInstanceId}/actions/restart",
                 query: &[],
             },
         },
@@ -313,7 +326,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(11),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/20210415/containerInstances/{containerInstanceId}/actions/start",
+                path: "/20210415/containers/{containerId}/actions/retrieveLogs",
                 query: &[],
             },
         },
@@ -321,12 +334,20 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(12),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/20210415/containerInstances/{containerInstanceId}/actions/stop",
+                path: "/20210415/containerInstances/{containerInstanceId}/actions/start",
                 query: &[],
             },
         },
         Route {
             op: OpId(13),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/20210415/containerInstances/{containerInstanceId}/actions/stop",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(14),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/20210415/containers/{containerId}",
@@ -334,7 +355,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(14),
+            op: OpId(15),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/20210415/containerInstances/{containerInstanceId}",

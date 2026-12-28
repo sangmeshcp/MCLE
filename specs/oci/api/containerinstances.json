@@ -87,6 +87,12 @@
     "operationId": "ListContainerInstanceShapes",
     "x-mcle-iam-action": "COMPUTE_CONTAINER_INSTANCE_INSPECT"
    }
+  },
+  "/20210415/workRequests": {
+   "get": {
+    "operationId": "ListWorkRequests",
+    "x-mcle-iam-action": "COMPUTE_CONTAINER_INSTANCE_WORK_REQUEST_READ"
+   }
   }
  }
 }

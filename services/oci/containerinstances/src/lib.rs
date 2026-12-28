@@ -317,6 +317,12 @@ impl ContainerInstances {
                 {"name": "CI.Standard.E4.Flex", "processorDescription": "AMD EPYC"},
                 {"name": "CI.Standard.A1.Flex", "processorDescription": "Ampere Altra"},
             ]}))),
+            "ListWorkRequests" => match input.query("compartmentId") {
+                Some(c) => Ok(OpOutput::json(
+                    json!({"items": self.ocids.work_requests(ctx, Some(c))}),
+                )),
+                None => Err(ocid::invalid("compartmentId is required")),
+            },
             "ListContainers" => {
                 let items: Vec<Value> = self
                     .ocids

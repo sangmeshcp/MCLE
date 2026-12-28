@@ -1,5 +1,5 @@
 # verifies(L2): oci/containerinstances: CreateContainerInstance, ListContainerInstances, GetContainerInstance, UpdateContainerInstance, DeleteContainerInstance
-# verifies(L2): oci/containerinstances: UpdateContainer, ChangeContainerInstanceCompartment
+# verifies(L2): oci/containerinstances: ListWorkRequests, UpdateContainer, ChangeContainerInstanceCompartment
 # verifies(L2): oci/containerinstances: StartContainerInstance, StopContainerInstance, RestartContainerInstance, ListContainers, GetContainer, RetrieveLogs, GetWorkRequest
 """OCI Container Instances over the stand-in container CLI."""
 import oci
@@ -61,6 +61,7 @@ def test_instances_run_stop_start_and_keep_logs(mcle, tmp_path):
     m = oci.container_instances.models
     c.update_container(cid, m.UpdateContainerDetails(display_name="side"))
     assert c.get_container(cid).data.display_name == "side"
+    assert c.list_work_requests(TENANCY).data.items
     moved = "ocid1.compartment.oc1..moved"
     c.change_container_instance_compartment(ci, m.ChangeContainerInstanceCompartmentDetails(compartment_id=moved))
     assert c.get_container_instance(ci).data.compartment_id == moved

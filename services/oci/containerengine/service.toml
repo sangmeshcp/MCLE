@@ -69,3 +69,59 @@ custom = true
 
 [ops.UpdateNodePool]
 custom = true
+
+[ops.ListAddonOptions]
+custom = true
+level = "L2"
+
+[ops.InstallAddon]
+custom = true
+level = "L2"
+
+[ops.ListAddons]
+custom = true
+level = "L2"
+
+[ops.GetAddon]
+custom = true
+level = "L2"
+
+[ops.UpdateAddon]
+custom = true
+level = "L2"
+
+[ops.DisableAddon]
+custom = true
+level = "L2"
+
+[ops.CreateVirtualNodePool]
+custom = true
+level = "L2"
+
+[ops.ListVirtualNodePools]
+custom = true
+level = "L2"
+
+[ops.GetVirtualNodePool]
+custom = true
+level = "L2"
+
+[ops.UpdateVirtualNodePool]
+custom = true
+level = "L2"
+
+[ops.DeleteVirtualNodePool]
+custom = true
+level = "L2"
+
+[ops.ListVirtualNodes]
+custom = true
+level = "L2"
+
+[ops.DeleteNode]
+custom = true
+level = "L2"
+
+[ops.ListWorkRequests]
+custom = true
+level = "L2"
