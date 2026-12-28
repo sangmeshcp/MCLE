@@ -102,6 +102,33 @@ pub struct Backup {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct BackupAutomaticAndOnDemand {
+    #[serde(rename = "properties", skip_serializing_if = "Option::is_none")]
+    pub properties: Option<Box<BackupAutomaticAndOnDemandProperties>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BackupAutomaticAndOnDemandList {
+    #[serde(rename = "nextLink", skip_serializing_if = "Option::is_none")]
+    pub next_link: Option<String>,
+    #[serde(rename = "value", skip_serializing_if = "Option::is_none")]
+    pub value: Option<Vec<BackupAutomaticAndOnDemand>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BackupAutomaticAndOnDemandProperties {
+    #[serde(rename = "backupType", skip_serializing_if = "Option::is_none")]
+    pub backup_type: Option<Box<BackupType>>,
+    #[serde(rename = "completedTime", skip_serializing_if = "Option::is_none")]
+    pub completed_time: Option<String>,
+    #[serde(rename = "source", skip_serializing_if = "Option::is_none")]
+    pub source: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct BackupForPatch {
     #[serde(
         rename = "backupRetentionDays",
@@ -118,6 +145,8 @@ pub struct BackupForPatch {
     #[serde(rename = "immutableBackup", skip_serializing_if = "Option::is_none")]
     pub immutable_backup: Option<Box<ImmutableBackup>>,
 }
+
+pub type BackupType = String;
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -642,4 +671,40 @@ pub struct UserIdentity {
     pub client_id: Option<String>,
     #[serde(rename = "principalId", skip_serializing_if = "Option::is_none")]
     pub principal_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualEndpoint {
+    #[serde(rename = "properties", skip_serializing_if = "Option::is_none")]
+    pub properties: Option<Box<VirtualEndpointResourceProperties>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualEndpointResourceForPatch {
+    #[serde(rename = "properties", skip_serializing_if = "Option::is_none")]
+    pub properties: Option<Box<VirtualEndpointResourceProperties>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualEndpointResourceProperties {
+    #[serde(rename = "endpointType", skip_serializing_if = "Option::is_none")]
+    pub endpoint_type: Option<Box<VirtualEndpointType>>,
+    #[serde(rename = "members", skip_serializing_if = "Option::is_none")]
+    pub members: Option<Vec<String>>,
+    #[serde(rename = "virtualEndpoints", skip_serializing_if = "Option::is_none")]
+    pub virtual_endpoints: Option<Vec<String>>,
+}
+
+pub type VirtualEndpointType = String;
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualEndpointsList {
+    #[serde(rename = "nextLink", skip_serializing_if = "Option::is_none")]
+    pub next_link: Option<String>,
+    #[serde(rename = "value", skip_serializing_if = "Option::is_none")]
+    pub value: Option<Vec<VirtualEndpoint>>,
 }

@@ -207,6 +207,11 @@ impl ServiceFacade for PostgreSql {
                 return Ok(OpOutput::empty(204));
             }
         }
+        let mut input = input;
+        // An on-demand backup is asked for with no body.
+        if binding.resource == "backup" && input.body.is_null() {
+            input.body = json!({});
+        }
         let mut out = self.generic.serve(ctx, meta, input).await?;
         match (binding.resource, binding.verb) {
             ("administrator", CrudVerb::Upsert) => {
