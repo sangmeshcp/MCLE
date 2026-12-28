@@ -77,6 +77,34 @@
      "flatPath": "?mcle.functionHost",
      "path": "",
      "description": "Calls the service addressed by the request host."
+    },
+    "head": {
+     "id": "run.invoke.head",
+     "httpMethod": "HEAD",
+     "flatPath": "{path+}?mcle.functionHost",
+     "path": "{+path}",
+     "description": "Calls the service addressed by the request host."
+    },
+    "headRoot": {
+     "id": "run.invoke.headRoot",
+     "httpMethod": "HEAD",
+     "flatPath": "?mcle.functionHost",
+     "path": "",
+     "description": "Calls the service addressed by the request host."
+    },
+    "options": {
+     "id": "run.invoke.options",
+     "httpMethod": "OPTIONS",
+     "flatPath": "{path+}?mcle.functionHost",
+     "path": "{+path}",
+     "description": "Calls the service addressed by the request host."
+    },
+    "optionsRoot": {
+     "id": "run.invoke.optionsRoot",
+     "httpMethod": "OPTIONS",
+     "flatPath": "?mcle.functionHost",
+     "path": "",
+     "description": "Calls the service addressed by the request host."
     }
    }
   }

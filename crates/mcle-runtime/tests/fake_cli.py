@@ -263,7 +263,7 @@ def serve(port, handle_request=None):
             self.end_headers()
             self.wfile.write(out)
 
-        do_GET = do_POST = do_PUT = do_DELETE = do_PATCH = answer
+        do_GET = do_POST = do_PUT = do_DELETE = do_PATCH = do_HEAD = do_OPTIONS = answer
 
         def log_message(self, fmt, *args):
             print(fmt % args, flush=True)

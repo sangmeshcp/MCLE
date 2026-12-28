@@ -195,3 +195,31 @@ resource = "template:hosts/{host}"
 custom = true
 level = "L2"
 plane = "data"
+
+[ops."invoke.head"]
+iam_action = "run.routes.invoke"
+resource = "template:hosts/{host}"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops."invoke.headRoot"]
+iam_action = "run.routes.invoke"
+resource = "template:hosts/{host}"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops."invoke.options"]
+iam_action = "run.routes.invoke"
+resource = "template:hosts/{host}"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops."invoke.optionsRoot"]
+iam_action = "run.routes.invoke"
+resource = "template:hosts/{host}"
+custom = true
+level = "L2"
+plane = "data"

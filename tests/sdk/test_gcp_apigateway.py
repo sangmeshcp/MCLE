@@ -5,6 +5,7 @@
 # verifies(L2): gcp/apigateway: projects.locations.apis.configs.getIamPolicy, projects.locations.apis.configs.setIamPolicy, projects.locations.apis.configs.testIamPermissions
 # verifies(L2): gcp/apigateway: projects.locations.gateways.getIamPolicy, projects.locations.gateways.setIamPolicy, projects.locations.gateways.testIamPermissions
 # verifies(L2): gcp/apigateway: invoke.get, invoke.post, invoke.put, invoke.patch, invoke.delete, invoke.getRoot, invoke.postRoot, invoke.putRoot, invoke.patchRoot, invoke.deleteRoot, invoke.head, invoke.headRoot, invoke.options, invoke.optionsRoot
+# verifies(L2): gcp/cloudfunctions: invoke.head, invoke.headRoot, invoke.options, invoke.optionsRoot
 # verifies(L2): gcp/apikeys: projects.locations.keys.create, projects.locations.keys.get, projects.locations.keys.list, projects.locations.keys.patch, projects.locations.keys.delete, projects.locations.keys.getKeyString, keys.lookupKey
 """API Gateway and API Keys through the official discovery client; no dedicated client is a test
 requirement."""
@@ -143,6 +144,7 @@ def test_control_plane_and_routing(mcle, upstream):
     for method in ("HEAD", "OPTIONS"):
         assert call(mcle, host, "/", method).status_code == 200
         assert call(mcle, host, "/items/7", method).status_code == 200
+        assert call(mcle, url.removeprefix("https://"), "/x", method).status_code == 200
     assert call(mcle, host, "/local?a=1").json() == {"path": "/base/local?a=1"}
     assert call(mcle, host, "/nope").status_code == 404
     assert call(mcle, host, "/local", "POST").status_code == 405

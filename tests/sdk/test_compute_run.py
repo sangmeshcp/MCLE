@@ -3,6 +3,7 @@
 # verifies(L2): gcp/run: projects.locations.jobs.executions.get, projects.locations.jobs.executions.list, projects.locations.jobs.executions.cancel, projects.locations.jobs.executions.delete
 # verifies(L2): gcp/run: projects.locations.jobs.getIamPolicy, projects.locations.jobs.setIamPolicy, projects.locations.jobs.testIamPermissions
 # verifies(L2): gcp/run: invoke.get, invoke.getRoot, invoke.post, invoke.postRoot, invoke.put, invoke.putRoot, invoke.patch, invoke.patchRoot, invoke.delete, invoke.deleteRoot
+# verifies(L2): gcp/run: invoke.head, invoke.headRoot, invoke.options, invoke.optionsRoot
 """Cloud Run services and jobs over the stand-in container CLI."""
 import json
 import urllib.parse
@@ -61,6 +62,9 @@ def test_a_service_answers_on_its_own_url(mcle):
     assert got["env"]["GREETING"] == "hi there" and got["env"]["K_SERVICE"] == "web"
     assert got["env"]["PORT"] == str(port) and got["env"]["K_REVISION"].startswith("web-")
     for method in ("GET", "PUT", "PATCH", "DELETE"):
+        for path in ("/", "/x"):
+            assert fetch(mcle.url, host, path, method)[0] == 200, (method, path)
+    for method in ("HEAD", "OPTIONS"):
         for path in ("/", "/x"):
             assert fetch(mcle.url, host, path, method)[0] == 200, (method, path)
     [run] = mcle.commands("run ")
