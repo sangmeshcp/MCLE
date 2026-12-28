@@ -12,6 +12,8 @@ only partly emulates. CI runs all of them.
 | Oracle Cloud | Queue → Functions → Object Storage | [oci/python](oci/python) | — | — |
 | IBM Cloud | Object Storage → Code Engine function → Object Storage | [ibm/python](ibm/python) | — | — |
 
+[external-plugin](external-plugin) is a service built outside MCLE's workspace and added to it.
+
 ## Run one
 
 ```sh

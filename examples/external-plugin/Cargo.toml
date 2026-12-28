@@ -1,0 +1,36 @@
+# A service that lives outside MCLE's workspace (docs/decisions/0083). In a repository of your own,
+# replace each `path` with `git = "https://github.com/sangmeshcp/MCLE", tag = "<release>"`.
+[package]
+name = "acme-notes"
+description = "Example of an MCLE service built out of tree."
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+rust-version = "1.90"
+publish = false
+
+[workspace]
+
+[dependencies]
+# All that a service needs.
+mcle-sdk = { path = "../../crates/mcle-sdk" }
+async-trait = "0.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# What the program that serves it needs as well.
+mcle-bundle = { path = "../../crates/mcle-bundle", default-features = false, features = ["all-aws"] }
+mcle-core = { path = "../../crates/mcle-core" }
+mcle-gateway = { path = "../../crates/mcle-gateway" }
+tokio = { version = "1", features = ["full"] }
+
+[dev-dependencies]
+mcle-testkit = { path = "../../crates/mcle-testkit" }
+
+# RSA key generation is unusably slow unoptimised.
+[profile.dev.package.rsa]
+opt-level = 3
+[profile.dev.package.crypto-bigint]
+opt-level = 3
+[profile.dev.package.crypto-primes]
+opt-level = 3

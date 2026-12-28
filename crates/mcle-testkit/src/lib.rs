@@ -60,22 +60,30 @@ impl TestServer {
         .await
     }
 
-    pub async fn start_with<F>(mut opts: CoreOptions, cfg: GatewayConfig, build: F) -> Self
+    pub async fn start_with<F>(opts: CoreOptions, cfg: GatewayConfig, build: F) -> Self
     where
         F: FnOnce(&Host) -> (Build, Vec<Arc<dyn CloudAdapter>>),
     {
-        opts.config.public_base_url = "http://127.0.0.1:0".into();
-        let host = mcle_core::build_host(&opts).expect("host");
-        let (services, adapters) = build(&host);
-        let gw = Gateway::new(
-            host,
+        Self::start_plugins(opts, cfg, |host| {
+            let (services, adapters) = build(host);
             Plugins {
                 adapters,
                 services,
                 ..Default::default()
-            },
-            cfg,
-        );
+            }
+        })
+        .await
+    }
+
+    /// Like [`TestServer::start_with`], with every kind of plugin, IAM evaluators included.
+    pub async fn start_plugins<F>(mut opts: CoreOptions, cfg: GatewayConfig, build: F) -> Self
+    where
+        F: FnOnce(&Host) -> Plugins,
+    {
+        opts.config.public_base_url = "http://127.0.0.1:0".into();
+        let host = mcle_core::build_host(&opts).expect("host");
+        let plugins = build(&host);
+        let gw = Gateway::new(host, plugins, cfg);
         let running = gw.serve(([127, 0, 0, 1], 0).into()).await.expect("bind");
         TestServer {
             base: format!("http://127.0.0.1:{}", running.addr.port()),
