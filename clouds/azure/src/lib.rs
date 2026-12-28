@@ -2,9 +2,11 @@
 
 pub mod abac;
 pub mod apps;
+mod builtin_roles;
 pub mod dns;
 pub mod global_names;
 pub mod monitor;
+pub mod principal_ids;
 pub mod rbac;
 pub mod sas;
 pub mod shaper;
@@ -140,6 +142,33 @@ pub fn data_plane(head: &RequestHead) -> Option<&'static str> {
         .or(dotted_version.then_some("vault"))
 }
 
+/// Whether a request addresses a resource provider at tenant scope (`/providers/Microsoft.X/…`).
+/// A blob client reaching a container `providers` through a plain host sends `x-ms-version`
+/// and no `api-version`.
+fn tenant_arm(head: &RequestHead, path: &str) -> bool {
+    let mut segments = path.trim_start_matches('/').split('/');
+    let providers = segments
+        .next()
+        .is_some_and(|s| s.eq_ignore_ascii_case("providers"));
+    if !providers
+        || segments.next().is_some_and(|namespace| {
+            !namespace.is_empty()
+                && !namespace
+                    .get(..10)
+                    .is_some_and(|m| m.eq_ignore_ascii_case("microsoft."))
+        })
+    {
+        return false;
+    }
+    let host = match head.host.is_empty() {
+        true => head.header("host").unwrap_or_default(),
+        false => &head.host,
+    };
+    host.to_ascii_lowercase().starts_with("management.")
+        || (head.header("x-ms-version").is_none()
+            && head.query.split('&').any(|p| p.starts_with("api-version=")))
+}
+
 /// The principal kind of a request that carries an account key instead of a token.
 pub(crate) const API_KEY: &str = "apiKey";
 /// The principal kind of a request the service answers without RBAC because it carries no
@@ -191,6 +220,7 @@ static RULES: &[DetectionRule] = &[
     // Terraform deletes what a template deployment made by joining an id to a trailing `/`.
     DetectionRule::PathPrefix("//subscriptions/"),
     DetectionRule::PathPrefix("/providers/Microsoft."),
+    DetectionRule::PathPrefix("//providers/Microsoft."),
     DetectionRule::PathPrefix("/tenants"),
     DetectionRule::PathPrefix("/emails"),
     DetectionRule::PathPrefix("/v2.1/track"),
@@ -332,9 +362,10 @@ impl CloudAdapter for AzureAdapter {
         // Data-plane clients join a base URI ending in `/` with a path starting with one.
         let extra = head.path.len() - head.path.trim_start_matches('/').len();
         let plane = data_plane(head);
+        let path = &head.path[extra.saturating_sub(1)..];
         RouteRequest {
             method: &head.method,
-            path: &head.path[extra.saturating_sub(1)..],
+            path,
             query_keys: if plane.is_some() {
                 route_keys(head)
             } else {
@@ -342,7 +373,9 @@ impl CloudAdapter for AzureAdapter {
             },
             target: None,
             action: None,
-            service_hint: plane,
+            // Control-plane services have no signing name, so `""` keeps a tenant-scope ARM
+            // path from a data plane's catch-all routes (a blob in a container `providers`).
+            service_hint: plane.or_else(|| tenant_arm(head, path).then_some("")),
         }
     }
 
@@ -634,6 +667,30 @@ mod tests {
         let p = a.principal(&head);
         assert_eq!(p.id, "o-1");
         assert_eq!(p.account.as_deref(), Some(DEFAULT_TENANT));
+    }
+
+    #[test]
+    fn tenant_scope_arm_paths_are_not_data_plane_paths() {
+        let head = |host: &str, query: &str, blob: bool| RequestHead {
+            query: query.into(),
+            headers: [("host".into(), host.into())]
+                .into_iter()
+                .chain(blob.then(|| ("x-ms-version".into(), "2025-01-05".into())))
+                .collect(),
+            ..Default::default()
+        };
+        let path = "/providers/Microsoft.Authorization/roleDefinitions";
+        assert!(tenant_arm(&head("management.azure.com", "", false), path));
+        assert!(tenant_arm(
+            &head("localhost:4700", "api-version=2022-04-01", false),
+            path
+        ));
+        assert!(!tenant_arm(&head("localhost:4700", "", true), path));
+        assert!(!tenant_arm(&head("localhost:4700", "", false), path));
+        assert!(!tenant_arm(
+            &head("management.azure.com", "", false),
+            "/providers/photo.png"
+        ));
     }
 
     #[test]

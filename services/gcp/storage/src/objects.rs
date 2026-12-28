@@ -1,6 +1,7 @@
 //! Cloud Storage objects on the shared object engine. Version ids are generations, and the
 //! engine's ETag is the generation, so `ifGenerationMatch` is an atomic conditional write.
 
+use crate::acl;
 use crate::guard;
 use base64::Engine as _;
 use mcle_cloud_gcp::{hash, ts, uploads, xml};
@@ -271,6 +272,9 @@ pub struct Bucket {
     pub retention_seconds: Option<i64>,
     pub default_event_based_hold: bool,
     pub object_retention: bool,
+    pub uniform: bool,
+    pub project_number: String,
+    pub default_object_acl: Vec<Value>,
 }
 
 impl Bucket {
@@ -564,10 +568,144 @@ impl Objects {
             o.insert("retentionExpirationTime".into(), json!(ts(until)));
         }
         o.remove("retentionStartTime");
+        o.remove("acl");
+        o.remove("owner");
         if let Some(t) = deleted {
             o.insert("timeDeleted".into(), json!(ts(t)));
         }
         Value::Object(o)
+    }
+
+    /// The ACL of `v`; objects written before ACLs were kept have the bucket's default.
+    fn acl_of(b: &Bucket, v: &Version) -> Vec<Value> {
+        v.meta["acl"]
+            .as_array()
+            .cloned()
+            .unwrap_or_else(|| b.default_object_acl.clone())
+    }
+
+    fn acl_resource(
+        &self,
+        ctx: &RequestContext,
+        b: &Bucket,
+        name: &str,
+        v: &Version,
+        e: &Value,
+    ) -> Value {
+        let entity = e["entity"].as_str().unwrap_or_default();
+        let on = json!({
+            "id": format!("{}/{name}/{}/{entity}", b.name, v.id),
+            "selfLink": format!(
+                "{}/storage/v1/b/{}/o/{}/acl/{}",
+                ctx.public_base_url, b.name, urlencode(name), urlencode(entity)
+            ),
+            "bucket": b.name,
+            "object": name,
+            "generation": v.id,
+        });
+        acl::resource(e, on.as_object().unwrap_or(&Map::new()))
+    }
+
+    /// Adds `acl` and `owner` of a full projection.
+    fn add_acl(&self, ctx: &RequestContext, b: &Bucket, name: &str, v: &Version, res: &mut Value) {
+        if b.uniform {
+            return;
+        }
+        let list: Vec<Value> = Self::acl_of(b, v)
+            .iter()
+            .map(|e| self.acl_resource(ctx, b, name, v, e))
+            .collect();
+        res["acl"] = json!(list);
+        if let Some(owner) = v.meta.get("owner") {
+            res["owner"] = owner.clone();
+        }
+    }
+
+    /// `objectAccessControls.*`.
+    pub(crate) fn access_controls(
+        &self,
+        ctx: &RequestContext,
+        op: &str,
+        b: &Bucket,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        self.adopt_legacy(ctx, b);
+        let verb = op.rsplit('.').next().unwrap_or_default();
+        acl::refuse_uniform(
+            b.uniform,
+            match verb {
+                "get" | "list" => "get",
+                "insert" => "insert",
+                "delete" => "delete",
+                _ => "update",
+            },
+        )?;
+        let name = input.param("object").unwrap_or_default();
+        let gen = input.query("generation").filter(|g| !g.is_empty());
+        let v = self.version(ctx, b, name, gen)?;
+        let mut list = Self::acl_of(b, &v);
+        let entity = input.param("entity").map(acl::entity).transpose()?;
+        let at = |list: &[Value]| {
+            list.iter()
+                .position(|e| e["entity"].as_str() == entity.as_deref())
+        };
+        let owner = v.meta.pointer("/owner/entity").and_then(Value::as_str);
+        let changed = match verb {
+            "list" => {
+                let items: Vec<Value> = list
+                    .iter()
+                    .map(|e| self.acl_resource(ctx, b, name, &v, e))
+                    .collect();
+                return Ok(OpOutput::json(
+                    json!({"kind": "storage#objectAccessControls", "items": items}),
+                ));
+            }
+            "get" => {
+                let e = &list[at(&list).ok_or_else(acl::not_found)?];
+                return Ok(OpOutput::json(self.acl_resource(ctx, b, name, &v, e)));
+            }
+            "insert" => {
+                let new = acl::entry(&input.body)?;
+                acl::put(&mut list, new.clone());
+                Some(new)
+            }
+            "patch" | "update" => {
+                let i = at(&list).ok_or_else(acl::not_found)?;
+                let mut new = list[i].clone();
+                if let Some(role) = input.body.get("role").filter(|r| !r.is_null()) {
+                    new["role"] = role.clone();
+                }
+                let new = acl::entry(&new)?;
+                list[i] = new.clone();
+                Some(new)
+            }
+            _ => {
+                list.remove(at(&list).ok_or_else(acl::not_found)?);
+                None
+            }
+        };
+        let owner_kept = owner.is_none_or(|o| {
+            list.iter()
+                .any(|e| e["entity"] == o && e["role"] == "OWNER")
+        });
+        if !owner_kept {
+            return Err(invalid("The object's owner keeps OWNER access."));
+        }
+        let now = self.now();
+        let v = self
+            .engine
+            .update_meta(&ctx.sandbox, &b.key(), name, Some(&v.id), |m| {
+                m["acl"] = json!(list);
+                m["metageneration"] = json!((metageneration_of(m) + 1).to_string());
+                m["updated"] = json!(now);
+            })
+            .map_err(|_| no_object(&b.name, name))?;
+        let res = self.view(ctx, b, name, &v, None);
+        self.notify(ctx, b, "OBJECT_METADATA_UPDATE", name, &res, &[]);
+        Ok(match changed {
+            Some(e) => OpOutput::json(self.acl_resource(ctx, b, name, &v, &e)),
+            None => OpOutput::empty(204),
+        })
     }
 
     fn version(
@@ -667,6 +805,15 @@ impl Objects {
         if let Some(r) = meta.get("retention") {
             self.check_retention(b, &Value::Null, r, false)?;
         }
+        let mut list = match fields.get("acl").filter(|a| !a.is_null()) {
+            Some(a) => acl::list(a)?,
+            None => b.default_object_acl.clone(),
+        };
+        if let Some(owner) = acl::caller(ctx) {
+            acl::put(&mut list, json!({"entity": owner, "role": "OWNER"}));
+            meta.insert("owner".into(), json!({"entity": owner}));
+        }
+        meta.insert("acl".into(), json!(list));
         let gen = self.generation(ctx, b, name);
         let previous = self.engine.get(&ctx.sandbox, &b.key(), name, None).ok();
         if let Some(old) = previous.as_ref().filter(|_| !b.versioning) {
@@ -756,7 +903,11 @@ impl Objects {
                     }
                     return Ok(out);
                 }
-                Ok(OpOutput::json(self.view(ctx, b, &name, &v, None)))
+                let mut res = self.view(ctx, b, &name, &v, None);
+                if input.query("projection") == Some("full") {
+                    self.add_acl(ctx, b, &name, &v, &mut res);
+                }
+                Ok(OpOutput::json(res))
             }
             "objects.patch" | "objects.update" => {
                 let current = self.version(ctx, b, &name, gen)?;
@@ -765,7 +916,18 @@ impl Objects {
                     .map_err(|_| failed())?;
                 let now = self.now();
                 let replace = op == "objects.update";
-                let body = &input.body;
+                let mut body = input.body.clone();
+                if body.is_null() {
+                    body = json!({});
+                }
+                acl::requested(
+                    &mut body,
+                    input,
+                    "predefinedAcl",
+                    b.uniform,
+                    &b.project_number,
+                )?;
+                let body = &body;
                 if let Some(r) = body.get("retention") {
                     let unlock = crate::flag(input, "overrideUnlockedRetention");
                     self.check_retention(b, &current.meta["retention"], r, unlock)?;
@@ -808,6 +970,13 @@ impl Objects {
                                 None => {}
                             }
                         }
+                        if let Some(a) = body.get("acl").filter(|a| !a.is_null()) {
+                            let mut list = a.as_array().cloned().unwrap_or_default();
+                            if let Some(owner) = m.pointer("/owner/entity") {
+                                acl::put(&mut list, json!({"entity": owner, "role": "OWNER"}));
+                            }
+                            m["acl"] = Value::Array(list);
+                        }
                         if released {
                             m["retentionStartTime"] = json!(now);
                         }
@@ -818,6 +987,10 @@ impl Objects {
                     .map_err(|_| no_object(&b.name, &name))?;
                 let res = self.view(ctx, b, &name, &v, None);
                 self.notify(ctx, b, "OBJECT_METADATA_UPDATE", &name, &res, &[]);
+                let mut res = res;
+                if acl::full_projection(input, "acl") {
+                    self.add_acl(ctx, b, &name, &v, &mut res);
+                }
                 Ok(OpOutput::json(res))
             }
             "objects.delete" => {
@@ -937,10 +1110,14 @@ impl Objects {
         name: &str,
         v: &Version,
         pre: &Preconditions,
+        keep_acl: bool,
     ) -> Result<Version, CloudError> {
         let mut fields = v.meta.clone();
         if let Some(o) = fields.as_object_mut() {
             o.remove("retention");
+            if !keep_acl {
+                o.remove("acl");
+            }
         }
         self.write(ctx, b, name, v.data.clone(), &fields, pre, None)
     }
@@ -955,7 +1132,14 @@ impl Objects {
         self.adopt_legacy(ctx, b);
         if let Some(name) = input.param("object") {
             let v = self.soft_version(ctx, b, name, input.query("generation"))?;
-            let new = self.restore_version(ctx, b, name, &v, &Preconditions::of(input, false)?)?;
+            let new = self.restore_version(
+                ctx,
+                b,
+                name,
+                &v,
+                &Preconditions::of(input, false)?,
+                crate::flag(input, "copySourceAcl"),
+            )?;
             return Ok(self.view(ctx, b, name, &new, None));
         }
         let body = &input.body;
@@ -982,7 +1166,14 @@ impl Objects {
             if !overwrite && self.engine.get(&ctx.sandbox, &b.key(), &name, None).is_ok() {
                 continue;
             }
-            self.restore_version(ctx, b, &name, &v, &Preconditions::of(input, false)?)?;
+            self.restore_version(
+                ctx,
+                b,
+                &name,
+                &v,
+                &Preconditions::of(input, false)?,
+                body["copySourceAcl"] == json!(true),
+            )?;
             restored += 1;
         }
         Ok(json!({"totalRestored": restored}))
@@ -1097,8 +1288,19 @@ impl Objects {
             .unwrap_or_default()
             .to_string();
         let pre = Preconditions::of(input, false)?;
+        acl::requested(
+            &mut fields,
+            input,
+            "predefinedAcl",
+            b.uniform,
+            &b.project_number,
+        )?;
         let v = self.write(ctx, b, &name, data, &fields, &pre, None)?;
-        Ok(OpOutput::json(self.view(ctx, b, &name, &v, None)))
+        let mut res = self.view(ctx, b, &name, &v, None);
+        if acl::full_projection(input, "acl") || input.query("predefinedAcl").is_some() {
+            self.add_acl(ctx, b, &name, &v, &mut res);
+        }
+        Ok(OpOutput::json(res))
     }
 
     /// `uploadType=resumable`: the metadata is the JSON body; the data follows in `PUT`s to the
@@ -1122,6 +1324,13 @@ impl Objects {
         if name.is_empty() {
             return Err(invalid("Required: object name"));
         }
+        acl::requested(
+            &mut meta,
+            input,
+            "predefinedAcl",
+            b.uniform,
+            &b.project_number,
+        )?;
         if meta.get("contentType").is_none_or(Value::is_null) {
             if let Some(t) = header(input, "x-upload-content-type") {
                 meta["contentType"] = json!(t);
@@ -1298,6 +1507,9 @@ impl Objects {
             .check(Some(&v), false)
             .map_err(|_| failed())?;
         let mut fields = v.meta.clone();
+        if let Some(o) = fields.as_object_mut() {
+            o.remove("acl");
+        }
         for (k, val) in input.body.as_object().into_iter().flatten() {
             fields[k] = val.clone();
         }
@@ -1305,8 +1517,18 @@ impl Objects {
             fields["storageClass"] = class.clone();
         }
         let pre = Preconditions::of(input, false)?;
+        acl::requested(
+            &mut fields,
+            input,
+            "destinationPredefinedAcl",
+            dst.uniform,
+            &dst.project_number,
+        )?;
         let out = self.write(ctx, dst, dst_name, v.data.clone(), &fields, &pre, None)?;
-        let resource = self.view(ctx, dst, dst_name, &out, None);
+        let mut resource = self.view(ctx, dst, dst_name, &out, None);
+        if acl::full_projection(input, "acl") {
+            self.add_acl(ctx, dst, dst_name, &out, &mut resource);
+        }
         if op == "objects.rewrite" {
             return Ok(OpOutput::json(json!({
                 "kind": "storage#rewriteResponse",
@@ -1359,14 +1581,25 @@ impl Objects {
             components += v.meta["componentCount"].as_u64().unwrap_or(1);
             data.extend_from_slice(&v.data);
         }
-        let fields = input
+        let mut fields = input
             .body
             .get("destination")
             .cloned()
             .unwrap_or_else(|| json!({}));
         let pre = Preconditions::of(input, false)?;
+        acl::requested(
+            &mut fields,
+            input,
+            "destinationPredefinedAcl",
+            b.uniform,
+            &b.project_number,
+        )?;
         let v = self.write(ctx, b, name, data, &fields, &pre, Some(components))?;
-        Ok(OpOutput::json(self.view(ctx, b, name, &v, None)))
+        let mut res = self.view(ctx, b, name, &v, None);
+        if input.query("projection") == Some("full") {
+            self.add_acl(ctx, b, name, &v, &mut res);
+        }
+        Ok(OpOutput::json(res))
     }
 
     fn list(
@@ -1405,7 +1638,10 @@ impl Objects {
             if i.version.delete_marker {
                 continue;
             }
-            let view = self.view(ctx, b, &i.key, &i.version, deleted);
+            let mut view = self.view(ctx, b, &i.key, &i.version, deleted);
+            if input.query("projection") == Some("full") {
+                self.add_acl(ctx, b, &i.key, &i.version, &mut view);
+            }
             rows.push((i.key.clone(), i.version.id.clone(), Some(view)));
         }
         for p in &l.prefixes {

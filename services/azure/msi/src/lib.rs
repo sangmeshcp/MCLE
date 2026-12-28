@@ -4,11 +4,11 @@
 pub mod gen;
 
 use mcle_cloud_azure::shaper::{arm_id, delete_descendants};
-use mcle_cloud_azure::{tokens, DEFAULT_TENANT};
+use mcle_cloud_azure::{principal_ids, tokens, DEFAULT_TENANT};
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
 use mcle_sdk::{
     Body, CloudAdapter, CloudError, CrudVerb, Host, OpId, OpInput, OpMeta, OpOutput,
-    RequestContext, RouteTable, ServiceFacade, ServiceManifest,
+    RequestContext, RouteTable, SandboxId, ServiceFacade, ServiceManifest,
 };
 use serde_json::{json, Value};
 use std::sync::Arc;
@@ -46,6 +46,9 @@ impl ServiceFacade for Msi {
     }
     fn ops(&self) -> &'static [OpMeta] {
         &gen::OPS
+    }
+    fn restored(&self, sandboxes: &[SandboxId]) {
+        principal_ids::upgrade(&self.host, sandboxes);
     }
 
     async fn dispatch(

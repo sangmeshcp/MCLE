@@ -1418,8 +1418,14 @@ impl ServiceFacade for Compute {
         &self,
         ctx: &RequestContext,
         op: OpId,
-        input: OpInput,
+        mut input: OpInput,
     ) -> Result<OpOutput, CloudError> {
+        // A project addressed by its number is the same project.
+        for (name, value) in &mut input.path_params {
+            if name == "project" {
+                *value = iam::project_id(&self.host, &ctx.sandbox, value);
+            }
+        }
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;

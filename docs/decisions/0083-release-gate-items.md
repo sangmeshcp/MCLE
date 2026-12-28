@@ -45,6 +45,33 @@ Defects found, left to the services' owners:
 | Built-in role `Log Analytics Reader` is missing | list role definitions with `$filter=roleName eq 'Log Analytics Reader'` |
 | A managed identity's `principalId` is a version 5 UUID; Azure's are version 4 and the provider checks it | `PUT …/userAssignedIdentities/{name}` |
 
+### Rerun after the fixes
+
+2026-12-28, the same providers, tags and tools, against this wave's integration branch with the
+defects above fixed. Servicebus and Key Vault had no failure and were not rerun.
+
+| Provider | Service | Passed | Failed | Skipped |
+|---|---|---|---|---|
+| google | storage | 9 | 0 | 2 |
+| google | pubsub | 5 | 0 | 0 |
+| google | resourcemanager | 4 | 0 | 3 |
+| azurerm | storage | 9 | 1 | 0 |
+| azurerm | authorization | 6 | 0 | 1 |
+| azurerm | managedidentity | 2 | 1 | 0 |
+
+- Creating a Pub/Sub schema and `EncryptionScopes_Get` were already fixed on the integration
+  branch; a schema id shorter than three characters is refused, as the service does.
+- `authorization` also needed the built-in role `Site Recovery Reader`, added with the two other
+  Site Recovery roles. Its role assignment tests spend minutes in the provider's own consistency
+  waits, so allow the package more than ten minutes (the run used 1500 seconds).
+
+Still failing:
+
+| Defect in MCLE | Test |
+|---|---|
+| A blob upload with `x-ms-encryption-scope` is refused (`UnsupportedHeader`): encryption scopes are records and blobs do not take one | `TestAccDataSourceStorageBlob_basic` |
+| MCLE's fixed tenant id, `00000000-0000-0000-0000-000000000001`, is not a version 4 UUID, which the test asks of `tenant_id` | `TestAccDataSourceAzureRMUserAssignedIdentity_basic` |
+
 ## A service built out of tree
 
 `examples/external-plugin` is its own Cargo workspace. It registers a service by adding it to
@@ -91,3 +118,12 @@ That needs configuration, a protocol and a callback API, and remains unbuilt.
 - The image tags `cimg/rust:1.90` and `rust:1.90-bookworm`, and that the second has `python3`.
 - That the Bazel rules load and run with a current Bazel.
 - That the container tests pass with the Docker Hub images (no Docker here; the tags exist).
+- That `TYPE_RAW_PUBLIC_KEY` is a `BEGIN PUBLIC KEY` PEM block, as MCLE returns it.
+- That Azure wants a role at `/` to read built-in role definitions at tenant scope, as MCLE does
+  under `--iam enforce`.
+
+Known differences left by these fixes:
+
+- Object and bucket ACLs are kept and returned but grant no access.
+- Some built-in roles that were already listed differ from Microsoft's reference; `Contributor`
+  lacks several of its `notActions`, so it allows more than the real one.

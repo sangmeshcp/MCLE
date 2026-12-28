@@ -390,7 +390,9 @@ pub(crate) async fn execute_for(
     let Some((svc, hit)) = best else {
         let scope = adapter.scope(&head, &principal, &input_base);
         let op_name = route_label.clone().unwrap_or_else(|| "<unknown>".into());
-        let service = hint.unwrap_or_else(|| "<unknown>".into());
+        let service = hint
+            .filter(|h| !h.is_empty())
+            .unwrap_or_else(|| "<unknown>".into());
         let protocol = adapter.request_protocol(&head, "");
         let ctx = base_ctx(&service, &op_name, scope, &protocol);
         let err = CloudError::new(

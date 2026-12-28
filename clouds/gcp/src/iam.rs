@@ -16,6 +16,7 @@ use serde_json::{json, Value};
 
 pub const NS: &str = "gcp-iam-policies";
 pub const DENY_NS: &str = "gcp-iam-deny-policies";
+const NUMBERS_NS: &str = "gcp:project-numbers";
 const PARENTS_NS: &str = "gcp-iam-parents";
 const ROLES_NS: &str = "gcp-iam-custom-roles";
 
@@ -972,21 +973,65 @@ impl GcpEvaluator {
     }
 }
 
-/// A project addressed by its number, renamed to the id its policy is set on.
+fn project_numbers(host: &Host) -> Store<String> {
+    Store::new(host.state.clone(), NUMBERS_NS)
+}
+
+/// The number of the project `id`, remembered so that [`project_id`] can tell the id again.
+pub fn register_project(host: &Host, sb: &SandboxId, id: &str) -> String {
+    let number = crate::project_number(id);
+    let ids = project_numbers(host);
+    let key = trimmed(&number);
+    if ids.get(sb, key).is_none() {
+        let _ = ids.put(sb, key, &id.to_string());
+    }
+    number
+}
+
+/// Numbers compare by value: a client that parses one drops its leading zeros.
+fn trimmed(number: &str) -> &str {
+    number.trim_start_matches('0')
+}
+
+/// The id of a project addressed by id or number. A number nothing has named stays as it is.
+pub fn project_id(host: &Host, sb: &SandboxId, project: &str) -> String {
+    if project.is_empty() || !project.bytes().all(|b| b.is_ascii_digit()) {
+        return project.to_string();
+    }
+    let number = trimmed(project);
+    let is = |id: &str| !id.contains('/') && trimmed(&crate::project_number(id)) == number;
+    if is(crate::DEFAULT_PROJECT) {
+        return crate::DEFAULT_PROJECT.to_string();
+    }
+    if let Some(id) = project_numbers(host).get(sb, number) {
+        return id;
+    }
+    // Projects with a policy, or holding a bucket made before numbers were remembered.
+    store(host)
+        .list(sb, "projects/")
+        .into_iter()
+        .map(|(name, _)| name)
+        .chain(
+            parents(host)
+                .list(sb, "")
+                .into_iter()
+                .flat_map(|(_, names)| names),
+        )
+        .filter_map(|name| name.strip_prefix("projects/").map(str::to_string))
+        .find(|id| is(id))
+        .unwrap_or_else(|| project.to_string())
+}
+
+/// A resource of a project addressed by its number, renamed to the id its policy is set on.
 fn by_project_id(host: &Host, sb: &SandboxId, resource: String) -> String {
     let Some(rest) = resource.strip_prefix("projects/") else {
         return resource;
     };
     let (project, tail) = rest.find('/').map_or((rest, ""), |at| rest.split_at(at));
-    if project.is_empty() || !project.bytes().all(|b| b.is_ascii_digit()) {
-        return resource;
+    match project_id(host, sb, project) {
+        id if id == project => resource,
+        id => format!("projects/{id}{tail}"),
     }
-    store(host)
-        .list(sb, "projects/")
-        .into_iter()
-        .filter_map(|(name, _)| name.strip_prefix("projects/").map(str::to_string))
-        .find(|id| !id.contains('/') && crate::project_number(id) == project)
-        .map_or(resource.clone(), |id| format!("projects/{id}{tail}"))
 }
 
 impl AuthzEvaluator for GcpEvaluator {

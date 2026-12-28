@@ -87,3 +87,61 @@ iam_action = "Microsoft.Authorization/roleAssignments/delete"
 iam_action = "Microsoft.Authorization/roleDefinitions/read"
 [ops.DenyAssignments_GetById]
 iam_action = "Microsoft.Authorization/denyAssignments/read"
+
+# The specs write tenant scope as an empty `{scope}`, which a route template cannot match.
+[extra_ops.RoleDefinitions_ListAtTenant]
+method = "GET"
+path = "/providers/Microsoft.Authorization/roleDefinitions"
+iam_action = "Microsoft.Authorization/roleDefinitions/read"
+[ops.RoleDefinitions_ListAtTenant]
+custom = true
+level = "L2"
+[extra_ops.RoleDefinitions_GetAtTenant]
+method = "GET"
+path = "/providers/Microsoft.Authorization/roleDefinitions/{roleDefinitionId}"
+iam_action = "Microsoft.Authorization/roleDefinitions/read"
+[ops.RoleDefinitions_GetAtTenant]
+custom = true
+level = "L2"
+[extra_ops.RoleAssignments_ListAtTenant]
+method = "GET"
+path = "/providers/Microsoft.Authorization/roleAssignments"
+iam_action = "Microsoft.Authorization/roleAssignments/read"
+[ops.RoleAssignments_ListAtTenant]
+custom = true
+level = "L2"
+[extra_ops.RoleAssignments_GetAtTenant]
+method = "GET"
+path = "/providers/Microsoft.Authorization/roleAssignments/{roleAssignmentName}"
+iam_action = "Microsoft.Authorization/roleAssignments/read"
+[ops.RoleAssignments_GetAtTenant]
+custom = true
+level = "L2"
+[extra_ops.RoleAssignments_CreateAtTenant]
+method = "PUT"
+path = "/providers/Microsoft.Authorization/roleAssignments/{roleAssignmentName}"
+iam_action = "Microsoft.Authorization/roleAssignments/write"
+[ops.RoleAssignments_CreateAtTenant]
+custom = true
+level = "L2"
+[extra_ops.RoleAssignments_DeleteAtTenant]
+method = "DELETE"
+path = "/providers/Microsoft.Authorization/roleAssignments/{roleAssignmentName}"
+iam_action = "Microsoft.Authorization/roleAssignments/delete"
+[ops.RoleAssignments_DeleteAtTenant]
+custom = true
+level = "L2"
+[extra_ops.DenyAssignments_ListAtTenant]
+method = "GET"
+path = "/providers/Microsoft.Authorization/denyAssignments"
+iam_action = "Microsoft.Authorization/denyAssignments/read"
+[ops.DenyAssignments_ListAtTenant]
+custom = true
+level = "L2"
+[extra_ops.DenyAssignments_GetAtTenant]
+method = "GET"
+path = "/providers/Microsoft.Authorization/denyAssignments/{denyAssignmentId}"
+iam_action = "Microsoft.Authorization/denyAssignments/read"
+[ops.DenyAssignments_GetAtTenant]
+custom = true
+level = "L2"
