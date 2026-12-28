@@ -136,7 +136,10 @@ impl EventGrid {
         let sb = &ctx.sandbox;
         let parent = id.rsplit_once('/').map_or(id.as_str(), |(p, _)| p);
         if op.ends_with("_GetFullUrl") || op.ends_with("_GetDeliveryAttributes") {
-            let (parent, kind) = stored_id(parent)?;
+            let (parent, mut kind) = stored_id(parent)?;
+            if op.starts_with("SystemTopic") {
+                kind = "eg_system_topic_subscription";
+            }
             let rec = engine
                 .get(sb, kind, &parent.to_ascii_lowercase())
                 .ok_or_else(|| not_found("event subscription", &parent))?;
