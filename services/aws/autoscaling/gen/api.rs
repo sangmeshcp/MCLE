@@ -15,7 +15,7 @@ pub trait Api: Send + Sync {
     async fn attach_instances(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<AttachInstancesQuery>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -43,29 +43,29 @@ pub trait Api: Send + Sync {
     async fn batch_delete_scheduled_action(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<BatchDeleteScheduledActionType>,
+    ) -> Result<BatchDeleteScheduledActionAnswer, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn batch_put_scheduled_update_group_action(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<BatchPutScheduledUpdateGroupActionType>,
+    ) -> Result<BatchPutScheduledUpdateGroupActionAnswer, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn cancel_instance_refresh(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CancelInstanceRefreshType>,
+    ) -> Result<CancelInstanceRefreshAnswer, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn complete_lifecycle_action(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CompleteLifecycleActionType>,
+    ) -> Result<CompleteLifecycleActionAnswer, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_auto_scaling_group(
@@ -78,7 +78,7 @@ pub trait Api: Send + Sync {
     async fn create_launch_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<CreateLaunchConfigurationType>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -99,7 +99,7 @@ pub trait Api: Send + Sync {
     async fn delete_launch_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<LaunchConfigurationNameType>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -141,15 +141,15 @@ pub trait Api: Send + Sync {
     async fn delete_warm_pool(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteWarmPoolType>,
+    ) -> Result<DeleteWarmPoolAnswer, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_account_limits(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<DescribeAccountLimitsAnswer, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_account_settings(
@@ -163,7 +163,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<DescribeAdjustmentTypesAnswer, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_auto_scaling_groups(
@@ -184,7 +184,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<DescribeAutoScalingNotificationTypesAnswer, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_instance_refreshes(
@@ -197,15 +197,15 @@ pub trait Api: Send + Sync {
     async fn describe_launch_configurations(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LaunchConfigurationNamesType>,
+    ) -> Result<LaunchConfigurationsType, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_lifecycle_hook_types(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<DescribeLifecycleHookTypesAnswer, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_lifecycle_hooks(
@@ -261,7 +261,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ProcessesType, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_scheduled_actions(
@@ -282,7 +282,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<DescribeTerminationPolicyTypesAnswer, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_traffic_sources(
@@ -302,8 +302,8 @@ pub trait Api: Send + Sync {
     async fn detach_instances(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DetachInstancesQuery>,
+    ) -> Result<DetachInstancesAnswer, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn detach_load_balancer_target_groups(
@@ -344,22 +344,22 @@ pub trait Api: Send + Sync {
     async fn enter_standby(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<EnterStandbyQuery>,
+    ) -> Result<EnterStandbyAnswer, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn execute_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<ExecutePolicyType>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn exit_standby(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ExitStandbyQuery>,
+    ) -> Result<ExitStandbyAnswer, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_predictive_scaling_forecast(
@@ -414,15 +414,15 @@ pub trait Api: Send + Sync {
     async fn put_warm_pool(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutWarmPoolType>,
+    ) -> Result<PutWarmPoolAnswer, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn record_lifecycle_action_heartbeat(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RecordLifecycleActionHeartbeatType>,
+    ) -> Result<RecordLifecycleActionHeartbeatAnswer, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn resume_processes(
@@ -435,8 +435,8 @@ pub trait Api: Send + Sync {
     async fn rollback_instance_refresh(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RollbackInstanceRefreshType>,
+    ) -> Result<RollbackInstanceRefreshAnswer, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn set_desired_capacity(
@@ -449,7 +449,7 @@ pub trait Api: Send + Sync {
     async fn set_instance_health(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<SetInstanceHealthQuery>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -463,8 +463,8 @@ pub trait Api: Send + Sync {
     async fn start_instance_refresh(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<StartInstanceRefreshType>,
+    ) -> Result<StartInstanceRefreshAnswer, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn suspend_processes(
@@ -477,8 +477,8 @@ pub trait Api: Send + Sync {
     async fn terminate_instance_in_auto_scaling_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TerminateInstanceInAutoScalingGroupType>,
+    ) -> Result<ActivityType, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_auto_scaling_group(
@@ -513,7 +513,7 @@ pub async fn dispatch<A: Api + ?Sized>(
     }
     match op {
         super::op::ATTACH_INSTANCES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AttachInstancesQuery = decode(&input.body)?;
             encode(
                 api.attach_instances(ctx, Request { body, raw: input })
                     .await?,
@@ -541,28 +541,28 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::BATCH_DELETE_SCHEDULED_ACTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: BatchDeleteScheduledActionType = decode(&input.body)?;
             encode(
                 api.batch_delete_scheduled_action(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::BATCH_PUT_SCHEDULED_UPDATE_GROUP_ACTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: BatchPutScheduledUpdateGroupActionType = decode(&input.body)?;
             encode(
                 api.batch_put_scheduled_update_group_action(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::CANCEL_INSTANCE_REFRESH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CancelInstanceRefreshType = decode(&input.body)?;
             encode(
                 api.cancel_instance_refresh(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::COMPLETE_LIFECYCLE_ACTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CompleteLifecycleActionType = decode(&input.body)?;
             encode(
                 api.complete_lifecycle_action(ctx, Request { body, raw: input })
                     .await?,
@@ -576,7 +576,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_LAUNCH_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateLaunchConfigurationType = decode(&input.body)?;
             encode(
                 api.create_launch_configuration(ctx, Request { body, raw: input })
                     .await?,
@@ -597,7 +597,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_LAUNCH_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LaunchConfigurationNameType = decode(&input.body)?;
             encode(
                 api.delete_launch_configuration(ctx, Request { body, raw: input })
                     .await?,
@@ -633,7 +633,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.delete_tags(ctx, Request { body, raw: input }).await?)
         }
         super::op::DELETE_WARM_POOL => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteWarmPoolType = decode(&input.body)?;
             encode(
                 api.delete_warm_pool(ctx, Request { body, raw: input })
                     .await?,
@@ -689,7 +689,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_LAUNCH_CONFIGURATIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LaunchConfigurationNamesType = decode(&input.body)?;
             encode(
                 api.describe_launch_configurations(ctx, Request { body, raw: input })
                     .await?,
@@ -791,7 +791,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DETACH_INSTANCES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DetachInstancesQuery = decode(&input.body)?;
             encode(
                 api.detach_instances(ctx, Request { body, raw: input })
                     .await?,
@@ -833,18 +833,18 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ENTER_STANDBY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: EnterStandbyQuery = decode(&input.body)?;
             encode(api.enter_standby(ctx, Request { body, raw: input }).await?)
         }
         super::op::EXECUTE_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ExecutePolicyType = decode(&input.body)?;
             encode(
                 api.execute_policy(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::EXIT_STANDBY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ExitStandbyQuery = decode(&input.body)?;
             encode(api.exit_standby(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_PREDICTIVE_SCALING_FORECAST => {
@@ -897,11 +897,11 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_WARM_POOL => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutWarmPoolType = decode(&input.body)?;
             encode(api.put_warm_pool(ctx, Request { body, raw: input }).await?)
         }
         super::op::RECORD_LIFECYCLE_ACTION_HEARTBEAT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RecordLifecycleActionHeartbeatType = decode(&input.body)?;
             encode(
                 api.record_lifecycle_action_heartbeat(ctx, Request { body, raw: input })
                     .await?,
@@ -915,7 +915,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ROLLBACK_INSTANCE_REFRESH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RollbackInstanceRefreshType = decode(&input.body)?;
             encode(
                 api.rollback_instance_refresh(ctx, Request { body, raw: input })
                     .await?,
@@ -929,7 +929,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::SET_INSTANCE_HEALTH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SetInstanceHealthQuery = decode(&input.body)?;
             encode(
                 api.set_instance_health(ctx, Request { body, raw: input })
                     .await?,
@@ -943,7 +943,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::START_INSTANCE_REFRESH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: StartInstanceRefreshType = decode(&input.body)?;
             encode(
                 api.start_instance_refresh(ctx, Request { body, raw: input })
                     .await?,
@@ -957,7 +957,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::TERMINATE_INSTANCE_IN_AUTO_SCALING_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TerminateInstanceInAutoScalingGroupType = decode(&input.body)?;
             encode(
                 api.terminate_instance_in_auto_scaling_group(ctx, Request { body, raw: input })
                     .await?,
