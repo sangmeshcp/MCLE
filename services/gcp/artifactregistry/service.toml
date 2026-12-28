@@ -29,6 +29,13 @@ lro_type = "type.googleapis.com/google.devtools.artifactregistry.v1.Repository"
 lro_metadata_type = "type.googleapis.com/google.devtools.artifactregistry.v1.OperationMetadata"
 defaults = '{"mode": "STANDARD_REPOSITORY", "sizeBytes": "0", "satisfiesPzi": true}'
 
+[crud.resources.rule]
+parent_template = "projects/{projectsId}/locations/{locationsId}/repositories/{repositoriesId}"
+collection = "rules"
+id_query = "ruleId"
+id_param = "rulesId"
+list_field = "rules"
+
 [ops."projects.locations.repositories.create"]
 crud = "repository:create"
 level = "L2"
@@ -114,4 +121,36 @@ level = "L2"
 
 [ops."projects.locations.repositories.packages.tags.delete"]
 custom = true
+level = "L2"
+
+[ops."projects.locations.repositories.packages.patch"]
+custom = true
+level = "L2"
+
+[ops."projects.locations.repositories.packages.versions.patch"]
+custom = true
+level = "L2"
+
+[ops."projects.locations.repositories.packages.versions.batchDelete"]
+custom = true
+level = "L2"
+
+[ops."projects.locations.repositories.rules.create"]
+crud = "rule:create"
+level = "L2"
+
+[ops."projects.locations.repositories.rules.get"]
+crud = "rule:read"
+level = "L2"
+
+[ops."projects.locations.repositories.rules.list"]
+crud = "rule:list"
+level = "L2"
+
+[ops."projects.locations.repositories.rules.patch"]
+crud = "rule:update"
+level = "L2"
+
+[ops."projects.locations.repositories.rules.delete"]
+crud = "rule:delete"
 level = "L2"

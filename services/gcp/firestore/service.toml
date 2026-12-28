@@ -184,3 +184,35 @@ iam_action = "datastore.indexes.update"
 custom = true
 plane = "control"
 level = "L2"
+
+[ops."projects.databases.backupSchedules.create"]
+iam_action = "datastore.backupSchedules.create"
+custom = true
+level = "L2"
+
+[ops."projects.databases.backupSchedules.get"]
+iam_action = "datastore.backupSchedules.get"
+custom = true
+level = "L2"
+
+[ops."projects.databases.backupSchedules.list"]
+iam_action = "datastore.backupSchedules.list"
+custom = true
+level = "L2"
+
+[ops."projects.databases.backupSchedules.patch"]
+iam_action = "datastore.backupSchedules.update"
+custom = true
+level = "L2"
+
+[ops."projects.databases.backupSchedules.delete"]
+iam_action = "datastore.backupSchedules.delete"
+custom = true
+level = "L2"
+
+[ops."projects.databases.documents.partitionQuery"]
+iam_action = "datastore.entities.list"
+custom = true
+plane = "data"
+level = "L2"
+path = "/v1/projects/{projectsId}/databases/{databasesId}/{name+}:partitionQuery"

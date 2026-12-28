@@ -88,17 +88,15 @@ const NAME_3: &str =
     "projects/{projectsId}/databases/{databasesId}/collectionGroups/{collectionGroupsId}";
 const NAME_4: &str = "projects/{projectsId}/databases/{databasesId}/collectionGroups/{collectionGroupsId}/indexes/{indexesId}";
 const NAME_5: &str = "projects/{projectsId}/databases/{databasesId}/documents/{name}";
-const NAME_6: &str =
-    "projects/{projectsId}/databases/{databasesId}/documents/{documentsId}/{documentsId1}";
-const NAME_7: &str = "projects/{projectsId}/databases/{databasesId}/operations/{operationsId}";
-const NAME_8: &str = "projects/{projectsId}/databases/{databasesId}/userCreds/{userCredsId}";
-const NAME_9: &str = "projects/{projectsId}/locations/{locationsId}/backups/{backupsId}";
+const NAME_6: &str = "projects/{projectsId}/databases/{databasesId}/operations/{operationsId}";
+const NAME_7: &str = "projects/{projectsId}/databases/{databasesId}/userCreds/{userCredsId}";
+const NAME_8: &str = "projects/{projectsId}/locations/{locationsId}/backups/{backupsId}";
 pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.backupSchedules.create",
-        iam_action: IamAction("firestore.backupSchedules.create"),
+        iam_action: IamAction("datastore.backupSchedules.create"),
         resource: ResourceExtractor::Template("projects/{projectsId}/databases/{databasesId}"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -108,9 +106,9 @@ pub static OPS: [OpMeta; 60] = [
     },
     OpMeta {
         name: "projects.databases.backupSchedules.delete",
-        iam_action: IamAction("firestore.backupSchedules.delete"),
+        iam_action: IamAction("datastore.backupSchedules.delete"),
         resource: ResourceExtractor::Template(NAME_0),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -120,9 +118,9 @@ pub static OPS: [OpMeta; 60] = [
     },
     OpMeta {
         name: "projects.databases.backupSchedules.get",
-        iam_action: IamAction("firestore.backupSchedules.get"),
+        iam_action: IamAction("datastore.backupSchedules.get"),
         resource: ResourceExtractor::Template(NAME_0),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -132,9 +130,9 @@ pub static OPS: [OpMeta; 60] = [
     },
     OpMeta {
         name: "projects.databases.backupSchedules.list",
-        iam_action: IamAction("firestore.backupSchedules.list"),
+        iam_action: IamAction("datastore.backupSchedules.list"),
         resource: ResourceExtractor::Template("projects/{projectsId}/databases/{databasesId}"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -144,9 +142,9 @@ pub static OPS: [OpMeta; 60] = [
     },
     OpMeta {
         name: "projects.databases.backupSchedules.patch",
-        iam_action: IamAction("firestore.backupSchedules.update"),
+        iam_action: IamAction("datastore.backupSchedules.update"),
         resource: ResourceExtractor::Template(NAME_0),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -482,9 +480,11 @@ pub static OPS: [OpMeta; 60] = [
     },
     OpMeta {
         name: "projects.databases.documents.partitionQuery",
-        iam_action: IamAction("firestore.documents.partitionQuery"),
-        resource: ResourceExtractor::Template(NAME_6),
-        level: FidelityLevel::L0,
+        iam_action: IamAction("datastore.entities.list"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectsId}/databases/{databasesId}/{name}",
+        ),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -607,7 +607,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.operations.cancel",
         iam_action: IamAction("firestore.operations.cancel"),
-        resource: ResourceExtractor::Template(NAME_7),
+        resource: ResourceExtractor::Template(NAME_6),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -619,7 +619,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.operations.delete",
         iam_action: IamAction("firestore.operations.delete"),
-        resource: ResourceExtractor::Template(NAME_7),
+        resource: ResourceExtractor::Template(NAME_6),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -631,7 +631,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.operations.get",
         iam_action: IamAction("firestore.operations.get"),
-        resource: ResourceExtractor::Template(NAME_7),
+        resource: ResourceExtractor::Template(NAME_6),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -691,7 +691,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.userCreds.delete",
         iam_action: IamAction("firestore.userCreds.delete"),
-        resource: ResourceExtractor::Template(NAME_8),
+        resource: ResourceExtractor::Template(NAME_7),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -703,7 +703,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.userCreds.disable",
         iam_action: IamAction("firestore.userCreds.disable"),
-        resource: ResourceExtractor::Template(NAME_8),
+        resource: ResourceExtractor::Template(NAME_7),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -715,7 +715,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.userCreds.enable",
         iam_action: IamAction("firestore.userCreds.enable"),
-        resource: ResourceExtractor::Template(NAME_8),
+        resource: ResourceExtractor::Template(NAME_7),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -727,7 +727,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.userCreds.get",
         iam_action: IamAction("firestore.userCreds.get"),
-        resource: ResourceExtractor::Template(NAME_8),
+        resource: ResourceExtractor::Template(NAME_7),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -751,7 +751,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.userCreds.resetPassword",
         iam_action: IamAction("firestore.userCreds.resetPassword"),
-        resource: ResourceExtractor::Template(NAME_8),
+        resource: ResourceExtractor::Template(NAME_7),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -763,7 +763,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.locations.backups.delete",
         iam_action: IamAction("firestore.backups.delete"),
-        resource: ResourceExtractor::Template(NAME_9),
+        resource: ResourceExtractor::Template(NAME_8),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -775,7 +775,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.locations.backups.get",
         iam_action: IamAction("firestore.backups.get"),
-        resource: ResourceExtractor::Template(NAME_9),
+        resource: ResourceExtractor::Template(NAME_8),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -855,7 +855,7 @@ pub static ROUTES: RouteTable = RouteTable { case_insensitive: false, routes: &[
     Route { op: OpId(29), matcher: RouteMatch::Rest { method: "POST", path: "/v1/projects/{projectsId}/databases/{databasesId}/{name+}:listCollectionIds", query: &[] } },
     Route { op: OpId(30), matcher: RouteMatch::Rest { method: "GET", path: "/v1/projects/{projectsId}/databases/{databasesId}/documents/{name+}", query: &[] } },
     Route { op: OpId(31), matcher: RouteMatch::Rest { method: "POST", path: "/v1/projects/{projectsId}/databases/{databasesId}/documents:listen", query: &[] } },
-    Route { op: OpId(32), matcher: RouteMatch::Rest { method: "POST", path: "/v1/projects/{projectsId}/databases/{databasesId}/documents/{documentsId}/{documentsId1}:partitionQuery", query: &[] } },
+    Route { op: OpId(32), matcher: RouteMatch::Rest { method: "POST", path: "/v1/projects/{projectsId}/databases/{databasesId}/{name+}:partitionQuery", query: &[] } },
     Route { op: OpId(33), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/projects/{projectsId}/databases/{databasesId}/documents/{name+}", query: &[] } },
     Route { op: OpId(34), matcher: RouteMatch::Rest { method: "POST", path: "/v1/projects/{projectsId}/databases/{databasesId}/documents:rollback", query: &[] } },
     Route { op: OpId(35), matcher: RouteMatch::Rest { method: "POST", path: "/v1/projects/{projectsId}/databases/{databasesId}/{name+}:runAggregationQuery", query: &[] } },
