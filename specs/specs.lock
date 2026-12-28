@@ -189,7 +189,7 @@ format = "openapi"
 ref = "UNPINNED"
 status = "excerpt"
 tracks = "https://github.com/oracle/oci-go-sdk"
-tracks_ref = "v65.132.0"
+tracks_ref = "v65.134.1"
 
 [[spec]]
 path = "specs/oci/api/logging.json"
@@ -198,7 +198,7 @@ format = "openapi"
 ref = "UNPINNED"
 status = "excerpt"
 tracks = "https://github.com/oracle/oci-go-sdk"
-tracks_ref = "v65.132.0"
+tracks_ref = "v65.134.1"
 
 [[spec]]
 path = "specs/oci/api/ons.json"
@@ -207,7 +207,7 @@ format = "openapi"
 ref = "UNPINNED"
 status = "excerpt"
 tracks = "https://github.com/oracle/oci-go-sdk"
-tracks_ref = "v65.132.0"
+tracks_ref = "v65.134.1"
 
 [[spec]]
 path = "specs/oci/api/events.json"
@@ -216,7 +216,7 @@ format = "openapi"
 ref = "UNPINNED"
 status = "excerpt"
 tracks = "https://github.com/oracle/oci-go-sdk"
-tracks_ref = "v65.132.0"
+tracks_ref = "v65.134.1"
 
 [[spec]]
 path = "specs/oci/api/monitoring.json"
@@ -225,7 +225,7 @@ format = "openapi"
 ref = "UNPINNED"
 status = "excerpt"
 tracks = "https://github.com/oracle/oci-go-sdk"
-tracks_ref = "v65.132.0"
+tracks_ref = "v65.134.1"
 
 [[spec]]
 path = "specs/oci/api/opensearch.json"
@@ -234,7 +234,7 @@ format = "openapi"
 ref = "UNPINNED"
 status = "excerpt"
 tracks = "https://github.com/oracle/oci-go-sdk"
-tracks_ref = "v65.132.0"
+tracks_ref = "v65.134.1"
 
 [[spec]]
 path = "specs/oci/api/queue.json"
@@ -243,7 +243,7 @@ format = "openapi"
 ref = "UNPINNED"
 status = "excerpt"
 tracks = "https://github.com/oracle/oci-go-sdk"
-tracks_ref = "v65.132.0"
+tracks_ref = "v65.134.1"
 
 [[spec]]
 path = "specs/oci/api/streaming.json"
@@ -252,7 +252,7 @@ format = "openapi"
 ref = "UNPINNED"
 status = "excerpt"
 tracks = "https://github.com/oracle/oci-go-sdk"
-tracks_ref = "v65.132.0"
+tracks_ref = "v65.134.1"
 
 [[spec]]
 path = "specs/oci/api/artifacts.json"
@@ -261,7 +261,7 @@ format = "openapi"
 ref = "UNPINNED"
 status = "excerpt"
 tracks = "https://github.com/oracle/oci-go-sdk"
-tracks_ref = "v65.132.0"
+tracks_ref = "v65.134.1"
 
 [[spec]]
 path = "specs/oci/api/kms.json"
@@ -270,7 +270,7 @@ format = "openapi"
 ref = "UNPINNED"
 status = "excerpt"
 tracks = "https://github.com/oracle/oci-go-sdk"
-tracks_ref = "v65.132.0"
+tracks_ref = "v65.134.1"
 
 [[spec]]
 path = "specs/oci/api/vault.json"
@@ -279,7 +279,7 @@ format = "openapi"
 ref = "UNPINNED"
 status = "excerpt"
 tracks = "https://github.com/oracle/oci-go-sdk"
-tracks_ref = "v65.132.0"
+tracks_ref = "v65.134.1"
 
 [[spec]]
 path = "specs/oci/api/secrets.json"
@@ -288,7 +288,7 @@ format = "openapi"
 ref = "UNPINNED"
 status = "excerpt"
 tracks = "https://github.com/oracle/oci-go-sdk"
-tracks_ref = "v65.132.0"
+tracks_ref = "v65.134.1"
 
 [[spec]]
 path = "specs/oci/api/dns.json"
@@ -297,7 +297,7 @@ format = "openapi"
 ref = "UNPINNED"
 status = "excerpt"
 tracks = "https://github.com/oracle/oci-go-sdk"
-tracks_ref = "v65.132.0"
+tracks_ref = "v65.134.1"
 
 [[spec]]
 path = "specs/oci/api/functions.json"
@@ -306,7 +306,7 @@ format = "openapi"
 ref = "UNPINNED"
 status = "excerpt"
 tracks = "https://github.com/oracle/oci-go-sdk"
-tracks_ref = "v65.132.0"
+tracks_ref = "v65.134.1"
 
 [[spec]]
 path = "specs/oci/api/functions.20181201.json"
@@ -322,7 +322,7 @@ format = "openapi"
 ref = "UNPINNED"
 status = "excerpt"
 tracks = "https://github.com/oracle/oci-go-sdk"
-tracks_ref = "v65.132.0"
+tracks_ref = "v65.134.1"
 
 [[spec]]
 path = "specs/oci/api/containerengine.json"
@@ -331,7 +331,7 @@ format = "openapi"
 ref = "UNPINNED"
 status = "excerpt"
 tracks = "https://github.com/oracle/oci-go-sdk"
-tracks_ref = "v65.132.0"
+tracks_ref = "v65.134.1"
 
 [[spec]]
 path = "specs/oci/api/apigateway.json"
@@ -340,7 +340,7 @@ format = "openapi"
 ref = "UNPINNED"
 status = "excerpt"
 tracks = "https://github.com/oracle/oci-go-sdk"
-tracks_ref = "v65.132.0"
+tracks_ref = "v65.134.1"
 
 [[spec]]
 path = "specs/oci/api/database.json"
@@ -349,7 +349,7 @@ format = "openapi"
 ref = "UNPINNED"
 status = "excerpt"
 tracks = "https://github.com/oracle/oci-go-sdk"
-tracks_ref = "v65.132.0"
+tracks_ref = "v65.134.1"
 
 [[spec]]
 path = "specs/oci/api/mysql.json"
@@ -358,7 +358,7 @@ format = "openapi"
 ref = "UNPINNED"
 status = "excerpt"
 tracks = "https://github.com/oracle/oci-go-sdk"
-tracks_ref = "v65.132.0"
+tracks_ref = "v65.134.1"
 
 [[spec]]
 path = "specs/oci/api/workrequests.json"
@@ -367,7 +367,7 @@ format = "openapi"
 ref = "UNPINNED"
 status = "excerpt"
 tracks = "https://github.com/oracle/oci-go-sdk"
-tracks_ref = "v65.132.0"
+tracks_ref = "v65.134.1"
 
 [[spec]]
 path = "specs/oci/api/identity.json"
@@ -376,7 +376,7 @@ format = "openapi"
 ref = "UNPINNED"
 status = "excerpt"
 tracks = "https://github.com/oracle/oci-go-sdk"
-tracks_ref = "v65.132.0"
+tracks_ref = "v65.134.1"
 
 [[spec]]
 path = "specs/aws/api/sns.json"
@@ -807,7 +807,7 @@ ref = "UNPINNED"
 license = "Oracle Corporation (proprietary; not redistributable)"
 status = "excerpt"
 tracks = "https://github.com/oracle/oci-go-sdk"
-tracks_ref = "v65.132.0"
+tracks_ref = "v65.134.1"
 
 [[spec]]
 path = "specs/ibm/api/resourcecontroller.json"
@@ -953,7 +953,7 @@ ref = "UNPINNED"
 license = "IBM docs terms (not redistributable)"
 status = "excerpt"
 tracks = "https://github.com/IBM/secrets-manager-go-sdk"
-tracks_ref = "v2.0.27"
+tracks_ref = "v2.0.36"
 
 [[spec]]
 path = "specs/ibm/api/codeengine.json"
@@ -963,7 +963,7 @@ ref = "UNPINNED"
 license = "IBM docs terms (not redistributable)"
 status = "excerpt"
 tracks = "https://github.com/IBM/code-engine-go-sdk"
-tracks_ref = "v6.0.37"
+tracks_ref = "v6.0.47"
 
 [[spec]]
 path = "specs/ibm/api/containers.json"
@@ -991,7 +991,7 @@ ref = "UNPINNED"
 license = "IBM docs terms (not redistributable)"
 status = "excerpt"
 tracks = "https://github.com/IBM/networking-go-sdk"
-tracks_ref = "v0.56.3"
+tracks_ref = "v0.57.0"
 
 [[spec]]
 path = "specs/ibm/api/dnssvcs.json"
@@ -1001,7 +1001,7 @@ ref = "UNPINNED"
 license = "IBM docs terms (not redistributable)"
 status = "excerpt"
 tracks = "https://github.com/IBM/networking-go-sdk"
-tracks_ref = "v0.56.3"
+tracks_ref = "v0.57.0"
 
 [[spec]]
 path = "specs/ibm/api/atracker.json"
@@ -1533,7 +1533,7 @@ ref = "UNPINNED"
 license = "Microsoft docs terms (not redistributable)"
 status = "excerpt"
 tracks = "https://github.com/Azure/azure-sdk-for-python"
-tracks_ref = "azure-cosmos_4.9.0"
+tracks_ref = "azure-cosmos_4.17.2"
 
 [[spec]]
 path = "specs/gcp/api/firestore.v1.json"
@@ -1570,7 +1570,7 @@ format = "openapi"
 ref = "UNPINNED"
 status = "excerpt"
 tracks = "https://github.com/oracle/oci-go-sdk"
-tracks_ref = "v65.132.0"
+tracks_ref = "v65.134.1"
 
 [[spec]]
 path = "specs/aws/api/rds.json"
@@ -1643,7 +1643,7 @@ format = "openapi"
 ref = "UNPINNED"
 status = "excerpt"
 tracks = "https://github.com/oracle/oci-go-sdk"
-tracks_ref = "v65.132.0"
+tracks_ref = "v65.134.1"
 
 [[spec]]
 path = "specs/oci/api/loggingsearch.json"
@@ -1652,7 +1652,7 @@ format = "openapi"
 ref = "UNPINNED"
 status = "excerpt"
 tracks = "https://github.com/oracle/oci-go-sdk"
-tracks_ref = "v65.132.0"
+tracks_ref = "v65.134.1"
 
 [[spec]]
 path = "specs/ibm/api/logs.json"
@@ -1853,7 +1853,7 @@ format = "openapi"
 ref = "UNPINNED"
 status = "excerpt"
 tracks = "https://github.com/oracle/oci-go-sdk"
-tracks_ref = "v65.132.0"
+tracks_ref = "v65.134.1"
 
 [[spec]]
 path = "specs/azure/api/deployments.json"

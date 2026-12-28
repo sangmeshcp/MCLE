@@ -130,7 +130,12 @@ fn permission(
     let google = (matches!(input, Some(Input::Discovery(..))) || protocol.starts_with("gcp"))
         && p.action.split('.').count() > 2
         && p.action.split('.').all(|s| !s.is_empty());
+    // Oracle Cloud permissions are `RESOURCE_VERB`.
+    let oracle = protocol.starts_with("oci")
+        && p.action.contains('_')
+        && p.action.chars().all(|c| c.is_ascii_uppercase() || c == '_');
     if !google
+        && !oracle
         && !matches!(p.action.split_once(':'), Some((s, a)) if !s.is_empty() && !a.is_empty())
     {
         return Err("the action is not `service:Action`".into());

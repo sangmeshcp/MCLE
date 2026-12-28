@@ -26,7 +26,21 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn create_auth_token(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn create_compartment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_customer_secret_key(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -54,6 +68,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn create_smtp_credential(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn create_tag(
         &self,
         ctx: &RequestContext,
@@ -75,7 +96,28 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn delete_api_key(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_auth_token(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn delete_compartment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_customer_secret_key(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -97,6 +139,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_policy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_smtp_credential(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -194,6 +243,20 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn list_api_keys(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_auth_tokens(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn list_availability_domains(
         &self,
         ctx: &RequestContext,
@@ -202,6 +265,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_compartments(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_customer_secret_keys(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -250,6 +320,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn list_smtp_credentials(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn list_tag_namespaces(
         &self,
         ctx: &RequestContext,
@@ -285,7 +362,21 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn update_auth_token(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn update_compartment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_customer_secret_key(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -313,6 +404,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn update_smtp_credential(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn update_tag(
         &self,
         ctx: &RequestContext,
@@ -328,6 +426,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_user(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn upload_api_key(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -372,10 +477,24 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::CREATE_AUTH_TOKEN => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_auth_token(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::CREATE_COMPARTMENT => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.create_compartment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_CUSTOMER_SECRET_KEY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_customer_secret_key(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -394,6 +513,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.create_policy(ctx, Request { body, raw: input }).await?)
         }
+        super::op::CREATE_SMTP_CREDENTIAL => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_smtp_credential(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::CREATE_TAG => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.create_tag(ctx, Request { body, raw: input }).await?)
@@ -409,10 +535,31 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.create_user(ctx, Request { body, raw: input }).await?)
         }
+        super::op::DELETE_API_KEY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_api_key(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_AUTH_TOKEN => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_auth_token(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::DELETE_COMPARTMENT => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.delete_compartment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_CUSTOMER_SECRET_KEY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_customer_secret_key(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -430,6 +577,13 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::DELETE_POLICY => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.delete_policy(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::DELETE_SMTP_CREDENTIAL => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_smtp_credential(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::DELETE_TAG => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -501,6 +655,17 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::LIST_API_KEYS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.list_api_keys(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::LIST_AUTH_TOKENS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_auth_tokens(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::LIST_AVAILABILITY_DOMAINS => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -512,6 +677,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.list_compartments(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_CUSTOMER_SECRET_KEYS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_customer_secret_keys(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -548,6 +720,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.list_regions(ctx, Request { body, raw: input }).await?)
         }
+        super::op::LIST_SMTP_CREDENTIALS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_smtp_credentials(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::LIST_TAG_NAMESPACES => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -577,10 +756,24 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::UPDATE_AUTH_TOKEN => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_auth_token(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::UPDATE_COMPARTMENT => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.update_compartment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_CUSTOMER_SECRET_KEY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_customer_secret_key(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -599,6 +792,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.update_policy(ctx, Request { body, raw: input }).await?)
         }
+        super::op::UPDATE_SMTP_CREDENTIAL => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_smtp_credential(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::UPDATE_TAG => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.update_tag(ctx, Request { body, raw: input }).await?)
@@ -613,6 +813,13 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::UPDATE_USER => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.update_user(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::UPLOAD_API_KEY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.upload_api_key(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         _ => Err(CloudError::internal("unknown op id")),
     }

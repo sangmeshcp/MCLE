@@ -2,8 +2,8 @@
 //! volumes and their attachments, and the platform images and shapes instances launch from.
 
 use crate::{
-    Core, BACKUP_ASSIGNMENT, BOOT_VOLUME, BOOT_VOLUME_ATTACHMENT, INSTANCE, KINDS, PRIVATE_IP,
-    SUBNET, VNIC, VNIC_ATTACHMENT, VOLUME, VOLUME_ATTACHMENT,
+    Core, BACKUP_ASSIGNMENT, BOOT_VOLUME, BOOT_VOLUME_ATTACHMENT, BOOT_VOLUME_BACKUP, INSTANCE,
+    KINDS, PRIVATE_IP, SUBNET, VNIC, VNIC_ATTACHMENT, VOLUME, VOLUME_ATTACHMENT, VOLUME_BACKUP,
 };
 use mcle_cloud_oci::ocid::{self, invalid, one, Kind, Ocids};
 use mcle_sdk::{CloudError, OpInput, OpOutput, RequestContext};
@@ -502,6 +502,78 @@ impl Core {
             .map(one)
     }
 
+    fn back_up(
+        &self,
+        ctx: &RequestContext,
+        input: &OpInput,
+        source: usize,
+        field: &str,
+        backup: usize,
+    ) -> Result<OpOutput, CloudError> {
+        let mut b = obj(input.body.clone());
+        let id = str_of(&input.body, field).to_string();
+        let volume = self.require(ctx, source, &id)?;
+        let size = volume["sizeInGBs"].as_i64().unwrap_or(50);
+        let ty = match str_of(&input.body, "type") {
+            "" => "INCREMENTAL",
+            t @ ("FULL" | "INCREMENTAL") => t,
+            t => return Err(invalid(format!("Unknown backup type {t}"))),
+        }
+        .to_string();
+        let now = self.ocids.now();
+        for (k, v) in [
+            ("type", json!(ty)),
+            ("sourceType", json!("MANUAL")),
+            ("sizeInGBs", json!(size)),
+            ("sizeInMBs", json!(size * 1024)),
+            ("uniqueSizeInGBs", json!(size)),
+            ("uniqueSizeInMbs", json!(size * 1024)),
+            ("timeRequestReceived", json!(now)),
+            ("expirationTime", Value::Null),
+        ] {
+            b.insert(k.into(), v);
+        }
+        if b.get("compartmentId").is_none_or(Value::is_null) {
+            b.insert("compartmentId".into(), volume["compartmentId"].clone());
+        }
+        if b.get("displayName").is_none_or(Value::is_null) {
+            let name = volume["displayName"].as_str().unwrap_or("volume");
+            b.insert("displayName".into(), json!(format!("{name} backup")));
+        }
+        self.ocids.create(ctx, &KINDS[backup], b).map(one)
+    }
+
+    /// Fills a new volume from the backup or volume its `sourceDetails` names.
+    fn restore(
+        &self,
+        ctx: &RequestContext,
+        body: &mut Map<String, Value>,
+    ) -> Result<(), CloudError> {
+        let Some(source) = body.get("sourceDetails").filter(|s| !s.is_null()) else {
+            return Ok(());
+        };
+        let kind = match source["type"].as_str() {
+            Some("volumeBackup") => VOLUME_BACKUP,
+            Some("volume") => VOLUME,
+            _ => {
+                return Err(invalid(
+                    "MCLE creates volumes from a volume or a volume backup only",
+                ))
+            }
+        };
+        let from = self.require(ctx, kind, source["id"].as_str().unwrap_or_default())?;
+        let least = from["sizeInGBs"].as_i64().unwrap_or(50);
+        let wanted = body.get("sizeInGBs").and_then(|v| {
+            v.as_i64()
+                .or_else(|| v.as_str().and_then(|s| s.parse().ok()))
+        });
+        if wanted.is_some_and(|w| w < least) {
+            return Err(invalid(format!("sizeInGBs must be at least {least}")));
+        }
+        body.entry("sizeInGBs").or_insert(json!(least));
+        Ok(())
+    }
+
     fn fill_volume(&self, body: &mut Map<String, Value>) {
         let size = body
             .get("sizeInGBs")
@@ -645,8 +717,15 @@ impl Core {
             "AttachVnic" => self.attach_vnic(ctx, input),
             "DetachVnic" => self.detach_vnic(ctx, input),
             "AttachVolume" => self.attach_volume(ctx, input),
+            "CreateVolumeBackup" => self.back_up(ctx, input, VOLUME, "volumeId", VOLUME_BACKUP),
+            "CreateBootVolumeBackup" => {
+                self.back_up(ctx, input, BOOT_VOLUME, "bootVolumeId", BOOT_VOLUME_BACKUP)
+            }
             "CreateVolume" => {
                 let mut b = obj(input.body.clone());
+                if let Err(e) = self.restore(ctx, &mut b) {
+                    return Some(Err(e));
+                }
                 self.fill_volume(&mut b);
                 self.ocids.create(ctx, &KINDS[VOLUME], b).map(one)
             }

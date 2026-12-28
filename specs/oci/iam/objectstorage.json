@@ -1,5 +1,5 @@
 {
-  "source": "OCI IAM policy reference \u2014 Details for Object Storage (docs.oracle.com/en-us/iaas/Content/Identity/Reference/objectstoragepolicyreference.htm)",
+  "source": "OCI IAM policy reference — Details for Object Storage (docs.oracle.com/en-us/iaas/Content/Identity/Reference/objectstoragepolicyreference.htm)",
   "status": "excerpt, verified 2026-11-26",
   "actions": [
     "OBJECTSTORAGE_NAMESPACE_READ",
@@ -12,7 +12,10 @@
     "OBJECT_OVERWRITE",
     "OBJECT_INSPECT",
     "OBJECT_READ",
-    "OBJECT_DELETE"
+    "OBJECT_DELETE",
+    "RETENTION_RULE_MANAGE",
+    "RETENTION_RULE_LOCK",
+    "OBJECTSTORAGE_WORK_REQUEST_READ"
   ],
   "operations": {
     "GetNamespace": "OBJECTSTORAGE_NAMESPACE_READ",
@@ -38,6 +41,21 @@
     "RenameObject": "OBJECT_OVERWRITE",
     "PutObjectLifecyclePolicy": "BUCKET_UPDATE",
     "GetObjectLifecyclePolicy": "BUCKET_READ",
-    "DeleteObjectLifecyclePolicy": "BUCKET_UPDATE"
+    "DeleteObjectLifecyclePolicy": "BUCKET_UPDATE",
+    "CreateRetentionRule": "BUCKET_UPDATE",
+    "UpdateRetentionRule": "BUCKET_UPDATE",
+    "DeleteRetentionRule": "BUCKET_UPDATE",
+    "GetRetentionRule": "BUCKET_READ",
+    "CreateReplicationPolicy": "BUCKET_UPDATE",
+    "DeleteReplicationPolicy": "BUCKET_UPDATE",
+    "MakeBucketWritable": "BUCKET_UPDATE",
+    "GetReplicationPolicy": "BUCKET_READ",
+    "ListReplicationPolicies": "BUCKET_READ",
+    "ListReplicationSources": "BUCKET_READ",
+    "CopyObject": "OBJECT_READ",
+    "ListWorkRequests": "OBJECTSTORAGE_WORK_REQUEST_READ",
+    "GetWorkRequest": "OBJECTSTORAGE_WORK_REQUEST_READ",
+    "ListWorkRequestErrors": "OBJECTSTORAGE_WORK_REQUEST_READ",
+    "ListWorkRequestLogs": "OBJECTSTORAGE_WORK_REQUEST_READ"
   }
 }

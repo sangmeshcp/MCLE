@@ -29,11 +29,12 @@ pub mod op {
     pub const LIST_FUNCTIONS: OpId = OpId(9);
     pub const LIST_WORK_REQUEST_ERRORS: OpId = OpId(10);
     pub const LIST_WORK_REQUEST_LOGS: OpId = OpId(11);
-    pub const UPDATE_APPLICATION: OpId = OpId(12);
-    pub const UPDATE_FUNCTION: OpId = OpId(13);
+    pub const LIST_WORK_REQUESTS: OpId = OpId(12);
+    pub const UPDATE_APPLICATION: OpId = OpId(13);
+    pub const UPDATE_FUNCTION: OpId = OpId(14);
 }
 
-pub static OPS: [OpMeta; 14] = [
+pub static OPS: [OpMeta; 15] = [
     OpMeta {
         name: "CreateApplication",
         iam_action: IamAction("FN_APP_CREATE"),
@@ -110,7 +111,7 @@ pub static OPS: [OpMeta; 14] = [
         name: "GetWorkRequest",
         iam_action: IamAction("WORK_REQUEST_READ"),
         resource: ResourceExtractor::Template("{workRequestId}"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -158,7 +159,7 @@ pub static OPS: [OpMeta; 14] = [
         name: "ListWorkRequestErrors",
         iam_action: IamAction("WORK_REQUEST_READ"),
         resource: ResourceExtractor::Template("{workRequestId}"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -170,7 +171,19 @@ pub static OPS: [OpMeta; 14] = [
         name: "ListWorkRequestLogs",
         iam_action: IamAction("WORK_REQUEST_READ"),
         resource: ResourceExtractor::Template("{workRequestId}"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "ListWorkRequests",
+        iam_action: IamAction("WORK_REQUEST_INSPECT"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -402,13 +415,29 @@ pub static ROUTES: RouteTable = RouteTable {
         Route {
             op: OpId(12),
             matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20260325/workRequests",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(12),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20181201/workRequests",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(13),
+            matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/20260325/applications/{applicationId}",
                 query: &[],
             },
         },
         Route {
-            op: OpId(12),
+            op: OpId(13),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/20181201/applications/{applicationId}",
@@ -416,7 +445,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(13),
+            op: OpId(14),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/20260325/functions/{functionId}",
@@ -424,7 +453,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(13),
+            op: OpId(14),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/20181201/functions/{functionId}",

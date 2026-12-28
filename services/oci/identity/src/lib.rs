@@ -1,5 +1,6 @@
 #![forbid(unsafe_code)]
 
+mod credentials;
 #[path = "../gen/mod.rs"]
 pub mod gen;
 mod tenancy;
@@ -215,6 +216,9 @@ impl ServiceFacade for Identity {
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
         let name = meta.name;
         if let Some(out) = self.tenancy_op(ctx, name, &input) {
+            return out;
+        }
+        if let Some(out) = self.credential_op(ctx, name, &input) {
             return out;
         }
         let (kind, _, id_param, _) = kind_of(

@@ -29,18 +29,19 @@ pub mod op {
     pub const GET_WORKER_POOL: OpId = OpId(9);
     pub const LIST_CLUSTER_ALBS: OpId = OpId(10);
     pub const LIST_CLUSTERS: OpId = OpId(11);
-    pub const LIST_WORKER_POOLS: OpId = OpId(12);
-    pub const LIST_WORKERS: OpId = OpId(13);
-    pub const PATCH_WORKER_POOL: OpId = OpId(14);
-    pub const REMOVE_CLUSTER: OpId = OpId(15);
-    pub const REMOVE_WORKER_POOL_ZONE: OpId = OpId(16);
-    pub const RESIZE_WORKER_POOL: OpId = OpId(17);
-    pub const SET_WORKER_POOL_LABELS: OpId = OpId(18);
-    pub const SET_WORKER_POOL_OPERATING_SYSTEM: OpId = OpId(19);
-    pub const SET_WORKER_POOL_TAINTS: OpId = OpId(20);
+    pub const LIST_CLUSTERS_V1: OpId = OpId(12);
+    pub const LIST_WORKER_POOLS: OpId = OpId(13);
+    pub const LIST_WORKERS: OpId = OpId(14);
+    pub const PATCH_WORKER_POOL: OpId = OpId(15);
+    pub const REMOVE_CLUSTER: OpId = OpId(16);
+    pub const REMOVE_WORKER_POOL_ZONE: OpId = OpId(17);
+    pub const RESIZE_WORKER_POOL: OpId = OpId(18);
+    pub const SET_WORKER_POOL_LABELS: OpId = OpId(19);
+    pub const SET_WORKER_POOL_OPERATING_SYSTEM: OpId = OpId(20);
+    pub const SET_WORKER_POOL_TAINTS: OpId = OpId(21);
 }
 
-pub static OPS: [OpMeta; 21] = [
+pub static OPS: [OpMeta; 22] = [
     OpMeta {
         name: "add_worker_pool_zone",
         iam_action: IamAction("containers-kubernetes.cluster.update"),
@@ -175,6 +176,18 @@ pub static OPS: [OpMeta; 21] = [
     },
     OpMeta {
         name: "list_clusters",
+        iam_action: IamAction("containers-kubernetes.cluster.read"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "list_clusters_v1",
         iam_action: IamAction("containers-kubernetes.cluster.read"),
         resource: ResourceExtractor::Scope,
         level: FidelityLevel::L2,
@@ -398,7 +411,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(12),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/global/v2/vpc/getWorkerPools",
+                path: "/global/v1/clusters",
                 query: &[],
             },
         },
@@ -406,12 +419,20 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(13),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/global/v2/vpc/getWorkers",
+                path: "/global/v2/vpc/getWorkerPools",
                 query: &[],
             },
         },
         Route {
             op: OpId(14),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/global/v2/vpc/getWorkers",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(15),
             matcher: RouteMatch::Rest {
                 method: "PATCH",
                 path: "/global/v1/clusters/{idOrName}/workerpools/{poolidOrName}",
@@ -419,7 +440,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(15),
+            op: OpId(16),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
                 path: "/global/v1/clusters/{idOrName}",
@@ -427,7 +448,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(16),
+            op: OpId(17),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
                 path: "/global/v1/clusters/{idOrName}/workerpools/{poolidOrName}/zones/{zoneid}",
@@ -435,7 +456,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(17),
+            op: OpId(18),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/global/v2/resizeWorkerPool",
@@ -443,7 +464,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(18),
+            op: OpId(19),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/global/v2/setWorkerPoolLabels",
@@ -451,7 +472,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(19),
+            op: OpId(20),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/global/v2/setWorkerPoolOperatingSystem",
@@ -459,7 +480,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(20),
+            op: OpId(21),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/global/v2/setWorkerPoolTaints",

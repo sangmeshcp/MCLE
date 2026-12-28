@@ -1,206 +1,212 @@
 {
- "openapi": "3.0.0",
- "info": {
-  "title": "IBM Cloud Kubernetes Service API (excerpt)",
-  "version": "v2"
- },
- "x-mcle-excerpt": "MCLE-authored excerpt: IBM publishes no redistributable OpenAPI. Paths and fields follow the endpoints the IBM Go client used by the Terraform provider (IBM-Cloud/bluemix-go, api/container) calls under https://containers.cloud.ibm.com/global. Operation ids and permission names are MCLE's and need checking against IBM's reference. [VERIFY]",
- "paths": {
-  "/global/v2/vpc/createCluster": {
-   "post": {
-    "operationId": "create_cluster",
-    "x-mcle-iam-action": "containers-kubernetes.cluster.create"
-   }
+  "openapi": "3.0.0",
+  "info": {
+    "title": "IBM Cloud Kubernetes Service API (excerpt)",
+    "version": "v2"
   },
-  "/global/v2/getCluster": {
-   "get": {
-    "operationId": "get_cluster",
-    "x-mcle-iam-action": "containers-kubernetes.cluster.read"
-   }
-  },
-  "/global/v2/vpc/getCluster": {
-   "get": {
-    "operationId": "get_vpc_cluster",
-    "x-mcle-iam-action": "containers-kubernetes.cluster.read"
-   }
-  },
-  "/global/v2/vpc/getClusters": {
-   "get": {
-    "operationId": "list_clusters",
-    "x-mcle-iam-action": "containers-kubernetes.cluster.read"
-   }
-  },
-  "/global/v1/clusters/{idOrName}": {
-   "delete": {
-    "operationId": "remove_cluster",
-    "x-mcle-iam-action": "containers-kubernetes.cluster.delete",
-    "parameters": [
-     {
-      "name": "idOrName",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
+  "x-mcle-excerpt": "MCLE-authored excerpt: IBM publishes no redistributable OpenAPI. Paths and fields follow the endpoints the IBM Go client used by the Terraform provider (IBM-Cloud/bluemix-go, api/container) calls under https://containers.cloud.ibm.com/global. Operation ids and permission names are MCLE's and need checking against IBM's reference. [VERIFY]",
+  "paths": {
+    "/global/v2/vpc/createCluster": {
+      "post": {
+        "operationId": "create_cluster",
+        "x-mcle-iam-action": "containers-kubernetes.cluster.create"
       }
-     }
-    ]
-   }
-  },
-  "/global/v2/applyRBACAndGetKubeconfig": {
-   "post": {
-    "operationId": "get_kubeconfig",
-    "x-mcle-iam-action": "containers-kubernetes.cluster.operate"
-   }
-  },
-  "/global/v2/getRBACStatus": {
-   "get": {
-    "operationId": "get_rbac_status",
-    "x-mcle-iam-action": "containers-kubernetes.cluster.read"
-   }
-  },
-  "/global/v2/alb/getClusterAlbs": {
-   "get": {
-    "operationId": "list_cluster_albs",
-    "x-mcle-iam-action": "containers-kubernetes.cluster.read"
-   }
-  },
-  "/global/v2/vpc/createWorkerPool": {
-   "post": {
-    "operationId": "create_worker_pool",
-    "x-mcle-iam-action": "containers-kubernetes.cluster.update"
-   }
-  },
-  "/global/v2/vpc/getWorkerPool": {
-   "get": {
-    "operationId": "get_worker_pool",
-    "x-mcle-iam-action": "containers-kubernetes.cluster.read"
-   }
-  },
-  "/global/v2/vpc/getWorkerPools": {
-   "get": {
-    "operationId": "list_worker_pools",
-    "x-mcle-iam-action": "containers-kubernetes.cluster.read"
-   }
-  },
-  "/global/v2/vpc/getWorkers": {
-   "get": {
-    "operationId": "list_workers",
-    "x-mcle-iam-action": "containers-kubernetes.cluster.read"
-   }
-  },
-  "/global/v2/vpc/getWorker": {
-   "get": {
-    "operationId": "get_worker",
-    "x-mcle-iam-action": "containers-kubernetes.cluster.read"
-   }
-  },
-  "/global/v2/vpc/createWorkerPoolZone": {
-   "post": {
-    "operationId": "add_worker_pool_zone",
-    "x-mcle-iam-action": "containers-kubernetes.cluster.update"
-   }
-  },
-  "/global/v2/resizeWorkerPool": {
-   "post": {
-    "operationId": "resize_worker_pool",
-    "x-mcle-iam-action": "containers-kubernetes.cluster.update"
-   }
-  },
-  "/global/v2/setWorkerPoolLabels": {
-   "post": {
-    "operationId": "set_worker_pool_labels",
-    "x-mcle-iam-action": "containers-kubernetes.cluster.update"
-   }
-  },
-  "/global/v2/setWorkerPoolTaints": {
-   "post": {
-    "operationId": "set_worker_pool_taints",
-    "x-mcle-iam-action": "containers-kubernetes.cluster.update"
-   }
-  },
-  "/global/v2/setWorkerPoolOperatingSystem": {
-   "post": {
-    "operationId": "set_worker_pool_operating_system",
-    "x-mcle-iam-action": "containers-kubernetes.cluster.update"
-   }
-  },
-  "/global/v1/clusters/{idOrName}/workerpools/{poolidOrName}": {
-   "patch": {
-    "operationId": "patch_worker_pool",
-    "x-mcle-iam-action": "containers-kubernetes.cluster.update",
-    "parameters": [
-     {
-      "name": "idOrName",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
+    },
+    "/global/v2/getCluster": {
+      "get": {
+        "operationId": "get_cluster",
+        "x-mcle-iam-action": "containers-kubernetes.cluster.read"
       }
-     },
-     {
-      "name": "poolidOrName",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
+    },
+    "/global/v2/vpc/getCluster": {
+      "get": {
+        "operationId": "get_vpc_cluster",
+        "x-mcle-iam-action": "containers-kubernetes.cluster.read"
       }
-     }
-    ]
-   },
-   "delete": {
-    "operationId": "delete_worker_pool",
-    "x-mcle-iam-action": "containers-kubernetes.cluster.update",
-    "parameters": [
-     {
-      "name": "idOrName",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
+    },
+    "/global/v2/vpc/getClusters": {
+      "get": {
+        "operationId": "list_clusters",
+        "x-mcle-iam-action": "containers-kubernetes.cluster.read"
       }
-     },
-     {
-      "name": "poolidOrName",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
+    },
+    "/global/v1/clusters/{idOrName}": {
+      "delete": {
+        "operationId": "remove_cluster",
+        "x-mcle-iam-action": "containers-kubernetes.cluster.delete",
+        "parameters": [
+          {
+            "name": "idOrName",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
       }
-     }
-    ]
-   }
-  },
-  "/global/v1/clusters/{idOrName}/workerpools/{poolidOrName}/zones/{zoneid}": {
-   "delete": {
-    "operationId": "remove_worker_pool_zone",
-    "x-mcle-iam-action": "containers-kubernetes.cluster.update",
-    "parameters": [
-     {
-      "name": "idOrName",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
+    },
+    "/global/v2/applyRBACAndGetKubeconfig": {
+      "post": {
+        "operationId": "get_kubeconfig",
+        "x-mcle-iam-action": "containers-kubernetes.cluster.operate"
       }
-     },
-     {
-      "name": "poolidOrName",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
+    },
+    "/global/v2/getRBACStatus": {
+      "get": {
+        "operationId": "get_rbac_status",
+        "x-mcle-iam-action": "containers-kubernetes.cluster.read"
       }
-     },
-     {
-      "name": "zoneid",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
+    },
+    "/global/v2/alb/getClusterAlbs": {
+      "get": {
+        "operationId": "list_cluster_albs",
+        "x-mcle-iam-action": "containers-kubernetes.cluster.read"
       }
-     }
-    ]
-   }
+    },
+    "/global/v2/vpc/createWorkerPool": {
+      "post": {
+        "operationId": "create_worker_pool",
+        "x-mcle-iam-action": "containers-kubernetes.cluster.update"
+      }
+    },
+    "/global/v2/vpc/getWorkerPool": {
+      "get": {
+        "operationId": "get_worker_pool",
+        "x-mcle-iam-action": "containers-kubernetes.cluster.read"
+      }
+    },
+    "/global/v2/vpc/getWorkerPools": {
+      "get": {
+        "operationId": "list_worker_pools",
+        "x-mcle-iam-action": "containers-kubernetes.cluster.read"
+      }
+    },
+    "/global/v2/vpc/getWorkers": {
+      "get": {
+        "operationId": "list_workers",
+        "x-mcle-iam-action": "containers-kubernetes.cluster.read"
+      }
+    },
+    "/global/v2/vpc/getWorker": {
+      "get": {
+        "operationId": "get_worker",
+        "x-mcle-iam-action": "containers-kubernetes.cluster.read"
+      }
+    },
+    "/global/v2/vpc/createWorkerPoolZone": {
+      "post": {
+        "operationId": "add_worker_pool_zone",
+        "x-mcle-iam-action": "containers-kubernetes.cluster.update"
+      }
+    },
+    "/global/v2/resizeWorkerPool": {
+      "post": {
+        "operationId": "resize_worker_pool",
+        "x-mcle-iam-action": "containers-kubernetes.cluster.update"
+      }
+    },
+    "/global/v2/setWorkerPoolLabels": {
+      "post": {
+        "operationId": "set_worker_pool_labels",
+        "x-mcle-iam-action": "containers-kubernetes.cluster.update"
+      }
+    },
+    "/global/v2/setWorkerPoolTaints": {
+      "post": {
+        "operationId": "set_worker_pool_taints",
+        "x-mcle-iam-action": "containers-kubernetes.cluster.update"
+      }
+    },
+    "/global/v2/setWorkerPoolOperatingSystem": {
+      "post": {
+        "operationId": "set_worker_pool_operating_system",
+        "x-mcle-iam-action": "containers-kubernetes.cluster.update"
+      }
+    },
+    "/global/v1/clusters/{idOrName}/workerpools/{poolidOrName}": {
+      "patch": {
+        "operationId": "patch_worker_pool",
+        "x-mcle-iam-action": "containers-kubernetes.cluster.update",
+        "parameters": [
+          {
+            "name": "idOrName",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "poolidOrName",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "delete_worker_pool",
+        "x-mcle-iam-action": "containers-kubernetes.cluster.update",
+        "parameters": [
+          {
+            "name": "idOrName",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "poolidOrName",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/global/v1/clusters/{idOrName}/workerpools/{poolidOrName}/zones/{zoneid}": {
+      "delete": {
+        "operationId": "remove_worker_pool_zone",
+        "x-mcle-iam-action": "containers-kubernetes.cluster.update",
+        "parameters": [
+          {
+            "name": "idOrName",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "poolidOrName",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "zoneid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/global/v1/clusters": {
+      "get": {
+        "operationId": "list_clusters_v1",
+        "x-mcle-iam-action": "containers-kubernetes.cluster.read"
+      }
+    }
   }
- }
 }

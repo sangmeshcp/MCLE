@@ -37,6 +37,7 @@ custom = true
 
 [ops.ListRetentionRules]
 custom = true
+level = "L2"
 
 [ops.PutObject]
 custom = true
@@ -129,3 +130,86 @@ level = "L2"
 
 [ops.DeleteBucket]
 level = "L2"
+
+[ops.CreateRetentionRule]
+custom = true
+level = "L2"
+permissions = [
+  { action = "BUCKET_UPDATE", resource = "{namespaceName}/{bucketName}" },
+  { action = "RETENTION_RULE_MANAGE", resource = "{namespaceName}/{bucketName}" },
+  { action = "RETENTION_RULE_LOCK", resource = "{timeRuleLocked}", check = "if-sent" },
+]
+
+[ops.UpdateRetentionRule]
+custom = true
+level = "L2"
+permissions = [
+  { action = "BUCKET_UPDATE", resource = "{namespaceName}/{bucketName}" },
+  { action = "RETENTION_RULE_MANAGE", resource = "{namespaceName}/{bucketName}" },
+  { action = "RETENTION_RULE_LOCK", resource = "{timeRuleLocked}", check = "if-sent" },
+]
+
+[ops.DeleteRetentionRule]
+custom = true
+level = "L2"
+permissions = [
+  { action = "BUCKET_UPDATE", resource = "{namespaceName}/{bucketName}" },
+  { action = "RETENTION_RULE_MANAGE", resource = "{namespaceName}/{bucketName}" },
+]
+
+[ops.GetRetentionRule]
+custom = true
+level = "L2"
+
+[ops.CreateReplicationPolicy]
+custom = true
+level = "L2"
+
+[ops.GetReplicationPolicy]
+custom = true
+level = "L2"
+
+[ops.ListReplicationPolicies]
+custom = true
+level = "L2"
+
+[ops.DeleteReplicationPolicy]
+custom = true
+level = "L2"
+
+[ops.ListReplicationSources]
+custom = true
+level = "L2"
+
+[ops.MakeBucketWritable]
+custom = true
+level = "L2"
+
+[ops.ListWorkRequests]
+custom = true
+level = "L2"
+
+[ops.GetWorkRequest]
+custom = true
+level = "L2"
+
+[ops.ListWorkRequestErrors]
+custom = true
+level = "L2"
+
+[ops.ListWorkRequestLogs]
+custom = true
+level = "L2"
+
+[ops.HeadBucket]
+custom = true
+level = "L2"
+
+[ops.CopyObject]
+custom = true
+level = "L2"
+plane = "data"
+permissions = [
+  { action = "OBJECT_READ", resource = "{namespaceName}/{bucketName}/{sourceObjectName}" },
+  { action = "OBJECT_CREATE", resource = "{destinationNamespace}/{destinationBucket}/{destinationObjectName}" },
+]

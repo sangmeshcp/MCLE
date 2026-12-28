@@ -4,6 +4,7 @@ mod events;
 #[path = "../gen/mod.rs"]
 pub mod gen;
 mod objects;
+mod rules;
 
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
 use mcle_sdk::error::ErrorKind;
@@ -58,12 +59,6 @@ impl ServiceFacade for ObjectStorage {
                 mcle_cloud_oci::DEFAULT_NAMESPACE.into(),
             )));
         }
-        if op == gen::op::LIST_RETENTION_RULES {
-            self.generic
-                .dispatch(ctx, gen::op::GET_BUCKET, input)
-                .await?;
-            return Ok(OpOutput::json(json!({"items": []})));
-        }
         let name = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?
@@ -84,6 +79,13 @@ impl ServiceFacade for ObjectStorage {
                 | "ListMultipartUploads"
                 | "ListMultipartUploadParts"
         );
+        if name.contains("WorkRequest") {
+            return Ok(OpOutput::json(
+                self.objects.work_request_op(ctx, name, &input)?,
+            ));
+        }
+        let rule_op = name.contains("RetentionRule");
+        let replication_op = name.contains("Replication") || name == "MakeBucketWritable";
         let policy_op = matches!(
             name,
             "PutObjectLifecyclePolicy" | "GetObjectLifecyclePolicy" | "DeleteObjectLifecyclePolicy"
@@ -104,30 +106,64 @@ impl ServiceFacade for ObjectStorage {
             op,
             gen::op::GET_BUCKET | gen::op::UPDATE_BUCKET | gen::op::DELETE_BUCKET
         );
-        if !object_op && !policy_op && !bucket_op {
+        let copy = op == gen::op::COPY_OBJECT;
+        let head = op == gen::op::HEAD_BUCKET;
+        if !(object_op || policy_op || bucket_op || rule_op || replication_op || copy || head) {
             return self.generic.dispatch(ctx, op, input).await;
         }
-        let found = self
-            .generic
-            .dispatch(ctx, gen::op::GET_BUCKET, input.clone())
-            .await?;
-        let record = match &found.body {
-            Body::Json(v) => v.clone(),
-            _ => Value::Null,
-        };
-        let bucket = objects::Bucket {
-            namespace: input.param("namespaceName").unwrap_or_default().to_string(),
-            name: input.param("bucketName").unwrap_or_default().to_string(),
-            versioning: objects::Bucket::versioning(record["versioning"].as_str()),
-            id: record["id"].as_str().unwrap_or_default().to_string(),
-            compartment: record["compartmentId"]
-                .as_str()
-                .unwrap_or_default()
-                .to_string(),
-            events: record["objectEventsEnabled"] == true,
-        };
+        let (found, record, bucket) = self.bucket(ctx, &input, None).await?;
         if object_op {
-            return self.objects.serve(ctx, name, &bucket, &input);
+            let out = self.objects.serve(ctx, name, &bucket, &input)?;
+            self.replicated(ctx, name, &bucket, &input).await?;
+            return Ok(out);
+        }
+        if head {
+            let etag = record["etag"].as_str().unwrap_or_default();
+            return Ok(OpOutput::empty(200).with_header("etag", etag));
+        }
+        if rule_op {
+            let v = self.objects.retention_op(ctx, name, &bucket, &input)?;
+            return Ok(if v.is_null() {
+                OpOutput::empty(204)
+            } else {
+                let etag = v["etag"].as_str().map(str::to_string);
+                let out = OpOutput::json(v);
+                match etag {
+                    Some(e) => out.with_header("etag", e),
+                    None => out,
+                }
+            });
+        }
+        if op == gen::op::CREATE_REPLICATION_POLICY {
+            let dest = input.body["destinationBucketName"]
+                .as_str()
+                .unwrap_or_default();
+            let (_, _, dest) = self.bucket(ctx, &input, Some(dest)).await?;
+            let v = self
+                .objects
+                .create_replication(ctx, &bucket, &dest, &input)?;
+            return Ok(OpOutput::json(v));
+        }
+        if replication_op {
+            let v = self.objects.replication_op(ctx, name, &bucket, &input)?;
+            return Ok(if v.is_null() {
+                OpOutput::empty(204)
+            } else {
+                OpOutput::json(v)
+            });
+        }
+        if copy {
+            let target = input.body["destinationBucket"].as_str().unwrap_or_default();
+            let (_, _, dest) = self.bucket(ctx, &input, Some(target)).await?;
+            let (written, version) = self.objects.copy(ctx, &bucket, &dest, &input)?;
+            self.objects
+                .emit(ctx, &dest, events::CREATE, &written, &version);
+            self.replicate(ctx, &dest, &input, &written).await?;
+            let source = input.body["sourceObjectName"].as_str().unwrap_or_default();
+            let wr = self
+                .objects
+                .copy_work_request(ctx, &bucket, &dest, source, &written)?;
+            return Ok(OpOutput::empty(202).with_header(mcle_cloud_oci::ocid::WORK_REQUEST, wr));
         }
         if policy_op {
             let v = self.objects.serve_policy(ctx, name, &bucket, &input)?;
@@ -157,6 +193,12 @@ impl ServiceFacade for ObjectStorage {
                 return Ok(OpOutput::empty(304));
             }
             let mut record = record.clone();
+            record["replicationEnabled"] =
+                json!(self.objects.replication(&ctx.sandbox, &bucket).is_some());
+            record["isReadOnly"] = json!(self
+                .objects
+                .replication_source(&ctx.sandbox, &bucket)
+                .is_some());
             let wants = input.query("fields").unwrap_or_default();
             let (count, bytes) = self.objects.usage(ctx, &bucket);
             if wants.contains("approximateCount") {
@@ -177,7 +219,27 @@ impl ServiceFacade for ObjectStorage {
                 return Err(invalid("MCLE does not support renaming a bucket."));
             }
             supported_options(&input.body)?;
+            if input.body["versioning"] == "Enabled"
+                && !self.objects.rules(&ctx.sandbox, &bucket).is_empty()
+            {
+                return Err(CloudError::new(
+                    ErrorKind::Conflict,
+                    "Versioning cannot be enabled on a bucket with retention rules.",
+                )
+                .with_code("Conflict"));
+            }
             return self.generic.dispatch(ctx, op, input).await;
+        }
+        if self
+            .objects
+            .replication_source(&ctx.sandbox, &bucket)
+            .is_some()
+        {
+            return Err(CloudError::new(
+                ErrorKind::Conflict,
+                "Stop replication before deleting a replication destination bucket.",
+            )
+            .with_code("Conflict"));
         }
         if !self.objects.is_empty(ctx, &bucket) {
             return Err(CloudError::new(
@@ -188,7 +250,90 @@ impl ServiceFacade for ObjectStorage {
         }
         let out = self.generic.dispatch(ctx, op, input).await?;
         self.objects.purge(ctx, &bucket);
+        self.objects.forget(ctx, &bucket);
         Ok(out)
+    }
+}
+
+impl ObjectStorage {
+    /// The bucket the path names, or `other` in the same namespace.
+    async fn bucket(
+        &self,
+        ctx: &RequestContext,
+        input: &OpInput,
+        other: Option<&str>,
+    ) -> Result<(OpOutput, Value, objects::Bucket), CloudError> {
+        let mut input = input.clone();
+        if let Some(name) = other {
+            for (k, v) in &mut input.path_params {
+                if k == "bucketName" {
+                    *v = name.to_string();
+                }
+            }
+        }
+        let found = self
+            .generic
+            .dispatch(ctx, gen::op::GET_BUCKET, input.clone())
+            .await?;
+        let record = match &found.body {
+            Body::Json(v) => v.clone(),
+            _ => Value::Null,
+        };
+        let bucket = objects::Bucket {
+            namespace: input.param("namespaceName").unwrap_or_default().to_string(),
+            name: input.param("bucketName").unwrap_or_default().to_string(),
+            versioning: objects::Bucket::versioning(record["versioning"].as_str()),
+            id: record["id"].as_str().unwrap_or_default().to_string(),
+            compartment: record["compartmentId"]
+                .as_str()
+                .unwrap_or_default()
+                .to_string(),
+            events: record["objectEventsEnabled"] == true,
+        };
+        Ok((found, record, bucket))
+    }
+
+    /// Copies the state of `name` to the bucket's replication destination, if it has one.
+    async fn replicate(
+        &self,
+        ctx: &RequestContext,
+        bucket: &objects::Bucket,
+        input: &OpInput,
+        name: &str,
+    ) -> Result<(), CloudError> {
+        let Some(policy) = self
+            .objects
+            .replication(&ctx.sandbox, bucket)
+            .filter(|p| p["status"] == "ACTIVE")
+        else {
+            return Ok(());
+        };
+        let dest = policy["destinationBucketName"].as_str().unwrap_or_default();
+        let (_, _, dest) = self.bucket(ctx, input, Some(dest)).await?;
+        self.objects.replicate(ctx, bucket, &dest, name);
+        Ok(())
+    }
+
+    /// Replicates what object operation `op` changed.
+    async fn replicated(
+        &self,
+        ctx: &RequestContext,
+        op: &str,
+        bucket: &objects::Bucket,
+        input: &OpInput,
+    ) -> Result<(), CloudError> {
+        let body = |f: &str| input.body[f].as_str().unwrap_or_default();
+        let names = match op {
+            "PutObject" | "DeleteObject" | "CommitMultipartUpload" => {
+                vec![input.param("objectName").unwrap_or_default()]
+            }
+            "RenameObject" => vec![body("sourceName"), body("newName")],
+            _ => return Ok(()),
+        };
+        for name in names {
+            self.replicate(ctx, bucket, input, name).await?;
+        }
+        Ok(())
     }
 }
 

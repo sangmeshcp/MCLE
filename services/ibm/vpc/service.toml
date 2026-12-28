@@ -459,3 +459,75 @@ level = "L2"
 custom = true
 level = "L2"
 
+
+[ops.create_snapshot]
+custom = true
+level = "L2"
+
+[ops.list_snapshots]
+custom = true
+level = "L2"
+
+[ops.get_snapshot]
+custom = true
+level = "L2"
+
+[ops.update_snapshot]
+custom = true
+level = "L2"
+
+[ops.delete_snapshot]
+custom = true
+level = "L2"
+
+[ops.create_flow_log_collector]
+custom = true
+level = "L2"
+
+[ops.list_flow_log_collectors]
+custom = true
+level = "L2"
+
+[ops.get_flow_log_collector]
+custom = true
+level = "L2"
+
+[ops.update_flow_log_collector]
+custom = true
+level = "L2"
+
+[ops.delete_flow_log_collector]
+custom = true
+level = "L2"
+
+[ops.create_instance_template]
+custom = true
+level = "L2"
+
+[ops.list_instance_templates]
+custom = true
+level = "L2"
+
+[ops.get_instance_template]
+custom = true
+level = "L2"
+
+[ops.update_instance_template]
+custom = true
+level = "L2"
+
+[ops.delete_instance_template]
+custom = true
+level = "L2"
+
+[ops.create_instance_volume_attachment]
+custom = true
+level = "L2"
+
+[ops.update_instance_volume_attachment]
+custom = true
+level = "L2"
+
+[ops.delete_instance_volume_attachment]
+custom = true
+level = "L2"

@@ -18,15 +18,18 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
 pub mod op {
     use mcle_sdk::OpId;
     pub const GET_USER_PROFILE: OpId = OpId(0);
-    pub const LIST_USERS: OpId = OpId(1);
+    pub const INVITE_USERS: OpId = OpId(1);
+    pub const LIST_USERS: OpId = OpId(2);
+    pub const REMOVE_USER: OpId = OpId(3);
+    pub const UPDATE_USER_PROFILE: OpId = OpId(4);
 }
 
-pub static OPS: [OpMeta; 2] = [
+pub static OPS: [OpMeta; 5] = [
     OpMeta {
         name: "get_user_profile",
         iam_action: IamAction("user-management.user.read"),
         resource: ResourceExtractor::PathParam("iam_id"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -35,13 +38,49 @@ pub static OPS: [OpMeta; 2] = [
         permissions: &[],
     },
     OpMeta {
+        name: "invite_users",
+        iam_action: IamAction("user-management.user.create"),
+        resource: ResourceExtractor::PathParam("account_id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "list_users",
         iam_action: IamAction("user-management.user.list"),
         resource: ResourceExtractor::PathParam("account_id"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "remove_user",
+        iam_action: IamAction("user-management.user.delete"),
+        resource: ResourceExtractor::PathParam("iam_id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "update_user_profile",
+        iam_action: IamAction("user-management.user.update"),
+        resource: ResourceExtractor::PathParam("iam_id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
         permissions: &[],
@@ -62,8 +101,32 @@ pub static ROUTES: RouteTable = RouteTable {
         Route {
             op: OpId(1),
             matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/v2/accounts/{account_id}/users",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(2),
+            matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/v2/accounts/{account_id}/users",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(3),
+            matcher: RouteMatch::Rest {
+                method: "DELETE",
+                path: "/v2/accounts/{account_id}/users/{iam_id}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(4),
+            matcher: RouteMatch::Rest {
+                method: "PATCH",
+                path: "/v2/accounts/{account_id}/users/{iam_id}",
                 query: &[],
             },
         },

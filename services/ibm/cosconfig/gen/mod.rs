@@ -38,7 +38,7 @@ pub static OPS: [OpMeta; 2] = [
         name: "update_bucket_config",
         iam_action: IamAction("cloud-object-storage.bucket.put_bucket_config"),
         resource: ResourceExtractor::PathParam("bucket"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,

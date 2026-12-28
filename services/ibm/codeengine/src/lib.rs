@@ -4,6 +4,7 @@
 pub mod gen;
 
 mod functions;
+mod stores;
 mod workloads;
 
 use mcle_cloud_ibm::access::not_found;
@@ -192,6 +193,12 @@ impl CodeEngine {
 
     fn delete_project(&self, r: &Req, id: &str) -> Result<OpOutput, CloudError> {
         self.project(r, id)?;
+        for k in [&stores::CONFIG_MAP, &stores::SECRET] {
+            for x in self.records.children(r.ctx, k, "project_id", id) {
+                let name = x["name"].as_str().unwrap_or_default();
+                self.records.delete(r.ctx, k, &format!("{id}/{name}"))?;
+            }
+        }
         for w in [&APPS, &JOBS, &FUNCS] {
             for x in self.records.children(r.ctx, w.kind, "project_id", id) {
                 self.records.delete(
@@ -411,6 +418,16 @@ impl CodeEngine {
             }
             "get_project" => Ok(OpOutput::json(self.project(r, &id)?)),
             "delete_project" => self.delete_project(r, &id),
+            "create_config_map" => self.stored(r, &stores::CONFIG_MAP, "create"),
+            "list_config_maps" => self.stored(r, &stores::CONFIG_MAP, "list"),
+            "get_config_map" => self.stored(r, &stores::CONFIG_MAP, "get"),
+            "replace_config_map" => self.stored(r, &stores::CONFIG_MAP, "replace"),
+            "delete_config_map" => self.stored(r, &stores::CONFIG_MAP, "delete"),
+            "create_secret" => self.stored(r, &stores::SECRET, "create"),
+            "list_secrets" => self.stored(r, &stores::SECRET, "list"),
+            "get_secret" => self.stored(r, &stores::SECRET, "get"),
+            "replace_secret" => self.stored(r, &stores::SECRET, "replace"),
+            "delete_secret" => self.stored(r, &stores::SECRET, "delete"),
             "list_function_runtimes" => Ok(functions::runtimes()),
             _ => {
                 let (verb, noun) = op.split_once('_').unwrap_or((op, ""));

@@ -174,3 +174,43 @@ level = "L2"
 [ops.delete_job_run]
 custom = true
 level = "L2"
+
+[ops.create_config_map]
+custom = true
+level = "L2"
+
+[ops.list_config_maps]
+custom = true
+level = "L2"
+
+[ops.get_config_map]
+custom = true
+level = "L2"
+
+[ops.replace_config_map]
+custom = true
+level = "L2"
+
+[ops.delete_config_map]
+custom = true
+level = "L2"
+
+[ops.create_secret]
+custom = true
+level = "L2"
+
+[ops.list_secrets]
+custom = true
+level = "L2"
+
+[ops.get_secret]
+custom = true
+level = "L2"
+
+[ops.replace_secret]
+custom = true
+level = "L2"
+
+[ops.delete_secret]
+custom = true
+level = "L2"

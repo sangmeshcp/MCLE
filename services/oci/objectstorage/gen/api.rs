@@ -26,6 +26,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn copy_object(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn create_bucket(
         &self,
         ctx: &RequestContext,
@@ -34,6 +41,20 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_multipart_upload(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_replication_policy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_retention_rule(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -55,6 +76,20 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_object_lifecycle_policy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_replication_policy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_retention_rule(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -83,6 +118,27 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_object_lifecycle_policy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_replication_policy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_retention_rule(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_work_request(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -138,7 +194,49 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn list_replication_policies(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_replication_sources(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn list_retention_rules(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_work_request_errors(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_work_request_logs(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_work_requests(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn make_bucket_writable(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -167,6 +265,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_bucket(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_retention_rule(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -218,6 +323,10 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::COPY_OBJECT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.copy_object(ctx, Request { body, raw: input }).await?)
+        }
         super::op::CREATE_BUCKET => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.create_bucket(ctx, Request { body, raw: input }).await?)
@@ -226,6 +335,20 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.create_multipart_upload(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_REPLICATION_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_replication_policy(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_RETENTION_RULE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_retention_rule(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -241,6 +364,20 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.delete_object_lifecycle_policy(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_REPLICATION_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_replication_policy(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_RETENTION_RULE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_retention_rule(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -260,6 +397,27 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.get_object_lifecycle_policy(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_REPLICATION_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_replication_policy(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_RETENTION_RULE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_retention_rule(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_WORK_REQUEST => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_work_request(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -300,10 +458,52 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.list_objects(ctx, Request { body, raw: input }).await?)
         }
+        super::op::LIST_REPLICATION_POLICIES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_replication_policies(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_REPLICATION_SOURCES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_replication_sources(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::LIST_RETENTION_RULES => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.list_retention_rules(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_WORK_REQUEST_ERRORS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_work_request_errors(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_WORK_REQUEST_LOGS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_work_request_logs(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_WORK_REQUESTS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_work_requests(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::MAKE_BUCKET_WRITABLE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.make_bucket_writable(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -325,6 +525,13 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::UPDATE_BUCKET => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.update_bucket(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::UPDATE_RETENTION_RULE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_retention_rule(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::UPLOAD_PART => {
             let body: serde_json::Value = decode(&input.body)?;

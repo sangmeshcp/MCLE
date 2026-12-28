@@ -36,7 +36,7 @@ custom = true
 
 [ops.list_roles]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.create_v2_policy]
 custom = true

@@ -1,7 +1,7 @@
 {
   "openapi": "3.0.0",
   "info": {
-    "title": "IBM Cloud IAM Identity \u2014 token endpoint",
+    "title": "IBM Cloud IAM Identity — token endpoint",
     "version": "1.0"
   },
   "x-mcle-excerpt": "IAM token endpoint. Grant type and response fields (access_token, refresh_token, token_type, expires_in, expiration) verified against cloud.ibm.com/docs/apis/iam-identity-token-api on 2026-11-26. Service IDs, API keys and trusted profiles follow cloud.ibm.com/apidocs/iam-identity-token-api and the ibm-platform-services IamIdentityV1 client.",
@@ -54,6 +54,10 @@
       "delete": {
         "operationId": "delete_api_key",
         "x-mcle-iam-action": "iam-identity.apikey.delete"
+      },
+      "put": {
+        "operationId": "update_api_key",
+        "x-mcle-iam-action": "iam-identity.apikey.update"
       }
     },
     "/v1/profiles": {
@@ -78,6 +82,50 @@
       "delete": {
         "operationId": "delete_profile",
         "x-mcle-iam-action": "iam-identity.profile.delete"
+      }
+    },
+    "/v1/apikeys/{id}/lock": {
+      "post": {
+        "operationId": "lock_api_key",
+        "x-mcle-iam-action": "iam-identity.apikey.update"
+      },
+      "delete": {
+        "operationId": "unlock_api_key",
+        "x-mcle-iam-action": "iam-identity.apikey.update"
+      }
+    },
+    "/v1/serviceids/{id}/lock": {
+      "post": {
+        "operationId": "lock_service_id",
+        "x-mcle-iam-action": "iam-identity.serviceid.update"
+      },
+      "delete": {
+        "operationId": "unlock_service_id",
+        "x-mcle-iam-action": "iam-identity.serviceid.update"
+      }
+    },
+    "/v1/profiles/{profile_id}/rules": {
+      "post": {
+        "operationId": "create_claim_rule",
+        "x-mcle-iam-action": "iam-identity.profile.update"
+      },
+      "get": {
+        "operationId": "list_claim_rules",
+        "x-mcle-iam-action": "iam-identity.profile.get"
+      }
+    },
+    "/v1/profiles/{profile_id}/rules/{rule_id}": {
+      "get": {
+        "operationId": "get_claim_rule",
+        "x-mcle-iam-action": "iam-identity.profile.get"
+      },
+      "put": {
+        "operationId": "update_claim_rule",
+        "x-mcle-iam-action": "iam-identity.profile.update"
+      },
+      "delete": {
+        "operationId": "delete_claim_rule",
+        "x-mcle-iam-action": "iam-identity.profile.update"
       }
     }
   }

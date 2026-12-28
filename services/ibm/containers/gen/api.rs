@@ -96,6 +96,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn list_clusters_v1(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn list_worker_pools(
         &self,
         ctx: &RequestContext,
@@ -257,6 +264,13 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::LIST_CLUSTERS => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.list_clusters(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::LIST_CLUSTERS_V1 => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_clusters_v1(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::LIST_WORKER_POOLS => {
             let body: serde_json::Value = decode(&input.body)?;

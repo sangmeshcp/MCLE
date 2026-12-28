@@ -8,6 +8,9 @@ owners = ["@mcle/ibm"]
 facade = "custom"
 protocol = "ibmRest"
 signing_name = "iam"
+known_gaps = [
+  "Dynamic rules are stored but add nobody to a group: MCLE has no federated users",
+]
 
 [service.api]
 source = "MCLE-authored excerpt"
@@ -44,4 +47,19 @@ custom = true
 custom = true
 
 [ops.remove_member_from_access_group]
+custom = true
+
+[ops.add_access_group_rule]
+custom = true
+
+[ops.list_access_group_rules]
+custom = true
+
+[ops.get_access_group_rule]
+custom = true
+
+[ops.replace_access_group_rule]
+custom = true
+
+[ops.remove_access_group_rule]
 custom = true

@@ -498,3 +498,43 @@ level = "L2"
 custom = true
 level = "L2"
 
+
+[ops.CreateVolumeBackup]
+custom = true
+level = "L2"
+
+[ops.GetVolumeBackup]
+custom = true
+level = "L2"
+
+[ops.UpdateVolumeBackup]
+custom = true
+level = "L2"
+
+[ops.DeleteVolumeBackup]
+custom = true
+level = "L2"
+
+[ops.ListVolumeBackups]
+custom = true
+level = "L2"
+
+[ops.CreateBootVolumeBackup]
+custom = true
+level = "L2"
+
+[ops.GetBootVolumeBackup]
+custom = true
+level = "L2"
+
+[ops.UpdateBootVolumeBackup]
+custom = true
+level = "L2"
+
+[ops.DeleteBootVolumeBackup]
+custom = true
+level = "L2"
+
+[ops.ListBootVolumeBackups]
+custom = true
+level = "L2"

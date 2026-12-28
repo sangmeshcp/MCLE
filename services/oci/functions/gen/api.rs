@@ -96,6 +96,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn list_work_requests(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn update_application(
         &self,
         ctx: &RequestContext,
@@ -212,6 +219,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.list_work_request_logs(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_WORK_REQUESTS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_work_requests(ctx, Request { body, raw: input })
                     .await?,
             )
         }

@@ -21,125 +21,135 @@ pub mod op {
     pub const ATTACH_VNIC: OpId = OpId(1);
     pub const ATTACH_VOLUME: OpId = OpId(2);
     pub const CONNECT_LOCAL_PEERING_GATEWAYS: OpId = OpId(3);
-    pub const CREATE_DHCP_OPTIONS: OpId = OpId(4);
-    pub const CREATE_DRG: OpId = OpId(5);
-    pub const CREATE_DRG_ATTACHMENT: OpId = OpId(6);
-    pub const CREATE_INTERNET_GATEWAY: OpId = OpId(7);
-    pub const CREATE_LOCAL_PEERING_GATEWAY: OpId = OpId(8);
-    pub const CREATE_NAT_GATEWAY: OpId = OpId(9);
-    pub const CREATE_NETWORK_SECURITY_GROUP: OpId = OpId(10);
-    pub const CREATE_PUBLIC_IP: OpId = OpId(11);
-    pub const CREATE_REMOTE_PEERING_CONNECTION: OpId = OpId(12);
-    pub const CREATE_ROUTE_TABLE: OpId = OpId(13);
-    pub const CREATE_SECURITY_LIST: OpId = OpId(14);
-    pub const CREATE_SERVICE_GATEWAY: OpId = OpId(15);
-    pub const CREATE_SUBNET: OpId = OpId(16);
-    pub const CREATE_VCN: OpId = OpId(17);
-    pub const CREATE_VOLUME: OpId = OpId(18);
-    pub const CREATE_VOLUME_BACKUP_POLICY_ASSIGNMENT: OpId = OpId(19);
-    pub const DELETE_BOOT_VOLUME: OpId = OpId(20);
-    pub const DELETE_DHCP_OPTIONS: OpId = OpId(21);
-    pub const DELETE_DRG: OpId = OpId(22);
-    pub const DELETE_DRG_ATTACHMENT: OpId = OpId(23);
-    pub const DELETE_INTERNET_GATEWAY: OpId = OpId(24);
-    pub const DELETE_LOCAL_PEERING_GATEWAY: OpId = OpId(25);
-    pub const DELETE_NAT_GATEWAY: OpId = OpId(26);
-    pub const DELETE_NETWORK_SECURITY_GROUP: OpId = OpId(27);
-    pub const DELETE_PUBLIC_IP: OpId = OpId(28);
-    pub const DELETE_REMOTE_PEERING_CONNECTION: OpId = OpId(29);
-    pub const DELETE_ROUTE_TABLE: OpId = OpId(30);
-    pub const DELETE_SECURITY_LIST: OpId = OpId(31);
-    pub const DELETE_SERVICE_GATEWAY: OpId = OpId(32);
-    pub const DELETE_SUBNET: OpId = OpId(33);
-    pub const DELETE_VCN: OpId = OpId(34);
-    pub const DELETE_VOLUME: OpId = OpId(35);
-    pub const DELETE_VOLUME_BACKUP_POLICY_ASSIGNMENT: OpId = OpId(36);
-    pub const DETACH_VNIC: OpId = OpId(37);
-    pub const DETACH_VOLUME: OpId = OpId(38);
-    pub const GET_BOOT_VOLUME: OpId = OpId(39);
-    pub const GET_BOOT_VOLUME_ATTACHMENT: OpId = OpId(40);
-    pub const GET_DHCP_OPTIONS: OpId = OpId(41);
-    pub const GET_DRG: OpId = OpId(42);
-    pub const GET_DRG_ATTACHMENT: OpId = OpId(43);
-    pub const GET_DRG_REDUNDANCY_STATUS: OpId = OpId(44);
-    pub const GET_IMAGE: OpId = OpId(45);
-    pub const GET_INSTANCE: OpId = OpId(46);
-    pub const GET_INTERNET_GATEWAY: OpId = OpId(47);
-    pub const GET_LOCAL_PEERING_GATEWAY: OpId = OpId(48);
-    pub const GET_NAT_GATEWAY: OpId = OpId(49);
-    pub const GET_NETWORK_SECURITY_GROUP: OpId = OpId(50);
-    pub const GET_PRIVATE_IP: OpId = OpId(51);
-    pub const GET_PUBLIC_IP: OpId = OpId(52);
-    pub const GET_PUBLIC_IP_BY_IP_ADDRESS: OpId = OpId(53);
-    pub const GET_REMOTE_PEERING_CONNECTION: OpId = OpId(54);
-    pub const GET_ROUTE_TABLE: OpId = OpId(55);
-    pub const GET_SECURITY_LIST: OpId = OpId(56);
-    pub const GET_SERVICE: OpId = OpId(57);
-    pub const GET_SERVICE_GATEWAY: OpId = OpId(58);
-    pub const GET_SUBNET: OpId = OpId(59);
-    pub const GET_VCN: OpId = OpId(60);
-    pub const GET_VNIC: OpId = OpId(61);
-    pub const GET_VNIC_ATTACHMENT: OpId = OpId(62);
-    pub const GET_VOLUME: OpId = OpId(63);
-    pub const GET_VOLUME_ATTACHMENT: OpId = OpId(64);
-    pub const GET_VOLUME_BACKUP_POLICY: OpId = OpId(65);
-    pub const GET_VOLUME_BACKUP_POLICY_ASSET_ASSIGNMENT: OpId = OpId(66);
-    pub const GET_VOLUME_BACKUP_POLICY_ASSIGNMENT: OpId = OpId(67);
-    pub const INSTANCE_ACTION: OpId = OpId(68);
-    pub const LAUNCH_INSTANCE: OpId = OpId(69);
-    pub const LIST_BOOT_VOLUME_ATTACHMENTS: OpId = OpId(70);
-    pub const LIST_BOOT_VOLUMES: OpId = OpId(71);
-    pub const LIST_DHCP_OPTIONS: OpId = OpId(72);
-    pub const LIST_DRG_ATTACHMENTS: OpId = OpId(73);
-    pub const LIST_DRGS: OpId = OpId(74);
-    pub const LIST_IMAGES: OpId = OpId(75);
-    pub const LIST_INSTANCES: OpId = OpId(76);
-    pub const LIST_INTERNET_GATEWAYS: OpId = OpId(77);
-    pub const LIST_IPV6S: OpId = OpId(78);
-    pub const LIST_LOCAL_PEERING_GATEWAYS: OpId = OpId(79);
-    pub const LIST_NAT_GATEWAYS: OpId = OpId(80);
-    pub const LIST_NETWORK_SECURITY_GROUP_SECURITY_RULES: OpId = OpId(81);
-    pub const LIST_NETWORK_SECURITY_GROUPS: OpId = OpId(82);
-    pub const LIST_PRIVATE_IPS: OpId = OpId(83);
-    pub const LIST_PUBLIC_IPS: OpId = OpId(84);
-    pub const LIST_REMOTE_PEERING_CONNECTIONS: OpId = OpId(85);
-    pub const LIST_ROUTE_TABLES: OpId = OpId(86);
-    pub const LIST_SECURITY_LISTS: OpId = OpId(87);
-    pub const LIST_SERVICE_GATEWAYS: OpId = OpId(88);
-    pub const LIST_SERVICES: OpId = OpId(89);
-    pub const LIST_SHAPES: OpId = OpId(90);
-    pub const LIST_SUBNETS: OpId = OpId(91);
-    pub const LIST_VCNS: OpId = OpId(92);
-    pub const LIST_VNIC_ATTACHMENTS: OpId = OpId(93);
-    pub const LIST_VOLUME_ATTACHMENTS: OpId = OpId(94);
-    pub const LIST_VOLUME_BACKUP_POLICIES: OpId = OpId(95);
-    pub const LIST_VOLUMES: OpId = OpId(96);
-    pub const REMOVE_EXPORT_DRG_ROUTE_DISTRIBUTION: OpId = OpId(97);
-    pub const REMOVE_NETWORK_SECURITY_GROUP_SECURITY_RULES: OpId = OpId(98);
-    pub const TERMINATE_INSTANCE: OpId = OpId(99);
-    pub const UPDATE_BOOT_VOLUME: OpId = OpId(100);
-    pub const UPDATE_DHCP_OPTIONS: OpId = OpId(101);
-    pub const UPDATE_DRG: OpId = OpId(102);
-    pub const UPDATE_DRG_ATTACHMENT: OpId = OpId(103);
-    pub const UPDATE_INSTANCE: OpId = OpId(104);
-    pub const UPDATE_INTERNET_GATEWAY: OpId = OpId(105);
-    pub const UPDATE_LOCAL_PEERING_GATEWAY: OpId = OpId(106);
-    pub const UPDATE_NAT_GATEWAY: OpId = OpId(107);
-    pub const UPDATE_NETWORK_SECURITY_GROUP: OpId = OpId(108);
-    pub const UPDATE_NETWORK_SECURITY_GROUP_SECURITY_RULES: OpId = OpId(109);
-    pub const UPDATE_PRIVATE_IP: OpId = OpId(110);
-    pub const UPDATE_PUBLIC_IP: OpId = OpId(111);
-    pub const UPDATE_REMOTE_PEERING_CONNECTION: OpId = OpId(112);
-    pub const UPDATE_ROUTE_TABLE: OpId = OpId(113);
-    pub const UPDATE_SECURITY_LIST: OpId = OpId(114);
-    pub const UPDATE_SERVICE_GATEWAY: OpId = OpId(115);
-    pub const UPDATE_SUBNET: OpId = OpId(116);
-    pub const UPDATE_VCN: OpId = OpId(117);
-    pub const UPDATE_VNIC: OpId = OpId(118);
-    pub const UPDATE_VOLUME: OpId = OpId(119);
+    pub const CREATE_BOOT_VOLUME_BACKUP: OpId = OpId(4);
+    pub const CREATE_DHCP_OPTIONS: OpId = OpId(5);
+    pub const CREATE_DRG: OpId = OpId(6);
+    pub const CREATE_DRG_ATTACHMENT: OpId = OpId(7);
+    pub const CREATE_INTERNET_GATEWAY: OpId = OpId(8);
+    pub const CREATE_LOCAL_PEERING_GATEWAY: OpId = OpId(9);
+    pub const CREATE_NAT_GATEWAY: OpId = OpId(10);
+    pub const CREATE_NETWORK_SECURITY_GROUP: OpId = OpId(11);
+    pub const CREATE_PUBLIC_IP: OpId = OpId(12);
+    pub const CREATE_REMOTE_PEERING_CONNECTION: OpId = OpId(13);
+    pub const CREATE_ROUTE_TABLE: OpId = OpId(14);
+    pub const CREATE_SECURITY_LIST: OpId = OpId(15);
+    pub const CREATE_SERVICE_GATEWAY: OpId = OpId(16);
+    pub const CREATE_SUBNET: OpId = OpId(17);
+    pub const CREATE_VCN: OpId = OpId(18);
+    pub const CREATE_VOLUME: OpId = OpId(19);
+    pub const CREATE_VOLUME_BACKUP: OpId = OpId(20);
+    pub const CREATE_VOLUME_BACKUP_POLICY_ASSIGNMENT: OpId = OpId(21);
+    pub const DELETE_BOOT_VOLUME: OpId = OpId(22);
+    pub const DELETE_BOOT_VOLUME_BACKUP: OpId = OpId(23);
+    pub const DELETE_DHCP_OPTIONS: OpId = OpId(24);
+    pub const DELETE_DRG: OpId = OpId(25);
+    pub const DELETE_DRG_ATTACHMENT: OpId = OpId(26);
+    pub const DELETE_INTERNET_GATEWAY: OpId = OpId(27);
+    pub const DELETE_LOCAL_PEERING_GATEWAY: OpId = OpId(28);
+    pub const DELETE_NAT_GATEWAY: OpId = OpId(29);
+    pub const DELETE_NETWORK_SECURITY_GROUP: OpId = OpId(30);
+    pub const DELETE_PUBLIC_IP: OpId = OpId(31);
+    pub const DELETE_REMOTE_PEERING_CONNECTION: OpId = OpId(32);
+    pub const DELETE_ROUTE_TABLE: OpId = OpId(33);
+    pub const DELETE_SECURITY_LIST: OpId = OpId(34);
+    pub const DELETE_SERVICE_GATEWAY: OpId = OpId(35);
+    pub const DELETE_SUBNET: OpId = OpId(36);
+    pub const DELETE_VCN: OpId = OpId(37);
+    pub const DELETE_VOLUME: OpId = OpId(38);
+    pub const DELETE_VOLUME_BACKUP: OpId = OpId(39);
+    pub const DELETE_VOLUME_BACKUP_POLICY_ASSIGNMENT: OpId = OpId(40);
+    pub const DETACH_VNIC: OpId = OpId(41);
+    pub const DETACH_VOLUME: OpId = OpId(42);
+    pub const GET_BOOT_VOLUME: OpId = OpId(43);
+    pub const GET_BOOT_VOLUME_ATTACHMENT: OpId = OpId(44);
+    pub const GET_BOOT_VOLUME_BACKUP: OpId = OpId(45);
+    pub const GET_DHCP_OPTIONS: OpId = OpId(46);
+    pub const GET_DRG: OpId = OpId(47);
+    pub const GET_DRG_ATTACHMENT: OpId = OpId(48);
+    pub const GET_DRG_REDUNDANCY_STATUS: OpId = OpId(49);
+    pub const GET_IMAGE: OpId = OpId(50);
+    pub const GET_INSTANCE: OpId = OpId(51);
+    pub const GET_INTERNET_GATEWAY: OpId = OpId(52);
+    pub const GET_LOCAL_PEERING_GATEWAY: OpId = OpId(53);
+    pub const GET_NAT_GATEWAY: OpId = OpId(54);
+    pub const GET_NETWORK_SECURITY_GROUP: OpId = OpId(55);
+    pub const GET_PRIVATE_IP: OpId = OpId(56);
+    pub const GET_PUBLIC_IP: OpId = OpId(57);
+    pub const GET_PUBLIC_IP_BY_IP_ADDRESS: OpId = OpId(58);
+    pub const GET_REMOTE_PEERING_CONNECTION: OpId = OpId(59);
+    pub const GET_ROUTE_TABLE: OpId = OpId(60);
+    pub const GET_SECURITY_LIST: OpId = OpId(61);
+    pub const GET_SERVICE: OpId = OpId(62);
+    pub const GET_SERVICE_GATEWAY: OpId = OpId(63);
+    pub const GET_SUBNET: OpId = OpId(64);
+    pub const GET_VCN: OpId = OpId(65);
+    pub const GET_VNIC: OpId = OpId(66);
+    pub const GET_VNIC_ATTACHMENT: OpId = OpId(67);
+    pub const GET_VOLUME: OpId = OpId(68);
+    pub const GET_VOLUME_ATTACHMENT: OpId = OpId(69);
+    pub const GET_VOLUME_BACKUP: OpId = OpId(70);
+    pub const GET_VOLUME_BACKUP_POLICY: OpId = OpId(71);
+    pub const GET_VOLUME_BACKUP_POLICY_ASSET_ASSIGNMENT: OpId = OpId(72);
+    pub const GET_VOLUME_BACKUP_POLICY_ASSIGNMENT: OpId = OpId(73);
+    pub const INSTANCE_ACTION: OpId = OpId(74);
+    pub const LAUNCH_INSTANCE: OpId = OpId(75);
+    pub const LIST_BOOT_VOLUME_ATTACHMENTS: OpId = OpId(76);
+    pub const LIST_BOOT_VOLUME_BACKUPS: OpId = OpId(77);
+    pub const LIST_BOOT_VOLUMES: OpId = OpId(78);
+    pub const LIST_DHCP_OPTIONS: OpId = OpId(79);
+    pub const LIST_DRG_ATTACHMENTS: OpId = OpId(80);
+    pub const LIST_DRGS: OpId = OpId(81);
+    pub const LIST_IMAGES: OpId = OpId(82);
+    pub const LIST_INSTANCES: OpId = OpId(83);
+    pub const LIST_INTERNET_GATEWAYS: OpId = OpId(84);
+    pub const LIST_IPV6S: OpId = OpId(85);
+    pub const LIST_LOCAL_PEERING_GATEWAYS: OpId = OpId(86);
+    pub const LIST_NAT_GATEWAYS: OpId = OpId(87);
+    pub const LIST_NETWORK_SECURITY_GROUP_SECURITY_RULES: OpId = OpId(88);
+    pub const LIST_NETWORK_SECURITY_GROUPS: OpId = OpId(89);
+    pub const LIST_PRIVATE_IPS: OpId = OpId(90);
+    pub const LIST_PUBLIC_IPS: OpId = OpId(91);
+    pub const LIST_REMOTE_PEERING_CONNECTIONS: OpId = OpId(92);
+    pub const LIST_ROUTE_TABLES: OpId = OpId(93);
+    pub const LIST_SECURITY_LISTS: OpId = OpId(94);
+    pub const LIST_SERVICE_GATEWAYS: OpId = OpId(95);
+    pub const LIST_SERVICES: OpId = OpId(96);
+    pub const LIST_SHAPES: OpId = OpId(97);
+    pub const LIST_SUBNETS: OpId = OpId(98);
+    pub const LIST_VCNS: OpId = OpId(99);
+    pub const LIST_VNIC_ATTACHMENTS: OpId = OpId(100);
+    pub const LIST_VOLUME_ATTACHMENTS: OpId = OpId(101);
+    pub const LIST_VOLUME_BACKUP_POLICIES: OpId = OpId(102);
+    pub const LIST_VOLUME_BACKUPS: OpId = OpId(103);
+    pub const LIST_VOLUMES: OpId = OpId(104);
+    pub const REMOVE_EXPORT_DRG_ROUTE_DISTRIBUTION: OpId = OpId(105);
+    pub const REMOVE_NETWORK_SECURITY_GROUP_SECURITY_RULES: OpId = OpId(106);
+    pub const TERMINATE_INSTANCE: OpId = OpId(107);
+    pub const UPDATE_BOOT_VOLUME: OpId = OpId(108);
+    pub const UPDATE_BOOT_VOLUME_BACKUP: OpId = OpId(109);
+    pub const UPDATE_DHCP_OPTIONS: OpId = OpId(110);
+    pub const UPDATE_DRG: OpId = OpId(111);
+    pub const UPDATE_DRG_ATTACHMENT: OpId = OpId(112);
+    pub const UPDATE_INSTANCE: OpId = OpId(113);
+    pub const UPDATE_INTERNET_GATEWAY: OpId = OpId(114);
+    pub const UPDATE_LOCAL_PEERING_GATEWAY: OpId = OpId(115);
+    pub const UPDATE_NAT_GATEWAY: OpId = OpId(116);
+    pub const UPDATE_NETWORK_SECURITY_GROUP: OpId = OpId(117);
+    pub const UPDATE_NETWORK_SECURITY_GROUP_SECURITY_RULES: OpId = OpId(118);
+    pub const UPDATE_PRIVATE_IP: OpId = OpId(119);
+    pub const UPDATE_PUBLIC_IP: OpId = OpId(120);
+    pub const UPDATE_REMOTE_PEERING_CONNECTION: OpId = OpId(121);
+    pub const UPDATE_ROUTE_TABLE: OpId = OpId(122);
+    pub const UPDATE_SECURITY_LIST: OpId = OpId(123);
+    pub const UPDATE_SERVICE_GATEWAY: OpId = OpId(124);
+    pub const UPDATE_SUBNET: OpId = OpId(125);
+    pub const UPDATE_VCN: OpId = OpId(126);
+    pub const UPDATE_VNIC: OpId = OpId(127);
+    pub const UPDATE_VOLUME: OpId = OpId(128);
+    pub const UPDATE_VOLUME_BACKUP: OpId = OpId(129);
 }
 
-pub static OPS: [OpMeta; 120] = [
+pub static OPS: [OpMeta; 130] = [
     OpMeta {
         name: "AddNetworkSecurityGroupSecurityRules",
         iam_action: IamAction("NETWORK_SECURITY_GROUP_UPDATE_SECURITY_RULES"),
@@ -180,6 +190,18 @@ pub static OPS: [OpMeta; 120] = [
         name: "ConnectLocalPeeringGateways",
         iam_action: IamAction("LOCAL_PEERING_GATEWAY_CONNECT_FROM"),
         resource: ResourceExtractor::Template("{localPeeringGatewayId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "CreateBootVolumeBackup",
+        iam_action: IamAction("BOOT_VOLUME_BACKUP_CREATE"),
+        resource: ResourceExtractor::Scope,
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -369,6 +391,18 @@ pub static OPS: [OpMeta; 120] = [
         permissions: &[],
     },
     OpMeta {
+        name: "CreateVolumeBackup",
+        iam_action: IamAction("VOLUME_BACKUP_CREATE"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "CreateVolumeBackupPolicyAssignment",
         iam_action: IamAction("VOLUME_BACKUP_POLICY_ASSIGNMENT_CREATE"),
         resource: ResourceExtractor::Scope,
@@ -384,6 +418,18 @@ pub static OPS: [OpMeta; 120] = [
         name: "DeleteBootVolume",
         iam_action: IamAction("BOOT_VOLUME_DELETE"),
         resource: ResourceExtractor::Template("{bootVolumeId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "DeleteBootVolumeBackup",
+        iam_action: IamAction("BOOT_VOLUME_BACKUP_DELETE"),
+        resource: ResourceExtractor::Template("{bootVolumeBackupId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -573,6 +619,18 @@ pub static OPS: [OpMeta; 120] = [
         permissions: &[],
     },
     OpMeta {
+        name: "DeleteVolumeBackup",
+        iam_action: IamAction("VOLUME_BACKUP_DELETE"),
+        resource: ResourceExtractor::Template("{volumeBackupId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "DeleteVolumeBackupPolicyAssignment",
         iam_action: IamAction("VOLUME_BACKUP_POLICY_ASSIGNMENT_DELETE"),
         resource: ResourceExtractor::Template("{policyAssignmentId}"),
@@ -624,6 +682,18 @@ pub static OPS: [OpMeta; 120] = [
         name: "GetBootVolumeAttachment",
         iam_action: IamAction("BOOT_VOLUME_ATTACHMENT_READ"),
         resource: ResourceExtractor::Template("{bootVolumeAttachmentId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "GetBootVolumeBackup",
+        iam_action: IamAction("BOOT_VOLUME_BACKUP_READ"),
+        resource: ResourceExtractor::Template("{bootVolumeBackupId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -921,6 +991,18 @@ pub static OPS: [OpMeta; 120] = [
         permissions: &[],
     },
     OpMeta {
+        name: "GetVolumeBackup",
+        iam_action: IamAction("VOLUME_BACKUP_READ"),
+        resource: ResourceExtractor::Template("{volumeBackupId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "GetVolumeBackupPolicy",
         iam_action: IamAction("VOLUME_BACKUP_POLICY_READ"),
         resource: ResourceExtractor::Template("{policyId}"),
@@ -983,6 +1065,18 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "ListBootVolumeAttachments",
         iam_action: IamAction("BOOT_VOLUME_ATTACHMENT_INSPECT"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "ListBootVolumeBackups",
+        iam_action: IamAction("BOOT_VOLUME_BACKUP_INSPECT"),
         resource: ResourceExtractor::Scope,
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -1293,6 +1387,18 @@ pub static OPS: [OpMeta; 120] = [
         permissions: &[],
     },
     OpMeta {
+        name: "ListVolumeBackups",
+        iam_action: IamAction("VOLUME_BACKUP_INSPECT"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "ListVolumes",
         iam_action: IamAction("VOLUME_INSPECT"),
         resource: ResourceExtractor::Scope,
@@ -1344,6 +1450,18 @@ pub static OPS: [OpMeta; 120] = [
         name: "UpdateBootVolume",
         iam_action: IamAction("BOOT_VOLUME_UPDATE"),
         resource: ResourceExtractor::Template("{bootVolumeId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "UpdateBootVolumeBackup",
+        iam_action: IamAction("BOOT_VOLUME_BACKUP_UPDATE"),
+        resource: ResourceExtractor::Template("{bootVolumeBackupId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1580,6 +1698,18 @@ pub static OPS: [OpMeta; 120] = [
         crud: None,
         permissions: &[],
     },
+    OpMeta {
+        name: "UpdateVolumeBackup",
+        iam_action: IamAction("VOLUME_BACKUP_UPDATE"),
+        resource: ResourceExtractor::Template("{volumeBackupId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
 ];
 
 pub static ROUTES: RouteTable = RouteTable { case_insensitive: false, routes: &[
@@ -1587,122 +1717,132 @@ pub static ROUTES: RouteTable = RouteTable { case_insensitive: false, routes: &[
     Route { op: OpId(1), matcher: RouteMatch::Rest { method: "POST", path: "/20160918/vnicAttachments", query: &[] } },
     Route { op: OpId(2), matcher: RouteMatch::Rest { method: "POST", path: "/20160918/volumeAttachments", query: &[] } },
     Route { op: OpId(3), matcher: RouteMatch::Rest { method: "POST", path: "/20160918/localPeeringGateways/{localPeeringGatewayId}/actions/connect", query: &[] } },
-    Route { op: OpId(4), matcher: RouteMatch::Rest { method: "POST", path: "/20160918/dhcps", query: &[] } },
-    Route { op: OpId(5), matcher: RouteMatch::Rest { method: "POST", path: "/20160918/drgs", query: &[] } },
-    Route { op: OpId(6), matcher: RouteMatch::Rest { method: "POST", path: "/20160918/drgAttachments", query: &[] } },
-    Route { op: OpId(7), matcher: RouteMatch::Rest { method: "POST", path: "/20160918/internetGateways", query: &[] } },
-    Route { op: OpId(8), matcher: RouteMatch::Rest { method: "POST", path: "/20160918/localPeeringGateways", query: &[] } },
-    Route { op: OpId(9), matcher: RouteMatch::Rest { method: "POST", path: "/20160918/natGateways", query: &[] } },
-    Route { op: OpId(10), matcher: RouteMatch::Rest { method: "POST", path: "/20160918/networkSecurityGroups", query: &[] } },
-    Route { op: OpId(11), matcher: RouteMatch::Rest { method: "POST", path: "/20160918/publicIps", query: &[] } },
-    Route { op: OpId(12), matcher: RouteMatch::Rest { method: "POST", path: "/20160918/remotePeeringConnections", query: &[] } },
-    Route { op: OpId(13), matcher: RouteMatch::Rest { method: "POST", path: "/20160918/routeTables", query: &[] } },
-    Route { op: OpId(14), matcher: RouteMatch::Rest { method: "POST", path: "/20160918/securityLists", query: &[] } },
-    Route { op: OpId(15), matcher: RouteMatch::Rest { method: "POST", path: "/20160918/serviceGateways", query: &[] } },
-    Route { op: OpId(16), matcher: RouteMatch::Rest { method: "POST", path: "/20160918/subnets", query: &[] } },
-    Route { op: OpId(17), matcher: RouteMatch::Rest { method: "POST", path: "/20160918/vcns", query: &[] } },
-    Route { op: OpId(18), matcher: RouteMatch::Rest { method: "POST", path: "/20160918/volumes", query: &[] } },
-    Route { op: OpId(19), matcher: RouteMatch::Rest { method: "POST", path: "/20160918/volumeBackupPolicyAssignments", query: &[] } },
-    Route { op: OpId(20), matcher: RouteMatch::Rest { method: "DELETE", path: "/20160918/bootVolumes/{bootVolumeId}", query: &[] } },
-    Route { op: OpId(21), matcher: RouteMatch::Rest { method: "DELETE", path: "/20160918/dhcps/{dhcpId}", query: &[] } },
-    Route { op: OpId(22), matcher: RouteMatch::Rest { method: "DELETE", path: "/20160918/drgs/{drgId}", query: &[] } },
-    Route { op: OpId(23), matcher: RouteMatch::Rest { method: "DELETE", path: "/20160918/drgAttachments/{drgAttachmentId}", query: &[] } },
-    Route { op: OpId(24), matcher: RouteMatch::Rest { method: "DELETE", path: "/20160918/internetGateways/{igId}", query: &[] } },
-    Route { op: OpId(25), matcher: RouteMatch::Rest { method: "DELETE", path: "/20160918/localPeeringGateways/{localPeeringGatewayId}", query: &[] } },
-    Route { op: OpId(26), matcher: RouteMatch::Rest { method: "DELETE", path: "/20160918/natGateways/{natGatewayId}", query: &[] } },
-    Route { op: OpId(27), matcher: RouteMatch::Rest { method: "DELETE", path: "/20160918/networkSecurityGroups/{networkSecurityGroupId}", query: &[] } },
-    Route { op: OpId(28), matcher: RouteMatch::Rest { method: "DELETE", path: "/20160918/publicIps/{publicIpId}", query: &[] } },
-    Route { op: OpId(29), matcher: RouteMatch::Rest { method: "DELETE", path: "/20160918/remotePeeringConnections/{remotePeeringConnectionId}", query: &[] } },
-    Route { op: OpId(30), matcher: RouteMatch::Rest { method: "DELETE", path: "/20160918/routeTables/{rtId}", query: &[] } },
-    Route { op: OpId(31), matcher: RouteMatch::Rest { method: "DELETE", path: "/20160918/securityLists/{securityListId}", query: &[] } },
-    Route { op: OpId(32), matcher: RouteMatch::Rest { method: "DELETE", path: "/20160918/serviceGateways/{serviceGatewayId}", query: &[] } },
-    Route { op: OpId(33), matcher: RouteMatch::Rest { method: "DELETE", path: "/20160918/subnets/{subnetId}", query: &[] } },
-    Route { op: OpId(34), matcher: RouteMatch::Rest { method: "DELETE", path: "/20160918/vcns/{vcnId}", query: &[] } },
-    Route { op: OpId(35), matcher: RouteMatch::Rest { method: "DELETE", path: "/20160918/volumes/{volumeId}", query: &[] } },
-    Route { op: OpId(36), matcher: RouteMatch::Rest { method: "DELETE", path: "/20160918/volumeBackupPolicyAssignments/{policyAssignmentId}", query: &[] } },
-    Route { op: OpId(37), matcher: RouteMatch::Rest { method: "DELETE", path: "/20160918/vnicAttachments/{vnicAttachmentId}", query: &[] } },
-    Route { op: OpId(38), matcher: RouteMatch::Rest { method: "DELETE", path: "/20160918/volumeAttachments/{volumeAttachmentId}", query: &[] } },
-    Route { op: OpId(39), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/bootVolumes/{bootVolumeId}", query: &[] } },
-    Route { op: OpId(40), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/bootVolumeAttachments/{bootVolumeAttachmentId}", query: &[] } },
-    Route { op: OpId(41), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/dhcps/{dhcpId}", query: &[] } },
-    Route { op: OpId(42), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/drgs/{drgId}", query: &[] } },
-    Route { op: OpId(43), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/drgAttachments/{drgAttachmentId}", query: &[] } },
-    Route { op: OpId(44), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/drgs/{drgId}/redundancyStatus", query: &[] } },
-    Route { op: OpId(45), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/images/{imageId}", query: &[] } },
-    Route { op: OpId(46), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/instances/{instanceId}", query: &[] } },
-    Route { op: OpId(47), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/internetGateways/{igId}", query: &[] } },
-    Route { op: OpId(48), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/localPeeringGateways/{localPeeringGatewayId}", query: &[] } },
-    Route { op: OpId(49), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/natGateways/{natGatewayId}", query: &[] } },
-    Route { op: OpId(50), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/networkSecurityGroups/{networkSecurityGroupId}", query: &[] } },
-    Route { op: OpId(51), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/privateIps/{privateIpId}", query: &[] } },
-    Route { op: OpId(52), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/publicIps/{publicIpId}", query: &[] } },
-    Route { op: OpId(53), matcher: RouteMatch::Rest { method: "POST", path: "/20160918/publicIps/actions/getByIpAddress", query: &[] } },
-    Route { op: OpId(54), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/remotePeeringConnections/{remotePeeringConnectionId}", query: &[] } },
-    Route { op: OpId(55), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/routeTables/{rtId}", query: &[] } },
-    Route { op: OpId(56), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/securityLists/{securityListId}", query: &[] } },
-    Route { op: OpId(57), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/services/{serviceId}", query: &[] } },
-    Route { op: OpId(58), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/serviceGateways/{serviceGatewayId}", query: &[] } },
-    Route { op: OpId(59), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/subnets/{subnetId}", query: &[] } },
-    Route { op: OpId(60), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/vcns/{vcnId}", query: &[] } },
-    Route { op: OpId(61), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/vnics/{vnicId}", query: &[] } },
-    Route { op: OpId(62), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/vnicAttachments/{vnicAttachmentId}", query: &[] } },
-    Route { op: OpId(63), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/volumes/{volumeId}", query: &[] } },
-    Route { op: OpId(64), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/volumeAttachments/{volumeAttachmentId}", query: &[] } },
-    Route { op: OpId(65), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/volumeBackupPolicies/{policyId}", query: &[] } },
-    Route { op: OpId(66), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/volumeBackupPolicyAssignments", query: &[] } },
-    Route { op: OpId(67), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/volumeBackupPolicyAssignments/{policyAssignmentId}", query: &[] } },
-    Route { op: OpId(68), matcher: RouteMatch::Rest { method: "POST", path: "/20160918/instances/{instanceId}", query: &[] } },
-    Route { op: OpId(69), matcher: RouteMatch::Rest { method: "POST", path: "/20160918/instances", query: &[] } },
-    Route { op: OpId(70), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/bootVolumeAttachments", query: &[] } },
-    Route { op: OpId(71), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/bootVolumes", query: &[] } },
-    Route { op: OpId(72), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/dhcps", query: &[] } },
-    Route { op: OpId(73), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/drgAttachments", query: &[] } },
-    Route { op: OpId(74), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/drgs", query: &[] } },
-    Route { op: OpId(75), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/images", query: &[] } },
-    Route { op: OpId(76), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/instances", query: &[] } },
-    Route { op: OpId(77), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/internetGateways", query: &[] } },
-    Route { op: OpId(78), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/ipv6", query: &[] } },
-    Route { op: OpId(79), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/localPeeringGateways", query: &[] } },
-    Route { op: OpId(80), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/natGateways", query: &[] } },
-    Route { op: OpId(81), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/networkSecurityGroups/{networkSecurityGroupId}/securityRules", query: &[] } },
-    Route { op: OpId(82), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/networkSecurityGroups", query: &[] } },
-    Route { op: OpId(83), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/privateIps", query: &[] } },
-    Route { op: OpId(84), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/publicIps", query: &[] } },
-    Route { op: OpId(85), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/remotePeeringConnections", query: &[] } },
-    Route { op: OpId(86), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/routeTables", query: &[] } },
-    Route { op: OpId(87), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/securityLists", query: &[] } },
-    Route { op: OpId(88), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/serviceGateways", query: &[] } },
-    Route { op: OpId(89), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/services", query: &[] } },
-    Route { op: OpId(90), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/shapes", query: &[] } },
-    Route { op: OpId(91), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/subnets", query: &[] } },
-    Route { op: OpId(92), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/vcns", query: &[] } },
-    Route { op: OpId(93), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/vnicAttachments", query: &[] } },
-    Route { op: OpId(94), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/volumeAttachments", query: &[] } },
-    Route { op: OpId(95), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/volumeBackupPolicies", query: &[] } },
-    Route { op: OpId(96), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/volumes", query: &[] } },
-    Route { op: OpId(97), matcher: RouteMatch::Rest { method: "POST", path: "/20160918/drgAttachments/{drgAttachmentId}/actions/removeExportDrgRouteDistribution", query: &[] } },
-    Route { op: OpId(98), matcher: RouteMatch::Rest { method: "POST", path: "/20160918/networkSecurityGroups/{networkSecurityGroupId}/actions/removeSecurityRules", query: &[] } },
-    Route { op: OpId(99), matcher: RouteMatch::Rest { method: "DELETE", path: "/20160918/instances/{instanceId}", query: &[] } },
-    Route { op: OpId(100), matcher: RouteMatch::Rest { method: "PUT", path: "/20160918/bootVolumes/{bootVolumeId}", query: &[] } },
-    Route { op: OpId(101), matcher: RouteMatch::Rest { method: "PUT", path: "/20160918/dhcps/{dhcpId}", query: &[] } },
-    Route { op: OpId(102), matcher: RouteMatch::Rest { method: "PUT", path: "/20160918/drgs/{drgId}", query: &[] } },
-    Route { op: OpId(103), matcher: RouteMatch::Rest { method: "PUT", path: "/20160918/drgAttachments/{drgAttachmentId}", query: &[] } },
-    Route { op: OpId(104), matcher: RouteMatch::Rest { method: "PUT", path: "/20160918/instances/{instanceId}", query: &[] } },
-    Route { op: OpId(105), matcher: RouteMatch::Rest { method: "PUT", path: "/20160918/internetGateways/{igId}", query: &[] } },
-    Route { op: OpId(106), matcher: RouteMatch::Rest { method: "PUT", path: "/20160918/localPeeringGateways/{localPeeringGatewayId}", query: &[] } },
-    Route { op: OpId(107), matcher: RouteMatch::Rest { method: "PUT", path: "/20160918/natGateways/{natGatewayId}", query: &[] } },
-    Route { op: OpId(108), matcher: RouteMatch::Rest { method: "PUT", path: "/20160918/networkSecurityGroups/{networkSecurityGroupId}", query: &[] } },
-    Route { op: OpId(109), matcher: RouteMatch::Rest { method: "POST", path: "/20160918/networkSecurityGroups/{networkSecurityGroupId}/actions/updateSecurityRules", query: &[] } },
-    Route { op: OpId(110), matcher: RouteMatch::Rest { method: "PUT", path: "/20160918/privateIps/{privateIpId}", query: &[] } },
-    Route { op: OpId(111), matcher: RouteMatch::Rest { method: "PUT", path: "/20160918/publicIps/{publicIpId}", query: &[] } },
-    Route { op: OpId(112), matcher: RouteMatch::Rest { method: "PUT", path: "/20160918/remotePeeringConnections/{remotePeeringConnectionId}", query: &[] } },
-    Route { op: OpId(113), matcher: RouteMatch::Rest { method: "PUT", path: "/20160918/routeTables/{rtId}", query: &[] } },
-    Route { op: OpId(114), matcher: RouteMatch::Rest { method: "PUT", path: "/20160918/securityLists/{securityListId}", query: &[] } },
-    Route { op: OpId(115), matcher: RouteMatch::Rest { method: "PUT", path: "/20160918/serviceGateways/{serviceGatewayId}", query: &[] } },
-    Route { op: OpId(116), matcher: RouteMatch::Rest { method: "PUT", path: "/20160918/subnets/{subnetId}", query: &[] } },
-    Route { op: OpId(117), matcher: RouteMatch::Rest { method: "PUT", path: "/20160918/vcns/{vcnId}", query: &[] } },
-    Route { op: OpId(118), matcher: RouteMatch::Rest { method: "PUT", path: "/20160918/vnics/{vnicId}", query: &[] } },
-    Route { op: OpId(119), matcher: RouteMatch::Rest { method: "PUT", path: "/20160918/volumes/{volumeId}", query: &[] } },
+    Route { op: OpId(4), matcher: RouteMatch::Rest { method: "POST", path: "/20160918/bootVolumeBackups", query: &[] } },
+    Route { op: OpId(5), matcher: RouteMatch::Rest { method: "POST", path: "/20160918/dhcps", query: &[] } },
+    Route { op: OpId(6), matcher: RouteMatch::Rest { method: "POST", path: "/20160918/drgs", query: &[] } },
+    Route { op: OpId(7), matcher: RouteMatch::Rest { method: "POST", path: "/20160918/drgAttachments", query: &[] } },
+    Route { op: OpId(8), matcher: RouteMatch::Rest { method: "POST", path: "/20160918/internetGateways", query: &[] } },
+    Route { op: OpId(9), matcher: RouteMatch::Rest { method: "POST", path: "/20160918/localPeeringGateways", query: &[] } },
+    Route { op: OpId(10), matcher: RouteMatch::Rest { method: "POST", path: "/20160918/natGateways", query: &[] } },
+    Route { op: OpId(11), matcher: RouteMatch::Rest { method: "POST", path: "/20160918/networkSecurityGroups", query: &[] } },
+    Route { op: OpId(12), matcher: RouteMatch::Rest { method: "POST", path: "/20160918/publicIps", query: &[] } },
+    Route { op: OpId(13), matcher: RouteMatch::Rest { method: "POST", path: "/20160918/remotePeeringConnections", query: &[] } },
+    Route { op: OpId(14), matcher: RouteMatch::Rest { method: "POST", path: "/20160918/routeTables", query: &[] } },
+    Route { op: OpId(15), matcher: RouteMatch::Rest { method: "POST", path: "/20160918/securityLists", query: &[] } },
+    Route { op: OpId(16), matcher: RouteMatch::Rest { method: "POST", path: "/20160918/serviceGateways", query: &[] } },
+    Route { op: OpId(17), matcher: RouteMatch::Rest { method: "POST", path: "/20160918/subnets", query: &[] } },
+    Route { op: OpId(18), matcher: RouteMatch::Rest { method: "POST", path: "/20160918/vcns", query: &[] } },
+    Route { op: OpId(19), matcher: RouteMatch::Rest { method: "POST", path: "/20160918/volumes", query: &[] } },
+    Route { op: OpId(20), matcher: RouteMatch::Rest { method: "POST", path: "/20160918/volumeBackups", query: &[] } },
+    Route { op: OpId(21), matcher: RouteMatch::Rest { method: "POST", path: "/20160918/volumeBackupPolicyAssignments", query: &[] } },
+    Route { op: OpId(22), matcher: RouteMatch::Rest { method: "DELETE", path: "/20160918/bootVolumes/{bootVolumeId}", query: &[] } },
+    Route { op: OpId(23), matcher: RouteMatch::Rest { method: "DELETE", path: "/20160918/bootVolumeBackups/{bootVolumeBackupId}", query: &[] } },
+    Route { op: OpId(24), matcher: RouteMatch::Rest { method: "DELETE", path: "/20160918/dhcps/{dhcpId}", query: &[] } },
+    Route { op: OpId(25), matcher: RouteMatch::Rest { method: "DELETE", path: "/20160918/drgs/{drgId}", query: &[] } },
+    Route { op: OpId(26), matcher: RouteMatch::Rest { method: "DELETE", path: "/20160918/drgAttachments/{drgAttachmentId}", query: &[] } },
+    Route { op: OpId(27), matcher: RouteMatch::Rest { method: "DELETE", path: "/20160918/internetGateways/{igId}", query: &[] } },
+    Route { op: OpId(28), matcher: RouteMatch::Rest { method: "DELETE", path: "/20160918/localPeeringGateways/{localPeeringGatewayId}", query: &[] } },
+    Route { op: OpId(29), matcher: RouteMatch::Rest { method: "DELETE", path: "/20160918/natGateways/{natGatewayId}", query: &[] } },
+    Route { op: OpId(30), matcher: RouteMatch::Rest { method: "DELETE", path: "/20160918/networkSecurityGroups/{networkSecurityGroupId}", query: &[] } },
+    Route { op: OpId(31), matcher: RouteMatch::Rest { method: "DELETE", path: "/20160918/publicIps/{publicIpId}", query: &[] } },
+    Route { op: OpId(32), matcher: RouteMatch::Rest { method: "DELETE", path: "/20160918/remotePeeringConnections/{remotePeeringConnectionId}", query: &[] } },
+    Route { op: OpId(33), matcher: RouteMatch::Rest { method: "DELETE", path: "/20160918/routeTables/{rtId}", query: &[] } },
+    Route { op: OpId(34), matcher: RouteMatch::Rest { method: "DELETE", path: "/20160918/securityLists/{securityListId}", query: &[] } },
+    Route { op: OpId(35), matcher: RouteMatch::Rest { method: "DELETE", path: "/20160918/serviceGateways/{serviceGatewayId}", query: &[] } },
+    Route { op: OpId(36), matcher: RouteMatch::Rest { method: "DELETE", path: "/20160918/subnets/{subnetId}", query: &[] } },
+    Route { op: OpId(37), matcher: RouteMatch::Rest { method: "DELETE", path: "/20160918/vcns/{vcnId}", query: &[] } },
+    Route { op: OpId(38), matcher: RouteMatch::Rest { method: "DELETE", path: "/20160918/volumes/{volumeId}", query: &[] } },
+    Route { op: OpId(39), matcher: RouteMatch::Rest { method: "DELETE", path: "/20160918/volumeBackups/{volumeBackupId}", query: &[] } },
+    Route { op: OpId(40), matcher: RouteMatch::Rest { method: "DELETE", path: "/20160918/volumeBackupPolicyAssignments/{policyAssignmentId}", query: &[] } },
+    Route { op: OpId(41), matcher: RouteMatch::Rest { method: "DELETE", path: "/20160918/vnicAttachments/{vnicAttachmentId}", query: &[] } },
+    Route { op: OpId(42), matcher: RouteMatch::Rest { method: "DELETE", path: "/20160918/volumeAttachments/{volumeAttachmentId}", query: &[] } },
+    Route { op: OpId(43), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/bootVolumes/{bootVolumeId}", query: &[] } },
+    Route { op: OpId(44), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/bootVolumeAttachments/{bootVolumeAttachmentId}", query: &[] } },
+    Route { op: OpId(45), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/bootVolumeBackups/{bootVolumeBackupId}", query: &[] } },
+    Route { op: OpId(46), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/dhcps/{dhcpId}", query: &[] } },
+    Route { op: OpId(47), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/drgs/{drgId}", query: &[] } },
+    Route { op: OpId(48), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/drgAttachments/{drgAttachmentId}", query: &[] } },
+    Route { op: OpId(49), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/drgs/{drgId}/redundancyStatus", query: &[] } },
+    Route { op: OpId(50), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/images/{imageId}", query: &[] } },
+    Route { op: OpId(51), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/instances/{instanceId}", query: &[] } },
+    Route { op: OpId(52), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/internetGateways/{igId}", query: &[] } },
+    Route { op: OpId(53), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/localPeeringGateways/{localPeeringGatewayId}", query: &[] } },
+    Route { op: OpId(54), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/natGateways/{natGatewayId}", query: &[] } },
+    Route { op: OpId(55), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/networkSecurityGroups/{networkSecurityGroupId}", query: &[] } },
+    Route { op: OpId(56), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/privateIps/{privateIpId}", query: &[] } },
+    Route { op: OpId(57), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/publicIps/{publicIpId}", query: &[] } },
+    Route { op: OpId(58), matcher: RouteMatch::Rest { method: "POST", path: "/20160918/publicIps/actions/getByIpAddress", query: &[] } },
+    Route { op: OpId(59), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/remotePeeringConnections/{remotePeeringConnectionId}", query: &[] } },
+    Route { op: OpId(60), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/routeTables/{rtId}", query: &[] } },
+    Route { op: OpId(61), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/securityLists/{securityListId}", query: &[] } },
+    Route { op: OpId(62), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/services/{serviceId}", query: &[] } },
+    Route { op: OpId(63), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/serviceGateways/{serviceGatewayId}", query: &[] } },
+    Route { op: OpId(64), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/subnets/{subnetId}", query: &[] } },
+    Route { op: OpId(65), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/vcns/{vcnId}", query: &[] } },
+    Route { op: OpId(66), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/vnics/{vnicId}", query: &[] } },
+    Route { op: OpId(67), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/vnicAttachments/{vnicAttachmentId}", query: &[] } },
+    Route { op: OpId(68), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/volumes/{volumeId}", query: &[] } },
+    Route { op: OpId(69), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/volumeAttachments/{volumeAttachmentId}", query: &[] } },
+    Route { op: OpId(70), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/volumeBackups/{volumeBackupId}", query: &[] } },
+    Route { op: OpId(71), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/volumeBackupPolicies/{policyId}", query: &[] } },
+    Route { op: OpId(72), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/volumeBackupPolicyAssignments", query: &[] } },
+    Route { op: OpId(73), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/volumeBackupPolicyAssignments/{policyAssignmentId}", query: &[] } },
+    Route { op: OpId(74), matcher: RouteMatch::Rest { method: "POST", path: "/20160918/instances/{instanceId}", query: &[] } },
+    Route { op: OpId(75), matcher: RouteMatch::Rest { method: "POST", path: "/20160918/instances", query: &[] } },
+    Route { op: OpId(76), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/bootVolumeAttachments", query: &[] } },
+    Route { op: OpId(77), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/bootVolumeBackups", query: &[] } },
+    Route { op: OpId(78), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/bootVolumes", query: &[] } },
+    Route { op: OpId(79), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/dhcps", query: &[] } },
+    Route { op: OpId(80), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/drgAttachments", query: &[] } },
+    Route { op: OpId(81), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/drgs", query: &[] } },
+    Route { op: OpId(82), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/images", query: &[] } },
+    Route { op: OpId(83), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/instances", query: &[] } },
+    Route { op: OpId(84), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/internetGateways", query: &[] } },
+    Route { op: OpId(85), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/ipv6", query: &[] } },
+    Route { op: OpId(86), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/localPeeringGateways", query: &[] } },
+    Route { op: OpId(87), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/natGateways", query: &[] } },
+    Route { op: OpId(88), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/networkSecurityGroups/{networkSecurityGroupId}/securityRules", query: &[] } },
+    Route { op: OpId(89), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/networkSecurityGroups", query: &[] } },
+    Route { op: OpId(90), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/privateIps", query: &[] } },
+    Route { op: OpId(91), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/publicIps", query: &[] } },
+    Route { op: OpId(92), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/remotePeeringConnections", query: &[] } },
+    Route { op: OpId(93), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/routeTables", query: &[] } },
+    Route { op: OpId(94), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/securityLists", query: &[] } },
+    Route { op: OpId(95), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/serviceGateways", query: &[] } },
+    Route { op: OpId(96), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/services", query: &[] } },
+    Route { op: OpId(97), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/shapes", query: &[] } },
+    Route { op: OpId(98), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/subnets", query: &[] } },
+    Route { op: OpId(99), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/vcns", query: &[] } },
+    Route { op: OpId(100), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/vnicAttachments", query: &[] } },
+    Route { op: OpId(101), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/volumeAttachments", query: &[] } },
+    Route { op: OpId(102), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/volumeBackupPolicies", query: &[] } },
+    Route { op: OpId(103), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/volumeBackups", query: &[] } },
+    Route { op: OpId(104), matcher: RouteMatch::Rest { method: "GET", path: "/20160918/volumes", query: &[] } },
+    Route { op: OpId(105), matcher: RouteMatch::Rest { method: "POST", path: "/20160918/drgAttachments/{drgAttachmentId}/actions/removeExportDrgRouteDistribution", query: &[] } },
+    Route { op: OpId(106), matcher: RouteMatch::Rest { method: "POST", path: "/20160918/networkSecurityGroups/{networkSecurityGroupId}/actions/removeSecurityRules", query: &[] } },
+    Route { op: OpId(107), matcher: RouteMatch::Rest { method: "DELETE", path: "/20160918/instances/{instanceId}", query: &[] } },
+    Route { op: OpId(108), matcher: RouteMatch::Rest { method: "PUT", path: "/20160918/bootVolumes/{bootVolumeId}", query: &[] } },
+    Route { op: OpId(109), matcher: RouteMatch::Rest { method: "PUT", path: "/20160918/bootVolumeBackups/{bootVolumeBackupId}", query: &[] } },
+    Route { op: OpId(110), matcher: RouteMatch::Rest { method: "PUT", path: "/20160918/dhcps/{dhcpId}", query: &[] } },
+    Route { op: OpId(111), matcher: RouteMatch::Rest { method: "PUT", path: "/20160918/drgs/{drgId}", query: &[] } },
+    Route { op: OpId(112), matcher: RouteMatch::Rest { method: "PUT", path: "/20160918/drgAttachments/{drgAttachmentId}", query: &[] } },
+    Route { op: OpId(113), matcher: RouteMatch::Rest { method: "PUT", path: "/20160918/instances/{instanceId}", query: &[] } },
+    Route { op: OpId(114), matcher: RouteMatch::Rest { method: "PUT", path: "/20160918/internetGateways/{igId}", query: &[] } },
+    Route { op: OpId(115), matcher: RouteMatch::Rest { method: "PUT", path: "/20160918/localPeeringGateways/{localPeeringGatewayId}", query: &[] } },
+    Route { op: OpId(116), matcher: RouteMatch::Rest { method: "PUT", path: "/20160918/natGateways/{natGatewayId}", query: &[] } },
+    Route { op: OpId(117), matcher: RouteMatch::Rest { method: "PUT", path: "/20160918/networkSecurityGroups/{networkSecurityGroupId}", query: &[] } },
+    Route { op: OpId(118), matcher: RouteMatch::Rest { method: "POST", path: "/20160918/networkSecurityGroups/{networkSecurityGroupId}/actions/updateSecurityRules", query: &[] } },
+    Route { op: OpId(119), matcher: RouteMatch::Rest { method: "PUT", path: "/20160918/privateIps/{privateIpId}", query: &[] } },
+    Route { op: OpId(120), matcher: RouteMatch::Rest { method: "PUT", path: "/20160918/publicIps/{publicIpId}", query: &[] } },
+    Route { op: OpId(121), matcher: RouteMatch::Rest { method: "PUT", path: "/20160918/remotePeeringConnections/{remotePeeringConnectionId}", query: &[] } },
+    Route { op: OpId(122), matcher: RouteMatch::Rest { method: "PUT", path: "/20160918/routeTables/{rtId}", query: &[] } },
+    Route { op: OpId(123), matcher: RouteMatch::Rest { method: "PUT", path: "/20160918/securityLists/{securityListId}", query: &[] } },
+    Route { op: OpId(124), matcher: RouteMatch::Rest { method: "PUT", path: "/20160918/serviceGateways/{serviceGatewayId}", query: &[] } },
+    Route { op: OpId(125), matcher: RouteMatch::Rest { method: "PUT", path: "/20160918/subnets/{subnetId}", query: &[] } },
+    Route { op: OpId(126), matcher: RouteMatch::Rest { method: "PUT", path: "/20160918/vcns/{vcnId}", query: &[] } },
+    Route { op: OpId(127), matcher: RouteMatch::Rest { method: "PUT", path: "/20160918/vnics/{vnicId}", query: &[] } },
+    Route { op: OpId(128), matcher: RouteMatch::Rest { method: "PUT", path: "/20160918/volumes/{volumeId}", query: &[] } },
+    Route { op: OpId(129), matcher: RouteMatch::Rest { method: "PUT", path: "/20160918/volumeBackups/{volumeBackupId}", query: &[] } },
 ] };
 
 pub static CRUD_RESOURCES: [CrudResource; 0] = [];

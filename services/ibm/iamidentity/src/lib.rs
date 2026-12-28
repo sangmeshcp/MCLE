@@ -20,6 +20,108 @@ pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade
     Arc::new(IamIdentity { host: host.clone() })
 }
 
+fn unlocked(record: &Value) -> Result<(), CloudError> {
+    if record["locked"] == true {
+        return Err(CloudError::new(
+            mcle_sdk::error::ErrorKind::Conflict,
+            "The resource is locked and cannot be changed.",
+        )
+        .with_code("conflict"));
+    }
+    Ok(())
+}
+
+/// A trusted profile's claim rules.
+impl IamIdentity {
+    fn claim_rule(
+        &self,
+        ctx: &RequestContext,
+        name: &str,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let (h, sb) = (&self.host, &ctx.sandbox);
+        let profile = input.param("profile_id").unwrap_or_default();
+        access::get(h, sb, "profile", profile).ok_or_else(|| not_found("Profile", profile))?;
+        let id = input.param("rule_id").unwrap_or_default();
+        let found = || {
+            access::get(h, sb, "claim-rule", id)
+                .filter(|r| r["_profile"] == profile)
+                .ok_or_else(|| not_found("Rule", id))
+        };
+        let view = |mut r: Value| {
+            if let Some(o) = r.as_object_mut() {
+                o.remove("_profile");
+            }
+            r
+        };
+        Ok(match name {
+            "list_claim_rules" => {
+                let rules: Vec<Value> = access::all(h, sb, "claim-rule")
+                    .into_iter()
+                    .filter(|r| r["_profile"] == profile)
+                    .map(view)
+                    .collect();
+                OpOutput::json(json!({ "rules": rules }))
+            }
+            "get_claim_rule" => OpOutput::json(view(found()?)),
+            "delete_claim_rule" => {
+                found()?;
+                access::delete(h, sb, "claim-rule", id);
+                OpOutput::empty(204)
+            }
+            verb => {
+                let body = &input.body;
+                let complete = |c: &Value| {
+                    ["claim", "operator", "value"]
+                        .iter()
+                        .all(|k| c[*k].as_str().is_some_and(|v| !v.is_empty()))
+                };
+                let conditions = body["conditions"].as_array();
+                let from = match body["type"].as_str() {
+                    Some("Profile-SAML") => "realm_name",
+                    Some("Profile-CR") => "cr_type",
+                    _ => {
+                        return Err(CloudError::invalid(
+                            "type must be Profile-SAML or Profile-CR.",
+                        ))
+                    }
+                };
+                if body[from].as_str().is_none_or(str::is_empty)
+                    || !conditions.is_some_and(|c| !c.is_empty() && c.iter().all(complete))
+                {
+                    return Err(CloudError::invalid(format!(
+                        "A rule needs {from} and complete conditions."
+                    )));
+                }
+                let now = access::now(h);
+                let creating = verb == "create_claim_rule";
+                let mut rule = if creating {
+                    json!({"id": format!("ClaimRule-{}", h.ids.uuid()), "_profile": profile,
+                        "entity_tag": "1-mcle", "created_at": now})
+                } else {
+                    found()?
+                };
+                for k in [
+                    "name",
+                    "type",
+                    "realm_name",
+                    "cr_type",
+                    "expiration",
+                    "conditions",
+                ] {
+                    if !body[k].is_null() {
+                        rule[k] = body[k].clone();
+                    }
+                }
+                rule["modified_at"] = json!(now);
+                let id = rule["id"].as_str().unwrap_or_default().to_string();
+                access::put(h, sb, "claim-rule", &id, &rule)?;
+                OpOutput::json_status(if creating { 201 } else { 200 }, view(rule))
+            }
+        })
+    }
+}
+
 impl IamIdentity {
     /// Service IDs, API keys and trusted profiles.
     fn manage(
@@ -94,8 +196,15 @@ impl IamIdentity {
                 OpOutput::json(out)
             }
             "get" => OpOutput::json(public(get()?)).with_header("etag", "1-mcle"),
+            "lock" | "unlock" => {
+                let mut v = get()?;
+                v["locked"] = json!(meta.name.starts_with("lock"));
+                access::put(h, sb, kind, &id, &v)?;
+                OpOutput::empty(204)
+            }
             "update" => {
                 let mut v = get()?;
+                unlocked(&v)?;
                 for k in ["name", "description"] {
                     if let Some(x) = input.body.get(k) {
                         v[k] = x.clone();
@@ -106,7 +215,7 @@ impl IamIdentity {
                 OpOutput::json(public(v))
             }
             "delete" => {
-                get()?;
+                unlocked(&get()?)?;
                 access::delete(h, sb, kind, &id);
                 OpOutput::empty(204)
             }
@@ -132,6 +241,12 @@ impl ServiceFacade for IamIdentity {
         op: OpId,
         input: OpInput,
     ) -> Result<OpOutput, CloudError> {
+        if let Some(meta) = gen::OPS
+            .get(op.0 as usize)
+            .filter(|m| m.name.contains("claim_rule"))
+        {
+            return self.claim_rule(ctx, meta.name, &input);
+        }
         if op != gen::op::GET_TOKEN {
             return self.manage(ctx, op, &input);
         }

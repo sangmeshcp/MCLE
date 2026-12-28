@@ -19,6 +19,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn create_flow_log_collector(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn create_instance(
         &self,
         ctx: &RequestContext,
@@ -27,6 +34,20 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_instance_action(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_instance_template(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_instance_volume_attachment(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -103,6 +124,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn create_snapshot(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn create_subnet(
         &self,
         ctx: &RequestContext,
@@ -152,7 +180,28 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn delete_flow_log_collector(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn delete_instance(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_instance_template(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_instance_volume_attachment(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -229,6 +278,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn delete_snapshot(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn delete_subnet(
         &self,
         ctx: &RequestContext,
@@ -278,6 +334,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn get_flow_log_collector(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn get_image(
         &self,
         ctx: &RequestContext,
@@ -307,6 +370,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_instance_profile(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_instance_template(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -397,6 +467,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn get_snapshot(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn get_subnet(
         &self,
         ctx: &RequestContext,
@@ -467,6 +544,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn list_flow_log_collectors(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn list_images(
         &self,
         ctx: &RequestContext,
@@ -482,6 +566,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_instance_profiles(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_instance_templates(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -600,6 +691,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn list_snapshots(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn list_subnet_reserved_ips(
         &self,
         ctx: &RequestContext,
@@ -670,7 +768,28 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn update_flow_log_collector(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn update_instance(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_instance_template(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_instance_volume_attachment(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -747,6 +866,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn update_snapshot(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn update_subnet(
         &self,
         ctx: &RequestContext,
@@ -813,6 +939,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::CREATE_FLOW_LOG_COLLECTOR => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_flow_log_collector(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::CREATE_INSTANCE => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -824,6 +957,20 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.create_instance_action(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_INSTANCE_TEMPLATE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_instance_template(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_INSTANCE_VOLUME_ATTACHMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_instance_volume_attachment(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -894,6 +1041,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::CREATE_SNAPSHOT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_snapshot(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::CREATE_SUBNET => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.create_subnet(ctx, Request { body, raw: input }).await?)
@@ -934,10 +1088,31 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::DELETE_FLOW_LOG_COLLECTOR => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_flow_log_collector(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::DELETE_INSTANCE => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.delete_instance(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_INSTANCE_TEMPLATE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_instance_template(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_INSTANCE_VOLUME_ATTACHMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_instance_volume_attachment(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -1008,6 +1183,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::DELETE_SNAPSHOT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_snapshot(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::DELETE_SUBNET => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.delete_subnet(ctx, Request { body, raw: input }).await?)
@@ -1048,6 +1230,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::GET_FLOW_LOG_COLLECTOR => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_flow_log_collector(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::GET_IMAGE => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.get_image(ctx, Request { body, raw: input }).await?)
@@ -1074,6 +1263,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.get_instance_profile(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_INSTANCE_TEMPLATE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_instance_template(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -1158,6 +1354,10 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::GET_SNAPSHOT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.get_snapshot(ctx, Request { body, raw: input }).await?)
+        }
         super::op::GET_SUBNET => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.get_subnet(ctx, Request { body, raw: input }).await?)
@@ -1219,6 +1419,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::LIST_FLOW_LOG_COLLECTORS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_flow_log_collectors(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::LIST_IMAGES => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.list_images(ctx, Request { body, raw: input }).await?)
@@ -1234,6 +1441,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.list_instance_profiles(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_INSTANCE_TEMPLATES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_instance_templates(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -1343,6 +1557,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::LIST_SNAPSHOTS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_snapshots(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::LIST_SUBNET_RESERVED_IPS => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -1404,10 +1625,31 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::UPDATE_FLOW_LOG_COLLECTOR => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_flow_log_collector(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::UPDATE_INSTANCE => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.update_instance(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_INSTANCE_TEMPLATE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_instance_template(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_INSTANCE_VOLUME_ATTACHMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_instance_volume_attachment(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -1475,6 +1717,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.update_security_group_rule(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_SNAPSHOT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_snapshot(ctx, Request { body, raw: input })
                     .await?,
             )
         }
