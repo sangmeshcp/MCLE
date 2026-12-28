@@ -280,7 +280,7 @@ pub static OPS: [OpMeta; 55] = [
         name: "GetAccountConfiguration",
         iam_action: IamAction("acm:GetAccountConfiguration"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -483,20 +483,23 @@ pub static OPS: [OpMeta; 55] = [
     OpMeta {
         name: "ListTagsForResource",
         iam_action: IamAction("acm:ListTagsForResource"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("{ResourceArn}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "certificate",
+            verb: CrudVerb::Read,
+        }),
         permissions: &[],
     },
     OpMeta {
         name: "PutAccountConfiguration",
         iam_action: IamAction("acm:PutAccountConfiguration"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -681,25 +684,31 @@ pub static OPS: [OpMeta; 55] = [
     OpMeta {
         name: "TagResource",
         iam_action: IamAction("acm:TagResource"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("{ResourceArn}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "certificate",
+            verb: CrudVerb::Update,
+        }),
         permissions: &[],
     },
     OpMeta {
         name: "UntagResource",
         iam_action: IamAction("acm:UntagResource"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("{ResourceArn}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "certificate",
+            verb: CrudVerb::Update,
+        }),
         permissions: &[],
     },
     OpMeta {
@@ -996,5 +1005,5 @@ pub static ROUTES: RouteTable = RouteTable {
 };
 
 pub static CRUD_RESOURCES: [CrudResource; 1] = [
-    CrudResource { type_name: "certificate", hints: &[("arn_output", "CertificateArn"), ("arn_template", "arn:{partition}:acm:{region}:{account}:certificate/{name}"), ("created_field", "CreatedAt"), ("defaults", "{\"Status\":\"ISSUED\",\"Type\":\"AMAZON_ISSUED\",\"KeyAlgorithm\":\"RSA_2048\",\"SignatureAlgorithm\":\"SHA256WITHRSA\",\"InUseBy\":[],\"KeyUsages\":[{\"Name\":\"DIGITAL_SIGNATURE\"},{\"Name\":\"KEY_ENCIPHERMENT\"}],\"ExtendedKeyUsages\":[{\"Name\":\"TLS_WEB_SERVER_AUTHENTICATION\",\"OID\":\"1.3.6.1.5.5.7.3.1\"},{\"Name\":\"TLS_WEB_CLIENT_AUTHENTICATION\",\"OID\":\"1.3.6.1.5.5.7.3.2\"}],\"RenewalEligibility\":\"INELIGIBLE\",\"Options\":{\"CertificateTransparencyLoggingPreference\":\"ENABLED\",\"Export\":\"DISABLED\"},\"Issuer\":\"Amazon\",\"Tags\":[]}"), ("display", "ACM"), ("field.ListTagsForCertificate", "Tags"), ("field.UpdateCertificateOptions", "Options"), ("id_field", "CertificateArn"), ("id_template", "{uuid}"), ("internal", "PrivateKey,CertificateBody"), ("list_field", "CertificateSummaryList"), ("list_item_fields", "CertificateArn,DomainName,SubjectAlternativeNameSummaries,Status,Type,KeyAlgorithm,InUse,CreatedAt,IssuedAt,NotBefore,NotAfter,RenewalEligibility"), ("list_remove.RemoveTagsFromCertificate", "Tags:Key:TagKeys"), ("list_upsert.AddTagsToCertificate", "Tags:Key"), ("merge.UpdateCertificateOptions", "true"), ("name_output", ""), ("not_found_code", "ResourceNotFoundException"), ("out.ListTagsForCertificate", "Tags"), ("redact", "IdempotencyToken,ValidationMethod"), ("returns", "record"), ("returns.AddTagsToCertificate", "empty"), ("returns.GetCertificate", "fields:Certificate,CertificateChain"), ("returns.ImportCertificate", "fields:CertificateArn"), ("returns.RemoveTagsFromCertificate", "empty"), ("returns.RequestCertificate", "fields:CertificateArn"), ("returns.UpdateCertificateOptions", "empty"), ("wrap", "Certificate"), ("wrap.GetCertificate", ""), ("wrap.ImportCertificate", ""), ("wrap.RequestCertificate", "")] },
+    CrudResource { type_name: "certificate", hints: &[("arn_output", "CertificateArn"), ("arn_template", "arn:{partition}:acm:{region}:{account}:certificate/{name}"), ("created_field", "CreatedAt"), ("defaults", "{\"Status\":\"ISSUED\",\"Type\":\"AMAZON_ISSUED\",\"KeyAlgorithm\":\"RSA_2048\",\"SignatureAlgorithm\":\"SHA256WITHRSA\",\"InUseBy\":[],\"KeyUsages\":[{\"Name\":\"DIGITAL_SIGNATURE\"},{\"Name\":\"KEY_ENCIPHERMENT\"}],\"ExtendedKeyUsages\":[{\"Name\":\"TLS_WEB_SERVER_AUTHENTICATION\",\"OID\":\"1.3.6.1.5.5.7.3.1\"},{\"Name\":\"TLS_WEB_CLIENT_AUTHENTICATION\",\"OID\":\"1.3.6.1.5.5.7.3.2\"}],\"RenewalEligibility\":\"INELIGIBLE\",\"Options\":{\"CertificateTransparencyLoggingPreference\":\"ENABLED\",\"Export\":\"DISABLED\"},\"Issuer\":\"Amazon\",\"Tags\":[]}"), ("display", "ACM"), ("field.ListTagsForCertificate", "Tags"), ("field.ListTagsForResource", "Tags"), ("field.UpdateCertificateOptions", "Options"), ("id_field", "CertificateArn"), ("id_template", "{uuid}"), ("internal", "PrivateKey,CertificateBody"), ("list_field", "CertificateSummaryList"), ("list_item_fields", "CertificateArn,DomainName,SubjectAlternativeNameSummaries,Status,Type,KeyAlgorithm,InUse,CreatedAt,IssuedAt,NotBefore,NotAfter,RenewalEligibility"), ("list_remove.RemoveTagsFromCertificate", "Tags:Key:TagKeys"), ("list_remove.UntagResource", "Tags:Key:TagKeys"), ("list_upsert.AddTagsToCertificate", "Tags:Key"), ("list_upsert.TagResource", "Tags:Key"), ("merge.UpdateCertificateOptions", "true"), ("name_output", ""), ("not_found_code", "ResourceNotFoundException"), ("out.ListTagsForCertificate", "Tags"), ("out.ListTagsForResource", "Tags"), ("redact", "IdempotencyToken,ValidationMethod"), ("returns", "record"), ("returns.AddTagsToCertificate", "empty"), ("returns.GetCertificate", "fields:Certificate,CertificateChain"), ("returns.ImportCertificate", "fields:CertificateArn"), ("returns.RemoveTagsFromCertificate", "empty"), ("returns.RequestCertificate", "fields:CertificateArn"), ("returns.TagResource", "empty"), ("returns.UntagResource", "empty"), ("returns.UpdateCertificateOptions", "empty"), ("wrap", "Certificate"), ("wrap.GetCertificate", ""), ("wrap.ImportCertificate", ""), ("wrap.RequestCertificate", "")] },
 ];

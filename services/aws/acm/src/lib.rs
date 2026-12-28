@@ -7,7 +7,7 @@ use base64::Engine as _;
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
-    ServiceFacade, ServiceManifest,
+    Scope, ServiceFacade, ServiceManifest, Store,
 };
 use serde_json::{json, Value};
 use std::hash::{Hash, Hasher};
@@ -71,6 +71,34 @@ fn validation(domain: &str, method: &str) -> Value {
 }
 
 impl Acm {
+    /// The account's certificate expiry setting.
+    fn account_configuration(
+        &self,
+        ctx: &RequestContext,
+        body: Option<&Value>,
+    ) -> Result<OpOutput, CloudError> {
+        let store: Store<Value> = Store::new(self.host.state.clone(), "acm-account");
+        let key = match &ctx.scope {
+            Scope::Aws { account, region } => format!("{account}/{region}"),
+            _ => String::new(),
+        };
+        let Some(body) = body else {
+            let days = store.get(&ctx.sandbox, &key).unwrap_or(json!(45));
+            return Ok(OpOutput::json(
+                json!({"ExpiryEvents": {"DaysBeforeExpiry": days}}),
+            ));
+        };
+        let days = body["ExpiryEvents"]["DaysBeforeExpiry"]
+            .as_u64()
+            .filter(|d| (1..=45).contains(d))
+            .ok_or_else(|| {
+                CloudError::invalid("DaysBeforeExpiry must be between 1 and 45")
+                    .with_code("ValidationException")
+            })?;
+        store.put(&ctx.sandbox, &key, &json!(days))?;
+        Ok(OpOutput::json(json!({})))
+    }
+
     fn request(&self, input: &mut OpInput) {
         let now = self.host.clock.now().unix_timestamp() as f64;
         let Some(body) = input.body.as_object_mut() else {
@@ -166,6 +194,12 @@ impl ServiceFacade for Acm {
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
         match meta.name {
+            "GetAccountConfiguration" => return self.account_configuration(ctx, None),
+            "PutAccountConfiguration" => return self.account_configuration(ctx, Some(&input.body)),
+            // The general tag operations take the certificate as `ResourceArn`.
+            "ListTagsForResource" | "TagResource" | "UntagResource" => {
+                input.body["CertificateArn"] = input.body["ResourceArn"].clone();
+            }
             "RequestCertificate" => self.request(&mut input),
             "ImportCertificate" => self.import(&mut input),
             "RemoveTagsFromCertificate" => {

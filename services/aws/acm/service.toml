@@ -36,6 +36,12 @@ returns = "record"
 "wrap.ImportCertificate" = ""
 list_field = "CertificateSummaryList"
 list_item_fields = "CertificateArn,DomainName,SubjectAlternativeNameSummaries,Status,Type,KeyAlgorithm,InUse,CreatedAt,IssuedAt,NotBefore,NotAfter,RenewalEligibility"
+"field.ListTagsForResource" = "Tags"
+"out.ListTagsForResource" = "Tags"
+"list_upsert.TagResource" = "Tags:Key"
+"returns.TagResource" = "empty"
+"list_remove.UntagResource" = "Tags:Key:TagKeys"
+"returns.UntagResource" = "empty"
 "field.ListTagsForCertificate" = "Tags"
 "out.ListTagsForCertificate" = "Tags"
 "list_upsert.AddTagsToCertificate" = "Tags:Key"
@@ -86,4 +92,24 @@ level = "L2"
 [ops.UpdateCertificateOptions]
 resource = "template:{CertificateArn}"
 crud = "certificate:update"
+level = "L2"
+[ops.ListTagsForResource]
+resource = "template:{ResourceArn}"
+crud = "certificate:read"
+level = "L2"
+[ops.TagResource]
+resource = "template:{ResourceArn}"
+crud = "certificate:update"
+level = "L2"
+[ops.UntagResource]
+resource = "template:{ResourceArn}"
+crud = "certificate:update"
+level = "L2"
+[ops.GetAccountConfiguration]
+resource = "scope"
+custom = true
+level = "L2"
+[ops.PutAccountConfiguration]
+resource = "scope"
+custom = true
 level = "L2"
