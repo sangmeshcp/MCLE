@@ -57,7 +57,8 @@ That needs configuration, a protocol and a callback API, and remains unbuilt.
 
 ## `mcle-sdk` 1.0
 
-[The review](../sdk-1.0-review.md) lists what has to change first. No code changed.
+[The review](../sdk-1.0-review.md) lists what has to change first. No code changed. The owner decided on
+2026-12-28 to leave the stable interface until after 0.3.0, starting with an RFC.
 
 ## Reference apps on other CI systems
 

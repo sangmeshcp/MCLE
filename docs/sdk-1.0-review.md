@@ -3,6 +3,9 @@
 What must be decided before `mcle-sdk` can promise semantic versioning (DESIGN.md §6.1, §19.3
 item 7). A review only: no code changed. Each change listed here needs an RFC.
 
+**Decided 2026-12-28:** 0.3.0 ships without a stability promise for `mcle-sdk`. The changes below go
+into an RFC for approval after 0.3.0.
+
 The crate is about 2,700 lines: 19 public modules, everything also re-exported from the root.
 
 ## Blockers
