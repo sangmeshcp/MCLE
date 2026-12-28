@@ -41,3 +41,43 @@ custom = true
 
 [ops.UpdateAutonomousDatabase]
 custom = true
+
+[ops.ChangeAutonomousDatabaseCompartment]
+custom = true
+level = "L2"
+
+[ops.RestartAutonomousDatabase]
+custom = true
+level = "L2"
+
+[ops.GetAutonomousDatabaseWallet]
+custom = true
+level = "L2"
+
+[ops.UpdateAutonomousDatabaseWallet]
+custom = true
+level = "L2"
+
+[ops.ListAutonomousDbVersions]
+custom = true
+level = "L2"
+
+[ops.ListAutonomousDatabaseCharacterSets]
+custom = true
+level = "L2"
+
+[ops.CreateAutonomousDatabaseBackup]
+custom = true
+level = "L2"
+
+[ops.ListAutonomousDatabaseBackups]
+custom = true
+level = "L2"
+
+[ops.GetAutonomousDatabaseBackup]
+custom = true
+level = "L2"
+
+[ops.DeleteAutonomousDatabaseBackup]
+custom = true
+level = "L2"

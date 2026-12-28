@@ -12,6 +12,13 @@ pub struct Request<T> {
 
 #[async_trait::async_trait]
 pub trait Api: Send + Sync {
+    async fn change_autonomous_database_compartment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn create_autonomous_database(
         &self,
         ctx: &RequestContext,
@@ -19,7 +26,21 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn create_autonomous_database_backup(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn delete_autonomous_database(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_autonomous_database_backup(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -40,7 +61,49 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn get_autonomous_database_backup(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_autonomous_database_wallet(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_autonomous_database_backups(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_autonomous_database_character_sets(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn list_autonomous_databases(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_autonomous_db_versions(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn restart_autonomous_database(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -62,6 +125,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_autonomous_database(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_autonomous_database_wallet(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -92,6 +162,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             .map_err(|e| CloudError::internal(e.to_string()))
     }
     match op {
+        super::op::CHANGE_AUTONOMOUS_DATABASE_COMPARTMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.change_autonomous_database_compartment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::CREATE_AUTONOMOUS_DATABASE => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -99,10 +176,24 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::CREATE_AUTONOMOUS_DATABASE_BACKUP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_autonomous_database_backup(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::DELETE_AUTONOMOUS_DATABASE => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.delete_autonomous_database(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_AUTONOMOUS_DATABASE_BACKUP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_autonomous_database_backup(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -120,10 +211,52 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::GET_AUTONOMOUS_DATABASE_BACKUP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_autonomous_database_backup(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_AUTONOMOUS_DATABASE_WALLET => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_autonomous_database_wallet(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_AUTONOMOUS_DATABASE_BACKUPS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_autonomous_database_backups(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_AUTONOMOUS_DATABASE_CHARACTER_SETS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_autonomous_database_character_sets(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::LIST_AUTONOMOUS_DATABASES => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.list_autonomous_databases(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_AUTONOMOUS_DB_VERSIONS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_autonomous_db_versions(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::RESTART_AUTONOMOUS_DATABASE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.restart_autonomous_database(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -145,6 +278,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.update_autonomous_database(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_AUTONOMOUS_DATABASE_WALLET => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_autonomous_database_wallet(ctx, Request { body, raw: input })
                     .await?,
             )
         }
