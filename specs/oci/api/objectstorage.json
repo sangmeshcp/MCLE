@@ -211,7 +211,35 @@
     },
     "/n/{namespaceName}/b/{bucketName}/actions/batchDeleteObjects": {
       "post": {
-        "operationId": "BatchDeleteObjects"
+        "operationId": "BatchDeleteObjects",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "objects": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "objectName": {
+                          "type": "string"
+                        },
+                        "ifMatch": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "isSkipDeletedResult": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/n/{namespaceName}": {

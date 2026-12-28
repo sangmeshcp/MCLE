@@ -3,6 +3,7 @@
 # verifies(L2): oci/events: ChangeRuleCompartment
 # verifies(L2): oci/apigateway: CreateApi, GetApi, ListApis, UpdateApi, DeleteApi, GetApiContent, ChangeApiCompartment
 # verifies(L2): oci/apigateway: CreateCertificate, GetCertificate, ListCertificates, UpdateCertificate, DeleteCertificate, ChangeCertificateCompartment
+# verifies(L2): oci/apigateway: ChangeGatewayCompartment, ChangeDeploymentCompartment
 # verifies(L2): oci/containerinstances: ListContainerInstanceShapes
 import datetime
 
@@ -114,3 +115,21 @@ def test_events_and_apis(mcle, tmp_path):
 
     ci = oci.container_instances.ContainerInstanceClient(t.cfg, **kw)
     assert ci.list_container_instance_shapes(COMP).data.items[0].name.startswith("CI.")
+
+
+def test_gateway_and_deployment_moves(mcle, tmp_path):
+    t = Tenant(mcle, tmp_path)
+    kw = {"signer": t.admin, "service_endpoint": mcle}
+    net = oci.core.VirtualNetworkClient(t.cfg, **kw)
+    V, A = oci.core.models, oci.apigateway.models
+    vcn = net.create_vcn(V.CreateVcnDetails(compartment_id=COMP, cidr_block="10.0.0.0/16")).data
+    subnet = net.create_subnet(V.CreateSubnetDetails(compartment_id=COMP, vcn_id=vcn.id, cidr_block="10.0.1.0/24")).data
+    gws = oci.apigateway.GatewayClient(t.cfg, **kw)
+    deps = oci.apigateway.DeploymentClient(t.cfg, **kw)
+    gateway = gws.create_gateway(A.CreateGatewayDetails(compartment_id=COMP, endpoint_type="PUBLIC", subnet_id=subnet.id)).data
+    dep = deps.create_deployment(A.CreateDeploymentDetails(
+        compartment_id=COMP, gateway_id=gateway.id, path_prefix="/v1", specification=A.ApiSpecification())).data
+    gws.change_gateway_compartment(gateway.id, A.ChangeGatewayCompartmentDetails(compartment_id=OTHER))
+    deps.change_deployment_compartment(dep.id, A.ChangeDeploymentCompartmentDetails(compartment_id=OTHER))
+    assert gws.get_gateway(gateway.id).data.compartment_id == OTHER
+    assert deps.get_deployment(dep.id).data.compartment_id == OTHER

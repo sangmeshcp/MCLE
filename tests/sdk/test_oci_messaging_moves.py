@@ -1,4 +1,5 @@
 # verifies(L2): oci/queue: CreateConsumerGroup, GetConsumerGroup, ListConsumerGroups, UpdateConsumerGroup, DeleteConsumerGroup, ListChannels
+# verifies(L2): oci/streaming: ListWorkRequestErrors
 # verifies(L2): oci/streaming: CreateConnectHarness, GetConnectHarness, ListConnectHarnesses, UpdateConnectHarness, DeleteConnectHarness, ChangeConnectHarnessCompartment
 # verifies(L2): oci/streaming: ChangeStreamCompartment, ChangeStreamPoolCompartment
 # verifies(L2): oci/ons: ChangeTopicCompartment, ChangeSubscriptionCompartment, ResendSubscriptionConfirmation, GetConfirmSubscription, GetUnsubscription
@@ -74,8 +75,11 @@ def test_consumer_groups(tenant):
 def test_connect_harness_and_stream_moves(tenant):
     M = oci.streaming.models
     admin = tenant(oci.streaming.StreamAdminClient)
-    h = admin.create_connect_harness(M.CreateConnectHarnessDetails(name=name(), compartment_id=COMP)).data
+    made = admin.create_connect_harness(M.CreateConnectHarnessDetails(name=name(), compartment_id=COMP))
+    h = made.data
     assert h.lifecycle_state == "ACTIVE"
+    if hasattr(admin, "list_work_request_errors"):
+        assert admin.list_work_request_errors(made.headers["opc-work-request-id"]).data.items == []
     assert [x.id for x in admin.list_connect_harnesses(COMP, name=h.name).data] == [h.id]
     admin.update_connect_harness(h.id, M.UpdateConnectHarnessDetails(freeform_tags={"a": "b"}))
     admin.change_connect_harness_compartment(h.id, M.ChangeConnectHarnessCompartmentDetails(compartment_id=OTHER))

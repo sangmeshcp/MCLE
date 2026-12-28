@@ -101,7 +101,11 @@ impl Streaming {
         input: &OpInput,
     ) -> Result<OpOutput, CloudError> {
         if let Some(out) = self.ocids.serve_work_requests(ctx, op, input) {
-            return out;
+            // Streaming wraps work request errors in a collection.
+            return match op {
+                "ListWorkRequestErrors" => out.map(|_| OpOutput::json(json!({"items": []}))),
+                _ => out,
+            };
         }
         if matches!(
             op,
