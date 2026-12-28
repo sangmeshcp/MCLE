@@ -12,6 +12,13 @@ pub struct Request<T> {
 
 #[async_trait::async_trait]
 pub trait Api: Send + Sync {
+    async fn change_container_instance_compartment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn create_container_instance(
         &self,
         ctx: &RequestContext,
@@ -41,6 +48,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_work_request(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_container_instance_shapes(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -89,6 +103,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn update_container(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn update_container_instance(
         &self,
         ctx: &RequestContext,
@@ -120,6 +141,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             .map_err(|e| CloudError::internal(e.to_string()))
     }
     match op {
+        super::op::CHANGE_CONTAINER_INSTANCE_COMPARTMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.change_container_instance_compartment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::CREATE_CONTAINER_INSTANCE => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -149,6 +177,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.get_work_request(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_CONTAINER_INSTANCE_SHAPES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_container_instance_shapes(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -188,6 +223,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.stop_container_instance(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_CONTAINER => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_container(ctx, Request { body, raw: input })
                     .await?,
             )
         }

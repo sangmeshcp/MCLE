@@ -12,6 +12,13 @@ pub struct Request<T> {
 
 #[async_trait::async_trait]
 pub trait Api: Send + Sync {
+    async fn change_alarm_compartment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn create_alarm(
         &self,
         ctx: &RequestContext,
@@ -19,7 +26,21 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn create_alarm_suppression(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn delete_alarm(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_alarm_suppression(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -34,6 +55,20 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_alarm_history(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_alarm_suppression(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_alarm_suppressions(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -62,6 +97,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn post_metric_data(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn remove_alarm_suppression(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -106,13 +148,34 @@ pub async fn dispatch<A: Api + ?Sized>(
             .map_err(|e| CloudError::internal(e.to_string()))
     }
     match op {
+        super::op::CHANGE_ALARM_COMPARTMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.change_alarm_compartment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::CREATE_ALARM => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.create_alarm(ctx, Request { body, raw: input }).await?)
         }
+        super::op::CREATE_ALARM_SUPPRESSION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_alarm_suppression(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::DELETE_ALARM => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.delete_alarm(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::DELETE_ALARM_SUPPRESSION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_alarm_suppression(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::GET_ALARM => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -122,6 +185,20 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.get_alarm_history(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_ALARM_SUPPRESSION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_alarm_suppression(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_ALARM_SUPPRESSIONS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_alarm_suppressions(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -144,6 +221,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.post_metric_data(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::REMOVE_ALARM_SUPPRESSION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.remove_alarm_suppression(ctx, Request { body, raw: input })
                     .await?,
             )
         }

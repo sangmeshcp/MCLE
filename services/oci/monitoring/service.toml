@@ -55,3 +55,27 @@ level = "L2"
 [ops.GetAlarmHistory]
 custom = true
 level = "L2"
+
+[ops.CreateAlarmSuppression]
+custom = true
+level = "L2"
+
+[ops.ListAlarmSuppressions]
+custom = true
+level = "L2"
+
+[ops.GetAlarmSuppression]
+custom = true
+level = "L2"
+
+[ops.DeleteAlarmSuppression]
+custom = true
+level = "L2"
+
+[ops.RemoveAlarmSuppression]
+custom = true
+level = "L2"
+
+[ops.ChangeAlarmCompartment]
+custom = true
+level = "L2"

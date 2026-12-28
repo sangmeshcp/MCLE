@@ -17,21 +17,36 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
 
 pub mod op {
     use mcle_sdk::OpId;
-    pub const CREATE_CONTAINER_INSTANCE: OpId = OpId(0);
-    pub const DELETE_CONTAINER_INSTANCE: OpId = OpId(1);
-    pub const GET_CONTAINER: OpId = OpId(2);
-    pub const GET_CONTAINER_INSTANCE: OpId = OpId(3);
-    pub const GET_WORK_REQUEST: OpId = OpId(4);
-    pub const LIST_CONTAINER_INSTANCES: OpId = OpId(5);
-    pub const LIST_CONTAINERS: OpId = OpId(6);
-    pub const RESTART_CONTAINER_INSTANCE: OpId = OpId(7);
-    pub const RETRIEVE_LOGS: OpId = OpId(8);
-    pub const START_CONTAINER_INSTANCE: OpId = OpId(9);
-    pub const STOP_CONTAINER_INSTANCE: OpId = OpId(10);
-    pub const UPDATE_CONTAINER_INSTANCE: OpId = OpId(11);
+    pub const CHANGE_CONTAINER_INSTANCE_COMPARTMENT: OpId = OpId(0);
+    pub const CREATE_CONTAINER_INSTANCE: OpId = OpId(1);
+    pub const DELETE_CONTAINER_INSTANCE: OpId = OpId(2);
+    pub const GET_CONTAINER: OpId = OpId(3);
+    pub const GET_CONTAINER_INSTANCE: OpId = OpId(4);
+    pub const GET_WORK_REQUEST: OpId = OpId(5);
+    pub const LIST_CONTAINER_INSTANCE_SHAPES: OpId = OpId(6);
+    pub const LIST_CONTAINER_INSTANCES: OpId = OpId(7);
+    pub const LIST_CONTAINERS: OpId = OpId(8);
+    pub const RESTART_CONTAINER_INSTANCE: OpId = OpId(9);
+    pub const RETRIEVE_LOGS: OpId = OpId(10);
+    pub const START_CONTAINER_INSTANCE: OpId = OpId(11);
+    pub const STOP_CONTAINER_INSTANCE: OpId = OpId(12);
+    pub const UPDATE_CONTAINER: OpId = OpId(13);
+    pub const UPDATE_CONTAINER_INSTANCE: OpId = OpId(14);
 }
 
-pub static OPS: [OpMeta; 12] = [
+pub static OPS: [OpMeta; 15] = [
+    OpMeta {
+        name: "ChangeContainerInstanceCompartment",
+        iam_action: IamAction("COMPUTE_CONTAINER_INSTANCE_UPDATE"),
+        resource: ResourceExtractor::Template("{containerInstanceId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
     OpMeta {
         name: "CreateContainerInstance",
         iam_action: IamAction("COMPUTE_CONTAINER_INSTANCE_CREATE"),
@@ -84,6 +99,18 @@ pub static OPS: [OpMeta; 12] = [
         name: "GetWorkRequest",
         iam_action: IamAction("COMPUTE_CONTAINER_INSTANCE_WORK_REQUEST_READ"),
         resource: ResourceExtractor::Template("{workRequestId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "ListContainerInstanceShapes",
+        iam_action: IamAction("COMPUTE_CONTAINER_INSTANCE_INSPECT"),
+        resource: ResourceExtractor::Scope,
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -165,6 +192,18 @@ pub static OPS: [OpMeta; 12] = [
         permissions: &[],
     },
     OpMeta {
+        name: "UpdateContainer",
+        iam_action: IamAction("COMPUTE_CONTAINER_INSTANCE_UPDATE"),
+        resource: ResourceExtractor::Template("{containerId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "UpdateContainerInstance",
         iam_action: IamAction("COMPUTE_CONTAINER_INSTANCE_UPDATE"),
         resource: ResourceExtractor::Template("{containerInstanceId}"),
@@ -185,12 +224,21 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(0),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/20210415/containerInstances",
+                path:
+                    "/20210415/containerInstances/{containerInstanceId}/actions/changeCompartment",
                 query: &[],
             },
         },
         Route {
             op: OpId(1),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/20210415/containerInstances",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(2),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
                 path: "/20210415/containerInstances/{containerInstanceId}",
@@ -198,7 +246,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(2),
+            op: OpId(3),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/20210415/containers/{containerId}",
@@ -206,7 +254,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(3),
+            op: OpId(4),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/20210415/containerInstances/{containerInstanceId}",
@@ -214,7 +262,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(4),
+            op: OpId(5),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/20210415/workRequests/{workRequestId}",
@@ -222,7 +270,15 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(5),
+            op: OpId(6),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20210415/containerInstanceShapes",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(7),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/20210415/containerInstances",
@@ -230,7 +286,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(6),
+            op: OpId(8),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/20210415/containers",
@@ -238,7 +294,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(7),
+            op: OpId(9),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/20210415/containerInstances/{containerInstanceId}/actions/restart",
@@ -246,7 +302,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(8),
+            op: OpId(10),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/20210415/containers/{containerId}/actions/retrieveLogs",
@@ -254,7 +310,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(9),
+            op: OpId(11),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/20210415/containerInstances/{containerInstanceId}/actions/start",
@@ -262,7 +318,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(10),
+            op: OpId(12),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/20210415/containerInstances/{containerInstanceId}/actions/stop",
@@ -270,7 +326,15 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(11),
+            op: OpId(13),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/20210415/containers/{containerId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(14),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/20210415/containerInstances/{containerInstanceId}",

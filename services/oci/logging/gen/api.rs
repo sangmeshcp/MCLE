@@ -12,6 +12,20 @@ pub struct Request<T> {
 
 #[async_trait::async_trait]
 pub trait Api: Send + Sync {
+    async fn change_log_group_compartment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn change_log_log_group(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn create_log(
         &self,
         ctx: &RequestContext,
@@ -20,6 +34,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_log_group(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_log_saved_search(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -40,6 +61,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn delete_log_saved_search(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn get_log(
         &self,
         ctx: &RequestContext,
@@ -54,6 +82,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn get_log_saved_search(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn get_work_request(
         &self,
         ctx: &RequestContext,
@@ -62,6 +97,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_log_groups(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_log_saved_searches(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -103,6 +145,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn update_log_saved_search(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
 }
 
 /// Decodes the JSON body into the op's input type, calls `api`, and encodes the output.
@@ -127,6 +176,20 @@ pub async fn dispatch<A: Api + ?Sized>(
             .map_err(|e| CloudError::internal(e.to_string()))
     }
     match op {
+        super::op::CHANGE_LOG_GROUP_COMPARTMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.change_log_group_compartment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CHANGE_LOG_LOG_GROUP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.change_log_log_group(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::CREATE_LOG => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.create_log(ctx, Request { body, raw: input }).await?)
@@ -135,6 +198,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.create_log_group(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_LOG_SAVED_SEARCH => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_log_saved_search(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -149,6 +219,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::DELETE_LOG_SAVED_SEARCH => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_log_saved_search(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::GET_LOG => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.get_log(ctx, Request { body, raw: input }).await?)
@@ -156,6 +233,13 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::GET_LOG_GROUP => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.get_log_group(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::GET_LOG_SAVED_SEARCH => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_log_saved_search(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::GET_WORK_REQUEST => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -168,6 +252,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.list_log_groups(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_LOG_SAVED_SEARCHES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_log_saved_searches(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -197,6 +288,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.update_log_group(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_LOG_SAVED_SEARCH => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_log_saved_search(ctx, Request { body, raw: input })
                     .await?,
             )
         }

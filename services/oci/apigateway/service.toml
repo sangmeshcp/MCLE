@@ -56,3 +56,63 @@ custom = true
 
 [ops.UpdateGateway]
 custom = true
+
+[ops.ChangeGatewayCompartment]
+custom = true
+level = "L2"
+
+[ops.ChangeDeploymentCompartment]
+custom = true
+level = "L2"
+
+[ops.CreateApi]
+custom = true
+level = "L2"
+
+[ops.ListApis]
+custom = true
+level = "L2"
+
+[ops.GetApi]
+custom = true
+level = "L2"
+
+[ops.UpdateApi]
+custom = true
+level = "L2"
+
+[ops.DeleteApi]
+custom = true
+level = "L2"
+
+[ops.ChangeApiCompartment]
+custom = true
+level = "L2"
+
+[ops.CreateCertificate]
+custom = true
+level = "L2"
+
+[ops.ListCertificates]
+custom = true
+level = "L2"
+
+[ops.GetCertificate]
+custom = true
+level = "L2"
+
+[ops.UpdateCertificate]
+custom = true
+level = "L2"
+
+[ops.DeleteCertificate]
+custom = true
+level = "L2"
+
+[ops.ChangeCertificateCompartment]
+custom = true
+level = "L2"
+
+[ops.GetApiContent]
+custom = true
+level = "L2"

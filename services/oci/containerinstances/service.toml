@@ -65,3 +65,15 @@ level = "L2"
 [ops.GetWorkRequest]
 custom = true
 level = "L2"
+
+[ops.ChangeContainerInstanceCompartment]
+custom = true
+level = "L2"
+
+[ops.UpdateContainer]
+custom = true
+level = "L2"
+
+[ops.ListContainerInstanceShapes]
+custom = true
+level = "L2"

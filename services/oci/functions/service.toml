@@ -79,3 +79,7 @@ plane = "data"
 [ops.ListWorkRequests]
 custom = true
 level = "L2"
+
+[ops.ChangeApplicationCompartment]
+custom = true
+level = "L2"
