@@ -149,6 +149,48 @@ impl AppConfig {
             .collect()
     }
 
+    /// Tags of an extension (kept on its newest version) or of an association.
+    pub(crate) fn extension_tags(
+        &self,
+        ctx: &RequestContext,
+        op: &str,
+        arn: &str,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let id = arn.split('/').nth(1).unwrap_or_default();
+        let association = arn.contains(":extensionassociation/");
+        let (mut versions, mut linked) = match association {
+            true => (Vec::new(), self.association(ctx, id)?),
+            false => (self.extension(ctx, id)?, Value::Null),
+        };
+        let target = match association {
+            true => &mut linked,
+            false => &mut versions[0],
+        };
+        let mut tags = target["_tags"].as_object().cloned().unwrap_or_default();
+        match op {
+            "ListTagsForResource" => return Ok(OpOutput::json(json!({ "Tags": tags }))),
+            "TagResource" => {
+                tags.extend(input.body["Tags"].as_object().cloned().unwrap_or_default())
+            }
+            _ => {
+                for (_, key) in input.query.iter().filter(|(k, _)| k == "tagKeys") {
+                    tags.remove(key);
+                }
+            }
+        }
+        target["_tags"] = Value::Object(tags);
+        match association {
+            true => self.associations().put(
+                &ctx.sandbox,
+                &format!("{}/{id}", Self::base(ctx)),
+                &linked,
+            )?,
+            false => self.save_extension(ctx, id, &versions)?,
+        }
+        Ok(OpOutput::empty(204))
+    }
+
     pub(crate) fn extension_op(
         &self,
         ctx: &RequestContext,
@@ -284,11 +326,11 @@ impl AppConfig {
                 let mut found = self.association(ctx, id)?;
                 let key = format!("{}/{id}", Self::base(ctx));
                 match op {
-                    "GetExtensionAssociation" => ok(found),
+                    "GetExtensionAssociation" => ok(visible(&found)),
                     "UpdateExtensionAssociation" => {
                         found["Parameters"] = b["Parameters"].clone();
                         self.associations().put(&ctx.sandbox, &key, &found)?;
-                        ok(found)
+                        ok(visible(&found))
                     }
                     _ => {
                         self.associations().delete(&ctx.sandbox, &key);

@@ -320,6 +320,9 @@ impl SesV2 {
         if let Some((_, name)) = arn.split_once(":identity/") {
             return Ok(tags(&self.identity(ctx, name)?));
         }
+        if let Some(found) = self.booked(ctx, arn) {
+            return Ok(found?.1["Tags"].as_array().cloned().unwrap_or_default());
+        }
         let name = arn
             .split_once(":configuration-set/")
             .map(|(_, n)| n)
@@ -331,6 +334,11 @@ impl SesV2 {
     }
 
     fn retag(&self, ctx: &RequestContext, arn: &str, new: Vec<Value>) -> Result<(), CloudError> {
+        if let Some(found) = self.booked(ctx, arn) {
+            let (key, mut record) = found?;
+            record["Tags"] = new.into();
+            return self.write(ctx, &key, &record);
+        }
         if let Some((_, name)) = arn.split_once(":identity/") {
             let mut identity = self.identity(ctx, name)?;
             identity.attributes["tags"] = new.into();

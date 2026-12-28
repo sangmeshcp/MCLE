@@ -36,8 +36,8 @@ impl Kafka {
         self.configurations()
             .get(&ctx.sandbox, &Self::scoped(ctx, arn))
             .ok_or_else(|| {
-                CloudError::not_found("The requested configuration does not exist.")
-                    .with_code("NotFoundException")
+                // The message the Terraform provider takes to mean the configuration is gone.
+                bad("Configuration ARN does not exist.")
             })
     }
 

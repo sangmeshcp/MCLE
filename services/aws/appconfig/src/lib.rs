@@ -898,6 +898,10 @@ impl AppConfig {
             }
             "ListTagsForResource" | "TagResource" | "UntagResource" => {
                 let arn = input.param("ResourceArn").unwrap_or_default();
+                let decoded = mcle_sdk::util::percent_decode(arn);
+                if decoded.contains(":extension/") || decoded.contains(":extensionassociation/") {
+                    return self.extension_tags(ctx, op, &decoded, input);
+                }
                 let rec = self.tag_target(ctx, arn)?;
                 let mut tags = rec.body["_tags"].as_object().cloned().unwrap_or_default();
                 match op {

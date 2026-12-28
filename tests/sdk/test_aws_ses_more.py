@@ -137,6 +137,9 @@ def test_v2_settings_bulk_contacts_and_pools(mcle):
     ses.put_dedicated_ip_pool_scaling_attributes(PoolName=name, ScalingMode="MANAGED")
     assert ses.get_dedicated_ip_pool(PoolName=name)["DedicatedIpPool"]["ScalingMode"] == "MANAGED"
     assert name in ses.list_dedicated_ip_pools()["DedicatedIpPools"]
+    pool_arn = f"arn:aws:ses:us-east-1:000000000000:dedicated-ip-pool/{name}"
+    ses.tag_resource(ResourceArn=pool_arn, Tags=[{"Key": "a", "Value": "1"}])
+    assert ses.list_tags_for_resource(ResourceArn=pool_arn)["Tags"] == [{"Key": "a", "Value": "1"}]
     ses.delete_dedicated_ip_pool(PoolName=name)
 
 

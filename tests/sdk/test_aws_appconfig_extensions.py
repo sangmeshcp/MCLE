@@ -38,6 +38,9 @@ def test_extensions_run_at_their_action_points(mcle):
     assert error(appconfig.create_extension, Name=name, Actions=made["Actions"]) == "ConflictException"
     assert appconfig.get_extension(ExtensionIdentifier=name)["Id"] == made["Id"]
     assert made["Id"] in [e["Id"] for e in appconfig.list_extensions()["Items"]]
+    appconfig.tag_resource(ResourceArn=made["Arn"], Tags={"a": "1"})
+    assert appconfig.list_tags_for_resource(ResourceArn=made["Arn"])["Tags"] == {"a": "1"}
+    appconfig.untag_resource(ResourceArn=made["Arn"], TagKeys=["a"])
     appconfig.update_extension(ExtensionIdentifier=made["Id"], Description="d")
     assert appconfig.get_extension(ExtensionIdentifier=made["Arn"])["Description"] == "d"
 

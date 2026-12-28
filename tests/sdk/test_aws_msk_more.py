@@ -22,7 +22,7 @@ def test_configurations_and_updates(mcle):
     assert len(msk.list_configuration_revisions(Arn=arn)["Revisions"]) == 2
     assert arn in [c["Arn"] for c in msk.list_configurations()["Configurations"]]
     msk.delete_configuration(Arn=arn)
-    assert error(msk.describe_configuration, Arn=arn) == "NotFoundException"
+    assert error(msk.describe_configuration, Arn=arn) == "BadRequestException"
     assert any(v["Version"] == "3.6.0" for v in msk.list_kafka_versions()["KafkaVersions"])
 
     cluster = msk.create_cluster(

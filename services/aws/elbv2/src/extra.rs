@@ -370,6 +370,42 @@ impl Elbv2 {
             .collect()
     }
 
+    pub(crate) fn trust_tags(
+        &self,
+        ctx: &RequestContext,
+        op: &str,
+        arn: &str,
+        input: &OpInput,
+    ) -> Result<Value, CloudError> {
+        let store = self.store();
+        let key = format!("{}/{arn}", parent(ctx));
+        let mut found = store.get(&ctx.sandbox, &key).ok_or_else(|| {
+            err(
+                "TrustStoreNotFound",
+                "The specified trust store does not exist",
+            )
+        })?;
+        let mut tags = list(&found, "_Tags");
+        match op {
+            "AddTags" => {
+                for t in list(&input.body, "Tags") {
+                    tags.retain(|x| x["Key"] != t["Key"]);
+                    tags.push(t);
+                }
+            }
+            "RemoveTags" => {
+                let keys = list(&input.body, "TagKeys");
+                tags.retain(|x| !keys.contains(&x["Key"]));
+            }
+            _ => {}
+        }
+        if op != "DescribeTags" {
+            found["_Tags"] = json!(tags);
+            store.put(&ctx.sandbox, &key, &found)?;
+        }
+        Ok(json!({"ResourceArn": arn, "Tags": tags}))
+    }
+
     fn trust_view(&self, ctx: &RequestContext, store: &Value) -> Value {
         let mut out = store.clone();
         out["NumberOfAssociatedListeners"] =

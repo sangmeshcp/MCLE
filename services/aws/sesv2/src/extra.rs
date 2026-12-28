@@ -30,7 +30,12 @@ impl SesV2 {
             .collect()
     }
 
-    fn write(&self, ctx: &RequestContext, key: &str, v: &Value) -> Result<(), CloudError> {
+    pub(crate) fn write(
+        &self,
+        ctx: &RequestContext,
+        key: &str,
+        v: &Value,
+    ) -> Result<(), CloudError> {
         let (store, p) = self.book(ctx);
         store.put(&ctx.sandbox, &format!("{p}{key}"), v)
     }
@@ -38,6 +43,21 @@ impl SesV2 {
     fn drop_key(&self, ctx: &RequestContext, key: &str) {
         let (store, p) = self.book(ctx);
         store.delete(&ctx.sandbox, &format!("{p}{key}"));
+    }
+
+    /// The contact list or IP pool an ARN names, with its key.
+    pub(crate) fn booked(
+        &self,
+        ctx: &RequestContext,
+        arn: &str,
+    ) -> Option<Result<(String, Value), CloudError>> {
+        let key = [
+            (":contact-list/", "list/"),
+            (":dedicated-ip-pool/", "pool/"),
+        ]
+        .iter()
+        .find_map(|(mark, prefix)| arn.split_once(mark).map(|(_, n)| format!("{prefix}{n}")))?;
+        Some(self.stored(ctx, &key, arn).map(|v| (key, v)))
     }
 
     fn identity_settings(
@@ -281,14 +301,21 @@ impl SesV2 {
                 ));
             }
             let mode = opt(&body["ScalingMode"]).unwrap_or_else(|| "STANDARD".into());
-            self.write(ctx, &key, &json!({"PoolName": name, "ScalingMode": mode}))?;
+            let tags = body["Tags"].as_array().cloned().unwrap_or_default();
+            self.write(
+                ctx,
+                &key,
+                &json!({"PoolName": name, "ScalingMode": mode, "Tags": tags}),
+            )?;
             return Ok(json!({}));
         }
         let name = label(input, "PoolName");
         let key = format!("pool/{name}");
         let mut pool = self.stored(ctx, &key, &format!("Dedicated IP pool {name}"))?;
         Ok(match op {
-            "GetDedicatedIpPool" => json!({ "DedicatedIpPool": pool }),
+            "GetDedicatedIpPool" => {
+                json!({"DedicatedIpPool": {"PoolName": pool["PoolName"], "ScalingMode": pool["ScalingMode"]}})
+            }
             "DeleteDedicatedIpPool" => {
                 self.drop_key(ctx, &key);
                 json!({})

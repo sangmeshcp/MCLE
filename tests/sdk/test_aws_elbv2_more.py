@@ -74,6 +74,9 @@ def test_modify_certificates_and_trust_stores(mcle):
     store = elb.create_trust_store(Name=name, **args)["TrustStores"][0]
     assert store["NumberOfCaCertificates"] == 2 and store["Status"] == "ACTIVE"
     assert error(elb.create_trust_store, Name=name, **args) == "DuplicateTrustStoreName"
+    elb.add_tags(ResourceArns=[store["TrustStoreArn"]], Tags=[{"Key": "a", "Value": "1"}])
+    [described] = elb.describe_tags(ResourceArns=[store["TrustStoreArn"]])["TagDescriptions"]
+    assert described["Tags"] == [{"Key": "a", "Value": "1"}]
     assert error(elb.create_trust_store, Name="z" + name, CaCertificatesBundleS3Bucket=bucket,
                  CaCertificatesBundleS3Key="bad") == "InvalidCaCertificatesBundle"
     target = store["TrustStoreArn"]

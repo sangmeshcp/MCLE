@@ -211,6 +211,10 @@ impl Elbv2 {
         };
         let mut descriptions = Vec::new();
         for arn in arns {
+            if arn.contains(":truststore/") {
+                descriptions.push(self.trust_tags(ctx, op, &arn, input)?);
+                continue;
+            }
             let rec = self.by_arn(ctx, &arn).ok_or_else(|| {
                 CloudError::not_found(format!("{arn} not found")).with_code("LoadBalancerNotFound")
             })?;
