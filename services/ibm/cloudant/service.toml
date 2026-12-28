@@ -90,3 +90,72 @@ custom = true
 
 [ops.get_changes]
 custom = true
+
+[ops.get_design_document]
+custom = true
+
+[ops.head_design_document]
+custom = true
+
+[ops.put_design_document]
+custom = true
+
+[ops.delete_design_document]
+custom = true
+
+[ops.get_attachment]
+custom = true
+
+[ops.get_local_document]
+custom = true
+
+[ops.head_attachment]
+custom = true
+
+[ops.head_local_document]
+custom = true
+
+[ops.put_attachment]
+custom = true
+
+[ops.put_local_document]
+custom = true
+
+[ops.delete_attachment]
+custom = true
+
+[ops.delete_local_document]
+custom = true
+
+[ops.get_security]
+custom = true
+
+[ops.put_security]
+custom = true
+
+[ops.post_design_docs]
+custom = true
+
+[ops.post_all_docs_queries]
+custom = true
+
+[ops.get_partition_information]
+custom = true
+
+[ops.post_partition_all_docs]
+custom = true
+
+[ops.post_partition_find]
+custom = true
+
+[ops.post_partition_explain]
+custom = true
+
+[ops.post_revs_diff]
+custom = true
+
+[ops.get_up_information]
+custom = true
+
+[ops.head_up_information]
+custom = true

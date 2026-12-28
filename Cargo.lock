@@ -4272,6 +4272,7 @@ dependencies = [
  "base64 0.22.1",
  "mcle-engine-kvdoc",
  "mcle-sdk",
+ "mcle-wire-gzip",
  "serde",
  "serde_json",
  "sha2 0.10.9",

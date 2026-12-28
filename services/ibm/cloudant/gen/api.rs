@@ -12,7 +12,21 @@ pub struct Request<T> {
 
 #[async_trait::async_trait]
 pub trait Api: Send + Sync {
+    async fn delete_attachment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn delete_database(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_design_document(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -33,6 +47,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn delete_local_document(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn get_all_dbs(
         &self,
         ctx: &RequestContext,
@@ -41,6 +62,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_all_docs(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_attachment(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -61,6 +89,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn get_design_document(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn get_document(
         &self,
         ctx: &RequestContext,
@@ -75,7 +110,35 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn get_local_document(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_partition_information(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_security(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn get_server_information(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_up_information(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -89,7 +152,21 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn head_attachment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn head_database(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn head_design_document(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -103,7 +180,28 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn head_local_document(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn head_up_information(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn post_all_docs(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn post_all_docs_queries(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -138,6 +236,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn post_design_docs(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn post_document(
         &self,
         ctx: &RequestContext,
@@ -166,6 +271,41 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn post_partition_all_docs(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn post_partition_explain(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn post_partition_find(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn post_revs_diff(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn put_attachment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn put_database(
         &self,
         ctx: &RequestContext,
@@ -173,7 +313,28 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn put_design_document(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn put_document(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn put_local_document(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn put_security(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -204,10 +365,24 @@ pub async fn dispatch<A: Api + ?Sized>(
             .map_err(|e| CloudError::internal(e.to_string()))
     }
     match op {
+        super::op::DELETE_ATTACHMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_attachment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::DELETE_DATABASE => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.delete_database(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_DESIGN_DOCUMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_design_document(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -222,6 +397,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.delete_index(ctx, Request { body, raw: input }).await?)
         }
+        super::op::DELETE_LOCAL_DOCUMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_local_document(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::GET_ALL_DBS => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.get_all_dbs(ctx, Request { body, raw: input }).await?)
@@ -229,6 +411,13 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::GET_ALL_DOCS => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.get_all_docs(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::GET_ATTACHMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_attachment(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::GET_CHANGES => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -238,6 +427,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.get_database_information(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_DESIGN_DOCUMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_design_document(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -252,6 +448,24 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::GET_LOCAL_DOCUMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_local_document(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_PARTITION_INFORMATION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_partition_information(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_SECURITY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.get_security(ctx, Request { body, raw: input }).await?)
+        }
         super::op::GET_SERVER_INFORMATION => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -259,21 +473,63 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::GET_UP_INFORMATION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_up_information(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::GET_UUIDS => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.get_uuids(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::HEAD_ATTACHMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.head_attachment(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::HEAD_DATABASE => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.head_database(ctx, Request { body, raw: input }).await?)
         }
+        super::op::HEAD_DESIGN_DOCUMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.head_design_document(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::HEAD_DOCUMENT => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.head_document(ctx, Request { body, raw: input }).await?)
         }
+        super::op::HEAD_LOCAL_DOCUMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.head_local_document(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::HEAD_UP_INFORMATION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.head_up_information(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::POST_ALL_DOCS => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.post_all_docs(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::POST_ALL_DOCS_QUERIES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.post_all_docs_queries(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::POST_BULK_DOCS => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -294,6 +550,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.post_dbs_info(ctx, Request { body, raw: input }).await?)
         }
+        super::op::POST_DESIGN_DOCS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.post_design_docs(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::POST_DOCUMENT => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.post_document(ctx, Request { body, raw: input }).await?)
@@ -310,13 +573,66 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.post_index(ctx, Request { body, raw: input }).await?)
         }
+        super::op::POST_PARTITION_ALL_DOCS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.post_partition_all_docs(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::POST_PARTITION_EXPLAIN => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.post_partition_explain(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::POST_PARTITION_FIND => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.post_partition_find(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::POST_REVS_DIFF => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.post_revs_diff(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::PUT_ATTACHMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.put_attachment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::PUT_DATABASE => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.put_database(ctx, Request { body, raw: input }).await?)
         }
+        super::op::PUT_DESIGN_DOCUMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.put_design_document(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::PUT_DOCUMENT => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.put_document(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::PUT_LOCAL_DOCUMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.put_local_document(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::PUT_SECURITY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.put_security(ctx, Request { body, raw: input }).await?)
         }
         _ => Err(CloudError::internal("unknown op id")),
     }
