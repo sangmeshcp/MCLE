@@ -3,9 +3,9 @@
 //! to find it by; only a hash of the token is kept.
 
 use crate::objects::{Bucket, Objects};
-use mcle_cloud_oci::hash::md5;
 use mcle_cloud_oci::ocid;
 use mcle_sdk::{CloudError, CrudTarget, OpInput, OpOutput, RequestContext};
+use ring::digest::{digest, SHA256};
 use serde_json::{json, Value};
 use time::format_description::well_known::Rfc3339;
 use time::OffsetDateTime;
@@ -24,6 +24,10 @@ const ACCESS_TYPES: [&str; 6] = [
 
 fn hex(bytes: &[u8]) -> String {
     bytes.iter().map(|b| format!("{b:02x}")).collect()
+}
+
+fn hash_of(token: &str) -> String {
+    hex(digest(&SHA256, token.as_bytes()).as_ref())
 }
 
 /// Percent-encodes an object name for a URL path, keeping its slashes.
@@ -159,7 +163,7 @@ impl Objects {
             "timeExpires": mcle_cloud_oci::ts(expires),
             "timeCreated": mcle_cloud_oci::ts(now),
             "bucketId": b.id,
-            "tokenHash": hex(&md5(token.as_bytes())),
+            "tokenHash": hash_of(&token),
         });
         let target = CrudTarget {
             id: id.clone(),
@@ -184,7 +188,7 @@ impl Objects {
         input: &mut OpInput,
     ) -> Result<&'static str, CloudError> {
         let token = input.param("parToken").unwrap_or_default();
-        let hash = hex(&md5(token.as_bytes()));
+        let hash = hash_of(token);
         let now = mcle_cloud_oci::ts(self.host.clock.now());
         let record = self
             .legacy

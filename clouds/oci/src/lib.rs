@@ -416,9 +416,6 @@ impl CrudShaper for OciShaper {
     }
 }
 
-/// Object Storage object and multipart-part paths, whose bodies are object data, not JSON.
-/// Object bytes: any body under `/o/`, and upload parts (`PUT /u/{object}`). Other multipart
-/// upload requests carry JSON.
 /// The sandbox a token made for an unsigned URL (`<sandbox hex>-<secret>…`) names: a
 /// pre-authenticated request's or a subscription confirmation's.
 fn token_sandbox(token: &str) -> Option<SandboxId> {
@@ -429,6 +426,9 @@ fn token_sandbox(token: &str) -> Option<SandboxId> {
     String::from_utf8(bytes).ok().map(SandboxId)
 }
 
+/// Object Storage object and multipart-part paths, whose bodies are object data, not JSON.
+/// Object bytes: any body under `/o/`, and upload parts (`PUT /u/{object}`). Other multipart
+/// upload requests carry JSON.
 fn is_object_data(method: &str, path: &str) -> bool {
     let mut segs = path.trim_start_matches('/').split('/').peekable();
     // A pre-authenticated request's URL has the object's path after its token.
