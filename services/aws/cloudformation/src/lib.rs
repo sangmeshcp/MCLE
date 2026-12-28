@@ -9,6 +9,7 @@ pub mod gen;
 mod api;
 mod dynamic;
 mod pattern;
+mod sam;
 mod template;
 pub mod types;
 mod yaml;

@@ -77,7 +77,15 @@ pub mod op {
     pub const UPDATE_EVENT_BUS: OpId = OpId(57);
 }
 
-const PERMISSIONS_0: &[Permission] = &[
+const TEMPLATE_AB4A8417649D949C: &str =
+    "{Entries[].EventBusName}|{Entries[].Source}|{Entries[].DetailType}";
+const PERMISSIONS_0: &[Permission] = &[Permission {
+    action: IamAction("events:PutEvents"),
+    resource: TEMPLATE_AB4A8417649D949C,
+    check: Check::Always,
+    context: &[],
+}];
+const PERMISSIONS_1: &[Permission] = &[
     Permission {
         action: IamAction("events:PutRule"),
         resource: "{Name}",
@@ -91,7 +99,7 @@ const PERMISSIONS_0: &[Permission] = &[
         context: &[("iam:PassedToService", "events.amazonaws.com")],
     },
 ];
-const PERMISSIONS_1: &[Permission] = &[
+const PERMISSIONS_2: &[Permission] = &[
     Permission {
         action: IamAction("events:PutTargets"),
         resource: "{Rule}",
@@ -635,7 +643,7 @@ pub static OPS: [OpMeta; 58] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
-        permissions: &[],
+        permissions: PERMISSIONS_0,
     },
     OpMeta {
         name: "PutPartnerEvents",
@@ -674,7 +682,7 @@ pub static OPS: [OpMeta; 58] = [
             resource: "rule",
             verb: CrudVerb::Upsert,
         }),
-        permissions: PERMISSIONS_0,
+        permissions: PERMISSIONS_1,
     },
     OpMeta {
         name: "PutTargets",
@@ -689,7 +697,7 @@ pub static OPS: [OpMeta; 58] = [
             resource: "rule",
             verb: CrudVerb::Update,
         }),
-        permissions: PERMISSIONS_1,
+        permissions: PERMISSIONS_2,
     },
     OpMeta {
         name: "RemovePermission",

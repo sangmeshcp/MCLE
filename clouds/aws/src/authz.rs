@@ -558,6 +558,52 @@ impl AwsEvaluator {
     }
 
     /// Resolves the request's resource for services that keep resource policies.
+    fn granted(&self, req: &AuthzRequest) -> bool {
+        let sb = SandboxId(
+            req.context
+                .get("mcle:sandbox")
+                .cloned()
+                .unwrap_or_else(|| "default".into()),
+        );
+        let (account, region) = match &req.scope {
+            Scope::Aws { account, region } => (account.clone(), region.clone()),
+            _ => return false,
+        };
+        let account = req.principal.account.clone().unwrap_or(account);
+        req.resource
+            .as_deref()
+            .and_then(|r| self.target(&sb, "kms", &account, &region, r))
+            .is_some_and(|key| {
+                crate::grants::allows(&self.host, &sb, &key.arn, &req.principal.id, &req.action)
+            })
+    }
+
+    /// An event bus and its resource policy, by name or ARN; no name is the default bus.
+    fn bus_target(&self, sb: &SandboxId, account: &str, region: &str, bus: &str) -> Target {
+        let arn = if bus.starts_with("arn:") {
+            bus.to_string()
+        } else {
+            let name = if bus.is_empty() || bus == "*" {
+                "default"
+            } else {
+                bus
+            };
+            format!("arn:aws:events:{region}:{account}:event-bus/{name}")
+        };
+        let body = self.find(sb, "event-bus", "Arn", &arn);
+        let policy = body
+            .as_ref()
+            .and_then(|b| b["_Statements"].as_array())
+            .filter(|s| !s.is_empty())
+            .map(|s| serde_json::json!({"Version": "2012-10-17", "Statement": s}));
+        Target {
+            tags: tag_pairs(body.as_ref().and_then(|b| b.get("Tags"))),
+            account: arn.split(':').nth(4).unwrap_or(account).to_string(),
+            arn,
+            policy,
+        }
+    }
+
     fn target(
         &self,
         sb: &SandboxId,
@@ -588,7 +634,14 @@ impl AwsEvaluator {
                     let arn = if resource.starts_with("arn:") {
                         resource.to_string()
                     } else {
-                        arn_of("sqs", resource.rsplit('/').next().unwrap_or(resource))
+                        // A queue URL ends in the owner's account and the queue's name.
+                        let mut parts = resource.trim_end_matches('/').rsplit('/');
+                        let name = parts.next().unwrap_or(resource);
+                        let owner = parts
+                            .next()
+                            .filter(|a| a.len() == 12 && a.bytes().all(|b| b.is_ascii_digit()))
+                            .unwrap_or(account);
+                        format!("arn:aws:sqs:{region}:{owner}:{name}")
                     };
                     (arn, "queue", "QueueArn", &["Attributes", "Policy"], "Tags")
                 }
@@ -650,6 +703,31 @@ impl AwsEvaluator {
                     });
                 }
                 "sts" => return self.role_trust(sb, resource),
+                // `PutEvents` names each entry as `bus|source|detail-type`.
+                "events" => {
+                    let bus = resource.split_once('|')?.0;
+                    return Some(self.bus_target(sb, account, region, bus));
+                }
+                // Only a table with a policy is a target; others are judged by name alone.
+                "dynamodb" => {
+                    let arn = if resource.starts_with("arn:") {
+                        resource.to_string()
+                    } else {
+                        let name = resource.strip_prefix("table/").unwrap_or(resource);
+                        arn_of("dynamodb", &format!("table/{name}"))
+                    };
+                    let table = arn.split("/index/").next()?.split("/backup/").next()?;
+                    let policy = self.find(sb, "table", "TableArn", table)?;
+                    let policy = parse_doc(policy.get("_ResourcePolicy")?)?;
+                    // An operation that names no index is on the table itself.
+                    let arn = arn.strip_suffix("/index/*").unwrap_or(&arn).to_string();
+                    return Some(Target {
+                        account: arn.split(':').nth(4).unwrap_or(account).to_string(),
+                        arn,
+                        policy: Some(policy),
+                        tags: Vec::new(),
+                    });
+                }
                 _ => return None,
             };
         let body = self.find(sb, ty, field, &arn);
@@ -667,6 +745,21 @@ impl AwsEvaluator {
             policy,
         })
     }
+}
+
+/// The permission manifest hands over each PartiQL statement as the resource: the action
+/// becomes its verb's and the resource its table.
+fn partiql_request(req: &AuthzRequest) -> AuthzRequest {
+    let mut out = req.clone();
+    let statement = req.resource.as_deref().unwrap_or_default();
+    if let Some(head) = crate::partiql::tokens(statement).and_then(|t| crate::partiql::head(&t)) {
+        out.action = head.verb.iam_action().into();
+        out.resource = Some(match head.index {
+            Some(index) => format!("{}/index/{index}", head.table),
+            None => head.table,
+        });
+    }
+    out
 }
 
 /// Whether a signed caller names a role outside its own account.
@@ -702,8 +795,25 @@ impl AuthzEvaluator for AwsEvaluator {
                 req.context.entry(key).or_insert_with(|| to.into());
             }
             self.pass_role(&req, policies)
+        } else if req.action.starts_with("dynamodb:PartiQL") {
+            self.single(&partiql_request(req), policies)
         } else {
             self.single(req, policies)
+        };
+        // A grant on a key stands in for a policy that does not mention the caller; it overrides
+        // no explicit deny.
+        let d = match d {
+            Decision::Deny { reason, .. }
+                if req.action.starts_with("kms:")
+                    && (reason.starts_with("no identity-based policy")
+                        || reason.starts_with("no resource-based policy"))
+                    && self.granted(req) =>
+            {
+                Decision::Allow {
+                    matched: vec!["a grant on the key".into()],
+                }
+            }
+            d => d,
         };
         match d {
             // A permission only some requests of the operation use: a deny still refuses it.
@@ -1010,6 +1120,14 @@ impl AwsEvaluator {
         }
         ctx.insert("aws:PrincipalAccount".into(), account.clone());
         ctx.insert("aws:RequestedRegion".into(), region);
+        if service == "events" {
+            let mut parts = req.resource.as_deref().unwrap_or_default().splitn(3, '|');
+            for key in ["events:source", "events:detail-type"] {
+                if let Some(v) = parts.nth(usize::from(key == "events:source")) {
+                    ctx.insert(key.into(), v.into());
+                }
+            }
+        }
         if let Some(t) = &target {
             ctx.insert("aws:ResourceAccount".into(), t.account.clone());
             for (k, v) in &t.tags {
@@ -1179,7 +1297,7 @@ impl AwsEvaluator {
             arn: &caller_arn,
             account: &account,
         };
-        let (deny, allows) = match &target.policy {
+        let (deny, mut allows) = match &target.policy {
             Some(doc) => evaluate_resource_policy(
                 &format!("{}#policy", target.arn),
                 doc,
@@ -1197,6 +1315,25 @@ impl AwsEvaluator {
             };
         }
         let cross_account = target.account != account && !target.account.is_empty();
+        // What is shared with an account is shared with whoever that account allows to use it.
+        if service != "sts" && cross_account && allows.is_empty() {
+            if let Some(doc) = &target.policy {
+                let caller = Caller {
+                    arn: &root,
+                    account: &account,
+                };
+                let label = format!("{}#policy", target.arn);
+                allows = evaluate_resource_policy(
+                    &label,
+                    doc,
+                    &caller,
+                    action,
+                    resource.as_deref(),
+                    &ctx,
+                )
+                .1;
+            }
+        }
         // Unlike other resource policies, a role's trust policy has to allow the caller even in
         // the role's own account. Naming the caller's account leaves it to the caller's policies.
         if action == "sts:AssumeRole" && service == "sts" && kind != "root" {

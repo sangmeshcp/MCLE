@@ -169,7 +169,7 @@ pub trait Api: Send + Sync {
     async fn delete_layer_version(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteLayerVersionRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -316,15 +316,15 @@ pub trait Api: Send + Sync {
     async fn get_layer_version(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetLayerVersionRequest>,
+    ) -> Result<GetLayerVersionResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_layer_version_by_arn(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetLayerVersionByArnRequest>,
+    ) -> Result<GetLayerVersionResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_layer_version_policy(
@@ -463,15 +463,15 @@ pub trait Api: Send + Sync {
     async fn list_layer_versions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListLayerVersionsRequest>,
+    ) -> Result<ListLayerVersionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_layers(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListLayersRequest>,
+    ) -> Result<ListLayersResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_provisioned_concurrency_configs(
@@ -505,8 +505,8 @@ pub trait Api: Send + Sync {
     async fn publish_layer_version(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PublishLayerVersionRequest>,
+    ) -> Result<PublishLayerVersionResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn publish_version(
@@ -872,7 +872,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.delete_layer(ctx, Request { body, raw: input }).await?)
         }
         super::op::DELETE_LAYER_VERSION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteLayerVersionRequest = decode(&input.body)?;
             encode(
                 api.delete_layer_version(ctx, Request { body, raw: input })
                     .await?,
@@ -1010,14 +1010,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.get_layer(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_LAYER_VERSION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetLayerVersionRequest = decode(&input.body)?;
             encode(
                 api.get_layer_version(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_LAYER_VERSION_BY_ARN => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetLayerVersionByArnRequest = decode(&input.body)?;
             encode(
                 api.get_layer_version_by_arn(ctx, Request { body, raw: input })
                     .await?,
@@ -1145,14 +1145,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_LAYER_VERSIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListLayerVersionsRequest = decode(&input.body)?;
             encode(
                 api.list_layer_versions(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::LIST_LAYERS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListLayersRequest = decode(&input.body)?;
             encode(api.list_layers(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_PROVISIONED_CONCURRENCY_CONFIGS => {
@@ -1181,7 +1181,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUBLISH_LAYER_VERSION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PublishLayerVersionRequest = decode(&input.body)?;
             encode(
                 api.publish_layer_version(ctx, Request { body, raw: input })
                     .await?,

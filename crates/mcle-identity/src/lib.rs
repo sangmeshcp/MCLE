@@ -3,10 +3,12 @@
 pub mod oidc;
 mod rsa_signer;
 mod signer;
+mod ssh;
 
 pub use oidc::federated_claims;
 pub use rsa_signer::{shared_signer, verify_rs256, RsaSigner};
 pub use signer::JwtSigner;
+pub use ssh::{ed25519_key_pair, rsa_key_pair, SshKeyPair};
 
 use base64::engine::general_purpose::{STANDARD, URL_SAFE_NO_PAD};
 use base64::Engine as _;

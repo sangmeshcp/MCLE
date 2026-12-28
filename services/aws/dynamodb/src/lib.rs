@@ -4,8 +4,10 @@
 pub mod gen;
 
 mod attr;
+mod backups;
 mod expr;
 mod items;
+mod partiql;
 mod replicas;
 
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
@@ -650,6 +652,20 @@ impl ServiceFacade for DynamoDb {
                     self.continuous_backups(ctx, meta.name, &body)?,
                 ))
             }
+            "CreateBackup"
+            | "DescribeBackup"
+            | "DeleteBackup"
+            | "ListBackups"
+            | "RestoreTableFromBackup"
+            | "RestoreTableToPointInTime" => {
+                return Ok(OpOutput::json(self.backup_op(ctx, meta.name, &body).await?))
+            }
+            "PutResourcePolicy" | "GetResourcePolicy" | "DeleteResourcePolicy" => {
+                return Ok(OpOutput::json(self.resource_policy(ctx, meta.name, &body)?))
+            }
+            "ExecuteStatement" | "BatchExecuteStatement" | "ExecuteTransaction" => {
+                return Ok(OpOutput::json(self.partiql(ctx, meta.name, &body)?))
+            }
             _ => {}
         }
         if meta.crud.is_none() {
@@ -659,6 +675,12 @@ impl ServiceFacade for DynamoDb {
         let mut group = Vec::new();
         if meta.name == "CreateTable" {
             self.create_check(&body)?;
+            if body["ResourcePolicy"]
+                .as_str()
+                .is_some_and(|p| !backups::valid_policy(p))
+            {
+                return Err(invalid("Invalid resource-based policy"));
+            }
         }
         if meta.name == "DeleteTable" {
             let t = self.table(ctx, &table)?;
@@ -669,7 +691,16 @@ impl ServiceFacade for DynamoDb {
         }
         let mut out = self.generic.serve(ctx, meta, input).await?;
         match meta.name {
-            "CreateTable" => self.after_create(ctx, &mut out)?,
+            "CreateTable" => {
+                self.after_create(ctx, &mut out)?;
+                if body["ResourcePolicy"].is_string() {
+                    let t = self.table(ctx, &table)?;
+                    let mut record = t.record.body.clone();
+                    record["_ResourcePolicy"] = body["ResourcePolicy"].clone();
+                    record["_PolicyRevision"] = json!(self.host.ids.uuid().to_string());
+                    self.save(ctx, t.record, record)?;
+                }
+            }
             "DescribeTable" => {
                 if let mcle_sdk::io::Body::Json(v) = &mut out.body {
                     v["Table"] = self.describe(ctx, &v["Table"]);

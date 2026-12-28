@@ -15,7 +15,7 @@ pub trait Api: Send + Sync {
     async fn add_permission(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<AddPermissionInput>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -232,7 +232,7 @@ pub trait Api: Send + Sync {
     async fn remove_permission(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<RemovePermissionInput>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -331,7 +331,7 @@ pub async fn dispatch<A: Api + ?Sized>(
     }
     match op {
         super::op::ADD_PERMISSION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AddPermissionInput = decode(&input.body)?;
             encode(
                 api.add_permission(ctx, Request { body, raw: input })
                     .await?,
@@ -533,7 +533,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::REMOVE_PERMISSION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RemovePermissionInput = decode(&input.body)?;
             encode(
                 api.remove_permission(ctx, Request { body, raw: input })
                     .await?,

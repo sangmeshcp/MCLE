@@ -592,6 +592,66 @@ pub struct PutImageResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct PutImageScanningConfigurationRequest {
+    #[serde(
+        rename = "imageScanningConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub image_scanning_configuration: Option<Box<ImageScanningConfiguration>>,
+    #[serde(rename = "registryId", skip_serializing_if = "Option::is_none")]
+    pub registry_id: Option<String>,
+    #[serde(rename = "repositoryName", skip_serializing_if = "Option::is_none")]
+    pub repository_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PutImageScanningConfigurationResponse {
+    #[serde(
+        rename = "imageScanningConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub image_scanning_configuration: Option<Box<ImageScanningConfiguration>>,
+    #[serde(rename = "registryId", skip_serializing_if = "Option::is_none")]
+    pub registry_id: Option<String>,
+    #[serde(rename = "repositoryName", skip_serializing_if = "Option::is_none")]
+    pub repository_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PutImageTagMutabilityRequest {
+    #[serde(rename = "imageTagMutability", skip_serializing_if = "Option::is_none")]
+    pub image_tag_mutability: Option<String>,
+    #[serde(
+        rename = "imageTagMutabilityExclusionFilters",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub image_tag_mutability_exclusion_filters: Option<Vec<ImageTagMutabilityExclusionFilter>>,
+    #[serde(rename = "registryId", skip_serializing_if = "Option::is_none")]
+    pub registry_id: Option<String>,
+    #[serde(rename = "repositoryName", skip_serializing_if = "Option::is_none")]
+    pub repository_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PutImageTagMutabilityResponse {
+    #[serde(rename = "imageTagMutability", skip_serializing_if = "Option::is_none")]
+    pub image_tag_mutability: Option<String>,
+    #[serde(
+        rename = "imageTagMutabilityExclusionFilters",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub image_tag_mutability_exclusion_filters: Option<Vec<ImageTagMutabilityExclusionFilter>>,
+    #[serde(rename = "registryId", skip_serializing_if = "Option::is_none")]
+    pub registry_id: Option<String>,
+    #[serde(rename = "repositoryName", skip_serializing_if = "Option::is_none")]
+    pub repository_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct PutLifecyclePolicyRequest {
     #[serde(
         rename = "lifecyclePolicyText",

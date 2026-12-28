@@ -1156,7 +1156,7 @@ pub static OPS: [OpMeta; 211] = [
         name: "GetAccessKeyLastUsed",
         iam_action: IamAction("iam:GetAccessKeyLastUsed"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,

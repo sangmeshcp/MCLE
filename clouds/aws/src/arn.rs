@@ -136,6 +136,8 @@ fn one(service: &str, account: &str, region: &str, named: &str) -> String {
         "ssm" => regional(format!("parameter/{}", name.trim_start_matches('/'))),
         "secretsmanager" => regional(format!("secret:{name}")),
         "lambda" if name.starts_with("event-source-mapping:") => regional(name.to_string()),
+        "lambda" if name.starts_with("layer:arn:") => name["layer:".len()..].to_string(),
+        "lambda" if name.starts_with("layer:") => regional(name.to_string()),
         "lambda" => regional(format!("function:{name}")),
         "logs" if name.starts_with("delivery") => regional(name.to_string()),
         "logs" => regional(format!("log-group:{name}")),
@@ -149,6 +151,10 @@ fn one(service: &str, account: &str, region: &str, named: &str) -> String {
             regional(name.to_string())
         }
         "events" => regional(format!("rule/{name}")),
+        // Dashboards are global.
+        "cloudwatch" if name.starts_with("dashboard/") => {
+            format!("arn:aws:cloudwatch::{account}:{name}")
+        }
         "kms" if name.starts_with("alias/") => regional(name.to_string()),
         "kms" => regional(format!("key/{name}")),
         // `{Scope}/webacl/{name}/{id}` with `Scope` as the API spells it.

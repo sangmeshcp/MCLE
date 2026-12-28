@@ -4,6 +4,19 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct AddPermissionInput {
+    #[serde(rename = "AWSAccountId", skip_serializing_if = "Option::is_none")]
+    pub aws_account_id: Option<Vec<String>>,
+    #[serde(rename = "ActionName", skip_serializing_if = "Option::is_none")]
+    pub action_name: Option<Vec<String>>,
+    #[serde(rename = "Label", skip_serializing_if = "Option::is_none")]
+    pub label: Option<String>,
+    #[serde(rename = "TopicArn", skip_serializing_if = "Option::is_none")]
+    pub topic_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct BatchResultErrorEntry {
     #[serde(rename = "Code", skip_serializing_if = "Option::is_none")]
     pub code: Option<String>,
@@ -295,6 +308,15 @@ pub struct PublishResponse {
     pub message_id: Option<String>,
     #[serde(rename = "SequenceNumber", skip_serializing_if = "Option::is_none")]
     pub sequence_number: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RemovePermissionInput {
+    #[serde(rename = "Label", skip_serializing_if = "Option::is_none")]
+    pub label: Option<String>,
+    #[serde(rename = "TopicArn", skip_serializing_if = "Option::is_none")]
+    pub topic_arn: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

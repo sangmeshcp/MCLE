@@ -174,10 +174,27 @@ impl Events {
                 "resources": e["Resources"].as_array().cloned().unwrap_or_default(),
                 "detail": detail,
             });
-            let bus = bus_name(e["EventBusName"].as_str());
+            let named = e["EventBusName"].as_str();
+            let bus = bus_name(named);
+            // A bus named by ARN may belong to another account or region: its rules run there,
+            // and the event keeps the sender's account.
+            let (owner, at) = named
+                .and_then(|a| {
+                    let mut p = a.strip_prefix("arn:")?.split(':').skip(2);
+                    Some((p.next()?.to_string(), p.next()?.to_string()))
+                })
+                .map_or_else(
+                    || (account.clone(), region.clone()),
+                    |(region, account)| (account, region),
+                );
+            let mut there = ctx.clone();
+            there.scope = Scope::Aws {
+                account: owner.clone(),
+                region: at.clone(),
+            };
             for r in &rules {
                 let rb = &r.body;
-                let same_scope = r.id.starts_with(&format!("{account}/{region}/"));
+                let same_scope = r.id.starts_with(&format!("{owner}/{at}/"));
                 if !same_scope
                     || rb["State"].as_str() != Some("ENABLED")
                     || bus_name(rb["EventBusName"].as_str()) != bus
@@ -195,7 +212,7 @@ impl Events {
                 }
                 let rule = crate::buses::short(rb["Name"].as_str().unwrap_or(&r.name));
                 for t in rb["Targets"].as_array().into_iter().flatten() {
-                    self.deliver(ctx, t, &event, rule, &id);
+                    self.deliver(&there, t, &event, rule, &id);
                 }
             }
             results.push(json!({"EventId": id}));

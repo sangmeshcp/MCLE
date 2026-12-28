@@ -4,6 +4,41 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct APIErrorType {
+    #[serde(rename = "ErrorCode", skip_serializing_if = "Option::is_none")]
+    pub error_code: Option<String>,
+    #[serde(rename = "Message", skip_serializing_if = "Option::is_none")]
+    pub message: Option<String>,
+    #[serde(rename = "SecretId", skip_serializing_if = "Option::is_none")]
+    pub secret_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BatchGetSecretValueRequest {
+    #[serde(rename = "Filters", skip_serializing_if = "Option::is_none")]
+    pub filters: Option<Vec<Filter>>,
+    #[serde(rename = "MaxResults", skip_serializing_if = "Option::is_none")]
+    pub max_results: Option<i64>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(rename = "SecretIdList", skip_serializing_if = "Option::is_none")]
+    pub secret_id_list: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BatchGetSecretValueResponse {
+    #[serde(rename = "Errors", skip_serializing_if = "Option::is_none")]
+    pub errors: Option<Vec<APIErrorType>>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(rename = "SecretValues", skip_serializing_if = "Option::is_none")]
+    pub secret_values: Option<Vec<SecretValueEntry>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct CreateSecretRequest {
     #[serde(rename = "AddReplicaRegions", skip_serializing_if = "Option::is_none")]
     pub add_replica_regions: Option<Vec<ReplicaRegionType>>,
@@ -206,6 +241,37 @@ pub struct Filter {
     pub key: Option<String>,
     #[serde(rename = "Values", skip_serializing_if = "Option::is_none")]
     pub values: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetRandomPasswordRequest {
+    #[serde(rename = "ExcludeCharacters", skip_serializing_if = "Option::is_none")]
+    pub exclude_characters: Option<String>,
+    #[serde(rename = "ExcludeLowercase", skip_serializing_if = "Option::is_none")]
+    pub exclude_lowercase: Option<bool>,
+    #[serde(rename = "ExcludeNumbers", skip_serializing_if = "Option::is_none")]
+    pub exclude_numbers: Option<bool>,
+    #[serde(rename = "ExcludePunctuation", skip_serializing_if = "Option::is_none")]
+    pub exclude_punctuation: Option<bool>,
+    #[serde(rename = "ExcludeUppercase", skip_serializing_if = "Option::is_none")]
+    pub exclude_uppercase: Option<bool>,
+    #[serde(rename = "IncludeSpace", skip_serializing_if = "Option::is_none")]
+    pub include_space: Option<bool>,
+    #[serde(rename = "PasswordLength", skip_serializing_if = "Option::is_none")]
+    pub password_length: Option<i64>,
+    #[serde(
+        rename = "RequireEachIncludedType",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub require_each_included_type: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetRandomPasswordResponse {
+    #[serde(rename = "RandomPassword", skip_serializing_if = "Option::is_none")]
+    pub random_password: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -475,6 +541,25 @@ pub struct SecretListEntry {
     pub tags: Option<Vec<Tag>>,
     #[serde(rename = "Type", skip_serializing_if = "Option::is_none")]
     pub r#type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SecretValueEntry {
+    #[serde(rename = "ARN", skip_serializing_if = "Option::is_none")]
+    pub arn: Option<String>,
+    #[serde(rename = "CreatedDate", skip_serializing_if = "Option::is_none")]
+    pub created_date: Option<serde_json::Value>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "SecretBinary", skip_serializing_if = "Option::is_none")]
+    pub secret_binary: Option<String>,
+    #[serde(rename = "SecretString", skip_serializing_if = "Option::is_none")]
+    pub secret_string: Option<String>,
+    #[serde(rename = "VersionId", skip_serializing_if = "Option::is_none")]
+    pub version_id: Option<String>,
+    #[serde(rename = "VersionStages", skip_serializing_if = "Option::is_none")]
+    pub version_stages: Option<Vec<String>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

@@ -1,3 +1,4 @@
+# verifies(L2): aws/rds: DescribeDBParameters, DescribeDBClusterParameters
 # verifies(L2): aws/rds: CreateDBSubnetGroup, DescribeDBSubnetGroups, ModifyDBSubnetGroup, DeleteDBSubnetGroup
 # verifies(L2): aws/rds: CreateDBParameterGroup, DescribeDBParameterGroups, ModifyDBParameterGroup, ResetDBParameterGroup, DeleteDBParameterGroup
 # verifies(L2): aws/rds: CreateDBClusterParameterGroup, DescribeDBClusterParameterGroups, ModifyDBClusterParameterGroup, ResetDBClusterParameterGroup, DeleteDBClusterParameterGroup

@@ -14,6 +14,7 @@ use mcle_sdk::{
     CloudAdapter, CloudError, CrudRecord, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext,
     RouteTable, Scope, ServiceFacade, ServiceManifest,
 };
+use ring::rand::{SecureRandom, SystemRandom};
 use serde_json::{json, Map, Value};
 use std::sync::Arc;
 use time::{Duration, OffsetDateTime};
@@ -120,6 +121,66 @@ fn payload(input: &OpInput) -> Option<Value> {
 
 fn ident(rec: &CrudRecord) -> Value {
     json!({"ARN": rec.body["ARN"], "Name": rec.name})
+}
+
+fn random_password(b: &Value) -> Result<Value, CloudError> {
+    let flag = |k: &str| b[k].as_bool().unwrap_or(false);
+    let length = b["PasswordLength"].as_u64().unwrap_or(32);
+    if !(1..=4096).contains(&length) {
+        return Err(invalid_parameter(
+            "PasswordLength must be between 1 and 4096.",
+        ));
+    }
+    let excluded = b["ExcludeCharacters"].as_str().unwrap_or_default();
+    let classes: [(&str, &str); 4] = [
+        ("ExcludeLowercase", "abcdefghijklmnopqrstuvwxyz"),
+        ("ExcludeUppercase", "ABCDEFGHIJKLMNOPQRSTUVWXYZ"),
+        ("ExcludeNumbers", "0123456789"),
+        ("ExcludePunctuation", "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~"),
+    ];
+    let mut sets: Vec<Vec<char>> = classes
+        .iter()
+        .filter(|(skip, _)| !flag(skip))
+        .map(|(_, set)| set.chars().filter(|c| !excluded.contains(*c)).collect())
+        .filter(|set: &Vec<char>| !set.is_empty())
+        .collect();
+    if flag("IncludeSpace") && !excluded.contains(' ') {
+        sets.push(vec![' ']);
+    }
+    let all: Vec<char> = sets.concat();
+    let each = b["RequireEachIncludedType"].as_bool().unwrap_or(true);
+    if all.is_empty() || (each && (length as usize) < sets.len()) {
+        return Err(invalid_parameter(
+            "The password cannot be made from the characters and length asked for.",
+        ));
+    }
+    let rng = SystemRandom::new();
+    let below = |n: usize| -> Result<usize, CloudError> {
+        // Rejection sampling keeps every character equally likely.
+        let limit = u32::MAX - u32::MAX % n as u32;
+        loop {
+            let mut four = [0u8; 4];
+            rng.fill(&mut four)
+                .map_err(|_| CloudError::internal("no randomness"))?;
+            let v = u32::from_be_bytes(four);
+            if v < limit {
+                return Ok((v % n as u32) as usize);
+            }
+        }
+    };
+    let mut out: Vec<char> = Vec::with_capacity(length as usize);
+    if each {
+        for set in &sets {
+            out.push(set[below(set.len())?]);
+        }
+    }
+    while out.len() < length as usize {
+        out.push(all[below(all.len())?]);
+    }
+    for i in (1..out.len()).rev() {
+        out.swap(i, below(i + 1)?);
+    }
+    Ok(json!({"RandomPassword": out.into_iter().collect::<String>()}))
 }
 
 impl SecretsManager {
@@ -267,6 +328,37 @@ impl SecretsManager {
         let secret_id = input.body_str("SecretId").unwrap_or_default().to_string();
         let sb = &ctx.sandbox;
         Ok(match op {
+            "GetRandomPassword" => random_password(&input.body)?,
+            "BatchGetSecretValue" => {
+                if !input.body["Filters"].is_null() {
+                    return Err(invalid_parameter(
+                        "MCLE does not support Filters; name the secrets in SecretIdList.",
+                    ));
+                }
+                let ids: Vec<&str> = input.body["SecretIdList"]
+                    .as_array()
+                    .into_iter()
+                    .flatten()
+                    .filter_map(Value::as_str)
+                    .collect();
+                if ids.is_empty() || ids.len() > 20 {
+                    return Err(invalid_parameter(
+                        "SecretIdList must hold between 1 and 20 secrets.",
+                    ));
+                }
+                let (mut values, mut errors) = (Vec::new(), Vec::new());
+                for id in ids {
+                    let mut one = input.clone();
+                    one.body = json!({"SecretId": id});
+                    match self.versions_op(ctx, "GetSecretValue", &one) {
+                        Ok(v) => values.push(v),
+                        Err(e) => errors.push(json!({
+                            "SecretId": id, "ErrorCode": e.code, "Message": e.message,
+                        })),
+                    }
+                }
+                json!({"SecretValues": values, "Errors": errors})
+            }
             "PutSecretValue" => {
                 let rec = self.live(ctx, &secret_id)?;
                 let stages = match input.body.get("VersionStages").and_then(Value::as_array) {

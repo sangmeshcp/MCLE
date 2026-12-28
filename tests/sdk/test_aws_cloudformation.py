@@ -219,8 +219,8 @@ def test_unsupported_arguments_and_template_sections(sandbox):
         cfn.create_stack(StackName="x", TemplateBody=body, NotificationARNs=["arn:aws:sns:us-east-1:000000000000:t"])
     assert "NotificationARNs" in message(e)
     with pytest.raises(ClientError) as e:
-        cfn.create_stack(StackName="x", TemplateBody=json.dumps({"Transform": "AWS::Serverless-2016-10-31", "Resources": {"Q": queue()}}))
-    assert "transforms" in message(e)
+        cfn.create_stack(StackName="x", TemplateBody=json.dumps({"Transform": "AWS::Include", "Resources": {"Q": queue()}}))
+    assert "transform" in message(e)
     with pytest.raises(ClientError) as e:
         cfn.create_stack(StackName="x", TemplateURL="https://example.com/t.json")
     assert "TemplateURL" in message(e)

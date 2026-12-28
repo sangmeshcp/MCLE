@@ -2,6 +2,7 @@
 
 #[path = "../gen/mod.rs"]
 pub mod gen;
+mod layers;
 mod triggers;
 mod urls;
 
@@ -520,6 +521,7 @@ impl Lambda {
             }
         }
         let image = (cfg["PackageType"] == "Image").then(|| function_image(ctx, cfg));
+        let files = self.layer_files(ctx, cfg, &mut env);
         Invocation {
             function: format!("{}|{account}/{name}:{version}", ctx.sandbox.0),
             arn: rec.body["FunctionArn"]
@@ -544,7 +546,7 @@ impl Lambda {
                 .as_str()
                 .map(|k| self.load_code(ctx, k))
                 .unwrap_or_default(),
-            files: Vec::new(),
+            files,
             env,
             timeout: Duration::from_secs(cfg["Timeout"].as_u64().unwrap_or(3)),
             payload: if input.raw.is_empty() {
@@ -1003,7 +1005,12 @@ impl Lambda {
                 OpOutput::empty(204)
             }
             "AddPermission" | "GetPolicy" | "RemovePermission" => {
-                self.policy(ctx, op, rec, &arn, input)?
+                // A permission on a version or alias is that qualified function's own.
+                let resource = match q.as_deref() {
+                    Some(q) if q != "$LATEST" => format!("{arn}:{q}"),
+                    _ => arn.clone(),
+                };
+                self.policy(ctx, op, rec, &resource, input)?
             }
             _ => return Err(CloudError::not_implemented(&ctx.service, &ctx.op)),
         })
@@ -1031,7 +1038,10 @@ impl Lambda {
                 let b = &input.body;
                 let sid = b["StatementId"].as_str().unwrap_or_default().to_string();
                 let mut statements = rec.body["_policy"].as_array().cloned().unwrap_or_default();
-                if statements.iter().any(|s| s["Sid"] == sid.as_str()) {
+                if statements
+                    .iter()
+                    .any(|s| s["Sid"] == sid.as_str() && s["Resource"] == arn)
+                {
                     return Err(conflict(format!("The statement id ({sid}) provided already exists. Please provide a new statement id, or remove the existing statement.")));
                 }
                 let principal = b["Principal"].as_str().unwrap_or("*");
@@ -1061,12 +1071,16 @@ impl Lambda {
                 OpOutput::json_status(201, json!({ "Statement": statement.to_string() }))
             }
             "GetPolicy" => {
-                let statements = rec.body["_policy"]
-                    .as_array()
-                    .filter(|a| !a.is_empty())
-                    .ok_or_else(|| {
-                        not_found("The resource you requested does not exist.".into())
-                    })?;
+                let statements = Some(
+                    rec.body["_policy"]
+                        .as_array()
+                        .into_iter()
+                        .flatten()
+                        .filter(|s| s["Resource"] == arn)
+                        .collect::<Vec<_>>(),
+                )
+                .filter(|a| !a.is_empty())
+                .ok_or_else(|| not_found("The resource you requested does not exist.".into()))?;
                 let doc =
                     json!({"Version": "2012-10-17", "Id": "default", "Statement": statements});
                 OpOutput::json(
@@ -1077,7 +1091,7 @@ impl Lambda {
                 let sid = input.param("StatementId").unwrap_or_default();
                 let mut statements = rec.body["_policy"].as_array().cloned().unwrap_or_default();
                 let before = statements.len();
-                statements.retain(|s| s["Sid"] != sid);
+                statements.retain(|s| s["Sid"] != sid || s["Resource"] != arn);
                 if statements.len() == before {
                     return Err(not_found(format!(
                         "Statement {sid} is not found in resource policy."
@@ -1175,6 +1189,9 @@ impl ServiceFacade for Facade {
         if meta.name.contains("EventSourceMapping") {
             return lam.esm_op(ctx, meta.name, &input);
         }
+        if meta.name.contains("Layer") {
+            return lam.layer_op(ctx, meta.name, &input);
+        }
         if meta.crud.is_none() {
             return lam.custom(ctx, meta.name, &input).await;
         }
@@ -1201,6 +1218,11 @@ impl Lambda {
                 if let Some(o) = input.body.as_object_mut() {
                     o.extend(fields);
                 }
+                let runtime = input.body["Runtime"]
+                    .as_str()
+                    .unwrap_or_default()
+                    .to_string();
+                self.apply_layers(ctx, &mut input.body, &runtime)?;
                 let publish = input.body["Publish"] == true;
                 let name = input.body["FunctionName"].as_str().map(|n| parse_name(n).0);
                 let out = self.generic.serve(ctx, meta, input).await?;
@@ -1215,6 +1237,16 @@ impl Lambda {
             }
             "UpdateFunctionConfiguration" => {
                 let name = input.param("FunctionName").map(|n| parse_name(n).0);
+                if !input.body["Layers"].is_null() {
+                    let runtime = match input.body["Runtime"].as_str() {
+                        Some(r) => r.to_string(),
+                        None => {
+                            let rec = self.record(ctx, name.as_deref().unwrap_or_default())?;
+                            rec.body["Runtime"].as_str().unwrap_or_default().to_string()
+                        }
+                    };
+                    self.apply_layers(ctx, &mut input.body, &runtime)?;
+                }
                 let out = self.generic.serve(ctx, meta, input).await?;
                 if let Some(name) = name {
                     if let Ok(rec) = self.record(ctx, &name) {

@@ -210,7 +210,7 @@ def test_unsupported_options_are_rejected(mcle, aws):
     assert code(lambda: gw.create_route(ApiId=api, RouteKey="GET /x", AuthorizationType="AWS_IAM")) == "BadRequestException"
     assert code(lambda: gw.create_stage(ApiId=api, StageName="a", AccessLogSettings={"DestinationArn": "arn:x", "Format": "$context.requestId"})) == "BadRequestException"
     with pytest.raises(ClientError) as e:
-        gw.create_domain_name(DomainName="api.example.com")
+        gw.import_api(Body="{}")
     assert e.value.response["ResponseMetadata"]["HTTPStatusCode"] == 501
 
 

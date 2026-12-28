@@ -51,6 +51,16 @@ list_pluck = "QueueUrl"
 not_found_code = "AWS.SimpleQueueService.NonExistentQueue"
 exists_code = "QueueAlreadyExists"
 
+[ops.AddPermission]
+resource = "template:{QueueUrl}"
+custom = true
+level = "L2"
+
+[ops.RemovePermission]
+resource = "template:{QueueUrl}"
+custom = true
+level = "L2"
+
 [ops.CreateQueue]
 crud = "queue:create"
 level = "L2"

@@ -6,6 +6,7 @@ pub mod gen;
 mod delivery;
 mod events;
 pub mod pattern;
+mod saved;
 
 use mcle_engine_crud::{CrudEngine, GenericCrudFacade, NoShaper};
 use mcle_engine_telemetry::Telemetry;
@@ -225,6 +226,12 @@ impl ServiceFacade for Logs {
             return self.delivery_tags(ctx, meta.name, b).map(OpOutput::json);
         }
         match meta.name {
+            "PutResourcePolicy"
+            | "DescribeResourcePolicies"
+            | "DeleteResourcePolicy"
+            | "PutQueryDefinition"
+            | "DescribeQueryDefinitions"
+            | "DeleteQueryDefinition" => self.saved_op(ctx, meta.name, b).map(OpOutput::json),
             "PutMetricFilter" => self.put(
                 ctx,
                 METRIC_FILTER,

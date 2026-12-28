@@ -6,6 +6,9 @@ tier = "T0"
 engines = ["crud", "telemetry"]
 owners = ["@mcle/aws"]
 facade = "custom"
+known_gaps = [
+    "Resource policies are stored and returned; no request is judged against them. Logs Insights queries can be saved but not run.",
+]
 
 [service.api]
 source = "aws/api-models-aws@3d711031c80d8b198bf8f308d4e5cb446b28954b"
@@ -49,6 +52,36 @@ returns = "empty"
 "merge.TagLogGroup" = "1"
 not_found_code = "ResourceNotFoundException"
 exists_code = "ResourceAlreadyExistsException"
+
+[ops.PutResourcePolicy]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.DescribeResourcePolicies]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.DeleteResourcePolicy]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.PutQueryDefinition]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.DescribeQueryDefinitions]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.DeleteQueryDefinition]
+resource = "scope"
+custom = true
+level = "L2"
 
 [ops.CreateLogGroup]
 resource = "template:{logGroupName}"

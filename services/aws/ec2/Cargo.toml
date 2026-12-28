@@ -13,6 +13,8 @@ serde.workspace = true
 serde_json.workspace = true
 mcle-cloud-aws.workspace = true
 mcle-engine-crud.workspace = true
+mcle-identity.workspace = true
+ring.workspace = true
 mcle-sdk.workspace = true
 async-trait.workspace = true
 

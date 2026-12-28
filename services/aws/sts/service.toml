@@ -27,6 +27,11 @@ plane = "control"
 custom = true
 iam_action = "none:unauthenticated"
 
+[ops.GetAccessKeyInfo]
+resource = "scope"
+custom = true
+level = "L2"
+
 [ops.AssumeRole]
 custom = true
 resource = "template:{RoleArn}"
