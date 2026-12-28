@@ -46,6 +46,7 @@ static RULES: &[DetectionRule] = &[
     DetectionRule::Header("opc-client-info"),
     DetectionRule::PathPrefix("/n/"),
     DetectionRule::PathPrefix("/p/mclepar-"),
+    DetectionRule::PathPrefix("/20181201/subscriptions/"),
     DetectionRule::PathPrefix("/20160918/"),
     DetectionRule::PathPrefix("/20231130/actions/"),
     DetectionRule::PathPrefix("/opc/"),
@@ -119,7 +120,13 @@ impl CloudAdapter for OciAdapter {
     }
 
     fn sandbox_hint(&self, head: &RequestHead, _body: &Value) -> Option<SandboxId> {
-        par_sandbox(&head.path)
+        let token = head.path.strip_prefix("/p/mclepar-").or_else(|| {
+            let query = head.query.split('&');
+            query
+                .into_iter()
+                .find_map(|p| p.strip_prefix("token=mclesub-"))
+        });
+        token.and_then(token_sandbox)
     }
 
     fn principal(&self, head: &RequestHead) -> Principal {
@@ -412,10 +419,9 @@ impl CrudShaper for OciShaper {
 /// Object Storage object and multipart-part paths, whose bodies are object data, not JSON.
 /// Object bytes: any body under `/o/`, and upload parts (`PUT /u/{object}`). Other multipart
 /// upload requests carry JSON.
-/// The sandbox a pre-authenticated request's URL (`/p/mclepar-<sandbox hex>-<secret>/…`)
-/// was made in.
-fn par_sandbox(path: &str) -> Option<SandboxId> {
-    let token = path.strip_prefix("/p/mclepar-")?.split('/').next()?;
+/// The sandbox a token made for an unsigned URL (`<sandbox hex>-<secret>…`) names: a
+/// pre-authenticated request's or a subscription confirmation's.
+fn token_sandbox(token: &str) -> Option<SandboxId> {
     let hex = token.split('-').next()?;
     let bytes = (0..hex.len() / 2)
         .map(|i| u8::from_str_radix(hex.get(2 * i..2 * i + 2)?, 16).ok())

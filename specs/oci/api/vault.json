@@ -61,6 +61,24 @@
     "operationId": "CancelSecretVersionDeletion",
     "x-mcle-iam-action": "SECRET_VERSION_DELETE"
    }
+  },
+  "/20180608/secrets/{secretId}/actions/rotate": {
+   "post": {
+    "operationId": "RotateSecret",
+    "x-mcle-iam-action": "SECRET_UPDATE"
+   }
+  },
+  "/20180608/secrets/{secretId}/actions/cancelRotation": {
+   "post": {
+    "operationId": "CancelSecretRotation",
+    "x-mcle-iam-action": "SECRET_UPDATE"
+   }
+  },
+  "/20180608/secrets/{secretId}/actions/changeCompartment": {
+   "post": {
+    "operationId": "ChangeSecretCompartment",
+    "x-mcle-iam-action": "SECRET_MOVE"
+   }
   }
  }
 }

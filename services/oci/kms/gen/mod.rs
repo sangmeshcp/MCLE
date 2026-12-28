@@ -20,33 +20,36 @@ pub mod op {
     pub const CANCEL_KEY_DELETION: OpId = OpId(0);
     pub const CANCEL_KEY_VERSION_DELETION: OpId = OpId(1);
     pub const CANCEL_VAULT_DELETION: OpId = OpId(2);
-    pub const CREATE_KEY: OpId = OpId(3);
-    pub const CREATE_KEY_VERSION: OpId = OpId(4);
-    pub const CREATE_VAULT: OpId = OpId(5);
-    pub const DECRYPT: OpId = OpId(6);
-    pub const DISABLE_KEY: OpId = OpId(7);
-    pub const ENABLE_KEY: OpId = OpId(8);
-    pub const ENCRYPT: OpId = OpId(9);
-    pub const GENERATE_DATA_ENCRYPTION_KEY: OpId = OpId(10);
-    pub const GET_KEY: OpId = OpId(11);
-    pub const GET_KEY_VERSION: OpId = OpId(12);
-    pub const GET_VAULT: OpId = OpId(13);
-    pub const GET_WRAPPING_KEY: OpId = OpId(14);
-    pub const IMPORT_KEY: OpId = OpId(15);
-    pub const IMPORT_KEY_VERSION: OpId = OpId(16);
-    pub const LIST_KEY_VERSIONS: OpId = OpId(17);
-    pub const LIST_KEYS: OpId = OpId(18);
-    pub const LIST_VAULTS: OpId = OpId(19);
-    pub const SCHEDULE_KEY_DELETION: OpId = OpId(20);
-    pub const SCHEDULE_KEY_VERSION_DELETION: OpId = OpId(21);
-    pub const SCHEDULE_VAULT_DELETION: OpId = OpId(22);
-    pub const SIGN: OpId = OpId(23);
-    pub const UPDATE_KEY: OpId = OpId(24);
-    pub const UPDATE_VAULT: OpId = OpId(25);
-    pub const VERIFY: OpId = OpId(26);
+    pub const CHANGE_KEY_COMPARTMENT: OpId = OpId(3);
+    pub const CHANGE_VAULT_COMPARTMENT: OpId = OpId(4);
+    pub const CREATE_KEY: OpId = OpId(5);
+    pub const CREATE_KEY_VERSION: OpId = OpId(6);
+    pub const CREATE_VAULT: OpId = OpId(7);
+    pub const DECRYPT: OpId = OpId(8);
+    pub const DISABLE_KEY: OpId = OpId(9);
+    pub const ENABLE_KEY: OpId = OpId(10);
+    pub const ENCRYPT: OpId = OpId(11);
+    pub const GENERATE_DATA_ENCRYPTION_KEY: OpId = OpId(12);
+    pub const GET_KEY: OpId = OpId(13);
+    pub const GET_KEY_VERSION: OpId = OpId(14);
+    pub const GET_VAULT: OpId = OpId(15);
+    pub const GET_VAULT_USAGE: OpId = OpId(16);
+    pub const GET_WRAPPING_KEY: OpId = OpId(17);
+    pub const IMPORT_KEY: OpId = OpId(18);
+    pub const IMPORT_KEY_VERSION: OpId = OpId(19);
+    pub const LIST_KEY_VERSIONS: OpId = OpId(20);
+    pub const LIST_KEYS: OpId = OpId(21);
+    pub const LIST_VAULTS: OpId = OpId(22);
+    pub const SCHEDULE_KEY_DELETION: OpId = OpId(23);
+    pub const SCHEDULE_KEY_VERSION_DELETION: OpId = OpId(24);
+    pub const SCHEDULE_VAULT_DELETION: OpId = OpId(25);
+    pub const SIGN: OpId = OpId(26);
+    pub const UPDATE_KEY: OpId = OpId(27);
+    pub const UPDATE_VAULT: OpId = OpId(28);
+    pub const VERIFY: OpId = OpId(29);
 }
 
-pub static OPS: [OpMeta; 27] = [
+pub static OPS: [OpMeta; 30] = [
     OpMeta {
         name: "CancelKeyDeletion",
         iam_action: IamAction("KEY_DELETE"),
@@ -74,6 +77,30 @@ pub static OPS: [OpMeta; 27] = [
     OpMeta {
         name: "CancelVaultDeletion",
         iam_action: IamAction("VAULT_DELETE"),
+        resource: ResourceExtractor::Template("{vaultId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "ChangeKeyCompartment",
+        iam_action: IamAction("KEY_MOVE"),
+        resource: ResourceExtractor::Template("{keyId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "ChangeVaultCompartment",
+        iam_action: IamAction("VAULT_MOVE"),
         resource: ResourceExtractor::Template("{vaultId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -206,6 +233,18 @@ pub static OPS: [OpMeta; 27] = [
     OpMeta {
         name: "GetVault",
         iam_action: IamAction("VAULT_READ"),
+        resource: ResourceExtractor::Template("{vaultId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "GetVaultUsage",
+        iam_action: IamAction("VAULT_INSPECT"),
         resource: ResourceExtractor::Template("{vaultId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -404,7 +443,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(3),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/20180608/keys",
+                path: "/20180608/keys/{keyId}/actions/changeCompartment",
                 query: &[],
             },
         },
@@ -412,7 +451,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(4),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/20180608/keys/{keyId}/keyVersions",
+                path: "/20180608/vaults/{vaultId}/actions/changeCompartment",
                 query: &[],
             },
         },
@@ -420,7 +459,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(5),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/20180608/vaults",
+                path: "/20180608/keys",
                 query: &[],
             },
         },
@@ -428,7 +467,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(6),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/20180608/decrypt",
+                path: "/20180608/keys/{keyId}/keyVersions",
                 query: &[],
             },
         },
@@ -436,7 +475,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(7),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/20180608/keys/{keyId}/actions/disable",
+                path: "/20180608/vaults",
                 query: &[],
             },
         },
@@ -444,7 +483,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(8),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/20180608/keys/{keyId}/actions/enable",
+                path: "/20180608/decrypt",
                 query: &[],
             },
         },
@@ -452,7 +491,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(9),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/20180608/encrypt",
+                path: "/20180608/keys/{keyId}/actions/disable",
                 query: &[],
             },
         },
@@ -460,23 +499,23 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(10),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/20180608/generateDataEncryptionKey",
+                path: "/20180608/keys/{keyId}/actions/enable",
                 query: &[],
             },
         },
         Route {
             op: OpId(11),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/20180608/keys/{keyId}",
+                method: "POST",
+                path: "/20180608/encrypt",
                 query: &[],
             },
         },
         Route {
             op: OpId(12),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/20180608/keys/{keyId}/keyVersions/{keyVersionId}",
+                method: "POST",
+                path: "/20180608/generateDataEncryptionKey",
                 query: &[],
             },
         },
@@ -484,7 +523,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(13),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/20180608/vaults/{vaultId}",
+                path: "/20180608/keys/{keyId}",
                 query: &[],
             },
         },
@@ -492,23 +531,23 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(14),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/20180608/wrappingKeys",
+                path: "/20180608/keys/{keyId}/keyVersions/{keyVersionId}",
                 query: &[],
             },
         },
         Route {
             op: OpId(15),
             matcher: RouteMatch::Rest {
-                method: "POST",
-                path: "/20180608/keys/import",
+                method: "GET",
+                path: "/20180608/vaults/{vaultId}",
                 query: &[],
             },
         },
         Route {
             op: OpId(16),
             matcher: RouteMatch::Rest {
-                method: "POST",
-                path: "/20180608/keys/{keyId}/keyVersions/import",
+                method: "GET",
+                path: "/20180608/vaults/{vaultId}/usage",
                 query: &[],
             },
         },
@@ -516,12 +555,36 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(17),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/20180608/keys/{keyId}/keyVersions",
+                path: "/20180608/wrappingKeys",
                 query: &[],
             },
         },
         Route {
             op: OpId(18),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/20180608/keys/import",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(19),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/20180608/keys/{keyId}/keyVersions/import",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(20),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20180608/keys/{keyId}/keyVersions",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(21),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/20180608/keys",
@@ -529,7 +592,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(19),
+            op: OpId(22),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/20180608/vaults",
@@ -537,7 +600,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(20),
+            op: OpId(23),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/20180608/keys/{keyId}/actions/scheduleDeletion",
@@ -545,7 +608,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(21),
+            op: OpId(24),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/20180608/keys/{keyId}/keyVersions/{keyVersionId}/actions/scheduleDeletion",
@@ -553,7 +616,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(22),
+            op: OpId(25),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/20180608/vaults/{vaultId}/actions/scheduleDeletion",
@@ -561,7 +624,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(23),
+            op: OpId(26),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/20180608/sign",
@@ -569,7 +632,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(24),
+            op: OpId(27),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/20180608/keys/{keyId}",
@@ -577,7 +640,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(25),
+            op: OpId(28),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/20180608/vaults/{vaultId}",
@@ -585,7 +648,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(26),
+            op: OpId(29),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/20180608/verify",

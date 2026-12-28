@@ -52,3 +52,27 @@ custom = true
 custom = true
 level = "L2"
 plane = "data"
+
+[ops.ChangeTopicCompartment]
+custom = true
+level = "L2"
+
+[ops.ChangeSubscriptionCompartment]
+custom = true
+level = "L2"
+
+[ops.ResendSubscriptionConfirmation]
+custom = true
+level = "L2"
+
+[ops.GetConfirmSubscription]
+iam_action = "none:confirmation-token"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.GetUnsubscription]
+iam_action = "none:confirmation-token"
+custom = true
+level = "L2"
+plane = "data"

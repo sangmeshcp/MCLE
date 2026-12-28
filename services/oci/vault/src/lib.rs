@@ -3,6 +3,7 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+use base64::Engine as _;
 use mcle_cloud_oci::ocid::{self, defaults, Kind};
 use mcle_cloud_oci::secrets::{self as vs, VaultSecrets, SECRET};
 use mcle_cloud_oci::ts;
@@ -20,11 +21,13 @@ static KEY: Kind = Kind::new("Key", "Keys", "keyId", "key", "ENABLED");
 /// Vault secrets; their versions are on the secrets engine (`mcle_cloud_oci::secrets`).
 pub struct Vault {
     s: VaultSecrets,
+    host: Host,
 }
 
 pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
     Arc::new(Vault {
         s: VaultSecrets::new(host),
+        host: host.clone(),
     })
 }
 
@@ -53,6 +56,16 @@ impl Vault {
         o.get(ctx, &KEY, s["keyId"].as_str().unwrap_or_default())?;
         o.refuse_duplicate(ctx, &SECRET, &s, "secretName", "vaultId")?;
         let mut content = b.remove("secretContent").unwrap_or(Value::Null);
+        let generate = b.remove("enableAutoGeneration") == Some(json!(true));
+        if generate {
+            if !content.is_null() {
+                return Err(ocid::invalid(
+                    "secretContent cannot be given with automatic generation.",
+                ));
+            }
+            content = self.generate(&s["secretGenerationContext"])?;
+            b.insert("isAutoGenerationEnabled".into(), json!(true));
+        }
         if content.is_null() {
             return Err(ocid::invalid("secretContent is required."));
         }
@@ -65,6 +78,56 @@ impl Vault {
             return Err(e);
         }
         self.sync_current(ctx, &id).map(ocid::one)
+    }
+
+    /// New content for a secret with automatic generation.
+    fn generate(&self, context: &Value) -> Result<Value, CloudError> {
+        let template = context["generationTemplate"].as_str().unwrap_or_default();
+        let value = match context["generationType"].as_str() {
+            Some("PASSPHRASE") => {
+                let n = context["passphraseLength"].as_u64().unwrap_or(32);
+                if !(8..=128).contains(&n) {
+                    return Err(ocid::invalid("passphraseLength must be between 8 and 128."));
+                }
+                // One of each character class, as password rules ask.
+                format!("aZ1#{}", self.host.ids.hex(n as usize - 4))
+            }
+            Some("BYTES") => self
+                .host
+                .ids
+                .hex(if template.contains("1024") { 256 } else { 128 }),
+            _ => {
+                return Err(ocid::invalid(
+                    "MCLE generates only PASSPHRASE and BYTES secrets.",
+                ))
+            }
+        };
+        let value = match context["secretTemplate"].as_str() {
+            Some(t) if !t.is_empty() => t.replace("%GENERATED_SECRET%", &value),
+            _ => value,
+        };
+        let encoded = base64::engine::general_purpose::STANDARD.encode(value);
+        Ok(json!({"contentType": "BASE64", "content": encoded}))
+    }
+
+    /// A rotation that completes at once. Only generated secrets can rotate here: rotating
+    /// through a target system needs that system.
+    fn rotate(&self, ctx: &RequestContext, id: &str) -> Result<OpOutput, CloudError> {
+        let secret = self.s.active(ctx, id)?;
+        if secret["isAutoGenerationEnabled"] != true {
+            return Err(ocid::invalid(
+                "MCLE rotates only secrets with automatic generation.",
+            ));
+        }
+        let mut content = self.generate(&secret["secretGenerationContext"])?;
+        content["stage"] = json!(vs::CURRENT);
+        self.s.add(ctx, id, &content)?;
+        let now = ts(self.s.now());
+        self.s
+            .ocids
+            .update(ctx, &SECRET, id, &json!({"lastRotationTime": now}))?;
+        self.sync_current(ctx, id)?;
+        Ok(OpOutput::empty(200))
     }
 
     fn update_secret(&self, ctx: &RequestContext, input: &OpInput) -> Result<OpOutput, CloudError> {
@@ -185,6 +248,19 @@ impl Vault {
         let number = input.param("secretVersionNumber").unwrap_or_default();
         match op {
             "CreateSecret" => self.create_secret(ctx, input),
+            "RotateSecret" => self.rotate(ctx, secret),
+            "CancelSecretRotation" => {
+                self.s.active(ctx, secret)?;
+                Err(ocid::conflict("The secret has no rotation in progress."))
+            }
+            "ChangeSecretCompartment" => {
+                self.s.secret(ctx, secret)?;
+                let target = input.body["compartmentId"].as_str().unwrap_or_default();
+                self.s
+                    .ocids
+                    .change_compartment(ctx, &SECRET, secret, target)?;
+                Ok(OpOutput::empty(200))
+            }
             "UpdateSecret" => self.update_secret(ctx, input),
             "GetSecret" => self.s.secret(ctx, secret).map(ocid::one),
             "ScheduleSecretDeletion" => self.schedule_deletion(ctx, input, false),

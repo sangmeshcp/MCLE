@@ -91,3 +91,28 @@ plane = "data"
 custom = true
 level = "L2"
 plane = "data"
+
+[ops.CreateConsumerGroup]
+custom = true
+level = "L2"
+
+[ops.ListConsumerGroups]
+custom = true
+level = "L2"
+
+[ops.GetConsumerGroup]
+custom = true
+level = "L2"
+
+[ops.UpdateConsumerGroup]
+custom = true
+level = "L2"
+
+[ops.DeleteConsumerGroup]
+custom = true
+level = "L2"
+
+[ops.ListChannels]
+custom = true
+level = "L2"
+plane = "data"

@@ -90,3 +90,35 @@ plane = "data"
 custom = true
 level = "L2"
 plane = "data"
+
+[ops.CreateConnectHarness]
+custom = true
+level = "L2"
+
+[ops.ListConnectHarnesses]
+custom = true
+level = "L2"
+
+[ops.GetConnectHarness]
+custom = true
+level = "L2"
+
+[ops.UpdateConnectHarness]
+custom = true
+level = "L2"
+
+[ops.DeleteConnectHarness]
+custom = true
+level = "L2"
+
+[ops.ChangeConnectHarnessCompartment]
+custom = true
+level = "L2"
+
+[ops.ChangeStreamCompartment]
+custom = true
+level = "L2"
+
+[ops.ChangeStreamPoolCompartment]
+custom = true
+level = "L2"

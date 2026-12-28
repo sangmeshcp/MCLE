@@ -17,20 +17,49 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
 
 pub mod op {
     use mcle_sdk::OpId;
-    pub const CREATE_SUBSCRIPTION: OpId = OpId(0);
-    pub const CREATE_TOPIC: OpId = OpId(1);
-    pub const DELETE_SUBSCRIPTION: OpId = OpId(2);
-    pub const DELETE_TOPIC: OpId = OpId(3);
-    pub const GET_SUBSCRIPTION: OpId = OpId(4);
-    pub const GET_TOPIC: OpId = OpId(5);
-    pub const LIST_SUBSCRIPTIONS: OpId = OpId(6);
-    pub const LIST_TOPICS: OpId = OpId(7);
-    pub const PUBLISH_MESSAGE: OpId = OpId(8);
-    pub const UPDATE_SUBSCRIPTION: OpId = OpId(9);
-    pub const UPDATE_TOPIC: OpId = OpId(10);
+    pub const CHANGE_SUBSCRIPTION_COMPARTMENT: OpId = OpId(0);
+    pub const CHANGE_TOPIC_COMPARTMENT: OpId = OpId(1);
+    pub const CREATE_SUBSCRIPTION: OpId = OpId(2);
+    pub const CREATE_TOPIC: OpId = OpId(3);
+    pub const DELETE_SUBSCRIPTION: OpId = OpId(4);
+    pub const DELETE_TOPIC: OpId = OpId(5);
+    pub const GET_CONFIRM_SUBSCRIPTION: OpId = OpId(6);
+    pub const GET_SUBSCRIPTION: OpId = OpId(7);
+    pub const GET_TOPIC: OpId = OpId(8);
+    pub const GET_UNSUBSCRIPTION: OpId = OpId(9);
+    pub const LIST_SUBSCRIPTIONS: OpId = OpId(10);
+    pub const LIST_TOPICS: OpId = OpId(11);
+    pub const PUBLISH_MESSAGE: OpId = OpId(12);
+    pub const RESEND_SUBSCRIPTION_CONFIRMATION: OpId = OpId(13);
+    pub const UPDATE_SUBSCRIPTION: OpId = OpId(14);
+    pub const UPDATE_TOPIC: OpId = OpId(15);
 }
 
-pub static OPS: [OpMeta; 11] = [
+pub static OPS: [OpMeta; 16] = [
+    OpMeta {
+        name: "ChangeSubscriptionCompartment",
+        iam_action: IamAction("ONS_SUBSCRIPTION_UPDATE"),
+        resource: ResourceExtractor::Template("{subscriptionId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "ChangeTopicCompartment",
+        iam_action: IamAction("ONS_TOPIC_UPDATE"),
+        resource: ResourceExtractor::Template("{topicId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
     OpMeta {
         name: "CreateSubscription",
         iam_action: IamAction("ONS_SUBSCRIPTION_CREATE"),
@@ -80,6 +109,18 @@ pub static OPS: [OpMeta; 11] = [
         permissions: &[],
     },
     OpMeta {
+        name: "GetConfirmSubscription",
+        iam_action: IamAction("none:confirmation-token"),
+        resource: ResourceExtractor::Template("{id}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Data,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "GetSubscription",
         iam_action: IamAction("ONS_SUBSCRIPTION_READ"),
         resource: ResourceExtractor::Template("{subscriptionId}"),
@@ -100,6 +141,18 @@ pub static OPS: [OpMeta; 11] = [
         emits: &[],
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "GetUnsubscription",
+        iam_action: IamAction("none:confirmation-token"),
+        resource: ResourceExtractor::Template("{id}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Data,
         crud: None,
         permissions: &[],
     },
@@ -140,6 +193,18 @@ pub static OPS: [OpMeta; 11] = [
         permissions: &[],
     },
     OpMeta {
+        name: "ResendSubscriptionConfirmation",
+        iam_action: IamAction("ONS_SUBSCRIPTION_UPDATE"),
+        resource: ResourceExtractor::Template("{id}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "UpdateSubscription",
         iam_action: IamAction("ONS_SUBSCRIPTION_UPDATE"),
         resource: ResourceExtractor::Template("{subscriptionId}"),
@@ -172,7 +237,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(0),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/20181201/subscriptions",
+                path: "/20181201/subscriptions/{subscriptionId}/actions/changeCompartment",
                 query: &[],
             },
         },
@@ -180,30 +245,30 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(1),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/20181201/topics",
+                path: "/20181201/topics/{topicId}/actions/changeCompartment",
                 query: &[],
             },
         },
         Route {
             op: OpId(2),
             matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/20181201/subscriptions/{subscriptionId}",
+                method: "POST",
+                path: "/20181201/subscriptions",
                 query: &[],
             },
         },
         Route {
             op: OpId(3),
             matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/20181201/topics/{topicId}",
+                method: "POST",
+                path: "/20181201/topics",
                 query: &[],
             },
         },
         Route {
             op: OpId(4),
             matcher: RouteMatch::Rest {
-                method: "GET",
+                method: "DELETE",
                 path: "/20181201/subscriptions/{subscriptionId}",
                 query: &[],
             },
@@ -211,7 +276,7 @@ pub static ROUTES: RouteTable = RouteTable {
         Route {
             op: OpId(5),
             matcher: RouteMatch::Rest {
-                method: "GET",
+                method: "DELETE",
                 path: "/20181201/topics/{topicId}",
                 query: &[],
             },
@@ -220,7 +285,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(6),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/20181201/subscriptions",
+                path: "/20181201/subscriptions/{id}/confirmation",
                 query: &[],
             },
         },
@@ -228,12 +293,44 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(7),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/20181201/topics",
+                path: "/20181201/subscriptions/{subscriptionId}",
                 query: &[],
             },
         },
         Route {
             op: OpId(8),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20181201/topics/{topicId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(9),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20181201/subscriptions/{id}/unsubscription",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(10),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20181201/subscriptions",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(11),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20181201/topics",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(12),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/20181201/topics/{topicId}/messages",
@@ -241,7 +338,15 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(9),
+            op: OpId(13),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/20181201/subscriptions/{id}/resendConfirmation",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(14),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/20181201/subscriptions/{subscriptionId}",
@@ -249,7 +354,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(10),
+            op: OpId(15),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/20181201/topics/{topicId}",

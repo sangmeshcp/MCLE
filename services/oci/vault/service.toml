@@ -57,3 +57,15 @@ level = "L2"
 [ops.UpdateSecret]
 custom = true
 level = "L2"
+
+[ops.RotateSecret]
+custom = true
+level = "L2"
+
+[ops.CancelSecretRotation]
+custom = true
+level = "L2"
+
+[ops.ChangeSecretCompartment]
+custom = true
+level = "L2"

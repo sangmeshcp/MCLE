@@ -19,7 +19,21 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn create_consumer_group(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn create_queue(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_consumer_group(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -41,6 +55,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_queue(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_consumer_group(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -69,6 +90,20 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_work_request(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_channels(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_consumer_groups(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -111,6 +146,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_messages(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_consumer_group(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -169,9 +211,23 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::CREATE_CONSUMER_GROUP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_consumer_group(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::CREATE_QUEUE => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.create_queue(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::DELETE_CONSUMER_GROUP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_consumer_group(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::DELETE_MESSAGE => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -191,6 +247,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.delete_queue(ctx, Request { body, raw: input }).await?)
         }
+        super::op::GET_CONSUMER_GROUP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_consumer_group(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::GET_MESSAGES => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.get_messages(ctx, Request { body, raw: input }).await?)
@@ -207,6 +270,17 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.get_work_request(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_CHANNELS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.list_channels(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::LIST_CONSUMER_GROUPS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_consumer_groups(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -242,6 +316,13 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::PUT_MESSAGES => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.put_messages(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::UPDATE_CONSUMER_GROUP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_consumer_group(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::UPDATE_MESSAGE => {
             let body: serde_json::Value = decode(&input.body)?;

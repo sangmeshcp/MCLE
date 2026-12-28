@@ -19,7 +19,21 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn cancel_secret_rotation(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn cancel_secret_version_deletion(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn change_secret_compartment(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -55,6 +69,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_secrets(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn rotate_secret(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -113,10 +134,24 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::CANCEL_SECRET_ROTATION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.cancel_secret_rotation(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::CANCEL_SECRET_VERSION_DELETION => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.cancel_secret_version_deletion(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CHANGE_SECRET_COMPARTMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.change_secret_compartment(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -145,6 +180,10 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::LIST_SECRETS => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.list_secrets(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::ROTATE_SECRET => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.rotate_secret(ctx, Request { body, raw: input }).await?)
         }
         super::op::SCHEDULE_SECRET_DELETION => {
             let body: serde_json::Value = decode(&input.body)?;

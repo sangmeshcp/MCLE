@@ -17,7 +17,17 @@ use std::time::Duration;
 use time::format_description::well_known::Rfc3339;
 use time::OffsetDateTime;
 
-static KINDS: [Kind; 1] = [Kind::new("Queue", "Queues", "queueId", "queue", "ACTIVE")];
+static KINDS: [Kind; 2] = [
+    Kind::new("Queue", "Queues", "queueId", "queue", "ACTIVE"),
+    // A consumer group reads its own copy of each message put while it is enabled.
+    Kind::new(
+        "ConsumerGroup",
+        "ConsumerGroups",
+        "consumerGroupId",
+        "consumergroup",
+        "ACTIVE",
+    ),
+];
 
 /// Queues are OCID records; their messages live in the queue engine under `oci-queue/{id}`,
 /// and dead-lettered ones under `oci-queue/{id}/dlq`.
@@ -43,7 +53,14 @@ fn dlq(id: &str) -> String {
     format!("oci-queue/{id}/dlq")
 }
 
-fn fill(_kind: &Kind, b: &mut Map<String, Value>) -> Result<(), CloudError> {
+fn group_key(queue: &str, group: &str) -> String {
+    format!("oci-queue/{queue}/group/{group}")
+}
+
+fn fill(kind: &Kind, b: &mut Map<String, Value>) -> Result<(), CloudError> {
+    if kind.noun == "ConsumerGroup" {
+        return Ok(());
+    }
     defaults(
         b,
         json!({
@@ -117,6 +134,31 @@ impl Queues {
         Ok(k)
     }
 
+    fn groups(&self, sb: &SandboxId, queue: &str) -> Vec<Value> {
+        let mut groups = self.ocids.list_in(sb, &KINDS[1]);
+        groups.retain(|g| g["queueId"] == queue);
+        groups
+    }
+
+    /// The group's engine queue, which dead-letters to the queue's dead letter queue.
+    fn sync_group(&self, sb: &SandboxId, q: &Value, g: &Value) -> Result<String, CloudError> {
+        let queue = q["id"].as_str().unwrap_or_default();
+        let k = group_key(queue, g["id"].as_str().unwrap_or_default());
+        let mut want = config(q);
+        if let Some(n) = g["deadLetterQueueDeliveryCount"].as_u64() {
+            want.dead_letter = (n > 0).then(|| DeadLetter {
+                queue: dlq(queue),
+                max_receives: n as u32,
+            });
+        }
+        if !self.queues.exists(sb, &k) {
+            self.queues
+                .create(sb, &k, want)
+                .map_err(engine_err(queue))?;
+        }
+        Ok(k)
+    }
+
     fn message_id(&self) -> u64 {
         (self.host.ids.uuid().as_u128() % 1_000_000_000_000_000) as u64
     }
@@ -131,6 +173,13 @@ impl Queues {
             return Err(ocid::invalid("messages must hold between 1 and 20 entries"));
         }
         let retention = q["retentionInSeconds"].as_u64().unwrap_or(86400);
+        let queue = q["id"].as_str().unwrap_or_default();
+        let mut keys = vec![k.to_string()];
+        for g in self.groups(sb, queue) {
+            if g["isEnabled"] != false {
+                keys.push(self.sync_group(sb, q, &g)?);
+            }
+        }
         let mut out = Vec::new();
         for m in msgs {
             let content = m["content"].as_str().unwrap_or_default();
@@ -145,20 +194,22 @@ impl Queues {
             if meta["channelId"].is_null() {
                 meta["channelId"] = json!("");
             }
-            self.queues
-                .send(
-                    sb,
-                    k,
-                    NewMessage {
-                        body: content.to_string(),
-                        meta,
-                        delay: None,
-                        group: None,
-                        dedup: None,
-                        id: Some(id.to_string()),
-                    },
-                )
-                .map_err(engine_err(k))?;
+            for k in &keys {
+                self.queues
+                    .send(
+                        sb,
+                        k,
+                        NewMessage {
+                            body: content.to_string(),
+                            meta: meta.clone(),
+                            delay: None,
+                            group: None,
+                            dedup: None,
+                            id: Some(id.to_string()),
+                        },
+                    )
+                    .map_err(engine_err(k))?;
+            }
             let expire = self.host.clock.now() + time::Duration::seconds(retention as i64);
             out.push(json!({"id": id, "expireAfter": ts(expire)}));
         }
@@ -259,7 +310,20 @@ impl Queues {
         let id = input.param("queueId").unwrap_or_default();
         let q = self.ocids.get(ctx, &KINDS[0], id)?;
         let sb = &ctx.sandbox;
-        let k = self.sync(sb, &q)?;
+        let mut k = self.sync(sb, &q)?;
+        if let Some(group) = input.query("consumerGroupId").filter(|g| !g.is_empty()) {
+            let group = self
+                .groups(sb, id)
+                .into_iter()
+                .find(|g| g["id"] == group)
+                .ok_or_else(|| ocid::not_found("ConsumerGroup", group))?;
+            if op == "PutMessages" {
+                return Err(ocid::invalid(
+                    "Messages are put on the queue, not on a group",
+                ));
+            }
+            k = self.sync_group(sb, &q, &group)?;
+        }
         let receipt = input.param("messageReceipt").unwrap_or_default();
         let body = match op {
             "PutMessages" => self.put(sb, &q, &k, &input.body)?,
@@ -297,10 +361,75 @@ impl Queues {
                 }
                 json!({"clientFailures": failures, "serverFailures": 0, "entries": out})
             }
+            "ListChannels" => {
+                let channels: std::collections::BTreeSet<String> = self
+                    .queues
+                    .peek(sb, &k, usize::MAX)
+                    .map_err(engine_err(id))?
+                    .iter()
+                    .filter_map(|m| m.meta["channelId"].as_str().map(str::to_string))
+                    .filter(|c| !c.is_empty())
+                    .collect();
+                json!({"items": channels})
+            }
             "GetStats" => json!({"queue": self.stats(sb, &k), "dlq": self.stats(sb, &dlq(id))}),
             _ => return Err(CloudError::not_implemented("queue", op)),
         };
         Ok(OpOutput::json(body))
+    }
+
+    fn consumer_group(
+        &self,
+        ctx: &RequestContext,
+        op: &str,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        if input.body["filter"].as_str().is_some_and(|f| !f.is_empty()) {
+            return Err(ocid::invalid(
+                "MCLE does not support consumer group filters",
+            ));
+        }
+        let mut input = input.clone();
+        if op == "CreateConsumerGroup" {
+            let q = self.ocids.inherit(
+                ctx,
+                &KINDS[0],
+                &mut input.body,
+                "queueId",
+                &["compartmentId", "deadLetterQueueDeliveryCount"],
+            )?;
+            if input.body["isEnabled"].is_null() {
+                input.body["isEnabled"] = json!(true);
+            }
+            self.ocids
+                .refuse_duplicate(ctx, &KINDS[1], &input.body, "displayName", "queueId")?;
+            self.sync(&ctx.sandbox, &q)?;
+        }
+        if op == "ListConsumerGroups" {
+            let items = self.ocids.list(ctx, &KINDS[1], &input);
+            return Ok(OpOutput::json(json!({"items": items})));
+        }
+        let id = input.param("consumerGroupId").unwrap_or_default();
+        let before = match op {
+            "DeleteConsumerGroup" => Some(self.ocids.get(ctx, &KINDS[1], id)?),
+            _ => None,
+        };
+        let out = self
+            .ocids
+            .serve(ctx, &KINDS, op, &input, &fill)
+            .unwrap_or_else(|| Err(CloudError::not_implemented("queue", op)))?;
+        if let Some(g) = before {
+            let queue = g["queueId"].as_str().unwrap_or_default();
+            self.queues.remove(&ctx.sandbox, &group_key(queue, id));
+        }
+        Ok(match op {
+            "GetConsumerGroup" => out,
+            _ => OpOutput {
+                status: 202,
+                body: mcle_sdk::Body::Empty,
+                ..out
+            },
+        })
     }
 
     fn admin(
@@ -310,6 +439,9 @@ impl Queues {
         input: &OpInput,
     ) -> Result<OpOutput, CloudError> {
         let id = input.param("queueId").unwrap_or_default();
+        if op.contains("ConsumerGroup") {
+            return self.consumer_group(ctx, op, input);
+        }
         match op {
             "CreateQueue" => {
                 let mut b = input.body.as_object().cloned().unwrap_or_default();
@@ -340,6 +472,11 @@ impl Queues {
                     .serve(ctx, &KINDS, op, input, &fill)
                     .unwrap_or_else(|| Err(CloudError::not_implemented("queue", op)))?;
                 if op == "DeleteQueue" {
+                    for g in self.groups(&ctx.sandbox, id) {
+                        let group = g["id"].as_str().unwrap_or_default();
+                        self.queues.remove(&ctx.sandbox, &group_key(id, group));
+                        self.ocids.delete(ctx, &KINDS[1], group)?;
+                    }
                     self.queues.remove(&ctx.sandbox, &key(id));
                     self.queues.remove(&ctx.sandbox, &dlq(id));
                 } else {

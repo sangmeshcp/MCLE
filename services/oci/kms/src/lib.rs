@@ -375,6 +375,28 @@ impl Kms {
             "ImportKeyVersion" => self.add_version(ctx, input, true),
             "ScheduleKeyVersionDeletion" => self.version_deletion(ctx, input, true),
             "CancelKeyVersionDeletion" => self.version_deletion(ctx, input, false),
+            "GetVaultUsage" => {
+                let id = input.param("vaultId").unwrap_or_default();
+                self.ocids.get(ctx, &KINDS[VAULT], id)?;
+                let count = |kind: usize| {
+                    let all = self.ocids.all(ctx, &KINDS[kind], None);
+                    let of_vault = all.iter().filter(|v| v["vaultId"] == id);
+                    let software = of_vault.clone().filter(|v| {
+                        let key = v["keyId"].as_str().or(v["id"].as_str());
+                        key.and_then(|k| self.ocids.record(ctx, &KINDS[KEY], k))
+                            .is_some_and(|k| k.body["protectionMode"] == "SOFTWARE")
+                    });
+                    (software.count(), of_vault.count())
+                };
+                let (software_keys, keys) = count(KEY);
+                let (software_versions, versions) = count(VERSION);
+                Ok(OpOutput::json(json!({
+                    "keyCount": keys - software_keys,
+                    "keyVersionCount": versions - software_versions,
+                    "softwareKeyCount": software_keys,
+                    "softwareKeyVersionCount": software_versions,
+                })))
+            }
             "GetWrappingKey" => {
                 let vault = self.vault_of(ctx, input)?;
                 self.wrapping_key(ctx, &vault).map(OpOutput::json)
