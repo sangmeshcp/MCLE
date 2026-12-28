@@ -37,7 +37,8 @@ pub fn context_object(env: &Env<'_>) -> Value {
     let mut o = json!({
         "Execution": {
             "Id": x.id, "Input": x.input, "Name": x.name, "RoleArn": x.role,
-            "StartTime": rfc3339(x.start_ms), "RedriveCount": 0,
+            "StartTime": rfc3339(x.start_ms),
+            "RedriveCount": x.meta["redriveCount"].as_u64().unwrap_or(0),
         },
         "State": {
             "Name": env.step, "EnteredTime": rfc3339(env.entered_ms),
@@ -344,6 +345,14 @@ fn error_output(e: &WorkflowError) -> Value {
 
 impl Dialect for Asl {
     fn eval(&self, e: &Value, env: &Env<'_>) -> Result<Value, WorkflowError> {
+        // The input of a distributed Map's task: see `map::task_input`.
+        if e["k"] == "map_input" {
+            let data = match e["q"] == "n" {
+                true => env.data.clone(),
+                false => filter(e, "ip", env.data, env)?,
+            };
+            return Ok(crate::map::task_input(env, data));
+        }
         if e["q"] == "n" {
             return states::eval(e, env, context_object(env));
         }

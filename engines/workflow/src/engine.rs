@@ -97,6 +97,9 @@ pub struct Execution {
     deadline_ms: Option<i64>,
     frames: BTreeMap<u32, Frame>,
     next_frame: u32,
+    /// Where an unsuccessful execution stopped, for [`WorkflowEngine::redrive`].
+    #[serde(default)]
+    resume: Option<Box<Frame>>,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -240,6 +243,13 @@ pub enum StartError {
     AlreadyExists,
     TooManyRunning,
     InputTooLarge,
+}
+
+#[derive(Debug, PartialEq, Eq)]
+pub enum RedriveError {
+    /// There is no such execution, or it did not end unsuccessfully.
+    NotRedrivable,
+    TooManyRunning,
 }
 
 #[derive(Debug, PartialEq, Eq)]
@@ -517,6 +527,7 @@ impl WorkflowEngine {
                 deadline_ms: req.program.timeout_ms.map(|t| after(now, t)),
                 frames: BTreeMap::from([(0, root)]),
                 next_frame: 1,
+                resume: None,
             };
             let _ = inner.programs.put(sb, &uid, &req.program);
             let mut turn = Turn {
@@ -537,6 +548,47 @@ impl WorkflowEngine {
             .execs
             .get(sb, &req.id)
             .ok_or(StartError::AlreadyExists)
+    }
+
+    /// Runs an unsuccessful execution again from the step it stopped at, which starts over.
+    /// `meta` replaces the facade data; `data` goes into the history event.
+    pub fn redrive(
+        &self,
+        sb: &SandboxId,
+        id: &str,
+        meta: Value,
+        data: Value,
+    ) -> Result<Execution, RedriveError> {
+        let inner = &self.0;
+        {
+            let _guard = lock(&inner.lock);
+            let mut turn = self.turn(sb, id).ok_or(RedriveError::NotRedrivable)?;
+            if turn.x.status == Status::Running {
+                return Err(RedriveError::NotRedrivable);
+            }
+            let mut root = turn.x.resume.take().ok_or(RedriveError::NotRedrivable)?;
+            if inner.active.list(sb, "").len() >= inner.limits.running {
+                return Err(RedriveError::TooManyRunning);
+            }
+            root.phase = Phase::Ready { entered: false };
+            root.previous = turn.x.events;
+            root.attempts.clear();
+            root.retry_count = 0;
+            turn.x.frames = BTreeMap::from([(0, *root)]);
+            turn.x.next_frame = 1;
+            turn.x.status = Status::Running;
+            turn.x.stop_ms = None;
+            turn.x.error = None;
+            turn.x.output = Value::Null;
+            turn.x.info.meta = meta;
+            turn.x.deadline_ms = turn.program.timeout_ms.map(|t| after(turn.now, t));
+            turn.event(0, "ExecutionRedriven", data);
+            turn.store();
+            lock(&inner.sandboxes).insert(sb.clone());
+            let _ = inner.index.put(&SandboxId::default_id(), &sb.0, &true);
+        }
+        self.drive(sb, id);
+        inner.execs.get(sb, id).ok_or(RedriveError::NotRedrivable)
     }
 
     /// Waits for an execution to finish; stops it after `timeout` of real time.
@@ -904,6 +956,9 @@ impl Turn<'_> {
         self.x.stop_ms = Some(self.now);
         self.x.output = output;
         self.x.error = error;
+        if status != Status::Succeeded && self.x.recorded {
+            self.x.resume = self.x.frames.remove(&0).map(Box::new);
+        }
         self.x.frames.clear();
         if self.x.recorded {
             self.forget_old_histories();

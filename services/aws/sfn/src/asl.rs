@@ -128,6 +128,23 @@ pub fn parse_state(
     }
 }
 
+fn distributed(s: &Map<String, Value>) -> bool {
+    let p = s.get("ItemProcessor").or_else(|| s.get("Iterator"));
+    p.is_some_and(|p| p["ProcessorConfig"]["Mode"].as_str() == Some("DISTRIBUTED"))
+}
+
+/// Map fields that need a distributed processor.
+const DISTRIBUTED_FIELDS: [&str; 8] = [
+    "ItemReader",
+    "ItemBatcher",
+    "ResultWriter",
+    "Label",
+    "ToleratedFailureCount",
+    "ToleratedFailureCountPath",
+    "ToleratedFailurePercentage",
+    "ToleratedFailurePercentagePath",
+];
+
 /// What a JSONata state type may carry, beyond `Type`, `Comment` and `QueryLanguage`.
 fn jsonata_fields(ty: &str) -> Option<&'static [&'static str]> {
     Some(match ty {
@@ -165,6 +182,12 @@ fn jsonata_fields(ty: &str) -> Option<&'static [&'static str]> {
             "Items",
             "ItemSelector",
             "MaxConcurrency",
+            "ItemReader",
+            "ItemBatcher",
+            "ResultWriter",
+            "Label",
+            "ToleratedFailureCount",
+            "ToleratedFailurePercentage",
             "Output",
             "Assign",
             "Next",
@@ -248,6 +271,14 @@ fn fields(ty: &str) -> Option<&'static [&'static str]> {
             "ItemSelector",
             "MaxConcurrency",
             "MaxConcurrencyPath",
+            "ItemReader",
+            "ItemBatcher",
+            "ResultWriter",
+            "Label",
+            "ToleratedFailureCount",
+            "ToleratedFailureCountPath",
+            "ToleratedFailurePercentage",
+            "ToleratedFailurePercentagePath",
             "Retry",
             "Catch",
             "Assign",
@@ -635,7 +666,9 @@ impl Parser {
                     concurrency: Value::Null,
                 }
             }
+            "Map" if distributed(s) => self.distributed(s, at, depth, false),
             "Map" => {
+                self.inline_only(s, at);
                 let body = self.processor(s, at, depth);
                 let items = s.get("ItemsPath").cloned().unwrap_or_else(|| json!("$"));
                 self.path(&items, &format!("{at}/ItemsPath"));
@@ -688,6 +721,253 @@ impl Parser {
         })
     }
 
+    /// The fields only a distributed Map reads.
+    fn inline_only(&mut self, s: &Map<String, Value>, at: &str) {
+        for field in DISTRIBUTED_FIELDS {
+            if s.contains_key(field) {
+                self.schema(
+                    &format!("{at}/{field}"),
+                    format!("Field '{field}' needs a distributed ItemProcessor"),
+                );
+            }
+        }
+    }
+
+    /// A distributed Map: a task of family `map` (see `crate::map`).
+    fn distributed(
+        &mut self,
+        s: &Map<String, Value>,
+        at: &str,
+        depth: usize,
+        jsonata: bool,
+    ) -> Node {
+        let p = s
+            .get("ItemProcessor")
+            .or_else(|| s.get("Iterator"))
+            .cloned()
+            .unwrap_or_default();
+        let here = format!("{at}/ItemProcessor");
+        // Its states are checked here; a child execution compiles them again.
+        self.machine(&p, &here, depth + 1);
+        let express = match p["ProcessorConfig"]["ExecutionType"].as_str() {
+            Some("STANDARD") => false,
+            Some("EXPRESS") => true,
+            _ => {
+                self.schema(
+                    &format!("{here}/ProcessorConfig"),
+                    "a distributed Map needs ExecutionType STANDARD or EXPRESS",
+                );
+                false
+            }
+        };
+        let mut child = json!({ "StartAt": p["StartAt"], "States": p["States"] });
+        if self.jsonata {
+            child["QueryLanguage"] = json!("JSONata");
+        }
+        let label = match s.get("Label") {
+            Some(Value::String(l))
+                if !l.is_empty()
+                    && l.chars().count() <= 40
+                    && !l
+                        .chars()
+                        .any(|c| c.is_whitespace() || "?*<>{}[]:;,\\|^~$#%&`\"".contains(c)) =>
+            {
+                l.clone()
+            }
+            None => {
+                let name = at.rsplit('/').next().unwrap_or("Map");
+                name.chars()
+                    .filter(|c| !c.is_whitespace() && *c != ':')
+                    .take(40)
+                    .collect()
+            }
+            Some(_) => {
+                self.schema(
+                    &format!("{at}/Label"),
+                    "Label must be at most 40 characters",
+                );
+                String::new()
+            }
+        };
+        let arguments = if jsonata { "Arguments" } else { "Parameters" };
+        if let Some(r) = s.get("ItemReader") {
+            let at = format!("{at}/ItemReader");
+            self.only(r, &at, &["Resource", arguments, "ReaderConfig"]);
+            let config = &r["ReaderConfig"];
+            self.only(
+                config,
+                &format!("{at}/ReaderConfig"),
+                &[
+                    "InputType",
+                    "CSVHeaderLocation",
+                    "CSVHeaders",
+                    "CSVDelimiter",
+                    "MaxItems",
+                    "MaxItemsPath",
+                    "ItemsPointer",
+                ],
+            );
+            match r["Resource"].as_str() {
+                Some("arn:aws:states:::s3:listObjectsV2") => {}
+                Some("arn:aws:states:::s3:getObject") => {
+                    if !matches!(config["InputType"].as_str(), Some("CSV" | "JSON" | "JSONL")) {
+                        self.schema(
+                            &at,
+                            "MCLE: ReaderConfig.InputType must be CSV, JSON or JSONL",
+                        );
+                    }
+                }
+                _ => self.schema(&at, "MCLE: the ItemReader resource is not supported"),
+            }
+            self.map_template(&r[arguments], &format!("{at}/{arguments}"), jsonata);
+            if s.contains_key("Items") || s.contains_key("ItemsPath") {
+                self.schema(&at, "ItemReader and Items or ItemsPath are exclusive");
+            }
+        }
+        if let Some(b) = s.get("ItemBatcher") {
+            let at = format!("{at}/ItemBatcher");
+            self.only(
+                b,
+                &at,
+                &[
+                    "MaxItemsPerBatch",
+                    "MaxItemsPerBatchPath",
+                    "MaxInputBytesPerBatch",
+                    "MaxInputBytesPerBatchPath",
+                    "BatchInput",
+                ],
+            );
+            if b.as_object()
+                .is_none_or(|b| !b.keys().any(|k| k.starts_with("Max")))
+            {
+                self.schema(
+                    &at,
+                    "ItemBatcher needs MaxItemsPerBatch or MaxInputBytesPerBatch",
+                );
+            }
+            if let Some(v) = b.get("BatchInput") {
+                self.map_template(v, &format!("{at}/BatchInput"), jsonata);
+            }
+        }
+        if let Some(w) = s.get("ResultWriter") {
+            let at = format!("{at}/ResultWriter");
+            self.only(w, &at, &["Resource", arguments]);
+            if w["Resource"].as_str() != Some("arn:aws:states:::s3:putObject") {
+                self.schema(&at, "MCLE: the ResultWriter resource must be s3:putObject");
+            }
+            self.map_template(&w[arguments], &format!("{at}/{arguments}"), jsonata);
+        }
+        for name in [
+            "MaxConcurrency",
+            "ToleratedFailureCount",
+            "ToleratedFailurePercentage",
+        ] {
+            match s.get(name) {
+                Some(v) if v.is_number() => {}
+                Some(v)
+                    if jsonata && v.as_str().is_some_and(|x| states::expression(x).is_some()) =>
+                {
+                    self.expressions(v, &format!("{at}/{name}"), Default::default());
+                }
+                Some(_) => self.schema(&format!("{at}/{name}"), format!("{name} must be a number")),
+                None => {}
+            }
+            if let Some(v) = s.get(&format!("{name}Path")) {
+                self.path(v, &format!("{at}/{name}Path"));
+            }
+        }
+        let selector = s.get("ItemSelector").or_else(|| s.get("Parameters"));
+        if let Some(sel) = selector {
+            self.map_template(sel, &format!("{at}/ItemSelector"), jsonata);
+        }
+        let mut spec = Map::new();
+        for field in DISTRIBUTED_FIELDS.iter().chain(
+            [
+                "ItemSelector",
+                "Parameters",
+                "MaxConcurrency",
+                "MaxConcurrencyPath",
+            ]
+            .iter(),
+        ) {
+            if let Some(v) = s.get(*field) {
+                spec.insert((*field).to_string(), v.clone());
+            }
+        }
+        let items = match jsonata {
+            true => self.field(s, "Items", "items", at),
+            false => {
+                let path = s.get("ItemsPath").cloned().unwrap_or_else(|| json!("$"));
+                self.path(&path, &format!("{at}/ItemsPath"));
+                json!({ "k": "path", "path": path })
+            }
+        };
+        let (input, output) = match jsonata {
+            true => {
+                let allowed = states::Allowed {
+                    result: true,
+                    error_output: false,
+                };
+                (
+                    json!({ "q": "n", "k": "map_input" }),
+                    self.outputs(s, at, allowed),
+                )
+            }
+            false => {
+                let mut output = self.io(s, at);
+                let mut input = output.clone();
+                input["k"] = json!("map_input");
+                if let Some(o) = output.as_object_mut() {
+                    o.remove("params");
+                }
+                (input, output)
+            }
+        };
+        let task = json!({
+            "family": "map",
+            "resource": "arn:aws:states:::states:map",
+            "definition": child.to_string(),
+            "express": express,
+            "label": label,
+            "jsonata": jsonata,
+            "items": items,
+            "spec": spec,
+        });
+        Node::Task {
+            task,
+            input,
+            output,
+            timeout: None,
+            heartbeat: None,
+            handlers: self.handlers(s, at, jsonata),
+        }
+    }
+
+    fn only(&mut self, v: &Value, at: &str, allowed: &[&str]) {
+        let Some(o) = v.as_object() else {
+            if !v.is_null() {
+                self.schema(at, "must be an object");
+            }
+            return;
+        };
+        for k in o.keys() {
+            if !allowed.contains(&k.as_str()) {
+                self.schema(
+                    &format!("{at}/{k}"),
+                    format!("MCLE: '{k}' is not supported"),
+                );
+            }
+        }
+    }
+
+    /// Checks a payload template of either query language.
+    fn map_template(&mut self, v: &Value, at: &str, jsonata: bool) {
+        match jsonata {
+            true => self.expressions(v, at, Default::default()),
+            false => self.template(v, at),
+        }
+    }
+
     fn seconds(&mut self, s: &Map<String, Value>, what: &str, at: &str) -> Option<Value> {
         let (literal, path) = (format!("{what}Seconds"), format!("{what}SecondsPath"));
         match (s.get(&literal), s.get(&path)) {
@@ -738,12 +1018,7 @@ impl Parser {
 
     fn processor(&mut self, s: &Map<String, Value>, at: &str, depth: usize) -> usize {
         match s.get("ItemProcessor").or_else(|| s.get("Iterator")) {
-            Some(p) => {
-                if p["ProcessorConfig"]["Mode"].as_str() == Some("DISTRIBUTED") {
-                    self.schema(at, "MCLE: distributed Map is not supported");
-                }
-                self.machine(p, &format!("{at}/ItemProcessor"), depth + 1)
-            }
+            Some(p) => self.machine(p, &format!("{at}/ItemProcessor"), depth + 1),
             None => {
                 self.schema(at, "a Map state needs 'ItemProcessor'");
                 0
@@ -892,7 +1167,9 @@ impl Parser {
                 shared: Vec::new(),
                 concurrency: Value::Null,
             },
+            "Map" if distributed(s) => self.distributed(s, at, depth, true),
             "Map" => {
+                self.inline_only(s, at);
                 let body = self.processor(s, at, depth);
                 if let Some(v) = s.get("Items") {
                     let ok =

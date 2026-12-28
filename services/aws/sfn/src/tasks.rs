@@ -1,5 +1,6 @@
 //! What a Task's resource ARN means, and the internal calls that carry it out.
 
+use crate::map::{self, MapRuns};
 use mcle_cloud_aws::sdkops::SERVICES;
 use mcle_cloud_aws::targets::{
     self, recase, response_bytes as raw_of, response_json as json_of, Call,
@@ -97,6 +98,9 @@ pub fn resolve_resource(resource: &str) -> Result<Value, String> {
 
 pub struct Runner {
     pub host: Host,
+    pub runs: MapRuns,
+    /// The engine this runner serves, set once it exists and cleared with the facade.
+    pub engine: map::Engine,
 }
 
 fn fail(error: impl Into<String>, cause: impl Into<String>) -> WorkflowError {
@@ -150,6 +154,15 @@ fn required_params(c: Result<Call, String>) -> Result<Call, WorkflowError> {
 }
 
 impl Runner {
+    fn map(&self) -> Option<map::Runner<'_>> {
+        let engine = self.engine.lock().ok()?.clone()?;
+        Some(map::Runner {
+            host: &self.host,
+            runs: &self.runs,
+            engine,
+        })
+    }
+
     async fn call(
         &self,
         x: &TaskCtx,
@@ -357,6 +370,12 @@ pub fn origin(execution_arn: &str) -> ResourceId {
 #[async_trait::async_trait]
 impl TaskRunner for Runner {
     async fn start(&self, x: &TaskCtx, task: &Value, input: Value) -> TaskPoll {
+        if task["family"] == "map" {
+            return match self.map() {
+                Some(m) => m.run(x, task, input).await,
+                None => TaskPoll::Done(Err(invalid_parameters("MCLE: the server is stopping"))),
+            };
+        }
         self.integrate(x, task, input)
             .await
             .unwrap_or_else(|e| TaskPoll::Done(Err(e)))
