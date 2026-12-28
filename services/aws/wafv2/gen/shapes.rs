@@ -1103,6 +1103,26 @@ pub struct LabelSummary {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ListAvailableManagedRuleGroupsRequest {
+    #[serde(rename = "Limit", skip_serializing_if = "Option::is_none")]
+    pub limit: Option<i64>,
+    #[serde(rename = "NextMarker", skip_serializing_if = "Option::is_none")]
+    pub next_marker: Option<String>,
+    #[serde(rename = "Scope", skip_serializing_if = "Option::is_none")]
+    pub scope: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListAvailableManagedRuleGroupsResponse {
+    #[serde(rename = "ManagedRuleGroups", skip_serializing_if = "Option::is_none")]
+    pub managed_rule_groups: Option<Vec<ManagedRuleGroupSummary>>,
+    #[serde(rename = "NextMarker", skip_serializing_if = "Option::is_none")]
+    pub next_marker: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ListIPSetsRequest {
     #[serde(rename = "Limit", skip_serializing_if = "Option::is_none")]
     pub limit: Option<i64>,
@@ -1117,6 +1137,31 @@ pub struct ListIPSetsRequest {
 pub struct ListIPSetsResponse {
     #[serde(rename = "IPSets", skip_serializing_if = "Option::is_none")]
     pub ip_sets: Option<Vec<IPSetSummary>>,
+    #[serde(rename = "NextMarker", skip_serializing_if = "Option::is_none")]
+    pub next_marker: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListLoggingConfigurationsRequest {
+    #[serde(rename = "Limit", skip_serializing_if = "Option::is_none")]
+    pub limit: Option<i64>,
+    #[serde(rename = "LogScope", skip_serializing_if = "Option::is_none")]
+    pub log_scope: Option<String>,
+    #[serde(rename = "NextMarker", skip_serializing_if = "Option::is_none")]
+    pub next_marker: Option<String>,
+    #[serde(rename = "Scope", skip_serializing_if = "Option::is_none")]
+    pub scope: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListLoggingConfigurationsResponse {
+    #[serde(
+        rename = "LoggingConfigurations",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub logging_configurations: Option<Vec<LoggingConfiguration>>,
     #[serde(rename = "NextMarker", skip_serializing_if = "Option::is_none")]
     pub next_marker: Option<String>,
 }
@@ -1139,6 +1184,22 @@ pub struct ListRegexPatternSetsResponse {
     pub next_marker: Option<String>,
     #[serde(rename = "RegexPatternSets", skip_serializing_if = "Option::is_none")]
     pub regex_pattern_sets: Option<Vec<RegexPatternSetSummary>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListResourcesForWebACLRequest {
+    #[serde(rename = "ResourceType", skip_serializing_if = "Option::is_none")]
+    pub resource_type: Option<String>,
+    #[serde(rename = "WebACLArn", skip_serializing_if = "Option::is_none")]
+    pub web_acl_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListResourcesForWebACLResponse {
+    #[serde(rename = "ResourceArns", skip_serializing_if = "Option::is_none")]
+    pub resource_arns: Option<Vec<String>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1296,6 +1357,22 @@ pub struct ManagedRuleGroupStatement {
     pub vendor_name: Option<String>,
     #[serde(rename = "Version", skip_serializing_if = "Option::is_none")]
     pub version: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ManagedRuleGroupSummary {
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "VendorName", skip_serializing_if = "Option::is_none")]
+    pub vendor_name: Option<String>,
+    #[serde(
+        rename = "VersioningSupported",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub versioning_supported: Option<bool>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

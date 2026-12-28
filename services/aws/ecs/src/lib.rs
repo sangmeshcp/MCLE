@@ -314,6 +314,10 @@ impl ServiceFacade for Facade {
             "DescribeCapacityProviders" => ecs.describe_providers(ctx, &input),
             "UpdateCapacityProvider" => ecs.update_provider(ctx, &input),
             "DeleteCapacityProvider" => ecs.delete_provider(ctx, &input).await,
+            "PutAccountSetting"
+            | "PutAccountSettingDefault"
+            | "DeleteAccountSetting"
+            | "ListAccountSettings" => ecs.account_settings(ctx, meta.name, &input),
             "ListTaskDefinitionFamilies" => ecs.list_families(ctx, &input),
             "DeleteTaskDefinitions" => ecs.delete_definitions(ctx, &input),
             "DeleteCluster" => {

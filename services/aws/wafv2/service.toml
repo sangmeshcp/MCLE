@@ -151,3 +151,13 @@ level = "L2"
 [ops.CheckCapacity]
 custom = true
 level = "L2"
+[ops.ListResourcesForWebACL]
+resource = "template:{WebACLArn}"
+custom = true
+level = "L2"
+[ops.ListLoggingConfigurations]
+custom = true
+level = "L2"
+[ops.ListAvailableManagedRuleGroups]
+custom = true
+level = "L2"
