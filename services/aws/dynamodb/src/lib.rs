@@ -652,16 +652,16 @@ impl ServiceFacade for DynamoDb {
                     self.continuous_backups(ctx, meta.name, &body)?,
                 ))
             }
-            "CreateBackup" | "DescribeBackup" | "DeleteBackup" | "ListBackups"
-            | "RestoreTableFromBackup" | "RestoreTableToPointInTime" => {
-                return Ok(OpOutput::json(
-                    self.backup_op(ctx, meta.name, &body).await?,
-                ))
+            "CreateBackup"
+            | "DescribeBackup"
+            | "DeleteBackup"
+            | "ListBackups"
+            | "RestoreTableFromBackup"
+            | "RestoreTableToPointInTime" => {
+                return Ok(OpOutput::json(self.backup_op(ctx, meta.name, &body).await?))
             }
             "PutResourcePolicy" | "GetResourcePolicy" | "DeleteResourcePolicy" => {
-                return Ok(OpOutput::json(
-                    self.resource_policy(ctx, meta.name, &body)?,
-                ))
+                return Ok(OpOutput::json(self.resource_policy(ctx, meta.name, &body)?))
             }
             "ExecuteStatement" | "BatchExecuteStatement" | "ExecuteTransaction" => {
                 return Ok(OpOutput::json(self.partiql(ctx, meta.name, &body)?))

@@ -170,8 +170,8 @@ fn validate(req: &Request<'_>, m: &Matched) -> Option<String> {
     let schema = schemas
         .get(content)
         .or_else(|| schemas.get("application/json"))?;
-    let valid = serde_json::from_slice::<Value>(&req.input.raw)
-        .is_ok_and(|body| conforms(&body, schema));
+    let valid =
+        serde_json::from_slice::<Value>(&req.input.raw).is_ok_and(|body| conforms(&body, schema));
     (!valid).then(|| "Invalid request body".to_string())
 }
 
@@ -204,9 +204,9 @@ fn conforms(v: &Value, schema: &Value) -> bool {
                 let n = s.chars().count() as f64;
                 bound("minLength", n, true) && bound("maxLength", n, false)
             }
-            Value::Number(x) => x.as_f64().is_none_or(|n| {
-                bound("minimum", n, true) && bound("maximum", n, false)
-            }),
+            Value::Number(x) => x
+                .as_f64()
+                .is_none_or(|n| bound("minimum", n, true) && bound("maximum", n, false)),
             Value::Array(a) => {
                 let n = a.len() as f64;
                 bound("minItems", n, true)

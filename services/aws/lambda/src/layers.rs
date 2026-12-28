@@ -68,15 +68,19 @@ impl Lambda {
     fn layer_content(&self, ctx: &RequestContext, record: &Value) -> Value {
         let mut out = record.clone();
         let key = record["_code"].as_str().unwrap_or_default();
-        out["Content"]["Location"] =
-            json!(format!("{}/lambda-code/{key}", ctx.public_base_url));
+        out["Content"]["Location"] = json!(format!("{}/lambda-code/{key}", ctx.public_base_url));
         if let Some(o) = out.as_object_mut() {
             o.retain(|k, _| !k.starts_with('_'));
         }
         out
     }
 
-    fn layer_versions(&self, ctx: &RequestContext, prefix: &str, b: &OpInput) -> Vec<(String, Value)> {
+    fn layer_versions(
+        &self,
+        ctx: &RequestContext,
+        prefix: &str,
+        b: &OpInput,
+    ) -> Vec<(String, Value)> {
         let runtime = b.lookup("CompatibleRuntime");
         let architecture = b.lookup("CompatibleArchitecture");
         let has = |v: &Value, k: &str, wanted: &Option<String>| {
@@ -165,7 +169,9 @@ impl Lambda {
                     .into_iter()
                     .map(|(_, mut v)| {
                         if let Some(o) = v.as_object_mut() {
-                            o.retain(|k, _| !k.starts_with('_') && k != "Content" && k != "LayerArn");
+                            o.retain(|k, _| {
+                                !k.starts_with('_') && k != "Content" && k != "LayerArn"
+                            });
                         }
                         v
                     })
@@ -229,9 +235,9 @@ impl Lambda {
                 ));
             }
             seen.push(layer);
-            let record = self.layer_version(ctx, layer, version).map_err(|_| {
-                invalid(format!("Layer version {arn} does not exist."))
-            })?;
+            let record = self
+                .layer_version(ctx, layer, version)
+                .map_err(|_| invalid(format!("Layer version {arn} does not exist.")))?;
             layers.push(json!({"Arn": arn, "CodeSize": record["Content"]["CodeSize"]}));
             code.push(record["_code"].clone());
         }

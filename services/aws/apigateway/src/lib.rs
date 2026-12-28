@@ -2,9 +2,9 @@
 //! The REST API control plane. Each API is one document in the store that
 //! `mcle_cloud_aws::apigw` describes, which the invoke URL facade reads.
 
+mod domains;
 #[path = "../gen/mod.rs"]
 pub mod gen;
-mod domains;
 mod keys;
 mod models;
 mod patch;

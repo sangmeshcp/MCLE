@@ -1,9 +1,9 @@
 #![forbid(unsafe_code)]
 
 mod crypto;
-mod grants;
 #[path = "../gen/mod.rs"]
 pub mod gen;
+mod grants;
 
 use base64::engine::general_purpose::STANDARD as B64;
 use base64::Engine as _;
@@ -474,9 +474,11 @@ impl Kms {
     fn custom(&self, ctx: &RequestContext, op: &str, input: &OpInput) -> Result<Value, CloudError> {
         let key_id = input.body_str("KeyId").unwrap_or_default();
         match op {
-            "CreateGrant" | "ListGrants" | "ListRetirableGrants" | "RevokeGrant" | "RetireGrant" => {
-                self.grant_op(ctx, op, input)
-            }
+            "CreateGrant"
+            | "ListGrants"
+            | "ListRetirableGrants"
+            | "RevokeGrant"
+            | "RetireGrant" => self.grant_op(ctx, op, input),
             "EnableKey" => self.set_state(ctx, key_id, true),
             "DisableKey" => self.set_state(ctx, key_id, false),
             "ScheduleKeyDeletion" => self.schedule_deletion(ctx, input),

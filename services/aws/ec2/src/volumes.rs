@@ -2,8 +2,8 @@
 
 use crate::{filters, invalid, matches, strings, Ec2};
 use base64::{engine::general_purpose::STANDARD, Engine};
-use ring::digest;
 use mcle_sdk::{CloudError, OpInput, OpOutput, RequestContext};
+use ring::digest;
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 use time::format_description::well_known::Rfc3339;
@@ -153,7 +153,10 @@ impl Ec2 {
     ) -> Result<Vec<Device>, CloudError> {
         let bad = |m: &str| invalid("InvalidBlockDeviceMapping", m);
         let mut out = vec![device(ROOT_DEVICE, 8, "gp3", true)];
-        let asked = b["BlockDeviceMapping"].as_array().cloned().unwrap_or_default();
+        let asked = b["BlockDeviceMapping"]
+            .as_array()
+            .cloned()
+            .unwrap_or_default();
         let mut seen = Vec::new();
         for m in &asked {
             let name = m["DeviceName"].as_str().unwrap_or_default();
@@ -257,12 +260,14 @@ impl Ec2 {
                     id => Some(self.snapshot_of(ctx, &id)?),
                 };
                 let of = |k: &str| snapshot.as_ref().map_or(Value::Null, |s| s[k].clone());
-                let size = number(&b["Size"]).or_else(|| number(&of("VolumeSize"))).ok_or_else(|| {
-                    invalid(
-                        "MissingParameter",
-                        "The request must contain the parameter size or snapshotId",
-                    )
-                })?;
+                let size = number(&b["Size"])
+                    .or_else(|| number(&of("VolumeSize")))
+                    .ok_or_else(|| {
+                        invalid(
+                            "MissingParameter",
+                            "The request must contain the parameter size or snapshotId",
+                        )
+                    })?;
                 if size == 0 || size > 65536 {
                     return Err(invalid(
                         "InvalidParameterValue",
@@ -486,12 +491,14 @@ impl Ec2 {
     }
 
     fn snapshot_of(&self, ctx: &RequestContext, id: &str) -> Result<Value, CloudError> {
-        self.get(ctx, "snapshot", id).map(|r| r.body).ok_or_else(|| {
-            invalid(
-                "InvalidSnapshot.NotFound",
-                &format!("The snapshot '{id}' does not exist."),
-            )
-        })
+        self.get(ctx, "snapshot", id)
+            .map(|r| r.body)
+            .ok_or_else(|| {
+                invalid(
+                    "InvalidSnapshot.NotFound",
+                    &format!("The snapshot '{id}' does not exist."),
+                )
+            })
     }
 
     /// Snapshots are records of a volume; they hold no data.
@@ -552,8 +559,7 @@ impl Ec2 {
                     .filter(|r| ids.is_empty() || ids.contains(&r.name))
                     .map(|r| r.body)
                     .filter(|_| {
-                        owners.is_empty()
-                            || owners.iter().any(|o| o == "self" || o == &account)
+                        owners.is_empty() || owners.iter().any(|o| o == "self" || o == &account)
                     })
                     .filter(|v| matches(v, &f))
                     .collect();

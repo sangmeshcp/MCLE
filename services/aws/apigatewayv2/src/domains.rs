@@ -41,7 +41,9 @@ fn configuration(b: &Map<String, Value>) -> Result<Option<(String, String)>, Clo
         return Ok(None);
     };
     let [c] = configs.as_slice() else {
-        return Err(bad_request("Exactly one domain name configuration is supported"));
+        return Err(bad_request(
+            "Exactly one domain name configuration is supported",
+        ));
     };
     for (k, v) in c.as_object().into_iter().flatten() {
         let fine = match k.as_str() {
@@ -161,11 +163,7 @@ impl ApiGatewayV2 {
             .flatten()
             .find(|(_, m)| m["id"] == id.as_str())
             .map(|(p, m)| (p.clone(), m.clone()));
-        let found = || {
-            found
-                .clone()
-                .ok_or_else(|| not_found("API mapping", &id))
-        };
+        let found = || found.clone().ok_or_else(|| not_found("API mapping", &id));
         Ok(match ctx.op.as_str() {
             "GetApiMappings" => list(
                 d["mappings"]
@@ -205,7 +203,9 @@ impl ApiGatewayV2 {
                     None => old.clone().unwrap_or_else(|| ROOT_MAPPING.to_string()),
                 };
                 if old.as_deref() != Some(&path) && d["mappings"].get(&path).is_some() {
-                    return Err(conflict("ApiMapping key already exists for this domain name"));
+                    return Err(conflict(
+                        "ApiMapping key already exists for this domain name",
+                    ));
                 }
                 let (account, region) = scope(ctx);
                 let api = m["apiId"].as_str().unwrap_or_default();
@@ -244,7 +244,7 @@ impl ApiGatewayV2 {
             self.host
                 .state
                 .get(VPC_LINKS_NS, &ctx.sandbox, &format!("{prefix}{id}"))
-                .filter(&http)
+                .filter(http)
                 .ok_or_else(|| not_found("VPC link", &id))
         };
         let put = |v: &Value| {
@@ -256,7 +256,10 @@ impl ApiGatewayV2 {
         let b = members(&input.body);
         Ok(match ctx.op.as_str() {
             "CreateVpcLink" => {
-                if b.get("name").and_then(Value::as_str).is_none_or(str::is_empty) {
+                if b.get("name")
+                    .and_then(Value::as_str)
+                    .is_none_or(str::is_empty)
+                {
                     return Err(bad_request("Name is required"));
                 }
                 if b.get("subnetIds")
@@ -281,7 +284,7 @@ impl ApiGatewayV2 {
                     .list(VPC_LINKS_NS, &ctx.sandbox, &prefix)
                     .into_iter()
                     .map(|(_, v)| v)
-                    .filter(&http),
+                    .filter(http),
             ),
             "GetVpcLink" => OpOutput::json(found()?),
             "UpdateVpcLink" => {

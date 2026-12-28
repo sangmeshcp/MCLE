@@ -74,13 +74,29 @@ impl Apis {
     }
 
     pub fn declare(&mut self, id: &str, source: &Source, http: bool) -> Result<(), StackError> {
-        let known = if http { HTTP_PROPERTIES } else { REST_PROPERTIES };
-        only(id, if http { "HttpApi" } else { "Api" }, &source.properties, known)?;
+        let known = if http {
+            HTTP_PROPERTIES
+        } else {
+            REST_PROPERTIES
+        };
+        only(
+            id,
+            if http { "HttpApi" } else { "Api" },
+            &source.properties,
+            known,
+        )?;
         if !http {
             required(id, &source.properties, "StageName")?;
         }
-        if let Some(k) = source.rest.keys().find(|k| *k != "Condition" && *k != "Metadata") {
-            return Err(bad(id, format_args!("MCLE does not support {k} on an API.")));
+        if let Some(k) = source
+            .rest
+            .keys()
+            .find(|k| *k != "Condition" && *k != "Metadata")
+        {
+            return Err(bad(
+                id,
+                format_args!("MCLE does not support {k} on an API."),
+            ));
         }
         self.apis.push(Api {
             id: id.to_string(),
@@ -107,7 +123,13 @@ impl Apis {
                 function,
                 "HttpApi event",
                 p,
-                &["Path", "Method", "ApiId", "PayloadFormatVersion", "TimeoutInMillis"],
+                &[
+                    "Path",
+                    "Method",
+                    "ApiId",
+                    "PayloadFormatVersion",
+                    "TimeoutInMillis",
+                ],
             )?;
         } else {
             only(function, "Api event", p, &["Path", "Method", "RestApiId"])?;
@@ -115,13 +137,19 @@ impl Apis {
         let index = match p.get(id_key) {
             Some(reference) => {
                 let name = reference["Ref"].as_str().ok_or_else(|| {
-                    bad(function, format_args!("'{id_key}' must be a !Ref to an API in this template."))
+                    bad(
+                        function,
+                        format_args!("'{id_key}' must be a !Ref to an API in this template."),
+                    )
                 })?;
                 self.apis
                     .iter()
                     .position(|a| a.id == name && a.http == http)
                     .ok_or_else(|| {
-                        bad(function, format_args!("'{id_key}' {name} is not an API in this template."))
+                        bad(
+                            function,
+                            format_args!("'{id_key}' {name} is not an API in this template."),
+                        )
                     })?
             }
             None => {
@@ -168,8 +196,10 @@ impl Apis {
         ]});
         let mut integration = json!({"type": "aws_proxy", "httpMethod": "POST", "uri": uri});
         if http {
-            integration["payloadFormatVersion"] =
-                p.get("PayloadFormatVersion").cloned().unwrap_or(json!("2.0"));
+            integration["payloadFormatVersion"] = p
+                .get("PayloadFormatVersion")
+                .cloned()
+                .unwrap_or(json!("2.0"));
             if let Some(t) = p.get("TimeoutInMillis") {
                 integration["timeoutInMillis"] = t.clone();
             }
@@ -211,7 +241,11 @@ impl Apis {
             format!("arn:${{AWS::Partition}}:execute-api:${{AWS::Region}}:${{AWS::AccountId}}:${{ApiId}}/{tail}"),
             {"ApiId": reference(&api.id)},
         ]});
-        let suffix = if http { String::new() } else { api.stage_suffix() };
+        let suffix = if http {
+            String::new()
+        } else {
+            api.stage_suffix()
+        };
         Ok(Permission {
             id: format!("{function}{event}Permission{suffix}"),
             source,
@@ -267,9 +301,18 @@ fn cors_values(id: &str, cors: &Value) -> Result<[Option<Value>; 4], StackError>
                 id,
                 "Cors",
                 o,
-                &["AllowOrigin", "AllowMethods", "AllowHeaders", "MaxAge", "AllowCredentials"],
+                &[
+                    "AllowOrigin",
+                    "AllowMethods",
+                    "AllowHeaders",
+                    "MaxAge",
+                    "AllowCredentials",
+                ],
             )?;
-            Ok(["AllowOrigin", "AllowMethods", "AllowHeaders", "MaxAge"].map(|k| o.get(k).cloned()))
+            Ok(
+                ["AllowOrigin", "AllowMethods", "AllowHeaders", "MaxAge"]
+                    .map(|k| o.get(k).cloned()),
+            )
         }
         // A string or an intrinsic is the origin.
         None => Ok([Some(cors.clone()), None, None, None]),
@@ -282,7 +325,10 @@ fn add_cors(api: &Api, body: &mut Value, cors: &Value) -> Result<(), StackError>
         .get("AllowCredentials")
         .is_some_and(crate::types::boolean);
     if credentials && origin.as_ref().is_some_and(|o| o == "'*'") {
-        return Err(bad(&api.id, "'AllowCredentials' cannot be used with a '*' origin."));
+        return Err(bad(
+            &api.id,
+            "'AllowCredentials' cannot be used with a '*' origin.",
+        ));
     }
     let Some(paths) = body["paths"].as_object_mut() else {
         return Ok(());
@@ -298,7 +344,9 @@ fn add_cors(api: &Api, body: &mut Value, cors: &Value) -> Result<(), StackError>
             .keys()
             .flat_map(|m| match m.as_str() {
                 "x-amazon-apigateway-any-method" => {
-                    ["DELETE", "GET", "HEAD", "PATCH", "POST", "PUT"].map(String::from).to_vec()
+                    ["DELETE", "GET", "HEAD", "PATCH", "POST", "PUT"]
+                        .map(String::from)
+                        .to_vec()
                 }
                 m => vec![m.to_ascii_uppercase()],
             })
@@ -361,7 +409,10 @@ fn rest_api(out: &mut Out, source: &Source, api: Api) -> Result<(), StackError> 
         }
     }
     if let Some(v) = api.properties.get("EndpointConfiguration") {
-        let kind = v.as_str().map(str::to_string).or_else(|| v["Type"].as_str().map(str::to_string));
+        let kind = v
+            .as_str()
+            .map(str::to_string)
+            .or_else(|| v["Type"].as_str().map(str::to_string));
         let kind = kind.ok_or_else(|| bad(id, "Invalid EndpointConfiguration."))?;
         rest["EndpointConfiguration"] = json!({"Types": [kind]});
     }

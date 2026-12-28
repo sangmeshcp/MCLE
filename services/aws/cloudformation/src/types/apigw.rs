@@ -21,7 +21,12 @@ fn refuse(what: impl std::fmt::Display) -> StackError {
 }
 
 fn known(o: &Value, what: &str, keys: &[&str]) -> Result<(), StackError> {
-    match o.as_object().into_iter().flatten().find(|(k, _)| !keys.contains(&k.as_str())) {
+    match o
+        .as_object()
+        .into_iter()
+        .flatten()
+        .find(|(k, _)| !keys.contains(&k.as_str()))
+    {
         Some((k, _)) => Err(refuse(format_args!("{what} '{k}'"))),
         None => Ok(()),
     }
@@ -29,7 +34,11 @@ fn known(o: &Value, what: &str, keys: &[&str]) -> Result<(), StackError> {
 
 /// Every `(path, method, operation)` of a definition.
 fn operations(body: &Value) -> Result<Vec<(&str, String, &Value)>, StackError> {
-    known(body, "the section", &["swagger", "openapi", "info", "paths", "tags"])?;
+    known(
+        body,
+        "the section",
+        &["swagger", "openapi", "info", "paths", "tags"],
+    )?;
     let mut out = Vec::new();
     for (path, item) in body["paths"].as_object().into_iter().flatten() {
         for (key, operation) in item.as_object().into_iter().flatten() {
@@ -41,10 +50,20 @@ fn operations(body: &Value) -> Result<Vec<(&str, String, &Value)>, StackError> {
             known(
                 operation,
                 "the operation member",
-                &[INTEGRATION, "responses", "summary", "description", "operationId", "tags", "isDefaultRoute"],
+                &[
+                    INTEGRATION,
+                    "responses",
+                    "summary",
+                    "description",
+                    "operationId",
+                    "tags",
+                    "isDefaultRoute",
+                ],
             )?;
             if !operation[INTEGRATION].is_object() {
-                return Err(refuse(format_args!("{method} {path} without an integration")));
+                return Err(refuse(format_args!(
+                    "{method} {path} without an integration"
+                )));
             }
             out.push((path.as_str(), method, operation));
         }
@@ -59,7 +78,10 @@ pub static REST_API: TypeDef = TypeDef {
         p("Description", Kind::Str),
         p("Body", Kind::Json),
         p("BinaryMediaTypes", Kind::List(&Kind::Str)),
-        p("EndpointConfiguration", Kind::Struct(&[p("Types", Kind::List(&Kind::Str))])),
+        p(
+            "EndpointConfiguration",
+            Kind::Struct(&[p("Types", Kind::List(&Kind::Str))]),
+        ),
         p("Tags", TAGS),
     ],
     attributes: &["RestApiId", "RootResourceId"],
@@ -72,11 +94,29 @@ fn integration_body(i: &Value) -> Result<Value, StackError> {
     known(
         i,
         "the integration member",
-        &["type", "uri", "httpMethod", "requestTemplates", "requestParameters", "passthroughBehavior",
-          "contentHandling", "timeoutInMillis", "credentials", "responses", "payloadFormatVersion"],
+        &[
+            "type",
+            "uri",
+            "httpMethod",
+            "requestTemplates",
+            "requestParameters",
+            "passthroughBehavior",
+            "contentHandling",
+            "timeoutInMillis",
+            "credentials",
+            "responses",
+            "payloadFormatVersion",
+        ],
     )?;
     let mut out = json!({"type": text(&i["type"]).to_ascii_uppercase()});
-    for k in ["uri", "requestTemplates", "requestParameters", "contentHandling", "credentials", "timeoutInMillis"] {
+    for k in [
+        "uri",
+        "requestTemplates",
+        "requestParameters",
+        "contentHandling",
+        "credentials",
+        "timeoutInMillis",
+    ] {
         if !i[k].is_null() {
             out[k] = i[k].clone();
         }
@@ -117,27 +157,55 @@ async fn apply_rest(api: &Api<'_>, id: &str, root: &str, body: &Value) -> Result
                 }
             };
         }
-        let params = [("restApiId", id), ("resourceId", resource.as_str()), ("httpMethod", &method)];
-        api.rest("apigateway", "PutMethod", &params, json!({"authorizationType": "NONE"}))
-            .await
-            .map_err(rest)?;
+        let params = [
+            ("restApiId", id),
+            ("resourceId", resource.as_str()),
+            ("httpMethod", &method),
+        ];
+        api.rest(
+            "apigateway",
+            "PutMethod",
+            &params,
+            json!({"authorizationType": "NONE"}),
+        )
+        .await
+        .map_err(rest)?;
         let integration = &operation[INTEGRATION];
-        api.rest("apigateway", "PutIntegration", &params, integration_body(integration)?)
-            .await
-            .map_err(rest)?;
+        api.rest(
+            "apigateway",
+            "PutIntegration",
+            &params,
+            integration_body(integration)?,
+        )
+        .await
+        .map_err(rest)?;
         for (pattern, response) in integration["responses"].as_object().into_iter().flatten() {
-            known(response, "the integration response member", &["statusCode", "responseParameters", "responseTemplates"])?;
+            known(
+                response,
+                "the integration response member",
+                &["statusCode", "responseParameters", "responseTemplates"],
+            )?;
             let status = text(&response["statusCode"]);
-            let params = [params[0], params[1], params[2], ("statusCode", status.as_str())];
+            let params = [
+                params[0],
+                params[1],
+                params[2],
+                ("statusCode", status.as_str()),
+            ];
             let headers: Map<String, Value> = response["responseParameters"]
                 .as_object()
                 .into_iter()
                 .flatten()
                 .map(|(k, _)| (k.clone(), json!(false)))
                 .collect();
-            api.rest("apigateway", "PutMethodResponse", &params, json!({ "responseParameters": headers }))
-                .await
-                .map_err(rest)?;
+            api.rest(
+                "apigateway",
+                "PutMethodResponse",
+                &params,
+                json!({ "responseParameters": headers }),
+            )
+            .await
+            .map_err(rest)?;
             let mut body = json!({});
             for k in ["responseParameters", "responseTemplates"] {
                 if !response[k].is_null() {
@@ -161,7 +229,10 @@ async fn clear_rest(api: &Api<'_>, id: &str, root: &str) -> Result<(), StackErro
             "apigateway",
             "GetResources",
             vec![("restApiId".into(), id.into())],
-            vec![("limit".into(), "500".into()), ("embed".into(), "methods".into())],
+            vec![
+                ("limit".into(), "500".into()),
+                ("embed".into(), "methods".into()),
+            ],
             Vec::new(),
             Value::Null,
             Vec::new(),
@@ -169,17 +240,33 @@ async fn clear_rest(api: &Api<'_>, id: &str, root: &str) -> Result<(), StackErro
         .await
         .map_err(rest)?;
     let all = parsed("GetResources", all.body);
-    let items = if all["item"].is_array() { &all["item"] } else { &all["items"] };
+    let items = if all["item"].is_array() {
+        &all["item"]
+    } else {
+        &all["items"]
+    };
     for r in list(items) {
         let resource = text(&r["id"]);
         if resource == root {
             for (method, _) in r["resourceMethods"].as_object().into_iter().flatten() {
-                let params = [("restApiId", id), ("resourceId", root), ("httpMethod", method.as_str())];
-                gone("ApiGateway", api.rest("apigateway", "DeleteMethod", &params, Value::Null).await)?;
+                let params = [
+                    ("restApiId", id),
+                    ("resourceId", root),
+                    ("httpMethod", method.as_str()),
+                ];
+                gone(
+                    "ApiGateway",
+                    api.rest("apigateway", "DeleteMethod", &params, Value::Null)
+                        .await,
+                )?;
             }
         } else if r["parentId"] == root {
             let params = [("restApiId", id), ("resourceId", resource.as_str())];
-            gone("ApiGateway", api.rest("apigateway", "DeleteResource", &params, Value::Null).await)?;
+            gone(
+                "ApiGateway",
+                api.rest("apigateway", "DeleteResource", &params, Value::Null)
+                    .await,
+            )?;
         }
     }
     Ok(())
@@ -202,7 +289,10 @@ impl Handler for RestApi {
     async fn create(&self, api: &Api<'_>, props: &Value) -> Result<Physical, StackError> {
         operations(&props["Body"])?;
         let mut body = json!({"name": api_name(api, props)});
-        for (from, to) in [("Description", "description"), ("BinaryMediaTypes", "binaryMediaTypes")] {
+        for (from, to) in [
+            ("Description", "description"),
+            ("BinaryMediaTypes", "binaryMediaTypes"),
+        ] {
             if !props[from].is_null() {
                 body[to] = props[from].clone();
             }
@@ -217,7 +307,10 @@ impl Handler for RestApi {
         if !tags.is_empty() {
             body["tags"] = Value::Object(tags);
         }
-        let out = api.call("apigateway", "CreateRestApi", body).await.map_err(rest)?;
+        let out = api
+            .call("apigateway", "CreateRestApi", body)
+            .await
+            .map_err(rest)?;
         let (id, root) = (text(&out["id"]), text(&out["rootResourceId"]));
         let made = Physical {
             id: id.clone(),
@@ -249,7 +342,11 @@ impl Handler for RestApi {
             operations_.push(patch("replace", "/name".into(), api_name(api, new)));
         }
         if old["Description"] != new["Description"] {
-            operations_.push(patch("replace", "/description".into(), text(&new["Description"])));
+            operations_.push(patch(
+                "replace",
+                "/description".into(),
+                text(&new["Description"]),
+            ));
         }
         if !operations_.is_empty() {
             api.rest(
@@ -273,8 +370,13 @@ impl Handler for RestApi {
     async fn delete(&self, api: &Api<'_>, current: &Physical, _: &Value) -> Result<(), StackError> {
         gone(
             "ApiGateway",
-            api.rest("apigateway", "DeleteRestApi", &[("restApiId", &current.id)], Value::Null)
-                .await,
+            api.rest(
+                "apigateway",
+                "DeleteRestApi",
+                &[("restApiId", &current.id)],
+                Value::Null,
+            )
+            .await,
         )
     }
 }
@@ -335,18 +437,33 @@ impl Handler for Deployment {
         let api_id = text(&props["RestApiId"]);
         let stage = text(&props["StageName"]);
         if !stage.is_empty() {
-            let params = [("restApiId", api_id.as_str()), ("stageName", stage.as_str())];
+            let params = [
+                ("restApiId", api_id.as_str()),
+                ("stageName", stage.as_str()),
+            ];
             // A later deployment may have taken the stage over.
             let found = exists(
                 "ApiGateway",
-                api.rest("apigateway", "GetStage", &params, Value::Null).await,
+                api.rest("apigateway", "GetStage", &params, Value::Null)
+                    .await,
             )?;
             if found.is_some_and(|s| s["deploymentId"] == current.id.as_str()) {
-                gone("ApiGateway", api.rest("apigateway", "DeleteStage", &params, Value::Null).await)?;
+                gone(
+                    "ApiGateway",
+                    api.rest("apigateway", "DeleteStage", &params, Value::Null)
+                        .await,
+                )?;
             }
         }
-        let params = [("restApiId", api_id.as_str()), ("deploymentId", current.id.as_str())];
-        gone("ApiGateway", api.rest("apigateway", "DeleteDeployment", &params, Value::Null).await)
+        let params = [
+            ("restApiId", api_id.as_str()),
+            ("deploymentId", current.id.as_str()),
+        ];
+        gone(
+            "ApiGateway",
+            api.rest("apigateway", "DeleteDeployment", &params, Value::Null)
+                .await,
+        )
     }
 }
 
@@ -374,7 +491,8 @@ impl Handler for Stage {
             body["description"] = props["Description"].clone();
         }
         if let Some(v) = props["Variables"].as_object() {
-            let v: Map<String, Value> = v.iter().map(|(k, v)| (k.clone(), json!(text(v)))).collect();
+            let v: Map<String, Value> =
+                v.iter().map(|(k, v)| (k.clone(), json!(text(v)))).collect();
             body["variables"] = Value::Object(v);
         }
         api.rest(
@@ -397,9 +515,17 @@ impl Handler for Stage {
         old: &Value,
         new: &Value,
     ) -> Result<Physical, StackError> {
-        let mut changes = vec![patch("replace", "/deploymentId".into(), text(&new["DeploymentId"]))];
+        let mut changes = vec![patch(
+            "replace",
+            "/deploymentId".into(),
+            text(&new["DeploymentId"]),
+        )];
         if old["Description"] != new["Description"] {
-            changes.push(patch("replace", "/description".into(), text(&new["Description"])));
+            changes.push(patch(
+                "replace",
+                "/description".into(),
+                text(&new["Description"]),
+            ));
         }
         for (k, v) in new["Variables"].as_object().into_iter().flatten() {
             changes.push(patch("replace", format!("/variables/{k}"), text(v)));
@@ -410,10 +536,18 @@ impl Handler for Stage {
             }
         }
         let api_id = text(&new["RestApiId"]);
-        let params = [("restApiId", api_id.as_str()), ("stageName", current.id.as_str())];
-        api.rest("apigateway", "UpdateStage", &params, json!({ "patchOperations": changes }))
-            .await
-            .map_err(rest)?;
+        let params = [
+            ("restApiId", api_id.as_str()),
+            ("stageName", current.id.as_str()),
+        ];
+        api.rest(
+            "apigateway",
+            "UpdateStage",
+            &params,
+            json!({ "patchOperations": changes }),
+        )
+        .await
+        .map_err(rest)?;
         Ok(current.clone())
     }
     async fn delete(
@@ -423,8 +557,15 @@ impl Handler for Stage {
         props: &Value,
     ) -> Result<(), StackError> {
         let api_id = text(&props["RestApiId"]);
-        let params = [("restApiId", api_id.as_str()), ("stageName", current.id.as_str())];
-        gone("ApiGateway", api.rest("apigateway", "DeleteStage", &params, Value::Null).await)
+        let params = [
+            ("restApiId", api_id.as_str()),
+            ("stageName", current.id.as_str()),
+        ];
+        gone(
+            "ApiGateway",
+            api.rest("apigateway", "DeleteStage", &params, Value::Null)
+                .await,
+        )
     }
 }
 
@@ -476,10 +617,20 @@ async fn apply_http(api: &Api<'_>, id: &str, body: &Value) -> Result<(), StackEr
         known(
             i,
             "the integration member",
-            &["type", "uri", "httpMethod", "payloadFormatVersion", "timeoutInMillis", "connectionType"],
+            &[
+                "type",
+                "uri",
+                "httpMethod",
+                "payloadFormatVersion",
+                "timeoutInMillis",
+                "connectionType",
+            ],
         )?;
         if !text(&i["type"]).eq_ignore_ascii_case("aws_proxy") {
-            return Err(refuse(format_args!("the integration type {}", text(&i["type"]))));
+            return Err(refuse(format_args!(
+                "the integration type {}",
+                text(&i["type"])
+            )));
         }
         let mut body = json!({
             "integrationType": "AWS_PROXY",
@@ -517,7 +668,12 @@ async fn apply_http(api: &Api<'_>, id: &str, body: &Value) -> Result<(), StackEr
 async fn clear_http(api: &Api<'_>, id: &str) -> Result<(), StackError> {
     for (list_op, delete_op, label, key) in [
         ("GetRoutes", "DeleteRoute", "RouteId", "routeId"),
-        ("GetIntegrations", "DeleteIntegration", "IntegrationId", "integrationId"),
+        (
+            "GetIntegrations",
+            "DeleteIntegration",
+            "IntegrationId",
+            "integrationId",
+        ),
     ] {
         let all = api
             .rest("apigatewayv2", list_op, &[("ApiId", id)], Value::Null)
@@ -526,7 +682,11 @@ async fn clear_http(api: &Api<'_>, id: &str) -> Result<(), StackError> {
         for item in list(&all["items"]) {
             let child = text(&item[key]);
             let params = [("ApiId", id), (label, child.as_str())];
-            gone("ApiGatewayV2", api.rest("apigatewayv2", delete_op, &params, Value::Null).await)?;
+            gone(
+                "ApiGatewayV2",
+                api.rest("apigatewayv2", delete_op, &params, Value::Null)
+                    .await,
+            )?;
         }
     }
     Ok(())
@@ -559,7 +719,10 @@ impl Handler for HttpApi {
         if !all.is_empty() {
             body["tags"] = Value::Object(all);
         }
-        let out = api.call("apigatewayv2", "CreateApi", body).await.map_err(http)?;
+        let out = api
+            .call("apigatewayv2", "CreateApi", body)
+            .await
+            .map_err(http)?;
         let id = text(&out["apiId"]);
         let made = Physical {
             id: id.clone(),
@@ -580,17 +743,29 @@ impl Handler for HttpApi {
         new: &Value,
     ) -> Result<Physical, StackError> {
         if old["Tags"] != new["Tags"] {
-            return Err(StackError::new("MCLE stacks do not change the tags of an HTTP API"));
+            return Err(StackError::new(
+                "MCLE stacks do not change the tags of an HTTP API",
+            ));
         }
         let id = current.id.as_str();
         if http_body(api, old) != http_body(api, new) {
-            api.rest("apigatewayv2", "UpdateApi", &[("ApiId", id)], http_body(api, new))
+            api.rest(
+                "apigatewayv2",
+                "UpdateApi",
+                &[("ApiId", id)],
+                http_body(api, new),
+            )
+            .await
+            .map_err(http)?;
+            if !old["CorsConfiguration"].is_null() && new["CorsConfiguration"].is_null() {
+                api.rest(
+                    "apigatewayv2",
+                    "DeleteCorsConfiguration",
+                    &[("ApiId", id)],
+                    Value::Null,
+                )
                 .await
                 .map_err(http)?;
-            if !old["CorsConfiguration"].is_null() && new["CorsConfiguration"].is_null() {
-                api.rest("apigatewayv2", "DeleteCorsConfiguration", &[("ApiId", id)], Value::Null)
-                    .await
-                    .map_err(http)?;
             }
         }
         if old["Body"] != new["Body"] {
@@ -604,8 +779,13 @@ impl Handler for HttpApi {
     async fn delete(&self, api: &Api<'_>, current: &Physical, _: &Value) -> Result<(), StackError> {
         gone(
             "ApiGatewayV2",
-            api.rest("apigatewayv2", "DeleteApi", &[("ApiId", &current.id)], Value::Null)
-                .await,
+            api.rest(
+                "apigatewayv2",
+                "DeleteApi",
+                &[("ApiId", &current.id)],
+                Value::Null,
+            )
+            .await,
         )
     }
 }
@@ -646,9 +826,14 @@ impl Handler for HttpStage {
         let name = text(&props["StageName"]);
         let mut body = stage_body(props);
         body["stageName"] = json!(name);
-        api.rest("apigatewayv2", "CreateStage", &[("ApiId", &text(&props["ApiId"]))], body)
-            .await
-            .map_err(http)?;
+        api.rest(
+            "apigatewayv2",
+            "CreateStage",
+            &[("ApiId", &text(&props["ApiId"]))],
+            body,
+        )
+        .await
+        .map_err(http)?;
         Ok(Physical {
             id: name,
             ..Default::default()
@@ -662,7 +847,10 @@ impl Handler for HttpStage {
         new: &Value,
     ) -> Result<Physical, StackError> {
         let api_id = text(&new["ApiId"]);
-        let params = [("ApiId", api_id.as_str()), ("StageName", current.id.as_str())];
+        let params = [
+            ("ApiId", api_id.as_str()),
+            ("StageName", current.id.as_str()),
+        ];
         api.rest("apigatewayv2", "UpdateStage", &params, stage_body(new))
             .await
             .map_err(http)?;
@@ -675,7 +863,14 @@ impl Handler for HttpStage {
         props: &Value,
     ) -> Result<(), StackError> {
         let api_id = text(&props["ApiId"]);
-        let params = [("ApiId", api_id.as_str()), ("StageName", current.id.as_str())];
-        gone("ApiGatewayV2", api.rest("apigatewayv2", "DeleteStage", &params, Value::Null).await)
+        let params = [
+            ("ApiId", api_id.as_str()),
+            ("StageName", current.id.as_str()),
+        ];
+        gone(
+            "ApiGatewayV2",
+            api.rest("apigatewayv2", "DeleteStage", &params, Value::Null)
+                .await,
+        )
     }
 }

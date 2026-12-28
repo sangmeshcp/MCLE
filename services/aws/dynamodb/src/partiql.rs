@@ -78,11 +78,9 @@ impl<'a> Parser<'a> {
                 Token::Number(n) => json!({"N": format!("-{n}")}),
                 _ => return Err(syntax()),
             },
-            Token::Symbol("?") => self
-                .parameters
-                .next()
-                .cloned()
-                .ok_or_else(|| invalid("Number of parameters in request and statement don't match."))?,
+            Token::Symbol("?") => self.parameters.next().cloned().ok_or_else(|| {
+                invalid("Number of parameters in request and statement don't match.")
+            })?,
             Token::Symbol("{") => {
                 let mut map = Map::new();
                 while !self.eat("}") {
@@ -170,7 +168,12 @@ impl<'a> Parser<'a> {
             let f = f.to_ascii_lowercase();
             if !matches!(
                 f.as_str(),
-                "begins_with" | "contains" | "attribute_type" | "size" | "list_append" | "if_not_exists"
+                "begins_with"
+                    | "contains"
+                    | "attribute_type"
+                    | "size"
+                    | "list_append"
+                    | "if_not_exists"
             ) {
                 return Err(unsupported(&format!("the function {f}")));
             }
@@ -425,8 +428,13 @@ fn equal(all: &[Condition], key: &str) -> Option<(usize, Value)> {
 }
 
 /// Takes the key of one item out of the `WHERE` conditions.
-fn item_key(t: &Table, conditions: &mut Vec<Condition>, only_and: bool) -> Result<Value, CloudError> {
-    let missing = || invalid("Where clause does not contain a mandatory equality on all key attributes");
+fn item_key(
+    t: &Table,
+    conditions: &mut Vec<Condition>,
+    only_and: bool,
+) -> Result<Value, CloudError> {
+    let missing =
+        || invalid("Where clause does not contain a mandatory equality on all key attributes");
     if !only_and {
         return Err(missing());
     }

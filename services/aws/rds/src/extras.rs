@@ -91,7 +91,12 @@ fn source_of(source_type: &str) -> (&'static str, &'static str) {
 }
 
 /// A page of `items` under `field`: `MaxRecords` from 20 to `most`, from `Marker`.
-pub(crate) fn page(items: Vec<Value>, field: &str, b: &Value, most: i64) -> Result<Value, CloudError> {
+pub(crate) fn page(
+    items: Vec<Value>,
+    field: &str,
+    b: &Value,
+    most: i64,
+) -> Result<Value, CloudError> {
     let max = int_of(b, "MaxRecords").unwrap_or(100);
     if !(20..=most).contains(&max) {
         return Err(invalid(format!(

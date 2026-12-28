@@ -125,8 +125,9 @@ impl ApiGateway {
                 } else {
                     text("certificateArn")
                 };
-                let certificate = certificate
-                    .ok_or_else(|| bad_request("A certificate ARN for the endpoint type is required"))?;
+                let certificate = certificate.ok_or_else(|| {
+                    bad_request("A certificate ARN for the endpoint type is required")
+                })?;
                 let d = json!({
                     "domainName": name,
                     "certificateArn": certificate,
@@ -213,7 +214,8 @@ impl ApiGateway {
                 if d["mappings"].get(&path).is_some() {
                     return Err(taken());
                 }
-                let mapping = json!({"apiId": text("restApiId"), "stage": text("stage"), "id": self.id(6)});
+                let mapping =
+                    json!({"apiId": text("restApiId"), "stage": text("stage"), "id": self.id(6)});
                 self.check_target(ctx, &mapping)?;
                 d["mappings"][&path] = mapping.clone();
                 self.save_domain(ctx, &d);
@@ -291,7 +293,7 @@ impl ApiGateway {
             self.host
                 .state
                 .get(VPC_LINKS_NS, &ctx.sandbox, &format!("{prefix}{id}"))
-                .filter(&rest)
+                .filter(rest)
                 .ok_or_else(|| not_found("VPC link", &id))
         };
         let put = |v: &Value| {
@@ -303,7 +305,10 @@ impl ApiGateway {
         Ok(match op {
             "CreateVpcLink" => {
                 let b: Map<String, Value> = members(&input.body);
-                if b.get("name").and_then(Value::as_str).is_none_or(str::is_empty) {
+                if b.get("name")
+                    .and_then(Value::as_str)
+                    .is_none_or(str::is_empty)
+                {
                     return Err(bad_request("A name is required"));
                 }
                 if b.get("targetArns")
@@ -324,7 +329,7 @@ impl ApiGateway {
                     .list(VPC_LINKS_NS, &ctx.sandbox, &prefix)
                     .into_iter()
                     .map(|(_, v)| v)
-                    .filter(&rest)
+                    .filter(rest)
                     .collect(),
             ),
             "GetVpcLink" => OpOutput::json(found()?),

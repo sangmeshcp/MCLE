@@ -59,7 +59,11 @@ fn bucket(actions: &[&str], v: &Value) -> Vec<Value> {
     vec![allow(
         actions,
         json!([
-            sub(format!("arn:{PARTITION}:s3:::${{BucketName}}"), "BucketName", v),
+            sub(
+                format!("arn:{PARTITION}:s3:::${{BucketName}}"),
+                "BucketName",
+                v
+            ),
             sub(
                 format!("arn:{PARTITION}:s3:::${{BucketName}}/*"),
                 "BucketName",
@@ -161,7 +165,11 @@ const TEMPLATES: &[Template] = &[
         parameter: "BucketName",
         statements: |v| {
             bucket(
-                &["s3:PutObject", "s3:PutObjectAcl", "s3:PutLifecycleConfiguration"],
+                &[
+                    "s3:PutObject",
+                    "s3:PutObjectAcl",
+                    "s3:PutLifecycleConfiguration",
+                ],
                 v,
             )
         },

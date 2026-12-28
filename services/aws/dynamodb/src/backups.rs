@@ -100,9 +100,8 @@ impl DynamoDb {
         body: &Value,
     ) -> Result<Value, CloudError> {
         let backups = self.backups();
-        let description = |b: &Value| {
-            json!({"BackupDetails": b["details"], "SourceTableDetails": b["source"]})
-        };
+        let description =
+            |b: &Value| json!({"BackupDetails": b["details"], "SourceTableDetails": b["source"]});
         Ok(match op {
             "CreateBackup" => {
                 let name = body["BackupName"].as_str().unwrap_or_default();
@@ -170,7 +169,9 @@ impl DynamoDb {
                     .into_iter()
                     .filter(|(arn, _)| arn.as_str() > after)
                     .filter(|(_, b)| {
-                        let at = b["details"]["BackupCreationDateTime"].as_f64().unwrap_or(0.0);
+                        let at = b["details"]["BackupCreationDateTime"]
+                            .as_f64()
+                            .unwrap_or(0.0);
                         bound("TimeRangeLowerBound").is_none_or(|l| at >= l)
                             && bound("TimeRangeUpperBound").is_none_or(|u| at < u)
                     })
@@ -242,7 +243,8 @@ impl DynamoDb {
         items: Vec<Value>,
         summary: Value,
     ) -> Result<Value, CloudError> {
-        if !body["SSESpecificationOverride"].is_null() || !body["OnDemandThroughputOverride"].is_null()
+        if !body["SSESpecificationOverride"].is_null()
+            || !body["OnDemandThroughputOverride"].is_null()
         {
             return Err(invalid(
                 "MCLE does not support this override on a restored table",

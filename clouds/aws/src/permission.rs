@@ -26,7 +26,11 @@ pub fn add(
     accounts: &[&str],
     actions: &[&str],
 ) -> Option<String> {
-    let mut doc = parse(policy, resource, &format!("{}DefaultPolicy", service.to_ascii_uppercase()));
+    let mut doc = parse(
+        policy,
+        resource,
+        &format!("{}DefaultPolicy", service.to_ascii_uppercase()),
+    );
     let mut all = statements(&doc);
     if all.iter().any(|s| s["Sid"] == label) {
         return None;

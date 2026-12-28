@@ -50,8 +50,8 @@ impl CloudWatch {
                     return Err(invalid("The value for field DashboardName is not valid"));
                 }
                 let body = b["DashboardBody"].as_str().unwrap_or_default();
-                let widgets = serde_json::from_str::<Value>(body)
-                    .is_ok_and(|d| d["widgets"].is_array());
+                let widgets =
+                    serde_json::from_str::<Value>(body).is_ok_and(|d| d["widgets"].is_array());
                 if !widgets {
                     return Err(invalid(
                         "The dashboard body is invalid: it needs a widgets array",

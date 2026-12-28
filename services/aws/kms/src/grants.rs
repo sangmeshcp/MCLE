@@ -48,7 +48,8 @@ impl Kms {
         let b = &input.body;
         let grants = store(&self.host);
         let sb = &ctx.sandbox;
-        let key = |id: &str| -> Result<String, CloudError> { Ok(Self::arn_of(&self.find(ctx, id)?)) };
+        let key =
+            |id: &str| -> Result<String, CloudError> { Ok(Self::arn_of(&self.find(ctx, id)?)) };
         let all = |prefix: &str| {
             let mut all = grants.list(sb, prefix);
             all.sort_by(|a, b| a.0.cmp(&b.0));
@@ -56,7 +57,10 @@ impl Kms {
         };
         let page = |found: Vec<Value>| {
             let limit = b["Limit"].as_u64().unwrap_or(50).clamp(1, 100) as usize;
-            let start: usize = b["Marker"].as_str().and_then(|m| m.parse().ok()).unwrap_or(0);
+            let start: usize = b["Marker"]
+                .as_str()
+                .and_then(|m| m.parse().ok())
+                .unwrap_or(0);
             let more = found.len() > start.saturating_add(limit);
             let shown: Vec<&Value> = found.iter().skip(start).take(limit).collect();
             let mut out = json!({"Grants": shown, "Truncated": more});
@@ -97,9 +101,14 @@ impl Kms {
                 }
                 // A retry with the same name and terms is the same grant.
                 let same = |g: &Value| {
-                    ["GranteePrincipal", "Operations", "RetiringPrincipal", "Name"]
-                        .iter()
-                        .all(|k| g.get(*k) == grant.get(*k))
+                    [
+                        "GranteePrincipal",
+                        "Operations",
+                        "RetiringPrincipal",
+                        "Name",
+                    ]
+                    .iter()
+                    .all(|k| g.get(*k) == grant.get(*k))
                 };
                 let found = all(&format!("{arn}/"))
                     .into_iter()
@@ -142,7 +151,11 @@ impl Kms {
                 )
             }
             "RevokeGrant" => {
-                let at = format!("{}/{}", key(key_id)?, b["GrantId"].as_str().unwrap_or_default());
+                let at = format!(
+                    "{}/{}",
+                    key(key_id)?,
+                    b["GrantId"].as_str().unwrap_or_default()
+                );
                 grants
                     .delete(sb, &at)
                     .ok_or_else(|| not_found("Grant ID not found"))?;
@@ -161,7 +174,11 @@ impl Kms {
                                 "The grant token is not valid",
                             )
                         })?,
-                    None => format!("{}/{}", key(key_id)?, b["GrantId"].as_str().unwrap_or_default()),
+                    None => format!(
+                        "{}/{}",
+                        key(key_id)?,
+                        b["GrantId"].as_str().unwrap_or_default()
+                    ),
                 };
                 grants
                     .delete(sb, &at)

@@ -691,7 +691,9 @@ impl Iam {
                 if op == "GetAccessKeyLastUsed" {
                     // A key that never signed a request has no date.
                     let used = match keys::last_use(&self.host, id) {
-                        Some(u) => json!({"LastUsedDate": u.date, "ServiceName": u.service, "Region": u.region}),
+                        Some(u) => {
+                            json!({"LastUsedDate": u.date, "ServiceName": u.service, "Region": u.region})
+                        }
                         None => json!({"ServiceName": "N/A", "Region": "N/A"}),
                     };
                     return Ok(json!({"UserName": key.user_name, "AccessKeyLastUsed": used}));

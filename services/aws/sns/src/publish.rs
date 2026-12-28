@@ -179,9 +179,7 @@ impl Sns {
             }
         };
         body["Attributes"]["Policy"] = json!(changed);
-        self.generic
-            .engine()
-            .replace(&ctx.sandbox, rec, body)?;
+        self.generic.engine().replace(&ctx.sandbox, rec, body)?;
         Ok(())
     }
 

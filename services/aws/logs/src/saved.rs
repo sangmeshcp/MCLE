@@ -14,11 +14,7 @@ fn missing(msg: &str) -> CloudError {
 }
 
 fn invalid(msg: &str) -> CloudError {
-    error(
-        ErrorKind::InvalidArgument,
-        "InvalidParameterException",
-        msg,
-    )
+    error(ErrorKind::InvalidArgument, "InvalidParameterException", msg)
 }
 
 impl Logs {

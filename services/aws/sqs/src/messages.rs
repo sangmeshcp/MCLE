@@ -197,7 +197,12 @@ impl Sqs {
         self.ensure(ctx, url)
     }
 
-    fn permission(&self, ctx: &RequestContext, op: &str, input: &OpInput) -> Result<(), CloudError> {
+    fn permission(
+        &self,
+        ctx: &RequestContext,
+        op: &str,
+        input: &OpInput,
+    ) -> Result<(), CloudError> {
         let (key, _) = self.queue(ctx, input)?;
         let engine = self.generic.engine();
         let rec = engine
@@ -208,7 +213,7 @@ impl Sqs {
         let bad = |why: &str| {
             invalid(
                 "InvalidParameterValue",
-                &format!("Value {label} for parameter Label is invalid. Reason: {why}."),
+                format!("Value {label} for parameter Label is invalid. Reason: {why}."),
             )
         };
         let mut body = rec.body.clone();

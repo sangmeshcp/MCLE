@@ -82,7 +82,11 @@ impl Ecr {
         let (account, region) = scope(ctx);
         self.generic
             .engine()
-            .get(&ctx.sandbox, "repository", &format!("{account}/{region}/{repo}"))
+            .get(
+                &ctx.sandbox,
+                "repository",
+                &format!("{account}/{region}/{repo}"),
+            )
             .is_some_and(|r| r.body["imageTagMutability"] == "IMMUTABLE")
     }
 

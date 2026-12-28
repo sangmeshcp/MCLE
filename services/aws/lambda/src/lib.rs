@@ -1079,10 +1079,8 @@ impl Lambda {
                         .filter(|s| s["Resource"] == arn)
                         .collect::<Vec<_>>(),
                 )
-                    .filter(|a| !a.is_empty())
-                    .ok_or_else(|| {
-                        not_found("The resource you requested does not exist.".into())
-                    })?;
+                .filter(|a| !a.is_empty())
+                .ok_or_else(|| not_found("The resource you requested does not exist.".into()))?;
                 let doc =
                     json!({"Version": "2012-10-17", "Id": "default", "Statement": statements});
                 OpOutput::json(
@@ -1220,7 +1218,10 @@ impl Lambda {
                 if let Some(o) = input.body.as_object_mut() {
                     o.extend(fields);
                 }
-                let runtime = input.body["Runtime"].as_str().unwrap_or_default().to_string();
+                let runtime = input.body["Runtime"]
+                    .as_str()
+                    .unwrap_or_default()
+                    .to_string();
                 self.apply_layers(ctx, &mut input.body, &runtime)?;
                 let publish = input.body["Publish"] == true;
                 let name = input.body["FunctionName"].as_str().map(|n| parse_name(n).0);

@@ -76,7 +76,10 @@ const TO_TOPIC: &[Prop] = &[
     p("Filter", Kind::Struct(FILTER)),
 ];
 const NOTIFICATION: &[Prop] = &[
-    p("LambdaConfigurations", Kind::List(&Kind::Struct(TO_FUNCTION))),
+    p(
+        "LambdaConfigurations",
+        Kind::List(&Kind::Struct(TO_FUNCTION)),
+    ),
     p("QueueConfigurations", Kind::List(&Kind::Struct(TO_QUEUE))),
     p("TopicConfigurations", Kind::List(&Kind::Struct(TO_TOPIC))),
 ];
@@ -182,9 +185,21 @@ fn cors_rule(r: &Value) -> Value {
 fn notification(c: &Value) -> Value {
     let mut out = Map::new();
     for (from, element, target) in [
-        ("LambdaConfigurations", "CloudFunctionConfiguration", ("Function", "CloudFunction")),
-        ("QueueConfigurations", "QueueConfiguration", ("Queue", "Queue")),
-        ("TopicConfigurations", "TopicConfiguration", ("Topic", "Topic")),
+        (
+            "LambdaConfigurations",
+            "CloudFunctionConfiguration",
+            ("Function", "CloudFunction"),
+        ),
+        (
+            "QueueConfigurations",
+            "QueueConfiguration",
+            ("Queue", "Queue"),
+        ),
+        (
+            "TopicConfigurations",
+            "TopicConfiguration",
+            ("Topic", "Topic"),
+        ),
     ] {
         let entries: Vec<Value> = list(&c[from])
             .map(|x| {

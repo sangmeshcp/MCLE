@@ -59,7 +59,10 @@ fn get_att(id: &str, attribute: &str) -> Value {
 /// Refuses a property that is not in `known`.
 fn only(id: &str, what: &str, o: &Map<String, Value>, known: &[&str]) -> Result<(), StackError> {
     match o.keys().find(|k| !known.contains(&k.as_str())) {
-        Some(k) => Err(bad(id, format_args!("MCLE does not support the {what} property '{k}'."))),
+        Some(k) => Err(bad(
+            id,
+            format_args!("MCLE does not support the {what} property '{k}'."),
+        )),
         None => Ok(()),
     }
 }
@@ -98,9 +101,7 @@ fn merge(global: &Value, local: &Value) -> Value {
             }
             Value::Object(out)
         }
-        (Value::Array(g), Value::Array(l)) => {
-            Value::Array(g.iter().chain(l).cloned().collect())
-        }
+        (Value::Array(g), Value::Array(l)) => Value::Array(g.iter().chain(l).cloned().collect()),
         _ => local.clone(),
     }
 }
@@ -127,7 +128,16 @@ const GLOBALS: &[(&str, &[&str])] = &[
             "ReservedConcurrentExecutions",
         ],
     ),
-    ("Api", &["Name", "Cors", "Variables", "BinaryMediaTypes", "EndpointConfiguration"]),
+    (
+        "Api",
+        &[
+            "Name",
+            "Cors",
+            "Variables",
+            "BinaryMediaTypes",
+            "EndpointConfiguration",
+        ],
+    ),
     ("HttpApi", &["CorsConfiguration", "StageVariables", "Tags"]),
     ("SimpleTable", &["SSESpecification"]),
 ];
@@ -148,7 +158,13 @@ struct Out {
 
 impl Out {
     /// Adds a generated resource that lives and dies with `source`.
-    fn add(&mut self, source: &Source, id: &str, kind: &str, properties: Value) -> Result<(), StackError> {
+    fn add(
+        &mut self,
+        source: &Source,
+        id: &str,
+        kind: &str,
+        properties: Value,
+    ) -> Result<(), StackError> {
         let mut r = json!({"Type": kind, "Properties": properties});
         if let Some(c) = source.rest.get("Condition") {
             r["Condition"] = c.clone();
@@ -178,7 +194,9 @@ pub fn transform(template: &mut Map<String, Value>) -> Result<(), StackError> {
             )));
         };
         let o = value.as_object().ok_or_else(|| {
-            transform_failed(format_args!("'Globals' section '{section}' must be an object"))
+            transform_failed(format_args!(
+                "'Globals' section '{section}' must be an object"
+            ))
         })?;
         if let Some(k) = o.keys().find(|k| !known.contains(&k.as_str())) {
             return Err(transform_failed(format_args!(

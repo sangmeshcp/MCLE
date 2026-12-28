@@ -191,11 +191,17 @@ impl ApiGateway {
         input: &OpInput,
     ) -> Result<OpOutput, CloudError> {
         let mut doc = self.load(ctx, input.param("restApiId").unwrap_or_default())?;
-        let id = input.param("requestValidatorId").unwrap_or_default().to_string();
+        let id = input
+            .param("requestValidatorId")
+            .unwrap_or_default()
+            .to_string();
         match op {
             "CreateRequestValidator" => {
                 let mut b = members(&input.body);
-                if b.get("name").and_then(Value::as_str).is_none_or(str::is_empty) {
+                if b.get("name")
+                    .and_then(Value::as_str)
+                    .is_none_or(str::is_empty)
+                {
                     return Err(bad_request("A name is required"));
                 }
                 b.entry("validateRequestBody").or_insert(json!(false));

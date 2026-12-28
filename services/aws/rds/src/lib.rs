@@ -567,7 +567,7 @@ impl Rds {
                 };
                 let source = str_of(b, "Source");
                 if !matches!(source, "" | "user" | "system" | "engine-default") {
-                    return Err(invalid(&format!("Invalid parameter source: {source}")));
+                    return Err(invalid(format!("Invalid parameter source: {source}")));
                 }
                 let list: Vec<Value> = params
                     .as_object()

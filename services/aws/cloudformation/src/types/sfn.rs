@@ -24,28 +24,33 @@ fn sfn(e: CloudError) -> StackError {
 }
 
 fn definition(props: &Value) -> Result<String, StackError> {
-    let mut text_ = match (&props["Definition"], &props["DefinitionString"]) {
-        (Value::Null, Value::Null) => {
-            return Err(StackError::new(
+    let mut text_ =
+        match (&props["Definition"], &props["DefinitionString"]) {
+            (Value::Null, Value::Null) => return Err(StackError::new(
                 "Property validation failure: a state machine needs Definition or DefinitionString",
-            ))
-        }
-        (Value::Null, s) => text(s),
-        (d, Value::Null) => d.to_string(),
-        _ => {
-            return Err(StackError::new(
-                "Property validation failure: Definition and DefinitionString are exclusive",
-            ))
-        }
-    };
-    for (k, v) in props["DefinitionSubstitutions"].as_object().into_iter().flatten() {
+            )),
+            (Value::Null, s) => text(s),
+            (d, Value::Null) => d.to_string(),
+            _ => {
+                return Err(StackError::new(
+                    "Property validation failure: Definition and DefinitionString are exclusive",
+                ))
+            }
+        };
+    for (k, v) in props["DefinitionSubstitutions"]
+        .as_object()
+        .into_iter()
+        .flatten()
+    {
         text_ = text_.replace(&format!("${{{k}}}"), &text(v));
     }
     Ok(text_)
 }
 
 fn tag_body(tags: &[(String, String)]) -> Value {
-    tags.iter().map(|(k, v)| json!({"key": k, "value": v})).collect()
+    tags.iter()
+        .map(|(k, v)| json!({"key": k, "value": v}))
+        .collect()
 }
 
 #[async_trait::async_trait]
@@ -67,7 +72,10 @@ impl Handler for StateMachine {
         if !tags.is_empty() {
             body["tags"] = tag_body(&tags);
         }
-        let out = api.call("sfn", "CreateStateMachine", body).await.map_err(sfn)?;
+        let out = api
+            .call("sfn", "CreateStateMachine", body)
+            .await
+            .map_err(sfn)?;
         let arn = text(&out["stateMachineArn"]);
         Ok(Physical {
             attributes: json!({"Arn": arn, "Name": name}),
@@ -110,8 +118,12 @@ impl Handler for StateMachine {
     async fn delete(&self, api: &Api<'_>, current: &Physical, _: &Value) -> Result<(), StackError> {
         gone(
             "StepFunctions",
-            api.call("sfn", "DeleteStateMachine", json!({"stateMachineArn": current.id}))
-                .await,
+            api.call(
+                "sfn",
+                "DeleteStateMachine",
+                json!({"stateMachineArn": current.id}),
+            )
+            .await,
         )
     }
 }

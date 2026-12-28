@@ -57,7 +57,11 @@ fn assume(service: &str) -> Value {
 }
 
 /// Managed policy ARNs and inline documents from a `Policies` property.
-fn policies(id: &str, value: Option<&Value>, role: &str) -> Result<(Vec<Value>, Vec<Value>), StackError> {
+fn policies(
+    id: &str,
+    value: Option<&Value>,
+    role: &str,
+) -> Result<(Vec<Value>, Vec<Value>), StackError> {
     let entries: Vec<&Value> = match value {
         None => Vec::new(),
         Some(Value::Array(a)) => a.iter().collect(),
@@ -155,7 +159,11 @@ pub(super) fn function(
 
     let mut tags = vec![json!({"Key": "lambda:createdBy", "Value": "SAM"})];
     if let Some(t) = props.get("Tags") {
-        tags.extend(object(id, "Tags", t)?.iter().map(|(k, v)| json!({"Key": k, "Value": v})));
+        tags.extend(
+            object(id, "Tags", t)?
+                .iter()
+                .map(|(k, v)| json!({"Key": k, "Value": v})),
+        );
     }
     function.insert("Tags".into(), Value::Array(tags.clone()));
 
@@ -206,13 +214,20 @@ pub(super) fn function(
         let action = match text(id, "Type", required(id, q, "Type")?)? {
             "SQS" => "sqs:SendMessage",
             "SNS" => "sns:Publish",
-            other => return Err(bad(id, format_args!("Invalid DeadLetterQueue Type {other}."))),
+            other => {
+                return Err(bad(
+                    id,
+                    format_args!("Invalid DeadLetterQueue Type {other}."),
+                ))
+            }
         };
         function.insert("DeadLetterConfig".into(), json!({ "TargetArn": arn }));
-        extra.push(json!({"PolicyName": "DeadLetterQueuePolicy", "PolicyDocument": {
-            "Version": "2012-10-17",
-            "Statement": [{"Effect": "Allow", "Action": [action], "Resource": arn}],
-        }}));
+        extra.push(
+            json!({"PolicyName": "DeadLetterQueuePolicy", "PolicyDocument": {
+                "Version": "2012-10-17",
+                "Statement": [{"Effect": "Allow", "Action": [action], "Resource": arn}],
+            }}),
+        );
     }
 
     let mut depends = Vec::new();
@@ -220,7 +235,10 @@ pub(super) fn function(
         Some(role) => {
             if props.contains_key("Policies") || props.contains_key("PermissionsBoundary") {
                 // SAM ignores them; saying so is better than a role that lacks them.
-                return Err(bad(id, "MCLE does not accept Policies or PermissionsBoundary with Role."));
+                return Err(bad(
+                    id,
+                    "MCLE does not accept Policies or PermissionsBoundary with Role.",
+                ));
             }
             function.insert("Role".into(), role.clone());
         }
@@ -228,7 +246,10 @@ pub(super) fn function(
             let role_id = format!("{id}Role");
             let (arns, inline) = policies(id, props.get("Policies"), &role_id)?;
             let mut managed_arns = vec![json!(managed("service-role/AWSLambdaBasicExecutionRole"))];
-            if props.get("Tracing").is_some_and(|t| t == "Active" || t == "PassThrough") {
+            if props
+                .get("Tracing")
+                .is_some_and(|t| t == "Active" || t == "PassThrough")
+            {
                 managed_arns.push(json!(managed("AWSXrayWriteOnlyAccess")));
             }
             managed_arns.extend(
@@ -363,9 +384,11 @@ fn state(id: &str, p: &Map<String, Value>) -> Result<Option<Value>, StackError> 
     match (p.get("State"), p.get("Enabled")) {
         (Some(_), Some(_)) => Err(bad(id, "State and Enabled cannot both be set.")),
         (Some(s), None) => Ok(Some(s.clone())),
-        (None, Some(e)) => Ok(Some(json!(
-            if types_boolean(e) { "ENABLED" } else { "DISABLED" }
-        ))),
+        (None, Some(e)) => Ok(Some(json!(if types_boolean(e) {
+            "ENABLED"
+        } else {
+            "DISABLED"
+        }))),
         (None, None) => Ok(None),
     }
 }
@@ -375,7 +398,11 @@ fn types_boolean(v: &Value) -> bool {
 }
 
 /// The rule behind a `Schedule` or `EventBridgeRule` event, without its target.
-pub(super) fn rule(id: &str, kind: &str, p: &Map<String, Value>) -> Result<(Value, Map<String, Value>), StackError> {
+pub(super) fn rule(
+    id: &str,
+    kind: &str,
+    p: &Map<String, Value>,
+) -> Result<(Value, Map<String, Value>), StackError> {
     let mut rule = json!({});
     let mut target = Map::new();
     if kind == "Schedule" {
@@ -383,7 +410,14 @@ pub(super) fn rule(id: &str, kind: &str, p: &Map<String, Value>) -> Result<(Valu
             id,
             "Schedule event",
             p,
-            &["Schedule", "Name", "Description", "State", "Enabled", "Input"],
+            &[
+                "Schedule",
+                "Name",
+                "Description",
+                "State",
+                "Enabled",
+                "Input",
+            ],
         )?;
         rule["ScheduleExpression"] = required(id, p, "Schedule")?.clone();
         copy(&mut rule, p, &["Name", "Description"]);
@@ -392,7 +426,15 @@ pub(super) fn rule(id: &str, kind: &str, p: &Map<String, Value>) -> Result<(Valu
             id,
             "EventBridge rule event",
             p,
-            &["Pattern", "EventBusName", "Input", "InputPath", "State", "Enabled", "RuleName"],
+            &[
+                "Pattern",
+                "EventBusName",
+                "Input",
+                "InputPath",
+                "State",
+                "Enabled",
+                "RuleName",
+            ],
         )?;
         rule["EventPattern"] = required(id, p, "Pattern")?.clone();
         if let Some(n) = p.get("RuleName") {
@@ -450,7 +492,12 @@ fn event_source(
                 "EventSourceArn": required(id, p, arn_key)?,
             });
             copy(&mut mapping, p, &known[1..]);
-            out.add(t.source, &logical, "AWS::Lambda::EventSourceMapping", mapping)?;
+            out.add(
+                t.source,
+                &logical,
+                "AWS::Lambda::EventSourceMapping",
+                mapping,
+            )?;
             return Ok(Some(policy));
         }
         "SNS" => {
@@ -487,7 +534,10 @@ fn event_source(
             only(id, "S3 event", p, &["Bucket", "Events", "Filter"])?;
             let bucket = required(id, p, "Bucket")?;
             let not_local = || {
-                bad(id, "S3 events must reference an AWS::S3::Bucket in the same template.")
+                bad(
+                    id,
+                    "S3 events must reference an AWS::S3::Bucket in the same template.",
+                )
             };
             let bucket_id = bucket["Ref"].as_str().ok_or_else(not_local)?;
             let events = match required(id, p, "Events")? {
@@ -525,7 +575,12 @@ fn event_source(
         }
         "Api" | "HttpApi" => {
             let permission = apis.route(id, event, kind == "HttpApi", p, &t.arn)?;
-            t.permission(out, &permission.id, "apigateway.amazonaws.com", Some(permission.source))?;
+            t.permission(
+                out,
+                &permission.id,
+                "apigateway.amazonaws.com",
+                Some(permission.source),
+            )?;
         }
         other => {
             return Err(bad(
@@ -574,14 +629,21 @@ pub(super) fn state_machine(
     }
     let mut tags = vec![json!({"Key": "stateMachine:createdBy", "Value": "SAM"})];
     if let Some(t) = props.get("Tags") {
-        tags.extend(object(id, "Tags", t)?.iter().map(|(k, v)| json!({"Key": k, "Value": v})));
+        tags.extend(
+            object(id, "Tags", t)?
+                .iter()
+                .map(|(k, v)| json!({"Key": k, "Value": v})),
+        );
     }
     machine["Tags"] = Value::Array(tags.clone());
 
     match props.get("Role") {
         Some(role) => {
             if props.contains_key("Policies") || props.contains_key("PermissionsBoundary") {
-                return Err(bad(id, "MCLE does not accept Policies or PermissionsBoundary with Role."));
+                return Err(bad(
+                    id,
+                    "MCLE does not accept Policies or PermissionsBoundary with Role.",
+                ));
             }
             machine["RoleArn"] = role.clone();
         }
@@ -615,7 +677,9 @@ pub(super) fn state_machine(
             if !matches!(kind, "Schedule" | "EventBridgeRule" | "CloudWatchEvent") {
                 return Err(bad(
                     id,
-                    format_args!("MCLE does not support the state machine event source type {kind}."),
+                    format_args!(
+                        "MCLE does not support the state machine event source type {kind}."
+                    ),
                 ));
             }
             let p = object(id, "Properties", required(id, e, "Properties")?)?;

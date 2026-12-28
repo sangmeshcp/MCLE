@@ -2,9 +2,6 @@
 
 pub mod apigw;
 pub mod apigw_domains;
-pub mod grants;
-pub mod partiql;
-pub mod permission;
 mod arn;
 pub mod authz;
 pub mod bedrock;
@@ -12,12 +9,15 @@ pub mod cbor;
 pub mod egress;
 pub mod es;
 pub mod eventstream;
+pub mod grants;
 pub mod http_event;
 pub mod keys;
 pub mod managed;
 pub mod mfa;
 pub mod orgs;
 pub mod outbound;
+pub mod partiql;
+pub mod permission;
 pub mod query;
 pub mod sdkops;
 pub mod ses;
