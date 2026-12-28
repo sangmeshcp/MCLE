@@ -5,7 +5,8 @@ use serde_json::{json, Value};
 const TY: &str = "vpc_endpoint";
 const DEFAULT_POLICY: &str = r#"{"Version":"2008-10-17","Statement":[{"Effect":"Allow","Principal":"*","Action":"*","Resource":"*"}]}"#;
 /// Services reached through gateway endpoints, which have AWS-managed prefix lists.
-const GATEWAY_SERVICES: [(&str, &str); 2] = [("s3", "pl-63a5400a"), ("dynamodb", "pl-02cd2c6b")];
+pub(crate) const GATEWAY_SERVICES: [(&str, &str); 2] =
+    [("s3", "pl-63a5400a"), ("dynamodb", "pl-02cd2c6b")];
 
 fn yes(v: Option<&Value>) -> Option<bool> {
     match v? {

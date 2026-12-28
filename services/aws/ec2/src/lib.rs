@@ -5,7 +5,9 @@
 pub mod gen;
 mod images;
 mod instances;
+mod interfaces;
 mod launch_template;
+mod network;
 mod transit_gateway;
 mod volumes;
 mod vpc_endpoint;
@@ -278,6 +280,13 @@ impl Ec2 {
             }
         }
         let mut f = filters(input);
+        if ty == "vpc_peering_connection" {
+            for (name, _) in &mut f {
+                if name == "status-code" {
+                    *name = "status.code".into();
+                }
+            }
+        }
         if ty == "volume" {
             for (name, _) in &mut f {
                 if name == "status" {
@@ -343,7 +352,9 @@ impl Ec2 {
                     .is_some_and(|d| *d == rec.name.as_str());
                 let terminated = rec.body.pointer("/State/Name") == Some(&json!("terminated"))
                     || rec.body["State"] == "deleted";
-                if rec.body["VpcId"] == vpc_id && !is_default && !terminated {
+                let attached = r.type_name == "egress_only_internet_gateway"
+                    && rec.body["Attachments"][0]["VpcId"] == vpc_id;
+                if attached || (rec.body["VpcId"] == vpc_id && !is_default && !terminated) {
                     return Err(CloudError::new(
                         ErrorKind::Conflict,
                         format!("The vpc '{vpc_id}' has dependencies and cannot be deleted."),
@@ -649,6 +660,45 @@ impl Ec2 {
                 | "DescribeInstanceTypeOfferings"
         ) {
             return self.instance(ctx, op, input);
+        }
+        if matches!(
+            op,
+            "CreateNetworkAclEntry"
+                | "ReplaceNetworkAclEntry"
+                | "DeleteNetworkAclEntry"
+                | "ReplaceNetworkAclAssociation"
+                | "CreateDhcpOptions"
+                | "DeleteDhcpOptions"
+                | "AssociateDhcpOptions"
+                | "CreateVpcPeeringConnection"
+                | "AcceptVpcPeeringConnection"
+                | "RejectVpcPeeringConnection"
+                | "DeleteVpcPeeringConnection"
+                | "ModifyVpcPeeringConnectionOptions"
+                | "CreateFlowLogs"
+                | "DeleteFlowLogs"
+                | "CreateEgressOnlyInternetGateway"
+                | "DeleteEgressOnlyInternetGateway"
+                | "DescribeRegions"
+                | "DescribeAccountAttributes"
+        ) {
+            return self.network(ctx, op, input);
+        }
+        if matches!(
+            op,
+            "CreateNetworkInterface"
+                | "DeleteNetworkInterface"
+                | "AttachNetworkInterface"
+                | "DetachNetworkInterface"
+                | "ModifyNetworkInterfaceAttribute"
+                | "DescribeNetworkInterfaceAttribute"
+                | "DescribeManagedPrefixLists"
+                | "GetManagedPrefixListEntries"
+                | "CreateManagedPrefixList"
+                | "ModifyManagedPrefixList"
+                | "DeleteManagedPrefixList"
+        ) {
+            return self.interfaces(ctx, op, input);
         }
         if op.contains("Image") {
             return self.image(ctx, op, input);
@@ -962,9 +1012,20 @@ impl Ec2 {
                             .as_str()
                             .and_then(|e| self.get(ctx, "network_interface", e))
                         {
-                            self.generic
-                                .engine()
-                                .delete(&ctx.sandbox, "network_interface", &e.id);
+                            if e.body["Attachment"]["DeleteOnTermination"] == false {
+                                let mut kept = e.body.clone();
+                                kept["Status"] = json!("available");
+                                if let Some(o) = kept.as_object_mut() {
+                                    o.remove("Attachment");
+                                }
+                                self.save(ctx, e, kept)?;
+                            } else {
+                                self.generic.engine().delete(
+                                    &ctx.sandbox,
+                                    "network_interface",
+                                    &e.id,
+                                );
+                            }
                         }
                     }
                     body["BlockDeviceMappings"] = json!([]);
@@ -1390,6 +1451,25 @@ impl ServiceFacade for Ec2 {
         let Some(binding) = meta.crud else {
             return self.custom(ctx, meta.name, &input);
         };
+        if binding.resource == "network_acl" {
+            self.sync_acl_associations(ctx)?;
+            if meta.name == "DeleteNetworkAcl" {
+                let id = input.body["NetworkAclId"].as_str().unwrap_or_default();
+                if let Some(acl) = self.get(ctx, "network_acl", id) {
+                    let used = acl.body["Associations"]
+                        .as_array()
+                        .is_some_and(|a| !a.is_empty());
+                    if used || acl.body["IsDefault"] == true {
+                        return Err(invalid(
+                            "DependencyViolation",
+                            &format!(
+                                "The network ACL '{id}' has dependencies and cannot be deleted."
+                            ),
+                        ));
+                    }
+                }
+            }
+        }
         match binding.verb {
             CrudVerb::List => return self.list(ctx, meta, binding.resource, &input),
             CrudVerb::Delete if binding.resource == "vpc" => {
