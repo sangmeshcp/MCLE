@@ -127,6 +127,14 @@ const HELD: [&str; 9] = [
     "snapshots",
 ];
 
+/// `full_url`, with a link to another of the API's hosts rewritten to the one in self links.
+fn canonical(project: &str, scope: &str, segment: &str, value: &str) -> String {
+    match value.find("/compute/v1/projects/") {
+        Some(i) => format!("{BASE}{}", &value[i + "/compute/v1/".len()..]),
+        None => full_url(project, scope, segment, value),
+    }
+}
+
 fn each_reference(v: &mut Value, f: &mut impl FnMut(&str, &str, &mut String)) {
     match v {
         Value::Object(o) => {
@@ -171,7 +179,7 @@ impl Compute {
                 _ if loc.starts_with("regions/") => loc,
                 _ => "global",
             };
-            *s = full_url(project, scope, collection, s);
+            *s = canonical(project, scope, collection, s);
             let key = s.strip_prefix(BASE).unwrap_or(s);
             let named = key.rsplit('/').nth(1).unwrap_or_default();
             if HELD.contains(&named) && !self.exists(ctx, key) && missing.is_none() {
@@ -183,7 +191,7 @@ impl Compute {
         }
         // A proxy or forwarding rule names its target, which may be of several kinds.
         if let Some(target) = body.get("target").and_then(Value::as_str) {
-            let url = full_url(project, "global", "targetHttpProxies", target);
+            let url = canonical(project, "global", "targetHttpProxies", target);
             let key = url.trim_start_matches(BASE).to_string();
             if HELD.iter().any(|h| key.contains(&format!("/{h}/"))) && !self.exists(ctx, &key) {
                 missing = Some(("target".into(), key));
@@ -243,7 +251,7 @@ impl Compute {
                     .get("sourceDisk")
                     .and_then(Value::as_str)
                     .ok_or_else(|| invalid_field("sourceDisk", "A source disk is required."))?;
-                let url = full_url(project, loc, "disks", disk);
+                let url = canonical(project, loc, "disks", disk);
                 let key = url.trim_start_matches(BASE).to_string();
                 let size = self
                     .engine
