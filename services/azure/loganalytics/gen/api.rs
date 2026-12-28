@@ -64,8 +64,8 @@ pub trait Api: Send + Sync {
     async fn data_exports_create_or_update(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DataExport>,
+    ) -> Result<DataExport, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn data_exports_delete(
@@ -79,21 +79,21 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<DataExport, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn data_exports_list_by_workspace(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<DataExportListResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn data_sources_create_or_update(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DataSource>,
+    ) -> Result<DataSource, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn data_sources_delete(
@@ -107,14 +107,14 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<DataSource, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn data_sources_list_by_workspace(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<DataSourceListResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn deleted_workspaces_list(
@@ -162,36 +162,36 @@ pub trait Api: Send + Sync {
     async fn linked_services_create_or_update(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LinkedService>,
+    ) -> Result<LinkedService, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn linked_services_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<LinkedService, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn linked_services_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<LinkedService, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn linked_services_list_by_workspace(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<LinkedServiceListResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn linked_storage_accounts_create_or_update(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LinkedStorageAccountsResource>,
+    ) -> Result<LinkedStorageAccountsResource, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn linked_storage_accounts_delete(
@@ -205,14 +205,14 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<LinkedStorageAccountsResource, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn linked_storage_accounts_list_by_workspace(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<LinkedStorageAccountsListResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn management_groups_list(
@@ -463,8 +463,8 @@ pub trait Api: Send + Sync {
     async fn tables_create_or_update(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<Table>,
+    ) -> Result<Table, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn tables_delete(
@@ -478,14 +478,14 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Table, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn tables_list_by_workspace(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<TablesListResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn tables_migrate(
@@ -498,8 +498,8 @@ pub trait Api: Send + Sync {
     async fn tables_update(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<Table>,
+    ) -> Result<Table, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn usages_list(
@@ -668,7 +668,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DATA_EXPORTS_CREATE_OR_UPDATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DataExport = decode(&input.body)?;
             encode(
                 api.data_exports_create_or_update(ctx, Request { body, raw: input })
                     .await?,
@@ -696,7 +696,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DATA_SOURCES_CREATE_OR_UPDATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DataSource = decode(&input.body)?;
             encode(
                 api.data_sources_create_or_update(ctx, Request { body, raw: input })
                     .await?,
@@ -766,7 +766,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LINKED_SERVICES_CREATE_OR_UPDATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LinkedService = decode(&input.body)?;
             encode(
                 api.linked_services_create_or_update(ctx, Request { body, raw: input })
                     .await?,
@@ -794,7 +794,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LINKED_STORAGE_ACCOUNTS_CREATE_OR_UPDATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LinkedStorageAccountsResource = decode(&input.body)?;
             encode(
                 api.linked_storage_accounts_create_or_update(ctx, Request { body, raw: input })
                     .await?,
@@ -1055,7 +1055,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::TABLES_CREATE_OR_UPDATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: Table = decode(&input.body)?;
             encode(
                 api.tables_create_or_update(ctx, Request { body, raw: input })
                     .await?,
@@ -1084,7 +1084,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::TABLES_UPDATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: Table = decode(&input.body)?;
             encode(api.tables_update(ctx, Request { body, raw: input }).await?)
         }
         super::op::USAGES_LIST => {

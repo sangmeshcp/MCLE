@@ -254,28 +254,28 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<EncryptionScope, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn encryption_scopes_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<EncryptionScopeListResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn encryption_scopes_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<EncryptionScope>,
+    ) -> Result<EncryptionScope, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn encryption_scopes_put(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<EncryptionScope>,
+    ) -> Result<EncryptionScope, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn file_services_get_service_properties(
@@ -316,8 +316,8 @@ pub trait Api: Send + Sync {
     async fn file_shares_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<FileShare>,
+    ) -> Result<FileShare, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn file_shares_delete(
@@ -331,7 +331,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<FileShare, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn file_shares_lease(
@@ -345,7 +345,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<FileShareItems, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn file_shares_restore(
@@ -358,8 +358,8 @@ pub trait Api: Send + Sync {
     async fn file_shares_update(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<FileShare>,
+    ) -> Result<FileShare, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn local_users_create_or_update(
@@ -1104,14 +1104,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ENCRYPTION_SCOPES_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: EncryptionScope = decode(&input.body)?;
             encode(
                 api.encryption_scopes_patch(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::ENCRYPTION_SCOPES_PUT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: EncryptionScope = decode(&input.body)?;
             encode(
                 api.encryption_scopes_put(ctx, Request { body, raw: input })
                     .await?,
@@ -1153,7 +1153,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::FILE_SHARES_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: FileShare = decode(&input.body)?;
             encode(
                 api.file_shares_create(ctx, Request { body, raw: input })
                     .await?,
@@ -1195,7 +1195,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::FILE_SHARES_UPDATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: FileShare = decode(&input.body)?;
             encode(
                 api.file_shares_update(ctx, Request { body, raw: input })
                     .await?,
