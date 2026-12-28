@@ -66,6 +66,60 @@ pub struct AvailableDatabaseVersion {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct Backup {
+    #[serde(rename = "backupInterval", skip_serializing_if = "Option::is_none")]
+    pub backup_interval: Option<Box<Interval>>,
+    #[serde(rename = "backupKind", skip_serializing_if = "Option::is_none")]
+    pub backup_kind: Option<String>,
+    #[serde(rename = "backupRun", skip_serializing_if = "Option::is_none")]
+    pub backup_run: Option<String>,
+    #[serde(rename = "databaseVersion", skip_serializing_if = "Option::is_none")]
+    pub database_version: Option<String>,
+    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "error", skip_serializing_if = "Option::is_none")]
+    pub error: Option<Box<OperationError>>,
+    #[serde(rename = "expiryTime", skip_serializing_if = "Option::is_none")]
+    pub expiry_time: Option<String>,
+    #[serde(rename = "instance", skip_serializing_if = "Option::is_none")]
+    pub instance: Option<String>,
+    #[serde(
+        rename = "instanceDeletionTime",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub instance_deletion_time: Option<String>,
+    #[serde(rename = "instanceSettings", skip_serializing_if = "Option::is_none")]
+    pub instance_settings: Option<Box<DatabaseInstance>>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    #[serde(rename = "kmsKey", skip_serializing_if = "Option::is_none")]
+    pub kms_key: Option<String>,
+    #[serde(rename = "kmsKeyVersion", skip_serializing_if = "Option::is_none")]
+    pub kms_key_version: Option<String>,
+    #[serde(rename = "location", skip_serializing_if = "Option::is_none")]
+    pub location: Option<String>,
+    #[serde(rename = "maxChargeableBytes", skip_serializing_if = "Option::is_none")]
+    pub max_chargeable_bytes: Option<String>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "satisfiesPzi", skip_serializing_if = "Option::is_none")]
+    pub satisfies_pzi: Option<bool>,
+    #[serde(rename = "satisfiesPzs", skip_serializing_if = "Option::is_none")]
+    pub satisfies_pzs: Option<bool>,
+    #[serde(rename = "selfLink", skip_serializing_if = "Option::is_none")]
+    pub self_link: Option<String>,
+    #[serde(rename = "state", skip_serializing_if = "Option::is_none")]
+    pub state: Option<String>,
+    #[serde(rename = "timeZone", skip_serializing_if = "Option::is_none")]
+    pub time_zone: Option<String>,
+    #[serde(rename = "ttlDays", skip_serializing_if = "Option::is_none")]
+    pub ttl_days: Option<String>,
+    #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct BackupConfiguration {
     #[serde(
         rename = "backupRetentionSettings",
@@ -128,6 +182,77 @@ pub struct BackupRetentionSettings {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct BackupRun {
+    #[serde(rename = "backupKind", skip_serializing_if = "Option::is_none")]
+    pub backup_kind: Option<String>,
+    #[serde(rename = "databaseVersion", skip_serializing_if = "Option::is_none")]
+    pub database_version: Option<String>,
+    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(
+        rename = "diskEncryptionConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub disk_encryption_configuration: Option<Box<DiskEncryptionConfiguration>>,
+    #[serde(
+        rename = "diskEncryptionStatus",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub disk_encryption_status: Option<Box<DiskEncryptionStatus>>,
+    #[serde(rename = "endTime", skip_serializing_if = "Option::is_none")]
+    pub end_time: Option<String>,
+    #[serde(rename = "enqueuedTime", skip_serializing_if = "Option::is_none")]
+    pub enqueued_time: Option<String>,
+    #[serde(rename = "error", skip_serializing_if = "Option::is_none")]
+    pub error: Option<Box<OperationError>>,
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "instance", skip_serializing_if = "Option::is_none")]
+    pub instance: Option<String>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    #[serde(rename = "location", skip_serializing_if = "Option::is_none")]
+    pub location: Option<String>,
+    #[serde(rename = "maxChargeableBytes", skip_serializing_if = "Option::is_none")]
+    pub max_chargeable_bytes: Option<String>,
+    #[serde(rename = "selfLink", skip_serializing_if = "Option::is_none")]
+    pub self_link: Option<String>,
+    #[serde(rename = "startTime", skip_serializing_if = "Option::is_none")]
+    pub start_time: Option<String>,
+    #[serde(rename = "status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+    #[serde(rename = "timeZone", skip_serializing_if = "Option::is_none")]
+    pub time_zone: Option<String>,
+    #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<String>,
+    #[serde(rename = "windowStartTime", skip_serializing_if = "Option::is_none")]
+    pub window_start_time: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BackupRunsListResponse {
+    #[serde(rename = "items", skip_serializing_if = "Option::is_none")]
+    pub items: Option<Vec<BackupRun>>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BinLogCoordinates {
+    #[serde(rename = "binLogFileName", skip_serializing_if = "Option::is_none")]
+    pub bin_log_file_name: Option<String>,
+    #[serde(rename = "binLogPosition", skip_serializing_if = "Option::is_none")]
+    pub bin_log_position: Option<String>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct BlueGreenDeploymentInfo {
     #[serde(rename = "deploymentId", skip_serializing_if = "Option::is_none")]
     pub deployment_id: Option<String>,
@@ -137,6 +262,44 @@ pub struct BlueGreenDeploymentInfo {
     pub state: Option<String>,
     #[serde(rename = "target", skip_serializing_if = "Option::is_none")]
     pub target: Option<Box<TargetRole>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CloneContext {
+    #[serde(rename = "allocatedIpRange", skip_serializing_if = "Option::is_none")]
+    pub allocated_ip_range: Option<String>,
+    #[serde(rename = "binLogCoordinates", skip_serializing_if = "Option::is_none")]
+    pub bin_log_coordinates: Option<Box<BinLogCoordinates>>,
+    #[serde(rename = "databaseNames", skip_serializing_if = "Option::is_none")]
+    pub database_names: Option<Vec<String>>,
+    #[serde(
+        rename = "destinationInstanceName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub destination_instance_name: Option<String>,
+    #[serde(rename = "destinationNetwork", skip_serializing_if = "Option::is_none")]
+    pub destination_network: Option<String>,
+    #[serde(rename = "destinationProject", skip_serializing_if = "Option::is_none")]
+    pub destination_project: Option<String>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    #[serde(rename = "pitrTimestampMs", skip_serializing_if = "Option::is_none")]
+    pub pitr_timestamp_ms: Option<String>,
+    #[serde(rename = "pointInTime", skip_serializing_if = "Option::is_none")]
+    pub point_in_time: Option<String>,
+    #[serde(
+        rename = "preferredSecondaryZone",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub preferred_secondary_zone: Option<String>,
+    #[serde(rename = "preferredZone", skip_serializing_if = "Option::is_none")]
+    pub preferred_zone: Option<String>,
+    #[serde(
+        rename = "sourceInstanceDeletionTime",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub source_instance_deletion_time: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -584,6 +747,13 @@ pub struct InstanceReference {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct InstancesCloneRequest {
+    #[serde(rename = "cloneContext", skip_serializing_if = "Option::is_none")]
+    pub clone_context: Option<Box<CloneContext>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct InstancesListResponse {
     #[serde(rename = "items", skip_serializing_if = "Option::is_none")]
     pub items: Option<Vec<DatabaseInstance>>,
@@ -593,6 +763,44 @@ pub struct InstancesListResponse {
     pub next_page_token: Option<String>,
     #[serde(rename = "warnings", skip_serializing_if = "Option::is_none")]
     pub warnings: Option<Vec<ApiWarning>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstancesRestoreBackupRequest {
+    #[serde(rename = "backup", skip_serializing_if = "Option::is_none")]
+    pub backup: Option<String>,
+    #[serde(rename = "backupdrBackup", skip_serializing_if = "Option::is_none")]
+    pub backupdr_backup: Option<String>,
+    #[serde(
+        rename = "ignoreMaintenanceVersion",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ignore_maintenance_version: Option<bool>,
+    #[serde(
+        rename = "restoreBackupContext",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub restore_backup_context: Option<Box<RestoreBackupContext>>,
+    #[serde(
+        rename = "restoreInstanceClearOverridesFieldNames",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub restore_instance_clear_overrides_field_names: Option<Vec<String>>,
+    #[serde(
+        rename = "restoreInstanceSettings",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub restore_instance_settings: Option<Box<DatabaseInstance>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Interval {
+    #[serde(rename = "endTime", skip_serializing_if = "Option::is_none")]
+    pub end_time: Option<String>,
+    #[serde(rename = "startTime", skip_serializing_if = "Option::is_none")]
+    pub start_time: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -642,6 +850,17 @@ pub struct IpMapping {
     pub time_to_retire: Option<String>,
     #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
     pub r#type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListBackupsResponse {
+    #[serde(rename = "backups", skip_serializing_if = "Option::is_none")]
+    pub backups: Option<Vec<Backup>>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+    #[serde(rename = "warnings", skip_serializing_if = "Option::is_none")]
+    pub warnings: Option<Vec<ApiWarning>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1125,6 +1344,19 @@ pub struct ReplicationCluster {
     pub failover_dr_replica_name: Option<String>,
     #[serde(rename = "psaWriteEndpoint", skip_serializing_if = "Option::is_none")]
     pub psa_write_endpoint: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RestoreBackupContext {
+    #[serde(rename = "backupRunId", skip_serializing_if = "Option::is_none")]
+    pub backup_run_id: Option<String>,
+    #[serde(rename = "instanceId", skip_serializing_if = "Option::is_none")]
+    pub instance_id: Option<String>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    #[serde(rename = "project", skip_serializing_if = "Option::is_none")]
+    pub project: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

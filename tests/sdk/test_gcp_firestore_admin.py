@@ -36,6 +36,7 @@ def test_databases_indexes_and_fields(mcle):
     group = f"{name}/collectionGroups/users"
     fields = [{"fieldPath": "a", "order": "ASCENDING"}, {"fieldPath": "b", "order": "DESCENDING"}]
     made = groups.indexes().create(parent=group, body={"fields": fields}).execute()["response"]
+    assert made.pop("@type") == "type.googleapis.com/google.firestore.admin.v1.Index"
     assert made["state"] == "READY" and groups.indexes().get(name=made["name"]).execute() == made
     assert groups.indexes().list(parent=group).execute()["indexes"] == [made]
     assert status(groups.indexes().create(parent=group, body={"fields": fields})) == 409

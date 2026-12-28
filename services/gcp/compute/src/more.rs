@@ -361,6 +361,101 @@ impl Compute {
     }
 
     /// The methods that only some of these collections have; `None` when `method` is generic.
+    /// Every member of one of the service's backend groups counts as healthy: no probes are
+    /// sent.
+    fn health(
+        &self,
+        ctx: &RequestContext,
+        coll: &Coll,
+        project: &str,
+        loc: &str,
+        key: &str,
+        body: &Value,
+    ) -> Result<Value, CloudError> {
+        let service = self.get(ctx, coll, key)?;
+        let group = body["group"]
+            .as_str()
+            .filter(|g| !g.is_empty())
+            .ok_or_else(|| invalid_field("group", "A backend group is required."))?;
+        let group = full_url(project, loc, "instanceGroups", group);
+        let backend = service.body["backends"]
+            .as_array()
+            .is_some_and(|b| b.iter().any(|b| b["group"] == group.as_str()));
+        if !backend {
+            return Err(invalid_field(
+                "group",
+                "The group is not a backend of this service.",
+            ));
+        }
+        let port = service.body["port"].as_u64().unwrap_or(80);
+        let members = self
+            .engine
+            .get(
+                &ctx.sandbox,
+                "instanceGroup",
+                group.trim_start_matches(BASE),
+            )
+            .map(|r| r.body["_members"].clone())
+            .unwrap_or_default();
+        let health: Vec<Value> = members
+            .as_array()
+            .into_iter()
+            .flatten()
+            .map(|m| json!({"instance": m, "healthState": "HEALTHY", "port": port}))
+            .collect();
+        Ok(json!({"kind": "compute#backendServiceGroupHealth", "healthStatus": health}))
+    }
+
+    /// Records of one collection over every zone and region and the global scope.
+    pub(crate) fn aggregated(
+        &self,
+        ctx: &RequestContext,
+        coll: &Coll,
+        project: &str,
+        input: &OpInput,
+    ) -> Result<Value, CloudError> {
+        let filter = input.query("filter").unwrap_or_default();
+        let name = match filter.split_whitespace().collect::<Vec<_>>().as_slice() {
+            [] => None,
+            ["name", "=" | "eq", v] => Some(v.trim_matches('"').to_string()),
+            _ => {
+                return Err(invalid_field(
+                    "filter",
+                    "Only a name filter is supported by this emulator.",
+                ))
+            }
+        };
+        let prefix = format!("projects/{project}/");
+        let tail = format!("/{}/", coll.segment);
+        let mut items = serde_json::Map::new();
+        for record in self.engine.list(&ctx.sandbox, coll.kind, &prefix) {
+            let Some(scope) = record
+                .parent
+                .strip_prefix(&prefix)
+                .and_then(|p| p.strip_suffix(&tail))
+            else {
+                continue;
+            };
+            if name.as_deref().is_some_and(|n| n != record.name) {
+                continue;
+            }
+            let scoped = items.entry(scope).or_insert_with(|| json!({}));
+            if !scoped[coll.segment].is_array() {
+                scoped[coll.segment] = json!([]);
+            }
+            if let Some(list) = scoped[coll.segment].as_array_mut() {
+                list.push(crate::public(record.body));
+            }
+        }
+        let id = format!("{prefix}aggregated/{}", coll.segment);
+        Ok(json!({
+            "kind": format!("compute#{}AggregatedList", coll.kind),
+            "id": id,
+            "items": items,
+            "selfLink": format!("{BASE}{id}"),
+        }))
+    }
+
     pub(crate) fn more_methods(
         &self,
         ctx: &RequestContext,
@@ -441,6 +536,16 @@ impl Compute {
                 }
                 self.operation(ctx, project, &loc, method, key, &id)
             }
+            "listManagedInstances" | "listErrors" | "listPerInstanceConfigs" => {
+                // Managed groups create no instances, so there is nothing to report.
+                let field = if method == "listManagedInstances" {
+                    "managedInstances"
+                } else {
+                    "items"
+                };
+                self.get(ctx, coll, key).map(|_| json!({ field: [] }))
+            }
+            "getHealth" => self.health(ctx, coll, project, &loc, key, body),
             "invalidateCache" => match self.get(ctx, coll, key) {
                 Ok(rec) => self.operation(
                     ctx,

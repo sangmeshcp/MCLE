@@ -2,9 +2,11 @@
 
 mod convert;
 mod events;
+mod extras;
 #[path = "../gen/mod.rs"]
 pub mod gen;
 mod grpc;
+mod guard;
 mod objects;
 
 use mcle_cloud_gcp::{iam, ts};
@@ -30,11 +32,29 @@ pub struct Storage {
 
 pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
     let _ = adapter;
-    Arc::new(Storage {
+    let facade = Arc::new(Storage {
         engine: CrudEngine::new(host),
         host: host.clone(),
         objects: objects::Objects::new(host),
-    })
+    });
+    // The bus belongs to the host the facade holds, so the facade is held weakly.
+    let handler = Arc::downgrade(&facade);
+    mcle_engine_pubsub::relay::on(
+        host,
+        "storage",
+        "gcp:storage:AppendLog",
+        move |ctx, input| {
+            let Some(storage) = handler.upgrade() else {
+                return Ok(());
+            };
+            let text = |k: &str| input[k].as_str().unwrap_or_default();
+            let bucket = storage.object_bucket(ctx, text("bucket"))?;
+            storage
+                .objects
+                .append_line(ctx, bucket, text("object"), text("line"))
+        },
+    );
+    facade
 }
 
 fn error(kind: ErrorKind, msg: impl Into<String>) -> CloudError {
@@ -99,6 +119,17 @@ impl Storage {
             b.entry(k.clone()).or_insert(v.clone());
         }
         b.insert("etag".into(), json!(self.host.ids.hex(8)));
+        b.insert(
+            "generation".into(),
+            json!((self.host.clock.now().unix_timestamp_nanos() / 1000).to_string()),
+        );
+        if crate::flag(input, "enableObjectRetention") {
+            b.insert("objectRetention".into(), json!({"mode": "Enabled"}));
+        }
+        if let Some(policy) = b.get_mut("retentionPolicy").filter(|p| p.is_object()) {
+            policy["effectiveTime"] = json!(now);
+            policy["isLocked"] = json!(false);
+        }
         let t = CrudTarget {
             id: name.clone(),
             name,
@@ -131,6 +162,19 @@ impl Storage {
     ) -> Result<Value, CloudError> {
         let rec = self.bucket(ctx, name)?;
         check_metageneration(input, &rec.body)?;
+        let locked = &rec.body["retentionPolicy"];
+        if locked["isLocked"] == json!(true) {
+            let new = input.body.get("retentionPolicy");
+            let shorter = new.is_some_and(|p| {
+                seconds_of(&p["retentionPeriod"]) < seconds_of(&locked["retentionPeriod"])
+            });
+            if shorter || (replace && new.is_none()) {
+                return Err(error(
+                    ErrorKind::AccessDenied,
+                    "A locked retention policy cannot be reduced or removed.",
+                ));
+            }
+        }
         let mut body = rec.body.clone();
         let src = input.body.as_object().cloned().unwrap_or_default();
         if let Some(dst) = body.as_object_mut() {
@@ -160,6 +204,13 @@ impl Storage {
                             labels[lk] = lv.clone();
                         }
                     }
+                } else if k == "retentionPolicy" {
+                    let mut policy = v;
+                    policy["effectiveTime"] = json!(self.now());
+                    policy["isLocked"] = dst
+                        .get("retentionPolicy")
+                        .map_or(json!(false), |p| p["isLocked"].clone());
+                    dst.insert(k, policy);
                 } else if !matches!(k.as_str(), "name" | "id" | "kind" | "projectNumber") {
                     dst.insert(k, v);
                 }
@@ -196,6 +247,11 @@ impl Storage {
                 .and_then(Value::as_array)
                 .cloned()
                 .unwrap_or_default(),
+            soft_delete_seconds: seconds_of(&b["softDeletePolicy"]["retentionDurationSeconds"])
+                .unwrap_or(0),
+            retention_seconds: seconds_of(&b["retentionPolicy"]["retentionPeriod"]),
+            default_event_based_hold: b["defaultEventBasedHold"] == json!(true),
+            object_retention: b.pointer("/objectRetention/mode") == Some(&json!("Enabled")),
         })
     }
 
@@ -300,6 +356,10 @@ impl Storage {
                 json!({"kind": "storage#anywhereCaches"})
             }
             "buckets.insert" => self.insert_bucket(ctx, input)?,
+            "buckets.get" if crate::flag(input, "softDeleted") => {
+                let generation = input.query("generation").unwrap_or_default();
+                self.soft_bucket(ctx, &bucket, generation)?.body
+            }
             "buckets.get" => {
                 let rec = self.bucket(ctx, &bucket)?;
                 check_metageneration(input, &rec.body)?;
@@ -311,11 +371,14 @@ impl Storage {
                 let project = input.query("project").unwrap_or_default();
                 let prefix = format!("projects/{project}/buckets/");
                 let name_prefix = input.query("prefix").unwrap_or_default();
+                let soft = crate::flag(input, "softDeleted");
+                let now = self.now();
                 let mut items: Vec<Value> = self
                     .engine
-                    .list(sb, BUCKET, &prefix)
+                    .list(sb, if soft { extras::SOFT_BUCKET } else { BUCKET }, &prefix)
                     .into_iter()
                     .map(|r| r.body)
+                    .filter(|b| !soft || b["hardDeleteTime"].as_str() > Some(now.as_str()))
                     .filter(|b| {
                         b["name"]
                             .as_str()
@@ -352,6 +415,21 @@ impl Storage {
                     ));
                 }
                 self.engine.delete(sb, BUCKET, &rec.id);
+                if ob.soft_delete_seconds > 0 {
+                    let now = self.host.clock.now();
+                    let until = now.saturating_add(time::Duration::seconds(ob.soft_delete_seconds));
+                    let mut body = rec.body.clone();
+                    body["softDeleteTime"] = json!(ts(now));
+                    body["hardDeleteTime"] = json!(ts(until));
+                    let target = CrudTarget {
+                        id: format!("{bucket}/{}", body["generation"].as_str().unwrap_or("1")),
+                        name: bucket.clone(),
+                        parent: rec.parent.clone(),
+                    };
+                    self.engine.create(sb, extras::SOFT_BUCKET, &target, body)?;
+                } else {
+                    self.objects.purge_soft(ctx, &ob);
+                }
                 iam::remove_names(&self.host, sb, &format!("projects/_/buckets/{bucket}"));
                 self.objects.purge(ctx, &ob);
                 for n in self.engine.list(sb, NOTIFICATION, &format!("{bucket}/")) {
@@ -406,7 +484,14 @@ impl Storage {
             | "objects.delete"
             | "objects.list" => {
                 let b = self.object_bucket(ctx, &bucket)?;
-                return self.objects.serve(ctx, op, &b, input);
+                let out = self.objects.serve(ctx, op, &b, input)?;
+                if self.hierarchical(ctx, &bucket)? && op.starts_with("objects.insert") {
+                    if let mcle_sdk::Body::Json(object) = &out.body {
+                        let name = object["name"].as_str().unwrap_or_default();
+                        self.create_parents(ctx, &bucket, name)?;
+                    }
+                }
+                return Ok(out);
             }
             "objects.copy" | "objects.rewrite" => {
                 let src =
@@ -442,7 +527,7 @@ impl Storage {
                 self.engine.delete(sb, NOTIFICATION, &rec.id);
                 return Ok(OpOutput::empty(204));
             }
-            _ => return Err(CloudError::not_implemented("storage", op)),
+            _ => return self.extra(ctx, op, input),
         }))
     }
 }
@@ -459,6 +544,18 @@ fn valid_bucket_name(name: &str) -> bool {
         && name.chars().all(ok_char)
         && name.starts_with(|c: char| c.is_ascii_lowercase() || c.is_ascii_digit())
         && name.ends_with(|c: char| c.is_ascii_lowercase() || c.is_ascii_digit())
+}
+
+/// A boolean query parameter; the Python client writes `True`.
+pub(crate) fn flag(input: &OpInput, name: &str) -> bool {
+    input
+        .query(name)
+        .is_some_and(|v| v.eq_ignore_ascii_case("true"))
+}
+
+/// An int64 field, which the API writes as a string.
+fn seconds_of(v: &Value) -> Option<i64> {
+    v.as_i64().or_else(|| v.as_str()?.parse().ok())
 }
 
 fn precondition_failed() -> CloudError {

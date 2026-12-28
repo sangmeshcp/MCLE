@@ -27,9 +27,30 @@ pub struct DeleteConnectionRequest {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DisableVpcServiceControlsRequest {
+    #[serde(rename = "consumerNetwork", skip_serializing_if = "Option::is_none")]
+    pub consumer_network: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct EnableVpcServiceControlsRequest {
+    #[serde(rename = "consumerNetwork", skip_serializing_if = "Option::is_none")]
+    pub consumer_network: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ListConnectionsResponse {
     #[serde(rename = "connections", skip_serializing_if = "Option::is_none")]
     pub connections: Option<Vec<Connection>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListPeeredDnsDomainsResponse {
+    #[serde(rename = "peeredDnsDomains", skip_serializing_if = "Option::is_none")]
+    pub peered_dns_domains: Option<Vec<PeeredDnsDomain>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -49,6 +70,15 @@ pub struct Operation {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct PeeredDnsDomain {
+    #[serde(rename = "dnsSuffix", skip_serializing_if = "Option::is_none")]
+    pub dns_suffix: Option<String>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Status {
     #[serde(rename = "code", skip_serializing_if = "Option::is_none")]
     pub code: Option<i64>,
@@ -56,4 +86,11 @@ pub struct Status {
     pub details: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
     #[serde(rename = "message", skip_serializing_if = "Option::is_none")]
     pub message: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VpcServiceControls {
+    #[serde(rename = "enabled", skip_serializing_if = "Option::is_none")]
+    pub enabled: Option<bool>,
 }

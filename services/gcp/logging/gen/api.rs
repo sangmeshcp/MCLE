@@ -15,36 +15,36 @@ pub trait Api: Send + Sync {
     async fn billing_accounts_exclusions_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogExclusion>,
+    ) -> Result<LogExclusion, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn billing_accounts_exclusions_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Empty, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn billing_accounts_exclusions_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<LogExclusion, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn billing_accounts_exclusions_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListExclusionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn billing_accounts_exclusions_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogExclusion>,
+    ) -> Result<LogExclusion, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn billing_accounts_get_cmek_settings(
@@ -64,162 +64,162 @@ pub trait Api: Send + Sync {
     async fn billing_accounts_locations_buckets_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogBucket>,
+    ) -> Result<LogBucket, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn billing_accounts_locations_buckets_create_async(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogBucket>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn billing_accounts_locations_buckets_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Empty, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn billing_accounts_locations_buckets_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<LogBucket, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn billing_accounts_locations_buckets_links_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<Link>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn billing_accounts_locations_buckets_links_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn billing_accounts_locations_buckets_links_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Link, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn billing_accounts_locations_buckets_links_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListLinksResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn billing_accounts_locations_buckets_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListBucketsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn billing_accounts_locations_buckets_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogBucket>,
+    ) -> Result<LogBucket, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn billing_accounts_locations_buckets_undelete(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UndeleteBucketRequest>,
+    ) -> Result<Empty, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn billing_accounts_locations_buckets_update_async(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogBucket>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn billing_accounts_locations_buckets_views_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogView>,
+    ) -> Result<LogView, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn billing_accounts_locations_buckets_views_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Empty, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn billing_accounts_locations_buckets_views_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<LogView, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn billing_accounts_locations_buckets_views_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListViewsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn billing_accounts_locations_buckets_views_logs_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListLogsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn billing_accounts_locations_buckets_views_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogView>,
+    ) -> Result<LogView, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn billing_accounts_locations_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Location, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn billing_accounts_locations_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListLocationsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn billing_accounts_locations_operations_cancel(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CancelOperationRequest>,
+    ) -> Result<Empty, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn billing_accounts_locations_operations_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn billing_accounts_locations_operations_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListOperationsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn billing_accounts_locations_recent_queries_list(
@@ -281,43 +281,43 @@ pub trait Api: Send + Sync {
     async fn billing_accounts_sinks_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogSink>,
+    ) -> Result<LogSink, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn billing_accounts_sinks_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Empty, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn billing_accounts_sinks_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<LogSink, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn billing_accounts_sinks_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListSinksResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn billing_accounts_sinks_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogSink>,
+    ) -> Result<LogSink, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn billing_accounts_sinks_update(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogSink>,
+    ) -> Result<LogSink, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn entries_copy(
@@ -351,71 +351,71 @@ pub trait Api: Send + Sync {
     async fn exclusions_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogExclusion>,
+    ) -> Result<LogExclusion, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn exclusions_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Empty, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn exclusions_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<LogExclusion, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn exclusions_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListExclusionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn exclusions_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogExclusion>,
+    ) -> Result<LogExclusion, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn folders_exclusions_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogExclusion>,
+    ) -> Result<LogExclusion, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn folders_exclusions_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Empty, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn folders_exclusions_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<LogExclusion, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn folders_exclusions_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListExclusionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn folders_exclusions_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogExclusion>,
+    ) -> Result<LogExclusion, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn folders_get_cmek_settings(
@@ -435,162 +435,162 @@ pub trait Api: Send + Sync {
     async fn folders_locations_buckets_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogBucket>,
+    ) -> Result<LogBucket, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn folders_locations_buckets_create_async(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogBucket>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn folders_locations_buckets_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Empty, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn folders_locations_buckets_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<LogBucket, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn folders_locations_buckets_links_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<Link>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn folders_locations_buckets_links_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn folders_locations_buckets_links_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Link, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn folders_locations_buckets_links_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListLinksResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn folders_locations_buckets_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListBucketsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn folders_locations_buckets_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogBucket>,
+    ) -> Result<LogBucket, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn folders_locations_buckets_undelete(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UndeleteBucketRequest>,
+    ) -> Result<Empty, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn folders_locations_buckets_update_async(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogBucket>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn folders_locations_buckets_views_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogView>,
+    ) -> Result<LogView, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn folders_locations_buckets_views_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Empty, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn folders_locations_buckets_views_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<LogView, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn folders_locations_buckets_views_get_iam_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetIamPolicyRequest>,
+    ) -> Result<Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn folders_locations_buckets_views_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListViewsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn folders_locations_buckets_views_logs_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListLogsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn folders_locations_buckets_views_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogView>,
+    ) -> Result<LogView, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn folders_locations_buckets_views_set_iam_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SetIamPolicyRequest>,
+    ) -> Result<Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn folders_locations_buckets_views_test_iam_permissions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TestIamPermissionsRequest>,
+    ) -> Result<TestIamPermissionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn folders_locations_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Location, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn folders_locations_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListLocationsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn folders_locations_log_scopes_create(
@@ -631,22 +631,22 @@ pub trait Api: Send + Sync {
     async fn folders_locations_operations_cancel(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CancelOperationRequest>,
+    ) -> Result<Empty, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn folders_locations_operations_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn folders_locations_operations_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListOperationsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn folders_locations_recent_queries_list(
@@ -708,43 +708,43 @@ pub trait Api: Send + Sync {
     async fn folders_sinks_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogSink>,
+    ) -> Result<LogSink, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn folders_sinks_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Empty, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn folders_sinks_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<LogSink, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn folders_sinks_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListSinksResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn folders_sinks_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogSink>,
+    ) -> Result<LogSink, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn folders_sinks_update(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogSink>,
+    ) -> Result<LogSink, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn folders_update_settings(
@@ -771,176 +771,176 @@ pub trait Api: Send + Sync {
     async fn locations_buckets_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogBucket>,
+    ) -> Result<LogBucket, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn locations_buckets_create_async(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogBucket>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn locations_buckets_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Empty, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn locations_buckets_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<LogBucket, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn locations_buckets_links_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<Link>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn locations_buckets_links_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn locations_buckets_links_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Link, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn locations_buckets_links_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListLinksResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn locations_buckets_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListBucketsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn locations_buckets_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogBucket>,
+    ) -> Result<LogBucket, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn locations_buckets_undelete(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UndeleteBucketRequest>,
+    ) -> Result<Empty, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn locations_buckets_update_async(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogBucket>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn locations_buckets_views_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogView>,
+    ) -> Result<LogView, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn locations_buckets_views_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Empty, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn locations_buckets_views_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<LogView, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn locations_buckets_views_get_iam_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetIamPolicyRequest>,
+    ) -> Result<Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn locations_buckets_views_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListViewsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn locations_buckets_views_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogView>,
+    ) -> Result<LogView, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn locations_buckets_views_set_iam_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SetIamPolicyRequest>,
+    ) -> Result<Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn locations_buckets_views_test_iam_permissions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TestIamPermissionsRequest>,
+    ) -> Result<TestIamPermissionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn locations_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Location, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn locations_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListLocationsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn locations_operations_cancel(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CancelOperationRequest>,
+    ) -> Result<Empty, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn locations_operations_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn locations_operations_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListOperationsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn logs_delete(
@@ -967,36 +967,36 @@ pub trait Api: Send + Sync {
     async fn organizations_exclusions_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogExclusion>,
+    ) -> Result<LogExclusion, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn organizations_exclusions_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Empty, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn organizations_exclusions_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<LogExclusion, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn organizations_exclusions_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListExclusionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn organizations_exclusions_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogExclusion>,
+    ) -> Result<LogExclusion, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn organizations_get_cmek_settings(
@@ -1016,162 +1016,162 @@ pub trait Api: Send + Sync {
     async fn organizations_locations_buckets_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogBucket>,
+    ) -> Result<LogBucket, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn organizations_locations_buckets_create_async(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogBucket>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn organizations_locations_buckets_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Empty, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn organizations_locations_buckets_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<LogBucket, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn organizations_locations_buckets_links_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<Link>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn organizations_locations_buckets_links_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn organizations_locations_buckets_links_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Link, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn organizations_locations_buckets_links_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListLinksResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn organizations_locations_buckets_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListBucketsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn organizations_locations_buckets_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogBucket>,
+    ) -> Result<LogBucket, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn organizations_locations_buckets_undelete(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UndeleteBucketRequest>,
+    ) -> Result<Empty, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn organizations_locations_buckets_update_async(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogBucket>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn organizations_locations_buckets_views_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogView>,
+    ) -> Result<LogView, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn organizations_locations_buckets_views_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Empty, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn organizations_locations_buckets_views_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<LogView, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn organizations_locations_buckets_views_get_iam_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetIamPolicyRequest>,
+    ) -> Result<Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn organizations_locations_buckets_views_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListViewsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn organizations_locations_buckets_views_logs_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListLogsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn organizations_locations_buckets_views_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogView>,
+    ) -> Result<LogView, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn organizations_locations_buckets_views_set_iam_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SetIamPolicyRequest>,
+    ) -> Result<Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn organizations_locations_buckets_views_test_iam_permissions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TestIamPermissionsRequest>,
+    ) -> Result<TestIamPermissionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn organizations_locations_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Location, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn organizations_locations_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListLocationsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn organizations_locations_log_scopes_create(
@@ -1212,22 +1212,22 @@ pub trait Api: Send + Sync {
     async fn organizations_locations_operations_cancel(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CancelOperationRequest>,
+    ) -> Result<Empty, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn organizations_locations_operations_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn organizations_locations_operations_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListOperationsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn organizations_locations_recent_queries_list(
@@ -1289,43 +1289,43 @@ pub trait Api: Send + Sync {
     async fn organizations_sinks_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogSink>,
+    ) -> Result<LogSink, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn organizations_sinks_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Empty, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn organizations_sinks_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<LogSink, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn organizations_sinks_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListSinksResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn organizations_sinks_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogSink>,
+    ) -> Result<LogSink, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn organizations_sinks_update(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogSink>,
+    ) -> Result<LogSink, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn organizations_update_cmek_settings(
@@ -1345,36 +1345,36 @@ pub trait Api: Send + Sync {
     async fn projects_exclusions_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogExclusion>,
+    ) -> Result<LogExclusion, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_exclusions_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Empty, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_exclusions_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<LogExclusion, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_exclusions_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListExclusionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_exclusions_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogExclusion>,
+    ) -> Result<LogExclusion, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_get_cmek_settings(
@@ -1394,148 +1394,148 @@ pub trait Api: Send + Sync {
     async fn projects_locations_buckets_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogBucket>,
+    ) -> Result<LogBucket, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_buckets_create_async(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogBucket>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_buckets_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Empty, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_buckets_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<LogBucket, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_buckets_links_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<Link>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_buckets_links_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_buckets_links_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Link, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_buckets_links_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListLinksResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_buckets_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListBucketsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_buckets_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogBucket>,
+    ) -> Result<LogBucket, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_buckets_undelete(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UndeleteBucketRequest>,
+    ) -> Result<Empty, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_buckets_update_async(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogBucket>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_buckets_views_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogView>,
+    ) -> Result<LogView, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_buckets_views_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Empty, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_buckets_views_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<LogView, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_buckets_views_get_iam_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetIamPolicyRequest>,
+    ) -> Result<Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_buckets_views_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListViewsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_buckets_views_logs_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListLogsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_buckets_views_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogView>,
+    ) -> Result<LogView, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_buckets_views_set_iam_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SetIamPolicyRequest>,
+    ) -> Result<Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_buckets_views_test_iam_permissions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TestIamPermissionsRequest>,
+    ) -> Result<TestIamPermissionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_get(
@@ -1744,36 +1744,36 @@ pub trait Api: Send + Sync {
     async fn sinks_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogSink>,
+    ) -> Result<LogSink, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn sinks_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Empty, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn sinks_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<LogSink, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn sinks_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListSinksResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn sinks_update(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogSink>,
+    ) -> Result<LogSink, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_cmek_settings(
@@ -1815,7 +1815,7 @@ pub async fn dispatch<A: Api + ?Sized>(
     }
     match op {
         super::op::BILLING_ACCOUNTS_EXCLUSIONS_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogExclusion = decode(&input.body)?;
             encode(
                 api.billing_accounts_exclusions_create(ctx, Request { body, raw: input })
                     .await?,
@@ -1843,7 +1843,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::BILLING_ACCOUNTS_EXCLUSIONS_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogExclusion = decode(&input.body)?;
             encode(
                 api.billing_accounts_exclusions_patch(ctx, Request { body, raw: input })
                     .await?,
@@ -1864,14 +1864,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::BILLING_ACCOUNTS_LOCATIONS_BUCKETS_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogBucket = decode(&input.body)?;
             encode(
                 api.billing_accounts_locations_buckets_create(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::BILLING_ACCOUNTS_LOCATIONS_BUCKETS_CREATE_ASYNC => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogBucket = decode(&input.body)?;
             encode(
                 api.billing_accounts_locations_buckets_create_async(
                     ctx,
@@ -1895,7 +1895,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::BILLING_ACCOUNTS_LOCATIONS_BUCKETS_LINKS_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: Link = decode(&input.body)?;
             encode(
                 api.billing_accounts_locations_buckets_links_create(
                     ctx,
@@ -1939,21 +1939,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::BILLING_ACCOUNTS_LOCATIONS_BUCKETS_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogBucket = decode(&input.body)?;
             encode(
                 api.billing_accounts_locations_buckets_patch(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::BILLING_ACCOUNTS_LOCATIONS_BUCKETS_UNDELETE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UndeleteBucketRequest = decode(&input.body)?;
             encode(
                 api.billing_accounts_locations_buckets_undelete(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::BILLING_ACCOUNTS_LOCATIONS_BUCKETS_UPDATE_ASYNC => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogBucket = decode(&input.body)?;
             encode(
                 api.billing_accounts_locations_buckets_update_async(
                     ctx,
@@ -1963,7 +1963,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::BILLING_ACCOUNTS_LOCATIONS_BUCKETS_VIEWS_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogView = decode(&input.body)?;
             encode(
                 api.billing_accounts_locations_buckets_views_create(
                     ctx,
@@ -2010,7 +2010,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::BILLING_ACCOUNTS_LOCATIONS_BUCKETS_VIEWS_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogView = decode(&input.body)?;
             encode(
                 api.billing_accounts_locations_buckets_views_patch(
                     ctx,
@@ -2034,7 +2034,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::BILLING_ACCOUNTS_LOCATIONS_OPERATIONS_CANCEL => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CancelOperationRequest = decode(&input.body)?;
             encode(
                 api.billing_accounts_locations_operations_cancel(ctx, Request { body, raw: input })
                     .await?,
@@ -2126,7 +2126,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::BILLING_ACCOUNTS_SINKS_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogSink = decode(&input.body)?;
             encode(
                 api.billing_accounts_sinks_create(ctx, Request { body, raw: input })
                     .await?,
@@ -2154,14 +2154,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::BILLING_ACCOUNTS_SINKS_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogSink = decode(&input.body)?;
             encode(
                 api.billing_accounts_sinks_patch(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::BILLING_ACCOUNTS_SINKS_UPDATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogSink = decode(&input.body)?;
             encode(
                 api.billing_accounts_sinks_update(ctx, Request { body, raw: input })
                     .await?,
@@ -2184,7 +2184,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.entries_write(ctx, Request { body, raw: input }).await?)
         }
         super::op::EXCLUSIONS_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogExclusion = decode(&input.body)?;
             encode(
                 api.exclusions_create(ctx, Request { body, raw: input })
                     .await?,
@@ -2212,14 +2212,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::EXCLUSIONS_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogExclusion = decode(&input.body)?;
             encode(
                 api.exclusions_patch(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::FOLDERS_EXCLUSIONS_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogExclusion = decode(&input.body)?;
             encode(
                 api.folders_exclusions_create(ctx, Request { body, raw: input })
                     .await?,
@@ -2247,7 +2247,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::FOLDERS_EXCLUSIONS_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogExclusion = decode(&input.body)?;
             encode(
                 api.folders_exclusions_patch(ctx, Request { body, raw: input })
                     .await?,
@@ -2268,14 +2268,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::FOLDERS_LOCATIONS_BUCKETS_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogBucket = decode(&input.body)?;
             encode(
                 api.folders_locations_buckets_create(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::FOLDERS_LOCATIONS_BUCKETS_CREATE_ASYNC => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogBucket = decode(&input.body)?;
             encode(
                 api.folders_locations_buckets_create_async(ctx, Request { body, raw: input })
                     .await?,
@@ -2296,7 +2296,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::FOLDERS_LOCATIONS_BUCKETS_LINKS_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: Link = decode(&input.body)?;
             encode(
                 api.folders_locations_buckets_links_create(ctx, Request { body, raw: input })
                     .await?,
@@ -2331,28 +2331,28 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::FOLDERS_LOCATIONS_BUCKETS_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogBucket = decode(&input.body)?;
             encode(
                 api.folders_locations_buckets_patch(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::FOLDERS_LOCATIONS_BUCKETS_UNDELETE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UndeleteBucketRequest = decode(&input.body)?;
             encode(
                 api.folders_locations_buckets_undelete(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::FOLDERS_LOCATIONS_BUCKETS_UPDATE_ASYNC => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogBucket = decode(&input.body)?;
             encode(
                 api.folders_locations_buckets_update_async(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::FOLDERS_LOCATIONS_BUCKETS_VIEWS_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogView = decode(&input.body)?;
             encode(
                 api.folders_locations_buckets_views_create(ctx, Request { body, raw: input })
                     .await?,
@@ -2373,7 +2373,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::FOLDERS_LOCATIONS_BUCKETS_VIEWS_GET_IAM_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetIamPolicyRequest = decode(&input.body)?;
             encode(
                 api.folders_locations_buckets_views_get_iam_policy(
                     ctx,
@@ -2397,14 +2397,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::FOLDERS_LOCATIONS_BUCKETS_VIEWS_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogView = decode(&input.body)?;
             encode(
                 api.folders_locations_buckets_views_patch(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::FOLDERS_LOCATIONS_BUCKETS_VIEWS_SET_IAM_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SetIamPolicyRequest = decode(&input.body)?;
             encode(
                 api.folders_locations_buckets_views_set_iam_policy(
                     ctx,
@@ -2414,7 +2414,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::FOLDERS_LOCATIONS_BUCKETS_VIEWS_TEST_IAM_PERMISSIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TestIamPermissionsRequest = decode(&input.body)?;
             encode(
                 api.folders_locations_buckets_views_test_iam_permissions(
                     ctx,
@@ -2473,7 +2473,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::FOLDERS_LOCATIONS_OPERATIONS_CANCEL => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CancelOperationRequest = decode(&input.body)?;
             encode(
                 api.folders_locations_operations_cancel(ctx, Request { body, raw: input })
                     .await?,
@@ -2550,7 +2550,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::FOLDERS_SINKS_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogSink = decode(&input.body)?;
             encode(
                 api.folders_sinks_create(ctx, Request { body, raw: input })
                     .await?,
@@ -2578,14 +2578,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::FOLDERS_SINKS_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogSink = decode(&input.body)?;
             encode(
                 api.folders_sinks_patch(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::FOLDERS_SINKS_UPDATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogSink = decode(&input.body)?;
             encode(
                 api.folders_sinks_update(ctx, Request { body, raw: input })
                     .await?,
@@ -2610,14 +2610,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.get_settings(ctx, Request { body, raw: input }).await?)
         }
         super::op::LOCATIONS_BUCKETS_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogBucket = decode(&input.body)?;
             encode(
                 api.locations_buckets_create(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::LOCATIONS_BUCKETS_CREATE_ASYNC => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogBucket = decode(&input.body)?;
             encode(
                 api.locations_buckets_create_async(ctx, Request { body, raw: input })
                     .await?,
@@ -2638,7 +2638,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LOCATIONS_BUCKETS_LINKS_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: Link = decode(&input.body)?;
             encode(
                 api.locations_buckets_links_create(ctx, Request { body, raw: input })
                     .await?,
@@ -2673,28 +2673,28 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LOCATIONS_BUCKETS_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogBucket = decode(&input.body)?;
             encode(
                 api.locations_buckets_patch(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::LOCATIONS_BUCKETS_UNDELETE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UndeleteBucketRequest = decode(&input.body)?;
             encode(
                 api.locations_buckets_undelete(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::LOCATIONS_BUCKETS_UPDATE_ASYNC => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogBucket = decode(&input.body)?;
             encode(
                 api.locations_buckets_update_async(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::LOCATIONS_BUCKETS_VIEWS_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogView = decode(&input.body)?;
             encode(
                 api.locations_buckets_views_create(ctx, Request { body, raw: input })
                     .await?,
@@ -2715,7 +2715,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LOCATIONS_BUCKETS_VIEWS_GET_IAM_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetIamPolicyRequest = decode(&input.body)?;
             encode(
                 api.locations_buckets_views_get_iam_policy(ctx, Request { body, raw: input })
                     .await?,
@@ -2729,21 +2729,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LOCATIONS_BUCKETS_VIEWS_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogView = decode(&input.body)?;
             encode(
                 api.locations_buckets_views_patch(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::LOCATIONS_BUCKETS_VIEWS_SET_IAM_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SetIamPolicyRequest = decode(&input.body)?;
             encode(
                 api.locations_buckets_views_set_iam_policy(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::LOCATIONS_BUCKETS_VIEWS_TEST_IAM_PERMISSIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TestIamPermissionsRequest = decode(&input.body)?;
             encode(
                 api.locations_buckets_views_test_iam_permissions(ctx, Request { body, raw: input })
                     .await?,
@@ -2761,7 +2761,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LOCATIONS_OPERATIONS_CANCEL => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CancelOperationRequest = decode(&input.body)?;
             encode(
                 api.locations_operations_cancel(ctx, Request { body, raw: input })
                     .await?,
@@ -2797,7 +2797,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ORGANIZATIONS_EXCLUSIONS_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogExclusion = decode(&input.body)?;
             encode(
                 api.organizations_exclusions_create(ctx, Request { body, raw: input })
                     .await?,
@@ -2825,7 +2825,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ORGANIZATIONS_EXCLUSIONS_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogExclusion = decode(&input.body)?;
             encode(
                 api.organizations_exclusions_patch(ctx, Request { body, raw: input })
                     .await?,
@@ -2846,14 +2846,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ORGANIZATIONS_LOCATIONS_BUCKETS_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogBucket = decode(&input.body)?;
             encode(
                 api.organizations_locations_buckets_create(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::ORGANIZATIONS_LOCATIONS_BUCKETS_CREATE_ASYNC => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogBucket = decode(&input.body)?;
             encode(
                 api.organizations_locations_buckets_create_async(ctx, Request { body, raw: input })
                     .await?,
@@ -2874,7 +2874,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ORGANIZATIONS_LOCATIONS_BUCKETS_LINKS_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: Link = decode(&input.body)?;
             encode(
                 api.organizations_locations_buckets_links_create(ctx, Request { body, raw: input })
                     .await?,
@@ -2909,28 +2909,28 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ORGANIZATIONS_LOCATIONS_BUCKETS_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogBucket = decode(&input.body)?;
             encode(
                 api.organizations_locations_buckets_patch(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::ORGANIZATIONS_LOCATIONS_BUCKETS_UNDELETE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UndeleteBucketRequest = decode(&input.body)?;
             encode(
                 api.organizations_locations_buckets_undelete(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::ORGANIZATIONS_LOCATIONS_BUCKETS_UPDATE_ASYNC => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogBucket = decode(&input.body)?;
             encode(
                 api.organizations_locations_buckets_update_async(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::ORGANIZATIONS_LOCATIONS_BUCKETS_VIEWS_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogView = decode(&input.body)?;
             encode(
                 api.organizations_locations_buckets_views_create(ctx, Request { body, raw: input })
                     .await?,
@@ -2951,7 +2951,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ORGANIZATIONS_LOCATIONS_BUCKETS_VIEWS_GET_IAM_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetIamPolicyRequest = decode(&input.body)?;
             encode(
                 api.organizations_locations_buckets_views_get_iam_policy(
                     ctx,
@@ -2978,14 +2978,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ORGANIZATIONS_LOCATIONS_BUCKETS_VIEWS_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogView = decode(&input.body)?;
             encode(
                 api.organizations_locations_buckets_views_patch(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::ORGANIZATIONS_LOCATIONS_BUCKETS_VIEWS_SET_IAM_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SetIamPolicyRequest = decode(&input.body)?;
             encode(
                 api.organizations_locations_buckets_views_set_iam_policy(
                     ctx,
@@ -2995,7 +2995,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ORGANIZATIONS_LOCATIONS_BUCKETS_VIEWS_TEST_IAM_PERMISSIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TestIamPermissionsRequest = decode(&input.body)?;
             encode(
                 api.organizations_locations_buckets_views_test_iam_permissions(
                     ctx,
@@ -3054,7 +3054,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ORGANIZATIONS_LOCATIONS_OPERATIONS_CANCEL => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CancelOperationRequest = decode(&input.body)?;
             encode(
                 api.organizations_locations_operations_cancel(ctx, Request { body, raw: input })
                     .await?,
@@ -3131,7 +3131,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ORGANIZATIONS_SINKS_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogSink = decode(&input.body)?;
             encode(
                 api.organizations_sinks_create(ctx, Request { body, raw: input })
                     .await?,
@@ -3159,14 +3159,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ORGANIZATIONS_SINKS_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogSink = decode(&input.body)?;
             encode(
                 api.organizations_sinks_patch(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::ORGANIZATIONS_SINKS_UPDATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogSink = decode(&input.body)?;
             encode(
                 api.organizations_sinks_update(ctx, Request { body, raw: input })
                     .await?,
@@ -3187,7 +3187,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_EXCLUSIONS_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogExclusion = decode(&input.body)?;
             encode(
                 api.projects_exclusions_create(ctx, Request { body, raw: input })
                     .await?,
@@ -3215,7 +3215,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_EXCLUSIONS_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogExclusion = decode(&input.body)?;
             encode(
                 api.projects_exclusions_patch(ctx, Request { body, raw: input })
                     .await?,
@@ -3236,14 +3236,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_LOCATIONS_BUCKETS_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogBucket = decode(&input.body)?;
             encode(
                 api.projects_locations_buckets_create(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PROJECTS_LOCATIONS_BUCKETS_CREATE_ASYNC => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogBucket = decode(&input.body)?;
             encode(
                 api.projects_locations_buckets_create_async(ctx, Request { body, raw: input })
                     .await?,
@@ -3264,7 +3264,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_LOCATIONS_BUCKETS_LINKS_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: Link = decode(&input.body)?;
             encode(
                 api.projects_locations_buckets_links_create(ctx, Request { body, raw: input })
                     .await?,
@@ -3299,28 +3299,28 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_LOCATIONS_BUCKETS_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogBucket = decode(&input.body)?;
             encode(
                 api.projects_locations_buckets_patch(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PROJECTS_LOCATIONS_BUCKETS_UNDELETE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UndeleteBucketRequest = decode(&input.body)?;
             encode(
                 api.projects_locations_buckets_undelete(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PROJECTS_LOCATIONS_BUCKETS_UPDATE_ASYNC => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogBucket = decode(&input.body)?;
             encode(
                 api.projects_locations_buckets_update_async(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PROJECTS_LOCATIONS_BUCKETS_VIEWS_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogView = decode(&input.body)?;
             encode(
                 api.projects_locations_buckets_views_create(ctx, Request { body, raw: input })
                     .await?,
@@ -3341,7 +3341,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_LOCATIONS_BUCKETS_VIEWS_GET_IAM_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetIamPolicyRequest = decode(&input.body)?;
             encode(
                 api.projects_locations_buckets_views_get_iam_policy(
                     ctx,
@@ -3365,14 +3365,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_LOCATIONS_BUCKETS_VIEWS_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogView = decode(&input.body)?;
             encode(
                 api.projects_locations_buckets_views_patch(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PROJECTS_LOCATIONS_BUCKETS_VIEWS_SET_IAM_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SetIamPolicyRequest = decode(&input.body)?;
             encode(
                 api.projects_locations_buckets_views_set_iam_policy(
                     ctx,
@@ -3382,7 +3382,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_LOCATIONS_BUCKETS_VIEWS_TEST_IAM_PERMISSIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TestIamPermissionsRequest = decode(&input.body)?;
             encode(
                 api.projects_locations_buckets_views_test_iam_permissions(
                     ctx,
@@ -3595,7 +3595,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::SINKS_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogSink = decode(&input.body)?;
             encode(api.sinks_create(ctx, Request { body, raw: input }).await?)
         }
         super::op::SINKS_DELETE => {
@@ -3611,7 +3611,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.sinks_list(ctx, Request { body, raw: input }).await?)
         }
         super::op::SINKS_UPDATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogSink = decode(&input.body)?;
             encode(api.sinks_update(ctx, Request { body, raw: input }).await?)
         }
         super::op::UPDATE_CMEK_SETTINGS => {

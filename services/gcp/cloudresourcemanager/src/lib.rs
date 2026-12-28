@@ -3,7 +3,10 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod hierarchy;
+
 use mcle_cloud_gcp::iam;
+use mcle_engine_crud::CrudEngine;
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
     ServiceFacade, ServiceManifest,
@@ -14,10 +17,14 @@ use std::sync::Arc;
 /// Projects exist implicitly: any project id is ACTIVE, with a stable 12-digit number.
 pub struct ResourceManager {
     host: Host,
+    engine: CrudEngine,
 }
 
 pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
-    Arc::new(ResourceManager { host: host.clone() })
+    Arc::new(ResourceManager {
+        host: host.clone(),
+        engine: CrudEngine::new(host),
+    })
 }
 
 #[async_trait::async_trait]
@@ -41,6 +48,9 @@ impl ServiceFacade for ResourceManager {
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
+        if !meta.name.contains("projects.") {
+            return self.hierarchy(ctx, meta.name, &input);
+        }
         let id = input
             .param("projectId")
             .or(input.param("resource"))

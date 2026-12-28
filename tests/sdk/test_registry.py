@@ -3,6 +3,7 @@
 # verifies(L2): gcp/artifactregistry: projects.locations.repositories.dockerImages.list, projects.locations.repositories.dockerImages.get, projects.locations.repositories.packages.list, projects.locations.repositories.packages.get, projects.locations.repositories.packages.delete
 # verifies(L2): gcp/artifactregistry: projects.locations.repositories.packages.versions.list, projects.locations.repositories.packages.versions.get, projects.locations.repositories.packages.versions.delete
 # verifies(L2): gcp/artifactregistry: projects.locations.repositories.packages.tags.list, projects.locations.repositories.packages.tags.get, projects.locations.repositories.packages.tags.create, projects.locations.repositories.packages.tags.patch, projects.locations.repositories.packages.tags.delete
+# verifies(L2): gcp/artifactregistry: projects.locations.repositories.packages.patch, projects.locations.repositories.packages.versions.patch, projects.locations.repositories.packages.versions.batchDelete
 # verifies(L2): oci/artifacts: CreateContainerRepository, GetContainerRepository, ListContainerRepositories, DeleteContainerRepository
 # verifies(L2): oci/artifacts: ListContainerImages, GetContainerImage, DeleteContainerImage, RemoveContainerVersion
 # verifies(L2): ibm/containerregistry: list_images, list_image_digests, tag_image, delete_image, inspect_image, get_image_manifest, delete_image_tag
@@ -237,9 +238,20 @@ def test_artifact_registry_docker_images(mcle, registry, tmp_path):
     assert c.get_tag(name=f"{pkg}/tags/stable").version == versions[0].name
     c.update_tag(tag=ar.Tag(name=f"{pkg}/tags/stable", version=versions[0].name), update_mask={"paths": ["version"]})
     c.delete_tag(name=f"{pkg}/tags/stable")
+    notes = {"paths": ["annotations"]}
+    c.update_package(package={"name": pkg, "annotations": {"team": "a"}}, update_mask=notes)
+    c.update_version(version={"name": versions[0].name, "annotations": {"sbom": "s"}}, update_mask=notes)
+    assert dict(c.get_package(name=pkg).annotations) == {"team": "a"}
+    assert dict(c.get_version(name=versions[0].name).annotations) == {"sbom": "s"}
+    with pytest.raises(ex.NotFound):
+        c.batch_delete_versions(parent=pkg, names=[f"{pkg}/versions/sha256:0"]).result()
+    c.batch_delete_versions(request={"parent": pkg, "names": [versions[0].name], "validate_only": True}).result()
     with pytest.raises(ex.Conflict):
         c.delete_version(name=versions[0].name).result()
     c.delete_version(request=ar.DeleteVersionRequest(name=versions[0].name, force=True)).result()
+    assert list(c.list_versions(parent=pkg)) == []
+    push(registry, "p1/images/web/api", "v2", {"d.txt": b"four"}, tmp_path)
+    c.batch_delete_versions(parent=pkg, names=[v.name for v in c.list_versions(parent=pkg)]).result()
     assert list(c.list_versions(parent=pkg)) == []
     c.delete_package(name=f"{repo.name}/packages/worker").result()
     with pytest.raises(ex.NotFound):

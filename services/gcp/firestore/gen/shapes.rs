@@ -371,6 +371,23 @@ pub struct Function {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct GoogleFirestoreAdminV1BackupSchedule {
+    #[serde(rename = "createTime", skip_serializing_if = "Option::is_none")]
+    pub create_time: Option<String>,
+    #[serde(rename = "dailyRecurrence", skip_serializing_if = "Option::is_none")]
+    pub daily_recurrence: Option<Box<GoogleFirestoreAdminV1DailyRecurrence>>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "retention", skip_serializing_if = "Option::is_none")]
+    pub retention: Option<String>,
+    #[serde(rename = "updateTime", skip_serializing_if = "Option::is_none")]
+    pub update_time: Option<String>,
+    #[serde(rename = "weeklyRecurrence", skip_serializing_if = "Option::is_none")]
+    pub weekly_recurrence: Option<Box<GoogleFirestoreAdminV1WeeklyRecurrence>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct GoogleFirestoreAdminV1BackupSource {
     #[serde(rename = "backup", skip_serializing_if = "Option::is_none")]
     pub backup: Option<String>,
@@ -384,6 +401,10 @@ pub struct GoogleFirestoreAdminV1CmekConfig {
     #[serde(rename = "kmsKeyName", skip_serializing_if = "Option::is_none")]
     pub kms_key_name: Option<String>,
 }
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GoogleFirestoreAdminV1DailyRecurrence {}
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -532,6 +553,13 @@ pub struct GoogleFirestoreAdminV1IndexField {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct GoogleFirestoreAdminV1ListBackupSchedulesResponse {
+    #[serde(rename = "backupSchedules", skip_serializing_if = "Option::is_none")]
+    pub backup_schedules: Option<Vec<GoogleFirestoreAdminV1BackupSchedule>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct GoogleFirestoreAdminV1ListDatabasesResponse {
     #[serde(rename = "databases", skip_serializing_if = "Option::is_none")]
     pub databases: Option<Vec<GoogleFirestoreAdminV1Database>>,
@@ -633,6 +661,13 @@ pub struct GoogleFirestoreAdminV1VectorConfig {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct GoogleFirestoreAdminV1WeeklyRecurrence {
+    #[serde(rename = "day", skip_serializing_if = "Option::is_none")]
+    pub day: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct GoogleLongrunningOperation {
     #[serde(rename = "done", skip_serializing_if = "Option::is_none")]
     pub done: Option<bool>,
@@ -728,6 +763,32 @@ pub struct Order {
     pub direction: Option<String>,
     #[serde(rename = "field", skip_serializing_if = "Option::is_none")]
     pub field: Option<Box<FieldReference>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PartitionQueryRequest {
+    #[serde(rename = "pageSize", skip_serializing_if = "Option::is_none")]
+    pub page_size: Option<i64>,
+    #[serde(rename = "pageToken", skip_serializing_if = "Option::is_none")]
+    pub page_token: Option<String>,
+    #[serde(rename = "partitionCount", skip_serializing_if = "Option::is_none")]
+    pub partition_count: Option<String>,
+    #[serde(rename = "readTime", skip_serializing_if = "Option::is_none")]
+    pub read_time: Option<String>,
+    #[serde(rename = "requestOptions", skip_serializing_if = "Option::is_none")]
+    pub request_options: Option<Box<RequestOptions>>,
+    #[serde(rename = "structuredQuery", skip_serializing_if = "Option::is_none")]
+    pub structured_query: Option<Box<StructuredQuery>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PartitionQueryResponse {
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+    #[serde(rename = "partitions", skip_serializing_if = "Option::is_none")]
+    pub partitions: Option<Vec<Cursor>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

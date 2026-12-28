@@ -110,6 +110,25 @@ pub struct Address {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct AddressAggregatedList {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "items", skip_serializing_if = "Option::is_none")]
+    pub items: Option<std::collections::BTreeMap<String, AddressesScopedList>>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+    #[serde(rename = "selfLink", skip_serializing_if = "Option::is_none")]
+    pub self_link: Option<String>,
+    #[serde(rename = "unreachables", skip_serializing_if = "Option::is_none")]
+    pub unreachables: Option<Vec<String>>,
+    #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
+    pub warning: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct AddressList {
     #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
@@ -121,6 +140,15 @@ pub struct AddressList {
     pub next_page_token: Option<String>,
     #[serde(rename = "selfLink", skip_serializing_if = "Option::is_none")]
     pub self_link: Option<String>,
+    #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
+    pub warning: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AddressesScopedList {
+    #[serde(rename = "addresses", skip_serializing_if = "Option::is_none")]
+    pub addresses: Option<Vec<Address>>,
     #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
     pub warning: Option<serde_json::Value>,
 }
@@ -267,6 +295,24 @@ pub struct AttachedDiskInitializeParams {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct AuditConfig {
+    #[serde(rename = "auditLogConfigs", skip_serializing_if = "Option::is_none")]
+    pub audit_log_configs: Option<Vec<AuditLogConfig>>,
+    #[serde(rename = "service", skip_serializing_if = "Option::is_none")]
+    pub service: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AuditLogConfig {
+    #[serde(rename = "exemptedMembers", skip_serializing_if = "Option::is_none")]
+    pub exempted_members: Option<Vec<String>>,
+    #[serde(rename = "logType", skip_serializing_if = "Option::is_none")]
+    pub log_type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Autoscaler {
     #[serde(rename = "autoscalingPolicy", skip_serializing_if = "Option::is_none")]
     pub autoscaling_policy: Option<Box<AutoscalingPolicy>>,
@@ -303,6 +349,25 @@ pub struct Autoscaler {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct AutoscalerAggregatedList {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "items", skip_serializing_if = "Option::is_none")]
+    pub items: Option<std::collections::BTreeMap<String, AutoscalersScopedList>>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+    #[serde(rename = "selfLink", skip_serializing_if = "Option::is_none")]
+    pub self_link: Option<String>,
+    #[serde(rename = "unreachables", skip_serializing_if = "Option::is_none")]
+    pub unreachables: Option<Vec<String>>,
+    #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
+    pub warning: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct AutoscalerList {
     #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
@@ -325,6 +390,15 @@ pub struct AutoscalerStatusDetails {
     pub message: Option<String>,
     #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
     pub r#type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AutoscalersScopedList {
+    #[serde(rename = "autoscalers", skip_serializing_if = "Option::is_none")]
+    pub autoscalers: Option<Vec<Autoscaler>>,
+    #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
+    pub warning: Option<serde_json::Value>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -651,6 +725,25 @@ pub struct BackendService {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct BackendServiceAggregatedList {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "items", skip_serializing_if = "Option::is_none")]
+    pub items: Option<std::collections::BTreeMap<String, BackendServicesScopedList>>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+    #[serde(rename = "selfLink", skip_serializing_if = "Option::is_none")]
+    pub self_link: Option<String>,
+    #[serde(rename = "unreachables", skip_serializing_if = "Option::is_none")]
+    pub unreachables: Option<Vec<String>>,
+    #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
+    pub warning: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct BackendServiceCdnPolicy {
     #[serde(
         rename = "bypassCacheOnRequestHeaders",
@@ -772,6 +865,17 @@ pub struct BackendServiceFailoverPolicy {
     pub drop_traffic_if_unhealthy: Option<bool>,
     #[serde(rename = "failoverRatio", skip_serializing_if = "Option::is_none")]
     pub failover_ratio: Option<f64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BackendServiceGroupHealth {
+    #[serde(rename = "annotations", skip_serializing_if = "Option::is_none")]
+    pub annotations: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "healthStatus", skip_serializing_if = "Option::is_none")]
+    pub health_status: Option<Vec<HealthStatus>>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -968,6 +1072,15 @@ pub struct BackendServiceUsedBy {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct BackendServicesScopedList {
+    #[serde(rename = "backendServices", skip_serializing_if = "Option::is_none")]
+    pub backend_services: Option<Vec<BackendService>>,
+    #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
+    pub warning: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct BfdPacket {
     #[serde(
         rename = "authenticationPresent",
@@ -1063,6 +1176,17 @@ pub struct BfdStatusPacketCounts {
     pub num_rx_successful: Option<i64>,
     #[serde(rename = "numTx", skip_serializing_if = "Option::is_none")]
     pub num_tx: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Binding {
+    #[serde(rename = "condition", skip_serializing_if = "Option::is_none")]
+    pub condition: Option<Box<Expr>>,
+    #[serde(rename = "members", skip_serializing_if = "Option::is_none")]
+    pub members: Option<Vec<String>>,
+    #[serde(rename = "role", skip_serializing_if = "Option::is_none")]
+    pub role: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1550,6 +1674,25 @@ pub struct Disk {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DiskAggregatedList {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "items", skip_serializing_if = "Option::is_none")]
+    pub items: Option<std::collections::BTreeMap<String, DisksScopedList>>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+    #[serde(rename = "selfLink", skip_serializing_if = "Option::is_none")]
+    pub self_link: Option<String>,
+    #[serde(rename = "unreachables", skip_serializing_if = "Option::is_none")]
+    pub unreachables: Option<Vec<String>>,
+    #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
+    pub warning: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DiskAsyncReplication {
     #[serde(
         rename = "consistencyGroupPolicy",
@@ -1646,6 +1789,15 @@ pub struct DisksResizeRequest {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DisksScopedList {
+    #[serde(rename = "disks", skip_serializing_if = "Option::is_none")]
+    pub disks: Option<Vec<Disk>>,
+    #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
+    pub warning: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DisplayDevice {
     #[serde(rename = "enableDisplay", skip_serializing_if = "Option::is_none")]
     pub enable_display: Option<bool>,
@@ -1681,6 +1833,19 @@ pub struct Duration {
 pub struct DynamicCompressionPolicy {
     #[serde(rename = "compressionMode", skip_serializing_if = "Option::is_none")]
     pub compression_mode: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Expr {
+    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "expression", skip_serializing_if = "Option::is_none")]
+    pub expression: Option<String>,
+    #[serde(rename = "location", skip_serializing_if = "Option::is_none")]
+    pub location: Option<String>,
+    #[serde(rename = "title", skip_serializing_if = "Option::is_none")]
+    pub title: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1910,6 +2075,25 @@ pub struct ForwardingRule {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ForwardingRuleAggregatedList {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "items", skip_serializing_if = "Option::is_none")]
+    pub items: Option<std::collections::BTreeMap<String, ForwardingRulesScopedList>>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+    #[serde(rename = "selfLink", skip_serializing_if = "Option::is_none")]
+    pub self_link: Option<String>,
+    #[serde(rename = "unreachables", skip_serializing_if = "Option::is_none")]
+    pub unreachables: Option<Vec<String>>,
+    #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
+    pub warning: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ForwardingRuleAttachedExtension {
     #[serde(rename = "reference", skip_serializing_if = "Option::is_none")]
     pub reference: Option<String>,
@@ -1944,6 +2128,15 @@ pub struct ForwardingRuleServiceDirectoryRegistration {
         skip_serializing_if = "Option::is_none"
     )]
     pub service_directory_region: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ForwardingRulesScopedList {
+    #[serde(rename = "forwardingRules", skip_serializing_if = "Option::is_none")]
+    pub forwarding_rules: Option<Vec<ForwardingRule>>,
+    #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
+    pub warning: Option<serde_json::Value>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -2024,6 +2217,17 @@ pub struct GlobalSetLabelsRequest {
     pub label_fingerprint: Option<String>,
     #[serde(rename = "labels", skip_serializing_if = "Option::is_none")]
     pub labels: Option<std::collections::BTreeMap<String, String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GlobalSetPolicyRequest {
+    #[serde(rename = "bindings", skip_serializing_if = "Option::is_none")]
+    pub bindings: Option<Vec<Binding>>,
+    #[serde(rename = "etag", skip_serializing_if = "Option::is_none")]
+    pub etag: Option<String>,
+    #[serde(rename = "policy", skip_serializing_if = "Option::is_none")]
+    pub policy: Option<Box<Policy>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -2159,6 +2363,61 @@ pub struct HealthCheckList {
 pub struct HealthCheckLogConfig {
     #[serde(rename = "enable", skip_serializing_if = "Option::is_none")]
     pub enable: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct HealthChecksAggregatedList {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "items", skip_serializing_if = "Option::is_none")]
+    pub items: Option<std::collections::BTreeMap<String, HealthChecksScopedList>>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+    #[serde(rename = "selfLink", skip_serializing_if = "Option::is_none")]
+    pub self_link: Option<String>,
+    #[serde(rename = "unreachables", skip_serializing_if = "Option::is_none")]
+    pub unreachables: Option<Vec<String>>,
+    #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
+    pub warning: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct HealthChecksScopedList {
+    #[serde(rename = "healthChecks", skip_serializing_if = "Option::is_none")]
+    pub health_checks: Option<Vec<HealthCheck>>,
+    #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
+    pub warning: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct HealthStatus {
+    #[serde(rename = "annotations", skip_serializing_if = "Option::is_none")]
+    pub annotations: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "forwardingRule", skip_serializing_if = "Option::is_none")]
+    pub forwarding_rule: Option<String>,
+    #[serde(rename = "forwardingRuleIp", skip_serializing_if = "Option::is_none")]
+    pub forwarding_rule_ip: Option<String>,
+    #[serde(rename = "healthState", skip_serializing_if = "Option::is_none")]
+    pub health_state: Option<String>,
+    #[serde(rename = "instance", skip_serializing_if = "Option::is_none")]
+    pub instance: Option<String>,
+    #[serde(rename = "ipAddress", skip_serializing_if = "Option::is_none")]
+    pub ip_address: Option<String>,
+    #[serde(rename = "ipv6Address", skip_serializing_if = "Option::is_none")]
+    pub ipv6_address: Option<String>,
+    #[serde(rename = "ipv6HealthState", skip_serializing_if = "Option::is_none")]
+    pub ipv6_health_state: Option<String>,
+    #[serde(rename = "port", skip_serializing_if = "Option::is_none")]
+    pub port: Option<i64>,
+    #[serde(rename = "weight", skip_serializing_if = "Option::is_none")]
+    pub weight: Option<String>,
+    #[serde(rename = "weightError", skip_serializing_if = "Option::is_none")]
+    pub weight_error: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -2672,6 +2931,25 @@ pub struct Instance {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct InstanceAggregatedList {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "items", skip_serializing_if = "Option::is_none")]
+    pub items: Option<std::collections::BTreeMap<String, InstancesScopedList>>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+    #[serde(rename = "selfLink", skip_serializing_if = "Option::is_none")]
+    pub self_link: Option<String>,
+    #[serde(rename = "unreachables", skip_serializing_if = "Option::is_none")]
+    pub unreachables: Option<Vec<String>>,
+    #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
+    pub warning: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct InstanceGroup {
     #[serde(rename = "creationTimestamp", skip_serializing_if = "Option::is_none")]
     pub creation_timestamp: Option<String>,
@@ -2699,6 +2977,25 @@ pub struct InstanceGroup {
     pub subnetwork: Option<String>,
     #[serde(rename = "zone", skip_serializing_if = "Option::is_none")]
     pub zone: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceGroupAggregatedList {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "items", skip_serializing_if = "Option::is_none")]
+    pub items: Option<std::collections::BTreeMap<String, InstanceGroupsScopedList>>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+    #[serde(rename = "selfLink", skip_serializing_if = "Option::is_none")]
+    pub self_link: Option<String>,
+    #[serde(rename = "unreachables", skip_serializing_if = "Option::is_none")]
+    pub unreachables: Option<Vec<String>>,
+    #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
+    pub warning: Option<serde_json::Value>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -2836,6 +3133,25 @@ pub struct InstanceGroupManagerActionsSummary {
     pub suspending: Option<i64>,
     #[serde(rename = "verifying", skip_serializing_if = "Option::is_none")]
     pub verifying: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceGroupManagerAggregatedList {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "items", skip_serializing_if = "Option::is_none")]
+    pub items: Option<std::collections::BTreeMap<String, InstanceGroupManagersScopedList>>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+    #[serde(rename = "selfLink", skip_serializing_if = "Option::is_none")]
+    pub self_link: Option<String>,
+    #[serde(rename = "unreachables", skip_serializing_if = "Option::is_none")]
+    pub unreachables: Option<Vec<String>>,
+    #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
+    pub warning: Option<serde_json::Value>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -3122,6 +3438,47 @@ pub struct InstanceGroupManagerVersion {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct InstanceGroupManagersListErrorsResponse {
+    #[serde(rename = "items", skip_serializing_if = "Option::is_none")]
+    pub items: Option<Vec<InstanceManagedByIgmError>>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceGroupManagersListManagedInstancesResponse {
+    #[serde(rename = "managedInstances", skip_serializing_if = "Option::is_none")]
+    pub managed_instances: Option<Vec<ManagedInstance>>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceGroupManagersListPerInstanceConfigsResp {
+    #[serde(rename = "items", skip_serializing_if = "Option::is_none")]
+    pub items: Option<Vec<PerInstanceConfig>>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+    #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
+    pub warning: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceGroupManagersScopedList {
+    #[serde(
+        rename = "instanceGroupManagers",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub instance_group_managers: Option<Vec<InstanceGroupManager>>,
+    #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
+    pub warning: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct InstanceGroupManagersSetInstanceTemplateRequest {
     #[serde(rename = "instanceTemplate", skip_serializing_if = "Option::is_none")]
     pub instance_template: Option<String>,
@@ -3167,6 +3524,15 @@ pub struct InstanceGroupsRemoveInstancesRequest {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct InstanceGroupsScopedList {
+    #[serde(rename = "instanceGroups", skip_serializing_if = "Option::is_none")]
+    pub instance_groups: Option<Vec<InstanceGroup>>,
+    #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
+    pub warning: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct InstanceGroupsSetNamedPortsRequest {
     #[serde(rename = "fingerprint", skip_serializing_if = "Option::is_none")]
     pub fingerprint: Option<String>,
@@ -3189,6 +3555,40 @@ pub struct InstanceList {
     pub self_link: Option<String>,
     #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
     pub warning: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceManagedByIgmError {
+    #[serde(rename = "error", skip_serializing_if = "Option::is_none")]
+    pub error: Option<Box<InstanceManagedByIgmErrorManagedInstanceError>>,
+    #[serde(
+        rename = "instanceActionDetails",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub instance_action_details: Option<Box<InstanceManagedByIgmErrorInstanceActionDetails>>,
+    #[serde(rename = "timestamp", skip_serializing_if = "Option::is_none")]
+    pub timestamp: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceManagedByIgmErrorInstanceActionDetails {
+    #[serde(rename = "action", skip_serializing_if = "Option::is_none")]
+    pub action: Option<String>,
+    #[serde(rename = "instance", skip_serializing_if = "Option::is_none")]
+    pub instance: Option<String>,
+    #[serde(rename = "version", skip_serializing_if = "Option::is_none")]
+    pub version: Option<Box<ManagedInstanceVersion>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceManagedByIgmErrorManagedInstanceError {
+    #[serde(rename = "code", skip_serializing_if = "Option::is_none")]
+    pub code: Option<String>,
+    #[serde(rename = "message", skip_serializing_if = "Option::is_none")]
+    pub message: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -3335,6 +3735,23 @@ pub struct InstanceTemplate {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct InstanceTemplateAggregatedList {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "items", skip_serializing_if = "Option::is_none")]
+    pub items: Option<std::collections::BTreeMap<String, InstanceTemplatesScopedList>>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+    #[serde(rename = "selfLink", skip_serializing_if = "Option::is_none")]
+    pub self_link: Option<String>,
+    #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
+    pub warning: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct InstanceTemplateList {
     #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
@@ -3346,6 +3763,15 @@ pub struct InstanceTemplateList {
     pub next_page_token: Option<String>,
     #[serde(rename = "selfLink", skip_serializing_if = "Option::is_none")]
     pub self_link: Option<String>,
+    #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
+    pub warning: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceTemplatesScopedList {
+    #[serde(rename = "instanceTemplates", skip_serializing_if = "Option::is_none")]
+    pub instance_templates: Option<Vec<InstanceTemplate>>,
     #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
     pub warning: Option<serde_json::Value>,
 }
@@ -3366,6 +3792,15 @@ pub struct InstanceWithNamedPorts {
 pub struct InstancesBulkInsertOperationMetadata {
     #[serde(rename = "perLocationStatus", skip_serializing_if = "Option::is_none")]
     pub per_location_status: Option<std::collections::BTreeMap<String, BulkInsertOperationStatus>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstancesScopedList {
+    #[serde(rename = "instances", skip_serializing_if = "Option::is_none")]
+    pub instances: Option<Vec<Instance>>,
+    #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
+    pub warning: Option<serde_json::Value>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -3436,6 +3871,112 @@ pub struct MachineType {
     pub self_link: Option<String>,
     #[serde(rename = "zone", skip_serializing_if = "Option::is_none")]
     pub zone: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ManagedInstance {
+    #[serde(rename = "currentAction", skip_serializing_if = "Option::is_none")]
+    pub current_action: Option<String>,
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "instance", skip_serializing_if = "Option::is_none")]
+    pub instance: Option<String>,
+    #[serde(rename = "instanceHealth", skip_serializing_if = "Option::is_none")]
+    pub instance_health: Option<Vec<ManagedInstanceInstanceHealth>>,
+    #[serde(rename = "instanceStatus", skip_serializing_if = "Option::is_none")]
+    pub instance_status: Option<String>,
+    #[serde(rename = "lastAttempt", skip_serializing_if = "Option::is_none")]
+    pub last_attempt: Option<Box<ManagedInstanceLastAttempt>>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(
+        rename = "preservedStateFromConfig",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub preserved_state_from_config: Option<Box<PreservedState>>,
+    #[serde(
+        rename = "preservedStateFromPolicy",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub preserved_state_from_policy: Option<Box<PreservedState>>,
+    #[serde(
+        rename = "propertiesFromFlexibilityPolicy",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub properties_from_flexibility_policy:
+        Option<Box<ManagedInstancePropertiesFromFlexibilityPolicy>>,
+    #[serde(rename = "scheduling", skip_serializing_if = "Option::is_none")]
+    pub scheduling: Option<Box<ManagedInstanceScheduling>>,
+    #[serde(rename = "shutdownDetails", skip_serializing_if = "Option::is_none")]
+    pub shutdown_details: Option<Box<ManagedInstanceShutdownDetails>>,
+    #[serde(rename = "targetStatus", skip_serializing_if = "Option::is_none")]
+    pub target_status: Option<String>,
+    #[serde(rename = "version", skip_serializing_if = "Option::is_none")]
+    pub version: Option<Box<ManagedInstanceVersion>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ManagedInstanceInstanceHealth {
+    #[serde(
+        rename = "detailedHealthState",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub detailed_health_state: Option<String>,
+    #[serde(rename = "healthCheck", skip_serializing_if = "Option::is_none")]
+    pub health_check: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ManagedInstanceLastAttempt {
+    #[serde(rename = "errors", skip_serializing_if = "Option::is_none")]
+    pub errors: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ManagedInstancePropertiesFromFlexibilityPolicy {
+    #[serde(rename = "disks", skip_serializing_if = "Option::is_none")]
+    pub disks: Option<Vec<AttachedDisk>>,
+    #[serde(rename = "machineType", skip_serializing_if = "Option::is_none")]
+    pub machine_type: Option<String>,
+    #[serde(rename = "minCpuPlatform", skip_serializing_if = "Option::is_none")]
+    pub min_cpu_platform: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ManagedInstanceScheduling {
+    #[serde(
+        rename = "gracefulShutdownTimestamp",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub graceful_shutdown_timestamp: Option<String>,
+    #[serde(
+        rename = "terminationTimestamp",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub termination_timestamp: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ManagedInstanceShutdownDetails {
+    #[serde(rename = "maxDuration", skip_serializing_if = "Option::is_none")]
+    pub max_duration: Option<Box<Duration>>,
+    #[serde(rename = "requestTimestamp", skip_serializing_if = "Option::is_none")]
+    pub request_timestamp: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ManagedInstanceVersion {
+    #[serde(rename = "instanceTemplate", skip_serializing_if = "Option::is_none")]
+    pub instance_template: Option<String>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -3933,6 +4474,19 @@ pub struct PathRule {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct PerInstanceConfig {
+    #[serde(rename = "fingerprint", skip_serializing_if = "Option::is_none")]
+    pub fingerprint: Option<String>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "preservedState", skip_serializing_if = "Option::is_none")]
+    pub preserved_state: Option<Box<PreservedState>>,
+    #[serde(rename = "status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct PeriodicPartialMaintenanceSchedule {
     #[serde(rename = "subType", skip_serializing_if = "Option::is_none")]
     pub sub_type: Option<String>,
@@ -3944,6 +4498,61 @@ pub struct PeriodicPartialMaintenanceSchedule {
     pub window_end_time: Option<Box<DateTime>>,
     #[serde(rename = "windowStartTime", skip_serializing_if = "Option::is_none")]
     pub window_start_time: Option<Box<DateTime>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Policy {
+    #[serde(rename = "auditConfigs", skip_serializing_if = "Option::is_none")]
+    pub audit_configs: Option<Vec<AuditConfig>>,
+    #[serde(rename = "bindings", skip_serializing_if = "Option::is_none")]
+    pub bindings: Option<Vec<Binding>>,
+    #[serde(rename = "etag", skip_serializing_if = "Option::is_none")]
+    pub etag: Option<String>,
+    #[serde(rename = "version", skip_serializing_if = "Option::is_none")]
+    pub version: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PreservedState {
+    #[serde(rename = "disks", skip_serializing_if = "Option::is_none")]
+    pub disks: Option<std::collections::BTreeMap<String, PreservedStatePreservedDisk>>,
+    #[serde(rename = "externalIPs", skip_serializing_if = "Option::is_none")]
+    pub external_i_ps: Option<std::collections::BTreeMap<String, PreservedStatePreservedNetworkIp>>,
+    #[serde(rename = "internalIPs", skip_serializing_if = "Option::is_none")]
+    pub internal_i_ps: Option<std::collections::BTreeMap<String, PreservedStatePreservedNetworkIp>>,
+    #[serde(rename = "metadata", skip_serializing_if = "Option::is_none")]
+    pub metadata: Option<std::collections::BTreeMap<String, String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PreservedStatePreservedDisk {
+    #[serde(rename = "autoDelete", skip_serializing_if = "Option::is_none")]
+    pub auto_delete: Option<String>,
+    #[serde(rename = "mode", skip_serializing_if = "Option::is_none")]
+    pub mode: Option<String>,
+    #[serde(rename = "source", skip_serializing_if = "Option::is_none")]
+    pub source: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PreservedStatePreservedNetworkIp {
+    #[serde(rename = "autoDelete", skip_serializing_if = "Option::is_none")]
+    pub auto_delete: Option<String>,
+    #[serde(rename = "ipAddress", skip_serializing_if = "Option::is_none")]
+    pub ip_address: Option<Box<PreservedStatePreservedNetworkIpIpAddress>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PreservedStatePreservedNetworkIpIpAddress {
+    #[serde(rename = "address", skip_serializing_if = "Option::is_none")]
+    pub address: Option<String>,
+    #[serde(rename = "literal", skip_serializing_if = "Option::is_none")]
+    pub literal: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -4043,11 +4652,75 @@ pub struct Region {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct RegionInstanceGroupManagerList {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "items", skip_serializing_if = "Option::is_none")]
+    pub items: Option<Vec<InstanceGroupManager>>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+    #[serde(rename = "selfLink", skip_serializing_if = "Option::is_none")]
+    pub self_link: Option<String>,
+    #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
+    pub warning: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RegionInstanceGroupManagersListErrorsResponse {
+    #[serde(rename = "items", skip_serializing_if = "Option::is_none")]
+    pub items: Option<Vec<InstanceManagedByIgmError>>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RegionInstanceGroupManagersListInstanceConfigsResp {
+    #[serde(rename = "items", skip_serializing_if = "Option::is_none")]
+    pub items: Option<Vec<PerInstanceConfig>>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+    #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
+    pub warning: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RegionInstanceGroupManagersListInstancesResponse {
+    #[serde(rename = "managedInstances", skip_serializing_if = "Option::is_none")]
+    pub managed_instances: Option<Vec<ManagedInstance>>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RegionInstanceGroupManagersSetTemplateRequest {
+    #[serde(rename = "instanceTemplate", skip_serializing_if = "Option::is_none")]
+    pub instance_template: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct RegionSetLabelsRequest {
     #[serde(rename = "labelFingerprint", skip_serializing_if = "Option::is_none")]
     pub label_fingerprint: Option<String>,
     #[serde(rename = "labels", skip_serializing_if = "Option::is_none")]
     pub labels: Option<std::collections::BTreeMap<String, String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RegionSetPolicyRequest {
+    #[serde(rename = "bindings", skip_serializing_if = "Option::is_none")]
+    pub bindings: Option<Vec<Binding>>,
+    #[serde(rename = "etag", skip_serializing_if = "Option::is_none")]
+    pub etag: Option<String>,
+    #[serde(rename = "policy", skip_serializing_if = "Option::is_none")]
+    pub policy: Option<Box<Policy>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -4071,6 +4744,13 @@ pub struct ReservationAffinity {
     pub key: Option<String>,
     #[serde(rename = "values", skip_serializing_if = "Option::is_none")]
     pub values: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ResourceGroupReference {
+    #[serde(rename = "group", skip_serializing_if = "Option::is_none")]
+    pub group: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -4385,6 +5065,25 @@ pub struct RouterAdvertisedIpRange {
     pub description: Option<String>,
     #[serde(rename = "range", skip_serializing_if = "Option::is_none")]
     pub range: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RouterAggregatedList {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "items", skip_serializing_if = "Option::is_none")]
+    pub items: Option<std::collections::BTreeMap<String, RoutersScopedList>>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+    #[serde(rename = "selfLink", skip_serializing_if = "Option::is_none")]
+    pub self_link: Option<String>,
+    #[serde(rename = "unreachables", skip_serializing_if = "Option::is_none")]
+    pub unreachables: Option<Vec<String>>,
+    #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
+    pub warning: Option<serde_json::Value>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -4858,6 +5557,15 @@ pub struct RouterStatusResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct RoutersScopedList {
+    #[serde(rename = "routers", skip_serializing_if = "Option::is_none")]
+    pub routers: Option<Vec<Router>>,
+    #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
+    pub warning: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct SSLHealthCheck {
     #[serde(rename = "port", skip_serializing_if = "Option::is_none")]
     pub port: Option<i64>,
@@ -5231,6 +5939,25 @@ pub struct SslCertificate {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct SslCertificateAggregatedList {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "items", skip_serializing_if = "Option::is_none")]
+    pub items: Option<std::collections::BTreeMap<String, SslCertificatesScopedList>>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+    #[serde(rename = "selfLink", skip_serializing_if = "Option::is_none")]
+    pub self_link: Option<String>,
+    #[serde(rename = "unreachables", skip_serializing_if = "Option::is_none")]
+    pub unreachables: Option<Vec<String>>,
+    #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
+    pub warning: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct SslCertificateList {
     #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
@@ -5264,6 +5991,15 @@ pub struct SslCertificateSelfManagedSslCertificate {
     pub certificate: Option<String>,
     #[serde(rename = "privateKey", skip_serializing_if = "Option::is_none")]
     pub private_key: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SslCertificatesScopedList {
+    #[serde(rename = "sslCertificates", skip_serializing_if = "Option::is_none")]
+    pub ssl_certificates: Option<Vec<SslCertificate>>,
+    #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
+    pub warning: Option<serde_json::Value>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -5402,6 +6138,25 @@ pub struct Subnetwork {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct SubnetworkAggregatedList {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "items", skip_serializing_if = "Option::is_none")]
+    pub items: Option<std::collections::BTreeMap<String, SubnetworksScopedList>>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+    #[serde(rename = "selfLink", skip_serializing_if = "Option::is_none")]
+    pub self_link: Option<String>,
+    #[serde(rename = "unreachables", skip_serializing_if = "Option::is_none")]
+    pub unreachables: Option<Vec<String>>,
+    #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
+    pub warning: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct SubnetworkList {
     #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
@@ -5517,6 +6272,15 @@ pub struct SubnetworksExpandIpCidrRangeRequest {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct SubnetworksScopedList {
+    #[serde(rename = "subnetworks", skip_serializing_if = "Option::is_none")]
+    pub subnetworks: Option<Vec<Subnetwork>>,
+    #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
+    pub warning: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct SubnetworksSetPrivateIpGoogleAccessRequest {
     #[serde(
         rename = "privateIpGoogleAccess",
@@ -5560,6 +6324,15 @@ pub struct Tags {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct TargetHttpProxiesScopedList {
+    #[serde(rename = "targetHttpProxies", skip_serializing_if = "Option::is_none")]
+    pub target_http_proxies: Option<Vec<TargetHttpProxy>>,
+    #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
+    pub warning: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct TargetHttpProxy {
     #[serde(rename = "creationTimestamp", skip_serializing_if = "Option::is_none")]
     pub creation_timestamp: Option<String>,
@@ -5590,6 +6363,23 @@ pub struct TargetHttpProxy {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct TargetHttpProxyAggregatedList {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "items", skip_serializing_if = "Option::is_none")]
+    pub items: Option<std::collections::BTreeMap<String, TargetHttpProxiesScopedList>>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+    #[serde(rename = "selfLink", skip_serializing_if = "Option::is_none")]
+    pub self_link: Option<String>,
+    #[serde(rename = "unreachables", skip_serializing_if = "Option::is_none")]
+    pub unreachables: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct TargetHttpProxyList {
     #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
@@ -5601,6 +6391,15 @@ pub struct TargetHttpProxyList {
     pub next_page_token: Option<String>,
     #[serde(rename = "selfLink", skip_serializing_if = "Option::is_none")]
     pub self_link: Option<String>,
+    #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
+    pub warning: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct TargetHttpsProxiesScopedList {
+    #[serde(rename = "targetHttpsProxies", skip_serializing_if = "Option::is_none")]
+    pub target_https_proxies: Option<Vec<TargetHttpsProxy>>,
     #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
     pub warning: Option<serde_json::Value>,
 }
@@ -5661,6 +6460,25 @@ pub struct TargetHttpsProxy {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct TargetHttpsProxyAggregatedList {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "items", skip_serializing_if = "Option::is_none")]
+    pub items: Option<std::collections::BTreeMap<String, TargetHttpsProxiesScopedList>>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+    #[serde(rename = "selfLink", skip_serializing_if = "Option::is_none")]
+    pub self_link: Option<String>,
+    #[serde(rename = "unreachables", skip_serializing_if = "Option::is_none")]
+    pub unreachables: Option<Vec<String>>,
+    #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
+    pub warning: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct TargetHttpsProxyList {
     #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
@@ -5681,6 +6499,20 @@ pub struct TargetHttpsProxyList {
 pub struct TargetReference {
     #[serde(rename = "target", skip_serializing_if = "Option::is_none")]
     pub target: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct TestPermissionsRequest {
+    #[serde(rename = "permissions", skip_serializing_if = "Option::is_none")]
+    pub permissions: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct TestPermissionsResponse {
+    #[serde(rename = "permissions", skip_serializing_if = "Option::is_none")]
+    pub permissions: Option<Vec<String>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -5843,6 +6675,34 @@ pub struct UrlMapTestHeader {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct UrlMapsAggregatedList {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "items", skip_serializing_if = "Option::is_none")]
+    pub items: Option<std::collections::BTreeMap<String, UrlMapsScopedList>>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+    #[serde(rename = "selfLink", skip_serializing_if = "Option::is_none")]
+    pub self_link: Option<String>,
+    #[serde(rename = "unreachables", skip_serializing_if = "Option::is_none")]
+    pub unreachables: Option<Vec<String>>,
+    #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
+    pub warning: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UrlMapsScopedList {
+    #[serde(rename = "urlMaps", skip_serializing_if = "Option::is_none")]
+    pub url_maps: Option<Vec<UrlMap>>,
+    #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
+    pub warning: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct UrlRewrite {
     #[serde(rename = "hostRewrite", skip_serializing_if = "Option::is_none")]
     pub host_rewrite: Option<String>,
@@ -5940,4 +6800,15 @@ pub struct ZoneSetLabelsRequest {
     pub label_fingerprint: Option<String>,
     #[serde(rename = "labels", skip_serializing_if = "Option::is_none")]
     pub labels: Option<std::collections::BTreeMap<String, String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ZoneSetPolicyRequest {
+    #[serde(rename = "bindings", skip_serializing_if = "Option::is_none")]
+    pub bindings: Option<Vec<Binding>>,
+    #[serde(rename = "etag", skip_serializing_if = "Option::is_none")]
+    pub etag: Option<String>,
+    #[serde(rename = "policy", skip_serializing_if = "Option::is_none")]
+    pub policy: Option<Box<Policy>>,
 }

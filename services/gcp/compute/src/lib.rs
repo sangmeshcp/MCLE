@@ -3,6 +3,7 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+use mcle_cloud_gcp::iam;
 use mcle_cloud_gcp::{digits, ts};
 use mcle_engine_crud::CrudEngine;
 use mcle_sdk::crud::{CrudRecord, CrudTarget};
@@ -105,6 +106,13 @@ const COLLS: &[Coll] = &[
         param: "instanceTemplate",
         segment: "instanceTemplates",
         kind: "instanceTemplate",
+    },
+    Coll {
+        api: "regionInstanceGroupManagers",
+        scope: Scope::Region,
+        param: "instanceGroupManager",
+        segment: "instanceGroupManagers",
+        kind: "instanceGroupManager",
     },
 ];
 
@@ -863,6 +871,22 @@ impl Compute {
         let sb = &ctx.sandbox;
         let project = input.param("project").unwrap_or_default().to_string();
         let loc = location(input, coll.scope);
+        if method == "aggregatedList" {
+            return self.aggregated(ctx, coll, &project, input);
+        }
+        if method.ends_with("IamPolicy") || method == "testIamPermissions" {
+            let name = input.param("resource").unwrap_or_default();
+            let key = format!("projects/{project}/{loc}/{}/{name}", coll.segment);
+            let key = self.get(ctx, coll, &key)?.id;
+            let op = format!("{}.{method}", coll.api);
+            return match iam::serve_policy_op(&self.host, ctx, &op, &key, input) {
+                Some(out) => match out?.body {
+                    mcle_sdk::io::Body::Json(v) => Ok(v),
+                    _ => Ok(json!({})),
+                },
+                None => Err(CloudError::not_implemented("compute", &op)),
+            };
+        }
         if method == "insert" {
             let body = input.body.as_object().cloned().unwrap_or_default();
             let created = self.insert(ctx, coll, &project, &loc, body)?;

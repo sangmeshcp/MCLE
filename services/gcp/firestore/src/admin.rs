@@ -9,6 +9,7 @@ use serde_json::{json, Value};
 const DATABASE: &str = "firestore_database";
 const INDEX: &str = "firestore_index";
 const FIELD: &str = "firestore_field";
+const SCHEDULE: &str = "firestore_backup_schedule";
 
 fn invalid(message: impl Into<String>) -> CloudError {
     err(ErrorKind::InvalidArgument, "INVALID_ARGUMENT", message)
@@ -22,6 +23,24 @@ fn missing(name: &str) -> CloudError {
     )
 }
 
+/// A schedule runs daily or weekly and keeps its backups for a while.
+fn check_schedule(body: &Value) -> Result<(), CloudError> {
+    if body["dailyRecurrence"].is_object() == body["weeklyRecurrence"].is_object() {
+        return Err(invalid(
+            "Exactly one of dailyRecurrence and weeklyRecurrence is required.",
+        ));
+    }
+    let seconds = body["retention"]
+        .as_str()
+        .and_then(|r| r.strip_suffix('s'))
+        .and_then(|r| r.parse::<u64>().ok());
+    // At most 14 weeks.
+    match seconds {
+        Some(s) if s > 0 && s <= 14 * 7 * 86_400 => Ok(()),
+        _ => Err(invalid("retention must be a duration of at most 14 weeks.")),
+    }
+}
+
 fn target(parent: &str, id: &str) -> CrudTarget {
     CrudTarget {
         id: format!("{parent}/{id}"),
@@ -31,7 +50,10 @@ fn target(parent: &str, id: &str) -> CrudTarget {
 }
 
 impl Firestore {
-    fn done(&self, database: &str, response: Value) -> Value {
+    fn done(&self, database: &str, kind: &str, mut response: Value) -> Value {
+        response["@type"] = json!(format!(
+            "type.googleapis.com/google.firestore.admin.v1.{kind}"
+        ));
         json!({
             "name": format!("{database}/operations/{}", self.host.ids.hex(16)),
             "done": true,
@@ -50,6 +72,7 @@ impl Firestore {
         let databases = format!("projects/{}/databases", p("projectsId"));
         let database = format!("{databases}/{}", p("databasesId"));
         let group = format!("{database}/collectionGroups/{}", p("collectionGroupsId"));
+        let schedule = format!("{database}/backupSchedules/{}", p("backupSchedulesId"));
         let get = |ty: &str, id: &str| self.crud.get(sb, ty, id).ok_or_else(|| missing(id));
         let body = input.body.clone();
         let now = crate::timestamp(self.host.clock.now());
@@ -70,7 +93,8 @@ impl Firestore {
                     return Err(invalid(format!("Invalid database id '{id}'.")));
                 }
                 for field in ["type", "locationId"] {
-                    if body[field].as_str().is_none_or(str::is_empty) {
+                    // Clients that ask for `enum-encoding=int` send enums as numbers.
+                    if body[field].as_str().is_none_or(str::is_empty) && !body[field].is_u64() {
                         return Err(invalid(format!("database.{field} is required.")));
                     }
                 }
@@ -100,7 +124,59 @@ impl Firestore {
                         "Database already exists.",
                     )
                 })?;
-                self.done(&rec.id, rec.body.clone())
+                self.done(&rec.id, "Database", rec.body.clone())
+            }
+            ("backupSchedules", "create") => {
+                get(DATABASE, &database)?;
+                check_schedule(&body)?;
+                let weekly = body["weeklyRecurrence"].is_object();
+                let exists = self
+                    .crud
+                    .list(sb, SCHEDULE, &format!("{database}/backupSchedules/"))
+                    .iter()
+                    .any(|r| r.body["weeklyRecurrence"].is_object() == weekly);
+                if exists {
+                    return Err(err(
+                        ErrorKind::AlreadyExists,
+                        "ALREADY_EXISTS",
+                        "The database already has a backup schedule with this recurrence.",
+                    ));
+                }
+                let t = target(
+                    &format!("{database}/backupSchedules"),
+                    &self.host.ids.hex(10),
+                );
+                let mut body = body;
+                body["name"] = json!(t.id);
+                body["createTime"] = json!(now);
+                body["updateTime"] = json!(now);
+                self.crud.create(sb, SCHEDULE, &t, body.clone())?;
+                body
+            }
+            ("backupSchedules", "get") => get(SCHEDULE, &schedule)?.body,
+            ("backupSchedules", "list") => {
+                let all: Vec<Value> = self
+                    .crud
+                    .list(sb, SCHEDULE, &format!("{database}/backupSchedules/"))
+                    .into_iter()
+                    .map(|r| r.body)
+                    .collect();
+                json!({"backupSchedules": all})
+            }
+            ("backupSchedules", "patch") => {
+                let rec = get(SCHEDULE, &schedule)?;
+                let mut merged = rec.body.clone();
+                if !body["retention"].is_null() {
+                    merged["retention"] = body["retention"].clone();
+                }
+                check_schedule(&merged)?;
+                merged["updateTime"] = json!(now);
+                self.crud.replace(sb, rec, merged)?.body
+            }
+            ("backupSchedules", "delete") => {
+                get(SCHEDULE, &schedule)?;
+                self.crud.delete(sb, SCHEDULE, &schedule);
+                json!({})
             }
             ("databases", "get") => get(DATABASE, &database)?.body,
             ("databases", "list") => {
@@ -125,7 +201,7 @@ impl Firestore {
                 merged["updateTime"] = json!(now);
                 merged["etag"] = json!(self.host.ids.hex(8));
                 let rec = self.crud.replace(sb, rec, merged)?;
-                self.done(&database, rec.body)
+                self.done(&database, "Database", rec.body)
             }
             ("databases", "delete") => {
                 let rec = get(DATABASE, &database)?;
@@ -137,7 +213,7 @@ impl Firestore {
                     ));
                 }
                 self.crud.delete(sb, DATABASE, &database);
-                self.done(&database, rec.body)
+                self.done(&database, "Database", rec.body)
             }
             ("indexes", "create") => {
                 let fields = body["fields"].as_array().map_or(0, Vec::len);
@@ -164,7 +240,7 @@ impl Firestore {
                     ));
                 }
                 self.crud.create(sb, INDEX, &t, body.clone())?;
-                self.done(&database, body)
+                self.done(&database, "Index", body)
             }
             ("indexes", "get") => get(INDEX, &format!("{group}/indexes/{}", p("indexesId")))?.body,
             ("indexes", "list") => {
@@ -220,7 +296,7 @@ impl Firestore {
                     o.retain(|_, v| !v.is_null());
                 }
                 self.crud.create(sb, FIELD, &t, body.clone())?;
-                self.done(&database, body)
+                self.done(&database, "Index", body)
             }
             _ => return Err(CloudError::not_implemented("firestore", op)),
         })

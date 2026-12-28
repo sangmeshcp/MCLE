@@ -10,7 +10,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     name: "bigquery",
     display: "BigQuery",
     tier: Tier::T1,
-    engines: &["crud", "dbserver", "upstream"],
+    engines: &["crud", "dbserver", "pubsub", "upstream"],
     protocol: "gcpRest",
     signing_name: "bigquery",
 };

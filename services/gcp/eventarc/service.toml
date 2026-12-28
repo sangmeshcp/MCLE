@@ -8,6 +8,7 @@ owners = ["@mcle/gcp"]
 facade = "custom"
 known_gaps = [
     "Events come from Pub/Sub publishes and Cloud Storage object changes; Firestore, audit log and channel triggers are rejected.",
+    "Channels, channel connections, message buses, pipelines, enrollments and Google API sources are records: nothing is published or delivered through them.",
     "Destinations are Cloud Functions, named directly or as their Cloud Run service; other destinations are rejected.",
     "A delivery still being retried when MCLE stops is not repeated after a restart.",
 ]
@@ -56,4 +57,331 @@ level = "L2"
 [ops."projects.locations.triggers.delete"]
 crud = "trigger:delete"
 iam_action = "eventarc.triggers.delete"
+level = "L2"
+
+[crud.resources.channel]
+parent_template = "projects/{projectsId}/locations/{locationsId}"
+collection = "channels"
+id_query = "channelId"
+id_param = "channelsId"
+list_field = "channels"
+lro = "true"
+lro_type = "type.googleapis.com/google.cloud.eventarc.v1.Channel"
+lro_metadata_type = "type.googleapis.com/google.cloud.eventarc.v1.OperationMetadata"
+create_time = "createTime"
+defaults = '{"state": "ACTIVE"}'
+
+[ops."projects.locations.channels.create"]
+crud = "channel:create"
+iam_action = "eventarc.channels.create"
+level = "L2"
+
+[ops."projects.locations.channels.get"]
+crud = "channel:read"
+iam_action = "eventarc.channels.get"
+level = "L2"
+
+[ops."projects.locations.channels.list"]
+crud = "channel:list"
+iam_action = "eventarc.channels.list"
+level = "L2"
+
+[ops."projects.locations.channels.patch"]
+crud = "channel:update"
+iam_action = "eventarc.channels.update"
+level = "L2"
+
+[ops."projects.locations.channels.delete"]
+crud = "channel:delete"
+iam_action = "eventarc.channels.delete"
+level = "L2"
+
+[crud.resources.channel_connection]
+parent_template = "projects/{projectsId}/locations/{locationsId}"
+collection = "channelConnections"
+id_query = "channelConnectionId"
+id_param = "channelConnectionsId"
+list_field = "channelConnections"
+lro = "true"
+lro_type = "type.googleapis.com/google.cloud.eventarc.v1.ChannelConnection"
+lro_metadata_type = "type.googleapis.com/google.cloud.eventarc.v1.OperationMetadata"
+create_time = "createTime"
+
+[ops."projects.locations.channelConnections.create"]
+crud = "channel_connection:create"
+iam_action = "eventarc.channelConnections.create"
+level = "L2"
+
+[ops."projects.locations.channelConnections.get"]
+crud = "channel_connection:read"
+iam_action = "eventarc.channelConnections.get"
+level = "L2"
+
+[ops."projects.locations.channelConnections.list"]
+crud = "channel_connection:list"
+iam_action = "eventarc.channelConnections.list"
+level = "L2"
+
+[ops."projects.locations.channelConnections.delete"]
+crud = "channel_connection:delete"
+iam_action = "eventarc.channelConnections.delete"
+level = "L2"
+
+[crud.resources.message_bus]
+parent_template = "projects/{projectsId}/locations/{locationsId}"
+collection = "messageBuses"
+id_query = "messageBusId"
+id_param = "messageBusesId"
+list_field = "messageBuses"
+lro = "true"
+lro_type = "type.googleapis.com/google.cloud.eventarc.v1.MessageBus"
+lro_metadata_type = "type.googleapis.com/google.cloud.eventarc.v1.OperationMetadata"
+create_time = "createTime"
+
+[ops."projects.locations.messageBuses.create"]
+crud = "message_bus:create"
+iam_action = "eventarc.messageBuses.create"
+level = "L2"
+
+[ops."projects.locations.messageBuses.get"]
+crud = "message_bus:read"
+iam_action = "eventarc.messageBuses.get"
+level = "L2"
+
+[ops."projects.locations.messageBuses.list"]
+crud = "message_bus:list"
+iam_action = "eventarc.messageBuses.list"
+level = "L2"
+
+[ops."projects.locations.messageBuses.patch"]
+crud = "message_bus:update"
+iam_action = "eventarc.messageBuses.update"
+level = "L2"
+
+[ops."projects.locations.messageBuses.delete"]
+crud = "message_bus:delete"
+iam_action = "eventarc.messageBuses.delete"
+level = "L2"
+
+[crud.resources.pipeline]
+parent_template = "projects/{projectsId}/locations/{locationsId}"
+collection = "pipelines"
+id_query = "pipelineId"
+id_param = "pipelinesId"
+list_field = "pipelines"
+lro = "true"
+lro_type = "type.googleapis.com/google.cloud.eventarc.v1.Pipeline"
+lro_metadata_type = "type.googleapis.com/google.cloud.eventarc.v1.OperationMetadata"
+create_time = "createTime"
+
+[ops."projects.locations.pipelines.create"]
+crud = "pipeline:create"
+iam_action = "eventarc.pipelines.create"
+level = "L2"
+
+[ops."projects.locations.pipelines.get"]
+crud = "pipeline:read"
+iam_action = "eventarc.pipelines.get"
+level = "L2"
+
+[ops."projects.locations.pipelines.list"]
+crud = "pipeline:list"
+iam_action = "eventarc.pipelines.list"
+level = "L2"
+
+[ops."projects.locations.pipelines.patch"]
+crud = "pipeline:update"
+iam_action = "eventarc.pipelines.update"
+level = "L2"
+
+[ops."projects.locations.pipelines.delete"]
+crud = "pipeline:delete"
+iam_action = "eventarc.pipelines.delete"
+level = "L2"
+
+[crud.resources.enrollment]
+parent_template = "projects/{projectsId}/locations/{locationsId}"
+collection = "enrollments"
+id_query = "enrollmentId"
+id_param = "enrollmentsId"
+list_field = "enrollments"
+lro = "true"
+lro_type = "type.googleapis.com/google.cloud.eventarc.v1.Enrollment"
+lro_metadata_type = "type.googleapis.com/google.cloud.eventarc.v1.OperationMetadata"
+create_time = "createTime"
+
+[ops."projects.locations.enrollments.create"]
+crud = "enrollment:create"
+iam_action = "eventarc.enrollments.create"
+level = "L2"
+
+[ops."projects.locations.enrollments.get"]
+crud = "enrollment:read"
+iam_action = "eventarc.enrollments.get"
+level = "L2"
+
+[ops."projects.locations.enrollments.list"]
+crud = "enrollment:list"
+iam_action = "eventarc.enrollments.list"
+level = "L2"
+
+[ops."projects.locations.enrollments.patch"]
+crud = "enrollment:update"
+iam_action = "eventarc.enrollments.update"
+level = "L2"
+
+[ops."projects.locations.enrollments.delete"]
+crud = "enrollment:delete"
+iam_action = "eventarc.enrollments.delete"
+level = "L2"
+
+[crud.resources.google_api_source]
+parent_template = "projects/{projectsId}/locations/{locationsId}"
+collection = "googleApiSources"
+id_query = "googleApiSourceId"
+id_param = "googleApiSourcesId"
+list_field = "googleApiSources"
+lro = "true"
+lro_type = "type.googleapis.com/google.cloud.eventarc.v1.GoogleApiSource"
+lro_metadata_type = "type.googleapis.com/google.cloud.eventarc.v1.OperationMetadata"
+create_time = "createTime"
+
+[ops."projects.locations.googleApiSources.create"]
+crud = "google_api_source:create"
+iam_action = "eventarc.googleApiSources.create"
+level = "L2"
+
+[ops."projects.locations.googleApiSources.get"]
+crud = "google_api_source:read"
+iam_action = "eventarc.googleApiSources.get"
+level = "L2"
+
+[ops."projects.locations.googleApiSources.list"]
+crud = "google_api_source:list"
+iam_action = "eventarc.googleApiSources.list"
+level = "L2"
+
+[ops."projects.locations.googleApiSources.patch"]
+crud = "google_api_source:update"
+iam_action = "eventarc.googleApiSources.update"
+level = "L2"
+
+[ops."projects.locations.googleApiSources.delete"]
+crud = "google_api_source:delete"
+iam_action = "eventarc.googleApiSources.delete"
+level = "L2"
+
+[ops."projects.locations.triggers.getIamPolicy"]
+iam_action = "eventarc.triggers.getIamPolicy"
+custom = true
+level = "L2"
+
+[ops."projects.locations.triggers.setIamPolicy"]
+iam_action = "eventarc.triggers.setIamPolicy"
+custom = true
+level = "L2"
+
+[ops."projects.locations.triggers.testIamPermissions"]
+iam_action = "none:testIamPermissions"
+custom = true
+level = "L2"
+
+[ops."projects.locations.channels.getIamPolicy"]
+iam_action = "eventarc.channels.getIamPolicy"
+custom = true
+level = "L2"
+
+[ops."projects.locations.channels.setIamPolicy"]
+iam_action = "eventarc.channels.setIamPolicy"
+custom = true
+level = "L2"
+
+[ops."projects.locations.channels.testIamPermissions"]
+iam_action = "none:testIamPermissions"
+custom = true
+level = "L2"
+
+[ops."projects.locations.channelConnections.getIamPolicy"]
+iam_action = "eventarc.channelConnections.getIamPolicy"
+custom = true
+level = "L2"
+
+[ops."projects.locations.channelConnections.setIamPolicy"]
+iam_action = "eventarc.channelConnections.setIamPolicy"
+custom = true
+level = "L2"
+
+[ops."projects.locations.channelConnections.testIamPermissions"]
+iam_action = "none:testIamPermissions"
+custom = true
+level = "L2"
+
+[ops."projects.locations.messageBuses.getIamPolicy"]
+iam_action = "eventarc.messageBuses.getIamPolicy"
+custom = true
+level = "L2"
+
+[ops."projects.locations.messageBuses.setIamPolicy"]
+iam_action = "eventarc.messageBuses.setIamPolicy"
+custom = true
+level = "L2"
+
+[ops."projects.locations.messageBuses.testIamPermissions"]
+iam_action = "none:testIamPermissions"
+custom = true
+level = "L2"
+
+[ops."projects.locations.pipelines.getIamPolicy"]
+iam_action = "eventarc.pipelines.getIamPolicy"
+custom = true
+level = "L2"
+
+[ops."projects.locations.pipelines.setIamPolicy"]
+iam_action = "eventarc.pipelines.setIamPolicy"
+custom = true
+level = "L2"
+
+[ops."projects.locations.pipelines.testIamPermissions"]
+iam_action = "none:testIamPermissions"
+custom = true
+level = "L2"
+
+[ops."projects.locations.enrollments.getIamPolicy"]
+iam_action = "eventarc.enrollments.getIamPolicy"
+custom = true
+level = "L2"
+
+[ops."projects.locations.enrollments.setIamPolicy"]
+iam_action = "eventarc.enrollments.setIamPolicy"
+custom = true
+level = "L2"
+
+[ops."projects.locations.enrollments.testIamPermissions"]
+iam_action = "none:testIamPermissions"
+custom = true
+level = "L2"
+
+[ops."projects.locations.googleApiSources.getIamPolicy"]
+iam_action = "eventarc.googleApiSources.getIamPolicy"
+custom = true
+level = "L2"
+
+[ops."projects.locations.googleApiSources.setIamPolicy"]
+iam_action = "eventarc.googleApiSources.setIamPolicy"
+custom = true
+level = "L2"
+
+[ops."projects.locations.googleApiSources.testIamPermissions"]
+iam_action = "none:testIamPermissions"
+custom = true
+level = "L2"
+
+[ops."projects.locations.getGoogleChannelConfig"]
+iam_action = "eventarc.googleChannelConfigs.get"
+custom = true
+level = "L2"
+
+[ops."projects.locations.updateGoogleChannelConfig"]
+iam_action = "eventarc.googleChannelConfigs.update"
+custom = true
 level = "L2"

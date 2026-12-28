@@ -50,11 +50,23 @@ pub struct BigQuery {
 
 pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
     let _ = adapter;
-    Arc::new(BigQuery {
+    let facade = Arc::new(BigQuery {
         engine: CrudEngine::new(host),
         host: host.clone(),
         mirrors: Mutex::default(),
-    })
+    });
+    // The bus belongs to the host the facade holds, so the facade is held weakly.
+    let handler = Arc::downgrade(&facade);
+    mcle_engine_pubsub::relay::on(
+        host,
+        "bigquery",
+        "gcp:bigquery:InsertLog",
+        move |ctx, input| match handler.upgrade() {
+            Some(bigquery) => bigquery.insert_log(ctx, input),
+            None => Ok(()),
+        },
+    );
+    facade
 }
 
 fn not_found(what: &str) -> CloudError {
@@ -77,7 +89,81 @@ fn valid_table_id(id: &str) -> bool {
             .all(|c| c.is_alphanumeric() || matches!(c, '_' | '-' | ' ' | '$'))
 }
 
+/// The columns of an exported log entry.
+fn log_schema() -> Value {
+    let column = |name: &str, ty: &str| json!({"name": name, "type": ty});
+    json!({"fields": [
+        column("logName", "STRING"),
+        column("insertId", "STRING"),
+        column("timestamp", "TIMESTAMP"),
+        column("receiveTimestamp", "TIMESTAMP"),
+        column("severity", "STRING"),
+        column("textPayload", "STRING"),
+    ]})
+}
+
 impl BigQuery {
+    /// An entry a log sink exports: the table appears in the dataset at the first, and the row
+    /// reaches it when a BigQuery emulator runs.
+    fn insert_log(self: &Arc<Self>, ctx: &RequestContext, input: &Value) -> Result<(), CloudError> {
+        let dataset = input["dataset"].as_str().unwrap_or_default();
+        let table = input["table"].as_str().unwrap_or_default();
+        let Some((project, ds)) = dataset
+            .strip_prefix("projects/")
+            .and_then(|d| d.split_once("/datasets/"))
+        else {
+            return Ok(());
+        };
+        let params = |extra: &[(&str, &str)]| {
+            let mut all = vec![
+                ("projectsId".to_string(), project.to_string()),
+                ("datasetsId".to_string(), ds.to_string()),
+            ];
+            all.extend(extra.iter().map(|(k, v)| (k.to_string(), v.to_string())));
+            all
+        };
+        let request = |path_params, body| OpInput {
+            method: "POST".into(),
+            path: String::new(),
+            query: Vec::new(),
+            path_params,
+            headers: Vec::new(),
+            body,
+            raw: Default::default(),
+        };
+        let create = request(
+            params(&[]),
+            json!({"tableReference": {"tableId": table}, "schema": log_schema()}),
+        );
+        match self.handle(ctx, "tables.insert", &create) {
+            Err(e) if e.kind != ErrorKind::Conflict => return Err(e),
+            _ => {}
+        }
+        let entry = &input["entry"];
+        let row: serde_json::Map<String, Value> = log_schema()["fields"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter_map(|f| f["name"].as_str())
+            .filter_map(|n| Some((n.to_string(), entry.get(n)?.clone())))
+            .collect();
+        let insert = request(
+            params(&[("tablesId", table)]),
+            json!({"rows": [{"insertId": entry["insertId"], "json": row}]}),
+        );
+        let Ok(runtime) = tokio::runtime::Handle::try_current() else {
+            return Ok(());
+        };
+        let (bigquery, ctx) = (self.clone(), ctx.clone());
+        runtime.spawn(async move {
+            // Without an emulator there is nowhere to keep rows.
+            let _ = bigquery
+                .query_op(&ctx, "tabledata.insertAll", &insert)
+                .await;
+        });
+        Ok(())
+    }
+
     fn millis(&self) -> String {
         (self.host.clock.now().unix_timestamp_nanos() / 1_000_000).to_string()
     }

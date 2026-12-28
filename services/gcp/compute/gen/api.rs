@@ -37,7 +37,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<AddressAggregatedList, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn addresses_delete(
@@ -85,8 +85,8 @@ pub trait Api: Send + Sync {
     async fn addresses_test_iam_permissions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TestPermissionsRequest>,
+    ) -> Result<TestPermissionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn advice_calendar_mode(
@@ -114,7 +114,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<AutoscalerAggregatedList, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn autoscalers_delete(
@@ -155,8 +155,8 @@ pub trait Api: Send + Sync {
     async fn autoscalers_test_iam_permissions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TestPermissionsRequest>,
+    ) -> Result<TestPermissionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn autoscalers_update(
@@ -275,7 +275,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<BackendServiceAggregatedList, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn backend_services_delete(
@@ -309,15 +309,15 @@ pub trait Api: Send + Sync {
     async fn backend_services_get_health(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ResourceGroupReference>,
+    ) -> Result<BackendServiceGroupHealth, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn backend_services_get_iam_policy(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn backend_services_insert(
@@ -358,8 +358,8 @@ pub trait Api: Send + Sync {
     async fn backend_services_set_iam_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GlobalSetPolicyRequest>,
+    ) -> Result<Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn backend_services_set_security_policy(
@@ -372,8 +372,8 @@ pub trait Api: Send + Sync {
     async fn backend_services_test_iam_permissions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TestPermissionsRequest>,
+    ) -> Result<TestPermissionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn backend_services_update(
@@ -450,7 +450,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<DiskAggregatedList, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn disks_bulk_insert(
@@ -492,7 +492,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn disks_insert(
@@ -526,8 +526,8 @@ pub trait Api: Send + Sync {
     async fn disks_set_iam_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ZoneSetPolicyRequest>,
+    ) -> Result<Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn disks_set_labels(
@@ -561,8 +561,8 @@ pub trait Api: Send + Sync {
     async fn disks_test_iam_permissions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TestPermissionsRequest>,
+    ) -> Result<TestPermissionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn disks_update(
@@ -785,8 +785,8 @@ pub trait Api: Send + Sync {
     async fn firewalls_test_iam_permissions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TestPermissionsRequest>,
+    ) -> Result<TestPermissionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn firewalls_update(
@@ -800,7 +800,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ForwardingRuleAggregatedList, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn forwarding_rules_delete(
@@ -946,8 +946,8 @@ pub trait Api: Send + Sync {
     async fn global_addresses_test_iam_permissions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TestPermissionsRequest>,
+    ) -> Result<TestPermissionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn global_forwarding_rules_delete(
@@ -1199,7 +1199,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<HealthChecksAggregatedList, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn health_checks_delete(
@@ -1240,8 +1240,8 @@ pub trait Api: Send + Sync {
     async fn health_checks_test_iam_permissions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TestPermissionsRequest>,
+    ) -> Result<TestPermissionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn health_checks_update(
@@ -1423,7 +1423,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn images_insert(
@@ -1450,8 +1450,8 @@ pub trait Api: Send + Sync {
     async fn images_set_iam_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GlobalSetPolicyRequest>,
+    ) -> Result<Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn images_set_labels(
@@ -1464,8 +1464,8 @@ pub trait Api: Send + Sync {
     async fn images_test_iam_permissions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TestPermissionsRequest>,
+    ) -> Result<TestPermissionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn instance_group_manager_resize_requests_cancel(
@@ -1514,7 +1514,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<InstanceGroupManagerAggregatedList, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn instance_group_managers_apply_updates_to_instances(
@@ -1577,21 +1577,21 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<InstanceGroupManagersListErrorsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn instance_group_managers_list_managed_instances(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<InstanceGroupManagersListManagedInstancesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn instance_group_managers_list_per_instance_configs(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<InstanceGroupManagersListPerInstanceConfigsResp, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn instance_group_managers_patch(
@@ -1682,7 +1682,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<InstanceGroupAggregatedList, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn instance_groups_delete(
@@ -1737,8 +1737,8 @@ pub trait Api: Send + Sync {
     async fn instance_groups_test_iam_permissions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TestPermissionsRequest>,
+    ) -> Result<TestPermissionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn instance_settings_get(
@@ -1759,7 +1759,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<InstanceTemplateAggregatedList, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn instance_templates_delete(
@@ -1780,7 +1780,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn instance_templates_insert(
@@ -1800,15 +1800,15 @@ pub trait Api: Send + Sync {
     async fn instance_templates_set_iam_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GlobalSetPolicyRequest>,
+    ) -> Result<Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn instance_templates_test_iam_permissions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TestPermissionsRequest>,
+    ) -> Result<TestPermissionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn instances_add_access_config(
@@ -1836,7 +1836,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<InstanceAggregatedList, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn instances_attach_disk(
@@ -1906,7 +1906,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn instances_get_screenshot(
@@ -2010,8 +2010,8 @@ pub trait Api: Send + Sync {
     async fn instances_set_iam_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ZoneSetPolicyRequest>,
+    ) -> Result<Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn instances_set_labels(
@@ -2129,8 +2129,8 @@ pub trait Api: Send + Sync {
     async fn instances_test_iam_permissions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TestPermissionsRequest>,
+    ) -> Result<TestPermissionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn instances_update(
@@ -3844,15 +3844,15 @@ pub trait Api: Send + Sync {
     async fn region_backend_services_get_health(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ResourceGroupReference>,
+    ) -> Result<BackendServiceGroupHealth, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn region_backend_services_get_iam_policy(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn region_backend_services_insert(
@@ -3886,8 +3886,8 @@ pub trait Api: Send + Sync {
     async fn region_backend_services_set_iam_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RegionSetPolicyRequest>,
+    ) -> Result<Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn region_backend_services_set_security_policy(
@@ -3900,8 +3900,8 @@ pub trait Api: Send + Sync {
     async fn region_backend_services_test_iam_permissions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TestPermissionsRequest>,
+    ) -> Result<TestPermissionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn region_backend_services_update(
@@ -4278,8 +4278,8 @@ pub trait Api: Send + Sync {
     async fn region_health_checks_test_iam_permissions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TestPermissionsRequest>,
+    ) -> Result<TestPermissionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn region_health_checks_update(
@@ -4405,7 +4405,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn region_instance_group_managers_delete_instances(
@@ -4426,49 +4426,49 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<InstanceGroupManager, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn region_instance_group_managers_insert(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<InstanceGroupManager>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn region_instance_group_managers_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<RegionInstanceGroupManagerList, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn region_instance_group_managers_list_errors(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<RegionInstanceGroupManagersListErrorsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn region_instance_group_managers_list_managed_instances(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<RegionInstanceGroupManagersListInstancesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn region_instance_group_managers_list_per_instance_configs(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<RegionInstanceGroupManagersListInstanceConfigsResp, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn region_instance_group_managers_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<InstanceGroupManager>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn region_instance_group_managers_patch_per_instance_configs(
@@ -4489,7 +4489,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn region_instance_group_managers_resume_instances(
@@ -4502,8 +4502,8 @@ pub trait Api: Send + Sync {
     async fn region_instance_group_managers_set_instance_template(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RegionInstanceGroupManagersSetTemplateRequest>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn region_instance_group_managers_set_target_pools(
@@ -5749,7 +5749,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<RouterAggregatedList, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn routers_delete(
@@ -5930,8 +5930,8 @@ pub trait Api: Send + Sync {
     async fn routes_test_iam_permissions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TestPermissionsRequest>,
+    ) -> Result<TestPermissionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn security_policies_add_rule(
@@ -6113,7 +6113,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn snapshots_insert(
@@ -6133,8 +6133,8 @@ pub trait Api: Send + Sync {
     async fn snapshots_set_iam_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GlobalSetPolicyRequest>,
+    ) -> Result<Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn snapshots_set_labels(
@@ -6147,8 +6147,8 @@ pub trait Api: Send + Sync {
     async fn snapshots_test_iam_permissions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TestPermissionsRequest>,
+    ) -> Result<TestPermissionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn snapshots_update_kms_key(
@@ -6162,7 +6162,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<SslCertificateAggregatedList, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn ssl_certificates_delete(
@@ -6358,7 +6358,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<SubnetworkAggregatedList, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn subnetworks_delete(
@@ -6386,7 +6386,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn subnetworks_insert(
@@ -6420,8 +6420,8 @@ pub trait Api: Send + Sync {
     async fn subnetworks_set_iam_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RegionSetPolicyRequest>,
+    ) -> Result<Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn subnetworks_set_private_ip_google_access(
@@ -6434,8 +6434,8 @@ pub trait Api: Send + Sync {
     async fn subnetworks_test_iam_permissions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TestPermissionsRequest>,
+    ) -> Result<TestPermissionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn target_grpc_proxies_delete(
@@ -6477,7 +6477,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<TargetHttpProxyAggregatedList, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn target_http_proxies_delete(
@@ -6526,7 +6526,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<TargetHttpsProxyAggregatedList, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn target_https_proxies_delete(
@@ -6911,7 +6911,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<UrlMapsAggregatedList, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn url_maps_delete(
@@ -6959,8 +6959,8 @@ pub trait Api: Send + Sync {
     async fn url_maps_test_iam_permissions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TestPermissionsRequest>,
+    ) -> Result<TestPermissionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn url_maps_update(
@@ -7279,7 +7279,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ADDRESSES_TEST_IAM_PERMISSIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TestPermissionsRequest = decode(&input.body)?;
             encode(
                 api.addresses_test_iam_permissions(ctx, Request { body, raw: input })
                     .await?,
@@ -7349,7 +7349,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::AUTOSCALERS_TEST_IAM_PERMISSIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TestPermissionsRequest = decode(&input.body)?;
             encode(
                 api.autoscalers_test_iam_permissions(ctx, Request { body, raw: input })
                     .await?,
@@ -7506,7 +7506,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::BACKEND_SERVICES_GET_HEALTH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ResourceGroupReference = decode(&input.body)?;
             encode(
                 api.backend_services_get_health(ctx, Request { body, raw: input })
                     .await?,
@@ -7555,7 +7555,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::BACKEND_SERVICES_SET_IAM_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GlobalSetPolicyRequest = decode(&input.body)?;
             encode(
                 api.backend_services_set_iam_policy(ctx, Request { body, raw: input })
                     .await?,
@@ -7569,7 +7569,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::BACKEND_SERVICES_TEST_IAM_PERMISSIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TestPermissionsRequest = decode(&input.body)?;
             encode(
                 api.backend_services_test_iam_permissions(ctx, Request { body, raw: input })
                     .await?,
@@ -7708,7 +7708,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.disks_resize(ctx, Request { body, raw: input }).await?)
         }
         super::op::DISKS_SET_IAM_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ZoneSetPolicyRequest = decode(&input.body)?;
             encode(
                 api.disks_set_iam_policy(ctx, Request { body, raw: input })
                     .await?,
@@ -7743,7 +7743,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DISKS_TEST_IAM_PERMISSIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TestPermissionsRequest = decode(&input.body)?;
             encode(
                 api.disks_test_iam_permissions(ctx, Request { body, raw: input })
                     .await?,
@@ -7961,7 +7961,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::FIREWALLS_TEST_IAM_PERMISSIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TestPermissionsRequest = decode(&input.body)?;
             encode(
                 api.firewalls_test_iam_permissions(ctx, Request { body, raw: input })
                     .await?,
@@ -8122,7 +8122,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GLOBAL_ADDRESSES_TEST_IAM_PERMISSIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TestPermissionsRequest = decode(&input.body)?;
             encode(
                 api.global_addresses_test_iam_permissions(ctx, Request { body, raw: input })
                     .await?,
@@ -8425,7 +8425,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::HEALTH_CHECKS_TEST_IAM_PERMISSIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TestPermissionsRequest = decode(&input.body)?;
             encode(
                 api.health_checks_test_iam_permissions(ctx, Request { body, raw: input })
                     .await?,
@@ -8614,7 +8614,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.images_patch(ctx, Request { body, raw: input }).await?)
         }
         super::op::IMAGES_SET_IAM_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GlobalSetPolicyRequest = decode(&input.body)?;
             encode(
                 api.images_set_iam_policy(ctx, Request { body, raw: input })
                     .await?,
@@ -8628,7 +8628,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::IMAGES_TEST_IAM_PERMISSIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TestPermissionsRequest = decode(&input.body)?;
             encode(
                 api.images_test_iam_permissions(ctx, Request { body, raw: input })
                     .await?,
@@ -8931,7 +8931,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::INSTANCE_GROUPS_TEST_IAM_PERMISSIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TestPermissionsRequest = decode(&input.body)?;
             encode(
                 api.instance_groups_test_iam_permissions(ctx, Request { body, raw: input })
                     .await?,
@@ -8994,14 +8994,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::INSTANCE_TEMPLATES_SET_IAM_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GlobalSetPolicyRequest = decode(&input.body)?;
             encode(
                 api.instance_templates_set_iam_policy(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::INSTANCE_TEMPLATES_TEST_IAM_PERMISSIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TestPermissionsRequest = decode(&input.body)?;
             encode(
                 api.instance_templates_test_iam_permissions(ctx, Request { body, raw: input })
                     .await?,
@@ -9201,7 +9201,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::INSTANCES_SET_IAM_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ZoneSetPolicyRequest = decode(&input.body)?;
             encode(
                 api.instances_set_iam_policy(ctx, Request { body, raw: input })
                     .await?,
@@ -9323,7 +9323,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::INSTANCES_TEST_IAM_PERMISSIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TestPermissionsRequest = decode(&input.body)?;
             encode(
                 api.instances_test_iam_permissions(ctx, Request { body, raw: input })
                     .await?,
@@ -11077,7 +11077,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::REGION_BACKEND_SERVICES_GET_HEALTH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ResourceGroupReference = decode(&input.body)?;
             encode(
                 api.region_backend_services_get_health(ctx, Request { body, raw: input })
                     .await?,
@@ -11119,7 +11119,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::REGION_BACKEND_SERVICES_SET_IAM_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RegionSetPolicyRequest = decode(&input.body)?;
             encode(
                 api.region_backend_services_set_iam_policy(ctx, Request { body, raw: input })
                     .await?,
@@ -11133,7 +11133,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::REGION_BACKEND_SERVICES_TEST_IAM_PERMISSIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TestPermissionsRequest = decode(&input.body)?;
             encode(
                 api.region_backend_services_test_iam_permissions(ctx, Request { body, raw: input })
                     .await?,
@@ -11526,7 +11526,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::REGION_HEALTH_CHECKS_TEST_IAM_PERMISSIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TestPermissionsRequest = decode(&input.body)?;
             encode(
                 api.region_health_checks_test_iam_permissions(ctx, Request { body, raw: input })
                     .await?,
@@ -11710,7 +11710,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::REGION_INSTANCE_GROUP_MANAGERS_INSERT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: InstanceGroupManager = decode(&input.body)?;
             encode(
                 api.region_instance_group_managers_insert(ctx, Request { body, raw: input })
                     .await?,
@@ -11751,7 +11751,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::REGION_INSTANCE_GROUP_MANAGERS_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: InstanceGroupManager = decode(&input.body)?;
             encode(
                 api.region_instance_group_managers_patch(ctx, Request { body, raw: input })
                     .await?,
@@ -11795,7 +11795,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::REGION_INSTANCE_GROUP_MANAGERS_SET_INSTANCE_TEMPLATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RegionInstanceGroupManagersSetTemplateRequest = decode(&input.body)?;
             encode(
                 api.region_instance_group_managers_set_instance_template(
                     ctx,
@@ -13262,7 +13262,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.routes_list(ctx, Request { body, raw: input }).await?)
         }
         super::op::ROUTES_TEST_IAM_PERMISSIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TestPermissionsRequest = decode(&input.body)?;
             encode(
                 api.routes_test_iam_permissions(ctx, Request { body, raw: input })
                     .await?,
@@ -13465,7 +13465,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::SNAPSHOTS_SET_IAM_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GlobalSetPolicyRequest = decode(&input.body)?;
             encode(
                 api.snapshots_set_iam_policy(ctx, Request { body, raw: input })
                     .await?,
@@ -13479,7 +13479,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::SNAPSHOTS_TEST_IAM_PERMISSIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TestPermissionsRequest = decode(&input.body)?;
             encode(
                 api.snapshots_test_iam_permissions(ctx, Request { body, raw: input })
                     .await?,
@@ -13752,7 +13752,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::SUBNETWORKS_SET_IAM_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RegionSetPolicyRequest = decode(&input.body)?;
             encode(
                 api.subnetworks_set_iam_policy(ctx, Request { body, raw: input })
                     .await?,
@@ -13766,7 +13766,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::SUBNETWORKS_TEST_IAM_PERMISSIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TestPermissionsRequest = decode(&input.body)?;
             encode(
                 api.subnetworks_test_iam_permissions(ctx, Request { body, raw: input })
                     .await?,
@@ -14285,7 +14285,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::URL_MAPS_TEST_IAM_PERMISSIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TestPermissionsRequest = decode(&input.body)?;
             encode(
                 api.url_maps_test_iam_permissions(ctx, Request { body, raw: input })
                     .await?,

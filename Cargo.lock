@@ -3650,6 +3650,7 @@ dependencies = [
  "mcle-cloud-gcp",
  "mcle-engine-crud",
  "mcle-engine-dbserver",
+ "mcle-engine-pubsub",
  "mcle-engine-upstream",
  "mcle-sdk",
  "mcle-testkit",
@@ -3720,6 +3721,7 @@ version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-gcp",
+ "mcle-engine-crud",
  "mcle-sdk",
  "serde",
  "serde_json",
@@ -3940,8 +3942,10 @@ name = "mcle-svc-gcp-logging"
 version = "0.2.0"
 dependencies = [
  "async-trait",
+ "base64 0.22.1",
  "mcle-cloud-gcp",
  "mcle-engine-crud",
+ "mcle-engine-pubsub",
  "mcle-engine-telemetry",
  "mcle-sdk",
  "mcle-testkit",

@@ -261,7 +261,7 @@ pub static OPS: [OpMeta; 24] = [
         name: "projects.locations.queues.tasks.buffer",
         iam_action: IamAction("cloudtasks.tasks.buffer"),
         resource: ResourceExtractor::Template(NAME_2),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
