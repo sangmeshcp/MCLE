@@ -49,3 +49,8 @@ This replaces rows of decisions 0058 and 0070.
 - A read of an image MCLE does not hold still synthesizes a public image.
 - [VERIFY] the default values filled in (health check intervals, backend service protocol and
   timeout, route priority) against the live API.
+
+## Cloud Monitoring
+
+- Uptime check configs, groups, snoozes, services and SLOs are stored records: no check runs,
+  groups list no members and no SLO is computed. REST only is tested for them.

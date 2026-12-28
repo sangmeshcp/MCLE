@@ -35,6 +35,45 @@ list_field = "notificationChannels"
 total_size = "true"
 defaults = '{"enabled": true, "verificationStatus": "VERIFICATION_STATUS_UNSPECIFIED"}'
 
+[crud.resources.uptime_check]
+parent_template = "projects/{projectsId}"
+collection = "uptimeCheckConfigs"
+id_param = "uptimeCheckConfigsId"
+list_field = "uptimeCheckConfigs"
+generate_id = "true"
+total_size = "true"
+defaults = '{"period": "60s"}'
+
+[crud.resources.monitoring_group]
+parent_template = "projects/{projectsId}"
+collection = "groups"
+id_param = "groupsId"
+list_field = "group"
+generate_id = "true"
+
+[crud.resources.snooze]
+parent_template = "projects/{projectsId}"
+collection = "snoozes"
+id_param = "snoozesId"
+list_field = "snoozes"
+generate_id = "true"
+
+[crud.resources.monitored_service]
+parent_template = "projects/{projectsId}"
+collection = "services"
+id_param = "servicesId"
+list_field = "services"
+id_query = "serviceId"
+generate_id = "true"
+
+[crud.resources.slo]
+parent_template = "projects/{projectsId}/services/{servicesId}"
+collection = "serviceLevelObjectives"
+id_param = "serviceLevelObjectivesId"
+list_field = "serviceLevelObjectives"
+id_query = "serviceLevelObjectiveId"
+generate_id = "true"
+
 [ops."projects.alertPolicies.create"]
 crud = "alert_policy:create"
 level = "L2"
@@ -111,3 +150,119 @@ level = "L2"
 [ops."projects.notificationChannels.delete"]
 crud = "notification_channel:delete"
 level = "L2"
+
+[ops."projects.uptimeCheckConfigs.create"]
+crud = "uptime_check:create"
+level = "L2"
+
+[ops."projects.uptimeCheckConfigs.get"]
+crud = "uptime_check:read"
+level = "L2"
+
+[ops."projects.uptimeCheckConfigs.list"]
+crud = "uptime_check:list"
+level = "L2"
+
+[ops."projects.uptimeCheckConfigs.patch"]
+crud = "uptime_check:update"
+level = "L2"
+
+[ops."projects.uptimeCheckConfigs.delete"]
+crud = "uptime_check:delete"
+level = "L2"
+
+[ops."projects.groups.create"]
+crud = "monitoring_group:create"
+level = "L2"
+
+[ops."projects.groups.get"]
+crud = "monitoring_group:read"
+level = "L2"
+
+[ops."projects.groups.list"]
+crud = "monitoring_group:list"
+level = "L2"
+
+[ops."projects.groups.update"]
+crud = "monitoring_group:update"
+level = "L2"
+
+[ops."projects.groups.delete"]
+crud = "monitoring_group:delete"
+level = "L2"
+
+[ops."projects.snoozes.create"]
+crud = "snooze:create"
+level = "L2"
+
+[ops."projects.snoozes.get"]
+crud = "snooze:read"
+level = "L2"
+
+[ops."projects.snoozes.list"]
+crud = "snooze:list"
+level = "L2"
+
+[ops."projects.snoozes.patch"]
+crud = "snooze:update"
+level = "L2"
+
+[ops."services.create"]
+crud = "monitored_service:create"
+level = "L2"
+path = "/v3/projects/{projectsId}/services"
+iam_action = "monitoring.services.create"
+
+[ops."services.list"]
+crud = "monitored_service:list"
+level = "L2"
+path = "/v3/projects/{projectsId}/services"
+iam_action = "monitoring.services.list"
+
+[ops."services.get"]
+crud = "monitored_service:read"
+level = "L2"
+path = "/v3/projects/{projectsId}/services/{servicesId}"
+iam_action = "monitoring.services.get"
+
+[ops."services.patch"]
+crud = "monitored_service:update"
+level = "L2"
+path = "/v3/projects/{projectsId}/services/{servicesId}"
+iam_action = "monitoring.services.update"
+
+[ops."services.delete"]
+crud = "monitored_service:delete"
+level = "L2"
+path = "/v3/projects/{projectsId}/services/{servicesId}"
+iam_action = "monitoring.services.delete"
+
+[ops."services.serviceLevelObjectives.create"]
+crud = "slo:create"
+level = "L2"
+path = "/v3/projects/{projectsId}/services/{servicesId}/serviceLevelObjectives"
+iam_action = "monitoring.slos.create"
+
+[ops."services.serviceLevelObjectives.list"]
+crud = "slo:list"
+level = "L2"
+path = "/v3/projects/{projectsId}/services/{servicesId}/serviceLevelObjectives"
+iam_action = "monitoring.slos.list"
+
+[ops."services.serviceLevelObjectives.get"]
+crud = "slo:read"
+level = "L2"
+path = "/v3/projects/{projectsId}/services/{servicesId}/serviceLevelObjectives/{serviceLevelObjectivesId}"
+iam_action = "monitoring.slos.get"
+
+[ops."services.serviceLevelObjectives.patch"]
+crud = "slo:update"
+level = "L2"
+path = "/v3/projects/{projectsId}/services/{servicesId}/serviceLevelObjectives/{serviceLevelObjectivesId}"
+iam_action = "monitoring.slos.update"
+
+[ops."services.serviceLevelObjectives.delete"]
+crud = "slo:delete"
+level = "L2"
+path = "/v3/projects/{projectsId}/services/{servicesId}/serviceLevelObjectives/{serviceLevelObjectivesId}"
+iam_action = "monitoring.slos.delete"

@@ -73,6 +73,50 @@ pub struct AlertStrategy {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct AppEngine {
+    #[serde(rename = "moduleId", skip_serializing_if = "Option::is_none")]
+    pub module_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AvailabilityCriteria {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BasicAuthentication {
+    #[serde(rename = "password", skip_serializing_if = "Option::is_none")]
+    pub password: Option<String>,
+    #[serde(rename = "username", skip_serializing_if = "Option::is_none")]
+    pub username: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BasicService {
+    #[serde(rename = "serviceLabels", skip_serializing_if = "Option::is_none")]
+    pub service_labels: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "serviceType", skip_serializing_if = "Option::is_none")]
+    pub service_type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BasicSli {
+    #[serde(rename = "availability", skip_serializing_if = "Option::is_none")]
+    pub availability: Option<Box<AvailabilityCriteria>>,
+    #[serde(rename = "latency", skip_serializing_if = "Option::is_none")]
+    pub latency: Option<Box<LatencyCriteria>>,
+    #[serde(rename = "location", skip_serializing_if = "Option::is_none")]
+    pub location: Option<Vec<String>>,
+    #[serde(rename = "method", skip_serializing_if = "Option::is_none")]
+    pub method: Option<Vec<String>>,
+    #[serde(rename = "version", skip_serializing_if = "Option::is_none")]
+    pub version: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct BooleanTest {
     #[serde(rename = "column", skip_serializing_if = "Option::is_none")]
     pub column: Option<String>,
@@ -87,6 +131,44 @@ pub struct BucketOptions {
     pub exponential_buckets: Option<Box<Exponential>>,
     #[serde(rename = "linearBuckets", skip_serializing_if = "Option::is_none")]
     pub linear_buckets: Option<Box<Linear>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CloudEndpoints {
+    #[serde(rename = "service", skip_serializing_if = "Option::is_none")]
+    pub service: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CloudFunctionV2Target {
+    #[serde(rename = "cloudRunRevision", skip_serializing_if = "Option::is_none")]
+    pub cloud_run_revision: Option<Box<MonitoredResource>>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CloudRun {
+    #[serde(rename = "location", skip_serializing_if = "Option::is_none")]
+    pub location: Option<String>,
+    #[serde(rename = "serviceName", skip_serializing_if = "Option::is_none")]
+    pub service_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ClusterIstio {
+    #[serde(rename = "clusterName", skip_serializing_if = "Option::is_none")]
+    pub cluster_name: Option<String>,
+    #[serde(rename = "location", skip_serializing_if = "Option::is_none")]
+    pub location: Option<String>,
+    #[serde(rename = "serviceName", skip_serializing_if = "Option::is_none")]
+    pub service_name: Option<String>,
+    #[serde(rename = "serviceNamespace", skip_serializing_if = "Option::is_none")]
+    pub service_namespace: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -121,10 +203,34 @@ pub struct Condition {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ContentMatcher {
+    #[serde(rename = "content", skip_serializing_if = "Option::is_none")]
+    pub content: Option<String>,
+    #[serde(rename = "jsonPathMatcher", skip_serializing_if = "Option::is_none")]
+    pub json_path_matcher: Option<Box<JsonPathMatcher>>,
+    #[serde(rename = "matcher", skip_serializing_if = "Option::is_none")]
+    pub matcher: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct CreateTimeSeriesRequest {
     #[serde(rename = "timeSeries", skip_serializing_if = "Option::is_none")]
     pub time_series: Option<Vec<TimeSeries>>,
 }
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Criteria {
+    #[serde(rename = "filter", skip_serializing_if = "Option::is_none")]
+    pub filter: Option<String>,
+    #[serde(rename = "policies", skip_serializing_if = "Option::is_none")]
+    pub policies: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Custom {}
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -155,6 +261,15 @@ pub struct Distribution {
         skip_serializing_if = "Option::is_none"
     )]
     pub sum_of_squared_deviation: Option<f64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DistributionCut {
+    #[serde(rename = "distributionFilter", skip_serializing_if = "Option::is_none")]
+    pub distribution_filter: Option<String>,
+    #[serde(rename = "range", skip_serializing_if = "Option::is_none")]
+    pub range: Option<Box<GoogleMonitoringV3Range>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -212,11 +327,165 @@ pub struct ForecastOptions {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct GkeNamespace {
+    #[serde(rename = "clusterName", skip_serializing_if = "Option::is_none")]
+    pub cluster_name: Option<String>,
+    #[serde(rename = "location", skip_serializing_if = "Option::is_none")]
+    pub location: Option<String>,
+    #[serde(rename = "namespaceName", skip_serializing_if = "Option::is_none")]
+    pub namespace_name: Option<String>,
+    #[serde(rename = "projectId", skip_serializing_if = "Option::is_none")]
+    pub project_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GkeService {
+    #[serde(rename = "clusterName", skip_serializing_if = "Option::is_none")]
+    pub cluster_name: Option<String>,
+    #[serde(rename = "location", skip_serializing_if = "Option::is_none")]
+    pub location: Option<String>,
+    #[serde(rename = "namespaceName", skip_serializing_if = "Option::is_none")]
+    pub namespace_name: Option<String>,
+    #[serde(rename = "projectId", skip_serializing_if = "Option::is_none")]
+    pub project_id: Option<String>,
+    #[serde(rename = "serviceName", skip_serializing_if = "Option::is_none")]
+    pub service_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GkeWorkload {
+    #[serde(rename = "clusterName", skip_serializing_if = "Option::is_none")]
+    pub cluster_name: Option<String>,
+    #[serde(rename = "location", skip_serializing_if = "Option::is_none")]
+    pub location: Option<String>,
+    #[serde(rename = "namespaceName", skip_serializing_if = "Option::is_none")]
+    pub namespace_name: Option<String>,
+    #[serde(rename = "projectId", skip_serializing_if = "Option::is_none")]
+    pub project_id: Option<String>,
+    #[serde(
+        rename = "topLevelControllerName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub top_level_controller_name: Option<String>,
+    #[serde(
+        rename = "topLevelControllerType",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub top_level_controller_type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GoogleMonitoringV3Range {
+    #[serde(rename = "max", skip_serializing_if = "Option::is_none")]
+    pub max: Option<f64>,
+    #[serde(rename = "min", skip_serializing_if = "Option::is_none")]
+    pub min: Option<f64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Group {
+    #[serde(rename = "displayName", skip_serializing_if = "Option::is_none")]
+    pub display_name: Option<String>,
+    #[serde(rename = "filter", skip_serializing_if = "Option::is_none")]
+    pub filter: Option<String>,
+    #[serde(rename = "isCluster", skip_serializing_if = "Option::is_none")]
+    pub is_cluster: Option<bool>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "parentName", skip_serializing_if = "Option::is_none")]
+    pub parent_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Hourly {
     #[serde(rename = "minuteOffset", skip_serializing_if = "Option::is_none")]
     pub minute_offset: Option<i64>,
     #[serde(rename = "periodicity", skip_serializing_if = "Option::is_none")]
     pub periodicity: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct HttpCheck {
+    #[serde(
+        rename = "acceptedResponseStatusCodes",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub accepted_response_status_codes: Option<Vec<ResponseStatusCode>>,
+    #[serde(rename = "authInfo", skip_serializing_if = "Option::is_none")]
+    pub auth_info: Option<Box<BasicAuthentication>>,
+    #[serde(rename = "body", skip_serializing_if = "Option::is_none")]
+    pub body: Option<String>,
+    #[serde(rename = "contentType", skip_serializing_if = "Option::is_none")]
+    pub content_type: Option<String>,
+    #[serde(rename = "customContentType", skip_serializing_if = "Option::is_none")]
+    pub custom_content_type: Option<String>,
+    #[serde(rename = "headers", skip_serializing_if = "Option::is_none")]
+    pub headers: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "maskHeaders", skip_serializing_if = "Option::is_none")]
+    pub mask_headers: Option<bool>,
+    #[serde(rename = "path", skip_serializing_if = "Option::is_none")]
+    pub path: Option<String>,
+    #[serde(rename = "pingConfig", skip_serializing_if = "Option::is_none")]
+    pub ping_config: Option<Box<PingConfig>>,
+    #[serde(rename = "port", skip_serializing_if = "Option::is_none")]
+    pub port: Option<i64>,
+    #[serde(rename = "requestMethod", skip_serializing_if = "Option::is_none")]
+    pub request_method: Option<String>,
+    #[serde(
+        rename = "serviceAgentAuthentication",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub service_agent_authentication: Option<Box<ServiceAgentAuthentication>>,
+    #[serde(rename = "useSsl", skip_serializing_if = "Option::is_none")]
+    pub use_ssl: Option<bool>,
+    #[serde(rename = "validateSsl", skip_serializing_if = "Option::is_none")]
+    pub validate_ssl: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InternalChecker {
+    #[serde(rename = "displayName", skip_serializing_if = "Option::is_none")]
+    pub display_name: Option<String>,
+    #[serde(rename = "gcpZone", skip_serializing_if = "Option::is_none")]
+    pub gcp_zone: Option<String>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "network", skip_serializing_if = "Option::is_none")]
+    pub network: Option<String>,
+    #[serde(rename = "peerProjectId", skip_serializing_if = "Option::is_none")]
+    pub peer_project_id: Option<String>,
+    #[serde(rename = "state", skip_serializing_if = "Option::is_none")]
+    pub state: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct IstioCanonicalService {
+    #[serde(rename = "canonicalService", skip_serializing_if = "Option::is_none")]
+    pub canonical_service: Option<String>,
+    #[serde(
+        rename = "canonicalServiceNamespace",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub canonical_service_namespace: Option<String>,
+    #[serde(rename = "meshUid", skip_serializing_if = "Option::is_none")]
+    pub mesh_uid: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct JsonPathMatcher {
+    #[serde(rename = "jsonMatcher", skip_serializing_if = "Option::is_none")]
+    pub json_matcher: Option<String>,
+    #[serde(rename = "jsonPath", skip_serializing_if = "Option::is_none")]
+    pub json_path: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -228,6 +497,13 @@ pub struct LabelDescriptor {
     pub key: Option<String>,
     #[serde(rename = "valueType", skip_serializing_if = "Option::is_none")]
     pub value_type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct LatencyCriteria {
+    #[serde(rename = "threshold", skip_serializing_if = "Option::is_none")]
+    pub threshold: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -259,6 +535,15 @@ pub struct ListAlertPoliciesResponse {
     pub next_page_token: Option<String>,
     #[serde(rename = "totalSize", skip_serializing_if = "Option::is_none")]
     pub total_size: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListGroupsResponse {
+    #[serde(rename = "group", skip_serializing_if = "Option::is_none")]
+    pub group: Option<Vec<Group>>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -298,6 +583,36 @@ pub struct ListNotificationChannelsResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ListServiceLevelObjectivesResponse {
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+    #[serde(
+        rename = "serviceLevelObjectives",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub service_level_objectives: Option<Vec<ServiceLevelObjective>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListServicesResponse {
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+    #[serde(rename = "services", skip_serializing_if = "Option::is_none")]
+    pub services: Option<Vec<Service>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListSnoozesResponse {
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+    #[serde(rename = "snoozes", skip_serializing_if = "Option::is_none")]
+    pub snoozes: Option<Vec<Snooze>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ListTimeSeriesResponse {
     #[serde(rename = "executionErrors", skip_serializing_if = "Option::is_none")]
     pub execution_errors: Option<Vec<Status>>,
@@ -313,11 +628,33 @@ pub struct ListTimeSeriesResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ListUptimeCheckConfigsResponse {
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+    #[serde(rename = "totalSize", skip_serializing_if = "Option::is_none")]
+    pub total_size: Option<i64>,
+    #[serde(rename = "uptimeCheckConfigs", skip_serializing_if = "Option::is_none")]
+    pub uptime_check_configs: Option<Vec<UptimeCheckConfig>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct LogMatch {
     #[serde(rename = "filter", skip_serializing_if = "Option::is_none")]
     pub filter: Option<String>,
     #[serde(rename = "labelExtractors", skip_serializing_if = "Option::is_none")]
     pub label_extractors: Option<std::collections::BTreeMap<String, String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MeshIstio {
+    #[serde(rename = "meshUid", skip_serializing_if = "Option::is_none")]
+    pub mesh_uid: Option<String>,
+    #[serde(rename = "serviceName", skip_serializing_if = "Option::is_none")]
+    pub service_name: Option<String>,
+    #[serde(rename = "serviceNamespace", skip_serializing_if = "Option::is_none")]
+    pub service_namespace: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -386,6 +723,15 @@ pub struct MetricDescriptorMetadata {
         skip_serializing_if = "Option::is_none"
     )]
     pub time_series_resource_hierarchy_level: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MetricRange {
+    #[serde(rename = "range", skip_serializing_if = "Option::is_none")]
+    pub range: Option<Box<GoogleMonitoringV3Range>>,
+    #[serde(rename = "timeSeries", skip_serializing_if = "Option::is_none")]
+    pub time_series: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -532,6 +878,27 @@ pub struct NotificationRateLimit {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct PerformanceThreshold {
+    #[serde(
+        rename = "basicSliPerformance",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub basic_sli_performance: Option<Box<BasicSli>>,
+    #[serde(rename = "performance", skip_serializing_if = "Option::is_none")]
+    pub performance: Option<Box<RequestBasedSli>>,
+    #[serde(rename = "threshold", skip_serializing_if = "Option::is_none")]
+    pub threshold: Option<f64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PingConfig {
+    #[serde(rename = "pingsCount", skip_serializing_if = "Option::is_none")]
+    pub pings_count: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Point {
     #[serde(rename = "interval", skip_serializing_if = "Option::is_none")]
     pub interval: Option<Box<TimeInterval>>,
@@ -572,11 +939,129 @@ pub struct Range {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct RequestBasedSli {
+    #[serde(rename = "distributionCut", skip_serializing_if = "Option::is_none")]
+    pub distribution_cut: Option<Box<DistributionCut>>,
+    #[serde(rename = "goodTotalRatio", skip_serializing_if = "Option::is_none")]
+    pub good_total_ratio: Option<Box<TimeSeriesRatio>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ResourceGroup {
+    #[serde(rename = "groupId", skip_serializing_if = "Option::is_none")]
+    pub group_id: Option<String>,
+    #[serde(rename = "resourceType", skip_serializing_if = "Option::is_none")]
+    pub resource_type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ResponseStatusCode {
+    #[serde(rename = "statusClass", skip_serializing_if = "Option::is_none")]
+    pub status_class: Option<String>,
+    #[serde(rename = "statusValue", skip_serializing_if = "Option::is_none")]
+    pub status_value: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct RowCountTest {
     #[serde(rename = "comparison", skip_serializing_if = "Option::is_none")]
     pub comparison: Option<String>,
     #[serde(rename = "threshold", skip_serializing_if = "Option::is_none")]
     pub threshold: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Service {
+    #[serde(rename = "appEngine", skip_serializing_if = "Option::is_none")]
+    pub app_engine: Option<Box<AppEngine>>,
+    #[serde(rename = "basicService", skip_serializing_if = "Option::is_none")]
+    pub basic_service: Option<Box<BasicService>>,
+    #[serde(rename = "cloudEndpoints", skip_serializing_if = "Option::is_none")]
+    pub cloud_endpoints: Option<Box<CloudEndpoints>>,
+    #[serde(rename = "cloudRun", skip_serializing_if = "Option::is_none")]
+    pub cloud_run: Option<Box<CloudRun>>,
+    #[serde(rename = "clusterIstio", skip_serializing_if = "Option::is_none")]
+    pub cluster_istio: Option<Box<ClusterIstio>>,
+    #[serde(rename = "custom", skip_serializing_if = "Option::is_none")]
+    pub custom: Option<Box<Custom>>,
+    #[serde(rename = "displayName", skip_serializing_if = "Option::is_none")]
+    pub display_name: Option<String>,
+    #[serde(rename = "gkeNamespace", skip_serializing_if = "Option::is_none")]
+    pub gke_namespace: Option<Box<GkeNamespace>>,
+    #[serde(rename = "gkeService", skip_serializing_if = "Option::is_none")]
+    pub gke_service: Option<Box<GkeService>>,
+    #[serde(rename = "gkeWorkload", skip_serializing_if = "Option::is_none")]
+    pub gke_workload: Option<Box<GkeWorkload>>,
+    #[serde(
+        rename = "istioCanonicalService",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub istio_canonical_service: Option<Box<IstioCanonicalService>>,
+    #[serde(rename = "meshIstio", skip_serializing_if = "Option::is_none")]
+    pub mesh_istio: Option<Box<MeshIstio>>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "telemetry", skip_serializing_if = "Option::is_none")]
+    pub telemetry: Option<Box<Telemetry>>,
+    #[serde(rename = "userLabels", skip_serializing_if = "Option::is_none")]
+    pub user_labels: Option<std::collections::BTreeMap<String, String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ServiceAgentAuthentication {
+    #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ServiceLevelIndicator {
+    #[serde(rename = "basicSli", skip_serializing_if = "Option::is_none")]
+    pub basic_sli: Option<Box<BasicSli>>,
+    #[serde(rename = "requestBased", skip_serializing_if = "Option::is_none")]
+    pub request_based: Option<Box<RequestBasedSli>>,
+    #[serde(rename = "windowsBased", skip_serializing_if = "Option::is_none")]
+    pub windows_based: Option<Box<WindowsBasedSli>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ServiceLevelObjective {
+    #[serde(rename = "calendarPeriod", skip_serializing_if = "Option::is_none")]
+    pub calendar_period: Option<String>,
+    #[serde(rename = "displayName", skip_serializing_if = "Option::is_none")]
+    pub display_name: Option<String>,
+    #[serde(rename = "goal", skip_serializing_if = "Option::is_none")]
+    pub goal: Option<f64>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "rollingPeriod", skip_serializing_if = "Option::is_none")]
+    pub rolling_period: Option<String>,
+    #[serde(
+        rename = "serviceLevelIndicator",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub service_level_indicator: Option<Box<ServiceLevelIndicator>>,
+    #[serde(rename = "userLabels", skip_serializing_if = "Option::is_none")]
+    pub user_labels: Option<std::collections::BTreeMap<String, String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Snooze {
+    #[serde(rename = "criteria", skip_serializing_if = "Option::is_none")]
+    pub criteria: Option<Box<Criteria>>,
+    #[serde(rename = "displayName", skip_serializing_if = "Option::is_none")]
+    pub display_name: Option<String>,
+    #[serde(rename = "interval", skip_serializing_if = "Option::is_none")]
+    pub interval: Option<Box<TimeInterval>>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -605,6 +1090,29 @@ pub struct Status {
     pub details: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
     #[serde(rename = "message", skip_serializing_if = "Option::is_none")]
     pub message: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SyntheticMonitorTarget {
+    #[serde(rename = "cloudFunctionV2", skip_serializing_if = "Option::is_none")]
+    pub cloud_function_v2: Option<Box<CloudFunctionV2Target>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct TcpCheck {
+    #[serde(rename = "pingConfig", skip_serializing_if = "Option::is_none")]
+    pub ping_config: Option<Box<PingConfig>>,
+    #[serde(rename = "port", skip_serializing_if = "Option::is_none")]
+    pub port: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Telemetry {
+    #[serde(rename = "resourceName", skip_serializing_if = "Option::is_none")]
+    pub resource_name: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -652,6 +1160,17 @@ pub struct TimeSeries {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct TimeSeriesRatio {
+    #[serde(rename = "badServiceFilter", skip_serializing_if = "Option::is_none")]
+    pub bad_service_filter: Option<String>,
+    #[serde(rename = "goodServiceFilter", skip_serializing_if = "Option::is_none")]
+    pub good_service_filter: Option<String>,
+    #[serde(rename = "totalServiceFilter", skip_serializing_if = "Option::is_none")]
+    pub total_service_filter: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Trigger {
     #[serde(rename = "count", skip_serializing_if = "Option::is_none")]
     pub count: Option<i64>,
@@ -672,4 +1191,64 @@ pub struct TypedValue {
     pub int64_value: Option<String>,
     #[serde(rename = "stringValue", skip_serializing_if = "Option::is_none")]
     pub string_value: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UptimeCheckConfig {
+    #[serde(rename = "checkerType", skip_serializing_if = "Option::is_none")]
+    pub checker_type: Option<String>,
+    #[serde(rename = "contentMatchers", skip_serializing_if = "Option::is_none")]
+    pub content_matchers: Option<Vec<ContentMatcher>>,
+    #[serde(rename = "disabled", skip_serializing_if = "Option::is_none")]
+    pub disabled: Option<bool>,
+    #[serde(rename = "displayName", skip_serializing_if = "Option::is_none")]
+    pub display_name: Option<String>,
+    #[serde(rename = "httpCheck", skip_serializing_if = "Option::is_none")]
+    pub http_check: Option<Box<HttpCheck>>,
+    #[serde(rename = "internalCheckers", skip_serializing_if = "Option::is_none")]
+    pub internal_checkers: Option<Vec<InternalChecker>>,
+    #[serde(rename = "isInternal", skip_serializing_if = "Option::is_none")]
+    pub is_internal: Option<bool>,
+    #[serde(rename = "logCheckFailures", skip_serializing_if = "Option::is_none")]
+    pub log_check_failures: Option<bool>,
+    #[serde(rename = "monitoredResource", skip_serializing_if = "Option::is_none")]
+    pub monitored_resource: Option<Box<MonitoredResource>>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "period", skip_serializing_if = "Option::is_none")]
+    pub period: Option<String>,
+    #[serde(rename = "resourceGroup", skip_serializing_if = "Option::is_none")]
+    pub resource_group: Option<Box<ResourceGroup>>,
+    #[serde(rename = "selectedRegions", skip_serializing_if = "Option::is_none")]
+    pub selected_regions: Option<Vec<String>>,
+    #[serde(rename = "syntheticMonitor", skip_serializing_if = "Option::is_none")]
+    pub synthetic_monitor: Option<Box<SyntheticMonitorTarget>>,
+    #[serde(rename = "tcpCheck", skip_serializing_if = "Option::is_none")]
+    pub tcp_check: Option<Box<TcpCheck>>,
+    #[serde(rename = "timeout", skip_serializing_if = "Option::is_none")]
+    pub timeout: Option<String>,
+    #[serde(rename = "userLabels", skip_serializing_if = "Option::is_none")]
+    pub user_labels: Option<std::collections::BTreeMap<String, String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct WindowsBasedSli {
+    #[serde(
+        rename = "goodBadMetricFilter",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub good_bad_metric_filter: Option<String>,
+    #[serde(
+        rename = "goodTotalRatioThreshold",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub good_total_ratio_threshold: Option<Box<PerformanceThreshold>>,
+    #[serde(rename = "metricMeanInRange", skip_serializing_if = "Option::is_none")]
+    pub metric_mean_in_range: Option<Box<MetricRange>>,
+    #[serde(rename = "metricSumInRange", skip_serializing_if = "Option::is_none")]
+    pub metric_sum_in_range: Option<Box<MetricRange>>,
+    #[serde(rename = "windowPeriod", skip_serializing_if = "Option::is_none")]
+    pub window_period: Option<String>,
 }
