@@ -132,3 +132,9 @@ level = "L2"
 level = "L0"
 [ops.DisasterRecoveryConfigs_ListAuthorizationRules]
 level = "L0"
+[ops.Namespaces_RegenerateKeys]
+custom = true
+level = "L2"
+[ops.EventHubs_RegenerateKeys]
+custom = true
+level = "L2"

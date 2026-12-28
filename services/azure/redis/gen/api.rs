@@ -288,8 +288,8 @@ pub trait Api: Send + Sync {
     async fn redis_regenerate_key(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RedisRegenerateKeyParameters>,
+    ) -> Result<RedisAccessKeys, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn redis_update(
@@ -588,7 +588,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::REDIS_REGENERATE_KEY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RedisRegenerateKeyParameters = decode(&input.body)?;
             encode(
                 api.redis_regenerate_key(ctx, Request { body, raw: input })
                     .await?,

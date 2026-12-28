@@ -203,6 +203,8 @@ pub struct RedisInstanceDetails {
     pub zone: Option<String>,
 }
 
+pub type RedisKeyType = String;
+
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct RedisLinkedServer {
@@ -298,6 +300,13 @@ pub struct RedisProperties {
     pub provisioning_state: Option<Box<ProvisioningState>>,
     #[serde(rename = "sslPort", skip_serializing_if = "Option::is_none")]
     pub ssl_port: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RedisRegenerateKeyParameters {
+    #[serde(rename = "keyType", skip_serializing_if = "Option::is_none")]
+    pub key_type: Option<Box<RedisKeyType>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
