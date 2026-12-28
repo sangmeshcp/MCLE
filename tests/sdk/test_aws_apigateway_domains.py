@@ -136,7 +136,7 @@ def test_http_domains_mappings_and_links(mcle):
     assert d["DomainNameConfigurations"][0]["ApiGatewayDomainName"]
     assert d["DomainNameConfigurations"][0]["HostedZoneId"]
     assert gw.get_domain_name(DomainName="http.example.com")["Tags"] == {"a": "1"}
-    assert "http.example.com" in [i["DomainName"] for i in gw.get_domain_names()["Items"]]
+    assert [i["DomainName"] for i in gw.get_domain_names()["Items"]].count("http.example.com") == 1
     gw.update_domain_name(DomainName="http.example.com", DomainNameConfigurations=config)
     with pytest.raises(ClientError) as e:
         gw.create_api_mapping(DomainName="http.example.com", ApiId=api, Stage="nope")
