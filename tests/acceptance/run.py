@@ -54,6 +54,15 @@ PROVIDERS = {
         "tag": "v5.16.0",
         "package": "./internal/services/{}",
         "services": ["storage", "servicebus", "keyvault", "authorization", "managedidentity"],
+        # The provider has one test package per resource: these are the pinned ones.
+        "packages": {
+            s: [f"{s}/resources/{r}" for r in resources.split()] for s, resources in {
+                "storage": "storage_account storage_container storage_blob storage_queue storage_table",
+                "servicebus": "servicebus_namespace servicebus_queue servicebus_topic servicebus_subscription",
+                "keyvault": "key_vault key_vault_secret key_vault_key",
+                "authorization": "role_assignment role_definition",
+                "managedidentity": "user_assigned_identity federated_identity_credential",
+            }.items()},
         # {host} is MCLE's address, which also serves the metadata and the tokens.
         "env": {"ARM_METADATA_HOSTNAME": "{host}", "ARM_SUBSCRIPTION_ID": "00000000-0000-0000-0000-000000000000",
                 "ARM_TENANT_ID": "00000000-0000-0000-0000-000000000001",
@@ -94,8 +103,20 @@ def reason(lines):
 
 
 def run(spec, service, source, url, workdir):
-    binary = os.path.join(workdir, f"{service}.test")
-    package = spec["package"].format(service)
+    """The results of a service's tests, or None if one of its packages did not build."""
+    results = {}
+    for package in spec.get("packages", {}).get(service, [service]):
+        one = run_package(spec, service, package, source, url, workdir)
+        if one is None:
+            return None
+        results.update(one)
+    return results
+
+
+def run_package(spec, service, name, source, url, workdir):
+    file = name.replace("/", "-")
+    binary = os.path.join(workdir, f"{file}.test")
+    package = spec["package"].format(name)
     built = subprocess.run(["go", "test", "-c", "-o", binary, package], cwd=source)
     if built.returncode != 0 or not os.path.exists(binary):
         return None
@@ -115,7 +136,7 @@ def run(spec, service, source, url, workdir):
         cwd=os.path.join(source, package), env=env, capture_output=True, text=True)
     proxy.shutdown()
     os.remove(binary)
-    with open(os.path.join(workdir, f"{service}.log"), "w") as f:
+    with open(os.path.join(workdir, f"{file}.log"), "w") as f:
         f.write(out.stdout + out.stderr)
     output, results = {}, {}
     for line in out.stdout.splitlines():
