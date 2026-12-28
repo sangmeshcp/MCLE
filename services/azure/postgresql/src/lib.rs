@@ -235,12 +235,30 @@ impl ServiceFacade for PostgreSql {
                     }
                     p["fullyQualifiedDomainName"] =
                         json!(format!("{name}.postgres.database.azure.com"));
-                    if let Some(ep) = DbServers::of(&self.host)
-                        .ensure(&server_key(ctx, &id), &spec)
-                        .await
-                        .map_err(CloudError::internal)?
-                    {
-                        p["fullyQualifiedDomainName"] = json!(ep.host);
+                    let servers = DbServers::of(&self.host);
+                    let key = server_key(ctx, &id);
+                    // A server loaded from a state snapshot has no container until its
+                    // password is set again.
+                    let starts = servers.needs_password(&key, Engine::Postgres);
+                    if !starts || !spec.password.is_empty() {
+                        if let Some(ep) = servers
+                            .ensure(&key, &spec)
+                            .await
+                            .map_err(CloudError::internal)?
+                        {
+                            p["fullyQualifiedDomainName"] = json!(ep.host);
+                        }
+                        if starts {
+                            let databases = format!("{}/databases/", id.to_ascii_lowercase());
+                            for database in engine.list(sb, "database", "/") {
+                                if database.id.to_ascii_lowercase().starts_with(&databases) {
+                                    servers
+                                        .create_database(&key, &database.name)
+                                        .await
+                                        .map_err(CloudError::internal)?;
+                                }
+                            }
+                        }
                     }
                     let rec = engine.replace(sb, rec, body)?;
                     if matches!(out.body, Body::Json(_)) {

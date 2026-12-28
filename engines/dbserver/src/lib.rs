@@ -421,6 +421,12 @@ impl DbServers {
         self.cli.is_some() || self.external.contains_key(&engine)
     }
 
+    /// Whether `ensure` would have to start a new container for `key`, which takes the
+    /// administrator password. A server loaded from a state snapshot has none until it is set.
+    pub fn needs_password(&self, key: &str, engine: Engine) -> bool {
+        self.cli.is_some() && !self.external.contains_key(&engine) && !self.lock().contains_key(key)
+    }
+
     /// Starts (or returns) the server for `key`. `Ok(None)` means no backend serves this
     /// engine; callers then keep their placeholder endpoint.
     pub async fn ensure(&self, key: &str, spec: &Spec) -> Result<Option<Endpoint>, String> {

@@ -11,7 +11,7 @@ case_insensitive_paths = true
 known_gaps = [
   "Firewall rules and server parameters are recorded, not enforced on or applied to the MySQL server",
   "Changing the administrator password of an existing server does not change it on the running MySQL server",
-  "A state snapshot holds no passwords, so servers loaded from one get no MySQL server until they are created again",
+  "A state snapshot holds no passwords, so a server loaded from one gets its MySQL server, with empty databases, when its administrator password is set again",
   "Charsets and collations of databases are recorded, not applied; replicas, backups, failover and Microsoft Entra administrators are not modelled",
 ]
 
