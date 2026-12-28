@@ -416,6 +416,10 @@
       "get": {
         "operationId": "ListPrivateIps",
         "x-mcle-iam-action": "PRIVATE_IP_INSPECT"
+      },
+      "post": {
+        "operationId": "CreatePrivateIp",
+        "x-mcle-iam-action": "PRIVATE_IP_CREATE"
       }
     },
     "/20160918/privateIps/{privateIpId}": {
@@ -426,18 +430,34 @@
       "put": {
         "operationId": "UpdatePrivateIp",
         "x-mcle-iam-action": "PRIVATE_IP_UPDATE"
+      },
+      "delete": {
+        "operationId": "DeletePrivateIp",
+        "x-mcle-iam-action": "PRIVATE_IP_DELETE"
       }
     },
     "/20160918/images": {
       "get": {
         "operationId": "ListImages",
         "x-mcle-iam-action": "INSTANCE_IMAGE_INSPECT"
+      },
+      "post": {
+        "operationId": "CreateImage",
+        "x-mcle-iam-action": "INSTANCE_IMAGE_CREATE"
       }
     },
     "/20160918/images/{imageId}": {
       "get": {
         "operationId": "GetImage",
         "x-mcle-iam-action": "INSTANCE_IMAGE_READ"
+      },
+      "put": {
+        "operationId": "UpdateImage",
+        "x-mcle-iam-action": "INSTANCE_IMAGE_UPDATE"
+      },
+      "delete": {
+        "operationId": "DeleteImage",
+        "x-mcle-iam-action": "INSTANCE_IMAGE_DELETE"
       }
     },
     "/20160918/bootVolumes": {
@@ -514,6 +534,10 @@
       "delete": {
         "operationId": "DetachVolume",
         "x-mcle-iam-action": "VOLUME_ATTACHMENT_DELETE"
+      },
+      "put": {
+        "operationId": "UpdateVolumeAttachment",
+        "x-mcle-iam-action": "VOLUME_ATTACHMENT_UPDATE"
       }
     },
     "/20160918/volumeBackupPolicies": {
@@ -654,6 +678,292 @@
       "delete": {
         "operationId": "DeleteBootVolumeBackup",
         "x-mcle-iam-action": "BOOT_VOLUME_BACKUP_DELETE"
+      }
+    },
+    "/20160918/instanceConsoleHistories": {
+      "post": {
+        "operationId": "CaptureConsoleHistory",
+        "x-mcle-iam-action": "CONSOLE_HISTORY_CREATE"
+      },
+      "get": {
+        "operationId": "ListConsoleHistories",
+        "x-mcle-iam-action": "CONSOLE_HISTORY_INSPECT"
+      }
+    },
+    "/20160918/instanceConsoleHistories/{instanceConsoleHistoryId}": {
+      "get": {
+        "operationId": "GetConsoleHistory",
+        "x-mcle-iam-action": "CONSOLE_HISTORY_READ"
+      },
+      "put": {
+        "operationId": "UpdateConsoleHistory",
+        "x-mcle-iam-action": "CONSOLE_HISTORY_UPDATE"
+      },
+      "delete": {
+        "operationId": "DeleteConsoleHistory",
+        "x-mcle-iam-action": "CONSOLE_HISTORY_DELETE"
+      }
+    },
+    "/20160918/instanceConsoleHistories/{instanceConsoleHistoryId}/data": {
+      "get": {
+        "operationId": "GetConsoleHistoryContent",
+        "x-mcle-iam-action": "CONSOLE_HISTORY_READ"
+      }
+    },
+    "/20160918/networkSecurityGroups/{networkSecurityGroupId}/vnics": {
+      "get": {
+        "operationId": "ListNetworkSecurityGroupVnics",
+        "x-mcle-iam-action": "NETWORK_SECURITY_GROUP_LIST_MEMBERS"
+      }
+    },
+    "/20160918/vcns/{vcnId}/actions/addCidr": {
+      "post": {
+        "operationId": "AddVcnCidr",
+        "x-mcle-iam-action": "VCN_UPDATE"
+      }
+    },
+    "/20160918/vcns/{vcnId}/actions/removeCidr": {
+      "post": {
+        "operationId": "RemoveVcnCidr",
+        "x-mcle-iam-action": "VCN_UPDATE"
+      }
+    },
+    "/20160918/vcns/{vcnId}/actions/modifyCidr": {
+      "post": {
+        "operationId": "ModifyVcnCidr",
+        "x-mcle-iam-action": "VCN_UPDATE"
+      }
+    },
+    "/20160918/instanceConfigurations": {
+      "post": {
+        "operationId": "CreateInstanceConfiguration",
+        "x-mcle-iam-action": "INSTANCE_CONFIGURATION_CREATE"
+      },
+      "get": {
+        "operationId": "ListInstanceConfigurations",
+        "x-mcle-iam-action": "INSTANCE_CONFIGURATION_INSPECT"
+      }
+    },
+    "/20160918/instanceConfigurations/{instanceConfigurationId}": {
+      "get": {
+        "operationId": "GetInstanceConfiguration",
+        "x-mcle-iam-action": "INSTANCE_CONFIGURATION_READ"
+      },
+      "put": {
+        "operationId": "UpdateInstanceConfiguration",
+        "x-mcle-iam-action": "INSTANCE_CONFIGURATION_UPDATE"
+      },
+      "delete": {
+        "operationId": "DeleteInstanceConfiguration",
+        "x-mcle-iam-action": "INSTANCE_CONFIGURATION_DELETE"
+      }
+    },
+    "/20160918/instanceConfigurations/{instanceConfigurationId}/actions/launch": {
+      "post": {
+        "operationId": "LaunchInstanceConfiguration",
+        "x-mcle-iam-action": "INSTANCE_CONFIGURATION_LAUNCH"
+      }
+    },
+    "/20160918/instancePools": {
+      "post": {
+        "operationId": "CreateInstancePool",
+        "x-mcle-iam-action": "INSTANCE_POOL_CREATE"
+      },
+      "get": {
+        "operationId": "ListInstancePools",
+        "x-mcle-iam-action": "INSTANCE_POOL_INSPECT"
+      }
+    },
+    "/20160918/instancePools/{instancePoolId}": {
+      "get": {
+        "operationId": "GetInstancePool",
+        "x-mcle-iam-action": "INSTANCE_POOL_READ"
+      },
+      "put": {
+        "operationId": "UpdateInstancePool",
+        "x-mcle-iam-action": "INSTANCE_POOL_UPDATE"
+      },
+      "delete": {
+        "operationId": "TerminateInstancePool",
+        "x-mcle-iam-action": "INSTANCE_POOL_DELETE"
+      }
+    },
+    "/20160918/instancePools/{instancePoolId}/actions/start": {
+      "post": {
+        "operationId": "StartInstancePool",
+        "x-mcle-iam-action": "INSTANCE_POOL_POWER_ACTIONS"
+      }
+    },
+    "/20160918/instancePools/{instancePoolId}/actions/stop": {
+      "post": {
+        "operationId": "StopInstancePool",
+        "x-mcle-iam-action": "INSTANCE_POOL_POWER_ACTIONS"
+      }
+    },
+    "/20160918/instancePools/{instancePoolId}/actions/reset": {
+      "post": {
+        "operationId": "ResetInstancePool",
+        "x-mcle-iam-action": "INSTANCE_POOL_POWER_ACTIONS"
+      }
+    },
+    "/20160918/instancePools/{instancePoolId}/actions/softreset": {
+      "post": {
+        "operationId": "SoftresetInstancePool",
+        "x-mcle-iam-action": "INSTANCE_POOL_POWER_ACTIONS"
+      }
+    },
+    "/20160918/instancePools/{instancePoolId}/actions/softstop": {
+      "post": {
+        "operationId": "SoftstopInstancePool",
+        "x-mcle-iam-action": "INSTANCE_POOL_POWER_ACTIONS"
+      }
+    },
+    "/20160918/instancePools/{instancePoolId}/instances": {
+      "get": {
+        "operationId": "ListInstancePoolInstances",
+        "x-mcle-iam-action": "INSTANCE_POOL_READ"
+      },
+      "post": {
+        "operationId": "AttachInstancePoolInstance",
+        "x-mcle-iam-action": "INSTANCE_POOL_UPDATE"
+      }
+    },
+    "/20160918/instancePools/{instancePoolId}/instances/{instanceId}": {
+      "get": {
+        "operationId": "GetInstancePoolInstance",
+        "x-mcle-iam-action": "INSTANCE_POOL_READ"
+      }
+    },
+    "/20160918/instancePools/{instancePoolId}/actions/detachInstance": {
+      "post": {
+        "operationId": "DetachInstancePoolInstance",
+        "x-mcle-iam-action": "INSTANCE_POOL_UPDATE"
+      }
+    },
+    "/20160918/vcns/{vcnId}/actions/changeCompartment": {
+      "post": {
+        "operationId": "ChangeVcnCompartment",
+        "x-mcle-iam-action": "VCN_MOVE"
+      }
+    },
+    "/20160918/subnets/{subnetId}/actions/changeCompartment": {
+      "post": {
+        "operationId": "ChangeSubnetCompartment",
+        "x-mcle-iam-action": "SUBNET_MOVE"
+      }
+    },
+    "/20160918/internetGateways/{igId}/actions/changeCompartment": {
+      "post": {
+        "operationId": "ChangeInternetGatewayCompartment",
+        "x-mcle-iam-action": "INTERNET_GATEWAY_MOVE"
+      }
+    },
+    "/20160918/natGateways/{natGatewayId}/actions/changeCompartment": {
+      "post": {
+        "operationId": "ChangeNatGatewayCompartment",
+        "x-mcle-iam-action": "NAT_GATEWAY_MOVE"
+      }
+    },
+    "/20160918/serviceGateways/{serviceGatewayId}/actions/changeCompartment": {
+      "post": {
+        "operationId": "ChangeServiceGatewayCompartment",
+        "x-mcle-iam-action": "SERVICE_GATEWAY_MOVE"
+      }
+    },
+    "/20160918/routeTables/{rtId}/actions/changeCompartment": {
+      "post": {
+        "operationId": "ChangeRouteTableCompartment",
+        "x-mcle-iam-action": "ROUTE_TABLE_MOVE"
+      }
+    },
+    "/20160918/securityLists/{securityListId}/actions/changeCompartment": {
+      "post": {
+        "operationId": "ChangeSecurityListCompartment",
+        "x-mcle-iam-action": "SECURITY_LIST_MOVE"
+      }
+    },
+    "/20160918/networkSecurityGroups/{networkSecurityGroupId}/actions/changeCompartment": {
+      "post": {
+        "operationId": "ChangeNetworkSecurityGroupCompartment",
+        "x-mcle-iam-action": "NETWORK_SECURITY_GROUP_MOVE"
+      }
+    },
+    "/20160918/dhcps/{dhcpId}/actions/changeCompartment": {
+      "post": {
+        "operationId": "ChangeDhcpOptionsCompartment",
+        "x-mcle-iam-action": "DHCP_MOVE"
+      }
+    },
+    "/20160918/drgs/{drgId}/actions/changeCompartment": {
+      "post": {
+        "operationId": "ChangeDrgCompartment",
+        "x-mcle-iam-action": "DRG_MOVE"
+      }
+    },
+    "/20160918/localPeeringGateways/{localPeeringGatewayId}/actions/changeCompartment": {
+      "post": {
+        "operationId": "ChangeLocalPeeringGatewayCompartment",
+        "x-mcle-iam-action": "LOCAL_PEERING_GATEWAY_MOVE"
+      }
+    },
+    "/20160918/publicIps/{publicIpId}/actions/changeCompartment": {
+      "post": {
+        "operationId": "ChangePublicIpCompartment",
+        "x-mcle-iam-action": "PUBLIC_IP_MOVE"
+      }
+    },
+    "/20160918/remotePeeringConnections/{remotePeeringConnectionId}/actions/changeCompartment": {
+      "post": {
+        "operationId": "ChangeRemotePeeringConnectionCompartment",
+        "x-mcle-iam-action": "REMOTE_PEERING_CONNECTION_MOVE"
+      }
+    },
+    "/20160918/instances/{instanceId}/actions/changeCompartment": {
+      "post": {
+        "operationId": "ChangeInstanceCompartment",
+        "x-mcle-iam-action": "INSTANCE_MOVE"
+      }
+    },
+    "/20160918/images/{imageId}/actions/changeCompartment": {
+      "post": {
+        "operationId": "ChangeImageCompartment",
+        "x-mcle-iam-action": "INSTANCE_IMAGE_MOVE"
+      }
+    },
+    "/20160918/volumes/{volumeId}/actions/changeCompartment": {
+      "post": {
+        "operationId": "ChangeVolumeCompartment",
+        "x-mcle-iam-action": "VOLUME_MOVE"
+      }
+    },
+    "/20160918/bootVolumes/{bootVolumeId}/actions/changeCompartment": {
+      "post": {
+        "operationId": "ChangeBootVolumeCompartment",
+        "x-mcle-iam-action": "BOOT_VOLUME_MOVE"
+      }
+    },
+    "/20160918/volumeBackups/{volumeBackupId}/actions/changeCompartment": {
+      "post": {
+        "operationId": "ChangeVolumeBackupCompartment",
+        "x-mcle-iam-action": "VOLUME_BACKUP_MOVE"
+      }
+    },
+    "/20160918/bootVolumeBackups/{bootVolumeBackupId}/actions/changeCompartment": {
+      "post": {
+        "operationId": "ChangeBootVolumeBackupCompartment",
+        "x-mcle-iam-action": "BOOT_VOLUME_BACKUP_MOVE"
+      }
+    },
+    "/20160918/instanceConfigurations/{instanceConfigurationId}/actions/changeCompartment": {
+      "post": {
+        "operationId": "ChangeInstanceConfigurationCompartment",
+        "x-mcle-iam-action": "INSTANCE_CONFIGURATION_MOVE"
+      }
+    },
+    "/20160918/instancePools/{instancePoolId}/actions/changeCompartment": {
+      "post": {
+        "operationId": "ChangeInstancePoolCompartment",
+        "x-mcle-iam-action": "INSTANCE_POOL_MOVE"
       }
     }
   }

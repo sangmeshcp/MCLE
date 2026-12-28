@@ -18,7 +18,7 @@ def test_buckets(client):  # noqa: F811
         409, "BucketAlreadyExists")
     assert error(client.create_bucket, ns, M.CreateBucketDetails(name="no spaces", compartment_id=comp)) == (
         400, "InvalidBucketName")
-    for option in ({"public_access_type": "ObjectRead"}, {"storage_tier": "Archive"},
+    for option in ({"public_access_type": "ObjectRead"},
                    {"auto_tiering": "InfrequentAccess"}):
         assert error(client.create_bucket, ns,
                      M.CreateBucketDetails(name=f"x-{run}", compartment_id=comp, **option))[0] == 400

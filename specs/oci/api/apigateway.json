@@ -71,6 +71,84 @@
     "operationId": "ListWorkRequestLogs",
     "x-mcle-iam-action": "WORK_REQUEST_READ"
    }
+  },
+  "/20190501/gateways/{gatewayId}/actions/changeCompartment": {
+   "post": {
+    "operationId": "ChangeGatewayCompartment",
+    "x-mcle-iam-action": "API_GATEWAY_UPDATE"
+   }
+  },
+  "/20190501/deployments/{deploymentId}/actions/changeCompartment": {
+   "post": {
+    "operationId": "ChangeDeploymentCompartment",
+    "x-mcle-iam-action": "API_DEPLOYMENT_UPDATE"
+   }
+  },
+  "/20190501/apis": {
+   "post": {
+    "operationId": "CreateApi",
+    "x-mcle-iam-action": "API_DEFINITION_CREATE"
+   },
+   "get": {
+    "operationId": "ListApis",
+    "x-mcle-iam-action": "API_DEFINITION_INSPECT"
+   }
+  },
+  "/20190501/apis/{apiId}": {
+   "get": {
+    "operationId": "GetApi",
+    "x-mcle-iam-action": "API_DEFINITION_READ"
+   },
+   "put": {
+    "operationId": "UpdateApi",
+    "x-mcle-iam-action": "API_DEFINITION_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteApi",
+    "x-mcle-iam-action": "API_DEFINITION_DELETE"
+   }
+  },
+  "/20190501/apis/{apiId}/actions/changeCompartment": {
+   "post": {
+    "operationId": "ChangeApiCompartment",
+    "x-mcle-iam-action": "API_DEFINITION_UPDATE"
+   }
+  },
+  "/20190501/certificates": {
+   "post": {
+    "operationId": "CreateCertificate",
+    "x-mcle-iam-action": "API_CERTIFICATE_CREATE"
+   },
+   "get": {
+    "operationId": "ListCertificates",
+    "x-mcle-iam-action": "API_CERTIFICATE_INSPECT"
+   }
+  },
+  "/20190501/certificates/{certificateId}": {
+   "get": {
+    "operationId": "GetCertificate",
+    "x-mcle-iam-action": "API_CERTIFICATE_READ"
+   },
+   "put": {
+    "operationId": "UpdateCertificate",
+    "x-mcle-iam-action": "API_CERTIFICATE_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteCertificate",
+    "x-mcle-iam-action": "API_CERTIFICATE_DELETE"
+   }
+  },
+  "/20190501/certificates/{certificateId}/actions/changeCompartment": {
+   "post": {
+    "operationId": "ChangeCertificateCompartment",
+    "x-mcle-iam-action": "API_CERTIFICATE_UPDATE"
+   }
+  },
+  "/20190501/apis/{apiId}/content": {
+   "get": {
+    "operationId": "GetApiContent",
+    "x-mcle-iam-action": "API_DEFINITION_READ"
+   }
   }
  }
 }

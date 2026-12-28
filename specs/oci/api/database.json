@@ -47,6 +47,60 @@
     "operationId": "GenerateAutonomousDatabaseWallet",
     "x-mcle-iam-action": "AUTONOMOUS_DATABASE_CONTENT_READ"
    }
+  },
+  "/20160918/autonomousDatabases/{autonomousDatabaseId}/actions/changeCompartment": {
+   "post": {
+    "operationId": "ChangeAutonomousDatabaseCompartment",
+    "x-mcle-iam-action": "AUTONOMOUS_DATABASE_UPDATE"
+   }
+  },
+  "/20160918/autonomousDatabases/{autonomousDatabaseId}/actions/restart": {
+   "post": {
+    "operationId": "RestartAutonomousDatabase",
+    "x-mcle-iam-action": "AUTONOMOUS_DATABASE_UPDATE"
+   }
+  },
+  "/20160918/autonomousDatabases/{autonomousDatabaseId}/wallet": {
+   "get": {
+    "operationId": "GetAutonomousDatabaseWallet",
+    "x-mcle-iam-action": "AUTONOMOUS_DATABASE_READ"
+   },
+   "put": {
+    "operationId": "UpdateAutonomousDatabaseWallet",
+    "x-mcle-iam-action": "AUTONOMOUS_DATABASE_UPDATE"
+   }
+  },
+  "/20160918/autonomousDbVersions": {
+   "get": {
+    "operationId": "ListAutonomousDbVersions",
+    "x-mcle-iam-action": "AUTONOMOUS_DATABASE_INSPECT"
+   }
+  },
+  "/20160918/autonomousDatabaseCharacterSets": {
+   "get": {
+    "operationId": "ListAutonomousDatabaseCharacterSets",
+    "x-mcle-iam-action": "AUTONOMOUS_DATABASE_INSPECT"
+   }
+  },
+  "/20160918/autonomousDatabaseBackups": {
+   "post": {
+    "operationId": "CreateAutonomousDatabaseBackup",
+    "x-mcle-iam-action": "AUTONOMOUS_DATABASE_UPDATE"
+   },
+   "get": {
+    "operationId": "ListAutonomousDatabaseBackups",
+    "x-mcle-iam-action": "AUTONOMOUS_DATABASE_INSPECT"
+   }
+  },
+  "/20160918/autonomousDatabaseBackups/{autonomousDatabaseBackupId}": {
+   "get": {
+    "operationId": "GetAutonomousDatabaseBackup",
+    "x-mcle-iam-action": "AUTONOMOUS_DATABASE_READ"
+   },
+   "delete": {
+    "operationId": "DeleteAutonomousDatabaseBackup",
+    "x-mcle-iam-action": "AUTONOMOUS_DATABASE_UPDATE"
+   }
   }
  }
 }

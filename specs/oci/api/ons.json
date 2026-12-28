@@ -59,6 +59,34 @@
     "operationId": "PublishMessage",
     "x-mcle-iam-action": "ONS_TOPIC_PUBLISH"
    }
+  },
+  "/20181201/topics/{topicId}/actions/changeCompartment": {
+   "post": {
+    "operationId": "ChangeTopicCompartment",
+    "x-mcle-iam-action": "ONS_TOPIC_UPDATE"
+   }
+  },
+  "/20181201/subscriptions/{subscriptionId}/actions/changeCompartment": {
+   "post": {
+    "operationId": "ChangeSubscriptionCompartment",
+    "x-mcle-iam-action": "ONS_SUBSCRIPTION_UPDATE"
+   }
+  },
+  "/20181201/subscriptions/{id}/resendConfirmation": {
+   "post": {
+    "operationId": "ResendSubscriptionConfirmation",
+    "x-mcle-iam-action": "ONS_SUBSCRIPTION_UPDATE"
+   }
+  },
+  "/20181201/subscriptions/{id}/confirmation": {
+   "get": {
+    "operationId": "GetConfirmSubscription"
+   }
+  },
+  "/20181201/subscriptions/{id}/unsubscription": {
+   "get": {
+    "operationId": "GetUnsubscription"
+   }
   }
  }
 }

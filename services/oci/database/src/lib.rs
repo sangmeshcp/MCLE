@@ -16,16 +16,25 @@ const EMPTY_ZIP: [u8; 22] = [
     0x50, 0x4b, 0x05, 0x06, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 ];
 
-static KINDS: [Kind; 1] = [Kind::new(
-    "AutonomousDatabase",
-    "AutonomousDatabases",
-    "autonomousDatabaseId",
-    "autonomousdatabase",
-    "AVAILABLE",
-)
-.with_tombstone("TERMINATED")];
+static KINDS: [Kind; 2] = [
+    Kind::new(
+        "AutonomousDatabase",
+        "AutonomousDatabases",
+        "autonomousDatabaseId",
+        "autonomousdatabase",
+        "AVAILABLE",
+    )
+    .with_tombstone("TERMINATED"),
+    Kind::new(
+        "AutonomousDatabaseBackup",
+        "AutonomousDatabaseBackups",
+        "autonomousDatabaseBackupId",
+        "autonomousdatabasebackup",
+        "ACTIVE",
+    ),
+];
 
-/// Database: Autonomous Databases.
+/// Database: Autonomous Databases, as records. No database engine runs behind them.
 pub struct Database {
     ocids: Ocids,
 }
@@ -36,7 +45,10 @@ pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade
     })
 }
 
-fn fill(_kind: &Kind, b: &mut Map<String, Value>) -> Result<(), CloudError> {
+fn fill(kind: &Kind, b: &mut Map<String, Value>) -> Result<(), CloudError> {
+    if kind.noun != "AutonomousDatabase" {
+        return Ok(());
+    }
     b.remove("adminPassword");
     let workload = b
         .get("dbWorkload")
@@ -177,6 +189,67 @@ impl Database {
                         data: EMPTY_ZIP.to_vec().into(),
                     },
                 });
+            }
+            "RestartAutonomousDatabase" => {
+                let id = input.param("autonomousDatabaseId").unwrap_or_default();
+                let db = self.ocids.get(ctx, &KINDS[0], id)?;
+                if db["lifecycleState"] != "AVAILABLE" {
+                    return Err(ocid::conflict("Only an available database can restart"));
+                }
+                return Ok(ocid::one(db));
+            }
+            "GetAutonomousDatabaseWallet" | "UpdateAutonomousDatabaseWallet" => {
+                let id = input.param("autonomousDatabaseId").unwrap_or_default();
+                let db = self.ocids.get(ctx, &KINDS[0], id)?;
+                if op.starts_with("Update") {
+                    if input.body["shouldRotate"] == true {
+                        let patch = json!({"walletTimeRotated": self.ocids.now()});
+                        self.ocids.update(ctx, &KINDS[0], id, &patch)?;
+                    }
+                    return Ok(OpOutput::empty(202));
+                }
+                return Ok(OpOutput::json(json!({
+                    "lifecycleState": "ACTIVE",
+                    "timeRotated": db["walletTimeRotated"],
+                })));
+            }
+            "ListAutonomousDbVersions" => {
+                let list: Vec<Value> = ["19c", "23ai"]
+                    .iter()
+                    .map(|v| json!({"version": v, "isDedicated": false, "isPaidEnabled": true}))
+                    .collect();
+                return Ok(OpOutput::json(json!(list)));
+            }
+            "ListAutonomousDatabaseCharacterSets" => {
+                return Ok(OpOutput::json(json!([
+                    {"name": "AL32UTF8"}, {"name": "WE8ISO8859P1"}
+                ])));
+            }
+            "CreateAutonomousDatabaseBackup" => {
+                let db = input.body["autonomousDatabaseId"]
+                    .as_str()
+                    .unwrap_or_default();
+                let db = self.ocids.get(ctx, &KINDS[0], db)?;
+                input.body["compartmentId"] = db["compartmentId"].clone();
+                input.body["dbVersion"] = db["dbVersion"].clone();
+                input.body["type"] = json!("FULL");
+                input.body["isAutomatic"] = json!(false);
+                input.body["isRestorable"] = json!(false);
+                input.body["timeStarted"] = json!(self.ocids.now());
+                input.body["timeEnded"] = json!(self.ocids.now());
+            }
+            "ListAutonomousDatabaseBackups" => {
+                let list: Vec<Value> = self
+                    .ocids
+                    .all(ctx, &KINDS[1], input.query("compartmentId"))
+                    .into_iter()
+                    .filter(|b| {
+                        input
+                            .query("autonomousDatabaseId")
+                            .is_none_or(|d| b["autonomousDatabaseId"] == d)
+                    })
+                    .collect();
+                return Ok(OpOutput::json(json!(list)));
             }
             _ => {}
         }

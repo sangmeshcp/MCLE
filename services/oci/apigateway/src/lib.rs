@@ -18,7 +18,7 @@ const DEPLOYMENT: usize = 1;
 /// Core subnets gateways are placed in.
 static SUBNET: Kind = Kind::new("Subnet", "Subnets", "subnetId", "subnet", "AVAILABLE");
 
-static KINDS: [Kind; 2] = [
+static KINDS: [Kind; 4] = [
     Kind::new("Gateway", "Gateways", "gatewayId", "apigateway", "ACTIVE")
         .with_entity("gateway")
         .with_tombstone("DELETED"),
@@ -31,6 +31,14 @@ static KINDS: [Kind; 2] = [
     )
     .with_entity("deployment")
     .with_tombstone("DELETED"),
+    Kind::new("Api", "Apis", "apiId", "api", "ACTIVE"),
+    Kind::new(
+        "Certificate",
+        "Certificates",
+        "certificateId",
+        "apigatewaycertificate",
+        "ACTIVE",
+    ),
 ];
 
 /// API Gateway: gateways and the API deployments they serve.
@@ -51,9 +59,24 @@ fn fill(kind: &Kind, b: &mut Map<String, Value>) -> Result<(), CloudError> {
             json!({"networkSecurityGroupIds": [], "certificateId": null, "responseCacheDetails": {"type": "NONE"}, "caBundles": [], "lifecycleDetails": null, "locks": []}),
         ),
         "Deployment" => defaults(b, json!({"lifecycleDetails": null, "locks": []})),
+        "Api" => defaults(
+            b,
+            json!({"specificationType": "OpenAPI 3.0", "validationResults": [], "lifecycleDetails": "Valid", "locks": []}),
+        ),
+        "Certificate" => defaults(
+            b,
+            json!({"subjectNames": [], "intermediateCertificates": "", "lifecycleDetails": null, "locks": []}),
+        ),
         _ => {}
     }
     Ok(())
+}
+
+/// An API's definition is returned only by `GetApiContent`.
+fn hide_content(api: &mut Value) {
+    if let Some(o) = api.as_object_mut() {
+        o.remove("content");
+    }
 }
 
 impl ApiGateway {
@@ -118,13 +141,59 @@ impl ApiGateway {
                 self.ocids
                     .refuse_children(ctx, &KINDS[DEPLOYMENT], "gatewayId", id)?;
             }
+            "CreateCertificate" => {
+                for field in ["certificate", "privateKey"] {
+                    if input.body[field].as_str().is_none_or(str::is_empty) {
+                        return Err(ocid::invalid(format!("{field} is required")));
+                    }
+                }
+                // The private key is write-only, so it is not kept at all.
+                if let Some(b) = input.body.as_object_mut() {
+                    b.remove("privateKey");
+                }
+            }
+            "CreateApi" => {
+                let content = input.body["content"].as_str().unwrap_or_default();
+                let kind = if content.contains("swagger") {
+                    "Swagger 2.0"
+                } else {
+                    "OpenAPI 3.0"
+                };
+                input.body["specificationType"] = json!(kind);
+                input.body["lifecycleDetails"] = json!("Valid");
+            }
+            "GetApiContent" => {
+                let id = input.param("apiId").unwrap_or_default();
+                let api = self.ocids.get(ctx, &KINDS[2], id)?;
+                let content = api["content"]
+                    .as_str()
+                    .ok_or_else(|| ocid::not_found("Api content", id))?;
+                return Ok(OpOutput {
+                    status: 200,
+                    headers: Vec::new(),
+                    body: Body::Bytes {
+                        content_type: "application/octet-stream".into(),
+                        data: content.to_string().into(),
+                    },
+                });
+            }
             _ => {}
         }
         let mut out = self
             .ocids
             .serve(ctx, &KINDS, op, &input, &fill)
             .unwrap_or_else(|| Err(CloudError::not_implemented("apigateway", op)))?;
-        if matches!(op, "ListGateways" | "ListDeployments") {
+        if op.ends_with("Api") || op.ends_with("Apis") {
+            match &mut out.body {
+                Body::Json(Value::Array(list)) => list.iter_mut().for_each(hide_content),
+                Body::Json(api) => hide_content(api),
+                _ => {}
+            }
+        }
+        if matches!(
+            op,
+            "ListGateways" | "ListDeployments" | "ListApis" | "ListCertificates"
+        ) {
             if let Body::Json(list @ Value::Array(_)) = &mut out.body {
                 *list = json!({"items": list.take()});
             }

@@ -17,22 +17,109 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
 
 pub mod op {
     use mcle_sdk::OpId;
-    pub const CREATE_DEPLOYMENT: OpId = OpId(0);
-    pub const CREATE_GATEWAY: OpId = OpId(1);
-    pub const DELETE_DEPLOYMENT: OpId = OpId(2);
-    pub const DELETE_GATEWAY: OpId = OpId(3);
-    pub const GET_DEPLOYMENT: OpId = OpId(4);
-    pub const GET_GATEWAY: OpId = OpId(5);
-    pub const GET_WORK_REQUEST: OpId = OpId(6);
-    pub const LIST_DEPLOYMENTS: OpId = OpId(7);
-    pub const LIST_GATEWAYS: OpId = OpId(8);
-    pub const LIST_WORK_REQUEST_ERRORS: OpId = OpId(9);
-    pub const LIST_WORK_REQUEST_LOGS: OpId = OpId(10);
-    pub const UPDATE_DEPLOYMENT: OpId = OpId(11);
-    pub const UPDATE_GATEWAY: OpId = OpId(12);
+    pub const CHANGE_API_COMPARTMENT: OpId = OpId(0);
+    pub const CHANGE_CERTIFICATE_COMPARTMENT: OpId = OpId(1);
+    pub const CHANGE_DEPLOYMENT_COMPARTMENT: OpId = OpId(2);
+    pub const CHANGE_GATEWAY_COMPARTMENT: OpId = OpId(3);
+    pub const CREATE_API: OpId = OpId(4);
+    pub const CREATE_CERTIFICATE: OpId = OpId(5);
+    pub const CREATE_DEPLOYMENT: OpId = OpId(6);
+    pub const CREATE_GATEWAY: OpId = OpId(7);
+    pub const DELETE_API: OpId = OpId(8);
+    pub const DELETE_CERTIFICATE: OpId = OpId(9);
+    pub const DELETE_DEPLOYMENT: OpId = OpId(10);
+    pub const DELETE_GATEWAY: OpId = OpId(11);
+    pub const GET_API: OpId = OpId(12);
+    pub const GET_API_CONTENT: OpId = OpId(13);
+    pub const GET_CERTIFICATE: OpId = OpId(14);
+    pub const GET_DEPLOYMENT: OpId = OpId(15);
+    pub const GET_GATEWAY: OpId = OpId(16);
+    pub const GET_WORK_REQUEST: OpId = OpId(17);
+    pub const LIST_APIS: OpId = OpId(18);
+    pub const LIST_CERTIFICATES: OpId = OpId(19);
+    pub const LIST_DEPLOYMENTS: OpId = OpId(20);
+    pub const LIST_GATEWAYS: OpId = OpId(21);
+    pub const LIST_WORK_REQUEST_ERRORS: OpId = OpId(22);
+    pub const LIST_WORK_REQUEST_LOGS: OpId = OpId(23);
+    pub const UPDATE_API: OpId = OpId(24);
+    pub const UPDATE_CERTIFICATE: OpId = OpId(25);
+    pub const UPDATE_DEPLOYMENT: OpId = OpId(26);
+    pub const UPDATE_GATEWAY: OpId = OpId(27);
 }
 
-pub static OPS: [OpMeta; 13] = [
+pub static OPS: [OpMeta; 28] = [
+    OpMeta {
+        name: "ChangeApiCompartment",
+        iam_action: IamAction("API_DEFINITION_UPDATE"),
+        resource: ResourceExtractor::Template("{apiId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "ChangeCertificateCompartment",
+        iam_action: IamAction("API_CERTIFICATE_UPDATE"),
+        resource: ResourceExtractor::Template("{certificateId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "ChangeDeploymentCompartment",
+        iam_action: IamAction("API_DEPLOYMENT_UPDATE"),
+        resource: ResourceExtractor::Template("{deploymentId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "ChangeGatewayCompartment",
+        iam_action: IamAction("API_GATEWAY_UPDATE"),
+        resource: ResourceExtractor::Template("{gatewayId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "CreateApi",
+        iam_action: IamAction("API_DEFINITION_CREATE"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "CreateCertificate",
+        iam_action: IamAction("API_CERTIFICATE_CREATE"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
     OpMeta {
         name: "CreateDeployment",
         iam_action: IamAction("API_DEPLOYMENT_CREATE"),
@@ -58,6 +145,30 @@ pub static OPS: [OpMeta; 13] = [
         permissions: &[],
     },
     OpMeta {
+        name: "DeleteApi",
+        iam_action: IamAction("API_DEFINITION_DELETE"),
+        resource: ResourceExtractor::Template("{apiId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "DeleteCertificate",
+        iam_action: IamAction("API_CERTIFICATE_DELETE"),
+        resource: ResourceExtractor::Template("{certificateId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "DeleteDeployment",
         iam_action: IamAction("API_DEPLOYMENT_DELETE"),
         resource: ResourceExtractor::Template("{deploymentId}"),
@@ -73,6 +184,42 @@ pub static OPS: [OpMeta; 13] = [
         name: "DeleteGateway",
         iam_action: IamAction("API_GATEWAY_DELETE"),
         resource: ResourceExtractor::Template("{gatewayId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "GetApi",
+        iam_action: IamAction("API_DEFINITION_READ"),
+        resource: ResourceExtractor::Template("{apiId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "GetApiContent",
+        iam_action: IamAction("API_DEFINITION_READ"),
+        resource: ResourceExtractor::Template("{apiId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "GetCertificate",
+        iam_action: IamAction("API_CERTIFICATE_READ"),
+        resource: ResourceExtractor::Template("{certificateId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -109,6 +256,30 @@ pub static OPS: [OpMeta; 13] = [
         name: "GetWorkRequest",
         iam_action: IamAction("WORK_REQUEST_READ"),
         resource: ResourceExtractor::Template("{workRequestId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "ListApis",
+        iam_action: IamAction("API_DEFINITION_INSPECT"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "ListCertificates",
+        iam_action: IamAction("API_CERTIFICATE_INSPECT"),
+        resource: ResourceExtractor::Scope,
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -166,6 +337,30 @@ pub static OPS: [OpMeta; 13] = [
         permissions: &[],
     },
     OpMeta {
+        name: "UpdateApi",
+        iam_action: IamAction("API_DEFINITION_UPDATE"),
+        resource: ResourceExtractor::Template("{apiId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "UpdateCertificate",
+        iam_action: IamAction("API_CERTIFICATE_UPDATE"),
+        resource: ResourceExtractor::Template("{certificateId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "UpdateDeployment",
         iam_action: IamAction("API_DEPLOYMENT_UPDATE"),
         resource: ResourceExtractor::Template("{deploymentId}"),
@@ -198,7 +393,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(0),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/20190501/deployments",
+                path: "/20190501/apis/{apiId}/actions/changeCompartment",
                 query: &[],
             },
         },
@@ -206,28 +401,116 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(1),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/20190501/gateways",
+                path: "/20190501/certificates/{certificateId}/actions/changeCompartment",
                 query: &[],
             },
         },
         Route {
             op: OpId(2),
             matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/20190501/deployments/{deploymentId}",
+                method: "POST",
+                path: "/20190501/deployments/{deploymentId}/actions/changeCompartment",
                 query: &[],
             },
         },
         Route {
             op: OpId(3),
             matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/20190501/gateways/{gatewayId}/actions/changeCompartment",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(4),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/20190501/apis",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(5),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/20190501/certificates",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(6),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/20190501/deployments",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(7),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/20190501/gateways",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(8),
+            matcher: RouteMatch::Rest {
+                method: "DELETE",
+                path: "/20190501/apis/{apiId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(9),
+            matcher: RouteMatch::Rest {
+                method: "DELETE",
+                path: "/20190501/certificates/{certificateId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(10),
+            matcher: RouteMatch::Rest {
+                method: "DELETE",
+                path: "/20190501/deployments/{deploymentId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(11),
+            matcher: RouteMatch::Rest {
                 method: "DELETE",
                 path: "/20190501/gateways/{gatewayId}",
                 query: &[],
             },
         },
         Route {
-            op: OpId(4),
+            op: OpId(12),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20190501/apis/{apiId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(13),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20190501/apis/{apiId}/content",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(14),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20190501/certificates/{certificateId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(15),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/20190501/deployments/{deploymentId}",
@@ -235,7 +518,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(5),
+            op: OpId(16),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/20190501/gateways/{gatewayId}",
@@ -243,7 +526,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(6),
+            op: OpId(17),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/20190501/workRequests/{workRequestId}",
@@ -251,7 +534,23 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(7),
+            op: OpId(18),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20190501/apis",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(19),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20190501/certificates",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(20),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/20190501/deployments",
@@ -259,7 +558,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(8),
+            op: OpId(21),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/20190501/gateways",
@@ -267,7 +566,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(9),
+            op: OpId(22),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/20190501/workRequests/{workRequestId}/errors",
@@ -275,7 +574,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(10),
+            op: OpId(23),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/20190501/workRequests/{workRequestId}/logs",
@@ -283,7 +582,23 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(11),
+            op: OpId(24),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/20190501/apis/{apiId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(25),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/20190501/certificates/{certificateId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(26),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/20190501/deployments/{deploymentId}",
@@ -291,7 +606,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(12),
+            op: OpId(27),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/20190501/gateways/{gatewayId}",

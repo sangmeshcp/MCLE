@@ -17,17 +17,39 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
 
 pub mod op {
     use mcle_sdk::OpId;
-    pub const CREATE_AUTONOMOUS_DATABASE: OpId = OpId(0);
-    pub const DELETE_AUTONOMOUS_DATABASE: OpId = OpId(1);
-    pub const GENERATE_AUTONOMOUS_DATABASE_WALLET: OpId = OpId(2);
-    pub const GET_AUTONOMOUS_DATABASE: OpId = OpId(3);
-    pub const LIST_AUTONOMOUS_DATABASES: OpId = OpId(4);
-    pub const START_AUTONOMOUS_DATABASE: OpId = OpId(5);
-    pub const STOP_AUTONOMOUS_DATABASE: OpId = OpId(6);
-    pub const UPDATE_AUTONOMOUS_DATABASE: OpId = OpId(7);
+    pub const CHANGE_AUTONOMOUS_DATABASE_COMPARTMENT: OpId = OpId(0);
+    pub const CREATE_AUTONOMOUS_DATABASE: OpId = OpId(1);
+    pub const CREATE_AUTONOMOUS_DATABASE_BACKUP: OpId = OpId(2);
+    pub const DELETE_AUTONOMOUS_DATABASE: OpId = OpId(3);
+    pub const DELETE_AUTONOMOUS_DATABASE_BACKUP: OpId = OpId(4);
+    pub const GENERATE_AUTONOMOUS_DATABASE_WALLET: OpId = OpId(5);
+    pub const GET_AUTONOMOUS_DATABASE: OpId = OpId(6);
+    pub const GET_AUTONOMOUS_DATABASE_BACKUP: OpId = OpId(7);
+    pub const GET_AUTONOMOUS_DATABASE_WALLET: OpId = OpId(8);
+    pub const LIST_AUTONOMOUS_DATABASE_BACKUPS: OpId = OpId(9);
+    pub const LIST_AUTONOMOUS_DATABASE_CHARACTER_SETS: OpId = OpId(10);
+    pub const LIST_AUTONOMOUS_DATABASES: OpId = OpId(11);
+    pub const LIST_AUTONOMOUS_DB_VERSIONS: OpId = OpId(12);
+    pub const RESTART_AUTONOMOUS_DATABASE: OpId = OpId(13);
+    pub const START_AUTONOMOUS_DATABASE: OpId = OpId(14);
+    pub const STOP_AUTONOMOUS_DATABASE: OpId = OpId(15);
+    pub const UPDATE_AUTONOMOUS_DATABASE: OpId = OpId(16);
+    pub const UPDATE_AUTONOMOUS_DATABASE_WALLET: OpId = OpId(17);
 }
 
-pub static OPS: [OpMeta; 8] = [
+pub static OPS: [OpMeta; 18] = [
+    OpMeta {
+        name: "ChangeAutonomousDatabaseCompartment",
+        iam_action: IamAction("AUTONOMOUS_DATABASE_UPDATE"),
+        resource: ResourceExtractor::Template("{autonomousDatabaseId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
     OpMeta {
         name: "CreateAutonomousDatabase",
         iam_action: IamAction("AUTONOMOUS_DATABASE_CREATE"),
@@ -41,9 +63,33 @@ pub static OPS: [OpMeta; 8] = [
         permissions: &[],
     },
     OpMeta {
+        name: "CreateAutonomousDatabaseBackup",
+        iam_action: IamAction("AUTONOMOUS_DATABASE_UPDATE"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "DeleteAutonomousDatabase",
         iam_action: IamAction("AUTONOMOUS_DATABASE_DELETE"),
         resource: ResourceExtractor::Template("{autonomousDatabaseId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "DeleteAutonomousDatabaseBackup",
+        iam_action: IamAction("AUTONOMOUS_DATABASE_UPDATE"),
+        resource: ResourceExtractor::Template("{autonomousDatabaseBackupId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -77,6 +123,54 @@ pub static OPS: [OpMeta; 8] = [
         permissions: &[],
     },
     OpMeta {
+        name: "GetAutonomousDatabaseBackup",
+        iam_action: IamAction("AUTONOMOUS_DATABASE_READ"),
+        resource: ResourceExtractor::Template("{autonomousDatabaseBackupId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "GetAutonomousDatabaseWallet",
+        iam_action: IamAction("AUTONOMOUS_DATABASE_READ"),
+        resource: ResourceExtractor::Template("{autonomousDatabaseId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "ListAutonomousDatabaseBackups",
+        iam_action: IamAction("AUTONOMOUS_DATABASE_INSPECT"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "ListAutonomousDatabaseCharacterSets",
+        iam_action: IamAction("AUTONOMOUS_DATABASE_INSPECT"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "ListAutonomousDatabases",
         iam_action: IamAction("AUTONOMOUS_DATABASE_INSPECT"),
         resource: ResourceExtractor::Scope,
@@ -84,6 +178,30 @@ pub static OPS: [OpMeta; 8] = [
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "ListAutonomousDbVersions",
+        iam_action: IamAction("AUTONOMOUS_DATABASE_INSPECT"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "RestartAutonomousDatabase",
+        iam_action: IamAction("AUTONOMOUS_DATABASE_UPDATE"),
+        resource: ResourceExtractor::Template("{autonomousDatabaseId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
         permissions: &[],
@@ -124,6 +242,18 @@ pub static OPS: [OpMeta; 8] = [
         crud: None,
         permissions: &[],
     },
+    OpMeta {
+        name: "UpdateAutonomousDatabaseWallet",
+        iam_action: IamAction("AUTONOMOUS_DATABASE_UPDATE"),
+        resource: ResourceExtractor::Template("{autonomousDatabaseId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
 ];
 
 pub static ROUTES: RouteTable = RouteTable {
@@ -133,15 +263,16 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(0),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/20160918/autonomousDatabases",
+                path:
+                    "/20160918/autonomousDatabases/{autonomousDatabaseId}/actions/changeCompartment",
                 query: &[],
             },
         },
         Route {
             op: OpId(1),
             matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/20160918/autonomousDatabases/{autonomousDatabaseId}",
+                method: "POST",
+                path: "/20160918/autonomousDatabases",
                 query: &[],
             },
         },
@@ -149,14 +280,14 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(2),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/20160918/autonomousDatabases/{autonomousDatabaseId}/actions/generateWallet",
+                path: "/20160918/autonomousDatabaseBackups",
                 query: &[],
             },
         },
         Route {
             op: OpId(3),
             matcher: RouteMatch::Rest {
-                method: "GET",
+                method: "DELETE",
                 path: "/20160918/autonomousDatabases/{autonomousDatabaseId}",
                 query: &[],
             },
@@ -164,8 +295,8 @@ pub static ROUTES: RouteTable = RouteTable {
         Route {
             op: OpId(4),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/20160918/autonomousDatabases",
+                method: "DELETE",
+                path: "/20160918/autonomousDatabaseBackups/{autonomousDatabaseBackupId}",
                 query: &[],
             },
         },
@@ -173,12 +304,84 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(5),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/20160918/autonomousDatabases/{autonomousDatabaseId}/actions/start",
+                path: "/20160918/autonomousDatabases/{autonomousDatabaseId}/actions/generateWallet",
                 query: &[],
             },
         },
         Route {
             op: OpId(6),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20160918/autonomousDatabases/{autonomousDatabaseId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(7),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20160918/autonomousDatabaseBackups/{autonomousDatabaseBackupId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(8),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20160918/autonomousDatabases/{autonomousDatabaseId}/wallet",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(9),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20160918/autonomousDatabaseBackups",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(10),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20160918/autonomousDatabaseCharacterSets",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(11),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20160918/autonomousDatabases",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(12),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20160918/autonomousDbVersions",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(13),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/20160918/autonomousDatabases/{autonomousDatabaseId}/actions/restart",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(14),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/20160918/autonomousDatabases/{autonomousDatabaseId}/actions/start",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(15),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/20160918/autonomousDatabases/{autonomousDatabaseId}/actions/stop",
@@ -186,10 +389,18 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(7),
+            op: OpId(16),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/20160918/autonomousDatabases/{autonomousDatabaseId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(17),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/20160918/autonomousDatabases/{autonomousDatabaseId}/wallet",
                 query: &[],
             },
         },

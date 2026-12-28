@@ -19,6 +19,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn batch_delete_objects(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn commit_multipart_upload(
         &self,
         ctx: &RequestContext,
@@ -41,6 +48,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_multipart_upload(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_preauthenticated_request(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -82,6 +96,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn delete_preauthenticated_request(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn delete_replication_policy(
         &self,
         ctx: &RequestContext,
@@ -110,6 +131,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn get_namespace_metadata(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn get_object(
         &self,
         ctx: &RequestContext,
@@ -118,6 +146,20 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_object_lifecycle_policy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_object_via_par(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_preauthenticated_request(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -159,6 +201,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn head_object_via_par(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn list_buckets(
         &self,
         ctx: &RequestContext,
@@ -188,6 +237,20 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_objects(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_objects_via_par(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_preauthenticated_requests(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -257,6 +320,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn put_object_via_par(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn rename_object(
         &self,
         ctx: &RequestContext,
@@ -264,7 +334,28 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn restore_objects(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn update_bucket(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_namespace_metadata(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_object_storage_tier(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -316,6 +407,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::BATCH_DELETE_OBJECTS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.batch_delete_objects(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::COMMIT_MULTIPART_UPLOAD => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -335,6 +433,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.create_multipart_upload(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_PREAUTHENTICATED_REQUEST => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_preauthenticated_request(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -367,6 +472,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::DELETE_PREAUTHENTICATED_REQUEST => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_preauthenticated_request(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::DELETE_REPLICATION_POLICY => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -389,6 +501,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.get_namespace(ctx, Request { body, raw: input }).await?)
         }
+        super::op::GET_NAMESPACE_METADATA => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_namespace_metadata(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::GET_OBJECT => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.get_object(ctx, Request { body, raw: input }).await?)
@@ -397,6 +516,20 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.get_object_lifecycle_policy(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_OBJECT_VIA_PAR => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_object_via_par(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_PREAUTHENTICATED_REQUEST => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_preauthenticated_request(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -429,6 +562,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.head_object(ctx, Request { body, raw: input }).await?)
         }
+        super::op::HEAD_OBJECT_VIA_PAR => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.head_object_via_par(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::LIST_BUCKETS => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.list_buckets(ctx, Request { body, raw: input }).await?)
@@ -457,6 +597,20 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::LIST_OBJECTS => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.list_objects(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::LIST_OBJECTS_VIA_PAR => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_objects_via_par(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_PREAUTHENTICATED_REQUESTS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_preauthenticated_requests(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::LIST_REPLICATION_POLICIES => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -518,13 +672,41 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::PUT_OBJECT_VIA_PAR => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.put_object_via_par(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::RENAME_OBJECT => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.rename_object(ctx, Request { body, raw: input }).await?)
         }
+        super::op::RESTORE_OBJECTS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.restore_objects(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::UPDATE_BUCKET => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.update_bucket(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::UPDATE_NAMESPACE_METADATA => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_namespace_metadata(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_OBJECT_STORAGE_TIER => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_object_storage_tier(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::UPDATE_RETENTION_RULE => {
             let body: serde_json::Value = decode(&input.body)?;

@@ -58,6 +58,10 @@
    "get": {
     "operationId": "GetContainer",
     "x-mcle-iam-action": "COMPUTE_CONTAINER_READ"
+   },
+   "put": {
+    "operationId": "UpdateContainer",
+    "x-mcle-iam-action": "COMPUTE_CONTAINER_INSTANCE_UPDATE"
    }
   },
   "/20210415/containers/{containerId}/actions/retrieveLogs": {
@@ -69,6 +73,24 @@
   "/20210415/workRequests/{workRequestId}": {
    "get": {
     "operationId": "GetWorkRequest",
+    "x-mcle-iam-action": "COMPUTE_CONTAINER_INSTANCE_WORK_REQUEST_READ"
+   }
+  },
+  "/20210415/containerInstances/{containerInstanceId}/actions/changeCompartment": {
+   "post": {
+    "operationId": "ChangeContainerInstanceCompartment",
+    "x-mcle-iam-action": "COMPUTE_CONTAINER_INSTANCE_UPDATE"
+   }
+  },
+  "/20210415/containerInstanceShapes": {
+   "get": {
+    "operationId": "ListContainerInstanceShapes",
+    "x-mcle-iam-action": "COMPUTE_CONTAINER_INSTANCE_INSPECT"
+   }
+  },
+  "/20210415/workRequests": {
+   "get": {
+    "operationId": "ListWorkRequests",
     "x-mcle-iam-action": "COMPUTE_CONTAINER_INSTANCE_WORK_REQUEST_READ"
    }
   }

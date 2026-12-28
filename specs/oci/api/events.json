@@ -29,6 +29,12 @@
     "operationId": "DeleteRule",
     "x-mcle-iam-action": "CLOUD_EVENTS_RULE_DELETE"
    }
+  },
+  "/20181201/rules/{ruleId}/actions/changeCompartment": {
+   "post": {
+    "operationId": "ChangeRuleCompartment",
+    "x-mcle-iam-action": "CLOUD_EVENTS_RULE_UPDATE"
+   }
   }
  }
 }

@@ -33,6 +33,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn create_virtual_node_pool(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn delete_cluster(
         &self,
         ctx: &RequestContext,
@@ -40,7 +47,35 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn delete_node(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn delete_node_pool(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_virtual_node_pool(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn disable_addon(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_addon(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -75,7 +110,35 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn get_virtual_node_pool(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn get_work_request(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn install_addon(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_addon_options(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_addons(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -96,6 +159,20 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn list_virtual_node_pools(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_virtual_nodes(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn list_work_request_errors(
         &self,
         ctx: &RequestContext,
@@ -110,6 +187,20 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn list_work_requests(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_addon(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn update_cluster(
         &self,
         ctx: &RequestContext,
@@ -118,6 +209,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_node_pool(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_virtual_node_pool(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -169,6 +267,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::CREATE_VIRTUAL_NODE_POOL => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_virtual_node_pool(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::DELETE_CLUSTER => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -176,12 +281,31 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::DELETE_NODE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.delete_node(ctx, Request { body, raw: input }).await?)
+        }
         super::op::DELETE_NODE_POOL => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.delete_node_pool(ctx, Request { body, raw: input })
                     .await?,
             )
+        }
+        super::op::DELETE_VIRTUAL_NODE_POOL => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_virtual_node_pool(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DISABLE_ADDON => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.disable_addon(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::GET_ADDON => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.get_addon(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_CLUSTER => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -205,12 +329,34 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::GET_VIRTUAL_NODE_POOL => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_virtual_node_pool(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::GET_WORK_REQUEST => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.get_work_request(ctx, Request { body, raw: input })
                     .await?,
             )
+        }
+        super::op::INSTALL_ADDON => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.install_addon(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::LIST_ADDON_OPTIONS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_addon_options(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_ADDONS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.list_addons(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_CLUSTERS => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -220,6 +366,20 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.list_node_pools(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_VIRTUAL_NODE_POOLS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_virtual_node_pools(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_VIRTUAL_NODES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_virtual_nodes(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -237,6 +397,17 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::LIST_WORK_REQUESTS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_work_requests(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_ADDON => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.update_addon(ctx, Request { body, raw: input }).await?)
+        }
         super::op::UPDATE_CLUSTER => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -248,6 +419,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.update_node_pool(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_VIRTUAL_NODE_POOL => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_virtual_node_pool(ctx, Request { body, raw: input })
                     .await?,
             )
         }

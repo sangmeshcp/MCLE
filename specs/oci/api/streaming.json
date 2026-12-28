@@ -199,6 +199,54 @@
      }
     ]
    }
+  },
+  "/20180418/connectharnesses": {
+   "post": {
+    "operationId": "CreateConnectHarness",
+    "x-mcle-iam-action": "CONNECT_HARNESS_CREATE"
+   },
+   "get": {
+    "operationId": "ListConnectHarnesses",
+    "x-mcle-iam-action": "CONNECT_HARNESS_INSPECT"
+   }
+  },
+  "/20180418/connectharnesses/{connectHarnessId}": {
+   "get": {
+    "operationId": "GetConnectHarness",
+    "x-mcle-iam-action": "CONNECT_HARNESS_READ"
+   },
+   "put": {
+    "operationId": "UpdateConnectHarness",
+    "x-mcle-iam-action": "CONNECT_HARNESS_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteConnectHarness",
+    "x-mcle-iam-action": "CONNECT_HARNESS_DELETE"
+   }
+  },
+  "/20180418/connectharnesses/{connectHarnessId}/actions/changeCompartment": {
+   "post": {
+    "operationId": "ChangeConnectHarnessCompartment",
+    "x-mcle-iam-action": "CONNECT_HARNESS_UPDATE"
+   }
+  },
+  "/20180418/streams/{streamId}/actions/changeCompartment": {
+   "post": {
+    "operationId": "ChangeStreamCompartment",
+    "x-mcle-iam-action": "STREAM_UPDATE"
+   }
+  },
+  "/20180418/streampools/{streamPoolId}/actions/changeCompartment": {
+   "post": {
+    "operationId": "ChangeStreamPoolCompartment",
+    "x-mcle-iam-action": "STREAM_POOL_UPDATE"
+   }
+  },
+  "/20180418/workRequests/{workRequestId}/errors": {
+   "get": {
+    "operationId": "ListWorkRequestErrors",
+    "x-mcle-iam-action": "WORK_REQUEST_READ"
+   }
   }
  }
 }

@@ -7,6 +7,10 @@ engines = ["crud", "object"]
 owners = ["@mcle/oci"]
 facade = "custom"
 protocol = "ociRest"
+known_gaps = [
+    "Creating a pre-authenticated request does not check that its creator holds the object permissions it hands out, and multipart upload through one is refused.",
+    "RestoreObjects completes at once.",
+]
 
 [service.api]
 source = "OCI Object Storage API (20160918)"
@@ -213,3 +217,69 @@ permissions = [
   { action = "OBJECT_READ", resource = "{namespaceName}/{bucketName}/{sourceObjectName}" },
   { action = "OBJECT_CREATE", resource = "{destinationNamespace}/{destinationBucket}/{destinationObjectName}" },
 ]
+
+[ops.CreatePreauthenticatedRequest]
+custom = true
+level = "L2"
+
+[ops.ListPreauthenticatedRequests]
+custom = true
+level = "L2"
+
+[ops.GetPreauthenticatedRequest]
+custom = true
+level = "L2"
+
+[ops.DeletePreauthenticatedRequest]
+custom = true
+level = "L2"
+
+[ops.GetObjectViaPar]
+iam_action = "none:pre-authenticated"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.HeadObjectViaPar]
+iam_action = "none:pre-authenticated"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.PutObjectViaPar]
+iam_action = "none:pre-authenticated"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.ListObjectsViaPar]
+iam_action = "none:pre-authenticated"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.UpdateObjectStorageTier]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.RestoreObjects]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.BatchDeleteObjects]
+permissions = [
+  { action = "OBJECT_DELETE", resource = "{namespaceName}/{bucketName}/{objects[].objectName}" },
+]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.GetNamespaceMetadata]
+custom = true
+level = "L2"
+
+[ops.UpdateNamespaceMetadata]
+custom = true
+level = "L2"

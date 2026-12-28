@@ -7,6 +7,7 @@ engines = ["crud", "compute"]
 owners = ["@mcle/oci"]
 facade = "custom"
 known_gaps = [
+    "Add-ons and virtual node pools are records; nothing is installed in a cluster.",
   "With `--kubernetes`, clusters run k3s 1.37 whatever version was asked for, without node pools of their own, and their contents are not kept across state export and import",
   "A `generate-token` token is accepted if its request may read the cluster, and is an administrator",
 ]
@@ -69,3 +70,59 @@ custom = true
 
 [ops.UpdateNodePool]
 custom = true
+
+[ops.ListAddonOptions]
+custom = true
+level = "L2"
+
+[ops.InstallAddon]
+custom = true
+level = "L2"
+
+[ops.ListAddons]
+custom = true
+level = "L2"
+
+[ops.GetAddon]
+custom = true
+level = "L2"
+
+[ops.UpdateAddon]
+custom = true
+level = "L2"
+
+[ops.DisableAddon]
+custom = true
+level = "L2"
+
+[ops.CreateVirtualNodePool]
+custom = true
+level = "L2"
+
+[ops.ListVirtualNodePools]
+custom = true
+level = "L2"
+
+[ops.GetVirtualNodePool]
+custom = true
+level = "L2"
+
+[ops.UpdateVirtualNodePool]
+custom = true
+level = "L2"
+
+[ops.DeleteVirtualNodePool]
+custom = true
+level = "L2"
+
+[ops.ListVirtualNodes]
+custom = true
+level = "L2"
+
+[ops.DeleteNode]
+custom = true
+level = "L2"
+
+[ops.ListWorkRequests]
+custom = true
+level = "L2"

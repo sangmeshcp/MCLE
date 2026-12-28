@@ -415,13 +415,9 @@ impl Objects {
                 "sourceObjectName and destinationObjectName are required",
             ));
         }
-        if body["destinationObjectStorageTier"]
-            .as_str()
-            .is_some_and(|t| t != "Standard")
-        {
-            return Err(invalid(
-                "MCLE supports only destinationObjectStorageTier Standard.",
-            ));
+        let tier = body["destinationObjectStorageTier"].as_str();
+        if tier.is_some_and(|t| !crate::objects::TIERS.contains(&t)) {
+            return Err(invalid("Unknown destinationObjectStorageTier"));
         }
         let v = self
             .engine
@@ -449,6 +445,7 @@ impl Objects {
         }
         .check(Some(&v), false)
         .map_err(failed)?;
+        self.readable(&v)?;
         self.writable(ctx, dest, target)?;
         let conditions = Conditions {
             if_match: s("destinationObjectIfMatchETag"),
@@ -464,6 +461,15 @@ impl Objects {
                     v.clone()
                 ))
                 .collect::<serde_json::Map<_, _>>());
+        }
+        if let Some(m) = meta.as_object_mut() {
+            m.remove("restoredUntil");
+        }
+        if let Some(t) = tier {
+            meta["storageTier"] = json!(t);
+        }
+        if dest.tier == "Archive" {
+            meta["storageTier"] = json!("Archive");
         }
         meta["timeCreated"] = json!(mcle_cloud_oci::ts(self.host.clock.now()));
         let obj = NewObject {

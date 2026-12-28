@@ -2,8 +2,9 @@
 //! volumes and their attachments, and the platform images and shapes instances launch from.
 
 use crate::{
-    Core, BACKUP_ASSIGNMENT, BOOT_VOLUME, BOOT_VOLUME_ATTACHMENT, BOOT_VOLUME_BACKUP, INSTANCE,
-    KINDS, PRIVATE_IP, SUBNET, VNIC, VNIC_ATTACHMENT, VOLUME, VOLUME_ATTACHMENT, VOLUME_BACKUP,
+    Core, BACKUP_ASSIGNMENT, BOOT_VOLUME, BOOT_VOLUME_ATTACHMENT, BOOT_VOLUME_BACKUP, IMAGE,
+    INSTANCE, KINDS, PRIVATE_IP, SUBNET, VNIC, VNIC_ATTACHMENT, VOLUME, VOLUME_ATTACHMENT,
+    VOLUME_BACKUP,
 };
 use mcle_cloud_oci::ocid::{self, invalid, one, Kind, Ocids};
 use mcle_sdk::{CloudError, OpInput, OpOutput, RequestContext};
@@ -130,8 +131,24 @@ fn launch_options() -> Value {
     })
 }
 
+/// Whether IPv4 CIDR `outer` covers `inner`.
+pub(crate) fn contains(outer: &str, inner: &str) -> bool {
+    let parse = |c: &str| {
+        let (ip, bits) = c.split_once('/')?;
+        let ip = ip.parse::<std::net::Ipv4Addr>().ok()?;
+        Some((
+            u32::from(ip),
+            bits.parse::<u32>().ok().filter(|b| *b <= 32)?,
+        ))
+    };
+    let (Some((a, n)), Some((b, m))) = (parse(outer), parse(inner)) else {
+        return false;
+    };
+    m >= n && (n == 0 || a >> (32 - n) == b >> (32 - n))
+}
+
 /// The `n`th address of an IPv4 CIDR.
-fn nth_ip(cidr: &str, n: u32) -> String {
+pub(crate) fn nth_ip(cidr: &str, n: u32) -> String {
     let base = cidr.split('/').next().unwrap_or_default();
     let ip = base
         .split('.')
@@ -159,6 +176,14 @@ fn obj(v: Value) -> Map<String, Value> {
 }
 
 impl Core {
+    /// A platform image or one made in this sandbox.
+    pub(crate) fn image(&self, ctx: &RequestContext, id: &str) -> Result<Value, CloudError> {
+        images(&Ocids::region(ctx))
+            .into_iter()
+            .find(|i| i["id"] == id)
+            .map_or_else(|| self.require(ctx, IMAGE, id), Ok)
+    }
+
     fn shape(&self, name: &str, config: &Value) -> Result<Value, CloudError> {
         let (_, ocpus, mem, flex) = SHAPES
             .iter()
@@ -292,7 +317,11 @@ impl Core {
         Ok(())
     }
 
-    fn launch(&self, ctx: &RequestContext, input: &OpInput) -> Result<OpOutput, CloudError> {
+    pub(crate) fn launch(
+        &self,
+        ctx: &RequestContext,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
         let region = Ocids::region(ctx);
         let mut b = obj(input.body.clone());
         let vnic = b.remove("createVnicDetails").unwrap_or_else(
@@ -304,10 +333,8 @@ impl Core {
             .cloned()
             .unwrap_or_else(|| json!({"sourceType": "image", "imageId": b.get("imageId").cloned().unwrap_or(Value::Null)}));
         let image_id = source["imageId"].as_str().unwrap_or_default().to_string();
-        if source["sourceType"] == "image"
-            && !images(&region).iter().any(|i| i["id"] == image_id.as_str())
-        {
-            return Err(ocid::not_found("Image", &image_id));
+        if source["sourceType"] == "image" {
+            self.image(ctx, &image_id)?;
         }
         self.require(ctx, SUBNET, str_of(&vnic, "subnetId"))?;
         let shape = b
@@ -407,7 +434,11 @@ impl Core {
         Ok(one(instance))
     }
 
-    fn terminate(&self, ctx: &RequestContext, input: &OpInput) -> Result<OpOutput, CloudError> {
+    pub(crate) fn terminate(
+        &self,
+        ctx: &RequestContext,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
         let id = input.param("instanceId").unwrap_or_default();
         self.require(ctx, INSTANCE, id)?;
         let preserve = input.query("preserveBootVolume") == Some("true");
@@ -662,8 +693,10 @@ impl Core {
         Some(match op {
             "ListImages" => {
                 let q = |k: &str| input.query(k);
+                let custom = self.ocids.all(ctx, &KINDS[IMAGE], q("compartmentId"));
                 let list: Vec<Value> = images(&region)
                     .into_iter()
+                    .chain(custom)
                     .filter(|i| q("operatingSystem").is_none_or(|v| i["operatingSystem"] == v))
                     .filter(|i| {
                         q("operatingSystemVersion").is_none_or(|v| i["operatingSystemVersion"] == v)
@@ -672,14 +705,9 @@ impl Core {
                     .collect();
                 Ok(OpOutput::json(Value::Array(list)))
             }
-            "GetImage" => {
-                let id = input.param("imageId").unwrap_or_default();
-                images(&region)
-                    .into_iter()
-                    .find(|i| i["id"] == id)
-                    .map(one)
-                    .ok_or_else(|| ocid::not_found("Image", id))
-            }
+            "GetImage" => self
+                .image(ctx, input.param("imageId").unwrap_or_default())
+                .map(one),
             "ListVolumeBackupPolicies" => {
                 Ok(OpOutput::json(Value::Array(backup_policies(&region))))
             }

@@ -12,6 +12,27 @@ pub struct Request<T> {
 
 #[async_trait::async_trait]
 pub trait Api: Send + Sync {
+    async fn change_connect_harness_compartment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn change_stream_compartment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn change_stream_pool_compartment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn consumer_commit(
         &self,
         ctx: &RequestContext,
@@ -20,6 +41,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn consumer_heartbeat(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_connect_harness(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -54,6 +82,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn delete_connect_harness(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn delete_stream(
         &self,
         ctx: &RequestContext,
@@ -62,6 +97,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_stream_pool(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_connect_harness(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -103,6 +145,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn list_connect_harnesses(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn list_stream_pools(
         &self,
         ctx: &RequestContext,
@@ -117,7 +166,21 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn list_work_request_errors(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn put_messages(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_connect_harness(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -169,6 +232,27 @@ pub async fn dispatch<A: Api + ?Sized>(
             .map_err(|e| CloudError::internal(e.to_string()))
     }
     match op {
+        super::op::CHANGE_CONNECT_HARNESS_COMPARTMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.change_connect_harness_compartment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CHANGE_STREAM_COMPARTMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.change_stream_compartment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CHANGE_STREAM_POOL_COMPARTMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.change_stream_pool_compartment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::CONSUMER_COMMIT => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -180,6 +264,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.consumer_heartbeat(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_CONNECT_HARNESS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_connect_harness(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -205,6 +296,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::DELETE_CONNECT_HARNESS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_connect_harness(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::DELETE_STREAM => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.delete_stream(ctx, Request { body, raw: input }).await?)
@@ -213,6 +311,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.delete_stream_pool(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_CONNECT_HARNESS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_connect_harness(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -242,6 +347,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::LIST_CONNECT_HARNESSES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_connect_harnesses(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::LIST_STREAM_POOLS => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -253,9 +365,23 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.list_streams(ctx, Request { body, raw: input }).await?)
         }
+        super::op::LIST_WORK_REQUEST_ERRORS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_work_request_errors(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::PUT_MESSAGES => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.put_messages(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::UPDATE_CONNECT_HARNESS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_connect_harness(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::UPDATE_GROUP => {
             let body: serde_json::Value = decode(&input.body)?;

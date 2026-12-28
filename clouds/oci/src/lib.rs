@@ -8,7 +8,8 @@ use mcle_sdk::io::RequestHead;
 use mcle_sdk::traits::DetectionRule;
 use mcle_sdk::{
     CloudAdapter, CloudError, CloudId, CrudRecord, CrudResource, CrudShaper, CrudTarget, CrudVerb,
-    Host, LroOperation, LroRenderer, LroState, OpInput, OpOutput, Principal, RequestContext, Scope,
+    Host, LroOperation, LroRenderer, LroState, OpInput, OpOutput, Principal, RequestContext,
+    SandboxId, Scope,
 };
 use serde_json::{json, Map, Value};
 use std::sync::Arc;
@@ -44,6 +45,8 @@ static RULES: &[DetectionRule] = &[
     DetectionRule::AuthPrefix("Signature "),
     DetectionRule::Header("opc-client-info"),
     DetectionRule::PathPrefix("/n/"),
+    DetectionRule::PathPrefix("/p/mclepar-"),
+    DetectionRule::PathPrefix("/20181201/subscriptions/"),
     DetectionRule::PathPrefix("/20160918/"),
     DetectionRule::PathPrefix("/20231130/actions/"),
     DetectionRule::PathPrefix("/opc/"),
@@ -114,6 +117,16 @@ impl CloudAdapter for OciAdapter {
         serde_json::from_slice(raw).map_err(|e| {
             CloudError::invalid(format!("Malformed JSON: {e}")).with_code("InvalidParameter")
         })
+    }
+
+    fn sandbox_hint(&self, head: &RequestHead, _body: &Value) -> Option<SandboxId> {
+        let token = head.path.strip_prefix("/p/mclepar-").or_else(|| {
+            let query = head.query.split('&');
+            query
+                .into_iter()
+                .find_map(|p| p.strip_prefix("token=mclesub-"))
+        });
+        token.and_then(token_sandbox)
     }
 
     fn principal(&self, head: &RequestHead) -> Principal {
@@ -406,8 +419,22 @@ impl CrudShaper for OciShaper {
 /// Object Storage object and multipart-part paths, whose bodies are object data, not JSON.
 /// Object bytes: any body under `/o/`, and upload parts (`PUT /u/{object}`). Other multipart
 /// upload requests carry JSON.
+/// The sandbox a token made for an unsigned URL (`<sandbox hex>-<secret>…`) names: a
+/// pre-authenticated request's or a subscription confirmation's.
+fn token_sandbox(token: &str) -> Option<SandboxId> {
+    let hex = token.split('-').next()?;
+    let bytes = (0..hex.len() / 2)
+        .map(|i| u8::from_str_radix(hex.get(2 * i..2 * i + 2)?, 16).ok())
+        .collect::<Option<Vec<u8>>>()?;
+    String::from_utf8(bytes).ok().map(SandboxId)
+}
+
 fn is_object_data(method: &str, path: &str) -> bool {
-    let mut segs = path.trim_start_matches('/').split('/');
+    let mut segs = path.trim_start_matches('/').split('/').peekable();
+    // A pre-authenticated request's URL has the object's path after its token.
+    if segs.next_if_eq(&"p").is_some() {
+        segs.next();
+    }
     if segs.next() != Some("n") || segs.nth(1) != Some("b") {
         return false;
     }

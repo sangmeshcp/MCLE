@@ -71,6 +71,42 @@
     "operationId": "ListWorkRequestLogs",
     "x-mcle-iam-action": "WORK_REQUEST_READ"
    }
+  },
+  "/20200531/logGroups/{logGroupId}/actions/changeCompartment": {
+   "post": {
+    "operationId": "ChangeLogGroupCompartment",
+    "x-mcle-iam-action": "LOG_GROUP_UPDATE"
+   }
+  },
+  "/20200531/logGroups/{logGroupId}/logs/{logId}/actions/changeLogGroup": {
+   "post": {
+    "operationId": "ChangeLogLogGroup",
+    "x-mcle-iam-action": "LOG_GROUP_UPDATE"
+   }
+  },
+  "/20200531/logSavedSearches": {
+   "post": {
+    "operationId": "CreateLogSavedSearch",
+    "x-mcle-iam-action": "LOG_GROUP_CREATE"
+   },
+   "get": {
+    "operationId": "ListLogSavedSearches",
+    "x-mcle-iam-action": "LOG_GROUP_INSPECT"
+   }
+  },
+  "/20200531/logSavedSearches/{logSavedSearchId}": {
+   "get": {
+    "operationId": "GetLogSavedSearch",
+    "x-mcle-iam-action": "LOG_GROUP_READ"
+   },
+   "put": {
+    "operationId": "UpdateLogSavedSearch",
+    "x-mcle-iam-action": "LOG_GROUP_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteLogSavedSearch",
+    "x-mcle-iam-action": "LOG_GROUP_DELETE"
+   }
   }
  }
 }

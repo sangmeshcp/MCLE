@@ -42,11 +42,22 @@ pub fn check(entry: &ServiceEntry, resolved: &Resolved) -> Result<Vec<String>> {
     } else {
         Value::Null
     };
+    // An OpenAPI request body reads like a Discovery method's request with its schema inline.
+    let openapi: Vec<(String, Value)> = if api.format == "openapi" {
+        let text = std::fs::read_to_string(root().join(&api.spec))
+            .with_context(|| format!("reading spec {}", api.spec))?;
+        openapi_requests(&serde_json::from_str(&text)?)
+    } else {
+        Vec::new()
+    };
     let mut errors = Vec::new();
     for op in declaring {
+        let body = openapi.iter().find(|(id, _)| *id == op.name);
         let input = match method_of(&discovery, &op.name) {
             Some(method) => Some(Input::Discovery(&discovery, method)),
-            None => input_of(&shapes, &op.name).map(Input::Smithy),
+            None => body
+                .map(|(_, method)| Input::Discovery(&discovery, method))
+                .or_else(|| input_of(&shapes, &op.name).map(Input::Smithy)),
         };
         if op.iam_action.starts_with("none:") {
             errors.push(format!("{}: `permissions` with no iam_action", op.name));
@@ -58,6 +69,29 @@ pub fn check(entry: &ServiceEntry, resolved: &Resolved) -> Result<Vec<String>> {
         }
     }
     Ok(errors)
+}
+
+/// The operations of an OpenAPI document that describe their JSON request body inline.
+fn openapi_requests(document: &Value) -> Vec<(String, Value)> {
+    let paths = document["paths"].as_object().into_iter().flatten();
+    paths
+        .flat_map(|(path, methods)| {
+            methods
+                .as_object()
+                .into_iter()
+                .flatten()
+                .filter_map(move |(_, op)| {
+                    let body = &op["requestBody"]["content"]["application/json"]["schema"];
+                    let id = op["operationId"].as_str()?;
+                    (!body.is_null()).then(|| {
+                        (
+                            id.to_string(),
+                            serde_json::json!({"flatPath": path, "request": body}),
+                        )
+                    })
+                })
+        })
+        .collect()
 }
 
 fn input_of<'a>(shapes: &'a Map<String, Value>, op: &str) -> Option<&'a str> {

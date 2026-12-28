@@ -12,9 +12,16 @@ use mcle_sdk::{
 use serde_json::{json, Map, Value};
 use std::sync::Arc;
 
-static KINDS: [Kind; 2] = [
+static KINDS: [Kind; 3] = [
     Kind::new("LogGroup", "LogGroups", "logGroupId", "loggroup", "ACTIVE"),
     Kind::new("Log", "Logs", "logId", "log", "ACTIVE"),
+    Kind::new(
+        "LogSavedSearch",
+        "LogSavedSearches",
+        "logSavedSearchId",
+        "logsavedsearch",
+        "ACTIVE",
+    ),
 ];
 
 /// Logging management: log groups and the logs in them.
@@ -30,7 +37,7 @@ pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade
 
 fn fill(kind: &Kind, b: &mut Map<String, Value>) -> Result<(), CloudError> {
     match kind.noun {
-        "LogGroup" => defaults(b, json!({"description": null})),
+        "LogGroup" | "LogSavedSearch" => defaults(b, json!({"description": null})),
         "Log" => defaults(
             b,
             json!({"isEnabled": true, "retentionDuration": 30, "configuration": null}),
@@ -82,6 +89,22 @@ impl Logging {
                 let id = input.param("logGroupId").unwrap_or_default();
                 self.ocids
                     .refuse_children(ctx, &KINDS[1], "logGroupId", id)?;
+            }
+            "ChangeLogLogGroup" => {
+                let id = input.param("logId").unwrap_or_default();
+                let target = input.body["targetLogGroupId"].as_str().unwrap_or_default();
+                let group = self.ocids.get(ctx, &KINDS[0], target)?;
+                self.ocids.get(ctx, &KINDS[1], id)?;
+                let compartment = group["compartmentId"].as_str().unwrap_or_default();
+                self.ocids
+                    .change_compartment(ctx, &KINDS[1], id, compartment)?;
+                self.ocids
+                    .update(ctx, &KINDS[1], id, &json!({"logGroupId": target}))?;
+                return Ok(OpOutput::empty(202));
+            }
+            "ListLogSavedSearches" => {
+                let items = self.ocids.list(ctx, &KINDS[2], &input);
+                return Ok(OpOutput::json(json!({"items": items})));
             }
             _ => {}
         }

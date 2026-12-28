@@ -12,6 +12,13 @@ pub struct Request<T> {
 
 #[async_trait::async_trait]
 pub trait Api: Send + Sync {
+    async fn change_load_balancer_compartment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn create_backend(
         &self,
         ctx: &RequestContext,
@@ -61,7 +68,21 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn create_routing_policy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn create_rule_set(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_ssl_cipher_suite(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -117,6 +138,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn delete_routing_policy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn delete_rule_set(
         &self,
         ctx: &RequestContext,
@@ -124,7 +152,21 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn delete_ssl_cipher_suite(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn get_backend(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_backend_health(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -145,7 +187,21 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn get_health_checker(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn get_hostname(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_icmp_config(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -173,7 +229,21 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn get_routing_policy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn get_rule_set(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_ssl_cipher_suite(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -215,6 +285,20 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn list_listener_rules(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_load_balancer_healths(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn list_load_balancers(
         &self,
         ctx: &RequestContext,
@@ -243,7 +327,21 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn list_routing_policies(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn list_rule_sets(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_ssl_cipher_suites(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -278,7 +376,21 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn update_health_checker(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn update_hostname(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_icmp_config(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -299,6 +411,20 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn update_load_balancer_shape(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_network_security_groups(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn update_path_route_set(
         &self,
         ctx: &RequestContext,
@@ -306,7 +432,21 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn update_routing_policy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn update_rule_set(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_ssl_cipher_suite(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -337,6 +477,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             .map_err(|e| CloudError::internal(e.to_string()))
     }
     match op {
+        super::op::CHANGE_LOAD_BALANCER_COMPARTMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.change_load_balancer_compartment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::CREATE_BACKEND => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -386,10 +533,24 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::CREATE_ROUTING_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_routing_policy(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::CREATE_RULE_SET => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.create_rule_set(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_SSL_CIPHER_SUITE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_ssl_cipher_suite(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -442,6 +603,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::DELETE_ROUTING_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_routing_policy(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::DELETE_RULE_SET => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -449,9 +617,23 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::DELETE_SSL_CIPHER_SUITE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_ssl_cipher_suite(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::GET_BACKEND => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.get_backend(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::GET_BACKEND_HEALTH => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_backend_health(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::GET_BACKEND_SET => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -467,9 +649,23 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::GET_HEALTH_CHECKER => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_health_checker(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::GET_HOSTNAME => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.get_hostname(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::GET_ICMP_CONFIG => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_icmp_config(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::GET_LOAD_BALANCER => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -492,9 +688,23 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::GET_ROUTING_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_routing_policy(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::GET_RULE_SET => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.get_rule_set(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::GET_SSL_CIPHER_SUITE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_ssl_cipher_suite(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::GET_WORK_REQUEST => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -528,6 +738,20 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::LIST_LISTENER_RULES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_listener_rules(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_LOAD_BALANCER_HEALTHS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_load_balancer_healths(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::LIST_LOAD_BALANCERS => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -553,10 +777,24 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::LIST_ROUTING_POLICIES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_routing_policies(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::LIST_RULE_SETS => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.list_rule_sets(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_SSL_CIPHER_SUITES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_ssl_cipher_suites(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -585,10 +823,24 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::UPDATE_HEALTH_CHECKER => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_health_checker(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::UPDATE_HOSTNAME => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.update_hostname(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_ICMP_CONFIG => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_icmp_config(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -606,6 +858,20 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::UPDATE_LOAD_BALANCER_SHAPE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_load_balancer_shape(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_NETWORK_SECURITY_GROUPS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_network_security_groups(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::UPDATE_PATH_ROUTE_SET => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -613,10 +879,24 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::UPDATE_ROUTING_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_routing_policy(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::UPDATE_RULE_SET => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.update_rule_set(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_SSL_CIPHER_SUITE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_ssl_cipher_suite(ctx, Request { body, raw: input })
                     .await?,
             )
         }

@@ -1,3 +1,4 @@
+# verifies(L2): oci/functions: ChangeApplicationCompartment
 # verifies(L2): oci/functions: CreateApplication, ListApplications, GetApplication, UpdateApplication, DeleteApplication, CreateFunction, ListFunctions, GetFunction, UpdateFunction, DeleteFunction, InvokeFunction
 import base64
 import json
@@ -57,6 +58,13 @@ def test_oci_functions_lifecycle_and_invoke(mcle, tmp_path):
         M.UpdateApplicationDetails(config={"GREETING": "hi"}),
     )
     assert mgmt.get_application(app.id).data.config["GREETING"] == "hi"
+
+    moved = "ocid1.compartment.oc1..moved"
+    mgmt.change_application_compartment(
+        app.id, oci.functions.models.ChangeApplicationCompartmentDetails(compartment_id=moved))
+    assert mgmt.get_application(app.id).data.compartment_id == moved
+    mgmt.change_application_compartment(
+        app.id, oci.functions.models.ChangeApplicationCompartmentDetails(compartment_id=COMP))
 
     py_src = (
         "import os\n"

@@ -283,6 +283,46 @@ impl ContainerInstances {
                 let wr = self.ocids.work_request(ctx, &INSTANCE, "DELETED", &v)?;
                 Ok(OpOutput::empty(202).with_header(WORK_REQUEST, wr))
             }
+            "ChangeContainerInstanceCompartment" => {
+                let target = input.body["compartmentId"].as_str().unwrap_or_default();
+                if target.is_empty() {
+                    return Err(ocid::invalid("compartmentId is required"));
+                }
+                let v = self.ocids.get(ctx, &INSTANCE, id)?;
+                self.ocids.change_compartment(ctx, &INSTANCE, id, target)?;
+                for c in v["containers"].as_array().into_iter().flatten() {
+                    let cid = c["containerId"].as_str().unwrap_or_default();
+                    self.ocids
+                        .change_compartment(ctx, &CONTAINER, cid, target)?;
+                }
+                let v = self.ocids.get(ctx, &INSTANCE, id)?;
+                let wr = self.ocids.work_request(ctx, &INSTANCE, "UPDATED", &v)?;
+                Ok(OpOutput::empty(202).with_header(WORK_REQUEST, wr))
+            }
+            "UpdateContainer" => {
+                let cid = input.param("containerId").unwrap_or_default();
+                let mut patch = Map::new();
+                for field in ["displayName", "freeformTags", "definedTags"] {
+                    if !input.body[field].is_null() {
+                        patch.insert(field.into(), input.body[field].clone());
+                    }
+                }
+                let c = self
+                    .ocids
+                    .update(ctx, &CONTAINER, cid, &Value::Object(patch))?;
+                let wr = self.ocids.work_request(ctx, &CONTAINER, "UPDATED", &c)?;
+                Ok(OpOutput::empty(202).with_header(WORK_REQUEST, wr))
+            }
+            "ListContainerInstanceShapes" => Ok(OpOutput::json(json!({"items": [
+                {"name": "CI.Standard.E4.Flex", "processorDescription": "AMD EPYC"},
+                {"name": "CI.Standard.A1.Flex", "processorDescription": "Ampere Altra"},
+            ]}))),
+            "ListWorkRequests" => match input.query("compartmentId") {
+                Some(c) => Ok(OpOutput::json(
+                    json!({"items": self.ocids.work_requests(ctx, Some(c))}),
+                )),
+                None => Err(ocid::invalid("compartmentId is required")),
+            },
             "ListContainers" => {
                 let items: Vec<Value> = self
                     .ocids

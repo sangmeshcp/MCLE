@@ -61,6 +61,184 @@
     "operationId": "DeleteRRSet",
     "x-mcle-iam-action": "DNS_RECORD_DELETE"
    }
+  },
+  "/20180115/views": {
+   "post": {
+    "operationId": "CreateView",
+    "x-mcle-iam-action": "DNS_VIEW_CREATE"
+   },
+   "get": {
+    "operationId": "ListViews",
+    "x-mcle-iam-action": "DNS_VIEW_INSPECT"
+   }
+  },
+  "/20180115/views/{viewId}": {
+   "get": {
+    "operationId": "GetView",
+    "x-mcle-iam-action": "DNS_VIEW_READ"
+   },
+   "put": {
+    "operationId": "UpdateView",
+    "x-mcle-iam-action": "DNS_VIEW_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteView",
+    "x-mcle-iam-action": "DNS_VIEW_DELETE"
+   }
+  },
+  "/20180115/steeringPolicies": {
+   "post": {
+    "operationId": "CreateSteeringPolicy",
+    "x-mcle-iam-action": "DNS_STEERING_POLICY_CREATE"
+   },
+   "get": {
+    "operationId": "ListSteeringPolicies",
+    "x-mcle-iam-action": "DNS_STEERING_POLICY_INSPECT"
+   }
+  },
+  "/20180115/steeringPolicies/{steeringPolicyId}": {
+   "get": {
+    "operationId": "GetSteeringPolicy",
+    "x-mcle-iam-action": "DNS_STEERING_POLICY_READ"
+   },
+   "put": {
+    "operationId": "UpdateSteeringPolicy",
+    "x-mcle-iam-action": "DNS_STEERING_POLICY_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteSteeringPolicy",
+    "x-mcle-iam-action": "DNS_STEERING_POLICY_DELETE"
+   }
+  },
+  "/20180115/steeringPolicyAttachments": {
+   "post": {
+    "operationId": "CreateSteeringPolicyAttachment",
+    "x-mcle-iam-action": "DNS_STEERING_ATTACHMENT_CREATE"
+   },
+   "get": {
+    "operationId": "ListSteeringPolicyAttachments",
+    "x-mcle-iam-action": "DNS_STEERING_ATTACHMENT_INSPECT"
+   }
+  },
+  "/20180115/steeringPolicyAttachments/{steeringPolicyAttachmentId}": {
+   "get": {
+    "operationId": "GetSteeringPolicyAttachment",
+    "x-mcle-iam-action": "DNS_STEERING_ATTACHMENT_READ"
+   },
+   "put": {
+    "operationId": "UpdateSteeringPolicyAttachment",
+    "x-mcle-iam-action": "DNS_STEERING_ATTACHMENT_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteSteeringPolicyAttachment",
+    "x-mcle-iam-action": "DNS_STEERING_ATTACHMENT_DELETE"
+   }
+  },
+  "/20180115/tsigKeys": {
+   "post": {
+    "operationId": "CreateTsigKey",
+    "x-mcle-iam-action": "DNS_TSIG_KEY_CREATE"
+   },
+   "get": {
+    "operationId": "ListTsigKeys",
+    "x-mcle-iam-action": "DNS_TSIG_KEY_INSPECT"
+   }
+  },
+  "/20180115/tsigKeys/{tsigKeyId}": {
+   "get": {
+    "operationId": "GetTsigKey",
+    "x-mcle-iam-action": "DNS_TSIG_KEY_READ"
+   },
+   "put": {
+    "operationId": "UpdateTsigKey",
+    "x-mcle-iam-action": "DNS_TSIG_KEY_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteTsigKey",
+    "x-mcle-iam-action": "DNS_TSIG_KEY_DELETE"
+   }
+  },
+  "/20180115/views/{viewId}/actions/changeCompartment": {
+   "post": {
+    "operationId": "ChangeViewCompartment",
+    "x-mcle-iam-action": "DNS_VIEW_UPDATE"
+   }
+  },
+  "/20180115/steeringPolicies/{steeringPolicyId}/actions/changeCompartment": {
+   "post": {
+    "operationId": "ChangeSteeringPolicyCompartment",
+    "x-mcle-iam-action": "DNS_STEERING_POLICY_UPDATE"
+   }
+  },
+  "/20180115/resolvers": {
+   "get": {
+    "operationId": "ListResolvers",
+    "x-mcle-iam-action": "DNS_RESOLVER_INSPECT"
+   }
+  },
+  "/20180115/resolvers/{resolverId}": {
+   "get": {
+    "operationId": "GetResolver",
+    "x-mcle-iam-action": "DNS_RESOLVER_READ"
+   },
+   "put": {
+    "operationId": "UpdateResolver",
+    "x-mcle-iam-action": "DNS_RESOLVER_UPDATE"
+   }
+  },
+  "/20180115/resolvers/{resolverId}/actions/changeCompartment": {
+   "post": {
+    "operationId": "ChangeResolverCompartment",
+    "x-mcle-iam-action": "DNS_RESOLVER_UPDATE"
+   }
+  },
+  "/20180115/resolvers/{resolverId}/endpoints": {
+   "post": {
+    "operationId": "CreateResolverEndpoint",
+    "x-mcle-iam-action": "DNS_RESOLVER_UPDATE"
+   },
+   "get": {
+    "operationId": "ListResolverEndpoints",
+    "x-mcle-iam-action": "DNS_RESOLVER_READ"
+   }
+  },
+  "/20180115/resolvers/{resolverId}/endpoints/{resolverEndpointName}": {
+   "get": {
+    "operationId": "GetResolverEndpoint",
+    "x-mcle-iam-action": "DNS_RESOLVER_READ"
+   },
+   "put": {
+    "operationId": "UpdateResolverEndpoint",
+    "x-mcle-iam-action": "DNS_RESOLVER_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteResolverEndpoint",
+    "x-mcle-iam-action": "DNS_RESOLVER_UPDATE"
+   }
+  },
+  "/20180115/zones/{zoneNameOrId}/records/{domain}": {
+   "get": {
+    "operationId": "GetDomainRecords",
+    "x-mcle-iam-action": "DNS_RECORD_READ"
+   },
+   "put": {
+    "operationId": "UpdateDomainRecords",
+    "x-mcle-iam-action": "DNS_RECORD_UPDATE"
+   },
+   "patch": {
+    "operationId": "PatchDomainRecords",
+    "x-mcle-iam-action": "DNS_RECORD_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteDomainRecords",
+    "x-mcle-iam-action": "DNS_RECORD_DELETE"
+   }
+  },
+  "/20180115/zones/{zoneNameOrId}/actions/changeCompartment": {
+   "post": {
+    "operationId": "ChangeZoneCompartment",
+    "x-mcle-iam-action": "DNS_ZONE_UPDATE"
+   }
   }
  }
 }

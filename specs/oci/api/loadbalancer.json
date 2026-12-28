@@ -223,6 +223,110 @@
     "operationId": "DeleteCertificate",
     "x-mcle-iam-action": "LOAD_BALANCER_UPDATE"
    }
+  },
+  "/20170115/loadBalancers/{loadBalancerId}/changeCompartment": {
+   "post": {
+    "operationId": "ChangeLoadBalancerCompartment",
+    "x-mcle-iam-action": "LOAD_BALANCER_MOVE"
+   }
+  },
+  "/20170115/loadBalancers/{loadBalancerId}/routingPolicies": {
+   "post": {
+    "operationId": "CreateRoutingPolicy",
+    "x-mcle-iam-action": "LOAD_BALANCER_UPDATE"
+   },
+   "get": {
+    "operationId": "ListRoutingPolicies",
+    "x-mcle-iam-action": "LOAD_BALANCER_READ"
+   }
+  },
+  "/20170115/loadBalancers/{loadBalancerId}/routingPolicies/{routingPolicyName}": {
+   "get": {
+    "operationId": "GetRoutingPolicy",
+    "x-mcle-iam-action": "LOAD_BALANCER_READ"
+   },
+   "put": {
+    "operationId": "UpdateRoutingPolicy",
+    "x-mcle-iam-action": "LOAD_BALANCER_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteRoutingPolicy",
+    "x-mcle-iam-action": "LOAD_BALANCER_UPDATE"
+   }
+  },
+  "/20170115/loadBalancers/{loadBalancerId}/sslCipherSuites": {
+   "post": {
+    "operationId": "CreateSSLCipherSuite",
+    "x-mcle-iam-action": "LOAD_BALANCER_UPDATE"
+   },
+   "get": {
+    "operationId": "ListSSLCipherSuites",
+    "x-mcle-iam-action": "LOAD_BALANCER_READ"
+   }
+  },
+  "/20170115/loadBalancers/{loadBalancerId}/sslCipherSuites/{name}": {
+   "get": {
+    "operationId": "GetSSLCipherSuite",
+    "x-mcle-iam-action": "LOAD_BALANCER_READ"
+   },
+   "put": {
+    "operationId": "UpdateSSLCipherSuite",
+    "x-mcle-iam-action": "LOAD_BALANCER_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteSSLCipherSuite",
+    "x-mcle-iam-action": "LOAD_BALANCER_UPDATE"
+   }
+  },
+  "/20170115/loadBalancers/{loadBalancerId}/backendSets/{backendSetName}/backends/{backendName}/health": {
+   "get": {
+    "operationId": "GetBackendHealth",
+    "x-mcle-iam-action": "LOAD_BALANCER_READ"
+   }
+  },
+  "/20170115/loadBalancers/{loadBalancerId}/backendSets/{backendSetName}/healthChecker": {
+   "get": {
+    "operationId": "GetHealthChecker",
+    "x-mcle-iam-action": "LOAD_BALANCER_READ"
+   },
+   "put": {
+    "operationId": "UpdateHealthChecker",
+    "x-mcle-iam-action": "LOAD_BALANCER_UPDATE"
+   }
+  },
+  "/20170115/loadBalancers/{loadBalancerId}/listeners/{listenerName}/rules": {
+   "get": {
+    "operationId": "ListListenerRules",
+    "x-mcle-iam-action": "LOAD_BALANCER_READ"
+   }
+  },
+  "/20170115/loadBalancerHealths": {
+   "get": {
+    "operationId": "ListLoadBalancerHealths",
+    "x-mcle-iam-action": "LOAD_BALANCER_INSPECT"
+   }
+  },
+  "/20170115/loadBalancers/{loadBalancerId}/icmpConfig": {
+   "get": {
+    "operationId": "GetIcmpConfig",
+    "x-mcle-iam-action": "LOAD_BALANCER_READ"
+   },
+   "put": {
+    "operationId": "UpdateIcmpConfig",
+    "x-mcle-iam-action": "LOAD_BALANCER_UPDATE"
+   }
+  },
+  "/20170115/loadBalancers/{loadBalancerId}/updateShape": {
+   "put": {
+    "operationId": "UpdateLoadBalancerShape",
+    "x-mcle-iam-action": "LOAD_BALANCER_UPDATE"
+   }
+  },
+  "/20170115/loadBalancers/{loadBalancerId}/networkSecurityGroups": {
+   "put": {
+    "operationId": "UpdateNetworkSecurityGroups",
+    "x-mcle-iam-action": "LOAD_BALANCER_UPDATE"
+   }
   }
  }
 }

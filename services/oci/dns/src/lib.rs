@@ -2,6 +2,7 @@
 
 #[path = "../gen/mod.rs"]
 pub mod gen;
+mod private;
 
 use mcle_cloud_oci::ocid::{self, defaults, Kind, Ocids};
 use mcle_engine_dns::{DnsEngine, RecordSet};
@@ -14,10 +15,46 @@ use std::sync::Arc;
 
 const ZONE: usize = 0;
 const RECORD: usize = 1;
+const VIEW: usize = 2;
+const RESOLVER: usize = 3;
+const ENDPOINT: usize = 4;
+const POLICY: usize = 5;
+const ATTACHMENT: usize = 6;
+const TSIG: usize = 7;
 
-static KINDS: [Kind; 2] = [
+static KINDS: [Kind; 8] = [
     Kind::new("Zone", "Zones", "zoneNameOrId", "dns-zone", "ACTIVE"),
     Kind::new("Record", "Records", "recordHash", "dns-record", "ACTIVE"),
+    Kind::new("View", "Views", "viewId", "dnsview", "ACTIVE"),
+    Kind::new(
+        "Resolver",
+        "Resolvers",
+        "resolverId",
+        "dnsresolver",
+        "ACTIVE",
+    ),
+    Kind::new(
+        "ResolverEndpoint",
+        "ResolverEndpoints",
+        "resolverEndpointName",
+        "dnsresolverendpoint",
+        "ACTIVE",
+    ),
+    Kind::new(
+        "SteeringPolicy",
+        "SteeringPolicies",
+        "steeringPolicyId",
+        "dns-steering-policy",
+        "ACTIVE",
+    ),
+    Kind::new(
+        "SteeringPolicyAttachment",
+        "SteeringPolicyAttachments",
+        "steeringPolicyAttachmentId",
+        "dns-steering-policy-attachment",
+        "ACTIVE",
+    ),
+    Kind::new("TsigKey", "TsigKeys", "tsigKeyId", "dns-tsig-key", "ACTIVE"),
 ];
 
 const NAMESERVERS: [&str; 4] = [
@@ -40,7 +77,10 @@ pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade
     })
 }
 
-fn fill(_kind: &Kind, b: &mut Map<String, Value>) -> Result<(), CloudError> {
+fn fill(kind: &Kind, b: &mut Map<String, Value>) -> Result<(), CloudError> {
+    if kind.noun != "Zone" {
+        return private::fill(kind, b);
+    }
     defaults(
         b,
         json!({"zoneType": "PRIMARY", "scope": "GLOBAL", "viewId": null, "isProtected": false, "dnssecState": "DISABLED", "dnssecConfig": null, "externalMasters": [], "externalDownstreams": [], "zoneTransferServers": [], "resolutionMode": "STATIC"}),
@@ -282,7 +322,10 @@ impl Dns {
             .trim_end_matches('.')
             .to_string();
         let rtype = input.param("rtype").unwrap_or_default().to_string();
-        let ours = |r: &Value| r["domain"] == domain.as_str() && r["rtype"] == rtype.as_str();
+        let ours = |r: &Value| {
+            r["domain"] == domain.as_str() && (rtype.is_empty() || r["rtype"] == rtype.as_str())
+        };
+        let only = (!rtype.is_empty()).then_some(rtype.as_str());
         let current = |s: &Self| -> Vec<Value> {
             s.records(ctx, &zone)
                 .into_iter()
@@ -290,26 +333,32 @@ impl Dns {
                 .collect()
         };
         match op {
-            "GetRRSet" => Ok(items(current(self))),
-            "DeleteRRSet" => {
-                self.remove_records(ctx, &zone, |r| !ours(r))?;
+            "GetRRSet" | "GetDomainRecords" => Ok(items(current(self))),
+            "DeleteRRSet" | "DeleteDomainRecords" => {
+                // Deleting a whole domain leaves the zone's own SOA and NS records.
+                let keep_protected = rtype.is_empty();
+                self.remove_records(ctx, &zone, |r| {
+                    !ours(r) || (keep_protected && r["isProtected"] == true)
+                })?;
                 self.bump(ctx, &zone)?;
                 Ok(OpOutput::empty(204))
             }
-            "UpdateRRSet" => {
+            "UpdateRRSet" | "UpdateDomainRecords" => {
                 self.remove_records(ctx, &zone, |r| !ours(r) || r["isProtected"] == true)?;
                 let zone = self.bump(ctx, &zone)?;
                 for item in input.body["items"].as_array().into_iter().flatten() {
                     let mut item = item.clone();
                     item["domain"] = json!(domain);
-                    item["rtype"] = json!(rtype);
+                    if let Some(rtype) = only {
+                        item["rtype"] = json!(rtype);
+                    }
                     self.add_record(ctx, &zone, &item, false)?;
                 }
                 Ok(items(current(self)))
             }
             _ => {
                 let zone = self.bump(ctx, &zone)?;
-                self.patch(ctx, &zone, input, Some((&domain, &rtype)))?;
+                self.patch(ctx, &zone, input, Some((&domain, only)))?;
                 Ok(items(current(self)))
             }
         }
@@ -321,13 +370,15 @@ impl Dns {
         ctx: &RequestContext,
         zone: &Value,
         input: &OpInput,
-        set: Option<(&str, &str)>,
+        set: Option<(&str, Option<&str>)>,
     ) -> Result<(), CloudError> {
         for item in input.body["items"].as_array().into_iter().flatten() {
             let mut item = item.clone();
             if let Some((domain, rtype)) = set {
                 item["domain"] = json!(domain);
-                item["rtype"] = json!(rtype);
+                if let Some(rtype) = rtype {
+                    item["rtype"] = json!(rtype);
+                }
             }
             let domain = item["domain"]
                 .as_str()
@@ -407,10 +458,28 @@ impl Dns {
                 }
                 Ok(items(self.records(ctx, &zone)))
             }
-            "GetRRSet" | "UpdateRRSet" | "PatchRRSet" | "DeleteRRSet" => self.rrset(ctx, op, input),
+            "GetRRSet"
+            | "UpdateRRSet"
+            | "PatchRRSet"
+            | "DeleteRRSet"
+            | "GetDomainRecords"
+            | "UpdateDomainRecords"
+            | "PatchDomainRecords"
+            | "DeleteDomainRecords" => self.rrset(ctx, op, input),
+            "ChangeZoneCompartment" => {
+                let zone = self.zone(ctx, input)?;
+                let target = input.body["compartmentId"].as_str().unwrap_or_default();
+                if target.is_empty() {
+                    return Err(ocid::invalid("compartmentId is required"));
+                }
+                let id = zone["id"].as_str().unwrap_or_default();
+                self.ocids
+                    .change_compartment(ctx, &KINDS[ZONE], id, target)?;
+                Ok(OpOutput::empty(202))
+            }
             _ => self
-                .ocids
-                .serve(ctx, &KINDS, op, input, &fill)
+                .private(ctx, op, input)
+                .or_else(|| self.ocids.serve(ctx, &KINDS, op, input, &fill))
                 .unwrap_or_else(|| Err(CloudError::not_implemented("dns", op))),
         }
     }

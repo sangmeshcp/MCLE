@@ -93,6 +93,12 @@
     "operationId": "ListWorkRequests",
     "x-mcle-iam-action": "WORK_REQUEST_INSPECT"
    }
+  },
+  "/20181201/applications/{applicationId}/actions/changeCompartment": {
+   "post": {
+    "operationId": "ChangeApplicationCompartment",
+    "x-mcle-iam-action": "FN_APP_UPDATE"
+   }
   }
  }
 }

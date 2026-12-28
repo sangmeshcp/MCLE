@@ -18,6 +18,7 @@ use time::OffsetDateTime;
 /// Objects as stored before the object engine, in the CRUD store.
 const LEGACY: &str = "oci.object";
 const MAX_LIMIT: usize = 1000;
+pub const TIERS: [&str; 3] = ["Standard", "InfrequentAccess", "Archive"];
 
 /// A bucket as the object operations see it.
 pub struct Bucket {
@@ -28,6 +29,8 @@ pub struct Bucket {
     pub compartment: String,
     /// `objectEventsEnabled`.
     pub events: bool,
+    /// Tier new objects get when the request names none.
+    pub tier: String,
 }
 
 impl Bucket {
@@ -249,6 +252,13 @@ impl Objects {
         }
     }
 
+    fn tiered(&self, mut summary: Value, v: &Version) -> Value {
+        if let Some(state) = self.archival_state(v) {
+            summary["archivalState"] = json!(state);
+        }
+        summary
+    }
+
     pub fn is_empty(&self, ctx: &RequestContext, b: &Bucket) -> bool {
         self.adopt_legacy(ctx, b);
         self.engine.is_empty(&ctx.sandbox, &b.key())
@@ -303,6 +313,45 @@ impl Objects {
         out
     }
 
+    /// The tier a new object gets, or an error for a name that is not a tier.
+    fn tier(b: &Bucket, asked: Option<&str>) -> Result<String, CloudError> {
+        let tier = asked.filter(|t| !t.is_empty()).unwrap_or(&b.tier);
+        if !TIERS.contains(&tier) {
+            return Err(invalid(format!("Unknown storage tier {tier}")));
+        }
+        if b.tier == "Archive" && tier != "Archive" {
+            return Err(invalid(
+                "Objects of an Archive bucket are in the Archive tier",
+            ));
+        }
+        Ok(tier.to_string())
+    }
+
+    /// `Archived` or `Restored` for a version in the Archive tier, otherwise nothing.
+    pub fn archival_state(&self, v: &Version) -> Option<&'static str> {
+        if v.meta["storageTier"] != "Archive" {
+            return None;
+        }
+        let now = mcle_cloud_oci::ts(self.host.clock.now());
+        let restored = v.meta["restoredUntil"]
+            .as_str()
+            .is_some_and(|until| until > now.as_str());
+        Some(if restored { "Restored" } else { "Archived" })
+    }
+
+    /// An archived object cannot be read until it is restored.
+    pub fn readable(&self, v: &Version) -> Result<(), CloudError> {
+        if self.archival_state(v) == Some("Archived") {
+            return Err(error(
+                ErrorKind::Conflict,
+                409,
+                "NotRestored",
+                "The object is archived. Restore it before reading it.",
+            ));
+        }
+        Ok(())
+    }
+
     fn write(
         &self,
         ctx: &RequestContext,
@@ -312,6 +361,7 @@ impl Objects {
     ) -> Result<Version, CloudError> {
         let data = input.raw.to_vec();
         let mut meta = header_meta(input);
+        meta["storageTier"] = json!(Self::tier(b, input.header("storage-tier"))?);
         meta["md5"] = json!(md5_b64(&data));
         meta["timeCreated"] = json!(mcle_cloud_oci::ts(self.host.clock.now()));
         let obj = NewObject {
@@ -442,6 +492,7 @@ impl Objects {
                     if_none_match: s("newObjIfNoneMatchETag"),
                     ..Default::default()
                 };
+                self.readable(&v)?;
                 let source = v.clone();
                 let obj = NewObject {
                     data: v.data,
@@ -474,9 +525,11 @@ impl Objects {
                 if object.is_empty() {
                     return Err(invalid("object is required"));
                 }
+                let mut meta = body_meta(&input.body);
+                meta["storageTier"] = json!(Self::tier(b, input.body["storageTier"].as_str())?);
                 let up = self
                     .engine
-                    .create_upload(sb, &key, object, body_meta(&input.body))
+                    .create_upload(sb, &key, object, meta)
                     .map_err(|e| self.missing(b, object, e))?;
                 Ok(OpOutput::json(self.upload_view(b, &up)))
             }
@@ -546,8 +599,94 @@ impl Objects {
                     }
                 }
             }
+            "UpdateObjectStorageTier" | "RestoreObjects" => self.change_tier(ctx, op, b, input),
+            "BatchDeleteObjects" => self.batch_delete(ctx, b, input),
             _ => Err(CloudError::not_implemented(&ctx.service, op)),
         }
+    }
+
+    fn change_tier(
+        &self,
+        ctx: &RequestContext,
+        op: &str,
+        b: &Bucket,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let body = &input.body;
+        let name = body["objectName"].as_str().unwrap_or_default();
+        let v = self
+            .engine
+            .get(&ctx.sandbox, &b.key(), name, body["versionId"].as_str())
+            .map_err(|e| self.missing(b, name, e))?;
+        let (tier, until) = if op == "RestoreObjects" {
+            if v.meta["storageTier"] != "Archive" {
+                return Err(invalid("Only an archived object can be restored"));
+            }
+            let hours = match &body["hours"] {
+                Value::Null => 24,
+                h => h
+                    .as_i64()
+                    .filter(|h| (1..=240).contains(h))
+                    .ok_or_else(|| invalid("hours must be between 1 and 240"))?,
+            };
+            let until = self.host.clock.now() + time::Duration::hours(hours);
+            ("Archive".to_string(), json!(mcle_cloud_oci::ts(until)))
+        } else {
+            let asked = body["storageTier"].as_str().filter(|t| !t.is_empty());
+            let asked = asked.ok_or_else(|| invalid("storageTier is required"))?;
+            if asked != "Archive" {
+                self.readable(&v)?;
+            }
+            (Self::tier(b, Some(asked))?, Value::Null)
+        };
+        self.engine
+            .update_meta(&ctx.sandbox, &b.key(), name, Some(&v.id), |m| {
+                m["storageTier"] = json!(tier);
+                m["restoredUntil"] = until;
+            })
+            .map_err(|e| self.missing(b, name, e))?;
+        Ok(OpOutput::empty(200))
+    }
+
+    fn batch_delete(
+        &self,
+        ctx: &RequestContext,
+        b: &Bucket,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let objects = input.body["objects"].as_array().filter(|o| !o.is_empty());
+        let objects = objects.ok_or_else(|| invalid("objects must name at least one object"))?;
+        if objects.len() > MAX_LIMIT {
+            return Err(invalid("objects may name at most 1000 objects"));
+        }
+        let skip = input.body["isSkipDeletedResult"] == true;
+        let (mut deleted, mut failed) = (Vec::new(), Vec::new());
+        for o in objects {
+            let name = o["objectName"].as_str().unwrap_or_default();
+            let mut one = input.clone();
+            one.path_params.push(("objectName".into(), name.into()));
+            one.headers.retain(|(k, _)| !k.starts_with("if-"));
+            if let Some(tag) = o["ifMatch"].as_str() {
+                one.headers.push(("if-match".into(), tag.into()));
+            }
+            match self.serve(ctx, "DeleteObject", b, &one) {
+                Ok(_) => deleted.push(json!({
+                    "objectName": name,
+                    "timeLastModified": mcle_cloud_oci::ts(self.host.clock.now()),
+                })),
+                Err(e) => failed.push(json!({
+                    "objectName": name,
+                    "statusCode": e.http_status,
+                    "errorMessage": e.message,
+                })),
+            }
+        }
+        if skip {
+            deleted.clear();
+        }
+        Ok(OpOutput::json(
+            json!({"deleted": deleted, "failed": failed}),
+        ))
     }
 
     fn upload_view(&self, b: &Bucket, u: &mcle_engine_object::Upload) -> Value {
@@ -641,6 +780,9 @@ impl Objects {
             }
             Err(p) => return Err(precondition(input, p)),
         }
+        if !head {
+            self.readable(&v)?;
+        }
         let size = v.size();
         let range = parse_range(input.header("range"), size).map_err(|_| {
             error(
@@ -668,6 +810,12 @@ impl Objects {
                 m["storageTier"].as_str().unwrap_or("Standard"),
             )
             .with_header("content-type", content_type.clone());
+        if let Some(state) = self.archival_state(&v) {
+            out = out.with_header("archival-state", state);
+            if let Some(until) = m["restoredUntil"].as_str().filter(|_| state == "Restored") {
+                out = out.with_header("time-of-archival", until);
+            }
+        }
         out = match m["multipartMd5"].as_str() {
             Some(mp) => out.with_header("opc-multipart-md5", mp),
             None => out.with_header("content-md5", m["md5"].as_str().unwrap_or_default()),
@@ -764,7 +912,7 @@ impl Objects {
             .items
             .iter()
             .filter(|i| page.contains(&i.key.as_str()))
-            .map(|i| summary(&i.key, &i.version))
+            .map(|i| self.tiered(summary(&i.key, &i.version), &i.version))
             .collect();
         let prefixes: Vec<&String> = l
             .prefixes
@@ -804,7 +952,7 @@ impl Objects {
                 if i.version.delete_marker {
                     s["size"] = json!(0);
                 }
-                s
+                self.tiered(s, &i.version)
             })
             .collect();
         let offset: usize = input

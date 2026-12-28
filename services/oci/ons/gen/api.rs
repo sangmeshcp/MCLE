@@ -12,6 +12,20 @@ pub struct Request<T> {
 
 #[async_trait::async_trait]
 pub trait Api: Send + Sync {
+    async fn change_subscription_compartment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn change_topic_compartment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn create_subscription(
         &self,
         ctx: &RequestContext,
@@ -40,6 +54,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn get_confirm_subscription(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn get_subscription(
         &self,
         ctx: &RequestContext,
@@ -48,6 +69,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_topic(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_unsubscription(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -69,6 +97,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn publish_message(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn resend_subscription_confirmation(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -113,6 +148,20 @@ pub async fn dispatch<A: Api + ?Sized>(
             .map_err(|e| CloudError::internal(e.to_string()))
     }
     match op {
+        super::op::CHANGE_SUBSCRIPTION_COMPARTMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.change_subscription_compartment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CHANGE_TOPIC_COMPARTMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.change_topic_compartment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::CREATE_SUBSCRIPTION => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -135,6 +184,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.delete_topic(ctx, Request { body, raw: input }).await?)
         }
+        super::op::GET_CONFIRM_SUBSCRIPTION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_confirm_subscription(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::GET_SUBSCRIPTION => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -145,6 +201,13 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::GET_TOPIC => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.get_topic(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::GET_UNSUBSCRIPTION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_unsubscription(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::LIST_SUBSCRIPTIONS => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -161,6 +224,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.publish_message(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::RESEND_SUBSCRIPTION_CONFIRMATION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.resend_subscription_confirmation(ctx, Request { body, raw: input })
                     .await?,
             )
         }

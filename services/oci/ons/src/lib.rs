@@ -68,6 +68,16 @@ fn fill(kind: &Kind, b: &mut Map<String, Value>) -> Result<(), CloudError> {
     Ok(())
 }
 
+/// The token of a subscription's confirmation links, kept off what is read back.
+const TOKEN: &str = "x-mcle-token";
+
+fn shown(v: &mut Value) {
+    if let Some(m) = v.as_object_mut() {
+        m.remove(TOKEN);
+    }
+    deliver_policy(v);
+}
+
 /// Subscriptions are read back with the policy as a JSON string under `deliverPolicy`.
 fn deliver_policy(v: &mut Value) {
     if let Some(p) = v.get("deliveryPolicy").filter(|p| p.is_object()).cloned() {
@@ -189,6 +199,80 @@ impl Notifications {
         Ok(json!({"messageId": id, "timeStamp": at}))
     }
 
+    /// Confirmation and unsubscription links, and the message that carries them. A link's
+    /// token names its sandbox, as following it takes no credential.
+    fn confirmation(
+        &self,
+        ctx: &RequestContext,
+        op: &str,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let id = input.param("id").unwrap_or_default();
+        let mut sub = self.ocids.get(ctx, &KINDS[1], id)?;
+        let endpoint = sub["endpoint"].as_str().unwrap_or_default().to_string();
+        let protocol = sub["protocol"].as_str().unwrap_or_default().to_string();
+        let topic = sub["topicId"].as_str().unwrap_or_default().to_string();
+        let base = &ctx.public_base_url;
+        let link = |page: &str, token: &str| {
+            format!("{base}/20181201/subscriptions/{id}/{page}?token={token}&protocol={protocol}")
+        };
+        if op == "ResendSubscriptionConfirmation" {
+            let token = match sub[TOKEN].as_str() {
+                Some(t) => t.to_string(),
+                None => {
+                    let sandbox: String =
+                        ctx.sandbox.0.bytes().map(|b| format!("{b:02x}")).collect();
+                    format!("mclesub-{sandbox}-{}", self.host.ids.hex(48))
+                }
+            };
+            self.ocids
+                .update(ctx, &KINDS[1], id, &json!({ TOKEN: token }))?;
+            if matches!(protocol.as_str(), "HTTPS" | "CUSTOM_HTTPS") {
+                let url = link("confirmation", &token);
+                self.pusher.push(
+                    &ctx.sandbox,
+                    Push {
+                        method: String::new(),
+                        url: endpoint,
+                        headers: vec![
+                            ("x-oci-ns-confirmationurl".into(), url.clone()),
+                            ("x-oci-ns-messagetype".into(), "JSON".into()),
+                            ("x-oci-ns-topicocid".into(), topic),
+                            ("content-type".into(), "application/json".into()),
+                        ],
+                        body: json!({"ConfirmationURL": url, "TopicId": sub["topicId"]})
+                            .to_string(),
+                    },
+                    Retry::default(),
+                );
+            }
+            shown(&mut sub);
+            return Ok(ocid::one(sub));
+        }
+        let token = input.query("token").unwrap_or_default();
+        if token.is_empty()
+            || sub[TOKEN].as_str() != Some(token)
+            || input.query("protocol") != Some(protocol.as_str())
+        {
+            return Err(ocid::not_found("Subscription", id));
+        }
+        if op == "GetUnsubscription" {
+            self.ocids.delete(ctx, &KINDS[1], id)?;
+            return Ok(OpOutput::json(json!("Unsubscribed")));
+        }
+        self.ocids
+            .update(ctx, &KINDS[1], id, &json!({"lifecycleState": "ACTIVE"}))?;
+        let name = self.ocids.get(ctx, &KINDS[0], &topic)?["name"].clone();
+        Ok(OpOutput::json(json!({
+            "topicName": name,
+            "topicId": topic,
+            "endpoint": endpoint,
+            "unsubscribeUrl": link("unsubscription", token),
+            "message": "Subscription confirmed",
+            "subscriptionId": id,
+        })))
+    }
+
     fn handle(
         &self,
         ctx: &RequestContext,
@@ -200,6 +284,12 @@ impl Notifications {
         }
         if op == "PublishMessage" {
             return self.publish(ctx, input);
+        }
+        if matches!(
+            op,
+            "ResendSubscriptionConfirmation" | "GetConfirmSubscription" | "GetUnsubscription"
+        ) {
+            return self.confirmation(ctx, op, input);
         }
         let mut input = input.clone();
         match op {
@@ -227,8 +317,8 @@ impl Notifications {
             .unwrap_or_else(|| Err(CloudError::not_implemented("ons", op)))?;
         if let Body::Json(v) = &mut out.body {
             match v {
-                Value::Array(items) => items.iter_mut().for_each(deliver_policy),
-                other => deliver_policy(other),
+                Value::Array(items) => items.iter_mut().for_each(shown),
+                other => shown(other),
             }
         }
         Ok(out)

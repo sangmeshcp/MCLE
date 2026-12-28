@@ -15,7 +15,11 @@
     "OBJECT_DELETE",
     "RETENTION_RULE_MANAGE",
     "RETENTION_RULE_LOCK",
-    "OBJECTSTORAGE_WORK_REQUEST_READ"
+    "OBJECTSTORAGE_WORK_REQUEST_READ",
+    "PAR_MANAGE",
+    "OBJECT_RESTORE",
+    "OBJECT_UPDATE_TIER",
+    "OBJECTSTORAGE_NAMESPACE_UPDATE"
   ],
   "operations": {
     "GetNamespace": "OBJECTSTORAGE_NAMESPACE_READ",
@@ -56,6 +60,15 @@
     "ListWorkRequests": "OBJECTSTORAGE_WORK_REQUEST_READ",
     "GetWorkRequest": "OBJECTSTORAGE_WORK_REQUEST_READ",
     "ListWorkRequestErrors": "OBJECTSTORAGE_WORK_REQUEST_READ",
-    "ListWorkRequestLogs": "OBJECTSTORAGE_WORK_REQUEST_READ"
+    "ListWorkRequestLogs": "OBJECTSTORAGE_WORK_REQUEST_READ",
+    "CreatePreauthenticatedRequest": "PAR_MANAGE",
+    "GetPreauthenticatedRequest": "PAR_MANAGE",
+    "DeletePreauthenticatedRequest": "PAR_MANAGE",
+    "ListPreauthenticatedRequests": "PAR_MANAGE",
+    "UpdateObjectStorageTier": "OBJECT_UPDATE_TIER",
+    "RestoreObjects": "OBJECT_RESTORE",
+    "BatchDeleteObjects": "OBJECT_DELETE",
+    "GetNamespaceMetadata": "OBJECTSTORAGE_NAMESPACE_READ",
+    "UpdateNamespaceMetadata": "OBJECTSTORAGE_NAMESPACE_UPDATE"
   }
 }
