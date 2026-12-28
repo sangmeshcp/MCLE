@@ -3,6 +3,8 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod extensions;
+
 use base64::Engine as _;
 use bytes::Bytes;
 use mcle_engine_config::{ConfigEngine, ConfigError, Precondition, Put, Selector};
@@ -377,6 +379,7 @@ impl AppConfig {
         &self,
         ctx: &RequestContext,
         input: &OpInput,
+        transformed: Option<String>,
     ) -> Result<OpOutput, CloudError> {
         let env = self.child(ctx, input, ENV, "EnvironmentId", "Environment")?;
         let app = self.app(ctx, input)?;
@@ -392,6 +395,7 @@ impl AppConfig {
             .to_string();
         let (content, content_type, label) =
             self.resolve_content(ctx, &app.name, &profile.body, &version)?;
+        let content = transformed.unwrap_or(content);
         let n = self
             .crud()
             .list(&ctx.sandbox, DEPLOYMENT, &env.id)
@@ -830,7 +834,17 @@ impl AppConfig {
                 );
                 ok(page(input, items)?)
             }
-            "StartDeployment" => self.start_deployment(ctx, input),
+            "StartDeployment" => self.start_deployment(ctx, input, None),
+            "CreateExtension"
+            | "GetExtension"
+            | "ListExtensions"
+            | "UpdateExtension"
+            | "DeleteExtension"
+            | "CreateExtensionAssociation"
+            | "GetExtensionAssociation"
+            | "ListExtensionAssociations"
+            | "UpdateExtensionAssociation"
+            | "DeleteExtensionAssociation" => self.extension_op(ctx, op, input),
             "GetDeployment" | "StopDeployment" => {
                 let env = self.child(ctx, input, ENV, "EnvironmentId", "Environment")?;
                 let n = input.param("DeploymentNumber").unwrap_or_default();
@@ -939,6 +953,15 @@ impl ServiceFacade for AppConfig {
         if meta.crud.is_some() {
             return self.generic.serve(ctx, meta, input).await;
         }
-        self.op(ctx, meta.name, &input)
+        match meta.name {
+            "CreateHostedConfigurationVersion" => self.version_with_actions(ctx, input).await,
+            "StartDeployment" => self.deploy_with_actions(ctx, input).await,
+            "CreateExtension" | "UpdateExtension" => {
+                self.check_extension_roles(ctx, &input.body["Actions"])
+                    .await?;
+                self.op(ctx, meta.name, &input)
+            }
+            _ => self.op(ctx, meta.name, &input),
+        }
     }
 }
