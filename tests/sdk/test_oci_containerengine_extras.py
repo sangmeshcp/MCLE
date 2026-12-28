@@ -28,6 +28,8 @@ def test_addons_and_node_pools(mcle, tmp_path):
     assert "CertManager" in [o.name for o in ce.list_addon_options("v1.33.1").data]
     ce.install_addon(cluster, M.InstallAddonDetails(addon_name="CertManager"))
     assert status(ce.install_addon, cluster, M.InstallAddonDetails(addon_name="CertManager")) == 409
+    got = ce.get_addon(cluster, "CertManager").data
+    assert got.version is None and got.current_installed_version
     ce.update_addon(cluster, "CertManager", M.UpdateAddonDetails(version="v1.0.0"))
     assert ce.get_addon(cluster, "CertManager").data.version == "v1.0.0"
     assert [a.name for a in ce.list_addons(cluster).data] == ["CertManager"]

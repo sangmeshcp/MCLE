@@ -13,6 +13,16 @@ const ADDONS: [(&str, &str); 4] = [
     ("MetricsServer", "v0.7.2"),
 ];
 
+/// An add-on record with the version that is running.
+fn installed(mut addon: Value) -> Value {
+    let default = ADDONS.iter().find(|(n, _)| addon["name"] == *n);
+    addon["currentInstalledVersion"] = match &addon["version"] {
+        Value::Null => json!(default.map(|(_, v)| *v)),
+        pinned => pinned.clone(),
+    };
+    addon
+}
+
 impl ContainerEngine {
     pub(crate) fn extras(
         &self,
@@ -30,15 +40,12 @@ impl ContainerEngine {
                 )
                 .collect::<Vec<_>>()))),
             "InstallAddon" => self.install_addon(ctx, input),
-            "GetAddon" => self.addon(ctx, input).map(OpOutput::json),
+            "GetAddon" => self.addon(ctx, input).map(|a| OpOutput::json(installed(a))),
             "ListAddons" => self.cluster_id(ctx, input).map(|cluster| {
                 let list: Vec<Value> = self
                     .addons(ctx, &cluster)
                     .into_iter()
-                    .map(|mut a| {
-                        a["currentInstalledVersion"] = a["version"].clone();
-                        a
-                    })
+                    .map(installed)
                     .collect();
                 OpOutput::json(json!(list))
             }),
@@ -109,9 +116,9 @@ impl ContainerEngine {
     fn install_addon(&self, ctx: &RequestContext, input: &OpInput) -> Result<OpOutput, CloudError> {
         let cluster = self.cluster_id(ctx, input)?;
         let name = input.body["addonName"].as_str().unwrap_or_default();
-        let Some((_, default)) = ADDONS.iter().find(|(n, _)| *n == name) else {
+        if !ADDONS.iter().any(|(n, _)| *n == name) {
             return Err(ocid::invalid(format!("Add-on {name} is not supported")));
-        };
+        }
         if self.addons(ctx, &cluster).iter().any(|a| a["name"] == name) {
             return Err(ocid::conflict(format!(
                 "Add-on {name} is already installed"
@@ -120,7 +127,8 @@ impl ContainerEngine {
         let record = json!({
             "name": name,
             "clusterId": cluster,
-            "version": input.body["version"].as_str().unwrap_or(default),
+            // Null unless a version is pinned; the service then keeps the add-on current.
+            "version": input.body["version"],
             "configurations": input.body["configurations"].as_array().cloned().unwrap_or_default(),
             "addonError": null,
         });
