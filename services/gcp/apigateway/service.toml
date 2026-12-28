@@ -1,0 +1,275 @@
+[service]
+cloud = "gcp"
+name = "apigateway"
+display = "API Gateway"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/gcp"]
+facade = "custom"
+known_gaps = [
+  "Only OpenAPI 2.0 configs: gRPC service configs, quotas (x-google-management, x-google-quota), x-google-endpoints and `basic` security are refused when the config is created",
+  "Backends are MCLE's Cloud Run and Cloud Functions URLs and loopback http; other addresses answer 503",
+  "JWTs are verified only against keys MCLE holds or can fetch over loopback (and MCLE_OIDC_JWKS); request parameters and bodies are not validated, as the real service does not",
+]
+
+[service.api]
+source = "googleapis/google-api-go-client@1be593613920c8bef887e96e1a82e9a97398628c (apigateway/v1)"
+format = "discovery"
+spec = "specs/gcp/api/apigateway.v1.json"
+extra_specs = ["specs/gcp/api/apigateway-endpoints.json"]
+version = "v1"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[crud.resources.api]
+parent_template = "projects/{projectsId}/locations/{locationsId}"
+collection = "apis"
+id_query = "apiId"
+id_param = "apisId"
+list_field = "apis"
+lro = "true"
+lro_type = "type.googleapis.com/google.cloud.apigateway.v1.Api"
+lro_metadata_type = "type.googleapis.com/google.cloud.apigateway.v1.OperationMetadata"
+create_time = "createTime"
+
+[crud.resources.api_config]
+parent_template = "projects/{projectsId}/locations/{locationsId}/apis/{apisId}"
+collection = "configs"
+id_query = "apiConfigId"
+id_param = "configsId"
+list_field = "apiConfigs"
+lro = "true"
+lro_type = "type.googleapis.com/google.cloud.apigateway.v1.ApiConfig"
+lro_metadata_type = "type.googleapis.com/google.cloud.apigateway.v1.OperationMetadata"
+create_time = "createTime"
+
+[crud.resources.gateway]
+parent_template = "projects/{projectsId}/locations/{locationsId}"
+collection = "gateways"
+id_query = "gatewayId"
+id_param = "gatewaysId"
+list_field = "gateways"
+lro = "true"
+lro_type = "type.googleapis.com/google.cloud.apigateway.v1.Gateway"
+lro_metadata_type = "type.googleapis.com/google.cloud.apigateway.v1.OperationMetadata"
+create_time = "createTime"
+
+[ops."projects.locations.apis.create"]
+crud = "api:create"
+iam_action = "apigateway.apis.create"
+level = "L2"
+
+[ops."projects.locations.apis.get"]
+crud = "api:read"
+iam_action = "apigateway.apis.get"
+level = "L2"
+
+[ops."projects.locations.apis.list"]
+crud = "api:list"
+iam_action = "apigateway.apis.list"
+level = "L2"
+
+[ops."projects.locations.apis.patch"]
+crud = "api:update"
+iam_action = "apigateway.apis.update"
+level = "L2"
+
+[ops."projects.locations.apis.delete"]
+crud = "api:delete"
+iam_action = "apigateway.apis.delete"
+level = "L2"
+
+[ops."projects.locations.apis.getIamPolicy"]
+custom = true
+iam_action = "apigateway.apis.getIamPolicy"
+level = "L2"
+
+[ops."projects.locations.apis.setIamPolicy"]
+custom = true
+iam_action = "apigateway.apis.setIamPolicy"
+level = "L2"
+
+[ops."projects.locations.apis.testIamPermissions"]
+custom = true
+iam_action = "apigateway.apis.get"
+level = "L2"
+
+[ops."projects.locations.apis.configs.create"]
+crud = "api_config:create"
+iam_action = "apigateway.apiconfigs.create"
+level = "L2"
+
+[ops."projects.locations.apis.configs.get"]
+crud = "api_config:read"
+iam_action = "apigateway.apiconfigs.get"
+level = "L2"
+
+[ops."projects.locations.apis.configs.list"]
+crud = "api_config:list"
+iam_action = "apigateway.apiconfigs.list"
+level = "L2"
+
+[ops."projects.locations.apis.configs.patch"]
+crud = "api_config:update"
+iam_action = "apigateway.apiconfigs.update"
+level = "L2"
+
+[ops."projects.locations.apis.configs.delete"]
+crud = "api_config:delete"
+iam_action = "apigateway.apiconfigs.delete"
+level = "L2"
+
+[ops."projects.locations.apis.configs.getIamPolicy"]
+custom = true
+iam_action = "apigateway.apiconfigs.getIamPolicy"
+level = "L2"
+
+[ops."projects.locations.apis.configs.setIamPolicy"]
+custom = true
+iam_action = "apigateway.apiconfigs.setIamPolicy"
+level = "L2"
+
+[ops."projects.locations.apis.configs.testIamPermissions"]
+custom = true
+iam_action = "apigateway.apiconfigs.get"
+level = "L2"
+
+[ops."projects.locations.gateways.create"]
+crud = "gateway:create"
+iam_action = "apigateway.gateways.create"
+level = "L2"
+
+[ops."projects.locations.gateways.get"]
+crud = "gateway:read"
+iam_action = "apigateway.gateways.get"
+level = "L2"
+
+[ops."projects.locations.gateways.list"]
+crud = "gateway:list"
+iam_action = "apigateway.gateways.list"
+level = "L2"
+
+[ops."projects.locations.gateways.patch"]
+crud = "gateway:update"
+iam_action = "apigateway.gateways.update"
+level = "L2"
+
+[ops."projects.locations.gateways.delete"]
+crud = "gateway:delete"
+iam_action = "apigateway.gateways.delete"
+level = "L2"
+
+[ops."projects.locations.gateways.getIamPolicy"]
+custom = true
+iam_action = "apigateway.gateways.getIamPolicy"
+level = "L2"
+
+[ops."projects.locations.gateways.setIamPolicy"]
+custom = true
+iam_action = "apigateway.gateways.setIamPolicy"
+level = "L2"
+
+[ops."projects.locations.gateways.testIamPermissions"]
+custom = true
+iam_action = "apigateway.gateways.get"
+level = "L2"
+
+[ops."invoke.get"]
+iam_action = "none:public-endpoint"
+resource = "template:hosts/{host}"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops."invoke.getRoot"]
+iam_action = "none:public-endpoint"
+resource = "template:hosts/{host}"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops."invoke.post"]
+iam_action = "none:public-endpoint"
+resource = "template:hosts/{host}"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops."invoke.postRoot"]
+iam_action = "none:public-endpoint"
+resource = "template:hosts/{host}"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops."invoke.put"]
+iam_action = "none:public-endpoint"
+resource = "template:hosts/{host}"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops."invoke.putRoot"]
+iam_action = "none:public-endpoint"
+resource = "template:hosts/{host}"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops."invoke.patch"]
+iam_action = "none:public-endpoint"
+resource = "template:hosts/{host}"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops."invoke.patchRoot"]
+iam_action = "none:public-endpoint"
+resource = "template:hosts/{host}"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops."invoke.delete"]
+iam_action = "none:public-endpoint"
+resource = "template:hosts/{host}"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops."invoke.deleteRoot"]
+iam_action = "none:public-endpoint"
+resource = "template:hosts/{host}"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops."invoke.head"]
+iam_action = "none:public-endpoint"
+resource = "template:hosts/{host}"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops."invoke.headRoot"]
+iam_action = "none:public-endpoint"
+resource = "template:hosts/{host}"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops."invoke.options"]
+iam_action = "none:public-endpoint"
+resource = "template:hosts/{host}"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops."invoke.optionsRoot"]
+iam_action = "none:public-endpoint"
+resource = "template:hosts/{host}"
+custom = true
+level = "L2"
+plane = "data"

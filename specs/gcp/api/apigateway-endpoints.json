@@ -1,0 +1,112 @@
+{
+ "kind": "discovery#restDescription",
+ "x-mcle-excerpt": "MCLE-authored excerpt: a gateway's own host serves the deployed API, not a Google API, so no upstream document describes it. Hosts follow cloud.google.com/api-gateway/docs (<gateway>-<hash>.<region>.gateway.dev).",
+ "name": "apigateway",
+ "version": "v1",
+ "rootUrl": "https://apigateway.googleapis.com/",
+ "servicePath": "",
+ "resources": {
+  "invoke": {
+   "methods": {
+    "get": {
+     "id": "apigateway.invoke.get",
+     "httpMethod": "GET",
+     "flatPath": "{path+}?mcle.functionHost",
+     "path": "{+path}",
+     "description": "Calls the API deployed to the gateway addressed by the request host."
+    },
+    "getRoot": {
+     "id": "apigateway.invoke.getRoot",
+     "httpMethod": "GET",
+     "flatPath": "?mcle.functionHost",
+     "path": "",
+     "description": "Calls the API deployed to the gateway addressed by the request host."
+    },
+    "post": {
+     "id": "apigateway.invoke.post",
+     "httpMethod": "POST",
+     "flatPath": "{path+}?mcle.functionHost",
+     "path": "{+path}",
+     "description": "Calls the API deployed to the gateway addressed by the request host."
+    },
+    "postRoot": {
+     "id": "apigateway.invoke.postRoot",
+     "httpMethod": "POST",
+     "flatPath": "?mcle.functionHost",
+     "path": "",
+     "description": "Calls the API deployed to the gateway addressed by the request host."
+    },
+    "put": {
+     "id": "apigateway.invoke.put",
+     "httpMethod": "PUT",
+     "flatPath": "{path+}?mcle.functionHost",
+     "path": "{+path}",
+     "description": "Calls the API deployed to the gateway addressed by the request host."
+    },
+    "putRoot": {
+     "id": "apigateway.invoke.putRoot",
+     "httpMethod": "PUT",
+     "flatPath": "?mcle.functionHost",
+     "path": "",
+     "description": "Calls the API deployed to the gateway addressed by the request host."
+    },
+    "patch": {
+     "id": "apigateway.invoke.patch",
+     "httpMethod": "PATCH",
+     "flatPath": "{path+}?mcle.functionHost",
+     "path": "{+path}",
+     "description": "Calls the API deployed to the gateway addressed by the request host."
+    },
+    "patchRoot": {
+     "id": "apigateway.invoke.patchRoot",
+     "httpMethod": "PATCH",
+     "flatPath": "?mcle.functionHost",
+     "path": "",
+     "description": "Calls the API deployed to the gateway addressed by the request host."
+    },
+    "delete": {
+     "id": "apigateway.invoke.delete",
+     "httpMethod": "DELETE",
+     "flatPath": "{path+}?mcle.functionHost",
+     "path": "{+path}",
+     "description": "Calls the API deployed to the gateway addressed by the request host."
+    },
+    "deleteRoot": {
+     "id": "apigateway.invoke.deleteRoot",
+     "httpMethod": "DELETE",
+     "flatPath": "?mcle.functionHost",
+     "path": "",
+     "description": "Calls the API deployed to the gateway addressed by the request host."
+    },
+    "head": {
+     "id": "apigateway.invoke.head",
+     "httpMethod": "HEAD",
+     "flatPath": "{path+}?mcle.functionHost",
+     "path": "{+path}",
+     "description": "Calls the API deployed to the gateway addressed by the request host."
+    },
+    "headRoot": {
+     "id": "apigateway.invoke.headRoot",
+     "httpMethod": "HEAD",
+     "flatPath": "?mcle.functionHost",
+     "path": "",
+     "description": "Calls the API deployed to the gateway addressed by the request host."
+    },
+    "options": {
+     "id": "apigateway.invoke.options",
+     "httpMethod": "OPTIONS",
+     "flatPath": "{path+}?mcle.functionHost",
+     "path": "{+path}",
+     "description": "Calls the API deployed to the gateway addressed by the request host."
+    },
+    "optionsRoot": {
+     "id": "apigateway.invoke.optionsRoot",
+     "httpMethod": "OPTIONS",
+     "flatPath": "?mcle.functionHost",
+     "path": "",
+     "description": "Calls the API deployed to the gateway addressed by the request host."
+    }
+   }
+  }
+ }
+}

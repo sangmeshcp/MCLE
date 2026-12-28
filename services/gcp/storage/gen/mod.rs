@@ -187,7 +187,7 @@ pub static OPS: [OpMeta; 90] = [
         name: "anywhereCaches.list",
         iam_action: IamAction("storage.anywhereCaches.list"),
         resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,

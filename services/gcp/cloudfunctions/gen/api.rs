@@ -40,6 +40,34 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn invoke_head(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn invoke_head_root(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn invoke_options(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn invoke_options_root(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn invoke_patch(
         &self,
         ctx: &RequestContext,
@@ -279,6 +307,31 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.invoke_get_root(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::INVOKE_HEAD => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.invoke_head(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::INVOKE_HEAD_ROOT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.invoke_head_root(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::INVOKE_OPTIONS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.invoke_options(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::INVOKE_OPTIONS_ROOT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.invoke_options_root(ctx, Request { body, raw: input })
                     .await?,
             )
         }

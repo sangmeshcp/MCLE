@@ -459,13 +459,14 @@ impl ServiceFacade for Facade {
         &self,
         ctx: &RequestContext,
         op: OpId,
-        input: OpInput,
+        mut input: OpInput,
     ) -> Result<OpOutput, CloudError> {
         let run = &self.0;
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
         if meta.name.starts_with("invoke.") {
+            mcle_cloud_gcp::strip_route_marker(&mut input);
             return Ok(run.invoke(ctx, &input).await);
         }
         if meta.name.ends_with("IamPolicy") || meta.name.ends_with(".testIamPermissions") {

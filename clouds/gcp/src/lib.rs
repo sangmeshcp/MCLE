@@ -6,6 +6,7 @@ pub mod hash;
 pub mod iam;
 pub mod identity;
 pub mod lists;
+pub mod outbound;
 pub mod telemetry;
 pub mod tokens;
 pub mod uploads;
@@ -129,6 +130,7 @@ static RULES: &[DetectionRule] = &[
     DetectionRule::HostContains("googleapis"),
     DetectionRule::HostSuffix(".run.app"),
     DetectionRule::HostSuffix(".cloudfunctions.net"),
+    DetectionRule::HostSuffix(".gateway.dev"),
     DetectionRule::Header("x-goog-api-client"),
     DetectionRule::PathPrefix("/v1/projects/"),
     DetectionRule::PathPrefix("/v1/organizations"),
@@ -223,6 +225,18 @@ fn host_name(head: &RequestHead) -> Option<&str> {
 /// nothing else serves stays unrouted unless the request names a function's own host.
 const FUNCTION_HOST_ROUTE: &str = "mcle.functionHost";
 
+/// Removes the routing marker a call made inside MCLE carries, before user code sees the query.
+pub fn strip_route_marker(input: &mut OpInput) {
+    input.query.retain(|(k, _)| k != FUNCTION_HOST_ROUTE);
+}
+
+/// Hosts that serve what the user deployed, not a Google API.
+fn serves_user_code(host: &str) -> bool {
+    [".run.app", ".cloudfunctions.net", ".gateway.dev"]
+        .iter()
+        .any(|s| host.ends_with(s))
+}
+
 /// The API a `<api>.googleapis.com` request is for, matched against services' signing names.
 /// Requests whose body is user data: function invocations and source archive uploads.
 fn opaque_body(head: &RequestHead) -> bool {
@@ -232,8 +246,7 @@ fn opaque_body(head: &RequestHead) -> bool {
         &head.host
     };
     let host = host.split(':').next().unwrap_or(host);
-    host.ends_with(".run.app")
-        || host.ends_with(".cloudfunctions.net")
+    serves_user_code(host)
         || head
             .path
             .split('?')
@@ -266,6 +279,9 @@ pub fn api_host(head: &RequestHead) -> Option<&str> {
     // A Cloud Run service's own URL.
     if host.ends_with(".run.app") {
         return Some("run");
+    }
+    if host.ends_with(".gateway.dev") {
+        return Some("apigateway");
     }
     if head.header("metadata-flavor").is_some() || host == "metadata.google.internal" {
         return Some("metadata");
@@ -329,7 +345,7 @@ impl CloudAdapter for GcpAdapter {
             method: &head.method,
             path: &head.path,
             query_keys: host_name(head)
-                .filter(|h| h.ends_with(".run.app") || h.ends_with(".cloudfunctions.net"))
+                .filter(|h| serves_user_code(h))
                 .map(|_| FUNCTION_HOST_ROUTE)
                 .into_iter()
                 .collect(),

@@ -1,11 +1,13 @@
 #![forbid(unsafe_code)]
 
+mod admin;
 #[path = "../gen/mod.rs"]
 pub mod gen;
 mod stream;
 mod value;
 
 use base64::Engine as _;
+use mcle_engine_crud::CrudEngine;
 use mcle_engine_kvdoc::{Change, Key, KvdocEngine, Range, Record, Write, WriteError};
 use mcle_sdk::error::ErrorKind;
 use mcle_sdk::{
@@ -24,6 +26,7 @@ const B64: base64::engine::GeneralPurpose = base64::engine::general_purpose::STA
 /// its collection path (`users/u1/orders`) and its sort key its id.
 pub struct Firestore {
     kv: KvdocEngine,
+    crud: CrudEngine,
     host: Host,
     last: Mutex<OffsetDateTime>,
 }
@@ -31,6 +34,7 @@ pub struct Firestore {
 pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
     Arc::new(Firestore {
         kv: KvdocEngine::new(host),
+        crud: CrudEngine::new(host),
         host: host.clone(),
         last: Mutex::new(OffsetDateTime::UNIX_EPOCH),
     })
@@ -402,6 +406,9 @@ impl Firestore {
 
     fn handle(&self, ctx: &RequestContext, op: &str, input: &OpInput) -> Result<Value, CloudError> {
         let sb = &ctx.sandbox;
+        if op.starts_with("projects.databases.") && !op.contains(".documents.") {
+            return self.admin(ctx, op, input);
+        }
         let db = Db::new(input);
         let b = &input.body;
         let name = input.param("name").unwrap_or_default();

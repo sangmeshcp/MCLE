@@ -371,6 +371,283 @@ pub struct Function {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct GoogleFirestoreAdminV1BackupSource {
+    #[serde(rename = "backup", skip_serializing_if = "Option::is_none")]
+    pub backup: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GoogleFirestoreAdminV1CmekConfig {
+    #[serde(rename = "activeKeyVersion", skip_serializing_if = "Option::is_none")]
+    pub active_key_version: Option<Vec<String>>,
+    #[serde(rename = "kmsKeyName", skip_serializing_if = "Option::is_none")]
+    pub kms_key_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GoogleFirestoreAdminV1Database {
+    #[serde(
+        rename = "appEngineIntegrationMode",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub app_engine_integration_mode: Option<String>,
+    #[serde(rename = "cmekConfig", skip_serializing_if = "Option::is_none")]
+    pub cmek_config: Option<Box<GoogleFirestoreAdminV1CmekConfig>>,
+    #[serde(rename = "concurrencyMode", skip_serializing_if = "Option::is_none")]
+    pub concurrency_mode: Option<String>,
+    #[serde(rename = "createTime", skip_serializing_if = "Option::is_none")]
+    pub create_time: Option<String>,
+    #[serde(rename = "databaseEdition", skip_serializing_if = "Option::is_none")]
+    pub database_edition: Option<String>,
+    #[serde(
+        rename = "deleteProtectionState",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub delete_protection_state: Option<String>,
+    #[serde(rename = "deleteTime", skip_serializing_if = "Option::is_none")]
+    pub delete_time: Option<String>,
+    #[serde(
+        rename = "earliestVersionTime",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub earliest_version_time: Option<String>,
+    #[serde(rename = "etag", skip_serializing_if = "Option::is_none")]
+    pub etag: Option<String>,
+    #[serde(
+        rename = "firestoreDataAccessMode",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub firestore_data_access_mode: Option<String>,
+    #[serde(rename = "freeTier", skip_serializing_if = "Option::is_none")]
+    pub free_tier: Option<bool>,
+    #[serde(rename = "keyPrefix", skip_serializing_if = "Option::is_none")]
+    pub key_prefix: Option<String>,
+    #[serde(rename = "locationId", skip_serializing_if = "Option::is_none")]
+    pub location_id: Option<String>,
+    #[serde(
+        rename = "mongodbCompatibleDataAccessMode",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub mongodb_compatible_data_access_mode: Option<String>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(
+        rename = "pointInTimeRecoveryEnablement",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub point_in_time_recovery_enablement: Option<String>,
+    #[serde(rename = "previousId", skip_serializing_if = "Option::is_none")]
+    pub previous_id: Option<String>,
+    #[serde(
+        rename = "realtimeUpdatesMode",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub realtime_updates_mode: Option<String>,
+    #[serde(rename = "sourceInfo", skip_serializing_if = "Option::is_none")]
+    pub source_info: Option<Box<GoogleFirestoreAdminV1SourceInfo>>,
+    #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<String>,
+    #[serde(rename = "uid", skip_serializing_if = "Option::is_none")]
+    pub uid: Option<String>,
+    #[serde(rename = "updateTime", skip_serializing_if = "Option::is_none")]
+    pub update_time: Option<String>,
+    #[serde(
+        rename = "versionRetentionPeriod",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub version_retention_period: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GoogleFirestoreAdminV1Field {
+    #[serde(rename = "indexConfig", skip_serializing_if = "Option::is_none")]
+    pub index_config: Option<Box<GoogleFirestoreAdminV1IndexConfig>>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "ttlConfig", skip_serializing_if = "Option::is_none")]
+    pub ttl_config: Option<Box<GoogleFirestoreAdminV1TtlConfig>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GoogleFirestoreAdminV1FlatIndex {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GoogleFirestoreAdminV1Index {
+    #[serde(rename = "apiScope", skip_serializing_if = "Option::is_none")]
+    pub api_scope: Option<String>,
+    #[serde(rename = "density", skip_serializing_if = "Option::is_none")]
+    pub density: Option<String>,
+    #[serde(rename = "fields", skip_serializing_if = "Option::is_none")]
+    pub fields: Option<Vec<GoogleFirestoreAdminV1IndexField>>,
+    #[serde(rename = "multikey", skip_serializing_if = "Option::is_none")]
+    pub multikey: Option<bool>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "queryScope", skip_serializing_if = "Option::is_none")]
+    pub query_scope: Option<String>,
+    #[serde(rename = "searchIndexOptions", skip_serializing_if = "Option::is_none")]
+    pub search_index_options: Option<Box<GoogleFirestoreAdminV1SearchIndexOptions>>,
+    #[serde(rename = "shardCount", skip_serializing_if = "Option::is_none")]
+    pub shard_count: Option<i64>,
+    #[serde(rename = "state", skip_serializing_if = "Option::is_none")]
+    pub state: Option<String>,
+    #[serde(rename = "unique", skip_serializing_if = "Option::is_none")]
+    pub unique: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GoogleFirestoreAdminV1IndexConfig {
+    #[serde(rename = "ancestorField", skip_serializing_if = "Option::is_none")]
+    pub ancestor_field: Option<String>,
+    #[serde(rename = "indexes", skip_serializing_if = "Option::is_none")]
+    pub indexes: Option<Vec<GoogleFirestoreAdminV1Index>>,
+    #[serde(rename = "reverting", skip_serializing_if = "Option::is_none")]
+    pub reverting: Option<bool>,
+    #[serde(rename = "usesAncestorConfig", skip_serializing_if = "Option::is_none")]
+    pub uses_ancestor_config: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GoogleFirestoreAdminV1IndexField {
+    #[serde(rename = "arrayConfig", skip_serializing_if = "Option::is_none")]
+    pub array_config: Option<String>,
+    #[serde(rename = "fieldPath", skip_serializing_if = "Option::is_none")]
+    pub field_path: Option<String>,
+    #[serde(rename = "order", skip_serializing_if = "Option::is_none")]
+    pub order: Option<String>,
+    #[serde(rename = "searchConfig", skip_serializing_if = "Option::is_none")]
+    pub search_config: Option<Box<GoogleFirestoreAdminV1SearchConfig>>,
+    #[serde(rename = "vectorConfig", skip_serializing_if = "Option::is_none")]
+    pub vector_config: Option<Box<GoogleFirestoreAdminV1VectorConfig>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GoogleFirestoreAdminV1ListDatabasesResponse {
+    #[serde(rename = "databases", skip_serializing_if = "Option::is_none")]
+    pub databases: Option<Vec<GoogleFirestoreAdminV1Database>>,
+    #[serde(rename = "unreachable", skip_serializing_if = "Option::is_none")]
+    pub unreachable: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GoogleFirestoreAdminV1ListFieldsResponse {
+    #[serde(rename = "fields", skip_serializing_if = "Option::is_none")]
+    pub fields: Option<Vec<GoogleFirestoreAdminV1Field>>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GoogleFirestoreAdminV1ListIndexesResponse {
+    #[serde(rename = "indexes", skip_serializing_if = "Option::is_none")]
+    pub indexes: Option<Vec<GoogleFirestoreAdminV1Index>>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GoogleFirestoreAdminV1SearchConfig {
+    #[serde(rename = "geoSpec", skip_serializing_if = "Option::is_none")]
+    pub geo_spec: Option<Box<GoogleFirestoreAdminV1SearchGeoSpec>>,
+    #[serde(rename = "textSpec", skip_serializing_if = "Option::is_none")]
+    pub text_spec: Option<Box<GoogleFirestoreAdminV1SearchTextSpec>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GoogleFirestoreAdminV1SearchGeoSpec {
+    #[serde(
+        rename = "geoJsonIndexingDisabled",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub geo_json_indexing_disabled: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GoogleFirestoreAdminV1SearchIndexOptions {
+    #[serde(rename = "textLanguage", skip_serializing_if = "Option::is_none")]
+    pub text_language: Option<String>,
+    #[serde(
+        rename = "textLanguageOverrideFieldPath",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub text_language_override_field_path: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GoogleFirestoreAdminV1SearchTextIndexSpec {
+    #[serde(rename = "indexType", skip_serializing_if = "Option::is_none")]
+    pub index_type: Option<String>,
+    #[serde(rename = "matchType", skip_serializing_if = "Option::is_none")]
+    pub match_type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GoogleFirestoreAdminV1SearchTextSpec {
+    #[serde(rename = "indexSpecs", skip_serializing_if = "Option::is_none")]
+    pub index_specs: Option<Vec<GoogleFirestoreAdminV1SearchTextIndexSpec>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GoogleFirestoreAdminV1SourceInfo {
+    #[serde(rename = "backup", skip_serializing_if = "Option::is_none")]
+    pub backup: Option<Box<GoogleFirestoreAdminV1BackupSource>>,
+    #[serde(rename = "operation", skip_serializing_if = "Option::is_none")]
+    pub operation: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GoogleFirestoreAdminV1TtlConfig {
+    #[serde(rename = "expirationOffset", skip_serializing_if = "Option::is_none")]
+    pub expiration_offset: Option<String>,
+    #[serde(rename = "state", skip_serializing_if = "Option::is_none")]
+    pub state: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GoogleFirestoreAdminV1VectorConfig {
+    #[serde(rename = "dimension", skip_serializing_if = "Option::is_none")]
+    pub dimension: Option<i64>,
+    #[serde(rename = "flat", skip_serializing_if = "Option::is_none")]
+    pub flat: Option<Box<GoogleFirestoreAdminV1FlatIndex>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GoogleLongrunningOperation {
+    #[serde(rename = "done", skip_serializing_if = "Option::is_none")]
+    pub done: Option<bool>,
+    #[serde(rename = "error", skip_serializing_if = "Option::is_none")]
+    pub error: Option<Box<Status>>,
+    #[serde(rename = "metadata", skip_serializing_if = "Option::is_none")]
+    pub metadata: Option<std::collections::BTreeMap<String, serde_json::Value>>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "response", skip_serializing_if = "Option::is_none")]
+    pub response: Option<std::collections::BTreeMap<String, serde_json::Value>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct LatLng {
     #[serde(rename = "latitude", skip_serializing_if = "Option::is_none")]
     pub latitude: Option<f64>,
