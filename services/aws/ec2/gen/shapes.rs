@@ -578,6 +578,58 @@ pub struct ConnectionTrackingSpecificationResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct CopyImageRequest {
+    #[serde(rename = "ClientToken", skip_serializing_if = "Option::is_none")]
+    pub client_token: Option<String>,
+    #[serde(rename = "CopyImageTags", skip_serializing_if = "Option::is_none")]
+    pub copy_image_tags: Option<bool>,
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(
+        rename = "DestinationAvailabilityZone",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub destination_availability_zone: Option<String>,
+    #[serde(
+        rename = "DestinationAvailabilityZoneId",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub destination_availability_zone_id: Option<String>,
+    #[serde(
+        rename = "DestinationOutpostArn",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub destination_outpost_arn: Option<String>,
+    #[serde(rename = "DryRun", skip_serializing_if = "Option::is_none")]
+    pub dry_run: Option<bool>,
+    #[serde(rename = "Encrypted", skip_serializing_if = "Option::is_none")]
+    pub encrypted: Option<bool>,
+    #[serde(rename = "KmsKeyId", skip_serializing_if = "Option::is_none")]
+    pub kms_key_id: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(
+        rename = "SnapshotCopyCompletionDurationMinutes",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub snapshot_copy_completion_duration_minutes: Option<i64>,
+    #[serde(rename = "SourceImageId", skip_serializing_if = "Option::is_none")]
+    pub source_image_id: Option<String>,
+    #[serde(rename = "SourceRegion", skip_serializing_if = "Option::is_none")]
+    pub source_region: Option<String>,
+    #[serde(rename = "TagSpecifications", skip_serializing_if = "Option::is_none")]
+    pub tag_specifications: Option<Vec<TagSpecification>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CopyImageResult {
+    #[serde(rename = "ImageId", skip_serializing_if = "Option::is_none")]
+    pub image_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct CpuOptions {
     #[serde(rename = "AmdSevSnp", skip_serializing_if = "Option::is_none")]
     pub amd_sev_snp: Option<String>,
@@ -620,6 +672,39 @@ pub struct CpuPerformanceFactor {
 pub struct CpuPerformanceFactorRequest {
     #[serde(rename = "References", skip_serializing_if = "Option::is_none")]
     pub references: Option<Vec<PerformanceFactorReferenceRequest>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateImageRequest {
+    #[serde(
+        rename = "BlockDeviceMappings",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub block_device_mappings: Option<Vec<BlockDeviceMapping>>,
+    #[serde(rename = "BootModeOverride", skip_serializing_if = "Option::is_none")]
+    pub boot_mode_override: Option<String>,
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "DryRun", skip_serializing_if = "Option::is_none")]
+    pub dry_run: Option<bool>,
+    #[serde(rename = "InstanceId", skip_serializing_if = "Option::is_none")]
+    pub instance_id: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "NoReboot", skip_serializing_if = "Option::is_none")]
+    pub no_reboot: Option<bool>,
+    #[serde(rename = "SnapshotLocation", skip_serializing_if = "Option::is_none")]
+    pub snapshot_location: Option<String>,
+    #[serde(rename = "TagSpecifications", skip_serializing_if = "Option::is_none")]
+    pub tag_specifications: Option<Vec<TagSpecification>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateImageResult {
+    #[serde(rename = "ImageId", skip_serializing_if = "Option::is_none")]
+    pub image_id: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1405,6 +1490,15 @@ pub struct DeleteSnapshotRequest {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DeleteSnapshotReturnCode {
+    #[serde(rename = "ReturnCode", skip_serializing_if = "Option::is_none")]
+    pub return_code: Option<String>,
+    #[serde(rename = "SnapshotId", skip_serializing_if = "Option::is_none")]
+    pub snapshot_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DeleteSubnetRequest {
     #[serde(rename = "DryRun", skip_serializing_if = "Option::is_none")]
     pub dry_run: Option<bool>,
@@ -1497,6 +1591,32 @@ pub struct DeleteVpcRequest {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DeregisterImageRequest {
+    #[serde(
+        rename = "DeleteAssociatedSnapshots",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub delete_associated_snapshots: Option<bool>,
+    #[serde(rename = "DryRun", skip_serializing_if = "Option::is_none")]
+    pub dry_run: Option<bool>,
+    #[serde(rename = "ImageId", skip_serializing_if = "Option::is_none")]
+    pub image_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeregisterImageResult {
+    #[serde(
+        rename = "DeleteSnapshotResults",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub delete_snapshot_results: Option<Vec<DeleteSnapshotReturnCode>>,
+    #[serde(rename = "Return", skip_serializing_if = "Option::is_none")]
+    pub r#return: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DescribeAddressesAttributeRequest {
     #[serde(rename = "AllocationIds", skip_serializing_if = "Option::is_none")]
     pub allocation_ids: Option<Vec<String>>,
@@ -1562,6 +1682,49 @@ pub struct DescribeAvailabilityZonesRequest {
 pub struct DescribeAvailabilityZonesResult {
     #[serde(rename = "AvailabilityZones", skip_serializing_if = "Option::is_none")]
     pub availability_zones: Option<Vec<AvailabilityZone>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeImageAttributeRequest {
+    #[serde(rename = "Attribute", skip_serializing_if = "Option::is_none")]
+    pub attribute: Option<String>,
+    #[serde(rename = "DryRun", skip_serializing_if = "Option::is_none")]
+    pub dry_run: Option<bool>,
+    #[serde(rename = "ImageId", skip_serializing_if = "Option::is_none")]
+    pub image_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeImagesRequest {
+    #[serde(rename = "DryRun", skip_serializing_if = "Option::is_none")]
+    pub dry_run: Option<bool>,
+    #[serde(rename = "ExecutableUsers", skip_serializing_if = "Option::is_none")]
+    pub executable_users: Option<Vec<String>>,
+    #[serde(rename = "Filters", skip_serializing_if = "Option::is_none")]
+    pub filters: Option<Vec<Filter>>,
+    #[serde(rename = "ImageIds", skip_serializing_if = "Option::is_none")]
+    pub image_ids: Option<Vec<String>>,
+    #[serde(rename = "IncludeDeprecated", skip_serializing_if = "Option::is_none")]
+    pub include_deprecated: Option<bool>,
+    #[serde(rename = "IncludeDisabled", skip_serializing_if = "Option::is_none")]
+    pub include_disabled: Option<bool>,
+    #[serde(rename = "MaxResults", skip_serializing_if = "Option::is_none")]
+    pub max_results: Option<i64>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(rename = "Owners", skip_serializing_if = "Option::is_none")]
+    pub owners: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeImagesResult {
+    #[serde(rename = "Images", skip_serializing_if = "Option::is_none")]
+    pub images: Option<Vec<Image>>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -2258,6 +2421,22 @@ pub struct DetachVolumeRequest {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DisableImageDeprecationRequest {
+    #[serde(rename = "DryRun", skip_serializing_if = "Option::is_none")]
+    pub dry_run: Option<bool>,
+    #[serde(rename = "ImageId", skip_serializing_if = "Option::is_none")]
+    pub image_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DisableImageDeprecationResult {
+    #[serde(rename = "Return", skip_serializing_if = "Option::is_none")]
+    pub r#return: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DisassociateAddressRequest {
     #[serde(rename = "AssociationId", skip_serializing_if = "Option::is_none")]
     pub association_id: Option<String>,
@@ -2608,6 +2787,24 @@ pub struct EnaSrdUdpSpecificationRequest {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct EnableImageDeprecationRequest {
+    #[serde(rename = "DeprecateAt", skip_serializing_if = "Option::is_none")]
+    pub deprecate_at: Option<serde_json::Value>,
+    #[serde(rename = "DryRun", skip_serializing_if = "Option::is_none")]
+    pub dry_run: Option<bool>,
+    #[serde(rename = "ImageId", skip_serializing_if = "Option::is_none")]
+    pub image_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct EnableImageDeprecationResult {
+    #[serde(rename = "Return", skip_serializing_if = "Option::is_none")]
+    pub r#return: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct EnclaveOptions {
     #[serde(rename = "Enabled", skip_serializing_if = "Option::is_none")]
     pub enabled: Option<bool>,
@@ -2822,6 +3019,170 @@ pub struct IgwFirewall {
     pub firewall_arn: Option<String>,
     #[serde(rename = "Status", skip_serializing_if = "Option::is_none")]
     pub status: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Image {
+    #[serde(rename = "Architecture", skip_serializing_if = "Option::is_none")]
+    pub architecture: Option<String>,
+    #[serde(
+        rename = "BlockDeviceMappings",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub block_device_mappings: Option<Vec<BlockDeviceMapping>>,
+    #[serde(rename = "BootMode", skip_serializing_if = "Option::is_none")]
+    pub boot_mode: Option<String>,
+    #[serde(rename = "CreationDate", skip_serializing_if = "Option::is_none")]
+    pub creation_date: Option<String>,
+    #[serde(rename = "DeprecationTime", skip_serializing_if = "Option::is_none")]
+    pub deprecation_time: Option<String>,
+    #[serde(
+        rename = "DeregistrationProtection",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub deregistration_protection: Option<String>,
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "EnaSupport", skip_serializing_if = "Option::is_none")]
+    pub ena_support: Option<bool>,
+    #[serde(rename = "FreeTierEligible", skip_serializing_if = "Option::is_none")]
+    pub free_tier_eligible: Option<bool>,
+    #[serde(rename = "Hypervisor", skip_serializing_if = "Option::is_none")]
+    pub hypervisor: Option<String>,
+    #[serde(rename = "ImageAllowed", skip_serializing_if = "Option::is_none")]
+    pub image_allowed: Option<bool>,
+    #[serde(rename = "ImageId", skip_serializing_if = "Option::is_none")]
+    pub image_id: Option<String>,
+    #[serde(rename = "ImageLocation", skip_serializing_if = "Option::is_none")]
+    pub image_location: Option<String>,
+    #[serde(rename = "ImageOwnerAlias", skip_serializing_if = "Option::is_none")]
+    pub image_owner_alias: Option<String>,
+    #[serde(rename = "ImageType", skip_serializing_if = "Option::is_none")]
+    pub image_type: Option<String>,
+    #[serde(rename = "ImageWatermarks", skip_serializing_if = "Option::is_none")]
+    pub image_watermarks: Option<Vec<ImageWatermark>>,
+    #[serde(rename = "ImdsSupport", skip_serializing_if = "Option::is_none")]
+    pub imds_support: Option<String>,
+    #[serde(
+        rename = "InstanceTypeSpecification",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub instance_type_specification: Option<Box<InstanceTypeSpecification>>,
+    #[serde(rename = "KernelId", skip_serializing_if = "Option::is_none")]
+    pub kernel_id: Option<String>,
+    #[serde(rename = "LastLaunchedTime", skip_serializing_if = "Option::is_none")]
+    pub last_launched_time: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "OwnerId", skip_serializing_if = "Option::is_none")]
+    pub owner_id: Option<String>,
+    #[serde(
+        rename = "OwnerOrganizationPaths",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub owner_organization_paths: Option<Vec<OwnerOrganizationPath>>,
+    #[serde(rename = "Platform", skip_serializing_if = "Option::is_none")]
+    pub platform: Option<String>,
+    #[serde(rename = "PlatformDetails", skip_serializing_if = "Option::is_none")]
+    pub platform_details: Option<String>,
+    #[serde(rename = "ProductCodes", skip_serializing_if = "Option::is_none")]
+    pub product_codes: Option<Vec<ProductCode>>,
+    #[serde(rename = "Public", skip_serializing_if = "Option::is_none")]
+    pub public: Option<bool>,
+    #[serde(
+        rename = "PublicSsmParameterName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub public_ssm_parameter_name: Option<String>,
+    #[serde(rename = "RamdiskId", skip_serializing_if = "Option::is_none")]
+    pub ramdisk_id: Option<String>,
+    #[serde(rename = "RootDeviceName", skip_serializing_if = "Option::is_none")]
+    pub root_device_name: Option<String>,
+    #[serde(rename = "RootDeviceType", skip_serializing_if = "Option::is_none")]
+    pub root_device_type: Option<String>,
+    #[serde(rename = "ScanResults", skip_serializing_if = "Option::is_none")]
+    pub scan_results: Option<Box<ScanResults>>,
+    #[serde(rename = "SourceImageId", skip_serializing_if = "Option::is_none")]
+    pub source_image_id: Option<String>,
+    #[serde(rename = "SourceImageRegion", skip_serializing_if = "Option::is_none")]
+    pub source_image_region: Option<String>,
+    #[serde(rename = "SourceInstanceId", skip_serializing_if = "Option::is_none")]
+    pub source_instance_id: Option<String>,
+    #[serde(rename = "SriovNetSupport", skip_serializing_if = "Option::is_none")]
+    pub sriov_net_support: Option<String>,
+    #[serde(rename = "State", skip_serializing_if = "Option::is_none")]
+    pub state: Option<String>,
+    #[serde(rename = "StateReason", skip_serializing_if = "Option::is_none")]
+    pub state_reason: Option<Box<StateReason>>,
+    #[serde(rename = "Tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<Tag>>,
+    #[serde(rename = "TpmSupport", skip_serializing_if = "Option::is_none")]
+    pub tpm_support: Option<String>,
+    #[serde(rename = "UsageOperation", skip_serializing_if = "Option::is_none")]
+    pub usage_operation: Option<String>,
+    #[serde(rename = "VirtualizationType", skip_serializing_if = "Option::is_none")]
+    pub virtualization_type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ImageAttribute {
+    #[serde(
+        rename = "BlockDeviceMappings",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub block_device_mappings: Option<Vec<BlockDeviceMapping>>,
+    #[serde(rename = "BootMode", skip_serializing_if = "Option::is_none")]
+    pub boot_mode: Option<Box<AttributeValue>>,
+    #[serde(
+        rename = "DeregistrationProtection",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub deregistration_protection: Option<Box<AttributeValue>>,
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<Box<AttributeValue>>,
+    #[serde(rename = "ImageId", skip_serializing_if = "Option::is_none")]
+    pub image_id: Option<String>,
+    #[serde(rename = "ImdsSupport", skip_serializing_if = "Option::is_none")]
+    pub imds_support: Option<Box<AttributeValue>>,
+    #[serde(rename = "KernelId", skip_serializing_if = "Option::is_none")]
+    pub kernel_id: Option<Box<AttributeValue>>,
+    #[serde(rename = "LastLaunchedTime", skip_serializing_if = "Option::is_none")]
+    pub last_launched_time: Option<Box<AttributeValue>>,
+    #[serde(rename = "LaunchPermissions", skip_serializing_if = "Option::is_none")]
+    pub launch_permissions: Option<Vec<LaunchPermission>>,
+    #[serde(rename = "ProductCodes", skip_serializing_if = "Option::is_none")]
+    pub product_codes: Option<Vec<ProductCode>>,
+    #[serde(rename = "RamdiskId", skip_serializing_if = "Option::is_none")]
+    pub ramdisk_id: Option<Box<AttributeValue>>,
+    #[serde(rename = "SriovNetSupport", skip_serializing_if = "Option::is_none")]
+    pub sriov_net_support: Option<Box<AttributeValue>>,
+    #[serde(rename = "TpmSupport", skip_serializing_if = "Option::is_none")]
+    pub tpm_support: Option<Box<AttributeValue>>,
+    #[serde(rename = "UefiData", skip_serializing_if = "Option::is_none")]
+    pub uefi_data: Option<Box<AttributeValue>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ImageWatermark {
+    #[serde(
+        rename = "SourceImageCreationTime",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub source_image_creation_time: Option<serde_json::Value>,
+    #[serde(rename = "SourceImageId", skip_serializing_if = "Option::is_none")]
+    pub source_image_id: Option<String>,
+    #[serde(rename = "SourceImageRegion", skip_serializing_if = "Option::is_none")]
+    pub source_image_region: Option<String>,
+    #[serde(
+        rename = "WatermarkCreationTime",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub watermark_creation_time: Option<serde_json::Value>,
+    #[serde(rename = "WatermarkKey", skip_serializing_if = "Option::is_none")]
+    pub watermark_key: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -3884,6 +4245,28 @@ pub struct InstanceTypeInfo {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct InstanceTypeItem {
+    #[serde(rename = "InstanceType", skip_serializing_if = "Option::is_none")]
+    pub instance_type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceTypeSpecification {
+    #[serde(
+        rename = "SupportedInstanceTypes",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub supported_instance_types: Option<Vec<InstanceTypeItem>>,
+    #[serde(
+        rename = "UnsupportedInstanceTypes",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub unsupported_instance_types: Option<Vec<InstanceTypeItem>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct InternetGateway {
     #[serde(rename = "Attachments", skip_serializing_if = "Option::is_none")]
     pub attachments: Option<Vec<InternetGatewayAttachment>>,
@@ -4024,6 +4407,31 @@ pub struct LastError {
     pub code: Option<String>,
     #[serde(rename = "Message", skip_serializing_if = "Option::is_none")]
     pub message: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct LaunchPermission {
+    #[serde(rename = "Group", skip_serializing_if = "Option::is_none")]
+    pub group: Option<String>,
+    #[serde(rename = "OrganizationArn", skip_serializing_if = "Option::is_none")]
+    pub organization_arn: Option<String>,
+    #[serde(
+        rename = "OrganizationalUnitArn",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub organizational_unit_arn: Option<String>,
+    #[serde(rename = "UserId", skip_serializing_if = "Option::is_none")]
+    pub user_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct LaunchPermissionModifications {
+    #[serde(rename = "Add", skip_serializing_if = "Option::is_none")]
+    pub add: Option<Vec<LaunchPermission>>,
+    #[serde(rename = "Remove", skip_serializing_if = "Option::is_none")]
+    pub remove: Option<Vec<LaunchPermission>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -4936,6 +5344,40 @@ pub struct MemoryMiBRequest {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ModifyImageAttributeRequest {
+    #[serde(rename = "Attribute", skip_serializing_if = "Option::is_none")]
+    pub attribute: Option<String>,
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<Box<AttributeValue>>,
+    #[serde(rename = "DryRun", skip_serializing_if = "Option::is_none")]
+    pub dry_run: Option<bool>,
+    #[serde(rename = "ImageId", skip_serializing_if = "Option::is_none")]
+    pub image_id: Option<String>,
+    #[serde(rename = "ImdsSupport", skip_serializing_if = "Option::is_none")]
+    pub imds_support: Option<Box<AttributeValue>>,
+    #[serde(rename = "LaunchPermission", skip_serializing_if = "Option::is_none")]
+    pub launch_permission: Option<Box<LaunchPermissionModifications>>,
+    #[serde(rename = "OperationType", skip_serializing_if = "Option::is_none")]
+    pub operation_type: Option<String>,
+    #[serde(rename = "OrganizationArns", skip_serializing_if = "Option::is_none")]
+    pub organization_arns: Option<Vec<String>>,
+    #[serde(
+        rename = "OrganizationalUnitArns",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub organizational_unit_arns: Option<Vec<String>>,
+    #[serde(rename = "ProductCodes", skip_serializing_if = "Option::is_none")]
+    pub product_codes: Option<Vec<String>>,
+    #[serde(rename = "UserGroups", skip_serializing_if = "Option::is_none")]
+    pub user_groups: Option<Vec<String>>,
+    #[serde(rename = "UserIds", skip_serializing_if = "Option::is_none")]
+    pub user_ids: Option<Vec<String>>,
+    #[serde(rename = "Value", skip_serializing_if = "Option::is_none")]
+    pub value: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ModifyLaunchTemplateRequest {
     #[serde(rename = "ClientToken", skip_serializing_if = "Option::is_none")]
     pub client_token: Option<String>,
@@ -5814,6 +6256,13 @@ pub struct OperatorResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct OwnerOrganizationPath {
+    #[serde(rename = "Path", skip_serializing_if = "Option::is_none")]
+    pub path: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct PayerResponsibilityEntry {
     #[serde(
         rename = "PayerResponsibilityType",
@@ -6058,6 +6507,57 @@ pub struct ReferencedSecurityGroup {
         skip_serializing_if = "Option::is_none"
     )]
     pub vpc_peering_connection_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RegisterImageRequest {
+    #[serde(rename = "Architecture", skip_serializing_if = "Option::is_none")]
+    pub architecture: Option<String>,
+    #[serde(rename = "BillingProducts", skip_serializing_if = "Option::is_none")]
+    pub billing_products: Option<Vec<String>>,
+    #[serde(
+        rename = "BlockDeviceMappings",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub block_device_mappings: Option<Vec<BlockDeviceMapping>>,
+    #[serde(rename = "BootMode", skip_serializing_if = "Option::is_none")]
+    pub boot_mode: Option<String>,
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "DryRun", skip_serializing_if = "Option::is_none")]
+    pub dry_run: Option<bool>,
+    #[serde(rename = "EnaSupport", skip_serializing_if = "Option::is_none")]
+    pub ena_support: Option<bool>,
+    #[serde(rename = "ImageLocation", skip_serializing_if = "Option::is_none")]
+    pub image_location: Option<String>,
+    #[serde(rename = "ImdsSupport", skip_serializing_if = "Option::is_none")]
+    pub imds_support: Option<String>,
+    #[serde(rename = "KernelId", skip_serializing_if = "Option::is_none")]
+    pub kernel_id: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "RamdiskId", skip_serializing_if = "Option::is_none")]
+    pub ramdisk_id: Option<String>,
+    #[serde(rename = "RootDeviceName", skip_serializing_if = "Option::is_none")]
+    pub root_device_name: Option<String>,
+    #[serde(rename = "SriovNetSupport", skip_serializing_if = "Option::is_none")]
+    pub sriov_net_support: Option<String>,
+    #[serde(rename = "TagSpecifications", skip_serializing_if = "Option::is_none")]
+    pub tag_specifications: Option<Vec<TagSpecification>>,
+    #[serde(rename = "TpmSupport", skip_serializing_if = "Option::is_none")]
+    pub tpm_support: Option<String>,
+    #[serde(rename = "UefiData", skip_serializing_if = "Option::is_none")]
+    pub uefi_data: Option<String>,
+    #[serde(rename = "VirtualizationType", skip_serializing_if = "Option::is_none")]
+    pub virtualization_type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RegisterImageResult {
+    #[serde(rename = "ImageId", skip_serializing_if = "Option::is_none")]
+    pub image_id: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -6759,6 +7259,43 @@ pub struct RunInstancesRequest {
     pub tag_specifications: Option<Vec<TagSpecification>>,
     #[serde(rename = "UserData", skip_serializing_if = "Option::is_none")]
     pub user_data: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ScanResults {
+    #[serde(
+        rename = "CriticalFixAvailableSince",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub critical_fix_available_since: Option<serde_json::Value>,
+    #[serde(rename = "FindingScanDate", skip_serializing_if = "Option::is_none")]
+    pub finding_scan_date: Option<serde_json::Value>,
+    #[serde(
+        rename = "HighFixAvailableSince",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub high_fix_available_since: Option<serde_json::Value>,
+    #[serde(
+        rename = "HighestFindingSeverityLabel",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub highest_finding_severity_label: Option<String>,
+    #[serde(
+        rename = "InformationalFixAvailableSince",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub informational_fix_available_since: Option<serde_json::Value>,
+    #[serde(
+        rename = "LowFixAvailableSince",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub low_fix_available_since: Option<serde_json::Value>,
+    #[serde(
+        rename = "MediumFixAvailableSince",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub medium_fix_available_since: Option<serde_json::Value>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

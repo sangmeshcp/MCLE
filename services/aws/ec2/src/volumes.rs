@@ -123,8 +123,6 @@ pub(crate) struct Device {
     pub volume: Value,
 }
 
-const ROOT_DEVICE: &str = "/dev/xvda";
-
 fn device(name: &str, size: u64, kind: &str, delete: bool) -> Device {
     let mut volume = json!({
         "Size": size, "VolumeType": kind, "Encrypted": false, "MultiAttachEnabled": false,
@@ -143,6 +141,39 @@ fn device(name: &str, size: u64, kind: &str, delete: bool) -> Device {
     }
 }
 
+/// The mappings of the image, changed and extended by those of the request. A public image's
+/// snapshots are not the caller's to copy, so only their size and type are taken.
+fn with_image_mappings(image: Option<&Value>, b: &Value) -> Vec<Value> {
+    let asked = b["BlockDeviceMapping"]
+        .as_array()
+        .cloned()
+        .unwrap_or_default();
+    let public = image.is_some_and(|i| i["Public"] == true);
+    let mut out: Vec<Value> = image
+        .and_then(|i| i["BlockDeviceMappings"].as_array())
+        .cloned()
+        .unwrap_or_default();
+    for m in &mut out {
+        if public {
+            if let Some(ebs) = m["Ebs"].as_object_mut() {
+                ebs.remove("SnapshotId");
+            }
+        }
+    }
+    for m in asked {
+        match out.iter_mut().find(|o| o["DeviceName"] == m["DeviceName"]) {
+            Some(o) if m.get("Ebs").is_some() => {
+                if let (Some(into), Some(from)) = (o["Ebs"].as_object_mut(), m["Ebs"].as_object()) {
+                    into.extend(from.clone());
+                }
+            }
+            Some(o) => *o = m,
+            None => out.push(m),
+        }
+    }
+    out
+}
+
 impl Ec2 {
     /// The volumes `RunInstances` creates: the root volume and what `BlockDeviceMapping` adds or
     /// changes.
@@ -150,13 +181,14 @@ impl Ec2 {
         &self,
         ctx: &RequestContext,
         b: &Value,
+        image: Option<&Value>,
     ) -> Result<Vec<Device>, CloudError> {
         let bad = |m: &str| invalid("InvalidBlockDeviceMapping", m);
-        let mut out = vec![device(ROOT_DEVICE, 8, "gp3", true)];
-        let asked = b["BlockDeviceMapping"]
-            .as_array()
-            .cloned()
-            .unwrap_or_default();
+        let root_device = image
+            .and_then(|i| i["RootDeviceName"].as_str())
+            .unwrap_or("/dev/xvda");
+        let mut out = vec![device(root_device, 8, "gp3", true)];
+        let asked = with_image_mappings(image, b);
         let mut seen = Vec::new();
         for m in &asked {
             let name = m["DeviceName"].as_str().unwrap_or_default();
@@ -167,7 +199,7 @@ impl Ec2 {
             if !m["VirtualName"].is_null() {
                 return Err(bad("MCLE does not support instance store volumes"));
             }
-            let root = name == ROOT_DEVICE;
+            let root = name == root_device;
             if m.get("NoDevice").is_some_and(|v| !v.is_null()) {
                 if root {
                     return Err(bad("The root device cannot be suppressed"));
@@ -227,7 +259,7 @@ impl Ec2 {
         Ok(out)
     }
 
-    fn now(&self) -> String {
+    pub(crate) fn now(&self) -> String {
         self.host.clock.now().format(&Rfc3339).unwrap_or_default()
     }
 
@@ -531,6 +563,12 @@ impl Ec2 {
             "DeleteSnapshot" => {
                 let id = s("SnapshotId");
                 self.snapshot_of(ctx, &id)?;
+                if let Some(image) = self.image_using(ctx, &id) {
+                    return Err(invalid(
+                        "InvalidSnapshot.InUse",
+                        &format!("The snapshot {id} is currently in use by {image}"),
+                    ));
+                }
                 if let Some(r) = self.get(ctx, "snapshot", &id) {
                     self.generic
                         .engine()

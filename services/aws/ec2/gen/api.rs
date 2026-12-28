@@ -470,8 +470,8 @@ pub trait Api: Send + Sync {
     async fn copy_image(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CopyImageRequest>,
+    ) -> Result<CopyImageResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn copy_snapshot(
@@ -638,8 +638,8 @@ pub trait Api: Send + Sync {
     async fn create_image(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateImageRequest>,
+    ) -> Result<CreateImageResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_image_usage_report(
@@ -2143,8 +2143,8 @@ pub trait Api: Send + Sync {
     async fn deregister_image(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeregisterImageRequest>,
+    ) -> Result<DeregisterImageResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn deregister_instance_event_notification_attributes(
@@ -2556,8 +2556,8 @@ pub trait Api: Send + Sync {
     async fn describe_image_attribute(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeImageAttributeRequest>,
+    ) -> Result<ImageAttribute, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_image_references(
@@ -2584,8 +2584,8 @@ pub trait Api: Send + Sync {
     async fn describe_images(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeImagesRequest>,
+    ) -> Result<DescribeImagesResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_import_image_tasks(
@@ -3760,8 +3760,8 @@ pub trait Api: Send + Sync {
     async fn disable_image_deprecation(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DisableImageDeprecationRequest>,
+    ) -> Result<DisableImageDeprecationResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn disable_image_deregistration_protection(
@@ -4075,8 +4075,8 @@ pub trait Api: Send + Sync {
     async fn enable_image_deprecation(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<EnableImageDeprecationRequest>,
+    ) -> Result<EnableImageDeprecationResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn enable_image_deregistration_protection(
@@ -4978,7 +4978,7 @@ pub trait Api: Send + Sync {
     async fn modify_image_attribute(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<ModifyImageAttributeRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -5608,8 +5608,8 @@ pub trait Api: Send + Sync {
     async fn register_image(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RegisterImageRequest>,
+    ) -> Result<RegisterImageResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn register_instance_event_notification_attributes(
@@ -6590,7 +6590,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::COPY_IMAGE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CopyImageRequest = decode(&input.body)?;
             encode(api.copy_image(ctx, Request { body, raw: input }).await?)
         }
         super::op::COPY_SNAPSHOT => {
@@ -6752,7 +6752,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_IMAGE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateImageRequest = decode(&input.body)?;
             encode(api.create_image(ctx, Request { body, raw: input }).await?)
         }
         super::op::CREATE_IMAGE_USAGE_REPORT => {
@@ -8287,7 +8287,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DEREGISTER_IMAGE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeregisterImageRequest = decode(&input.body)?;
             encode(
                 api.deregister_image(ctx, Request { body, raw: input })
                     .await?,
@@ -8724,7 +8724,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_IMAGE_ATTRIBUTE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeImageAttributeRequest = decode(&input.body)?;
             encode(
                 api.describe_image_attribute(ctx, Request { body, raw: input })
                     .await?,
@@ -8752,7 +8752,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_IMAGES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeImagesRequest = decode(&input.body)?;
             encode(
                 api.describe_images(ctx, Request { body, raw: input })
                     .await?,
@@ -9976,7 +9976,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DISABLE_IMAGE_DEPRECATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DisableImageDeprecationRequest = decode(&input.body)?;
             encode(
                 api.disable_image_deprecation(ctx, Request { body, raw: input })
                     .await?,
@@ -10303,7 +10303,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ENABLE_IMAGE_DEPRECATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: EnableImageDeprecationRequest = decode(&input.body)?;
             encode(
                 api.enable_image_deprecation(ctx, Request { body, raw: input })
                     .await?,
@@ -11233,7 +11233,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::MODIFY_IMAGE_ATTRIBUTE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ModifyImageAttributeRequest = decode(&input.body)?;
             encode(
                 api.modify_image_attribute(ctx, Request { body, raw: input })
                     .await?,
@@ -11878,7 +11878,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::REGISTER_IMAGE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RegisterImageRequest = decode(&input.body)?;
             encode(
                 api.register_image(ctx, Request { body, raw: input })
                     .await?,

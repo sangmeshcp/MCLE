@@ -3,6 +3,7 @@
 
 #[path = "../gen/mod.rs"]
 pub mod gen;
+mod images;
 mod launch_template;
 mod transit_gateway;
 mod volumes;
@@ -128,11 +129,27 @@ fn matches(body: &Value, filters: &[(String, Vec<String>)]) -> bool {
     })
 }
 
+/// `*` stands for any text and `?` for one character.
 fn glob(pattern: &str, value: &str) -> bool {
-    match pattern.split_once('*') {
-        None => pattern == value,
-        Some((pre, post)) => value.starts_with(pre) && value[pre.len()..].ends_with(post),
+    let (p, v): (Vec<char>, Vec<char>) = (pattern.chars().collect(), value.chars().collect());
+    let (mut i, mut j) = (0, 0);
+    let mut star = None;
+    while j < v.len() {
+        if p.get(i) == Some(&'*') {
+            star = Some((i, j));
+            i += 1;
+        } else if p.get(i).is_some_and(|c| *c == '?' || *c == v[j]) {
+            i += 1;
+            j += 1;
+        } else if let Some((at, taken)) = star {
+            i = at + 1;
+            j = taken + 1;
+            star = Some((at, j));
+        } else {
+            return false;
+        }
     }
+    p[i..].iter().all(|c| *c == '*')
 }
 
 fn strings(v: Option<&Value>) -> Vec<String> {
@@ -362,6 +379,20 @@ impl Ec2 {
             .body
             .pointer("/TagSpecification/0/Tag")
             .cloned()
+            .unwrap_or(json!([]))
+    }
+
+    /// The tags `TagSpecification` gives resources of one type.
+    fn tags_for(input: &OpInput, kind: &str) -> Value {
+        let specs = match &input.body["TagSpecification"] {
+            Value::Array(a) => a.clone(),
+            v @ Value::Object(_) => vec![v.clone()],
+            _ => vec![],
+        };
+        specs
+            .iter()
+            .find(|s| s["ResourceType"] == kind)
+            .and_then(|s| s.get("Tag").cloned())
             .unwrap_or(json!([]))
     }
 
@@ -607,6 +638,9 @@ impl Ec2 {
         if op.contains("LaunchTemplate") {
             return self.launch_template(ctx, op, input);
         }
+        if op.contains("Image") {
+            return self.image(ctx, op, input);
+        }
         if op.contains("Snapshot") {
             return self.snapshot(ctx, op, input);
         }
@@ -731,7 +765,16 @@ impl Ec2 {
                         ));
                     }
                 }
-                let devices = self.block_devices(ctx, b)?;
+                let image = self.image_of(ctx, b["ImageId"].as_str().unwrap_or_default());
+                let of_image = |k: &str, other: &str| {
+                    image
+                        .as_ref()
+                        .and_then(|i| i[k].as_str())
+                        .unwrap_or(other)
+                        .to_string()
+                };
+                let root_device = of_image("RootDeviceName", "/dev/xvda");
+                let devices = self.block_devices(ctx, b, image.as_ref())?;
                 let subnet = match b.get("SubnetId").and_then(Value::as_str) {
                     Some(id) => Some(self.need(ctx, "subnet", id)?),
                     None => None,
@@ -795,7 +838,7 @@ impl Ec2 {
                         "State": {"Code": 16, "Name": "running"}, "SubnetId": b.get("SubnetId").cloned().unwrap_or(Value::Null), "VpcId": vpc_id,
                         "PrivateIpAddress": ip, "PrivateDnsName": dns, "PublicDnsName": "", "AmiLaunchIndex": n, "LaunchTime": now,
                         "Placement": {"AvailabilityZone": az, "Tenancy": "default", "GroupName": ""}, "Monitoring": {"State": "disabled"},
-                        "Architecture": "x86_64", "RootDeviceType": "ebs", "RootDeviceName": "/dev/xvda", "VirtualizationType": "hvm",
+                        "Architecture": of_image("Architecture", "x86_64"), "RootDeviceType": "ebs", "RootDeviceName": root_device, "VirtualizationType": "hvm",
                         "Hypervisor": "xen", "EbsOptimized": false, "EnaSupport": true, "SourceDestCheck": true, "KeyName": b.get("KeyName").cloned().unwrap_or(Value::Null),
                         "IamInstanceProfile": b.get("IamInstanceProfile").cloned().unwrap_or(Value::Null),
                         "BlockDeviceMappings": mapped,
@@ -807,7 +850,7 @@ impl Ec2 {
                         "CpuOptions": {"CoreCount": 1, "ThreadsPerCore": 2}, "CapacityReservationSpecification": {"CapacityReservationPreference": "open"},
                         "HibernationOptions": {"Configured": false}, "EnclaveOptions": {"Enabled": false}, "MaintenanceOptions": {"AutoRecovery": "default"},
                         "PrivateDnsNameOptions": {"HostnameType": "ip-name", "EnableResourceNameDnsARecord": false, "EnableResourceNameDnsAAAARecord": false},
-                        "BootMode": "uefi-preferred", "CurrentInstanceBootMode": "legacy-bios", "PlatformDetails": "Linux/UNIX", "UsageOperation": "RunInstances",
+                        "BootMode": "uefi-preferred", "CurrentInstanceBootMode": "legacy-bios", "PlatformDetails": of_image("PlatformDetails", "Linux/UNIX"), "UsageOperation": of_image("UsageOperation", "RunInstances"),
                         "Tags": tags, "_reservation": reservation,
                     });
                     self.create(ctx, "instance", &id, inst.clone())?;
@@ -1203,10 +1246,18 @@ impl Ec2 {
                     _ => vec![],
                 };
                 for id in strings(b.get("ResourceId")) {
-                    let rec = self.find_any(ctx, &id).ok_or_else(|| {
-                        invalid("InvalidID", &format!("The ID '{id}' is not valid"))
-                    })?;
-                    let mut body = rec.body.clone();
+                    let rec = self.find_any(ctx, &id);
+                    let image = match rec {
+                        Some(_) => None,
+                        None => self.registered_image(ctx, &id),
+                    };
+                    let mut body =
+                        rec.as_ref()
+                            .map(|r| r.body.clone())
+                            .or(image)
+                            .ok_or_else(|| {
+                                invalid("InvalidID", &format!("The ID '{id}' is not valid"))
+                            })?;
                     let mut current: Vec<Value> =
                         body["Tags"].as_array().cloned().unwrap_or_default();
                     for t in &tags {
@@ -1220,7 +1271,12 @@ impl Ec2 {
                         }
                     }
                     body["Tags"] = json!(current);
-                    self.save(ctx, rec, body)?;
+                    match rec {
+                        Some(rec) => {
+                            self.save(ctx, rec, body)?;
+                        }
+                        None => self.put_image(ctx, &body)?,
+                    }
                 }
                 self.render(ctx, "vpc", &json!({"Return": true}))
             }
@@ -1239,6 +1295,14 @@ impl Ec2 {
                             if matches(&item, &f) {
                                 out.push(item);
                             }
+                        }
+                    }
+                }
+                for image in self.own_images(ctx) {
+                    for t in image["Tags"].as_array().into_iter().flatten() {
+                        let item = json!({"ResourceId": image["ImageId"], "ResourceType": "image", "Key": t["Key"], "Value": t["Value"]});
+                        if matches(&item, &f) {
+                            out.push(item);
                         }
                     }
                 }

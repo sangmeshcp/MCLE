@@ -133,6 +133,11 @@ fn one(service: &str, account: &str, region: &str, named: &str) -> String {
         "dynamodb" => regional(format!("table/{name}")),
         "kinesis" => regional(format!("stream/{name}")),
         "ecr" => regional(format!("repository/{name}")),
+        // Public parameters belong to no account.
+        "ssm" if name.trim_start_matches('/').starts_with("aws/service/") => format!(
+            "arn:aws:ssm:{region}::parameter/{}",
+            name.trim_start_matches('/')
+        ),
         "ssm" => regional(format!("parameter/{}", name.trim_start_matches('/'))),
         "secretsmanager" => regional(format!("secret:{name}")),
         "lambda" if name.starts_with("event-source-mapping:") => regional(name.to_string()),
