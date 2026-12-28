@@ -3,6 +3,8 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod policies;
+
 use base64::engine::general_purpose::STANDARD as B64;
 use base64::Engine;
 use mcle_cloud_ibm::access::not_found;
@@ -497,6 +499,9 @@ impl Kms {
                     vec![],
                 )))
             }
+            "create_key_alias" | "delete_key_alias" => self.alias(r, &id, op),
+            "get_policy" | "put_policy" => self.key_policy(r, &id, op),
+            "get_instance_policy" | "put_instance_policy" => self.instance_policy(r, op),
             "list_key_rings" => {
                 let rings = self.rings(r).iter().map(view).collect();
                 Ok(OpOutput::json(collection(RING_TYPE, rings)))

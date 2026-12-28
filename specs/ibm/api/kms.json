@@ -63,6 +63,36 @@
     "operationId": "delete_key_ring",
     "x-mcle-iam-action": "kms.keyrings.delete"
    }
+  },
+  "/api/v2/keys/{id}/aliases/{alias}": {
+   "post": {
+    "operationId": "create_key_alias",
+    "x-mcle-iam-action": "kms.secrets.patch"
+   },
+   "delete": {
+    "operationId": "delete_key_alias",
+    "x-mcle-iam-action": "kms.secrets.patch"
+   }
+  },
+  "/api/v2/keys/{id}/policies": {
+   "get": {
+    "operationId": "get_policy",
+    "x-mcle-iam-action": "kms.policies.read"
+   },
+   "put": {
+    "operationId": "put_policy",
+    "x-mcle-iam-action": "kms.policies.write"
+   }
+  },
+  "/api/v2/instance/policies": {
+   "get": {
+    "operationId": "get_instance_policy",
+    "x-mcle-iam-action": "kms.instancepolicies.read"
+   },
+   "put": {
+    "operationId": "put_instance_policy",
+    "x-mcle-iam-action": "kms.instancepolicies.write"
+   }
   }
  }
 }

@@ -51,3 +51,27 @@ custom = true
 
 [ops.patch_key]
 custom = true
+
+[ops.create_key_alias]
+custom = true
+level = "L2"
+
+[ops.delete_key_alias]
+custom = true
+level = "L2"
+
+[ops.get_policy]
+custom = true
+level = "L2"
+
+[ops.put_policy]
+custom = true
+level = "L2"
+
+[ops.get_instance_policy]
+custom = true
+level = "L2"
+
+[ops.put_instance_policy]
+custom = true
+level = "L2"
