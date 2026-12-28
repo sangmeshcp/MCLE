@@ -68,7 +68,7 @@ returns at once.
 - `publish = false` on every crate. Publishing needs crate metadata, a name check on crates.io, and
   the path dependencies to carry versions.
 - Add `cargo semver-checks` to CI once 1.0 is out (a new tool: ask first).
-- `rust-version` is 1.90 [VERIFY] on a 1.90 toolchain.
+- `rust-version` is 1.90; `mcle-cli` was checked with that toolchain on 2026-12-28. No CI job repeats it.
 
 ## Suggested order
 
