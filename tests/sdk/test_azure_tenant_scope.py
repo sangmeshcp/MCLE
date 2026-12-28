@@ -61,6 +61,17 @@ def test_tenant_scope(https, monkeypatch):
     assert unknown.status_code == 501 and "Microsoft.Nothing" in unknown.json()["error"]["message"]
 
 
+def test_built_in_roles(https, monkeypatch):
+    _, url, bundle = https
+    _, auth, _ = clients(url, monkeypatch, bundle, "tenant-admin")
+    found = list(auth.role_definitions.list(f"/subscriptions/{SUB}", filter="roleName eq 'Log Analytics Reader'"))
+    assert [d.name for d in found] == ["73c42c96-874c-492b-b04d-ab87d138a893"]
+    assert found[0].permissions[0].actions[0] == "*/read"
+    names = [d.role_name for d in auth.role_definitions.list("")]
+    assert len(names) == len(set(names)) and {"AcrPull", "Monitoring Reader", "Key Vault Secrets Officer"} <= set(names)
+    assert len({d.name for d in auth.role_definitions.list("")}) == len(names)
+
+
 def test_a_container_named_providers(https, monkeypatch):
     http, url, bundle = https
     _, _, resources = clients(url, monkeypatch, bundle, "tenant-admin")

@@ -2,6 +2,7 @@
 
 pub mod abac;
 pub mod apps;
+mod builtin_roles;
 pub mod dns;
 pub mod global_names;
 pub mod monitor;
