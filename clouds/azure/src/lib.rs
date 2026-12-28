@@ -61,6 +61,13 @@ fn route_keys(head: &RequestHead) -> Vec<&str> {
             keys.push(v);
         }
     }
+    // Get Account Information and Get Page Ranges Diff are told apart by path and parameters.
+    if keys.contains(&"restype=account") && head.path.trim_start_matches('/').contains('/') {
+        keys.push("blob");
+    }
+    if keys.iter().any(|k| k.starts_with("prevsnapshot")) {
+        keys.push("diff");
+    }
     let has = |h: &str| head.header(h).is_some();
     if has("x-ms-copy-source") {
         keys.extend(["fromUrl", "fromURL"]);

@@ -112,10 +112,12 @@ async fn dispatch(gw: &Gateway, call: InternalCall) -> Result<OpOutput, CloudErr
             .map(|(k, v)| format!("{}={}", percent_encode(k), percent_encode(v)))
             .collect::<Vec<_>>()
             .join("&"),
-        host: authority
-            .rsplit_once(':')
-            .map_or(authority, |(h, _)| h)
-            .to_string(),
+        // A call that names its host is routed by it, as a client's request is.
+        host: {
+            let named = headers.iter().find(|(k, _)| k == "host");
+            let named = named.map_or(authority, |(_, v)| v.as_str());
+            named.rsplit_once(':').map_or(named, |(h, _)| h).to_string()
+        },
         headers,
     };
 
