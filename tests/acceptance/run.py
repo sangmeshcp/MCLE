@@ -1,9 +1,9 @@
 """Runs a pinned Terraform provider's own acceptance tests against MCLE.
 
-Usage: python tests/acceptance/run.py <provider> [service ...]
+Usage: python tests/acceptance/run.py <aws|google|azurerm> [service ...]
 Env: MCLE_BIN, TERRAFORM (default `terraform`), ACC_SOURCE (an existing checkout of the provider at
      the pinned tag; default a shallow clone in ACC_WORK), ACC_WORK (default a temp dir), ACC_RUN
-     (test name pattern, default `_basic$`), ACC_JOBS (tests at once, default 4), ACC_RESULTS
+     (test name pattern, default the provider's pinned one, `_basic$` unless set in PROVIDERS), ACC_JOBS (tests at once, default 4), ACC_RESULTS
      (JSON results path), ACC_TIMEOUT (seconds per service, default 5400).
 The provider's code is fetched, built and run; none of it is kept in this repository.
 Exits 0 whatever the tests say, and non-zero when nothing could be run.
@@ -35,7 +35,36 @@ PROVIDERS = {
         "services": ["sqs", "sns", "dynamodb", "iam", "s3"],
         "env": {"AWS_ACCESS_KEY_ID": "test", "AWS_SECRET_ACCESS_KEY": "test", "AWS_DEFAULT_REGION": "us-west-2"},
     },
+    "google": {
+        "repo": "https://github.com/hashicorp/terraform-provider-google",
+        "tag": "v8.12.0",
+        "package": "./google/services/{}",
+        "services": ["storage", "pubsub", "resourcemanager"],
+        "run": {
+            "pubsub": "(_basic|BasicExample)$",
+            # IAM: service accounts and the project's policy. The rest of the package needs an organization.
+            "resourcemanager": "^TestAcc(ServiceAccount|ServiceAccountKey|DatasourceGoogleServiceAccount|"
+                               "ProjectIamMember|ProjectIamBinding|ProjectIamPolicy|ProjectIamCustomRole)_basic$",
+        },
+        "env": {"GOOGLE_OAUTH_ACCESS_TOKEN": "mcle", "GOOGLE_PROJECT": "mcle-project",
+                "GOOGLE_REGION": "us-central1", "GOOGLE_ZONE": "us-central1-a", "GOOGLE_USE_DEFAULT_CREDENTIALS": "true"},
+    },
+    "azurerm": {
+        "repo": "https://github.com/hashicorp/terraform-provider-azurerm",
+        "tag": "v5.16.0",
+        "package": "./internal/services/{}",
+        "services": ["storage", "servicebus", "keyvault", "authorization", "managedidentity"],
+        # {host} is MCLE's address, which also serves the metadata and the tokens.
+        "env": {"ARM_METADATA_HOSTNAME": "{host}", "ARM_SUBSCRIPTION_ID": "00000000-0000-0000-0000-000000000000",
+                "ARM_TENANT_ID": "00000000-0000-0000-0000-000000000001",
+                "ARM_CLIENT_ID": "00000000-0000-0000-0000-000000000002", "ARM_CLIENT_SECRET": "mcle",
+                "ARM_RESOURCE_PROVIDER_REGISTRATIONS": "none", "ARM_TEST_LOCATION": "eastus",
+                "ARM_TEST_LOCATION_ALT": "westus", "ARM_TEST_LOCATION_ALT2": "westus2"},
+    },
 }
+
+# Downloads of Terraform and of the providers some tests use besides their own go direct.
+DIRECT = "registry.terraform.io,releases.hashicorp.com,github.com,.githubusercontent.com"
 
 
 def start(workdir):
@@ -72,14 +101,16 @@ def run(spec, service, source, url, workdir):
         return None
     ca = fixtures.ca_bundle(url, workdir)
     proxy = fixtures.tunnel(url)
-    env = {**os.environ, **spec["env"], "TF_ACC": "1", "CHECKPOINT_DISABLE": "1", "SSL_CERT_FILE": ca,
+    provider_env = {k: v.replace("{host}", url.split("://", 1)[1]) for k, v in spec["env"].items()}
+    pattern = os.environ.get("ACC_RUN") or spec.get("run", {}).get(service, "_basic$")
+    env = {**os.environ, **provider_env, "TF_ACC": "1", "CHECKPOINT_DISABLE": "1", "SSL_CERT_FILE": ca,
            "AWS_CA_BUNDLE": ca, "HTTPS_PROXY": f"http://127.0.0.1:{proxy.server_address[1]}",
-           "NO_PROXY": "127.0.0.1,localhost", "TF_ACC_TERRAFORM_PATH": shutil.which(os.environ.get("TERRAFORM", "terraform"))}
+           "NO_PROXY": f"127.0.0.1,localhost,{DIRECT}", "TF_ACC_TERRAFORM_PATH": shutil.which(os.environ.get("TERRAFORM", "terraform"))}
     for name in ("HTTP_PROXY", "http_proxy", "https_proxy", "no_proxy"):
         env.pop(name, None)
     timeout = int(os.environ.get("ACC_TIMEOUT", "5400"))
     out = subprocess.run(
-        ["go", "tool", "test2json", binary, "-test.v=test2json", f"-test.run={os.environ.get('ACC_RUN', '_basic$')}",
+        ["go", "tool", "test2json", binary, "-test.v=test2json", f"-test.run={pattern}",
          f"-test.skip={SKIP}", f"-test.parallel={os.environ.get('ACC_JOBS', '4')}", f"-test.timeout={timeout}s"],
         cwd=os.path.join(source, package), env=env, capture_output=True, text=True)
     proxy.shutdown()
