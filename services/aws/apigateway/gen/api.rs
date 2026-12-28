@@ -29,8 +29,8 @@ pub trait Api: Send + Sync {
     async fn create_base_path_mapping(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateBasePathMappingRequest>,
+    ) -> Result<BasePathMapping, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_deployment(
@@ -57,8 +57,8 @@ pub trait Api: Send + Sync {
     async fn create_domain_name(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateDomainNameRequest>,
+    ) -> Result<DomainName, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_domain_name_access_association(
@@ -71,15 +71,15 @@ pub trait Api: Send + Sync {
     async fn create_model(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateModelRequest>,
+    ) -> Result<Model, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_request_validator(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateRequestValidatorRequest>,
+    ) -> Result<RequestValidator, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_resource(
@@ -120,8 +120,8 @@ pub trait Api: Send + Sync {
     async fn create_vpc_link(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateVpcLinkRequest>,
+    ) -> Result<VpcLink, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_api_key(
@@ -141,7 +141,7 @@ pub trait Api: Send + Sync {
     async fn delete_base_path_mapping(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteBasePathMappingRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -176,7 +176,7 @@ pub trait Api: Send + Sync {
     async fn delete_domain_name(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteDomainNameRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -225,14 +225,14 @@ pub trait Api: Send + Sync {
     async fn delete_model(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteModelRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_request_validator(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteRequestValidatorRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -274,7 +274,7 @@ pub trait Api: Send + Sync {
     async fn delete_vpc_link(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteVpcLinkRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -337,15 +337,15 @@ pub trait Api: Send + Sync {
     async fn get_base_path_mapping(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetBasePathMappingRequest>,
+    ) -> Result<BasePathMapping, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_base_path_mappings(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetBasePathMappingsRequest>,
+    ) -> Result<BasePathMappings, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_client_certificate(
@@ -407,8 +407,8 @@ pub trait Api: Send + Sync {
     async fn get_domain_name(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetDomainNameRequest>,
+    ) -> Result<DomainName, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_domain_name_access_associations(
@@ -421,8 +421,8 @@ pub trait Api: Send + Sync {
     async fn get_domain_names(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetDomainNamesRequest>,
+    ) -> Result<DomainNames, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_export(
@@ -477,8 +477,8 @@ pub trait Api: Send + Sync {
     async fn get_model(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetModelRequest>,
+    ) -> Result<Model, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_model_template(
@@ -491,22 +491,22 @@ pub trait Api: Send + Sync {
     async fn get_models(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetModelsRequest>,
+    ) -> Result<Models, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_request_validator(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetRequestValidatorRequest>,
+    ) -> Result<RequestValidator, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_request_validators(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetRequestValidatorsRequest>,
+    ) -> Result<RequestValidators, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_resource(
@@ -617,15 +617,15 @@ pub trait Api: Send + Sync {
     async fn get_vpc_link(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetVpcLinkRequest>,
+    ) -> Result<VpcLink, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_vpc_links(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetVpcLinksRequest>,
+    ) -> Result<VpcLinks, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn import_api_keys(
@@ -750,8 +750,8 @@ pub trait Api: Send + Sync {
     async fn update_base_path_mapping(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateBasePathMappingRequest>,
+    ) -> Result<BasePathMapping, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_client_certificate(
@@ -785,8 +785,8 @@ pub trait Api: Send + Sync {
     async fn update_domain_name(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateDomainNameRequest>,
+    ) -> Result<DomainName, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_gateway_response(
@@ -827,15 +827,15 @@ pub trait Api: Send + Sync {
     async fn update_model(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateModelRequest>,
+    ) -> Result<Model, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_request_validator(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateRequestValidatorRequest>,
+    ) -> Result<RequestValidator, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_resource(
@@ -876,8 +876,8 @@ pub trait Api: Send + Sync {
     async fn update_vpc_link(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateVpcLinkRequest>,
+    ) -> Result<VpcLink, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
 }
@@ -919,7 +919,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_BASE_PATH_MAPPING => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateBasePathMappingRequest = decode(&input.body)?;
             encode(
                 api.create_base_path_mapping(ctx, Request { body, raw: input })
                     .await?,
@@ -947,7 +947,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_DOMAIN_NAME => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateDomainNameRequest = decode(&input.body)?;
             encode(
                 api.create_domain_name(ctx, Request { body, raw: input })
                     .await?,
@@ -961,11 +961,11 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_MODEL => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateModelRequest = decode(&input.body)?;
             encode(api.create_model(ctx, Request { body, raw: input }).await?)
         }
         super::op::CREATE_REQUEST_VALIDATOR => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateRequestValidatorRequest = decode(&input.body)?;
             encode(
                 api.create_request_validator(ctx, Request { body, raw: input })
                     .await?,
@@ -1004,7 +1004,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_VPC_LINK => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateVpcLinkRequest = decode(&input.body)?;
             encode(
                 api.create_vpc_link(ctx, Request { body, raw: input })
                     .await?,
@@ -1025,7 +1025,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_BASE_PATH_MAPPING => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteBasePathMappingRequest = decode(&input.body)?;
             encode(
                 api.delete_base_path_mapping(ctx, Request { body, raw: input })
                     .await?,
@@ -1060,7 +1060,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_DOMAIN_NAME => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteDomainNameRequest = decode(&input.body)?;
             encode(
                 api.delete_domain_name(ctx, Request { body, raw: input })
                     .await?,
@@ -1106,11 +1106,11 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_MODEL => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteModelRequest = decode(&input.body)?;
             encode(api.delete_model(ctx, Request { body, raw: input }).await?)
         }
         super::op::DELETE_REQUEST_VALIDATOR => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteRequestValidatorRequest = decode(&input.body)?;
             encode(
                 api.delete_request_validator(ctx, Request { body, raw: input })
                     .await?,
@@ -1149,7 +1149,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_VPC_LINK => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteVpcLinkRequest = decode(&input.body)?;
             encode(
                 api.delete_vpc_link(ctx, Request { body, raw: input })
                     .await?,
@@ -1203,14 +1203,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_BASE_PATH_MAPPING => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetBasePathMappingRequest = decode(&input.body)?;
             encode(
                 api.get_base_path_mapping(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_BASE_PATH_MAPPINGS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetBasePathMappingsRequest = decode(&input.body)?;
             encode(
                 api.get_base_path_mappings(ctx, Request { body, raw: input })
                     .await?,
@@ -1273,7 +1273,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_DOMAIN_NAME => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetDomainNameRequest = decode(&input.body)?;
             encode(
                 api.get_domain_name(ctx, Request { body, raw: input })
                     .await?,
@@ -1287,7 +1287,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_DOMAIN_NAMES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetDomainNamesRequest = decode(&input.body)?;
             encode(
                 api.get_domain_names(ctx, Request { body, raw: input })
                     .await?,
@@ -1337,7 +1337,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_MODEL => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetModelRequest = decode(&input.body)?;
             encode(api.get_model(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_MODEL_TEMPLATE => {
@@ -1348,18 +1348,18 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_MODELS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetModelsRequest = decode(&input.body)?;
             encode(api.get_models(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_REQUEST_VALIDATOR => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetRequestValidatorRequest = decode(&input.body)?;
             encode(
                 api.get_request_validator(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_REQUEST_VALIDATORS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetRequestValidatorsRequest = decode(&input.body)?;
             encode(
                 api.get_request_validators(ctx, Request { body, raw: input })
                     .await?,
@@ -1438,11 +1438,11 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_VPC_LINK => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetVpcLinkRequest = decode(&input.body)?;
             encode(api.get_vpc_link(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_VPC_LINKS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetVpcLinksRequest = decode(&input.body)?;
             encode(api.get_vpc_links(ctx, Request { body, raw: input }).await?)
         }
         super::op::IMPORT_API_KEYS => {
@@ -1556,7 +1556,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_BASE_PATH_MAPPING => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateBasePathMappingRequest = decode(&input.body)?;
             encode(
                 api.update_base_path_mapping(ctx, Request { body, raw: input })
                     .await?,
@@ -1591,7 +1591,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_DOMAIN_NAME => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateDomainNameRequest = decode(&input.body)?;
             encode(
                 api.update_domain_name(ctx, Request { body, raw: input })
                     .await?,
@@ -1630,11 +1630,11 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_MODEL => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateModelRequest = decode(&input.body)?;
             encode(api.update_model(ctx, Request { body, raw: input }).await?)
         }
         super::op::UPDATE_REQUEST_VALIDATOR => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateRequestValidatorRequest = decode(&input.body)?;
             encode(
                 api.update_request_validator(ctx, Request { body, raw: input })
                     .await?,
@@ -1670,7 +1670,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_VPC_LINK => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateVpcLinkRequest = decode(&input.body)?;
             encode(
                 api.update_vpc_link(ctx, Request { body, raw: input })
                     .await?,

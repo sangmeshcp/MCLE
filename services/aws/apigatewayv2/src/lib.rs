@@ -4,6 +4,7 @@
 
 #[path = "../gen/mod.rs"]
 pub mod gen;
+mod domains;
 mod validate;
 
 use mcle_cloud_aws::apigw::{self, NS};
@@ -492,6 +493,39 @@ impl ApiGatewayV2 {
         if mcle_cloud_aws::foreign_arn(&ctx.scope, arn) {
             return Err(invalid());
         }
+        for (kind, ns) in [
+            ("::/domainnames/", mcle_cloud_aws::apigw_domains::DOMAINS_NS),
+            ("::/vpclinks/", mcle_cloud_aws::apigw_domains::VPC_LINKS_NS),
+        ] {
+            if let Some((_, id)) = arn.split_once(kind) {
+                let (account, region) = scope(ctx);
+                let key = format!("{account}/{region}/{id}");
+                let mut v = self
+                    .host
+                    .state
+                    .get(ns, &ctx.sandbox, &key)
+                    .ok_or_else(invalid)?;
+                let mut tags = v["tags"].as_object().cloned().unwrap_or_default();
+                let out = match op {
+                    "GetTags" => return Ok(OpOutput::json(json!({ "tags": tags }))),
+                    "TagResource" => {
+                        tags.extend(members(&input.body["tags"]));
+                        OpOutput::json_status(201, json!({}))
+                    }
+                    _ => {
+                        for (k, t) in &input.query {
+                            if k == "tagKeys" {
+                                tags.remove(t);
+                            }
+                        }
+                        OpOutput::empty(204)
+                    }
+                };
+                v["tags"] = Value::Object(tags);
+                self.host.state.put(ns, &ctx.sandbox, &key, v);
+                return Ok(out);
+            }
+        }
         let path = arn.split_once("::/apis/").ok_or_else(invalid)?.1;
         let parts: Vec<&str> = path.split('/').collect();
         let mut doc = self.load(ctx, parts.first().copied().unwrap_or_default())?;
@@ -526,6 +560,9 @@ impl ApiGatewayV2 {
         let op = ctx.op.as_str();
         let api_id = input.param("ApiId").unwrap_or_default();
         Ok(match op {
+            _ if op.contains("ApiMapping") => self.mapping_op(ctx, input)?,
+            _ if op.contains("DomainName") => self.domain_op(ctx, input)?,
+            _ if op.contains("VpcLink") => self.vpc_link_op(ctx, input)?,
             "CreateApi" => self.create_api(ctx, input)?,
             "GetApi" => OpOutput::json(self.api_view(ctx, &self.load(ctx, api_id)?)),
             "GetApis" => {

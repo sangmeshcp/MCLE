@@ -105,6 +105,26 @@ pub struct Authorizers {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct BasePathMapping {
+    #[serde(rename = "basePath", skip_serializing_if = "Option::is_none")]
+    pub base_path: Option<String>,
+    #[serde(rename = "restApiId", skip_serializing_if = "Option::is_none")]
+    pub rest_api_id: Option<String>,
+    #[serde(rename = "stage", skip_serializing_if = "Option::is_none")]
+    pub stage: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BasePathMappings {
+    #[serde(rename = "item", skip_serializing_if = "Option::is_none")]
+    pub item: Option<Vec<BasePathMapping>>,
+    #[serde(rename = "position", skip_serializing_if = "Option::is_none")]
+    pub position: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct CanarySettings {
     #[serde(rename = "deploymentId", skip_serializing_if = "Option::is_none")]
     pub deployment_id: Option<String>,
@@ -178,6 +198,21 @@ pub struct CreateAuthorizerRequest {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct CreateBasePathMappingRequest {
+    #[serde(rename = "basePath", skip_serializing_if = "Option::is_none")]
+    pub base_path: Option<String>,
+    #[serde(rename = "domainName", skip_serializing_if = "Option::is_none")]
+    pub domain_name: Option<String>,
+    #[serde(rename = "domainNameId", skip_serializing_if = "Option::is_none")]
+    pub domain_name_id: Option<String>,
+    #[serde(rename = "restApiId", skip_serializing_if = "Option::is_none")]
+    pub rest_api_id: Option<String>,
+    #[serde(rename = "stage", skip_serializing_if = "Option::is_none")]
+    pub stage: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct CreateDeploymentRequest {
     #[serde(
         rename = "cacheClusterEnabled",
@@ -200,6 +235,95 @@ pub struct CreateDeploymentRequest {
     pub tracing_enabled: Option<bool>,
     #[serde(rename = "variables", skip_serializing_if = "Option::is_none")]
     pub variables: Option<std::collections::BTreeMap<String, String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateDomainNameRequest {
+    #[serde(rename = "certificateArn", skip_serializing_if = "Option::is_none")]
+    pub certificate_arn: Option<String>,
+    #[serde(rename = "certificateBody", skip_serializing_if = "Option::is_none")]
+    pub certificate_body: Option<String>,
+    #[serde(rename = "certificateChain", skip_serializing_if = "Option::is_none")]
+    pub certificate_chain: Option<String>,
+    #[serde(rename = "certificateName", skip_serializing_if = "Option::is_none")]
+    pub certificate_name: Option<String>,
+    #[serde(
+        rename = "certificatePrivateKey",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub certificate_private_key: Option<String>,
+    #[serde(rename = "domainName", skip_serializing_if = "Option::is_none")]
+    pub domain_name: Option<String>,
+    #[serde(rename = "endpointAccessMode", skip_serializing_if = "Option::is_none")]
+    pub endpoint_access_mode: Option<String>,
+    #[serde(
+        rename = "endpointConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub endpoint_configuration: Option<Box<EndpointConfiguration>>,
+    #[serde(
+        rename = "mutualTlsAuthentication",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub mutual_tls_authentication: Option<Box<MutualTlsAuthenticationInput>>,
+    #[serde(
+        rename = "ownershipVerificationCertificateArn",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ownership_verification_certificate_arn: Option<String>,
+    #[serde(rename = "policy", skip_serializing_if = "Option::is_none")]
+    pub policy: Option<String>,
+    #[serde(
+        rename = "regionalCertificateArn",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub regional_certificate_arn: Option<String>,
+    #[serde(
+        rename = "regionalCertificateName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub regional_certificate_name: Option<String>,
+    #[serde(rename = "routingMode", skip_serializing_if = "Option::is_none")]
+    pub routing_mode: Option<String>,
+    #[serde(rename = "securityPolicy", skip_serializing_if = "Option::is_none")]
+    pub security_policy: Option<String>,
+    #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<std::collections::BTreeMap<String, String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateModelRequest {
+    #[serde(rename = "contentType", skip_serializing_if = "Option::is_none")]
+    pub content_type: Option<String>,
+    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "restApiId", skip_serializing_if = "Option::is_none")]
+    pub rest_api_id: Option<String>,
+    #[serde(rename = "schema", skip_serializing_if = "Option::is_none")]
+    pub schema: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateRequestValidatorRequest {
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "restApiId", skip_serializing_if = "Option::is_none")]
+    pub rest_api_id: Option<String>,
+    #[serde(
+        rename = "validateRequestBody",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub validate_request_body: Option<bool>,
+    #[serde(
+        rename = "validateRequestParameters",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub validate_request_parameters: Option<bool>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -316,6 +440,19 @@ pub struct CreateUsagePlanRequest {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct CreateVpcLinkRequest {
+    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "targetArns", skip_serializing_if = "Option::is_none")]
+    pub target_arns: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DeleteApiKeyRequest {
     #[serde(rename = "apiKey", skip_serializing_if = "Option::is_none")]
     pub api_key: Option<String>,
@@ -332,11 +469,31 @@ pub struct DeleteAuthorizerRequest {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DeleteBasePathMappingRequest {
+    #[serde(rename = "basePath", skip_serializing_if = "Option::is_none")]
+    pub base_path: Option<String>,
+    #[serde(rename = "domainName", skip_serializing_if = "Option::is_none")]
+    pub domain_name: Option<String>,
+    #[serde(rename = "domainNameId", skip_serializing_if = "Option::is_none")]
+    pub domain_name_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DeleteDeploymentRequest {
     #[serde(rename = "deploymentId", skip_serializing_if = "Option::is_none")]
     pub deployment_id: Option<String>,
     #[serde(rename = "restApiId", skip_serializing_if = "Option::is_none")]
     pub rest_api_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteDomainNameRequest {
+    #[serde(rename = "domainName", skip_serializing_if = "Option::is_none")]
+    pub domain_name: Option<String>,
+    #[serde(rename = "domainNameId", skip_serializing_if = "Option::is_none")]
+    pub domain_name_id: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -389,6 +546,24 @@ pub struct DeleteMethodResponseRequest {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DeleteModelRequest {
+    #[serde(rename = "modelName", skip_serializing_if = "Option::is_none")]
+    pub model_name: Option<String>,
+    #[serde(rename = "restApiId", skip_serializing_if = "Option::is_none")]
+    pub rest_api_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteRequestValidatorRequest {
+    #[serde(rename = "requestValidatorId", skip_serializing_if = "Option::is_none")]
+    pub request_validator_id: Option<String>,
+    #[serde(rename = "restApiId", skip_serializing_if = "Option::is_none")]
+    pub rest_api_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DeleteResourceRequest {
     #[serde(rename = "resourceId", skip_serializing_if = "Option::is_none")]
     pub resource_id: Option<String>,
@@ -430,6 +605,13 @@ pub struct DeleteUsagePlanRequest {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DeleteVpcLinkRequest {
+    #[serde(rename = "vpcLinkId", skip_serializing_if = "Option::is_none")]
+    pub vpc_link_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Deployment {
     #[serde(rename = "apiSummary", skip_serializing_if = "Option::is_none")]
     pub api_summary: Option<
@@ -462,6 +644,96 @@ pub struct DeploymentCanarySettings {
 pub struct Deployments {
     #[serde(rename = "item", skip_serializing_if = "Option::is_none")]
     pub item: Option<Vec<Deployment>>,
+    #[serde(rename = "position", skip_serializing_if = "Option::is_none")]
+    pub position: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DomainName {
+    #[serde(rename = "certificateArn", skip_serializing_if = "Option::is_none")]
+    pub certificate_arn: Option<String>,
+    #[serde(rename = "certificateName", skip_serializing_if = "Option::is_none")]
+    pub certificate_name: Option<String>,
+    #[serde(
+        rename = "certificateUploadDate",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub certificate_upload_date: Option<serde_json::Value>,
+    #[serde(
+        rename = "distributionDomainName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub distribution_domain_name: Option<String>,
+    #[serde(
+        rename = "distributionHostedZoneId",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub distribution_hosted_zone_id: Option<String>,
+    #[serde(rename = "domainName", skip_serializing_if = "Option::is_none")]
+    pub domain_name: Option<String>,
+    #[serde(rename = "domainNameArn", skip_serializing_if = "Option::is_none")]
+    pub domain_name_arn: Option<String>,
+    #[serde(rename = "domainNameId", skip_serializing_if = "Option::is_none")]
+    pub domain_name_id: Option<String>,
+    #[serde(rename = "domainNameStatus", skip_serializing_if = "Option::is_none")]
+    pub domain_name_status: Option<String>,
+    #[serde(
+        rename = "domainNameStatusMessage",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub domain_name_status_message: Option<String>,
+    #[serde(rename = "endpointAccessMode", skip_serializing_if = "Option::is_none")]
+    pub endpoint_access_mode: Option<String>,
+    #[serde(
+        rename = "endpointConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub endpoint_configuration: Option<Box<EndpointConfiguration>>,
+    #[serde(rename = "managementPolicy", skip_serializing_if = "Option::is_none")]
+    pub management_policy: Option<String>,
+    #[serde(
+        rename = "mutualTlsAuthentication",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub mutual_tls_authentication: Option<Box<MutualTlsAuthentication>>,
+    #[serde(
+        rename = "ownershipVerificationCertificateArn",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ownership_verification_certificate_arn: Option<String>,
+    #[serde(rename = "policy", skip_serializing_if = "Option::is_none")]
+    pub policy: Option<String>,
+    #[serde(
+        rename = "regionalCertificateArn",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub regional_certificate_arn: Option<String>,
+    #[serde(
+        rename = "regionalCertificateName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub regional_certificate_name: Option<String>,
+    #[serde(rename = "regionalDomainName", skip_serializing_if = "Option::is_none")]
+    pub regional_domain_name: Option<String>,
+    #[serde(
+        rename = "regionalHostedZoneId",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub regional_hosted_zone_id: Option<String>,
+    #[serde(rename = "routingMode", skip_serializing_if = "Option::is_none")]
+    pub routing_mode: Option<String>,
+    #[serde(rename = "securityPolicy", skip_serializing_if = "Option::is_none")]
+    pub security_policy: Option<String>,
+    #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<std::collections::BTreeMap<String, String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DomainNames {
+    #[serde(rename = "item", skip_serializing_if = "Option::is_none")]
+    pub item: Option<Vec<DomainName>>,
     #[serde(rename = "position", skip_serializing_if = "Option::is_none")]
     pub position: Option<String>,
 }
@@ -523,6 +795,30 @@ pub struct GetAuthorizersRequest {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct GetBasePathMappingRequest {
+    #[serde(rename = "basePath", skip_serializing_if = "Option::is_none")]
+    pub base_path: Option<String>,
+    #[serde(rename = "domainName", skip_serializing_if = "Option::is_none")]
+    pub domain_name: Option<String>,
+    #[serde(rename = "domainNameId", skip_serializing_if = "Option::is_none")]
+    pub domain_name_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetBasePathMappingsRequest {
+    #[serde(rename = "domainName", skip_serializing_if = "Option::is_none")]
+    pub domain_name: Option<String>,
+    #[serde(rename = "domainNameId", skip_serializing_if = "Option::is_none")]
+    pub domain_name_id: Option<String>,
+    #[serde(rename = "limit", skip_serializing_if = "Option::is_none")]
+    pub limit: Option<i64>,
+    #[serde(rename = "position", skip_serializing_if = "Option::is_none")]
+    pub position: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct GetDeploymentRequest {
     #[serde(rename = "deploymentId", skip_serializing_if = "Option::is_none")]
     pub deployment_id: Option<String>,
@@ -541,6 +837,26 @@ pub struct GetDeploymentsRequest {
     pub position: Option<String>,
     #[serde(rename = "restApiId", skip_serializing_if = "Option::is_none")]
     pub rest_api_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetDomainNameRequest {
+    #[serde(rename = "domainName", skip_serializing_if = "Option::is_none")]
+    pub domain_name: Option<String>,
+    #[serde(rename = "domainNameId", skip_serializing_if = "Option::is_none")]
+    pub domain_name_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetDomainNamesRequest {
+    #[serde(rename = "limit", skip_serializing_if = "Option::is_none")]
+    pub limit: Option<i64>,
+    #[serde(rename = "position", skip_serializing_if = "Option::is_none")]
+    pub position: Option<String>,
+    #[serde(rename = "resourceOwner", skip_serializing_if = "Option::is_none")]
+    pub resource_owner: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -589,6 +905,48 @@ pub struct GetMethodResponseRequest {
     pub rest_api_id: Option<String>,
     #[serde(rename = "statusCode", skip_serializing_if = "Option::is_none")]
     pub status_code: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetModelRequest {
+    #[serde(rename = "flatten", skip_serializing_if = "Option::is_none")]
+    pub flatten: Option<bool>,
+    #[serde(rename = "modelName", skip_serializing_if = "Option::is_none")]
+    pub model_name: Option<String>,
+    #[serde(rename = "restApiId", skip_serializing_if = "Option::is_none")]
+    pub rest_api_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetModelsRequest {
+    #[serde(rename = "limit", skip_serializing_if = "Option::is_none")]
+    pub limit: Option<i64>,
+    #[serde(rename = "position", skip_serializing_if = "Option::is_none")]
+    pub position: Option<String>,
+    #[serde(rename = "restApiId", skip_serializing_if = "Option::is_none")]
+    pub rest_api_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetRequestValidatorRequest {
+    #[serde(rename = "requestValidatorId", skip_serializing_if = "Option::is_none")]
+    pub request_validator_id: Option<String>,
+    #[serde(rename = "restApiId", skip_serializing_if = "Option::is_none")]
+    pub rest_api_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetRequestValidatorsRequest {
+    #[serde(rename = "limit", skip_serializing_if = "Option::is_none")]
+    pub limit: Option<i64>,
+    #[serde(rename = "position", skip_serializing_if = "Option::is_none")]
+    pub position: Option<String>,
+    #[serde(rename = "restApiId", skip_serializing_if = "Option::is_none")]
+    pub rest_api_id: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -694,6 +1052,22 @@ pub struct GetUsagePlanRequest {
 pub struct GetUsagePlansRequest {
     #[serde(rename = "keyId", skip_serializing_if = "Option::is_none")]
     pub key_id: Option<String>,
+    #[serde(rename = "limit", skip_serializing_if = "Option::is_none")]
+    pub limit: Option<i64>,
+    #[serde(rename = "position", skip_serializing_if = "Option::is_none")]
+    pub position: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetVpcLinkRequest {
+    #[serde(rename = "vpcLinkId", skip_serializing_if = "Option::is_none")]
+    pub vpc_link_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetVpcLinksRequest {
     #[serde(rename = "limit", skip_serializing_if = "Option::is_none")]
     pub limit: Option<i64>,
     #[serde(rename = "position", skip_serializing_if = "Option::is_none")]
@@ -907,6 +1281,50 @@ pub struct MethodSnapshot {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct Model {
+    #[serde(rename = "contentType", skip_serializing_if = "Option::is_none")]
+    pub content_type: Option<String>,
+    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "schema", skip_serializing_if = "Option::is_none")]
+    pub schema: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Models {
+    #[serde(rename = "item", skip_serializing_if = "Option::is_none")]
+    pub item: Option<Vec<Model>>,
+    #[serde(rename = "position", skip_serializing_if = "Option::is_none")]
+    pub position: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MutualTlsAuthentication {
+    #[serde(rename = "truststoreUri", skip_serializing_if = "Option::is_none")]
+    pub truststore_uri: Option<String>,
+    #[serde(rename = "truststoreVersion", skip_serializing_if = "Option::is_none")]
+    pub truststore_version: Option<String>,
+    #[serde(rename = "truststoreWarnings", skip_serializing_if = "Option::is_none")]
+    pub truststore_warnings: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MutualTlsAuthenticationInput {
+    #[serde(rename = "truststoreUri", skip_serializing_if = "Option::is_none")]
+    pub truststore_uri: Option<String>,
+    #[serde(rename = "truststoreVersion", skip_serializing_if = "Option::is_none")]
+    pub truststore_version: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct PatchOperation {
     #[serde(rename = "from", skip_serializing_if = "Option::is_none")]
     pub from: Option<String>,
@@ -1044,6 +1462,34 @@ pub struct QuotaSettings {
     pub offset: Option<i64>,
     #[serde(rename = "period", skip_serializing_if = "Option::is_none")]
     pub period: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RequestValidator {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(
+        rename = "validateRequestBody",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub validate_request_body: Option<bool>,
+    #[serde(
+        rename = "validateRequestParameters",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub validate_request_parameters: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RequestValidators {
+    #[serde(rename = "item", skip_serializing_if = "Option::is_none")]
+    pub item: Option<Vec<RequestValidator>>,
+    #[serde(rename = "position", skip_serializing_if = "Option::is_none")]
+    pub position: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1259,6 +1705,19 @@ pub struct UpdateAuthorizerRequest {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct UpdateBasePathMappingRequest {
+    #[serde(rename = "basePath", skip_serializing_if = "Option::is_none")]
+    pub base_path: Option<String>,
+    #[serde(rename = "domainName", skip_serializing_if = "Option::is_none")]
+    pub domain_name: Option<String>,
+    #[serde(rename = "domainNameId", skip_serializing_if = "Option::is_none")]
+    pub domain_name_id: Option<String>,
+    #[serde(rename = "patchOperations", skip_serializing_if = "Option::is_none")]
+    pub patch_operations: Option<Vec<PatchOperation>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct UpdateDeploymentRequest {
     #[serde(rename = "deploymentId", skip_serializing_if = "Option::is_none")]
     pub deployment_id: Option<String>,
@@ -1266,6 +1725,17 @@ pub struct UpdateDeploymentRequest {
     pub patch_operations: Option<Vec<PatchOperation>>,
     #[serde(rename = "restApiId", skip_serializing_if = "Option::is_none")]
     pub rest_api_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateDomainNameRequest {
+    #[serde(rename = "domainName", skip_serializing_if = "Option::is_none")]
+    pub domain_name: Option<String>,
+    #[serde(rename = "domainNameId", skip_serializing_if = "Option::is_none")]
+    pub domain_name_id: Option<String>,
+    #[serde(rename = "patchOperations", skip_serializing_if = "Option::is_none")]
+    pub patch_operations: Option<Vec<PatchOperation>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1326,6 +1796,28 @@ pub struct UpdateMethodResponseRequest {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct UpdateModelRequest {
+    #[serde(rename = "modelName", skip_serializing_if = "Option::is_none")]
+    pub model_name: Option<String>,
+    #[serde(rename = "patchOperations", skip_serializing_if = "Option::is_none")]
+    pub patch_operations: Option<Vec<PatchOperation>>,
+    #[serde(rename = "restApiId", skip_serializing_if = "Option::is_none")]
+    pub rest_api_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateRequestValidatorRequest {
+    #[serde(rename = "patchOperations", skip_serializing_if = "Option::is_none")]
+    pub patch_operations: Option<Vec<PatchOperation>>,
+    #[serde(rename = "requestValidatorId", skip_serializing_if = "Option::is_none")]
+    pub request_validator_id: Option<String>,
+    #[serde(rename = "restApiId", skip_serializing_if = "Option::is_none")]
+    pub rest_api_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct UpdateResourceRequest {
     #[serde(rename = "patchOperations", skip_serializing_if = "Option::is_none")]
     pub patch_operations: Option<Vec<PatchOperation>>,
@@ -1362,6 +1854,15 @@ pub struct UpdateUsagePlanRequest {
     pub patch_operations: Option<Vec<PatchOperation>>,
     #[serde(rename = "usagePlanId", skip_serializing_if = "Option::is_none")]
     pub usage_plan_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateVpcLinkRequest {
+    #[serde(rename = "patchOperations", skip_serializing_if = "Option::is_none")]
+    pub patch_operations: Option<Vec<PatchOperation>>,
+    #[serde(rename = "vpcLinkId", skip_serializing_if = "Option::is_none")]
+    pub vpc_link_id: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1412,6 +1913,34 @@ pub struct UsagePlanKeys {
 pub struct UsagePlans {
     #[serde(rename = "item", skip_serializing_if = "Option::is_none")]
     pub item: Option<Vec<UsagePlan>>,
+    #[serde(rename = "position", skip_serializing_if = "Option::is_none")]
+    pub position: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VpcLink {
+    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+    #[serde(rename = "statusMessage", skip_serializing_if = "Option::is_none")]
+    pub status_message: Option<String>,
+    #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "targetArns", skip_serializing_if = "Option::is_none")]
+    pub target_arns: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VpcLinks {
+    #[serde(rename = "item", skip_serializing_if = "Option::is_none")]
+    pub item: Option<Vec<VpcLink>>,
     #[serde(rename = "position", skip_serializing_if = "Option::is_none")]
     pub position: Option<String>,
 }

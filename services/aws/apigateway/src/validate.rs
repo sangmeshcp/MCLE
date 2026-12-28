@@ -73,7 +73,17 @@ pub fn path_part(part: &str) -> Result<(), CloudError> {
 }
 
 pub fn method(b: &Body, doc: &Value) -> Result<(), CloudError> {
-    reject(b, &["requestModels", "requestValidatorId"])?;
+    let validator = text(b, "requestValidatorId");
+    if !validator.is_empty() && doc["validators"].get(validator).is_none() {
+        return Err(bad_request("Invalid Request Validator identifier specified"));
+    }
+    let models = b.get("requestModels").and_then(Value::as_object);
+    for name in models.into_iter().flat_map(Map::values) {
+        let name = name.as_str().unwrap_or_default();
+        if doc["models"].get(name).is_none() {
+            return Err(bad_request(format!("Invalid model identifier specified: {name}")));
+        }
+    }
     match text(b, "authorizationType") {
         "NONE" => Ok(()),
         "CUSTOM" => {

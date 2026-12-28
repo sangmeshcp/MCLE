@@ -112,6 +112,9 @@ impl ExecuteApi {
             Ok(a) => a,
             Err(r) => return refusal(r),
         };
+        if let Some(refused) = validate(req, &m) {
+            return message(400, &refused);
+        }
         let integration = &m.route["methodIntegration"];
         let timeout =
             Duration::from_millis(integration["timeoutInMillis"].as_u64().unwrap_or(29_000));
@@ -132,6 +135,97 @@ impl ExecuteApi {
             _ => internal(500),
         }
     }
+}
+
+/// What the method's request validator refuses, as its deployment recorded it.
+fn validate(req: &Request<'_>, m: &Matched) -> Option<String> {
+    let validation = m.route.get("validation")?;
+    if validation["parameters"] == true {
+        let missing: Vec<&str> = m.route["requestParameters"]
+            .as_object()
+            .into_iter()
+            .flatten()
+            .filter(|(_, required)| *required == &Value::Bool(true))
+            .filter_map(|(name, _)| name.strip_prefix("method.request."))
+            .filter_map(|name| {
+                let (place, name) = name.split_once('.')?;
+                let there = match place {
+                    "querystring" => req.input.query.iter().any(|(k, _)| k == name),
+                    "header" => req.header(name).is_some(),
+                    _ => m.params.get(name).is_some(),
+                };
+                (!there).then_some(name)
+            })
+            .collect();
+        if !missing.is_empty() {
+            return Some(format!(
+                "Missing required request parameters: [{}]",
+                missing.join(", ")
+            ));
+        }
+    }
+    let schemas = &validation["schemas"];
+    let content = req.header("content-type").unwrap_or("application/json");
+    let content = content.split(';').next().unwrap_or_default().trim();
+    let schema = schemas
+        .get(content)
+        .or_else(|| schemas.get("application/json"))?;
+    let valid = serde_json::from_slice::<Value>(&req.input.raw)
+        .is_ok_and(|body| conforms(&body, schema));
+    (!valid).then(|| "Invalid request body".to_string())
+}
+
+/// The JSON schema keywords a deployment lets a model use.
+fn conforms(v: &Value, schema: &Value) -> bool {
+    let is = |t: &str| match t {
+        "object" => v.is_object(),
+        "array" => v.is_array(),
+        "string" => v.is_string(),
+        "integer" => v.is_i64() || v.is_u64(),
+        "number" => v.is_number(),
+        "boolean" => v.is_boolean(),
+        "null" => v.is_null(),
+        _ => false,
+    };
+    let typed = match &schema["type"] {
+        Value::String(t) => is(t),
+        Value::Array(a) => a.iter().filter_map(Value::as_str).any(is),
+        _ => true,
+    };
+    let bound = |k: &str, n: f64, least: bool| {
+        schema[k]
+            .as_f64()
+            .is_none_or(|b| if least { n >= b } else { n <= b })
+    };
+    typed
+        && schema["enum"].as_array().is_none_or(|e| e.contains(v))
+        && match v {
+            Value::String(s) => {
+                let n = s.chars().count() as f64;
+                bound("minLength", n, true) && bound("maxLength", n, false)
+            }
+            Value::Number(x) => x.as_f64().is_none_or(|n| {
+                bound("minimum", n, true) && bound("maximum", n, false)
+            }),
+            Value::Array(a) => {
+                let n = a.len() as f64;
+                bound("minItems", n, true)
+                    && bound("maxItems", n, false)
+                    && a.iter().all(|x| conforms(x, &schema["items"]))
+            }
+            Value::Object(o) => {
+                let mut required = schema["required"].as_array().into_iter().flatten();
+                required.all(|k| k.as_str().is_some_and(|k| o.contains_key(k)))
+                    && o.iter().all(|(k, x)| match schema["properties"].get(k) {
+                        Some(s) => conforms(x, s),
+                        None => match &schema["additionalProperties"] {
+                            Value::Bool(allowed) => *allowed,
+                            s => conforms(x, s),
+                        },
+                    })
+            }
+            _ => true,
+        }
 }
 
 fn lambda_result(m: &Matched, payload: &[u8]) -> OpOutput {

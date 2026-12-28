@@ -373,3 +373,153 @@ custom = true
 level = "L2"
 iam_action = "apigateway:DELETE"
 resource = "template:{resourceArn}"
+
+[ops.CreateDomainName]
+custom = true
+level = "L2"
+iam_action = "apigateway:POST"
+resource = "template:arn:aws:apigateway:{region}::/domainnames"
+
+[ops.GetDomainName]
+custom = true
+level = "L2"
+iam_action = "apigateway:GET"
+resource = "template:arn:aws:apigateway:{region}::/domainnames/{domainName}"
+
+[ops.GetDomainNames]
+custom = true
+level = "L2"
+iam_action = "apigateway:GET"
+resource = "template:arn:aws:apigateway:{region}::/domainnames"
+
+[ops.UpdateDomainName]
+custom = true
+level = "L2"
+iam_action = "apigateway:PATCH"
+resource = "template:arn:aws:apigateway:{region}::/domainnames/{domainName}"
+
+[ops.DeleteDomainName]
+custom = true
+level = "L2"
+iam_action = "apigateway:DELETE"
+resource = "template:arn:aws:apigateway:{region}::/domainnames/{domainName}"
+
+[ops.CreateBasePathMapping]
+custom = true
+level = "L2"
+iam_action = "apigateway:POST"
+resource = "template:arn:aws:apigateway:{region}::/domainnames/{domainName}/basepathmappings"
+
+[ops.GetBasePathMapping]
+custom = true
+level = "L2"
+iam_action = "apigateway:GET"
+resource = "template:arn:aws:apigateway:{region}::/domainnames/{domainName}/basepathmappings/{basePath}"
+
+[ops.GetBasePathMappings]
+custom = true
+level = "L2"
+iam_action = "apigateway:GET"
+resource = "template:arn:aws:apigateway:{region}::/domainnames/{domainName}/basepathmappings"
+
+[ops.UpdateBasePathMapping]
+custom = true
+level = "L2"
+iam_action = "apigateway:PATCH"
+resource = "template:arn:aws:apigateway:{region}::/domainnames/{domainName}/basepathmappings/{basePath}"
+
+[ops.DeleteBasePathMapping]
+custom = true
+level = "L2"
+iam_action = "apigateway:DELETE"
+resource = "template:arn:aws:apigateway:{region}::/domainnames/{domainName}/basepathmappings/{basePath}"
+
+[ops.CreateVpcLink]
+custom = true
+level = "L2"
+iam_action = "apigateway:POST"
+resource = "template:arn:aws:apigateway:{region}::/vpclinks"
+
+[ops.GetVpcLink]
+custom = true
+level = "L2"
+iam_action = "apigateway:GET"
+resource = "template:arn:aws:apigateway:{region}::/vpclinks/{vpcLinkId}"
+
+[ops.GetVpcLinks]
+custom = true
+level = "L2"
+iam_action = "apigateway:GET"
+resource = "template:arn:aws:apigateway:{region}::/vpclinks"
+
+[ops.UpdateVpcLink]
+custom = true
+level = "L2"
+iam_action = "apigateway:PATCH"
+resource = "template:arn:aws:apigateway:{region}::/vpclinks/{vpcLinkId}"
+
+[ops.DeleteVpcLink]
+custom = true
+level = "L2"
+iam_action = "apigateway:DELETE"
+resource = "template:arn:aws:apigateway:{region}::/vpclinks/{vpcLinkId}"
+
+[ops.CreateModel]
+custom = true
+level = "L2"
+iam_action = "apigateway:POST"
+resource = "template:arn:aws:apigateway:{region}::/restapis/{restApiId}/models"
+
+[ops.GetModel]
+custom = true
+level = "L2"
+iam_action = "apigateway:GET"
+resource = "template:arn:aws:apigateway:{region}::/restapis/{restApiId}/models/{modelName}"
+
+[ops.GetModels]
+custom = true
+level = "L2"
+iam_action = "apigateway:GET"
+resource = "template:arn:aws:apigateway:{region}::/restapis/{restApiId}/models"
+
+[ops.UpdateModel]
+custom = true
+level = "L2"
+iam_action = "apigateway:PATCH"
+resource = "template:arn:aws:apigateway:{region}::/restapis/{restApiId}/models/{modelName}"
+
+[ops.DeleteModel]
+custom = true
+level = "L2"
+iam_action = "apigateway:DELETE"
+resource = "template:arn:aws:apigateway:{region}::/restapis/{restApiId}/models/{modelName}"
+
+[ops.CreateRequestValidator]
+custom = true
+level = "L2"
+iam_action = "apigateway:POST"
+resource = "template:arn:aws:apigateway:{region}::/restapis/{restApiId}/requestvalidators"
+
+[ops.GetRequestValidator]
+custom = true
+level = "L2"
+iam_action = "apigateway:GET"
+resource = "template:arn:aws:apigateway:{region}::/restapis/{restApiId}/requestvalidators/{requestValidatorId}"
+
+[ops.GetRequestValidators]
+custom = true
+level = "L2"
+iam_action = "apigateway:GET"
+resource = "template:arn:aws:apigateway:{region}::/restapis/{restApiId}/requestvalidators"
+
+[ops.UpdateRequestValidator]
+custom = true
+level = "L2"
+iam_action = "apigateway:PATCH"
+resource = "template:arn:aws:apigateway:{region}::/restapis/{restApiId}/requestvalidators/{requestValidatorId}"
+
+[ops.DeleteRequestValidator]
+custom = true
+level = "L2"
+iam_action = "apigateway:DELETE"
+resource = "template:arn:aws:apigateway:{region}::/restapis/{restApiId}/requestvalidators/{requestValidatorId}"

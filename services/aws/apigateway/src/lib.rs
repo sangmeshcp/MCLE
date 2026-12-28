@@ -4,7 +4,9 @@
 
 #[path = "../gen/mod.rs"]
 pub mod gen;
+mod domains;
 mod keys;
+mod models;
 mod patch;
 mod validate;
 
@@ -189,6 +191,8 @@ impl ApiGateway {
                     "deployments": {}, "stages": {},
                 });
                 doc["resources"][&root] = json!({"id": root, "path": "/"});
+                models::defaults(&mut doc);
+                doc["validators"] = json!({});
                 self.save(ctx, &doc);
                 OpOutput::json_status(201, view)
             }
@@ -238,6 +242,11 @@ impl ApiGateway {
             }
             _ => {
                 self.load(ctx, id)?;
+                if domains::mapped(self, ctx, id) {
+                    return Err(bad_request(
+                        "Please remove all base path mappings related to the RestApi in your domain before deleting it",
+                    ));
+                }
                 self.host
                     .state
                     .delete(NS, &ctx.sandbox, &Self::key(ctx, id));
@@ -440,12 +449,14 @@ impl ApiGateway {
                             return Err(conflict("Response already exists for this resource"));
                         }
                         b.insert("statusCode".into(), json!(status));
-                        if b.contains_key("responseModels")
-                            && b["responseModels"]
-                                .as_object()
-                                .is_some_and(|o| o.values().any(|v| v != "Empty"))
-                        {
-                            return Err(bad_request("MCLE does not support models"));
+                        if let Some(o) = b.get("responseModels").and_then(Value::as_object) {
+                            if let Some(n) = o
+                                .values()
+                                .filter_map(Value::as_str)
+                                .find(|n| doc["models"].get(*n).is_none() && *n != "Empty")
+                            {
+                                return Err(bad_request(format!("Invalid model name {n}")));
+                            }
                         }
                     }
                     _ => {
@@ -553,6 +564,8 @@ impl ApiGateway {
         if methods.iter().any(|m| !m["methodIntegration"].is_object()) {
             return Err(bad_request("No integration defined for method"));
         }
+        let mut resources = resources;
+        models::resolve(doc, &mut resources)?;
         let id = self.id(6);
         let now = self.now();
         let mut d = json!({"id": id, "createdDate": now});
@@ -844,6 +857,25 @@ impl ApiGateway {
             (tags, true)
         };
         let (tags, changed) = match parts.as_slice() {
+            [kind @ ("domainnames" | "vpclinks"), id] => {
+                use mcle_cloud_aws::apigw_domains::{DOMAINS_NS, VPC_LINKS_NS};
+                let ns = if *kind == "domainnames" {
+                    DOMAINS_NS
+                } else {
+                    VPC_LINKS_NS
+                };
+                let key = Self::key(ctx, id);
+                let mut v = self
+                    .host
+                    .state
+                    .get(ns, &ctx.sandbox, &key)
+                    .ok_or_else(invalid)?;
+                let (tags, changed) = apply(&mut v);
+                if changed {
+                    self.host.state.put(ns, &ctx.sandbox, &key, v);
+                }
+                (tags, changed)
+            }
             ["restapis", id, rest @ ..] => {
                 let mut doc = self.load(ctx, id)?;
                 let target = match rest {
@@ -889,6 +921,11 @@ impl ApiGateway {
         let op = ctx.op.as_str();
         match op {
             "GetTags" | "TagResource" | "UntagResource" => self.tags(ctx, op, input),
+            _ if op.contains("BasePathMapping") => self.mapping_op(ctx, op, input),
+            _ if op.contains("DomainName") => self.domain_op(ctx, op, input),
+            _ if op.contains("VpcLink") => self.vpc_link_op(ctx, op, input),
+            _ if op.contains("RequestValidator") => self.validator_op(ctx, op, input),
+            _ if op.contains("Model") => self.model_op(ctx, op, input),
             _ if op.contains("RestApi") => self.rest_api_op(ctx, op, input),
             _ if op.contains("UsagePlan") => self.usage_plan_op(ctx, op, input),
             _ if op.contains("ApiKey") => self.api_key_op(ctx, op, input),

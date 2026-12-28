@@ -1,6 +1,7 @@
 #![forbid(unsafe_code)]
 
 pub mod apigw;
+pub mod apigw_domains;
 mod arn;
 pub mod authz;
 pub mod bedrock;
