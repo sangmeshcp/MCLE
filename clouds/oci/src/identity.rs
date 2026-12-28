@@ -45,6 +45,7 @@ pub fn permission_needs(permission: &str) -> (String, u8) {
             3
         }
         _ if permission.starts_with("RETENTION_RULE_") => 4,
+        _ if permission == "OBJECT_RESTORE" => 3,
         "INSPECT" => 1,
         "READ" => 2,
         "UPDATE" | "OVERWRITE" | "USE" | "ATTACH" | "DETACH" => 3,
@@ -56,6 +57,8 @@ pub fn permission_needs(permission: &str) -> (String, u8) {
         n if n.starts_with("USER_") => "users".to_string(),
         // Retention rules are managed with the bucket.
         "RETENTION_RULE" => "buckets".to_string(),
+        // Pre-authenticated requests are managed with the bucket.
+        "PAR" => "buckets".to_string(),
         "OBJECTSTORAGE_NAMESPACE" => "objectstorage-namespaces".to_string(),
         // OCI's resource types whose names are not the noun made plural.
         "LOG_CONTENT" => "log-content".to_string(),

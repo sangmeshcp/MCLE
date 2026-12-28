@@ -4,6 +4,7 @@ mod events;
 #[path = "../gen/mod.rs"]
 pub mod gen;
 mod objects;
+mod par;
 mod rules;
 
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
@@ -78,7 +79,18 @@ impl ServiceFacade for ObjectStorage {
                 | "AbortMultipartUpload"
                 | "ListMultipartUploads"
                 | "ListMultipartUploadParts"
+                | "UpdateObjectStorageTier"
+                | "RestoreObjects"
+                | "BatchDeleteObjects"
         );
+        if name.ends_with("NamespaceMetadata") {
+            let v = self.objects.namespace_metadata(ctx, name, &input)?;
+            return Ok(OpOutput::json(v));
+        }
+        if name.ends_with("ViaPar") {
+            return self.via_par(ctx, name, input).await;
+        }
+        let par_op = name.contains("PreauthenticatedRequest");
         if name.contains("WorkRequest") {
             return Ok(OpOutput::json(
                 self.objects.work_request_op(ctx, name, &input)?,
@@ -108,7 +120,15 @@ impl ServiceFacade for ObjectStorage {
         );
         let copy = op == gen::op::COPY_OBJECT;
         let head = op == gen::op::HEAD_BUCKET;
-        if !(object_op || policy_op || bucket_op || rule_op || replication_op || copy || head) {
+        if !(object_op
+            || policy_op
+            || bucket_op
+            || rule_op
+            || replication_op
+            || copy
+            || head
+            || par_op)
+        {
             return self.generic.dispatch(ctx, op, input).await;
         }
         let (found, record, bucket) = self.bucket(ctx, &input, None).await?;
@@ -116,6 +136,9 @@ impl ServiceFacade for ObjectStorage {
             let out = self.objects.serve(ctx, name, &bucket, &input)?;
             self.replicated(ctx, name, &bucket, &input).await?;
             return Ok(out);
+        }
+        if par_op {
+            return self.objects.par_op(ctx, name, &bucket, &input);
         }
         if head {
             let etag = record["etag"].as_str().unwrap_or_default();
@@ -219,6 +242,9 @@ impl ServiceFacade for ObjectStorage {
                 return Err(invalid("MCLE does not support renaming a bucket."));
             }
             supported_options(&input.body)?;
+            if input.body["storageTier"].is_string() {
+                return Err(invalid("A bucket's storageTier cannot be changed."));
+            }
             if input.body["versioning"] == "Enabled"
                 && !self.objects.rules(&ctx.sandbox, &bucket).is_empty()
             {
@@ -289,8 +315,30 @@ impl ObjectStorage {
                 .unwrap_or_default()
                 .to_string(),
             events: record["objectEventsEnabled"] == true,
+            tier: record["storageTier"]
+                .as_str()
+                .unwrap_or("Standard")
+                .to_string(),
         };
         Ok((found, record, bucket))
+    }
+
+    /// An object operation made with a pre-authenticated request's URL instead of a signature.
+    async fn via_par(
+        &self,
+        ctx: &RequestContext,
+        name: &str,
+        mut input: OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let (_, _, bucket) = self.bucket(ctx, &input, None).await?;
+        // `…/o/` with no object name is the listing.
+        let listing =
+            name == "GetObjectViaPar" && input.param("objectName").unwrap_or_default().is_empty();
+        let name = if listing { "ListObjectsViaPar" } else { name };
+        let op = self.objects.check_par(ctx, name, &bucket, &mut input)?;
+        let out = self.objects.serve(ctx, op, &bucket, &input)?;
+        self.replicated(ctx, op, &bucket, &input).await?;
+        Ok(out)
     }
 
     /// Copies the state of `name` to the bucket's replication destination, if it has one.
@@ -351,16 +399,21 @@ fn valid_name(name: &str) -> Result<(), CloudError> {
     })
 }
 
-/// Refuses settings that would change how objects are read, which MCLE does not do.
+/// Refuses settings MCLE does not carry out.
 fn supported_options(body: &Value) -> Result<(), CloudError> {
     for (field, only) in [
         ("publicAccessType", "NoPublicAccess"),
-        ("storageTier", "Standard"),
         ("autoTiering", "Disabled"),
     ] {
         if body[field].as_str().is_some_and(|v| v != only) {
             return Err(invalid(format!("MCLE supports only {field} {only}.")));
         }
+    }
+    if body["storageTier"]
+        .as_str()
+        .is_some_and(|t| !matches!(t, "Standard" | "Archive"))
+    {
+        return Err(invalid("A bucket's storageTier is Standard or Archive."));
     }
     Ok(())
 }

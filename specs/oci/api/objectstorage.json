@@ -166,6 +166,61 @@
       "get": {
         "operationId": "ListWorkRequestLogs"
       }
+    },
+    "/n/{namespaceName}/b/{bucketName}/p": {
+      "post": {
+        "operationId": "CreatePreauthenticatedRequest"
+      },
+      "get": {
+        "operationId": "ListPreauthenticatedRequests"
+      }
+    },
+    "/n/{namespaceName}/b/{bucketName}/p/{parId}": {
+      "get": {
+        "operationId": "GetPreauthenticatedRequest"
+      },
+      "delete": {
+        "operationId": "DeletePreauthenticatedRequest"
+      }
+    },
+    "/p/{parToken}/n/{namespaceName}/b/{bucketName}/o/{objectName+}": {
+      "get": {
+        "operationId": "GetObjectViaPar"
+      },
+      "head": {
+        "operationId": "HeadObjectViaPar"
+      },
+      "put": {
+        "operationId": "PutObjectViaPar"
+      }
+    },
+    "/p/{parToken}/n/{namespaceName}/b/{bucketName}/o": {
+      "get": {
+        "operationId": "ListObjectsViaPar"
+      }
+    },
+    "/n/{namespaceName}/b/{bucketName}/actions/updateObjectStorageTier": {
+      "post": {
+        "operationId": "UpdateObjectStorageTier"
+      }
+    },
+    "/n/{namespaceName}/b/{bucketName}/actions/restoreObjects": {
+      "post": {
+        "operationId": "RestoreObjects"
+      }
+    },
+    "/n/{namespaceName}/b/{bucketName}/actions/batchDeleteObjects": {
+      "post": {
+        "operationId": "BatchDeleteObjects"
+      }
+    },
+    "/n/{namespaceName}": {
+      "get": {
+        "operationId": "GetNamespaceMetadata"
+      },
+      "put": {
+        "operationId": "UpdateNamespaceMetadata"
+      }
     }
   }
 }

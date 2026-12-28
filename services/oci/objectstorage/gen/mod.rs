@@ -18,49 +18,68 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
 pub mod op {
     use mcle_sdk::OpId;
     pub const ABORT_MULTIPART_UPLOAD: OpId = OpId(0);
-    pub const COMMIT_MULTIPART_UPLOAD: OpId = OpId(1);
-    pub const COPY_OBJECT: OpId = OpId(2);
-    pub const CREATE_BUCKET: OpId = OpId(3);
-    pub const CREATE_MULTIPART_UPLOAD: OpId = OpId(4);
-    pub const CREATE_REPLICATION_POLICY: OpId = OpId(5);
-    pub const CREATE_RETENTION_RULE: OpId = OpId(6);
-    pub const DELETE_BUCKET: OpId = OpId(7);
-    pub const DELETE_OBJECT: OpId = OpId(8);
-    pub const DELETE_OBJECT_LIFECYCLE_POLICY: OpId = OpId(9);
-    pub const DELETE_REPLICATION_POLICY: OpId = OpId(10);
-    pub const DELETE_RETENTION_RULE: OpId = OpId(11);
-    pub const GET_BUCKET: OpId = OpId(12);
-    pub const GET_NAMESPACE: OpId = OpId(13);
-    pub const GET_OBJECT: OpId = OpId(14);
-    pub const GET_OBJECT_LIFECYCLE_POLICY: OpId = OpId(15);
-    pub const GET_REPLICATION_POLICY: OpId = OpId(16);
-    pub const GET_RETENTION_RULE: OpId = OpId(17);
-    pub const GET_WORK_REQUEST: OpId = OpId(18);
-    pub const HEAD_BUCKET: OpId = OpId(19);
-    pub const HEAD_OBJECT: OpId = OpId(20);
-    pub const LIST_BUCKETS: OpId = OpId(21);
-    pub const LIST_MULTIPART_UPLOAD_PARTS: OpId = OpId(22);
-    pub const LIST_MULTIPART_UPLOADS: OpId = OpId(23);
-    pub const LIST_OBJECT_VERSIONS: OpId = OpId(24);
-    pub const LIST_OBJECTS: OpId = OpId(25);
-    pub const LIST_REPLICATION_POLICIES: OpId = OpId(26);
-    pub const LIST_REPLICATION_SOURCES: OpId = OpId(27);
-    pub const LIST_RETENTION_RULES: OpId = OpId(28);
-    pub const LIST_WORK_REQUEST_ERRORS: OpId = OpId(29);
-    pub const LIST_WORK_REQUEST_LOGS: OpId = OpId(30);
-    pub const LIST_WORK_REQUESTS: OpId = OpId(31);
-    pub const MAKE_BUCKET_WRITABLE: OpId = OpId(32);
-    pub const PUT_OBJECT: OpId = OpId(33);
-    pub const PUT_OBJECT_LIFECYCLE_POLICY: OpId = OpId(34);
-    pub const RENAME_OBJECT: OpId = OpId(35);
-    pub const UPDATE_BUCKET: OpId = OpId(36);
-    pub const UPDATE_RETENTION_RULE: OpId = OpId(37);
-    pub const UPLOAD_PART: OpId = OpId(38);
+    pub const BATCH_DELETE_OBJECTS: OpId = OpId(1);
+    pub const COMMIT_MULTIPART_UPLOAD: OpId = OpId(2);
+    pub const COPY_OBJECT: OpId = OpId(3);
+    pub const CREATE_BUCKET: OpId = OpId(4);
+    pub const CREATE_MULTIPART_UPLOAD: OpId = OpId(5);
+    pub const CREATE_PREAUTHENTICATED_REQUEST: OpId = OpId(6);
+    pub const CREATE_REPLICATION_POLICY: OpId = OpId(7);
+    pub const CREATE_RETENTION_RULE: OpId = OpId(8);
+    pub const DELETE_BUCKET: OpId = OpId(9);
+    pub const DELETE_OBJECT: OpId = OpId(10);
+    pub const DELETE_OBJECT_LIFECYCLE_POLICY: OpId = OpId(11);
+    pub const DELETE_PREAUTHENTICATED_REQUEST: OpId = OpId(12);
+    pub const DELETE_REPLICATION_POLICY: OpId = OpId(13);
+    pub const DELETE_RETENTION_RULE: OpId = OpId(14);
+    pub const GET_BUCKET: OpId = OpId(15);
+    pub const GET_NAMESPACE: OpId = OpId(16);
+    pub const GET_NAMESPACE_METADATA: OpId = OpId(17);
+    pub const GET_OBJECT: OpId = OpId(18);
+    pub const GET_OBJECT_LIFECYCLE_POLICY: OpId = OpId(19);
+    pub const GET_OBJECT_VIA_PAR: OpId = OpId(20);
+    pub const GET_PREAUTHENTICATED_REQUEST: OpId = OpId(21);
+    pub const GET_REPLICATION_POLICY: OpId = OpId(22);
+    pub const GET_RETENTION_RULE: OpId = OpId(23);
+    pub const GET_WORK_REQUEST: OpId = OpId(24);
+    pub const HEAD_BUCKET: OpId = OpId(25);
+    pub const HEAD_OBJECT: OpId = OpId(26);
+    pub const HEAD_OBJECT_VIA_PAR: OpId = OpId(27);
+    pub const LIST_BUCKETS: OpId = OpId(28);
+    pub const LIST_MULTIPART_UPLOAD_PARTS: OpId = OpId(29);
+    pub const LIST_MULTIPART_UPLOADS: OpId = OpId(30);
+    pub const LIST_OBJECT_VERSIONS: OpId = OpId(31);
+    pub const LIST_OBJECTS: OpId = OpId(32);
+    pub const LIST_OBJECTS_VIA_PAR: OpId = OpId(33);
+    pub const LIST_PREAUTHENTICATED_REQUESTS: OpId = OpId(34);
+    pub const LIST_REPLICATION_POLICIES: OpId = OpId(35);
+    pub const LIST_REPLICATION_SOURCES: OpId = OpId(36);
+    pub const LIST_RETENTION_RULES: OpId = OpId(37);
+    pub const LIST_WORK_REQUEST_ERRORS: OpId = OpId(38);
+    pub const LIST_WORK_REQUEST_LOGS: OpId = OpId(39);
+    pub const LIST_WORK_REQUESTS: OpId = OpId(40);
+    pub const MAKE_BUCKET_WRITABLE: OpId = OpId(41);
+    pub const PUT_OBJECT: OpId = OpId(42);
+    pub const PUT_OBJECT_LIFECYCLE_POLICY: OpId = OpId(43);
+    pub const PUT_OBJECT_VIA_PAR: OpId = OpId(44);
+    pub const RENAME_OBJECT: OpId = OpId(45);
+    pub const RESTORE_OBJECTS: OpId = OpId(46);
+    pub const UPDATE_BUCKET: OpId = OpId(47);
+    pub const UPDATE_NAMESPACE_METADATA: OpId = OpId(48);
+    pub const UPDATE_OBJECT_STORAGE_TIER: OpId = OpId(49);
+    pub const UPDATE_RETENTION_RULE: OpId = OpId(50);
+    pub const UPLOAD_PART: OpId = OpId(51);
 }
 
+const PERMISSIONS_0: &[Permission] = &[Permission {
+    action: IamAction("OBJECT_DELETE"),
+    resource: "{namespaceName}/{bucketName}/{objects[].objectName}",
+    check: Check::Always,
+    context: &[],
+}];
 const TEMPLATE_3CA8716850D46620: &str =
     "{destinationNamespace}/{destinationBucket}/{destinationObjectName}";
-const PERMISSIONS_0: &[Permission] = &[
+const PERMISSIONS_1: &[Permission] = &[
     Permission {
         action: IamAction("OBJECT_READ"),
         resource: "{namespaceName}/{bucketName}/{sourceObjectName}",
@@ -74,7 +93,7 @@ const PERMISSIONS_0: &[Permission] = &[
         context: &[],
     },
 ];
-const PERMISSIONS_1: &[Permission] = &[
+const PERMISSIONS_2: &[Permission] = &[
     Permission {
         action: IamAction("BUCKET_UPDATE"),
         resource: "{namespaceName}/{bucketName}",
@@ -94,7 +113,7 @@ const PERMISSIONS_1: &[Permission] = &[
         context: &[],
     },
 ];
-const PERMISSIONS_2: &[Permission] = &[
+const PERMISSIONS_3: &[Permission] = &[
     Permission {
         action: IamAction("BUCKET_UPDATE"),
         resource: "{namespaceName}/{bucketName}",
@@ -108,7 +127,7 @@ const PERMISSIONS_2: &[Permission] = &[
         context: &[],
     },
 ];
-pub static OPS: [OpMeta; 39] = [
+pub static OPS: [OpMeta; 52] = [
     OpMeta {
         name: "AbortMultipartUpload",
         iam_action: IamAction("OBJECT_DELETE"),
@@ -120,6 +139,18 @@ pub static OPS: [OpMeta; 39] = [
         plane: Plane::Data,
         crud: None,
         permissions: &[],
+    },
+    OpMeta {
+        name: "BatchDeleteObjects",
+        iam_action: IamAction("OBJECT_DELETE"),
+        resource: ResourceExtractor::Template("{namespaceName}/{bucketName}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Data,
+        crud: None,
+        permissions: PERMISSIONS_0,
     },
     OpMeta {
         name: "CommitMultipartUpload",
@@ -143,7 +174,7 @@ pub static OPS: [OpMeta; 39] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
-        permissions: PERMISSIONS_0,
+        permissions: PERMISSIONS_1,
     },
     OpMeta {
         name: "CreateBucket",
@@ -173,6 +204,18 @@ pub static OPS: [OpMeta; 39] = [
         permissions: &[],
     },
     OpMeta {
+        name: "CreatePreauthenticatedRequest",
+        iam_action: IamAction("PAR_MANAGE"),
+        resource: ResourceExtractor::Template("{namespaceName}/{bucketName}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "CreateReplicationPolicy",
         iam_action: IamAction("BUCKET_UPDATE"),
         resource: ResourceExtractor::Template("{namespaceName}/{bucketName}"),
@@ -194,7 +237,7 @@ pub static OPS: [OpMeta; 39] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
-        permissions: PERMISSIONS_1,
+        permissions: PERMISSIONS_2,
     },
     OpMeta {
         name: "DeleteBucket",
@@ -236,6 +279,18 @@ pub static OPS: [OpMeta; 39] = [
         permissions: &[],
     },
     OpMeta {
+        name: "DeletePreauthenticatedRequest",
+        iam_action: IamAction("PAR_MANAGE"),
+        resource: ResourceExtractor::Template("{namespaceName}/{bucketName}/{parId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "DeleteReplicationPolicy",
         iam_action: IamAction("BUCKET_UPDATE"),
         resource: ResourceExtractor::Template("{namespaceName}/{bucketName}/{replicationId}"),
@@ -257,7 +312,7 @@ pub static OPS: [OpMeta; 39] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
-        permissions: PERMISSIONS_2,
+        permissions: PERMISSIONS_3,
     },
     OpMeta {
         name: "GetBucket",
@@ -287,6 +342,18 @@ pub static OPS: [OpMeta; 39] = [
         permissions: &[],
     },
     OpMeta {
+        name: "GetNamespaceMetadata",
+        iam_action: IamAction("OBJECTSTORAGE_NAMESPACE_READ"),
+        resource: ResourceExtractor::PathParam("namespaceName"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "GetObject",
         iam_action: IamAction("OBJECT_READ"),
         resource: ResourceExtractor::Template("{namespaceName}/{bucketName}/{objectName}"),
@@ -302,6 +369,32 @@ pub static OPS: [OpMeta; 39] = [
         name: "GetObjectLifecyclePolicy",
         iam_action: IamAction("BUCKET_READ"),
         resource: ResourceExtractor::Template("{namespaceName}/{bucketName}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "GetObjectViaPar",
+        iam_action: IamAction("none:pre-authenticated"),
+        resource: ResourceExtractor::Template(
+            "{parToken}/{namespaceName}/{bucketName}/{objectName}",
+        ),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Data,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "GetPreauthenticatedRequest",
+        iam_action: IamAction("PAR_MANAGE"),
+        resource: ResourceExtractor::Template("{namespaceName}/{bucketName}/{parId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -371,6 +464,20 @@ pub static OPS: [OpMeta; 39] = [
         permissions: &[],
     },
     OpMeta {
+        name: "HeadObjectViaPar",
+        iam_action: IamAction("none:pre-authenticated"),
+        resource: ResourceExtractor::Template(
+            "{parToken}/{namespaceName}/{bucketName}/{objectName}",
+        ),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Data,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "ListBuckets",
         iam_action: IamAction("BUCKET_INSPECT"),
         resource: ResourceExtractor::Scope,
@@ -430,6 +537,30 @@ pub static OPS: [OpMeta; 39] = [
         emits: &[],
         idempotency: Idempotency::Natural,
         plane: Plane::Data,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "ListObjectsViaPar",
+        iam_action: IamAction("none:pre-authenticated"),
+        resource: ResourceExtractor::Template("{parToken}/{namespaceName}/{bucketName}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Data,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "ListPreauthenticatedRequests",
+        iam_action: IamAction("PAR_MANAGE"),
+        resource: ResourceExtractor::Template("{namespaceName}/{bucketName}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
         crud: None,
         permissions: &[],
     },
@@ -542,8 +673,34 @@ pub static OPS: [OpMeta; 39] = [
         permissions: &[],
     },
     OpMeta {
+        name: "PutObjectViaPar",
+        iam_action: IamAction("none:pre-authenticated"),
+        resource: ResourceExtractor::Template(
+            "{parToken}/{namespaceName}/{bucketName}/{objectName}",
+        ),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Data,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "RenameObject",
         iam_action: IamAction("OBJECT_OVERWRITE"),
+        resource: ResourceExtractor::Template("{namespaceName}/{bucketName}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Data,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "RestoreObjects",
+        iam_action: IamAction("OBJECT_RESTORE"),
         resource: ResourceExtractor::Template("{namespaceName}/{bucketName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -569,6 +726,30 @@ pub static OPS: [OpMeta; 39] = [
         permissions: &[],
     },
     OpMeta {
+        name: "UpdateNamespaceMetadata",
+        iam_action: IamAction("OBJECTSTORAGE_NAMESPACE_UPDATE"),
+        resource: ResourceExtractor::PathParam("namespaceName"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "UpdateObjectStorageTier",
+        iam_action: IamAction("OBJECT_UPDATE_TIER"),
+        resource: ResourceExtractor::Template("{namespaceName}/{bucketName}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Data,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "UpdateRetentionRule",
         iam_action: IamAction("BUCKET_UPDATE"),
         resource: ResourceExtractor::Template("{namespaceName}/{bucketName}/{retentionRuleId}"),
@@ -578,7 +759,7 @@ pub static OPS: [OpMeta; 39] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
-        permissions: PERMISSIONS_1,
+        permissions: PERMISSIONS_2,
     },
     OpMeta {
         name: "UploadPart",
@@ -609,7 +790,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(1),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/n/{namespaceName}/b/{bucketName}/u/{objectName+}",
+                path: "/n/{namespaceName}/b/{bucketName}/actions/batchDeleteObjects",
                 query: &[],
             },
         },
@@ -617,7 +798,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(2),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/n/{namespaceName}/b/{bucketName}/actions/copyObject",
+                path: "/n/{namespaceName}/b/{bucketName}/u/{objectName+}",
                 query: &[],
             },
         },
@@ -625,7 +806,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(3),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/n/{namespaceName}/b/",
+                path: "/n/{namespaceName}/b/{bucketName}/actions/copyObject",
                 query: &[],
             },
         },
@@ -633,7 +814,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(4),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/n/{namespaceName}/b/{bucketName}/u",
+                path: "/n/{namespaceName}/b/",
                 query: &[],
             },
         },
@@ -641,7 +822,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(5),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/n/{namespaceName}/b/{bucketName}/replicationPolicies",
+                path: "/n/{namespaceName}/b/{bucketName}/u",
                 query: &[],
             },
         },
@@ -649,23 +830,23 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(6),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/n/{namespaceName}/b/{bucketName}/retentionRules",
+                path: "/n/{namespaceName}/b/{bucketName}/p",
                 query: &[],
             },
         },
         Route {
             op: OpId(7),
             matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/n/{namespaceName}/b/{bucketName}/",
+                method: "POST",
+                path: "/n/{namespaceName}/b/{bucketName}/replicationPolicies",
                 query: &[],
             },
         },
         Route {
             op: OpId(8),
             matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/n/{namespaceName}/b/{bucketName}/o/{objectName+}",
+                method: "POST",
+                path: "/n/{namespaceName}/b/{bucketName}/retentionRules",
                 query: &[],
             },
         },
@@ -673,7 +854,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(9),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
-                path: "/n/{namespaceName}/b/{bucketName}/l",
+                path: "/n/{namespaceName}/b/{bucketName}/",
                 query: &[],
             },
         },
@@ -681,7 +862,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(10),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
-                path: "/n/{namespaceName}/b/{bucketName}/replicationPolicies/{replicationId}",
+                path: "/n/{namespaceName}/b/{bucketName}/o/{objectName+}",
                 query: &[],
             },
         },
@@ -689,31 +870,31 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(11),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
-                path: "/n/{namespaceName}/b/{bucketName}/retentionRules/{retentionRuleId}",
+                path: "/n/{namespaceName}/b/{bucketName}/l",
                 query: &[],
             },
         },
         Route {
             op: OpId(12),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/n/{namespaceName}/b/{bucketName}/",
+                method: "DELETE",
+                path: "/n/{namespaceName}/b/{bucketName}/p/{parId}",
                 query: &[],
             },
         },
         Route {
             op: OpId(13),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/n/",
+                method: "DELETE",
+                path: "/n/{namespaceName}/b/{bucketName}/replicationPolicies/{replicationId}",
                 query: &[],
             },
         },
         Route {
             op: OpId(14),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/n/{namespaceName}/b/{bucketName}/o/{objectName+}",
+                method: "DELETE",
+                path: "/n/{namespaceName}/b/{bucketName}/retentionRules/{retentionRuleId}",
                 query: &[],
             },
         },
@@ -721,7 +902,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(15),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/n/{namespaceName}/b/{bucketName}/l",
+                path: "/n/{namespaceName}/b/{bucketName}/",
                 query: &[],
             },
         },
@@ -729,7 +910,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(16),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/n/{namespaceName}/b/{bucketName}/replicationPolicies/{replicationId}",
+                path: "/n/",
                 query: &[],
             },
         },
@@ -737,7 +918,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(17),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/n/{namespaceName}/b/{bucketName}/retentionRules/{retentionRuleId}",
+                path: "/n/{namespaceName}",
                 query: &[],
             },
         },
@@ -745,23 +926,23 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(18),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/workRequests/{workRequestId}",
+                path: "/n/{namespaceName}/b/{bucketName}/o/{objectName+}",
                 query: &[],
             },
         },
         Route {
             op: OpId(19),
             matcher: RouteMatch::Rest {
-                method: "HEAD",
-                path: "/n/{namespaceName}/b/{bucketName}",
+                method: "GET",
+                path: "/n/{namespaceName}/b/{bucketName}/l",
                 query: &[],
             },
         },
         Route {
             op: OpId(20),
             matcher: RouteMatch::Rest {
-                method: "HEAD",
-                path: "/n/{namespaceName}/b/{bucketName}/o/{objectName+}",
+                method: "GET",
+                path: "/p/{parToken}/n/{namespaceName}/b/{bucketName}/o/{objectName+}",
                 query: &[],
             },
         },
@@ -769,7 +950,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(21),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/n/{namespaceName}/b/",
+                path: "/n/{namespaceName}/b/{bucketName}/p/{parId}",
                 query: &[],
             },
         },
@@ -777,7 +958,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(22),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/n/{namespaceName}/b/{bucketName}/u/{objectName+}",
+                path: "/n/{namespaceName}/b/{bucketName}/replicationPolicies/{replicationId}",
                 query: &[],
             },
         },
@@ -785,7 +966,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(23),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/n/{namespaceName}/b/{bucketName}/u",
+                path: "/n/{namespaceName}/b/{bucketName}/retentionRules/{retentionRuleId}",
                 query: &[],
             },
         },
@@ -793,31 +974,31 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(24),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/n/{namespaceName}/b/{bucketName}/objectversions",
+                path: "/workRequests/{workRequestId}",
                 query: &[],
             },
         },
         Route {
             op: OpId(25),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/n/{namespaceName}/b/{bucketName}/o",
+                method: "HEAD",
+                path: "/n/{namespaceName}/b/{bucketName}",
                 query: &[],
             },
         },
         Route {
             op: OpId(26),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/n/{namespaceName}/b/{bucketName}/replicationPolicies",
+                method: "HEAD",
+                path: "/n/{namespaceName}/b/{bucketName}/o/{objectName+}",
                 query: &[],
             },
         },
         Route {
             op: OpId(27),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/n/{namespaceName}/b/{bucketName}/replicationSources",
+                method: "HEAD",
+                path: "/p/{parToken}/n/{namespaceName}/b/{bucketName}/o/{objectName+}",
                 query: &[],
             },
         },
@@ -825,7 +1006,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(28),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/n/{namespaceName}/b/{bucketName}/retentionRules",
+                path: "/n/{namespaceName}/b/",
                 query: &[],
             },
         },
@@ -833,7 +1014,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(29),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/workRequests/{workRequestId}/errors",
+                path: "/n/{namespaceName}/b/{bucketName}/u/{objectName+}",
                 query: &[],
             },
         },
@@ -841,7 +1022,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(30),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/workRequests/{workRequestId}/logs",
+                path: "/n/{namespaceName}/b/{bucketName}/u",
                 query: &[],
             },
         },
@@ -849,12 +1030,84 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(31),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/workRequests",
+                path: "/n/{namespaceName}/b/{bucketName}/objectversions",
                 query: &[],
             },
         },
         Route {
             op: OpId(32),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/n/{namespaceName}/b/{bucketName}/o",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(33),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/p/{parToken}/n/{namespaceName}/b/{bucketName}/o",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(34),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/n/{namespaceName}/b/{bucketName}/p",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(35),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/n/{namespaceName}/b/{bucketName}/replicationPolicies",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(36),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/n/{namespaceName}/b/{bucketName}/replicationSources",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(37),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/n/{namespaceName}/b/{bucketName}/retentionRules",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(38),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/workRequests/{workRequestId}/errors",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(39),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/workRequests/{workRequestId}/logs",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(40),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/workRequests",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(41),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/n/{namespaceName}/b/{bucketName}/actions/makeBucketWritable",
@@ -862,7 +1115,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(33),
+            op: OpId(42),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/n/{namespaceName}/b/{bucketName}/o/{objectName+}",
@@ -870,7 +1123,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(34),
+            op: OpId(43),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/n/{namespaceName}/b/{bucketName}/l",
@@ -878,7 +1131,15 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(35),
+            op: OpId(44),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/p/{parToken}/n/{namespaceName}/b/{bucketName}/o/{objectName+}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(45),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/n/{namespaceName}/b/{bucketName}/actions/renameObject",
@@ -886,7 +1147,15 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(36),
+            op: OpId(46),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/n/{namespaceName}/b/{bucketName}/actions/restoreObjects",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(47),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/n/{namespaceName}/b/{bucketName}/",
@@ -894,7 +1163,23 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(37),
+            op: OpId(48),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/n/{namespaceName}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(49),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/n/{namespaceName}/b/{bucketName}/actions/updateObjectStorageTier",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(50),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/n/{namespaceName}/b/{bucketName}/retentionRules/{retentionRuleId}",
@@ -902,7 +1187,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(38),
+            op: OpId(51),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/n/{namespaceName}/b/{bucketName}/u/{objectName+}",

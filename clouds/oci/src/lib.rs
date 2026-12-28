@@ -8,7 +8,8 @@ use mcle_sdk::io::RequestHead;
 use mcle_sdk::traits::DetectionRule;
 use mcle_sdk::{
     CloudAdapter, CloudError, CloudId, CrudRecord, CrudResource, CrudShaper, CrudTarget, CrudVerb,
-    Host, LroOperation, LroRenderer, LroState, OpInput, OpOutput, Principal, RequestContext, Scope,
+    Host, LroOperation, LroRenderer, LroState, OpInput, OpOutput, Principal, RequestContext,
+    SandboxId, Scope,
 };
 use serde_json::{json, Map, Value};
 use std::sync::Arc;
@@ -44,6 +45,7 @@ static RULES: &[DetectionRule] = &[
     DetectionRule::AuthPrefix("Signature "),
     DetectionRule::Header("opc-client-info"),
     DetectionRule::PathPrefix("/n/"),
+    DetectionRule::PathPrefix("/p/mclepar-"),
     DetectionRule::PathPrefix("/20160918/"),
     DetectionRule::PathPrefix("/20231130/actions/"),
     DetectionRule::PathPrefix("/opc/"),
@@ -114,6 +116,10 @@ impl CloudAdapter for OciAdapter {
         serde_json::from_slice(raw).map_err(|e| {
             CloudError::invalid(format!("Malformed JSON: {e}")).with_code("InvalidParameter")
         })
+    }
+
+    fn sandbox_hint(&self, head: &RequestHead, _body: &Value) -> Option<SandboxId> {
+        par_sandbox(&head.path)
     }
 
     fn principal(&self, head: &RequestHead) -> Principal {
@@ -406,8 +412,23 @@ impl CrudShaper for OciShaper {
 /// Object Storage object and multipart-part paths, whose bodies are object data, not JSON.
 /// Object bytes: any body under `/o/`, and upload parts (`PUT /u/{object}`). Other multipart
 /// upload requests carry JSON.
+/// The sandbox a pre-authenticated request's URL (`/p/mclepar-<sandbox hex>-<secret>/…`)
+/// was made in.
+fn par_sandbox(path: &str) -> Option<SandboxId> {
+    let token = path.strip_prefix("/p/mclepar-")?.split('/').next()?;
+    let hex = token.split('-').next()?;
+    let bytes = (0..hex.len() / 2)
+        .map(|i| u8::from_str_radix(hex.get(2 * i..2 * i + 2)?, 16).ok())
+        .collect::<Option<Vec<u8>>>()?;
+    String::from_utf8(bytes).ok().map(SandboxId)
+}
+
 fn is_object_data(method: &str, path: &str) -> bool {
-    let mut segs = path.trim_start_matches('/').split('/');
+    let mut segs = path.trim_start_matches('/').split('/').peekable();
+    // A pre-authenticated request's URL has the object's path after its token.
+    if segs.next_if_eq(&"p").is_some() {
+        segs.next();
+    }
     if segs.next() != Some("n") || segs.nth(1) != Some("b") {
         return false;
     }
