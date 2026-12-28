@@ -3307,6 +3307,8 @@ dependencies = [
  "mcle-sdk",
  "mcle-testkit",
  "p256",
+ "rcgen",
+ "ring",
  "rsa",
  "serde",
  "serde_json",

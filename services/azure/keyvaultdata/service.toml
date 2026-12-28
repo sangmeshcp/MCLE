@@ -79,10 +79,12 @@ level = "L2"
 [ops.BackupSecret]
 iam_action = "Microsoft.KeyVault/vaults/secrets/backup/action"
 custom = true
+level = "L2"
 
 [ops.RestoreSecret]
 iam_action = "Microsoft.KeyVault/vaults/secrets/restore/action"
 custom = true
+level = "L2"
 
 [ops.CreateKey]
 iam_action = "Microsoft.KeyVault/vaults/keys/create/action"
@@ -127,10 +129,12 @@ level = "L2"
 [ops.BackupKey]
 iam_action = "Microsoft.KeyVault/vaults/keys/backup/action"
 custom = true
+level = "L2"
 
 [ops.RestoreKey]
 iam_action = "Microsoft.KeyVault/vaults/keys/restore/action"
 custom = true
+level = "L2"
 
 [ops.encrypt]
 iam_action = "Microsoft.KeyVault/vaults/keys/encrypt/action"
@@ -222,10 +226,12 @@ level = "L2"
 [ops.GetCertificates]
 iam_action = "Microsoft.KeyVault/vaults/certificates/read"
 custom = true
+level = "L2"
 
 [ops.DeleteCertificate]
 iam_action = "Microsoft.KeyVault/vaults/certificates/delete"
 custom = true
+level = "L2"
 
 [ops.SetCertificateContacts]
 level = "L2"
@@ -245,87 +251,120 @@ custom = true
 [ops.GetCertificateIssuers]
 iam_action = "Microsoft.KeyVault/vaults/certificatecas/read"
 custom = true
+level = "L2"
 
 [ops.SetCertificateIssuer]
 iam_action = "Microsoft.KeyVault/vaults/certificatecas/write"
 custom = true
+level = "L2"
 
 [ops.UpdateCertificateIssuer]
 iam_action = "Microsoft.KeyVault/vaults/certificatecas/write"
 custom = true
+level = "L2"
 
 [ops.GetCertificateIssuer]
 iam_action = "Microsoft.KeyVault/vaults/certificatecas/read"
 custom = true
+level = "L2"
 
 [ops.DeleteCertificateIssuer]
 iam_action = "Microsoft.KeyVault/vaults/certificatecas/delete"
 custom = true
+level = "L2"
 
 [ops.CreateCertificate]
 iam_action = "Microsoft.KeyVault/vaults/certificates/write"
 custom = true
+level = "L2"
 
 [ops.ImportCertificate]
 iam_action = "Microsoft.KeyVault/vaults/certificates/write"
 custom = true
+level = "L2"
 
 [ops.GetCertificateVersions]
 iam_action = "Microsoft.KeyVault/vaults/certificates/read"
 custom = true
+level = "L2"
 
 [ops.GetCertificatePolicy]
 iam_action = "Microsoft.KeyVault/vaults/certificates/read"
 custom = true
+level = "L2"
 
 [ops.UpdateCertificatePolicy]
 iam_action = "Microsoft.KeyVault/vaults/certificates/write"
 custom = true
+level = "L2"
 
 [ops.UpdateCertificate]
 iam_action = "Microsoft.KeyVault/vaults/certificates/write"
 custom = true
+level = "L2"
+
+[ops.GetCurrentCertificate]
+iam_action = "Microsoft.KeyVault/vaults/certificates/read"
+custom = true
+level = "L2"
+
+[ops.UpdateCurrentCertificate]
+iam_action = "Microsoft.KeyVault/vaults/certificates/write"
+custom = true
+level = "L2"
 
 [ops.GetCertificate]
 iam_action = "Microsoft.KeyVault/vaults/certificates/read"
 custom = true
+level = "L2"
 
 [ops.UpdateCertificateOperation]
 iam_action = "Microsoft.KeyVault/vaults/certificates/write"
 custom = true
+level = "L2"
 
 [ops.GetCertificateOperation]
 iam_action = "Microsoft.KeyVault/vaults/certificates/read"
 custom = true
+level = "L2"
 
 [ops.DeleteCertificateOperation]
 iam_action = "Microsoft.KeyVault/vaults/certificates/delete"
 custom = true
+level = "L2"
 
 [ops.MergeCertificate]
 iam_action = "Microsoft.KeyVault/vaults/certificates/write"
 custom = true
+level = "L2"
 
 [ops.BackupCertificate]
 iam_action = "Microsoft.KeyVault/vaults/certificates/write"
 custom = true
+level = "L2"
 
 [ops.RestoreCertificate]
 iam_action = "Microsoft.KeyVault/vaults/certificates/write"
 custom = true
+level = "L2"
 
 [ops.GetDeletedCertificates]
 iam_action = "Microsoft.KeyVault/vaults/certificates/read"
 custom = true
+level = "L2"
 
 [ops.GetDeletedCertificate]
 iam_action = "Microsoft.KeyVault/vaults/certificates/read"
 custom = true
+level = "L2"
 
 [ops.PurgeDeletedCertificate]
 iam_action = "Microsoft.KeyVault/vaults/certificates/delete"
 custom = true
+level = "L2"
 
 [ops.RecoverDeletedCertificate]
 iam_action = "Microsoft.KeyVault/vaults/certificates/write"
 custom = true
+level = "L2"
+

@@ -145,6 +145,13 @@ pub trait Api: Send + Sync {
     ) -> Result<CertificateListResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn get_current_certificate(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn get_current_key(
         &self,
         ctx: &RequestContext,
@@ -397,6 +404,13 @@ pub trait Api: Send + Sync {
     ) -> Result<CertificatePolicy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn update_current_certificate(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn update_current_key(
         &self,
         ctx: &RequestContext,
@@ -630,6 +644,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::GET_CURRENT_CERTIFICATE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_current_certificate(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::GET_CURRENT_KEY => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -855,6 +876,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: CertificatePolicy = decode(&input.body)?;
             encode(
                 api.update_certificate_policy(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_CURRENT_CERTIFICATE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_current_certificate(ctx, Request { body, raw: input })
                     .await?,
             )
         }
