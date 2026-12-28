@@ -135,8 +135,8 @@ level = "L2"
 custom = true
 level = "L2"
 permissions = [
-  { action = "BUCKET_UPDATE" },
-  { action = "RETENTION_RULE_MANAGE" },
+  { action = "BUCKET_UPDATE", resource = "{namespaceName}/{bucketName}" },
+  { action = "RETENTION_RULE_MANAGE", resource = "{namespaceName}/{bucketName}" },
   { action = "RETENTION_RULE_LOCK", resource = "{timeRuleLocked}", check = "if-sent" },
 ]
 
@@ -144,8 +144,8 @@ permissions = [
 custom = true
 level = "L2"
 permissions = [
-  { action = "BUCKET_UPDATE" },
-  { action = "RETENTION_RULE_MANAGE" },
+  { action = "BUCKET_UPDATE", resource = "{namespaceName}/{bucketName}" },
+  { action = "RETENTION_RULE_MANAGE", resource = "{namespaceName}/{bucketName}" },
   { action = "RETENTION_RULE_LOCK", resource = "{timeRuleLocked}", check = "if-sent" },
 ]
 
@@ -153,8 +153,8 @@ permissions = [
 custom = true
 level = "L2"
 permissions = [
-  { action = "BUCKET_UPDATE" },
-  { action = "RETENTION_RULE_MANAGE" },
+  { action = "BUCKET_UPDATE", resource = "{namespaceName}/{bucketName}" },
+  { action = "RETENTION_RULE_MANAGE", resource = "{namespaceName}/{bucketName}" },
 ]
 
 [ops.GetRetentionRule]

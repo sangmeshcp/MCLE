@@ -77,13 +77,13 @@ const PERMISSIONS_0: &[Permission] = &[
 const PERMISSIONS_1: &[Permission] = &[
     Permission {
         action: IamAction("BUCKET_UPDATE"),
-        resource: "*",
+        resource: "{namespaceName}/{bucketName}",
         check: Check::Always,
         context: &[],
     },
     Permission {
         action: IamAction("RETENTION_RULE_MANAGE"),
-        resource: "*",
+        resource: "{namespaceName}/{bucketName}",
         check: Check::Always,
         context: &[],
     },
@@ -97,13 +97,13 @@ const PERMISSIONS_1: &[Permission] = &[
 const PERMISSIONS_2: &[Permission] = &[
     Permission {
         action: IamAction("BUCKET_UPDATE"),
-        resource: "*",
+        resource: "{namespaceName}/{bucketName}",
         check: Check::Always,
         context: &[],
     },
     Permission {
         action: IamAction("RETENTION_RULE_MANAGE"),
-        resource: "*",
+        resource: "{namespaceName}/{bucketName}",
         check: Check::Always,
         context: &[],
     },
