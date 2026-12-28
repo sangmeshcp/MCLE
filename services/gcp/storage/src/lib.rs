@@ -105,7 +105,7 @@ impl Storage {
             "generation".into(),
             json!((self.host.clock.now().unix_timestamp_nanos() / 1000).to_string()),
         );
-        if input.query("enableObjectRetention") == Some("true") {
+        if crate::flag(input, "enableObjectRetention") {
             b.insert("objectRetention".into(), json!({"mode": "Enabled"}));
         }
         if let Some(policy) = b.get_mut("retentionPolicy").filter(|p| p.is_object()) {
@@ -338,7 +338,7 @@ impl Storage {
                 json!({"kind": "storage#anywhereCaches"})
             }
             "buckets.insert" => self.insert_bucket(ctx, input)?,
-            "buckets.get" if input.query("softDeleted") == Some("true") => {
+            "buckets.get" if crate::flag(input, "softDeleted") => {
                 let generation = input.query("generation").unwrap_or_default();
                 self.soft_bucket(ctx, &bucket, generation)?.body
             }
@@ -353,7 +353,7 @@ impl Storage {
                 let project = input.query("project").unwrap_or_default();
                 let prefix = format!("projects/{project}/buckets/");
                 let name_prefix = input.query("prefix").unwrap_or_default();
-                let soft = input.query("softDeleted") == Some("true");
+                let soft = crate::flag(input, "softDeleted");
                 let now = self.now();
                 let mut items: Vec<Value> = self
                     .engine
@@ -527,6 +527,13 @@ fn valid_bucket_name(name: &str) -> bool {
         && name.chars().all(ok_char)
         && name.starts_with(|c: char| c.is_ascii_lowercase() || c.is_ascii_digit())
         && name.ends_with(|c: char| c.is_ascii_lowercase() || c.is_ascii_digit())
+}
+
+/// A boolean query parameter; the Python client writes `True`.
+pub(crate) fn flag(input: &OpInput, name: &str) -> bool {
+    input
+        .query(name)
+        .is_some_and(|v| v.eq_ignore_ascii_case("true"))
 }
 
 /// An int64 field, which the API writes as a string.

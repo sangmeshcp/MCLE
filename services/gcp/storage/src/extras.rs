@@ -219,7 +219,7 @@ impl Storage {
             "managedFolders.delete" => {
                 let name = input.param("managedFolder").unwrap_or_default();
                 let record = self.folder(ctx, MANAGED, &bucket, name)?;
-                if input.query("allowNonEmpty") != Some("true")
+                if !crate::flag(input, "allowNonEmpty")
                     && self.occupied(ctx, &bucket, &record.name)?
                 {
                     return Err(conflict("The managed folder is not empty."));
@@ -276,7 +276,7 @@ impl Storage {
                 let name = folder_name(input.body["name"].as_str().unwrap_or_default())?;
                 let parent = name.trim_end_matches('/').rsplit_once('/').map(|p| p.0);
                 if let Some(parent) = parent {
-                    if input.query("recursive") == Some("true") {
+                    if crate::flag(input, "recursive") {
                         self.create_parents(ctx, &bucket, &format!("{parent}/"))?;
                     } else {
                         self.folder(ctx, FOLDER, &bucket, parent)?;
@@ -494,7 +494,7 @@ impl Storage {
             }
             "projects.hmacKeys.get" => find()?.body,
             "projects.hmacKeys.list" => {
-                let deleted = input.query("showDeletedKeys") == Some("true");
+                let deleted = crate::flag(input, "showDeletedKeys");
                 let email = input.query("serviceAccountEmail");
                 let mut all = self.engine.list(sb, HMAC, &parent);
                 all.sort_by(|a, b| a.id.cmp(&b.id));

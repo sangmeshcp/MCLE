@@ -93,7 +93,7 @@ def test_snapshot_and_seek(clients):
         sub.get_snapshot(snapshot=snap)
 
     pub.detach_subscription(request={"subscription": s})
-    with pytest.raises(ex.FailedPrecondition):
+    with pytest.raises(ex.BadRequest):
         sub.pull(subscription=s, max_messages=1, return_immediately=True)
     assert list(pub.list_topic_subscriptions(topic=topic)) == []
 
@@ -123,13 +123,13 @@ def test_schema_validation_on_publish(clients, kind, definition, bad):
     pub.create_topic(request={"name": topic, "schema_settings": {"schema": made.name, "encoding": Encoding.JSON}})
     sub.create_subscription(name=s, topic=topic)
     pub.publish(topic=topic, messages=[{"data": b'{"id": "x"}'}])
-    with pytest.raises(ex.InvalidArgument):
+    with pytest.raises(ex.BadRequest):
         pub.publish(topic=topic, messages=[{"data": bad}])
     got = sub.pull(subscription=s, max_messages=5, return_immediately=True).received_messages
     assert [m.message.attributes["googclient_schemarevisionid"] for m in got] == [made.revision_id]
     schemas.validate_message(request={"parent": P, "name": made.name, "message": b'{"id":"y"}', "encoding": Encoding.JSON})
     schemas.validate_message(request={"parent": P, "schema": {"type_": kind, "definition": definition}, "message": b'{"id":"y"}', "encoding": Encoding.JSON})
-    with pytest.raises(ex.InvalidArgument):
+    with pytest.raises(ex.BadRequest):
         schemas.validate_message(request={"parent": P, "name": made.name, "message": bad, "encoding": Encoding.JSON})
 
 
@@ -147,7 +147,7 @@ def test_schema_revisions(clients):
     assert len(list(schemas.list_schema_revisions(name=name))) == 2
     assert [x.name for x in schemas.list_schemas(parent=P)] == [name]
     schemas.validate_schema(parent=P, schema={"type_": Schema.Type.AVRO, "definition": AVRO})
-    with pytest.raises(ex.InvalidArgument):
+    with pytest.raises(ex.BadRequest):
         schemas.validate_schema(parent=P, schema={"type_": Schema.Type.PROTOCOL_BUFFER, "definition": "message {"})
     schemas.set_iam_policy(
         request={"resource": name, "policy": policy_pb2.Policy(bindings=[policy_pb2.Binding(role="roles/viewer", members=["allUsers"])])}

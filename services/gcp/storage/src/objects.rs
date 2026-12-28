@@ -179,6 +179,13 @@ fn check_expiry(input: &OpInput, now: OffsetDateTime) -> Result<(), CloudError> 
     Ok(())
 }
 
+/// `null`, or a retention with every field cleared.
+fn no_retention(v: &Value) -> bool {
+    v.is_null()
+        || v.as_object()
+            .is_some_and(|o| o.values().all(Value::is_null))
+}
+
 fn query_u64(input: &OpInput, name: &str) -> Result<Option<u64>, CloudError> {
     input
         .query(name)
@@ -696,7 +703,7 @@ impl Objects {
         if from_xml {
             check_expiry(input, self.clock_now())?;
         }
-        if matches!(op, "objects.get" | "objects.list") && input.query("softDeleted") == Some("true")
+        if matches!(op, "objects.get" | "objects.list") && crate::flag(input, "softDeleted")
         {
             return self.soft_read(ctx, b, input);
         }
@@ -729,7 +736,7 @@ impl Objects {
                 let replace = op == "objects.update";
                 let body = &input.body;
                 if let Some(r) = body.get("retention") {
-                    let unlock = input.query("overrideUnlockedRetention") == Some("true");
+                    let unlock = crate::flag(input, "overrideUnlockedRetention");
                     self.check_retention(b, &current.meta["retention"], r, unlock)?;
                 }
                 let released = current.meta["eventBasedHold"] == json!(true)
@@ -739,6 +746,9 @@ impl Objects {
                     .update_meta(&ctx.sandbox, &b.key(), &name, Some(&current.id), |m| {
                         for f in OBJECT_FIELDS {
                             match body.get(f) {
+                                Some(v) if f == "retention" && no_retention(v) => {
+                                    m.as_object_mut().map(|o| o.remove(f));
+                                }
                                 Some(Value::Null) => {
                                     m.as_object_mut().map(|o| o.remove(f));
                                 }
@@ -836,7 +846,7 @@ impl Objects {
                 OffsetDateTime::parse(t, &time::format_description::well_known::Rfc3339).ok()
             })
         };
-        let removing = new.is_null() || new.as_object().is_some_and(Map::is_empty);
+        let removing = no_retention(new);
         let until = parse(new);
         if !removing
             && (!matches!(new["mode"].as_str(), Some("Unlocked" | "Locked"))
