@@ -45,6 +45,33 @@ Defects found, left to the services' owners:
 | Built-in role `Log Analytics Reader` is missing | list role definitions with `$filter=roleName eq 'Log Analytics Reader'` |
 | A managed identity's `principalId` is a version 5 UUID; Azure's are version 4 and the provider checks it | `PUT …/userAssignedIdentities/{name}` |
 
+### Rerun after the fixes
+
+2026-12-28, the same providers, tags and tools, against this wave's integration branch with the
+defects above fixed. Servicebus and Key Vault had no failure and were not rerun.
+
+| Provider | Service | Passed | Failed | Skipped |
+|---|---|---|---|---|
+| google | storage | 9 | 0 | 2 |
+| google | pubsub | 5 | 0 | 0 |
+| google | resourcemanager | 4 | 0 | 3 |
+| azurerm | storage | 9 | 1 | 0 |
+| azurerm | authorization | 6 | 0 | 1 |
+| azurerm | managedidentity | 2 | 1 | 0 |
+
+- Creating a Pub/Sub schema and `EncryptionScopes_Get` were already fixed on the integration
+  branch; a schema id shorter than three characters is refused, as the service does.
+- `authorization` also needed the built-in role `Site Recovery Reader`, added with the two other
+  Site Recovery roles. Its role assignment tests spend minutes in the provider's own consistency
+  waits, so allow the package more than ten minutes (the run used 1500 seconds).
+
+Still failing:
+
+| Defect in MCLE | Test |
+|---|---|
+| A blob upload with `x-ms-encryption-scope` is refused (`UnsupportedHeader`): encryption scopes are records and blobs do not take one | `TestAccDataSourceStorageBlob_basic` |
+| MCLE's fixed tenant id, `00000000-0000-0000-0000-000000000001`, is not a version 4 UUID, which the test asks of `tenant_id` | `TestAccDataSourceAzureRMUserAssignedIdentity_basic` |
+
 ## A service built out of tree
 
 `examples/external-plugin` is its own Cargo workspace. It registers a service by adding it to
