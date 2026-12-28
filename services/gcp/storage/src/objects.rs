@@ -582,6 +582,38 @@ impl Objects {
             .map_err(|_| no_object(&b.name, name))
     }
 
+    /// Adds a line to an object a log sink writes, creating it at the first.
+    pub(crate) fn append_line(
+        &self,
+        ctx: &RequestContext,
+        mut b: Bucket,
+        name: &str,
+        line: &str,
+    ) -> Result<(), CloudError> {
+        static APPEND: std::sync::Mutex<()> = std::sync::Mutex::new(());
+        let _g = APPEND.lock();
+        let mut data = self
+            .engine
+            .get(&ctx.sandbox, &b.key(), name, None)
+            .map(|v| v.data)
+            .unwrap_or_default();
+        data.extend_from_slice(line.as_bytes());
+        data.push(b'\n');
+        // Appending is not a deletion of what was there.
+        b.soft_delete_seconds = 0;
+        b.retention_seconds = None;
+        b.default_event_based_hold = false;
+        let pre = Preconditions {
+            generation: None,
+            not_generation: None,
+            metageneration: None,
+            not_metageneration: None,
+        };
+        let fields = json!({"contentType": "application/json"});
+        self.write(ctx, &b, name, data, &fields, &pre, None)
+            .map(drop)
+    }
+
     /// Stores `data` as a new generation of `name`, after the request's preconditions.
     #[allow(clippy::too_many_arguments)]
     fn write(

@@ -32,11 +32,24 @@ pub struct Storage {
 
 pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
     let _ = adapter;
-    Arc::new(Storage {
+    let facade = Arc::new(Storage {
         engine: CrudEngine::new(host),
         host: host.clone(),
         objects: objects::Objects::new(host),
-    })
+    });
+    // The bus belongs to the host the facade holds, so the facade is held weakly.
+    let handler = Arc::downgrade(&facade);
+    mcle_engine_pubsub::relay::on(host, "storage", "gcp:storage:AppendLog", move |ctx, input| {
+        let Some(storage) = handler.upgrade() else {
+            return Ok(());
+        };
+        let text = |k: &str| input[k].as_str().unwrap_or_default();
+        let bucket = storage.object_bucket(ctx, text("bucket"))?;
+        storage
+            .objects
+            .append_line(ctx, bucket, text("object"), text("line"))
+    });
+    facade
 }
 
 fn error(kind: ErrorKind, msg: impl Into<String>) -> CloudError {

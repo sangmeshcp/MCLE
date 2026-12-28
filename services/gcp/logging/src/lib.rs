@@ -3,7 +3,9 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod config;
 mod entries;
+mod export;
 pub mod filter;
 
 use mcle_cloud_gcp::iam;
@@ -18,7 +20,7 @@ use std::sync::Arc;
 
 const METRIC: &str = "metric";
 
-/// Sinks and log-based metrics are generic CRUD; entries live in the telemetry engine, one
+/// Log-based metrics are generic CRUD, sinks and the other configuration are in `config`; entries live in the telemetry engine, one
 /// group per log and one stream per monitored resource type.
 pub struct Logging {
     generic: GenericCrudFacade,
@@ -71,6 +73,9 @@ impl ServiceFacade for Logging {
         ) {
             return self.entries(ctx, meta.name, &input).map(OpOutput::json);
         }
+        if config::serves(meta.name) {
+            return self.config(ctx, meta.name, &input).map(OpOutput::json);
+        }
         if meta.name.ends_with("IamPolicy") || meta.name.ends_with(".testIamPermissions") {
             let name = iam::resource_name(&input);
             let exists = self
@@ -89,20 +94,6 @@ impl ServiceFacade for Logging {
             if let Some(out) = iam::serve_policy_op(&self.host, ctx, meta.name, &name, &input) {
                 return out;
             }
-        }
-        let needs_destination = meta.name == "projects.sinks.create"
-            || (meta.name == "projects.sinks.update"
-                && mcle_cloud_gcp::query(&input, "updateMask").is_none());
-        if needs_destination
-            && input.body["destination"]
-                .as_str()
-                .is_none_or(|d| d.trim().is_empty())
-        {
-            return Err(CloudError::new(
-                ErrorKind::InvalidArgument,
-                "Sink must have a destination",
-            )
-            .with_code("INVALID_ARGUMENT"));
         }
         self.generic.serve(ctx, meta, input).await
     }
