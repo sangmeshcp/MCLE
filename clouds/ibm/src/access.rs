@@ -55,6 +55,16 @@ fn role_grants(role_crn: &str, action: &str) -> bool {
     }
 }
 
+/// Whether the custom role `role_crn` names lists `action`.
+fn custom_grants(roles: &[Value], role_crn: &str, action: &str) -> bool {
+    roles.iter().any(|r| {
+        r["crn"] == role_crn
+            && r["actions"]
+                .as_array()
+                .is_some_and(|a| a.iter().any(|x| x == action))
+    })
+}
+
 pub struct IbmEvaluator {
     host: Host,
 }
@@ -104,6 +114,7 @@ impl AuthzEvaluator for IbmEvaluator {
             .filter(|m| m["iam_id"] == me)
             .filter_map(|m| m["group_id"].as_str().map(str::to_string))
             .collect();
+        let custom = all(&self.host, &sb, "role");
         let mut matched = Vec::new();
         let mut unjudged = BTreeSet::new();
         for p in policies.iter().filter(|p| p["state"] != "deleted") {
@@ -127,7 +138,7 @@ impl AuthzEvaluator for IbmEvaluator {
                 .into_iter()
                 .flatten()
                 .filter_map(|r| r["role_id"].as_str())
-                .any(|r| role_grants(r, &req.action));
+                .any(|r| role_grants(r, &req.action) || custom_grants(&custom, r, &req.action));
             if !(subject && role) {
                 continue;
             }

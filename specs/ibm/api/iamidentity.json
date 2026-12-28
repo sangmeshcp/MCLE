@@ -1,7 +1,7 @@
 {
   "openapi": "3.0.0",
   "info": {
-    "title": "IBM Cloud IAM Identity — token endpoint",
+    "title": "IBM Cloud IAM Identity \u2014 token endpoint",
     "version": "1.0"
   },
   "x-mcle-excerpt": "IAM token endpoint. Grant type and response fields (access_token, refresh_token, token_type, expires_in, expiration) verified against cloud.ibm.com/docs/apis/iam-identity-token-api on 2026-11-26. Service IDs, API keys and trusted profiles follow cloud.ibm.com/apidocs/iam-identity-token-api and the ibm-platform-services IamIdentityV1 client.",
@@ -126,6 +126,36 @@
       "delete": {
         "operationId": "delete_claim_rule",
         "x-mcle-iam-action": "iam-identity.profile.update"
+      }
+    },
+    "/v1/profiles/{profile_id}/links": {
+      "post": {
+        "operationId": "create_link",
+        "x-mcle-iam-action": "iam-identity.profile.create"
+      },
+      "get": {
+        "operationId": "list_links",
+        "x-mcle-iam-action": "iam-identity.profile.get"
+      }
+    },
+    "/v1/profiles/{profile_id}/links/{link_id}": {
+      "get": {
+        "operationId": "get_link",
+        "x-mcle-iam-action": "iam-identity.profile.get"
+      },
+      "delete": {
+        "operationId": "delete_link",
+        "x-mcle-iam-action": "iam-identity.profile.delete"
+      }
+    },
+    "/v1/accounts/{account_id}/settings/identity": {
+      "get": {
+        "operationId": "get_account_settings",
+        "x-mcle-iam-action": "iam-identity.account.get"
+      },
+      "put": {
+        "operationId": "update_account_settings",
+        "x-mcle-iam-action": "iam-identity.account.update"
       }
     }
   }

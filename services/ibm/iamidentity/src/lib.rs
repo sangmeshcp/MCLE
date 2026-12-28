@@ -31,6 +31,137 @@ fn unlocked(record: &Value) -> Result<(), CloudError> {
     Ok(())
 }
 
+/// The account's IAM settings before anyone changes them.
+fn default_settings(account: &str) -> Value {
+    json!({"account_id": account, "entity_tag": "1-mcle",
+        "restrict_create_service_id": "NOT_SET", "restrict_create_platform_apikey": "NOT_SET",
+        "allowed_ip_addresses": "", "mfa": "NONE",
+        "session_expiration_in_seconds": "NOT_SET", "session_invalidation_in_seconds": "NOT_SET",
+        "max_sessions_per_identity": "NOT_SET",
+        "system_access_token_expiration_in_seconds": "NOT_SET",
+        "system_refresh_token_expiration_in_seconds": "NOT_SET",
+        "restrict_user_list_visibility": "NOT_RESTRICTED", "user_mfa": [],
+        "restrict_user_domains": [], "history": []})
+}
+
+/// Account settings (stored, not enforced) and the compute resources linked to a profile.
+impl IamIdentity {
+    fn settings(
+        &self,
+        ctx: &RequestContext,
+        name: &str,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let (h, sb) = (&self.host, &ctx.sandbox);
+        let account = input.param("account_id").unwrap_or_default();
+        let mut v = access::get(h, sb, "account-settings", account)
+            .unwrap_or_else(|| default_settings(account));
+        if name == "update_account_settings" {
+            let tag = input.header("if-match").unwrap_or_default();
+            if tag != "*" && v["entity_tag"] != tag {
+                return Err(CloudError::new(
+                    mcle_sdk::error::ErrorKind::Conflict,
+                    "The entity tag does not match the current settings.",
+                )
+                .with_code("conflict")
+                .with_status(412));
+            }
+            let known: Vec<String> = default_settings(account)
+                .as_object()
+                .into_iter()
+                .flatten()
+                .map(|(k, _)| k.clone())
+                .filter(|k| !matches!(k.as_str(), "account_id" | "entity_tag" | "history"))
+                .collect();
+            for (k, x) in input.body.as_object().into_iter().flatten() {
+                if !known.contains(k) {
+                    return Err(CloudError::invalid(format!("Unknown setting {k}.")));
+                }
+                v[k.as_str()] = x.clone();
+            }
+            let n = v["entity_tag"]
+                .as_str()
+                .and_then(|t| t.split('-').next())
+                .and_then(|n| n.parse::<u64>().ok())
+                .unwrap_or(1);
+            v["entity_tag"] = json!(format!("{}-mcle", n + 1));
+            access::put(h, sb, "account-settings", account, &v)?;
+        }
+        Ok(OpOutput::json(v))
+    }
+
+    fn link(
+        &self,
+        ctx: &RequestContext,
+        name: &str,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let (h, sb) = (&self.host, &ctx.sandbox);
+        let profile = input.param("profile_id").unwrap_or_default();
+        access::get(h, sb, "profile", profile).ok_or_else(|| not_found("Profile", profile))?;
+        let id = input.param("link_id").unwrap_or_default();
+        let all = || {
+            access::all(h, sb, "profile-link")
+                .into_iter()
+                .filter(|l| l["_profile"] == profile)
+                .collect::<Vec<_>>()
+        };
+        let view = |mut l: Value| {
+            if let Some(o) = l.as_object_mut() {
+                o.remove("_profile");
+            }
+            l
+        };
+        let found = || {
+            all()
+                .into_iter()
+                .find(|l| l["id"] == id)
+                .ok_or_else(|| not_found("Link", id))
+        };
+        Ok(match name {
+            "list_links" => {
+                OpOutput::json(json!({"links": all().into_iter().map(view).collect::<Vec<_>>()}))
+            }
+            "get_link" => OpOutput::json(view(found()?)),
+            "delete_link" => {
+                found()?;
+                access::delete(h, sb, "profile-link", id);
+                OpOutput::empty(204)
+            }
+            _ => {
+                let body = &input.body;
+                let cr_type = body["cr_type"].as_str().unwrap_or_default();
+                if !matches!(cr_type, "VSI" | "IKS_SA" | "ROKS_SA" | "CE" | "BMS") {
+                    return Err(CloudError::invalid(
+                        "cr_type must be VSI, BMS, IKS_SA, ROKS_SA or CE.",
+                    ));
+                }
+                let target = &body["link"];
+                if target["crn"].as_str().is_none_or(str::is_empty) {
+                    return Err(CloudError::invalid("link.crn is required."));
+                }
+                if all()
+                    .iter()
+                    .any(|l| l["cr_type"] == cr_type && l["link"] == *target)
+                {
+                    return Err(CloudError::new(
+                        mcle_sdk::error::ErrorKind::Conflict,
+                        "The link already exists.",
+                    )
+                    .with_code("conflict"));
+                }
+                let new_id = format!("Link-{}", h.ids.uuid());
+                let now = access::now(h);
+                let l = json!({"id": new_id, "entity_tag": "1-mcle", "created_at": now,
+                    "modified_at": now, "name": body["name"].as_str().unwrap_or_default(),
+                    "cr_type": cr_type, "link": target, "_profile": profile});
+                access::put(h, sb, "profile-link", &new_id, &l)?;
+                OpOutput::json_status(201, view(l))
+            }
+        })
+    }
+}
+
 /// A trusted profile's claim rules.
 impl IamIdentity {
     fn claim_rule(
@@ -246,6 +377,15 @@ impl ServiceFacade for IamIdentity {
             .filter(|m| m.name.contains("claim_rule"))
         {
             return self.claim_rule(ctx, meta.name, &input);
+        }
+        match gen::OPS.get(op.0 as usize).map(|m| m.name) {
+            Some(n @ ("get_account_settings" | "update_account_settings")) => {
+                return self.settings(ctx, n, &input)
+            }
+            Some(n @ ("create_link" | "list_links" | "get_link" | "delete_link")) => {
+                return self.link(ctx, n, &input)
+            }
+            _ => {}
         }
         if op != gen::op::GET_TOKEN {
             return self.manage(ctx, op, &input);
