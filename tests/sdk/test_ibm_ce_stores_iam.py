@@ -1,11 +1,13 @@
 # verifies(L2): ibm/codeengine: create_config_map, list_config_maps, get_config_map, replace_config_map, delete_config_map
 # verifies(L2): ibm/codeengine: create_secret, list_secrets, get_secret, replace_secret, delete_secret
 # verifies(L2): ibm/iamaccessgroups: add_access_group_rule, list_access_group_rules, get_access_group_rule, replace_access_group_rule, remove_access_group_rule
+# verifies(L2): ibm/iamidentity: create_claim_rule, list_claim_rules, get_claim_rule, update_claim_rule, delete_claim_rule
 # verifies(L2): ibm/iamidentity: update_api_key, lock_api_key, unlock_api_key, lock_service_id, unlock_service_id
 import pytest
 from ibm_code_engine_sdk.code_engine_v2 import CodeEngineV2
 from ibm_platform_services import IamAccessGroupsV2, IamIdentityV1
 from ibm_platform_services.iam_access_groups_v2 import RuleConditions
+from ibm_platform_services.iam_identity_v1 import ProfileClaimRuleConditions
 
 from test_ibm_users_roles import ACCOUNT, client, enforcing, status, world  # noqa: F401  (fixture)
 
@@ -79,3 +81,21 @@ def test_locks(world):  # noqa: F811
     iam.unlock_service_id(sid["id"])
     iam.delete_api_key(key["id"])
     iam.delete_service_id(sid["id"])
+
+
+def test_claim_rules(world):  # noqa: F811
+    iam = client(IamIdentityV1, world, "iam.cloud.ibm.com", world.admin)
+    profile = iam.create_profile(name="p", account_id=ACCOUNT).get_result()["id"]
+    cond = [ProfileClaimRuleConditions(claim="groups", operator="CONTAINS", value='"ops"')]
+    rule = iam.create_claim_rule(profile, type="Profile-SAML", conditions=cond,
+                                 realm_name="https://idp.example.com", name="r").get_result()
+    assert status(iam.create_claim_rule, profile, type="Profile-CR", conditions=cond) == 400
+    assert [r["id"] for r in iam.list_claim_rules(profile).get_result()["rules"]] == [rule["id"]]
+    iam.update_claim_rule(profile, rule["id"], if_match="1-mcle", type="Profile-CR",
+                          conditions=cond, cr_type="IKS_SA", name="r2")
+    assert iam.get_claim_rule(profile, rule["id"]).get_result()["cr_type"] == "IKS_SA"
+    other = client(IamIdentityV1, world, "iam.cloud.ibm.com", world.user)
+    with enforcing(world.url):
+        assert status(other.delete_claim_rule, profile, rule["id"]) == 403
+    iam.delete_claim_rule(profile, rule["id"])
+    assert status(iam.get_claim_rule, profile, rule["id"]) == 404

@@ -78,3 +78,18 @@ custom = true
 
 [ops.unlock_service_id]
 custom = true
+
+[ops.create_claim_rule]
+custom = true
+
+[ops.list_claim_rules]
+custom = true
+
+[ops.get_claim_rule]
+custom = true
+
+[ops.update_claim_rule]
+custom = true
+
+[ops.delete_claim_rule]
+custom = true

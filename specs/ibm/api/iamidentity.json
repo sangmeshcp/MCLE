@@ -103,6 +103,30 @@
         "operationId": "unlock_service_id",
         "x-mcle-iam-action": "iam-identity.serviceid.update"
       }
+    },
+    "/v1/profiles/{profile_id}/rules": {
+      "post": {
+        "operationId": "create_claim_rule",
+        "x-mcle-iam-action": "iam-identity.profile.update"
+      },
+      "get": {
+        "operationId": "list_claim_rules",
+        "x-mcle-iam-action": "iam-identity.profile.get"
+      }
+    },
+    "/v1/profiles/{profile_id}/rules/{rule_id}": {
+      "get": {
+        "operationId": "get_claim_rule",
+        "x-mcle-iam-action": "iam-identity.profile.get"
+      },
+      "put": {
+        "operationId": "update_claim_rule",
+        "x-mcle-iam-action": "iam-identity.profile.update"
+      },
+      "delete": {
+        "operationId": "delete_claim_rule",
+        "x-mcle-iam-action": "iam-identity.profile.update"
+      }
     }
   }
 }

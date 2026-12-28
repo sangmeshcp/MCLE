@@ -19,6 +19,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn create_claim_rule(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn create_profile(
         &self,
         ctx: &RequestContext,
@@ -40,6 +47,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn delete_claim_rule(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn delete_profile(
         &self,
         ctx: &RequestContext,
@@ -55,6 +69,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_api_key(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_claim_rule(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -83,6 +104,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_api_keys(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_claim_rules(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -138,6 +166,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn update_claim_rule(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn update_profile(
         &self,
         ctx: &RequestContext,
@@ -183,6 +218,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::CREATE_CLAIM_RULE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_claim_rule(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::CREATE_PROFILE => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -204,6 +246,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::DELETE_CLAIM_RULE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_claim_rule(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::DELETE_PROFILE => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -221,6 +270,13 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::GET_API_KEY => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.get_api_key(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::GET_CLAIM_RULE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_claim_rule(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::GET_PROFILE => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -240,6 +296,13 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::LIST_API_KEYS => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.list_api_keys(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::LIST_CLAIM_RULES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_claim_rules(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::LIST_PROFILES => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -281,6 +344,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.update_api_key(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_CLAIM_RULE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_claim_rule(ctx, Request { body, raw: input })
                     .await?,
             )
         }
