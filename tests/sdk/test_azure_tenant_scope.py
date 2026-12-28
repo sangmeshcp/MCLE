@@ -100,6 +100,8 @@ def test_allow_and_deny(https, monkeypatch):
         with pytest.raises(HttpResponseError) as e:
             list(reader.role_assignments.list_for_scope(""))
         assert e.value.status_code == 403
+        found = list(reader.role_definitions.list("", filter="roleName eq 'Contributor'"))
+        assert reader.role_definitions.get_by_id(f"{PATH}/roleDefinitions/{found[0].name}").role_name == "Contributor"
     finally:
         requests.post(f"{http}/_mcle/iam/mode", json={"mode": "audit"}).raise_for_status()
     admin.role_assignments.create("", str(uuid.uuid4()), {

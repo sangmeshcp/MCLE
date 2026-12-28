@@ -1,5 +1,5 @@
-//! Built-in role definitions. The entries from `Log Analytics Reader` on are generated from the
-//! JSON in Microsoft's built-in roles reference (MicrosoftDocs/azure-docs, CC BY 4.0).
+//! Built-in role definitions, from the JSON in Microsoft's built-in roles reference
+//! (MicrosoftDocs/azure-docs, CC BY 4.0).
 
 /// (name, id, actions, notActions, dataActions).
 pub(crate) type BuiltIn = (
@@ -19,17 +19,11 @@ pub(crate) const BUILT_IN: &[BuiltIn] = &[
         &[],
     ),
     (
-        "Contributor",
-        "b24988ac-6180-42a0-ab88-20f7382dd24c",
-        &["*"],
-        &[
-            "Microsoft.Authorization/*/Delete",
-            "Microsoft.Authorization/*/Write",
-            "Microsoft.Authorization/elevateAccess/Action",
-            "Microsoft.Blueprint/blueprintAssignments/write",
-            "Microsoft.Blueprint/blueprintAssignments/delete",
-        ],
-        &[],
+"Contributor",
+"b24988ac-6180-42a0-ab88-20f7382dd24c",
+&["*"],
+&["Microsoft.Authorization/*/Delete", "Microsoft.Authorization/*/Write", "Microsoft.Authorization/elevateAccess/Action", "Microsoft.Blueprint/blueprintAssignments/write", "Microsoft.Blueprint/blueprintAssignments/delete", "Microsoft.Compute/galleries/share/action", "Microsoft.Purview/consents/write", "Microsoft.Purview/consents/delete", "Microsoft.Resources/deploymentStacks/manageDenySetting/action", "Microsoft.Subscription/cancel/action", "Microsoft.Subscription/enable/action"],
+&[],
     ),
     (
         "Reader",
@@ -46,15 +40,11 @@ pub(crate) const BUILT_IN: &[BuiltIn] = &[
         &[],
     ),
     (
-        "Key Vault Administrator",
-        "00482a5a-887f-4fb3-b363-3b7fe8e74483",
-        &[
-            "Microsoft.Authorization/*/read",
-            "Microsoft.Resources/subscriptions/resourceGroups/read",
-            "Microsoft.KeyVault/vaults/*/read",
-        ],
-        &[],
-        &["Microsoft.KeyVault/vaults/*"],
+"Key Vault Administrator",
+"00482a5a-887f-4fb3-b363-3b7fe8e74483",
+&["Microsoft.Authorization/*/read", "Microsoft.Insights/alertRules/*", "Microsoft.Resources/deployments/*", "Microsoft.Resources/subscriptions/resourceGroups/read", "Microsoft.Support/*", "Microsoft.KeyVault/checkNameAvailability/read", "Microsoft.KeyVault/deletedVaults/read", "Microsoft.KeyVault/locations/*/read", "Microsoft.KeyVault/vaults/*/read", "Microsoft.KeyVault/operations/read"],
+&[],
+&["Microsoft.KeyVault/vaults/*"],
     ),
     (
         "Key Vault Secrets User",
@@ -67,14 +57,11 @@ pub(crate) const BUILT_IN: &[BuiltIn] = &[
         ],
     ),
     (
-        "Storage Blob Data Contributor",
-        "ba92f5b4-2d11-453d-a403-e96b0029c9fe",
-        &[
-            "Microsoft.Storage/storageAccounts/blobServices/containers/*",
-            "Microsoft.Storage/storageAccounts/blobServices/generateUserDelegationKey/action",
-        ],
-        &[],
-        &["Microsoft.Storage/storageAccounts/blobServices/containers/blobs/*"],
+"Storage Blob Data Contributor",
+"ba92f5b4-2d11-453d-a403-e96b0029c9fe",
+&["Microsoft.Storage/storageAccounts/blobServices/containers/delete", "Microsoft.Storage/storageAccounts/blobServices/containers/read", "Microsoft.Storage/storageAccounts/blobServices/containers/write", "Microsoft.Storage/storageAccounts/blobServices/generateUserDelegationKey/action"],
+&[],
+&["Microsoft.Storage/storageAccounts/blobServices/containers/blobs/delete", "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read", "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write", "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/move/action", "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/add/action"],
     ),
     (
         "Storage Blob Data Reader",
@@ -87,15 +74,11 @@ pub(crate) const BUILT_IN: &[BuiltIn] = &[
         &["Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read"],
     ),
     (
-        "App Configuration Data Owner",
-        "5ae67dd6-50cb-40e7-96ff-dc2bfa4b606b",
-        &[],
-        &[],
-        &[
-            "Microsoft.AppConfiguration/configurationStores/*/read",
-            "Microsoft.AppConfiguration/configurationStores/*/write",
-            "Microsoft.AppConfiguration/configurationStores/*/delete",
-        ],
+"App Configuration Data Owner",
+"5ae67dd6-50cb-40e7-96ff-dc2bfa4b606b",
+&[],
+&[],
+&["Microsoft.AppConfiguration/configurationStores/*/read", "Microsoft.AppConfiguration/configurationStores/*/write", "Microsoft.AppConfiguration/configurationStores/*/delete", "Microsoft.AppConfiguration/configurationStores/*/action"],
     ),
     (
         "App Configuration Data Reader",
@@ -105,11 +88,11 @@ pub(crate) const BUILT_IN: &[BuiltIn] = &[
         &["Microsoft.AppConfiguration/configurationStores/*/read"],
     ),
     (
-        "Storage Queue Data Contributor",
-        "974c5e8b-45b9-4653-ba55-5f855dd0fb88",
-        &["Microsoft.Storage/storageAccounts/queueServices/queues/*"],
-        &[],
-        &["Microsoft.Storage/storageAccounts/queueServices/queues/messages/*"],
+"Storage Queue Data Contributor",
+"974c5e8b-45b9-4653-ba55-5f855dd0fb88",
+&["Microsoft.Storage/storageAccounts/queueServices/queues/delete", "Microsoft.Storage/storageAccounts/queueServices/queues/read", "Microsoft.Storage/storageAccounts/queueServices/queues/write"],
+&[],
+&["Microsoft.Storage/storageAccounts/queueServices/queues/messages/delete", "Microsoft.Storage/storageAccounts/queueServices/queues/messages/read", "Microsoft.Storage/storageAccounts/queueServices/queues/messages/write", "Microsoft.Storage/storageAccounts/queueServices/queues/messages/process/action"],
     ),
     (
         "Storage Queue Data Message Processor",
@@ -129,11 +112,11 @@ pub(crate) const BUILT_IN: &[BuiltIn] = &[
         &["Microsoft.Storage/storageAccounts/queueServices/queues/messages/add/action"],
     ),
     (
-        "Storage Table Data Contributor",
-        "0a9a7e1f-b9d0-4cc4-a60d-0319b160aaa3",
-        &["Microsoft.Storage/storageAccounts/tableServices/tables/*"],
-        &[],
-        &["Microsoft.Storage/storageAccounts/tableServices/tables/entities/*"],
+"Storage Table Data Contributor",
+"0a9a7e1f-b9d0-4cc4-a60d-0319b160aaa3",
+&["Microsoft.Storage/storageAccounts/tableServices/tables/read", "Microsoft.Storage/storageAccounts/tableServices/tables/write", "Microsoft.Storage/storageAccounts/tableServices/tables/delete"],
+&[],
+&["Microsoft.Storage/storageAccounts/tableServices/tables/entities/read", "Microsoft.Storage/storageAccounts/tableServices/tables/entities/write", "Microsoft.Storage/storageAccounts/tableServices/tables/entities/delete", "Microsoft.Storage/storageAccounts/tableServices/tables/entities/add/action", "Microsoft.Storage/storageAccounts/tableServices/tables/entities/update/action"],
     ),
     (
         "Storage Table Data Reader",
@@ -143,16 +126,11 @@ pub(crate) const BUILT_IN: &[BuiltIn] = &[
         &["Microsoft.Storage/storageAccounts/tableServices/tables/entities/read"],
     ),
     (
-        "Cognitive Services OpenAI User",
-        "5e0bd9bd-7b93-4f28-af87-19fc36ad61bd",
-        &["Microsoft.CognitiveServices/*/read"],
-        &[],
-        &[
-            "Microsoft.CognitiveServices/accounts/OpenAI/*/read",
-            "Microsoft.CognitiveServices/accounts/OpenAI/deployments/chat/completions/action",
-            "Microsoft.CognitiveServices/accounts/OpenAI/deployments/completions/action",
-            "Microsoft.CognitiveServices/accounts/OpenAI/deployments/embeddings/action",
-        ],
+"Cognitive Services OpenAI User",
+"5e0bd9bd-7b93-4f28-af87-19fc36ad61bd",
+&["Microsoft.CognitiveServices/*/read", "Microsoft.Authorization/roleAssignments/read", "Microsoft.Authorization/roleDefinitions/read"],
+&[],
+&["Microsoft.CognitiveServices/accounts/OpenAI/*/read", "Microsoft.CognitiveServices/accounts/OpenAI/engines/completions/action", "Microsoft.CognitiveServices/accounts/OpenAI/engines/search/action", "Microsoft.CognitiveServices/accounts/OpenAI/engines/generate/action", "Microsoft.CognitiveServices/accounts/OpenAI/deployments/audio/action", "Microsoft.CognitiveServices/accounts/OpenAI/deployments/search/action", "Microsoft.CognitiveServices/accounts/OpenAI/deployments/completions/action", "Microsoft.CognitiveServices/accounts/OpenAI/deployments/chat/completions/action", "Microsoft.CognitiveServices/accounts/OpenAI/deployments/realtime/action", "Microsoft.CognitiveServices/accounts/OpenAI/deployments/extensions/chat/completions/action", "Microsoft.CognitiveServices/accounts/OpenAI/deployments/embeddings/action", "Microsoft.CognitiveServices/accounts/OpenAI/images/generations/action", "Microsoft.CognitiveServices/accounts/OpenAI/video/generations/*/action", "Microsoft.CognitiveServices/accounts/OpenAI/video/generations/*/delete", "Microsoft.CognitiveServices/accounts/OpenAI/assistants/*", "Microsoft.CognitiveServices/accounts/OpenAI/responses/*"],
     ),
 
     (

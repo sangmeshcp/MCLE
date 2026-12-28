@@ -304,6 +304,19 @@ impl AuthzEvaluator for AzureEvaluator {
                 matched: vec!["no role assignments (RBAC not modelled)".into()],
             };
         }
+        // Any member of the tenant may look a role up by name before assigning it.
+        let tenant = id == "/"
+            || id
+                .to_ascii_lowercase()
+                .starts_with("/providers/microsoft.authorization/roledefinitions");
+        if tenant
+            && action.eq_ignore_ascii_case("Microsoft.Authorization/roleDefinitions/read")
+            && req.principal.kind != "anonymous"
+        {
+            return Decision::Allow {
+                matched: vec!["role definitions are readable in the tenant".into()],
+            };
+        }
         let mut matched = Vec::new();
         for (_, a) in &all {
             let p = &a["properties"];

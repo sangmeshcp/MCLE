@@ -15,11 +15,11 @@ There is no single score. It would need weights for operations and services, and
 
 | Cloud | Services | Modelled | Functional | | SDK-tested | L3 | Terraform types |
 |---|---|---|---|---|---|---|---|
-| AWS | 55 | 4408 | 1479 | 33% | 1479 | 0 | 168 |
-| Azure | 44 | 2255 | 809 | 35% | 809 | 0 | 66 |
-| Google Cloud | 41 | 2934 | 672 | 22% | 671 | 0 | 64 |
-| Oracle Cloud | 30 | 506 | 500 | 98% | 500 | 0 | 60 |
-| IBM Cloud | 30 | 490 | 450 | 91% | 450 | 0 | 59 |
+| AWS | 55 | 4408 | 1848 | 41% | 1848 | 0 | 191 |
+| Azure | 44 | 2265 | 1119 | 49% | 1119 | 0 | 66 |
+| Google Cloud | 43 | 3031 | 1283 | 42% | 1283 | 0 | 67 |
+| Oracle Cloud | 30 | 769 | 769 | 100% | 769 | 0 | 83 |
+| IBM Cloud | 30 | 784 | 770 | 98% | 770 | 0 | 81 |
 
 ## Speed and size
 
@@ -36,61 +36,61 @@ CI builds a release binary for every change and fails if one of these is missed,
 
 | Service | Modelled | Functional | | SDK-tested | Terraform types |
 |---|---|---|---|---|---|
-| Certificate Manager | 55 | 10 | 18% | 10 | 1 |
-| API Gateway REST APIs | 124 | 58 | 46% | 58 | 12 |
+| Certificate Manager | 55 | 15 | 27% | 15 | 1 |
+| API Gateway REST APIs | 124 | 83 | 66% | 83 | 12 |
 | API Gateway WebSocket connections | 3 | 3 | 100% | 3 | 0 |
-| API Gateway HTTP and WebSocket APIs | 103 | 39 | 37% | 39 | 6 |
-| AppConfig | 56 | 31 | 55% | 31 | 0 |
+| API Gateway HTTP and WebSocket APIs | 103 | 54 | 52% | 54 | 6 |
+| AppConfig | 56 | 41 | 73% | 41 | 1 |
 | AppConfig Data | 2 | 2 | 100% | 2 | 0 |
 | Application Auto Scaling | 14 | 12 | 85% | 12 | 2 |
-| Auto Scaling | 68 | 38 | 55% | 38 | 2 |
+| Auto Scaling | 68 | 63 | 92% | 63 | 3 |
 | Bedrock | 133 | 4 | 3% | 4 | 1 |
 | Bedrock Runtime | 11 | 5 | 45% | 5 | 0 |
 | CloudFormation | 96 | 23 | 23% | 23 | 1 |
-| CloudFront | 167 | 55 | 32% | 55 | 8 |
-| CloudWatch | 59 | 15 | 25% | 15 | 1 |
-| Cognito identity pools | 23 | 9 | 39% | 9 | 1 |
-| Cognito user pools | 169 | 69 | 40% | 69 | 3 |
+| CloudFront | 167 | 74 | 44% | 74 | 9 |
+| CloudWatch | 59 | 19 | 32% | 19 | 1 |
+| Cognito identity pools | 23 | 23 | 100% | 23 | 2 |
+| Cognito user pools | 169 | 94 | 55% | 94 | 4 |
 | DynamoDB Accelerator | 21 | 21 | 100% | 21 | 1 |
-| DynamoDB | 62 | 22 | 35% | 22 | 2 |
+| DynamoDB | 62 | 34 | 54% | 34 | 2 |
 | DynamoDB Streams | 4 | 4 | 100% | 4 | 0 |
-| EC2 | 869 | 85 | 9% | 85 | 22 |
-| Elastic Container Registry | 62 | 22 | 35% | 22 | 2 |
-| Elastic Container Service | 89 | 29 | 32% | 29 | 4 |
-| Elastic Kubernetes Service | 70 | 41 | 58% | 41 | 5 |
+| EC2 | 869 | 137 | 15% | 137 | 35 |
+| Elastic Container Registry | 62 | 24 | 38% | 24 | 2 |
+| Elastic Container Service | 89 | 33 | 37% | 33 | 5 |
+| Elastic Kubernetes Service | 70 | 42 | 60% | 42 | 5 |
 | ElastiCache | 77 | 36 | 46% | 36 | 7 |
-| Elastic Load Balancing v2 | 51 | 23 | 45% | 23 | 3 |
+| Elastic Load Balancing v2 | 51 | 40 | 78% | 40 | 4 |
 | EventBridge | 58 | 34 | 58% | 34 | 6 |
 | API Gateway invoke URLs | 14 | 14 | 100% | 14 | 0 |
 | Data Firehose | 12 | 10 | 83% | 10 | 1 |
 | Application Load Balancer and Lambda function URL endpoints | 12 | 12 | 100% | 12 | 0 |
-| IAM | 211 | 143 | 67% | 143 | 24 |
+| IAM | 211 | 144 | 68% | 144 | 24 |
 | EC2 Instance Metadata Service (IMDSv2) | 8 | 8 | 100% | 8 | 0 |
-| Amazon MSK | 73 | 11 | 15% | 11 | 1 |
+| Amazon MSK | 73 | 28 | 38% | 28 | 2 |
 | Kinesis Data Streams | 57 | 34 | 59% | 34 | 0 |
-| Key Management Service | 56 | 39 | 69% | 39 | 2 |
-| Lambda | 99 | 46 | 46% | 46 | 3 |
-| CloudWatch Logs | 118 | 39 | 33% | 39 | 4 |
+| Key Management Service | 56 | 44 | 78% | 44 | 2 |
+| Lambda | 99 | 52 | 52% | 52 | 3 |
+| CloudWatch Logs | 118 | 45 | 38% | 45 | 4 |
 | MemoryDB | 45 | 26 | 57% | 26 | 0 |
 | OpenSearch Service | 111 | 12 | 10% | 12 | 0 |
 | OpenSearch Service domain endpoints | 7 | 7 | 100% | 7 | 0 |
 | Organizations | 64 | 37 | 57% | 37 | 0 |
 | EventBridge Pipes | 10 | 10 | 100% | 10 | 1 |
-| RDS | 193 | 49 | 25% | 49 | 4 |
-| Route 53 | 83 | 10 | 12% | 10 | 2 |
+| RDS | 193 | 51 | 26% | 51 | 4 |
+| Route 53 | 83 | 31 | 37% | 31 | 3 |
 | S3 | 115 | 83 | 72% | 83 | 17 |
 | S3 Control | 97 | 3 | 3% | 3 | 0 |
 | EventBridge Scheduler | 12 | 12 | 100% | 12 | 2 |
-| Secrets Manager | 26 | 15 | 57% | 15 | 3 |
-| Simple Email Service | 71 | 19 | 26% | 19 | 3 |
-| Simple Email Service v2 | 124 | 29 | 23% | 29 | 3 |
-| Step Functions | 37 | 27 | 72% | 27 | 2 |
-| Simple Notification Service | 42 | 21 | 50% | 21 | 3 |
-| Simple Queue Service | 23 | 21 | 91% | 21 | 5 |
+| Secrets Manager | 26 | 17 | 65% | 17 | 3 |
+| Simple Email Service | 71 | 58 | 81% | 58 | 4 |
+| Simple Email Service v2 | 124 | 51 | 41% | 51 | 4 |
+| Step Functions | 37 | 37 | 100% | 37 | 2 |
+| Simple Notification Service | 42 | 23 | 54% | 23 | 3 |
+| Simple Queue Service | 23 | 23 | 100% | 23 | 5 |
 | Systems Manager (Parameter Store) | 154 | 13 | 8% | 13 | 1 |
-| Security Token Service | 15 | 4 | 26% | 4 | 0 |
+| Security Token Service | 15 | 5 | 33% | 5 | 0 |
 | Resource Groups Tagging API | 9 | 5 | 55% | 5 | 1 |
-| WAF | 64 | 30 | 46% | 30 | 5 |
+| WAF | 64 | 33 | 51% | 33 | 5 |
 
 ## Azure
 
@@ -98,90 +98,92 @@ CI builds a release binary for every change and fails if one of these is missed,
 |---|---|---|---|---|---|
 | API Management (control plane) | 59 | 38 | 64% | 38 | 1 |
 | App Configuration key-values, labels and snapshots (data plane) | 21 | 21 | 100% | 21 | 0 |
-| App Configuration stores (control plane) | 29 | 17 | 58% | 17 | 0 |
+| App Configuration stores (control plane) | 29 | 19 | 65% | 19 | 0 |
 | Application Insights components (control plane) | 21 | 14 | 66% | 14 | 2 |
 | Application Insights telemetry ingestion (data plane) | 2 | 1 | 50% | 1 | 0 |
-| Resource Manager (generic ARM) | 103 | 26 | 25% | 26 | 25 |
-| Authorization (RBAC role assignments and definitions) | 25 | 17 | 68% | 17 | 3 |
-| Blob storage (data plane) | 73 | 21 | 28% | 21 | 1 |
+| Resource Manager (generic ARM) | 103 | 30 | 29% | 30 | 25 |
+| Authorization (RBAC role assignments and definitions) | 33 | 25 | 75% | 25 | 3 |
+| Blob storage (data plane) | 73 | 67 | 91% | 67 | 1 |
 | Cognitive Services accounts (control plane) | 99 | 15 | 15% | 15 | 2 |
 | Communication Services and Email Communication Services (control plane) | 23 | 20 | 86% | 20 | 2 |
 | Azure virtual machines and managed disks (control plane) | 38 | 27 | 71% | 27 | 3 |
-| Consumption budgets | 29 | 0 | 0% | 0 | 1 |
+| Consumption budgets | 29 | 4 | 13% | 4 | 1 |
 | Container Apps and managed environments (control plane) | 46 | 25 | 54% | 25 | 1 |
 | Container Instances | 21 | 20 | 95% | 20 | 0 |
 | Azure Kubernetes Service clusters (control plane) | 69 | 19 | 27% | 19 | 1 |
 | Cosmos DB for NoSQL (data plane) | 17 | 17 | 100% | 17 | 0 |
-| Azure Cosmos DB accounts, SQL databases and containers (control plane) | 124 | 20 | 16% | 20 | 1 |
+| Azure Cosmos DB accounts, SQL databases and containers (control plane) | 124 | 96 | 77% | 96 | 1 |
 | DNS zones and record sets | 14 | 13 | 92% | 13 | 2 |
 | Communication Services Email (data plane) | 2 | 2 | 100% | 2 | 0 |
 | Entra ID (tokens, discovery and sign-in) | 13 | 13 | 100% | 13 | 1 |
-| Event Grid (topics and event subscriptions) | 170 | 28 | 16% | 28 | 0 |
+| Event Grid (topics, domains and event subscriptions) | 170 | 60 | 35% | 60 | 0 |
 | Event Grid publishing (data plane) | 1 | 1 | 100% | 1 | 0 |
-| Event Hubs (namespaces, event hubs, consumer groups) | 40 | 27 | 67% | 27 | 2 |
+| Event Hubs (namespaces, event hubs, consumer groups) | 40 | 29 | 72% | 29 | 2 |
 | Azure Functions host: zip deploy and HTTP triggers (data plane) | 12 | 12 | 100% | 12 | 0 |
 | Microsoft Graph (app registrations, users and groups) | 29 | 29 | 100% | 29 | 0 |
 | Key Vault vaults (control plane) | 48 | 11 | 22% | 11 | 2 |
-| Key Vault secrets, keys and certificate contacts (data plane) | 68 | 38 | 55% | 38 | 2 |
+| Key Vault secrets, keys and certificate contacts (data plane) | 70 | 68 | 97% | 68 | 2 |
 | Azure Load Balancer (control plane) | 27 | 23 | 85% | 23 | 2 |
-| Log Analytics workspaces (control plane) | 84 | 14 | 16% | 14 | 2 |
+| Log Analytics workspaces (control plane) | 84 | 35 | 41% | 35 | 2 |
 | Log Analytics query (data plane) | 7 | 3 | 42% | 3 | 0 |
 | Managed identity (IMDS and App Service) | 2 | 2 | 100% | 2 | 0 |
 | Azure Monitor Logs Ingestion (data plane) | 1 | 1 | 100% | 1 | 0 |
 | Managed identities (user-assigned identities, federated credentials) | 12 | 10 | 83% | 10 | 2 |
 | Azure Database for MySQL flexible servers | 64 | 23 | 35% | 23 | 0 |
-| Azure OpenAI (data plane) | 6 | 2 | 33% | 2 | 0 |
-| Azure Database for PostgreSQL flexible servers (control plane) | 74 | 27 | 36% | 27 | 1 |
+| Azure OpenAI (data plane) | 6 | 6 | 100% | 6 | 0 |
+| Azure Database for PostgreSQL flexible servers (control plane) | 74 | 36 | 48% | 36 | 1 |
 | Private DNS zones, record sets and virtual network links | 17 | 17 | 100% | 17 | 2 |
-| Queue storage (data plane) | 16 | 15 | 93% | 15 | 0 |
-| Azure Cache for Redis (control plane) | 41 | 16 | 39% | 16 | 1 |
-| Service Bus (namespaces, queues, topics, subscriptions) | 70 | 41 | 58% | 41 | 4 |
-| Azure SQL servers, databases and their policies | 49 | 30 | 61% | 30 | 2 |
-| Storage accounts and blob containers (control plane) | 116 | 39 | 33% | 39 | 5 |
-| Table storage (data plane) | 14 | 13 | 92% | 13 | 0 |
-| Azure App Service web and function apps (control plane) | 459 | 41 | 8% | 41 | 2 |
+| Queue storage (data plane) | 16 | 16 | 100% | 16 | 0 |
+| Azure Cache for Redis (control plane) | 41 | 25 | 60% | 25 | 1 |
+| Service Bus (namespaces, queues, topics, subscriptions) | 70 | 44 | 62% | 44 | 4 |
+| Azure SQL servers, databases and their policies | 49 | 32 | 65% | 32 | 2 |
+| Storage accounts and blob containers (control plane) | 116 | 49 | 42% | 49 | 5 |
+| Table storage (data plane) | 14 | 14 | 100% | 14 | 0 |
+| Azure App Service web and function apps (control plane) | 459 | 87 | 18% | 87 | 2 |
 
 ## Google Cloud
 
 | Service | Modelled | Functional | | SDK-tested | Terraform types |
 |---|---|---|---|---|---|
 | Vertex AI (publisher models) | 4 | 4 | 100% | 4 | 0 |
-| Artifact Registry | 76 | 21 | 27% | 21 | 1 |
-| BigQuery | 50 | 27 | 54% | 27 | 3 |
+| API Gateway | 44 | 38 | 86% | 38 | 0 |
+| API Keys | 9 | 7 | 77% | 7 | 0 |
+| Artifact Registry | 76 | 29 | 38% | 29 | 1 |
+| BigQuery | 50 | 32 | 64% | 32 | 3 |
 | Bigtable | 90 | 51 | 56% | 51 | 2 |
-| Cloud Functions | 32 | 21 | 65% | 21 | 1 |
-| Cloud KMS | 87 | 32 | 36% | 32 | 3 |
-| Resource Manager (projects and project IAM policy) | 42 | 8 | 19% | 8 | 6 |
-| Cloud Scheduler | 16 | 7 | 43% | 7 | 1 |
-| Cloud Tasks | 24 | 16 | 66% | 16 | 1 |
+| Cloud Functions | 36 | 25 | 69% | 25 | 1 |
+| Cloud KMS | 87 | 35 | 40% | 35 | 3 |
+| Resource Manager | 78 | 44 | 56% | 44 | 6 |
+| Cloud Scheduler | 16 | 8 | 50% | 8 | 1 |
+| Cloud Tasks | 24 | 17 | 70% | 17 | 1 |
 | Cloud Trace | 2 | 2 | 100% | 2 | 0 |
 | Cloud Trace API v1 | 3 | 3 | 100% | 3 | 0 |
-| Compute Engine | 1025 | 75 | 7% | 75 | 16 |
+| Compute Engine | 1025 | 232 | 22% | 232 | 17 |
 | Google Kubernetes Engine | 71 | 16 | 22% | 16 | 2 |
 | Datastore (Firestore in Datastore mode) | 18 | 8 | 44% | 8 | 0 |
 | Cloud DNS | 51 | 14 | 27% | 14 | 2 |
-| Eventarc | 66 | 5 | 7% | 5 | 1 |
-| Firestore (Native mode) | 60 | 16 | 26% | 16 | 0 |
-| IAM (service accounts and keys) | 147 | 45 | 30% | 45 | 6 |
+| Eventarc | 66 | 57 | 86% | 57 | 1 |
+| Firestore (Native mode) | 60 | 34 | 56% | 34 | 1 |
+| IAM (service accounts and keys) | 147 | 46 | 31% | 46 | 6 |
 | IAM Service Account Credentials | 7 | 2 | 28% | 2 | 0 |
 | IAM v2 (deny policies) | 6 | 6 | 100% | 6 | 1 |
 | Identity Platform (Firebase Authentication) | 45 | 18 | 40% | 18 | 0 |
-| Cloud Logging | 254 | 15 | 5% | 15 | 2 |
+| Cloud Logging | 254 | 184 | 72% | 184 | 2 |
 | Compute Engine metadata server | 12 | 12 | 100% | 12 | 0 |
-| Cloud Monitoring | 56 | 18 | 32% | 18 | 2 |
+| Cloud Monitoring | 56 | 42 | 75% | 42 | 3 |
 | Cloud Monitoring dashboards (v1) | 18 | 5 | 27% | 5 | 1 |
-| OAuth 2.0 token endpoint | 7 | 6 | 85% | 5 | 0 |
+| OAuth 2.0 token endpoint | 7 | 6 | 85% | 6 | 0 |
 | Parameter Manager | 24 | 11 | 45% | 11 | 0 |
-| Pub/Sub | 47 | 22 | 46% | 22 | 3 |
+| Pub/Sub | 47 | 47 | 100% | 47 | 3 |
 | Memorystore for Redis | 47 | 6 | 12% | 6 | 1 |
-| Cloud Run | 70 | 31 | 44% | 31 | 2 |
+| Cloud Run | 74 | 35 | 47% | 35 | 2 |
 | Cloud Run Admin API v1 | 76 | 3 | 3% | 3 | 1 |
-| Secret Manager | 45 | 29 | 64% | 29 | 3 |
-| Service Networking | 29 | 5 | 17% | 5 | 1 |
+| Secret Manager | 45 | 30 | 66% | 30 | 3 |
+| Service Networking | 29 | 11 | 37% | 11 | 1 |
 | Service Usage | 10 | 6 | 60% | 6 | 1 |
 | Spanner | 101 | 44 | 43% | 44 | 2 |
-| Cloud SQL | 92 | 21 | 22% | 21 | 3 |
-| Cloud Storage | 90 | 26 | 28% | 26 | 4 |
+| Cloud SQL | 92 | 34 | 36% | 34 | 3 |
+| Cloud Storage | 90 | 64 | 71% | 64 | 4 |
 | Security Token Service (workload identity federation) | 5 | 1 | 20% | 1 | 0 |
 | Serverless VPC Access | 8 | 5 | 62% | 5 | 1 |
 | Workflow Executions | 10 | 4 | 40% | 4 | 0 |
@@ -191,35 +193,35 @@ CI builds a release binary for every change and fails if one of these is missed,
 
 | Service | Modelled | Functional | | SDK-tested | Terraform types |
 |---|---|---|---|---|---|
-| API Gateway | 13 | 13 | 100% | 13 | 2 |
-| Artifacts and Container Registry | 9 | 8 | 88% | 8 | 1 |
+| API Gateway | 28 | 28 | 100% | 28 | 4 |
+| Artifacts and Container Registry | 9 | 9 | 100% | 9 | 1 |
 | Auth Service (X.509 federation) | 1 | 1 | 100% | 1 | 0 |
-| Kubernetes Engine | 16 | 16 | 100% | 16 | 2 |
-| Container Instances | 12 | 12 | 100% | 12 | 0 |
-| Core Services (Networking, Compute, Block Volume) | 120 | 120 | 100% | 120 | 32 |
-| Database | 8 | 8 | 100% | 8 | 1 |
-| DNS | 12 | 12 | 100% | 12 | 2 |
+| Kubernetes Engine | 30 | 30 | 100% | 30 | 4 |
+| Container Instances | 16 | 16 | 100% | 16 | 0 |
+| Core Services (Networking, Compute, Block Volume) | 187 | 187 | 100% | 187 | 41 |
+| Database | 18 | 18 | 100% | 18 | 2 |
+| DNS | 48 | 48 | 100% | 48 | 6 |
 | Email Delivery | 21 | 21 | 100% | 21 | 3 |
-| Events | 5 | 5 | 100% | 5 | 1 |
-| Functions | 14 | 11 | 78% | 11 | 2 |
+| Events | 6 | 6 | 100% | 6 | 1 |
+| Functions | 16 | 16 | 100% | 16 | 2 |
 | Generative AI (inference) | 2 | 2 | 100% | 2 | 0 |
-| Identity and Access Management | 46 | 46 | 100% | 46 | 14 |
+| Identity and Access Management | 73 | 73 | 100% | 73 | 16 |
 | Instance Metadata Service (v2) | 6 | 6 | 100% | 6 | 0 |
-| Key Management | 27 | 27 | 100% | 27 | 3 |
-| Load Balancing | 43 | 43 | 100% | 43 | 4 |
-| Logging | 13 | 13 | 100% | 13 | 2 |
+| Key Management | 30 | 30 | 100% | 30 | 3 |
+| Load Balancing | 63 | 63 | 100% | 63 | 6 |
+| Logging | 20 | 20 | 100% | 20 | 3 |
 | Logging Ingestion | 1 | 1 | 100% | 1 | 0 |
 | Logging Search | 1 | 1 | 100% | 1 | 0 |
-| Monitoring | 10 | 10 | 100% | 10 | 1 |
+| Monitoring | 16 | 16 | 100% | 16 | 2 |
 | MySQL HeatWave | 9 | 9 | 100% | 9 | 1 |
 | NoSQL Database | 22 | 22 | 100% | 22 | 0 |
-| Object Storage | 24 | 22 | 91% | 22 | 3 |
-| Notifications | 11 | 11 | 100% | 11 | 4 |
+| Object Storage | 52 | 52 | 100% | 52 | 4 |
+| Notifications | 16 | 16 | 100% | 16 | 4 |
 | Search with OpenSearch | 7 | 7 | 100% | 7 | 0 |
-| Queue | 18 | 18 | 100% | 18 | 0 |
+| Queue | 24 | 24 | 100% | 24 | 1 |
 | Vault Secret Retrieval | 3 | 3 | 100% | 3 | 0 |
-| Streaming | 19 | 19 | 100% | 19 | 2 |
-| Vault Secrets | 10 | 10 | 100% | 10 | 1 |
+| Streaming | 28 | 28 | 100% | 28 | 3 |
+| Vault Secrets | 13 | 13 | 100% | 13 | 1 |
 | Work Requests | 3 | 3 | 100% | 3 | 1 |
 
 ## IBM Cloud
@@ -227,32 +229,32 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Service | Modelled | Functional | | SDK-tested | Terraform types |
 |---|---|---|---|---|---|
 | App Configuration | 29 | 29 | 100% | 29 | 0 |
-| Activity Tracker Event Routing | 10 | 0 | 0% | 0 | 2 |
+| Activity Tracker Event Routing | 12 | 12 | 100% | 12 | 2 |
 | Context Based Restrictions | 11 | 11 | 100% | 11 | 2 |
 | Internet Services | 11 | 11 | 100% | 11 | 2 |
-| Cloudant | 24 | 24 | 100% | 24 | 0 |
-| Cloud Databases | 27 | 23 | 85% | 23 | 1 |
-| Code Engine | 34 | 34 | 100% | 34 | 3 |
-| Container Registry | 12 | 12 | 100% | 12 | 1 |
-| Kubernetes Service | 21 | 18 | 85% | 18 | 2 |
-| Cloud Object Storage | 30 | 26 | 86% | 26 | 2 |
-| Cloud Object Storage Resource Configuration | 2 | 1 | 50% | 1 | 2 |
-| DNS Services | 14 | 14 | 100% | 14 | 3 |
-| Event Notifications | 22 | 22 | 100% | 22 | 1 |
+| Cloudant | 47 | 47 | 100% | 47 | 0 |
+| Cloud Databases | 27 | 25 | 92% | 25 | 1 |
+| Code Engine | 71 | 71 | 100% | 71 | 6 |
+| Container Registry | 21 | 21 | 100% | 21 | 2 |
+| Kubernetes Service | 22 | 19 | 86% | 19 | 2 |
+| Cloud Object Storage | 30 | 30 | 100% | 30 | 2 |
+| Cloud Object Storage Resource Configuration | 2 | 2 | 100% | 2 | 2 |
+| DNS Services | 46 | 46 | 100% | 46 | 5 |
+| Event Notifications | 41 | 41 | 100% | 41 | 3 |
 | Global Catalog | 3 | 3 | 100% | 3 | 17 |
-| Global Search and Tagging | 6 | 6 | 100% | 6 | 37 |
-| IAM Access Groups | 9 | 9 | 100% | 9 | 3 |
-| IAM Identity (token endpoint) | 15 | 15 | 100% | 15 | 53 |
-| IAM Policy Management | 11 | 10 | 90% | 10 | 5 |
-| Key Protect | 11 | 11 | 100% | 11 | 2 |
-| Cloud Logs (ingestion and query) | 2 | 0 | 0% | 0 | 0 |
-| Logs Routing | 5 | 0 | 0% | 0 | 1 |
+| Global Search and Tagging | 7 | 7 | 100% | 7 | 37 |
+| IAM Access Groups | 14 | 14 | 100% | 14 | 3 |
+| IAM Identity (token endpoint) | 31 | 31 | 100% | 31 | 56 |
+| IAM Policy Management | 15 | 15 | 100% | 15 | 6 |
+| Key Protect | 17 | 17 | 100% | 17 | 3 |
+| Cloud Logs (ingestion and query) | 2 | 1 | 50% | 1 | 0 |
+| Logs Routing | 5 | 5 | 100% | 5 | 1 |
 | Cloud Monitoring (Prometheus remote write and query API) | 8 | 0 | 0% | 0 | 0 |
 | Resource Controller | 14 | 14 | 100% | 14 | 18 |
 | Resource Manager | 7 | 7 | 100% | 7 | 19 |
-| Secrets Manager | 17 | 17 | 100% | 17 | 3 |
+| Secrets Manager | 32 | 32 | 100% | 32 | 5 |
 | Transit Gateway | 11 | 11 | 100% | 11 | 2 |
-| User Management | 2 | 0 | 0% | 0 | 1 |
-| VPC Infrastructure | 110 | 110 | 100% | 110 | 21 |
+| User Management | 5 | 5 | 100% | 5 | 1 |
+| VPC Infrastructure | 231 | 231 | 100% | 231 | 29 |
 | VPC Instance Metadata (instance identity) | 4 | 4 | 100% | 4 | 0 |
 | watsonx.ai (inference) | 8 | 8 | 100% | 8 | 0 |

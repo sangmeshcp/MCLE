@@ -106,7 +106,9 @@ That needs configuration, a protocol and a callback API, and remains unbuilt.
   The CA is now read and created under a file lock, and its files are replaced atomically. A
   directory that cannot be locked behaves as before.
 - `rust-version` is inherited by `mcle-cli`, `mcle-embed` and `mcle-sdk`; the unused `dashmap`
-  entry is gone.
+  entry is gone. `mcle-cli` was checked with Rust 1.90 on 2026-12-28.
+- All 63 built-in Azure roles were compared with Microsoft's reference on 2026-12-28; seven older ones,
+  `Contributor` among them, were corrected.
 - The container tests take AWS's Lambda images from its Docker Hub repositories
   (`amazon/aws-lambda-*`). Users still get `public.ecr.aws` by default.
 
@@ -114,16 +116,15 @@ That needs configuration, a protocol and a callback API, and remains unbuilt.
 
 **[VERIFY]**
 
-- That the workspace builds with Rust 1.90, the highest version any dependency asks for.
 - The image tags `cimg/rust:1.90` and `rust:1.90-bookworm`, and that the second has `python3`.
 - That the Bazel rules load and run with a current Bazel.
 - That the container tests pass with the Docker Hub images (no Docker here; the tags exist).
 - That `TYPE_RAW_PUBLIC_KEY` is a `BEGIN PUBLIC KEY` PEM block, as MCLE returns it.
-- That Azure wants a role at `/` to read built-in role definitions at tenant scope, as MCLE does
-  under `--iam enforce`.
+- That any member of an Azure tenant may read role definitions at tenant scope, as MCLE allows under
+  `--iam enforce`. Terraform's `azurerm_role_definition` data source relies on it.
 
 Known differences left by these fixes:
 
 - Object and bucket ACLs are kept and returned but grant no access.
-- Some built-in roles that were already listed differ from Microsoft's reference; `Contributor`
-  lacks several of its `notActions`, so it allows more than the real one.
+- The `notDataActions` of a built-in role are not modelled. Of the roles MCLE has, only `Cognitive
+  Services OpenAI User` has one, for stored completions, which MCLE does not serve.

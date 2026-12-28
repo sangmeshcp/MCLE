@@ -38,6 +38,8 @@ On the `main` branch and in no release yet: 0.2.0 has none of what is listed her
 - App Service: deployment slots, slot swap, settable host and function keys.
 - Event Grid: domains, domain topics, event subscriptions by scope.
 - Azure OpenAI: completions, and placeholder images and transcriptions.
+- Role definitions and assignments at tenant scope, and 47 more built-in roles, `Log Analytics
+  Reader` among them. Consumption budgets are validated and at L2.
 - Key regeneration for Service Bus, Event Hubs and Redis; Redis access policies; file shares and
   encryption scopes; Log Analytics workspace resources; PostgreSQL on-demand backups and virtual
   endpoints.
@@ -48,6 +50,7 @@ On the `main` branch and in no release yet: 0.2.0 has none of what is listed her
 - Pub/Sub: snapshots, seek, and schemas with message validation.
 - Cloud Storage: soft delete and restore, retention, holds, HMAC keys, folders and managed folders,
   anywhere caches.
+- Cloud Storage object and default object ACLs. They are kept and returned, and grant no access.
 - Cloud Logging: sinks deliver to Pub/Sub, Cloud Storage and BigQuery (with a BigQuery emulator);
   exclusions, log buckets, views and links.
 - Cloud Scheduler: `jobs.run` calls its HTTP or Pub/Sub target.
@@ -157,6 +160,10 @@ On the `main` branch and in no release yet: 0.2.0 has none of what is listed her
   variable names are validated and `Output` in a JSONPath `Catch` is refused.
 - Azure: leased and immutable blobs refuse writes, blob headers MCLE does not implement are refused
   instead of ignored, and the key and secret of a Key Vault certificate cannot be changed on their own.
+- Azure: the object ids of applications and managed identities are version 4 UUIDs, as Entra's are.
+  Saved state is upgraded when it is loaded; ids copied elsewhere no longer match. `Contributor`, `Key
+  Vault Administrator` and five data roles now allow exactly what Microsoft's do, which for
+  `Contributor` and the Storage data roles is less than before. Invalid budgets are refused.
 - Google Cloud: deleted and replaced Cloud Storage objects are kept for 7 days (soft delete), and
   holds and retention block deletes. Existing Logging sinks now deliver. Topics with a schema reject
   messages that do not match it. `images.get` and `images.list` return your own images.
@@ -424,6 +431,9 @@ These are stricter under `--iam enforce`:
 
 ### Fixed
 
+- Google Cloud: a project looked up by its number returns its id, and service account keys return
+  `publicKeyData` as `publicKeyType` asks.
+- Azure: provider paths at tenant scope no longer reach Blob storage.
 - Two instances starting at once could create a certificate that did not match its key.
 - An Azure MySQL or PostgreSQL server loaded from a snapshot gets its container when its password is
   set again.
