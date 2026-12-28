@@ -145,8 +145,14 @@ def test_resource_policies(mcle, project):
         body = f"{scope}_set_policy_request_resource"
         client.set_iam_policy(project=project, resource=name, **{body: policy}, **place)
         assert client.get_iam_policy(project=project, resource=name, **place).bindings[0].role == "roles/owner"
-        allowed = client.test_iam_permissions(project=project, resource=name, test_permissions_request_resource={"permissions": ["compute.disks.get"]}, **place)
-        assert allowed.permissions == ["compute.disks.get"]
+        # The oldest supported client has no test_iam_permissions for backend services.
+        if hasattr(client, "test_iam_permissions"):
+            allowed = client.test_iam_permissions(project=project, resource=name, test_permissions_request_resource={"permissions": ["compute.disks.get"]}, **place)
+            assert allowed.permissions == ["compute.disks.get"]
+        else:
+            where = f"regions/{place['region']}" if place else "global"
+            url = f"{mcle}/compute/v1/projects/{project}/{where}/backendServices/{name}/testIamPermissions"
+            assert requests.post(url, json={"permissions": ["compute.disks.get"]}).json()["permissions"] == ["compute.disks.get"]
         with pytest.raises(ex.NotFound):
             client.get_iam_policy(project=project, resource="missing", **place)
 

@@ -14,16 +14,22 @@
 # verifies(L2): gcp/eventarc: projects.locations.getGoogleChannelConfig, projects.locations.updateGoogleChannelConfig
 # verifies(L2): gcp/servicenetworking: services.projects.global.networks.peeredDnsDomains.create, services.projects.global.networks.peeredDnsDomains.list, services.projects.global.networks.peeredDnsDomains.delete
 # verifies(L2): gcp/servicenetworking: services.enableVpcServiceControls, services.disableVpcServiceControls, services.projects.global.networks.getVpcServiceControls
+import pathlib
 import uuid
 
+import httplib2
 import pytest
-from google.auth.credentials import AnonymousCredentials
-from googleapiclient.discovery import build
+from googleapiclient.discovery import build_from_document
 from googleapiclient.errors import HttpError
 
 
+SPECS = pathlib.Path(__file__).resolve().parents[2] / "specs" / "gcp" / "api"
+
+
 def api(name, url):
-    return build(name, "v1", client_options={"api_endpoint": url}, credentials=AnonymousCredentials(), static_discovery=True)
+    # The vendored document: the oldest supported client bundles an older one.
+    doc = (SPECS / f"{name}.v1.json").read_text()
+    return build_from_document(doc, http=httplib2.Http(), client_options={"api_endpoint": url + "/"})
 
 
 def status(call):
