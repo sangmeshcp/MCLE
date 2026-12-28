@@ -26,6 +26,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn change_tag_namespace_compartment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn create_auth_token(
         &self,
         ctx: &RequestContext,
@@ -61,6 +68,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn create_network_source(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn create_policy(
         &self,
         ctx: &RequestContext,
@@ -76,6 +90,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_tag(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_tag_default(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -138,6 +159,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn delete_network_source(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn delete_policy(
         &self,
         ctx: &RequestContext,
@@ -153,6 +181,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_tag(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_tag_default(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -194,6 +229,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn get_network_source(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn get_policy(
         &self,
         ctx: &RequestContext,
@@ -202,6 +244,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_tag(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_tag_default(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -299,6 +348,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn list_network_sources(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn list_policies(
         &self,
         ctx: &RequestContext,
@@ -327,6 +383,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn list_tag_defaults(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn list_tag_namespaces(
         &self,
         ctx: &RequestContext,
@@ -349,6 +412,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_users(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn move_compartment(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -397,6 +467,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn update_network_source(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn update_policy(
         &self,
         ctx: &RequestContext,
@@ -412,6 +489,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_tag(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_tag_default(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -477,6 +561,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::CHANGE_TAG_NAMESPACE_COMPARTMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.change_tag_namespace_compartment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::CREATE_AUTH_TOKEN => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -509,6 +600,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.create_group(ctx, Request { body, raw: input }).await?)
         }
+        super::op::CREATE_NETWORK_SOURCE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_network_source(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::CREATE_POLICY => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.create_policy(ctx, Request { body, raw: input }).await?)
@@ -523,6 +621,13 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::CREATE_TAG => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.create_tag(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::CREATE_TAG_DEFAULT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_tag_default(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::CREATE_TAG_NAMESPACE => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -574,6 +679,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.delete_group(ctx, Request { body, raw: input }).await?)
         }
+        super::op::DELETE_NETWORK_SOURCE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_network_source(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::DELETE_POLICY => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.delete_policy(ctx, Request { body, raw: input }).await?)
@@ -588,6 +700,13 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::DELETE_TAG => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.delete_tag(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::DELETE_TAG_DEFAULT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_tag_default(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::DELETE_TAG_NAMESPACE => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -618,6 +737,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.get_group(ctx, Request { body, raw: input }).await?)
         }
+        super::op::GET_NETWORK_SOURCE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_network_source(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::GET_POLICY => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.get_policy(ctx, Request { body, raw: input }).await?)
@@ -625,6 +751,13 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::GET_TAG => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.get_tag(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::GET_TAG_DEFAULT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_tag_default(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::GET_TAG_NAMESPACE => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -705,6 +838,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.list_groups(ctx, Request { body, raw: input }).await?)
         }
+        super::op::LIST_NETWORK_SOURCES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_network_sources(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::LIST_POLICIES => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.list_policies(ctx, Request { body, raw: input }).await?)
@@ -724,6 +864,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.list_smtp_credentials(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_TAG_DEFAULTS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_tag_defaults(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -748,6 +895,13 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::LIST_USERS => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.list_users(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::MOVE_COMPARTMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.move_compartment(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::REMOVE_USER_FROM_GROUP => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -788,6 +942,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.update_group(ctx, Request { body, raw: input }).await?)
         }
+        super::op::UPDATE_NETWORK_SOURCE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_network_source(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::UPDATE_POLICY => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.update_policy(ctx, Request { body, raw: input }).await?)
@@ -802,6 +963,13 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::UPDATE_TAG => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.update_tag(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::UPDATE_TAG_DEFAULT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_tag_default(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::UPDATE_TAG_NAMESPACE => {
             let body: serde_json::Value = decode(&input.body)?;

@@ -311,6 +311,66 @@
         "operationId": "UpdateSmtpCredential",
         "x-mcle-iam-action": "USER_SMTPCRED_UPDATE"
       }
+    },
+    "/20160918/tagDefaults": {
+      "post": {
+        "operationId": "CreateTagDefault",
+        "x-mcle-iam-action": "TAG_DEFAULT_CREATE"
+      },
+      "get": {
+        "operationId": "ListTagDefaults",
+        "x-mcle-iam-action": "TAG_DEFAULT_INSPECT"
+      }
+    },
+    "/20160918/tagDefaults/{tagDefaultId}": {
+      "get": {
+        "operationId": "GetTagDefault",
+        "x-mcle-iam-action": "TAG_DEFAULT_READ"
+      },
+      "put": {
+        "operationId": "UpdateTagDefault",
+        "x-mcle-iam-action": "TAG_DEFAULT_UPDATE"
+      },
+      "delete": {
+        "operationId": "DeleteTagDefault",
+        "x-mcle-iam-action": "TAG_DEFAULT_DELETE"
+      }
+    },
+    "/20160918/networkSources": {
+      "post": {
+        "operationId": "CreateNetworkSource",
+        "x-mcle-iam-action": "NETWORK_SOURCE_CREATE"
+      },
+      "get": {
+        "operationId": "ListNetworkSources",
+        "x-mcle-iam-action": "NETWORK_SOURCE_INSPECT"
+      }
+    },
+    "/20160918/networkSources/{networkSourceId}": {
+      "get": {
+        "operationId": "GetNetworkSource",
+        "x-mcle-iam-action": "NETWORK_SOURCE_READ"
+      },
+      "put": {
+        "operationId": "UpdateNetworkSource",
+        "x-mcle-iam-action": "NETWORK_SOURCE_UPDATE"
+      },
+      "delete": {
+        "operationId": "DeleteNetworkSource",
+        "x-mcle-iam-action": "NETWORK_SOURCE_DELETE"
+      }
+    },
+    "/20160918/compartments/{compartmentId}/actions/moveCompartment": {
+      "post": {
+        "operationId": "MoveCompartment",
+        "x-mcle-iam-action": "COMPARTMENT_UPDATE"
+      }
+    },
+    "/20160918/tagNamespaces/{tagNamespaceId}/actions/changeCompartment": {
+      "post": {
+        "operationId": "ChangeTagNamespaceCompartment",
+        "x-mcle-iam-action": "TAG_NAMESPACE_UPDATE"
+      }
     }
   }
 }
