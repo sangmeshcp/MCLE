@@ -556,6 +556,15 @@ pub struct ObjectAccessControl {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ObjectAccessControls {
+    #[serde(rename = "items", skip_serializing_if = "Option::is_none")]
+    pub items: Option<Vec<ObjectAccessControl>>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Objects {
     #[serde(rename = "items", skip_serializing_if = "Option::is_none")]
     pub items: Option<Vec<Object>>,

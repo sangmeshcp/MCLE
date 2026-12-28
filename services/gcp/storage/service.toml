@@ -11,7 +11,7 @@ known_gaps = [
   "XML API: only GET, HEAD, PUT and DELETE of an object, on storage.googleapis.com or with a V4 signed URL; no listing, bucket, multipart, copy or resumable requests",
   "HMAC keys name the caller of XML API requests; no signature is verified",
   "Soft-deleted objects count against no quota and are dropped from listings at their hard delete time; objects.bulkRestore refuses matchGlobs",
-  "folders.deleteRecursive, buckets.relocate and rapid and anywhere caches are not implemented; object and bucket ACLs are not implemented",
+  "folders.deleteRecursive, buckets.relocate and rapid and anywhere caches are not implemented; bucket ACLs (bucketAccessControls) are not implemented; object and default object ACLs are stored and returned but grant no access, IAM alone decides it, and projection=full shows them without asking for getIamPolicy",
   "Signed URLs: the signature is not verified, only the expiry; V2 and HMAC-signed URLs do not name a caller",
   "gRPC: QueryWriteStatus on a resumable upload already finalized answers NOT_FOUND; write chunks need not be multiples of 256 KiB",
   "gRPC: IAM is checked when a resumable upload starts, not on its later calls: the upload id is the credential, as for a session URI",
@@ -310,5 +310,71 @@ permissions = [
   { action = "storage.objects.create" },
   { action = "storage.objects.delete", resource = "projects/_/buckets/{bucket}/objects/{sourceObject}" },
 ]
+custom = true
+level = "L2"
+
+[ops."objectAccessControls.list"]
+iam_action = "storage.objects.getIamPolicy"
+resource = "template:projects/_/buckets/{bucket}/objects/{object}"
+custom = true
+level = "L2"
+
+[ops."defaultObjectAccessControls.list"]
+iam_action = "storage.buckets.getIamPolicy"
+custom = true
+level = "L2"
+
+[ops."objectAccessControls.get"]
+iam_action = "storage.objects.getIamPolicy"
+resource = "template:projects/_/buckets/{bucket}/objects/{object}"
+custom = true
+level = "L2"
+
+[ops."defaultObjectAccessControls.get"]
+iam_action = "storage.buckets.getIamPolicy"
+custom = true
+level = "L2"
+
+[ops."objectAccessControls.insert"]
+iam_action = "storage.objects.setIamPolicy"
+resource = "template:projects/_/buckets/{bucket}/objects/{object}"
+custom = true
+level = "L2"
+
+[ops."defaultObjectAccessControls.insert"]
+iam_action = "storage.buckets.setIamPolicy"
+custom = true
+level = "L2"
+
+[ops."objectAccessControls.patch"]
+iam_action = "storage.objects.setIamPolicy"
+resource = "template:projects/_/buckets/{bucket}/objects/{object}"
+custom = true
+level = "L2"
+
+[ops."defaultObjectAccessControls.patch"]
+iam_action = "storage.buckets.setIamPolicy"
+custom = true
+level = "L2"
+
+[ops."objectAccessControls.update"]
+iam_action = "storage.objects.setIamPolicy"
+resource = "template:projects/_/buckets/{bucket}/objects/{object}"
+custom = true
+level = "L2"
+
+[ops."defaultObjectAccessControls.update"]
+iam_action = "storage.buckets.setIamPolicy"
+custom = true
+level = "L2"
+
+[ops."objectAccessControls.delete"]
+iam_action = "storage.objects.setIamPolicy"
+resource = "template:projects/_/buckets/{bucket}/objects/{object}"
+custom = true
+level = "L2"
+
+[ops."defaultObjectAccessControls.delete"]
+iam_action = "storage.buckets.setIamPolicy"
 custom = true
 level = "L2"

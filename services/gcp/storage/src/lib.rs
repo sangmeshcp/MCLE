@@ -1,5 +1,6 @@
 #![forbid(unsafe_code)]
 
+mod acl;
 mod convert;
 mod events;
 mod extras;
@@ -126,6 +127,11 @@ impl Storage {
         if crate::flag(input, "enableObjectRetention") {
             b.insert("objectRetention".into(), json!({"mode": "Enabled"}));
         }
+        let number = b["projectNumber"].as_str().unwrap_or_default().to_string();
+        let enabled = b["iamConfiguration"]["uniformBucketLevelAccess"]["enabled"] == json!(true);
+        if let Some(default) = requested_default_acl(&input.body, input, enabled, &number)? {
+            b.insert("defaultObjectAcl".into(), json!(default));
+        }
         if let Some(policy) = b.get_mut("retentionPolicy").filter(|p| p.is_object()) {
             policy["effectiveTime"] = json!(now);
             policy["isLocked"] = json!(false);
@@ -176,7 +182,16 @@ impl Storage {
             }
         }
         let mut body = rec.body.clone();
-        let src = input.body.as_object().cloned().unwrap_or_default();
+        let mut src = input.body.as_object().cloned().unwrap_or_default();
+        let becomes_uniform = src
+            .get("iamConfiguration")
+            .is_some_and(|c| c["uniformBucketLevelAccess"]["enabled"] == json!(true))
+            || uniform(&rec.body);
+        if let Some(default) =
+            requested_default_acl(&input.body, input, becomes_uniform, &number_of(&rec.body))?
+        {
+            src.insert("defaultObjectAcl".into(), json!(default));
+        }
         if let Some(dst) = body.as_object_mut() {
             if replace {
                 for k in [
@@ -226,6 +241,98 @@ impl Storage {
         Ok(self.engine.replace(&ctx.sandbox, rec, body)?.body)
     }
 
+    /// A bucket as a response shows it: ACLs only in a full projection.
+    fn bucket_view(mut b: Value, full: bool) -> Value {
+        let show = full && !uniform(&b);
+        let default: Vec<Value> = default_object_acl(&b)
+            .iter()
+            .map(|e| acl::resource(e, &Default::default()))
+            .collect();
+        if let Some(o) = b.as_object_mut() {
+            o.remove("defaultObjectAcl");
+            if show {
+                o.insert("defaultObjectAcl".into(), json!(default));
+            } else {
+                o.remove("acl");
+            }
+        }
+        b
+    }
+
+    /// `defaultObjectAccessControls.*`.
+    fn default_access_controls(
+        &self,
+        ctx: &RequestContext,
+        op: &str,
+        bucket: &str,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let rec = self.bucket(ctx, bucket)?;
+        let verb = op.rsplit('.').next().unwrap_or_default();
+        acl::refuse_uniform(
+            uniform(&rec.body),
+            match verb {
+                "get" | "list" => "get",
+                "insert" => "insert",
+                "delete" => "delete",
+                _ => "update",
+            },
+        )?;
+        let mut list = default_object_acl(&rec.body);
+        let entity = input.param("entity").map(acl::entity).transpose()?;
+        let at = |list: &[Value]| {
+            list.iter()
+                .position(|e| e["entity"].as_str() == entity.as_deref())
+        };
+        let view = |e: &Value| acl::resource(e, &Default::default());
+        let changed = match verb {
+            "list" => {
+                check_metageneration(input, &rec.body)?;
+                let items: Vec<Value> = list.iter().map(view).collect();
+                return Ok(OpOutput::json(
+                    json!({"kind": "storage#objectAccessControls", "items": items}),
+                ));
+            }
+            "get" => {
+                let i = at(&list).ok_or_else(acl::not_found)?;
+                return Ok(OpOutput::json(view(&list[i])));
+            }
+            "insert" => {
+                let new = acl::entry(&input.body)?;
+                acl::put(&mut list, new.clone());
+                Some(new)
+            }
+            "patch" | "update" => {
+                let i = at(&list).ok_or_else(acl::not_found)?;
+                let mut new = list[i].clone();
+                if let Some(role) = input.body.get("role").filter(|r| !r.is_null()) {
+                    new["role"] = role.clone();
+                }
+                let new = acl::entry(&new)?;
+                list[i] = new.clone();
+                Some(new)
+            }
+            _ => {
+                list.remove(at(&list).ok_or_else(acl::not_found)?);
+                None
+            }
+        };
+        let mut body = rec.body.clone();
+        let generation = body["metageneration"]
+            .as_str()
+            .and_then(|g| g.parse::<u64>().ok())
+            .unwrap_or(1);
+        body["defaultObjectAcl"] = json!(list);
+        body["metageneration"] = json!((generation + 1).to_string());
+        body["updated"] = json!(self.now());
+        body["etag"] = json!(self.host.ids.hex(8));
+        self.engine.replace(&ctx.sandbox, rec, body)?;
+        Ok(match changed {
+            Some(e) => OpOutput::json(view(&e)),
+            None => OpOutput::empty(204),
+        })
+    }
+
     fn object_bucket(
         &self,
         ctx: &RequestContext,
@@ -252,6 +359,9 @@ impl Storage {
             retention_seconds: seconds_of(&b["retentionPolicy"]["retentionPeriod"]),
             default_event_based_hold: b["defaultEventBasedHold"] == json!(true),
             object_retention: b.pointer("/objectRetention/mode") == Some(&json!("Enabled")),
+            uniform: uniform(&b),
+            project_number: number_of(&b),
+            default_object_acl: default_object_acl(&b),
         })
     }
 
@@ -355,7 +465,12 @@ impl Storage {
                 self.bucket(ctx, &bucket)?;
                 json!({"kind": "storage#anywhereCaches"})
             }
-            "buckets.insert" => self.insert_bucket(ctx, input)?,
+            "buckets.insert" => {
+                let b = self.insert_bucket(ctx, input)?;
+                let full = acl::full_projection(input, "defaultObjectAcl")
+                    || acl::full_projection(input, "acl");
+                Self::bucket_view(b, full)
+            }
             "buckets.get" if crate::flag(input, "softDeleted") => {
                 let generation = input.query("generation").unwrap_or_default();
                 self.soft_bucket(ctx, &bucket, generation)?.body
@@ -363,10 +478,14 @@ impl Storage {
             "buckets.get" => {
                 let rec = self.bucket(ctx, &bucket)?;
                 check_metageneration(input, &rec.body)?;
-                rec.body
+                Self::bucket_view(rec.body, input.query("projection") == Some("full"))
             }
-            "buckets.patch" => self.update_bucket(ctx, &bucket, input, false)?,
-            "buckets.update" => self.update_bucket(ctx, &bucket, input, true)?,
+            "buckets.patch" | "buckets.update" => {
+                let b = self.update_bucket(ctx, &bucket, input, op == "buckets.update")?;
+                let full = acl::full_projection(input, "defaultObjectAcl")
+                    || acl::full_projection(input, "acl");
+                Self::bucket_view(b, full)
+            }
             "buckets.list" => {
                 let project = input.query("project").unwrap_or_default();
                 let prefix = format!("projects/{project}/buckets/");
@@ -398,7 +517,12 @@ impl Storage {
                 });
                 let end = start.saturating_add(size).min(items.len());
                 let more = end < items.len();
-                let mut out = json!({"kind": "storage#buckets", "items": &items[start..end]});
+                let full = input.query("projection") == Some("full");
+                let shown: Vec<Value> = items[start..end]
+                    .iter()
+                    .map(|b| Self::bucket_view(b.clone(), full))
+                    .collect();
+                let mut out = json!({"kind": "storage#buckets", "items": shown});
                 if more {
                     out["nextPageToken"] = items[end - 1]["name"].clone();
                 }
@@ -500,6 +624,13 @@ impl Storage {
                     self.object_bucket(ctx, input.param("destinationBucket").unwrap_or_default())?;
                 return self.objects.copy(ctx, op, &src, &dst, input);
             }
+            o if o.starts_with("objectAccessControls.") => {
+                let b = self.object_bucket(ctx, &bucket)?;
+                return self.objects.access_controls(ctx, op, &b, input);
+            }
+            o if o.starts_with("defaultObjectAccessControls.") => {
+                return self.default_access_controls(ctx, op, &bucket, input);
+            }
             "objects.compose" => {
                 let b =
                     self.object_bucket(ctx, input.param("destinationBucket").unwrap_or_default())?;
@@ -530,6 +661,44 @@ impl Storage {
             _ => return self.extra(ctx, op, input),
         }))
     }
+}
+
+fn uniform(bucket: &Value) -> bool {
+    bucket.pointer("/iamConfiguration/uniformBucketLevelAccess/enabled") == Some(&json!(true))
+}
+
+fn number_of(bucket: &Value) -> String {
+    bucket["projectNumber"]
+        .as_str()
+        .unwrap_or_default()
+        .to_string()
+}
+
+fn default_object_acl(bucket: &Value) -> Vec<Value> {
+    bucket["defaultObjectAcl"]
+        .as_array()
+        .cloned()
+        .unwrap_or_else(|| acl::project_private(&number_of(bucket)))
+}
+
+/// The default object ACL a bucket write asks for, if it asks.
+fn requested_default_acl(
+    body: &Value,
+    input: &OpInput,
+    uniform: bool,
+    number: &str,
+) -> Result<Option<Vec<Value>>, CloudError> {
+    let explicit = body.get("defaultObjectAcl").filter(|a| !a.is_null());
+    let new = match (input.query("predefinedDefaultObjectAcl"), explicit) {
+        (Some(name), _) => acl::predefined(name, number)?,
+        (None, Some(a)) => acl::list(a)?,
+        (None, None) => return Ok(None),
+    };
+    // Turning uniform access on may send back an empty ACL.
+    if !new.is_empty() {
+        acl::refuse_uniform(uniform, "insert")?;
+    }
+    Ok(Some(new))
 }
 
 fn valid_bucket_name(name: &str) -> bool {

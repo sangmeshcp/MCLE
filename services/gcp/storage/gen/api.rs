@@ -226,35 +226,35 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ObjectAccessControl, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn default_object_access_controls_insert(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ObjectAccessControl>,
+    ) -> Result<ObjectAccessControl, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn default_object_access_controls_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ObjectAccessControls, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn default_object_access_controls_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ObjectAccessControl>,
+    ) -> Result<ObjectAccessControl, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn default_object_access_controls_update(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ObjectAccessControl>,
+    ) -> Result<ObjectAccessControl, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn folders_delete(
@@ -401,35 +401,35 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ObjectAccessControl, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn object_access_controls_insert(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ObjectAccessControl>,
+    ) -> Result<ObjectAccessControl, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn object_access_controls_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ObjectAccessControls, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn object_access_controls_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ObjectAccessControl>,
+    ) -> Result<ObjectAccessControl, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn object_access_controls_update(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ObjectAccessControl>,
+    ) -> Result<ObjectAccessControl, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn objects_bulk_restore(
@@ -875,7 +875,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DEFAULT_OBJECT_ACCESS_CONTROLS_INSERT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ObjectAccessControl = decode(&input.body)?;
             encode(
                 api.default_object_access_controls_insert(ctx, Request { body, raw: input })
                     .await?,
@@ -889,14 +889,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DEFAULT_OBJECT_ACCESS_CONTROLS_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ObjectAccessControl = decode(&input.body)?;
             encode(
                 api.default_object_access_controls_patch(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DEFAULT_OBJECT_ACCESS_CONTROLS_UPDATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ObjectAccessControl = decode(&input.body)?;
             encode(
                 api.default_object_access_controls_update(ctx, Request { body, raw: input })
                     .await?,
@@ -1041,7 +1041,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::OBJECT_ACCESS_CONTROLS_INSERT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ObjectAccessControl = decode(&input.body)?;
             encode(
                 api.object_access_controls_insert(ctx, Request { body, raw: input })
                     .await?,
@@ -1055,14 +1055,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::OBJECT_ACCESS_CONTROLS_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ObjectAccessControl = decode(&input.body)?;
             encode(
                 api.object_access_controls_patch(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::OBJECT_ACCESS_CONTROLS_UPDATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ObjectAccessControl = decode(&input.body)?;
             encode(
                 api.object_access_controls_update(ctx, Request { body, raw: input })
                     .await?,
