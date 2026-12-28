@@ -22,8 +22,8 @@ pub trait Api: Send + Sync {
     async fn associate_vpc_with_hosted_zone(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<AssociateVPCWithHostedZoneRequest>,
+    ) -> Result<AssociateVPCWithHostedZoneResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn change_cidr_collection(
@@ -57,8 +57,8 @@ pub trait Api: Send + Sync {
     async fn create_health_check(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateHealthCheckRequest>,
+    ) -> Result<CreateHealthCheckResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_health_check_source(
@@ -85,8 +85,8 @@ pub trait Api: Send + Sync {
     async fn create_query_logging_config(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateQueryLoggingConfigRequest>,
+    ) -> Result<CreateQueryLoggingConfigResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_resource_record_set_protections(
@@ -99,8 +99,8 @@ pub trait Api: Send + Sync {
     async fn create_reusable_delegation_set(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateReusableDelegationSetRequest>,
+    ) -> Result<CreateReusableDelegationSetResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_traffic_policy(
@@ -148,8 +148,8 @@ pub trait Api: Send + Sync {
     async fn delete_health_check(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteHealthCheckRequest>,
+    ) -> Result<DeleteHealthCheckResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_health_check_source(
@@ -176,8 +176,8 @@ pub trait Api: Send + Sync {
     async fn delete_query_logging_config(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteQueryLoggingConfigRequest>,
+    ) -> Result<DeleteQueryLoggingConfigResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_resource_record_set_protections(
@@ -190,8 +190,8 @@ pub trait Api: Send + Sync {
     async fn delete_reusable_delegation_set(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteReusableDelegationSetRequest>,
+    ) -> Result<DeleteReusableDelegationSetResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_traffic_policy(
@@ -225,8 +225,8 @@ pub trait Api: Send + Sync {
     async fn disassociate_vpc_from_hosted_zone(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DisassociateVPCFromHostedZoneRequest>,
+    ) -> Result<DisassociateVPCFromHostedZoneResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn enable_hosted_zone_dnssec(
@@ -239,8 +239,8 @@ pub trait Api: Send + Sync {
     async fn get_account_limit(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetAccountLimitRequest>,
+    ) -> Result<GetAccountLimitResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_change(
@@ -274,15 +274,15 @@ pub trait Api: Send + Sync {
     async fn get_health_check(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetHealthCheckRequest>,
+    ) -> Result<GetHealthCheckResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_health_check_count(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetHealthCheckCountRequest>,
+    ) -> Result<GetHealthCheckCountResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_health_check_last_failure_reason(
@@ -323,29 +323,29 @@ pub trait Api: Send + Sync {
     async fn get_hosted_zone_count(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetHostedZoneCountRequest>,
+    ) -> Result<GetHostedZoneCountResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_hosted_zone_limit(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetHostedZoneLimitRequest>,
+    ) -> Result<GetHostedZoneLimitResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_query_logging_config(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetQueryLoggingConfigRequest>,
+    ) -> Result<GetQueryLoggingConfigResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_reusable_delegation_set(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetReusableDelegationSetRequest>,
+    ) -> Result<GetReusableDelegationSetResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_reusable_delegation_set_limit(
@@ -414,8 +414,8 @@ pub trait Api: Send + Sync {
     async fn list_health_checks(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListHealthChecksRequest>,
+    ) -> Result<ListHealthChecksResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_health_checks_by_source(
@@ -442,22 +442,22 @@ pub trait Api: Send + Sync {
     async fn list_hosted_zones_by_name(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListHostedZonesByNameRequest>,
+    ) -> Result<ListHostedZonesByNameResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_hosted_zones_by_vpc(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListHostedZonesByVPCRequest>,
+    ) -> Result<ListHostedZonesByVPCResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_query_logging_configs(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListQueryLoggingConfigsRequest>,
+    ) -> Result<ListQueryLoggingConfigsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_resource_record_set_changes(
@@ -484,8 +484,8 @@ pub trait Api: Send + Sync {
     async fn list_reusable_delegation_sets(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListReusableDelegationSetsRequest>,
+    ) -> Result<ListReusableDelegationSetsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_tags_for_resource(
@@ -554,8 +554,8 @@ pub trait Api: Send + Sync {
     async fn update_health_check(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateHealthCheckRequest>,
+    ) -> Result<UpdateHealthCheckResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_hosted_zone_comment(
@@ -625,7 +625,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ASSOCIATE_VPC_WITH_HOSTED_ZONE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AssociateVPCWithHostedZoneRequest = decode(&input.body)?;
             encode(
                 api.associate_vpc_with_hosted_zone(ctx, Request { body, raw: input })
                     .await?,
@@ -660,7 +660,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_HEALTH_CHECK => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateHealthCheckRequest = decode(&input.body)?;
             encode(
                 api.create_health_check(ctx, Request { body, raw: input })
                     .await?,
@@ -688,7 +688,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_QUERY_LOGGING_CONFIG => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateQueryLoggingConfigRequest = decode(&input.body)?;
             encode(
                 api.create_query_logging_config(ctx, Request { body, raw: input })
                     .await?,
@@ -702,7 +702,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_REUSABLE_DELEGATION_SET => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateReusableDelegationSetRequest = decode(&input.body)?;
             encode(
                 api.create_reusable_delegation_set(ctx, Request { body, raw: input })
                     .await?,
@@ -751,7 +751,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_HEALTH_CHECK => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteHealthCheckRequest = decode(&input.body)?;
             encode(
                 api.delete_health_check(ctx, Request { body, raw: input })
                     .await?,
@@ -779,7 +779,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_QUERY_LOGGING_CONFIG => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteQueryLoggingConfigRequest = decode(&input.body)?;
             encode(
                 api.delete_query_logging_config(ctx, Request { body, raw: input })
                     .await?,
@@ -793,7 +793,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_REUSABLE_DELEGATION_SET => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteReusableDelegationSetRequest = decode(&input.body)?;
             encode(
                 api.delete_reusable_delegation_set(ctx, Request { body, raw: input })
                     .await?,
@@ -828,7 +828,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DISASSOCIATE_VPC_FROM_HOSTED_ZONE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DisassociateVPCFromHostedZoneRequest = decode(&input.body)?;
             encode(
                 api.disassociate_vpc_from_hosted_zone(ctx, Request { body, raw: input })
                     .await?,
@@ -842,7 +842,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_ACCOUNT_LIMIT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetAccountLimitRequest = decode(&input.body)?;
             encode(
                 api.get_account_limit(ctx, Request { body, raw: input })
                     .await?,
@@ -871,14 +871,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_HEALTH_CHECK => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetHealthCheckRequest = decode(&input.body)?;
             encode(
                 api.get_health_check(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_HEALTH_CHECK_COUNT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetHealthCheckCountRequest = decode(&input.body)?;
             encode(
                 api.get_health_check_count(ctx, Request { body, raw: input })
                     .await?,
@@ -920,28 +920,28 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_HOSTED_ZONE_COUNT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetHostedZoneCountRequest = decode(&input.body)?;
             encode(
                 api.get_hosted_zone_count(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_HOSTED_ZONE_LIMIT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetHostedZoneLimitRequest = decode(&input.body)?;
             encode(
                 api.get_hosted_zone_limit(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_QUERY_LOGGING_CONFIG => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetQueryLoggingConfigRequest = decode(&input.body)?;
             encode(
                 api.get_query_logging_config(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_REUSABLE_DELEGATION_SET => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetReusableDelegationSetRequest = decode(&input.body)?;
             encode(
                 api.get_reusable_delegation_set(ctx, Request { body, raw: input })
                     .await?,
@@ -1011,7 +1011,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_HEALTH_CHECKS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListHealthChecksRequest = decode(&input.body)?;
             encode(
                 api.list_health_checks(ctx, Request { body, raw: input })
                     .await?,
@@ -1039,21 +1039,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_HOSTED_ZONES_BY_NAME => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListHostedZonesByNameRequest = decode(&input.body)?;
             encode(
                 api.list_hosted_zones_by_name(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::LIST_HOSTED_ZONES_BY_VPC => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListHostedZonesByVPCRequest = decode(&input.body)?;
             encode(
                 api.list_hosted_zones_by_vpc(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::LIST_QUERY_LOGGING_CONFIGS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListQueryLoggingConfigsRequest = decode(&input.body)?;
             encode(
                 api.list_query_logging_configs(ctx, Request { body, raw: input })
                     .await?,
@@ -1081,7 +1081,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_REUSABLE_DELEGATION_SETS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListReusableDelegationSetsRequest = decode(&input.body)?;
             encode(
                 api.list_reusable_delegation_sets(ctx, Request { body, raw: input })
                     .await?,
@@ -1151,7 +1151,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_HEALTH_CHECK => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateHealthCheckRequest = decode(&input.body)?;
             encode(
                 api.update_health_check(ctx, Request { body, raw: input })
                     .await?,

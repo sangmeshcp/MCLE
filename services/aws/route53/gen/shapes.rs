@@ -13,6 +13,24 @@ pub struct AZAffinity {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct AccountLimit {
+    #[serde(rename = "Type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<String>,
+    #[serde(rename = "Value", skip_serializing_if = "Option::is_none")]
+    pub value: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AlarmIdentifier {
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "Region", skip_serializing_if = "Option::is_none")]
+    pub region: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct AliasTarget {
     #[serde(rename = "DNSName", skip_serializing_if = "Option::is_none")]
     pub dns_name: Option<String>,
@@ -23,6 +41,24 @@ pub struct AliasTarget {
     pub evaluate_target_health: Option<bool>,
     #[serde(rename = "HostedZoneId", skip_serializing_if = "Option::is_none")]
     pub hosted_zone_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AssociateVPCWithHostedZoneRequest {
+    #[serde(rename = "Comment", skip_serializing_if = "Option::is_none")]
+    pub comment: Option<String>,
+    #[serde(rename = "HostedZoneId", skip_serializing_if = "Option::is_none")]
+    pub hosted_zone_id: Option<String>,
+    #[serde(rename = "VPC", skip_serializing_if = "Option::is_none")]
+    pub vpc: Option<Box<VPC>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AssociateVPCWithHostedZoneResponse {
+    #[serde(rename = "ChangeInfo", skip_serializing_if = "Option::is_none")]
+    pub change_info: Option<Box<ChangeInfo>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -118,11 +154,50 @@ pub struct CidrRoutingConfig {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct CloudWatchAlarmConfiguration {
+    #[serde(rename = "ComparisonOperator", skip_serializing_if = "Option::is_none")]
+    pub comparison_operator: Option<String>,
+    #[serde(rename = "Dimensions", skip_serializing_if = "Option::is_none")]
+    pub dimensions: Option<Vec<Dimension>>,
+    #[serde(rename = "EvaluationPeriods", skip_serializing_if = "Option::is_none")]
+    pub evaluation_periods: Option<i64>,
+    #[serde(rename = "MetricName", skip_serializing_if = "Option::is_none")]
+    pub metric_name: Option<String>,
+    #[serde(rename = "Namespace", skip_serializing_if = "Option::is_none")]
+    pub namespace: Option<String>,
+    #[serde(rename = "Period", skip_serializing_if = "Option::is_none")]
+    pub period: Option<i64>,
+    #[serde(rename = "Statistic", skip_serializing_if = "Option::is_none")]
+    pub statistic: Option<String>,
+    #[serde(rename = "Threshold", skip_serializing_if = "Option::is_none")]
+    pub threshold: Option<f64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Coordinates {
     #[serde(rename = "Latitude", skip_serializing_if = "Option::is_none")]
     pub latitude: Option<String>,
     #[serde(rename = "Longitude", skip_serializing_if = "Option::is_none")]
     pub longitude: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateHealthCheckRequest {
+    #[serde(rename = "CallerReference", skip_serializing_if = "Option::is_none")]
+    pub caller_reference: Option<String>,
+    #[serde(rename = "HealthCheckConfig", skip_serializing_if = "Option::is_none")]
+    pub health_check_config: Option<Box<HealthCheckConfig>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateHealthCheckResponse {
+    #[serde(rename = "HealthCheck", skip_serializing_if = "Option::is_none")]
+    pub health_check: Option<Box<HealthCheck>>,
+    #[serde(rename = "Location", skip_serializing_if = "Option::is_none")]
+    pub location: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -164,6 +239,45 @@ pub struct CreateHostedZoneResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct CreateQueryLoggingConfigRequest {
+    #[serde(
+        rename = "CloudWatchLogsLogGroupArn",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub cloud_watch_logs_log_group_arn: Option<String>,
+    #[serde(rename = "HostedZoneId", skip_serializing_if = "Option::is_none")]
+    pub hosted_zone_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateQueryLoggingConfigResponse {
+    #[serde(rename = "Location", skip_serializing_if = "Option::is_none")]
+    pub location: Option<String>,
+    #[serde(rename = "QueryLoggingConfig", skip_serializing_if = "Option::is_none")]
+    pub query_logging_config: Option<Box<QueryLoggingConfig>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateReusableDelegationSetRequest {
+    #[serde(rename = "CallerReference", skip_serializing_if = "Option::is_none")]
+    pub caller_reference: Option<String>,
+    #[serde(rename = "HostedZoneId", skip_serializing_if = "Option::is_none")]
+    pub hosted_zone_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateReusableDelegationSetResponse {
+    #[serde(rename = "DelegationSet", skip_serializing_if = "Option::is_none")]
+    pub delegation_set: Option<Box<DelegationSet>>,
+    #[serde(rename = "Location", skip_serializing_if = "Option::is_none")]
+    pub location: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DelegationSet {
     #[serde(rename = "CallerReference", skip_serializing_if = "Option::is_none")]
     pub caller_reference: Option<String>,
@@ -175,6 +289,17 @@ pub struct DelegationSet {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DeleteHealthCheckRequest {
+    #[serde(rename = "HealthCheckId", skip_serializing_if = "Option::is_none")]
+    pub health_check_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteHealthCheckResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DeleteHostedZoneRequest {
     #[serde(rename = "Id", skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
@@ -183,6 +308,55 @@ pub struct DeleteHostedZoneRequest {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct DeleteHostedZoneResponse {
+    #[serde(rename = "ChangeInfo", skip_serializing_if = "Option::is_none")]
+    pub change_info: Option<Box<ChangeInfo>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteQueryLoggingConfigRequest {
+    #[serde(rename = "Id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteQueryLoggingConfigResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteReusableDelegationSetRequest {
+    #[serde(rename = "Id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteReusableDelegationSetResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Dimension {
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "Value", skip_serializing_if = "Option::is_none")]
+    pub value: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DisassociateVPCFromHostedZoneRequest {
+    #[serde(rename = "Comment", skip_serializing_if = "Option::is_none")]
+    pub comment: Option<String>,
+    #[serde(rename = "HostedZoneId", skip_serializing_if = "Option::is_none")]
+    pub hosted_zone_id: Option<String>,
+    #[serde(rename = "VPC", skip_serializing_if = "Option::is_none")]
+    pub vpc: Option<Box<VPC>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DisassociateVPCFromHostedZoneResponse {
     #[serde(rename = "ChangeInfo", skip_serializing_if = "Option::is_none")]
     pub change_info: Option<Box<ChangeInfo>>,
 }
@@ -213,6 +387,22 @@ pub struct GeoProximityLocation {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct GetAccountLimitRequest {
+    #[serde(rename = "Type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetAccountLimitResponse {
+    #[serde(rename = "Count", skip_serializing_if = "Option::is_none")]
+    pub count: Option<i64>,
+    #[serde(rename = "Limit", skip_serializing_if = "Option::is_none")]
+    pub limit: Option<Box<AccountLimit>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct GetChangeRequest {
     #[serde(rename = "Id", skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
@@ -223,6 +413,60 @@ pub struct GetChangeRequest {
 pub struct GetChangeResponse {
     #[serde(rename = "ChangeInfo", skip_serializing_if = "Option::is_none")]
     pub change_info: Option<Box<ChangeInfo>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetHealthCheckCountRequest {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetHealthCheckCountResponse {
+    #[serde(rename = "HealthCheckCount", skip_serializing_if = "Option::is_none")]
+    pub health_check_count: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetHealthCheckRequest {
+    #[serde(rename = "HealthCheckId", skip_serializing_if = "Option::is_none")]
+    pub health_check_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetHealthCheckResponse {
+    #[serde(rename = "HealthCheck", skip_serializing_if = "Option::is_none")]
+    pub health_check: Option<Box<HealthCheck>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetHostedZoneCountRequest {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetHostedZoneCountResponse {
+    #[serde(rename = "HostedZoneCount", skip_serializing_if = "Option::is_none")]
+    pub hosted_zone_count: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetHostedZoneLimitRequest {
+    #[serde(rename = "HostedZoneId", skip_serializing_if = "Option::is_none")]
+    pub hosted_zone_id: Option<String>,
+    #[serde(rename = "Type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetHostedZoneLimitResponse {
+    #[serde(rename = "Count", skip_serializing_if = "Option::is_none")]
+    pub count: Option<i64>,
+    #[serde(rename = "Limit", skip_serializing_if = "Option::is_none")]
+    pub limit: Option<Box<HostedZoneLimit>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -241,6 +485,108 @@ pub struct GetHostedZoneResponse {
     pub hosted_zone: Option<Box<HostedZone>>,
     #[serde(rename = "VPCs", skip_serializing_if = "Option::is_none")]
     pub vp_cs: Option<Vec<VPC>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetQueryLoggingConfigRequest {
+    #[serde(rename = "Id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetQueryLoggingConfigResponse {
+    #[serde(rename = "QueryLoggingConfig", skip_serializing_if = "Option::is_none")]
+    pub query_logging_config: Option<Box<QueryLoggingConfig>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetReusableDelegationSetRequest {
+    #[serde(rename = "Id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetReusableDelegationSetResponse {
+    #[serde(rename = "DelegationSet", skip_serializing_if = "Option::is_none")]
+    pub delegation_set: Option<Box<DelegationSet>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct HealthCheck {
+    #[serde(rename = "CallerReference", skip_serializing_if = "Option::is_none")]
+    pub caller_reference: Option<String>,
+    #[serde(
+        rename = "CloudWatchAlarmConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub cloud_watch_alarm_configuration: Option<Box<CloudWatchAlarmConfiguration>>,
+    #[serde(rename = "HealthCheckConfig", skip_serializing_if = "Option::is_none")]
+    pub health_check_config: Option<Box<HealthCheckConfig>>,
+    #[serde(rename = "HealthCheckVersion", skip_serializing_if = "Option::is_none")]
+    pub health_check_version: Option<i64>,
+    #[serde(rename = "Id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "LinkedService", skip_serializing_if = "Option::is_none")]
+    pub linked_service: Option<Box<LinkedService>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct HealthCheckConfig {
+    #[serde(rename = "AlarmIdentifier", skip_serializing_if = "Option::is_none")]
+    pub alarm_identifier: Option<Box<AlarmIdentifier>>,
+    #[serde(rename = "ChildHealthChecks", skip_serializing_if = "Option::is_none")]
+    pub child_health_checks: Option<Vec<String>>,
+    #[serde(rename = "Disabled", skip_serializing_if = "Option::is_none")]
+    pub disabled: Option<bool>,
+    #[serde(rename = "EnableSNI", skip_serializing_if = "Option::is_none")]
+    pub enable_sni: Option<bool>,
+    #[serde(rename = "EndpointType", skip_serializing_if = "Option::is_none")]
+    pub endpoint_type: Option<String>,
+    #[serde(rename = "FailureThreshold", skip_serializing_if = "Option::is_none")]
+    pub failure_threshold: Option<i64>,
+    #[serde(
+        rename = "FullyQualifiedDomainName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub fully_qualified_domain_name: Option<String>,
+    #[serde(
+        rename = "HealthCheckSourceId",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub health_check_source_id: Option<String>,
+    #[serde(rename = "HealthThreshold", skip_serializing_if = "Option::is_none")]
+    pub health_threshold: Option<i64>,
+    #[serde(rename = "IPAddress", skip_serializing_if = "Option::is_none")]
+    pub ip_address: Option<String>,
+    #[serde(
+        rename = "InsufficientDataHealthStatus",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub insufficient_data_health_status: Option<String>,
+    #[serde(rename = "Inverted", skip_serializing_if = "Option::is_none")]
+    pub inverted: Option<bool>,
+    #[serde(rename = "MeasureLatency", skip_serializing_if = "Option::is_none")]
+    pub measure_latency: Option<bool>,
+    #[serde(rename = "Port", skip_serializing_if = "Option::is_none")]
+    pub port: Option<i64>,
+    #[serde(rename = "Regions", skip_serializing_if = "Option::is_none")]
+    pub regions: Option<Vec<String>>,
+    #[serde(rename = "RequestInterval", skip_serializing_if = "Option::is_none")]
+    pub request_interval: Option<i64>,
+    #[serde(rename = "ResourcePath", skip_serializing_if = "Option::is_none")]
+    pub resource_path: Option<String>,
+    #[serde(rename = "RoutingControlArn", skip_serializing_if = "Option::is_none")]
+    pub routing_control_arn: Option<String>,
+    #[serde(rename = "SearchString", skip_serializing_if = "Option::is_none")]
+    pub search_string: Option<String>,
+    #[serde(rename = "Type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -309,11 +655,121 @@ pub struct HostedZoneFeatures {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct HostedZoneLimit {
+    #[serde(rename = "Type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<String>,
+    #[serde(rename = "Value", skip_serializing_if = "Option::is_none")]
+    pub value: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct HostedZoneOwner {
+    #[serde(rename = "OwningAccount", skip_serializing_if = "Option::is_none")]
+    pub owning_account: Option<String>,
+    #[serde(rename = "OwningService", skip_serializing_if = "Option::is_none")]
+    pub owning_service: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct HostedZoneSummary {
+    #[serde(rename = "HostedZoneId", skip_serializing_if = "Option::is_none")]
+    pub hosted_zone_id: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "Owner", skip_serializing_if = "Option::is_none")]
+    pub owner: Option<Box<HostedZoneOwner>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct LinkedService {
     #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
     #[serde(rename = "ServicePrincipal", skip_serializing_if = "Option::is_none")]
     pub service_principal: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListHealthChecksRequest {
+    #[serde(rename = "Marker", skip_serializing_if = "Option::is_none")]
+    pub marker: Option<String>,
+    #[serde(rename = "MaxItems", skip_serializing_if = "Option::is_none")]
+    pub max_items: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListHealthChecksResponse {
+    #[serde(rename = "HealthChecks", skip_serializing_if = "Option::is_none")]
+    pub health_checks: Option<Vec<HealthCheck>>,
+    #[serde(rename = "IsTruncated", skip_serializing_if = "Option::is_none")]
+    pub is_truncated: Option<bool>,
+    #[serde(rename = "Marker", skip_serializing_if = "Option::is_none")]
+    pub marker: Option<String>,
+    #[serde(rename = "MaxItems", skip_serializing_if = "Option::is_none")]
+    pub max_items: Option<i64>,
+    #[serde(rename = "NextMarker", skip_serializing_if = "Option::is_none")]
+    pub next_marker: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListHostedZonesByNameRequest {
+    #[serde(rename = "DNSName", skip_serializing_if = "Option::is_none")]
+    pub dns_name: Option<String>,
+    #[serde(rename = "HostedZoneId", skip_serializing_if = "Option::is_none")]
+    pub hosted_zone_id: Option<String>,
+    #[serde(rename = "MaxItems", skip_serializing_if = "Option::is_none")]
+    pub max_items: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListHostedZonesByNameResponse {
+    #[serde(rename = "DNSName", skip_serializing_if = "Option::is_none")]
+    pub dns_name: Option<String>,
+    #[serde(rename = "HostedZoneId", skip_serializing_if = "Option::is_none")]
+    pub hosted_zone_id: Option<String>,
+    #[serde(rename = "HostedZones", skip_serializing_if = "Option::is_none")]
+    pub hosted_zones: Option<Vec<HostedZone>>,
+    #[serde(rename = "IsTruncated", skip_serializing_if = "Option::is_none")]
+    pub is_truncated: Option<bool>,
+    #[serde(rename = "MaxItems", skip_serializing_if = "Option::is_none")]
+    pub max_items: Option<i64>,
+    #[serde(rename = "NextDNSName", skip_serializing_if = "Option::is_none")]
+    pub next_dns_name: Option<String>,
+    #[serde(rename = "NextHostedZoneId", skip_serializing_if = "Option::is_none")]
+    pub next_hosted_zone_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListHostedZonesByVPCRequest {
+    #[serde(rename = "MaxItems", skip_serializing_if = "Option::is_none")]
+    pub max_items: Option<i64>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(rename = "VPCId", skip_serializing_if = "Option::is_none")]
+    pub vpc_id: Option<String>,
+    #[serde(rename = "VPCRegion", skip_serializing_if = "Option::is_none")]
+    pub vpc_region: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListHostedZonesByVPCResponse {
+    #[serde(
+        rename = "HostedZoneSummaries",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub hosted_zone_summaries: Option<Vec<HostedZoneSummary>>,
+    #[serde(rename = "MaxItems", skip_serializing_if = "Option::is_none")]
+    pub max_items: Option<i64>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -342,6 +798,29 @@ pub struct ListHostedZonesResponse {
     pub max_items: Option<i64>,
     #[serde(rename = "NextMarker", skip_serializing_if = "Option::is_none")]
     pub next_marker: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListQueryLoggingConfigsRequest {
+    #[serde(rename = "HostedZoneId", skip_serializing_if = "Option::is_none")]
+    pub hosted_zone_id: Option<String>,
+    #[serde(rename = "MaxResults", skip_serializing_if = "Option::is_none")]
+    pub max_results: Option<i64>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListQueryLoggingConfigsResponse {
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(
+        rename = "QueryLoggingConfigs",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub query_logging_configs: Option<Vec<QueryLoggingConfig>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -384,6 +863,30 @@ pub struct ListResourceRecordSetsResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ListReusableDelegationSetsRequest {
+    #[serde(rename = "Marker", skip_serializing_if = "Option::is_none")]
+    pub marker: Option<String>,
+    #[serde(rename = "MaxItems", skip_serializing_if = "Option::is_none")]
+    pub max_items: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListReusableDelegationSetsResponse {
+    #[serde(rename = "DelegationSets", skip_serializing_if = "Option::is_none")]
+    pub delegation_sets: Option<Vec<DelegationSet>>,
+    #[serde(rename = "IsTruncated", skip_serializing_if = "Option::is_none")]
+    pub is_truncated: Option<bool>,
+    #[serde(rename = "Marker", skip_serializing_if = "Option::is_none")]
+    pub marker: Option<String>,
+    #[serde(rename = "MaxItems", skip_serializing_if = "Option::is_none")]
+    pub max_items: Option<i64>,
+    #[serde(rename = "NextMarker", skip_serializing_if = "Option::is_none")]
+    pub next_marker: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ListTagsForResourceRequest {
     #[serde(rename = "ResourceId", skip_serializing_if = "Option::is_none")]
     pub resource_id: Option<String>,
@@ -396,6 +899,20 @@ pub struct ListTagsForResourceRequest {
 pub struct ListTagsForResourceResponse {
     #[serde(rename = "ResourceTagSet", skip_serializing_if = "Option::is_none")]
     pub resource_tag_set: Option<Box<ResourceTagSet>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct QueryLoggingConfig {
+    #[serde(
+        rename = "CloudWatchLogsLogGroupArn",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub cloud_watch_logs_log_group_arn: Option<String>,
+    #[serde(rename = "HostedZoneId", skip_serializing_if = "Option::is_none")]
+    pub hosted_zone_id: Option<String>,
+    #[serde(rename = "Id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -466,6 +983,63 @@ pub struct Tag {
     pub key: Option<String>,
     #[serde(rename = "Value", skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateHealthCheckRequest {
+    #[serde(rename = "AlarmIdentifier", skip_serializing_if = "Option::is_none")]
+    pub alarm_identifier: Option<Box<AlarmIdentifier>>,
+    #[serde(rename = "ChildHealthChecks", skip_serializing_if = "Option::is_none")]
+    pub child_health_checks: Option<Vec<String>>,
+    #[serde(rename = "Disabled", skip_serializing_if = "Option::is_none")]
+    pub disabled: Option<bool>,
+    #[serde(rename = "EnableSNI", skip_serializing_if = "Option::is_none")]
+    pub enable_sni: Option<bool>,
+    #[serde(rename = "FailureThreshold", skip_serializing_if = "Option::is_none")]
+    pub failure_threshold: Option<i64>,
+    #[serde(
+        rename = "FullyQualifiedDomainName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub fully_qualified_domain_name: Option<String>,
+    #[serde(rename = "HealthCheckId", skip_serializing_if = "Option::is_none")]
+    pub health_check_id: Option<String>,
+    #[serde(
+        rename = "HealthCheckSourceId",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub health_check_source_id: Option<String>,
+    #[serde(rename = "HealthCheckVersion", skip_serializing_if = "Option::is_none")]
+    pub health_check_version: Option<i64>,
+    #[serde(rename = "HealthThreshold", skip_serializing_if = "Option::is_none")]
+    pub health_threshold: Option<i64>,
+    #[serde(rename = "IPAddress", skip_serializing_if = "Option::is_none")]
+    pub ip_address: Option<String>,
+    #[serde(
+        rename = "InsufficientDataHealthStatus",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub insufficient_data_health_status: Option<String>,
+    #[serde(rename = "Inverted", skip_serializing_if = "Option::is_none")]
+    pub inverted: Option<bool>,
+    #[serde(rename = "Port", skip_serializing_if = "Option::is_none")]
+    pub port: Option<i64>,
+    #[serde(rename = "Regions", skip_serializing_if = "Option::is_none")]
+    pub regions: Option<Vec<String>>,
+    #[serde(rename = "ResetElements", skip_serializing_if = "Option::is_none")]
+    pub reset_elements: Option<Vec<String>>,
+    #[serde(rename = "ResourcePath", skip_serializing_if = "Option::is_none")]
+    pub resource_path: Option<String>,
+    #[serde(rename = "SearchString", skip_serializing_if = "Option::is_none")]
+    pub search_string: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateHealthCheckResponse {
+    #[serde(rename = "HealthCheck", skip_serializing_if = "Option::is_none")]
+    pub health_check: Option<Box<HealthCheck>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
