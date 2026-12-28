@@ -101,7 +101,7 @@ fn listener(b: &Value) -> Value {
 
 /// Named parts kept in a map on the load balancer: (noun, field, name in body, path param,
 /// the listener field that refers to them).
-const PARTS: [(&str, &str, &str, &str, &str); 4] = [
+const PARTS: [(&str, &str, &str, &str, &str); 6] = [
     ("Hostname", "hostnames", "name", "name", "hostnameNames"),
     (
         "PathRouteSet",
@@ -118,6 +118,14 @@ const PARTS: [(&str, &str, &str, &str, &str); 4] = [
         "certificateName",
         "",
     ),
+    (
+        "RoutingPolicy",
+        "routingPolicies",
+        "name",
+        "routingPolicyName",
+        "routingPolicyName",
+    ),
+    ("SSLCipherSuite", "sslCipherSuites", "name", "name", ""),
 ];
 
 fn refers(l: &Value, field: &str, name: &str) -> bool {
@@ -322,6 +330,112 @@ impl LoadBalancing {
                     self.work_requests(ctx, &lb_id),
                 )))
             }
+            "ListLoadBalancerHealths" => {
+                let list: Vec<Value> = self
+                    .ocids
+                    .list(ctx, &LB, input)
+                    .iter()
+                    .map(|lb| json!({"loadBalancerId": lb["id"], "status": "OK"}))
+                    .collect();
+                Ok(OpOutput::json(json!(list)))
+            }
+            "GetBackendHealth" | "GetHealthChecker" => {
+                let lb = self.lb(ctx, input)?;
+                let set = named(&lb["backendSets"], &set_name, "BackendSet", &lb_id)?;
+                if op == "GetHealthChecker" {
+                    return Ok(OpOutput::json(set["healthChecker"].clone()));
+                }
+                let name = input.param("backendName").unwrap_or_default();
+                let found = set["backends"].as_array().into_iter().flatten();
+                if !found.into_iter().any(|b| b["name"] == name) {
+                    return Err(ocid::not_found("Backend", name));
+                }
+                Ok(OpOutput::json(
+                    json!({"status": "OK", "healthCheckResults": []}),
+                ))
+            }
+            "UpdateHealthChecker" => self.modify(ctx, input, "UpdateHealthChecker", |lb| {
+                named(&lb["backendSets"], &set_name, "BackendSet", &lb_id)?;
+                let mut set = obj(&lb["backendSets"][set_name.as_str()]);
+                set.insert("healthChecker".into(), input.body.clone());
+                lb["backendSets"][set_name.as_str()] = backend_set(&Value::Object(set));
+                Ok(())
+            }),
+            "ListListenerRules" => {
+                let lb = self.lb(ctx, input)?;
+                let name = input.param("listenerName").unwrap_or_default();
+                let listener = named(&lb["listeners"], name, "Listener", &lb_id)?;
+                let mut rules = Vec::new();
+                for set in listener["ruleSetNames"].as_array().into_iter().flatten() {
+                    let items = &lb["ruleSets"][set.as_str().unwrap_or_default()]["items"];
+                    for rule in items.as_array().into_iter().flatten() {
+                        rules.push(json!({"ruleSetName": set, "rule": rule}));
+                    }
+                }
+                Ok(OpOutput::json(json!(rules)))
+            }
+            "UpdateLoadBalancerShape" => {
+                let shape = input.body["shapeName"].as_str().unwrap_or_default();
+                if !SHAPES.contains(&shape) {
+                    return Err(ocid::invalid(format!("Shape {shape} is not valid")));
+                }
+                if shape == "flexible" && !input.body["shapeDetails"].is_object() {
+                    return Err(ocid::invalid(
+                        "shapeDetails is required for the flexible shape",
+                    ));
+                }
+                self.modify(ctx, input, "UpdateShape", |lb| {
+                    lb["shapeName"] = json!(shape);
+                    lb["shapeDetails"] = input.body["shapeDetails"].clone();
+                    Ok(())
+                })
+            }
+            "UpdateNetworkSecurityGroups" => {
+                self.modify(ctx, input, "UpdateNetworkSecurityGroups", |lb| {
+                    lb["networkSecurityGroupIds"] = json!(input.body["networkSecurityGroupIds"]
+                        .as_array()
+                        .cloned()
+                        .unwrap_or_default());
+                    Ok(())
+                })
+            }
+            "ChangeLoadBalancerCompartment" => {
+                let target = input.body["compartmentId"].as_str().unwrap_or_default();
+                if target.is_empty() {
+                    return Err(ocid::invalid("compartmentId is required"));
+                }
+                self.ocids.change_compartment(ctx, &LB, &lb_id, target)?;
+                let lb = self.lb(ctx, input)?;
+                self.work_request(ctx, &lb, "ChangeLoadBalancerCompartment")
+            }
+            "GetIcmpConfig" => {
+                let lb = self.lb(ctx, input)?;
+                let names = lb["icmpBackendSetNames"]
+                    .as_array()
+                    .cloned()
+                    .unwrap_or_default();
+                let based = if names.is_empty() {
+                    "VIP"
+                } else {
+                    "BACKEND_SET"
+                };
+                Ok(OpOutput::json(json!({
+                    "icmpResponseBasedOn": based,
+                    "icmpBackendSetNames": names,
+                })))
+            }
+            "UpdateIcmpConfig" => self.modify(ctx, input, "UpdateIcmpConfig", |lb| {
+                let names = input.body["icmpBackendSetNames"]
+                    .as_array()
+                    .cloned()
+                    .unwrap_or_default();
+                for n in &names {
+                    let n = n.as_str().unwrap_or_default();
+                    named(&lb["backendSets"], n, "BackendSet", &lb_id)?;
+                }
+                lb["icmpBackendSetNames"] = json!(names);
+                Ok(())
+            }),
             "ListShapes" => Ok(OpOutput::json(Value::Array(
                 SHAPES.iter().map(|s| json!({"name": s})).collect(),
             ))),
@@ -484,10 +598,10 @@ impl LoadBalancing {
         else {
             return Err(CloudError::not_implemented("loadbalancer", op));
         };
-        let noun = if verb == "List" {
-            rest.strip_suffix('s').unwrap_or(rest)
-        } else {
-            rest
+        let noun = match verb {
+            "List" if rest == "RoutingPolicies" => "RoutingPolicy",
+            "List" => rest.strip_suffix('s').unwrap_or(rest),
+            _ => rest,
         };
         let Some(&(noun, field, key, param, used_by)) = PARTS.iter().find(|p| p.0 == noun) else {
             return Err(CloudError::not_implemented("loadbalancer", op));

@@ -17,52 +17,84 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
 
 pub mod op {
     use mcle_sdk::OpId;
-    pub const CREATE_BACKEND: OpId = OpId(0);
-    pub const CREATE_BACKEND_SET: OpId = OpId(1);
-    pub const CREATE_CERTIFICATE: OpId = OpId(2);
-    pub const CREATE_HOSTNAME: OpId = OpId(3);
-    pub const CREATE_LISTENER: OpId = OpId(4);
-    pub const CREATE_LOAD_BALANCER: OpId = OpId(5);
-    pub const CREATE_PATH_ROUTE_SET: OpId = OpId(6);
-    pub const CREATE_RULE_SET: OpId = OpId(7);
-    pub const DELETE_BACKEND: OpId = OpId(8);
-    pub const DELETE_BACKEND_SET: OpId = OpId(9);
-    pub const DELETE_CERTIFICATE: OpId = OpId(10);
-    pub const DELETE_HOSTNAME: OpId = OpId(11);
-    pub const DELETE_LISTENER: OpId = OpId(12);
-    pub const DELETE_LOAD_BALANCER: OpId = OpId(13);
-    pub const DELETE_PATH_ROUTE_SET: OpId = OpId(14);
-    pub const DELETE_RULE_SET: OpId = OpId(15);
-    pub const GET_BACKEND: OpId = OpId(16);
-    pub const GET_BACKEND_SET: OpId = OpId(17);
-    pub const GET_BACKEND_SET_HEALTH: OpId = OpId(18);
-    pub const GET_HOSTNAME: OpId = OpId(19);
-    pub const GET_LOAD_BALANCER: OpId = OpId(20);
-    pub const GET_LOAD_BALANCER_HEALTH: OpId = OpId(21);
-    pub const GET_PATH_ROUTE_SET: OpId = OpId(22);
-    pub const GET_RULE_SET: OpId = OpId(23);
-    pub const GET_WORK_REQUEST: OpId = OpId(24);
-    pub const LIST_BACKEND_SETS: OpId = OpId(25);
-    pub const LIST_BACKENDS: OpId = OpId(26);
-    pub const LIST_CERTIFICATES: OpId = OpId(27);
-    pub const LIST_HOSTNAMES: OpId = OpId(28);
-    pub const LIST_LOAD_BALANCERS: OpId = OpId(29);
-    pub const LIST_PATH_ROUTE_SETS: OpId = OpId(30);
-    pub const LIST_POLICIES: OpId = OpId(31);
-    pub const LIST_PROTOCOLS: OpId = OpId(32);
-    pub const LIST_RULE_SETS: OpId = OpId(33);
-    pub const LIST_SHAPES: OpId = OpId(34);
-    pub const LIST_WORK_REQUESTS: OpId = OpId(35);
-    pub const UPDATE_BACKEND: OpId = OpId(36);
-    pub const UPDATE_BACKEND_SET: OpId = OpId(37);
-    pub const UPDATE_HOSTNAME: OpId = OpId(38);
-    pub const UPDATE_LISTENER: OpId = OpId(39);
-    pub const UPDATE_LOAD_BALANCER: OpId = OpId(40);
-    pub const UPDATE_PATH_ROUTE_SET: OpId = OpId(41);
-    pub const UPDATE_RULE_SET: OpId = OpId(42);
+    pub const CHANGE_LOAD_BALANCER_COMPARTMENT: OpId = OpId(0);
+    pub const CREATE_BACKEND: OpId = OpId(1);
+    pub const CREATE_BACKEND_SET: OpId = OpId(2);
+    pub const CREATE_CERTIFICATE: OpId = OpId(3);
+    pub const CREATE_HOSTNAME: OpId = OpId(4);
+    pub const CREATE_LISTENER: OpId = OpId(5);
+    pub const CREATE_LOAD_BALANCER: OpId = OpId(6);
+    pub const CREATE_PATH_ROUTE_SET: OpId = OpId(7);
+    pub const CREATE_ROUTING_POLICY: OpId = OpId(8);
+    pub const CREATE_RULE_SET: OpId = OpId(9);
+    pub const CREATE_SSL_CIPHER_SUITE: OpId = OpId(10);
+    pub const DELETE_BACKEND: OpId = OpId(11);
+    pub const DELETE_BACKEND_SET: OpId = OpId(12);
+    pub const DELETE_CERTIFICATE: OpId = OpId(13);
+    pub const DELETE_HOSTNAME: OpId = OpId(14);
+    pub const DELETE_LISTENER: OpId = OpId(15);
+    pub const DELETE_LOAD_BALANCER: OpId = OpId(16);
+    pub const DELETE_PATH_ROUTE_SET: OpId = OpId(17);
+    pub const DELETE_ROUTING_POLICY: OpId = OpId(18);
+    pub const DELETE_RULE_SET: OpId = OpId(19);
+    pub const DELETE_SSL_CIPHER_SUITE: OpId = OpId(20);
+    pub const GET_BACKEND: OpId = OpId(21);
+    pub const GET_BACKEND_HEALTH: OpId = OpId(22);
+    pub const GET_BACKEND_SET: OpId = OpId(23);
+    pub const GET_BACKEND_SET_HEALTH: OpId = OpId(24);
+    pub const GET_HEALTH_CHECKER: OpId = OpId(25);
+    pub const GET_HOSTNAME: OpId = OpId(26);
+    pub const GET_ICMP_CONFIG: OpId = OpId(27);
+    pub const GET_LOAD_BALANCER: OpId = OpId(28);
+    pub const GET_LOAD_BALANCER_HEALTH: OpId = OpId(29);
+    pub const GET_PATH_ROUTE_SET: OpId = OpId(30);
+    pub const GET_ROUTING_POLICY: OpId = OpId(31);
+    pub const GET_RULE_SET: OpId = OpId(32);
+    pub const GET_SSL_CIPHER_SUITE: OpId = OpId(33);
+    pub const GET_WORK_REQUEST: OpId = OpId(34);
+    pub const LIST_BACKEND_SETS: OpId = OpId(35);
+    pub const LIST_BACKENDS: OpId = OpId(36);
+    pub const LIST_CERTIFICATES: OpId = OpId(37);
+    pub const LIST_HOSTNAMES: OpId = OpId(38);
+    pub const LIST_LISTENER_RULES: OpId = OpId(39);
+    pub const LIST_LOAD_BALANCER_HEALTHS: OpId = OpId(40);
+    pub const LIST_LOAD_BALANCERS: OpId = OpId(41);
+    pub const LIST_PATH_ROUTE_SETS: OpId = OpId(42);
+    pub const LIST_POLICIES: OpId = OpId(43);
+    pub const LIST_PROTOCOLS: OpId = OpId(44);
+    pub const LIST_ROUTING_POLICIES: OpId = OpId(45);
+    pub const LIST_RULE_SETS: OpId = OpId(46);
+    pub const LIST_SSL_CIPHER_SUITES: OpId = OpId(47);
+    pub const LIST_SHAPES: OpId = OpId(48);
+    pub const LIST_WORK_REQUESTS: OpId = OpId(49);
+    pub const UPDATE_BACKEND: OpId = OpId(50);
+    pub const UPDATE_BACKEND_SET: OpId = OpId(51);
+    pub const UPDATE_HEALTH_CHECKER: OpId = OpId(52);
+    pub const UPDATE_HOSTNAME: OpId = OpId(53);
+    pub const UPDATE_ICMP_CONFIG: OpId = OpId(54);
+    pub const UPDATE_LISTENER: OpId = OpId(55);
+    pub const UPDATE_LOAD_BALANCER: OpId = OpId(56);
+    pub const UPDATE_LOAD_BALANCER_SHAPE: OpId = OpId(57);
+    pub const UPDATE_NETWORK_SECURITY_GROUPS: OpId = OpId(58);
+    pub const UPDATE_PATH_ROUTE_SET: OpId = OpId(59);
+    pub const UPDATE_ROUTING_POLICY: OpId = OpId(60);
+    pub const UPDATE_RULE_SET: OpId = OpId(61);
+    pub const UPDATE_SSL_CIPHER_SUITE: OpId = OpId(62);
 }
 
-pub static OPS: [OpMeta; 43] = [
+pub static OPS: [OpMeta; 63] = [
+    OpMeta {
+        name: "ChangeLoadBalancerCompartment",
+        iam_action: IamAction("LOAD_BALANCER_MOVE"),
+        resource: ResourceExtractor::Template("{loadBalancerId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
     OpMeta {
         name: "CreateBackend",
         iam_action: IamAction("LOAD_BALANCER_CREATE"),
@@ -148,8 +180,32 @@ pub static OPS: [OpMeta; 43] = [
         permissions: &[],
     },
     OpMeta {
+        name: "CreateRoutingPolicy",
+        iam_action: IamAction("LOAD_BALANCER_UPDATE"),
+        resource: ResourceExtractor::Template("{loadBalancerId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "CreateRuleSet",
         iam_action: IamAction("LOAD_BALANCER_CREATE"),
+        resource: ResourceExtractor::Template("{loadBalancerId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "CreateSSLCipherSuite",
+        iam_action: IamAction("LOAD_BALANCER_UPDATE"),
         resource: ResourceExtractor::Template("{loadBalancerId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -244,6 +300,18 @@ pub static OPS: [OpMeta; 43] = [
         permissions: &[],
     },
     OpMeta {
+        name: "DeleteRoutingPolicy",
+        iam_action: IamAction("LOAD_BALANCER_UPDATE"),
+        resource: ResourceExtractor::Template("{loadBalancerId}/{routingPolicyName}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "DeleteRuleSet",
         iam_action: IamAction("LOAD_BALANCER_DELETE"),
         resource: ResourceExtractor::Template("{loadBalancerId}/{ruleSetName}"),
@@ -256,7 +324,31 @@ pub static OPS: [OpMeta; 43] = [
         permissions: &[],
     },
     OpMeta {
+        name: "DeleteSSLCipherSuite",
+        iam_action: IamAction("LOAD_BALANCER_UPDATE"),
+        resource: ResourceExtractor::Template("{loadBalancerId}/{name}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "GetBackend",
+        iam_action: IamAction("LOAD_BALANCER_READ"),
+        resource: ResourceExtractor::Template("{loadBalancerId}/{backendSetName}/{backendName}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "GetBackendHealth",
         iam_action: IamAction("LOAD_BALANCER_READ"),
         resource: ResourceExtractor::Template("{loadBalancerId}/{backendSetName}/{backendName}"),
         level: FidelityLevel::L2,
@@ -292,9 +384,33 @@ pub static OPS: [OpMeta; 43] = [
         permissions: &[],
     },
     OpMeta {
+        name: "GetHealthChecker",
+        iam_action: IamAction("LOAD_BALANCER_READ"),
+        resource: ResourceExtractor::Template("{loadBalancerId}/{backendSetName}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "GetHostname",
         iam_action: IamAction("LOAD_BALANCER_READ"),
         resource: ResourceExtractor::Template("{loadBalancerId}/{name}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "GetIcmpConfig",
+        iam_action: IamAction("LOAD_BALANCER_READ"),
+        resource: ResourceExtractor::Template("{loadBalancerId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -340,9 +456,33 @@ pub static OPS: [OpMeta; 43] = [
         permissions: &[],
     },
     OpMeta {
+        name: "GetRoutingPolicy",
+        iam_action: IamAction("LOAD_BALANCER_READ"),
+        resource: ResourceExtractor::Template("{loadBalancerId}/{routingPolicyName}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "GetRuleSet",
         iam_action: IamAction("LOAD_BALANCER_READ"),
         resource: ResourceExtractor::Template("{loadBalancerId}/{ruleSetName}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "GetSSLCipherSuite",
+        iam_action: IamAction("LOAD_BALANCER_READ"),
+        resource: ResourceExtractor::Template("{loadBalancerId}/{name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -412,6 +552,30 @@ pub static OPS: [OpMeta; 43] = [
         permissions: &[],
     },
     OpMeta {
+        name: "ListListenerRules",
+        iam_action: IamAction("LOAD_BALANCER_READ"),
+        resource: ResourceExtractor::Template("{loadBalancerId}/{listenerName}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "ListLoadBalancerHealths",
+        iam_action: IamAction("LOAD_BALANCER_INSPECT"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "ListLoadBalancers",
         iam_action: IamAction("LOAD_BALANCER_INSPECT"),
         resource: ResourceExtractor::Scope,
@@ -460,8 +624,32 @@ pub static OPS: [OpMeta; 43] = [
         permissions: &[],
     },
     OpMeta {
+        name: "ListRoutingPolicies",
+        iam_action: IamAction("LOAD_BALANCER_READ"),
+        resource: ResourceExtractor::Template("{loadBalancerId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "ListRuleSets",
         iam_action: IamAction("LOAD_BALANCER_INSPECT"),
+        resource: ResourceExtractor::Template("{loadBalancerId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "ListSSLCipherSuites",
+        iam_action: IamAction("LOAD_BALANCER_READ"),
         resource: ResourceExtractor::Template("{loadBalancerId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -520,9 +708,33 @@ pub static OPS: [OpMeta; 43] = [
         permissions: &[],
     },
     OpMeta {
+        name: "UpdateHealthChecker",
+        iam_action: IamAction("LOAD_BALANCER_UPDATE"),
+        resource: ResourceExtractor::Template("{loadBalancerId}/{backendSetName}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "UpdateHostname",
         iam_action: IamAction("LOAD_BALANCER_UPDATE"),
         resource: ResourceExtractor::Template("{loadBalancerId}/{name}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "UpdateIcmpConfig",
+        iam_action: IamAction("LOAD_BALANCER_UPDATE"),
+        resource: ResourceExtractor::Template("{loadBalancerId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -556,9 +768,45 @@ pub static OPS: [OpMeta; 43] = [
         permissions: &[],
     },
     OpMeta {
+        name: "UpdateLoadBalancerShape",
+        iam_action: IamAction("LOAD_BALANCER_UPDATE"),
+        resource: ResourceExtractor::Template("{loadBalancerId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "UpdateNetworkSecurityGroups",
+        iam_action: IamAction("LOAD_BALANCER_UPDATE"),
+        resource: ResourceExtractor::Template("{loadBalancerId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "UpdatePathRouteSet",
         iam_action: IamAction("LOAD_BALANCER_UPDATE"),
         resource: ResourceExtractor::Template("{loadBalancerId}/{pathRouteSetName}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "UpdateRoutingPolicy",
+        iam_action: IamAction("LOAD_BALANCER_UPDATE"),
+        resource: ResourceExtractor::Template("{loadBalancerId}/{routingPolicyName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -579,52 +827,84 @@ pub static OPS: [OpMeta; 43] = [
         crud: None,
         permissions: &[],
     },
+    OpMeta {
+        name: "UpdateSSLCipherSuite",
+        iam_action: IamAction("LOAD_BALANCER_UPDATE"),
+        resource: ResourceExtractor::Template("{loadBalancerId}/{name}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
 ];
 
 pub static ROUTES: RouteTable = RouteTable { case_insensitive: false, routes: &[
-    Route { op: OpId(0), matcher: RouteMatch::Rest { method: "POST", path: "/20170115/loadBalancers/{loadBalancerId}/backendSets/{backendSetName}/backends", query: &[] } },
-    Route { op: OpId(1), matcher: RouteMatch::Rest { method: "POST", path: "/20170115/loadBalancers/{loadBalancerId}/backendSets", query: &[] } },
-    Route { op: OpId(2), matcher: RouteMatch::Rest { method: "POST", path: "/20170115/loadBalancers/{loadBalancerId}/certificates", query: &[] } },
-    Route { op: OpId(3), matcher: RouteMatch::Rest { method: "POST", path: "/20170115/loadBalancers/{loadBalancerId}/hostnames", query: &[] } },
-    Route { op: OpId(4), matcher: RouteMatch::Rest { method: "POST", path: "/20170115/loadBalancers/{loadBalancerId}/listeners", query: &[] } },
-    Route { op: OpId(5), matcher: RouteMatch::Rest { method: "POST", path: "/20170115/loadBalancers", query: &[] } },
-    Route { op: OpId(6), matcher: RouteMatch::Rest { method: "POST", path: "/20170115/loadBalancers/{loadBalancerId}/pathRouteSets", query: &[] } },
-    Route { op: OpId(7), matcher: RouteMatch::Rest { method: "POST", path: "/20170115/loadBalancers/{loadBalancerId}/ruleSets", query: &[] } },
-    Route { op: OpId(8), matcher: RouteMatch::Rest { method: "DELETE", path: "/20170115/loadBalancers/{loadBalancerId}/backendSets/{backendSetName}/backends/{backendName}", query: &[] } },
-    Route { op: OpId(9), matcher: RouteMatch::Rest { method: "DELETE", path: "/20170115/loadBalancers/{loadBalancerId}/backendSets/{backendSetName}", query: &[] } },
-    Route { op: OpId(10), matcher: RouteMatch::Rest { method: "DELETE", path: "/20170115/loadBalancers/{loadBalancerId}/certificates/{certificateName}", query: &[] } },
-    Route { op: OpId(11), matcher: RouteMatch::Rest { method: "DELETE", path: "/20170115/loadBalancers/{loadBalancerId}/hostnames/{name}", query: &[] } },
-    Route { op: OpId(12), matcher: RouteMatch::Rest { method: "DELETE", path: "/20170115/loadBalancers/{loadBalancerId}/listeners/{listenerName}", query: &[] } },
-    Route { op: OpId(13), matcher: RouteMatch::Rest { method: "DELETE", path: "/20170115/loadBalancers/{loadBalancerId}", query: &[] } },
-    Route { op: OpId(14), matcher: RouteMatch::Rest { method: "DELETE", path: "/20170115/loadBalancers/{loadBalancerId}/pathRouteSets/{pathRouteSetName}", query: &[] } },
-    Route { op: OpId(15), matcher: RouteMatch::Rest { method: "DELETE", path: "/20170115/loadBalancers/{loadBalancerId}/ruleSets/{ruleSetName}", query: &[] } },
-    Route { op: OpId(16), matcher: RouteMatch::Rest { method: "GET", path: "/20170115/loadBalancers/{loadBalancerId}/backendSets/{backendSetName}/backends/{backendName}", query: &[] } },
-    Route { op: OpId(17), matcher: RouteMatch::Rest { method: "GET", path: "/20170115/loadBalancers/{loadBalancerId}/backendSets/{backendSetName}", query: &[] } },
-    Route { op: OpId(18), matcher: RouteMatch::Rest { method: "GET", path: "/20170115/loadBalancers/{loadBalancerId}/backendSets/{backendSetName}/health", query: &[] } },
-    Route { op: OpId(19), matcher: RouteMatch::Rest { method: "GET", path: "/20170115/loadBalancers/{loadBalancerId}/hostnames/{name}", query: &[] } },
-    Route { op: OpId(20), matcher: RouteMatch::Rest { method: "GET", path: "/20170115/loadBalancers/{loadBalancerId}", query: &[] } },
-    Route { op: OpId(21), matcher: RouteMatch::Rest { method: "GET", path: "/20170115/loadBalancers/{loadBalancerId}/health", query: &[] } },
-    Route { op: OpId(22), matcher: RouteMatch::Rest { method: "GET", path: "/20170115/loadBalancers/{loadBalancerId}/pathRouteSets/{pathRouteSetName}", query: &[] } },
-    Route { op: OpId(23), matcher: RouteMatch::Rest { method: "GET", path: "/20170115/loadBalancers/{loadBalancerId}/ruleSets/{ruleSetName}", query: &[] } },
-    Route { op: OpId(24), matcher: RouteMatch::Rest { method: "GET", path: "/20170115/loadBalancerWorkRequests/{workRequestId}", query: &[] } },
-    Route { op: OpId(25), matcher: RouteMatch::Rest { method: "GET", path: "/20170115/loadBalancers/{loadBalancerId}/backendSets", query: &[] } },
-    Route { op: OpId(26), matcher: RouteMatch::Rest { method: "GET", path: "/20170115/loadBalancers/{loadBalancerId}/backendSets/{backendSetName}/backends", query: &[] } },
-    Route { op: OpId(27), matcher: RouteMatch::Rest { method: "GET", path: "/20170115/loadBalancers/{loadBalancerId}/certificates", query: &[] } },
-    Route { op: OpId(28), matcher: RouteMatch::Rest { method: "GET", path: "/20170115/loadBalancers/{loadBalancerId}/hostnames", query: &[] } },
-    Route { op: OpId(29), matcher: RouteMatch::Rest { method: "GET", path: "/20170115/loadBalancers", query: &[] } },
-    Route { op: OpId(30), matcher: RouteMatch::Rest { method: "GET", path: "/20170115/loadBalancers/{loadBalancerId}/pathRouteSets", query: &[] } },
-    Route { op: OpId(31), matcher: RouteMatch::Rest { method: "GET", path: "/20170115/loadBalancerPolicies", query: &[] } },
-    Route { op: OpId(32), matcher: RouteMatch::Rest { method: "GET", path: "/20170115/loadBalancerProtocols", query: &[] } },
-    Route { op: OpId(33), matcher: RouteMatch::Rest { method: "GET", path: "/20170115/loadBalancers/{loadBalancerId}/ruleSets", query: &[] } },
-    Route { op: OpId(34), matcher: RouteMatch::Rest { method: "GET", path: "/20170115/loadBalancerShapes", query: &[] } },
-    Route { op: OpId(35), matcher: RouteMatch::Rest { method: "GET", path: "/20170115/loadBalancers/{loadBalancerId}/workRequests", query: &[] } },
-    Route { op: OpId(36), matcher: RouteMatch::Rest { method: "PUT", path: "/20170115/loadBalancers/{loadBalancerId}/backendSets/{backendSetName}/backends/{backendName}", query: &[] } },
-    Route { op: OpId(37), matcher: RouteMatch::Rest { method: "PUT", path: "/20170115/loadBalancers/{loadBalancerId}/backendSets/{backendSetName}", query: &[] } },
-    Route { op: OpId(38), matcher: RouteMatch::Rest { method: "PUT", path: "/20170115/loadBalancers/{loadBalancerId}/hostnames/{name}", query: &[] } },
-    Route { op: OpId(39), matcher: RouteMatch::Rest { method: "PUT", path: "/20170115/loadBalancers/{loadBalancerId}/listeners/{listenerName}", query: &[] } },
-    Route { op: OpId(40), matcher: RouteMatch::Rest { method: "PUT", path: "/20170115/loadBalancers/{loadBalancerId}", query: &[] } },
-    Route { op: OpId(41), matcher: RouteMatch::Rest { method: "PUT", path: "/20170115/loadBalancers/{loadBalancerId}/pathRouteSets/{pathRouteSetName}", query: &[] } },
-    Route { op: OpId(42), matcher: RouteMatch::Rest { method: "PUT", path: "/20170115/loadBalancers/{loadBalancerId}/ruleSets/{ruleSetName}", query: &[] } },
+    Route { op: OpId(0), matcher: RouteMatch::Rest { method: "POST", path: "/20170115/loadBalancers/{loadBalancerId}/changeCompartment", query: &[] } },
+    Route { op: OpId(1), matcher: RouteMatch::Rest { method: "POST", path: "/20170115/loadBalancers/{loadBalancerId}/backendSets/{backendSetName}/backends", query: &[] } },
+    Route { op: OpId(2), matcher: RouteMatch::Rest { method: "POST", path: "/20170115/loadBalancers/{loadBalancerId}/backendSets", query: &[] } },
+    Route { op: OpId(3), matcher: RouteMatch::Rest { method: "POST", path: "/20170115/loadBalancers/{loadBalancerId}/certificates", query: &[] } },
+    Route { op: OpId(4), matcher: RouteMatch::Rest { method: "POST", path: "/20170115/loadBalancers/{loadBalancerId}/hostnames", query: &[] } },
+    Route { op: OpId(5), matcher: RouteMatch::Rest { method: "POST", path: "/20170115/loadBalancers/{loadBalancerId}/listeners", query: &[] } },
+    Route { op: OpId(6), matcher: RouteMatch::Rest { method: "POST", path: "/20170115/loadBalancers", query: &[] } },
+    Route { op: OpId(7), matcher: RouteMatch::Rest { method: "POST", path: "/20170115/loadBalancers/{loadBalancerId}/pathRouteSets", query: &[] } },
+    Route { op: OpId(8), matcher: RouteMatch::Rest { method: "POST", path: "/20170115/loadBalancers/{loadBalancerId}/routingPolicies", query: &[] } },
+    Route { op: OpId(9), matcher: RouteMatch::Rest { method: "POST", path: "/20170115/loadBalancers/{loadBalancerId}/ruleSets", query: &[] } },
+    Route { op: OpId(10), matcher: RouteMatch::Rest { method: "POST", path: "/20170115/loadBalancers/{loadBalancerId}/sslCipherSuites", query: &[] } },
+    Route { op: OpId(11), matcher: RouteMatch::Rest { method: "DELETE", path: "/20170115/loadBalancers/{loadBalancerId}/backendSets/{backendSetName}/backends/{backendName}", query: &[] } },
+    Route { op: OpId(12), matcher: RouteMatch::Rest { method: "DELETE", path: "/20170115/loadBalancers/{loadBalancerId}/backendSets/{backendSetName}", query: &[] } },
+    Route { op: OpId(13), matcher: RouteMatch::Rest { method: "DELETE", path: "/20170115/loadBalancers/{loadBalancerId}/certificates/{certificateName}", query: &[] } },
+    Route { op: OpId(14), matcher: RouteMatch::Rest { method: "DELETE", path: "/20170115/loadBalancers/{loadBalancerId}/hostnames/{name}", query: &[] } },
+    Route { op: OpId(15), matcher: RouteMatch::Rest { method: "DELETE", path: "/20170115/loadBalancers/{loadBalancerId}/listeners/{listenerName}", query: &[] } },
+    Route { op: OpId(16), matcher: RouteMatch::Rest { method: "DELETE", path: "/20170115/loadBalancers/{loadBalancerId}", query: &[] } },
+    Route { op: OpId(17), matcher: RouteMatch::Rest { method: "DELETE", path: "/20170115/loadBalancers/{loadBalancerId}/pathRouteSets/{pathRouteSetName}", query: &[] } },
+    Route { op: OpId(18), matcher: RouteMatch::Rest { method: "DELETE", path: "/20170115/loadBalancers/{loadBalancerId}/routingPolicies/{routingPolicyName}", query: &[] } },
+    Route { op: OpId(19), matcher: RouteMatch::Rest { method: "DELETE", path: "/20170115/loadBalancers/{loadBalancerId}/ruleSets/{ruleSetName}", query: &[] } },
+    Route { op: OpId(20), matcher: RouteMatch::Rest { method: "DELETE", path: "/20170115/loadBalancers/{loadBalancerId}/sslCipherSuites/{name}", query: &[] } },
+    Route { op: OpId(21), matcher: RouteMatch::Rest { method: "GET", path: "/20170115/loadBalancers/{loadBalancerId}/backendSets/{backendSetName}/backends/{backendName}", query: &[] } },
+    Route { op: OpId(22), matcher: RouteMatch::Rest { method: "GET", path: "/20170115/loadBalancers/{loadBalancerId}/backendSets/{backendSetName}/backends/{backendName}/health", query: &[] } },
+    Route { op: OpId(23), matcher: RouteMatch::Rest { method: "GET", path: "/20170115/loadBalancers/{loadBalancerId}/backendSets/{backendSetName}", query: &[] } },
+    Route { op: OpId(24), matcher: RouteMatch::Rest { method: "GET", path: "/20170115/loadBalancers/{loadBalancerId}/backendSets/{backendSetName}/health", query: &[] } },
+    Route { op: OpId(25), matcher: RouteMatch::Rest { method: "GET", path: "/20170115/loadBalancers/{loadBalancerId}/backendSets/{backendSetName}/healthChecker", query: &[] } },
+    Route { op: OpId(26), matcher: RouteMatch::Rest { method: "GET", path: "/20170115/loadBalancers/{loadBalancerId}/hostnames/{name}", query: &[] } },
+    Route { op: OpId(27), matcher: RouteMatch::Rest { method: "GET", path: "/20170115/loadBalancers/{loadBalancerId}/icmpConfig", query: &[] } },
+    Route { op: OpId(28), matcher: RouteMatch::Rest { method: "GET", path: "/20170115/loadBalancers/{loadBalancerId}", query: &[] } },
+    Route { op: OpId(29), matcher: RouteMatch::Rest { method: "GET", path: "/20170115/loadBalancers/{loadBalancerId}/health", query: &[] } },
+    Route { op: OpId(30), matcher: RouteMatch::Rest { method: "GET", path: "/20170115/loadBalancers/{loadBalancerId}/pathRouteSets/{pathRouteSetName}", query: &[] } },
+    Route { op: OpId(31), matcher: RouteMatch::Rest { method: "GET", path: "/20170115/loadBalancers/{loadBalancerId}/routingPolicies/{routingPolicyName}", query: &[] } },
+    Route { op: OpId(32), matcher: RouteMatch::Rest { method: "GET", path: "/20170115/loadBalancers/{loadBalancerId}/ruleSets/{ruleSetName}", query: &[] } },
+    Route { op: OpId(33), matcher: RouteMatch::Rest { method: "GET", path: "/20170115/loadBalancers/{loadBalancerId}/sslCipherSuites/{name}", query: &[] } },
+    Route { op: OpId(34), matcher: RouteMatch::Rest { method: "GET", path: "/20170115/loadBalancerWorkRequests/{workRequestId}", query: &[] } },
+    Route { op: OpId(35), matcher: RouteMatch::Rest { method: "GET", path: "/20170115/loadBalancers/{loadBalancerId}/backendSets", query: &[] } },
+    Route { op: OpId(36), matcher: RouteMatch::Rest { method: "GET", path: "/20170115/loadBalancers/{loadBalancerId}/backendSets/{backendSetName}/backends", query: &[] } },
+    Route { op: OpId(37), matcher: RouteMatch::Rest { method: "GET", path: "/20170115/loadBalancers/{loadBalancerId}/certificates", query: &[] } },
+    Route { op: OpId(38), matcher: RouteMatch::Rest { method: "GET", path: "/20170115/loadBalancers/{loadBalancerId}/hostnames", query: &[] } },
+    Route { op: OpId(39), matcher: RouteMatch::Rest { method: "GET", path: "/20170115/loadBalancers/{loadBalancerId}/listeners/{listenerName}/rules", query: &[] } },
+    Route { op: OpId(40), matcher: RouteMatch::Rest { method: "GET", path: "/20170115/loadBalancerHealths", query: &[] } },
+    Route { op: OpId(41), matcher: RouteMatch::Rest { method: "GET", path: "/20170115/loadBalancers", query: &[] } },
+    Route { op: OpId(42), matcher: RouteMatch::Rest { method: "GET", path: "/20170115/loadBalancers/{loadBalancerId}/pathRouteSets", query: &[] } },
+    Route { op: OpId(43), matcher: RouteMatch::Rest { method: "GET", path: "/20170115/loadBalancerPolicies", query: &[] } },
+    Route { op: OpId(44), matcher: RouteMatch::Rest { method: "GET", path: "/20170115/loadBalancerProtocols", query: &[] } },
+    Route { op: OpId(45), matcher: RouteMatch::Rest { method: "GET", path: "/20170115/loadBalancers/{loadBalancerId}/routingPolicies", query: &[] } },
+    Route { op: OpId(46), matcher: RouteMatch::Rest { method: "GET", path: "/20170115/loadBalancers/{loadBalancerId}/ruleSets", query: &[] } },
+    Route { op: OpId(47), matcher: RouteMatch::Rest { method: "GET", path: "/20170115/loadBalancers/{loadBalancerId}/sslCipherSuites", query: &[] } },
+    Route { op: OpId(48), matcher: RouteMatch::Rest { method: "GET", path: "/20170115/loadBalancerShapes", query: &[] } },
+    Route { op: OpId(49), matcher: RouteMatch::Rest { method: "GET", path: "/20170115/loadBalancers/{loadBalancerId}/workRequests", query: &[] } },
+    Route { op: OpId(50), matcher: RouteMatch::Rest { method: "PUT", path: "/20170115/loadBalancers/{loadBalancerId}/backendSets/{backendSetName}/backends/{backendName}", query: &[] } },
+    Route { op: OpId(51), matcher: RouteMatch::Rest { method: "PUT", path: "/20170115/loadBalancers/{loadBalancerId}/backendSets/{backendSetName}", query: &[] } },
+    Route { op: OpId(52), matcher: RouteMatch::Rest { method: "PUT", path: "/20170115/loadBalancers/{loadBalancerId}/backendSets/{backendSetName}/healthChecker", query: &[] } },
+    Route { op: OpId(53), matcher: RouteMatch::Rest { method: "PUT", path: "/20170115/loadBalancers/{loadBalancerId}/hostnames/{name}", query: &[] } },
+    Route { op: OpId(54), matcher: RouteMatch::Rest { method: "PUT", path: "/20170115/loadBalancers/{loadBalancerId}/icmpConfig", query: &[] } },
+    Route { op: OpId(55), matcher: RouteMatch::Rest { method: "PUT", path: "/20170115/loadBalancers/{loadBalancerId}/listeners/{listenerName}", query: &[] } },
+    Route { op: OpId(56), matcher: RouteMatch::Rest { method: "PUT", path: "/20170115/loadBalancers/{loadBalancerId}", query: &[] } },
+    Route { op: OpId(57), matcher: RouteMatch::Rest { method: "PUT", path: "/20170115/loadBalancers/{loadBalancerId}/updateShape", query: &[] } },
+    Route { op: OpId(58), matcher: RouteMatch::Rest { method: "PUT", path: "/20170115/loadBalancers/{loadBalancerId}/networkSecurityGroups", query: &[] } },
+    Route { op: OpId(59), matcher: RouteMatch::Rest { method: "PUT", path: "/20170115/loadBalancers/{loadBalancerId}/pathRouteSets/{pathRouteSetName}", query: &[] } },
+    Route { op: OpId(60), matcher: RouteMatch::Rest { method: "PUT", path: "/20170115/loadBalancers/{loadBalancerId}/routingPolicies/{routingPolicyName}", query: &[] } },
+    Route { op: OpId(61), matcher: RouteMatch::Rest { method: "PUT", path: "/20170115/loadBalancers/{loadBalancerId}/ruleSets/{ruleSetName}", query: &[] } },
+    Route { op: OpId(62), matcher: RouteMatch::Rest { method: "PUT", path: "/20170115/loadBalancers/{loadBalancerId}/sslCipherSuites/{name}", query: &[] } },
 ] };
 
 pub static CRUD_RESOURCES: [CrudResource; 0] = [];
