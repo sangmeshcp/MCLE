@@ -18,17 +18,30 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
 pub mod op {
     use mcle_sdk::OpId;
     pub const ATTACH_TAG: OpId = OpId(0);
-    pub const DELETE_TAG: OpId = OpId(1);
-    pub const DELETE_TAG_ALL: OpId = OpId(2);
-    pub const DETACH_TAG: OpId = OpId(3);
-    pub const LIST_TAGS: OpId = OpId(4);
-    pub const SEARCH: OpId = OpId(5);
+    pub const CREATE_TAG: OpId = OpId(1);
+    pub const DELETE_TAG: OpId = OpId(2);
+    pub const DELETE_TAG_ALL: OpId = OpId(3);
+    pub const DETACH_TAG: OpId = OpId(4);
+    pub const LIST_TAGS: OpId = OpId(5);
+    pub const SEARCH: OpId = OpId(6);
 }
 
-pub static OPS: [OpMeta; 6] = [
+pub static OPS: [OpMeta; 7] = [
     OpMeta {
         name: "attach_tag",
         iam_action: IamAction("global-search-tagging.tag.attach"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "create_tag",
+        iam_action: IamAction("global-tagging.tag.create"),
         resource: ResourceExtractor::Scope,
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -114,8 +127,8 @@ pub static ROUTES: RouteTable = RouteTable {
         Route {
             op: OpId(1),
             matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/v3/tags/{tag_name}",
+                method: "POST",
+                path: "/v3/tags",
                 query: &[],
             },
         },
@@ -123,12 +136,20 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(2),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
-                path: "/v3/tags",
+                path: "/v3/tags/{tag_name}",
                 query: &[],
             },
         },
         Route {
             op: OpId(3),
+            matcher: RouteMatch::Rest {
+                method: "DELETE",
+                path: "/v3/tags",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(4),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/v3/tags/detach",
@@ -136,7 +157,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(4),
+            op: OpId(5),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/v3/tags",
@@ -144,7 +165,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(5),
+            op: OpId(6),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/v3/resources/search",
