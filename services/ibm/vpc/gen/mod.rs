@@ -17,137 +17,336 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
 
 pub mod op {
     use mcle_sdk::OpId;
-    pub const CREATE_FLOATING_IP: OpId = OpId(0);
-    pub const CREATE_FLOW_LOG_COLLECTOR: OpId = OpId(1);
-    pub const CREATE_INSTANCE: OpId = OpId(2);
-    pub const CREATE_INSTANCE_ACTION: OpId = OpId(3);
-    pub const CREATE_INSTANCE_TEMPLATE: OpId = OpId(4);
-    pub const CREATE_INSTANCE_VOLUME_ATTACHMENT: OpId = OpId(5);
-    pub const CREATE_KEY: OpId = OpId(6);
-    pub const CREATE_LOAD_BALANCER: OpId = OpId(7);
-    pub const CREATE_LOAD_BALANCER_LISTENER: OpId = OpId(8);
-    pub const CREATE_LOAD_BALANCER_POOL: OpId = OpId(9);
-    pub const CREATE_LOAD_BALANCER_POOL_MEMBER: OpId = OpId(10);
-    pub const CREATE_NETWORK_ACL: OpId = OpId(11);
-    pub const CREATE_NETWORK_ACL_RULE: OpId = OpId(12);
-    pub const CREATE_PUBLIC_GATEWAY: OpId = OpId(13);
-    pub const CREATE_SECURITY_GROUP: OpId = OpId(14);
-    pub const CREATE_SECURITY_GROUP_RULE: OpId = OpId(15);
-    pub const CREATE_SNAPSHOT: OpId = OpId(16);
-    pub const CREATE_SUBNET: OpId = OpId(17);
-    pub const CREATE_SUBNET_RESERVED_IP: OpId = OpId(18);
-    pub const CREATE_VOLUME: OpId = OpId(19);
-    pub const CREATE_VPC: OpId = OpId(20);
-    pub const CREATE_VPC_ADDRESS_PREFIX: OpId = OpId(21);
-    pub const CREATE_VPC_ROUTING_TABLE: OpId = OpId(22);
-    pub const DELETE_FLOATING_IP: OpId = OpId(23);
-    pub const DELETE_FLOW_LOG_COLLECTOR: OpId = OpId(24);
-    pub const DELETE_INSTANCE: OpId = OpId(25);
-    pub const DELETE_INSTANCE_TEMPLATE: OpId = OpId(26);
-    pub const DELETE_INSTANCE_VOLUME_ATTACHMENT: OpId = OpId(27);
-    pub const DELETE_KEY: OpId = OpId(28);
-    pub const DELETE_LOAD_BALANCER: OpId = OpId(29);
-    pub const DELETE_LOAD_BALANCER_LISTENER: OpId = OpId(30);
-    pub const DELETE_LOAD_BALANCER_POOL: OpId = OpId(31);
-    pub const DELETE_LOAD_BALANCER_POOL_MEMBER: OpId = OpId(32);
-    pub const DELETE_NETWORK_ACL: OpId = OpId(33);
-    pub const DELETE_NETWORK_ACL_RULE: OpId = OpId(34);
-    pub const DELETE_PUBLIC_GATEWAY: OpId = OpId(35);
-    pub const DELETE_SECURITY_GROUP: OpId = OpId(36);
-    pub const DELETE_SECURITY_GROUP_RULE: OpId = OpId(37);
-    pub const DELETE_SNAPSHOT: OpId = OpId(38);
-    pub const DELETE_SUBNET: OpId = OpId(39);
-    pub const DELETE_SUBNET_RESERVED_IP: OpId = OpId(40);
-    pub const DELETE_VOLUME: OpId = OpId(41);
-    pub const DELETE_VPC: OpId = OpId(42);
-    pub const DELETE_VPC_ADDRESS_PREFIX: OpId = OpId(43);
-    pub const DELETE_VPC_ROUTING_TABLE: OpId = OpId(44);
-    pub const GET_FLOATING_IP: OpId = OpId(45);
-    pub const GET_FLOW_LOG_COLLECTOR: OpId = OpId(46);
-    pub const GET_IMAGE: OpId = OpId(47);
-    pub const GET_INSTANCE: OpId = OpId(48);
-    pub const GET_INSTANCE_INITIALIZATION: OpId = OpId(49);
-    pub const GET_INSTANCE_NETWORK_INTERFACE: OpId = OpId(50);
-    pub const GET_INSTANCE_PROFILE: OpId = OpId(51);
-    pub const GET_INSTANCE_TEMPLATE: OpId = OpId(52);
-    pub const GET_INSTANCE_VOLUME_ATTACHMENT: OpId = OpId(53);
-    pub const GET_KEY: OpId = OpId(54);
-    pub const GET_LOAD_BALANCER: OpId = OpId(55);
-    pub const GET_LOAD_BALANCER_LISTENER: OpId = OpId(56);
-    pub const GET_LOAD_BALANCER_POOL: OpId = OpId(57);
-    pub const GET_LOAD_BALANCER_POOL_MEMBER: OpId = OpId(58);
-    pub const GET_NETWORK_ACL: OpId = OpId(59);
-    pub const GET_NETWORK_ACL_RULE: OpId = OpId(60);
-    pub const GET_PUBLIC_GATEWAY: OpId = OpId(61);
-    pub const GET_SECURITY_GROUP: OpId = OpId(62);
-    pub const GET_SECURITY_GROUP_RULE: OpId = OpId(63);
-    pub const GET_SECURITY_GROUP_TARGET: OpId = OpId(64);
-    pub const GET_SNAPSHOT: OpId = OpId(65);
-    pub const GET_SUBNET: OpId = OpId(66);
-    pub const GET_SUBNET_RESERVED_IP: OpId = OpId(67);
-    pub const GET_VOLUME: OpId = OpId(68);
-    pub const GET_VPC: OpId = OpId(69);
-    pub const GET_VPC_ADDRESS_PREFIX: OpId = OpId(70);
-    pub const GET_VPC_DEFAULT_NETWORK_ACL: OpId = OpId(71);
-    pub const GET_VPC_DEFAULT_ROUTING_TABLE: OpId = OpId(72);
-    pub const GET_VPC_DEFAULT_SECURITY_GROUP: OpId = OpId(73);
-    pub const GET_VPC_ROUTING_TABLE: OpId = OpId(74);
-    pub const LIST_FLOATING_IPS: OpId = OpId(75);
-    pub const LIST_FLOW_LOG_COLLECTORS: OpId = OpId(76);
-    pub const LIST_IMAGES: OpId = OpId(77);
-    pub const LIST_INSTANCE_NETWORK_INTERFACES: OpId = OpId(78);
-    pub const LIST_INSTANCE_PROFILES: OpId = OpId(79);
-    pub const LIST_INSTANCE_TEMPLATES: OpId = OpId(80);
-    pub const LIST_INSTANCE_VOLUME_ATTACHMENTS: OpId = OpId(81);
-    pub const LIST_INSTANCES: OpId = OpId(82);
-    pub const LIST_KEYS: OpId = OpId(83);
-    pub const LIST_LOAD_BALANCER_LISTENERS: OpId = OpId(84);
-    pub const LIST_LOAD_BALANCER_POOL_MEMBERS: OpId = OpId(85);
-    pub const LIST_LOAD_BALANCER_POOLS: OpId = OpId(86);
-    pub const LIST_LOAD_BALANCER_PROFILES: OpId = OpId(87);
-    pub const LIST_LOAD_BALANCERS: OpId = OpId(88);
-    pub const LIST_NETWORK_ACL_RULES: OpId = OpId(89);
-    pub const LIST_NETWORK_ACLS: OpId = OpId(90);
-    pub const LIST_PUBLIC_GATEWAYS: OpId = OpId(91);
-    pub const LIST_REGION_ZONES: OpId = OpId(92);
-    pub const LIST_REGIONS: OpId = OpId(93);
-    pub const LIST_SECURITY_GROUP_RULES: OpId = OpId(94);
-    pub const LIST_SECURITY_GROUP_TARGETS: OpId = OpId(95);
-    pub const LIST_SECURITY_GROUPS: OpId = OpId(96);
-    pub const LIST_SNAPSHOTS: OpId = OpId(97);
-    pub const LIST_SUBNET_RESERVED_IPS: OpId = OpId(98);
-    pub const LIST_SUBNETS: OpId = OpId(99);
-    pub const LIST_VOLUME_PROFILES: OpId = OpId(100);
-    pub const LIST_VOLUMES: OpId = OpId(101);
-    pub const LIST_VPC_ADDRESS_PREFIXES: OpId = OpId(102);
-    pub const LIST_VPC_ROUTING_TABLES: OpId = OpId(103);
-    pub const LIST_VPCS: OpId = OpId(104);
-    pub const SET_SUBNET_PUBLIC_GATEWAY: OpId = OpId(105);
-    pub const UNSET_SUBNET_PUBLIC_GATEWAY: OpId = OpId(106);
-    pub const UPDATE_FLOATING_IP: OpId = OpId(107);
-    pub const UPDATE_FLOW_LOG_COLLECTOR: OpId = OpId(108);
-    pub const UPDATE_INSTANCE: OpId = OpId(109);
-    pub const UPDATE_INSTANCE_TEMPLATE: OpId = OpId(110);
-    pub const UPDATE_INSTANCE_VOLUME_ATTACHMENT: OpId = OpId(111);
-    pub const UPDATE_KEY: OpId = OpId(112);
-    pub const UPDATE_LOAD_BALANCER: OpId = OpId(113);
-    pub const UPDATE_LOAD_BALANCER_LISTENER: OpId = OpId(114);
-    pub const UPDATE_LOAD_BALANCER_POOL: OpId = OpId(115);
-    pub const UPDATE_LOAD_BALANCER_POOL_MEMBER: OpId = OpId(116);
-    pub const UPDATE_NETWORK_ACL: OpId = OpId(117);
-    pub const UPDATE_NETWORK_ACL_RULE: OpId = OpId(118);
-    pub const UPDATE_PUBLIC_GATEWAY: OpId = OpId(119);
-    pub const UPDATE_SECURITY_GROUP: OpId = OpId(120);
-    pub const UPDATE_SECURITY_GROUP_RULE: OpId = OpId(121);
-    pub const UPDATE_SNAPSHOT: OpId = OpId(122);
-    pub const UPDATE_SUBNET: OpId = OpId(123);
-    pub const UPDATE_SUBNET_RESERVED_IP: OpId = OpId(124);
-    pub const UPDATE_VOLUME: OpId = OpId(125);
-    pub const UPDATE_VPC: OpId = OpId(126);
-    pub const UPDATE_VPC_ROUTING_TABLE: OpId = OpId(127);
+    pub const ADD_ENDPOINT_GATEWAY_IP: OpId = OpId(0);
+    pub const ADD_VPN_GATEWAY_CONNECTIONS_LOCAL_CIDR: OpId = OpId(1);
+    pub const ADD_VPN_GATEWAY_CONNECTIONS_PEER_CIDR: OpId = OpId(2);
+    pub const CHECK_VPN_GATEWAY_CONNECTIONS_LOCAL_CIDR: OpId = OpId(3);
+    pub const CHECK_VPN_GATEWAY_CONNECTIONS_PEER_CIDR: OpId = OpId(4);
+    pub const CREATE_DEDICATED_HOST: OpId = OpId(5);
+    pub const CREATE_DEDICATED_HOST_GROUP: OpId = OpId(6);
+    pub const CREATE_ENDPOINT_GATEWAY: OpId = OpId(7);
+    pub const CREATE_FLOATING_IP: OpId = OpId(8);
+    pub const CREATE_FLOW_LOG_COLLECTOR: OpId = OpId(9);
+    pub const CREATE_IKE_POLICY: OpId = OpId(10);
+    pub const CREATE_IMAGE: OpId = OpId(11);
+    pub const CREATE_INSTANCE: OpId = OpId(12);
+    pub const CREATE_INSTANCE_ACTION: OpId = OpId(13);
+    pub const CREATE_INSTANCE_GROUP: OpId = OpId(14);
+    pub const CREATE_INSTANCE_GROUP_MANAGER: OpId = OpId(15);
+    pub const CREATE_INSTANCE_GROUP_MANAGER_ACTION: OpId = OpId(16);
+    pub const CREATE_INSTANCE_GROUP_MANAGER_POLICY: OpId = OpId(17);
+    pub const CREATE_INSTANCE_TEMPLATE: OpId = OpId(18);
+    pub const CREATE_INSTANCE_VOLUME_ATTACHMENT: OpId = OpId(19);
+    pub const CREATE_IPSEC_POLICY: OpId = OpId(20);
+    pub const CREATE_KEY: OpId = OpId(21);
+    pub const CREATE_LOAD_BALANCER: OpId = OpId(22);
+    pub const CREATE_LOAD_BALANCER_LISTENER: OpId = OpId(23);
+    pub const CREATE_LOAD_BALANCER_LISTENER_POLICY: OpId = OpId(24);
+    pub const CREATE_LOAD_BALANCER_LISTENER_POLICY_RULE: OpId = OpId(25);
+    pub const CREATE_LOAD_BALANCER_POOL: OpId = OpId(26);
+    pub const CREATE_LOAD_BALANCER_POOL_MEMBER: OpId = OpId(27);
+    pub const CREATE_NETWORK_ACL: OpId = OpId(28);
+    pub const CREATE_NETWORK_ACL_RULE: OpId = OpId(29);
+    pub const CREATE_PLACEMENT_GROUP: OpId = OpId(30);
+    pub const CREATE_PUBLIC_ADDRESS_RANGE: OpId = OpId(31);
+    pub const CREATE_PUBLIC_GATEWAY: OpId = OpId(32);
+    pub const CREATE_SECURITY_GROUP: OpId = OpId(33);
+    pub const CREATE_SECURITY_GROUP_RULE: OpId = OpId(34);
+    pub const CREATE_SECURITY_GROUP_TARGET_BINDING: OpId = OpId(35);
+    pub const CREATE_SNAPSHOT: OpId = OpId(36);
+    pub const CREATE_SUBNET: OpId = OpId(37);
+    pub const CREATE_SUBNET_RESERVED_IP: OpId = OpId(38);
+    pub const CREATE_VOLUME: OpId = OpId(39);
+    pub const CREATE_VPC: OpId = OpId(40);
+    pub const CREATE_VPC_ADDRESS_PREFIX: OpId = OpId(41);
+    pub const CREATE_VPC_ROUTING_TABLE: OpId = OpId(42);
+    pub const CREATE_VPN_GATEWAY: OpId = OpId(43);
+    pub const CREATE_VPN_GATEWAY_CONNECTION: OpId = OpId(44);
+    pub const DELETE_DEDICATED_HOST: OpId = OpId(45);
+    pub const DELETE_DEDICATED_HOST_GROUP: OpId = OpId(46);
+    pub const DELETE_ENDPOINT_GATEWAY: OpId = OpId(47);
+    pub const DELETE_FLOATING_IP: OpId = OpId(48);
+    pub const DELETE_FLOW_LOG_COLLECTOR: OpId = OpId(49);
+    pub const DELETE_IKE_POLICY: OpId = OpId(50);
+    pub const DELETE_IMAGE: OpId = OpId(51);
+    pub const DELETE_INSTANCE: OpId = OpId(52);
+    pub const DELETE_INSTANCE_GROUP: OpId = OpId(53);
+    pub const DELETE_INSTANCE_GROUP_LOAD_BALANCER: OpId = OpId(54);
+    pub const DELETE_INSTANCE_GROUP_MANAGER: OpId = OpId(55);
+    pub const DELETE_INSTANCE_GROUP_MANAGER_ACTION: OpId = OpId(56);
+    pub const DELETE_INSTANCE_GROUP_MANAGER_POLICY: OpId = OpId(57);
+    pub const DELETE_INSTANCE_GROUP_MEMBERSHIP: OpId = OpId(58);
+    pub const DELETE_INSTANCE_GROUP_MEMBERSHIPS: OpId = OpId(59);
+    pub const DELETE_INSTANCE_TEMPLATE: OpId = OpId(60);
+    pub const DELETE_INSTANCE_VOLUME_ATTACHMENT: OpId = OpId(61);
+    pub const DELETE_IPSEC_POLICY: OpId = OpId(62);
+    pub const DELETE_KEY: OpId = OpId(63);
+    pub const DELETE_LOAD_BALANCER: OpId = OpId(64);
+    pub const DELETE_LOAD_BALANCER_LISTENER: OpId = OpId(65);
+    pub const DELETE_LOAD_BALANCER_LISTENER_POLICY: OpId = OpId(66);
+    pub const DELETE_LOAD_BALANCER_LISTENER_POLICY_RULE: OpId = OpId(67);
+    pub const DELETE_LOAD_BALANCER_POOL: OpId = OpId(68);
+    pub const DELETE_LOAD_BALANCER_POOL_MEMBER: OpId = OpId(69);
+    pub const DELETE_NETWORK_ACL: OpId = OpId(70);
+    pub const DELETE_NETWORK_ACL_RULE: OpId = OpId(71);
+    pub const DELETE_PLACEMENT_GROUP: OpId = OpId(72);
+    pub const DELETE_PUBLIC_ADDRESS_RANGE: OpId = OpId(73);
+    pub const DELETE_PUBLIC_GATEWAY: OpId = OpId(74);
+    pub const DELETE_SECURITY_GROUP: OpId = OpId(75);
+    pub const DELETE_SECURITY_GROUP_RULE: OpId = OpId(76);
+    pub const DELETE_SECURITY_GROUP_TARGET_BINDING: OpId = OpId(77);
+    pub const DELETE_SNAPSHOT: OpId = OpId(78);
+    pub const DELETE_SUBNET: OpId = OpId(79);
+    pub const DELETE_SUBNET_RESERVED_IP: OpId = OpId(80);
+    pub const DELETE_VOLUME: OpId = OpId(81);
+    pub const DELETE_VPC: OpId = OpId(82);
+    pub const DELETE_VPC_ADDRESS_PREFIX: OpId = OpId(83);
+    pub const DELETE_VPC_ROUTING_TABLE: OpId = OpId(84);
+    pub const DELETE_VPN_GATEWAY: OpId = OpId(85);
+    pub const DELETE_VPN_GATEWAY_CONNECTION: OpId = OpId(86);
+    pub const GET_DEDICATED_HOST: OpId = OpId(87);
+    pub const GET_DEDICATED_HOST_GROUP: OpId = OpId(88);
+    pub const GET_DEDICATED_HOST_PROFILE: OpId = OpId(89);
+    pub const GET_ENDPOINT_GATEWAY: OpId = OpId(90);
+    pub const GET_ENDPOINT_GATEWAY_IP: OpId = OpId(91);
+    pub const GET_FLOATING_IP: OpId = OpId(92);
+    pub const GET_FLOW_LOG_COLLECTOR: OpId = OpId(93);
+    pub const GET_IKE_POLICY: OpId = OpId(94);
+    pub const GET_IMAGE: OpId = OpId(95);
+    pub const GET_INSTANCE: OpId = OpId(96);
+    pub const GET_INSTANCE_GROUP: OpId = OpId(97);
+    pub const GET_INSTANCE_GROUP_MANAGER: OpId = OpId(98);
+    pub const GET_INSTANCE_GROUP_MANAGER_ACTION: OpId = OpId(99);
+    pub const GET_INSTANCE_GROUP_MANAGER_POLICY: OpId = OpId(100);
+    pub const GET_INSTANCE_GROUP_MEMBERSHIP: OpId = OpId(101);
+    pub const GET_INSTANCE_INITIALIZATION: OpId = OpId(102);
+    pub const GET_INSTANCE_NETWORK_INTERFACE: OpId = OpId(103);
+    pub const GET_INSTANCE_PROFILE: OpId = OpId(104);
+    pub const GET_INSTANCE_TEMPLATE: OpId = OpId(105);
+    pub const GET_INSTANCE_VOLUME_ATTACHMENT: OpId = OpId(106);
+    pub const GET_IPSEC_POLICY: OpId = OpId(107);
+    pub const GET_KEY: OpId = OpId(108);
+    pub const GET_LOAD_BALANCER: OpId = OpId(109);
+    pub const GET_LOAD_BALANCER_LISTENER: OpId = OpId(110);
+    pub const GET_LOAD_BALANCER_LISTENER_POLICY: OpId = OpId(111);
+    pub const GET_LOAD_BALANCER_LISTENER_POLICY_RULE: OpId = OpId(112);
+    pub const GET_LOAD_BALANCER_POOL: OpId = OpId(113);
+    pub const GET_LOAD_BALANCER_POOL_MEMBER: OpId = OpId(114);
+    pub const GET_NETWORK_ACL: OpId = OpId(115);
+    pub const GET_NETWORK_ACL_RULE: OpId = OpId(116);
+    pub const GET_PLACEMENT_GROUP: OpId = OpId(117);
+    pub const GET_PUBLIC_ADDRESS_RANGE: OpId = OpId(118);
+    pub const GET_PUBLIC_GATEWAY: OpId = OpId(119);
+    pub const GET_SECURITY_GROUP: OpId = OpId(120);
+    pub const GET_SECURITY_GROUP_RULE: OpId = OpId(121);
+    pub const GET_SECURITY_GROUP_TARGET: OpId = OpId(122);
+    pub const GET_SNAPSHOT: OpId = OpId(123);
+    pub const GET_SUBNET: OpId = OpId(124);
+    pub const GET_SUBNET_RESERVED_IP: OpId = OpId(125);
+    pub const GET_VOLUME: OpId = OpId(126);
+    pub const GET_VPC: OpId = OpId(127);
+    pub const GET_VPC_ADDRESS_PREFIX: OpId = OpId(128);
+    pub const GET_VPC_DEFAULT_NETWORK_ACL: OpId = OpId(129);
+    pub const GET_VPC_DEFAULT_ROUTING_TABLE: OpId = OpId(130);
+    pub const GET_VPC_DEFAULT_SECURITY_GROUP: OpId = OpId(131);
+    pub const GET_VPC_ROUTING_TABLE: OpId = OpId(132);
+    pub const GET_VPN_GATEWAY: OpId = OpId(133);
+    pub const GET_VPN_GATEWAY_CONNECTION: OpId = OpId(134);
+    pub const LIST_DEDICATED_HOST_GROUPS: OpId = OpId(135);
+    pub const LIST_DEDICATED_HOST_PROFILES: OpId = OpId(136);
+    pub const LIST_DEDICATED_HOSTS: OpId = OpId(137);
+    pub const LIST_ENDPOINT_GATEWAY_IPS: OpId = OpId(138);
+    pub const LIST_ENDPOINT_GATEWAYS: OpId = OpId(139);
+    pub const LIST_FLOATING_IPS: OpId = OpId(140);
+    pub const LIST_FLOW_LOG_COLLECTORS: OpId = OpId(141);
+    pub const LIST_IKE_POLICIES: OpId = OpId(142);
+    pub const LIST_IKE_POLICY_CONNECTIONS: OpId = OpId(143);
+    pub const LIST_IMAGES: OpId = OpId(144);
+    pub const LIST_INSTANCE_GROUP_MANAGER_ACTIONS: OpId = OpId(145);
+    pub const LIST_INSTANCE_GROUP_MANAGER_POLICIES: OpId = OpId(146);
+    pub const LIST_INSTANCE_GROUP_MANAGERS: OpId = OpId(147);
+    pub const LIST_INSTANCE_GROUP_MEMBERSHIPS: OpId = OpId(148);
+    pub const LIST_INSTANCE_GROUPS: OpId = OpId(149);
+    pub const LIST_INSTANCE_NETWORK_INTERFACES: OpId = OpId(150);
+    pub const LIST_INSTANCE_PROFILES: OpId = OpId(151);
+    pub const LIST_INSTANCE_TEMPLATES: OpId = OpId(152);
+    pub const LIST_INSTANCE_VOLUME_ATTACHMENTS: OpId = OpId(153);
+    pub const LIST_INSTANCES: OpId = OpId(154);
+    pub const LIST_IPSEC_POLICIES: OpId = OpId(155);
+    pub const LIST_IPSEC_POLICY_CONNECTIONS: OpId = OpId(156);
+    pub const LIST_KEYS: OpId = OpId(157);
+    pub const LIST_LOAD_BALANCER_LISTENER_POLICIES: OpId = OpId(158);
+    pub const LIST_LOAD_BALANCER_LISTENER_POLICY_RULES: OpId = OpId(159);
+    pub const LIST_LOAD_BALANCER_LISTENERS: OpId = OpId(160);
+    pub const LIST_LOAD_BALANCER_POOL_MEMBERS: OpId = OpId(161);
+    pub const LIST_LOAD_BALANCER_POOLS: OpId = OpId(162);
+    pub const LIST_LOAD_BALANCER_PROFILES: OpId = OpId(163);
+    pub const LIST_LOAD_BALANCERS: OpId = OpId(164);
+    pub const LIST_NETWORK_ACL_RULES: OpId = OpId(165);
+    pub const LIST_NETWORK_ACLS: OpId = OpId(166);
+    pub const LIST_PLACEMENT_GROUPS: OpId = OpId(167);
+    pub const LIST_PUBLIC_ADDRESS_RANGES: OpId = OpId(168);
+    pub const LIST_PUBLIC_GATEWAYS: OpId = OpId(169);
+    pub const LIST_REGION_ZONES: OpId = OpId(170);
+    pub const LIST_REGIONS: OpId = OpId(171);
+    pub const LIST_SECURITY_GROUP_RULES: OpId = OpId(172);
+    pub const LIST_SECURITY_GROUP_TARGETS: OpId = OpId(173);
+    pub const LIST_SECURITY_GROUPS: OpId = OpId(174);
+    pub const LIST_SNAPSHOTS: OpId = OpId(175);
+    pub const LIST_SUBNET_RESERVED_IPS: OpId = OpId(176);
+    pub const LIST_SUBNETS: OpId = OpId(177);
+    pub const LIST_VOLUME_PROFILES: OpId = OpId(178);
+    pub const LIST_VOLUMES: OpId = OpId(179);
+    pub const LIST_VPC_ADDRESS_PREFIXES: OpId = OpId(180);
+    pub const LIST_VPC_ROUTING_TABLES: OpId = OpId(181);
+    pub const LIST_VPCS: OpId = OpId(182);
+    pub const LIST_VPN_GATEWAY_CONNECTIONS: OpId = OpId(183);
+    pub const LIST_VPN_GATEWAY_CONNECTIONS_LOCAL_CIDRS: OpId = OpId(184);
+    pub const LIST_VPN_GATEWAY_CONNECTIONS_PEER_CIDRS: OpId = OpId(185);
+    pub const LIST_VPN_GATEWAYS: OpId = OpId(186);
+    pub const REMOVE_ENDPOINT_GATEWAY_IP: OpId = OpId(187);
+    pub const REMOVE_VPN_GATEWAY_CONNECTIONS_LOCAL_CIDR: OpId = OpId(188);
+    pub const REMOVE_VPN_GATEWAY_CONNECTIONS_PEER_CIDR: OpId = OpId(189);
+    pub const REPLACE_LOAD_BALANCER_POOL_MEMBERS: OpId = OpId(190);
+    pub const SET_SUBNET_PUBLIC_GATEWAY: OpId = OpId(191);
+    pub const UNSET_SUBNET_PUBLIC_GATEWAY: OpId = OpId(192);
+    pub const UPDATE_DEDICATED_HOST: OpId = OpId(193);
+    pub const UPDATE_DEDICATED_HOST_GROUP: OpId = OpId(194);
+    pub const UPDATE_ENDPOINT_GATEWAY: OpId = OpId(195);
+    pub const UPDATE_FLOATING_IP: OpId = OpId(196);
+    pub const UPDATE_FLOW_LOG_COLLECTOR: OpId = OpId(197);
+    pub const UPDATE_IKE_POLICY: OpId = OpId(198);
+    pub const UPDATE_IMAGE: OpId = OpId(199);
+    pub const UPDATE_INSTANCE: OpId = OpId(200);
+    pub const UPDATE_INSTANCE_GROUP: OpId = OpId(201);
+    pub const UPDATE_INSTANCE_GROUP_MANAGER: OpId = OpId(202);
+    pub const UPDATE_INSTANCE_GROUP_MANAGER_ACTION: OpId = OpId(203);
+    pub const UPDATE_INSTANCE_GROUP_MANAGER_POLICY: OpId = OpId(204);
+    pub const UPDATE_INSTANCE_GROUP_MEMBERSHIP: OpId = OpId(205);
+    pub const UPDATE_INSTANCE_TEMPLATE: OpId = OpId(206);
+    pub const UPDATE_INSTANCE_VOLUME_ATTACHMENT: OpId = OpId(207);
+    pub const UPDATE_IPSEC_POLICY: OpId = OpId(208);
+    pub const UPDATE_KEY: OpId = OpId(209);
+    pub const UPDATE_LOAD_BALANCER: OpId = OpId(210);
+    pub const UPDATE_LOAD_BALANCER_LISTENER: OpId = OpId(211);
+    pub const UPDATE_LOAD_BALANCER_LISTENER_POLICY: OpId = OpId(212);
+    pub const UPDATE_LOAD_BALANCER_LISTENER_POLICY_RULE: OpId = OpId(213);
+    pub const UPDATE_LOAD_BALANCER_POOL: OpId = OpId(214);
+    pub const UPDATE_LOAD_BALANCER_POOL_MEMBER: OpId = OpId(215);
+    pub const UPDATE_NETWORK_ACL: OpId = OpId(216);
+    pub const UPDATE_NETWORK_ACL_RULE: OpId = OpId(217);
+    pub const UPDATE_PLACEMENT_GROUP: OpId = OpId(218);
+    pub const UPDATE_PUBLIC_ADDRESS_RANGE: OpId = OpId(219);
+    pub const UPDATE_PUBLIC_GATEWAY: OpId = OpId(220);
+    pub const UPDATE_SECURITY_GROUP: OpId = OpId(221);
+    pub const UPDATE_SECURITY_GROUP_RULE: OpId = OpId(222);
+    pub const UPDATE_SNAPSHOT: OpId = OpId(223);
+    pub const UPDATE_SUBNET: OpId = OpId(224);
+    pub const UPDATE_SUBNET_RESERVED_IP: OpId = OpId(225);
+    pub const UPDATE_VOLUME: OpId = OpId(226);
+    pub const UPDATE_VPC: OpId = OpId(227);
+    pub const UPDATE_VPC_ROUTING_TABLE: OpId = OpId(228);
+    pub const UPDATE_VPN_GATEWAY: OpId = OpId(229);
+    pub const UPDATE_VPN_GATEWAY_CONNECTION: OpId = OpId(230);
 }
 
-pub static OPS: [OpMeta; 128] = [
+pub static OPS: [OpMeta; 231] = [
+    OpMeta {
+        name: "add_endpoint_gateway_ip",
+        iam_action: IamAction("is.endpoint-gateway.update"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "add_vpn_gateway_connections_local_cidr",
+        iam_action: IamAction("is.vpn.update"),
+        resource: ResourceExtractor::PathParam("cidr"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "add_vpn_gateway_connections_peer_cidr",
+        iam_action: IamAction("is.vpn.update"),
+        resource: ResourceExtractor::PathParam("cidr"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "check_vpn_gateway_connections_local_cidr",
+        iam_action: IamAction("is.vpn.read"),
+        resource: ResourceExtractor::PathParam("cidr"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "check_vpn_gateway_connections_peer_cidr",
+        iam_action: IamAction("is.vpn.read"),
+        resource: ResourceExtractor::PathParam("cidr"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "create_dedicated_host",
+        iam_action: IamAction("is.dedicated-host.create"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "create_dedicated_host_group",
+        iam_action: IamAction("is.dedicated-host.create"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "create_endpoint_gateway",
+        iam_action: IamAction("is.endpoint-gateway.create"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
     OpMeta {
         name: "create_floating_ip",
         iam_action: IamAction("is.floating-ip.create"),
@@ -163,6 +362,30 @@ pub static OPS: [OpMeta; 128] = [
     OpMeta {
         name: "create_flow_log_collector",
         iam_action: IamAction("is.flow-log-collector.create"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "create_ike_policy",
+        iam_action: IamAction("is.vpn.create"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "create_image",
+        iam_action: IamAction("is.image.create"),
         resource: ResourceExtractor::Scope,
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -197,6 +420,54 @@ pub static OPS: [OpMeta; 128] = [
         permissions: &[],
     },
     OpMeta {
+        name: "create_instance_group",
+        iam_action: IamAction("is.instance-group.create"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "create_instance_group_manager",
+        iam_action: IamAction("is.instance-group.update"),
+        resource: ResourceExtractor::PathParam("instance_group_id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "create_instance_group_manager_action",
+        iam_action: IamAction("is.instance-group.update"),
+        resource: ResourceExtractor::PathParam("instance_group_manager_id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "create_instance_group_manager_policy",
+        iam_action: IamAction("is.instance-group.update"),
+        resource: ResourceExtractor::PathParam("instance_group_manager_id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "create_instance_template",
         iam_action: IamAction("is.instance.create"),
         resource: ResourceExtractor::Scope,
@@ -212,6 +483,18 @@ pub static OPS: [OpMeta; 128] = [
         name: "create_instance_volume_attachment",
         iam_action: IamAction("is.instance.update"),
         resource: ResourceExtractor::Template("instances/{instance_id}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "create_ipsec_policy",
+        iam_action: IamAction("is.vpn.create"),
+        resource: ResourceExtractor::Scope,
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -248,6 +531,30 @@ pub static OPS: [OpMeta; 128] = [
         name: "create_load_balancer_listener",
         iam_action: IamAction("is.load-balancer.create"),
         resource: ResourceExtractor::PathParam("load_balancer_id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "create_load_balancer_listener_policy",
+        iam_action: IamAction("is.load-balancer.update"),
+        resource: ResourceExtractor::PathParam("listener_id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "create_load_balancer_listener_policy_rule",
+        iam_action: IamAction("is.load-balancer.update"),
+        resource: ResourceExtractor::PathParam("policy_id"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -305,6 +612,30 @@ pub static OPS: [OpMeta; 128] = [
         permissions: &[],
     },
     OpMeta {
+        name: "create_placement_group",
+        iam_action: IamAction("is.placement-group.create"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "create_public_address_range",
+        iam_action: IamAction("is.public-address-range.create"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "create_public_gateway",
         iam_action: IamAction("is.public-gateway.create"),
         resource: ResourceExtractor::Scope,
@@ -336,6 +667,18 @@ pub static OPS: [OpMeta; 128] = [
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "create_security_group_target_binding",
+        iam_action: IamAction("is.security-group.update"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
         permissions: &[],
@@ -425,6 +768,66 @@ pub static OPS: [OpMeta; 128] = [
         permissions: &[],
     },
     OpMeta {
+        name: "create_vpn_gateway",
+        iam_action: IamAction("is.vpn.create"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "create_vpn_gateway_connection",
+        iam_action: IamAction("is.vpn.update"),
+        resource: ResourceExtractor::PathParam("vpn_gateway_id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "delete_dedicated_host",
+        iam_action: IamAction("is.dedicated-host.delete"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "delete_dedicated_host_group",
+        iam_action: IamAction("is.dedicated-host.delete"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "delete_endpoint_gateway",
+        iam_action: IamAction("is.endpoint-gateway.delete"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "delete_floating_ip",
         iam_action: IamAction("is.floating-ip.delete"),
         resource: ResourceExtractor::PathParam("id"),
@@ -449,9 +852,117 @@ pub static OPS: [OpMeta; 128] = [
         permissions: &[],
     },
     OpMeta {
+        name: "delete_ike_policy",
+        iam_action: IamAction("is.vpn.delete"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "delete_image",
+        iam_action: IamAction("is.image.delete"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "delete_instance",
         iam_action: IamAction("is.instance.delete"),
         resource: ResourceExtractor::Template("instances/{id}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "delete_instance_group",
+        iam_action: IamAction("is.instance-group.delete"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "delete_instance_group_load_balancer",
+        iam_action: IamAction("is.instance-group.update"),
+        resource: ResourceExtractor::PathParam("instance_group_id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "delete_instance_group_manager",
+        iam_action: IamAction("is.instance-group.update"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "delete_instance_group_manager_action",
+        iam_action: IamAction("is.instance-group.update"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "delete_instance_group_manager_policy",
+        iam_action: IamAction("is.instance-group.update"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "delete_instance_group_membership",
+        iam_action: IamAction("is.instance-group.update"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "delete_instance_group_memberships",
+        iam_action: IamAction("is.instance-group.update"),
+        resource: ResourceExtractor::PathParam("instance_group_id"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -476,6 +987,18 @@ pub static OPS: [OpMeta; 128] = [
         name: "delete_instance_volume_attachment",
         iam_action: IamAction("is.instance.update"),
         resource: ResourceExtractor::Template("instances/{instance_id}/volume_attachments/{id}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "delete_ipsec_policy",
+        iam_action: IamAction("is.vpn.delete"),
+        resource: ResourceExtractor::PathParam("id"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -511,6 +1034,30 @@ pub static OPS: [OpMeta; 128] = [
     OpMeta {
         name: "delete_load_balancer_listener",
         iam_action: IamAction("is.load-balancer.delete"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "delete_load_balancer_listener_policy",
+        iam_action: IamAction("is.load-balancer.update"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "delete_load_balancer_listener_policy_rule",
+        iam_action: IamAction("is.load-balancer.update"),
         resource: ResourceExtractor::PathParam("id"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -569,6 +1116,30 @@ pub static OPS: [OpMeta; 128] = [
         permissions: &[],
     },
     OpMeta {
+        name: "delete_placement_group",
+        iam_action: IamAction("is.placement-group.delete"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "delete_public_address_range",
+        iam_action: IamAction("is.public-address-range.delete"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "delete_public_gateway",
         iam_action: IamAction("is.public-gateway.delete"),
         resource: ResourceExtractor::PathParam("id"),
@@ -595,6 +1166,18 @@ pub static OPS: [OpMeta; 128] = [
     OpMeta {
         name: "delete_security_group_rule",
         iam_action: IamAction("is.security-group.delete"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "delete_security_group_target_binding",
+        iam_action: IamAction("is.security-group.update"),
         resource: ResourceExtractor::PathParam("id"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -689,6 +1272,90 @@ pub static OPS: [OpMeta; 128] = [
         permissions: &[],
     },
     OpMeta {
+        name: "delete_vpn_gateway",
+        iam_action: IamAction("is.vpn.delete"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "delete_vpn_gateway_connection",
+        iam_action: IamAction("is.vpn.update"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "get_dedicated_host",
+        iam_action: IamAction("is.dedicated-host.read"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "get_dedicated_host_group",
+        iam_action: IamAction("is.dedicated-host.read"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "get_dedicated_host_profile",
+        iam_action: IamAction("is.dedicated-host.read"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "get_endpoint_gateway",
+        iam_action: IamAction("is.endpoint-gateway.read"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "get_endpoint_gateway_ip",
+        iam_action: IamAction("is.endpoint-gateway.read"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "get_floating_ip",
         iam_action: IamAction("is.floating-ip.read"),
         resource: ResourceExtractor::PathParam("id"),
@@ -703,6 +1370,18 @@ pub static OPS: [OpMeta; 128] = [
     OpMeta {
         name: "get_flow_log_collector",
         iam_action: IamAction("is.flow-log-collector.read"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "get_ike_policy",
+        iam_action: IamAction("is.vpn.read"),
         resource: ResourceExtractor::PathParam("id"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -728,6 +1407,66 @@ pub static OPS: [OpMeta; 128] = [
         name: "get_instance",
         iam_action: IamAction("is.instance.read"),
         resource: ResourceExtractor::Template("instances/{id}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "get_instance_group",
+        iam_action: IamAction("is.instance-group.read"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "get_instance_group_manager",
+        iam_action: IamAction("is.instance-group.read"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "get_instance_group_manager_action",
+        iam_action: IamAction("is.instance-group.read"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "get_instance_group_manager_policy",
+        iam_action: IamAction("is.instance-group.read"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "get_instance_group_membership",
+        iam_action: IamAction("is.instance-group.read"),
+        resource: ResourceExtractor::PathParam("id"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -797,6 +1536,18 @@ pub static OPS: [OpMeta; 128] = [
         permissions: &[],
     },
     OpMeta {
+        name: "get_ipsec_policy",
+        iam_action: IamAction("is.vpn.read"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "get_key",
         iam_action: IamAction("is.key.read"),
         resource: ResourceExtractor::PathParam("id"),
@@ -822,6 +1573,30 @@ pub static OPS: [OpMeta; 128] = [
     },
     OpMeta {
         name: "get_load_balancer_listener",
+        iam_action: IamAction("is.load-balancer.read"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "get_load_balancer_listener_policy",
+        iam_action: IamAction("is.load-balancer.read"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "get_load_balancer_listener_policy_rule",
         iam_action: IamAction("is.load-balancer.read"),
         resource: ResourceExtractor::PathParam("id"),
         level: FidelityLevel::L2,
@@ -871,6 +1646,30 @@ pub static OPS: [OpMeta; 128] = [
     OpMeta {
         name: "get_network_acl_rule",
         iam_action: IamAction("is.network-acl.read"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "get_placement_group",
+        iam_action: IamAction("is.placement-group.read"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "get_public_address_range",
+        iam_action: IamAction("is.public-address-range.read"),
         resource: ResourceExtractor::PathParam("id"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -1049,6 +1848,90 @@ pub static OPS: [OpMeta; 128] = [
         permissions: &[],
     },
     OpMeta {
+        name: "get_vpn_gateway",
+        iam_action: IamAction("is.vpn.read"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "get_vpn_gateway_connection",
+        iam_action: IamAction("is.vpn.read"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "list_dedicated_host_groups",
+        iam_action: IamAction("is.dedicated-host.read"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "list_dedicated_host_profiles",
+        iam_action: IamAction("is.dedicated-host.read"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "list_dedicated_hosts",
+        iam_action: IamAction("is.dedicated-host.read"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "list_endpoint_gateway_ips",
+        iam_action: IamAction("is.endpoint-gateway.read"),
+        resource: ResourceExtractor::PathParam("endpoint_gateway_id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "list_endpoint_gateways",
+        iam_action: IamAction("is.endpoint-gateway.read"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "list_floating_ips",
         iam_action: IamAction("is.floating-ip.read"),
         resource: ResourceExtractor::Scope,
@@ -1073,8 +1956,92 @@ pub static OPS: [OpMeta; 128] = [
         permissions: &[],
     },
     OpMeta {
+        name: "list_ike_policies",
+        iam_action: IamAction("is.vpn.read"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "list_ike_policy_connections",
+        iam_action: IamAction("is.vpn.read"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "list_images",
         iam_action: IamAction("is.image.read"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "list_instance_group_manager_actions",
+        iam_action: IamAction("is.instance-group.read"),
+        resource: ResourceExtractor::PathParam("instance_group_manager_id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "list_instance_group_manager_policies",
+        iam_action: IamAction("is.instance-group.read"),
+        resource: ResourceExtractor::PathParam("instance_group_manager_id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "list_instance_group_managers",
+        iam_action: IamAction("is.instance-group.read"),
+        resource: ResourceExtractor::PathParam("instance_group_id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "list_instance_group_memberships",
+        iam_action: IamAction("is.instance-group.read"),
+        resource: ResourceExtractor::PathParam("instance_group_id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "list_instance_groups",
+        iam_action: IamAction("is.instance-group.read"),
         resource: ResourceExtractor::Scope,
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -1145,9 +2112,57 @@ pub static OPS: [OpMeta; 128] = [
         permissions: &[],
     },
     OpMeta {
+        name: "list_ipsec_policies",
+        iam_action: IamAction("is.vpn.read"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "list_ipsec_policy_connections",
+        iam_action: IamAction("is.vpn.read"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "list_keys",
         iam_action: IamAction("is.key.read"),
         resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "list_load_balancer_listener_policies",
+        iam_action: IamAction("is.load-balancer.read"),
+        resource: ResourceExtractor::PathParam("listener_id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "list_load_balancer_listener_policy_rules",
+        iam_action: IamAction("is.load-balancer.read"),
+        resource: ResourceExtractor::PathParam("policy_id"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1231,6 +2246,30 @@ pub static OPS: [OpMeta; 128] = [
     OpMeta {
         name: "list_network_acls",
         iam_action: IamAction("is.network-acl.read"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "list_placement_groups",
+        iam_action: IamAction("is.placement-group.read"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "list_public_address_ranges",
+        iam_action: IamAction("is.public-address-range.read"),
         resource: ResourceExtractor::Scope,
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -1409,6 +2448,102 @@ pub static OPS: [OpMeta; 128] = [
         permissions: &[],
     },
     OpMeta {
+        name: "list_vpn_gateway_connections",
+        iam_action: IamAction("is.vpn.read"),
+        resource: ResourceExtractor::PathParam("vpn_gateway_id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "list_vpn_gateway_connections_local_cidrs",
+        iam_action: IamAction("is.vpn.read"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "list_vpn_gateway_connections_peer_cidrs",
+        iam_action: IamAction("is.vpn.read"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "list_vpn_gateways",
+        iam_action: IamAction("is.vpn.read"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "remove_endpoint_gateway_ip",
+        iam_action: IamAction("is.endpoint-gateway.update"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "remove_vpn_gateway_connections_local_cidr",
+        iam_action: IamAction("is.vpn.update"),
+        resource: ResourceExtractor::PathParam("cidr"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "remove_vpn_gateway_connections_peer_cidr",
+        iam_action: IamAction("is.vpn.update"),
+        resource: ResourceExtractor::PathParam("cidr"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "replace_load_balancer_pool_members",
+        iam_action: IamAction("is.load-balancer.update"),
+        resource: ResourceExtractor::PathParam("pool_id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "set_subnet_public_gateway",
         iam_action: IamAction("is.subnet.update"),
         resource: ResourceExtractor::PathParam("id"),
@@ -1428,6 +2563,42 @@ pub static OPS: [OpMeta; 128] = [
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "update_dedicated_host",
+        iam_action: IamAction("is.dedicated-host.update"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "update_dedicated_host_group",
+        iam_action: IamAction("is.dedicated-host.update"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "update_endpoint_gateway",
+        iam_action: IamAction("is.endpoint-gateway.update"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
         permissions: &[],
@@ -1457,9 +2628,93 @@ pub static OPS: [OpMeta; 128] = [
         permissions: &[],
     },
     OpMeta {
+        name: "update_ike_policy",
+        iam_action: IamAction("is.vpn.update"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "update_image",
+        iam_action: IamAction("is.image.update"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "update_instance",
         iam_action: IamAction("is.instance.update"),
         resource: ResourceExtractor::Template("instances/{id}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "update_instance_group",
+        iam_action: IamAction("is.instance-group.update"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "update_instance_group_manager",
+        iam_action: IamAction("is.instance-group.update"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "update_instance_group_manager_action",
+        iam_action: IamAction("is.instance-group.update"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "update_instance_group_manager_policy",
+        iam_action: IamAction("is.instance-group.update"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "update_instance_group_membership",
+        iam_action: IamAction("is.instance-group.update"),
+        resource: ResourceExtractor::PathParam("id"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1484,6 +2739,18 @@ pub static OPS: [OpMeta; 128] = [
         name: "update_instance_volume_attachment",
         iam_action: IamAction("is.instance.update"),
         resource: ResourceExtractor::Template("instances/{instance_id}/volume_attachments/{id}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "update_ipsec_policy",
+        iam_action: IamAction("is.vpn.update"),
+        resource: ResourceExtractor::PathParam("id"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1518,6 +2785,30 @@ pub static OPS: [OpMeta; 128] = [
     },
     OpMeta {
         name: "update_load_balancer_listener",
+        iam_action: IamAction("is.load-balancer.update"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "update_load_balancer_listener_policy",
+        iam_action: IamAction("is.load-balancer.update"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "update_load_balancer_listener_policy_rule",
         iam_action: IamAction("is.load-balancer.update"),
         resource: ResourceExtractor::PathParam("id"),
         level: FidelityLevel::L2,
@@ -1567,6 +2858,30 @@ pub static OPS: [OpMeta; 128] = [
     OpMeta {
         name: "update_network_acl_rule",
         iam_action: IamAction("is.network-acl.update"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "update_placement_group",
+        iam_action: IamAction("is.placement-group.update"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "update_public_address_range",
+        iam_action: IamAction("is.public-address-range.update"),
         resource: ResourceExtractor::PathParam("id"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -1684,1036 +2999,264 @@ pub static OPS: [OpMeta; 128] = [
         crud: None,
         permissions: &[],
     },
+    OpMeta {
+        name: "update_vpn_gateway",
+        iam_action: IamAction("is.vpn.update"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "update_vpn_gateway_connection",
+        iam_action: IamAction("is.vpn.update"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
 ];
 
-pub static ROUTES: RouteTable = RouteTable {
-    case_insensitive: false,
-    routes: &[
-        Route {
-            op: OpId(0),
-            matcher: RouteMatch::Rest {
-                method: "POST",
-                path: "/v1/floating_ips",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(1),
-            matcher: RouteMatch::Rest {
-                method: "POST",
-                path: "/v1/flow_log_collectors",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(2),
-            matcher: RouteMatch::Rest {
-                method: "POST",
-                path: "/v1/instances",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(3),
-            matcher: RouteMatch::Rest {
-                method: "POST",
-                path: "/v1/instances/{instance_id}/actions",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(4),
-            matcher: RouteMatch::Rest {
-                method: "POST",
-                path: "/v1/instance/templates",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(5),
-            matcher: RouteMatch::Rest {
-                method: "POST",
-                path: "/v1/instances/{instance_id}/volume_attachments",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(6),
-            matcher: RouteMatch::Rest {
-                method: "POST",
-                path: "/v1/keys",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(7),
-            matcher: RouteMatch::Rest {
-                method: "POST",
-                path: "/v1/load_balancers",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(8),
-            matcher: RouteMatch::Rest {
-                method: "POST",
-                path: "/v1/load_balancers/{load_balancer_id}/listeners",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(9),
-            matcher: RouteMatch::Rest {
-                method: "POST",
-                path: "/v1/load_balancers/{load_balancer_id}/pools",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(10),
-            matcher: RouteMatch::Rest {
-                method: "POST",
-                path: "/v1/load_balancers/{load_balancer_id}/pools/{pool_id}/members",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(11),
-            matcher: RouteMatch::Rest {
-                method: "POST",
-                path: "/v1/network_acls",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(12),
-            matcher: RouteMatch::Rest {
-                method: "POST",
-                path: "/v1/network_acls/{network_acl_id}/rules",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(13),
-            matcher: RouteMatch::Rest {
-                method: "POST",
-                path: "/v1/public_gateways",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(14),
-            matcher: RouteMatch::Rest {
-                method: "POST",
-                path: "/v1/security_groups",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(15),
-            matcher: RouteMatch::Rest {
-                method: "POST",
-                path: "/v1/security_groups/{security_group_id}/rules",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(16),
-            matcher: RouteMatch::Rest {
-                method: "POST",
-                path: "/v1/snapshots",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(17),
-            matcher: RouteMatch::Rest {
-                method: "POST",
-                path: "/v1/subnets",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(18),
-            matcher: RouteMatch::Rest {
-                method: "POST",
-                path: "/v1/subnets/{subnet_id}/reserved_ips",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(19),
-            matcher: RouteMatch::Rest {
-                method: "POST",
-                path: "/v1/volumes",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(20),
-            matcher: RouteMatch::Rest {
-                method: "POST",
-                path: "/v1/vpcs",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(21),
-            matcher: RouteMatch::Rest {
-                method: "POST",
-                path: "/v1/vpcs/{vpc_id}/address_prefixes",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(22),
-            matcher: RouteMatch::Rest {
-                method: "POST",
-                path: "/v1/vpcs/{vpc_id}/routing_tables",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(23),
-            matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/v1/floating_ips/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(24),
-            matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/v1/flow_log_collectors/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(25),
-            matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/v1/instances/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(26),
-            matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/v1/instance/templates/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(27),
-            matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/v1/instances/{instance_id}/volume_attachments/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(28),
-            matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/v1/keys/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(29),
-            matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/v1/load_balancers/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(30),
-            matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/v1/load_balancers/{load_balancer_id}/listeners/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(31),
-            matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/v1/load_balancers/{load_balancer_id}/pools/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(32),
-            matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/v1/load_balancers/{load_balancer_id}/pools/{pool_id}/members/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(33),
-            matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/v1/network_acls/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(34),
-            matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/v1/network_acls/{network_acl_id}/rules/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(35),
-            matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/v1/public_gateways/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(36),
-            matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/v1/security_groups/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(37),
-            matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/v1/security_groups/{security_group_id}/rules/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(38),
-            matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/v1/snapshots/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(39),
-            matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/v1/subnets/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(40),
-            matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/v1/subnets/{subnet_id}/reserved_ips/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(41),
-            matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/v1/volumes/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(42),
-            matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/v1/vpcs/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(43),
-            matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/v1/vpcs/{vpc_id}/address_prefixes/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(44),
-            matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/v1/vpcs/{vpc_id}/routing_tables/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(45),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/floating_ips/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(46),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/flow_log_collectors/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(47),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/images/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(48),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/instances/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(49),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/instances/{id}/initialization",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(50),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/instances/{instance_id}/network_interfaces/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(51),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/instance/profiles/{name}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(52),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/instance/templates/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(53),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/instances/{instance_id}/volume_attachments/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(54),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/keys/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(55),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/load_balancers/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(56),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/load_balancers/{load_balancer_id}/listeners/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(57),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/load_balancers/{load_balancer_id}/pools/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(58),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/load_balancers/{load_balancer_id}/pools/{pool_id}/members/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(59),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/network_acls/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(60),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/network_acls/{network_acl_id}/rules/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(61),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/public_gateways/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(62),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/security_groups/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(63),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/security_groups/{security_group_id}/rules/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(64),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/security_groups/{security_group_id}/targets/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(65),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/snapshots/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(66),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/subnets/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(67),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/subnets/{subnet_id}/reserved_ips/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(68),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/volumes/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(69),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/vpcs/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(70),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/vpcs/{vpc_id}/address_prefixes/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(71),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/vpcs/{id}/default_network_acl",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(72),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/vpcs/{id}/default_routing_table",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(73),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/vpcs/{id}/default_security_group",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(74),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/vpcs/{vpc_id}/routing_tables/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(75),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/floating_ips",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(76),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/flow_log_collectors",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(77),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/images",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(78),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/instances/{instance_id}/network_interfaces",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(79),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/instance/profiles",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(80),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/instance/templates",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(81),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/instances/{instance_id}/volume_attachments",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(82),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/instances",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(83),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/keys",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(84),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/load_balancers/{load_balancer_id}/listeners",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(85),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/load_balancers/{load_balancer_id}/pools/{pool_id}/members",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(86),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/load_balancers/{load_balancer_id}/pools",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(87),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/load_balancer/profiles",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(88),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/load_balancers",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(89),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/network_acls/{network_acl_id}/rules",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(90),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/network_acls",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(91),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/public_gateways",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(92),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/regions/{region_name}/zones",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(93),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/regions",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(94),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/security_groups/{security_group_id}/rules",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(95),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/security_groups/{security_group_id}/targets",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(96),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/security_groups",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(97),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/snapshots",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(98),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/subnets/{subnet_id}/reserved_ips",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(99),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/subnets",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(100),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/volume/profiles",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(101),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/volumes",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(102),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/vpcs/{vpc_id}/address_prefixes",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(103),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/vpcs/{vpc_id}/routing_tables",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(104),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/vpcs",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(105),
-            matcher: RouteMatch::Rest {
-                method: "PUT",
-                path: "/v1/subnets/{id}/public_gateway",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(106),
-            matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/v1/subnets/{id}/public_gateway",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(107),
-            matcher: RouteMatch::Rest {
-                method: "PATCH",
-                path: "/v1/floating_ips/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(108),
-            matcher: RouteMatch::Rest {
-                method: "PATCH",
-                path: "/v1/flow_log_collectors/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(109),
-            matcher: RouteMatch::Rest {
-                method: "PATCH",
-                path: "/v1/instances/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(110),
-            matcher: RouteMatch::Rest {
-                method: "PATCH",
-                path: "/v1/instance/templates/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(111),
-            matcher: RouteMatch::Rest {
-                method: "PATCH",
-                path: "/v1/instances/{instance_id}/volume_attachments/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(112),
-            matcher: RouteMatch::Rest {
-                method: "PATCH",
-                path: "/v1/keys/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(113),
-            matcher: RouteMatch::Rest {
-                method: "PATCH",
-                path: "/v1/load_balancers/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(114),
-            matcher: RouteMatch::Rest {
-                method: "PATCH",
-                path: "/v1/load_balancers/{load_balancer_id}/listeners/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(115),
-            matcher: RouteMatch::Rest {
-                method: "PATCH",
-                path: "/v1/load_balancers/{load_balancer_id}/pools/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(116),
-            matcher: RouteMatch::Rest {
-                method: "PATCH",
-                path: "/v1/load_balancers/{load_balancer_id}/pools/{pool_id}/members/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(117),
-            matcher: RouteMatch::Rest {
-                method: "PATCH",
-                path: "/v1/network_acls/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(118),
-            matcher: RouteMatch::Rest {
-                method: "PATCH",
-                path: "/v1/network_acls/{network_acl_id}/rules/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(119),
-            matcher: RouteMatch::Rest {
-                method: "PATCH",
-                path: "/v1/public_gateways/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(120),
-            matcher: RouteMatch::Rest {
-                method: "PATCH",
-                path: "/v1/security_groups/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(121),
-            matcher: RouteMatch::Rest {
-                method: "PATCH",
-                path: "/v1/security_groups/{security_group_id}/rules/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(122),
-            matcher: RouteMatch::Rest {
-                method: "PATCH",
-                path: "/v1/snapshots/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(123),
-            matcher: RouteMatch::Rest {
-                method: "PATCH",
-                path: "/v1/subnets/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(124),
-            matcher: RouteMatch::Rest {
-                method: "PATCH",
-                path: "/v1/subnets/{subnet_id}/reserved_ips/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(125),
-            matcher: RouteMatch::Rest {
-                method: "PATCH",
-                path: "/v1/volumes/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(126),
-            matcher: RouteMatch::Rest {
-                method: "PATCH",
-                path: "/v1/vpcs/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(127),
-            matcher: RouteMatch::Rest {
-                method: "PATCH",
-                path: "/v1/vpcs/{vpc_id}/routing_tables/{id}",
-                query: &[],
-            },
-        },
-    ],
-};
+pub static ROUTES: RouteTable = RouteTable { case_insensitive: false, routes: &[
+    Route { op: OpId(0), matcher: RouteMatch::Rest { method: "PUT", path: "/v1/endpoint_gateways/{endpoint_gateway_id}/ips/{id}", query: &[] } },
+    Route { op: OpId(1), matcher: RouteMatch::Rest { method: "PUT", path: "/v1/vpn_gateways/{vpn_gateway_id}/connections/{id}/local/cidrs/{cidr}", query: &[] } },
+    Route { op: OpId(2), matcher: RouteMatch::Rest { method: "PUT", path: "/v1/vpn_gateways/{vpn_gateway_id}/connections/{id}/peer/cidrs/{cidr}", query: &[] } },
+    Route { op: OpId(3), matcher: RouteMatch::Rest { method: "GET", path: "/v1/vpn_gateways/{vpn_gateway_id}/connections/{id}/local/cidrs/{cidr}", query: &[] } },
+    Route { op: OpId(4), matcher: RouteMatch::Rest { method: "GET", path: "/v1/vpn_gateways/{vpn_gateway_id}/connections/{id}/peer/cidrs/{cidr}", query: &[] } },
+    Route { op: OpId(5), matcher: RouteMatch::Rest { method: "POST", path: "/v1/dedicated_hosts", query: &[] } },
+    Route { op: OpId(6), matcher: RouteMatch::Rest { method: "POST", path: "/v1/dedicated_host/groups", query: &[] } },
+    Route { op: OpId(7), matcher: RouteMatch::Rest { method: "POST", path: "/v1/endpoint_gateways", query: &[] } },
+    Route { op: OpId(8), matcher: RouteMatch::Rest { method: "POST", path: "/v1/floating_ips", query: &[] } },
+    Route { op: OpId(9), matcher: RouteMatch::Rest { method: "POST", path: "/v1/flow_log_collectors", query: &[] } },
+    Route { op: OpId(10), matcher: RouteMatch::Rest { method: "POST", path: "/v1/ike_policies", query: &[] } },
+    Route { op: OpId(11), matcher: RouteMatch::Rest { method: "POST", path: "/v1/images", query: &[] } },
+    Route { op: OpId(12), matcher: RouteMatch::Rest { method: "POST", path: "/v1/instances", query: &[] } },
+    Route { op: OpId(13), matcher: RouteMatch::Rest { method: "POST", path: "/v1/instances/{instance_id}/actions", query: &[] } },
+    Route { op: OpId(14), matcher: RouteMatch::Rest { method: "POST", path: "/v1/instance_groups", query: &[] } },
+    Route { op: OpId(15), matcher: RouteMatch::Rest { method: "POST", path: "/v1/instance_groups/{instance_group_id}/managers", query: &[] } },
+    Route { op: OpId(16), matcher: RouteMatch::Rest { method: "POST", path: "/v1/instance_groups/{instance_group_id}/managers/{instance_group_manager_id}/actions", query: &[] } },
+    Route { op: OpId(17), matcher: RouteMatch::Rest { method: "POST", path: "/v1/instance_groups/{instance_group_id}/managers/{instance_group_manager_id}/policies", query: &[] } },
+    Route { op: OpId(18), matcher: RouteMatch::Rest { method: "POST", path: "/v1/instance/templates", query: &[] } },
+    Route { op: OpId(19), matcher: RouteMatch::Rest { method: "POST", path: "/v1/instances/{instance_id}/volume_attachments", query: &[] } },
+    Route { op: OpId(20), matcher: RouteMatch::Rest { method: "POST", path: "/v1/ipsec_policies", query: &[] } },
+    Route { op: OpId(21), matcher: RouteMatch::Rest { method: "POST", path: "/v1/keys", query: &[] } },
+    Route { op: OpId(22), matcher: RouteMatch::Rest { method: "POST", path: "/v1/load_balancers", query: &[] } },
+    Route { op: OpId(23), matcher: RouteMatch::Rest { method: "POST", path: "/v1/load_balancers/{load_balancer_id}/listeners", query: &[] } },
+    Route { op: OpId(24), matcher: RouteMatch::Rest { method: "POST", path: "/v1/load_balancers/{load_balancer_id}/listeners/{listener_id}/policies", query: &[] } },
+    Route { op: OpId(25), matcher: RouteMatch::Rest { method: "POST", path: "/v1/load_balancers/{load_balancer_id}/listeners/{listener_id}/policies/{policy_id}/rules", query: &[] } },
+    Route { op: OpId(26), matcher: RouteMatch::Rest { method: "POST", path: "/v1/load_balancers/{load_balancer_id}/pools", query: &[] } },
+    Route { op: OpId(27), matcher: RouteMatch::Rest { method: "POST", path: "/v1/load_balancers/{load_balancer_id}/pools/{pool_id}/members", query: &[] } },
+    Route { op: OpId(28), matcher: RouteMatch::Rest { method: "POST", path: "/v1/network_acls", query: &[] } },
+    Route { op: OpId(29), matcher: RouteMatch::Rest { method: "POST", path: "/v1/network_acls/{network_acl_id}/rules", query: &[] } },
+    Route { op: OpId(30), matcher: RouteMatch::Rest { method: "POST", path: "/v1/placement_groups", query: &[] } },
+    Route { op: OpId(31), matcher: RouteMatch::Rest { method: "POST", path: "/v1/public_address_ranges", query: &[] } },
+    Route { op: OpId(32), matcher: RouteMatch::Rest { method: "POST", path: "/v1/public_gateways", query: &[] } },
+    Route { op: OpId(33), matcher: RouteMatch::Rest { method: "POST", path: "/v1/security_groups", query: &[] } },
+    Route { op: OpId(34), matcher: RouteMatch::Rest { method: "POST", path: "/v1/security_groups/{security_group_id}/rules", query: &[] } },
+    Route { op: OpId(35), matcher: RouteMatch::Rest { method: "PUT", path: "/v1/security_groups/{security_group_id}/targets/{id}", query: &[] } },
+    Route { op: OpId(36), matcher: RouteMatch::Rest { method: "POST", path: "/v1/snapshots", query: &[] } },
+    Route { op: OpId(37), matcher: RouteMatch::Rest { method: "POST", path: "/v1/subnets", query: &[] } },
+    Route { op: OpId(38), matcher: RouteMatch::Rest { method: "POST", path: "/v1/subnets/{subnet_id}/reserved_ips", query: &[] } },
+    Route { op: OpId(39), matcher: RouteMatch::Rest { method: "POST", path: "/v1/volumes", query: &[] } },
+    Route { op: OpId(40), matcher: RouteMatch::Rest { method: "POST", path: "/v1/vpcs", query: &[] } },
+    Route { op: OpId(41), matcher: RouteMatch::Rest { method: "POST", path: "/v1/vpcs/{vpc_id}/address_prefixes", query: &[] } },
+    Route { op: OpId(42), matcher: RouteMatch::Rest { method: "POST", path: "/v1/vpcs/{vpc_id}/routing_tables", query: &[] } },
+    Route { op: OpId(43), matcher: RouteMatch::Rest { method: "POST", path: "/v1/vpn_gateways", query: &[] } },
+    Route { op: OpId(44), matcher: RouteMatch::Rest { method: "POST", path: "/v1/vpn_gateways/{vpn_gateway_id}/connections", query: &[] } },
+    Route { op: OpId(45), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/dedicated_hosts/{id}", query: &[] } },
+    Route { op: OpId(46), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/dedicated_host/groups/{id}", query: &[] } },
+    Route { op: OpId(47), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/endpoint_gateways/{id}", query: &[] } },
+    Route { op: OpId(48), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/floating_ips/{id}", query: &[] } },
+    Route { op: OpId(49), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/flow_log_collectors/{id}", query: &[] } },
+    Route { op: OpId(50), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/ike_policies/{id}", query: &[] } },
+    Route { op: OpId(51), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/images/{id}", query: &[] } },
+    Route { op: OpId(52), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/instances/{id}", query: &[] } },
+    Route { op: OpId(53), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/instance_groups/{id}", query: &[] } },
+    Route { op: OpId(54), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/instance_groups/{instance_group_id}/load_balancer", query: &[] } },
+    Route { op: OpId(55), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/instance_groups/{instance_group_id}/managers/{id}", query: &[] } },
+    Route { op: OpId(56), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/instance_groups/{instance_group_id}/managers/{instance_group_manager_id}/actions/{id}", query: &[] } },
+    Route { op: OpId(57), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/instance_groups/{instance_group_id}/managers/{instance_group_manager_id}/policies/{id}", query: &[] } },
+    Route { op: OpId(58), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/instance_groups/{instance_group_id}/memberships/{id}", query: &[] } },
+    Route { op: OpId(59), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/instance_groups/{instance_group_id}/memberships", query: &[] } },
+    Route { op: OpId(60), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/instance/templates/{id}", query: &[] } },
+    Route { op: OpId(61), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/instances/{instance_id}/volume_attachments/{id}", query: &[] } },
+    Route { op: OpId(62), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/ipsec_policies/{id}", query: &[] } },
+    Route { op: OpId(63), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/keys/{id}", query: &[] } },
+    Route { op: OpId(64), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/load_balancers/{id}", query: &[] } },
+    Route { op: OpId(65), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/load_balancers/{load_balancer_id}/listeners/{id}", query: &[] } },
+    Route { op: OpId(66), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/load_balancers/{load_balancer_id}/listeners/{listener_id}/policies/{id}", query: &[] } },
+    Route { op: OpId(67), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/load_balancers/{load_balancer_id}/listeners/{listener_id}/policies/{policy_id}/rules/{id}", query: &[] } },
+    Route { op: OpId(68), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/load_balancers/{load_balancer_id}/pools/{id}", query: &[] } },
+    Route { op: OpId(69), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/load_balancers/{load_balancer_id}/pools/{pool_id}/members/{id}", query: &[] } },
+    Route { op: OpId(70), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/network_acls/{id}", query: &[] } },
+    Route { op: OpId(71), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/network_acls/{network_acl_id}/rules/{id}", query: &[] } },
+    Route { op: OpId(72), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/placement_groups/{id}", query: &[] } },
+    Route { op: OpId(73), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/public_address_ranges/{id}", query: &[] } },
+    Route { op: OpId(74), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/public_gateways/{id}", query: &[] } },
+    Route { op: OpId(75), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/security_groups/{id}", query: &[] } },
+    Route { op: OpId(76), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/security_groups/{security_group_id}/rules/{id}", query: &[] } },
+    Route { op: OpId(77), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/security_groups/{security_group_id}/targets/{id}", query: &[] } },
+    Route { op: OpId(78), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/snapshots/{id}", query: &[] } },
+    Route { op: OpId(79), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/subnets/{id}", query: &[] } },
+    Route { op: OpId(80), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/subnets/{subnet_id}/reserved_ips/{id}", query: &[] } },
+    Route { op: OpId(81), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/volumes/{id}", query: &[] } },
+    Route { op: OpId(82), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/vpcs/{id}", query: &[] } },
+    Route { op: OpId(83), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/vpcs/{vpc_id}/address_prefixes/{id}", query: &[] } },
+    Route { op: OpId(84), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/vpcs/{vpc_id}/routing_tables/{id}", query: &[] } },
+    Route { op: OpId(85), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/vpn_gateways/{id}", query: &[] } },
+    Route { op: OpId(86), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/vpn_gateways/{vpn_gateway_id}/connections/{id}", query: &[] } },
+    Route { op: OpId(87), matcher: RouteMatch::Rest { method: "GET", path: "/v1/dedicated_hosts/{id}", query: &[] } },
+    Route { op: OpId(88), matcher: RouteMatch::Rest { method: "GET", path: "/v1/dedicated_host/groups/{id}", query: &[] } },
+    Route { op: OpId(89), matcher: RouteMatch::Rest { method: "GET", path: "/v1/dedicated_host/profiles/{id}", query: &[] } },
+    Route { op: OpId(90), matcher: RouteMatch::Rest { method: "GET", path: "/v1/endpoint_gateways/{id}", query: &[] } },
+    Route { op: OpId(91), matcher: RouteMatch::Rest { method: "GET", path: "/v1/endpoint_gateways/{endpoint_gateway_id}/ips/{id}", query: &[] } },
+    Route { op: OpId(92), matcher: RouteMatch::Rest { method: "GET", path: "/v1/floating_ips/{id}", query: &[] } },
+    Route { op: OpId(93), matcher: RouteMatch::Rest { method: "GET", path: "/v1/flow_log_collectors/{id}", query: &[] } },
+    Route { op: OpId(94), matcher: RouteMatch::Rest { method: "GET", path: "/v1/ike_policies/{id}", query: &[] } },
+    Route { op: OpId(95), matcher: RouteMatch::Rest { method: "GET", path: "/v1/images/{id}", query: &[] } },
+    Route { op: OpId(96), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instances/{id}", query: &[] } },
+    Route { op: OpId(97), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instance_groups/{id}", query: &[] } },
+    Route { op: OpId(98), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instance_groups/{instance_group_id}/managers/{id}", query: &[] } },
+    Route { op: OpId(99), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instance_groups/{instance_group_id}/managers/{instance_group_manager_id}/actions/{id}", query: &[] } },
+    Route { op: OpId(100), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instance_groups/{instance_group_id}/managers/{instance_group_manager_id}/policies/{id}", query: &[] } },
+    Route { op: OpId(101), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instance_groups/{instance_group_id}/memberships/{id}", query: &[] } },
+    Route { op: OpId(102), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instances/{id}/initialization", query: &[] } },
+    Route { op: OpId(103), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instances/{instance_id}/network_interfaces/{id}", query: &[] } },
+    Route { op: OpId(104), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instance/profiles/{name}", query: &[] } },
+    Route { op: OpId(105), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instance/templates/{id}", query: &[] } },
+    Route { op: OpId(106), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instances/{instance_id}/volume_attachments/{id}", query: &[] } },
+    Route { op: OpId(107), matcher: RouteMatch::Rest { method: "GET", path: "/v1/ipsec_policies/{id}", query: &[] } },
+    Route { op: OpId(108), matcher: RouteMatch::Rest { method: "GET", path: "/v1/keys/{id}", query: &[] } },
+    Route { op: OpId(109), matcher: RouteMatch::Rest { method: "GET", path: "/v1/load_balancers/{id}", query: &[] } },
+    Route { op: OpId(110), matcher: RouteMatch::Rest { method: "GET", path: "/v1/load_balancers/{load_balancer_id}/listeners/{id}", query: &[] } },
+    Route { op: OpId(111), matcher: RouteMatch::Rest { method: "GET", path: "/v1/load_balancers/{load_balancer_id}/listeners/{listener_id}/policies/{id}", query: &[] } },
+    Route { op: OpId(112), matcher: RouteMatch::Rest { method: "GET", path: "/v1/load_balancers/{load_balancer_id}/listeners/{listener_id}/policies/{policy_id}/rules/{id}", query: &[] } },
+    Route { op: OpId(113), matcher: RouteMatch::Rest { method: "GET", path: "/v1/load_balancers/{load_balancer_id}/pools/{id}", query: &[] } },
+    Route { op: OpId(114), matcher: RouteMatch::Rest { method: "GET", path: "/v1/load_balancers/{load_balancer_id}/pools/{pool_id}/members/{id}", query: &[] } },
+    Route { op: OpId(115), matcher: RouteMatch::Rest { method: "GET", path: "/v1/network_acls/{id}", query: &[] } },
+    Route { op: OpId(116), matcher: RouteMatch::Rest { method: "GET", path: "/v1/network_acls/{network_acl_id}/rules/{id}", query: &[] } },
+    Route { op: OpId(117), matcher: RouteMatch::Rest { method: "GET", path: "/v1/placement_groups/{id}", query: &[] } },
+    Route { op: OpId(118), matcher: RouteMatch::Rest { method: "GET", path: "/v1/public_address_ranges/{id}", query: &[] } },
+    Route { op: OpId(119), matcher: RouteMatch::Rest { method: "GET", path: "/v1/public_gateways/{id}", query: &[] } },
+    Route { op: OpId(120), matcher: RouteMatch::Rest { method: "GET", path: "/v1/security_groups/{id}", query: &[] } },
+    Route { op: OpId(121), matcher: RouteMatch::Rest { method: "GET", path: "/v1/security_groups/{security_group_id}/rules/{id}", query: &[] } },
+    Route { op: OpId(122), matcher: RouteMatch::Rest { method: "GET", path: "/v1/security_groups/{security_group_id}/targets/{id}", query: &[] } },
+    Route { op: OpId(123), matcher: RouteMatch::Rest { method: "GET", path: "/v1/snapshots/{id}", query: &[] } },
+    Route { op: OpId(124), matcher: RouteMatch::Rest { method: "GET", path: "/v1/subnets/{id}", query: &[] } },
+    Route { op: OpId(125), matcher: RouteMatch::Rest { method: "GET", path: "/v1/subnets/{subnet_id}/reserved_ips/{id}", query: &[] } },
+    Route { op: OpId(126), matcher: RouteMatch::Rest { method: "GET", path: "/v1/volumes/{id}", query: &[] } },
+    Route { op: OpId(127), matcher: RouteMatch::Rest { method: "GET", path: "/v1/vpcs/{id}", query: &[] } },
+    Route { op: OpId(128), matcher: RouteMatch::Rest { method: "GET", path: "/v1/vpcs/{vpc_id}/address_prefixes/{id}", query: &[] } },
+    Route { op: OpId(129), matcher: RouteMatch::Rest { method: "GET", path: "/v1/vpcs/{id}/default_network_acl", query: &[] } },
+    Route { op: OpId(130), matcher: RouteMatch::Rest { method: "GET", path: "/v1/vpcs/{id}/default_routing_table", query: &[] } },
+    Route { op: OpId(131), matcher: RouteMatch::Rest { method: "GET", path: "/v1/vpcs/{id}/default_security_group", query: &[] } },
+    Route { op: OpId(132), matcher: RouteMatch::Rest { method: "GET", path: "/v1/vpcs/{vpc_id}/routing_tables/{id}", query: &[] } },
+    Route { op: OpId(133), matcher: RouteMatch::Rest { method: "GET", path: "/v1/vpn_gateways/{id}", query: &[] } },
+    Route { op: OpId(134), matcher: RouteMatch::Rest { method: "GET", path: "/v1/vpn_gateways/{vpn_gateway_id}/connections/{id}", query: &[] } },
+    Route { op: OpId(135), matcher: RouteMatch::Rest { method: "GET", path: "/v1/dedicated_host/groups", query: &[] } },
+    Route { op: OpId(136), matcher: RouteMatch::Rest { method: "GET", path: "/v1/dedicated_host/profiles", query: &[] } },
+    Route { op: OpId(137), matcher: RouteMatch::Rest { method: "GET", path: "/v1/dedicated_hosts", query: &[] } },
+    Route { op: OpId(138), matcher: RouteMatch::Rest { method: "GET", path: "/v1/endpoint_gateways/{endpoint_gateway_id}/ips", query: &[] } },
+    Route { op: OpId(139), matcher: RouteMatch::Rest { method: "GET", path: "/v1/endpoint_gateways", query: &[] } },
+    Route { op: OpId(140), matcher: RouteMatch::Rest { method: "GET", path: "/v1/floating_ips", query: &[] } },
+    Route { op: OpId(141), matcher: RouteMatch::Rest { method: "GET", path: "/v1/flow_log_collectors", query: &[] } },
+    Route { op: OpId(142), matcher: RouteMatch::Rest { method: "GET", path: "/v1/ike_policies", query: &[] } },
+    Route { op: OpId(143), matcher: RouteMatch::Rest { method: "GET", path: "/v1/ike_policies/{id}/connections", query: &[] } },
+    Route { op: OpId(144), matcher: RouteMatch::Rest { method: "GET", path: "/v1/images", query: &[] } },
+    Route { op: OpId(145), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instance_groups/{instance_group_id}/managers/{instance_group_manager_id}/actions", query: &[] } },
+    Route { op: OpId(146), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instance_groups/{instance_group_id}/managers/{instance_group_manager_id}/policies", query: &[] } },
+    Route { op: OpId(147), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instance_groups/{instance_group_id}/managers", query: &[] } },
+    Route { op: OpId(148), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instance_groups/{instance_group_id}/memberships", query: &[] } },
+    Route { op: OpId(149), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instance_groups", query: &[] } },
+    Route { op: OpId(150), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instances/{instance_id}/network_interfaces", query: &[] } },
+    Route { op: OpId(151), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instance/profiles", query: &[] } },
+    Route { op: OpId(152), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instance/templates", query: &[] } },
+    Route { op: OpId(153), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instances/{instance_id}/volume_attachments", query: &[] } },
+    Route { op: OpId(154), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instances", query: &[] } },
+    Route { op: OpId(155), matcher: RouteMatch::Rest { method: "GET", path: "/v1/ipsec_policies", query: &[] } },
+    Route { op: OpId(156), matcher: RouteMatch::Rest { method: "GET", path: "/v1/ipsec_policies/{id}/connections", query: &[] } },
+    Route { op: OpId(157), matcher: RouteMatch::Rest { method: "GET", path: "/v1/keys", query: &[] } },
+    Route { op: OpId(158), matcher: RouteMatch::Rest { method: "GET", path: "/v1/load_balancers/{load_balancer_id}/listeners/{listener_id}/policies", query: &[] } },
+    Route { op: OpId(159), matcher: RouteMatch::Rest { method: "GET", path: "/v1/load_balancers/{load_balancer_id}/listeners/{listener_id}/policies/{policy_id}/rules", query: &[] } },
+    Route { op: OpId(160), matcher: RouteMatch::Rest { method: "GET", path: "/v1/load_balancers/{load_balancer_id}/listeners", query: &[] } },
+    Route { op: OpId(161), matcher: RouteMatch::Rest { method: "GET", path: "/v1/load_balancers/{load_balancer_id}/pools/{pool_id}/members", query: &[] } },
+    Route { op: OpId(162), matcher: RouteMatch::Rest { method: "GET", path: "/v1/load_balancers/{load_balancer_id}/pools", query: &[] } },
+    Route { op: OpId(163), matcher: RouteMatch::Rest { method: "GET", path: "/v1/load_balancer/profiles", query: &[] } },
+    Route { op: OpId(164), matcher: RouteMatch::Rest { method: "GET", path: "/v1/load_balancers", query: &[] } },
+    Route { op: OpId(165), matcher: RouteMatch::Rest { method: "GET", path: "/v1/network_acls/{network_acl_id}/rules", query: &[] } },
+    Route { op: OpId(166), matcher: RouteMatch::Rest { method: "GET", path: "/v1/network_acls", query: &[] } },
+    Route { op: OpId(167), matcher: RouteMatch::Rest { method: "GET", path: "/v1/placement_groups", query: &[] } },
+    Route { op: OpId(168), matcher: RouteMatch::Rest { method: "GET", path: "/v1/public_address_ranges", query: &[] } },
+    Route { op: OpId(169), matcher: RouteMatch::Rest { method: "GET", path: "/v1/public_gateways", query: &[] } },
+    Route { op: OpId(170), matcher: RouteMatch::Rest { method: "GET", path: "/v1/regions/{region_name}/zones", query: &[] } },
+    Route { op: OpId(171), matcher: RouteMatch::Rest { method: "GET", path: "/v1/regions", query: &[] } },
+    Route { op: OpId(172), matcher: RouteMatch::Rest { method: "GET", path: "/v1/security_groups/{security_group_id}/rules", query: &[] } },
+    Route { op: OpId(173), matcher: RouteMatch::Rest { method: "GET", path: "/v1/security_groups/{security_group_id}/targets", query: &[] } },
+    Route { op: OpId(174), matcher: RouteMatch::Rest { method: "GET", path: "/v1/security_groups", query: &[] } },
+    Route { op: OpId(175), matcher: RouteMatch::Rest { method: "GET", path: "/v1/snapshots", query: &[] } },
+    Route { op: OpId(176), matcher: RouteMatch::Rest { method: "GET", path: "/v1/subnets/{subnet_id}/reserved_ips", query: &[] } },
+    Route { op: OpId(177), matcher: RouteMatch::Rest { method: "GET", path: "/v1/subnets", query: &[] } },
+    Route { op: OpId(178), matcher: RouteMatch::Rest { method: "GET", path: "/v1/volume/profiles", query: &[] } },
+    Route { op: OpId(179), matcher: RouteMatch::Rest { method: "GET", path: "/v1/volumes", query: &[] } },
+    Route { op: OpId(180), matcher: RouteMatch::Rest { method: "GET", path: "/v1/vpcs/{vpc_id}/address_prefixes", query: &[] } },
+    Route { op: OpId(181), matcher: RouteMatch::Rest { method: "GET", path: "/v1/vpcs/{vpc_id}/routing_tables", query: &[] } },
+    Route { op: OpId(182), matcher: RouteMatch::Rest { method: "GET", path: "/v1/vpcs", query: &[] } },
+    Route { op: OpId(183), matcher: RouteMatch::Rest { method: "GET", path: "/v1/vpn_gateways/{vpn_gateway_id}/connections", query: &[] } },
+    Route { op: OpId(184), matcher: RouteMatch::Rest { method: "GET", path: "/v1/vpn_gateways/{vpn_gateway_id}/connections/{id}/local/cidrs", query: &[] } },
+    Route { op: OpId(185), matcher: RouteMatch::Rest { method: "GET", path: "/v1/vpn_gateways/{vpn_gateway_id}/connections/{id}/peer/cidrs", query: &[] } },
+    Route { op: OpId(186), matcher: RouteMatch::Rest { method: "GET", path: "/v1/vpn_gateways", query: &[] } },
+    Route { op: OpId(187), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/endpoint_gateways/{endpoint_gateway_id}/ips/{id}", query: &[] } },
+    Route { op: OpId(188), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/vpn_gateways/{vpn_gateway_id}/connections/{id}/local/cidrs/{cidr}", query: &[] } },
+    Route { op: OpId(189), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/vpn_gateways/{vpn_gateway_id}/connections/{id}/peer/cidrs/{cidr}", query: &[] } },
+    Route { op: OpId(190), matcher: RouteMatch::Rest { method: "PUT", path: "/v1/load_balancers/{load_balancer_id}/pools/{pool_id}/members", query: &[] } },
+    Route { op: OpId(191), matcher: RouteMatch::Rest { method: "PUT", path: "/v1/subnets/{id}/public_gateway", query: &[] } },
+    Route { op: OpId(192), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/subnets/{id}/public_gateway", query: &[] } },
+    Route { op: OpId(193), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/dedicated_hosts/{id}", query: &[] } },
+    Route { op: OpId(194), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/dedicated_host/groups/{id}", query: &[] } },
+    Route { op: OpId(195), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/endpoint_gateways/{id}", query: &[] } },
+    Route { op: OpId(196), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/floating_ips/{id}", query: &[] } },
+    Route { op: OpId(197), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/flow_log_collectors/{id}", query: &[] } },
+    Route { op: OpId(198), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/ike_policies/{id}", query: &[] } },
+    Route { op: OpId(199), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/images/{id}", query: &[] } },
+    Route { op: OpId(200), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/instances/{id}", query: &[] } },
+    Route { op: OpId(201), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/instance_groups/{id}", query: &[] } },
+    Route { op: OpId(202), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/instance_groups/{instance_group_id}/managers/{id}", query: &[] } },
+    Route { op: OpId(203), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/instance_groups/{instance_group_id}/managers/{instance_group_manager_id}/actions/{id}", query: &[] } },
+    Route { op: OpId(204), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/instance_groups/{instance_group_id}/managers/{instance_group_manager_id}/policies/{id}", query: &[] } },
+    Route { op: OpId(205), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/instance_groups/{instance_group_id}/memberships/{id}", query: &[] } },
+    Route { op: OpId(206), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/instance/templates/{id}", query: &[] } },
+    Route { op: OpId(207), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/instances/{instance_id}/volume_attachments/{id}", query: &[] } },
+    Route { op: OpId(208), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/ipsec_policies/{id}", query: &[] } },
+    Route { op: OpId(209), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/keys/{id}", query: &[] } },
+    Route { op: OpId(210), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/load_balancers/{id}", query: &[] } },
+    Route { op: OpId(211), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/load_balancers/{load_balancer_id}/listeners/{id}", query: &[] } },
+    Route { op: OpId(212), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/load_balancers/{load_balancer_id}/listeners/{listener_id}/policies/{id}", query: &[] } },
+    Route { op: OpId(213), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/load_balancers/{load_balancer_id}/listeners/{listener_id}/policies/{policy_id}/rules/{id}", query: &[] } },
+    Route { op: OpId(214), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/load_balancers/{load_balancer_id}/pools/{id}", query: &[] } },
+    Route { op: OpId(215), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/load_balancers/{load_balancer_id}/pools/{pool_id}/members/{id}", query: &[] } },
+    Route { op: OpId(216), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/network_acls/{id}", query: &[] } },
+    Route { op: OpId(217), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/network_acls/{network_acl_id}/rules/{id}", query: &[] } },
+    Route { op: OpId(218), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/placement_groups/{id}", query: &[] } },
+    Route { op: OpId(219), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/public_address_ranges/{id}", query: &[] } },
+    Route { op: OpId(220), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/public_gateways/{id}", query: &[] } },
+    Route { op: OpId(221), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/security_groups/{id}", query: &[] } },
+    Route { op: OpId(222), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/security_groups/{security_group_id}/rules/{id}", query: &[] } },
+    Route { op: OpId(223), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/snapshots/{id}", query: &[] } },
+    Route { op: OpId(224), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/subnets/{id}", query: &[] } },
+    Route { op: OpId(225), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/subnets/{subnet_id}/reserved_ips/{id}", query: &[] } },
+    Route { op: OpId(226), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/volumes/{id}", query: &[] } },
+    Route { op: OpId(227), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/vpcs/{id}", query: &[] } },
+    Route { op: OpId(228), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/vpcs/{vpc_id}/routing_tables/{id}", query: &[] } },
+    Route { op: OpId(229), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/vpn_gateways/{id}", query: &[] } },
+    Route { op: OpId(230), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/vpn_gateways/{vpn_gateway_id}/connections/{id}", query: &[] } },
+] };
 
 pub static CRUD_RESOURCES: [CrudResource; 0] = [];

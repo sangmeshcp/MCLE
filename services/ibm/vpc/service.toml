@@ -531,3 +531,415 @@ level = "L2"
 [ops.delete_instance_volume_attachment]
 custom = true
 level = "L2"
+
+[ops.create_instance_group]
+custom = true
+level = "L2"
+
+[ops.list_instance_groups]
+custom = true
+level = "L2"
+
+[ops.get_instance_group]
+custom = true
+level = "L2"
+
+[ops.update_instance_group]
+custom = true
+level = "L2"
+
+[ops.delete_instance_group]
+custom = true
+level = "L2"
+
+[ops.create_instance_group_manager]
+custom = true
+level = "L2"
+
+[ops.list_instance_group_managers]
+custom = true
+level = "L2"
+
+[ops.get_instance_group_manager]
+custom = true
+level = "L2"
+
+[ops.update_instance_group_manager]
+custom = true
+level = "L2"
+
+[ops.delete_instance_group_manager]
+custom = true
+level = "L2"
+
+[ops.create_instance_group_manager_policy]
+custom = true
+level = "L2"
+
+[ops.list_instance_group_manager_policies]
+custom = true
+level = "L2"
+
+[ops.get_instance_group_manager_policy]
+custom = true
+level = "L2"
+
+[ops.update_instance_group_manager_policy]
+custom = true
+level = "L2"
+
+[ops.delete_instance_group_manager_policy]
+custom = true
+level = "L2"
+
+[ops.create_instance_group_manager_action]
+custom = true
+level = "L2"
+
+[ops.list_instance_group_manager_actions]
+custom = true
+level = "L2"
+
+[ops.get_instance_group_manager_action]
+custom = true
+level = "L2"
+
+[ops.update_instance_group_manager_action]
+custom = true
+level = "L2"
+
+[ops.delete_instance_group_manager_action]
+custom = true
+level = "L2"
+
+[ops.list_instance_group_memberships]
+custom = true
+level = "L2"
+
+[ops.get_instance_group_membership]
+custom = true
+level = "L2"
+
+[ops.update_instance_group_membership]
+custom = true
+level = "L2"
+
+[ops.delete_instance_group_membership]
+custom = true
+level = "L2"
+
+[ops.delete_instance_group_memberships]
+custom = true
+level = "L2"
+
+[ops.delete_instance_group_load_balancer]
+custom = true
+level = "L2"
+
+[ops.create_vpn_gateway]
+custom = true
+level = "L2"
+
+[ops.list_vpn_gateways]
+custom = true
+level = "L2"
+
+[ops.get_vpn_gateway]
+custom = true
+level = "L2"
+
+[ops.update_vpn_gateway]
+custom = true
+level = "L2"
+
+[ops.delete_vpn_gateway]
+custom = true
+level = "L2"
+
+[ops.create_vpn_gateway_connection]
+custom = true
+level = "L2"
+
+[ops.list_vpn_gateway_connections]
+custom = true
+level = "L2"
+
+[ops.get_vpn_gateway_connection]
+custom = true
+level = "L2"
+
+[ops.update_vpn_gateway_connection]
+custom = true
+level = "L2"
+
+[ops.delete_vpn_gateway_connection]
+custom = true
+level = "L2"
+
+[ops.list_vpn_gateway_connections_local_cidrs]
+custom = true
+level = "L2"
+
+[ops.add_vpn_gateway_connections_local_cidr]
+custom = true
+level = "L2"
+
+[ops.check_vpn_gateway_connections_local_cidr]
+custom = true
+level = "L2"
+
+[ops.remove_vpn_gateway_connections_local_cidr]
+custom = true
+level = "L2"
+
+[ops.list_vpn_gateway_connections_peer_cidrs]
+custom = true
+level = "L2"
+
+[ops.add_vpn_gateway_connections_peer_cidr]
+custom = true
+level = "L2"
+
+[ops.check_vpn_gateway_connections_peer_cidr]
+custom = true
+level = "L2"
+
+[ops.remove_vpn_gateway_connections_peer_cidr]
+custom = true
+level = "L2"
+
+[ops.create_ike_policy]
+custom = true
+level = "L2"
+
+[ops.list_ike_policies]
+custom = true
+level = "L2"
+
+[ops.get_ike_policy]
+custom = true
+level = "L2"
+
+[ops.update_ike_policy]
+custom = true
+level = "L2"
+
+[ops.delete_ike_policy]
+custom = true
+level = "L2"
+
+[ops.list_ike_policy_connections]
+custom = true
+level = "L2"
+
+[ops.create_ipsec_policy]
+custom = true
+level = "L2"
+
+[ops.list_ipsec_policies]
+custom = true
+level = "L2"
+
+[ops.get_ipsec_policy]
+custom = true
+level = "L2"
+
+[ops.update_ipsec_policy]
+custom = true
+level = "L2"
+
+[ops.delete_ipsec_policy]
+custom = true
+level = "L2"
+
+[ops.list_ipsec_policy_connections]
+custom = true
+level = "L2"
+
+[ops.create_load_balancer_listener_policy]
+custom = true
+level = "L2"
+
+[ops.list_load_balancer_listener_policies]
+custom = true
+level = "L2"
+
+[ops.get_load_balancer_listener_policy]
+custom = true
+level = "L2"
+
+[ops.update_load_balancer_listener_policy]
+custom = true
+level = "L2"
+
+[ops.delete_load_balancer_listener_policy]
+custom = true
+level = "L2"
+
+[ops.create_load_balancer_listener_policy_rule]
+custom = true
+level = "L2"
+
+[ops.list_load_balancer_listener_policy_rules]
+custom = true
+level = "L2"
+
+[ops.get_load_balancer_listener_policy_rule]
+custom = true
+level = "L2"
+
+[ops.update_load_balancer_listener_policy_rule]
+custom = true
+level = "L2"
+
+[ops.delete_load_balancer_listener_policy_rule]
+custom = true
+level = "L2"
+
+[ops.replace_load_balancer_pool_members]
+custom = true
+level = "L2"
+
+[ops.create_endpoint_gateway]
+custom = true
+level = "L2"
+
+[ops.list_endpoint_gateways]
+custom = true
+level = "L2"
+
+[ops.get_endpoint_gateway]
+custom = true
+level = "L2"
+
+[ops.update_endpoint_gateway]
+custom = true
+level = "L2"
+
+[ops.delete_endpoint_gateway]
+custom = true
+level = "L2"
+
+[ops.list_endpoint_gateway_ips]
+custom = true
+level = "L2"
+
+[ops.get_endpoint_gateway_ip]
+custom = true
+level = "L2"
+
+[ops.add_endpoint_gateway_ip]
+custom = true
+level = "L2"
+
+[ops.remove_endpoint_gateway_ip]
+custom = true
+level = "L2"
+
+[ops.create_public_address_range]
+custom = true
+level = "L2"
+
+[ops.list_public_address_ranges]
+custom = true
+level = "L2"
+
+[ops.get_public_address_range]
+custom = true
+level = "L2"
+
+[ops.update_public_address_range]
+custom = true
+level = "L2"
+
+[ops.delete_public_address_range]
+custom = true
+level = "L2"
+
+[ops.create_dedicated_host]
+custom = true
+level = "L2"
+
+[ops.list_dedicated_hosts]
+custom = true
+level = "L2"
+
+[ops.get_dedicated_host]
+custom = true
+level = "L2"
+
+[ops.update_dedicated_host]
+custom = true
+level = "L2"
+
+[ops.delete_dedicated_host]
+custom = true
+level = "L2"
+
+[ops.create_dedicated_host_group]
+custom = true
+level = "L2"
+
+[ops.list_dedicated_host_groups]
+custom = true
+level = "L2"
+
+[ops.get_dedicated_host_group]
+custom = true
+level = "L2"
+
+[ops.update_dedicated_host_group]
+custom = true
+level = "L2"
+
+[ops.delete_dedicated_host_group]
+custom = true
+level = "L2"
+
+[ops.list_dedicated_host_profiles]
+custom = true
+level = "L2"
+
+[ops.get_dedicated_host_profile]
+custom = true
+level = "L2"
+
+[ops.create_placement_group]
+custom = true
+level = "L2"
+
+[ops.list_placement_groups]
+custom = true
+level = "L2"
+
+[ops.get_placement_group]
+custom = true
+level = "L2"
+
+[ops.update_placement_group]
+custom = true
+level = "L2"
+
+[ops.delete_placement_group]
+custom = true
+level = "L2"
+
+[ops.create_image]
+custom = true
+level = "L2"
+
+[ops.update_image]
+custom = true
+level = "L2"
+
+[ops.delete_image]
+custom = true
+level = "L2"
+
+[ops.create_security_group_target_binding]
+custom = true
+level = "L2"
+
+[ops.delete_security_group_target_binding]
+custom = true
+level = "L2"
