@@ -681,6 +681,23 @@ impl AwsEvaluator {
                     let bus = resource.split_once('|')?.0;
                     return Some(self.bus_target(sb, account, region, bus));
                 }
+                // Only a table with a policy is a target; others are judged by name alone.
+                "dynamodb" => {
+                    let arn = if resource.starts_with("arn:") {
+                        resource.to_string()
+                    } else {
+                        arn_of("dynamodb", &format!("table/{resource}"))
+                    };
+                    let table = arn.split("/index/").next()?.split("/backup/").next()?;
+                    let policy = self.find(sb, "table", "TableArn", table)?;
+                    let policy = parse_doc(policy.get("_ResourcePolicy")?)?;
+                    return Some(Target {
+                        account: arn.split(':').nth(4).unwrap_or(account).to_string(),
+                        arn,
+                        policy: Some(policy),
+                        tags: Vec::new(),
+                    });
+                }
                 _ => return None,
             };
         let body = self.find(sb, ty, field, &arn);
@@ -1236,8 +1253,8 @@ impl AwsEvaluator {
             };
         }
         let cross_account = target.account != account && !target.account.is_empty();
-        // A bus shared with an account is shared with whoever that account allows to use it.
-        if service == "events" && cross_account && allows.is_empty() {
+        // A bus or table shared with an account is shared with whoever that account allows.
+        if matches!(service, "events" | "dynamodb") && cross_account && allows.is_empty() {
             if let Some(doc) = &target.policy {
                 let caller = Caller {
                     arn: &root,

@@ -93,13 +93,27 @@ const PERMISSIONS_1: &[Permission] = &[Permission {
     check: Check::IfSent,
     context: &[],
 }];
-const PERMISSIONS_2: &[Permission] = &[Permission {
+const PERMISSIONS_2: &[Permission] = &[
+    Permission {
+        action: IamAction("dynamodb:RestoreTableToPointInTime"),
+        resource: "{SourceTableName}",
+        check: Check::IfSent,
+        context: &[],
+    },
+    Permission {
+        action: IamAction("dynamodb:RestoreTableToPointInTime"),
+        resource: "{SourceTableArn}",
+        check: Check::IfSent,
+        context: &[],
+    },
+];
+const PERMISSIONS_3: &[Permission] = &[Permission {
     action: IamAction("dynamodb:GetItem"),
     resource: "{TransactItems[].Get.TableName}",
     check: Check::IfSent,
     context: &[],
 }];
-const PERMISSIONS_3: &[Permission] = &[
+const PERMISSIONS_4: &[Permission] = &[
     Permission {
         action: IamAction("dynamodb:PutItem"),
         resource: "{TransactItems[]{}.TableName}",
@@ -177,8 +191,8 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "CreateBackup",
         iam_action: IamAction("dynamodb:CreateBackup"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("{TableName}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -216,8 +230,8 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "DeleteBackup",
         iam_action: IamAction("dynamodb:DeleteBackup"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("{BackupArn}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -240,8 +254,8 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "DeleteResourcePolicy",
         iam_action: IamAction("dynamodb:DeleteResourcePolicy"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("{ResourceArn}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -267,8 +281,8 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "DescribeBackup",
         iam_action: IamAction("dynamodb:DescribeBackup"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("{BackupArn}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -513,8 +527,8 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "GetResourcePolicy",
         iam_action: IamAction("dynamodb:GetResourcePolicy"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("{ResourceArn}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -538,7 +552,7 @@ pub static OPS: [OpMeta; 62] = [
         name: "ListBackups",
         iam_action: IamAction("dynamodb:ListBackups"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -651,8 +665,8 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "PutResourcePolicy",
         iam_action: IamAction("dynamodb:PutResourcePolicy"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("{ResourceArn}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -675,8 +689,8 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "RestoreTableFromBackup",
         iam_action: IamAction("dynamodb:RestoreTableFromBackup"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("{BackupArn}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -688,13 +702,13 @@ pub static OPS: [OpMeta; 62] = [
         name: "RestoreTableToPointInTime",
         iam_action: IamAction("dynamodb:RestoreTableToPointInTime"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
-        permissions: &[],
+        permissions: PERMISSIONS_2,
     },
     OpMeta {
         name: "Scan",
@@ -757,7 +771,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
-        permissions: PERMISSIONS_2,
+        permissions: PERMISSIONS_3,
     },
     OpMeta {
         name: "TransactWriteItems",
@@ -769,7 +783,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::Token("ClientRequestToken"),
         plane: Plane::Control,
         crud: None,
-        permissions: PERMISSIONS_3,
+        permissions: PERMISSIONS_4,
     },
     OpMeta {
         name: "UntagResource",

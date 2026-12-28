@@ -43,8 +43,8 @@ pub trait Api: Send + Sync {
     async fn create_backup(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateBackupInput>,
+    ) -> Result<CreateBackupOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_global_table(
@@ -64,8 +64,8 @@ pub trait Api: Send + Sync {
     async fn delete_backup(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteBackupInput>,
+    ) -> Result<DeleteBackupOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_item(
@@ -78,8 +78,8 @@ pub trait Api: Send + Sync {
     async fn delete_resource_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteResourcePolicyInput>,
+    ) -> Result<DeleteResourcePolicyOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_table(
@@ -92,8 +92,8 @@ pub trait Api: Send + Sync {
     async fn describe_backup(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeBackupInput>,
+    ) -> Result<DescribeBackupOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_bulk_operation(
@@ -232,8 +232,8 @@ pub trait Api: Send + Sync {
     async fn get_resource_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetResourcePolicyInput>,
+    ) -> Result<GetResourcePolicyOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn import_table(
@@ -246,8 +246,8 @@ pub trait Api: Send + Sync {
     async fn list_backups(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListBackupsInput>,
+    ) -> Result<ListBackupsOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_bulk_operations(
@@ -309,8 +309,8 @@ pub trait Api: Send + Sync {
     async fn put_resource_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutResourcePolicyInput>,
+    ) -> Result<PutResourcePolicyOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn query(
@@ -323,15 +323,15 @@ pub trait Api: Send + Sync {
     async fn restore_table_from_backup(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RestoreTableFromBackupInput>,
+    ) -> Result<RestoreTableFromBackupOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn restore_table_to_point_in_time(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RestoreTableToPointInTimeInput>,
+    ) -> Result<RestoreTableToPointInTimeOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn scan(
@@ -499,7 +499,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_BACKUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateBackupInput = decode(&input.body)?;
             encode(api.create_backup(ctx, Request { body, raw: input }).await?)
         }
         super::op::CREATE_GLOBAL_TABLE => {
@@ -514,7 +514,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.create_table(ctx, Request { body, raw: input }).await?)
         }
         super::op::DELETE_BACKUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteBackupInput = decode(&input.body)?;
             encode(api.delete_backup(ctx, Request { body, raw: input }).await?)
         }
         super::op::DELETE_ITEM => {
@@ -522,7 +522,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.delete_item(ctx, Request { body, raw: input }).await?)
         }
         super::op::DELETE_RESOURCE_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteResourcePolicyInput = decode(&input.body)?;
             encode(
                 api.delete_resource_policy(ctx, Request { body, raw: input })
                     .await?,
@@ -533,7 +533,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.delete_table(ctx, Request { body, raw: input }).await?)
         }
         super::op::DESCRIBE_BACKUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeBackupInput = decode(&input.body)?;
             encode(
                 api.describe_backup(ctx, Request { body, raw: input })
                     .await?,
@@ -670,7 +670,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.get_item(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_RESOURCE_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetResourcePolicyInput = decode(&input.body)?;
             encode(
                 api.get_resource_policy(ctx, Request { body, raw: input })
                     .await?,
@@ -681,7 +681,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.import_table(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_BACKUPS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListBackupsInput = decode(&input.body)?;
             encode(api.list_backups(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_BULK_OPERATIONS => {
@@ -729,7 +729,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.put_item(ctx, Request { body, raw: input }).await?)
         }
         super::op::PUT_RESOURCE_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutResourcePolicyInput = decode(&input.body)?;
             encode(
                 api.put_resource_policy(ctx, Request { body, raw: input })
                     .await?,
@@ -740,14 +740,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.query(ctx, Request { body, raw: input }).await?)
         }
         super::op::RESTORE_TABLE_FROM_BACKUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RestoreTableFromBackupInput = decode(&input.body)?;
             encode(
                 api.restore_table_from_backup(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::RESTORE_TABLE_TO_POINT_IN_TIME => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RestoreTableToPointInTimeInput = decode(&input.body)?;
             encode(
                 api.restore_table_to_point_in_time(ctx, Request { body, raw: input })
                     .await?,
