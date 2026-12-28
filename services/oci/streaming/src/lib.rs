@@ -32,7 +32,8 @@ pub(crate) static KINDS: [Kind; 3] = [
         "connectHarnessId",
         "connectharness",
         "ACTIVE",
-    ),
+    )
+    .with_entity("connect_harness"),
 ];
 
 /// Streaming: stream pools and the streams in them.

@@ -39,14 +39,15 @@ pub mod op {
     pub const LIST_CONNECT_HARNESSES: OpId = OpId(19);
     pub const LIST_STREAM_POOLS: OpId = OpId(20);
     pub const LIST_STREAMS: OpId = OpId(21);
-    pub const PUT_MESSAGES: OpId = OpId(22);
-    pub const UPDATE_CONNECT_HARNESS: OpId = OpId(23);
-    pub const UPDATE_GROUP: OpId = OpId(24);
-    pub const UPDATE_STREAM: OpId = OpId(25);
-    pub const UPDATE_STREAM_POOL: OpId = OpId(26);
+    pub const LIST_WORK_REQUEST_ERRORS: OpId = OpId(22);
+    pub const PUT_MESSAGES: OpId = OpId(23);
+    pub const UPDATE_CONNECT_HARNESS: OpId = OpId(24);
+    pub const UPDATE_GROUP: OpId = OpId(25);
+    pub const UPDATE_STREAM: OpId = OpId(26);
+    pub const UPDATE_STREAM_POOL: OpId = OpId(27);
 }
 
-pub static OPS: [OpMeta; 27] = [
+pub static OPS: [OpMeta; 28] = [
     OpMeta {
         name: "ChangeConnectHarnessCompartment",
         iam_action: IamAction("CONNECT_HARNESS_UPDATE"),
@@ -312,6 +313,18 @@ pub static OPS: [OpMeta; 27] = [
         permissions: &[],
     },
     OpMeta {
+        name: "ListWorkRequestErrors",
+        iam_action: IamAction("WORK_REQUEST_READ"),
+        resource: ResourceExtractor::Template("{workRequestId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "PutMessages",
         iam_action: IamAction("STREAM_PRODUCE"),
         resource: ResourceExtractor::Template("{streamId}"),
@@ -555,16 +568,16 @@ pub static ROUTES: RouteTable = RouteTable {
         Route {
             op: OpId(22),
             matcher: RouteMatch::Rest {
-                method: "POST",
-                path: "/20180418/streams/{streamId}/messages",
+                method: "GET",
+                path: "/20180418/workRequests/{workRequestId}/errors",
                 query: &[],
             },
         },
         Route {
             op: OpId(23),
             matcher: RouteMatch::Rest {
-                method: "PUT",
-                path: "/20180418/connectharnesses/{connectHarnessId}",
+                method: "POST",
+                path: "/20180418/streams/{streamId}/messages",
                 query: &[],
             },
         },
@@ -572,7 +585,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(24),
             matcher: RouteMatch::Rest {
                 method: "PUT",
-                path: "/20180418/streams/{streamId}/groups/{groupName}",
+                path: "/20180418/connectharnesses/{connectHarnessId}",
                 query: &[],
             },
         },
@@ -580,12 +593,20 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(25),
             matcher: RouteMatch::Rest {
                 method: "PUT",
-                path: "/20180418/streams/{streamId}",
+                path: "/20180418/streams/{streamId}/groups/{groupName}",
                 query: &[],
             },
         },
         Route {
             op: OpId(26),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/20180418/streams/{streamId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(27),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/20180418/streampools/{streamPoolId}",

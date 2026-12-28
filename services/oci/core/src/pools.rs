@@ -67,7 +67,11 @@ impl Core {
                 "listingType": "NONE",
             }),
         );
-        self.ocids.create(ctx, &KINDS[IMAGE], b).map(one)
+        let image = self.ocids.create(ctx, &KINDS[IMAGE], b)?;
+        let wr = self
+            .ocids
+            .work_request(ctx, &KINDS[IMAGE], "CREATED", &image)?;
+        Ok(one(image).with_header(WORK_REQUEST, wr))
     }
 
     fn capture_console(

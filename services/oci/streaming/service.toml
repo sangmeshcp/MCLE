@@ -122,3 +122,7 @@ level = "L2"
 [ops.ChangeStreamPoolCompartment]
 custom = true
 level = "L2"
+
+[ops.ListWorkRequestErrors]
+custom = true
+level = "L2"

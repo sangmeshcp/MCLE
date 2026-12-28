@@ -241,6 +241,12 @@
     "operationId": "ChangeStreamPoolCompartment",
     "x-mcle-iam-action": "STREAM_POOL_UPDATE"
    }
+  },
+  "/20180418/workRequests/{workRequestId}/errors": {
+   "get": {
+    "operationId": "ListWorkRequestErrors",
+    "x-mcle-iam-action": "WORK_REQUEST_READ"
+   }
   }
  }
 }

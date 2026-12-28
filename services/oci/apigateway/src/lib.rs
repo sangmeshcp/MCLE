@@ -61,7 +61,7 @@ fn fill(kind: &Kind, b: &mut Map<String, Value>) -> Result<(), CloudError> {
         "Deployment" => defaults(b, json!({"lifecycleDetails": null, "locks": []})),
         "Api" => defaults(
             b,
-            json!({"specificationType": null, "validationResults": [], "lifecycleDetails": null, "locks": []}),
+            json!({"specificationType": "OpenAPI 3.0", "validationResults": [], "lifecycleDetails": "Valid", "locks": []}),
         ),
         "Certificate" => defaults(
             b,
@@ -151,6 +151,16 @@ impl ApiGateway {
                 if let Some(b) = input.body.as_object_mut() {
                     b.remove("privateKey");
                 }
+            }
+            "CreateApi" => {
+                let content = input.body["content"].as_str().unwrap_or_default();
+                let kind = if content.contains("swagger") {
+                    "Swagger 2.0"
+                } else {
+                    "OpenAPI 3.0"
+                };
+                input.body["specificationType"] = json!(kind);
+                input.body["lifecycleDetails"] = json!("Valid");
             }
             "GetApiContent" => {
                 let id = input.param("apiId").unwrap_or_default();
