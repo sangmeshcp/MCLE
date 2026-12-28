@@ -6,6 +6,7 @@ mod builtin_roles;
 pub mod dns;
 pub mod global_names;
 pub mod monitor;
+pub mod principal_ids;
 pub mod rbac;
 pub mod sas;
 pub mod shaper;
