@@ -9,6 +9,7 @@ pub mod asl;
 mod expr;
 mod history;
 mod intrinsics;
+pub mod jsonata;
 mod jsonpath;
 mod tasks;
 
