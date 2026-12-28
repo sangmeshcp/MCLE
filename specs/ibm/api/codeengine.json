@@ -403,6 +403,138 @@
         "operationId": "delete_secret",
         "x-mcle-iam-action": "codeengine.tenant.entities.delete"
       }
+    },
+    "/v2/projects/{project_id}/builds": {
+      "post": {
+        "operationId": "create_build",
+        "x-mcle-iam-action": "codeengine.build.create"
+      },
+      "get": {
+        "operationId": "list_builds",
+        "x-mcle-iam-action": "codeengine.build.list"
+      }
+    },
+    "/v2/projects/{project_id}/builds/{id}": {
+      "get": {
+        "operationId": "get_build",
+        "x-mcle-iam-action": "codeengine.build.read"
+      },
+      "patch": {
+        "operationId": "update_build",
+        "x-mcle-iam-action": "codeengine.build.update"
+      },
+      "delete": {
+        "operationId": "delete_build",
+        "x-mcle-iam-action": "codeengine.build.delete"
+      }
+    },
+    "/v2/projects/{project_id}/build_runs": {
+      "post": {
+        "operationId": "create_build_run",
+        "x-mcle-iam-action": "codeengine.buildrun.create"
+      },
+      "get": {
+        "operationId": "list_build_runs",
+        "x-mcle-iam-action": "codeengine.buildrun.list"
+      }
+    },
+    "/v2/projects/{project_id}/build_runs/{id}": {
+      "get": {
+        "operationId": "get_build_run",
+        "x-mcle-iam-action": "codeengine.buildrun.read"
+      },
+      "delete": {
+        "operationId": "delete_build_run",
+        "x-mcle-iam-action": "codeengine.buildrun.delete"
+      }
+    },
+    "/v2/projects/{project_id}/bindings": {
+      "post": {
+        "operationId": "create_binding",
+        "x-mcle-iam-action": "codeengine.binding.create"
+      },
+      "get": {
+        "operationId": "list_bindings",
+        "x-mcle-iam-action": "codeengine.binding.list"
+      }
+    },
+    "/v2/projects/{project_id}/bindings/{id}": {
+      "get": {
+        "operationId": "get_binding",
+        "x-mcle-iam-action": "codeengine.binding.read"
+      },
+      "delete": {
+        "operationId": "delete_binding",
+        "x-mcle-iam-action": "codeengine.binding.delete"
+      }
+    },
+    "/v2/projects/{project_id}/domain_mappings": {
+      "post": {
+        "operationId": "create_domain_mapping",
+        "x-mcle-iam-action": "codeengine.domainmapping.create"
+      },
+      "get": {
+        "operationId": "list_domain_mappings",
+        "x-mcle-iam-action": "codeengine.domainmapping.list"
+      }
+    },
+    "/v2/projects/{project_id}/domain_mappings/{id}": {
+      "get": {
+        "operationId": "get_domain_mapping",
+        "x-mcle-iam-action": "codeengine.domainmapping.read"
+      },
+      "patch": {
+        "operationId": "update_domain_mapping",
+        "x-mcle-iam-action": "codeengine.domainmapping.update"
+      },
+      "delete": {
+        "operationId": "delete_domain_mapping",
+        "x-mcle-iam-action": "codeengine.domainmapping.delete"
+      }
+    },
+    "/v2/projects/{project_id}/persistent_data_stores": {
+      "post": {
+        "operationId": "create_persistent_data_store",
+        "x-mcle-iam-action": "codeengine.persistentdatastore.create"
+      },
+      "get": {
+        "operationId": "list_persistent_data_stores",
+        "x-mcle-iam-action": "codeengine.persistentdatastore.list"
+      }
+    },
+    "/v2/projects/{project_id}/persistent_data_stores/{id}": {
+      "get": {
+        "operationId": "get_persistent_data_store",
+        "x-mcle-iam-action": "codeengine.persistentdatastore.read"
+      },
+      "delete": {
+        "operationId": "delete_persistent_data_store",
+        "x-mcle-iam-action": "codeengine.persistentdatastore.delete"
+      }
+    },
+    "/v2/projects/{project_id}/allowed_outbound_destinations": {
+      "post": {
+        "operationId": "create_allowed_outbound_destination",
+        "x-mcle-iam-action": "codeengine.outbounddestination.create"
+      },
+      "get": {
+        "operationId": "list_allowed_outbound_destinations",
+        "x-mcle-iam-action": "codeengine.outbounddestination.list"
+      }
+    },
+    "/v2/projects/{project_id}/allowed_outbound_destinations/{id}": {
+      "get": {
+        "operationId": "get_allowed_outbound_destination",
+        "x-mcle-iam-action": "codeengine.outbounddestination.read"
+      },
+      "patch": {
+        "operationId": "update_allowed_outbound_destination",
+        "x-mcle-iam-action": "codeengine.outbounddestination.update"
+      },
+      "delete": {
+        "operationId": "delete_allowed_outbound_destination",
+        "x-mcle-iam-action": "codeengine.outbounddestination.delete"
+      }
     }
   }
 }

@@ -12,6 +12,13 @@ pub struct Request<T> {
 
 #[async_trait::async_trait]
 pub trait Api: Send + Sync {
+    async fn create_allowed_outbound_destination(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn create_app(
         &self,
         ctx: &RequestContext,
@@ -19,7 +26,35 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn create_binding(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_build(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_build_run(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn create_config_map(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_domain_mapping(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -47,6 +82,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn create_persistent_data_store(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn create_project(
         &self,
         ctx: &RequestContext,
@@ -61,6 +103,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn delete_allowed_outbound_destination(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn delete_app(
         &self,
         ctx: &RequestContext,
@@ -68,7 +117,35 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn delete_binding(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_build(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_build_run(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn delete_config_map(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_domain_mapping(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -96,6 +173,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn delete_persistent_data_store(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn delete_project(
         &self,
         ctx: &RequestContext,
@@ -110,6 +194,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn get_allowed_outbound_destination(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn get_app(
         &self,
         ctx: &RequestContext,
@@ -117,7 +208,35 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn get_binding(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_build(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_build_run(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn get_config_map(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_domain_mapping(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -139,6 +258,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_job_run(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_persistent_data_store(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -229,6 +355,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn list_allowed_outbound_destinations(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn list_apps(
         &self,
         ctx: &RequestContext,
@@ -236,7 +369,35 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn list_bindings(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_build_runs(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_builds(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn list_config_maps(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_domain_mappings(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -271,6 +432,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn list_persistent_data_stores(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn list_projects(
         &self,
         ctx: &RequestContext,
@@ -299,7 +467,28 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn update_allowed_outbound_destination(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn update_app(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_build(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_domain_mapping(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -344,14 +533,46 @@ pub async fn dispatch<A: Api + ?Sized>(
             .map_err(|e| CloudError::internal(e.to_string()))
     }
     match op {
+        super::op::CREATE_ALLOWED_OUTBOUND_DESTINATION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_allowed_outbound_destination(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::CREATE_APP => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.create_app(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::CREATE_BINDING => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_binding(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_BUILD => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.create_build(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::CREATE_BUILD_RUN => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_build_run(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::CREATE_CONFIG_MAP => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.create_config_map(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_DOMAIN_MAPPING => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_domain_mapping(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -373,6 +594,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::CREATE_PERSISTENT_DATA_STORE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_persistent_data_store(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::CREATE_PROJECT => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -384,14 +612,46 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.create_secret(ctx, Request { body, raw: input }).await?)
         }
+        super::op::DELETE_ALLOWED_OUTBOUND_DESTINATION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_allowed_outbound_destination(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::DELETE_APP => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.delete_app(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::DELETE_BINDING => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_binding(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_BUILD => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.delete_build(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::DELETE_BUILD_RUN => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_build_run(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::DELETE_CONFIG_MAP => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.delete_config_map(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_DOMAIN_MAPPING => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_domain_mapping(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -413,6 +673,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::DELETE_PERSISTENT_DATA_STORE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_persistent_data_store(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::DELETE_PROJECT => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -424,14 +691,40 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.delete_secret(ctx, Request { body, raw: input }).await?)
         }
+        super::op::GET_ALLOWED_OUTBOUND_DESTINATION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_allowed_outbound_destination(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::GET_APP => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.get_app(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::GET_BINDING => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.get_binding(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::GET_BUILD => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.get_build(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::GET_BUILD_RUN => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.get_build_run(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_CONFIG_MAP => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.get_config_map(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_DOMAIN_MAPPING => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_domain_mapping(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -446,6 +739,13 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::GET_JOB_RUN => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.get_job_run(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::GET_PERSISTENT_DATA_STORE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_persistent_data_store(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::GET_PROJECT => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -525,14 +825,43 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::LIST_ALLOWED_OUTBOUND_DESTINATIONS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_allowed_outbound_destinations(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::LIST_APPS => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.list_apps(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::LIST_BINDINGS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.list_bindings(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::LIST_BUILD_RUNS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_build_runs(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_BUILDS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.list_builds(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_CONFIG_MAPS => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.list_config_maps(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_DOMAIN_MAPPINGS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_domain_mappings(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -558,6 +887,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.list_jobs(ctx, Request { body, raw: input }).await?)
         }
+        super::op::LIST_PERSISTENT_DATA_STORES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_persistent_data_stores(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::LIST_PROJECTS => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.list_projects(ctx, Request { body, raw: input }).await?)
@@ -580,9 +916,27 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::UPDATE_ALLOWED_OUTBOUND_DESTINATION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_allowed_outbound_destination(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::UPDATE_APP => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.update_app(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::UPDATE_BUILD => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.update_build(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::UPDATE_DOMAIN_MAPPING => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_domain_mapping(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::UPDATE_FUNCTION => {
             let body: serde_json::Value = decode(&input.body)?;
