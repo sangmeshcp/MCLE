@@ -60,3 +60,19 @@ The tests found these, now fixed:
 [VERIFY] Status codes and messages of refused requests, the allowlist entity tag, and the step
 and range rules for scaling follow IBM's SDK documentation where it states them and are
 otherwise MCLE's choice.
+
+## 2026-12-28: telemetry clients
+
+The owner approved (2026-12-28) IBM's official clients for Cloud Logs, Cloud Monitoring,
+Activity Tracker Event Routing and Logs Routing, for tests only. Both modules are Apache-2.0,
+published under `github.com/IBM`, pinned in `tests/sdk/go/go.mod` and never linked into MCLE:
+
+| Module | Release | Used for |
+|---|---|---|
+| `github.com/IBM/logs-go-sdk` | 0.5.0 | `ibm/logs` `Query` |
+| `github.com/IBM/platform-services-go-sdk` | 0.94.3 | `ibm/atracker` (`atrackerv2`), `ibm/logs-router` (`logsrouterv3`) |
+
+`ibm/monitoring` stays at L1: IBM publishes no client for it, and third-party clients are not
+used. `ibm/logs` `IngestSingles` stays at L1: IBM has no ingestion client. The `Query` row under
+"Left at L1" is resolved: each instance now keeps its own records, and a policy can name one
+(see [decision 0087](0087-ibm-wave-8-part-2.md)).

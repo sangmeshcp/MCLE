@@ -42,6 +42,21 @@ fn account(ctx: &RequestContext) -> String {
     }
 }
 
+/// The account, and the instance when the endpoint's first label names one: each instance keeps
+/// its own records.
+fn owner(ctx: &RequestContext, input: &OpInput) -> String {
+    let label = input
+        .headers
+        .iter()
+        .find(|(k, _)| k == "host")
+        .and_then(|(_, v)| v.split('.').next())
+        .filter(|l| l.len() == 36 && l.matches('-').count() == 4);
+    match label {
+        Some(guid) => format!("{}/{guid}", account(ctx)),
+        None => account(ctx),
+    }
+}
+
 pub fn severity_name(n: i64) -> &'static str {
     match n {
         1 => "Debug",
@@ -77,12 +92,16 @@ fn pairs(v: &Value) -> Value {
 }
 
 impl Logs {
-    fn ingest(&self, ctx: &RequestContext, body: &Value) -> Result<OpOutput, CloudError> {
+    fn ingest(
+        &self,
+        ctx: &RequestContext,
+        owner: &str,
+        body: &Value,
+    ) -> Result<OpOutput, CloudError> {
         let items = body
             .as_array()
             .ok_or_else(|| invalid("The body must be a JSON array of log records."))?;
         let now = self.telemetry.now_ms();
-        let acct = account(ctx);
         let mut groups: Vec<(String, String, Vec<NewEvent>)> = vec![];
         for (i, r) in items.iter().enumerate() {
             let app = r["applicationName"]
@@ -129,7 +148,7 @@ impl Logs {
                 "labels": labels,
                 "userData": user,
             });
-            let group = format!("{acct}{SCOPE}{app}");
+            let group = format!("{owner}{SCOPE}{app}");
             let ev = NewEvent {
                 time_ms: t,
                 message: user_text(&fields["userData"]),
@@ -148,7 +167,12 @@ impl Logs {
         Ok(OpOutput::json(json!({})))
     }
 
-    fn query(&self, ctx: &RequestContext, body: &Value) -> Result<OpOutput, CloudError> {
+    fn query(
+        &self,
+        ctx: &RequestContext,
+        owner: &str,
+        body: &Value,
+    ) -> Result<OpOutput, CloudError> {
         let src = body["query"]
             .as_str()
             .ok_or_else(|| invalid("query is required."))?;
@@ -175,7 +199,7 @@ impl Logs {
         let limit = meta["limit"]
             .as_u64()
             .map_or(2000, |l| (l as usize).min(MAX_LIMIT));
-        let prefix = format!("{}{SCOPE}", account(ctx));
+        let prefix = format!("{owner}{SCOPE}");
         let mut hits: Vec<Value> = self
             .telemetry
             .search(
@@ -248,9 +272,10 @@ impl ServiceFacade for Logs {
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
+        let owner = owner(ctx, &input);
         match meta.name {
-            "IngestSingles" => self.ingest(ctx, &input.body),
-            "Query" => self.query(ctx, &input.body),
+            "IngestSingles" => self.ingest(ctx, &owner, &input.body),
+            "Query" => self.query(ctx, &owner, &input.body),
             other => Err(CloudError::not_implemented("logs", other)),
         }
     }
