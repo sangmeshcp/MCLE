@@ -426,10 +426,42 @@ pub(crate) static IMAGE: Kind = kind!(
 );
 
 static KINDS: [&Kind; 36] = [
-    &VPC, &PREFIX, &TABLE, &SUBNET, &SG, &SG_RULE, &ACL, &ACL_RULE, &PGW, &FIP, &KEY, &VOLUME,
-    &INSTANCE, &LB, &POOL, &LISTENER, &SNAPSHOT, &FLOW_LOG, &TEMPLATE, &IG, &IG_MANAGER, &IG_POLICY,
-    &IG_ACTION, &IG_MEMBERSHIP, &VPN_GATEWAY, &VPN_CONNECTION, &IKE, &IPSEC, &LB_POLICY, &LB_RULE,
-    &ENDPOINT_GATEWAY, &ADDRESS_RANGE, &DEDICATED_HOST, &DEDICATED_GROUP, &PLACEMENT, &IMAGE,
+    &VPC,
+    &PREFIX,
+    &TABLE,
+    &SUBNET,
+    &SG,
+    &SG_RULE,
+    &ACL,
+    &ACL_RULE,
+    &PGW,
+    &FIP,
+    &KEY,
+    &VOLUME,
+    &INSTANCE,
+    &LB,
+    &POOL,
+    &LISTENER,
+    &SNAPSHOT,
+    &FLOW_LOG,
+    &TEMPLATE,
+    &IG,
+    &IG_MANAGER,
+    &IG_POLICY,
+    &IG_ACTION,
+    &IG_MEMBERSHIP,
+    &VPN_GATEWAY,
+    &VPN_CONNECTION,
+    &IKE,
+    &IPSEC,
+    &LB_POLICY,
+    &LB_RULE,
+    &ENDPOINT_GATEWAY,
+    &ADDRESS_RANGE,
+    &DEDICATED_HOST,
+    &DEDICATED_GROUP,
+    &PLACEMENT,
+    &IMAGE,
 ];
 
 /// Fields whose value is a reference to another resource, and the kind it names.
@@ -962,10 +994,7 @@ impl Vpc {
         let id = v["id"].as_str().unwrap_or_default();
         if matches!(
             kind.store.key,
-            "vpc.instance_template"
-                | "vpc.subnet"
-                | "vpc.load_balancer"
-                | "vpc.load_balancer_pool"
+            "vpc.instance_template" | "vpc.subnet" | "vpc.load_balancer" | "vpc.load_balancer_pool"
         ) {
             self.check_group_use(r, id)?;
         }

@@ -646,8 +646,11 @@ impl SecretsManager {
             "get_secret_metadata" => self.get_secret(r, &id, false),
             "update_secret_metadata" => self.update_metadata(r, &id),
             "delete_secret" => self.drop_secret(r, &id),
-            "create_configuration" | "list_configurations" | "get_configuration"
-            | "update_configuration" | "delete_configuration" => self.configurations(r, op),
+            "create_configuration"
+            | "list_configurations"
+            | "get_configuration"
+            | "update_configuration"
+            | "delete_configuration" => self.configurations(r, op),
             "create_notifications_registration"
             | "get_notifications_registration"
             | "delete_notifications_registration" => self.registration(r, op),

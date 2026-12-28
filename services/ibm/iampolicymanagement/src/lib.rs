@@ -6,7 +6,7 @@ pub mod gen;
 use mcle_cloud_ibm::access::{self, not_found};
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
-    ServiceFacade, SandboxId, ServiceManifest,
+    SandboxId, ServiceFacade, ServiceManifest,
 };
 use serde_json::{json, Value};
 use std::sync::Arc;
@@ -140,7 +140,9 @@ impl PolicyManagement {
         let mut role = if name == "create_role" {
             for k in ["name", "display_name", "account_id", "service_name"] {
                 if !text(body, k) {
-                    return Err(bad("name, display_name, account_id and service_name are required"));
+                    return Err(bad(
+                        "name, display_name, account_id and service_name are required",
+                    ));
                 }
             }
             let (account, short) = (

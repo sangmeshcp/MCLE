@@ -96,9 +96,7 @@ impl ContainerRegistry {
                 write("quota", &limit)?;
                 OpOutput::empty(204)
             }
-            "get_settings" => {
-                OpOutput::json(read("settings", json!({"platform_metrics": false})))
-            }
+            "get_settings" => OpOutput::json(read("settings", json!({"platform_metrics": false}))),
             "update_settings" => {
                 let on = body["platform_metrics"]
                     .as_bool()

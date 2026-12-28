@@ -21,9 +21,11 @@ fn page(r: &Req, key: &str, items: Vec<Value>) -> OpOutput {
     let total = items.len();
     let shown: Vec<Value> = items.into_iter().skip(offset).take(limit).collect();
     let href = |o: usize| json!({"href": format!("{}?offset={o}&limit={limit}", r.input.path)});
-    OpOutput::json(json!({"offset": offset, "limit": limit, "count": shown.len(),
+    OpOutput::json(
+        json!({"offset": offset, "limit": limit, "count": shown.len(),
         "total_count": total, "first": href(0),
-        "last": href(total.saturating_sub(1) / limit.max(1) * limit), key: shown}))
+        "last": href(total.saturating_sub(1) / limit.max(1) * limit), key: shown}),
+    )
 }
 
 fn text<'a>(v: &'a Value, k: &str) -> Result<&'a str, CloudError> {
@@ -85,8 +87,7 @@ impl DnsSvcs {
     }
 
     fn all_of(&self, r: &Req, kind: &Kind) -> Vec<Value> {
-        self.records
-            .children(r.ctx, kind, "_instance", &r.instance)
+        self.records.children(r.ctx, kind, "_instance", &r.instance)
     }
 
     fn save(&self, r: &Req, kind: &Kind, v: &Value) -> Result<(), CloudError> {
@@ -186,12 +187,19 @@ impl DnsSvcs {
         }
         let rid = r.p("resolver_id");
         let mut resolver = self.owned(r, &RESOLVER, rid)?;
-        let locations = resolver["locations"].as_array().cloned().unwrap_or_default();
+        let locations = resolver["locations"]
+            .as_array()
+            .cloned()
+            .unwrap_or_default();
         let enabled = |l: &[Value]| l.iter().any(|x| x["enabled"] == true);
         match op {
             "get_custom_resolver" => Ok(OpOutput::json(self.resolver_view(&resolver))),
             "update_custom_resolver" => {
-                merge(&mut resolver, body, &["name", "description", "enabled", "profile"]);
+                merge(
+                    &mut resolver,
+                    body,
+                    &["name", "description", "enabled", "profile"],
+                );
                 if body["enabled"] == true && !enabled(&locations) {
                     return Err(bad("Enable at least one location first"));
                 }
@@ -392,11 +400,13 @@ impl DnsSvcs {
     fn check_balancer(&self, r: &Req, zone: &Value, v: &mut Value) -> Result<(), CloudError> {
         let name = text(v, "name")?.to_ascii_lowercase();
         let zone_name = zone["name"].as_str().unwrap_or_default();
-        v["name"] = json!(if name == zone_name || name.ends_with(&format!(".{zone_name}")) {
-            name
-        } else {
-            format!("{name}.{zone_name}")
-        });
+        v["name"] = json!(
+            if name == zone_name || name.ends_with(&format!(".{zone_name}")) {
+                name
+            } else {
+                format!("{name}.{zone_name}")
+            }
+        );
         let fallback = text(v, "fallback_pool")?;
         let pools = v["default_pools"]
             .as_array()

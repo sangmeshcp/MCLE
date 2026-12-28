@@ -2,7 +2,7 @@
 //! outbound destinations. All are records of a project; bindings also add environment variables
 //! to the workload they name.
 
-use crate::{bad, strip, stores, valid_name, CodeEngine, Req};
+use crate::{bad, stores, strip, valid_name, CodeEngine, Req};
 use mcle_cloud_ibm::records::{self, conflict, Kind};
 use mcle_sdk::{CloudError, OpOutput, SandboxId, Store};
 use serde_json::{json, Map, Value};
@@ -103,7 +103,9 @@ impl CodeEngine {
         v: &mut Map<String, Value>,
     ) -> Result<(), CloudError> {
         let has = |v: &Map<String, Value>, k: &str| {
-            v.get(k).and_then(Value::as_str).is_some_and(|s| !s.is_empty())
+            v.get(k)
+                .and_then(Value::as_str)
+                .is_some_and(|s| !s.is_empty())
         };
         let need = |v: &Map<String, Value>, k: &str| match has(v, k) {
             true => Ok(()),
@@ -125,8 +127,7 @@ impl CodeEngine {
                     need(v, "source_url")?;
                 }
                 v.entry("strategy_size").or_insert(json!("medium"));
-                v.entry("strategy_spec_file")
-                    .or_insert(json!("Dockerfile"));
+                v.entry("strategy_spec_file").or_insert(json!("Dockerfile"));
                 v.entry("timeout").or_insert(json!(600));
                 v.entry("run_build_params").or_insert(json!([]));
                 v.insert("status".into(), json!("ready"));
@@ -134,9 +135,7 @@ impl CodeEngine {
             }
             "build_runs" => {
                 if let Some(b) = v.get("build_name").and_then(Value::as_str) {
-                    let build = self
-                        .records
-                        .get(r.ctx, &BUILD, &format!("{project}/{b}"))?;
+                    let build = self.records.get(r.ctx, &BUILD, &format!("{project}/{b}"))?;
                     for k in [
                         "output_image",
                         "output_secret",
@@ -240,7 +239,11 @@ impl CodeEngine {
             Some("app_v2") => &crate::APP,
             Some("job_v2") => &crate::JOB,
             Some("function_v2") => &crate::functions::FUNCTION,
-            _ => return Err(bad("component.resource_type must be app_v2, job_v2 or function_v2")),
+            _ => {
+                return Err(bad(
+                    "component.resource_type must be app_v2, job_v2 or function_v2",
+                ))
+            }
         };
         let name = c["name"].as_str().unwrap_or_default();
         self.records
@@ -256,7 +259,11 @@ impl CodeEngine {
             .ok_or_else(|| CloudError::not_implemented("codeengine", path))?;
         let project = r.input.param("project_id").unwrap_or_default().to_string();
         self.project(r, &project)?;
-        let param = r.input.param("name").or(r.input.param("id")).unwrap_or_default();
+        let param = r
+            .input
+            .param("name")
+            .or(r.input.param("id"))
+            .unwrap_or_default();
         let key = |n: &str| format!("{project}/{n}");
         let view = |v: &Value| {
             let mut out = OpOutput::json(strip(v));
@@ -275,7 +282,9 @@ impl CodeEngine {
                     None if c.path == "bindings" => id.clone(),
                     None if c.path == "build_runs" => format!(
                         "{}-run-{}",
-                        v.get("build_name").and_then(Value::as_str).unwrap_or("build"),
+                        v.get("build_name")
+                            .and_then(Value::as_str)
+                            .unwrap_or("build"),
                         &id[..6]
                     ),
                     None => String::new(),

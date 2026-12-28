@@ -117,7 +117,8 @@ impl GlobalTagging {
                         .flat_map(|e| strs(&e[ty]))
                         .collect(),
                 };
-                if input.query("attached_to").is_none() && input.query("attached_only") != Some("true")
+                if input.query("attached_to").is_none()
+                    && input.query("attached_only") != Some("true")
                 {
                     let tag_type = input.query("tag_type").unwrap_or("user");
                     names.extend(

@@ -51,7 +51,10 @@ impl EventNotifications {
                 .iter()
                 .any(|x| x["name"] == name && x["id"] != except)
             {
-                Err(conflict(format!("A {} named {name} already exists", kind.noun)))
+                Err(conflict(format!(
+                    "A {} named {name} already exists",
+                    kind.noun
+                )))
             } else {
                 Ok(())
             }
@@ -66,7 +69,11 @@ impl EventNotifications {
         match op {
             "create_template" | "replace_template" => {
                 let replace = op == "replace_template";
-                let current = if replace { Some(found(&TEMPLATE)?) } else { None };
+                let current = if replace {
+                    Some(found(&TEMPLATE)?)
+                } else {
+                    None
+                };
                 let pick = |k: &str| {
                     body.get(k)
                         .filter(|v| !v.is_null())
@@ -157,18 +164,18 @@ impl EventNotifications {
                 let t = now();
                 let token = self.host.ids.hex(32);
                 let v = json!({"id": self.records.uuid(), "name": name, "domain": domain,
-                    "domain_id": self.records.uuid(),
-                    "description": body["description"].as_str().unwrap_or_default(),
-                    "created_at": t, "updated_at": t,
-                    "config": {
-                        "dkim": {"txt_name": format!("mcle._domainkey.{domain}"),
-                            "txt_value": format!("v=DKIM1; k=rsa; p={token}"),
-                            "verification": "PENDING"},
-                        "spf": {"txt_name": domain,
-                            "txt_value": "v=spf1 include:event-notifications.cloud.ibm.com ~all",
-                            "verification": "PENDING"},
-                        "en_authorization": {"verification": "PENDING"},
-                    }});
+                "domain_id": self.records.uuid(),
+                "description": body["description"].as_str().unwrap_or_default(),
+                "created_at": t, "updated_at": t,
+                "config": {
+                    "dkim": {"txt_name": format!("mcle._domainkey.{domain}"),
+                        "txt_value": format!("v=DKIM1; k=rsa; p={token}"),
+                        "verification": "PENDING"},
+                    "spf": {"txt_name": domain,
+                        "txt_value": "v=spf1 include:event-notifications.cloud.ibm.com ~all",
+                        "verification": "PENDING"},
+                    "en_authorization": {"verification": "PENDING"},
+                }});
                 Ok(OpOutput::json_status(201, create(&SMTP, v)?))
             }
             "list_smtp_configurations" => Ok(page(

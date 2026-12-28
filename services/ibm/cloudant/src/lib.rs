@@ -1,8 +1,8 @@
 #![forbid(unsafe_code)]
 
+mod couch;
 #[path = "../gen/mod.rs"]
 pub mod gen;
-mod couch;
 mod mango;
 
 use base64::Engine as _;
@@ -258,7 +258,9 @@ impl Cloudant {
         if db.meta.doc["partitioned"] == true
             && !id.starts_with("_design/")
             && !delete
-            && !id.split_once(':').is_some_and(|(p, k)| !p.is_empty() && !k.is_empty())
+            && !id
+                .split_once(':')
+                .is_some_and(|(p, k)| !p.is_empty() && !k.is_empty())
         {
             return Err(fail(
                 400,
@@ -357,9 +359,7 @@ impl Cloudant {
                 "features": ["access-ready", "partitioned", "pluggable-storage-engines", "reshard", "scheduler"],
                 "features_flags": [],
             }))),
-            "get_up_information" => Ok(OpOutput::json(
-                json!({"seeds": {}, "status": "ok"}),
-            )),
+            "get_up_information" => Ok(OpOutput::json(json!({"seeds": {}, "status": "ok"}))),
             "head_up_information" => Ok(OpOutput::empty(200)),
             "get_uuids" => {
                 let n = number(&o, "count").unwrap_or(1).min(1000);
@@ -707,49 +707,49 @@ impl Cloudant {
             self.kv
                 .get(sb, &db.container(), &Key::S(id.to_string()), None)
         };
-                let include = flag(o, "include_docs");
-                let row = |r: &Record| {
-                    let Key::S(id) = &r.pk else {
-                        return Value::Null;
-                    };
-                    let mut row = json!({"id": id, "key": id, "value": {"rev": r.doc["rev"]}});
-                    if !live(r) {
-                        row["value"]["deleted"] = json!(true);
-                        row["doc"] = Value::Null;
-                    } else if include {
-                        row["doc"] = render(r);
-                    }
-                    row
-                };
-                let mut docs = self.docs(sb, db);
-                if let Some(p) = prefix {
-                    docs.retain(|r| couch::id_of(r).starts_with(p));
-                }
-                let total = docs.iter().filter(|r| live(r)).count();
-                if let Some(keys) = o.get("keys").and_then(Value::as_array) {
-                    let rows: Vec<Value> = keys
-                        .iter()
-                        .map(|k| match k.as_str().and_then(get) {
-                            Some(r) => row(&r),
-                            None => json!({"key": k, "error": "not_found"}),
-                        })
-                        .collect();
-                    return Ok(OpOutput::json(json!({"total_rows": total, "rows": rows})));
-                }
-                let mut ids: Vec<Record> = docs.into_iter().filter(live).collect();
-                if let Some(k) = o.get("key") {
-                    ids.retain(|r| matches!(&r.pk, Key::S(id) if Some(id.as_str()) == k.as_str()));
-                }
-                let offset = number(o, "skip").unwrap_or(0);
-                let rows = window(ids, o, |r| match &r.pk {
-                    Key::S(id) => Value::String(id.clone()),
-                    _ => Value::Null,
-                });
-                Ok(OpOutput::json(json!({
-                    "total_rows": total,
-                    "offset": offset,
-                    "rows": rows.iter().map(row).collect::<Vec<_>>(),
-                })))
+        let include = flag(o, "include_docs");
+        let row = |r: &Record| {
+            let Key::S(id) = &r.pk else {
+                return Value::Null;
+            };
+            let mut row = json!({"id": id, "key": id, "value": {"rev": r.doc["rev"]}});
+            if !live(r) {
+                row["value"]["deleted"] = json!(true);
+                row["doc"] = Value::Null;
+            } else if include {
+                row["doc"] = render(r);
+            }
+            row
+        };
+        let mut docs = self.docs(sb, db);
+        if let Some(p) = prefix {
+            docs.retain(|r| couch::id_of(r).starts_with(p));
+        }
+        let total = docs.iter().filter(|r| live(r)).count();
+        if let Some(keys) = o.get("keys").and_then(Value::as_array) {
+            let rows: Vec<Value> = keys
+                .iter()
+                .map(|k| match k.as_str().and_then(get) {
+                    Some(r) => row(&r),
+                    None => json!({"key": k, "error": "not_found"}),
+                })
+                .collect();
+            return Ok(OpOutput::json(json!({"total_rows": total, "rows": rows})));
+        }
+        let mut ids: Vec<Record> = docs.into_iter().filter(live).collect();
+        if let Some(k) = o.get("key") {
+            ids.retain(|r| matches!(&r.pk, Key::S(id) if Some(id.as_str()) == k.as_str()));
+        }
+        let offset = number(o, "skip").unwrap_or(0);
+        let rows = window(ids, o, |r| match &r.pk {
+            Key::S(id) => Value::String(id.clone()),
+            _ => Value::Null,
+        });
+        Ok(OpOutput::json(json!({
+            "total_rows": total,
+            "offset": offset,
+            "rows": rows.iter().map(row).collect::<Vec<_>>(),
+        })))
     }
 
     fn update_indexes(
@@ -789,7 +789,13 @@ impl Cloudant {
         self.apply(sb, w)
     }
 
-    fn put_raw(&self, sb: &SandboxId, container: &str, id: &str, doc: Value) -> Result<(), OpOutput> {
+    fn put_raw(
+        &self,
+        sb: &SandboxId,
+        container: &str,
+        id: &str,
+        doc: Value,
+    ) -> Result<(), OpOutput> {
         let w: Write<'_, OpOutput> = Write {
             container: container.to_string(),
             pk: Key::S(id.to_string()),

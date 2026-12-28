@@ -74,7 +74,11 @@ pub(crate) fn merge_attachments(
                 .map(|r| r.doc["body"]["_attachments"][&name].clone())
                 .filter(|v| !v.is_null())
                 .ok_or_else(|| {
-                    fail(412, "missing_stub", format!("Invalid attachment stub {name}"))
+                    fail(
+                        412,
+                        "missing_stub",
+                        format!("Invalid attachment stub {name}"),
+                    )
                 })?;
             out.insert(name, kept);
         } else {
@@ -115,9 +119,7 @@ impl Cloudant {
                     let a = current
                         .map(|r| r.doc["body"]["_attachments"][name].clone())
                         .filter(|v| !v.is_null())
-                        .ok_or_else(|| {
-                            fail(404, "not_found", "Document is missing attachment")
-                        })?;
+                        .ok_or_else(|| fail(404, "not_found", "Document is missing attachment"))?;
                     let data = a["data"]
                         .as_str()
                         .and_then(|d| STD.decode(d).ok())
@@ -173,7 +175,9 @@ impl Cloudant {
                     json!({"ok": true, "id": id, "rev": rev}),
                 ))
             }
-            "get_local_document" | "head_local_document" | "put_local_document"
+            "get_local_document"
+            | "head_local_document"
+            | "put_local_document"
             | "delete_local_document" => {
                 let id = format!("_local/{}", input.param("doc_id").unwrap_or_default());
                 let local = format!("{}/_local", db.container());

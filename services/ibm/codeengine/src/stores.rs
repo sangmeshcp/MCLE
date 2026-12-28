@@ -53,7 +53,10 @@ pub(crate) fn inject(
 ) -> Result<(), CloudError> {
     let project = v["project_id"].as_str().unwrap_or_default().to_string();
     let mut out = crate::extras::bound_variables(store, sb, v);
-    let list = v["run_env_variables"].as_array().cloned().unwrap_or_default();
+    let list = v["run_env_variables"]
+        .as_array()
+        .cloned()
+        .unwrap_or_default();
     if list.is_empty() && out.is_empty() {
         return Ok(());
     }

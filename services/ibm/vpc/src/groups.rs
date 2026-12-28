@@ -74,8 +74,7 @@ impl Vpc {
             .get("instance_template")
             .ok_or_else(|| invalid("instance_template is required"))?;
         let template = self.resolve(r, &TEMPLATE, template)?;
-        let (subnets, vpc) =
-            self.group_subnets(r, body.get("subnets").unwrap_or(&Value::Null))?;
+        let (subnets, vpc) = self.group_subnets(r, body.get("subnets").unwrap_or(&Value::Null))?;
         let count = Self::count_of(&body)?.unwrap_or(0);
         let pool = self.group_pool(r, &body)?;
         let mut rest = Map::new();
@@ -131,10 +130,15 @@ impl Vpc {
         let template = self.get(
             r,
             &TEMPLATE,
-            group["instance_template"]["id"].as_str().unwrap_or_default(),
+            group["instance_template"]["id"]
+                .as_str()
+                .unwrap_or_default(),
         )?;
         let nic_key = if template["primary_network_attachment"].is_object() {
-            ("primary_network_attachment", json!({"virtual_network_interface": nic}))
+            (
+                "primary_network_attachment",
+                json!({"virtual_network_interface": nic}),
+            )
         } else {
             ("primary_network_interface", nic)
         };
@@ -148,7 +152,10 @@ impl Vpc {
         let mut m = self.skeleton(r, &IG_MEMBERSHIP, Map::new(), Some(gid))?;
         m.insert("name".into(), json!(name));
         m.insert("instance".into(), self.reference(&instance));
-        m.insert("instance_template".into(), group["instance_template"].clone());
+        m.insert(
+            "instance_template".into(),
+            group["instance_template"].clone(),
+        );
         m.insert("delete_instance_on_membership_delete".into(), json!(true));
         m.insert("status".into(), json!("healthy"));
         m.insert("updated_at".into(), m["created_at"].clone());
@@ -214,8 +221,10 @@ impl Vpc {
                 .iter()
                 .any(|o| o["name"] == n && o["id"] != id)
             {
-                return Err(conflict(format!("Instance group name {n} is already in use"))
-                    .with_code("validation_unique_failed"));
+                return Err(
+                    conflict(format!("Instance group name {n} is already in use"))
+                        .with_code("validation_unique_failed"),
+                );
             }
             patch.insert("name".into(), json!(n));
         }
@@ -236,7 +245,8 @@ impl Vpc {
                 merged.insert(k.clone(), v.clone());
             }
             let pool = self.group_pool(r, &merged)?;
-            let same = pool.as_ref().map(|p| &p.0["id"]) == Some(&group["load_balancer_pool"]["id"])
+            let same = pool.as_ref().map(|p| &p.0["id"])
+                == Some(&group["load_balancer_pool"]["id"])
                 && pool.as_ref().map(|p| p.1) == group["application_port"].as_u64();
             if !same && !(pool.is_none() && group["load_balancer_pool"].is_null()) {
                 if !self.members_of(r, id).is_empty() {
@@ -294,7 +304,12 @@ impl Vpc {
         if !matches!(ty.as_str(), "autoscale" | "scheduled") {
             return Err(invalid(format!("Unknown manager_type {ty}")));
         }
-        if ty == "autoscale" && body.get("max_membership_count").and_then(Value::as_u64).is_none() {
+        if ty == "autoscale"
+            && body
+                .get("max_membership_count")
+                .and_then(Value::as_u64)
+                .is_none()
+        {
             return Err(invalid("max_membership_count is required"));
         }
         body.insert("manager_type".into(), json!(ty));
@@ -392,10 +407,7 @@ impl Vpc {
             return Err(invalid("group or manager is required"));
         }
         body.insert("status".into(), json!("active"));
-        body.insert(
-            "action_type".into(),
-            json!("scheduled"),
-        );
+        body.insert("action_type".into(), json!("scheduled"));
         body.insert("auto_delete".into(), json!(!body.contains_key("cron_spec")));
         body.entry("auto_delete_timeout").or_insert(json!(24));
         let mut v = self.skeleton(r, &IG_ACTION, body, Some(manager))?;
@@ -423,13 +435,12 @@ impl Vpc {
                         }
                     }
                     let mid = m["id"].as_str().unwrap_or_default();
-                    self.records
-                        .modify(r.ctx, &IG_MEMBERSHIP.store, mid, |v| {
-                            if let Some(o) = v.as_object_mut() {
-                                o.remove("pool_member");
-                            }
-                            Ok(())
-                        })?;
+                    self.records.modify(r.ctx, &IG_MEMBERSHIP.store, mid, |v| {
+                        if let Some(o) = v.as_object_mut() {
+                            o.remove("pool_member");
+                        }
+                        Ok(())
+                    })?;
                 }
                 self.records.modify(r.ctx, &IG.store, &gid, |v| {
                     if let Some(o) = v.as_object_mut() {

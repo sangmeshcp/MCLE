@@ -1,9 +1,7 @@
 //! Secret locks, automatic rotation, engine configurations and the Event Notifications
 //! registration.
 
-use crate::{
-    bad, strip, Req, SecretsManager, CONFIG, CURRENT, PREVIOUS, REGISTRATION, SECRET,
-};
+use crate::{bad, strip, Req, SecretsManager, CONFIG, CURRENT, PREVIOUS, REGISTRATION, SECRET};
 use mcle_cloud_ibm::access::not_found;
 use mcle_cloud_ibm::records::conflict;
 use mcle_engine_secrets::Selector;
@@ -15,7 +13,11 @@ use time::{Duration, OffsetDateTime};
 /// `(config_type, secret type, required fields)` of the configurations MCLE stores. Private
 /// certificate authorities are not offered: they need a certificate to be issued.
 const CONFIG_TYPES: [(&str, &str, &[&str]); 4] = [
-    ("iam_credentials_configuration", "iam_credentials", &["api_key"]),
+    (
+        "iam_credentials_configuration",
+        "iam_credentials",
+        &["api_key"],
+    ),
     (
         "public_cert_configuration_ca_lets_encrypt",
         "public_cert",
@@ -29,7 +31,10 @@ const CONFIG_TYPES: [(&str, &str, &[&str]); 4] = [
     (
         "public_cert_configuration_dns_classic_infrastructure",
         "public_cert",
-        &["classic_infrastructure_username", "classic_infrastructure_password"],
+        &[
+            "classic_infrastructure_username",
+            "classic_infrastructure_password",
+        ],
     ),
 ];
 
@@ -73,7 +78,10 @@ impl SecretsManager {
         let Some(prev) = stored.find(Selector::Label(PREVIOUS)) else {
             return Ok(());
         };
-        if locks_of(s).iter().any(|l| l["version_id"] == prev.id.as_str()) {
+        if locks_of(s)
+            .iter()
+            .any(|l| l["version_id"] == prev.id.as_str())
+        {
             return Err(locked(format!(
                 "The previous version of secret {id} is locked, so it cannot be rotated"
             )));
@@ -174,7 +182,11 @@ impl SecretsManager {
             None
         };
         let mut locks = locks_of(&s);
-        let mine = |l: &Value| version.as_ref().is_none_or(|v| l["version_id"] == v.as_str());
+        let mine = |l: &Value| {
+            version
+                .as_ref()
+                .is_none_or(|v| l["version_id"] == v.as_str())
+        };
         if op.starts_with("list") {
             let search = r.input.query("search");
             let items = locks
@@ -211,7 +223,9 @@ impl SecretsManager {
             mode,
             None | Some("remove_previous" | "remove_previous_and_delete")
         ) {
-            return Err(bad("mode must be remove_previous or remove_previous_and_delete"));
+            return Err(bad(
+                "mode must be remove_previous or remove_previous_and_delete",
+            ));
         }
         let wanted = r.input.body["locks"]
             .as_array()
@@ -280,12 +294,7 @@ impl SecretsManager {
     }
 
     /// Performs a due automatic rotation: MCLE has no scheduler, so it happens on next access.
-    pub(crate) fn rotate_if_due(
-        &self,
-        r: &Req,
-        id: &str,
-        s: Value,
-    ) -> Result<Value, CloudError> {
+    pub(crate) fn rotate_if_due(&self, r: &Req, id: &str, s: Value) -> Result<Value, CloudError> {
         let now = self.host.clock.now();
         let due = s["next_rotation_date"]
             .as_str()
@@ -351,8 +360,10 @@ impl SecretsManager {
         };
         match op {
             "list_configurations" => {
-                let types: Option<Vec<&str>> =
-                    r.input.query("secret_types").map(|t| t.split(',').collect());
+                let types: Option<Vec<&str>> = r
+                    .input
+                    .query("secret_types")
+                    .map(|t| t.split(',').collect());
                 let items = self
                     .records
                     .children(r.ctx, &CONFIG, "/_instance", &r.guid)
@@ -370,10 +381,8 @@ impl SecretsManager {
                 let ty = body["config_type"]
                     .as_str()
                     .ok_or_else(|| bad("config_type is required"))?;
-                let (_, secret_type, required) = CONFIG_TYPES
-                    .iter()
-                    .find(|c| c.0 == ty)
-                    .ok_or_else(|| {
+                let (_, secret_type, required) =
+                    CONFIG_TYPES.iter().find(|c| c.0 == ty).ok_or_else(|| {
                         CloudError::not_implemented("secretsmanager", &format!("config_type {ty}"))
                     })?;
                 let name = body["name"]
@@ -397,7 +406,8 @@ impl SecretsManager {
                     c.insert(k.into(), v);
                 }
                 let c = Value::Object(c);
-                self.records.create(r.ctx, &CONFIG, &r.key(name), c.clone())?;
+                self.records
+                    .create(r.ctx, &CONFIG, &r.key(name), c.clone())?;
                 Ok(OpOutput::json_status(201, self.config_view(&c, true)))
             }
             "get_configuration" => Ok(OpOutput::json(self.config_view(&found()?, true))),
@@ -470,7 +480,9 @@ impl SecretsManager {
     pub(crate) fn drop_secret(&self, r: &Req, id: &str) -> Result<OpOutput, CloudError> {
         let s = self.secret(r, id)?;
         if !locks_of(&s).is_empty() {
-            return Err(locked(format!("Secret {id} is locked and cannot be deleted")));
+            return Err(locked(format!(
+                "Secret {id} is locked and cannot be deleted"
+            )));
         }
         self.records.delete(r.ctx, &SECRET, &r.key(id))?;
         self.versions.purge(&r.ctx.sandbox, &r.key(id));

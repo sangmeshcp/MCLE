@@ -116,7 +116,8 @@ impl Vpc {
             }
         }
         body.entry("admin_state_up").or_insert(json!(true));
-        body.entry("establish_mode").or_insert(json!("bidirectional"));
+        body.entry("establish_mode")
+            .or_insert(json!("bidirectional"));
         body.entry("dead_peer_detection")
             .or_insert(json!({"action": "restart", "interval": 2, "timeout": 10}));
         if peer["ike_identity"].is_null() {
@@ -142,13 +143,13 @@ impl Vpc {
         body.insert("local".into(), local);
         body.insert("peer".into(), peer);
         body.insert("mode".into(), gw["mode"].clone());
-        body.insert(
-            "authentication_mode".into(),
-            json!("psk"),
-        );
+        body.insert("authentication_mode".into(), json!("psk"));
         let mut v = self.skeleton(r, &VPN_CONNECTION, body, Some(gateway))?;
-        v.insert("status_reasons".into(), json!([{"code": "cannot_authenticate_connection",
-            "message": "MCLE has no VPN peer to establish the connection with"}]));
+        v.insert(
+            "status_reasons".into(),
+            json!([{"code": "cannot_authenticate_connection",
+            "message": "MCLE has no VPN peer to establish the connection with"}]),
+        );
         v.insert("routing_protocol".into(), json!("none"));
         if gw["mode"] == "route" {
             v.insert(
@@ -254,7 +255,13 @@ impl Vpc {
         Ok(page(r, "connections", self.connections_using(r, field, id)))
     }
 
-    fn policy_target(&self, r: &Req, lb: &str, action: &str, t: &Value) -> Result<Value, CloudError> {
+    fn policy_target(
+        &self,
+        r: &Req,
+        lb: &str,
+        action: &str,
+        t: &Value,
+    ) -> Result<Value, CloudError> {
         match action {
             "forward_to_pool" | "forward" => {
                 let p = self.resolve(r, &POOL, t)?;
@@ -303,10 +310,10 @@ impl Vpc {
             .iter()
             .any(|p| p["priority"] == priority && p["action"] == action.as_str())
         {
-            return Err(
-                conflict(format!("A {action} policy of priority {priority} already exists"))
-                    .with_code("load_balancer_listener_policy_priority"),
-            );
+            return Err(conflict(format!(
+                "A {action} policy of priority {priority} already exists"
+            ))
+            .with_code("load_balancer_listener_policy_priority"));
         }
         let target = body.get("target").cloned().unwrap_or(Value::Null);
         let target = self.policy_target(r, &lb, &action, &target)?;
@@ -326,7 +333,12 @@ impl Vpc {
         v.insert("href".into(), json!(href));
         let v = Value::Object(v);
         self.put(r, &LB_POLICY, &v)?;
-        for rule in rules.as_ref().and_then(Value::as_array).into_iter().flatten() {
+        for rule in rules
+            .as_ref()
+            .and_then(Value::as_array)
+            .into_iter()
+            .flatten()
+        {
             let rule = rule.as_object().cloned().unwrap_or_default();
             if let Err(e) = self.create_lb_rule(r, rule, &id) {
                 self.cascade(r, &LB_POLICY, &id)?;
@@ -366,11 +378,10 @@ impl Vpc {
         policy: &str,
     ) -> Result<Value, CloudError> {
         let text = |k: &str| body.get(k).and_then(Value::as_str).unwrap_or_default();
-        if !matches!(
-            text("condition"),
-            "contains" | "equals" | "matches_regex"
-        ) {
-            return Err(invalid("condition must be contains, equals or matches_regex"));
+        if !matches!(text("condition"), "contains" | "equals" | "matches_regex") {
+            return Err(invalid(
+                "condition must be contains, equals or matches_regex",
+            ));
         }
         if !matches!(
             text("type"),
@@ -411,10 +422,12 @@ impl Vpc {
                 .ok_or_else(|| invalid("port must be between 1 and 65535"))?;
             let target = self.member_target(r, &m["target"])?;
             let id = format!("r006-{}", self.records.uuid());
-            out.push(json!({"id": id, "port": port, "weight": m["weight"].as_u64().unwrap_or(50),
+            out.push(
+                json!({"id": id, "port": port, "weight": m["weight"].as_u64().unwrap_or(50),
                 "target": target, "health": "ok", "provisioning_status": "active",
                 "created_at": self.records.now(), "_parent": pool,
-                "href": format!("{}/load_balancers/{lb}/pools/{pool}/members/{id}", r.base())}));
+                "href": format!("{}/load_balancers/{lb}/pools/{pool}/members/{id}", r.base())}),
+            );
         }
         self.remove_children(r, &MEMBER, pool)?;
         for m in &out {

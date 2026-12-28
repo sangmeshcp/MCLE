@@ -49,7 +49,9 @@ impl Kms {
                 return Err(bad("An alias is 2 to 90 letters, digits, - or _"));
             }
             if self.key(r, &alias).is_ok() {
-                return Err(conflict("The alias is already in use").with_code("KEY_ALIAS_EXISTS_ERR"));
+                return Err(
+                    conflict("The alias is already in use").with_code("KEY_ALIAS_EXISTS_ERR")
+                );
             }
             if mine.len() >= 5 {
                 return Err(bad("A key has at most five aliases").with_code("KEY_ALIAS_QUOTA_ERR"));
