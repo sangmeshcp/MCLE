@@ -63,6 +63,7 @@ struct Gateway<'a> {
     account: String,
     project: String,
     region: String,
+    depth: u8,
 }
 
 impl Gateway<'_> {
@@ -82,6 +83,7 @@ impl Gateway<'_> {
                 path: self.record.id.clone(),
             },
             timeout,
+            depth: self.depth,
         }
     }
 }
@@ -143,6 +145,7 @@ impl ApiGateway {
                 .into(),
             project: name.get(1).copied().unwrap_or_default().into(),
             region: name.get(3).copied().unwrap_or_default().into(),
+            depth: outbound::next_depth(input),
         };
         let claims = match self.authorize(ctx, &gw, &op.security, input).await {
             Ok(claims) => claims,

@@ -8,7 +8,8 @@ use hyper_util::client::legacy::Client;
 use hyper_util::rt::TokioExecutor;
 use mcle_sdk::invoke::{CallTarget, InternalCall};
 use mcle_sdk::{
-    Body, CloudError, CloudId, Host, OpOutput, Principal, ResourceId, SandboxId, Scope,
+    Body, CloudError, CloudId, Host, OpInput, OpOutput, Principal, ResourceId, SandboxId, Scope,
+    DEPTH_HEADER,
 };
 use serde_json::{json, Value};
 use std::time::Duration;
@@ -27,6 +28,17 @@ pub struct Outbound {
     pub region: String,
     pub origin: ResourceId,
     pub timeout: Duration,
+    /// From [`next_depth`], so that a target calling itself is stopped.
+    pub depth: u8,
+}
+
+/// The depth of a call made while serving `input`.
+pub fn next_depth(input: &OpInput) -> u8 {
+    input
+        .header(DEPTH_HEADER)
+        .and_then(|d| d.parse::<u8>().ok())
+        .unwrap_or(0)
+        .saturating_add(1)
 }
 
 /// The authority and path of an absolute http(s) URL.
@@ -69,6 +81,8 @@ pub async fn send(
     let mut query = mcle_sdk::util::parse_query(inline);
     query.append(&mut o.query);
     let path = if path.is_empty() { "/" } else { path };
+    o.headers
+        .retain(|(k, _)| !k.eq_ignore_ascii_case(DEPTH_HEADER));
     let name = authority.split(':').next().unwrap_or(authority);
     let function = if name.ends_with(".a.run.app") || name.ends_with(".cloudfunctions.net") {
         Some("cloudfunctions")
@@ -140,7 +154,7 @@ pub async fn send(
         body: serde_json::from_slice(&o.body).unwrap_or(Value::Null),
         raw: o.body,
         origin: o.origin,
-        depth: 1,
+        depth: o.depth,
     };
     let invoker = host.invoker()?;
     tokio::time::timeout(o.timeout, invoker.call(call))

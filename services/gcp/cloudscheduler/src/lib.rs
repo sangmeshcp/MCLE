@@ -63,6 +63,7 @@ impl CloudScheduler {
         ctx: &RequestContext,
         name: &str,
         job: &mut Value,
+        depth: u8,
     ) -> Result<(), CloudError> {
         let now = ts(self.host.clock.now());
         let status = if job["pubsubTarget"].is_object() {
@@ -83,7 +84,7 @@ impl CloudScheduler {
             );
             json!({})
         } else if job["httpTarget"].is_object() {
-            let code = match self.call(ctx, name, job).await {
+            let code = match self.call(ctx, name, job, depth).await {
                 Ok(out) => out.status,
                 Err(e) => e.http_status,
             };
@@ -107,6 +108,7 @@ impl CloudScheduler {
         ctx: &RequestContext,
         name: &str,
         job: &Value,
+        depth: u8,
     ) -> Result<OpOutput, CloudError> {
         let target = &job["httpTarget"];
         let url = target["uri"].as_str().unwrap_or_default().to_string();
@@ -161,6 +163,7 @@ impl CloudScheduler {
                     path: name.to_string(),
                 },
                 timeout: Duration::from_secs(30),
+                depth,
             },
         )
         .await
@@ -219,7 +222,7 @@ impl ServiceFacade for CloudScheduler {
                 .ok_or_else(|| CloudError::internal("get op"))?;
             let ty = get.crud.map(|c| c.resource).unwrap_or_default();
             let engine = self.generic.engine();
-            let rec = engine.get(&ctx.sandbox, ty, &name).ok_or_else(|| {
+            let mut rec = engine.get(&ctx.sandbox, ty, &name).ok_or_else(|| {
                 CloudError::new(
                     ErrorKind::NotFound,
                     format!("Resource '{name}' was not found"),
@@ -228,7 +231,16 @@ impl ServiceFacade for CloudScheduler {
             })?;
             let mut body = rec.body.clone();
             if action == "run" {
-                self.attempt(ctx, &name, &mut body).await?;
+                self.attempt(ctx, &name, &mut body, outbound::next_depth(&input))
+                    .await?;
+                // The target may have changed the job, or deleted it.
+                let Some(now) = engine.get(&ctx.sandbox, ty, &name) else {
+                    return self.generic.serve(ctx, get, input).await;
+                };
+                let ran = std::mem::replace(&mut body, now.body.clone());
+                body["lastAttemptTime"] = ran["lastAttemptTime"].clone();
+                body["status"] = ran["status"].clone();
+                rec = now;
             }
             match action {
                 "pause" => body["state"] = json!("PAUSED"),

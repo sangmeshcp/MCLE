@@ -109,3 +109,14 @@ def test_run_delivers_to_the_target(mcle, jobs):
             break
         time.sleep(0.05)
     assert base64.b64decode(got["receivedMessages"][0]["message"]["data"]) == b"hello"
+
+
+def test_a_job_that_runs_itself_is_stopped(jobs):
+    parent = f"projects/p{uuid.uuid4().hex[:8]}/locations/us-central1"
+    name = f"{parent}/jobs/loop"
+    jobs.create(parent=parent, body={"name": name, "schedule": "* * * * *", "httpTarget": {
+        "uri": f"https://cloudscheduler.googleapis.com/v1/{name}:run",
+        "headers": {"x-mcle-depth": "0"}, "body": base64.b64encode(b"{}").decode()}}).execute()
+    began = time.time()
+    assert jobs.run(name=name, body={}).execute()["lastAttemptTime"]
+    assert time.time() - began < 10
