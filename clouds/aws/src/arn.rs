@@ -149,6 +149,10 @@ fn one(service: &str, account: &str, region: &str, named: &str) -> String {
             regional(name.to_string())
         }
         "events" => regional(format!("rule/{name}")),
+        // Dashboards are global.
+        "cloudwatch" if name.starts_with("dashboard/") => {
+            format!("arn:aws:cloudwatch::{account}:{name}")
+        }
         "kms" if name.starts_with("alias/") => regional(name.to_string()),
         "kms" => regional(format!("key/{name}")),
         // `{Scope}/webacl/{name}/{id}` with `Scope` as the API spells it.

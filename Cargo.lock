@@ -2742,6 +2742,7 @@ dependencies = [
  "mcle-engine-secrets",
  "mcle-sdk",
  "mcle-testkit",
+ "ring",
  "serde",
  "serde_json",
  "time",

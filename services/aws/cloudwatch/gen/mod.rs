@@ -79,6 +79,12 @@ pub mod op {
 }
 
 const PERMISSIONS_0: &[Permission] = &[Permission {
+    action: IamAction("cloudwatch:DeleteDashboards"),
+    resource: "dashboard/{DashboardNames[]}",
+    check: Check::Always,
+    context: &[],
+}];
+const PERMISSIONS_1: &[Permission] = &[Permission {
     action: IamAction("cloudwatch:PutMetricData"),
     resource: "",
     check: Check::Always,
@@ -147,15 +153,15 @@ pub static OPS: [OpMeta; 59] = [
     },
     OpMeta {
         name: "DeleteDashboards",
-        iam_action: IamAction("monitoring:DeleteDashboards"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        iam_action: IamAction("cloudwatch:DeleteDashboards"),
+        resource: ResourceExtractor::Template("dashboard/*"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
-        permissions: &[],
+        permissions: PERMISSIONS_0,
     },
     OpMeta {
         name: "DeleteInsightRules",
@@ -354,9 +360,9 @@ pub static OPS: [OpMeta; 59] = [
     },
     OpMeta {
         name: "GetDashboard",
-        iam_action: IamAction("monitoring:GetDashboard"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        iam_action: IamAction("cloudwatch:GetDashboard"),
+        resource: ResourceExtractor::Template("dashboard/{DashboardName}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -486,9 +492,9 @@ pub static OPS: [OpMeta; 59] = [
     },
     OpMeta {
         name: "ListDashboards",
-        iam_action: IamAction("monitoring:ListDashboards"),
+        iam_action: IamAction("cloudwatch:ListDashboards"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -597,9 +603,9 @@ pub static OPS: [OpMeta; 59] = [
     },
     OpMeta {
         name: "PutDashboard",
-        iam_action: IamAction("monitoring:PutDashboard"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        iam_action: IamAction("cloudwatch:PutDashboard"),
+        resource: ResourceExtractor::Template("dashboard/{DashboardName}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -668,7 +674,7 @@ pub static OPS: [OpMeta; 59] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
-        permissions: PERMISSIONS_0,
+        permissions: PERMISSIONS_1,
     },
     OpMeta {
         name: "PutMetricDataQueryDefinition",

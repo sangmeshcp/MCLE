@@ -121,6 +121,28 @@ pub struct CompositeAlarm {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DashboardEntry {
+    #[serde(rename = "DashboardArn", skip_serializing_if = "Option::is_none")]
+    pub dashboard_arn: Option<String>,
+    #[serde(rename = "DashboardName", skip_serializing_if = "Option::is_none")]
+    pub dashboard_name: Option<String>,
+    #[serde(rename = "LastModified", skip_serializing_if = "Option::is_none")]
+    pub last_modified: Option<serde_json::Value>,
+    #[serde(rename = "Size", skip_serializing_if = "Option::is_none")]
+    pub size: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DashboardValidationMessage {
+    #[serde(rename = "DataPath", skip_serializing_if = "Option::is_none")]
+    pub data_path: Option<String>,
+    #[serde(rename = "Message", skip_serializing_if = "Option::is_none")]
+    pub message: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Datapoint {
     #[serde(rename = "Average", skip_serializing_if = "Option::is_none")]
     pub average: Option<f64>,
@@ -146,6 +168,17 @@ pub struct DeleteAlarmsInput {
     #[serde(rename = "AlarmNames", skip_serializing_if = "Option::is_none")]
     pub alarm_names: Option<Vec<String>>,
 }
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteDashboardsInput {
+    #[serde(rename = "DashboardNames", skip_serializing_if = "Option::is_none")]
+    pub dashboard_names: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteDashboardsOutput {}
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -296,6 +329,24 @@ pub struct EntityMetricData {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct GetDashboardInput {
+    #[serde(rename = "DashboardName", skip_serializing_if = "Option::is_none")]
+    pub dashboard_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetDashboardOutput {
+    #[serde(rename = "DashboardArn", skip_serializing_if = "Option::is_none")]
+    pub dashboard_arn: Option<String>,
+    #[serde(rename = "DashboardBody", skip_serializing_if = "Option::is_none")]
+    pub dashboard_body: Option<String>,
+    #[serde(rename = "DashboardName", skip_serializing_if = "Option::is_none")]
+    pub dashboard_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct GetMetricDataInput {
     #[serde(rename = "EndTime", skip_serializing_if = "Option::is_none")]
     pub end_time: Option<serde_json::Value>,
@@ -361,6 +412,27 @@ pub struct GetMetricStatisticsOutput {
 pub struct LabelOptions {
     #[serde(rename = "Timezone", skip_serializing_if = "Option::is_none")]
     pub timezone: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListDashboardsInput {
+    #[serde(
+        rename = "DashboardNamePrefix",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub dashboard_name_prefix: Option<String>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListDashboardsOutput {
+    #[serde(rename = "DashboardEntries", skip_serializing_if = "Option::is_none")]
+    pub dashboard_entries: Option<Vec<DashboardEntry>>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -677,6 +749,27 @@ pub struct MetricStat {
     pub stat: Option<String>,
     #[serde(rename = "Unit", skip_serializing_if = "Option::is_none")]
     pub unit: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PutDashboardInput {
+    #[serde(rename = "DashboardBody", skip_serializing_if = "Option::is_none")]
+    pub dashboard_body: Option<String>,
+    #[serde(rename = "DashboardName", skip_serializing_if = "Option::is_none")]
+    pub dashboard_name: Option<String>,
+    #[serde(rename = "Tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<Tag>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PutDashboardOutput {
+    #[serde(
+        rename = "DashboardValidationMessages",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub dashboard_validation_messages: Option<Vec<DashboardValidationMessage>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

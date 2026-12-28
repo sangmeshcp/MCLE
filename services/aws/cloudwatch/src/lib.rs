@@ -4,6 +4,7 @@
 pub mod gen;
 
 mod alarms;
+mod dashboards;
 mod metrics;
 
 use mcle_cloud_aws::shaper::filter_list;
@@ -72,6 +73,7 @@ const FLOATS: &[&str] = &[
 const TIMES: &[&str] = &[
     "Timestamp",
     "Timestamps",
+    "LastModified",
     "StateUpdatedTimestamp",
     "StateTransitionedTimestamp",
     "AlarmConfigurationUpdatedTimestamp",
@@ -152,6 +154,9 @@ impl ServiceFacade for CloudWatch {
             "PutMetricData" | "GetMetricStatistics" | "GetMetricData" | "ListMetrics" => {
                 self.metrics(ctx, meta.name, b).map(|v| respond(ctx, v))
             }
+            "PutDashboard" | "GetDashboard" | "ListDashboards" | "DeleteDashboards" => self
+                .dashboard_op(ctx, meta.name, b)
+                .map(|v| respond(ctx, v)),
             "DescribeAlarmHistory" => self.alarm_history(ctx, b).map(|v| respond(ctx, v)),
             "SetAlarmState"
             | "EnableAlarmActions"
