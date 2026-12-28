@@ -2661,8 +2661,8 @@ pub trait Api: Send + Sync {
     async fn describe_instance_status(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeInstanceStatusRequest>,
+    ) -> Result<DescribeInstanceStatusResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_instance_topology(
@@ -2675,8 +2675,8 @@ pub trait Api: Send + Sync {
     async fn describe_instance_type_offerings(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeInstanceTypeOfferingsRequest>,
+    ) -> Result<DescribeInstanceTypeOfferingsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_instance_types(
@@ -4985,7 +4985,7 @@ pub trait Api: Send + Sync {
     async fn modify_instance_attribute(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<ModifyInstanceAttributeRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -5601,7 +5601,7 @@ pub trait Api: Send + Sync {
     async fn reboot_instances(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<RebootInstancesRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -5965,8 +5965,8 @@ pub trait Api: Send + Sync {
     async fn start_instances(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<StartInstancesRequest>,
+    ) -> Result<StartInstancesResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn start_network_insights_access_scope_analysis(
@@ -5993,8 +5993,8 @@ pub trait Api: Send + Sync {
     async fn stop_instances(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<StopInstancesRequest>,
+    ) -> Result<StopInstancesResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn terminate_client_vpn_connections(
@@ -8832,7 +8832,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_INSTANCE_STATUS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeInstanceStatusRequest = decode(&input.body)?;
             encode(
                 api.describe_instance_status(ctx, Request { body, raw: input })
                     .await?,
@@ -8846,7 +8846,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_INSTANCE_TYPE_OFFERINGS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeInstanceTypeOfferingsRequest = decode(&input.body)?;
             encode(
                 api.describe_instance_type_offerings(ctx, Request { body, raw: input })
                     .await?,
@@ -11240,7 +11240,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::MODIFY_INSTANCE_ATTRIBUTE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ModifyInstanceAttributeRequest = decode(&input.body)?;
             encode(
                 api.modify_instance_attribute(ctx, Request { body, raw: input })
                     .await?,
@@ -11871,7 +11871,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::REBOOT_INSTANCES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RebootInstancesRequest = decode(&input.body)?;
             encode(
                 api.reboot_instances(ctx, Request { body, raw: input })
                     .await?,
@@ -12247,7 +12247,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::START_INSTANCES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: StartInstancesRequest = decode(&input.body)?;
             encode(
                 api.start_instances(ctx, Request { body, raw: input })
                     .await?,
@@ -12278,7 +12278,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::STOP_INSTANCES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: StopInstancesRequest = decode(&input.body)?;
             encode(
                 api.stop_instances(ctx, Request { body, raw: input })
                     .await?,

@@ -258,7 +258,7 @@ generate = "OwnerId={account}"
 
 [crud.resources.instance]
 display = "EC2"
-xml_ops = "RunInstances,DescribeInstances,TerminateInstances,DescribeInstanceAttribute,DescribeInstanceCreditSpecifications,DescribeInstanceTypes,DescribeAvailabilityZones"
+xml_ops = "RunInstances,DescribeInstances,TerminateInstances,DescribeInstanceAttribute,DescribeInstanceCreditSpecifications,DescribeInstanceTypes,DescribeAvailabilityZones,StartInstances,StopInstances,RebootInstances,DescribeInstanceStatus,ModifyInstanceAttribute,DescribeInstanceTypeOfferings"
 id_template = "i-{rand17}"
 id_output = "InstanceId"
 id_field = "InstanceId"
@@ -858,5 +858,44 @@ level = "L2"
 
 [ops.DisableImageDeprecation]
 resource = "template:image/{ImageId}"
+custom = true
+level = "L2"
+
+[ops.StartInstances]
+resource = "template:instance/*"
+custom = true
+level = "L2"
+permissions = [
+  { action = "ec2:StartInstances", resource = "arn:aws:ec2:{region}:{account}:instance/{InstanceId[]}" },
+]
+
+[ops.StopInstances]
+resource = "template:instance/*"
+custom = true
+level = "L2"
+permissions = [
+  { action = "ec2:StopInstances", resource = "arn:aws:ec2:{region}:{account}:instance/{InstanceId[]}" },
+]
+
+[ops.RebootInstances]
+resource = "template:instance/*"
+custom = true
+level = "L2"
+permissions = [
+  { action = "ec2:RebootInstances", resource = "arn:aws:ec2:{region}:{account}:instance/{InstanceId[]}" },
+]
+
+[ops.ModifyInstanceAttribute]
+resource = "template:instance/{InstanceId}"
+custom = true
+level = "L2"
+
+[ops.DescribeInstanceStatus]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.DescribeInstanceTypeOfferings]
+resource = "scope"
 custom = true
 level = "L2"

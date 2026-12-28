@@ -4,6 +4,7 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 mod images;
+mod instances;
 mod launch_template;
 mod transit_gateway;
 mod volumes;
@@ -638,6 +639,17 @@ impl Ec2 {
         if op.contains("LaunchTemplate") {
             return self.launch_template(ctx, op, input);
         }
+        if matches!(
+            op,
+            "StartInstances"
+                | "StopInstances"
+                | "RebootInstances"
+                | "DescribeInstanceStatus"
+                | "ModifyInstanceAttribute"
+                | "DescribeInstanceTypeOfferings"
+        ) {
+            return self.instance(ctx, op, input);
+        }
         if op.contains("Image") {
             return self.image(ctx, op, input);
         }
@@ -852,6 +864,10 @@ impl Ec2 {
                         "PrivateDnsNameOptions": {"HostnameType": "ip-name", "EnableResourceNameDnsARecord": false, "EnableResourceNameDnsAAAARecord": false},
                         "BootMode": "uefi-preferred", "CurrentInstanceBootMode": "legacy-bios", "PlatformDetails": of_image("PlatformDetails", "Linux/UNIX"), "UsageOperation": of_image("UsageOperation", "RunInstances"),
                         "Tags": tags, "_reservation": reservation,
+                        "_userData": b.get("UserData").cloned().unwrap_or(Value::Null),
+                        "_disableApiTermination": b["DisableApiTermination"] == true || b["DisableApiTermination"] == "true",
+                        "_disableApiStop": b["DisableApiStop"] == true || b["DisableApiStop"] == "true",
+                        "_instanceInitiatedShutdownBehavior": b.get("InstanceInitiatedShutdownBehavior").cloned().unwrap_or(json!("stop")),
                     });
                     self.create(ctx, "instance", &id, inst.clone())?;
                     for (vol, d) in &volumes {
@@ -912,6 +928,7 @@ impl Ec2 {
                 let mut out = Vec::new();
                 for id in strings(b.get("InstanceId")) {
                     let rec = self.need(ctx, "instance", &id)?;
+                    instances::protected(&rec.body, "disableApiTermination", &id)?;
                     let previous = rec.body["State"].clone();
                     let mut body = rec.body.clone();
                     body["State"] = json!({"Code": 48, "Name": "terminated"});
@@ -967,12 +984,18 @@ impl Ec2 {
                 );
                 let value = match attr {
                     "disableApiTermination" | "disableApiStop" => {
-                        json!({"Value": rec.body.get(&key).and_then(|v| v["Value"].as_bool()).unwrap_or(false)})
+                        json!({"Value": rec.body[format!("_{attr}")] == true})
                     }
-                    "instanceInitiatedShutdownBehavior" => json!({"Value": "stop"}),
+                    "instanceInitiatedShutdownBehavior" => {
+                        json!({"Value": rec.body["_instanceInitiatedShutdownBehavior"].as_str().unwrap_or("stop")})
+                    }
+                    "ebsOptimized" => json!({"Value": rec.body["EbsOptimized"]}),
                     "sourceDestCheck" => json!({"Value": rec.body["SourceDestCheck"]}),
                     "instanceType" => json!({"Value": rec.body["InstanceType"]}),
-                    "userData" => json!({}),
+                    "userData" => match rec.body["_userData"].as_str() {
+                        Some(data) => json!({ "Value": data }),
+                        None => json!({}),
+                    },
                     "groupSet" => {
                         return Ok(self.render(
                             ctx,
