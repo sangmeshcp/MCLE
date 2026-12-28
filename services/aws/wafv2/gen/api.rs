@@ -295,8 +295,8 @@ pub trait Api: Send + Sync {
     async fn list_available_managed_rule_groups(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListAvailableManagedRuleGroupsRequest>,
+    ) -> Result<ListAvailableManagedRuleGroupsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_event_actors(
@@ -330,8 +330,8 @@ pub trait Api: Send + Sync {
     async fn list_logging_configurations(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListLoggingConfigurationsRequest>,
+    ) -> Result<ListLoggingConfigurationsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_managed_rule_sets(
@@ -358,8 +358,8 @@ pub trait Api: Send + Sync {
     async fn list_resources_for_web_acl(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListResourcesForWebACLRequest>,
+    ) -> Result<ListResourcesForWebACLResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_rule_groups(
@@ -747,7 +747,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_AVAILABLE_MANAGED_RULE_GROUPS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListAvailableManagedRuleGroupsRequest = decode(&input.body)?;
             encode(
                 api.list_available_managed_rule_groups(ctx, Request { body, raw: input })
                     .await?,
@@ -776,7 +776,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.list_ip_sets(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_LOGGING_CONFIGURATIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListLoggingConfigurationsRequest = decode(&input.body)?;
             encode(
                 api.list_logging_configurations(ctx, Request { body, raw: input })
                     .await?,
@@ -804,7 +804,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_RESOURCES_FOR_WEB_ACL => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListResourcesForWebACLRequest = decode(&input.body)?;
             encode(
                 api.list_resources_for_web_acl(ctx, Request { body, raw: input })
                     .await?,

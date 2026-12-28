@@ -113,7 +113,29 @@ pub(crate) const RESPONSE_HEADERS_POLICY: Kind = Kind {
     summary: "ResponseHeadersPolicySummary",
     plural: "ResponseHeadersPolicies",
 };
-const KINDS: [Kind; 6] = [
+const PUBLIC_KEY: Kind = Kind {
+    ty: "public-key",
+    noun: "PublicKey",
+    config: "PublicKeyConfig",
+    not_found: "NoSuchPublicKey",
+    duplicate: Some("PublicKeyAlreadyExists"),
+    list_root: "PublicKeyList",
+    summary: "PublicKeySummary",
+    plural: "PublicKeys",
+};
+const KEY_GROUP: Kind = Kind {
+    ty: "key-group",
+    noun: "KeyGroup",
+    config: "KeyGroupConfig",
+    not_found: "NoSuchResource",
+    duplicate: Some("KeyGroupAlreadyExists"),
+    list_root: "KeyGroupList",
+    summary: "KeyGroupSummary",
+    plural: "KeyGroups",
+};
+const KINDS: [Kind; 8] = [
+    PUBLIC_KEY,
+    KEY_GROUP,
     DISTRIBUTION,
     OAI,
     OAC,
@@ -333,6 +355,9 @@ impl CloudFront {
                 );
             }
             "OriginAccessControl" => {}
+            "PublicKey" => {
+                e.insert("CreatedTime".into(), body["LastModifiedTime"].clone());
+            }
             _ => {
                 e.insert("LastModifiedTime".into(), body["LastModifiedTime"].clone());
             }
@@ -391,12 +416,28 @@ impl CloudFront {
             {
                 let code = match kind.noun {
                     "Distribution" => "DistributionAlreadyExists",
+                    "PublicKey" => "PublicKeyAlreadyExists",
                     _ => "CloudFrontOriginAccessIdentityAlreadyExists",
                 };
                 return Err(err(409, code, "The caller reference you attempted to create the resource with is associated with another resource."));
             }
         }
+        if kind.noun == "PublicKey"
+            && !str_of(&config, "EncodedKey").contains("-----BEGIN PUBLIC KEY-----")
+        {
+            return Err(err(
+                400,
+                "InvalidArgument",
+                "EncodedKey is not a PEM public key.",
+            ));
+        }
+        if kind.noun == "KeyGroup" {
+            for k in items_of_group(&config) {
+                self.record(ctx, PUBLIC_KEY, k.as_str().unwrap_or_default())?;
+            }
+        }
         let id = match kind.noun {
+            "PublicKey" => self.short_id("K"),
             "Distribution" | "CloudFrontOriginAccessIdentity" | "OriginAccessControl" => {
                 self.short_id("E")
             }
@@ -558,6 +599,15 @@ impl CloudFront {
             "ResponseHeadersPolicy" => "ResponseHeadersPolicyInUse",
             "OriginAccessControl" => "OriginAccessControlInUse",
             "CloudFrontOriginAccessIdentity" => "CloudFrontOriginAccessIdentityInUse",
+            "KeyGroup" => "ResourceInUse",
+            "PublicKey" => {
+                let used = self
+                    .engine
+                    .list(&ctx.sandbox, KEY_GROUP.ty, &account(ctx))
+                    .iter()
+                    .any(|g| items_of_group(&g.body["Config"]).iter().any(|k| k == id));
+                return Some(("PublicKeyInUse", used));
+            }
             _ => return None,
         };
         let used = self
@@ -634,6 +684,14 @@ impl CloudFront {
                 "CloudFrontOriginAccessIdentity" => json!({
                     "Id": b["Id"], "S3CanonicalUserId": b["S3CanonicalUserId"], "Comment": c["Comment"],
                 }),
+                "PublicKey" => {
+                    let mut s = c.as_object().cloned().unwrap_or_default();
+                    s.remove("CallerReference");
+                    s.insert("Id".into(), b["Id"].clone());
+                    s.insert("CreatedTime".into(), b["LastModifiedTime"].clone());
+                    Value::Object(s)
+                }
+                "KeyGroup" => json!({ "KeyGroup": Self::entity(kind, b) }),
                 "OriginAccessControl" => {
                     let mut s = c.as_object().cloned().unwrap_or_default();
                     s.insert("Id".into(), b["Id"].clone());
@@ -1118,6 +1176,94 @@ impl CloudFront {
     }
 }
 
+/// The public key ids of a key group's config.
+fn items_of_group(config: &Value) -> Vec<Value> {
+    match config["Items"].get("PublicKey") {
+        Some(Value::Array(a)) => a.clone(),
+        Some(v @ Value::String(_)) => vec![v.clone()],
+        _ => vec![],
+    }
+}
+
+impl CloudFront {
+    fn monitoring(
+        &self,
+        ctx: &RequestContext,
+        name: &str,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        const TY: &str = "monitoring-subscription";
+        let id = input.param("DistributionId").unwrap_or_default();
+        self.record(ctx, DISTRIBUTION, id)?;
+        let key = Self::key(ctx, TY, id);
+        let existing = self.engine.get(&ctx.sandbox, TY, &key);
+        let missing = || {
+            err(
+                404,
+                "NoSuchMonitoringSubscription",
+                "A monitoring subscription does not exist for the specified distribution.",
+            )
+        };
+        match name {
+            "CreateMonitoringSubscription" => {
+                let body = input.body["MonitoringSubscription"].clone();
+                if existing.is_some() {
+                    return Err(err(
+                        409,
+                        "MonitoringSubscriptionAlreadyExists",
+                        "A monitoring subscription already exists for the specified distribution.",
+                    ));
+                }
+                let t = CrudTarget {
+                    id: key,
+                    name: id.to_string(),
+                    parent: account(ctx),
+                };
+                self.engine.create(&ctx.sandbox, TY, &t, body.clone())?;
+                Ok(document(200, "MonitoringSubscription", &body))
+            }
+            "GetMonitoringSubscription" => {
+                let found = existing.ok_or_else(missing)?;
+                Ok(document(200, "MonitoringSubscription", &found.body))
+            }
+            _ => {
+                existing.ok_or_else(missing)?;
+                self.engine.delete(&ctx.sandbox, TY, &key);
+                Ok(OpOutput::empty(200))
+            }
+        }
+    }
+
+    fn distributions_by(
+        &self,
+        ctx: &RequestContext,
+        name: &str,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let param = |k: &str| input.param(k).unwrap_or_default().to_string();
+        let wanted = match name {
+            "ListDistributionsByCachePolicyId" => param("CachePolicyId"),
+            "ListDistributionsByOriginRequestPolicyId" => param("OriginRequestPolicyId"),
+            "ListDistributionsByResponseHeadersPolicyId" => param("ResponseHeadersPolicyId"),
+            "ListDistributionsByKeyGroup" => param("KeyGroupId"),
+            _ => return Err(CloudError::not_implemented("cloudfront", name)),
+        };
+        let quoted = format!("\"{wanted}\"");
+        let found: Vec<Value> = self
+            .engine
+            .list(&ctx.sandbox, DISTRIBUTION.ty, &account(ctx))
+            .into_iter()
+            .filter(|d| d.body["Config"].to_string().contains(&quoted))
+            .map(|d| d.body["Id"].clone())
+            .collect();
+        let mut list = quantity_list("DistributionId", found);
+        list["Marker"] = json!("");
+        list["MaxItems"] = json!(100);
+        list["IsTruncated"] = json!(false);
+        Ok(document(200, "DistributionIdList", &list))
+    }
+}
+
 #[async_trait::async_trait]
 impl ServiceFacade for CloudFront {
     fn manifest(&self) -> &'static ServiceManifest {
@@ -1156,6 +1302,12 @@ impl ServiceFacade for CloudFront {
             | "DeleteKeyValueStore"
             | "ListKeyValueStores" => return self.key_value_stores(ctx, name, &input),
             "CreateDistributionWithTags" => return self.create(ctx, DISTRIBUTION, &input),
+            "CreateMonitoringSubscription"
+            | "GetMonitoringSubscription"
+            | "DeleteMonitoringSubscription" => return self.monitoring(ctx, name, &input),
+            n if n.starts_with("ListDistributionsBy") => {
+                return self.distributions_by(ctx, n, &input)
+            }
             _ => {}
         }
         let id = input.param("Id").unwrap_or_default().to_string();

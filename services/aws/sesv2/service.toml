@@ -12,7 +12,7 @@ known_gaps = [
   "Templates support `{{name}}` and dotted paths only; block helpers and partials are rejected",
   "Delivery events reach SNS and EventBridge without an IAM check on that hop",
   "The IAM resource of a send is the sender address as the request gives it, so a policy on a domain identity or an address with a display name does not match",
-  "`SendBulkEmail`, contact lists, dedicated IP pools, open and click tracking and DKIM signing options are not implemented",
+  "Contact list filters, open and click tracking, bring-your-own DKIM and configuration set options other than sending are not implemented",
 ]
 
 [service.api]
@@ -180,3 +180,111 @@ iam_action = "ses:ListConfigurationSets"
 [ops.ListConfigurationSetsGet]
 custom = true
 level = "L2"
+
+[ops.PutEmailIdentityConfigurationSetAttributes]
+custom = true
+level = "L2"
+resource = "template:arn:aws:ses:{region}:{account}:identity/{EmailIdentity}"
+
+[ops.PutEmailIdentityDkimAttributes]
+custom = true
+level = "L2"
+resource = "template:arn:aws:ses:{region}:{account}:identity/{EmailIdentity}"
+
+[ops.PutEmailIdentityFeedbackAttributes]
+custom = true
+level = "L2"
+resource = "template:arn:aws:ses:{region}:{account}:identity/{EmailIdentity}"
+
+[ops.PutEmailIdentityDkimSigningAttributes]
+custom = true
+level = "L2"
+resource = "template:arn:aws:ses:{region}:{account}:identity/{EmailIdentity}"
+
+[ops.PutEmailIdentityMailFromAttributes]
+custom = true
+level = "L2"
+resource = "template:arn:aws:ses:{region}:{account}:identity/{EmailIdentity}"
+
+[ops.PutConfigurationSetSendingOptions]
+custom = true
+level = "L2"
+resource = "template:arn:aws:ses:{region}:{account}:configuration-set/{ConfigurationSetName}"
+
+[ops.CreateContactList]
+custom = true
+level = "L2"
+resource = "template:arn:aws:ses:{region}:{account}:contact-list/{ContactListName}"
+
+[ops.GetContactList]
+custom = true
+level = "L2"
+resource = "template:arn:aws:ses:{region}:{account}:contact-list/{ContactListName}"
+
+[ops.UpdateContactList]
+custom = true
+level = "L2"
+resource = "template:arn:aws:ses:{region}:{account}:contact-list/{ContactListName}"
+
+[ops.DeleteContactList]
+custom = true
+level = "L2"
+resource = "template:arn:aws:ses:{region}:{account}:contact-list/{ContactListName}"
+
+[ops.CreateContact]
+custom = true
+level = "L2"
+resource = "template:arn:aws:ses:{region}:{account}:contact-list/{ContactListName}"
+
+[ops.GetContact]
+custom = true
+level = "L2"
+resource = "template:arn:aws:ses:{region}:{account}:contact-list/{ContactListName}"
+
+[ops.UpdateContact]
+custom = true
+level = "L2"
+resource = "template:arn:aws:ses:{region}:{account}:contact-list/{ContactListName}"
+
+[ops.DeleteContact]
+custom = true
+level = "L2"
+resource = "template:arn:aws:ses:{region}:{account}:contact-list/{ContactListName}"
+
+[ops.ListContacts]
+custom = true
+level = "L2"
+resource = "template:arn:aws:ses:{region}:{account}:contact-list/{ContactListName}"
+
+[ops.CreateDedicatedIpPool]
+custom = true
+level = "L2"
+resource = "template:arn:aws:ses:{region}:{account}:dedicated-ip-pool/{PoolName}"
+
+[ops.GetDedicatedIpPool]
+custom = true
+level = "L2"
+resource = "template:arn:aws:ses:{region}:{account}:dedicated-ip-pool/{PoolName}"
+
+[ops.DeleteDedicatedIpPool]
+custom = true
+level = "L2"
+resource = "template:arn:aws:ses:{region}:{account}:dedicated-ip-pool/{PoolName}"
+
+[ops.PutDedicatedIpPoolScalingAttributes]
+custom = true
+level = "L2"
+resource = "template:arn:aws:ses:{region}:{account}:dedicated-ip-pool/{PoolName}"
+
+[ops.ListContactLists]
+custom = true
+level = "L2"
+
+[ops.ListDedicatedIpPools]
+custom = true
+level = "L2"
+
+[ops.SendBulkEmail]
+custom = true
+level = "L2"
+plane = "data"

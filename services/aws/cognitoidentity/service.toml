@@ -7,8 +7,8 @@ engines = ["directory"]
 owners = ["@mcle/aws"]
 facade = "custom"
 known_gaps = [
-  "Only Cognito user pools work as login providers; social, OIDC, SAML and developer identities are rejected",
-  "Role mappings, custom role ARNs and the classic (`GetOpenIdToken`) flow are not implemented",
+  "Only Cognito user pools and developer identities work as login providers; social, OIDC and SAML tokens are rejected",
+  "Principal tags are stored and not put on sessions",
   "Guest credentials get the whole unauthenticated role: AWS's extra scope-down policy is not applied",
 ]
 
@@ -71,3 +71,73 @@ iam_action = "none:unauthenticated"
 custom = true
 level = "L2"
 iam_action = "none:unauthenticated"
+
+[ops.GetOpenIdTokenForDeveloperIdentity]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-identity:{region}:{account}:identitypool/{IdentityPoolId}"
+
+[ops.LookupDeveloperIdentity]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-identity:{region}:{account}:identitypool/{IdentityPoolId}"
+
+[ops.MergeDeveloperIdentities]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-identity:{region}:{account}:identitypool/{IdentityPoolId}"
+
+[ops.UnlinkDeveloperIdentity]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-identity:{region}:{account}:identitypool/{IdentityPoolId}"
+
+[ops.ListIdentities]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-identity:{region}:{account}:identitypool/{IdentityPoolId}"
+
+[ops.GetPrincipalTagAttributeMap]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-identity:{region}:{account}:identitypool/{IdentityPoolId}"
+
+[ops.SetPrincipalTagAttributeMap]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-identity:{region}:{account}:identitypool/{IdentityPoolId}"
+
+[ops.GetOpenIdToken]
+custom = true
+level = "L2"
+iam_action = "none:unauthenticated"
+
+[ops.UnlinkIdentity]
+custom = true
+level = "L2"
+iam_action = "none:unauthenticated"
+
+[ops.DescribeIdentity]
+custom = true
+level = "L2"
+resource = "template:*"
+
+[ops.DeleteIdentities]
+custom = true
+level = "L2"
+resource = "template:*"
+
+[ops.TagResource]
+custom = true
+level = "L2"
+resource = "body:ResourceArn"
+
+[ops.UntagResource]
+custom = true
+level = "L2"
+resource = "body:ResourceArn"
+
+[ops.ListTagsForResource]
+custom = true
+level = "L2"
+resource = "body:ResourceArn"

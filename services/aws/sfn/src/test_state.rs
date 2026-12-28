@@ -1,6 +1,7 @@
 //! `TestState`: one state, run once, with the parser and expressions executions use.
 
 use crate::expr::Asl;
+use crate::map::MapRuns;
 use crate::{asl, error, required, scope, tasks, StepFunctions};
 use mcle_engine_workflow::{
     Dialect, Env, ExecInfo, Handlers, Node, TaskCtx, TaskPoll, TaskRunner, Vars, WorkflowError,
@@ -307,8 +308,16 @@ impl StepFunctions {
             step: test.name.clone(),
             token: token.into(),
         };
+        if task["family"] == "map" {
+            return Err(WorkflowError::new(
+                "States.Runtime",
+                "MCLE: TestState needs a mock for a Map state",
+            ));
+        }
         let runner = tasks::Runner {
             host: self.host.clone(),
+            runs: MapRuns::new(&self.host),
+            engine: Default::default(),
         };
         match runner.start(&call, task, input).await {
             TaskPoll::Done(r) => r,

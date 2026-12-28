@@ -50,15 +50,15 @@ pub trait Api: Send + Sync {
     async fn create_extension(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateExtensionRequest>,
+    ) -> Result<Extension, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_extension_association(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateExtensionAssociationRequest>,
+    ) -> Result<ExtensionAssociation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_hosted_configuration_version(
@@ -106,14 +106,14 @@ pub trait Api: Send + Sync {
     async fn delete_extension(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteExtensionRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_extension_association(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteExtensionAssociationRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -190,15 +190,15 @@ pub trait Api: Send + Sync {
     async fn get_extension(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetExtensionRequest>,
+    ) -> Result<Extension, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_extension_association(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetExtensionAssociationRequest>,
+    ) -> Result<ExtensionAssociation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_hosted_configuration_version(
@@ -267,15 +267,15 @@ pub trait Api: Send + Sync {
     async fn list_extension_associations(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListExtensionAssociationsRequest>,
+    ) -> Result<ExtensionAssociations, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_extensions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListExtensionsRequest>,
+    ) -> Result<Extensions, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_hosted_configuration_versions(
@@ -386,15 +386,15 @@ pub trait Api: Send + Sync {
     async fn update_extension(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateExtensionRequest>,
+    ) -> Result<Extension, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_extension_association(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateExtensionAssociationRequest>,
+    ) -> Result<ExtensionAssociation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn validate_configuration(
@@ -464,14 +464,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_EXTENSION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateExtensionRequest = decode(&input.body)?;
             encode(
                 api.create_extension(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::CREATE_EXTENSION_ASSOCIATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateExtensionAssociationRequest = decode(&input.body)?;
             encode(
                 api.create_extension_association(ctx, Request { body, raw: input })
                     .await?,
@@ -520,14 +520,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_EXTENSION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteExtensionRequest = decode(&input.body)?;
             encode(
                 api.delete_extension(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_EXTENSION_ASSOCIATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteExtensionAssociationRequest = decode(&input.body)?;
             encode(
                 api.delete_extension_association(ctx, Request { body, raw: input })
                     .await?,
@@ -604,11 +604,11 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_EXTENSION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetExtensionRequest = decode(&input.body)?;
             encode(api.get_extension(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_EXTENSION_ASSOCIATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetExtensionAssociationRequest = decode(&input.body)?;
             encode(
                 api.get_extension_association(ctx, Request { body, raw: input })
                     .await?,
@@ -678,14 +678,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_EXTENSION_ASSOCIATIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListExtensionAssociationsRequest = decode(&input.body)?;
             encode(
                 api.list_extension_associations(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::LIST_EXTENSIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListExtensionsRequest = decode(&input.body)?;
             encode(
                 api.list_extensions(ctx, Request { body, raw: input })
                     .await?,
@@ -794,14 +794,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_EXTENSION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateExtensionRequest = decode(&input.body)?;
             encode(
                 api.update_extension(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::UPDATE_EXTENSION_ASSOCIATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateExtensionAssociationRequest = decode(&input.body)?;
             encode(
                 api.update_extension_association(ctx, Request { body, raw: input })
                     .await?,

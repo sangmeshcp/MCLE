@@ -3,6 +3,8 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod extra;
+
 use mcle_cloud_aws::shaper::filter_list;
 use mcle_cloud_aws::{query, xml};
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
@@ -209,6 +211,10 @@ impl Elbv2 {
         };
         let mut descriptions = Vec::new();
         for arn in arns {
+            if arn.contains(":truststore/") {
+                descriptions.push(self.trust_tags(ctx, op, &arn, input)?);
+                continue;
+            }
             let rec = self.by_arn(ctx, &arn).ok_or_else(|| {
                 CloudError::not_found(format!("{arn} not found")).with_code("LoadBalancerNotFound")
             })?;
@@ -280,8 +286,14 @@ impl ServiceFacade for Elbv2 {
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
+        if let Some(done) = self.extra(ctx, meta.name, &input).await {
+            return done;
+        }
         let Some(binding) = meta.crud else {
-            if meta.name.contains("Target") {
+            if matches!(
+                meta.name,
+                "RegisterTargets" | "DeregisterTargets" | "DescribeTargetHealth"
+            ) {
                 return self.targets(ctx, meta.name, &input);
             }
             return self.tags(ctx, meta.name, &input);

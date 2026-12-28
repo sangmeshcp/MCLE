@@ -431,6 +431,24 @@ pub struct CreateInvalidationResult {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct CreateKeyGroupRequest {
+    #[serde(rename = "KeyGroupConfig", skip_serializing_if = "Option::is_none")]
+    pub key_group_config: Option<Box<KeyGroupConfig>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateKeyGroupResult {
+    #[serde(rename = "ETag", skip_serializing_if = "Option::is_none")]
+    pub e_tag: Option<String>,
+    #[serde(rename = "KeyGroup", skip_serializing_if = "Option::is_none")]
+    pub key_group: Option<Box<KeyGroup>>,
+    #[serde(rename = "Location", skip_serializing_if = "Option::is_none")]
+    pub location: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct CreateKeyValueStoreRequest {
     #[serde(rename = "Comment", skip_serializing_if = "Option::is_none")]
     pub comment: Option<String>,
@@ -451,6 +469,28 @@ pub struct CreateKeyValueStoreResult {
     pub key_value_store: Option<Box<KeyValueStore>>,
     #[serde(rename = "Location", skip_serializing_if = "Option::is_none")]
     pub location: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateMonitoringSubscriptionRequest {
+    #[serde(rename = "DistributionId", skip_serializing_if = "Option::is_none")]
+    pub distribution_id: Option<String>,
+    #[serde(
+        rename = "MonitoringSubscription",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub monitoring_subscription: Option<Box<MonitoringSubscription>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateMonitoringSubscriptionResult {
+    #[serde(
+        rename = "MonitoringSubscription",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub monitoring_subscription: Option<Box<MonitoringSubscription>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -499,6 +539,24 @@ pub struct CreateOriginRequestPolicyResult {
         skip_serializing_if = "Option::is_none"
     )]
     pub origin_request_policy: Option<Box<OriginRequestPolicy>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreatePublicKeyRequest {
+    #[serde(rename = "PublicKeyConfig", skip_serializing_if = "Option::is_none")]
+    pub public_key_config: Option<Box<PublicKeyConfig>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreatePublicKeyResult {
+    #[serde(rename = "ETag", skip_serializing_if = "Option::is_none")]
+    pub e_tag: Option<String>,
+    #[serde(rename = "Location", skip_serializing_if = "Option::is_none")]
+    pub location: Option<String>,
+    #[serde(rename = "PublicKey", skip_serializing_if = "Option::is_none")]
+    pub public_key: Option<Box<PublicKey>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -687,12 +745,32 @@ pub struct DeleteFunctionRequest {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DeleteKeyGroupRequest {
+    #[serde(rename = "Id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "IfMatch", skip_serializing_if = "Option::is_none")]
+    pub if_match: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DeleteKeyValueStoreRequest {
     #[serde(rename = "IfMatch", skip_serializing_if = "Option::is_none")]
     pub if_match: Option<String>,
     #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
 }
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteMonitoringSubscriptionRequest {
+    #[serde(rename = "DistributionId", skip_serializing_if = "Option::is_none")]
+    pub distribution_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteMonitoringSubscriptionResult {}
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -706,6 +784,15 @@ pub struct DeleteOriginAccessControlRequest {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct DeleteOriginRequestPolicyRequest {
+    #[serde(rename = "Id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "IfMatch", skip_serializing_if = "Option::is_none")]
+    pub if_match: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeletePublicKeyRequest {
     #[serde(rename = "Id", skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
     #[serde(rename = "IfMatch", skip_serializing_if = "Option::is_none")]
@@ -863,6 +950,23 @@ pub struct DistributionConfigWithTags {
     pub distribution_config: Option<Box<DistributionConfig>>,
     #[serde(rename = "Tags", skip_serializing_if = "Option::is_none")]
     pub tags: Option<Box<Tags>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DistributionIdList {
+    #[serde(rename = "IsTruncated", skip_serializing_if = "Option::is_none")]
+    pub is_truncated: Option<bool>,
+    #[serde(rename = "Items", skip_serializing_if = "Option::is_none")]
+    pub items: Option<Vec<String>>,
+    #[serde(rename = "Marker", skip_serializing_if = "Option::is_none")]
+    pub marker: Option<String>,
+    #[serde(rename = "MaxItems", skip_serializing_if = "Option::is_none")]
+    pub max_items: Option<i64>,
+    #[serde(rename = "NextMarker", skip_serializing_if = "Option::is_none")]
+    pub next_marker: Option<String>,
+    #[serde(rename = "Quantity", skip_serializing_if = "Option::is_none")]
+    pub quantity: Option<i64>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1187,6 +1291,55 @@ pub struct GetInvalidationResult {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct GetKeyGroupConfigRequest {
+    #[serde(rename = "Id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetKeyGroupConfigResult {
+    #[serde(rename = "ETag", skip_serializing_if = "Option::is_none")]
+    pub e_tag: Option<String>,
+    #[serde(rename = "KeyGroupConfig", skip_serializing_if = "Option::is_none")]
+    pub key_group_config: Option<Box<KeyGroupConfig>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetKeyGroupRequest {
+    #[serde(rename = "Id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetKeyGroupResult {
+    #[serde(rename = "ETag", skip_serializing_if = "Option::is_none")]
+    pub e_tag: Option<String>,
+    #[serde(rename = "KeyGroup", skip_serializing_if = "Option::is_none")]
+    pub key_group: Option<Box<KeyGroup>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetMonitoringSubscriptionRequest {
+    #[serde(rename = "DistributionId", skip_serializing_if = "Option::is_none")]
+    pub distribution_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetMonitoringSubscriptionResult {
+    #[serde(
+        rename = "MonitoringSubscription",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub monitoring_subscription: Option<Box<MonitoringSubscription>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct GetOriginAccessControlConfigRequest {
     #[serde(rename = "Id", skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
@@ -1259,6 +1412,38 @@ pub struct GetOriginRequestPolicyResult {
         skip_serializing_if = "Option::is_none"
     )]
     pub origin_request_policy: Option<Box<OriginRequestPolicy>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetPublicKeyConfigRequest {
+    #[serde(rename = "Id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetPublicKeyConfigResult {
+    #[serde(rename = "ETag", skip_serializing_if = "Option::is_none")]
+    pub e_tag: Option<String>,
+    #[serde(rename = "PublicKeyConfig", skip_serializing_if = "Option::is_none")]
+    pub public_key_config: Option<Box<PublicKeyConfig>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetPublicKeyRequest {
+    #[serde(rename = "Id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetPublicKeyResult {
+    #[serde(rename = "ETag", skip_serializing_if = "Option::is_none")]
+    pub e_tag: Option<String>,
+    #[serde(rename = "PublicKey", skip_serializing_if = "Option::is_none")]
+    pub public_key: Option<Box<PublicKey>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1385,6 +1570,48 @@ pub struct KGKeyPairIds {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct KeyGroup {
+    #[serde(rename = "Id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "KeyGroupConfig", skip_serializing_if = "Option::is_none")]
+    pub key_group_config: Option<Box<KeyGroupConfig>>,
+    #[serde(rename = "LastModifiedTime", skip_serializing_if = "Option::is_none")]
+    pub last_modified_time: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct KeyGroupConfig {
+    #[serde(rename = "Comment", skip_serializing_if = "Option::is_none")]
+    pub comment: Option<String>,
+    #[serde(rename = "Items", skip_serializing_if = "Option::is_none")]
+    pub items: Option<Vec<String>>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct KeyGroupList {
+    #[serde(rename = "Items", skip_serializing_if = "Option::is_none")]
+    pub items: Option<Vec<KeyGroupSummary>>,
+    #[serde(rename = "MaxItems", skip_serializing_if = "Option::is_none")]
+    pub max_items: Option<i64>,
+    #[serde(rename = "NextMarker", skip_serializing_if = "Option::is_none")]
+    pub next_marker: Option<String>,
+    #[serde(rename = "Quantity", skip_serializing_if = "Option::is_none")]
+    pub quantity: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct KeyGroupSummary {
+    #[serde(rename = "KeyGroup", skip_serializing_if = "Option::is_none")]
+    pub key_group: Option<Box<KeyGroup>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct KeyPairIds {
     #[serde(rename = "Items", skip_serializing_if = "Option::is_none")]
     pub items: Option<Vec<String>>,
@@ -1497,6 +1724,84 @@ pub struct ListCloudFrontOriginAccessIdentitiesResult {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ListDistributionsByCachePolicyIdRequest {
+    #[serde(rename = "CachePolicyId", skip_serializing_if = "Option::is_none")]
+    pub cache_policy_id: Option<String>,
+    #[serde(rename = "Marker", skip_serializing_if = "Option::is_none")]
+    pub marker: Option<String>,
+    #[serde(rename = "MaxItems", skip_serializing_if = "Option::is_none")]
+    pub max_items: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListDistributionsByCachePolicyIdResult {
+    #[serde(rename = "DistributionIdList", skip_serializing_if = "Option::is_none")]
+    pub distribution_id_list: Option<Box<DistributionIdList>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListDistributionsByKeyGroupRequest {
+    #[serde(rename = "KeyGroupId", skip_serializing_if = "Option::is_none")]
+    pub key_group_id: Option<String>,
+    #[serde(rename = "Marker", skip_serializing_if = "Option::is_none")]
+    pub marker: Option<String>,
+    #[serde(rename = "MaxItems", skip_serializing_if = "Option::is_none")]
+    pub max_items: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListDistributionsByKeyGroupResult {
+    #[serde(rename = "DistributionIdList", skip_serializing_if = "Option::is_none")]
+    pub distribution_id_list: Option<Box<DistributionIdList>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListDistributionsByOriginRequestPolicyIdRequest {
+    #[serde(rename = "Marker", skip_serializing_if = "Option::is_none")]
+    pub marker: Option<String>,
+    #[serde(rename = "MaxItems", skip_serializing_if = "Option::is_none")]
+    pub max_items: Option<i64>,
+    #[serde(
+        rename = "OriginRequestPolicyId",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub origin_request_policy_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListDistributionsByOriginRequestPolicyIdResult {
+    #[serde(rename = "DistributionIdList", skip_serializing_if = "Option::is_none")]
+    pub distribution_id_list: Option<Box<DistributionIdList>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListDistributionsByResponseHeadersPolicyIdRequest {
+    #[serde(rename = "Marker", skip_serializing_if = "Option::is_none")]
+    pub marker: Option<String>,
+    #[serde(rename = "MaxItems", skip_serializing_if = "Option::is_none")]
+    pub max_items: Option<i64>,
+    #[serde(
+        rename = "ResponseHeadersPolicyId",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub response_headers_policy_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListDistributionsByResponseHeadersPolicyIdResult {
+    #[serde(rename = "DistributionIdList", skip_serializing_if = "Option::is_none")]
+    pub distribution_id_list: Option<Box<DistributionIdList>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ListDistributionsRequest {
     #[serde(rename = "Marker", skip_serializing_if = "Option::is_none")]
     pub marker: Option<String>,
@@ -1545,6 +1850,22 @@ pub struct ListInvalidationsRequest {
 pub struct ListInvalidationsResult {
     #[serde(rename = "InvalidationList", skip_serializing_if = "Option::is_none")]
     pub invalidation_list: Option<Box<InvalidationList>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListKeyGroupsRequest {
+    #[serde(rename = "Marker", skip_serializing_if = "Option::is_none")]
+    pub marker: Option<String>,
+    #[serde(rename = "MaxItems", skip_serializing_if = "Option::is_none")]
+    pub max_items: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListKeyGroupsResult {
+    #[serde(rename = "KeyGroupList", skip_serializing_if = "Option::is_none")]
+    pub key_group_list: Option<Box<KeyGroupList>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1607,6 +1928,22 @@ pub struct ListOriginRequestPoliciesResult {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ListPublicKeysRequest {
+    #[serde(rename = "Marker", skip_serializing_if = "Option::is_none")]
+    pub marker: Option<String>,
+    #[serde(rename = "MaxItems", skip_serializing_if = "Option::is_none")]
+    pub max_items: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListPublicKeysResult {
+    #[serde(rename = "PublicKeyList", skip_serializing_if = "Option::is_none")]
+    pub public_key_list: Option<Box<PublicKeyList>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ListResponseHeadersPoliciesRequest {
     #[serde(rename = "Marker", skip_serializing_if = "Option::is_none")]
     pub marker: Option<String>,
@@ -1651,6 +1988,16 @@ pub struct LoggingConfig {
     pub include_cookies: Option<bool>,
     #[serde(rename = "Prefix", skip_serializing_if = "Option::is_none")]
     pub prefix: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MonitoringSubscription {
+    #[serde(
+        rename = "RealtimeMetricsSubscriptionConfig",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub realtime_metrics_subscription_config: Option<Box<RealtimeMetricsSubscriptionConfig>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1978,6 +2325,58 @@ pub struct Paths {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct PublicKey {
+    #[serde(rename = "CreatedTime", skip_serializing_if = "Option::is_none")]
+    pub created_time: Option<serde_json::Value>,
+    #[serde(rename = "Id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "PublicKeyConfig", skip_serializing_if = "Option::is_none")]
+    pub public_key_config: Option<Box<PublicKeyConfig>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PublicKeyConfig {
+    #[serde(rename = "CallerReference", skip_serializing_if = "Option::is_none")]
+    pub caller_reference: Option<String>,
+    #[serde(rename = "Comment", skip_serializing_if = "Option::is_none")]
+    pub comment: Option<String>,
+    #[serde(rename = "EncodedKey", skip_serializing_if = "Option::is_none")]
+    pub encoded_key: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PublicKeyList {
+    #[serde(rename = "Items", skip_serializing_if = "Option::is_none")]
+    pub items: Option<Vec<PublicKeySummary>>,
+    #[serde(rename = "MaxItems", skip_serializing_if = "Option::is_none")]
+    pub max_items: Option<i64>,
+    #[serde(rename = "NextMarker", skip_serializing_if = "Option::is_none")]
+    pub next_marker: Option<String>,
+    #[serde(rename = "Quantity", skip_serializing_if = "Option::is_none")]
+    pub quantity: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PublicKeySummary {
+    #[serde(rename = "Comment", skip_serializing_if = "Option::is_none")]
+    pub comment: Option<String>,
+    #[serde(rename = "CreatedTime", skip_serializing_if = "Option::is_none")]
+    pub created_time: Option<serde_json::Value>,
+    #[serde(rename = "EncodedKey", skip_serializing_if = "Option::is_none")]
+    pub encoded_key: Option<String>,
+    #[serde(rename = "Id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct PublishFunctionRequest {
     #[serde(rename = "IfMatch", skip_serializing_if = "Option::is_none")]
     pub if_match: Option<String>,
@@ -2008,6 +2407,16 @@ pub struct QueryStringNames {
     pub items: Option<Vec<String>>,
     #[serde(rename = "Quantity", skip_serializing_if = "Option::is_none")]
     pub quantity: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RealtimeMetricsSubscriptionConfig {
+    #[serde(
+        rename = "RealtimeMetricsSubscriptionStatus",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub realtime_metrics_subscription_status: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -2516,6 +2925,26 @@ pub struct UpdateFunctionResult {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct UpdateKeyGroupRequest {
+    #[serde(rename = "Id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "IfMatch", skip_serializing_if = "Option::is_none")]
+    pub if_match: Option<String>,
+    #[serde(rename = "KeyGroupConfig", skip_serializing_if = "Option::is_none")]
+    pub key_group_config: Option<Box<KeyGroupConfig>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateKeyGroupResult {
+    #[serde(rename = "ETag", skip_serializing_if = "Option::is_none")]
+    pub e_tag: Option<String>,
+    #[serde(rename = "KeyGroup", skip_serializing_if = "Option::is_none")]
+    pub key_group: Option<Box<KeyGroup>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct UpdateKeyValueStoreRequest {
     #[serde(rename = "Comment", skip_serializing_if = "Option::is_none")]
     pub comment: Option<String>,
@@ -2584,6 +3013,26 @@ pub struct UpdateOriginRequestPolicyResult {
         skip_serializing_if = "Option::is_none"
     )]
     pub origin_request_policy: Option<Box<OriginRequestPolicy>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdatePublicKeyRequest {
+    #[serde(rename = "Id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "IfMatch", skip_serializing_if = "Option::is_none")]
+    pub if_match: Option<String>,
+    #[serde(rename = "PublicKeyConfig", skip_serializing_if = "Option::is_none")]
+    pub public_key_config: Option<Box<PublicKeyConfig>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdatePublicKeyResult {
+    #[serde(rename = "ETag", skip_serializing_if = "Option::is_none")]
+    pub e_tag: Option<String>,
+    #[serde(rename = "PublicKey", skip_serializing_if = "Option::is_none")]
+    pub public_key: Option<Box<PublicKey>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

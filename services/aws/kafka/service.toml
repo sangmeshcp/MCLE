@@ -8,7 +8,7 @@ owners = ["@mcle/aws"]
 facade = "custom"
 known_gaps = [
     "Clusters are control-plane records: every cluster's brokers are MCLE's one Kafka listener, so clusters share its topics.",
-    "Provisioned clusters only; serverless clusters, client authentication, public access, configurations, monitoring, broker logs and updates are not modelled.",
+    "Provisioned clusters only; serverless clusters, client authentication, public access, monitoring and broker logs are not modelled. Configurations are recorded but cannot be attached to a cluster; broker count, type, storage and version updates change the record only.",
     "With `--no-kafka`, GetBootstrapBrokers fails.",
 ]
 
@@ -76,3 +76,88 @@ resource = "path:ResourceArn"
 custom = true
 level = "L2"
 resource = "path:ResourceArn"
+
+[ops.CreateConfiguration]
+custom = true
+level = "L2"
+resource = "template:configuration/{name}/*"
+
+[ops.ListConfigurations]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListKafkaVersions]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DescribeConfiguration]
+custom = true
+level = "L2"
+resource = "path:Arn"
+
+[ops.DescribeConfigurationRevision]
+custom = true
+level = "L2"
+resource = "path:Arn"
+
+[ops.ListConfigurationRevisions]
+custom = true
+level = "L2"
+resource = "path:Arn"
+
+[ops.UpdateConfiguration]
+custom = true
+level = "L2"
+resource = "path:Arn"
+
+[ops.DeleteConfiguration]
+custom = true
+level = "L2"
+resource = "path:Arn"
+
+[ops.UpdateBrokerCount]
+custom = true
+level = "L2"
+resource = "path:ClusterArn"
+
+[ops.UpdateBrokerType]
+custom = true
+level = "L2"
+resource = "path:ClusterArn"
+
+[ops.UpdateBrokerStorage]
+custom = true
+level = "L2"
+resource = "path:ClusterArn"
+
+[ops.UpdateClusterKafkaVersion]
+custom = true
+level = "L2"
+resource = "path:ClusterArn"
+
+[ops.ListClusterOperations]
+custom = true
+level = "L2"
+resource = "path:ClusterArn"
+
+[ops.ListClusterOperationsV2]
+custom = true
+level = "L2"
+resource = "path:ClusterArn"
+
+[ops.ListNodes]
+custom = true
+level = "L2"
+resource = "path:ClusterArn"
+
+[ops.DescribeClusterOperation]
+custom = true
+level = "L2"
+resource = "path:ClusterOperationArn"
+
+[ops.DescribeClusterOperationV2]
+custom = true
+level = "L2"
+resource = "path:ClusterOperationArn"

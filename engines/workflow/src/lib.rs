@@ -8,8 +8,8 @@ mod engine;
 mod model;
 
 pub use engine::{
-    Env, Event, ExecInfo, Execution, Limits, StartError, StartRequest, Status, TaskCtx, TaskError,
-    WorkflowEngine,
+    Env, Event, ExecInfo, Execution, Limits, RedriveError, StartError, StartRequest, Status,
+    TaskCtx, TaskError, WorkflowEngine,
 };
 pub use model::{
     too_deep, Block, Catch, Expr, Handlers, Node, Program, Retry, Step, Vars, WorkflowError,

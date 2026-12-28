@@ -3,6 +3,8 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod extra;
+
 use base64::{engine::general_purpose::STANDARD as B64, Engine as _};
 use mcle_cloud_aws::ses::{self, invalid, message_tags, reject, strings, Api, SendRequest, Ses};
 use mcle_cloud_aws::{query, xml};
@@ -334,6 +336,9 @@ impl ServiceFacade for SesV1 {
     ) -> Result<OpOutput, CloudError> {
         let name = self.op_meta(op).name;
         let body = &input.body;
+        if let Some(done) = self.extra(ctx, name, body) {
+            return done;
+        }
         Ok(match name {
             "GetIdentityVerificationAttributes" => {
                 let mut found = Map::new();

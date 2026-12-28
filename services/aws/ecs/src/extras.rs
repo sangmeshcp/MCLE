@@ -110,6 +110,72 @@ impl Ecs {
         page(arns, "clusterArns", &input.body)
     }
 
+    /// Settings of the caller (`PutAccountSetting`) override the account's defaults.
+    pub(crate) fn account_settings(
+        &self,
+        ctx: &RequestContext,
+        op: &str,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        const NS: &str = "ecs-account-settings";
+        const NAMES: [&str; 10] = [
+            "serviceLongArnFormat",
+            "taskLongArnFormat",
+            "containerInstanceLongArnFormat",
+            "awsvpcTrunking",
+            "containerInsights",
+            "fargateFIPSMode",
+            "tagResourceAuthorization",
+            "fargateTaskRetirementWaitPeriod",
+            "guardDutyActivate",
+            "defaultLogDriverMode",
+        ];
+        let body = &input.body;
+        let (account, region) = crate::scope(ctx);
+        let prefix = format!("{account}/{region}/");
+        let name = body["name"].as_str().unwrap_or_default();
+        let principal = match (op, body["principalArn"].as_str()) {
+            ("PutAccountSettingDefault", _) => format!("arn:aws:iam::{account}:root"),
+            (_, Some(p)) => p.to_string(),
+            _ => ctx.principal.id.clone(),
+        };
+        if op == "ListAccountSettings" {
+            let value = body["value"].as_str();
+            let wanted = body["principalArn"].as_str();
+            let found: Vec<Value> = self
+                .host
+                .state
+                .list(NS, &ctx.sandbox, &prefix)
+                .into_iter()
+                .map(|(_, v)| v)
+                .filter(|v| name.is_empty() || v["name"] == name)
+                .filter(|v| value.is_none_or(|x| v["value"] == x))
+                .filter(|v| wanted.is_none_or(|x| v["principalArn"] == x))
+                .collect();
+            return Ok(OpOutput::json(json!({ "settings": found })));
+        }
+        if !NAMES.contains(&name) {
+            return Err(invalid(format!("Invalid account setting name: {name}")));
+        }
+        let key = format!("{prefix}{principal}/{name}");
+        let setting = if op == "DeleteAccountSetting" {
+            self.host
+                .state
+                .delete(NS, &ctx.sandbox, &key)
+                .ok_or_else(|| invalid("The account setting is not set for this principal"))?
+        } else {
+            let value = body["value"]
+                .as_str()
+                .filter(|v| !v.is_empty())
+                .ok_or_else(|| invalid("value is required"))?;
+            let setting =
+                json!({"name": name, "value": value, "principalArn": principal, "type": "user"});
+            self.host.state.put(NS, &ctx.sandbox, &key, setting.clone());
+            setting
+        };
+        Ok(OpOutput::json(json!({ "setting": setting })))
+    }
+
     pub(crate) fn list_families(
         &self,
         ctx: &RequestContext,

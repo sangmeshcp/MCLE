@@ -12,7 +12,7 @@ known_gaps = [
   "Templates support `{{name}}` and dotted paths only; block helpers and partials are rejected",
   "Delivery events reach SNS and EventBridge without an IAM check on that hop",
   "The IAM resource of a send is the sender address as the request gives it, so a policy on a domain identity or an address with a display name does not match",
-  "Configuration sets are managed through the SES v2 API only; receipt rules, dedicated IPs and identity notification topics are not implemented",
+  "Receipt rules and filters are recorded but no mail is received; identity policies are stored but not evaluated; identity notification topics and dedicated IPs are not implemented",
 ]
 
 [service.api]
@@ -118,3 +118,198 @@ resource = "scope"
 custom = true
 level = "L2"
 resource = "scope"
+
+[ops.VerifyDomainDkim]
+resource = "template:identity/{Domain}"
+custom = true
+level = "L2"
+
+[ops.SetIdentityDkimEnabled]
+resource = "template:identity/{Identity}"
+custom = true
+level = "L2"
+
+[ops.SetIdentityMailFromDomain]
+resource = "template:identity/{Identity}"
+custom = true
+level = "L2"
+
+[ops.SetIdentityNotificationTopic]
+resource = "template:identity/{Identity}"
+custom = true
+level = "L2"
+
+[ops.SetIdentityFeedbackForwardingEnabled]
+resource = "template:identity/{Identity}"
+custom = true
+level = "L2"
+
+[ops.SetIdentityHeadersInNotificationsEnabled]
+resource = "template:identity/{Identity}"
+custom = true
+level = "L2"
+
+[ops.PutIdentityPolicy]
+resource = "template:identity/{Identity}"
+custom = true
+level = "L2"
+
+[ops.DeleteIdentityPolicy]
+resource = "template:identity/{Identity}"
+custom = true
+level = "L2"
+
+[ops.ListIdentityPolicies]
+resource = "template:identity/{Identity}"
+custom = true
+level = "L2"
+
+[ops.GetIdentityPolicies]
+resource = "template:identity/{Identity}"
+custom = true
+level = "L2"
+
+[ops.GetIdentityDkimAttributes]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.GetIdentityMailFromDomainAttributes]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.GetIdentityNotificationAttributes]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.GetAccountSendingEnabled]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.GetSendStatistics]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.CreateConfigurationSet]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.ListConfigurationSets]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.CreateReceiptRuleSet]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.CloneReceiptRuleSet]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.DeleteReceiptRuleSet]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.DescribeReceiptRuleSet]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.DescribeActiveReceiptRuleSet]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.SetActiveReceiptRuleSet]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.ListReceiptRuleSets]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.CreateReceiptRule]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.UpdateReceiptRule]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.DeleteReceiptRule]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.SetReceiptRulePosition]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.DescribeReceiptRule]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.ReorderReceiptRuleSet]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.CreateReceiptFilter]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.DeleteReceiptFilter]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.ListReceiptFilters]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.DeleteConfigurationSet]
+resource = "template:configuration-set/{ConfigurationSetName}"
+custom = true
+level = "L2"
+
+[ops.DescribeConfigurationSet]
+resource = "template:configuration-set/{ConfigurationSetName}"
+custom = true
+level = "L2"
+
+[ops.UpdateConfigurationSetSendingEnabled]
+resource = "template:configuration-set/{ConfigurationSetName}"
+custom = true
+level = "L2"
+
+[ops.CreateConfigurationSetEventDestination]
+resource = "template:configuration-set/{ConfigurationSetName}"
+custom = true
+level = "L2"
+
+[ops.UpdateConfigurationSetEventDestination]
+resource = "template:configuration-set/{ConfigurationSetName}"
+custom = true
+level = "L2"
+
+[ops.DeleteConfigurationSetEventDestination]
+resource = "template:configuration-set/{ConfigurationSetName}"
+custom = true
+level = "L2"

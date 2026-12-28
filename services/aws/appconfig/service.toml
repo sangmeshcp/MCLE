@@ -13,6 +13,10 @@ format = "smithy"
 spec = "specs/aws/api/appconfig.json"
 version = "2019-10-09"
 
+known_gaps = [
+  "Extensions run Lambda actions at hosted version creation and deployment start and completion only, and each action needs a RoleArn",
+]
+
 [defaults]
 level = "L0"
 plane = "control"
@@ -185,3 +189,49 @@ level = "L2"
 custom = true
 resource = "template:{ResourceArn}"
 level = "L2"
+
+[ops.CreateExtension]
+custom = true
+level = "L2"
+
+[ops.GetExtension]
+custom = true
+level = "L2"
+resource = "template:extension/{ExtensionIdentifier}"
+
+[ops.ListExtensions]
+custom = true
+level = "L2"
+
+[ops.UpdateExtension]
+custom = true
+level = "L2"
+resource = "template:extension/{ExtensionIdentifier}"
+
+[ops.DeleteExtension]
+custom = true
+level = "L2"
+resource = "template:extension/{ExtensionIdentifier}"
+
+[ops.CreateExtensionAssociation]
+custom = true
+level = "L2"
+
+[ops.GetExtensionAssociation]
+custom = true
+level = "L2"
+resource = "template:extensionassociation/{ExtensionAssociationId}"
+
+[ops.ListExtensionAssociations]
+custom = true
+level = "L2"
+
+[ops.UpdateExtensionAssociation]
+custom = true
+level = "L2"
+resource = "template:extensionassociation/{ExtensionAssociationId}"
+
+[ops.DeleteExtensionAssociation]
+custom = true
+level = "L2"
+resource = "template:extensionassociation/{ExtensionAssociationId}"

@@ -39,6 +39,22 @@ pub struct Action {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct AddListenerCertificatesInput {
+    #[serde(rename = "Certificates", skip_serializing_if = "Option::is_none")]
+    pub certificates: Option<Vec<Certificate>>,
+    #[serde(rename = "ListenerArn", skip_serializing_if = "Option::is_none")]
+    pub listener_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AddListenerCertificatesOutput {
+    #[serde(rename = "Certificates", skip_serializing_if = "Option::is_none")]
+    pub certificates: Option<Vec<Certificate>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct AddTagsInput {
     #[serde(rename = "ResourceArns", skip_serializing_if = "Option::is_none")]
     pub resource_arns: Option<Vec<String>>,
@@ -166,6 +182,15 @@ pub struct Certificate {
     pub certificate_arn: Option<String>,
     #[serde(rename = "IsDefault", skip_serializing_if = "Option::is_none")]
     pub is_default: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Cipher {
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "Priority", skip_serializing_if = "Option::is_none")]
+    pub priority: Option<i64>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -348,6 +373,37 @@ pub struct CreateTargetGroupOutput {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct CreateTrustStoreInput {
+    #[serde(
+        rename = "CaCertificatesBundleS3Bucket",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ca_certificates_bundle_s3_bucket: Option<String>,
+    #[serde(
+        rename = "CaCertificatesBundleS3Key",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ca_certificates_bundle_s3_key: Option<String>,
+    #[serde(
+        rename = "CaCertificatesBundleS3ObjectVersion",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ca_certificates_bundle_s3_object_version: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "Tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<Tag>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateTrustStoreOutput {
+    #[serde(rename = "TrustStores", skip_serializing_if = "Option::is_none")]
+    pub trust_stores: Option<Vec<TrustStore>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DeleteListenerInput {
     #[serde(rename = "ListenerArn", skip_serializing_if = "Option::is_none")]
     pub listener_arn: Option<String>,
@@ -392,6 +448,17 @@ pub struct DeleteTargetGroupOutput {}
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DeleteTrustStoreInput {
+    #[serde(rename = "TrustStoreArn", skip_serializing_if = "Option::is_none")]
+    pub trust_store_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteTrustStoreOutput {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DeregisterTargetsInput {
     #[serde(rename = "TargetGroupArn", skip_serializing_if = "Option::is_none")]
     pub target_group_arn: Option<String>,
@@ -405,6 +472,24 @@ pub struct DeregisterTargetsOutput {}
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DescribeAccountLimitsInput {
+    #[serde(rename = "Marker", skip_serializing_if = "Option::is_none")]
+    pub marker: Option<String>,
+    #[serde(rename = "PageSize", skip_serializing_if = "Option::is_none")]
+    pub page_size: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeAccountLimitsOutput {
+    #[serde(rename = "Limits", skip_serializing_if = "Option::is_none")]
+    pub limits: Option<Vec<Limit>>,
+    #[serde(rename = "NextMarker", skip_serializing_if = "Option::is_none")]
+    pub next_marker: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DescribeListenerAttributesInput {
     #[serde(rename = "ListenerArn", skip_serializing_if = "Option::is_none")]
     pub listener_arn: Option<String>,
@@ -415,6 +500,26 @@ pub struct DescribeListenerAttributesInput {
 pub struct DescribeListenerAttributesOutput {
     #[serde(rename = "Attributes", skip_serializing_if = "Option::is_none")]
     pub attributes: Option<Vec<ListenerAttribute>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeListenerCertificatesInput {
+    #[serde(rename = "ListenerArn", skip_serializing_if = "Option::is_none")]
+    pub listener_arn: Option<String>,
+    #[serde(rename = "Marker", skip_serializing_if = "Option::is_none")]
+    pub marker: Option<String>,
+    #[serde(rename = "PageSize", skip_serializing_if = "Option::is_none")]
+    pub page_size: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeListenerCertificatesOutput {
+    #[serde(rename = "Certificates", skip_serializing_if = "Option::is_none")]
+    pub certificates: Option<Vec<Certificate>>,
+    #[serde(rename = "NextMarker", skip_serializing_if = "Option::is_none")]
+    pub next_marker: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -499,6 +604,28 @@ pub struct DescribeRulesOutput {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DescribeSSLPoliciesInput {
+    #[serde(rename = "LoadBalancerType", skip_serializing_if = "Option::is_none")]
+    pub load_balancer_type: Option<String>,
+    #[serde(rename = "Marker", skip_serializing_if = "Option::is_none")]
+    pub marker: Option<String>,
+    #[serde(rename = "Names", skip_serializing_if = "Option::is_none")]
+    pub names: Option<Vec<String>>,
+    #[serde(rename = "PageSize", skip_serializing_if = "Option::is_none")]
+    pub page_size: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeSSLPoliciesOutput {
+    #[serde(rename = "NextMarker", skip_serializing_if = "Option::is_none")]
+    pub next_marker: Option<String>,
+    #[serde(rename = "SslPolicies", skip_serializing_if = "Option::is_none")]
+    pub ssl_policies: Option<Vec<SslPolicy>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DescribeTagsInput {
     #[serde(rename = "ResourceArns", skip_serializing_if = "Option::is_none")]
     pub resource_arns: Option<Vec<String>>,
@@ -568,6 +695,51 @@ pub struct DescribeTargetHealthOutput {
         skip_serializing_if = "Option::is_none"
     )]
     pub target_health_descriptions: Option<Vec<TargetHealthDescription>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeTrustStoreAssociationsInput {
+    #[serde(rename = "Marker", skip_serializing_if = "Option::is_none")]
+    pub marker: Option<String>,
+    #[serde(rename = "PageSize", skip_serializing_if = "Option::is_none")]
+    pub page_size: Option<i64>,
+    #[serde(rename = "TrustStoreArn", skip_serializing_if = "Option::is_none")]
+    pub trust_store_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeTrustStoreAssociationsOutput {
+    #[serde(rename = "NextMarker", skip_serializing_if = "Option::is_none")]
+    pub next_marker: Option<String>,
+    #[serde(
+        rename = "TrustStoreAssociations",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub trust_store_associations: Option<Vec<TrustStoreAssociation>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeTrustStoresInput {
+    #[serde(rename = "Marker", skip_serializing_if = "Option::is_none")]
+    pub marker: Option<String>,
+    #[serde(rename = "Names", skip_serializing_if = "Option::is_none")]
+    pub names: Option<Vec<String>>,
+    #[serde(rename = "PageSize", skip_serializing_if = "Option::is_none")]
+    pub page_size: Option<i64>,
+    #[serde(rename = "TrustStoreArns", skip_serializing_if = "Option::is_none")]
+    pub trust_store_arns: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeTrustStoresOutput {
+    #[serde(rename = "NextMarker", skip_serializing_if = "Option::is_none")]
+    pub next_marker: Option<String>,
+    #[serde(rename = "TrustStores", skip_serializing_if = "Option::is_none")]
+    pub trust_stores: Option<Vec<TrustStore>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -654,6 +826,15 @@ pub struct JwtValidationActionConfig {
     pub issuer: Option<String>,
     #[serde(rename = "JwksEndpoint", skip_serializing_if = "Option::is_none")]
     pub jwks_endpoint: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Limit {
+    #[serde(rename = "Max", skip_serializing_if = "Option::is_none")]
+    pub max: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -782,6 +963,37 @@ pub struct Matcher {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ModifyListenerInput {
+    #[serde(rename = "AlpnPolicy", skip_serializing_if = "Option::is_none")]
+    pub alpn_policy: Option<Vec<String>>,
+    #[serde(rename = "Certificates", skip_serializing_if = "Option::is_none")]
+    pub certificates: Option<Vec<Certificate>>,
+    #[serde(rename = "DefaultActions", skip_serializing_if = "Option::is_none")]
+    pub default_actions: Option<Vec<Action>>,
+    #[serde(rename = "ListenerArn", skip_serializing_if = "Option::is_none")]
+    pub listener_arn: Option<String>,
+    #[serde(
+        rename = "MutualAuthentication",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub mutual_authentication: Option<Box<MutualAuthenticationAttributes>>,
+    #[serde(rename = "Port", skip_serializing_if = "Option::is_none")]
+    pub port: Option<i64>,
+    #[serde(rename = "Protocol", skip_serializing_if = "Option::is_none")]
+    pub protocol: Option<String>,
+    #[serde(rename = "SslPolicy", skip_serializing_if = "Option::is_none")]
+    pub ssl_policy: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ModifyListenerOutput {
+    #[serde(rename = "Listeners", skip_serializing_if = "Option::is_none")]
+    pub listeners: Option<Vec<Listener>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ModifyLoadBalancerAttributesInput {
     #[serde(rename = "Attributes", skip_serializing_if = "Option::is_none")]
     pub attributes: Option<Vec<LoadBalancerAttribute>>,
@@ -798,6 +1010,28 @@ pub struct ModifyLoadBalancerAttributesOutput {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ModifyRuleInput {
+    #[serde(rename = "Actions", skip_serializing_if = "Option::is_none")]
+    pub actions: Option<Vec<Action>>,
+    #[serde(rename = "Conditions", skip_serializing_if = "Option::is_none")]
+    pub conditions: Option<Vec<RuleCondition>>,
+    #[serde(rename = "ResetTransforms", skip_serializing_if = "Option::is_none")]
+    pub reset_transforms: Option<bool>,
+    #[serde(rename = "RuleArn", skip_serializing_if = "Option::is_none")]
+    pub rule_arn: Option<String>,
+    #[serde(rename = "Transforms", skip_serializing_if = "Option::is_none")]
+    pub transforms: Option<Vec<RuleTransform>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ModifyRuleOutput {
+    #[serde(rename = "Rules", skip_serializing_if = "Option::is_none")]
+    pub rules: Option<Vec<Rule>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ModifyTargetGroupAttributesInput {
     #[serde(rename = "Attributes", skip_serializing_if = "Option::is_none")]
     pub attributes: Option<Vec<TargetGroupAttribute>>,
@@ -810,6 +1044,82 @@ pub struct ModifyTargetGroupAttributesInput {
 pub struct ModifyTargetGroupAttributesOutput {
     #[serde(rename = "Attributes", skip_serializing_if = "Option::is_none")]
     pub attributes: Option<Vec<TargetGroupAttribute>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ModifyTargetGroupInput {
+    #[serde(rename = "HealthCheckEnabled", skip_serializing_if = "Option::is_none")]
+    pub health_check_enabled: Option<bool>,
+    #[serde(
+        rename = "HealthCheckIntervalSeconds",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub health_check_interval_seconds: Option<i64>,
+    #[serde(rename = "HealthCheckPath", skip_serializing_if = "Option::is_none")]
+    pub health_check_path: Option<String>,
+    #[serde(rename = "HealthCheckPort", skip_serializing_if = "Option::is_none")]
+    pub health_check_port: Option<String>,
+    #[serde(
+        rename = "HealthCheckProtocol",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub health_check_protocol: Option<String>,
+    #[serde(
+        rename = "HealthCheckTimeoutSeconds",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub health_check_timeout_seconds: Option<i64>,
+    #[serde(
+        rename = "HealthyThresholdCount",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub healthy_threshold_count: Option<i64>,
+    #[serde(rename = "Matcher", skip_serializing_if = "Option::is_none")]
+    pub matcher: Option<Box<Matcher>>,
+    #[serde(rename = "TargetGroupArn", skip_serializing_if = "Option::is_none")]
+    pub target_group_arn: Option<String>,
+    #[serde(
+        rename = "UnhealthyThresholdCount",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub unhealthy_threshold_count: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ModifyTargetGroupOutput {
+    #[serde(rename = "TargetGroups", skip_serializing_if = "Option::is_none")]
+    pub target_groups: Option<Vec<TargetGroup>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ModifyTrustStoreInput {
+    #[serde(
+        rename = "CaCertificatesBundleS3Bucket",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ca_certificates_bundle_s3_bucket: Option<String>,
+    #[serde(
+        rename = "CaCertificatesBundleS3Key",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ca_certificates_bundle_s3_key: Option<String>,
+    #[serde(
+        rename = "CaCertificatesBundleS3ObjectVersion",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ca_certificates_bundle_s3_object_version: Option<String>,
+    #[serde(rename = "TrustStoreArn", skip_serializing_if = "Option::is_none")]
+    pub trust_store_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ModifyTrustStoreOutput {
+    #[serde(rename = "TrustStores", skip_serializing_if = "Option::is_none")]
+    pub trust_stores: Option<Vec<TrustStore>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -909,6 +1219,19 @@ pub struct RegisterTargetsOutput {}
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct RemoveListenerCertificatesInput {
+    #[serde(rename = "Certificates", skip_serializing_if = "Option::is_none")]
+    pub certificates: Option<Vec<Certificate>>,
+    #[serde(rename = "ListenerArn", skip_serializing_if = "Option::is_none")]
+    pub listener_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RemoveListenerCertificatesOutput {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct RemoveTagsInput {
     #[serde(rename = "ResourceArns", skip_serializing_if = "Option::is_none")]
     pub resource_arns: Option<Vec<String>>,
@@ -974,6 +1297,15 @@ pub struct RuleCondition {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct RulePriorityPair {
+    #[serde(rename = "Priority", skip_serializing_if = "Option::is_none")]
+    pub priority: Option<i64>,
+    #[serde(rename = "RuleArn", skip_serializing_if = "Option::is_none")]
+    pub rule_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct RuleTransform {
     #[serde(
         rename = "HostHeaderRewriteConfig",
@@ -988,11 +1320,115 @@ pub struct RuleTransform {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct SetIpAddressTypeInput {
+    #[serde(rename = "IpAddressType", skip_serializing_if = "Option::is_none")]
+    pub ip_address_type: Option<String>,
+    #[serde(rename = "LoadBalancerArn", skip_serializing_if = "Option::is_none")]
+    pub load_balancer_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SetIpAddressTypeOutput {
+    #[serde(rename = "IpAddressType", skip_serializing_if = "Option::is_none")]
+    pub ip_address_type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SetRulePrioritiesInput {
+    #[serde(rename = "RulePriorities", skip_serializing_if = "Option::is_none")]
+    pub rule_priorities: Option<Vec<RulePriorityPair>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SetRulePrioritiesOutput {
+    #[serde(rename = "Rules", skip_serializing_if = "Option::is_none")]
+    pub rules: Option<Vec<Rule>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SetSecurityGroupsInput {
+    #[serde(
+        rename = "EnforceSecurityGroupInboundRulesOnPrivateLinkTraffic",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enforce_security_group_inbound_rules_on_private_link_traffic: Option<String>,
+    #[serde(rename = "LoadBalancerArn", skip_serializing_if = "Option::is_none")]
+    pub load_balancer_arn: Option<String>,
+    #[serde(rename = "SecurityGroups", skip_serializing_if = "Option::is_none")]
+    pub security_groups: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SetSecurityGroupsOutput {
+    #[serde(
+        rename = "EnforceSecurityGroupInboundRulesOnPrivateLinkTraffic",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enforce_security_group_inbound_rules_on_private_link_traffic: Option<String>,
+    #[serde(rename = "SecurityGroupIds", skip_serializing_if = "Option::is_none")]
+    pub security_group_ids: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SetSubnetsInput {
+    #[serde(
+        rename = "EnablePrefixForIpv6SourceNat",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_prefix_for_ipv6_source_nat: Option<String>,
+    #[serde(rename = "IpAddressType", skip_serializing_if = "Option::is_none")]
+    pub ip_address_type: Option<String>,
+    #[serde(rename = "LoadBalancerArn", skip_serializing_if = "Option::is_none")]
+    pub load_balancer_arn: Option<String>,
+    #[serde(rename = "SubnetMappings", skip_serializing_if = "Option::is_none")]
+    pub subnet_mappings: Option<Vec<SubnetMapping>>,
+    #[serde(rename = "Subnets", skip_serializing_if = "Option::is_none")]
+    pub subnets: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SetSubnetsOutput {
+    #[serde(rename = "AvailabilityZones", skip_serializing_if = "Option::is_none")]
+    pub availability_zones: Option<Vec<AvailabilityZone>>,
+    #[serde(
+        rename = "EnablePrefixForIpv6SourceNat",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_prefix_for_ipv6_source_nat: Option<String>,
+    #[serde(rename = "IpAddressType", skip_serializing_if = "Option::is_none")]
+    pub ip_address_type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct SourceIpConditionConfig {
     #[serde(rename = "IpAddressType", skip_serializing_if = "Option::is_none")]
     pub ip_address_type: Option<String>,
     #[serde(rename = "Values", skip_serializing_if = "Option::is_none")]
     pub values: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SslPolicy {
+    #[serde(rename = "Ciphers", skip_serializing_if = "Option::is_none")]
+    pub ciphers: Option<Vec<Cipher>>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "SslProtocols", skip_serializing_if = "Option::is_none")]
+    pub ssl_protocols: Option<Vec<String>>,
+    #[serde(
+        rename = "SupportedLoadBalancerTypes",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub supported_load_balancer_types: Option<Vec<String>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1158,6 +1594,34 @@ pub struct TargetHealthDescription {
     pub target: Option<Box<TargetDescription>>,
     #[serde(rename = "TargetHealth", skip_serializing_if = "Option::is_none")]
     pub target_health: Option<Box<TargetHealth>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct TrustStore {
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(
+        rename = "NumberOfCaCertificates",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub number_of_ca_certificates: Option<i64>,
+    #[serde(rename = "Status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+    #[serde(
+        rename = "TotalRevokedEntries",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub total_revoked_entries: Option<i64>,
+    #[serde(rename = "TrustStoreArn", skip_serializing_if = "Option::is_none")]
+    pub trust_store_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct TrustStoreAssociation {
+    #[serde(rename = "ResourceArn", skip_serializing_if = "Option::is_none")]
+    pub resource_arn: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

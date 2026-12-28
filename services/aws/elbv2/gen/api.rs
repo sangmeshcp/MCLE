@@ -15,8 +15,8 @@ pub trait Api: Send + Sync {
     async fn add_listener_certificates(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<AddListenerCertificatesInput>,
+    ) -> Result<AddListenerCertificatesOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn add_tags(
@@ -64,8 +64,8 @@ pub trait Api: Send + Sync {
     async fn create_trust_store(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateTrustStoreInput>,
+    ) -> Result<CreateTrustStoreOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_listener(
@@ -106,8 +106,8 @@ pub trait Api: Send + Sync {
     async fn delete_trust_store(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteTrustStoreInput>,
+    ) -> Result<DeleteTrustStoreOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn deregister_targets(
@@ -120,8 +120,8 @@ pub trait Api: Send + Sync {
     async fn describe_account_limits(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeAccountLimitsInput>,
+    ) -> Result<DescribeAccountLimitsOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_capacity_reservation(
@@ -141,8 +141,8 @@ pub trait Api: Send + Sync {
     async fn describe_listener_certificates(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeListenerCertificatesInput>,
+    ) -> Result<DescribeListenerCertificatesOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_listeners(
@@ -176,8 +176,8 @@ pub trait Api: Send + Sync {
     async fn describe_ssl_policies(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeSSLPoliciesInput>,
+    ) -> Result<DescribeSSLPoliciesOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_tags(
@@ -211,8 +211,8 @@ pub trait Api: Send + Sync {
     async fn describe_trust_store_associations(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeTrustStoreAssociationsInput>,
+    ) -> Result<DescribeTrustStoreAssociationsOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_trust_store_revocations(
@@ -225,8 +225,8 @@ pub trait Api: Send + Sync {
     async fn describe_trust_stores(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeTrustStoresInput>,
+    ) -> Result<DescribeTrustStoresOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_resource_policy(
@@ -267,8 +267,8 @@ pub trait Api: Send + Sync {
     async fn modify_listener(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ModifyListenerInput>,
+    ) -> Result<ModifyListenerOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn modify_listener_attributes(
@@ -288,15 +288,15 @@ pub trait Api: Send + Sync {
     async fn modify_rule(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ModifyRuleInput>,
+    ) -> Result<ModifyRuleOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn modify_target_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ModifyTargetGroupInput>,
+    ) -> Result<ModifyTargetGroupOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn modify_target_group_attributes(
@@ -309,8 +309,8 @@ pub trait Api: Send + Sync {
     async fn modify_trust_store(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ModifyTrustStoreInput>,
+    ) -> Result<ModifyTrustStoreOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn register_targets(
@@ -323,8 +323,8 @@ pub trait Api: Send + Sync {
     async fn remove_listener_certificates(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RemoveListenerCertificatesInput>,
+    ) -> Result<RemoveListenerCertificatesOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn remove_tags(
@@ -344,29 +344,29 @@ pub trait Api: Send + Sync {
     async fn set_ip_address_type(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SetIpAddressTypeInput>,
+    ) -> Result<SetIpAddressTypeOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn set_rule_priorities(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SetRulePrioritiesInput>,
+    ) -> Result<SetRulePrioritiesOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn set_security_groups(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SetSecurityGroupsInput>,
+    ) -> Result<SetSecurityGroupsOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn set_subnets(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SetSubnetsInput>,
+    ) -> Result<SetSubnetsOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
 }
@@ -394,7 +394,7 @@ pub async fn dispatch<A: Api + ?Sized>(
     }
     match op {
         super::op::ADD_LISTENER_CERTIFICATES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AddListenerCertificatesInput = decode(&input.body)?;
             encode(
                 api.add_listener_certificates(ctx, Request { body, raw: input })
                     .await?,
@@ -437,7 +437,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_TRUST_STORE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateTrustStoreInput = decode(&input.body)?;
             encode(
                 api.create_trust_store(ctx, Request { body, raw: input })
                     .await?,
@@ -476,7 +476,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_TRUST_STORE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteTrustStoreInput = decode(&input.body)?;
             encode(
                 api.delete_trust_store(ctx, Request { body, raw: input })
                     .await?,
@@ -490,7 +490,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_ACCOUNT_LIMITS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeAccountLimitsInput = decode(&input.body)?;
             encode(
                 api.describe_account_limits(ctx, Request { body, raw: input })
                     .await?,
@@ -511,7 +511,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_LISTENER_CERTIFICATES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeListenerCertificatesInput = decode(&input.body)?;
             encode(
                 api.describe_listener_certificates(ctx, Request { body, raw: input })
                     .await?,
@@ -546,7 +546,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_SSL_POLICIES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeSSLPoliciesInput = decode(&input.body)?;
             encode(
                 api.describe_ssl_policies(ctx, Request { body, raw: input })
                     .await?,
@@ -578,7 +578,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_TRUST_STORE_ASSOCIATIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeTrustStoreAssociationsInput = decode(&input.body)?;
             encode(
                 api.describe_trust_store_associations(ctx, Request { body, raw: input })
                     .await?,
@@ -592,7 +592,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_TRUST_STORES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeTrustStoresInput = decode(&input.body)?;
             encode(
                 api.describe_trust_stores(ctx, Request { body, raw: input })
                     .await?,
@@ -634,7 +634,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::MODIFY_LISTENER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ModifyListenerInput = decode(&input.body)?;
             encode(
                 api.modify_listener(ctx, Request { body, raw: input })
                     .await?,
@@ -655,11 +655,11 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::MODIFY_RULE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ModifyRuleInput = decode(&input.body)?;
             encode(api.modify_rule(ctx, Request { body, raw: input }).await?)
         }
         super::op::MODIFY_TARGET_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ModifyTargetGroupInput = decode(&input.body)?;
             encode(
                 api.modify_target_group(ctx, Request { body, raw: input })
                     .await?,
@@ -673,7 +673,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::MODIFY_TRUST_STORE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ModifyTrustStoreInput = decode(&input.body)?;
             encode(
                 api.modify_trust_store(ctx, Request { body, raw: input })
                     .await?,
@@ -687,7 +687,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::REMOVE_LISTENER_CERTIFICATES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RemoveListenerCertificatesInput = decode(&input.body)?;
             encode(
                 api.remove_listener_certificates(ctx, Request { body, raw: input })
                     .await?,
@@ -705,28 +705,28 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::SET_IP_ADDRESS_TYPE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SetIpAddressTypeInput = decode(&input.body)?;
             encode(
                 api.set_ip_address_type(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::SET_RULE_PRIORITIES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SetRulePrioritiesInput = decode(&input.body)?;
             encode(
                 api.set_rule_priorities(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::SET_SECURITY_GROUPS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SetSecurityGroupsInput = decode(&input.body)?;
             encode(
                 api.set_security_groups(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::SET_SUBNETS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SetSubnetsInput = decode(&input.body)?;
             encode(api.set_subnets(ctx, Request { body, raw: input }).await?)
         }
         _ => Err(CloudError::internal("unknown op id")),

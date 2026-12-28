@@ -13,6 +13,11 @@ format = "smithy"
 spec = "specs/aws/api/cloudfront.json"
 version = "2020-05-31"
 
+known_gaps = [
+  "Signed URLs and cookies are not verified, as distributions serve no traffic",
+  "Field-level encryption, realtime logs, VPC origins, continuous deployment, distribution tenants and `TestFunction` are not implemented",
+]
+
 [defaults]
 level = "L0"
 plane = "control"
@@ -223,5 +228,92 @@ custom = true
 level = "L2"
 
 [ops.ListKeyValueStores]
+custom = true
+level = "L2"
+
+[ops.CreatePublicKey]
+custom = true
+level = "L2"
+
+[ops.ListPublicKeys]
+custom = true
+level = "L2"
+
+[ops.CreateKeyGroup]
+custom = true
+level = "L2"
+
+[ops.ListKeyGroups]
+custom = true
+level = "L2"
+
+[ops.ListDistributionsByCachePolicyId]
+custom = true
+level = "L2"
+
+[ops.ListDistributionsByOriginRequestPolicyId]
+custom = true
+level = "L2"
+
+[ops.ListDistributionsByResponseHeadersPolicyId]
+custom = true
+level = "L2"
+
+[ops.ListDistributionsByKeyGroup]
+custom = true
+level = "L2"
+
+[ops.GetPublicKey]
+resource = "template:public-key/{Id}"
+custom = true
+level = "L2"
+
+[ops.GetPublicKeyConfig]
+resource = "template:public-key/{Id}"
+custom = true
+level = "L2"
+
+[ops.UpdatePublicKey]
+resource = "template:public-key/{Id}"
+custom = true
+level = "L2"
+
+[ops.DeletePublicKey]
+resource = "template:public-key/{Id}"
+custom = true
+level = "L2"
+
+[ops.GetKeyGroup]
+resource = "template:key-group/{Id}"
+custom = true
+level = "L2"
+
+[ops.GetKeyGroupConfig]
+resource = "template:key-group/{Id}"
+custom = true
+level = "L2"
+
+[ops.UpdateKeyGroup]
+resource = "template:key-group/{Id}"
+custom = true
+level = "L2"
+
+[ops.DeleteKeyGroup]
+resource = "template:key-group/{Id}"
+custom = true
+level = "L2"
+
+[ops.CreateMonitoringSubscription]
+resource = "template:distribution/{DistributionId}"
+custom = true
+level = "L2"
+
+[ops.GetMonitoringSubscription]
+resource = "template:distribution/{DistributionId}"
+custom = true
+level = "L2"
+
+[ops.DeleteMonitoringSubscription]
+resource = "template:distribution/{DistributionId}"
 custom = true
 level = "L2"

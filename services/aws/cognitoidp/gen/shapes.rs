@@ -18,6 +18,19 @@ pub struct AcrLevelConfigType {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct AddCustomAttributesRequest {
+    #[serde(rename = "CustomAttributes", skip_serializing_if = "Option::is_none")]
+    pub custom_attributes: Option<Vec<SchemaAttributeType>>,
+    #[serde(rename = "UserPoolId", skip_serializing_if = "Option::is_none")]
+    pub user_pool_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AddCustomAttributesResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct AdminAddUserToGroupRequest {
     #[serde(rename = "GroupName", skip_serializing_if = "Option::is_none")]
     pub group_name: Option<String>,
@@ -121,6 +134,19 @@ pub struct AdminDeleteUserRequest {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct AdminDisableProviderForUserRequest {
+    #[serde(rename = "User", skip_serializing_if = "Option::is_none")]
+    pub user: Option<Box<ProviderUserIdentifierType>>,
+    #[serde(rename = "UserPoolId", skip_serializing_if = "Option::is_none")]
+    pub user_pool_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AdminDisableProviderForUserResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct AdminDisableUserRequest {
     #[serde(rename = "UserPoolId", skip_serializing_if = "Option::is_none")]
     pub user_pool_id: Option<String>,
@@ -144,6 +170,35 @@ pub struct AdminEnableUserRequest {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct AdminEnableUserResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AdminForgetDeviceRequest {
+    #[serde(rename = "DeviceKey", skip_serializing_if = "Option::is_none")]
+    pub device_key: Option<String>,
+    #[serde(rename = "UserPoolId", skip_serializing_if = "Option::is_none")]
+    pub user_pool_id: Option<String>,
+    #[serde(rename = "Username", skip_serializing_if = "Option::is_none")]
+    pub username: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AdminGetDeviceRequest {
+    #[serde(rename = "DeviceKey", skip_serializing_if = "Option::is_none")]
+    pub device_key: Option<String>,
+    #[serde(rename = "UserPoolId", skip_serializing_if = "Option::is_none")]
+    pub user_pool_id: Option<String>,
+    #[serde(rename = "Username", skip_serializing_if = "Option::is_none")]
+    pub username: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AdminGetDeviceResponse {
+    #[serde(rename = "Device", skip_serializing_if = "Option::is_none")]
+    pub device: Option<Box<DeviceType>>,
+}
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -226,6 +281,43 @@ pub struct AdminInitiateAuthResponse {
     pub challenge_parameters: Option<std::collections::BTreeMap<String, String>>,
     #[serde(rename = "Session", skip_serializing_if = "Option::is_none")]
     pub session: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AdminLinkProviderForUserRequest {
+    #[serde(rename = "DestinationUser", skip_serializing_if = "Option::is_none")]
+    pub destination_user: Option<Box<ProviderUserIdentifierType>>,
+    #[serde(rename = "SourceUser", skip_serializing_if = "Option::is_none")]
+    pub source_user: Option<Box<ProviderUserIdentifierType>>,
+    #[serde(rename = "UserPoolId", skip_serializing_if = "Option::is_none")]
+    pub user_pool_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AdminLinkProviderForUserResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AdminListDevicesRequest {
+    #[serde(rename = "Limit", skip_serializing_if = "Option::is_none")]
+    pub limit: Option<i64>,
+    #[serde(rename = "PaginationToken", skip_serializing_if = "Option::is_none")]
+    pub pagination_token: Option<String>,
+    #[serde(rename = "UserPoolId", skip_serializing_if = "Option::is_none")]
+    pub user_pool_id: Option<String>,
+    #[serde(rename = "Username", skip_serializing_if = "Option::is_none")]
+    pub username: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AdminListDevicesResponse {
+    #[serde(rename = "Devices", skip_serializing_if = "Option::is_none")]
+    pub devices: Option<Vec<DeviceType>>,
+    #[serde(rename = "PaginationToken", skip_serializing_if = "Option::is_none")]
+    pub pagination_token: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -369,6 +461,26 @@ pub struct AdminSetUserPasswordResponse {}
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct AdminUpdateDeviceStatusRequest {
+    #[serde(rename = "DeviceKey", skip_serializing_if = "Option::is_none")]
+    pub device_key: Option<String>,
+    #[serde(
+        rename = "DeviceRememberedStatus",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub device_remembered_status: Option<String>,
+    #[serde(rename = "UserPoolId", skip_serializing_if = "Option::is_none")]
+    pub user_pool_id: Option<String>,
+    #[serde(rename = "Username", skip_serializing_if = "Option::is_none")]
+    pub username: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AdminUpdateDeviceStatusResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct AdminUpdateUserAttributesRequest {
     #[serde(rename = "ClientMetadata", skip_serializing_if = "Option::is_none")]
     pub client_metadata: Option<std::collections::BTreeMap<String, String>>,
@@ -501,6 +613,32 @@ pub struct CodeDeliveryDetailsType {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ConfirmDeviceRequest {
+    #[serde(rename = "AccessToken", skip_serializing_if = "Option::is_none")]
+    pub access_token: Option<String>,
+    #[serde(rename = "DeviceKey", skip_serializing_if = "Option::is_none")]
+    pub device_key: Option<String>,
+    #[serde(rename = "DeviceName", skip_serializing_if = "Option::is_none")]
+    pub device_name: Option<String>,
+    #[serde(
+        rename = "DeviceSecretVerifierConfig",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub device_secret_verifier_config: Option<Box<DeviceSecretVerifierConfigType>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ConfirmDeviceResponse {
+    #[serde(
+        rename = "UserConfirmationNecessary",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub user_confirmation_necessary: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ConfirmForgotPasswordRequest {
     #[serde(rename = "AnalyticsMetadata", skip_serializing_if = "Option::is_none")]
     pub analytics_metadata: Option<Box<AnalyticsMetadataType>>,
@@ -589,6 +727,32 @@ pub struct CreateGroupRequest {
 pub struct CreateGroupResponse {
     #[serde(rename = "Group", skip_serializing_if = "Option::is_none")]
     pub group: Option<Box<GroupType>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateIdentityProviderRequest {
+    #[serde(rename = "AcrMapping", skip_serializing_if = "Option::is_none")]
+    pub acr_mapping: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "AttributeMapping", skip_serializing_if = "Option::is_none")]
+    pub attribute_mapping: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "IdpIdentifiers", skip_serializing_if = "Option::is_none")]
+    pub idp_identifiers: Option<Vec<String>>,
+    #[serde(rename = "ProviderDetails", skip_serializing_if = "Option::is_none")]
+    pub provider_details: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "ProviderName", skip_serializing_if = "Option::is_none")]
+    pub provider_name: Option<String>,
+    #[serde(rename = "ProviderType", skip_serializing_if = "Option::is_none")]
+    pub provider_type: Option<String>,
+    #[serde(rename = "UserPoolId", skip_serializing_if = "Option::is_none")]
+    pub user_pool_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateIdentityProviderResponse {
+    #[serde(rename = "IdentityProvider", skip_serializing_if = "Option::is_none")]
+    pub identity_provider: Option<Box<IdentityProviderType>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -898,6 +1062,15 @@ pub struct DeleteGroupRequest {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DeleteIdentityProviderRequest {
+    #[serde(rename = "ProviderName", skip_serializing_if = "Option::is_none")]
+    pub provider_name: Option<String>,
+    #[serde(rename = "UserPoolId", skip_serializing_if = "Option::is_none")]
+    pub user_pool_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DeleteResourceServerRequest {
     #[serde(rename = "Identifier", skip_serializing_if = "Option::is_none")]
     pub identifier: Option<String>,
@@ -939,6 +1112,22 @@ pub struct DeleteUserPoolRequest {
 pub struct DeleteUserRequest {
     #[serde(rename = "AccessToken", skip_serializing_if = "Option::is_none")]
     pub access_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeIdentityProviderRequest {
+    #[serde(rename = "ProviderName", skip_serializing_if = "Option::is_none")]
+    pub provider_name: Option<String>,
+    #[serde(rename = "UserPoolId", skip_serializing_if = "Option::is_none")]
+    pub user_pool_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeIdentityProviderResponse {
+    #[serde(rename = "IdentityProvider", skip_serializing_if = "Option::is_none")]
+    pub identity_provider: Option<Box<IdentityProviderType>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1014,6 +1203,36 @@ pub struct DeviceConfigurationType {
         skip_serializing_if = "Option::is_none"
     )]
     pub device_only_remembered_on_user_prompt: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeviceSecretVerifierConfigType {
+    #[serde(rename = "PasswordVerifier", skip_serializing_if = "Option::is_none")]
+    pub password_verifier: Option<String>,
+    #[serde(rename = "Salt", skip_serializing_if = "Option::is_none")]
+    pub salt: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeviceType {
+    #[serde(rename = "DeviceAttributes", skip_serializing_if = "Option::is_none")]
+    pub device_attributes: Option<Vec<AttributeType>>,
+    #[serde(rename = "DeviceCreateDate", skip_serializing_if = "Option::is_none")]
+    pub device_create_date: Option<serde_json::Value>,
+    #[serde(rename = "DeviceKey", skip_serializing_if = "Option::is_none")]
+    pub device_key: Option<String>,
+    #[serde(
+        rename = "DeviceLastAuthenticatedDate",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub device_last_authenticated_date: Option<serde_json::Value>,
+    #[serde(
+        rename = "DeviceLastModifiedDate",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub device_last_modified_date: Option<serde_json::Value>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1125,6 +1344,15 @@ pub struct FailoverType {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ForgetDeviceRequest {
+    #[serde(rename = "AccessToken", skip_serializing_if = "Option::is_none")]
+    pub access_token: Option<String>,
+    #[serde(rename = "DeviceKey", skip_serializing_if = "Option::is_none")]
+    pub device_key: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ForgotPasswordRequest {
     #[serde(rename = "AnalyticsMetadata", skip_serializing_if = "Option::is_none")]
     pub analytics_metadata: Option<Box<AnalyticsMetadataType>>,
@@ -1152,6 +1380,22 @@ pub struct ForgotPasswordResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct GetDeviceRequest {
+    #[serde(rename = "AccessToken", skip_serializing_if = "Option::is_none")]
+    pub access_token: Option<String>,
+    #[serde(rename = "DeviceKey", skip_serializing_if = "Option::is_none")]
+    pub device_key: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetDeviceResponse {
+    #[serde(rename = "Device", skip_serializing_if = "Option::is_none")]
+    pub device: Option<Box<DeviceType>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct GetGroupRequest {
     #[serde(rename = "GroupName", skip_serializing_if = "Option::is_none")]
     pub group_name: Option<String>,
@@ -1164,6 +1408,59 @@ pub struct GetGroupRequest {
 pub struct GetGroupResponse {
     #[serde(rename = "Group", skip_serializing_if = "Option::is_none")]
     pub group: Option<Box<GroupType>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetIdentityProviderByIdentifierRequest {
+    #[serde(rename = "IdpIdentifier", skip_serializing_if = "Option::is_none")]
+    pub idp_identifier: Option<String>,
+    #[serde(rename = "UserPoolId", skip_serializing_if = "Option::is_none")]
+    pub user_pool_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetIdentityProviderByIdentifierResponse {
+    #[serde(rename = "IdentityProvider", skip_serializing_if = "Option::is_none")]
+    pub identity_provider: Option<Box<IdentityProviderType>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetUICustomizationRequest {
+    #[serde(rename = "ClientId", skip_serializing_if = "Option::is_none")]
+    pub client_id: Option<String>,
+    #[serde(rename = "UserPoolId", skip_serializing_if = "Option::is_none")]
+    pub user_pool_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetUICustomizationResponse {
+    #[serde(rename = "UICustomization", skip_serializing_if = "Option::is_none")]
+    pub ui_customization: Option<Box<UICustomizationType>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetUserAttributeVerificationCodeRequest {
+    #[serde(rename = "AccessToken", skip_serializing_if = "Option::is_none")]
+    pub access_token: Option<String>,
+    #[serde(rename = "AttributeName", skip_serializing_if = "Option::is_none")]
+    pub attribute_name: Option<String>,
+    #[serde(rename = "ClientMetadata", skip_serializing_if = "Option::is_none")]
+    pub client_metadata: Option<std::collections::BTreeMap<String, String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetUserAttributeVerificationCodeResponse {
+    #[serde(
+        rename = "CodeDeliveryDetails",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub code_delivery_details: Option<Box<CodeDeliveryDetailsType>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1262,6 +1559,29 @@ pub struct HttpHeader {
     pub header_name: Option<String>,
     #[serde(rename = "headerValue", skip_serializing_if = "Option::is_none")]
     pub header_value: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct IdentityProviderType {
+    #[serde(rename = "AcrMapping", skip_serializing_if = "Option::is_none")]
+    pub acr_mapping: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "AttributeMapping", skip_serializing_if = "Option::is_none")]
+    pub attribute_mapping: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "CreationDate", skip_serializing_if = "Option::is_none")]
+    pub creation_date: Option<serde_json::Value>,
+    #[serde(rename = "IdpIdentifiers", skip_serializing_if = "Option::is_none")]
+    pub idp_identifiers: Option<Vec<String>>,
+    #[serde(rename = "LastModifiedDate", skip_serializing_if = "Option::is_none")]
+    pub last_modified_date: Option<serde_json::Value>,
+    #[serde(rename = "ProviderDetails", skip_serializing_if = "Option::is_none")]
+    pub provider_details: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "ProviderName", skip_serializing_if = "Option::is_none")]
+    pub provider_name: Option<String>,
+    #[serde(rename = "ProviderType", skip_serializing_if = "Option::is_none")]
+    pub provider_type: Option<String>,
+    #[serde(rename = "UserPoolId", skip_serializing_if = "Option::is_none")]
+    pub user_pool_id: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1381,6 +1701,26 @@ pub struct LambdaConfigType {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ListDevicesRequest {
+    #[serde(rename = "AccessToken", skip_serializing_if = "Option::is_none")]
+    pub access_token: Option<String>,
+    #[serde(rename = "Limit", skip_serializing_if = "Option::is_none")]
+    pub limit: Option<i64>,
+    #[serde(rename = "PaginationToken", skip_serializing_if = "Option::is_none")]
+    pub pagination_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListDevicesResponse {
+    #[serde(rename = "Devices", skip_serializing_if = "Option::is_none")]
+    pub devices: Option<Vec<DeviceType>>,
+    #[serde(rename = "PaginationToken", skip_serializing_if = "Option::is_none")]
+    pub pagination_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ListGroupsRequest {
     #[serde(rename = "Limit", skip_serializing_if = "Option::is_none")]
     pub limit: Option<i64>,
@@ -1401,6 +1741,26 @@ pub struct ListGroupsResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ListIdentityProvidersRequest {
+    #[serde(rename = "MaxResults", skip_serializing_if = "Option::is_none")]
+    pub max_results: Option<i64>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(rename = "UserPoolId", skip_serializing_if = "Option::is_none")]
+    pub user_pool_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListIdentityProvidersResponse {
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(rename = "Providers", skip_serializing_if = "Option::is_none")]
+    pub providers: Option<Vec<ProviderDescription>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ListResourceServersRequest {
     #[serde(rename = "MaxResults", skip_serializing_if = "Option::is_none")]
     pub max_results: Option<i64>,
@@ -1417,6 +1777,20 @@ pub struct ListResourceServersResponse {
     pub next_token: Option<String>,
     #[serde(rename = "ResourceServers", skip_serializing_if = "Option::is_none")]
     pub resource_servers: Option<Vec<ResourceServerType>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListTagsForResourceRequest {
+    #[serde(rename = "ResourceArn", skip_serializing_if = "Option::is_none")]
+    pub resource_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListTagsForResourceResponse {
+    #[serde(rename = "Tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<std::collections::BTreeMap<String, String>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1575,6 +1949,36 @@ pub struct PreTokenGenerationVersionConfigType {
     pub lambda_arn: Option<String>,
     #[serde(rename = "LambdaVersion", skip_serializing_if = "Option::is_none")]
     pub lambda_version: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ProviderDescription {
+    #[serde(rename = "CreationDate", skip_serializing_if = "Option::is_none")]
+    pub creation_date: Option<serde_json::Value>,
+    #[serde(rename = "LastModifiedDate", skip_serializing_if = "Option::is_none")]
+    pub last_modified_date: Option<serde_json::Value>,
+    #[serde(rename = "ProviderName", skip_serializing_if = "Option::is_none")]
+    pub provider_name: Option<String>,
+    #[serde(rename = "ProviderType", skip_serializing_if = "Option::is_none")]
+    pub provider_type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ProviderUserIdentifierType {
+    #[serde(
+        rename = "ProviderAttributeName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub provider_attribute_name: Option<String>,
+    #[serde(
+        rename = "ProviderAttributeValue",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub provider_attribute_value: Option<String>,
+    #[serde(rename = "ProviderName", skip_serializing_if = "Option::is_none")]
+    pub provider_name: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1754,6 +2158,26 @@ pub struct SchemaAttributeType {
         skip_serializing_if = "Option::is_none"
     )]
     pub string_attribute_constraints: Option<Box<StringAttributeConstraintsType>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SetUICustomizationRequest {
+    #[serde(rename = "CSS", skip_serializing_if = "Option::is_none")]
+    pub css: Option<String>,
+    #[serde(rename = "ClientId", skip_serializing_if = "Option::is_none")]
+    pub client_id: Option<String>,
+    #[serde(rename = "ImageFile", skip_serializing_if = "Option::is_none")]
+    pub image_file: Option<String>,
+    #[serde(rename = "UserPoolId", skip_serializing_if = "Option::is_none")]
+    pub user_pool_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SetUICustomizationResponse {
+    #[serde(rename = "UICustomization", skip_serializing_if = "Option::is_none")]
+    pub ui_customization: Option<Box<UICustomizationType>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1938,6 +2362,19 @@ pub struct StringAttributeConstraintsType {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct TagResourceRequest {
+    #[serde(rename = "ResourceArn", skip_serializing_if = "Option::is_none")]
+    pub resource_arn: Option<String>,
+    #[serde(rename = "Tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<std::collections::BTreeMap<String, String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct TagResourceResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct TokenValidityUnitsType {
     #[serde(rename = "AccessToken", skip_serializing_if = "Option::is_none")]
     pub access_token: Option<String>,
@@ -1946,6 +2383,56 @@ pub struct TokenValidityUnitsType {
     #[serde(rename = "RefreshToken", skip_serializing_if = "Option::is_none")]
     pub refresh_token: Option<String>,
 }
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UICustomizationType {
+    #[serde(rename = "CSS", skip_serializing_if = "Option::is_none")]
+    pub css: Option<String>,
+    #[serde(rename = "CSSVersion", skip_serializing_if = "Option::is_none")]
+    pub css_version: Option<String>,
+    #[serde(rename = "ClientId", skip_serializing_if = "Option::is_none")]
+    pub client_id: Option<String>,
+    #[serde(rename = "CreationDate", skip_serializing_if = "Option::is_none")]
+    pub creation_date: Option<serde_json::Value>,
+    #[serde(rename = "ImageUrl", skip_serializing_if = "Option::is_none")]
+    pub image_url: Option<String>,
+    #[serde(rename = "LastModifiedDate", skip_serializing_if = "Option::is_none")]
+    pub last_modified_date: Option<serde_json::Value>,
+    #[serde(rename = "UserPoolId", skip_serializing_if = "Option::is_none")]
+    pub user_pool_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UntagResourceRequest {
+    #[serde(rename = "ResourceArn", skip_serializing_if = "Option::is_none")]
+    pub resource_arn: Option<String>,
+    #[serde(rename = "TagKeys", skip_serializing_if = "Option::is_none")]
+    pub tag_keys: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UntagResourceResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateDeviceStatusRequest {
+    #[serde(rename = "AccessToken", skip_serializing_if = "Option::is_none")]
+    pub access_token: Option<String>,
+    #[serde(rename = "DeviceKey", skip_serializing_if = "Option::is_none")]
+    pub device_key: Option<String>,
+    #[serde(
+        rename = "DeviceRememberedStatus",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub device_remembered_status: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateDeviceStatusResponse {}
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -1967,6 +2454,30 @@ pub struct UpdateGroupRequest {
 pub struct UpdateGroupResponse {
     #[serde(rename = "Group", skip_serializing_if = "Option::is_none")]
     pub group: Option<Box<GroupType>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateIdentityProviderRequest {
+    #[serde(rename = "AcrMapping", skip_serializing_if = "Option::is_none")]
+    pub acr_mapping: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "AttributeMapping", skip_serializing_if = "Option::is_none")]
+    pub attribute_mapping: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "IdpIdentifiers", skip_serializing_if = "Option::is_none")]
+    pub idp_identifiers: Option<Vec<String>>,
+    #[serde(rename = "ProviderDetails", skip_serializing_if = "Option::is_none")]
+    pub provider_details: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "ProviderName", skip_serializing_if = "Option::is_none")]
+    pub provider_name: Option<String>,
+    #[serde(rename = "UserPoolId", skip_serializing_if = "Option::is_none")]
+    pub user_pool_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateIdentityProviderResponse {
+    #[serde(rename = "IdentityProvider", skip_serializing_if = "Option::is_none")]
+    pub identity_provider: Option<Box<IdentityProviderType>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -2552,6 +3063,21 @@ pub struct VerifySoftwareTokenResponse {
     #[serde(rename = "Status", skip_serializing_if = "Option::is_none")]
     pub status: Option<String>,
 }
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VerifyUserAttributeRequest {
+    #[serde(rename = "AccessToken", skip_serializing_if = "Option::is_none")]
+    pub access_token: Option<String>,
+    #[serde(rename = "AttributeName", skip_serializing_if = "Option::is_none")]
+    pub attribute_name: Option<String>,
+    #[serde(rename = "Code", skip_serializing_if = "Option::is_none")]
+    pub code: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VerifyUserAttributeResponse {}
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]

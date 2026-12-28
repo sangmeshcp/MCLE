@@ -1,6 +1,9 @@
 //! Pools, app clients, domains, resource servers and groups.
 
-use crate::{aws_scope, cognito_error, invalid, not_found, only, required, users, Cognito, Result};
+use crate::{
+    aws_scope, cognito_error, federation, invalid, not_found, only, required, users, Cognito,
+    Result,
+};
 use mcle_engine_directory::{Client, Group, PasswordPolicy, Pool};
 use mcle_sdk::RequestContext;
 use serde_json::{json, Map, Value};
@@ -27,6 +30,8 @@ const POOL_MEMBERS: &[&str] = &[
     "EmailConfiguration",
     "UserPoolAddOns",
     "UserPoolTier",
+    "DeviceConfiguration",
+    "SmsConfiguration",
 ];
 pub const TRIGGERS: &[&str] = &[
     "PreSignUp",
@@ -35,6 +40,9 @@ pub const TRIGGERS: &[&str] = &[
     "PostAuthentication",
     "PreTokenGeneration",
     "CustomMessage",
+    "DefineAuthChallenge",
+    "CreateAuthChallenge",
+    "VerifyAuthChallengeResponse",
 ];
 const CLIENT_MEMBERS: &[&str] = &[
     "UserPoolId",
@@ -69,6 +77,11 @@ const AUTH_FLOWS: &[&str] = &[
     "ALLOW_USER_PASSWORD_AUTH",
     "ALLOW_USER_SRP_AUTH",
     "ALLOW_REFRESH_TOKEN_AUTH",
+];
+const MFA_CONFIGURATIONS: [(&str, &str); 3] = [
+    ("SoftwareTokenMfaConfiguration", "_totp"),
+    ("SmsMfaConfiguration", "_sms"),
+    ("EmailMfaConfiguration", "_email"),
 ];
 const DEFAULT_PASSWORD_LENGTH: i64 = 8;
 
@@ -154,7 +167,7 @@ fn check_pool(body: &Value) -> Result<()> {
 }
 
 /// The pool's custom attributes, stored under their `custom:` names.
-fn schema(body: &Value) -> Result<Vec<Value>> {
+pub fn schema(body: &Value) -> Result<Vec<Value>> {
     let mut out = vec![];
     for a in body["Schema"].as_array().into_iter().flatten() {
         let name = required(a, "Name")?;
@@ -273,7 +286,7 @@ pub fn auth_flows(client: &Client) -> Vec<&str> {
     }
 }
 
-fn check_client(body: &Value) -> Result<()> {
+fn check_client(body: &Value, providers: &[&str]) -> Result<()> {
     only(body, CLIENT_MEMBERS)?;
     if strings(&body["ExplicitAuthFlows"])
         .iter()
@@ -283,9 +296,9 @@ fn check_client(body: &Value) -> Result<()> {
     }
     if strings(&body["SupportedIdentityProviders"])
         .iter()
-        .any(|p| *p != "COGNITO")
+        .any(|p| *p != "COGNITO" && !providers.contains(p))
     {
-        return Err(invalid("MCLE supports only the COGNITO identity provider"));
+        return Err(invalid("The provider does not exist for the User Pool"));
     }
     if strings(&body["AllowedOAuthFlows"])
         .iter()
@@ -456,6 +469,11 @@ impl Cognito {
             "_region",
             "_domain",
             "_resourceServers",
+            "_identityProviders",
+            "_ui",
+            "_totp",
+            "_sms",
+            "_email",
         ] {
             if !pool.settings[keep].is_null() {
                 settings[keep] = pool.settings[keep].clone();
@@ -509,6 +527,8 @@ impl Cognito {
                 "UserPoolId",
                 "MfaConfiguration",
                 "SoftwareTokenMfaConfiguration",
+                "SmsMfaConfiguration",
+                "EmailMfaConfiguration",
             ],
         )?;
         check_pool(&json!({"MfaConfiguration": body["MfaConfiguration"]}))?;
@@ -516,8 +536,10 @@ impl Cognito {
         if !body["MfaConfiguration"].is_null() {
             pool.settings["MfaConfiguration"] = body["MfaConfiguration"].clone();
         }
-        if !body["SoftwareTokenMfaConfiguration"].is_null() {
-            pool.settings["_totp"] = body["SoftwareTokenMfaConfiguration"].clone();
+        for (member, key) in MFA_CONFIGURATIONS {
+            if !body[member].is_null() {
+                pool.settings[key] = body[member].clone();
+            }
         }
         pool.updated = self.dir.now();
         self.dir
@@ -531,15 +553,17 @@ impl Cognito {
         let mut out = json!({
             "MfaConfiguration": pool.settings["MfaConfiguration"].as_str().unwrap_or("OFF")
         });
-        if !pool.settings["_totp"].is_null() {
-            out["SoftwareTokenMfaConfiguration"] = pool.settings["_totp"].clone();
+        for (member, key) in MFA_CONFIGURATIONS {
+            if !pool.settings[key].is_null() {
+                out[member] = pool.settings[key].clone();
+            }
         }
         Ok(out)
     }
 
     pub(crate) fn create_client(&self, ctx: &RequestContext, body: &Value) -> Result<Value> {
-        check_client(body)?;
         let pool = self.pool_of(ctx, body)?;
+        check_client(body, &federation::provider_names(&pool))?;
         let name = required(body, "ClientName")?;
         let mut settings = body.clone();
         if let Some(o) = settings.as_object_mut() {
@@ -578,7 +602,7 @@ impl Cognito {
     }
 
     pub(crate) fn update_client(&self, ctx: &RequestContext, body: &Value) -> Result<Value> {
-        check_client(body)?;
+        check_client(body, &federation::provider_names(&self.pool_of(ctx, body)?))?;
         if !body["GenerateSecret"].is_null() {
             return Err(invalid("GenerateSecret cannot be changed"));
         }

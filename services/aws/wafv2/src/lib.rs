@@ -41,6 +41,18 @@ const KINDS: [(&str, &str, &str, &str); 4] = [
     ("RuleGroup", "rulegroup", "RuleGroups", "rulegroup"),
 ];
 const TAGS: &str = "tags";
+const MANAGED_GROUPS: [&str; 10] = [
+    "AWSManagedRulesCommonRuleSet",
+    "AWSManagedRulesAdminProtectionRuleSet",
+    "AWSManagedRulesKnownBadInputsRuleSet",
+    "AWSManagedRulesSQLiRuleSet",
+    "AWSManagedRulesLinuxRuleSet",
+    "AWSManagedRulesUnixRuleSet",
+    "AWSManagedRulesWindowsRuleSet",
+    "AWSManagedRulesPHPRuleSet",
+    "AWSManagedRulesWordPressRuleSet",
+    "AWSManagedRulesAmazonIpReputationList",
+];
 const ASSOCIATION: &str = "association";
 const LOGGING: &str = "logging";
 /// Request members that identify an entity or carry protocol state rather than its content.
@@ -443,6 +455,51 @@ impl Wafv2 {
         }
     }
 
+    fn resources_of(&self, ctx: &RequestContext, input: &Value) -> Result<OpOutput, CloudError> {
+        let acl = str_of(input, "WebACLArn");
+        if self.by_arn(ctx, acl).is_none() {
+            return Err(missing());
+        }
+        let service = match str_of(input, "ResourceType") {
+            "" | "APPLICATION_LOAD_BALANCER" => ":elasticloadbalancing:",
+            "API_GATEWAY" => ":apigateway:",
+            "APPSYNC" => ":appsync:",
+            "COGNITO_USER_POOL" => ":cognito-idp:",
+            "APP_RUNNER_SERVICE" => ":apprunner:",
+            "VERIFIED_ACCESS_INSTANCE" => ":ec2:",
+            _ => ":amplify:",
+        };
+        let found: Vec<Value> = self
+            .engine
+            .list(&ctx.sandbox, ASSOCIATION, "")
+            .into_iter()
+            .filter(|a| str_of(&a.body, "WebACLArn") == acl)
+            .map(|a| a.body["ResourceArn"].clone())
+            .filter(|a| a.as_str().is_some_and(|a| a.contains(service)))
+            .collect();
+        Ok(OpOutput::json(json!({ "ResourceArns": found })))
+    }
+
+    fn logging_list(&self, ctx: &RequestContext, input: &Value) -> Result<OpOutput, CloudError> {
+        let cloudfront = str_of(input, "Scope") == "CLOUDFRONT";
+        let (account, region) = match &ctx.scope {
+            mcle_sdk::Scope::Aws { account, region } => (account.clone(), region.clone()),
+            _ => Default::default(),
+        };
+        let place = match cloudfront {
+            true => format!(":us-east-1:{account}:global/"),
+            false => format!(":{region}:{account}:regional/"),
+        };
+        let found: Vec<Value> = self
+            .engine
+            .list(&ctx.sandbox, LOGGING, "")
+            .into_iter()
+            .filter(|r| r.name.contains(&place))
+            .map(|r| r.body)
+            .collect();
+        Ok(OpOutput::json(json!({ "LoggingConfigurations": found })))
+    }
+
     fn logging(
         &self,
         ctx: &RequestContext,
@@ -527,6 +584,15 @@ impl ServiceFacade for Wafv2 {
             "PutLoggingConfiguration"
             | "GetLoggingConfiguration"
             | "DeleteLoggingConfiguration" => return self.logging(ctx, name, body),
+            "ListResourcesForWebACL" => return self.resources_of(ctx, body),
+            "ListLoggingConfigurations" => return self.logging_list(ctx, body),
+            "ListAvailableManagedRuleGroups" => {
+                let groups: Vec<Value> = MANAGED_GROUPS
+                    .iter()
+                    .map(|n| json!({"VendorName": "AWS", "Name": n, "VersioningSupported": true}))
+                    .collect();
+                return Ok(OpOutput::json(json!({ "ManagedRuleGroups": groups })));
+            }
             "CheckCapacity" => {
                 return Ok(OpOutput::json(
                     json!({ "Capacity": capacity(&body["Rules"]) }),

@@ -78,8 +78,8 @@ pub trait Api: Send + Sync {
     async fn delete_account_setting(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteAccountSettingRequest>,
+    ) -> Result<DeleteAccountSettingResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_attributes(
@@ -316,8 +316,8 @@ pub trait Api: Send + Sync {
     async fn list_account_settings(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListAccountSettingsRequest>,
+    ) -> Result<ListAccountSettingsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_attributes(
@@ -442,15 +442,15 @@ pub trait Api: Send + Sync {
     async fn put_account_setting(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutAccountSettingRequest>,
+    ) -> Result<PutAccountSettingResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_account_setting_default(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutAccountSettingDefaultRequest>,
+    ) -> Result<PutAccountSettingDefaultResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_attributes(
@@ -720,7 +720,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_ACCOUNT_SETTING => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteAccountSettingRequest = decode(&input.body)?;
             encode(
                 api.delete_account_setting(ctx, Request { body, raw: input })
                     .await?,
@@ -955,7 +955,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_ACCOUNT_SETTINGS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListAccountSettingsRequest = decode(&input.body)?;
             encode(
                 api.list_account_settings(ctx, Request { body, raw: input })
                     .await?,
@@ -1066,14 +1066,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_ACCOUNT_SETTING => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutAccountSettingRequest = decode(&input.body)?;
             encode(
                 api.put_account_setting(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PUT_ACCOUNT_SETTING_DEFAULT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutAccountSettingDefaultRequest = decode(&input.body)?;
             encode(
                 api.put_account_setting_default(ctx, Request { body, raw: input })
                     .await?,

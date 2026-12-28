@@ -975,6 +975,18 @@ impl Eks {
                 return self.update_cluster_version(ctx, &cluster, &input.body)
             }
             "DeleteCluster" => return self.delete_cluster(ctx, &cluster),
+            "DescribeClusterVersions" => {
+                let only_default = input.query("defaultOnly") == Some("true");
+                let versions: Vec<Value> = ["1.33", DEFAULT_VERSION, "1.31", "1.30"]
+                    .iter()
+                    .filter(|v| !only_default || **v == DEFAULT_VERSION)
+                    .map(|v| {
+                        json!({"clusterVersion": v, "clusterType": "eks",
+                            "defaultVersion": *v == DEFAULT_VERSION, "versionStatus": "STANDARD_SUPPORT"})
+                    })
+                    .collect();
+                return Ok(json!({ "clusterVersions": versions }));
+            }
             "ListClusters" => {
                 let mut recs = self.engine.list(&ctx.sandbox, CLUSTER, &parent(ctx));
                 recs.sort_by_key(|r| r.created);

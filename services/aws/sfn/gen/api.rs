@@ -78,8 +78,8 @@ pub trait Api: Send + Sync {
     async fn describe_map_run(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeMapRunInput>,
+    ) -> Result<DescribeMapRunOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_state_machine(
@@ -134,8 +134,8 @@ pub trait Api: Send + Sync {
     async fn list_map_runs(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListMapRunsInput>,
+    ) -> Result<ListMapRunsOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_state_machine_aliases(
@@ -176,8 +176,8 @@ pub trait Api: Send + Sync {
     async fn redrive_execution(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RedriveExecutionInput>,
+    ) -> Result<RedriveExecutionOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn send_task_failure(
@@ -246,8 +246,8 @@ pub trait Api: Send + Sync {
     async fn update_map_run(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateMapRunInput>,
+    ) -> Result<UpdateMapRunOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_state_machine(
@@ -359,7 +359,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_MAP_RUN => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeMapRunInput = decode(&input.body)?;
             encode(
                 api.describe_map_run(ctx, Request { body, raw: input })
                     .await?,
@@ -415,7 +415,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_MAP_RUNS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListMapRunsInput = decode(&input.body)?;
             encode(api.list_map_runs(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_STATE_MACHINE_ALIASES => {
@@ -454,7 +454,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::REDRIVE_EXECUTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RedriveExecutionInput = decode(&input.body)?;
             encode(
                 api.redrive_execution(ctx, Request { body, raw: input })
                     .await?,
@@ -518,7 +518,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_MAP_RUN => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateMapRunInput = decode(&input.body)?;
             encode(
                 api.update_map_run(ctx, Request { body, raw: input })
                     .await?,

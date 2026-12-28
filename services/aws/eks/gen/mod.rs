@@ -614,7 +614,7 @@ pub static OPS: [OpMeta; 70] = [
         name: "DescribeClusterVersions",
         iam_action: IamAction("eks:DescribeClusterVersions"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
