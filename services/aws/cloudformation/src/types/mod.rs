@@ -108,6 +108,7 @@ pub const TYPES: &[&TypeDef] = &[
     &iam::INSTANCE_PROFILE,
     &lambda::FUNCTION,
     &lambda::PERMISSION,
+    &lambda::LAYER_VERSION,
     &lambda::VERSION,
     &lambda::ALIAS,
     &lambda::EVENT_SOURCE_MAPPING,

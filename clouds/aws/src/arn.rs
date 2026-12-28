@@ -136,6 +136,8 @@ fn one(service: &str, account: &str, region: &str, named: &str) -> String {
         "ssm" => regional(format!("parameter/{}", name.trim_start_matches('/'))),
         "secretsmanager" => regional(format!("secret:{name}")),
         "lambda" if name.starts_with("event-source-mapping:") => regional(name.to_string()),
+        "lambda" if name.starts_with("layer:arn:") => name["layer:".len()..].to_string(),
+        "lambda" if name.starts_with("layer:") => regional(name.to_string()),
         "lambda" => regional(format!("function:{name}")),
         "logs" if name.starts_with("delivery") => regional(name.to_string()),
         "logs" => regional(format!("log-group:{name}")),

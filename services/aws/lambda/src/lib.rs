@@ -2,6 +2,7 @@
 
 #[path = "../gen/mod.rs"]
 pub mod gen;
+mod layers;
 mod triggers;
 mod urls;
 
@@ -520,6 +521,7 @@ impl Lambda {
             }
         }
         let image = (cfg["PackageType"] == "Image").then(|| function_image(ctx, cfg));
+        let files = self.layer_files(ctx, cfg, &mut env);
         Invocation {
             function: format!("{}|{account}/{name}:{version}", ctx.sandbox.0),
             arn: rec.body["FunctionArn"]
@@ -544,7 +546,7 @@ impl Lambda {
                 .as_str()
                 .map(|k| self.load_code(ctx, k))
                 .unwrap_or_default(),
-            files: Vec::new(),
+            files,
             env,
             timeout: Duration::from_secs(cfg["Timeout"].as_u64().unwrap_or(3)),
             payload: if input.raw.is_empty() {
@@ -1189,6 +1191,9 @@ impl ServiceFacade for Facade {
         if meta.name.contains("EventSourceMapping") {
             return lam.esm_op(ctx, meta.name, &input);
         }
+        if meta.name.contains("Layer") {
+            return lam.layer_op(ctx, meta.name, &input);
+        }
         if meta.crud.is_none() {
             return lam.custom(ctx, meta.name, &input).await;
         }
@@ -1215,6 +1220,8 @@ impl Lambda {
                 if let Some(o) = input.body.as_object_mut() {
                     o.extend(fields);
                 }
+                let runtime = input.body["Runtime"].as_str().unwrap_or_default().to_string();
+                self.apply_layers(ctx, &mut input.body, &runtime)?;
                 let publish = input.body["Publish"] == true;
                 let name = input.body["FunctionName"].as_str().map(|n| parse_name(n).0);
                 let out = self.generic.serve(ctx, meta, input).await?;
@@ -1229,6 +1236,16 @@ impl Lambda {
             }
             "UpdateFunctionConfiguration" => {
                 let name = input.param("FunctionName").map(|n| parse_name(n).0);
+                if !input.body["Layers"].is_null() {
+                    let runtime = match input.body["Runtime"].as_str() {
+                        Some(r) => r.to_string(),
+                        None => {
+                            let rec = self.record(ctx, name.as_deref().unwrap_or_default())?;
+                            rec.body["Runtime"].as_str().unwrap_or_default().to_string()
+                        }
+                    };
+                    self.apply_layers(ctx, &mut input.body, &runtime)?;
+                }
                 let out = self.generic.serve(ctx, meta, input).await?;
                 if let Some(name) = name {
                     if let Ok(rec) = self.record(ctx, &name) {

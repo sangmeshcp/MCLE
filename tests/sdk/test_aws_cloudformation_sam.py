@@ -1,7 +1,10 @@
 # verifies(L2): aws/cloudformation: CreateStack, UpdateStack, CreateChangeSet, ExecuteChangeSet, GetTemplate, GetTemplateSummary
 # The AWS::Serverless-2016-10-31 transform.
+import io
 import json
+import shutil
 import time
+import zipfile
 
 import pytest
 import requests
@@ -180,7 +183,7 @@ def test_sam_rejects_what_it_does_not_support(mcle):
              "Properties": {**function, "Policies": [{"MadeUpPolicy": {}}]}}, "MadeUpPolicy")
     refused({"Type": "AWS::Serverless::Function",
              "Properties": {"Handler": "a.b", "Runtime": "python3.12", "CodeUri": "./src"}}, "CodeUri")
-    refused({"Type": "AWS::Serverless::LayerVersion", "Properties": {}}, "layers")
+    refused({"Type": "AWS::Serverless::LayerVersion", "Properties": {}}, "ContentUri")
     refused({"Type": "AWS::Serverless::GraphQLApi"}, "GraphQLApi")
 
 
@@ -207,3 +210,31 @@ def test_sam_under_enforce(enforcing):
     out = outputs(cfn, "allowed")
     r = invoke(enforcing, out["Rest"], "/Prod/hello/ann")
     assert r.status_code == 200, r.text
+
+
+def test_layer_version(sandbox):
+    url, sb = sandbox
+    s3 = client(url, "s3", sb["access_key"])
+    cf = client(url, "cloudformation", sb["access_key"])
+    s3.create_bucket(Bucket="artifacts")
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        z.writestr("python/helper.py", "WORD = 'layered'\n")
+    s3.put_object(Bucket="artifacts", Key="layer.zip", Body=buf.getvalue())
+    template = {"Transform": "AWS::Serverless-2016-10-31", "Resources": {
+        "Deps": {"Type": "AWS::Serverless::LayerVersion", "Properties": {
+            "ContentUri": "s3://artifacts/layer.zip", "LayerName": "deps", "RetentionPolicy": "Delete",
+            "CompatibleRuntimes": ["python3.12"]}},
+        "F": {"Type": "AWS::Serverless::Function", "Properties": {
+            "FunctionName": "layered", "Runtime": "python3.12", "Handler": "index.handler",
+            "InlineCode": "import helper\ndef handler(e, c):\n    return helper.WORD\n",
+            "Layers": [{"Ref": "Deps"}]}}}}
+    cf.create_stack(StackName="layers", TemplateBody=json.dumps(template), Capabilities=CAPS)
+    cf.get_waiter("stack_create_complete").wait(StackName="layers", **QUICK)
+    lam = client(url, "lambda", sb["access_key"])
+    assert lam.get_function_configuration(FunctionName="layered")["Layers"][0]["Arn"].endswith(":layer:deps:1")
+    if shutil.which("python3"):
+        assert json.loads(lam.invoke(FunctionName="layered")["Payload"].read()) == "layered"
+    cf.delete_stack(StackName="layers")
+    cf.get_waiter("stack_delete_complete").wait(StackName="layers", **QUICK)
+    assert lam.list_layers()["Layers"] == []

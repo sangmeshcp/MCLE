@@ -318,7 +318,7 @@ fn code(id: &str, props: &Map<String, Value>) -> Result<Value, StackError> {
     })
 }
 
-fn s3_location(id: &str, v: &Value) -> Result<Value, StackError> {
+pub(super) fn s3_location(id: &str, v: &Value) -> Result<Value, StackError> {
     let invalid = || {
         bad(
             id,

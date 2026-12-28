@@ -22,8 +22,11 @@ ids SAM uses. `CreateStack` and `UpdateStack` need `CAPABILITY_AUTO_EXPAND`; cha
 | `SimpleTable` | `PrimaryKey`, `ProvisionedThroughput`, `TableName`, `Tags` |
 | `StateMachine` | `Definition`, `DefinitionSubstitutions`, `Role` or `Policies`, `Type`, `Name`, `Tags`, events `Schedule` and `EventBridgeRule` |
 
+`LayerVersion` needs an S3 `ContentUri`; layers work on the python and nodejs runtimes, and their
+files are laid out in the function's directory rather than in `/opt`.
+
 `Globals` covers `Function`, `Api`, `HttpApi` and `SimpleTable`. Anything else fails the request:
-`LayerVersion` (MCLE has no Lambda layers), `Application`, `Connector`, `GraphQLApi`,
+`Application`, `Connector`, `GraphQLApi`,
 `DeploymentPreference`, provisioned concurrency, API authorizers, a local `CodeUri` (run
 `sam package` first) and other properties. `aws cloudformation deploy` and `sam deploy` were not
 run against it.
@@ -99,6 +102,7 @@ old one is deleted.
 | `AWS::IAM::InstanceProfile` | `InstanceProfileName` (replaces), `Path` (replaces), `Roles[]` (required) | `Arn` |
 | `AWS::Lambda::Function` | `FunctionName` (replaces), `PackageType: Zip\|Image` (replaces), `Code{ZipFile, S3Bucket, S3Key, S3ObjectVersion, ImageUri}` (required), `Role` (required), `Runtime`, `Handler`, `Description`, `Timeout`, `MemorySize`, `Environment{Variables}`, `Architectures[]`, `Layers[]`, `DeadLetterConfig{TargetArn}`, `TracingConfig{Mode: Active\|PassThrough}`, `EphemeralStorage{Size}`, `ReservedConcurrentExecutions`, `Tags[{Key, Value}]` | `Arn` |
 | `AWS::Lambda::Permission` | `FunctionName` (required) (replaces), `Action` (required) (replaces), `Principal` (required) (replaces), `SourceArn` (replaces), `SourceAccount` (replaces), `PrincipalOrgID` (replaces), `EventSourceToken` (replaces), `FunctionUrlAuthType: AWS_IAM\|NONE` (replaces) | `Id` |
+| `AWS::Lambda::LayerVersion` | `Content{S3Bucket, S3Key, S3ObjectVersion}` (required) (replaces), `LayerName` (replaces), `Description` (replaces), `LicenseInfo` (replaces), `CompatibleRuntimes[]` (replaces), `CompatibleArchitectures[]` (replaces) | `LayerVersionArn` |
 | `AWS::Lambda::Version` | `FunctionName` (required) (replaces), `Description` (replaces), `CodeSha256` (replaces) | `Version`, `FunctionArn` |
 | `AWS::Lambda::Alias` | `FunctionName` (required) (replaces), `Name` (required) (replaces), `FunctionVersion` (required), `Description` | `AliasArn` |
 | `AWS::Lambda::EventSourceMapping` | `FunctionName` (required), `EventSourceArn` (required) (replaces), `StartingPosition: LATEST\|TRIM_HORIZON` (replaces), `BatchSize`, `Enabled`, `MaximumBatchingWindowInSeconds`, `FunctionResponseTypes[]`, `FilterCriteria{Filters[{Pattern}]}`, `ScalingConfig{MaximumConcurrency}` | `Id`, `EventSourceMappingArn` |

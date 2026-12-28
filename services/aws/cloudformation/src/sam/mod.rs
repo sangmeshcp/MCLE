@@ -226,9 +226,7 @@ pub fn transform(template: &mut Map<String, Value>) -> Result<(), StackError> {
             "Api" => apis.declare(id, source, false)?,
             "HttpApi" => apis.declare(id, source, true)?,
             "Function" | "SimpleTable" | "StateMachine" => {}
-            "LayerVersion" => {
-                return Err(bad(id, "MCLE does not support Lambda layers."));
-            }
+            "LayerVersion" => {}
             other => {
                 return Err(bad(
                     id,
@@ -242,6 +240,7 @@ pub fn transform(template: &mut Map<String, Value>) -> Result<(), StackError> {
             "Function" => function::function(&mut out, &mut apis, id, source)?,
             "StateMachine" => function::state_machine(&mut out, &mut apis, id, source)?,
             "SimpleTable" => simple_table(&mut out, id, source)?,
+            "LayerVersion" => layer_version(&mut out, id, source)?,
             _ => {}
         }
     }
@@ -311,6 +310,58 @@ fn sub_rename(s: &mut String, aliases: &BTreeMap<String, String>) {
             .replace(&format!("${{{from}}}"), &format!("${{{to}}}"))
             .replace(&format!("${{{from}."), &format!("${{{to}."));
     }
+}
+
+/// The layer version's logical id carries a digest, so a change publishes a new version; the old
+/// one is kept unless `RetentionPolicy` says to delete it.
+fn layer_version(out: &mut Out, id: &str, source: &Source) -> Result<(), StackError> {
+    let props = &source.properties;
+    only(
+        id,
+        "LayerVersion",
+        props,
+        &[
+            "LayerName",
+            "ContentUri",
+            "CompatibleRuntimes",
+            "CompatibleArchitectures",
+            "Description",
+            "LicenseInfo",
+            "RetentionPolicy",
+        ],
+    )?;
+    let content = function::s3_location(id, required(id, props, "ContentUri")?)?;
+    let mut layer = json!({
+        "Content": content,
+        "LayerName": props.get("LayerName").cloned().unwrap_or_else(|| json!(id)),
+    });
+    for k in [
+        "CompatibleRuntimes",
+        "CompatibleArchitectures",
+        "Description",
+        "LicenseInfo",
+    ] {
+        if let Some(v) = props.get(k) {
+            layer[k] = v.clone();
+        }
+    }
+    let retention = match props.get("RetentionPolicy") {
+        None => "Retain",
+        Some(v) => match text(id, "RetentionPolicy", v)? {
+            r @ ("Retain" | "Delete") => r,
+            other => {
+                return Err(bad(
+                    id,
+                    format_args!("Invalid value for 'RetentionPolicy': {other}."),
+                ))
+            }
+        },
+    };
+    let version_id = format!("{id}{}", digest(&layer));
+    out.add(source, &version_id, "AWS::Lambda::LayerVersion", layer)?;
+    out.resources[&version_id]["DeletionPolicy"] = json!(retention);
+    out.aliases.insert(id.to_string(), version_id);
+    Ok(())
 }
 
 fn simple_table(out: &mut Out, id: &str, source: &Source) -> Result<(), StackError> {
