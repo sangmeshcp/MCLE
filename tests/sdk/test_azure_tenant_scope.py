@@ -92,6 +92,9 @@ def test_allow_and_deny(https, monkeypatch):
     cred, auth, _ = clients(url, monkeypatch, bundle, "tenant-reader")
     reader = AuthorizationManagementClient(cred, SUB, base_url=url, credential_scopes=[ARM])
     admin_cred, admin, _ = clients(url, monkeypatch, bundle, "tenant-admin")
+    # A role on the subscription does not reach the tenant.
+    admin.role_assignments.create(f"/subscriptions/{SUB}", str(uuid.uuid4()), {
+        "role_definition_id": f"{PATH}/roleDefinitions/{READER}", "principal_id": oid(cred)})
     # An assignment at all switches RBAC evaluation on.
     admin.role_assignments.create("", str(uuid.uuid4()), {
         "role_definition_id": f"{PATH}/roleDefinitions/{READER}", "principal_id": str(uuid.uuid4())})

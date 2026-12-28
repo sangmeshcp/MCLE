@@ -6,6 +6,7 @@
 # verifies(L1): gcp/monitoring: projects.notificationChannels.list, projects.notificationChannels.patch
 # verifies(L1): gcp/monitoringv1: projects.dashboards.list, projects.dashboards.patch
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
 
 import requests
 
@@ -169,7 +170,8 @@ def test_cognitive_workbook_budget_saved_search(sandbox):
     assert [b["tags"] for b in books] == [{"a": "b"}]
 
     budget = f"{RG}/providers/Microsoft.Consumption/budgets/b1"
-    call("PUT", budget, "2019-10-01", {"properties": {"amount": 10, "category": "Cost", "timeGrain": "Monthly"}})
+    start = datetime.now(timezone.utc).strftime("%Y-%m-01T00:00:00Z")
+    call("PUT", budget, "2019-10-01", {"properties": {"amount": 10, "category": "Cost", "timeGrain": "Monthly", "timePeriod": {"startDate": start}}})
     assert [b["name"] for b in call("GET", f"{RG}/providers/Microsoft.Consumption/budgets", "2019-10-01")["value"]] == ["b1"]
 
     ws = f"{RG}/providers/Microsoft.OperationalInsights/workspaces/law1"

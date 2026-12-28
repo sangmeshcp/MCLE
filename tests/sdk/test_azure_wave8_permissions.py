@@ -4,7 +4,8 @@ import requests
 from test_azure_rbac import SUB, clients
 from test_azure_rbac_resources import ROLES, Enforced, https, principal, status  # noqa: F401
 
-ROLES.update({"Blob Data Reader": "2a2b9908-6ea1-4ae2-8e65-a410df84e7d1",
+ROLES.update({"Blob Data Owner": "b7e6dc6d-f1e8-4753-8033-0f276bb0955b",
+              "Blob Data Reader": "2a2b9908-6ea1-4ae2-8e65-a410df84e7d1",
               "Blob Data Contributor": "ba92f5b4-2d11-453d-a403-e96b0029c9fe",
               "Key Vault Administrator": "00482a5a-887f-4fb3-b363-3b7fe8e74483"})
 RG = f"/subscriptions/{SUB}/resourceGroups/scoped"
@@ -21,6 +22,7 @@ def test_blob_data_roles(https, monkeypatch):
             resource_id=path, api_version="2023-05-01", parameters=body).result()
     reader, _ = principal(https, monkeypatch, acct, "Blob Data Reader")
     writer, _ = principal(https, monkeypatch, acct, "Blob Data Contributor")
+    owner, _ = principal(https, monkeypatch, acct, "Blob Data Owner")
 
     def call(cred, method, path, headers=None, data=None):
         token = cred.get_token("https://storage.azure.com/.default").token
@@ -45,7 +47,9 @@ def test_blob_data_roles(https, monkeypatch):
         assert call(reader, "PUT", "/data/a?comp=lease", lease).status_code == 403
         assert call(reader, "PUT", "/data/a?comp=snapshot").status_code == 403
         assert call(reader, "GET", "/data/a?comp=tags").status_code == 403
-        assert call(writer, "GET", "/data/a?comp=tags").status_code == 200
+        # Microsoft gives tags to the owner role only.
+        assert call(writer, "GET", "/data/a?comp=tags").status_code == 403
+        assert call(owner, "GET", "/data/a?comp=tags").status_code == 200
         # Each request of a batch is authorized on its own.
         refused = batch(reader)
         assert refused.status_code == 202 and refused.text.count("HTTP/1.1 403") == 2

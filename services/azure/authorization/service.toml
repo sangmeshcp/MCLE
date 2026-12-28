@@ -94,6 +94,7 @@ method = "GET"
 path = "/providers/Microsoft.Authorization/roleDefinitions"
 iam_action = "Microsoft.Authorization/roleDefinitions/read"
 [ops.RoleDefinitions_ListAtTenant]
+resource = "template:/"
 custom = true
 level = "L2"
 [extra_ops.RoleDefinitions_GetAtTenant]
@@ -108,6 +109,7 @@ method = "GET"
 path = "/providers/Microsoft.Authorization/roleAssignments"
 iam_action = "Microsoft.Authorization/roleAssignments/read"
 [ops.RoleAssignments_ListAtTenant]
+resource = "template:/"
 custom = true
 level = "L2"
 [extra_ops.RoleAssignments_GetAtTenant]
@@ -136,6 +138,7 @@ method = "GET"
 path = "/providers/Microsoft.Authorization/denyAssignments"
 iam_action = "Microsoft.Authorization/denyAssignments/read"
 [ops.DenyAssignments_ListAtTenant]
+resource = "template:/"
 custom = true
 level = "L2"
 [extra_ops.DenyAssignments_GetAtTenant]

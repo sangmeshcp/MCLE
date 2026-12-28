@@ -163,7 +163,8 @@ On the `main` branch and in no release yet: 0.2.0 has none of what is listed her
 - Azure: the object ids of applications and managed identities are version 4 UUIDs, as Entra's are.
   Saved state is upgraded when it is loaded; ids copied elsewhere no longer match. `Contributor`, `Key
   Vault Administrator` and five data roles now allow exactly what Microsoft's do, which for
-  `Contributor` and the Storage data roles is less than before. Invalid budgets are refused.
+  `Contributor` and the Storage data roles is less than before. Invalid budgets are refused,
+  one without a `timePeriod` among them. `Storage Blob Data Contributor` no longer reads blob tags.
 - Google Cloud: deleted and replaced Cloud Storage objects are kept for 7 days (soft delete), and
   holds and retention block deletes. Existing Logging sinks now deliver. Topics with a schema reject
   messages that do not match it. `images.get` and `images.list` return your own images.
