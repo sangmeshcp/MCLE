@@ -260,6 +260,24 @@ jobs:
       - run: pytest tests/sdk/test_kubernetes_real.py -q
         timeout-minutes: 15
 
+  # A service built outside the workspace, against MCLE's conformance kit (DESIGN.md §19.3).
+  external-plugin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: examples/external-plugin
+      - run: cargo fmt --check
+        working-directory: examples/external-plugin
+      - run: cargo clippy --locked --all-targets -- -D warnings
+        working-directory: examples/external-plugin
+      - run: cargo test --locked
+        working-directory: examples/external-plugin
+
   # The reference apps (examples/reference-app, DESIGN.md §19.3), each provisioned by Terraform
   # and run under `--iam enforce --strict=L2`, with real database servers.
   reference-apps:

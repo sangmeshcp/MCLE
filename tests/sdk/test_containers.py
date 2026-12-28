@@ -197,9 +197,21 @@ def engine(*args, **kw):
     return out.stdout
 
 
+def hub_image(name, tag):
+    # AWS's own copies on Docker Hub: public.ecr.aws limits anonymous pulls from shared CI runners.
+    return f"docker.io/amazon/aws-lambda-{name}:{tag}"
+
+
+RUNTIME_IMAGES = {
+    f"MCLE_RUNTIME_IMAGE_{variable}": hub_image(name, tag)
+    for variable, name, tag in [("JAVA21", "java", "21"), ("RUBY3_3", "ruby", "3.3"),
+                                ("DOTNET8", "dotnet", "8"), ("PROVIDED_AL2023", "provided", "al2023")]
+}
+
+
 @pytest.fixture(scope="module")
 def containers():
-    server = start({"MCLE_SIDECARS": REAL, "MCLE_SIDECAR_TIMEOUT": "120"})
+    server = start({"MCLE_SIDECARS": REAL, "MCLE_SIDECAR_TIMEOUT": "120", **RUNTIME_IMAGES})
     url = next(server)
     yield url
     next(server, None)
@@ -247,7 +259,7 @@ def test_real_image_function_writes_to_s3_and_has_no_internet(containers, tmp_pa
     name = f"img-{uuid.uuid4().hex[:8]}"
     ref = build_and_push(tmp_path, registry_of(containers), name, {
         "app.py": IMAGE_APP,
-        "Dockerfile": "FROM public.ecr.aws/lambda/python:3.13\n"
+        "Dockerfile": f"FROM {hub_image('python', '3.13')}\n"
                       'COPY app.py ${LAMBDA_TASK_ROOT}\nCMD ["app.handler"]\n',
     })
     lam, s3 = client("lambda", containers), client("s3", containers)
@@ -305,7 +317,8 @@ done
 @real
 def test_real_provided_zip(containers):
     # `provided` runs on the host where it can, so this instance forces containers.
-    server = start({"MCLE_SIDECARS": REAL, "MCLE_FUNCTIONS": "container", "MCLE_SIDECAR_TIMEOUT": "120"})
+    server = start({"MCLE_SIDECARS": REAL, "MCLE_FUNCTIONS": "container", "MCLE_SIDECAR_TIMEOUT": "120",
+                    **RUNTIME_IMAGES})
     try:
         lam = client("lambda", next(server))
         name = zip_function(lam, "provided.al2023", "x", {"bootstrap": BOOTSTRAP})

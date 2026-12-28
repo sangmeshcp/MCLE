@@ -10,7 +10,8 @@ test -d "$here/$cloud" || { echo "unknown cloud: $cloud" >&2; exit 2; }
 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-cp -R "$here/$cloud/." "$work/"
+# -L: under `bazel test` the files are links.
+cp -RL "$here/$cloud/." "$work/"
 cp "$here/drive.sh" "$work/"
 cd "$work"
 

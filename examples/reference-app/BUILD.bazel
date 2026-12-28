@@ -1,0 +1,22 @@
+load("@mcle//:defs.bzl", "mcle_script_test")
+
+# Each needs Terraform and its providers, python3 with the cloud's requirements.txt and a
+# database server, none of which Bazel manages: see README.md.
+[mcle_script_test(
+    name = cloud,
+    size = "large",
+    args = [cloud],
+    data = ["drive.sh"] + glob([cloud + "/**"]),
+    tags = [
+        "external",
+        "no-sandbox",
+        "requires-network",
+    ],
+    test = "run.sh",
+) for cloud in [
+    "aws",
+    "azure",
+    "gcp",
+    "oci",
+    "ibm",
+]]
