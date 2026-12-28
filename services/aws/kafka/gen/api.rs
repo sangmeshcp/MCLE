@@ -57,8 +57,8 @@ pub trait Api: Send + Sync {
     async fn create_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateConfigurationRequest>,
+    ) -> Result<CreateConfigurationResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_replicator(
@@ -113,8 +113,8 @@ pub trait Api: Send + Sync {
     async fn delete_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteConfigurationRequest>,
+    ) -> Result<DeleteConfigurationResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_replicator(
@@ -162,15 +162,15 @@ pub trait Api: Send + Sync {
     async fn describe_cluster_operation(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeClusterOperationRequest>,
+    ) -> Result<DescribeClusterOperationResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_cluster_operation_v2(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeClusterOperationV2Request>,
+    ) -> Result<DescribeClusterOperationV2Response, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_cluster_v2(
@@ -183,15 +183,15 @@ pub trait Api: Send + Sync {
     async fn describe_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeConfigurationRequest>,
+    ) -> Result<DescribeConfigurationResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_configuration_revision(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeConfigurationRevisionRequest>,
+    ) -> Result<DescribeConfigurationRevisionResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_replicator(
@@ -281,15 +281,15 @@ pub trait Api: Send + Sync {
     async fn list_cluster_operations(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListClusterOperationsRequest>,
+    ) -> Result<ListClusterOperationsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_cluster_operations_v2(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListClusterOperationsV2Request>,
+    ) -> Result<ListClusterOperationsV2Response, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_clusters(
@@ -309,29 +309,29 @@ pub trait Api: Send + Sync {
     async fn list_configuration_revisions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListConfigurationRevisionsRequest>,
+    ) -> Result<ListConfigurationRevisionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_configurations(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListConfigurationsRequest>,
+    ) -> Result<ListConfigurationsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_kafka_versions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListKafkaVersionsRequest>,
+    ) -> Result<ListKafkaVersionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_nodes(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListNodesRequest>,
+    ) -> Result<ListNodesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_replicators(
@@ -428,22 +428,22 @@ pub trait Api: Send + Sync {
     async fn update_broker_count(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateBrokerCountRequest>,
+    ) -> Result<UpdateBrokerCountResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_broker_storage(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateBrokerStorageRequest>,
+    ) -> Result<UpdateBrokerStorageResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_broker_type(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateBrokerTypeRequest>,
+    ) -> Result<UpdateBrokerTypeResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_channel(
@@ -463,15 +463,15 @@ pub trait Api: Send + Sync {
     async fn update_cluster_kafka_version(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateClusterKafkaVersionRequest>,
+    ) -> Result<UpdateClusterKafkaVersionResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateConfigurationRequest>,
+    ) -> Result<UpdateConfigurationResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_connectivity(
@@ -590,7 +590,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateConfigurationRequest = decode(&input.body)?;
             encode(
                 api.create_configuration(ctx, Request { body, raw: input })
                     .await?,
@@ -643,7 +643,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteConfigurationRequest = decode(&input.body)?;
             encode(
                 api.delete_configuration(ctx, Request { body, raw: input })
                     .await?,
@@ -689,14 +689,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_CLUSTER_OPERATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeClusterOperationRequest = decode(&input.body)?;
             encode(
                 api.describe_cluster_operation(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_CLUSTER_OPERATION_V2 => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeClusterOperationV2Request = decode(&input.body)?;
             encode(
                 api.describe_cluster_operation_v2(ctx, Request { body, raw: input })
                     .await?,
@@ -710,14 +710,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeConfigurationRequest = decode(&input.body)?;
             encode(
                 api.describe_configuration(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_CONFIGURATION_REVISION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeConfigurationRevisionRequest = decode(&input.body)?;
             encode(
                 api.describe_configuration_revision(ctx, Request { body, raw: input })
                     .await?,
@@ -805,14 +805,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_CLUSTER_OPERATIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListClusterOperationsRequest = decode(&input.body)?;
             encode(
                 api.list_cluster_operations(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::LIST_CLUSTER_OPERATIONS_V2 => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListClusterOperationsV2Request = decode(&input.body)?;
             encode(
                 api.list_cluster_operations_v2(ctx, Request { body, raw: input })
                     .await?,
@@ -830,28 +830,28 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_CONFIGURATION_REVISIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListConfigurationRevisionsRequest = decode(&input.body)?;
             encode(
                 api.list_configuration_revisions(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::LIST_CONFIGURATIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListConfigurationsRequest = decode(&input.body)?;
             encode(
                 api.list_configurations(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::LIST_KAFKA_VERSIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListKafkaVersionsRequest = decode(&input.body)?;
             encode(
                 api.list_kafka_versions(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::LIST_NODES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListNodesRequest = decode(&input.body)?;
             encode(api.list_nodes(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_REPLICATORS => {
@@ -937,21 +937,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_BROKER_COUNT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateBrokerCountRequest = decode(&input.body)?;
             encode(
                 api.update_broker_count(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::UPDATE_BROKER_STORAGE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateBrokerStorageRequest = decode(&input.body)?;
             encode(
                 api.update_broker_storage(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::UPDATE_BROKER_TYPE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateBrokerTypeRequest = decode(&input.body)?;
             encode(
                 api.update_broker_type(ctx, Request { body, raw: input })
                     .await?,
@@ -972,14 +972,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_CLUSTER_KAFKA_VERSION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateClusterKafkaVersionRequest = decode(&input.body)?;
             encode(
                 api.update_cluster_kafka_version(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::UPDATE_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateConfigurationRequest = decode(&input.body)?;
             encode(
                 api.update_configuration(ctx, Request { body, raw: input })
                     .await?,
