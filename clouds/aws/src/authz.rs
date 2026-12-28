@@ -558,6 +558,32 @@ impl AwsEvaluator {
     }
 
     /// Resolves the request's resource for services that keep resource policies.
+    /// An event bus and its resource policy, by name or ARN; no name is the default bus.
+    fn bus_target(&self, sb: &SandboxId, account: &str, region: &str, bus: &str) -> Target {
+        let arn = if bus.starts_with("arn:") {
+            bus.to_string()
+        } else {
+            let name = if bus.is_empty() || bus == "*" {
+                "default"
+            } else {
+                bus
+            };
+            format!("arn:aws:events:{region}:{account}:event-bus/{name}")
+        };
+        let body = self.find(sb, "event-bus", "Arn", &arn);
+        let policy = body
+            .as_ref()
+            .and_then(|b| b["_Statements"].as_array())
+            .filter(|s| !s.is_empty())
+            .map(|s| serde_json::json!({"Version": "2012-10-17", "Statement": s}));
+        Target {
+            tags: tag_pairs(body.as_ref().and_then(|b| b.get("Tags"))),
+            account: arn.split(':').nth(4).unwrap_or(account).to_string(),
+            arn,
+            policy,
+        }
+    }
+
     fn target(
         &self,
         sb: &SandboxId,
@@ -650,6 +676,11 @@ impl AwsEvaluator {
                     });
                 }
                 "sts" => return self.role_trust(sb, resource),
+                // `PutEvents` names each entry as `bus|source|detail-type`.
+                "events" => {
+                    let bus = resource.split_once('|')?.0;
+                    return Some(self.bus_target(sb, account, region, bus));
+                }
                 _ => return None,
             };
         let body = self.find(sb, ty, field, &arn);
@@ -1010,6 +1041,14 @@ impl AwsEvaluator {
         }
         ctx.insert("aws:PrincipalAccount".into(), account.clone());
         ctx.insert("aws:RequestedRegion".into(), region);
+        if service == "events" {
+            let mut parts = req.resource.as_deref().unwrap_or_default().splitn(3, '|');
+            for key in ["events:source", "events:detail-type"] {
+                if let Some(v) = parts.nth(usize::from(key == "events:source")) {
+                    ctx.insert(key.into(), v.into());
+                }
+            }
+        }
         if let Some(t) = &target {
             ctx.insert("aws:ResourceAccount".into(), t.account.clone());
             for (k, v) in &t.tags {
@@ -1179,7 +1218,7 @@ impl AwsEvaluator {
             arn: &caller_arn,
             account: &account,
         };
-        let (deny, allows) = match &target.policy {
+        let (deny, mut allows) = match &target.policy {
             Some(doc) => evaluate_resource_policy(
                 &format!("{}#policy", target.arn),
                 doc,
@@ -1197,6 +1236,25 @@ impl AwsEvaluator {
             };
         }
         let cross_account = target.account != account && !target.account.is_empty();
+        // A bus shared with an account is shared with whoever that account allows to use it.
+        if service == "events" && cross_account && allows.is_empty() {
+            if let Some(doc) = &target.policy {
+                let caller = Caller {
+                    arn: &root,
+                    account: &account,
+                };
+                let label = format!("{}#policy", target.arn);
+                allows = evaluate_resource_policy(
+                    &label,
+                    doc,
+                    &caller,
+                    action,
+                    resource.as_deref(),
+                    &ctx,
+                )
+                .1;
+            }
+        }
         // Unlike other resource policies, a role's trust policy has to allow the caller even in
         // the role's own account. Naming the caller's account leaves it to the caller's policies.
         if action == "sts:AssumeRole" && service == "sts" && kind != "root" {
