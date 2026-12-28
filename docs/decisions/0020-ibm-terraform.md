@@ -97,3 +97,8 @@ Date: 2026-12-03 · Status: accepted
 
 - `coverage/terraform/results-ibm.json`: one fixture per resource type, each with
   `verifies(L1)` markers.
+
+## Note, 2026-12-28
+
+IBM withdrew the Cloud Functions service, so the owner replaced `ibm_function_namespace` in
+`coverage/terraform/top50.toml` with `ibm_code_engine_function`, which has a fixture.

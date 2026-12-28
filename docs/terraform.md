@@ -228,9 +228,9 @@ all five providers, against both the current and the previous major version.
 
 The counts are from the latest recorded run against the current major version.
 
-One of the most-used IBM types has no fixture: `ibm_function_namespace`. It belongs to IBM Cloud
-Functions, which IBM has withdrawn, so MCLE does not emulate it (see
-[0077](decisions/0077-ibm-terraform-types.md)). The fixtures for `ibm_cis_domain`,
+`ibm_function_namespace` left the IBM list on 2026-12-28: IBM withdrew the Cloud Functions
+service, so MCLE does not emulate it (see [0077](decisions/0077-ibm-terraform-types.md)).
+`ibm_code_engine_function` took its place. The fixtures for `ibm_cis_domain`,
 `ibm_cis_dns_record`, `ibm_container_vpc_cluster`, `ibm_container_vpc_worker_pool`,
 `ibm_database`, `ibm_event_streams_topic` and `ibm_logs_router_target` have been run with
 provider 1.x only so far.

@@ -820,8 +820,7 @@ WS-IAM, WS-Secrets, WS-Object, WS-Messaging first (most services depend on them)
 > **As built.** The project is in P2 (see [STATUS.md](STATUS.md)). Parts of P3 and P4 already exist:
 > CI connectors, `mcle tf`, faults, seeding, sandboxes, reference apps
 > ([0068](docs/decisions/0068-reference-apps.md)), the docs site, budgets and signed releases. Open for
-> the 1.0 gate: one of the IBM top-50 Terraform types (`ibm_function_namespace`, whose service IBM has
-> withdrawn, [0077](docs/decisions/0077-ibm-terraform-types.md)), `bazel test` and the Buildkite and
+> the 1.0 gate: `bazel test` and the Buildkite and
 > CircleCI runs of the reference apps, the external-plugin example (§6.6 is not built) and `mcle-sdk` 1.0.
 
 ---
