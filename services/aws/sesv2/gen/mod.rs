@@ -237,8 +237,10 @@ pub static OPS: [OpMeta; 124] = [
     OpMeta {
         name: "CreateContact",
         iam_action: IamAction("ses:CreateContact"),
-        resource: ResourceExtractor::PathParam("ContactListName"),
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template(
+            "arn:aws:ses:{region}:{account}:contact-list/{ContactListName}",
+        ),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -249,8 +251,10 @@ pub static OPS: [OpMeta; 124] = [
     OpMeta {
         name: "CreateContactList",
         iam_action: IamAction("ses:CreateContactList"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template(
+            "arn:aws:ses:{region}:{account}:contact-list/{ContactListName}",
+        ),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -273,8 +277,10 @@ pub static OPS: [OpMeta; 124] = [
     OpMeta {
         name: "CreateDedicatedIpPool",
         iam_action: IamAction("ses:CreateDedicatedIpPool"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template(
+            "arn:aws:ses:{region}:{account}:dedicated-ip-pool/{PoolName}",
+        ),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -433,8 +439,10 @@ pub static OPS: [OpMeta; 124] = [
     OpMeta {
         name: "DeleteContact",
         iam_action: IamAction("ses:DeleteContact"),
-        resource: ResourceExtractor::PathParam("EmailAddress"),
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template(
+            "arn:aws:ses:{region}:{account}:contact-list/{ContactListName}",
+        ),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -445,8 +453,10 @@ pub static OPS: [OpMeta; 124] = [
     OpMeta {
         name: "DeleteContactList",
         iam_action: IamAction("ses:DeleteContactList"),
-        resource: ResourceExtractor::PathParam("ContactListName"),
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template(
+            "arn:aws:ses:{region}:{account}:contact-list/{ContactListName}",
+        ),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -469,8 +479,10 @@ pub static OPS: [OpMeta; 124] = [
     OpMeta {
         name: "DeleteDedicatedIpPool",
         iam_action: IamAction("ses:DeleteDedicatedIpPool"),
-        resource: ResourceExtractor::PathParam("PoolName"),
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template(
+            "arn:aws:ses:{region}:{account}:dedicated-ip-pool/{PoolName}",
+        ),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -629,8 +641,10 @@ pub static OPS: [OpMeta; 124] = [
     OpMeta {
         name: "GetContact",
         iam_action: IamAction("ses:GetContact"),
-        resource: ResourceExtractor::PathParam("EmailAddress"),
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template(
+            "arn:aws:ses:{region}:{account}:contact-list/{ContactListName}",
+        ),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -641,8 +655,10 @@ pub static OPS: [OpMeta; 124] = [
     OpMeta {
         name: "GetContactList",
         iam_action: IamAction("ses:GetContactList"),
-        resource: ResourceExtractor::PathParam("ContactListName"),
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template(
+            "arn:aws:ses:{region}:{account}:contact-list/{ContactListName}",
+        ),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -677,8 +693,10 @@ pub static OPS: [OpMeta; 124] = [
     OpMeta {
         name: "GetDedicatedIpPool",
         iam_action: IamAction("ses:GetDedicatedIpPool"),
-        resource: ResourceExtractor::PathParam("PoolName"),
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template(
+            "arn:aws:ses:{region}:{account}:dedicated-ip-pool/{PoolName}",
+        ),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -934,7 +952,7 @@ pub static OPS: [OpMeta; 124] = [
         name: "ListContactLists",
         iam_action: IamAction("ses:ListContactLists"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -945,8 +963,10 @@ pub static OPS: [OpMeta; 124] = [
     OpMeta {
         name: "ListContacts",
         iam_action: IamAction("ses:ListContacts"),
-        resource: ResourceExtractor::PathParam("ContactListName"),
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template(
+            "arn:aws:ses:{region}:{account}:contact-list/{ContactListName}",
+        ),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -970,7 +990,7 @@ pub static OPS: [OpMeta; 124] = [
         name: "ListDedicatedIpPools",
         iam_action: IamAction("ses:ListDedicatedIpPools"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1305,8 +1325,8 @@ pub static OPS: [OpMeta; 124] = [
     OpMeta {
         name: "PutConfigurationSetSendingOptions",
         iam_action: IamAction("ses:PutConfigurationSetSendingOptions"),
-        resource: ResourceExtractor::PathParam("ConfigurationSetName"),
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template(TEMPLATE_298C526772DAD9A2),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1365,8 +1385,10 @@ pub static OPS: [OpMeta; 124] = [
     OpMeta {
         name: "PutDedicatedIpPoolScalingAttributes",
         iam_action: IamAction("ses:PutDedicatedIpPoolScalingAttributes"),
-        resource: ResourceExtractor::PathParam("PoolName"),
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template(
+            "arn:aws:ses:{region}:{account}:dedicated-ip-pool/{PoolName}",
+        ),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -1401,8 +1423,10 @@ pub static OPS: [OpMeta; 124] = [
     OpMeta {
         name: "PutEmailIdentityConfigurationSetAttributes",
         iam_action: IamAction("ses:PutEmailIdentityConfigurationSetAttributes"),
-        resource: ResourceExtractor::PathParam("EmailIdentity"),
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template(
+            "arn:aws:ses:{region}:{account}:identity/{EmailIdentity}",
+        ),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1413,8 +1437,10 @@ pub static OPS: [OpMeta; 124] = [
     OpMeta {
         name: "PutEmailIdentityDkimAttributes",
         iam_action: IamAction("ses:PutEmailIdentityDkimAttributes"),
-        resource: ResourceExtractor::PathParam("EmailIdentity"),
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template(
+            "arn:aws:ses:{region}:{account}:identity/{EmailIdentity}",
+        ),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1425,8 +1451,10 @@ pub static OPS: [OpMeta; 124] = [
     OpMeta {
         name: "PutEmailIdentityDkimSigningAttributes",
         iam_action: IamAction("ses:PutEmailIdentityDkimSigningAttributes"),
-        resource: ResourceExtractor::PathParam("EmailIdentity"),
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template(
+            "arn:aws:ses:{region}:{account}:identity/{EmailIdentity}",
+        ),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1437,8 +1465,10 @@ pub static OPS: [OpMeta; 124] = [
     OpMeta {
         name: "PutEmailIdentityFeedbackAttributes",
         iam_action: IamAction("ses:PutEmailIdentityFeedbackAttributes"),
-        resource: ResourceExtractor::PathParam("EmailIdentity"),
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template(
+            "arn:aws:ses:{region}:{account}:identity/{EmailIdentity}",
+        ),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1449,8 +1479,10 @@ pub static OPS: [OpMeta; 124] = [
     OpMeta {
         name: "PutEmailIdentityMailFromAttributes",
         iam_action: IamAction("ses:PutEmailIdentityMailFromAttributes"),
-        resource: ResourceExtractor::PathParam("EmailIdentity"),
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template(
+            "arn:aws:ses:{region}:{account}:identity/{EmailIdentity}",
+        ),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1486,11 +1518,11 @@ pub static OPS: [OpMeta; 124] = [
         name: "SendBulkEmail",
         iam_action: IamAction("ses:SendBulkEmail"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
-        plane: Plane::Control,
+        plane: Plane::Data,
         crud: None,
         permissions: &[],
     },
@@ -1585,8 +1617,10 @@ pub static OPS: [OpMeta; 124] = [
     OpMeta {
         name: "UpdateContact",
         iam_action: IamAction("ses:UpdateContact"),
-        resource: ResourceExtractor::PathParam("EmailAddress"),
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template(
+            "arn:aws:ses:{region}:{account}:contact-list/{ContactListName}",
+        ),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1597,8 +1631,10 @@ pub static OPS: [OpMeta; 124] = [
     OpMeta {
         name: "UpdateContactList",
         iam_action: IamAction("ses:UpdateContactList"),
-        resource: ResourceExtractor::PathParam("ContactListName"),
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template(
+            "arn:aws:ses:{region}:{account}:contact-list/{ContactListName}",
+        ),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,

@@ -15,22 +15,22 @@ pub trait Api: Send + Sync {
     async fn clone_receipt_rule_set(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CloneReceiptRuleSetRequest>,
+    ) -> Result<CloneReceiptRuleSetResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_configuration_set(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateConfigurationSetRequest>,
+    ) -> Result<CreateConfigurationSetResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_configuration_set_event_destination(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateConfigurationSetEventDestinationRequest>,
+    ) -> Result<CreateConfigurationSetEventDestinationResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_configuration_set_tracking_options(
@@ -50,22 +50,22 @@ pub trait Api: Send + Sync {
     async fn create_receipt_filter(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateReceiptFilterRequest>,
+    ) -> Result<CreateReceiptFilterResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_receipt_rule(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateReceiptRuleRequest>,
+    ) -> Result<CreateReceiptRuleResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_receipt_rule_set(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateReceiptRuleSetRequest>,
+    ) -> Result<CreateReceiptRuleSetResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_template(
@@ -78,15 +78,15 @@ pub trait Api: Send + Sync {
     async fn delete_configuration_set(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteConfigurationSetRequest>,
+    ) -> Result<DeleteConfigurationSetResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_configuration_set_event_destination(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteConfigurationSetEventDestinationRequest>,
+    ) -> Result<DeleteConfigurationSetEventDestinationResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_configuration_set_tracking_options(
@@ -113,29 +113,29 @@ pub trait Api: Send + Sync {
     async fn delete_identity_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteIdentityPolicyRequest>,
+    ) -> Result<DeleteIdentityPolicyResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_receipt_filter(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteReceiptFilterRequest>,
+    ) -> Result<DeleteReceiptFilterResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_receipt_rule(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteReceiptRuleRequest>,
+    ) -> Result<DeleteReceiptRuleResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_receipt_rule_set(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteReceiptRuleSetRequest>,
+    ) -> Result<DeleteReceiptRuleSetResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_template(
@@ -155,36 +155,36 @@ pub trait Api: Send + Sync {
     async fn describe_active_receipt_rule_set(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeActiveReceiptRuleSetRequest>,
+    ) -> Result<DescribeActiveReceiptRuleSetResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_configuration_set(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeConfigurationSetRequest>,
+    ) -> Result<DescribeConfigurationSetResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_receipt_rule(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeReceiptRuleRequest>,
+    ) -> Result<DescribeReceiptRuleResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_receipt_rule_set(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeReceiptRuleSetRequest>,
+    ) -> Result<DescribeReceiptRuleSetResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_account_sending_enabled(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<GetAccountSendingEnabledResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_custom_verification_email_template(
@@ -197,29 +197,29 @@ pub trait Api: Send + Sync {
     async fn get_identity_dkim_attributes(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetIdentityDkimAttributesRequest>,
+    ) -> Result<GetIdentityDkimAttributesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_identity_mail_from_domain_attributes(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetIdentityMailFromDomainAttributesRequest>,
+    ) -> Result<GetIdentityMailFromDomainAttributesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_identity_notification_attributes(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetIdentityNotificationAttributesRequest>,
+    ) -> Result<GetIdentityNotificationAttributesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_identity_policies(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetIdentityPoliciesRequest>,
+    ) -> Result<GetIdentityPoliciesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_identity_verification_attributes(
@@ -240,7 +240,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<GetSendStatisticsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_template(
@@ -253,8 +253,8 @@ pub trait Api: Send + Sync {
     async fn list_configuration_sets(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListConfigurationSetsRequest>,
+    ) -> Result<ListConfigurationSetsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_custom_verification_email_templates(
@@ -274,22 +274,22 @@ pub trait Api: Send + Sync {
     async fn list_identity_policies(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListIdentityPoliciesRequest>,
+    ) -> Result<ListIdentityPoliciesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_receipt_filters(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListReceiptFiltersRequest>,
+    ) -> Result<ListReceiptFiltersResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_receipt_rule_sets(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListReceiptRuleSetsRequest>,
+    ) -> Result<ListReceiptRuleSetsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_templates(
@@ -316,15 +316,15 @@ pub trait Api: Send + Sync {
     async fn put_identity_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutIdentityPolicyRequest>,
+    ) -> Result<PutIdentityPolicyResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn reorder_receipt_rule_set(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ReorderReceiptRuleSetRequest>,
+    ) -> Result<ReorderReceiptRuleSetResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn send_bounce(
@@ -372,50 +372,50 @@ pub trait Api: Send + Sync {
     async fn set_active_receipt_rule_set(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SetActiveReceiptRuleSetRequest>,
+    ) -> Result<SetActiveReceiptRuleSetResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn set_identity_dkim_enabled(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SetIdentityDkimEnabledRequest>,
+    ) -> Result<SetIdentityDkimEnabledResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn set_identity_feedback_forwarding_enabled(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SetIdentityFeedbackForwardingEnabledRequest>,
+    ) -> Result<SetIdentityFeedbackForwardingEnabledResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn set_identity_headers_in_notifications_enabled(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SetIdentityHeadersInNotificationsEnabledRequest>,
+    ) -> Result<SetIdentityHeadersInNotificationsEnabledResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn set_identity_mail_from_domain(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SetIdentityMailFromDomainRequest>,
+    ) -> Result<SetIdentityMailFromDomainResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn set_identity_notification_topic(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SetIdentityNotificationTopicRequest>,
+    ) -> Result<SetIdentityNotificationTopicResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn set_receipt_rule_position(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SetReceiptRulePositionRequest>,
+    ) -> Result<SetReceiptRulePositionResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn test_render_template(
@@ -435,8 +435,8 @@ pub trait Api: Send + Sync {
     async fn update_configuration_set_event_destination(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateConfigurationSetEventDestinationRequest>,
+    ) -> Result<UpdateConfigurationSetEventDestinationResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_configuration_set_reputation_metrics_enabled(
@@ -449,7 +449,7 @@ pub trait Api: Send + Sync {
     async fn update_configuration_set_sending_enabled(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<UpdateConfigurationSetSendingEnabledRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -470,8 +470,8 @@ pub trait Api: Send + Sync {
     async fn update_receipt_rule(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateReceiptRuleRequest>,
+    ) -> Result<UpdateReceiptRuleResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_template(
@@ -484,8 +484,8 @@ pub trait Api: Send + Sync {
     async fn verify_domain_dkim(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<VerifyDomainDkimRequest>,
+    ) -> Result<VerifyDomainDkimResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn verify_domain_identity(
@@ -534,21 +534,21 @@ pub async fn dispatch<A: Api + ?Sized>(
     }
     match op {
         super::op::CLONE_RECEIPT_RULE_SET => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CloneReceiptRuleSetRequest = decode(&input.body)?;
             encode(
                 api.clone_receipt_rule_set(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::CREATE_CONFIGURATION_SET => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateConfigurationSetRequest = decode(&input.body)?;
             encode(
                 api.create_configuration_set(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::CREATE_CONFIGURATION_SET_EVENT_DESTINATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateConfigurationSetEventDestinationRequest = decode(&input.body)?;
             encode(
                 api.create_configuration_set_event_destination(ctx, Request { body, raw: input })
                     .await?,
@@ -569,21 +569,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_RECEIPT_FILTER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateReceiptFilterRequest = decode(&input.body)?;
             encode(
                 api.create_receipt_filter(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::CREATE_RECEIPT_RULE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateReceiptRuleRequest = decode(&input.body)?;
             encode(
                 api.create_receipt_rule(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::CREATE_RECEIPT_RULE_SET => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateReceiptRuleSetRequest = decode(&input.body)?;
             encode(
                 api.create_receipt_rule_set(ctx, Request { body, raw: input })
                     .await?,
@@ -597,14 +597,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_CONFIGURATION_SET => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteConfigurationSetRequest = decode(&input.body)?;
             encode(
                 api.delete_configuration_set(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_CONFIGURATION_SET_EVENT_DESTINATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteConfigurationSetEventDestinationRequest = decode(&input.body)?;
             encode(
                 api.delete_configuration_set_event_destination(ctx, Request { body, raw: input })
                     .await?,
@@ -632,28 +632,28 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_IDENTITY_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteIdentityPolicyRequest = decode(&input.body)?;
             encode(
                 api.delete_identity_policy(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_RECEIPT_FILTER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteReceiptFilterRequest = decode(&input.body)?;
             encode(
                 api.delete_receipt_filter(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_RECEIPT_RULE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteReceiptRuleRequest = decode(&input.body)?;
             encode(
                 api.delete_receipt_rule(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_RECEIPT_RULE_SET => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteReceiptRuleSetRequest = decode(&input.body)?;
             encode(
                 api.delete_receipt_rule_set(ctx, Request { body, raw: input })
                     .await?,
@@ -674,28 +674,28 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_ACTIVE_RECEIPT_RULE_SET => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeActiveReceiptRuleSetRequest = decode(&input.body)?;
             encode(
                 api.describe_active_receipt_rule_set(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_CONFIGURATION_SET => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeConfigurationSetRequest = decode(&input.body)?;
             encode(
                 api.describe_configuration_set(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_RECEIPT_RULE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeReceiptRuleRequest = decode(&input.body)?;
             encode(
                 api.describe_receipt_rule(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_RECEIPT_RULE_SET => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeReceiptRuleSetRequest = decode(&input.body)?;
             encode(
                 api.describe_receipt_rule_set(ctx, Request { body, raw: input })
                     .await?,
@@ -716,28 +716,28 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_IDENTITY_DKIM_ATTRIBUTES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetIdentityDkimAttributesRequest = decode(&input.body)?;
             encode(
                 api.get_identity_dkim_attributes(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_IDENTITY_MAIL_FROM_DOMAIN_ATTRIBUTES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetIdentityMailFromDomainAttributesRequest = decode(&input.body)?;
             encode(
                 api.get_identity_mail_from_domain_attributes(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_IDENTITY_NOTIFICATION_ATTRIBUTES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetIdentityNotificationAttributesRequest = decode(&input.body)?;
             encode(
                 api.get_identity_notification_attributes(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_IDENTITY_POLICIES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetIdentityPoliciesRequest = decode(&input.body)?;
             encode(
                 api.get_identity_policies(ctx, Request { body, raw: input })
                     .await?,
@@ -769,7 +769,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.get_template(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_CONFIGURATION_SETS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListConfigurationSetsRequest = decode(&input.body)?;
             encode(
                 api.list_configuration_sets(ctx, Request { body, raw: input })
                     .await?,
@@ -790,21 +790,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_IDENTITY_POLICIES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListIdentityPoliciesRequest = decode(&input.body)?;
             encode(
                 api.list_identity_policies(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::LIST_RECEIPT_FILTERS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListReceiptFiltersRequest = decode(&input.body)?;
             encode(
                 api.list_receipt_filters(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::LIST_RECEIPT_RULE_SETS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListReceiptRuleSetsRequest = decode(&input.body)?;
             encode(
                 api.list_receipt_rule_sets(ctx, Request { body, raw: input })
                     .await?,
@@ -832,14 +832,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_IDENTITY_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutIdentityPolicyRequest = decode(&input.body)?;
             encode(
                 api.put_identity_policy(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::REORDER_RECEIPT_RULE_SET => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ReorderReceiptRuleSetRequest = decode(&input.body)?;
             encode(
                 api.reorder_receipt_rule_set(ctx, Request { body, raw: input })
                     .await?,
@@ -882,28 +882,28 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::SET_ACTIVE_RECEIPT_RULE_SET => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SetActiveReceiptRuleSetRequest = decode(&input.body)?;
             encode(
                 api.set_active_receipt_rule_set(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::SET_IDENTITY_DKIM_ENABLED => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SetIdentityDkimEnabledRequest = decode(&input.body)?;
             encode(
                 api.set_identity_dkim_enabled(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::SET_IDENTITY_FEEDBACK_FORWARDING_ENABLED => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SetIdentityFeedbackForwardingEnabledRequest = decode(&input.body)?;
             encode(
                 api.set_identity_feedback_forwarding_enabled(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::SET_IDENTITY_HEADERS_IN_NOTIFICATIONS_ENABLED => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SetIdentityHeadersInNotificationsEnabledRequest = decode(&input.body)?;
             encode(
                 api.set_identity_headers_in_notifications_enabled(
                     ctx,
@@ -913,21 +913,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::SET_IDENTITY_MAIL_FROM_DOMAIN => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SetIdentityMailFromDomainRequest = decode(&input.body)?;
             encode(
                 api.set_identity_mail_from_domain(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::SET_IDENTITY_NOTIFICATION_TOPIC => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SetIdentityNotificationTopicRequest = decode(&input.body)?;
             encode(
                 api.set_identity_notification_topic(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::SET_RECEIPT_RULE_POSITION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SetReceiptRulePositionRequest = decode(&input.body)?;
             encode(
                 api.set_receipt_rule_position(ctx, Request { body, raw: input })
                     .await?,
@@ -948,7 +948,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_CONFIGURATION_SET_EVENT_DESTINATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateConfigurationSetEventDestinationRequest = decode(&input.body)?;
             encode(
                 api.update_configuration_set_event_destination(ctx, Request { body, raw: input })
                     .await?,
@@ -965,7 +965,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_CONFIGURATION_SET_SENDING_ENABLED => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateConfigurationSetSendingEnabledRequest = decode(&input.body)?;
             encode(
                 api.update_configuration_set_sending_enabled(ctx, Request { body, raw: input })
                     .await?,
@@ -986,7 +986,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_RECEIPT_RULE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateReceiptRuleRequest = decode(&input.body)?;
             encode(
                 api.update_receipt_rule(ctx, Request { body, raw: input })
                     .await?,
@@ -1000,7 +1000,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::VERIFY_DOMAIN_DKIM => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: VerifyDomainDkimRequest = decode(&input.body)?;
             encode(
                 api.verify_domain_dkim(ctx, Request { body, raw: input })
                     .await?,

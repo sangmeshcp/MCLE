@@ -4,11 +4,35 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct AddHeaderAction {
+    #[serde(rename = "HeaderName", skip_serializing_if = "Option::is_none")]
+    pub header_name: Option<String>,
+    #[serde(rename = "HeaderValue", skip_serializing_if = "Option::is_none")]
+    pub header_value: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Body {
     #[serde(rename = "Html", skip_serializing_if = "Option::is_none")]
     pub html: Option<Box<Content>>,
     #[serde(rename = "Text", skip_serializing_if = "Option::is_none")]
     pub text: Option<Box<Content>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BounceAction {
+    #[serde(rename = "Message", skip_serializing_if = "Option::is_none")]
+    pub message: Option<String>,
+    #[serde(rename = "Sender", skip_serializing_if = "Option::is_none")]
+    pub sender: Option<String>,
+    #[serde(rename = "SmtpReplyCode", skip_serializing_if = "Option::is_none")]
+    pub smtp_reply_code: Option<String>,
+    #[serde(rename = "StatusCode", skip_serializing_if = "Option::is_none")]
+    pub status_code: Option<String>,
+    #[serde(rename = "TopicArn", skip_serializing_if = "Option::is_none")]
+    pub topic_arn: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -38,12 +62,135 @@ pub struct BulkEmailDestinationStatus {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct CloneReceiptRuleSetRequest {
+    #[serde(
+        rename = "OriginalRuleSetName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub original_rule_set_name: Option<String>,
+    #[serde(rename = "RuleSetName", skip_serializing_if = "Option::is_none")]
+    pub rule_set_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CloneReceiptRuleSetResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CloudWatchDestination {
+    #[serde(
+        rename = "DimensionConfigurations",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub dimension_configurations: Option<Vec<CloudWatchDimensionConfiguration>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CloudWatchDimensionConfiguration {
+    #[serde(
+        rename = "DefaultDimensionValue",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub default_dimension_value: Option<String>,
+    #[serde(rename = "DimensionName", skip_serializing_if = "Option::is_none")]
+    pub dimension_name: Option<String>,
+    #[serde(
+        rename = "DimensionValueSource",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub dimension_value_source: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ConfigurationSet {
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ConnectAction {
+    #[serde(rename = "IAMRoleARN", skip_serializing_if = "Option::is_none")]
+    pub iam_role_arn: Option<String>,
+    #[serde(rename = "InstanceARN", skip_serializing_if = "Option::is_none")]
+    pub instance_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Content {
     #[serde(rename = "Charset", skip_serializing_if = "Option::is_none")]
     pub charset: Option<String>,
     #[serde(rename = "Data", skip_serializing_if = "Option::is_none")]
     pub data: Option<String>,
 }
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateConfigurationSetEventDestinationRequest {
+    #[serde(
+        rename = "ConfigurationSetName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub configuration_set_name: Option<String>,
+    #[serde(rename = "EventDestination", skip_serializing_if = "Option::is_none")]
+    pub event_destination: Option<Box<EventDestination>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateConfigurationSetEventDestinationResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateConfigurationSetRequest {
+    #[serde(rename = "ConfigurationSet", skip_serializing_if = "Option::is_none")]
+    pub configuration_set: Option<Box<ConfigurationSet>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateConfigurationSetResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateReceiptFilterRequest {
+    #[serde(rename = "Filter", skip_serializing_if = "Option::is_none")]
+    pub filter: Option<Box<ReceiptFilter>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateReceiptFilterResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateReceiptRuleRequest {
+    #[serde(rename = "After", skip_serializing_if = "Option::is_none")]
+    pub after: Option<String>,
+    #[serde(rename = "Rule", skip_serializing_if = "Option::is_none")]
+    pub rule: Option<Box<ReceiptRule>>,
+    #[serde(rename = "RuleSetName", skip_serializing_if = "Option::is_none")]
+    pub rule_set_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateReceiptRuleResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateReceiptRuleSetRequest {
+    #[serde(rename = "RuleSetName", skip_serializing_if = "Option::is_none")]
+    pub rule_set_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateReceiptRuleSetResponse {}
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -58,6 +205,52 @@ pub struct CreateTemplateResponse {}
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DeleteConfigurationSetEventDestinationRequest {
+    #[serde(
+        rename = "ConfigurationSetName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub configuration_set_name: Option<String>,
+    #[serde(
+        rename = "EventDestinationName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub event_destination_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteConfigurationSetEventDestinationResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteConfigurationSetRequest {
+    #[serde(
+        rename = "ConfigurationSetName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub configuration_set_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteConfigurationSetResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteIdentityPolicyRequest {
+    #[serde(rename = "Identity", skip_serializing_if = "Option::is_none")]
+    pub identity: Option<String>,
+    #[serde(rename = "PolicyName", skip_serializing_if = "Option::is_none")]
+    pub policy_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteIdentityPolicyResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DeleteIdentityRequest {
     #[serde(rename = "Identity", skip_serializing_if = "Option::is_none")]
     pub identity: Option<String>,
@@ -66,6 +259,41 @@ pub struct DeleteIdentityRequest {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct DeleteIdentityResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteReceiptFilterRequest {
+    #[serde(rename = "FilterName", skip_serializing_if = "Option::is_none")]
+    pub filter_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteReceiptFilterResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteReceiptRuleRequest {
+    #[serde(rename = "RuleName", skip_serializing_if = "Option::is_none")]
+    pub rule_name: Option<String>,
+    #[serde(rename = "RuleSetName", skip_serializing_if = "Option::is_none")]
+    pub rule_set_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteReceiptRuleResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteReceiptRuleSetRequest {
+    #[serde(rename = "RuleSetName", skip_serializing_if = "Option::is_none")]
+    pub rule_set_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteReceiptRuleSetResponse {}
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -87,6 +315,88 @@ pub struct DeleteVerifiedEmailAddressRequest {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DeliveryOptions {
+    #[serde(rename = "TlsPolicy", skip_serializing_if = "Option::is_none")]
+    pub tls_policy: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeActiveReceiptRuleSetRequest {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeActiveReceiptRuleSetResponse {
+    #[serde(rename = "Metadata", skip_serializing_if = "Option::is_none")]
+    pub metadata: Option<Box<ReceiptRuleSetMetadata>>,
+    #[serde(rename = "Rules", skip_serializing_if = "Option::is_none")]
+    pub rules: Option<Vec<ReceiptRule>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeConfigurationSetRequest {
+    #[serde(
+        rename = "ConfigurationSetAttributeNames",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub configuration_set_attribute_names: Option<Vec<String>>,
+    #[serde(
+        rename = "ConfigurationSetName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub configuration_set_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeConfigurationSetResponse {
+    #[serde(rename = "ConfigurationSet", skip_serializing_if = "Option::is_none")]
+    pub configuration_set: Option<Box<ConfigurationSet>>,
+    #[serde(rename = "DeliveryOptions", skip_serializing_if = "Option::is_none")]
+    pub delivery_options: Option<Box<DeliveryOptions>>,
+    #[serde(rename = "EventDestinations", skip_serializing_if = "Option::is_none")]
+    pub event_destinations: Option<Vec<EventDestination>>,
+    #[serde(rename = "ReputationOptions", skip_serializing_if = "Option::is_none")]
+    pub reputation_options: Option<Box<ReputationOptions>>,
+    #[serde(rename = "TrackingOptions", skip_serializing_if = "Option::is_none")]
+    pub tracking_options: Option<Box<TrackingOptions>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeReceiptRuleRequest {
+    #[serde(rename = "RuleName", skip_serializing_if = "Option::is_none")]
+    pub rule_name: Option<String>,
+    #[serde(rename = "RuleSetName", skip_serializing_if = "Option::is_none")]
+    pub rule_set_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeReceiptRuleResponse {
+    #[serde(rename = "Rule", skip_serializing_if = "Option::is_none")]
+    pub rule: Option<Box<ReceiptRule>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeReceiptRuleSetRequest {
+    #[serde(rename = "RuleSetName", skip_serializing_if = "Option::is_none")]
+    pub rule_set_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeReceiptRuleSetResponse {
+    #[serde(rename = "Metadata", skip_serializing_if = "Option::is_none")]
+    pub metadata: Option<Box<ReceiptRuleSetMetadata>>,
+    #[serde(rename = "Rules", skip_serializing_if = "Option::is_none")]
+    pub rules: Option<Vec<ReceiptRule>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Destination {
     #[serde(rename = "BccAddresses", skip_serializing_if = "Option::is_none")]
     pub bcc_addresses: Option<Vec<String>>,
@@ -94,6 +404,102 @@ pub struct Destination {
     pub cc_addresses: Option<Vec<String>>,
     #[serde(rename = "ToAddresses", skip_serializing_if = "Option::is_none")]
     pub to_addresses: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct EventDestination {
+    #[serde(
+        rename = "CloudWatchDestination",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub cloud_watch_destination: Option<Box<CloudWatchDestination>>,
+    #[serde(rename = "Enabled", skip_serializing_if = "Option::is_none")]
+    pub enabled: Option<bool>,
+    #[serde(
+        rename = "KinesisFirehoseDestination",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub kinesis_firehose_destination: Option<Box<KinesisFirehoseDestination>>,
+    #[serde(rename = "MatchingEventTypes", skip_serializing_if = "Option::is_none")]
+    pub matching_event_types: Option<Vec<String>>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "SNSDestination", skip_serializing_if = "Option::is_none")]
+    pub sns_destination: Option<Box<SNSDestination>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetAccountSendingEnabledResponse {
+    #[serde(rename = "Enabled", skip_serializing_if = "Option::is_none")]
+    pub enabled: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetIdentityDkimAttributesRequest {
+    #[serde(rename = "Identities", skip_serializing_if = "Option::is_none")]
+    pub identities: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetIdentityDkimAttributesResponse {
+    #[serde(rename = "DkimAttributes", skip_serializing_if = "Option::is_none")]
+    pub dkim_attributes: Option<std::collections::BTreeMap<String, IdentityDkimAttributes>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetIdentityMailFromDomainAttributesRequest {
+    #[serde(rename = "Identities", skip_serializing_if = "Option::is_none")]
+    pub identities: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetIdentityMailFromDomainAttributesResponse {
+    #[serde(
+        rename = "MailFromDomainAttributes",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub mail_from_domain_attributes:
+        Option<std::collections::BTreeMap<String, IdentityMailFromDomainAttributes>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetIdentityNotificationAttributesRequest {
+    #[serde(rename = "Identities", skip_serializing_if = "Option::is_none")]
+    pub identities: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetIdentityNotificationAttributesResponse {
+    #[serde(
+        rename = "NotificationAttributes",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub notification_attributes:
+        Option<std::collections::BTreeMap<String, IdentityNotificationAttributes>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetIdentityPoliciesRequest {
+    #[serde(rename = "Identity", skip_serializing_if = "Option::is_none")]
+    pub identity: Option<String>,
+    #[serde(rename = "PolicyNames", skip_serializing_if = "Option::is_none")]
+    pub policy_names: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetIdentityPoliciesResponse {
+    #[serde(rename = "Policies", skip_serializing_if = "Option::is_none")]
+    pub policies: Option<std::collections::BTreeMap<String, String>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -127,6 +533,13 @@ pub struct GetSendQuotaResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct GetSendStatisticsResponse {
+    #[serde(rename = "SendDataPoints", skip_serializing_if = "Option::is_none")]
+    pub send_data_points: Option<Vec<SendDataPoint>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct GetTemplateRequest {
     #[serde(rename = "TemplateName", skip_serializing_if = "Option::is_none")]
     pub template_name: Option<String>,
@@ -141,11 +554,108 @@ pub struct GetTemplateResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct IdentityDkimAttributes {
+    #[serde(rename = "DkimEnabled", skip_serializing_if = "Option::is_none")]
+    pub dkim_enabled: Option<bool>,
+    #[serde(rename = "DkimTokens", skip_serializing_if = "Option::is_none")]
+    pub dkim_tokens: Option<Vec<String>>,
+    #[serde(
+        rename = "DkimVerificationStatus",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub dkim_verification_status: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct IdentityMailFromDomainAttributes {
+    #[serde(
+        rename = "BehaviorOnMXFailure",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub behavior_on_mx_failure: Option<String>,
+    #[serde(rename = "MailFromDomain", skip_serializing_if = "Option::is_none")]
+    pub mail_from_domain: Option<String>,
+    #[serde(
+        rename = "MailFromDomainStatus",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub mail_from_domain_status: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct IdentityNotificationAttributes {
+    #[serde(rename = "BounceTopic", skip_serializing_if = "Option::is_none")]
+    pub bounce_topic: Option<String>,
+    #[serde(rename = "ComplaintTopic", skip_serializing_if = "Option::is_none")]
+    pub complaint_topic: Option<String>,
+    #[serde(rename = "DeliveryTopic", skip_serializing_if = "Option::is_none")]
+    pub delivery_topic: Option<String>,
+    #[serde(rename = "ForwardingEnabled", skip_serializing_if = "Option::is_none")]
+    pub forwarding_enabled: Option<bool>,
+    #[serde(
+        rename = "HeadersInBounceNotificationsEnabled",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub headers_in_bounce_notifications_enabled: Option<bool>,
+    #[serde(
+        rename = "HeadersInComplaintNotificationsEnabled",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub headers_in_complaint_notifications_enabled: Option<bool>,
+    #[serde(
+        rename = "HeadersInDeliveryNotificationsEnabled",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub headers_in_delivery_notifications_enabled: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct IdentityVerificationAttributes {
     #[serde(rename = "VerificationStatus", skip_serializing_if = "Option::is_none")]
     pub verification_status: Option<String>,
     #[serde(rename = "VerificationToken", skip_serializing_if = "Option::is_none")]
     pub verification_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct KinesisFirehoseDestination {
+    #[serde(rename = "DeliveryStreamARN", skip_serializing_if = "Option::is_none")]
+    pub delivery_stream_arn: Option<String>,
+    #[serde(rename = "IAMRoleARN", skip_serializing_if = "Option::is_none")]
+    pub iam_role_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct LambdaAction {
+    #[serde(rename = "FunctionArn", skip_serializing_if = "Option::is_none")]
+    pub function_arn: Option<String>,
+    #[serde(rename = "InvocationType", skip_serializing_if = "Option::is_none")]
+    pub invocation_type: Option<String>,
+    #[serde(rename = "TopicArn", skip_serializing_if = "Option::is_none")]
+    pub topic_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListConfigurationSetsRequest {
+    #[serde(rename = "MaxItems", skip_serializing_if = "Option::is_none")]
+    pub max_items: Option<i64>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListConfigurationSetsResponse {
+    #[serde(rename = "ConfigurationSets", skip_serializing_if = "Option::is_none")]
+    pub configuration_sets: Option<Vec<ConfigurationSet>>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -166,6 +676,47 @@ pub struct ListIdentitiesResponse {
     pub identities: Option<Vec<String>>,
     #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
     pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListIdentityPoliciesRequest {
+    #[serde(rename = "Identity", skip_serializing_if = "Option::is_none")]
+    pub identity: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListIdentityPoliciesResponse {
+    #[serde(rename = "PolicyNames", skip_serializing_if = "Option::is_none")]
+    pub policy_names: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListReceiptFiltersRequest {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListReceiptFiltersResponse {
+    #[serde(rename = "Filters", skip_serializing_if = "Option::is_none")]
+    pub filters: Option<Vec<ReceiptFilter>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListReceiptRuleSetsRequest {
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListReceiptRuleSetsResponse {
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(rename = "RuleSets", skip_serializing_if = "Option::is_none")]
+    pub rule_sets: Option<Vec<ReceiptRuleSetMetadata>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -216,9 +767,147 @@ pub struct MessageTag {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct PutIdentityPolicyRequest {
+    #[serde(rename = "Identity", skip_serializing_if = "Option::is_none")]
+    pub identity: Option<String>,
+    #[serde(rename = "Policy", skip_serializing_if = "Option::is_none")]
+    pub policy: Option<String>,
+    #[serde(rename = "PolicyName", skip_serializing_if = "Option::is_none")]
+    pub policy_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PutIdentityPolicyResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct RawMessage {
     #[serde(rename = "Data", skip_serializing_if = "Option::is_none")]
     pub data: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ReceiptAction {
+    #[serde(rename = "AddHeaderAction", skip_serializing_if = "Option::is_none")]
+    pub add_header_action: Option<Box<AddHeaderAction>>,
+    #[serde(rename = "BounceAction", skip_serializing_if = "Option::is_none")]
+    pub bounce_action: Option<Box<BounceAction>>,
+    #[serde(rename = "ConnectAction", skip_serializing_if = "Option::is_none")]
+    pub connect_action: Option<Box<ConnectAction>>,
+    #[serde(rename = "LambdaAction", skip_serializing_if = "Option::is_none")]
+    pub lambda_action: Option<Box<LambdaAction>>,
+    #[serde(rename = "S3Action", skip_serializing_if = "Option::is_none")]
+    pub s3_action: Option<Box<S3Action>>,
+    #[serde(rename = "SNSAction", skip_serializing_if = "Option::is_none")]
+    pub sns_action: Option<Box<SNSAction>>,
+    #[serde(rename = "StopAction", skip_serializing_if = "Option::is_none")]
+    pub stop_action: Option<Box<StopAction>>,
+    #[serde(rename = "WorkmailAction", skip_serializing_if = "Option::is_none")]
+    pub workmail_action: Option<Box<WorkmailAction>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ReceiptFilter {
+    #[serde(rename = "IpFilter", skip_serializing_if = "Option::is_none")]
+    pub ip_filter: Option<Box<ReceiptIpFilter>>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ReceiptIpFilter {
+    #[serde(rename = "Cidr", skip_serializing_if = "Option::is_none")]
+    pub cidr: Option<String>,
+    #[serde(rename = "Policy", skip_serializing_if = "Option::is_none")]
+    pub policy: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ReceiptRule {
+    #[serde(rename = "Actions", skip_serializing_if = "Option::is_none")]
+    pub actions: Option<Vec<ReceiptAction>>,
+    #[serde(rename = "Enabled", skip_serializing_if = "Option::is_none")]
+    pub enabled: Option<bool>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "Recipients", skip_serializing_if = "Option::is_none")]
+    pub recipients: Option<Vec<String>>,
+    #[serde(rename = "ScanEnabled", skip_serializing_if = "Option::is_none")]
+    pub scan_enabled: Option<bool>,
+    #[serde(rename = "TlsPolicy", skip_serializing_if = "Option::is_none")]
+    pub tls_policy: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ReceiptRuleSetMetadata {
+    #[serde(rename = "CreatedTimestamp", skip_serializing_if = "Option::is_none")]
+    pub created_timestamp: Option<serde_json::Value>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ReorderReceiptRuleSetRequest {
+    #[serde(rename = "RuleNames", skip_serializing_if = "Option::is_none")]
+    pub rule_names: Option<Vec<String>>,
+    #[serde(rename = "RuleSetName", skip_serializing_if = "Option::is_none")]
+    pub rule_set_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ReorderReceiptRuleSetResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ReputationOptions {
+    #[serde(rename = "LastFreshStart", skip_serializing_if = "Option::is_none")]
+    pub last_fresh_start: Option<serde_json::Value>,
+    #[serde(
+        rename = "ReputationMetricsEnabled",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub reputation_metrics_enabled: Option<bool>,
+    #[serde(rename = "SendingEnabled", skip_serializing_if = "Option::is_none")]
+    pub sending_enabled: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct S3Action {
+    #[serde(rename = "BucketName", skip_serializing_if = "Option::is_none")]
+    pub bucket_name: Option<String>,
+    #[serde(rename = "IamRoleArn", skip_serializing_if = "Option::is_none")]
+    pub iam_role_arn: Option<String>,
+    #[serde(rename = "KmsKeyArn", skip_serializing_if = "Option::is_none")]
+    pub kms_key_arn: Option<String>,
+    #[serde(rename = "ObjectKeyPrefix", skip_serializing_if = "Option::is_none")]
+    pub object_key_prefix: Option<String>,
+    #[serde(rename = "TopicArn", skip_serializing_if = "Option::is_none")]
+    pub topic_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SNSAction {
+    #[serde(rename = "Encoding", skip_serializing_if = "Option::is_none")]
+    pub encoding: Option<String>,
+    #[serde(rename = "TopicArn", skip_serializing_if = "Option::is_none")]
+    pub topic_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SNSDestination {
+    #[serde(rename = "TopicARN", skip_serializing_if = "Option::is_none")]
+    pub topic_arn: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -259,6 +948,21 @@ pub struct SendBulkTemplatedEmailRequest {
 pub struct SendBulkTemplatedEmailResponse {
     #[serde(rename = "Status", skip_serializing_if = "Option::is_none")]
     pub status: Option<Vec<BulkEmailDestinationStatus>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SendDataPoint {
+    #[serde(rename = "Bounces", skip_serializing_if = "Option::is_none")]
+    pub bounces: Option<i64>,
+    #[serde(rename = "Complaints", skip_serializing_if = "Option::is_none")]
+    pub complaints: Option<i64>,
+    #[serde(rename = "DeliveryAttempts", skip_serializing_if = "Option::is_none")]
+    pub delivery_attempts: Option<i64>,
+    #[serde(rename = "Rejects", skip_serializing_if = "Option::is_none")]
+    pub rejects: Option<i64>,
+    #[serde(rename = "Timestamp", skip_serializing_if = "Option::is_none")]
+    pub timestamp: Option<serde_json::Value>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -364,6 +1068,115 @@ pub struct SendTemplatedEmailResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct SetActiveReceiptRuleSetRequest {
+    #[serde(rename = "RuleSetName", skip_serializing_if = "Option::is_none")]
+    pub rule_set_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SetActiveReceiptRuleSetResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SetIdentityDkimEnabledRequest {
+    #[serde(rename = "DkimEnabled", skip_serializing_if = "Option::is_none")]
+    pub dkim_enabled: Option<bool>,
+    #[serde(rename = "Identity", skip_serializing_if = "Option::is_none")]
+    pub identity: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SetIdentityDkimEnabledResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SetIdentityFeedbackForwardingEnabledRequest {
+    #[serde(rename = "ForwardingEnabled", skip_serializing_if = "Option::is_none")]
+    pub forwarding_enabled: Option<bool>,
+    #[serde(rename = "Identity", skip_serializing_if = "Option::is_none")]
+    pub identity: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SetIdentityFeedbackForwardingEnabledResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SetIdentityHeadersInNotificationsEnabledRequest {
+    #[serde(rename = "Enabled", skip_serializing_if = "Option::is_none")]
+    pub enabled: Option<bool>,
+    #[serde(rename = "Identity", skip_serializing_if = "Option::is_none")]
+    pub identity: Option<String>,
+    #[serde(rename = "NotificationType", skip_serializing_if = "Option::is_none")]
+    pub notification_type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SetIdentityHeadersInNotificationsEnabledResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SetIdentityMailFromDomainRequest {
+    #[serde(
+        rename = "BehaviorOnMXFailure",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub behavior_on_mx_failure: Option<String>,
+    #[serde(rename = "Identity", skip_serializing_if = "Option::is_none")]
+    pub identity: Option<String>,
+    #[serde(rename = "MailFromDomain", skip_serializing_if = "Option::is_none")]
+    pub mail_from_domain: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SetIdentityMailFromDomainResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SetIdentityNotificationTopicRequest {
+    #[serde(rename = "Identity", skip_serializing_if = "Option::is_none")]
+    pub identity: Option<String>,
+    #[serde(rename = "NotificationType", skip_serializing_if = "Option::is_none")]
+    pub notification_type: Option<String>,
+    #[serde(rename = "SnsTopic", skip_serializing_if = "Option::is_none")]
+    pub sns_topic: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SetIdentityNotificationTopicResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SetReceiptRulePositionRequest {
+    #[serde(rename = "After", skip_serializing_if = "Option::is_none")]
+    pub after: Option<String>,
+    #[serde(rename = "RuleName", skip_serializing_if = "Option::is_none")]
+    pub rule_name: Option<String>,
+    #[serde(rename = "RuleSetName", skip_serializing_if = "Option::is_none")]
+    pub rule_set_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SetReceiptRulePositionResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct StopAction {
+    #[serde(rename = "Scope", skip_serializing_if = "Option::is_none")]
+    pub scope: Option<String>,
+    #[serde(rename = "TopicArn", skip_serializing_if = "Option::is_none")]
+    pub topic_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Template {
     #[serde(rename = "HtmlPart", skip_serializing_if = "Option::is_none")]
     pub html_part: Option<String>,
@@ -402,6 +1215,57 @@ pub struct TestRenderTemplateResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct TrackingOptions {
+    #[serde(
+        rename = "CustomRedirectDomain",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub custom_redirect_domain: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateConfigurationSetEventDestinationRequest {
+    #[serde(
+        rename = "ConfigurationSetName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub configuration_set_name: Option<String>,
+    #[serde(rename = "EventDestination", skip_serializing_if = "Option::is_none")]
+    pub event_destination: Option<Box<EventDestination>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateConfigurationSetEventDestinationResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateConfigurationSetSendingEnabledRequest {
+    #[serde(
+        rename = "ConfigurationSetName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub configuration_set_name: Option<String>,
+    #[serde(rename = "Enabled", skip_serializing_if = "Option::is_none")]
+    pub enabled: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateReceiptRuleRequest {
+    #[serde(rename = "Rule", skip_serializing_if = "Option::is_none")]
+    pub rule: Option<Box<ReceiptRule>>,
+    #[serde(rename = "RuleSetName", skip_serializing_if = "Option::is_none")]
+    pub rule_set_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateReceiptRuleResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct UpdateTemplateRequest {
     #[serde(rename = "Template", skip_serializing_if = "Option::is_none")]
     pub template: Option<Box<Template>>,
@@ -410,6 +1274,20 @@ pub struct UpdateTemplateRequest {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct UpdateTemplateResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VerifyDomainDkimRequest {
+    #[serde(rename = "Domain", skip_serializing_if = "Option::is_none")]
+    pub domain: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VerifyDomainDkimResponse {
+    #[serde(rename = "DkimTokens", skip_serializing_if = "Option::is_none")]
+    pub dkim_tokens: Option<Vec<String>>,
+}
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -442,3 +1320,12 @@ pub struct VerifyEmailIdentityRequest {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct VerifyEmailIdentityResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct WorkmailAction {
+    #[serde(rename = "OrganizationArn", skip_serializing_if = "Option::is_none")]
+    pub organization_arn: Option<String>,
+    #[serde(rename = "TopicArn", skip_serializing_if = "Option::is_none")]
+    pub topic_arn: Option<String>,
+}

@@ -3,6 +3,8 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod extra;
+
 use base64::{engine::general_purpose::STANDARD as B64, Engine as _};
 use mcle_cloud_aws::ses::{
     self, config_set_missing, exists, invalid, message_tags, not_found, reject, strings,
@@ -60,6 +62,20 @@ fn kind(i: &Identity) -> &str {
 
 fn tags(i: &Identity) -> Vec<Value> {
     i.attributes["tags"].as_array().cloned().unwrap_or_default()
+}
+
+fn mail_from(i: &Identity) -> Value {
+    let from = &i.attributes["mailFrom"];
+    let behavior = match from["behavior"].as_str() {
+        Some("RejectMessage") => "REJECT_MESSAGE",
+        _ => "USE_DEFAULT_VALUE",
+    };
+    match from["domain"].as_str() {
+        Some(d) => {
+            json!({"MailFromDomain": d, "MailFromDomainStatus": "SUCCESS", "BehaviorOnMxFailure": behavior})
+        }
+        None => json!({"BehaviorOnMxFailure": behavior}),
+    }
 }
 
 fn headers_of(v: &Value) -> Vec<(String, String)> {
@@ -182,7 +198,7 @@ impl SesV2 {
             let tokens: Vec<String> = (0..3)
                 .map(|n| format!("{}{n}", token.chars().take(31).collect::<String>()))
                 .collect();
-            json!({"SigningEnabled": true, "Status": "SUCCESS", "Tokens": tokens,
+            json!({"SigningEnabled": i.attributes["dkimDisabled"] != true, "Status": "SUCCESS", "Tokens": tokens,
                    "SigningAttributesOrigin": "AWS_SES"})
         } else {
             json!({"SigningEnabled": false, "Status": "NOT_STARTED"})
@@ -191,9 +207,9 @@ impl SesV2 {
             "IdentityType": kind(i),
             "VerifiedForSendingStatus": i.verified,
             "VerificationStatus": "SUCCESS",
-            "FeedbackForwardingStatus": true,
+            "FeedbackForwardingStatus": i.attributes["forwardingDisabled"] != true,
             "DkimAttributes": dkim,
-            "MailFromAttributes": {"BehaviorOnMxFailure": "USE_DEFAULT_VALUE"},
+            "MailFromAttributes": mail_from(i),
             "Tags": tags(i),
         });
         if let Some(set) = i.attributes["configurationSet"].as_str() {
@@ -333,6 +349,9 @@ impl SesV2 {
     fn run(&self, ctx: &RequestContext, op: &str, input: &OpInput) -> Result<Value, CloudError> {
         let ses = &self.ses;
         let (sb, scope, body) = (&ctx.sandbox, &ctx.scope, &input.body);
+        if let Some(done) = self.extra(ctx, op, input) {
+            return done;
+        }
         Ok(match op {
             "CreateEmailIdentity" => {
                 reject(body, &["DkimSigningAttributes"])?;
