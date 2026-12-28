@@ -6,6 +6,9 @@ tier = "T0"
 engines = ["crud"]
 owners = ["@mcle/gcp"]
 facade = "custom"
+known_gaps = [
+  "Schedules do not fire: a job runs only when jobs.run is called, and App Engine targets are not served",
+]
 
 [service.api]
 source = "googleapis/google-api-go-client@630c9a7a1cf641faa51c4fc59c4117752d54ef04 (cloudscheduler/v1)"
@@ -56,4 +59,4 @@ level = "L2"
 
 [ops."projects.locations.jobs.run"]
 custom = true
-level = "L1"
+level = "L2"

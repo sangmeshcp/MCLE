@@ -372,6 +372,7 @@ impl ServiceFacade for Facade {
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
         let host = request_host(&input);
         if host.ends_with(".a.run.app") || host.ends_with(".cloudfunctions.net") {
+            mcle_cloud_gcp::strip_route_marker(&mut input);
             return cf.invoke(ctx, &input).await;
         }
         if meta.name.starts_with("invoke.") {

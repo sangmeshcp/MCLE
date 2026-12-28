@@ -1,0 +1,70 @@
+[service]
+cloud = "gcp"
+name = "apikeys"
+display = "API Keys"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/gcp"]
+facade = "custom"
+known_gaps = [
+  "Keys are checked by API Gateway only; of the restrictions, only apiTargets is enforced and the others are refused",
+  "keys.undelete and operations.get are not served",
+]
+
+[service.api]
+source = "googleapis/google-api-go-client@1be593613920c8bef887e96e1a82e9a97398628c (apikeys/v2)"
+format = "discovery"
+spec = "specs/gcp/api/apikeys.v2.json"
+version = "v2"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[crud.resources.key]
+parent_template = "projects/{projectsId}/locations/{locationsId}"
+collection = "keys"
+id_query = "keyId"
+id_param = "keysId"
+list_field = "keys"
+lro = "true"
+lro_type = "type.googleapis.com/google.api.apikeys.v2.Key"
+lro_metadata_type = "type.googleapis.com/google.api.apikeys.v2.Key"
+create_time = "createTime"
+generate_id = "true"
+etag = "true"
+
+[ops."projects.locations.keys.create"]
+crud = "key:create"
+iam_action = "apikeys.keys.create"
+level = "L2"
+
+[ops."projects.locations.keys.get"]
+crud = "key:read"
+iam_action = "apikeys.keys.get"
+level = "L2"
+
+[ops."projects.locations.keys.list"]
+crud = "key:list"
+iam_action = "apikeys.keys.list"
+level = "L2"
+
+[ops."projects.locations.keys.patch"]
+crud = "key:update"
+iam_action = "apikeys.keys.update"
+level = "L2"
+
+[ops."projects.locations.keys.delete"]
+crud = "key:delete"
+iam_action = "apikeys.keys.delete"
+level = "L2"
+
+[ops."projects.locations.keys.getKeyString"]
+custom = true
+iam_action = "apikeys.keys.getKeyString"
+level = "L2"
+
+[ops."keys.lookupKey"]
+custom = true
+iam_action = "apikeys.keys.lookup"
+level = "L2"

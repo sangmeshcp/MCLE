@@ -1,0 +1,22 @@
+[package]
+name = "mcle-svc-gcp-apigateway"
+description = "MCLE facade: gcp apigateway."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+async-trait.workspace = true
+mcle-cloud-gcp.workspace = true
+mcle-engine-crud.workspace = true
+mcle-sdk.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+base64.workspace = true
+bytes.workspace = true
+mcle-identity.workspace = true
+time.workspace = true
+
+[lints]
+workspace = true

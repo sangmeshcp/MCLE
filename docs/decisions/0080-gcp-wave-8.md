@@ -1,0 +1,29 @@
+# 0080: Google Cloud, wave 8
+
+Date: 2026-12-28 · Status: accepted
+
+## API Gateway and API Keys
+
+- Two new services, `gcp/apigateway` and `gcp/apikeys`; the latter exists because a gateway's
+  API key check needs keys to exist. Specs: `apigateway/v1` and `apikeys/v2` discovery documents
+  from `googleapis/google-api-go-client` at the commit already pinned (BSD-3-Clause).
+- A gateway answers on `<id>-<hash>.<region code>.gateway.dev`, reached as function URLs are
+  (the `Host` header, decision 0041). Requests run against the OpenAPI 2.0 document of its config.
+- Backends are reached like Cloud Scheduler targets (`mcle_cloud_gcp::outbound`): Cloud Run and
+  Cloud Functions inside MCLE, authorized as the config's `gatewayServiceAccount` under
+  `--iam enforce`; loopback http; nothing else.
+- JWT keys are taken from `MCLE_OIDC_JWKS` for the issuer if set, else Google's own JWKS URLs as
+  MCLE serves them, else a loopback URL.
+- Refused at config creation: OpenAPI 3, gRPC configs, `x-google-management`, `x-google-quota`,
+  `x-google-endpoints`, `x-google-jwt-locations`, `basic` security, operations without a backend.
+  Of API key restrictions only `apiTargets` is enforced; the others are refused.
+- [VERIFY] the gateway's error messages and status codes (taken from ESPv2), that the real service
+  rejects an operation without `x-google-backend`, the default audience
+  (`https://<managed service>`), and the default backend deadline of 15 seconds.
+
+## Cloud Scheduler
+
+- `jobs.run` makes one attempt at the target before answering and records `lastAttemptTime` and
+  `status` (replaces the row in decision 0058). HTTP targets go through the same outbound path;
+  Pub/Sub targets are published without an IAM check, as the service agent holds the permission.
+  App Engine targets answer unimplemented. Schedules still do not fire by themselves.
