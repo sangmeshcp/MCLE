@@ -78,8 +78,8 @@ pub trait Api: Send + Sync {
     async fn services_disable_vpc_service_controls(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DisableVpcServiceControlsRequest>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn services_dns_record_sets_add(
@@ -134,8 +134,8 @@ pub trait Api: Send + Sync {
     async fn services_enable_vpc_service_controls(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<EnableVpcServiceControlsRequest>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn services_projects_global_networks_dns_zones_get(
@@ -163,28 +163,28 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<VpcServiceControls, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn services_projects_global_networks_peered_dns_domains_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PeeredDnsDomain>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn services_projects_global_networks_peered_dns_domains_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn services_projects_global_networks_peered_dns_domains_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListPeeredDnsDomainsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn services_projects_global_networks_update_consumer_config(
@@ -303,7 +303,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::SERVICES_DISABLE_VPC_SERVICE_CONTROLS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DisableVpcServiceControlsRequest = decode(&input.body)?;
             encode(
                 api.services_disable_vpc_service_controls(ctx, Request { body, raw: input })
                     .await?,
@@ -359,7 +359,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::SERVICES_ENABLE_VPC_SERVICE_CONTROLS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: EnableVpcServiceControlsRequest = decode(&input.body)?;
             encode(
                 api.services_enable_vpc_service_controls(ctx, Request { body, raw: input })
                     .await?,
@@ -403,7 +403,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::SERVICES_PROJECTS_GLOBAL_NETWORKS_PEERED_DNS_DOMAINS_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PeeredDnsDomain = decode(&input.body)?;
             encode(
                 api.services_projects_global_networks_peered_dns_domains_create(
                     ctx,

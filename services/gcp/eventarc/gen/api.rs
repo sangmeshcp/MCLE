@@ -15,162 +15,162 @@ pub trait Api: Send + Sync {
     async fn projects_locations_channel_connections_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ChannelConnection>,
+    ) -> Result<GoogleLongrunningOperation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_channel_connections_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<GoogleLongrunningOperation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_channel_connections_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ChannelConnection, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_channel_connections_get_iam_policy(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_channel_connections_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListChannelConnectionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_channel_connections_set_iam_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SetIamPolicyRequest>,
+    ) -> Result<Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_channel_connections_test_iam_permissions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TestIamPermissionsRequest>,
+    ) -> Result<TestIamPermissionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_channels_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<Channel>,
+    ) -> Result<GoogleLongrunningOperation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_channels_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<GoogleLongrunningOperation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_channels_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Channel, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_channels_get_iam_policy(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_channels_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListChannelsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_channels_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<Channel>,
+    ) -> Result<GoogleLongrunningOperation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_channels_set_iam_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SetIamPolicyRequest>,
+    ) -> Result<Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_channels_test_iam_permissions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TestIamPermissionsRequest>,
+    ) -> Result<TestIamPermissionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_enrollments_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<Enrollment>,
+    ) -> Result<GoogleLongrunningOperation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_enrollments_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<GoogleLongrunningOperation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_enrollments_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Enrollment, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_enrollments_get_iam_policy(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_enrollments_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListEnrollmentsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_enrollments_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<Enrollment>,
+    ) -> Result<GoogleLongrunningOperation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_enrollments_set_iam_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SetIamPolicyRequest>,
+    ) -> Result<Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_enrollments_test_iam_permissions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TestIamPermissionsRequest>,
+    ) -> Result<TestIamPermissionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_get(
@@ -184,63 +184,63 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<GoogleChannelConfig, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_google_api_sources_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GoogleApiSource>,
+    ) -> Result<GoogleLongrunningOperation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_google_api_sources_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<GoogleLongrunningOperation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_google_api_sources_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<GoogleApiSource, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_google_api_sources_get_iam_policy(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_google_api_sources_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListGoogleApiSourcesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_google_api_sources_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GoogleApiSource>,
+    ) -> Result<GoogleLongrunningOperation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_google_api_sources_set_iam_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SetIamPolicyRequest>,
+    ) -> Result<Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_google_api_sources_test_iam_permissions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TestIamPermissionsRequest>,
+    ) -> Result<TestIamPermissionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_list(
@@ -253,36 +253,36 @@ pub trait Api: Send + Sync {
     async fn projects_locations_message_buses_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<MessageBus>,
+    ) -> Result<GoogleLongrunningOperation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_message_buses_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<GoogleLongrunningOperation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_message_buses_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<MessageBus, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_message_buses_get_iam_policy(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_message_buses_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListMessageBusesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_message_buses_list_enrollments(
@@ -295,22 +295,22 @@ pub trait Api: Send + Sync {
     async fn projects_locations_message_buses_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<MessageBus>,
+    ) -> Result<GoogleLongrunningOperation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_message_buses_set_iam_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SetIamPolicyRequest>,
+    ) -> Result<Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_message_buses_test_iam_permissions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TestIamPermissionsRequest>,
+    ) -> Result<TestIamPermissionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_operations_cancel(
@@ -344,57 +344,57 @@ pub trait Api: Send + Sync {
     async fn projects_locations_pipelines_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<Pipeline>,
+    ) -> Result<GoogleLongrunningOperation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_pipelines_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<GoogleLongrunningOperation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_pipelines_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Pipeline, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_pipelines_get_iam_policy(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_pipelines_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListPipelinesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_pipelines_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<Pipeline>,
+    ) -> Result<GoogleLongrunningOperation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_pipelines_set_iam_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SetIamPolicyRequest>,
+    ) -> Result<Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_pipelines_test_iam_permissions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TestIamPermissionsRequest>,
+    ) -> Result<TestIamPermissionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_providers_get(
@@ -436,7 +436,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_triggers_list(
@@ -456,22 +456,22 @@ pub trait Api: Send + Sync {
     async fn projects_locations_triggers_set_iam_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SetIamPolicyRequest>,
+    ) -> Result<Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_triggers_test_iam_permissions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TestIamPermissionsRequest>,
+    ) -> Result<TestIamPermissionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_update_google_channel_config(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GoogleChannelConfig>,
+    ) -> Result<GoogleChannelConfig, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
 }
@@ -499,7 +499,7 @@ pub async fn dispatch<A: Api + ?Sized>(
     }
     match op {
         super::op::PROJECTS_LOCATIONS_CHANNEL_CONNECTIONS_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ChannelConnection = decode(&input.body)?;
             encode(
                 api.projects_locations_channel_connections_create(
                     ctx,
@@ -543,7 +543,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_LOCATIONS_CHANNEL_CONNECTIONS_SET_IAM_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SetIamPolicyRequest = decode(&input.body)?;
             encode(
                 api.projects_locations_channel_connections_set_iam_policy(
                     ctx,
@@ -553,7 +553,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_LOCATIONS_CHANNEL_CONNECTIONS_TEST_IAM_PERMISSIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TestIamPermissionsRequest = decode(&input.body)?;
             encode(
                 api.projects_locations_channel_connections_test_iam_permissions(
                     ctx,
@@ -563,7 +563,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_LOCATIONS_CHANNELS_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: Channel = decode(&input.body)?;
             encode(
                 api.projects_locations_channels_create(ctx, Request { body, raw: input })
                     .await?,
@@ -598,21 +598,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_LOCATIONS_CHANNELS_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: Channel = decode(&input.body)?;
             encode(
                 api.projects_locations_channels_patch(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PROJECTS_LOCATIONS_CHANNELS_SET_IAM_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SetIamPolicyRequest = decode(&input.body)?;
             encode(
                 api.projects_locations_channels_set_iam_policy(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PROJECTS_LOCATIONS_CHANNELS_TEST_IAM_PERMISSIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TestIamPermissionsRequest = decode(&input.body)?;
             encode(
                 api.projects_locations_channels_test_iam_permissions(
                     ctx,
@@ -622,7 +622,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_LOCATIONS_ENROLLMENTS_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: Enrollment = decode(&input.body)?;
             encode(
                 api.projects_locations_enrollments_create(ctx, Request { body, raw: input })
                     .await?,
@@ -660,14 +660,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_LOCATIONS_ENROLLMENTS_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: Enrollment = decode(&input.body)?;
             encode(
                 api.projects_locations_enrollments_patch(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PROJECTS_LOCATIONS_ENROLLMENTS_SET_IAM_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SetIamPolicyRequest = decode(&input.body)?;
             encode(
                 api.projects_locations_enrollments_set_iam_policy(
                     ctx,
@@ -677,7 +677,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_LOCATIONS_ENROLLMENTS_TEST_IAM_PERMISSIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TestIamPermissionsRequest = decode(&input.body)?;
             encode(
                 api.projects_locations_enrollments_test_iam_permissions(
                     ctx,
@@ -701,7 +701,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_LOCATIONS_GOOGLE_API_SOURCES_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GoogleApiSource = decode(&input.body)?;
             encode(
                 api.projects_locations_google_api_sources_create(ctx, Request { body, raw: input })
                     .await?,
@@ -739,14 +739,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_LOCATIONS_GOOGLE_API_SOURCES_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GoogleApiSource = decode(&input.body)?;
             encode(
                 api.projects_locations_google_api_sources_patch(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PROJECTS_LOCATIONS_GOOGLE_API_SOURCES_SET_IAM_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SetIamPolicyRequest = decode(&input.body)?;
             encode(
                 api.projects_locations_google_api_sources_set_iam_policy(
                     ctx,
@@ -756,7 +756,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_LOCATIONS_GOOGLE_API_SOURCES_TEST_IAM_PERMISSIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TestIamPermissionsRequest = decode(&input.body)?;
             encode(
                 api.projects_locations_google_api_sources_test_iam_permissions(
                     ctx,
@@ -773,7 +773,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_LOCATIONS_MESSAGE_BUSES_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: MessageBus = decode(&input.body)?;
             encode(
                 api.projects_locations_message_buses_create(ctx, Request { body, raw: input })
                     .await?,
@@ -821,14 +821,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_LOCATIONS_MESSAGE_BUSES_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: MessageBus = decode(&input.body)?;
             encode(
                 api.projects_locations_message_buses_patch(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PROJECTS_LOCATIONS_MESSAGE_BUSES_SET_IAM_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SetIamPolicyRequest = decode(&input.body)?;
             encode(
                 api.projects_locations_message_buses_set_iam_policy(
                     ctx,
@@ -838,7 +838,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_LOCATIONS_MESSAGE_BUSES_TEST_IAM_PERMISSIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TestIamPermissionsRequest = decode(&input.body)?;
             encode(
                 api.projects_locations_message_buses_test_iam_permissions(
                     ctx,
@@ -876,7 +876,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_LOCATIONS_PIPELINES_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: Pipeline = decode(&input.body)?;
             encode(
                 api.projects_locations_pipelines_create(ctx, Request { body, raw: input })
                     .await?,
@@ -911,21 +911,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_LOCATIONS_PIPELINES_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: Pipeline = decode(&input.body)?;
             encode(
                 api.projects_locations_pipelines_patch(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PROJECTS_LOCATIONS_PIPELINES_SET_IAM_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SetIamPolicyRequest = decode(&input.body)?;
             encode(
                 api.projects_locations_pipelines_set_iam_policy(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PROJECTS_LOCATIONS_PIPELINES_TEST_IAM_PERMISSIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TestIamPermissionsRequest = decode(&input.body)?;
             encode(
                 api.projects_locations_pipelines_test_iam_permissions(
                     ctx,
@@ -991,14 +991,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_LOCATIONS_TRIGGERS_SET_IAM_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SetIamPolicyRequest = decode(&input.body)?;
             encode(
                 api.projects_locations_triggers_set_iam_policy(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PROJECTS_LOCATIONS_TRIGGERS_TEST_IAM_PERMISSIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TestIamPermissionsRequest = decode(&input.body)?;
             encode(
                 api.projects_locations_triggers_test_iam_permissions(
                     ctx,
@@ -1008,7 +1008,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_LOCATIONS_UPDATE_GOOGLE_CHANNEL_CONFIG => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GoogleChannelConfig = decode(&input.body)?;
             encode(
                 api.projects_locations_update_google_channel_config(
                     ctx,

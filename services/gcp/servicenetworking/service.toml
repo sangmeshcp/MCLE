@@ -6,6 +6,7 @@ tier = "T1"
 engines = ["crud"]
 owners = ["@mcle/gcp"]
 facade = "custom"
+known_gaps = ["Peered DNS domains and VPC Service Controls settings are records; no subnetworks, ranges or DNS records are allocated"]
 
 [service.api]
 source = "googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (servicenetworking/v1)"
@@ -38,5 +39,35 @@ custom = true
 level = "L2"
 
 [ops."operations.get"]
+custom = true
+level = "L2"
+
+[ops."services.projects.global.networks.peeredDnsDomains.create"]
+iam_action = "servicenetworking.services.addDnsDomain"
+custom = true
+level = "L2"
+
+[ops."services.projects.global.networks.peeredDnsDomains.list"]
+iam_action = "servicenetworking.services.get"
+custom = true
+level = "L2"
+
+[ops."services.projects.global.networks.peeredDnsDomains.delete"]
+iam_action = "servicenetworking.services.removeDnsDomain"
+custom = true
+level = "L2"
+
+[ops."services.enableVpcServiceControls"]
+iam_action = "servicenetworking.services.use"
+custom = true
+level = "L2"
+
+[ops."services.disableVpcServiceControls"]
+iam_action = "servicenetworking.services.use"
+custom = true
+level = "L2"
+
+[ops."services.projects.global.networks.getVpcServiceControls"]
+iam_action = "servicenetworking.services.get"
 custom = true
 level = "L2"

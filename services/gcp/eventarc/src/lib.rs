@@ -11,6 +11,8 @@ mod deliver;
 use async_trait::async_trait;
 use mcle_cloud_gcp::{ts, EVENTARC_KIND};
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
+use mcle_cloud_gcp::iam;
+use mcle_sdk::crud::CrudTarget;
 use mcle_sdk::{
     CallTarget, CloudAdapter, CloudError, CloudId, Host, InternalCall, OpId, OpInput, OpMeta,
     OpOutput, RequestContext, ResourceId, RouteTable, Scope, ServiceFacade, ServiceManifest,
@@ -45,6 +47,8 @@ pub struct Eventarc {
 }
 
 struct Facade(Arc<Eventarc>);
+
+const CHANNEL_CONFIG: &str = "eventarc_channel_config";
 
 pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
     let shaper = adapter
@@ -223,6 +227,73 @@ impl Eventarc {
         Ok(())
     }
 
+    fn policy(
+        &self,
+        ctx: &RequestContext,
+        op: &str,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let name = iam::resource_name(input);
+        // The collection `messageBuses` holds `message_bus` records.
+        let collection = name.rsplit('/').nth(1).unwrap_or_default();
+        let ty = match collection {
+            "triggers" => "trigger",
+            "channels" => "channel",
+            "channelConnections" => "channel_connection",
+            "messageBuses" => "message_bus",
+            "pipelines" => "pipeline",
+            "enrollments" => "enrollment",
+            _ => "google_api_source",
+        };
+        if self.generic.engine().get(&ctx.sandbox, ty, &name).is_none() {
+            return Err(CloudError::not_found(format!(
+                "Resource '{name}' was not found"
+            ))
+            .with_code("NOT_FOUND"));
+        }
+        iam::serve_policy_op(&self.host, ctx, op, &name, input)
+            .unwrap_or_else(|| Err(CloudError::not_implemented("eventarc", op)))
+    }
+
+    /// One per location; it only holds the key that encrypts Google events.
+    fn channel_config(
+        &self,
+        ctx: &RequestContext,
+        op: &str,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let engine = self.generic.engine();
+        let parent = format!(
+            "projects/{}/locations/{}",
+            input.param("projectsId").unwrap_or_default(),
+            input.param("locationsId").unwrap_or_default()
+        );
+        let name = format!("{parent}/googleChannelConfig");
+        let held = engine.get(&ctx.sandbox, CHANNEL_CONFIG, &name);
+        if !op.ends_with("updateGoogleChannelConfig") {
+            let body = held.map_or_else(|| json!({"name": name}), |r| r.body);
+            return Ok(OpOutput::json(body));
+        }
+        let mut body = json!({"name": name, "updateTime": ts(self.host.clock.now())});
+        if let Some(key) = input.body["cryptoKeyName"]
+            .as_str()
+            .filter(|k| !k.is_empty())
+        {
+            body["cryptoKeyName"] = json!(key);
+        }
+        if let Some(record) = held {
+            engine.replace(&ctx.sandbox, record, body.clone())?;
+        } else {
+            let target = CrudTarget {
+                id: name.clone(),
+                name: name.clone(),
+                parent: format!("{parent}/"),
+            };
+            engine.create(&ctx.sandbox, CHANNEL_CONFIG, &target, body.clone())?;
+        }
+        Ok(OpOutput::json(body))
+    }
+
     async fn create(&self, ctx: &RequestContext, input: &mut OpInput) -> Result<(), CloudError> {
         let project = input.param("projectsId").unwrap_or_default().to_string();
         let location = input.param("locationsId").unwrap_or_default().to_string();
@@ -340,12 +411,18 @@ impl ServiceFacade for Facade {
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
+        if meta.name.ends_with("IamPolicy") || meta.name.ends_with(".testIamPermissions") {
+            return self.0.policy(ctx, meta.name, &input);
+        }
+        if meta.name.ends_with("GoogleChannelConfig") {
+            return self.0.channel_config(ctx, meta.name, &input);
+        }
         match meta.name {
             "projects.locations.triggers.create" => self.0.create(ctx, &mut input).await?,
             "projects.locations.triggers.patch" => self.0.patch(ctx, &mut input).await?,
             _ => {}
         }
-        if matches!(ctx.scope, Scope::Gcp { .. }) && meta.name.ends_with(".delete") {
+        if matches!(ctx.scope, Scope::Gcp { .. }) && meta.name.ends_with(".triggers.delete") {
             let name = format!(
                 "projects/{}/locations/{}/triggers/{}",
                 input.param("projectsId").unwrap_or_default(),
