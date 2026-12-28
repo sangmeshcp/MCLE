@@ -727,6 +727,21 @@ impl AwsEvaluator {
     }
 }
 
+/// The permission manifest hands over each PartiQL statement as the resource: the action
+/// becomes its verb's and the resource its table.
+fn partiql_request(req: &AuthzRequest) -> AuthzRequest {
+    let mut out = req.clone();
+    let statement = req.resource.as_deref().unwrap_or_default();
+    if let Some(head) = crate::partiql::tokens(statement).and_then(|t| crate::partiql::head(&t)) {
+        out.action = head.verb.iam_action().into();
+        out.resource = Some(match head.index {
+            Some(index) => format!("{}/index/{index}", head.table),
+            None => head.table,
+        });
+    }
+    out
+}
+
 /// Whether a signed caller names a role outside its own account.
 fn of_another_account(req: &AuthzRequest) -> bool {
     if req.principal.id.is_empty() || req.principal.kind == "anonymous" {
@@ -760,6 +775,8 @@ impl AuthzEvaluator for AwsEvaluator {
                 req.context.entry(key).or_insert_with(|| to.into());
             }
             self.pass_role(&req, policies)
+        } else if req.action.starts_with("dynamodb:PartiQL") {
+            self.single(&partiql_request(req), policies)
         } else {
             self.single(req, policies)
         };

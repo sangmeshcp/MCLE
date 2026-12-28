@@ -15,8 +15,8 @@ pub trait Api: Send + Sync {
     async fn batch_execute_statement(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<BatchExecuteStatementInput>,
+    ) -> Result<BatchExecuteStatementOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn batch_get_item(
@@ -204,15 +204,15 @@ pub trait Api: Send + Sync {
     async fn execute_statement(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ExecuteStatementInput>,
+    ) -> Result<ExecuteStatementOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn execute_transaction(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ExecuteTransactionInput>,
+    ) -> Result<ExecuteTransactionOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn export_table_to_point_in_time(
@@ -471,7 +471,7 @@ pub async fn dispatch<A: Api + ?Sized>(
     }
     match op {
         super::op::BATCH_EXECUTE_STATEMENT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: BatchExecuteStatementInput = decode(&input.body)?;
             encode(
                 api.batch_execute_statement(ctx, Request { body, raw: input })
                     .await?,
@@ -645,14 +645,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::EXECUTE_STATEMENT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ExecuteStatementInput = decode(&input.body)?;
             encode(
                 api.execute_statement(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::EXECUTE_TRANSACTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ExecuteTransactionInput = decode(&input.body)?;
             encode(
                 api.execute_transaction(ctx, Request { body, raw: input })
                     .await?,

@@ -82,18 +82,36 @@ pub mod op {
 }
 
 const PERMISSIONS_0: &[Permission] = &[Permission {
+    action: IamAction("dynamodb:PartiQLSelect"),
+    resource: "{Statements[].Statement}",
+    check: Check::Always,
+    context: &[],
+}];
+const PERMISSIONS_1: &[Permission] = &[Permission {
     action: IamAction("dynamodb:BatchGetItem"),
     resource: "{RequestItems{}}",
     check: Check::IfSent,
     context: &[],
 }];
-const PERMISSIONS_1: &[Permission] = &[Permission {
+const PERMISSIONS_2: &[Permission] = &[Permission {
     action: IamAction("dynamodb:BatchWriteItem"),
     resource: "{RequestItems{}}",
     check: Check::IfSent,
     context: &[],
 }];
-const PERMISSIONS_2: &[Permission] = &[
+const PERMISSIONS_3: &[Permission] = &[Permission {
+    action: IamAction("dynamodb:PartiQLSelect"),
+    resource: "{Statement}",
+    check: Check::Always,
+    context: &[],
+}];
+const PERMISSIONS_4: &[Permission] = &[Permission {
+    action: IamAction("dynamodb:PartiQLSelect"),
+    resource: "{TransactStatements[].Statement}",
+    check: Check::Always,
+    context: &[],
+}];
+const PERMISSIONS_5: &[Permission] = &[
     Permission {
         action: IamAction("dynamodb:RestoreTableToPointInTime"),
         resource: "{SourceTableName}",
@@ -107,13 +125,13 @@ const PERMISSIONS_2: &[Permission] = &[
         context: &[],
     },
 ];
-const PERMISSIONS_3: &[Permission] = &[Permission {
+const PERMISSIONS_6: &[Permission] = &[Permission {
     action: IamAction("dynamodb:GetItem"),
     resource: "{TransactItems[].Get.TableName}",
     check: Check::IfSent,
     context: &[],
 }];
-const PERMISSIONS_4: &[Permission] = &[
+const PERMISSIONS_7: &[Permission] = &[
     Permission {
         action: IamAction("dynamodb:PutItem"),
         resource: "{TransactItems[]{}.TableName}",
@@ -142,15 +160,15 @@ const PERMISSIONS_4: &[Permission] = &[
 pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "BatchExecuteStatement",
-        iam_action: IamAction("dynamodb:BatchExecuteStatement"),
+        iam_action: IamAction("dynamodb:PartiQLSelect"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
-        plane: Plane::Control,
+        plane: Plane::Data,
         crud: None,
-        permissions: &[],
+        permissions: PERMISSIONS_0,
     },
     OpMeta {
         name: "BatchGetItem",
@@ -162,7 +180,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
-        permissions: PERMISSIONS_0,
+        permissions: PERMISSIONS_1,
     },
     OpMeta {
         name: "BatchWriteItem",
@@ -174,7 +192,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
-        permissions: PERMISSIONS_1,
+        permissions: PERMISSIONS_2,
     },
     OpMeta {
         name: "CancelBulkOperation",
@@ -478,27 +496,27 @@ pub static OPS: [OpMeta; 62] = [
     },
     OpMeta {
         name: "ExecuteStatement",
-        iam_action: IamAction("dynamodb:ExecuteStatement"),
+        iam_action: IamAction("dynamodb:PartiQLSelect"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
-        plane: Plane::Control,
+        plane: Plane::Data,
         crud: None,
-        permissions: &[],
+        permissions: PERMISSIONS_3,
     },
     OpMeta {
         name: "ExecuteTransaction",
-        iam_action: IamAction("dynamodb:ExecuteTransaction"),
+        iam_action: IamAction("dynamodb:PartiQLSelect"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Token("ClientRequestToken"),
-        plane: Plane::Control,
+        plane: Plane::Data,
         crud: None,
-        permissions: &[],
+        permissions: PERMISSIONS_4,
     },
     OpMeta {
         name: "ExportTableToPointInTime",
@@ -708,7 +726,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
-        permissions: PERMISSIONS_2,
+        permissions: PERMISSIONS_5,
     },
     OpMeta {
         name: "Scan",
@@ -771,7 +789,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
-        permissions: PERMISSIONS_3,
+        permissions: PERMISSIONS_6,
     },
     OpMeta {
         name: "TransactWriteItems",
@@ -783,7 +801,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::Token("ClientRequestToken"),
         plane: Plane::Control,
         crud: None,
-        permissions: PERMISSIONS_4,
+        permissions: PERMISSIONS_7,
     },
     OpMeta {
         name: "UntagResource",

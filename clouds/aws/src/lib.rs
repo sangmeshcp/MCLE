@@ -2,6 +2,7 @@
 
 pub mod apigw;
 pub mod apigw_domains;
+pub mod partiql;
 pub mod permission;
 mod arn;
 pub mod authz;

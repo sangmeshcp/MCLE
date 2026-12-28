@@ -7,6 +7,7 @@ mod attr;
 mod backups;
 mod expr;
 mod items;
+mod partiql;
 mod replicas;
 
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
@@ -661,6 +662,9 @@ impl ServiceFacade for DynamoDb {
                 return Ok(OpOutput::json(
                     self.resource_policy(ctx, meta.name, &body)?,
                 ))
+            }
+            "ExecuteStatement" | "BatchExecuteStatement" | "ExecuteTransaction" => {
+                return Ok(OpOutput::json(self.partiql(ctx, meta.name, &body)?))
             }
             _ => {}
         }

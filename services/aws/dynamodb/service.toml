@@ -7,6 +7,7 @@ engines = ["crud", "kvdoc"]
 owners = ["@mcle/aws"]
 facade = "custom"
 known_gaps = [
+    "PartiQL covers SELECT, INSERT, UPDATE and DELETE; EXISTS, IS NULL and the set functions of UPDATE are not supported.",
     "Point-in-time restore gives the table as it is now (UseLatestRestorableTime); no history is kept, and backups complete at once.",
     "Global tables (2019.11.21) replicate at once, so replicas never lag and never conflict; multi-Region strong consistency and witnesses are refused, and there is no replica auto scaling.",
 ]
@@ -107,6 +108,36 @@ level = "L2"
 resource = "template:{ResourceArn}"
 custom = true
 level = "L2"
+
+# `clouds/aws` reads the statement's verb and table back.
+[ops.ExecuteStatement]
+iam_action = "dynamodb:PartiQLSelect"
+custom = true
+plane = "data"
+level = "L2"
+permissions = [
+  { action = "dynamodb:PartiQLSelect", resource = "{Statement}" },
+]
+
+# `clouds/aws` reads the statement's verb and table back.
+[ops.BatchExecuteStatement]
+iam_action = "dynamodb:PartiQLSelect"
+custom = true
+plane = "data"
+level = "L2"
+permissions = [
+  { action = "dynamodb:PartiQLSelect", resource = "{Statements[].Statement}" },
+]
+
+# `clouds/aws` reads the statement's verb and table back.
+[ops.ExecuteTransaction]
+iam_action = "dynamodb:PartiQLSelect"
+custom = true
+plane = "data"
+level = "L2"
+permissions = [
+  { action = "dynamodb:PartiQLSelect", resource = "{TransactStatements[].Statement}" },
+]
 
 [ops.CreateTable]
 resource = "template:{TableName}"

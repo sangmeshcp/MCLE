@@ -103,6 +103,27 @@ pub struct BackupSummary {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct BatchExecuteStatementInput {
+    #[serde(
+        rename = "ReturnConsumedCapacity",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub return_consumed_capacity: Option<String>,
+    #[serde(rename = "Statements", skip_serializing_if = "Option::is_none")]
+    pub statements: Option<Vec<BatchStatementRequest>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BatchExecuteStatementOutput {
+    #[serde(rename = "ConsumedCapacity", skip_serializing_if = "Option::is_none")]
+    pub consumed_capacity: Option<Vec<ConsumedCapacity>>,
+    #[serde(rename = "Responses", skip_serializing_if = "Option::is_none")]
+    pub responses: Option<Vec<BatchStatementResponse>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct BatchGetItemInput {
     #[serde(rename = "RequestItems", skip_serializing_if = "Option::is_none")]
     pub request_items: Option<std::collections::BTreeMap<String, KeysAndAttributes>>,
@@ -127,6 +148,44 @@ pub struct BatchGetItemOutput {
     >,
     #[serde(rename = "UnprocessedKeys", skip_serializing_if = "Option::is_none")]
     pub unprocessed_keys: Option<std::collections::BTreeMap<String, KeysAndAttributes>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BatchStatementError {
+    #[serde(rename = "Code", skip_serializing_if = "Option::is_none")]
+    pub code: Option<String>,
+    #[serde(rename = "Item", skip_serializing_if = "Option::is_none")]
+    pub item: Option<std::collections::BTreeMap<String, serde_json::Value>>,
+    #[serde(rename = "Message", skip_serializing_if = "Option::is_none")]
+    pub message: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BatchStatementRequest {
+    #[serde(rename = "ConsistentRead", skip_serializing_if = "Option::is_none")]
+    pub consistent_read: Option<bool>,
+    #[serde(rename = "Parameters", skip_serializing_if = "Option::is_none")]
+    pub parameters: Option<Vec<serde_json::Value>>,
+    #[serde(
+        rename = "ReturnValuesOnConditionCheckFailure",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub return_values_on_condition_check_failure: Option<String>,
+    #[serde(rename = "Statement", skip_serializing_if = "Option::is_none")]
+    pub statement: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BatchStatementResponse {
+    #[serde(rename = "Error", skip_serializing_if = "Option::is_none")]
+    pub error: Option<Box<BatchStatementError>>,
+    #[serde(rename = "Item", skip_serializing_if = "Option::is_none")]
+    pub item: Option<std::collections::BTreeMap<String, serde_json::Value>>,
+    #[serde(rename = "TableName", skip_serializing_if = "Option::is_none")]
+    pub table_name: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -665,6 +724,67 @@ pub struct DisassociateReplicationGroupMemberAction {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ExecuteStatementInput {
+    #[serde(rename = "ConsistentRead", skip_serializing_if = "Option::is_none")]
+    pub consistent_read: Option<bool>,
+    #[serde(rename = "Limit", skip_serializing_if = "Option::is_none")]
+    pub limit: Option<i64>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(rename = "Parameters", skip_serializing_if = "Option::is_none")]
+    pub parameters: Option<Vec<serde_json::Value>>,
+    #[serde(
+        rename = "ReturnConsumedCapacity",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub return_consumed_capacity: Option<String>,
+    #[serde(
+        rename = "ReturnValuesOnConditionCheckFailure",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub return_values_on_condition_check_failure: Option<String>,
+    #[serde(rename = "Statement", skip_serializing_if = "Option::is_none")]
+    pub statement: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ExecuteStatementOutput {
+    #[serde(rename = "ConsumedCapacity", skip_serializing_if = "Option::is_none")]
+    pub consumed_capacity: Option<Box<ConsumedCapacity>>,
+    #[serde(rename = "Items", skip_serializing_if = "Option::is_none")]
+    pub items: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
+    #[serde(rename = "LastEvaluatedKey", skip_serializing_if = "Option::is_none")]
+    pub last_evaluated_key: Option<std::collections::BTreeMap<String, serde_json::Value>>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ExecuteTransactionInput {
+    #[serde(rename = "ClientRequestToken", skip_serializing_if = "Option::is_none")]
+    pub client_request_token: Option<String>,
+    #[serde(
+        rename = "ReturnConsumedCapacity",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub return_consumed_capacity: Option<String>,
+    #[serde(rename = "TransactStatements", skip_serializing_if = "Option::is_none")]
+    pub transact_statements: Option<Vec<ParameterizedStatement>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ExecuteTransactionOutput {
+    #[serde(rename = "ConsumedCapacity", skip_serializing_if = "Option::is_none")]
+    pub consumed_capacity: Option<Vec<ConsumedCapacity>>,
+    #[serde(rename = "Responses", skip_serializing_if = "Option::is_none")]
+    pub responses: Option<Vec<ItemResponse>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ExpectedAttributeValue {
     #[serde(rename = "AttributeValueList", skip_serializing_if = "Option::is_none")]
     pub attribute_value_list: Option<Vec<serde_json::Value>>,
@@ -1050,6 +1170,20 @@ pub struct OnDemandThroughputOverride {
         skip_serializing_if = "Option::is_none"
     )]
     pub max_read_request_units: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ParameterizedStatement {
+    #[serde(rename = "Parameters", skip_serializing_if = "Option::is_none")]
+    pub parameters: Option<Vec<serde_json::Value>>,
+    #[serde(
+        rename = "ReturnValuesOnConditionCheckFailure",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub return_values_on_condition_check_failure: Option<String>,
+    #[serde(rename = "Statement", skip_serializing_if = "Option::is_none")]
+    pub statement: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
