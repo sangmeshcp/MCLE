@@ -40,6 +40,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn create_boot_volume_backup(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn create_dhcp_options(
         &self,
         ctx: &RequestContext,
@@ -145,6 +152,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn create_volume_backup(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn create_volume_backup_policy_assignment(
         &self,
         ctx: &RequestContext,
@@ -153,6 +167,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_boot_volume(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_boot_volume_backup(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -264,6 +285,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn delete_volume_backup(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn delete_volume_backup_policy_assignment(
         &self,
         ctx: &RequestContext,
@@ -293,6 +321,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_boot_volume_attachment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_boot_volume_backup(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -467,6 +502,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn get_volume_backup(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn get_volume_backup_policy(
         &self,
         ctx: &RequestContext,
@@ -503,6 +545,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_boot_volume_attachments(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_boot_volume_backups(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -684,6 +733,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn list_volume_backups(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn list_volumes(
         &self,
         ctx: &RequestContext,
@@ -713,6 +769,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_boot_volume(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_boot_volume_backup(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -852,6 +915,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn update_volume_backup(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
 }
 
 /// Decodes the JSON body into the op's input type, calls `api`, and encodes the output.
@@ -895,6 +965,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.connect_local_peering_gateways(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_BOOT_VOLUME_BACKUP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_boot_volume_backup(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -991,6 +1068,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.create_volume(ctx, Request { body, raw: input }).await?)
         }
+        super::op::CREATE_VOLUME_BACKUP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_volume_backup(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::CREATE_VOLUME_BACKUP_POLICY_ASSIGNMENT => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -1002,6 +1086,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.delete_boot_volume(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_BOOT_VOLUME_BACKUP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_boot_volume_backup(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -1098,6 +1189,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.delete_volume(ctx, Request { body, raw: input }).await?)
         }
+        super::op::DELETE_VOLUME_BACKUP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_volume_backup(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::DELETE_VOLUME_BACKUP_POLICY_ASSIGNMENT => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -1124,6 +1222,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.get_boot_volume_attachment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_BOOT_VOLUME_BACKUP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_boot_volume_backup(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -1268,6 +1373,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::GET_VOLUME_BACKUP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_volume_backup(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::GET_VOLUME_BACKUP_POLICY => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -1307,6 +1419,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.list_boot_volume_attachments(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_BOOT_VOLUME_BACKUPS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_boot_volume_backups(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -1464,6 +1583,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::LIST_VOLUME_BACKUPS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_volume_backups(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::LIST_VOLUMES => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.list_volumes(ctx, Request { body, raw: input }).await?)
@@ -1493,6 +1619,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.update_boot_volume(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_BOOT_VOLUME_BACKUP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_boot_volume_backup(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -1613,6 +1746,13 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::UPDATE_VOLUME => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.update_volume(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::UPDATE_VOLUME_BACKUP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_volume_backup(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         _ => Err(CloudError::internal("unknown op id")),
     }

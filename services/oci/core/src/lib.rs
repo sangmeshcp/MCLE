@@ -44,7 +44,10 @@ pub(crate) const VOLUME: usize = 21;
 pub(crate) const VOLUME_ATTACHMENT: usize = 22;
 pub(crate) const BACKUP_ASSIGNMENT: usize = 23;
 
-pub(crate) static KINDS: [Kind; 24] = [
+pub(crate) const VOLUME_BACKUP: usize = 24;
+pub(crate) const BOOT_VOLUME_BACKUP: usize = 25;
+
+pub(crate) static KINDS: [Kind; 26] = [
     kind("Vcn", "Vcns", "vcnId", "vcn", "AVAILABLE"),
     kind("Subnet", "Subnets", "subnetId", "subnet", "AVAILABLE"),
     kind(
@@ -170,6 +173,20 @@ pub(crate) static KINDS: [Kind; 24] = [
         "policyAssignmentId",
         "volumebackuppolicyassignment",
         "ASSIGNED",
+    ),
+    kind(
+        "VolumeBackup",
+        "VolumeBackups",
+        "volumeBackupId",
+        "volumebackup",
+        "AVAILABLE",
+    ),
+    kind(
+        "BootVolumeBackup",
+        "BootVolumeBackups",
+        "bootVolumeBackupId",
+        "bootvolumebackup",
+        "AVAILABLE",
     ),
 ];
 

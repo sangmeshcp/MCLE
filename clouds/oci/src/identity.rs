@@ -86,6 +86,7 @@ fn family_contains(family: &str, ty: &str) -> bool {
             "virtual-network-family" => {
                 ty.starts_with("vcn") || ty.starts_with("subnet") || ty.contains("security")
             }
+            "volume-family" => ty.starts_with("volume") || ty == "boot-volume-backups",
             "instance-family" => ty.starts_with("instance") || ty == "volume-attachments",
             "compute-container-family" => ty.starts_with("compute-container"),
             _ => false,
