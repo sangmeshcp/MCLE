@@ -80,6 +80,7 @@ custom = true
 [ops.Service_GetStatistics]
 iam_action = "Microsoft.Storage/storageAccounts/tableServices/read"
 custom = true
+level = "L2"
 
 [ops.Table_GetAccessPolicy]
 level = "L2"

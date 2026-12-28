@@ -25,15 +25,19 @@ plane = "control"
 custom = true
 [ops.Subscriptions_List]
 custom = true
+level = "L2"
 [ops.Subscriptions_Get]
 custom = true
+level = "L2"
 [ops.Providers_List]
 level = "L2"
 custom = true
 [ops.Providers_Get]
 custom = true
+level = "L2"
 [ops.Providers_Register]
 custom = true
+level = "L2"
 [ops.ResourceGroups_List]
 level = "L2"
 custom = true

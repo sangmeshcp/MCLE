@@ -64,7 +64,7 @@ custom = true
 level = "L2"
 [ops.StorageAccounts_GetCustomerInitiatedMigration]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.BlobServices_GetServiceProperties]
 custom = true
