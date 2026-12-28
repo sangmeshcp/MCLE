@@ -81,8 +81,9 @@ pub async fn send(
     let mut query = mcle_sdk::util::parse_query(inline);
     query.append(&mut o.query);
     let path = if path.is_empty() { "/" } else { path };
+    // The gateway routes by the host header, so a forwarded one must not reach it.
     o.headers
-        .retain(|(k, _)| !k.eq_ignore_ascii_case(DEPTH_HEADER));
+        .retain(|(k, _)| !k.eq_ignore_ascii_case(DEPTH_HEADER) && !k.eq_ignore_ascii_case("host"));
     let name = authority.split(':').next().unwrap_or(authority);
     let function = if name.ends_with(".a.run.app") || name.ends_with(".cloudfunctions.net") {
         Some("cloudfunctions")
@@ -94,7 +95,6 @@ pub async fn send(
     let target = if let Some(service) = function {
         let method = o.method.to_ascii_lowercase();
         let rest = path.trim_start_matches('/').to_string();
-        o.headers.retain(|(k, _)| !k.eq_ignore_ascii_case("host"));
         o.headers.push(("host".into(), authority.to_string()));
         CallTarget::Op {
             service: service.into(),
