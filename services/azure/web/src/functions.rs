@@ -92,6 +92,60 @@ fn calls<'a>(src: &'a str, call: &str) -> Vec<(String, &'a str)> {
     out
 }
 
+/// The keys that were set on a site, kept beside the generated ones.
+const KEY_NS: &str = "azure-web-keys";
+
+/// Exchanges the deployed code and set keys of two slots.
+pub fn swap(host: &Host, ctx: &RequestContext, a: &str, b: &str) -> Result<(), CloudError> {
+    let (a, b) = (a.to_ascii_lowercase(), b.to_ascii_lowercase());
+    let code = |site: &str| host.state.get(CODE_NS, &ctx.sandbox, site);
+    let (first, second) = (code(&a), code(&b));
+    for (site, value) in [(&a, second), (&b, first)] {
+        match value {
+            Some(v) => {
+                host.state.put(CODE_NS, &ctx.sandbox, site, v);
+            }
+            None => {
+                host.state.delete(CODE_NS, &ctx.sandbox, site);
+            }
+        }
+    }
+    Ok(())
+}
+
+fn add(keys: &mut Value, set: &Value) {
+    if let (Some(keys), Some(set)) = (keys.as_object_mut(), set.as_object()) {
+        keys.extend(set.clone());
+    }
+}
+
+fn host_keys(host: &Host, ctx: &RequestContext, site: &str) -> Value {
+    let stored = host
+        .state
+        .get(KEY_NS, &ctx.sandbox, site)
+        .unwrap_or_default();
+    let mut functions = json!({"default": key(&format!("{site}/default"), 5)});
+    add(&mut functions, &stored["functionKeys"]);
+    let mut system = json!({});
+    add(&mut system, &stored["systemKeys"]);
+    let master = stored["masterKey"]["master"]
+        .as_str()
+        .map(str::to_string)
+        .unwrap_or_else(|| key(&format!("{site}/master"), 5));
+    json!({"masterKey": master, "functionKeys": functions, "systemKeys": system})
+}
+
+fn function_keys(host: &Host, ctx: &RequestContext, site: &str, name: &str) -> Value {
+    let stored = host
+        .state
+        .get(KEY_NS, &ctx.sandbox, site)
+        .unwrap_or_default();
+    let mut keys = json!({"default": key(&format!("{site}/{name}/default"), 5)});
+    let scope = format!("functions/{}", name.to_ascii_lowercase());
+    add(&mut keys, &stored[&scope]);
+    keys
+}
+
 /// Serves the function operations of the web service; `None` for any other operation.
 pub fn serve(
     host: &Host,
@@ -151,17 +205,68 @@ pub fn serve(
                 })?;
             OpOutput::json(envelope(&f))
         }
-        "WebApps_ListHostKeys" => OpOutput::json(json!({
-            "masterKey": key(&format!("{lower}/master"), 5),
-            "functionKeys": {"default": key(&format!("{lower}/default"), 5)},
-            "systemKeys": {},
-        })),
-        "WebApps_ListFunctionKeys" => {
+        "WebApps_ListHostKeys" => OpOutput::json(host_keys(host, ctx, &lower)),
+        "WebApps_ListFunctionKeys" | "WebApps_ListFunctionSecrets" => {
             let name = input.param("functionName").unwrap_or_default();
-            OpOutput::json(json!({
-                "name": name,
-                "properties": {"default": key(&format!("{lower}/{name}/default"), 5)},
-            }))
+            let keys = function_keys(host, ctx, &lower, name);
+            if op.ends_with("Secrets") {
+                OpOutput::json(json!({
+                    "key": keys["default"],
+                    "trigger_url": format!("https://{app}.azurewebsites.net/api/{name}"),
+                }))
+            } else {
+                OpOutput::json(json!({"name": name, "properties": keys}))
+            }
+        }
+        "WebApps_CreateOrUpdateHostSecret"
+        | "WebApps_DeleteHostSecret"
+        | "WebApps_CreateOrUpdateFunctionSecret"
+        | "WebApps_DeleteFunctionSecret" => {
+            let name = input.param("keyName").unwrap_or_default();
+            let scope = match input.param("functionName") {
+                Some(function) => format!("functions/{}", function.to_ascii_lowercase()),
+                None => match input.param("keyType").unwrap_or_default() {
+                    k @ ("functionKeys" | "systemKeys" | "masterKey") => k.to_string(),
+                    _ => {
+                        return Err(CloudError::invalid(
+                            "keyType must be functionKeys, systemKeys or masterKey.",
+                        )
+                        .with_code("BadRequest"))
+                    }
+                },
+            };
+            let mut stored = host
+                .state
+                .get(KEY_NS, &ctx.sandbox, &lower)
+                .unwrap_or_else(|| json!({}));
+            if op.contains("Delete") {
+                let found = stored[&scope]
+                    .as_object_mut()
+                    .and_then(|o| o.remove(name))
+                    .is_some();
+                if !found {
+                    return Err(CloudError::not_found(format!("Cannot find key {name}."))
+                        .with_code("NotFound"));
+                }
+                host.state.put(KEY_NS, &ctx.sandbox, &lower, stored);
+                return Ok(Some(OpOutput::empty(204)));
+            }
+            // Python sends the key's fields at the top level or under `properties`.
+            let sent = if input.body["properties"].is_object() {
+                &input.body["properties"]
+            } else {
+                &input.body
+            };
+            let value = match sent["value"].as_str().filter(|v| !v.is_empty()) {
+                Some(v) => v.to_string(),
+                None => key(&format!("{lower}/{scope}/{name}"), 7),
+            };
+            if !stored[&scope].is_object() {
+                stored[&scope] = json!({});
+            }
+            stored[&scope][name] = json!(value);
+            host.state.put(KEY_NS, &ctx.sandbox, &lower, stored);
+            OpOutput::json(json!({"name": name, "value": value}))
         }
         "WebApps_SyncFunctionTriggers" => OpOutput::empty(204),
         _ => return Ok(None),

@@ -41,6 +41,15 @@ pub struct CsmPublishingCredentialsPoliciesEntity {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct CsmSlotEntity {
+    #[serde(rename = "preserveVnet", skip_serializing_if = "Option::is_none")]
+    pub preserve_vnet: Option<bool>,
+    #[serde(rename = "targetSlot", skip_serializing_if = "Option::is_none")]
+    pub target_slot: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct FunctionEnvelope {
     #[serde(rename = "properties", skip_serializing_if = "Option::is_none")]
     pub properties: Option<serde_json::Value>,
@@ -57,6 +66,15 @@ pub struct FunctionEnvelopeCollection {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct FunctionSecrets {
+    #[serde(rename = "key", skip_serializing_if = "Option::is_none")]
+    pub key: Option<String>,
+    #[serde(rename = "trigger_url", skip_serializing_if = "Option::is_none")]
+    pub trigger_url: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct HostKeys {
     #[serde(rename = "functionKeys", skip_serializing_if = "Option::is_none")]
     pub function_keys: Option<std::collections::BTreeMap<String, String>>,
@@ -64,6 +82,15 @@ pub struct HostKeys {
     pub master_key: Option<String>,
     #[serde(rename = "systemKeys", skip_serializing_if = "Option::is_none")]
     pub system_keys: Option<std::collections::BTreeMap<String, String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct KeyInfo {
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "value", skip_serializing_if = "Option::is_none")]
+    pub value: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
