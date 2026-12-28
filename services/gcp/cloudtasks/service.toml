@@ -94,3 +94,7 @@ plane = "data"
 custom = true
 level = "L2"
 plane = "data"
+
+[ops."projects.locations.queues.tasks.buffer"]
+custom = true
+level = "L2"

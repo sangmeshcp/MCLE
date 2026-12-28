@@ -16,63 +16,63 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn sql_backup_runs_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<BackupRun, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn sql_backup_runs_insert(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<BackupRun>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn sql_backup_runs_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<BackupRunsListResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn sql_backups_create_backup(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<Backup>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn sql_backups_delete_backup(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn sql_backups_get_backup(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Backup, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn sql_backups_list_backups(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListBackupsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn sql_backups_update_backup(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<Backup>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn sql_blue_green_deployments_create(
@@ -260,8 +260,8 @@ pub trait Api: Send + Sync {
     async fn sql_instances_clone(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<InstancesCloneRequest>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn sql_instances_delete(
@@ -407,8 +407,8 @@ pub trait Api: Send + Sync {
     async fn sql_instances_restore_backup(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<InstancesRestoreBackupRequest>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn sql_instances_rotate_server_ca(
@@ -422,7 +422,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn sql_instances_start_replica(
@@ -436,7 +436,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn sql_instances_stop_replica(
@@ -695,7 +695,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::SQL_BACKUP_RUNS_INSERT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: BackupRun = decode(&input.body)?;
             encode(
                 api.sql_backup_runs_insert(ctx, Request { body, raw: input })
                     .await?,
@@ -709,7 +709,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::SQL_BACKUPS_CREATE_BACKUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: Backup = decode(&input.body)?;
             encode(
                 api.sql_backups_create_backup(ctx, Request { body, raw: input })
                     .await?,
@@ -737,7 +737,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::SQL_BACKUPS_UPDATE_BACKUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: Backup = decode(&input.body)?;
             encode(
                 api.sql_backups_update_backup(ctx, Request { body, raw: input })
                     .await?,
@@ -926,7 +926,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::SQL_INSTANCES_CLONE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: InstancesCloneRequest = decode(&input.body)?;
             encode(
                 api.sql_instances_clone(ctx, Request { body, raw: input })
                     .await?,
@@ -1076,7 +1076,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::SQL_INSTANCES_RESTORE_BACKUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: InstancesRestoreBackupRequest = decode(&input.body)?;
             encode(
                 api.sql_instances_restore_backup(ctx, Request { body, raw: input })
                     .await?,

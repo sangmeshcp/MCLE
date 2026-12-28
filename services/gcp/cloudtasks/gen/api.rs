@@ -127,8 +127,8 @@ pub trait Api: Send + Sync {
     async fn projects_locations_queues_tasks_buffer(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<BufferTaskRequest>,
+    ) -> Result<BufferTaskResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_queues_tasks_create(
@@ -317,7 +317,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_LOCATIONS_QUEUES_TASKS_BUFFER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: BufferTaskRequest = decode(&input.body)?;
             encode(
                 api.projects_locations_queues_tasks_buffer(ctx, Request { body, raw: input })
                     .await?,

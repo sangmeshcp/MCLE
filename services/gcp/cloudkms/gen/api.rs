@@ -443,7 +443,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_key_rings_import_jobs_list(
@@ -456,15 +456,15 @@ pub trait Api: Send + Sync {
     async fn projects_locations_key_rings_import_jobs_set_iam_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SetIamPolicyRequest>,
+    ) -> Result<Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_key_rings_import_jobs_test_iam_permissions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TestIamPermissionsRequest>,
+    ) -> Result<TestIamPermissionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_key_rings_list(
@@ -898,11 +898,11 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.projects_locations_key_rings_import_jobs_list(ctx, Request { body, raw: input }).await?)
         }
         super::op::PROJECTS_LOCATIONS_KEY_RINGS_IMPORT_JOBS_SET_IAM_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SetIamPolicyRequest = decode(&input.body)?;
             encode(api.projects_locations_key_rings_import_jobs_set_iam_policy(ctx, Request { body, raw: input }).await?)
         }
         super::op::PROJECTS_LOCATIONS_KEY_RINGS_IMPORT_JOBS_TEST_IAM_PERMISSIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TestIamPermissionsRequest = decode(&input.body)?;
             encode(api.projects_locations_key_rings_import_jobs_test_iam_permissions(ctx, Request { body, raw: input }).await?)
         }
         super::op::PROJECTS_LOCATIONS_KEY_RINGS_LIST => {

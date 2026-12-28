@@ -94,6 +94,7 @@ impl Tasks {
                 let t = self.create(sb, name, &input.body["task"])?;
                 Ok(view(&t, full(&input.body)))
             }
+            "projects.locations.queues.tasks.buffer" => self.buffer(sb, name, input),
             "projects.locations.queues.tasks.get" => {
                 let t = self.tasks.get(sb, name).ok_or_else(|| not_found(name))?;
                 let full = matches!(input.query("responseView"), Some("FULL" | "2"));
@@ -130,6 +131,52 @@ impl Tasks {
             }
             _ => Err(CloudError::not_implemented("cloudtasks", op)),
         }
+    }
+
+    /// The request becomes a task for the queue's HTTP target. `name` ends in the task id, or
+    /// in nothing for one chosen here.
+    fn buffer(&self, sb: &SandboxId, name: &str, input: &OpInput) -> Result<Value, CloudError> {
+        let (queue, id) = name.split_once("/task/").unwrap_or((name, ""));
+        let record = self.queue_record(sb, queue).ok_or_else(|| not_found(queue))?;
+        let target = &record["httpTarget"];
+        if !target.is_object() {
+            return Err(invalid("BufferTask needs a queue with an HTTP target.")
+                .with_code("FAILED_PRECONDITION"));
+        }
+        let uri = &target["uriOverride"];
+        let host = uri["host"]
+            .as_str()
+            .filter(|h| !h.is_empty())
+            .ok_or_else(|| invalid("The queue's HTTP target needs uriOverride.host."))?;
+        let scheme = match uri["scheme"].as_str() {
+            Some("HTTP") => "http",
+            _ => "https",
+        };
+        let port = uri["port"]
+            .as_str()
+            .map(str::to_string)
+            .or_else(|| uri["port"].as_u64().map(|p| p.to_string()))
+            .map_or_else(String::new, |p| format!(":{p}"));
+        let path = uri["pathOverride"]["path"].as_str().unwrap_or_default();
+        let mut headers = serde_json::Map::new();
+        if let Some((_, v)) = input
+            .headers
+            .iter()
+            .find(|(k, _)| k.eq_ignore_ascii_case("content-type"))
+        {
+            headers.insert("Content-Type".into(), json!(v));
+        }
+        let mut task = json!({"httpRequest": {
+            "url": format!("{scheme}://{host}{port}{path}"),
+            "httpMethod": target["httpMethod"].as_str().unwrap_or("POST"),
+            "headers": headers,
+            "body": base64::engine::general_purpose::STANDARD.encode(&input.raw),
+        }});
+        if !id.is_empty() {
+            task["name"] = json!(format!("{queue}/tasks/{id}"));
+        }
+        let task = self.create(sb, queue, &task)?;
+        Ok(json!({"task": view(&task, true)}))
     }
 
     fn create(&self, sb: &SandboxId, queue: &str, task: &Value) -> Result<Value, CloudError> {

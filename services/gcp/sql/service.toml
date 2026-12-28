@@ -6,6 +6,7 @@ tier = "T0"
 engines = ["crud"]
 owners = ["@mcle/gcp"]
 facade = "custom"
+known_gaps = ["Backups, restores and clones carry an instance's settings, databases and users, not their data; point-in-time recovery, export, import, failover, replicas and certificates are not implemented"]
 
 [service.api]
 source = "googleapis/google-api-go-client@e0f566e061fdf8ff5063e01b4aee31e142d91ab1 (sqladmin/v1beta4)"
@@ -119,5 +120,70 @@ level = "L2"
 
 [ops."sql.tiers.list"]
 iam_action = "none:tiers.list"
+custom = true
+level = "L2"
+
+[ops."sql.backupRuns.insert"]
+iam_action = "cloudsql.backupRuns.create"
+custom = true
+level = "L2"
+
+[ops."sql.backupRuns.get"]
+iam_action = "cloudsql.backupRuns.get"
+custom = true
+level = "L2"
+
+[ops."sql.backupRuns.list"]
+iam_action = "cloudsql.backupRuns.list"
+custom = true
+level = "L2"
+
+[ops."sql.backupRuns.delete"]
+iam_action = "cloudsql.backupRuns.delete"
+custom = true
+level = "L2"
+
+[ops."sql.backups.createBackup"]
+iam_action = "cloudsql.backupRuns.create"
+custom = true
+level = "L2"
+
+[ops."sql.backups.getBackup"]
+iam_action = "cloudsql.backupRuns.get"
+custom = true
+level = "L2"
+
+[ops."sql.backups.listBackups"]
+iam_action = "cloudsql.backupRuns.list"
+custom = true
+level = "L2"
+
+[ops."sql.backups.updateBackup"]
+iam_action = "cloudsql.backupRuns.update"
+custom = true
+level = "L2"
+
+[ops."sql.backups.deleteBackup"]
+iam_action = "cloudsql.backupRuns.delete"
+custom = true
+level = "L2"
+
+[ops."sql.instances.restoreBackup"]
+iam_action = "cloudsql.instances.restoreBackup"
+custom = true
+level = "L2"
+
+[ops."sql.instances.clone"]
+iam_action = "cloudsql.instances.clone"
+custom = true
+level = "L2"
+
+[ops."sql.instances.start"]
+iam_action = "cloudsql.instances.update"
+custom = true
+level = "L2"
+
+[ops."sql.instances.stop"]
+iam_action = "cloudsql.instances.update"
 custom = true
 level = "L2"
