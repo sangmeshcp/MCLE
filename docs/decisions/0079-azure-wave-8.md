@@ -47,7 +47,27 @@ operations that were L0. Behaviour is taken from Microsoft's REST reference and 
 - A MySQL or PostgreSQL server loaded from a state snapshot has no password, so it gets its
   container, with its databases empty, when the password is set again.
 
+## Consumption budgets
+
+`azure-mgmt-consumption` is a test dependency, never one of the product. The repository owner
+approved adding it, for tests only, on 2026-12-28, as an exception to the rule of no new
+dependencies. It is published by Microsoft (`Azure/azure-sdk-for-python`) under the MIT licence
+(11.1.0 and 8.0.0 checked). The floor is 8.0.0, the first release built on `azure-core`; 3.0.0
+would need `msrestazure` and `adal`.
+
+- The four budget operations are L2. A budget is checked as the API description says: category,
+  amount, time grain and start date, at most five notifications and their fields, and a stale
+  `eTag` is refused.
+- `currentSpend` is 0, as nothing meters cost. No forecast and no notification is made.
+- The other Consumption operations stay as they were: usage details, charges, price sheets,
+  forecasts and reservation reports would have to invent usage or cost data.
+- Management group and billing scopes are not served: routes wide enough for them lose to the
+  generic ARM resource routes.
+- **[VERIFY]** the 412 answer to a stale `eTag`, the `Forecasted` threshold type (not in this
+  version's description) and that a past start date is accepted: the description asks for one
+  within the current period.
+
 ## Left at L1 or L0
 
-`Track_V2` (Application Insights), Log Analytics queries and Consumption budgets have no
-official SDK among the test dependencies, so they cannot be shown at L2 without adding one.
+`Track_V2` (Application Insights) and Log Analytics queries have no official SDK among the test
+dependencies, so they cannot be shown at L2 without adding one.
