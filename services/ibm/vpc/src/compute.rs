@@ -74,6 +74,23 @@ impl Vpc {
         if body.get("zone").is_none() {
             return Err(invalid("zone is required"));
         }
+        let mut body = body;
+        let Some(source) = body.remove("source_snapshot") else {
+            return self.volume(r, body, None);
+        };
+        let snapshot = self.resolve(r, &crate::SNAPSHOT, &source)?;
+        let least = snapshot["minimum_capacity"].as_u64().unwrap_or(10);
+        let capacity = body
+            .get("capacity")
+            .and_then(Value::as_u64)
+            .unwrap_or(least);
+        if capacity < least {
+            return Err(invalid(format!(
+                "capacity must be at least the snapshot's {least} GB"
+            )));
+        }
+        body.insert("capacity".into(), json!(capacity));
+        body.insert("source_snapshot".into(), self.reference(&snapshot));
         self.volume(r, body, None)
     }
 
@@ -401,7 +418,7 @@ impl Vpc {
     }
 
     /// Marks `vol` attached to the instance and returns the attachment.
-    fn attach(
+    pub(crate) fn attach(
         &self,
         r: &Req,
         vol: &Value,

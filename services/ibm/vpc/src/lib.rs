@@ -4,6 +4,7 @@
 pub mod gen;
 
 mod compute;
+mod extras;
 mod lb;
 mod members;
 mod network;
@@ -220,9 +221,40 @@ pub(crate) static MEMBER: Kind = kind!(
     false
 );
 
-static KINDS: [&Kind; 16] = [
+pub(crate) static SNAPSHOT: Kind = kind!(
+    "snapshot",
+    "Snapshot",
+    "snapshots",
+    "snapshots",
+    "snapshot",
+    None,
+    None,
+    true
+);
+pub(crate) static FLOW_LOG: Kind = kind!(
+    "flow_log_collector",
+    "Flow log collector",
+    "flow_log_collectors",
+    "flow_log_collectors",
+    "flow_log_collector",
+    None,
+    None,
+    true
+);
+pub(crate) static TEMPLATE: Kind = kind!(
+    "instance_template",
+    "Instance template",
+    "instance_templates",
+    "instance/templates",
+    "instance_template",
+    None,
+    None,
+    true
+);
+
+static KINDS: [&Kind; 19] = [
     &VPC, &PREFIX, &TABLE, &SUBNET, &SG, &SG_RULE, &ACL, &ACL_RULE, &PGW, &FIP, &KEY, &VOLUME,
-    &INSTANCE, &LB, &POOL, &LISTENER,
+    &INSTANCE, &LB, &POOL, &LISTENER, &SNAPSHOT, &FLOW_LOG, &TEMPLATE,
 ];
 
 /// Fields whose value is a reference to another resource, and the kind it names.
@@ -484,7 +516,8 @@ impl Vpc {
             })
             .map(|v| self.render(r, kind, &v))
             .collect();
-        Ok(page(r, kind.path, items))
+        let key = kind.path.rsplit('/').next().unwrap_or(kind.path);
+        Ok(page(r, key, items))
     }
 
     /// A stored resource as the API returns it, with the parts other records hold.
@@ -569,7 +602,13 @@ impl Vpc {
             }
             "vpc.key" => self.create_key(r, body)?,
             "vpc.volume" => self.create_volume(r, body)?,
-            "vpc.instance" => self.create_instance(r, body)?,
+            "vpc.instance" => match body.get("source_template").cloned() {
+                Some(t) => self.create_instance(r, self.from_template(r, &t, &body)?)?,
+                None => self.create_instance(r, body)?,
+            },
+            "vpc.snapshot" => self.create_snapshot(r, body)?,
+            "vpc.flow_log_collector" => self.create_flow_log(r, body)?,
+            "vpc.instance_template" => self.create_template(r, body)?,
             "vpc.load_balancer" => self.create_lb(r, body)?,
             "vpc.load_balancer_pool" => {
                 self.create_pool(r, body, parent.as_deref().unwrap_or_default())?
@@ -775,6 +814,9 @@ impl Vpc {
             "list_instance_network_interfaces" | "get_instance_network_interface" => {
                 self.instance_nics(r, op)?
             }
+            "create_instance_volume_attachment"
+            | "update_instance_volume_attachment"
+            | "delete_instance_volume_attachment" => self.change_attachment(r, op)?,
             "list_instance_volume_attachments" | "get_instance_volume_attachment" => {
                 self.instance_volumes(r, op)?
             }
