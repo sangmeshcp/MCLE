@@ -73,6 +73,52 @@
     "operationId": "delete_image_tag",
     "x-mcle-iam-action": "container-registry.image.untag"
    }
+  },
+  "/api/v1/retentions": {
+   "post": {
+    "operationId": "set_retention_policy",
+    "x-mcle-iam-action": "container-registry.retention.set"
+   },
+   "get": {
+    "operationId": "list_retention_policies",
+    "x-mcle-iam-action": "container-registry.retention.list"
+   }
+  },
+  "/api/v1/retentions/{namespace}": {
+   "get": {
+    "operationId": "get_retention_policy",
+    "x-mcle-iam-action": "container-registry.retention.get"
+   }
+  },
+  "/api/v1/quotas": {
+   "get": {
+    "operationId": "get_quota",
+    "x-mcle-iam-action": "container-registry.quota.get"
+   },
+   "patch": {
+    "operationId": "update_quota",
+    "x-mcle-iam-action": "container-registry.quota.set"
+   }
+  },
+  "/api/v1/settings": {
+   "get": {
+    "operationId": "get_settings",
+    "x-mcle-iam-action": "container-registry.settings.get"
+   },
+   "patch": {
+    "operationId": "update_settings",
+    "x-mcle-iam-action": "container-registry.settings.set"
+   }
+  },
+  "/api/v1/plans": {
+   "get": {
+    "operationId": "get_plans",
+    "x-mcle-iam-action": "container-registry.plan.get"
+   },
+   "patch": {
+    "operationId": "update_plans",
+    "x-mcle-iam-action": "container-registry.plan.set"
+   }
   }
  }
 }

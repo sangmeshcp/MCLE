@@ -66,3 +66,39 @@ level = "L2"
 [ops.delete_image_tag]
 custom = true
 level = "L2"
+
+[ops.set_retention_policy]
+custom = true
+level = "L2"
+
+[ops.get_retention_policy]
+custom = true
+level = "L2"
+
+[ops.list_retention_policies]
+custom = true
+level = "L2"
+
+[ops.get_quota]
+custom = true
+level = "L2"
+
+[ops.update_quota]
+custom = true
+level = "L2"
+
+[ops.get_settings]
+custom = true
+level = "L2"
+
+[ops.update_settings]
+custom = true
+level = "L2"
+
+[ops.get_plans]
+custom = true
+level = "L2"
+
+[ops.update_plans]
+custom = true
+level = "L2"
