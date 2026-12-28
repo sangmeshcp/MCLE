@@ -99,7 +99,7 @@ impl Vpc {
     ) -> Result<Value, CloudError> {
         let source = body.get("source_template");
         let merged = match source {
-            Some(s) => self.from_template(r, s, &body)?,
+            Some(s) => self.expand_template(r, s, &body)?,
             None => body,
         };
         for k in ["profile", "zone", "primary_network_interface"] {
@@ -113,7 +113,7 @@ impl Vpc {
     }
 
     /// The instance prototype a template holds, with `body`'s own fields over it.
-    pub(crate) fn from_template(
+    pub(crate) fn expand_template(
         &self,
         r: &Req,
         source: &Value,

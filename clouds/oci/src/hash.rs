@@ -4,7 +4,7 @@
 /// `pem` is not an RSA public key.
 pub fn key_fingerprint(pem: &str) -> Option<String> {
     use rsa::pkcs8::{DecodePublicKey, EncodePublicKey};
-    let der = rsa::RsaPublicKey::from_public_key_pem(pem.trim())
+    let der = rsa::PublicKey::from_public_key_pem(pem.trim())
         .ok()?
         .to_public_key_der()
         .ok()?;

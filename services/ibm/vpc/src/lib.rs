@@ -603,7 +603,7 @@ impl Vpc {
             "vpc.key" => self.create_key(r, body)?,
             "vpc.volume" => self.create_volume(r, body)?,
             "vpc.instance" => match body.get("source_template").cloned() {
-                Some(t) => self.create_instance(r, self.from_template(r, &t, &body)?)?,
+                Some(t) => self.create_instance(r, self.expand_template(r, &t, &body)?)?,
                 None => self.create_instance(r, body)?,
             },
             "vpc.snapshot" => self.create_snapshot(r, body)?,
