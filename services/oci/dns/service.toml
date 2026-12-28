@@ -7,6 +7,9 @@ engines = ["crud", "dns"]
 owners = ["@mcle/oci"]
 facade = "custom"
 protocol = "ociRest"
+known_gaps = [
+    "Views, resolvers, resolver endpoints, steering policies and TSIG keys are records: the DNS server answers from zones and does not steer or forward.",
+]
 
 [service.api]
 source = "MCLE-authored excerpt (OCI DNS API 20180115)"

@@ -7,6 +7,9 @@ engines = ["crud"]
 owners = ["@mcle/oci"]
 facade = "custom"
 protocol = "ociRest"
+known_gaps = [
+    "API definitions are not validated (every API is Valid), and certificates are not parsed.",
+]
 
 [service.api]
 source = "MCLE-authored excerpt (OCI API Gateway API 20190501)"

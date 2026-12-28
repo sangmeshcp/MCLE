@@ -7,6 +7,9 @@ engines = ["crud"]
 owners = ["@mcle/oci"]
 facade = "custom"
 protocol = "ociRest"
+known_gaps = [
+    "Instance pools, instance configurations, custom images and console histories are records; load balancers cannot be attached to a pool.",
+]
 
 [service.api]
 source = "MCLE-authored excerpt (OCI Core Services API 20160918)"

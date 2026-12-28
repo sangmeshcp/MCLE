@@ -7,6 +7,9 @@ engines = ["crud", "pubsub"]
 owners = ["@mcle/oci"]
 facade = "custom"
 protocol = "ociRest"
+known_gaps = [
+    "Subscriptions are ACTIVE as soon as they are created.",
+]
 
 [service.api]
 source = "MCLE-authored excerpt (OCI Notifications API 20181201)"

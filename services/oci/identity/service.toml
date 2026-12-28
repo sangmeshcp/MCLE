@@ -7,6 +7,9 @@ engines = []
 owners = ["@mcle/oci"]
 facade = "custom"
 protocol = "ociRest"
+known_gaps = [
+    "Tag defaults are not applied to new resources, policy conditions do not read network sources, and MoveCompartment has no work request.",
+]
 
 [service.api]
 source = "MCLE-authored excerpt (OCI Identity API 20160918)"

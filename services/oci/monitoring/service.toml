@@ -7,6 +7,9 @@ engines = ["crud", "telemetry"]
 owners = ["@mcle/oci"]
 facade = "custom"
 protocol = "ociRest"
+known_gaps = [
+    "Alarm suppressions are stored but do not change alarm evaluation or status.",
+]
 
 [service.api]
 source = "MCLE-authored excerpt (OCI Monitoring API 20180401)"

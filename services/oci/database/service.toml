@@ -7,6 +7,9 @@ engines = ["crud"]
 owners = ["@mcle/oci"]
 facade = "custom"
 protocol = "ociRest"
+known_gaps = [
+    "Autonomous Databases, their backups and wallets are records: no database engine runs, the wallet is an empty archive, and backups cannot be restored.",
+]
 
 [service.api]
 source = "MCLE-authored excerpt (OCI Database Service API 20160918)"

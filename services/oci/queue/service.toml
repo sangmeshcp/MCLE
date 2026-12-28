@@ -7,6 +7,9 @@ engines = ["crud", "queue"]
 owners = ["@mcle/oci"]
 facade = "custom"
 protocol = "ociRest"
+known_gaps = [
+    "Consumer group filters are refused.",
+]
 
 [service.api]
 source = "MCLE-authored excerpt (OCI Queue API 20210201)"

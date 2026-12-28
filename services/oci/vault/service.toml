@@ -7,6 +7,9 @@ engines = ["crud", "secrets"]
 owners = ["@mcle/oci"]
 facade = "custom"
 protocol = "ociRest"
+known_gaps = [
+    "Secrets are not rotated through target systems, and SSH_KEY generation is refused.",
+]
 
 [service.api]
 source = "MCLE-authored excerpt (OCI Vault Secret Management API 20180608)"

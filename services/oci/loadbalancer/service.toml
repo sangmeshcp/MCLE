@@ -7,6 +7,9 @@ engines = ["crud"]
 owners = ["@mcle/oci"]
 facade = "custom"
 protocol = "ociRest"
+known_gaps = [
+    "Routing policies, SSL cipher suites and ICMP settings are stored but do not change traffic; health is always OK.",
+]
 
 [service.api]
 source = "MCLE-authored excerpt (OCI Load Balancing API 20170115)"
