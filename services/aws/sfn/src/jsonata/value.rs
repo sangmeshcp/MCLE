@@ -82,10 +82,11 @@ impl Val {
         }
     }
 
-    fn depth(&self) -> usize {
+    pub fn depth(&self) -> usize {
         match self {
             Val::Arr(a) => a.depth,
             Val::Obj(o) => o.depth,
+            Val::Func(f) => f.depth(),
             _ => 0,
         }
     }

@@ -3,7 +3,7 @@
 use super::funcs::{self, Builtin, Signature};
 use super::parse::{Kind, Lambda, Node, Param, SortTerm, Stage, Step};
 use super::regex::Regex;
-use super::value::{deep_eq, Arr, Val};
+use super::value::{deep_eq, Arr, Val, MAX_VALUE_DEPTH};
 use super::{Error, Limits};
 use std::collections::HashMap;
 use std::rc::Rc;
@@ -19,10 +19,11 @@ pub enum Function {
         signature: Option<Signature>,
         env: usize,
         input: Val,
+        depth: usize,
     },
-    Partial(Val, Vec<Option<Val>>),
+    Partial(Val, Vec<Option<Val>>, usize),
     /// `f ~> g`.
-    Compose(Val, Val),
+    Compose(Val, Val, usize),
     /// A `/.../` literal, which matches a string given to it.
     Regex(Rc<Regex>),
     /// The `next` of a match: the same search from a later position.
@@ -36,12 +37,22 @@ pub enum Function {
 }
 
 impl Function {
+    /// How deeply the function holds other values, which bounds its drop.
+    pub fn depth(&self) -> usize {
+        match self {
+            Function::Lambda { depth, .. }
+            | Function::Partial(_, _, depth)
+            | Function::Compose(_, _, depth) => *depth,
+            _ => 1,
+        }
+    }
+
     /// How many of `(value, index, array)` a higher-order function passes.
     pub fn arity(&self) -> usize {
         match self {
             Function::Builtin(b, _) => b.arity,
             Function::Lambda { def, .. } => def.params.len(),
-            Function::Partial(_, args) => args.iter().filter(|a| a.is_none()).count(),
+            Function::Partial(_, args, _) => args.iter().filter(|a| a.is_none()).count(),
             Function::Compose(..) | Function::Transform { .. } | Function::Regex(_) => 1,
             Function::RegexNext(..) => 0,
         }
@@ -128,6 +139,25 @@ pub fn boolean(v: &Val) -> bool {
     }
 }
 
+/// The depth of a function holding `values`.
+fn nested<'a>(values: impl Iterator<Item = &'a Val>) -> Result<usize, Error> {
+    let depth = values.map(Val::depth).max().unwrap_or(0) + 1;
+    if depth >= MAX_VALUE_DEPTH {
+        return Err(Error::new("U1001", "the functions are nested too deeply"));
+    }
+    Ok(depth)
+}
+
+fn partial(f: Val, holes: Vec<Option<Val>>) -> Result<Val, Error> {
+    let depth = nested(holes.iter().flatten().chain([&f]))?;
+    Ok(Val::Func(Rc::new(Function::Partial(f, holes, depth))))
+}
+
+fn compose(first: Val, second: Val) -> Result<Val, Error> {
+    let depth = nested([&first, &second].into_iter())?;
+    Ok(Val::Func(Rc::new(Function::Compose(first, second, depth))))
+}
+
 /// JSONata's `append`: two values as one flat array.
 pub fn append(a: Val, b: Val) -> Result<Val, Error> {
     if a.is_undef() {
@@ -197,7 +227,7 @@ impl Evaluator {
             .checked_sub(work)
             .ok_or_else(|| Error::new("U1001", "the expression took too many steps"))?;
         self.ticks = self.ticks.wrapping_add(1);
-        if self.ticks % 512 == 0 && self.started.elapsed() > self.limits.time {
+        if (self.ticks % 512 == 0 || work > 512) && self.started.elapsed() > self.limits.time {
             return Err(Error::new("U1001", "the expression took too long"));
         }
         Ok(())
@@ -366,7 +396,7 @@ impl Evaluator {
                 let (f, args) = self.prepare_call(callee, args, input, env, None)?;
                 match args {
                     Ok(args) => self.apply(&f, args, input)?,
-                    Err(holes) => Val::Func(Rc::new(Function::Partial(f, holes))),
+                    Err(holes) => partial(f, holes)?,
                 }
             }
             Kind::Lambda(def) => {
@@ -374,11 +404,13 @@ impl Evaluator {
                     Some(s) => Some(Signature::parse(s)?),
                     None => None,
                 };
+                let depth = nested(std::iter::once(input))?;
                 Val::Func(Rc::new(Function::Lambda {
                     def: def.clone(),
                     signature,
                     env,
                     input: input.clone(),
+                    depth,
                 }))
             }
             Kind::Apply(lhs, rhs) => {
@@ -395,7 +427,7 @@ impl Evaluator {
                                 let r = self.apply(&f, args, input)?;
                                 normalize(r, rhs.keep_array)?
                             }
-                            Err(holes) => Val::Func(Rc::new(Function::Partial(f, holes))),
+                            Err(holes) => partial(f, holes)?,
                         }
                     }
                     _ => {
@@ -407,7 +439,7 @@ impl Evaluator {
                             ));
                         }
                         if left.is_func() {
-                            Val::Func(Rc::new(Function::Compose(left, f)))
+                            compose(left, f)?
                         } else {
                             self.apply(&f, vec![left], input)?
                         }
@@ -501,9 +533,10 @@ impl Evaluator {
             return match &**func {
                 Function::Builtin(b, signature) => {
                     let args = signature.validate(args, &context, b.name)?;
+                    self.tick(args.iter().map(Val::size).sum::<u64>() / 4)?;
                     (b.run)(self, args, &context)
                 }
-                Function::Partial(inner, holes) => {
+                Function::Partial(inner, holes, _) => {
                     let mut given = args.into_iter();
                     let args = holes
                         .iter()
@@ -514,7 +547,7 @@ impl Evaluator {
                         .collect();
                     self.apply(inner, args, &context)
                 }
-                Function::Compose(first, second) => {
+                Function::Compose(first, second, _) => {
                     let v = self.apply(first, args, &context)?;
                     self.apply(second, vec![v], &context)
                 }
@@ -537,6 +570,7 @@ impl Evaluator {
                     signature,
                     env,
                     input,
+                    ..
                 } => {
                     if let Some(s) = signature {
                         args = s.validate(args, &context, "a lambda")?;

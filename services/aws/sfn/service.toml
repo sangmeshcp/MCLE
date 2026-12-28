@@ -7,8 +7,10 @@ engines = ["workflow"]
 owners = ["@mcle/aws"]
 facade = "custom"
 known_gaps = [
-    "JSONata (QueryLanguage) is rejected at creation; only JSONPath definitions run.",
-    "Distributed Map, aliases, redrive, TestState and Map runs are not implemented.",
+    "Distributed Map, redrive and Map runs are not implemented.",
+    "JSONata is MCLE's own evaluator: $eval is refused; object keys are processed in sorted order, not document order; % after @ or # bindings can differ; regular expressions have no backreferences or lookaround.",
+    "JSONata expressions are limited to 2 seconds, 5,000,000 steps, 2,000 levels of recursion and values of a few million items; $range holds 1,000 numbers as in Step Functions.",
+    "TestState refuses context, stateConfiguration, activities, .sync and .waitForTaskToken (without a mock) and Map or Parallel without a mock; a Wait is not slept through.",
     "A task in flight when state is exported runs again after import (at-least-once).",
 ]
 
@@ -89,6 +91,46 @@ custom = true
 level = "L2"
 plane = "control"
 resource = "body:stateMachineVersionArn"
+
+[ops.TestState]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+permissions = [
+  { action = "states:TestState" },
+  { action = "iam:PassRole", resource = "{roleArn}", check = "if-sent", context = { "iam:PassedToService" = "states.amazonaws.com" } },
+]
+
+[ops.CreateStateMachineAlias]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.DescribeStateMachineAlias]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:stateMachineAliasArn"
+
+[ops.UpdateStateMachineAlias]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:stateMachineAliasArn"
+
+[ops.DeleteStateMachineAlias]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:stateMachineAliasArn"
+
+[ops.ListStateMachineAliases]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:stateMachineArn"
 
 [ops.CreateActivity]
 custom = true

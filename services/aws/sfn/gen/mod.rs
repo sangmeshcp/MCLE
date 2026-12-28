@@ -72,6 +72,20 @@ const PERMISSIONS_0: &[Permission] = &[
 ];
 const PERMISSIONS_1: &[Permission] = &[
     Permission {
+        action: IamAction("states:TestState"),
+        resource: "",
+        check: Check::Always,
+        context: &[],
+    },
+    Permission {
+        action: IamAction("iam:PassRole"),
+        resource: "{roleArn}",
+        check: Check::IfSent,
+        context: &[("iam:PassedToService", "states.amazonaws.com")],
+    },
+];
+const PERMISSIONS_2: &[Permission] = &[
+    Permission {
         action: IamAction("states:UpdateStateMachine"),
         resource: "{stateMachineArn}",
         check: Check::Always,
@@ -115,7 +129,7 @@ pub static OPS: [OpMeta; 37] = [
         name: "CreateStateMachineAlias",
         iam_action: IamAction("states:CreateStateMachineAlias"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -150,8 +164,8 @@ pub static OPS: [OpMeta; 37] = [
     OpMeta {
         name: "DeleteStateMachineAlias",
         iam_action: IamAction("states:DeleteStateMachineAlias"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::BodyField("stateMachineAliasArn"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -222,8 +236,8 @@ pub static OPS: [OpMeta; 37] = [
     OpMeta {
         name: "DescribeStateMachineAlias",
         iam_action: IamAction("states:DescribeStateMachineAlias"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::BodyField("stateMachineAliasArn"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -306,8 +320,8 @@ pub static OPS: [OpMeta; 37] = [
     OpMeta {
         name: "ListStateMachineAliases",
         iam_action: IamAction("states:ListStateMachineAliases"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::BodyField("stateMachineArn"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -463,13 +477,13 @@ pub static OPS: [OpMeta; 37] = [
         name: "TestState",
         iam_action: IamAction("states:TestState"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
-        permissions: &[],
+        permissions: PERMISSIONS_1,
     },
     OpMeta {
         name: "UntagResource",
@@ -505,13 +519,13 @@ pub static OPS: [OpMeta; 37] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
-        permissions: PERMISSIONS_1,
+        permissions: PERMISSIONS_2,
     },
     OpMeta {
         name: "UpdateStateMachineAlias",
         iam_action: IamAction("states:UpdateStateMachineAlias"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::BodyField("stateMachineAliasArn"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,

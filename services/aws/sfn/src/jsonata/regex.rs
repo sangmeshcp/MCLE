@@ -251,6 +251,9 @@ impl Compiler<'_> {
                 let mut ahead = self.chars.clone();
                 ahead.next();
                 let body: String = ahead.by_ref().take_while(|c| *c != '}').collect();
+                if body.chars().count() == self.chars.clone().count() - 1 {
+                    return Ok(atom);
+                }
                 let (a, b) = match body.split_once(',') {
                     Some((a, "")) => (a.parse::<usize>(), None),
                     Some((a, b)) => (a.parse(), Some(b.parse::<usize>().ok())),

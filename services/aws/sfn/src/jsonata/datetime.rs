@@ -161,7 +161,7 @@ fn offset_minutes(tz: Option<&str>) -> Result<i64, Error> {
     let n: i64 = tz
         .parse()
         .ok()
-        .filter(|n: &i64| n.abs() <= 2400)
+        .filter(|n: &i64| n.unsigned_abs() <= 2400)
         .ok_or_else(|| Error::new("D3134", "the timezone must look like +0100"))?;
     Ok(n / 100 * 60 + n % 100)
 }
@@ -505,7 +505,9 @@ fn compose(f: &Fields, now_ms: i64) -> Result<Option<i64>, Error> {
     let year = f.year.unwrap_or(i64::from(now.year()));
     let midnight = if let Some(d) = f.day_of_year {
         let start = epoch(year, 1, 1);
-        start.map(|s| s + (d - 1) * 86_400_000)
+        start
+            .filter(|_| (0..=366).contains(&d))
+            .map(|s| s + (d - 1) * 86_400_000)
     } else {
         let month = f.month.unwrap_or(if first > 1 {
             i64::from(u8::from(now.month()))

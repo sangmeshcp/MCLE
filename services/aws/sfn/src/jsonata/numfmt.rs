@@ -170,8 +170,9 @@ fn analyse(sub: &str, s: &Symbols) -> Result<Picture, Error> {
     }
     let step = int_groups.iter().copied().fold(0, gcd);
     let digits = int.iter().filter(digit).count();
-    let regular = (step > 0 && (1..=(digits - 1) / step).all(|k| int_groups.contains(&(k * step))))
-        .then_some(step);
+    let regular = (step > 0
+        && (1..=digits.saturating_sub(1) / step).all(|k| int_groups.contains(&(k * step))))
+    .then_some(step);
     let mut p = Picture {
         prefix: chars[..first].iter().collect(),
         suffix: chars[last + 1..].iter().collect(),
