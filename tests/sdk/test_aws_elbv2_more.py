@@ -89,6 +89,10 @@ def test_modify_certificates_and_trust_stores(mcle):
     assert elb.modify_trust_store(TrustStoreArn=target, **args)["TrustStores"][0]["NumberOfCaCertificates"] == 1
     elb.delete_trust_store(TrustStoreArn=target)
     assert error(elb.describe_trust_stores, TrustStoreArns=[target]) == "TrustStoreNotFound"
+    # The server is shared with tests that list every bucket.
+    for key in ("ca.pem", "bad"):
+        s3.delete_object(Bucket=bucket, Key=key)
+    s3.delete_bucket(Bucket=bucket)
 
 
 def test_new_operations_are_authorized(url):

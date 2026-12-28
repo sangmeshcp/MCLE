@@ -39,6 +39,28 @@ HTTP API models are not implemented.
 `mcle-identity`. Snapshots and volumes are records. `RunInstances` refuses an unknown
 `KeyName` and creates the volumes of its block device mappings.
 
+## EC2 images, instances and VPC networking
+
+The public images are a synthetic catalog (Amazon Linux 2023 and 2, Ubuntu 20.04 to 24.04,
+Windows Server 2019 to 2025) with the vendors' owner ids and name patterns. Image ids are
+made up, stable per region, and the SSM parameters under
+`/aws/service/ami-amazon-linux-latest/` name the same ones.
+
+`RunInstances` keeps accepting any well-formed `ImageId`, known or not, so that existing
+configurations do not break. A known image gives the instance its root device, architecture
+and block device mappings. `DescribeImages` answers `InvalidAMIID.NotFound` for an unknown id.
+
+Registered images are kept per account and region and are not visible to other accounts,
+whatever their launch permissions say. Instances change state at once. Flow logs, network
+ACLs, peering connections and prefix lists are records: no traffic passes. A subnet's
+association with its VPC's default network ACL is made when ACLs are next read.
+
+- [VERIFY] the public image names, the AWS-owned CloudFront prefix list id and the list of
+  instance type offerings.
+- [VERIFY] the error codes for protected instances, peering state changes and in-use
+  interfaces.
+- [VERIFY] the value of the `default-vpc` account attribute when there is none, `none`.
+
 ## EventBridge
 
 `PutEvents` is judged per bus, with `events:source` and `events:detail-type`, and a bus named

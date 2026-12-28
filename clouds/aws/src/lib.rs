@@ -1,5 +1,6 @@
 #![forbid(unsafe_code)]
 
+pub mod amis;
 pub mod apigw;
 pub mod apigw_domains;
 mod arn;
