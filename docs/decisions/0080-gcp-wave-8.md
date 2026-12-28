@@ -39,3 +39,13 @@ This replaces rows of decisions 0058 and 0070.
 - `tokeninfoV2` (GET) stays L1: no official client sends it.
 - Spanner session and data operations stay L1: they only behave with the Spanner emulator,
   which could not be run here.
+
+## Compute Engine
+
+- Snapshots, images, health checks, backend services, URL maps, target proxies, SSL
+  certificates, forwarding rules, routes, instance groups and autoscalers are records: nothing
+  carries traffic or scales. References to resources MCLE holds must exist, and a referenced
+  resource cannot be deleted (`resourceInUseByAnotherResource`). Private keys are not kept.
+- A read of an image MCLE does not hold still synthesizes a public image.
+- [VERIFY] the default values filled in (health check intervals, backend service protocol and
+  timeout, route priority) against the live API.

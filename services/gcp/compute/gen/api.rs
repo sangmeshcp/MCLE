@@ -121,35 +121,35 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn autoscalers_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Autoscaler, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn autoscalers_insert(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<Autoscaler>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn autoscalers_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<AutoscalerList, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn autoscalers_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<Autoscaler>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn autoscalers_test_iam_permissions(
@@ -162,8 +162,8 @@ pub trait Api: Send + Sync {
     async fn autoscalers_update(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<Autoscaler>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn backend_buckets_add_signed_url_key(
@@ -282,7 +282,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn backend_services_delete_signed_url_key(
@@ -296,7 +296,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<BackendService, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn backend_services_get_effective_security_policies(
@@ -323,15 +323,15 @@ pub trait Api: Send + Sync {
     async fn backend_services_insert(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<BackendService>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn backend_services_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<BackendServiceList, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn backend_services_list_usable(
@@ -344,8 +344,8 @@ pub trait Api: Send + Sync {
     async fn backend_services_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<BackendService>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn backend_services_set_edge_security_policy(
@@ -379,8 +379,8 @@ pub trait Api: Send + Sync {
     async fn backend_services_update(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<BackendService>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn cross_site_networks_delete(
@@ -470,8 +470,8 @@ pub trait Api: Send + Sync {
     async fn disks_create_snapshot(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<Snapshot>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn disks_delete(
@@ -807,49 +807,49 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn forwarding_rules_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ForwardingRule, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn forwarding_rules_insert(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ForwardingRule>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn forwarding_rules_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ForwardingRuleList, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn forwarding_rules_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ForwardingRule>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn forwarding_rules_set_labels(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RegionSetLabelsRequest>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn forwarding_rules_set_target(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TargetReference>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn future_reservations_aggregated_list(
@@ -954,49 +954,49 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn global_forwarding_rules_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ForwardingRule, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn global_forwarding_rules_insert(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ForwardingRule>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn global_forwarding_rules_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ForwardingRuleList, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn global_forwarding_rules_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ForwardingRule>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn global_forwarding_rules_set_labels(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GlobalSetLabelsRequest>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn global_forwarding_rules_set_target(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TargetReference>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn global_frontend_settings_get(
@@ -1206,35 +1206,35 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn health_checks_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<HealthCheck, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn health_checks_insert(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<HealthCheck>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn health_checks_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<HealthCheckList, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn health_checks_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<HealthCheck>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn health_checks_test_iam_permissions(
@@ -1247,8 +1247,8 @@ pub trait Api: Send + Sync {
     async fn health_checks_update(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<HealthCheck>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn hosts_get(
@@ -1395,7 +1395,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn images_deprecate(
@@ -1429,22 +1429,22 @@ pub trait Api: Send + Sync {
     async fn images_insert(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<Image>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn images_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ImageList, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn images_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<Image>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn images_set_iam_policy(
@@ -1457,8 +1457,8 @@ pub trait Api: Send + Sync {
     async fn images_set_labels(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GlobalSetLabelsRequest>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn images_test_iam_permissions(
@@ -1619,7 +1619,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn instance_group_managers_resume_instances(
@@ -1632,8 +1632,8 @@ pub trait Api: Send + Sync {
     async fn instance_group_managers_set_instance_template(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<InstanceGroupManagersSetInstanceTemplateRequest>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn instance_group_managers_set_target_pools(
@@ -1674,8 +1674,8 @@ pub trait Api: Send + Sync {
     async fn instance_groups_add_instances(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<InstanceGroupsAddInstancesRequest>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn instance_groups_aggregated_list(
@@ -1689,49 +1689,49 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn instance_groups_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<InstanceGroup, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn instance_groups_insert(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<InstanceGroup>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn instance_groups_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<InstanceGroupList, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn instance_groups_list_instances(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<InstanceGroupsListInstancesRequest>,
+    ) -> Result<InstanceGroupsListInstances, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn instance_groups_remove_instances(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<InstanceGroupsRemoveInstancesRequest>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn instance_groups_set_named_ports(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<InstanceGroupsSetNamedPortsRequest>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn instance_groups_test_iam_permissions(
@@ -3831,14 +3831,14 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn region_backend_services_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<BackendService, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn region_backend_services_get_health(
@@ -3858,15 +3858,15 @@ pub trait Api: Send + Sync {
     async fn region_backend_services_insert(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<BackendService>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn region_backend_services_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<BackendServiceList, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn region_backend_services_list_usable(
@@ -3879,8 +3879,8 @@ pub trait Api: Send + Sync {
     async fn region_backend_services_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<BackendService>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn region_backend_services_set_iam_policy(
@@ -3907,8 +3907,8 @@ pub trait Api: Send + Sync {
     async fn region_backend_services_update(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<BackendService>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn region_commitments_aggregated_list(
@@ -4244,35 +4244,35 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn region_health_checks_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<HealthCheck, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn region_health_checks_insert(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<HealthCheck>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn region_health_checks_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<HealthCheckList, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn region_health_checks_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<HealthCheck>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn region_health_checks_test_iam_permissions(
@@ -4285,8 +4285,8 @@ pub trait Api: Send + Sync {
     async fn region_health_checks_update(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<HealthCheck>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn region_health_sources_aggregated_list(
@@ -5903,28 +5903,28 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn routes_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Route, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn routes_insert(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<Route>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn routes_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<RouteList, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn routes_test_iam_permissions(
@@ -6099,14 +6099,14 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn snapshots_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Snapshot, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn snapshots_get_iam_policy(
@@ -6119,15 +6119,15 @@ pub trait Api: Send + Sync {
     async fn snapshots_insert(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<Snapshot>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn snapshots_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<SnapshotList, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn snapshots_set_iam_policy(
@@ -6140,8 +6140,8 @@ pub trait Api: Send + Sync {
     async fn snapshots_set_labels(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GlobalSetLabelsRequest>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn snapshots_test_iam_permissions(
@@ -6169,28 +6169,28 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn ssl_certificates_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<SslCertificate, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn ssl_certificates_insert(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SslCertificate>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn ssl_certificates_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<SslCertificateList, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn ssl_policies_aggregated_list(
@@ -6484,42 +6484,42 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn target_http_proxies_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<TargetHttpProxy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn target_http_proxies_insert(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TargetHttpProxy>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn target_http_proxies_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<TargetHttpProxyList, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn target_http_proxies_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TargetHttpProxy>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn target_http_proxies_set_url_map(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UrlMapReference>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn target_https_proxies_aggregated_list(
@@ -6533,35 +6533,35 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn target_https_proxies_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<TargetHttpsProxy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn target_https_proxies_insert(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TargetHttpsProxy>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn target_https_proxies_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<TargetHttpsProxyList, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn target_https_proxies_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TargetHttpsProxy>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn target_https_proxies_set_certificate_map(
@@ -6581,8 +6581,8 @@ pub trait Api: Send + Sync {
     async fn target_https_proxies_set_ssl_certificates(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TargetHttpsProxiesSetSslCertificatesRequest>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn target_https_proxies_set_ssl_policy(
@@ -6595,8 +6595,8 @@ pub trait Api: Send + Sync {
     async fn target_https_proxies_set_url_map(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UrlMapReference>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn target_instances_aggregated_list(
@@ -6918,42 +6918,42 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn url_maps_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<UrlMap, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn url_maps_insert(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UrlMap>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn url_maps_invalidate_cache(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CacheInvalidationRule>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn url_maps_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<UrlMapList, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn url_maps_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UrlMap>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn url_maps_test_iam_permissions(
@@ -6966,8 +6966,8 @@ pub trait Api: Send + Sync {
     async fn url_maps_update(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UrlMap>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn url_maps_validate(
@@ -7328,7 +7328,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::AUTOSCALERS_INSERT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: Autoscaler = decode(&input.body)?;
             encode(
                 api.autoscalers_insert(ctx, Request { body, raw: input })
                     .await?,
@@ -7342,7 +7342,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::AUTOSCALERS_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: Autoscaler = decode(&input.body)?;
             encode(
                 api.autoscalers_patch(ctx, Request { body, raw: input })
                     .await?,
@@ -7356,7 +7356,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::AUTOSCALERS_UPDATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: Autoscaler = decode(&input.body)?;
             encode(
                 api.autoscalers_update(ctx, Request { body, raw: input })
                     .await?,
@@ -7520,7 +7520,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::BACKEND_SERVICES_INSERT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: BackendService = decode(&input.body)?;
             encode(
                 api.backend_services_insert(ctx, Request { body, raw: input })
                     .await?,
@@ -7541,7 +7541,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::BACKEND_SERVICES_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: BackendService = decode(&input.body)?;
             encode(
                 api.backend_services_patch(ctx, Request { body, raw: input })
                     .await?,
@@ -7576,7 +7576,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::BACKEND_SERVICES_UPDATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: BackendService = decode(&input.body)?;
             encode(
                 api.backend_services_update(ctx, Request { body, raw: input })
                     .await?,
@@ -7667,7 +7667,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DISKS_CREATE_SNAPSHOT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: Snapshot = decode(&input.body)?;
             encode(
                 api.disks_create_snapshot(ctx, Request { body, raw: input })
                     .await?,
@@ -7996,7 +7996,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::FORWARDING_RULES_INSERT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ForwardingRule = decode(&input.body)?;
             encode(
                 api.forwarding_rules_insert(ctx, Request { body, raw: input })
                     .await?,
@@ -8010,21 +8010,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::FORWARDING_RULES_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ForwardingRule = decode(&input.body)?;
             encode(
                 api.forwarding_rules_patch(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::FORWARDING_RULES_SET_LABELS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RegionSetLabelsRequest = decode(&input.body)?;
             encode(
                 api.forwarding_rules_set_labels(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::FORWARDING_RULES_SET_TARGET => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TargetReference = decode(&input.body)?;
             encode(
                 api.forwarding_rules_set_target(ctx, Request { body, raw: input })
                     .await?,
@@ -8143,7 +8143,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GLOBAL_FORWARDING_RULES_INSERT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ForwardingRule = decode(&input.body)?;
             encode(
                 api.global_forwarding_rules_insert(ctx, Request { body, raw: input })
                     .await?,
@@ -8157,21 +8157,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GLOBAL_FORWARDING_RULES_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ForwardingRule = decode(&input.body)?;
             encode(
                 api.global_forwarding_rules_patch(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GLOBAL_FORWARDING_RULES_SET_LABELS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GlobalSetLabelsRequest = decode(&input.body)?;
             encode(
                 api.global_forwarding_rules_set_labels(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GLOBAL_FORWARDING_RULES_SET_TARGET => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TargetReference = decode(&input.body)?;
             encode(
                 api.global_forwarding_rules_set_target(ctx, Request { body, raw: input })
                     .await?,
@@ -8404,7 +8404,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::HEALTH_CHECKS_INSERT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: HealthCheck = decode(&input.body)?;
             encode(
                 api.health_checks_insert(ctx, Request { body, raw: input })
                     .await?,
@@ -8418,7 +8418,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::HEALTH_CHECKS_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: HealthCheck = decode(&input.body)?;
             encode(
                 api.health_checks_patch(ctx, Request { body, raw: input })
                     .await?,
@@ -8432,7 +8432,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::HEALTH_CHECKS_UPDATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: HealthCheck = decode(&input.body)?;
             encode(
                 api.health_checks_update(ctx, Request { body, raw: input })
                     .await?,
@@ -8602,7 +8602,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::IMAGES_INSERT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: Image = decode(&input.body)?;
             encode(api.images_insert(ctx, Request { body, raw: input }).await?)
         }
         super::op::IMAGES_LIST => {
@@ -8610,7 +8610,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.images_list(ctx, Request { body, raw: input }).await?)
         }
         super::op::IMAGES_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: Image = decode(&input.body)?;
             encode(api.images_patch(ctx, Request { body, raw: input }).await?)
         }
         super::op::IMAGES_SET_IAM_POLICY => {
@@ -8621,7 +8621,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::IMAGES_SET_LABELS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GlobalSetLabelsRequest = decode(&input.body)?;
             encode(
                 api.images_set_labels(ctx, Request { body, raw: input })
                     .await?,
@@ -8820,7 +8820,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::INSTANCE_GROUP_MANAGERS_SET_INSTANCE_TEMPLATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: InstanceGroupManagersSetInstanceTemplateRequest = decode(&input.body)?;
             encode(
                 api.instance_group_managers_set_instance_template(
                     ctx,
@@ -8868,7 +8868,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::INSTANCE_GROUPS_ADD_INSTANCES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: InstanceGroupsAddInstancesRequest = decode(&input.body)?;
             encode(
                 api.instance_groups_add_instances(ctx, Request { body, raw: input })
                     .await?,
@@ -8896,7 +8896,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::INSTANCE_GROUPS_INSERT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: InstanceGroup = decode(&input.body)?;
             encode(
                 api.instance_groups_insert(ctx, Request { body, raw: input })
                     .await?,
@@ -8910,21 +8910,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::INSTANCE_GROUPS_LIST_INSTANCES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: InstanceGroupsListInstancesRequest = decode(&input.body)?;
             encode(
                 api.instance_groups_list_instances(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::INSTANCE_GROUPS_REMOVE_INSTANCES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: InstanceGroupsRemoveInstancesRequest = decode(&input.body)?;
             encode(
                 api.instance_groups_remove_instances(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::INSTANCE_GROUPS_SET_NAMED_PORTS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: InstanceGroupsSetNamedPortsRequest = decode(&input.body)?;
             encode(
                 api.instance_groups_set_named_ports(ctx, Request { body, raw: input })
                     .await?,
@@ -11091,7 +11091,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::REGION_BACKEND_SERVICES_INSERT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: BackendService = decode(&input.body)?;
             encode(
                 api.region_backend_services_insert(ctx, Request { body, raw: input })
                     .await?,
@@ -11112,7 +11112,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::REGION_BACKEND_SERVICES_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: BackendService = decode(&input.body)?;
             encode(
                 api.region_backend_services_patch(ctx, Request { body, raw: input })
                     .await?,
@@ -11140,7 +11140,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::REGION_BACKEND_SERVICES_UPDATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: BackendService = decode(&input.body)?;
             encode(
                 api.region_backend_services_update(ctx, Request { body, raw: input })
                     .await?,
@@ -11505,7 +11505,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::REGION_HEALTH_CHECKS_INSERT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: HealthCheck = decode(&input.body)?;
             encode(
                 api.region_health_checks_insert(ctx, Request { body, raw: input })
                     .await?,
@@ -11519,7 +11519,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::REGION_HEALTH_CHECKS_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: HealthCheck = decode(&input.body)?;
             encode(
                 api.region_health_checks_patch(ctx, Request { body, raw: input })
                     .await?,
@@ -11533,7 +11533,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::REGION_HEALTH_CHECKS_UPDATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: HealthCheck = decode(&input.body)?;
             encode(
                 api.region_health_checks_update(ctx, Request { body, raw: input })
                     .await?,
@@ -13254,7 +13254,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.routes_get(ctx, Request { body, raw: input }).await?)
         }
         super::op::ROUTES_INSERT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: Route = decode(&input.body)?;
             encode(api.routes_insert(ctx, Request { body, raw: input }).await?)
         }
         super::op::ROUTES_LIST => {
@@ -13451,7 +13451,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::SNAPSHOTS_INSERT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: Snapshot = decode(&input.body)?;
             encode(
                 api.snapshots_insert(ctx, Request { body, raw: input })
                     .await?,
@@ -13472,7 +13472,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::SNAPSHOTS_SET_LABELS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GlobalSetLabelsRequest = decode(&input.body)?;
             encode(
                 api.snapshots_set_labels(ctx, Request { body, raw: input })
                     .await?,
@@ -13514,7 +13514,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::SSL_CERTIFICATES_INSERT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SslCertificate = decode(&input.body)?;
             encode(
                 api.ssl_certificates_insert(ctx, Request { body, raw: input })
                     .await?,
@@ -13829,7 +13829,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::TARGET_HTTP_PROXIES_INSERT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TargetHttpProxy = decode(&input.body)?;
             encode(
                 api.target_http_proxies_insert(ctx, Request { body, raw: input })
                     .await?,
@@ -13843,14 +13843,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::TARGET_HTTP_PROXIES_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TargetHttpProxy = decode(&input.body)?;
             encode(
                 api.target_http_proxies_patch(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::TARGET_HTTP_PROXIES_SET_URL_MAP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UrlMapReference = decode(&input.body)?;
             encode(
                 api.target_http_proxies_set_url_map(ctx, Request { body, raw: input })
                     .await?,
@@ -13878,7 +13878,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::TARGET_HTTPS_PROXIES_INSERT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TargetHttpsProxy = decode(&input.body)?;
             encode(
                 api.target_https_proxies_insert(ctx, Request { body, raw: input })
                     .await?,
@@ -13892,7 +13892,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::TARGET_HTTPS_PROXIES_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TargetHttpsProxy = decode(&input.body)?;
             encode(
                 api.target_https_proxies_patch(ctx, Request { body, raw: input })
                     .await?,
@@ -13913,7 +13913,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::TARGET_HTTPS_PROXIES_SET_SSL_CERTIFICATES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TargetHttpsProxiesSetSslCertificatesRequest = decode(&input.body)?;
             encode(
                 api.target_https_proxies_set_ssl_certificates(ctx, Request { body, raw: input })
                     .await?,
@@ -13927,7 +13927,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::TARGET_HTTPS_PROXIES_SET_URL_MAP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UrlMapReference = decode(&input.body)?;
             encode(
                 api.target_https_proxies_set_url_map(ctx, Request { body, raw: input })
                     .await?,
@@ -14260,14 +14260,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.url_maps_get(ctx, Request { body, raw: input }).await?)
         }
         super::op::URL_MAPS_INSERT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UrlMap = decode(&input.body)?;
             encode(
                 api.url_maps_insert(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::URL_MAPS_INVALIDATE_CACHE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CacheInvalidationRule = decode(&input.body)?;
             encode(
                 api.url_maps_invalidate_cache(ctx, Request { body, raw: input })
                     .await?,
@@ -14278,7 +14278,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.url_maps_list(ctx, Request { body, raw: input }).await?)
         }
         super::op::URL_MAPS_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UrlMap = decode(&input.body)?;
             encode(
                 api.url_maps_patch(ctx, Request { body, raw: input })
                     .await?,
@@ -14292,7 +14292,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::URL_MAPS_UPDATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UrlMap = decode(&input.body)?;
             encode(
                 api.url_maps_update(ctx, Request { body, raw: input })
                     .await?,

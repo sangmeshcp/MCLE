@@ -4,6 +4,19 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct AWSV4Signature {
+    #[serde(rename = "accessKey", skip_serializing_if = "Option::is_none")]
+    pub access_key: Option<String>,
+    #[serde(rename = "accessKeyId", skip_serializing_if = "Option::is_none")]
+    pub access_key_id: Option<String>,
+    #[serde(rename = "accessKeyVersion", skip_serializing_if = "Option::is_none")]
+    pub access_key_version: Option<String>,
+    #[serde(rename = "originRegion", skip_serializing_if = "Option::is_none")]
+    pub origin_region: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct AcceleratorConfig {
     #[serde(rename = "acceleratorCount", skip_serializing_if = "Option::is_none")]
     pub accelerator_count: Option<i64>,
@@ -254,6 +267,707 @@ pub struct AttachedDiskInitializeParams {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct Autoscaler {
+    #[serde(rename = "autoscalingPolicy", skip_serializing_if = "Option::is_none")]
+    pub autoscaling_policy: Option<Box<AutoscalingPolicy>>,
+    #[serde(rename = "creationTimestamp", skip_serializing_if = "Option::is_none")]
+    pub creation_timestamp: Option<String>,
+    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "recommendedSize", skip_serializing_if = "Option::is_none")]
+    pub recommended_size: Option<i64>,
+    #[serde(rename = "region", skip_serializing_if = "Option::is_none")]
+    pub region: Option<String>,
+    #[serde(
+        rename = "scalingScheduleStatus",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub scaling_schedule_status: Option<std::collections::BTreeMap<String, ScalingScheduleStatus>>,
+    #[serde(rename = "selfLink", skip_serializing_if = "Option::is_none")]
+    pub self_link: Option<String>,
+    #[serde(rename = "status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+    #[serde(rename = "statusDetails", skip_serializing_if = "Option::is_none")]
+    pub status_details: Option<Vec<AutoscalerStatusDetails>>,
+    #[serde(rename = "target", skip_serializing_if = "Option::is_none")]
+    pub target: Option<String>,
+    #[serde(rename = "zone", skip_serializing_if = "Option::is_none")]
+    pub zone: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AutoscalerList {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "items", skip_serializing_if = "Option::is_none")]
+    pub items: Option<Vec<Autoscaler>>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+    #[serde(rename = "selfLink", skip_serializing_if = "Option::is_none")]
+    pub self_link: Option<String>,
+    #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
+    pub warning: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AutoscalerStatusDetails {
+    #[serde(rename = "message", skip_serializing_if = "Option::is_none")]
+    pub message: Option<String>,
+    #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AutoscalingPolicy {
+    #[serde(rename = "coolDownPeriodSec", skip_serializing_if = "Option::is_none")]
+    pub cool_down_period_sec: Option<i64>,
+    #[serde(rename = "cpuUtilization", skip_serializing_if = "Option::is_none")]
+    pub cpu_utilization: Option<Box<AutoscalingPolicyCpuUtilization>>,
+    #[serde(
+        rename = "customMetricUtilizations",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub custom_metric_utilizations: Option<Vec<AutoscalingPolicyCustomMetricUtilization>>,
+    #[serde(
+        rename = "loadBalancingUtilization",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub load_balancing_utilization: Option<Box<AutoscalingPolicyLoadBalancingUtilization>>,
+    #[serde(rename = "maxNumReplicas", skip_serializing_if = "Option::is_none")]
+    pub max_num_replicas: Option<i64>,
+    #[serde(rename = "minNumReplicas", skip_serializing_if = "Option::is_none")]
+    pub min_num_replicas: Option<i64>,
+    #[serde(rename = "mode", skip_serializing_if = "Option::is_none")]
+    pub mode: Option<String>,
+    #[serde(rename = "scaleInControl", skip_serializing_if = "Option::is_none")]
+    pub scale_in_control: Option<Box<AutoscalingPolicyScaleInControl>>,
+    #[serde(rename = "scalingSchedules", skip_serializing_if = "Option::is_none")]
+    pub scaling_schedules:
+        Option<std::collections::BTreeMap<String, AutoscalingPolicyScalingSchedule>>,
+    #[serde(
+        rename = "stabilizationPeriodSec",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub stabilization_period_sec: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AutoscalingPolicyCpuUtilization {
+    #[serde(rename = "predictiveMethod", skip_serializing_if = "Option::is_none")]
+    pub predictive_method: Option<String>,
+    #[serde(rename = "utilizationTarget", skip_serializing_if = "Option::is_none")]
+    pub utilization_target: Option<f64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AutoscalingPolicyCustomMetricUtilization {
+    #[serde(rename = "filter", skip_serializing_if = "Option::is_none")]
+    pub filter: Option<String>,
+    #[serde(rename = "metric", skip_serializing_if = "Option::is_none")]
+    pub metric: Option<String>,
+    #[serde(
+        rename = "singleInstanceAssignment",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub single_instance_assignment: Option<f64>,
+    #[serde(rename = "utilizationTarget", skip_serializing_if = "Option::is_none")]
+    pub utilization_target: Option<f64>,
+    #[serde(
+        rename = "utilizationTargetType",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub utilization_target_type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AutoscalingPolicyLoadBalancingUtilization {
+    #[serde(rename = "utilizationTarget", skip_serializing_if = "Option::is_none")]
+    pub utilization_target: Option<f64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AutoscalingPolicyScaleInControl {
+    #[serde(
+        rename = "maxScaledInReplicas",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_scaled_in_replicas: Option<Box<FixedOrPercent>>,
+    #[serde(rename = "timeWindowSec", skip_serializing_if = "Option::is_none")]
+    pub time_window_sec: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AutoscalingPolicyScalingSchedule {
+    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "disabled", skip_serializing_if = "Option::is_none")]
+    pub disabled: Option<bool>,
+    #[serde(rename = "durationSec", skip_serializing_if = "Option::is_none")]
+    pub duration_sec: Option<i64>,
+    #[serde(
+        rename = "minRequiredReplicas",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub min_required_replicas: Option<i64>,
+    #[serde(rename = "schedule", skip_serializing_if = "Option::is_none")]
+    pub schedule: Option<String>,
+    #[serde(rename = "timeZone", skip_serializing_if = "Option::is_none")]
+    pub time_zone: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Backend {
+    #[serde(rename = "balancingMode", skip_serializing_if = "Option::is_none")]
+    pub balancing_mode: Option<String>,
+    #[serde(rename = "capacityScaler", skip_serializing_if = "Option::is_none")]
+    pub capacity_scaler: Option<f64>,
+    #[serde(rename = "customMetrics", skip_serializing_if = "Option::is_none")]
+    pub custom_metrics: Option<Vec<BackendCustomMetric>>,
+    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "failover", skip_serializing_if = "Option::is_none")]
+    pub failover: Option<bool>,
+    #[serde(rename = "group", skip_serializing_if = "Option::is_none")]
+    pub group: Option<String>,
+    #[serde(rename = "maxConnections", skip_serializing_if = "Option::is_none")]
+    pub max_connections: Option<i64>,
+    #[serde(
+        rename = "maxConnectionsPerEndpoint",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_connections_per_endpoint: Option<i64>,
+    #[serde(
+        rename = "maxConnectionsPerInstance",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_connections_per_instance: Option<i64>,
+    #[serde(
+        rename = "maxInFlightRequests",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_in_flight_requests: Option<i64>,
+    #[serde(
+        rename = "maxInFlightRequestsPerEndpoint",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_in_flight_requests_per_endpoint: Option<i64>,
+    #[serde(
+        rename = "maxInFlightRequestsPerInstance",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_in_flight_requests_per_instance: Option<i64>,
+    #[serde(rename = "maxRate", skip_serializing_if = "Option::is_none")]
+    pub max_rate: Option<i64>,
+    #[serde(rename = "maxRatePerEndpoint", skip_serializing_if = "Option::is_none")]
+    pub max_rate_per_endpoint: Option<f64>,
+    #[serde(rename = "maxRatePerInstance", skip_serializing_if = "Option::is_none")]
+    pub max_rate_per_instance: Option<f64>,
+    #[serde(rename = "maxUtilization", skip_serializing_if = "Option::is_none")]
+    pub max_utilization: Option<f64>,
+    #[serde(rename = "orchestrationInfo", skip_serializing_if = "Option::is_none")]
+    pub orchestration_info: Option<Box<BackendBackendOrchestrationInfo>>,
+    #[serde(rename = "preference", skip_serializing_if = "Option::is_none")]
+    pub preference: Option<String>,
+    #[serde(rename = "trafficDuration", skip_serializing_if = "Option::is_none")]
+    pub traffic_duration: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BackendBackendOrchestrationInfo {
+    #[serde(rename = "resourceUri", skip_serializing_if = "Option::is_none")]
+    pub resource_uri: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BackendCustomMetric {
+    #[serde(rename = "dryRun", skip_serializing_if = "Option::is_none")]
+    pub dry_run: Option<bool>,
+    #[serde(rename = "maxUtilization", skip_serializing_if = "Option::is_none")]
+    pub max_utilization: Option<f64>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BackendService {
+    #[serde(
+        rename = "affinityCookieTtlSec",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub affinity_cookie_ttl_sec: Option<i64>,
+    #[serde(rename = "backends", skip_serializing_if = "Option::is_none")]
+    pub backends: Option<Vec<Backend>>,
+    #[serde(rename = "cdnPolicy", skip_serializing_if = "Option::is_none")]
+    pub cdn_policy: Option<Box<BackendServiceCdnPolicy>>,
+    #[serde(rename = "circuitBreakers", skip_serializing_if = "Option::is_none")]
+    pub circuit_breakers: Option<Box<CircuitBreakers>>,
+    #[serde(rename = "compressionMode", skip_serializing_if = "Option::is_none")]
+    pub compression_mode: Option<String>,
+    #[serde(rename = "connectionDraining", skip_serializing_if = "Option::is_none")]
+    pub connection_draining: Option<Box<ConnectionDraining>>,
+    #[serde(
+        rename = "connectionTrackingPolicy",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub connection_tracking_policy: Option<Box<BackendServiceConnectionTrackingPolicy>>,
+    #[serde(rename = "consistentHash", skip_serializing_if = "Option::is_none")]
+    pub consistent_hash: Option<Box<ConsistentHashLoadBalancerSettings>>,
+    #[serde(rename = "creationTimestamp", skip_serializing_if = "Option::is_none")]
+    pub creation_timestamp: Option<String>,
+    #[serde(rename = "customMetrics", skip_serializing_if = "Option::is_none")]
+    pub custom_metrics: Option<Vec<BackendServiceCustomMetric>>,
+    #[serde(
+        rename = "customRequestHeaders",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub custom_request_headers: Option<Vec<String>>,
+    #[serde(
+        rename = "customResponseHeaders",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub custom_response_headers: Option<Vec<String>>,
+    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "dynamicForwarding", skip_serializing_if = "Option::is_none")]
+    pub dynamic_forwarding: Option<Box<BackendServiceDynamicForwarding>>,
+    #[serde(rename = "edgeSecurityPolicy", skip_serializing_if = "Option::is_none")]
+    pub edge_security_policy: Option<String>,
+    #[serde(rename = "enableCDN", skip_serializing_if = "Option::is_none")]
+    pub enable_cdn: Option<bool>,
+    #[serde(
+        rename = "externalManagedMigrationState",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub external_managed_migration_state: Option<String>,
+    #[serde(
+        rename = "externalManagedMigrationTestingPercentage",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub external_managed_migration_testing_percentage: Option<f64>,
+    #[serde(rename = "failoverPolicy", skip_serializing_if = "Option::is_none")]
+    pub failover_policy: Option<Box<BackendServiceFailoverPolicy>>,
+    #[serde(rename = "fingerprint", skip_serializing_if = "Option::is_none")]
+    pub fingerprint: Option<String>,
+    #[serde(rename = "haPolicy", skip_serializing_if = "Option::is_none")]
+    pub ha_policy: Option<Box<BackendServiceHAPolicy>>,
+    #[serde(rename = "healthChecks", skip_serializing_if = "Option::is_none")]
+    pub health_checks: Option<Vec<String>>,
+    #[serde(rename = "iap", skip_serializing_if = "Option::is_none")]
+    pub iap: Option<Box<BackendServiceIAP>>,
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(
+        rename = "ipAddressSelectionPolicy",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ip_address_selection_policy: Option<String>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    #[serde(
+        rename = "loadBalancingScheme",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub load_balancing_scheme: Option<String>,
+    #[serde(rename = "localityLbPolicies", skip_serializing_if = "Option::is_none")]
+    pub locality_lb_policies: Option<Vec<BackendServiceLocalityLoadBalancingPolicyConfig>>,
+    #[serde(rename = "localityLbPolicy", skip_serializing_if = "Option::is_none")]
+    pub locality_lb_policy: Option<String>,
+    #[serde(rename = "logConfig", skip_serializing_if = "Option::is_none")]
+    pub log_config: Option<Box<BackendServiceLogConfig>>,
+    #[serde(rename = "maxStreamDuration", skip_serializing_if = "Option::is_none")]
+    pub max_stream_duration: Option<Box<Duration>>,
+    #[serde(rename = "metadatas", skip_serializing_if = "Option::is_none")]
+    pub metadatas: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "network", skip_serializing_if = "Option::is_none")]
+    pub network: Option<String>,
+    #[serde(
+        rename = "networkPassThroughLbTrafficPolicy",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub network_pass_through_lb_traffic_policy:
+        Option<Box<BackendServiceNetworkPassThroughLbTrafficPolicy>>,
+    #[serde(rename = "orchestrationInfo", skip_serializing_if = "Option::is_none")]
+    pub orchestration_info: Option<Box<BackendServiceOrchestrationInfo>>,
+    #[serde(rename = "outlierDetection", skip_serializing_if = "Option::is_none")]
+    pub outlier_detection: Option<Box<OutlierDetection>>,
+    #[serde(rename = "params", skip_serializing_if = "Option::is_none")]
+    pub params: Option<Box<BackendServiceParams>>,
+    #[serde(rename = "port", skip_serializing_if = "Option::is_none")]
+    pub port: Option<i64>,
+    #[serde(rename = "portName", skip_serializing_if = "Option::is_none")]
+    pub port_name: Option<String>,
+    #[serde(rename = "protocol", skip_serializing_if = "Option::is_none")]
+    pub protocol: Option<String>,
+    #[serde(rename = "region", skip_serializing_if = "Option::is_none")]
+    pub region: Option<String>,
+    #[serde(rename = "securityPolicy", skip_serializing_if = "Option::is_none")]
+    pub security_policy: Option<String>,
+    #[serde(rename = "securitySettings", skip_serializing_if = "Option::is_none")]
+    pub security_settings: Option<Box<SecuritySettings>>,
+    #[serde(rename = "selfLink", skip_serializing_if = "Option::is_none")]
+    pub self_link: Option<String>,
+    #[serde(rename = "serviceBindings", skip_serializing_if = "Option::is_none")]
+    pub service_bindings: Option<Vec<String>>,
+    #[serde(rename = "serviceLbPolicy", skip_serializing_if = "Option::is_none")]
+    pub service_lb_policy: Option<String>,
+    #[serde(rename = "sessionAffinity", skip_serializing_if = "Option::is_none")]
+    pub session_affinity: Option<String>,
+    #[serde(
+        rename = "strongSessionAffinityCookie",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub strong_session_affinity_cookie: Option<Box<BackendServiceHttpCookie>>,
+    #[serde(rename = "subsetting", skip_serializing_if = "Option::is_none")]
+    pub subsetting: Option<Box<Subsetting>>,
+    #[serde(rename = "timeoutSec", skip_serializing_if = "Option::is_none")]
+    pub timeout_sec: Option<i64>,
+    #[serde(rename = "tlsSettings", skip_serializing_if = "Option::is_none")]
+    pub tls_settings: Option<Box<BackendServiceTlsSettings>>,
+    #[serde(rename = "usedBy", skip_serializing_if = "Option::is_none")]
+    pub used_by: Option<Vec<BackendServiceUsedBy>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BackendServiceCdnPolicy {
+    #[serde(
+        rename = "bypassCacheOnRequestHeaders",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub bypass_cache_on_request_headers:
+        Option<Vec<BackendServiceCdnPolicyBypassCacheOnRequestHeader>>,
+    #[serde(rename = "cacheKeyPolicy", skip_serializing_if = "Option::is_none")]
+    pub cache_key_policy: Option<Box<CacheKeyPolicy>>,
+    #[serde(rename = "cacheMode", skip_serializing_if = "Option::is_none")]
+    pub cache_mode: Option<String>,
+    #[serde(rename = "clientTtl", skip_serializing_if = "Option::is_none")]
+    pub client_ttl: Option<i64>,
+    #[serde(rename = "defaultTtl", skip_serializing_if = "Option::is_none")]
+    pub default_ttl: Option<i64>,
+    #[serde(rename = "maxTtl", skip_serializing_if = "Option::is_none")]
+    pub max_ttl: Option<i64>,
+    #[serde(rename = "negativeCaching", skip_serializing_if = "Option::is_none")]
+    pub negative_caching: Option<bool>,
+    #[serde(
+        rename = "negativeCachingPolicy",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub negative_caching_policy: Option<Vec<BackendServiceCdnPolicyNegativeCachingPolicy>>,
+    #[serde(rename = "requestCoalescing", skip_serializing_if = "Option::is_none")]
+    pub request_coalescing: Option<bool>,
+    #[serde(rename = "serveWhileStale", skip_serializing_if = "Option::is_none")]
+    pub serve_while_stale: Option<i64>,
+    #[serde(
+        rename = "signedUrlCacheMaxAgeSec",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub signed_url_cache_max_age_sec: Option<String>,
+    #[serde(rename = "signedUrlKeyNames", skip_serializing_if = "Option::is_none")]
+    pub signed_url_key_names: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BackendServiceCdnPolicyBypassCacheOnRequestHeader {
+    #[serde(rename = "headerName", skip_serializing_if = "Option::is_none")]
+    pub header_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BackendServiceCdnPolicyNegativeCachingPolicy {
+    #[serde(rename = "code", skip_serializing_if = "Option::is_none")]
+    pub code: Option<i64>,
+    #[serde(rename = "ttl", skip_serializing_if = "Option::is_none")]
+    pub ttl: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BackendServiceConnectionTrackingPolicy {
+    #[serde(
+        rename = "connectionPersistenceOnUnhealthyBackends",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub connection_persistence_on_unhealthy_backends: Option<String>,
+    #[serde(
+        rename = "enableStrongAffinity",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_strong_affinity: Option<bool>,
+    #[serde(rename = "idleTimeoutSec", skip_serializing_if = "Option::is_none")]
+    pub idle_timeout_sec: Option<i64>,
+    #[serde(rename = "trackingMode", skip_serializing_if = "Option::is_none")]
+    pub tracking_mode: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BackendServiceCustomMetric {
+    #[serde(rename = "dryRun", skip_serializing_if = "Option::is_none")]
+    pub dry_run: Option<bool>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BackendServiceDynamicForwarding {
+    #[serde(rename = "forwardProxy", skip_serializing_if = "Option::is_none")]
+    pub forward_proxy: Option<Box<BackendServiceDynamicForwardingForwardProxy>>,
+    #[serde(rename = "ipPortSelection", skip_serializing_if = "Option::is_none")]
+    pub ip_port_selection: Option<Box<BackendServiceDynamicForwardingIpPortSelection>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BackendServiceDynamicForwardingForwardProxy {
+    #[serde(rename = "enabled", skip_serializing_if = "Option::is_none")]
+    pub enabled: Option<bool>,
+    #[serde(rename = "proxyMode", skip_serializing_if = "Option::is_none")]
+    pub proxy_mode: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BackendServiceDynamicForwardingIpPortSelection {
+    #[serde(rename = "enabled", skip_serializing_if = "Option::is_none")]
+    pub enabled: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BackendServiceFailoverPolicy {
+    #[serde(
+        rename = "disableConnectionDrainOnFailover",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub disable_connection_drain_on_failover: Option<bool>,
+    #[serde(
+        rename = "dropTrafficIfUnhealthy",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub drop_traffic_if_unhealthy: Option<bool>,
+    #[serde(rename = "failoverRatio", skip_serializing_if = "Option::is_none")]
+    pub failover_ratio: Option<f64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BackendServiceHAPolicy {
+    #[serde(rename = "fastIPMove", skip_serializing_if = "Option::is_none")]
+    pub fast_ip_move: Option<String>,
+    #[serde(rename = "leader", skip_serializing_if = "Option::is_none")]
+    pub leader: Option<Box<BackendServiceHAPolicyLeader>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BackendServiceHAPolicyLeader {
+    #[serde(rename = "backendGroup", skip_serializing_if = "Option::is_none")]
+    pub backend_group: Option<String>,
+    #[serde(rename = "networkEndpoint", skip_serializing_if = "Option::is_none")]
+    pub network_endpoint: Option<Box<BackendServiceHAPolicyLeaderNetworkEndpoint>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BackendServiceHAPolicyLeaderNetworkEndpoint {
+    #[serde(rename = "instance", skip_serializing_if = "Option::is_none")]
+    pub instance: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BackendServiceHttpCookie {
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "path", skip_serializing_if = "Option::is_none")]
+    pub path: Option<String>,
+    #[serde(rename = "ttl", skip_serializing_if = "Option::is_none")]
+    pub ttl: Option<Box<Duration>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BackendServiceIAP {
+    #[serde(rename = "enabled", skip_serializing_if = "Option::is_none")]
+    pub enabled: Option<bool>,
+    #[serde(rename = "oauth2ClientId", skip_serializing_if = "Option::is_none")]
+    pub oauth2_client_id: Option<String>,
+    #[serde(rename = "oauth2ClientSecret", skip_serializing_if = "Option::is_none")]
+    pub oauth2_client_secret: Option<String>,
+    #[serde(
+        rename = "oauth2ClientSecretSha256",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub oauth2_client_secret_sha256: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BackendServiceList {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "items", skip_serializing_if = "Option::is_none")]
+    pub items: Option<Vec<BackendService>>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+    #[serde(rename = "selfLink", skip_serializing_if = "Option::is_none")]
+    pub self_link: Option<String>,
+    #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
+    pub warning: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BackendServiceLocalityLoadBalancingPolicyConfig {
+    #[serde(rename = "customPolicy", skip_serializing_if = "Option::is_none")]
+    pub custom_policy: Option<Box<BackendServiceLocalityLoadBalancingPolicyConfigCustomPolicy>>,
+    #[serde(rename = "policy", skip_serializing_if = "Option::is_none")]
+    pub policy: Option<Box<BackendServiceLocalityLoadBalancingPolicyConfigPolicy>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BackendServiceLocalityLoadBalancingPolicyConfigCustomPolicy {
+    #[serde(rename = "data", skip_serializing_if = "Option::is_none")]
+    pub data: Option<String>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BackendServiceLocalityLoadBalancingPolicyConfigPolicy {
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BackendServiceLogConfig {
+    #[serde(rename = "enable", skip_serializing_if = "Option::is_none")]
+    pub enable: Option<bool>,
+    #[serde(
+        rename = "loggingHttpRequestHeaders",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub logging_http_request_headers: Option<Vec<BackendServiceLogConfigLoggingHttpHeader>>,
+    #[serde(
+        rename = "loggingHttpResponseHeaders",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub logging_http_response_headers: Option<Vec<BackendServiceLogConfigLoggingHttpHeader>>,
+    #[serde(rename = "optionalFields", skip_serializing_if = "Option::is_none")]
+    pub optional_fields: Option<Vec<String>>,
+    #[serde(rename = "optionalMode", skip_serializing_if = "Option::is_none")]
+    pub optional_mode: Option<String>,
+    #[serde(rename = "sampleRate", skip_serializing_if = "Option::is_none")]
+    pub sample_rate: Option<f64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BackendServiceLogConfigLoggingHttpHeader {
+    #[serde(rename = "headerName", skip_serializing_if = "Option::is_none")]
+    pub header_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BackendServiceNetworkPassThroughLbTrafficPolicy {
+    #[serde(rename = "zonalAffinity", skip_serializing_if = "Option::is_none")]
+    pub zonal_affinity: Option<Box<BackendServiceNetworkPassThroughLbTrafficPolicyZonalAffinity>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BackendServiceNetworkPassThroughLbTrafficPolicyZonalAffinity {
+    #[serde(rename = "spillover", skip_serializing_if = "Option::is_none")]
+    pub spillover: Option<String>,
+    #[serde(rename = "spilloverRatio", skip_serializing_if = "Option::is_none")]
+    pub spillover_ratio: Option<f64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BackendServiceOrchestrationInfo {
+    #[serde(rename = "resourceUri", skip_serializing_if = "Option::is_none")]
+    pub resource_uri: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BackendServiceParams {
+    #[serde(
+        rename = "resourceManagerTags",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub resource_manager_tags: Option<std::collections::BTreeMap<String, String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BackendServiceTlsSettings {
+    #[serde(
+        rename = "authenticationConfig",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub authentication_config: Option<String>,
+    #[serde(rename = "identity", skip_serializing_if = "Option::is_none")]
+    pub identity: Option<String>,
+    #[serde(rename = "sni", skip_serializing_if = "Option::is_none")]
+    pub sni: Option<String>,
+    #[serde(rename = "subjectAltNames", skip_serializing_if = "Option::is_none")]
+    pub subject_alt_names: Option<Vec<BackendServiceTlsSettingsSubjectAltName>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BackendServiceTlsSettingsSubjectAltName {
+    #[serde(rename = "dnsName", skip_serializing_if = "Option::is_none")]
+    pub dns_name: Option<String>,
+    #[serde(
+        rename = "uniformResourceIdentifier",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub uniform_resource_identifier: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BackendServiceUsedBy {
+    #[serde(rename = "reference", skip_serializing_if = "Option::is_none")]
+    pub reference: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct BfdPacket {
     #[serde(
         rename = "authenticationPresent",
@@ -380,6 +1094,140 @@ pub struct BundledLocalSsds {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct CacheInvalidationRule {
+    #[serde(rename = "backendService", skip_serializing_if = "Option::is_none")]
+    pub backend_service: Option<String>,
+    #[serde(rename = "cacheTags", skip_serializing_if = "Option::is_none")]
+    pub cache_tags: Option<Vec<String>>,
+    #[serde(rename = "contentType", skip_serializing_if = "Option::is_none")]
+    pub content_type: Option<String>,
+    #[serde(rename = "host", skip_serializing_if = "Option::is_none")]
+    pub host: Option<String>,
+    #[serde(rename = "httpStatus", skip_serializing_if = "Option::is_none")]
+    pub http_status: Option<i64>,
+    #[serde(rename = "path", skip_serializing_if = "Option::is_none")]
+    pub path: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CacheKeyPolicy {
+    #[serde(rename = "includeHost", skip_serializing_if = "Option::is_none")]
+    pub include_host: Option<bool>,
+    #[serde(rename = "includeHttpHeaders", skip_serializing_if = "Option::is_none")]
+    pub include_http_headers: Option<Vec<String>>,
+    #[serde(
+        rename = "includeNamedCookies",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub include_named_cookies: Option<Vec<String>>,
+    #[serde(rename = "includeProtocol", skip_serializing_if = "Option::is_none")]
+    pub include_protocol: Option<bool>,
+    #[serde(rename = "includeQueryString", skip_serializing_if = "Option::is_none")]
+    pub include_query_string: Option<bool>,
+    #[serde(
+        rename = "queryStringBlacklist",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub query_string_blacklist: Option<Vec<String>>,
+    #[serde(
+        rename = "queryStringWhitelist",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub query_string_whitelist: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CachePolicy {
+    #[serde(
+        rename = "cacheBypassRequestHeaderNames",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub cache_bypass_request_header_names: Option<Vec<String>>,
+    #[serde(rename = "cacheKeyPolicy", skip_serializing_if = "Option::is_none")]
+    pub cache_key_policy: Option<Box<CachePolicyCacheKeyPolicy>>,
+    #[serde(rename = "cacheMode", skip_serializing_if = "Option::is_none")]
+    pub cache_mode: Option<String>,
+    #[serde(rename = "clientTtl", skip_serializing_if = "Option::is_none")]
+    pub client_ttl: Option<Box<Duration>>,
+    #[serde(rename = "defaultTtl", skip_serializing_if = "Option::is_none")]
+    pub default_ttl: Option<Box<Duration>>,
+    #[serde(rename = "maxTtl", skip_serializing_if = "Option::is_none")]
+    pub max_ttl: Option<Box<Duration>>,
+    #[serde(rename = "negativeCaching", skip_serializing_if = "Option::is_none")]
+    pub negative_caching: Option<bool>,
+    #[serde(
+        rename = "negativeCachingPolicy",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub negative_caching_policy: Option<Vec<CachePolicyNegativeCachingPolicy>>,
+    #[serde(rename = "requestCoalescing", skip_serializing_if = "Option::is_none")]
+    pub request_coalescing: Option<bool>,
+    #[serde(rename = "serveWhileStale", skip_serializing_if = "Option::is_none")]
+    pub serve_while_stale: Option<Box<Duration>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CachePolicyCacheKeyPolicy {
+    #[serde(
+        rename = "excludedQueryParameters",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub excluded_query_parameters: Option<Vec<String>>,
+    #[serde(rename = "includeHost", skip_serializing_if = "Option::is_none")]
+    pub include_host: Option<bool>,
+    #[serde(rename = "includeProtocol", skip_serializing_if = "Option::is_none")]
+    pub include_protocol: Option<bool>,
+    #[serde(rename = "includeQueryString", skip_serializing_if = "Option::is_none")]
+    pub include_query_string: Option<bool>,
+    #[serde(
+        rename = "includedCookieNames",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub included_cookie_names: Option<Vec<String>>,
+    #[serde(
+        rename = "includedHeaderNames",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub included_header_names: Option<Vec<String>>,
+    #[serde(
+        rename = "includedQueryParameters",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub included_query_parameters: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CachePolicyNegativeCachingPolicy {
+    #[serde(rename = "code", skip_serializing_if = "Option::is_none")]
+    pub code: Option<i64>,
+    #[serde(rename = "ttl", skip_serializing_if = "Option::is_none")]
+    pub ttl: Option<Box<Duration>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CircuitBreakers {
+    #[serde(rename = "maxConnections", skip_serializing_if = "Option::is_none")]
+    pub max_connections: Option<i64>,
+    #[serde(rename = "maxPendingRequests", skip_serializing_if = "Option::is_none")]
+    pub max_pending_requests: Option<i64>,
+    #[serde(rename = "maxRequests", skip_serializing_if = "Option::is_none")]
+    pub max_requests: Option<i64>,
+    #[serde(
+        rename = "maxRequestsPerConnection",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_requests_per_connection: Option<i64>,
+    #[serde(rename = "maxRetries", skip_serializing_if = "Option::is_none")]
+    pub max_retries: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ConfidentialInstanceConfig {
     #[serde(
         rename = "confidentialInstanceType",
@@ -408,6 +1256,79 @@ pub struct ConfidentialParavisorConfig {
     pub confidential_tpm_type: Option<String>,
     #[serde(rename = "sevSnpIrqMode", skip_serializing_if = "Option::is_none")]
     pub sev_snp_irq_mode: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ConnectionDraining {
+    #[serde(rename = "drainingTimeoutSec", skip_serializing_if = "Option::is_none")]
+    pub draining_timeout_sec: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ConsistentHashLoadBalancerSettings {
+    #[serde(rename = "httpCookie", skip_serializing_if = "Option::is_none")]
+    pub http_cookie: Option<Box<ConsistentHashLoadBalancerSettingsHttpCookie>>,
+    #[serde(rename = "httpHeaderName", skip_serializing_if = "Option::is_none")]
+    pub http_header_name: Option<String>,
+    #[serde(rename = "minimumRingSize", skip_serializing_if = "Option::is_none")]
+    pub minimum_ring_size: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ConsistentHashLoadBalancerSettingsHttpCookie {
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "path", skip_serializing_if = "Option::is_none")]
+    pub path: Option<String>,
+    #[serde(rename = "ttl", skip_serializing_if = "Option::is_none")]
+    pub ttl: Option<Box<Duration>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CorsPolicy {
+    #[serde(rename = "allowCredentials", skip_serializing_if = "Option::is_none")]
+    pub allow_credentials: Option<bool>,
+    #[serde(rename = "allowHeaders", skip_serializing_if = "Option::is_none")]
+    pub allow_headers: Option<Vec<String>>,
+    #[serde(rename = "allowMethods", skip_serializing_if = "Option::is_none")]
+    pub allow_methods: Option<Vec<String>>,
+    #[serde(rename = "allowOriginRegexes", skip_serializing_if = "Option::is_none")]
+    pub allow_origin_regexes: Option<Vec<String>>,
+    #[serde(rename = "allowOrigins", skip_serializing_if = "Option::is_none")]
+    pub allow_origins: Option<Vec<String>>,
+    #[serde(rename = "disabled", skip_serializing_if = "Option::is_none")]
+    pub disabled: Option<bool>,
+    #[serde(rename = "exposeHeaders", skip_serializing_if = "Option::is_none")]
+    pub expose_headers: Option<Vec<String>>,
+    #[serde(rename = "maxAge", skip_serializing_if = "Option::is_none")]
+    pub max_age: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CustomErrorResponsePolicy {
+    #[serde(rename = "errorResponseRules", skip_serializing_if = "Option::is_none")]
+    pub error_response_rules: Option<Vec<CustomErrorResponsePolicyCustomErrorResponseRule>>,
+    #[serde(rename = "errorService", skip_serializing_if = "Option::is_none")]
+    pub error_service: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CustomErrorResponsePolicyCustomErrorResponseRule {
+    #[serde(rename = "matchResponseCodes", skip_serializing_if = "Option::is_none")]
+    pub match_response_codes: Option<Vec<String>>,
+    #[serde(
+        rename = "overrideResponseCode",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub override_response_code: Option<i64>,
+    #[serde(rename = "path", skip_serializing_if = "Option::is_none")]
+    pub path: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -757,6 +1678,13 @@ pub struct Duration {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DynamicCompressionPolicy {
+    #[serde(rename = "compressionMode", skip_serializing_if = "Option::is_none")]
+    pub compression_mode: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct FileContentBuffer {
     #[serde(rename = "content", skip_serializing_if = "Option::is_none")]
     pub content: Option<String>,
@@ -864,6 +1792,186 @@ pub struct FixedOrPercent {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ForwardingRule {
+    #[serde(rename = "IPAddress", skip_serializing_if = "Option::is_none")]
+    pub ip_address: Option<String>,
+    #[serde(rename = "IPAddresses", skip_serializing_if = "Option::is_none")]
+    pub ip_addresses: Option<Vec<String>>,
+    #[serde(rename = "IPProtocol", skip_serializing_if = "Option::is_none")]
+    pub ip_protocol: Option<String>,
+    #[serde(rename = "allPorts", skip_serializing_if = "Option::is_none")]
+    pub all_ports: Option<bool>,
+    #[serde(rename = "allowGlobalAccess", skip_serializing_if = "Option::is_none")]
+    pub allow_global_access: Option<bool>,
+    #[serde(
+        rename = "allowPscGlobalAccess",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub allow_psc_global_access: Option<bool>,
+    #[serde(rename = "attachedExtensions", skip_serializing_if = "Option::is_none")]
+    pub attached_extensions: Option<Vec<ForwardingRuleAttachedExtension>>,
+    #[serde(rename = "availabilityGroup", skip_serializing_if = "Option::is_none")]
+    pub availability_group: Option<String>,
+    #[serde(rename = "backendService", skip_serializing_if = "Option::is_none")]
+    pub backend_service: Option<String>,
+    #[serde(rename = "baseForwardingRule", skip_serializing_if = "Option::is_none")]
+    pub base_forwarding_rule: Option<String>,
+    #[serde(
+        rename = "childForwardingRules",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub child_forwarding_rules: Option<Vec<String>>,
+    #[serde(rename = "creationTimestamp", skip_serializing_if = "Option::is_none")]
+    pub creation_timestamp: Option<String>,
+    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(
+        rename = "externalManagedBackendBucketMigrationState",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub external_managed_backend_bucket_migration_state: Option<String>,
+    #[serde(
+        rename = "externalManagedBackendBucketMigrationTestingPercentage",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub external_managed_backend_bucket_migration_testing_percentage: Option<f64>,
+    #[serde(rename = "fingerprint", skip_serializing_if = "Option::is_none")]
+    pub fingerprint: Option<String>,
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "ipCollection", skip_serializing_if = "Option::is_none")]
+    pub ip_collection: Option<String>,
+    #[serde(rename = "ipVersion", skip_serializing_if = "Option::is_none")]
+    pub ip_version: Option<String>,
+    #[serde(
+        rename = "isMirroringCollector",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_mirroring_collector: Option<bool>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    #[serde(rename = "labelFingerprint", skip_serializing_if = "Option::is_none")]
+    pub label_fingerprint: Option<String>,
+    #[serde(rename = "labels", skip_serializing_if = "Option::is_none")]
+    pub labels: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(
+        rename = "loadBalancingScheme",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub load_balancing_scheme: Option<String>,
+    #[serde(rename = "metadataFilters", skip_serializing_if = "Option::is_none")]
+    pub metadata_filters: Option<Vec<MetadataFilter>>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "network", skip_serializing_if = "Option::is_none")]
+    pub network: Option<String>,
+    #[serde(rename = "networkTier", skip_serializing_if = "Option::is_none")]
+    pub network_tier: Option<String>,
+    #[serde(rename = "noAutomateDnsZone", skip_serializing_if = "Option::is_none")]
+    pub no_automate_dns_zone: Option<bool>,
+    #[serde(
+        rename = "parentForwardingRule",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub parent_forwarding_rule: Option<String>,
+    #[serde(rename = "portRange", skip_serializing_if = "Option::is_none")]
+    pub port_range: Option<String>,
+    #[serde(rename = "ports", skip_serializing_if = "Option::is_none")]
+    pub ports: Option<Vec<String>>,
+    #[serde(rename = "pscConnectionId", skip_serializing_if = "Option::is_none")]
+    pub psc_connection_id: Option<String>,
+    #[serde(
+        rename = "pscConnectionStatus",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub psc_connection_status: Option<String>,
+    #[serde(rename = "region", skip_serializing_if = "Option::is_none")]
+    pub region: Option<String>,
+    #[serde(rename = "selfLink", skip_serializing_if = "Option::is_none")]
+    pub self_link: Option<String>,
+    #[serde(rename = "selfLinkWithId", skip_serializing_if = "Option::is_none")]
+    pub self_link_with_id: Option<String>,
+    #[serde(
+        rename = "serviceDirectoryRegistrations",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub service_directory_registrations: Option<Vec<ForwardingRuleServiceDirectoryRegistration>>,
+    #[serde(rename = "serviceLabel", skip_serializing_if = "Option::is_none")]
+    pub service_label: Option<String>,
+    #[serde(rename = "serviceName", skip_serializing_if = "Option::is_none")]
+    pub service_name: Option<String>,
+    #[serde(rename = "sourceIpRanges", skip_serializing_if = "Option::is_none")]
+    pub source_ip_ranges: Option<Vec<String>>,
+    #[serde(rename = "subnetwork", skip_serializing_if = "Option::is_none")]
+    pub subnetwork: Option<String>,
+    #[serde(rename = "target", skip_serializing_if = "Option::is_none")]
+    pub target: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ForwardingRuleAttachedExtension {
+    #[serde(rename = "reference", skip_serializing_if = "Option::is_none")]
+    pub reference: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ForwardingRuleList {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "items", skip_serializing_if = "Option::is_none")]
+    pub items: Option<Vec<ForwardingRule>>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+    #[serde(rename = "selfLink", skip_serializing_if = "Option::is_none")]
+    pub self_link: Option<String>,
+    #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
+    pub warning: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ForwardingRuleServiceDirectoryRegistration {
+    #[serde(rename = "namespace", skip_serializing_if = "Option::is_none")]
+    pub namespace: Option<String>,
+    #[serde(rename = "service", skip_serializing_if = "Option::is_none")]
+    pub service: Option<String>,
+    #[serde(
+        rename = "serviceDirectoryRegion",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub service_directory_region: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GRPCHealthCheck {
+    #[serde(rename = "grpcServiceName", skip_serializing_if = "Option::is_none")]
+    pub grpc_service_name: Option<String>,
+    #[serde(rename = "port", skip_serializing_if = "Option::is_none")]
+    pub port: Option<i64>,
+    #[serde(rename = "portName", skip_serializing_if = "Option::is_none")]
+    pub port_name: Option<String>,
+    #[serde(rename = "portSpecification", skip_serializing_if = "Option::is_none")]
+    pub port_specification: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GRPCTLSHealthCheck {
+    #[serde(rename = "grpcServiceName", skip_serializing_if = "Option::is_none")]
+    pub grpc_service_name: Option<String>,
+    #[serde(rename = "port", skip_serializing_if = "Option::is_none")]
+    pub port: Option<i64>,
+    #[serde(rename = "portSpecification", skip_serializing_if = "Option::is_none")]
+    pub port_specification: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct GetHealthOperationMetadata {
     #[serde(rename = "healthInfo", skip_serializing_if = "Option::is_none")]
     pub health_info: Option<Box<GetHealthOperationMetadataHealthInfo>>,
@@ -923,6 +2031,363 @@ pub struct GlobalSetLabelsRequest {
 pub struct GuestOsFeature {
     #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
     pub r#type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct HTTP2HealthCheck {
+    #[serde(rename = "host", skip_serializing_if = "Option::is_none")]
+    pub host: Option<String>,
+    #[serde(rename = "port", skip_serializing_if = "Option::is_none")]
+    pub port: Option<i64>,
+    #[serde(rename = "portName", skip_serializing_if = "Option::is_none")]
+    pub port_name: Option<String>,
+    #[serde(rename = "portSpecification", skip_serializing_if = "Option::is_none")]
+    pub port_specification: Option<String>,
+    #[serde(rename = "proxyHeader", skip_serializing_if = "Option::is_none")]
+    pub proxy_header: Option<String>,
+    #[serde(rename = "requestPath", skip_serializing_if = "Option::is_none")]
+    pub request_path: Option<String>,
+    #[serde(rename = "response", skip_serializing_if = "Option::is_none")]
+    pub response: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct HTTPHealthCheck {
+    #[serde(rename = "host", skip_serializing_if = "Option::is_none")]
+    pub host: Option<String>,
+    #[serde(rename = "port", skip_serializing_if = "Option::is_none")]
+    pub port: Option<i64>,
+    #[serde(rename = "portName", skip_serializing_if = "Option::is_none")]
+    pub port_name: Option<String>,
+    #[serde(rename = "portSpecification", skip_serializing_if = "Option::is_none")]
+    pub port_specification: Option<String>,
+    #[serde(rename = "proxyHeader", skip_serializing_if = "Option::is_none")]
+    pub proxy_header: Option<String>,
+    #[serde(rename = "requestPath", skip_serializing_if = "Option::is_none")]
+    pub request_path: Option<String>,
+    #[serde(rename = "response", skip_serializing_if = "Option::is_none")]
+    pub response: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct HTTPSHealthCheck {
+    #[serde(rename = "host", skip_serializing_if = "Option::is_none")]
+    pub host: Option<String>,
+    #[serde(rename = "port", skip_serializing_if = "Option::is_none")]
+    pub port: Option<i64>,
+    #[serde(rename = "portName", skip_serializing_if = "Option::is_none")]
+    pub port_name: Option<String>,
+    #[serde(rename = "portSpecification", skip_serializing_if = "Option::is_none")]
+    pub port_specification: Option<String>,
+    #[serde(rename = "proxyHeader", skip_serializing_if = "Option::is_none")]
+    pub proxy_header: Option<String>,
+    #[serde(rename = "requestPath", skip_serializing_if = "Option::is_none")]
+    pub request_path: Option<String>,
+    #[serde(rename = "response", skip_serializing_if = "Option::is_none")]
+    pub response: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct HealthCheck {
+    #[serde(rename = "checkIntervalSec", skip_serializing_if = "Option::is_none")]
+    pub check_interval_sec: Option<i64>,
+    #[serde(rename = "creationTimestamp", skip_serializing_if = "Option::is_none")]
+    pub creation_timestamp: Option<String>,
+    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "grpcHealthCheck", skip_serializing_if = "Option::is_none")]
+    pub grpc_health_check: Option<Box<GRPCHealthCheck>>,
+    #[serde(rename = "grpcTlsHealthCheck", skip_serializing_if = "Option::is_none")]
+    pub grpc_tls_health_check: Option<Box<GRPCTLSHealthCheck>>,
+    #[serde(rename = "healthyThreshold", skip_serializing_if = "Option::is_none")]
+    pub healthy_threshold: Option<i64>,
+    #[serde(rename = "http2HealthCheck", skip_serializing_if = "Option::is_none")]
+    pub http2_health_check: Option<Box<HTTP2HealthCheck>>,
+    #[serde(rename = "httpHealthCheck", skip_serializing_if = "Option::is_none")]
+    pub http_health_check: Option<Box<HTTPHealthCheck>>,
+    #[serde(rename = "httpsHealthCheck", skip_serializing_if = "Option::is_none")]
+    pub https_health_check: Option<Box<HTTPSHealthCheck>>,
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    #[serde(rename = "logConfig", skip_serializing_if = "Option::is_none")]
+    pub log_config: Option<Box<HealthCheckLogConfig>>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "region", skip_serializing_if = "Option::is_none")]
+    pub region: Option<String>,
+    #[serde(rename = "selfLink", skip_serializing_if = "Option::is_none")]
+    pub self_link: Option<String>,
+    #[serde(rename = "sourceRegions", skip_serializing_if = "Option::is_none")]
+    pub source_regions: Option<Vec<String>>,
+    #[serde(rename = "sslHealthCheck", skip_serializing_if = "Option::is_none")]
+    pub ssl_health_check: Option<Box<SSLHealthCheck>>,
+    #[serde(rename = "tcpHealthCheck", skip_serializing_if = "Option::is_none")]
+    pub tcp_health_check: Option<Box<TCPHealthCheck>>,
+    #[serde(rename = "timeoutSec", skip_serializing_if = "Option::is_none")]
+    pub timeout_sec: Option<i64>,
+    #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<String>,
+    #[serde(rename = "unhealthyThreshold", skip_serializing_if = "Option::is_none")]
+    pub unhealthy_threshold: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct HealthCheckList {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "items", skip_serializing_if = "Option::is_none")]
+    pub items: Option<Vec<HealthCheck>>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+    #[serde(rename = "selfLink", skip_serializing_if = "Option::is_none")]
+    pub self_link: Option<String>,
+    #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
+    pub warning: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct HealthCheckLogConfig {
+    #[serde(rename = "enable", skip_serializing_if = "Option::is_none")]
+    pub enable: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct HostRule {
+    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "hosts", skip_serializing_if = "Option::is_none")]
+    pub hosts: Option<Vec<String>>,
+    #[serde(rename = "pathMatcher", skip_serializing_if = "Option::is_none")]
+    pub path_matcher: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct HttpFaultAbort {
+    #[serde(rename = "httpStatus", skip_serializing_if = "Option::is_none")]
+    pub http_status: Option<i64>,
+    #[serde(rename = "percentage", skip_serializing_if = "Option::is_none")]
+    pub percentage: Option<f64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct HttpFaultDelay {
+    #[serde(rename = "fixedDelay", skip_serializing_if = "Option::is_none")]
+    pub fixed_delay: Option<Box<Duration>>,
+    #[serde(rename = "percentage", skip_serializing_if = "Option::is_none")]
+    pub percentage: Option<f64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct HttpFaultInjection {
+    #[serde(rename = "abort", skip_serializing_if = "Option::is_none")]
+    pub abort: Option<Box<HttpFaultAbort>>,
+    #[serde(rename = "delay", skip_serializing_if = "Option::is_none")]
+    pub delay: Option<Box<HttpFaultDelay>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct HttpHeaderAction {
+    #[serde(
+        rename = "requestHeadersToAdd",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub request_headers_to_add: Option<Vec<HttpHeaderOption>>,
+    #[serde(
+        rename = "requestHeadersToRemove",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub request_headers_to_remove: Option<Vec<String>>,
+    #[serde(
+        rename = "responseHeadersToAdd",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub response_headers_to_add: Option<Vec<HttpHeaderOption>>,
+    #[serde(
+        rename = "responseHeadersToRemove",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub response_headers_to_remove: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct HttpHeaderMatch {
+    #[serde(rename = "exactMatch", skip_serializing_if = "Option::is_none")]
+    pub exact_match: Option<String>,
+    #[serde(rename = "headerName", skip_serializing_if = "Option::is_none")]
+    pub header_name: Option<String>,
+    #[serde(rename = "invertMatch", skip_serializing_if = "Option::is_none")]
+    pub invert_match: Option<bool>,
+    #[serde(rename = "prefixMatch", skip_serializing_if = "Option::is_none")]
+    pub prefix_match: Option<String>,
+    #[serde(rename = "presentMatch", skip_serializing_if = "Option::is_none")]
+    pub present_match: Option<bool>,
+    #[serde(rename = "rangeMatch", skip_serializing_if = "Option::is_none")]
+    pub range_match: Option<Box<Int64RangeMatch>>,
+    #[serde(rename = "regexMatch", skip_serializing_if = "Option::is_none")]
+    pub regex_match: Option<String>,
+    #[serde(rename = "suffixMatch", skip_serializing_if = "Option::is_none")]
+    pub suffix_match: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct HttpHeaderOption {
+    #[serde(rename = "headerName", skip_serializing_if = "Option::is_none")]
+    pub header_name: Option<String>,
+    #[serde(rename = "headerValue", skip_serializing_if = "Option::is_none")]
+    pub header_value: Option<String>,
+    #[serde(rename = "replace", skip_serializing_if = "Option::is_none")]
+    pub replace: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct HttpQueryParameterMatch {
+    #[serde(rename = "exactMatch", skip_serializing_if = "Option::is_none")]
+    pub exact_match: Option<String>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "presentMatch", skip_serializing_if = "Option::is_none")]
+    pub present_match: Option<bool>,
+    #[serde(rename = "regexMatch", skip_serializing_if = "Option::is_none")]
+    pub regex_match: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct HttpRedirectAction {
+    #[serde(rename = "hostRedirect", skip_serializing_if = "Option::is_none")]
+    pub host_redirect: Option<String>,
+    #[serde(rename = "httpsRedirect", skip_serializing_if = "Option::is_none")]
+    pub https_redirect: Option<bool>,
+    #[serde(rename = "pathRedirect", skip_serializing_if = "Option::is_none")]
+    pub path_redirect: Option<String>,
+    #[serde(rename = "prefixRedirect", skip_serializing_if = "Option::is_none")]
+    pub prefix_redirect: Option<String>,
+    #[serde(
+        rename = "redirectResponseCode",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub redirect_response_code: Option<String>,
+    #[serde(rename = "stripQuery", skip_serializing_if = "Option::is_none")]
+    pub strip_query: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct HttpRetryPolicy {
+    #[serde(rename = "numRetries", skip_serializing_if = "Option::is_none")]
+    pub num_retries: Option<i64>,
+    #[serde(rename = "perTryTimeout", skip_serializing_if = "Option::is_none")]
+    pub per_try_timeout: Option<Box<Duration>>,
+    #[serde(rename = "retryConditions", skip_serializing_if = "Option::is_none")]
+    pub retry_conditions: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct HttpRouteAction {
+    #[serde(rename = "cachePolicy", skip_serializing_if = "Option::is_none")]
+    pub cache_policy: Option<Box<CachePolicy>>,
+    #[serde(rename = "corsPolicy", skip_serializing_if = "Option::is_none")]
+    pub cors_policy: Option<Box<CorsPolicy>>,
+    #[serde(
+        rename = "dynamicCompressionPolicy",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub dynamic_compression_policy: Option<Box<DynamicCompressionPolicy>>,
+    #[serde(
+        rename = "faultInjectionPolicy",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub fault_injection_policy: Option<Box<HttpFaultInjection>>,
+    #[serde(
+        rename = "imageOptimizationPolicy",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub image_optimization_policy: Option<Box<ImageOptimizationPolicy>>,
+    #[serde(rename = "maxStreamDuration", skip_serializing_if = "Option::is_none")]
+    pub max_stream_duration: Option<Box<Duration>>,
+    #[serde(
+        rename = "requestMirrorPolicy",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub request_mirror_policy: Option<Box<RequestMirrorPolicy>>,
+    #[serde(rename = "retryPolicy", skip_serializing_if = "Option::is_none")]
+    pub retry_policy: Option<Box<HttpRetryPolicy>>,
+    #[serde(rename = "timeout", skip_serializing_if = "Option::is_none")]
+    pub timeout: Option<Box<Duration>>,
+    #[serde(rename = "urlRewrite", skip_serializing_if = "Option::is_none")]
+    pub url_rewrite: Option<Box<UrlRewrite>>,
+    #[serde(
+        rename = "weightedBackendServices",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub weighted_backend_services: Option<Vec<WeightedBackendService>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct HttpRouteRule {
+    #[serde(
+        rename = "customErrorResponsePolicy",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub custom_error_response_policy: Option<Box<CustomErrorResponsePolicy>>,
+    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "headerAction", skip_serializing_if = "Option::is_none")]
+    pub header_action: Option<Box<HttpHeaderAction>>,
+    #[serde(rename = "matchRules", skip_serializing_if = "Option::is_none")]
+    pub match_rules: Option<Vec<HttpRouteRuleMatch>>,
+    #[serde(rename = "priority", skip_serializing_if = "Option::is_none")]
+    pub priority: Option<i64>,
+    #[serde(rename = "routeAction", skip_serializing_if = "Option::is_none")]
+    pub route_action: Option<Box<HttpRouteAction>>,
+    #[serde(rename = "service", skip_serializing_if = "Option::is_none")]
+    pub service: Option<String>,
+    #[serde(rename = "urlRedirect", skip_serializing_if = "Option::is_none")]
+    pub url_redirect: Option<Box<HttpRedirectAction>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct HttpRouteRuleMatch {
+    #[serde(rename = "fullPathMatch", skip_serializing_if = "Option::is_none")]
+    pub full_path_match: Option<String>,
+    #[serde(rename = "headerMatches", skip_serializing_if = "Option::is_none")]
+    pub header_matches: Option<Vec<HttpHeaderMatch>>,
+    #[serde(rename = "ignoreCase", skip_serializing_if = "Option::is_none")]
+    pub ignore_case: Option<bool>,
+    #[serde(rename = "metadataFilters", skip_serializing_if = "Option::is_none")]
+    pub metadata_filters: Option<Vec<MetadataFilter>>,
+    #[serde(rename = "pathTemplateMatch", skip_serializing_if = "Option::is_none")]
+    pub path_template_match: Option<String>,
+    #[serde(rename = "prefixMatch", skip_serializing_if = "Option::is_none")]
+    pub prefix_match: Option<String>,
+    #[serde(
+        rename = "queryParameterMatches",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub query_parameter_matches: Option<Vec<HttpQueryParameterMatch>>,
+    #[serde(rename = "regexMatch", skip_serializing_if = "Option::is_none")]
+    pub regex_match: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1013,6 +2478,33 @@ pub struct Image {
     pub status: Option<String>,
     #[serde(rename = "storageLocations", skip_serializing_if = "Option::is_none")]
     pub storage_locations: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ImageList {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "items", skip_serializing_if = "Option::is_none")]
+    pub items: Option<Vec<Image>>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+    #[serde(rename = "selfLink", skip_serializing_if = "Option::is_none")]
+    pub self_link: Option<String>,
+    #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
+    pub warning: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ImageOptimizationPolicy {
+    #[serde(
+        rename = "queryParameterInterpretation",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub query_parameter_interpretation: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1176,6 +2668,54 @@ pub struct Instance {
     pub workload_identity_config: Option<Box<WorkloadIdentityConfig>>,
     #[serde(rename = "zone", skip_serializing_if = "Option::is_none")]
     pub zone: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceGroup {
+    #[serde(rename = "creationTimestamp", skip_serializing_if = "Option::is_none")]
+    pub creation_timestamp: Option<String>,
+    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "fingerprint", skip_serializing_if = "Option::is_none")]
+    pub fingerprint: Option<String>,
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "namedPorts", skip_serializing_if = "Option::is_none")]
+    pub named_ports: Option<Vec<NamedPort>>,
+    #[serde(rename = "network", skip_serializing_if = "Option::is_none")]
+    pub network: Option<String>,
+    #[serde(rename = "region", skip_serializing_if = "Option::is_none")]
+    pub region: Option<String>,
+    #[serde(rename = "selfLink", skip_serializing_if = "Option::is_none")]
+    pub self_link: Option<String>,
+    #[serde(rename = "size", skip_serializing_if = "Option::is_none")]
+    pub size: Option<i64>,
+    #[serde(rename = "subnetwork", skip_serializing_if = "Option::is_none")]
+    pub subnetwork: Option<String>,
+    #[serde(rename = "zone", skip_serializing_if = "Option::is_none")]
+    pub zone: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceGroupList {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "items", skip_serializing_if = "Option::is_none")]
+    pub items: Option<Vec<InstanceGroup>>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+    #[serde(rename = "selfLink", skip_serializing_if = "Option::is_none")]
+    pub self_link: Option<String>,
+    #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
+    pub warning: Option<serde_json::Value>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1582,6 +3122,60 @@ pub struct InstanceGroupManagerVersion {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct InstanceGroupManagersSetInstanceTemplateRequest {
+    #[serde(rename = "instanceTemplate", skip_serializing_if = "Option::is_none")]
+    pub instance_template: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceGroupsAddInstancesRequest {
+    #[serde(rename = "instances", skip_serializing_if = "Option::is_none")]
+    pub instances: Option<Vec<InstanceReference>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceGroupsListInstances {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "items", skip_serializing_if = "Option::is_none")]
+    pub items: Option<Vec<InstanceWithNamedPorts>>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+    #[serde(rename = "selfLink", skip_serializing_if = "Option::is_none")]
+    pub self_link: Option<String>,
+    #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
+    pub warning: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceGroupsListInstancesRequest {
+    #[serde(rename = "instanceState", skip_serializing_if = "Option::is_none")]
+    pub instance_state: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceGroupsRemoveInstancesRequest {
+    #[serde(rename = "instances", skip_serializing_if = "Option::is_none")]
+    pub instances: Option<Vec<InstanceReference>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceGroupsSetNamedPortsRequest {
+    #[serde(rename = "fingerprint", skip_serializing_if = "Option::is_none")]
+    pub fingerprint: Option<String>,
+    #[serde(rename = "namedPorts", skip_serializing_if = "Option::is_none")]
+    pub named_ports: Option<Vec<NamedPort>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct InstanceList {
     #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
@@ -1706,6 +3300,13 @@ pub struct InstancePropertiesPatch {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct InstanceReference {
+    #[serde(rename = "instance", skip_serializing_if = "Option::is_none")]
+    pub instance: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct InstanceTemplate {
     #[serde(rename = "creationTimestamp", skip_serializing_if = "Option::is_none")]
     pub creation_timestamp: Option<String>,
@@ -1751,6 +3352,17 @@ pub struct InstanceTemplateList {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct InstanceWithNamedPorts {
+    #[serde(rename = "instance", skip_serializing_if = "Option::is_none")]
+    pub instance: Option<String>,
+    #[serde(rename = "namedPorts", skip_serializing_if = "Option::is_none")]
+    pub named_ports: Option<Vec<NamedPort>>,
+    #[serde(rename = "status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct InstancesBulkInsertOperationMetadata {
     #[serde(rename = "perLocationStatus", skip_serializing_if = "Option::is_none")]
     pub per_location_status: Option<std::collections::BTreeMap<String, BulkInsertOperationStatus>>,
@@ -1770,6 +3382,15 @@ pub struct InstancesSetLabelsRequest {
 pub struct InstancesSetMachineTypeRequest {
     #[serde(rename = "machineType", skip_serializing_if = "Option::is_none")]
     pub machine_type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Int64RangeMatch {
+    #[serde(rename = "rangeEnd", skip_serializing_if = "Option::is_none")]
+    pub range_end: Option<String>,
+    #[serde(rename = "rangeStart", skip_serializing_if = "Option::is_none")]
+    pub range_start: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1826,6 +3447,27 @@ pub struct Metadata {
     pub items: Option<Vec<serde_json::Value>>,
     #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
     pub kind: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MetadataFilter {
+    #[serde(rename = "filterLabels", skip_serializing_if = "Option::is_none")]
+    pub filter_labels: Option<Vec<MetadataFilterLabelMatch>>,
+    #[serde(
+        rename = "filterMatchCriteria",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub filter_match_criteria: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MetadataFilterLabelMatch {
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "value", skip_serializing_if = "Option::is_none")]
+    pub value: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -2182,6 +3824,54 @@ pub struct Operation {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct OutlierDetection {
+    #[serde(rename = "baseEjectionTime", skip_serializing_if = "Option::is_none")]
+    pub base_ejection_time: Option<Box<Duration>>,
+    #[serde(rename = "consecutiveErrors", skip_serializing_if = "Option::is_none")]
+    pub consecutive_errors: Option<i64>,
+    #[serde(
+        rename = "consecutiveGatewayFailure",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub consecutive_gateway_failure: Option<i64>,
+    #[serde(
+        rename = "enforcingConsecutiveErrors",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enforcing_consecutive_errors: Option<i64>,
+    #[serde(
+        rename = "enforcingConsecutiveGatewayFailure",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enforcing_consecutive_gateway_failure: Option<i64>,
+    #[serde(
+        rename = "enforcingSuccessRate",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enforcing_success_rate: Option<i64>,
+    #[serde(rename = "interval", skip_serializing_if = "Option::is_none")]
+    pub interval: Option<Box<Duration>>,
+    #[serde(rename = "maxEjectionPercent", skip_serializing_if = "Option::is_none")]
+    pub max_ejection_percent: Option<i64>,
+    #[serde(
+        rename = "successRateMinimumHosts",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub success_rate_minimum_hosts: Option<i64>,
+    #[serde(
+        rename = "successRateRequestVolume",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub success_rate_request_volume: Option<i64>,
+    #[serde(
+        rename = "successRateStdevFactor",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub success_rate_stdev_factor: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct PacketIntervals {
     #[serde(rename = "avgMs", skip_serializing_if = "Option::is_none")]
     pub avg_ms: Option<String>,
@@ -2195,6 +3885,50 @@ pub struct PacketIntervals {
     pub num_intervals: Option<String>,
     #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
     pub r#type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PathMatcher {
+    #[serde(
+        rename = "defaultCustomErrorResponsePolicy",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub default_custom_error_response_policy: Option<Box<CustomErrorResponsePolicy>>,
+    #[serde(rename = "defaultRouteAction", skip_serializing_if = "Option::is_none")]
+    pub default_route_action: Option<Box<HttpRouteAction>>,
+    #[serde(rename = "defaultService", skip_serializing_if = "Option::is_none")]
+    pub default_service: Option<String>,
+    #[serde(rename = "defaultUrlRedirect", skip_serializing_if = "Option::is_none")]
+    pub default_url_redirect: Option<Box<HttpRedirectAction>>,
+    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "headerAction", skip_serializing_if = "Option::is_none")]
+    pub header_action: Option<Box<HttpHeaderAction>>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "pathRules", skip_serializing_if = "Option::is_none")]
+    pub path_rules: Option<Vec<PathRule>>,
+    #[serde(rename = "routeRules", skip_serializing_if = "Option::is_none")]
+    pub route_rules: Option<Vec<HttpRouteRule>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PathRule {
+    #[serde(
+        rename = "customErrorResponsePolicy",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub custom_error_response_policy: Option<Box<CustomErrorResponsePolicy>>,
+    #[serde(rename = "paths", skip_serializing_if = "Option::is_none")]
+    pub paths: Option<Vec<String>>,
+    #[serde(rename = "routeAction", skip_serializing_if = "Option::is_none")]
+    pub route_action: Option<Box<HttpRouteAction>>,
+    #[serde(rename = "service", skip_serializing_if = "Option::is_none")]
+    pub service: Option<String>,
+    #[serde(rename = "urlRedirect", skip_serializing_if = "Option::is_none")]
+    pub url_redirect: Option<Box<HttpRedirectAction>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -2271,6 +4005,15 @@ pub struct Quota {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct RegexRewrite {
+    #[serde(rename = "pathPattern", skip_serializing_if = "Option::is_none")]
+    pub path_pattern: Option<String>,
+    #[serde(rename = "pathSubstitution", skip_serializing_if = "Option::is_none")]
+    pub path_substitution: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Region {
     #[serde(rename = "creationTimestamp", skip_serializing_if = "Option::is_none")]
     pub creation_timestamp: Option<String>,
@@ -2305,6 +4048,15 @@ pub struct RegionSetLabelsRequest {
     pub label_fingerprint: Option<String>,
     #[serde(rename = "labels", skip_serializing_if = "Option::is_none")]
     pub labels: Option<std::collections::BTreeMap<String, String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RequestMirrorPolicy {
+    #[serde(rename = "backendService", skip_serializing_if = "Option::is_none")]
+    pub backend_service: Option<String>,
+    #[serde(rename = "mirrorPercent", skip_serializing_if = "Option::is_none")]
+    pub mirror_percent: Option<f64>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -2554,6 +4306,23 @@ pub struct RouteAsPath {
     pub as_lists: Option<Vec<i64>>,
     #[serde(rename = "pathSegmentType", skip_serializing_if = "Option::is_none")]
     pub path_segment_type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RouteList {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "items", skip_serializing_if = "Option::is_none")]
+    pub items: Option<Vec<Route>>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+    #[serde(rename = "selfLink", skip_serializing_if = "Option::is_none")]
+    pub self_link: Option<String>,
+    #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
+    pub warning: Option<serde_json::Value>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -3089,6 +4858,34 @@ pub struct RouterStatusResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct SSLHealthCheck {
+    #[serde(rename = "port", skip_serializing_if = "Option::is_none")]
+    pub port: Option<i64>,
+    #[serde(rename = "portName", skip_serializing_if = "Option::is_none")]
+    pub port_name: Option<String>,
+    #[serde(rename = "portSpecification", skip_serializing_if = "Option::is_none")]
+    pub port_specification: Option<String>,
+    #[serde(rename = "proxyHeader", skip_serializing_if = "Option::is_none")]
+    pub proxy_header: Option<String>,
+    #[serde(rename = "request", skip_serializing_if = "Option::is_none")]
+    pub request: Option<String>,
+    #[serde(rename = "response", skip_serializing_if = "Option::is_none")]
+    pub response: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ScalingScheduleStatus {
+    #[serde(rename = "lastStartTime", skip_serializing_if = "Option::is_none")]
+    pub last_start_time: Option<String>,
+    #[serde(rename = "nextStartTime", skip_serializing_if = "Option::is_none")]
+    pub next_start_time: Option<String>,
+    #[serde(rename = "state", skip_serializing_if = "Option::is_none")]
+    pub state: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Scheduling {
     #[serde(rename = "automaticRestart", skip_serializing_if = "Option::is_none")]
     pub automatic_restart: Option<bool>,
@@ -3177,6 +4974,20 @@ pub struct SchedulingOnInstanceStopAction {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct SecuritySettings {
+    #[serde(
+        rename = "awsV4Authentication",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub aws_v4_authentication: Option<Box<AWSV4Signature>>,
+    #[serde(rename = "clientTlsPolicy", skip_serializing_if = "Option::is_none")]
+    pub client_tls_policy: Option<String>,
+    #[serde(rename = "subjectAltNames", skip_serializing_if = "Option::is_none")]
+    pub subject_alt_names: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ServiceAccount {
     #[serde(rename = "email", skip_serializing_if = "Option::is_none")]
     pub email: Option<String>,
@@ -3236,9 +5047,223 @@ pub struct ShieldedInstanceIntegrityPolicy {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct Snapshot {
+    #[serde(rename = "architecture", skip_serializing_if = "Option::is_none")]
+    pub architecture: Option<String>,
+    #[serde(rename = "autoCreated", skip_serializing_if = "Option::is_none")]
+    pub auto_created: Option<bool>,
+    #[serde(rename = "chainName", skip_serializing_if = "Option::is_none")]
+    pub chain_name: Option<String>,
+    #[serde(rename = "creationSizeBytes", skip_serializing_if = "Option::is_none")]
+    pub creation_size_bytes: Option<String>,
+    #[serde(rename = "creationTimestamp", skip_serializing_if = "Option::is_none")]
+    pub creation_timestamp: Option<String>,
+    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "diskSizeGb", skip_serializing_if = "Option::is_none")]
+    pub disk_size_gb: Option<String>,
+    #[serde(rename = "downloadBytes", skip_serializing_if = "Option::is_none")]
+    pub download_bytes: Option<String>,
+    #[serde(
+        rename = "enableConfidentialCompute",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_confidential_compute: Option<bool>,
+    #[serde(rename = "guestFlush", skip_serializing_if = "Option::is_none")]
+    pub guest_flush: Option<bool>,
+    #[serde(rename = "guestOsFeatures", skip_serializing_if = "Option::is_none")]
+    pub guest_os_features: Option<Vec<GuestOsFeature>>,
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    #[serde(rename = "labelFingerprint", skip_serializing_if = "Option::is_none")]
+    pub label_fingerprint: Option<String>,
+    #[serde(rename = "labels", skip_serializing_if = "Option::is_none")]
+    pub labels: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "licenseCodes", skip_serializing_if = "Option::is_none")]
+    pub license_codes: Option<Vec<String>>,
+    #[serde(rename = "licenses", skip_serializing_if = "Option::is_none")]
+    pub licenses: Option<Vec<String>>,
+    #[serde(rename = "locationHint", skip_serializing_if = "Option::is_none")]
+    pub location_hint: Option<String>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "params", skip_serializing_if = "Option::is_none")]
+    pub params: Option<Box<SnapshotParams>>,
+    #[serde(rename = "region", skip_serializing_if = "Option::is_none")]
+    pub region: Option<String>,
+    #[serde(rename = "satisfiesPzi", skip_serializing_if = "Option::is_none")]
+    pub satisfies_pzi: Option<bool>,
+    #[serde(rename = "satisfiesPzs", skip_serializing_if = "Option::is_none")]
+    pub satisfies_pzs: Option<bool>,
+    #[serde(rename = "selfLink", skip_serializing_if = "Option::is_none")]
+    pub self_link: Option<String>,
+    #[serde(
+        rename = "snapshotEncryptionKey",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub snapshot_encryption_key: Option<Box<CustomerEncryptionKey>>,
+    #[serde(rename = "snapshotGroupId", skip_serializing_if = "Option::is_none")]
+    pub snapshot_group_id: Option<String>,
+    #[serde(rename = "snapshotGroupName", skip_serializing_if = "Option::is_none")]
+    pub snapshot_group_name: Option<String>,
+    #[serde(rename = "snapshotType", skip_serializing_if = "Option::is_none")]
+    pub snapshot_type: Option<String>,
+    #[serde(rename = "sourceDisk", skip_serializing_if = "Option::is_none")]
+    pub source_disk: Option<String>,
+    #[serde(
+        rename = "sourceDiskEncryptionKey",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub source_disk_encryption_key: Option<Box<CustomerEncryptionKey>>,
+    #[serde(
+        rename = "sourceDiskForRecoveryCheckpoint",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub source_disk_for_recovery_checkpoint: Option<String>,
+    #[serde(rename = "sourceDiskId", skip_serializing_if = "Option::is_none")]
+    pub source_disk_id: Option<String>,
+    #[serde(
+        rename = "sourceInstantSnapshot",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub source_instant_snapshot: Option<String>,
+    #[serde(
+        rename = "sourceInstantSnapshotEncryptionKey",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub source_instant_snapshot_encryption_key: Option<Box<CustomerEncryptionKey>>,
+    #[serde(
+        rename = "sourceInstantSnapshotId",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub source_instant_snapshot_id: Option<String>,
+    #[serde(
+        rename = "sourceSnapshotSchedulePolicy",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub source_snapshot_schedule_policy: Option<String>,
+    #[serde(
+        rename = "sourceSnapshotSchedulePolicyId",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub source_snapshot_schedule_policy_id: Option<String>,
+    #[serde(rename = "status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+    #[serde(rename = "storageBytes", skip_serializing_if = "Option::is_none")]
+    pub storage_bytes: Option<String>,
+    #[serde(rename = "storageBytesStatus", skip_serializing_if = "Option::is_none")]
+    pub storage_bytes_status: Option<String>,
+    #[serde(rename = "storageLocations", skip_serializing_if = "Option::is_none")]
+    pub storage_locations: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SnapshotList {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "items", skip_serializing_if = "Option::is_none")]
+    pub items: Option<Vec<Snapshot>>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+    #[serde(rename = "selfLink", skip_serializing_if = "Option::is_none")]
+    pub self_link: Option<String>,
+    #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
+    pub warning: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SnapshotParams {
+    #[serde(
+        rename = "resourceManagerTags",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub resource_manager_tags: Option<std::collections::BTreeMap<String, String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct SourceInstanceParams {
     #[serde(rename = "diskConfigs", skip_serializing_if = "Option::is_none")]
     pub disk_configs: Option<Vec<DiskInstantiationConfig>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SslCertificate {
+    #[serde(rename = "certificate", skip_serializing_if = "Option::is_none")]
+    pub certificate: Option<String>,
+    #[serde(rename = "creationTimestamp", skip_serializing_if = "Option::is_none")]
+    pub creation_timestamp: Option<String>,
+    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "expireTime", skip_serializing_if = "Option::is_none")]
+    pub expire_time: Option<String>,
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    #[serde(rename = "managed", skip_serializing_if = "Option::is_none")]
+    pub managed: Option<Box<SslCertificateManagedSslCertificate>>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "privateKey", skip_serializing_if = "Option::is_none")]
+    pub private_key: Option<String>,
+    #[serde(rename = "region", skip_serializing_if = "Option::is_none")]
+    pub region: Option<String>,
+    #[serde(rename = "selfLink", skip_serializing_if = "Option::is_none")]
+    pub self_link: Option<String>,
+    #[serde(rename = "selfManaged", skip_serializing_if = "Option::is_none")]
+    pub self_managed: Option<Box<SslCertificateSelfManagedSslCertificate>>,
+    #[serde(
+        rename = "subjectAlternativeNames",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub subject_alternative_names: Option<Vec<String>>,
+    #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SslCertificateList {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "items", skip_serializing_if = "Option::is_none")]
+    pub items: Option<Vec<SslCertificate>>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+    #[serde(rename = "selfLink", skip_serializing_if = "Option::is_none")]
+    pub self_link: Option<String>,
+    #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
+    pub warning: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SslCertificateManagedSslCertificate {
+    #[serde(rename = "domainStatus", skip_serializing_if = "Option::is_none")]
+    pub domain_status: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "domains", skip_serializing_if = "Option::is_none")]
+    pub domains: Option<Vec<String>>,
+    #[serde(rename = "status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SslCertificateSelfManagedSslCertificate {
+    #[serde(rename = "certificate", skip_serializing_if = "Option::is_none")]
+    pub certificate: Option<String>,
+    #[serde(rename = "privateKey", skip_serializing_if = "Option::is_none")]
+    pub private_key: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -3502,11 +5527,160 @@ pub struct SubnetworksSetPrivateIpGoogleAccessRequest {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct Subsetting {
+    #[serde(rename = "policy", skip_serializing_if = "Option::is_none")]
+    pub policy: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct TCPHealthCheck {
+    #[serde(rename = "port", skip_serializing_if = "Option::is_none")]
+    pub port: Option<i64>,
+    #[serde(rename = "portName", skip_serializing_if = "Option::is_none")]
+    pub port_name: Option<String>,
+    #[serde(rename = "portSpecification", skip_serializing_if = "Option::is_none")]
+    pub port_specification: Option<String>,
+    #[serde(rename = "proxyHeader", skip_serializing_if = "Option::is_none")]
+    pub proxy_header: Option<String>,
+    #[serde(rename = "request", skip_serializing_if = "Option::is_none")]
+    pub request: Option<String>,
+    #[serde(rename = "response", skip_serializing_if = "Option::is_none")]
+    pub response: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Tags {
     #[serde(rename = "fingerprint", skip_serializing_if = "Option::is_none")]
     pub fingerprint: Option<String>,
     #[serde(rename = "items", skip_serializing_if = "Option::is_none")]
     pub items: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct TargetHttpProxy {
+    #[serde(rename = "creationTimestamp", skip_serializing_if = "Option::is_none")]
+    pub creation_timestamp: Option<String>,
+    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "fingerprint", skip_serializing_if = "Option::is_none")]
+    pub fingerprint: Option<String>,
+    #[serde(
+        rename = "httpKeepAliveTimeoutSec",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub http_keep_alive_timeout_sec: Option<i64>,
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "proxyBind", skip_serializing_if = "Option::is_none")]
+    pub proxy_bind: Option<bool>,
+    #[serde(rename = "region", skip_serializing_if = "Option::is_none")]
+    pub region: Option<String>,
+    #[serde(rename = "selfLink", skip_serializing_if = "Option::is_none")]
+    pub self_link: Option<String>,
+    #[serde(rename = "urlMap", skip_serializing_if = "Option::is_none")]
+    pub url_map: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct TargetHttpProxyList {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "items", skip_serializing_if = "Option::is_none")]
+    pub items: Option<Vec<TargetHttpProxy>>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+    #[serde(rename = "selfLink", skip_serializing_if = "Option::is_none")]
+    pub self_link: Option<String>,
+    #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
+    pub warning: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct TargetHttpsProxiesSetSslCertificatesRequest {
+    #[serde(rename = "sslCertificates", skip_serializing_if = "Option::is_none")]
+    pub ssl_certificates: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct TargetHttpsProxy {
+    #[serde(
+        rename = "authorizationPolicy",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub authorization_policy: Option<String>,
+    #[serde(rename = "certificateMap", skip_serializing_if = "Option::is_none")]
+    pub certificate_map: Option<String>,
+    #[serde(rename = "creationTimestamp", skip_serializing_if = "Option::is_none")]
+    pub creation_timestamp: Option<String>,
+    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "fingerprint", skip_serializing_if = "Option::is_none")]
+    pub fingerprint: Option<String>,
+    #[serde(
+        rename = "httpKeepAliveTimeoutSec",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub http_keep_alive_timeout_sec: Option<i64>,
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "proxyBind", skip_serializing_if = "Option::is_none")]
+    pub proxy_bind: Option<bool>,
+    #[serde(rename = "quicOverride", skip_serializing_if = "Option::is_none")]
+    pub quic_override: Option<String>,
+    #[serde(rename = "region", skip_serializing_if = "Option::is_none")]
+    pub region: Option<String>,
+    #[serde(rename = "selfLink", skip_serializing_if = "Option::is_none")]
+    pub self_link: Option<String>,
+    #[serde(rename = "serverTlsPolicy", skip_serializing_if = "Option::is_none")]
+    pub server_tls_policy: Option<String>,
+    #[serde(rename = "sslCertificates", skip_serializing_if = "Option::is_none")]
+    pub ssl_certificates: Option<Vec<String>>,
+    #[serde(rename = "sslPolicy", skip_serializing_if = "Option::is_none")]
+    pub ssl_policy: Option<String>,
+    #[serde(rename = "tlsEarlyData", skip_serializing_if = "Option::is_none")]
+    pub tls_early_data: Option<String>,
+    #[serde(rename = "urlMap", skip_serializing_if = "Option::is_none")]
+    pub url_map: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct TargetHttpsProxyList {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "items", skip_serializing_if = "Option::is_none")]
+    pub items: Option<Vec<TargetHttpsProxy>>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+    #[serde(rename = "selfLink", skip_serializing_if = "Option::is_none")]
+    pub self_link: Option<String>,
+    #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
+    pub warning: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct TargetReference {
+    #[serde(rename = "target", skip_serializing_if = "Option::is_none")]
+    pub target: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -3556,11 +5730,151 @@ pub struct UpcomingMaintenance {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct UrlMap {
+    #[serde(rename = "creationTimestamp", skip_serializing_if = "Option::is_none")]
+    pub creation_timestamp: Option<String>,
+    #[serde(
+        rename = "defaultCustomErrorResponsePolicy",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub default_custom_error_response_policy: Option<Box<CustomErrorResponsePolicy>>,
+    #[serde(rename = "defaultRouteAction", skip_serializing_if = "Option::is_none")]
+    pub default_route_action: Option<Box<HttpRouteAction>>,
+    #[serde(rename = "defaultService", skip_serializing_if = "Option::is_none")]
+    pub default_service: Option<String>,
+    #[serde(rename = "defaultUrlRedirect", skip_serializing_if = "Option::is_none")]
+    pub default_url_redirect: Option<Box<HttpRedirectAction>>,
+    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "fingerprint", skip_serializing_if = "Option::is_none")]
+    pub fingerprint: Option<String>,
+    #[serde(rename = "headerAction", skip_serializing_if = "Option::is_none")]
+    pub header_action: Option<Box<HttpHeaderAction>>,
+    #[serde(rename = "hostRules", skip_serializing_if = "Option::is_none")]
+    pub host_rules: Option<Vec<HostRule>>,
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "pathMatchers", skip_serializing_if = "Option::is_none")]
+    pub path_matchers: Option<Vec<PathMatcher>>,
+    #[serde(rename = "region", skip_serializing_if = "Option::is_none")]
+    pub region: Option<String>,
+    #[serde(rename = "selfLink", skip_serializing_if = "Option::is_none")]
+    pub self_link: Option<String>,
+    #[serde(rename = "status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<Box<UrlMapStatus>>,
+    #[serde(rename = "tests", skip_serializing_if = "Option::is_none")]
+    pub tests: Option<Vec<UrlMapTest>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UrlMapList {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "items", skip_serializing_if = "Option::is_none")]
+    pub items: Option<Vec<UrlMap>>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+    #[serde(rename = "selfLink", skip_serializing_if = "Option::is_none")]
+    pub self_link: Option<String>,
+    #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
+    pub warning: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UrlMapQuotaUsage {
+    #[serde(rename = "forwardingRules", skip_serializing_if = "Option::is_none")]
+    pub forwarding_rules: Option<i64>,
+    #[serde(rename = "units", skip_serializing_if = "Option::is_none")]
+    pub units: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UrlMapReference {
+    #[serde(rename = "urlMap", skip_serializing_if = "Option::is_none")]
+    pub url_map: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UrlMapStatus {
+    #[serde(rename = "quotaUsage", skip_serializing_if = "Option::is_none")]
+    pub quota_usage: Option<Box<UrlMapQuotaUsage>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UrlMapTest {
+    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "expectedOutputUrl", skip_serializing_if = "Option::is_none")]
+    pub expected_output_url: Option<String>,
+    #[serde(
+        rename = "expectedRedirectResponseCode",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub expected_redirect_response_code: Option<i64>,
+    #[serde(rename = "headers", skip_serializing_if = "Option::is_none")]
+    pub headers: Option<Vec<UrlMapTestHeader>>,
+    #[serde(rename = "host", skip_serializing_if = "Option::is_none")]
+    pub host: Option<String>,
+    #[serde(rename = "path", skip_serializing_if = "Option::is_none")]
+    pub path: Option<String>,
+    #[serde(rename = "service", skip_serializing_if = "Option::is_none")]
+    pub service: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UrlMapTestHeader {
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "value", skip_serializing_if = "Option::is_none")]
+    pub value: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UrlRewrite {
+    #[serde(rename = "hostRewrite", skip_serializing_if = "Option::is_none")]
+    pub host_rewrite: Option<String>,
+    #[serde(rename = "pathPrefixRewrite", skip_serializing_if = "Option::is_none")]
+    pub path_prefix_rewrite: Option<String>,
+    #[serde(
+        rename = "pathTemplateRewrite",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub path_template_rewrite: Option<String>,
+    #[serde(rename = "regexRewrite", skip_serializing_if = "Option::is_none")]
+    pub regex_rewrite: Option<Box<RegexRewrite>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct UsageExportLocation {
     #[serde(rename = "bucketName", skip_serializing_if = "Option::is_none")]
     pub bucket_name: Option<String>,
     #[serde(rename = "reportNamePrefix", skip_serializing_if = "Option::is_none")]
     pub report_name_prefix: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct WeightedBackendService {
+    #[serde(rename = "backendService", skip_serializing_if = "Option::is_none")]
+    pub backend_service: Option<String>,
+    #[serde(rename = "headerAction", skip_serializing_if = "Option::is_none")]
+    pub header_action: Option<Box<HttpHeaderAction>>,
+    #[serde(rename = "weight", skip_serializing_if = "Option::is_none")]
+    pub weight: Option<i64>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
