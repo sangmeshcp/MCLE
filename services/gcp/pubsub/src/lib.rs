@@ -5,6 +5,9 @@ pub mod gen;
 
 mod filter;
 mod messages;
+mod schema_check;
+mod schemas;
+mod snapshots;
 mod streaming;
 
 use mcle_cloud_gcp::iam;
@@ -119,7 +122,7 @@ impl ServiceFacade for PubSub {
         &self,
         ctx: &RequestContext,
         op: OpId,
-        input: OpInput,
+        mut input: OpInput,
     ) -> Result<OpOutput, CloudError> {
         let meta = gen::OPS
             .get(op.0 as usize)
@@ -143,7 +146,28 @@ impl ServiceFacade for PubSub {
                 return out;
             }
         }
+        if meta.name.starts_with("projects.schemas.") || meta.name.starts_with("projects.topics.") {
+            for at in ["", "/schema", "/schemaSettings", "/topic/schemaSettings"] {
+                if let Some(v) = input.body.pointer_mut(at).filter(|v| v.is_object()) {
+                    schemas::name_enums(v);
+                }
+            }
+        }
         let name = iam::resource_name(&input);
+        if meta.name.starts_with("projects.schemas.") {
+            return self
+                .schema_op(ctx, meta.name, &name, &input)
+                .map(OpOutput::json);
+        }
+        if meta.name.starts_with("projects.snapshots.")
+            || meta.name.ends_with(".snapshots.list")
+            || meta.name == "projects.topics.subscriptions.list"
+            || meta.name == "projects.subscriptions.detach"
+        {
+            return self
+                .snapshot_op(ctx, meta.name, &name, &input)
+                .map(OpOutput::json);
+        }
         if meta.crud.is_none() {
             return self
                 .data_op(ctx, meta.name, &name, &input)

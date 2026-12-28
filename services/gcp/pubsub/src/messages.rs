@@ -3,6 +3,7 @@ use base64::Engine as _;
 use mcle_engine_pubsub::{Push, Retry};
 use mcle_engine_queue::{Config, Message, NewMessage, QueueError};
 use mcle_sdk::crud::CrudRecord;
+use mcle_sdk::error::ErrorKind;
 use mcle_sdk::{CloudError, OpInput, RequestContext};
 use serde_json::{json, Map, Value};
 use std::collections::BTreeMap;
@@ -24,16 +25,16 @@ fn short(name: &str) -> &str {
 }
 
 /// Seconds in a protobuf duration such as `"604800s"`.
-fn seconds(v: &Value) -> Option<u64> {
+pub(crate) fn seconds(v: &Value) -> Option<u64> {
     let s = v.as_str()?.strip_suffix('s')?;
     s.parse::<f64>().ok().map(|f| f as u64)
 }
 
-fn key(sub: &str) -> String {
+pub(crate) fn key(sub: &str) -> String {
     format!("pubsub/{sub}")
 }
 
-fn engine_err(e: QueueError) -> CloudError {
+pub(crate) fn engine_err(e: QueueError) -> CloudError {
     match e {
         QueueError::NoSuchQueue => not_found("subscription"),
         e => CloudError::internal(format!("{e:?}")),
@@ -49,7 +50,7 @@ fn config(sub: &Value) -> Config {
     }
 }
 
-fn attrs(m: &Value) -> BTreeMap<String, String> {
+pub(crate) fn attrs(m: &Value) -> BTreeMap<String, String> {
     m["attributes"]
         .as_object()
         .map(|a| {
@@ -61,7 +62,7 @@ fn attrs(m: &Value) -> BTreeMap<String, String> {
 }
 
 impl PubSub {
-    fn record(&self, ctx: &RequestContext, ty: &str, name: &str) -> Option<CrudRecord> {
+    pub(crate) fn record(&self, ctx: &RequestContext, ty: &str, name: &str) -> Option<CrudRecord> {
         self.generic.engine().get(&ctx.sandbox, ty, name)
     }
 
@@ -84,11 +85,11 @@ impl PubSub {
         Ok(k)
     }
 
-    fn now(&self) -> String {
+    pub(crate) fn now(&self) -> String {
         self.host.clock.now().format(&Rfc3339).unwrap_or_default()
     }
 
-    fn message_id(&self) -> String {
+    pub(crate) fn message_id(&self) -> String {
         (self.host.ids.uuid().as_u128() % 10_000_000_000_000_000).to_string()
     }
 
@@ -107,6 +108,15 @@ impl PubSub {
                 filter::parse(f).map_err(|e| invalid(format!("Invalid filter: {e}")))?;
             }
         }
+        match op {
+            "projects.topics.create" => {
+                self.check_schema_settings(ctx, &input.body["schemaSettings"])?;
+            }
+            "projects.topics.patch" => {
+                self.check_schema_settings(ctx, &input.body["topic"]["schemaSettings"])?;
+            }
+            _ => {}
+        }
         Ok(())
     }
 
@@ -116,6 +126,7 @@ impl PubSub {
                 self.queues.remove(&ctx.sandbox, &key(name));
             }
             "projects.topics.delete" => {
+                self.drop_log(ctx, name);
                 for s in self.subscriptions(ctx, name) {
                     let mut body = s.body.clone();
                     body["topic"] = json!(DELETED_TOPIC);
@@ -126,7 +137,7 @@ impl PubSub {
         }
     }
 
-    fn subscriptions(&self, ctx: &RequestContext, topic: &str) -> Vec<CrudRecord> {
+    pub(crate) fn subscriptions(&self, ctx: &RequestContext, topic: &str) -> Vec<CrudRecord> {
         self.generic
             .engine()
             .list(&ctx.sandbox, "subscription", "")
@@ -160,6 +171,7 @@ impl PubSub {
                 if empty {
                     return Err(invalid("Some messages contain no data and no attributes."));
                 }
+                self.validate_published(ctx, name, m)?;
             }
             for m in msgs {
                 ids.push(self.publish(ctx, name, m)?);
@@ -167,6 +179,15 @@ impl PubSub {
             return Ok(json!({"messageIds": ids}));
         }
         let sub = self.subscription(ctx, name)?;
+        if op == "projects.subscriptions.seek" {
+            return self.seek(ctx, &sub, &input.body);
+        }
+        if op == "projects.subscriptions.pull" && sub.body["detached"].as_bool() == Some(true) {
+            return Err(
+                CloudError::new(ErrorKind::InvalidArgument, "Subscription is detached.")
+                    .with_code("FAILED_PRECONDITION"),
+            );
+        }
         let k = self.queue(ctx, &sub)?;
         let sb = &ctx.sandbox;
         match op {
@@ -268,6 +289,12 @@ impl PubSub {
         if let Some(o) = ordering {
             msg["orderingKey"] = json!(o);
         }
+        if let Some(added) = self.validate_published(ctx, topic, &msg)? {
+            for (k, v) in added {
+                msg["attributes"][k] = json!(v);
+            }
+        }
+        self.log_published(ctx, topic, &msg, &id)?;
         let a = attrs(&msg);
         for sub in self.subscriptions(ctx, topic) {
             if sub.body["detached"].as_bool() == Some(true) {
@@ -358,7 +385,7 @@ impl PubSub {
         }
     }
 
-    fn push(&self, ctx: &RequestContext, sub: &CrudRecord, url: &str, msg: &Value) {
+    pub(crate) fn push(&self, ctx: &RequestContext, sub: &CrudRecord, url: &str, msg: &Value) {
         let cfg = &sub.body["pushConfig"];
         let mut headers = vec![("content-type".to_string(), "application/json".to_string())];
         let body = if cfg["noWrapper"].is_object() {
