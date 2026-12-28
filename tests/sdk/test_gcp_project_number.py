@@ -1,7 +1,11 @@
 # verifies(L2): gcp/oauth2: userinfo
 """One number for a project across APIs, a grant that holds when the project is addressed by it,
 and openidconnect's answer about the caller."""
+import uuid
+
 import requests
+from google.auth.credentials import AnonymousCredentials
+from google.cloud import compute_v1, storage
 
 from conftest import start
 
@@ -38,3 +42,15 @@ def test_userinfo(mcle):
     who = requests.get(f"{mcle}/v1/userinfo", headers={**host, **AUTH}).json()
     assert who["email"] == "default@mcle-project.iam.gserviceaccount.com" and who["email_verified"] is True
     assert requests.get(f"{mcle}/v1/userinfo", headers=host).status_code >= 400
+
+
+def test_compute_names_a_project_by_its_id(mcle):
+    client = storage.Client(project="p1", credentials=AnonymousCredentials(), client_options={"api_endpoint": mcle})
+    # The number of "p-15b05b91" starts with a zero, which an integer field drops.
+    for project in ["mcle-project", "p-15b05b91", "p-" + uuid.uuid4().hex[:8]]:
+        client.project = project
+        number = str(client.create_bucket("num-" + uuid.uuid4().hex[:8]).project_number)
+        projects = compute_v1.ProjectsClient(
+            credentials=AnonymousCredentials(), transport="rest", client_options={"api_endpoint": mcle})
+        found = projects.get(project=number)
+        assert found.name == project and found.self_link.endswith(f"/projects/{project}")

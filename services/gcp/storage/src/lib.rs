@@ -99,7 +99,7 @@ impl Storage {
             "kind": "storage#bucket",
             "id": name,
             "selfLink": format!("{BASE}/b/{name}"),
-            "projectNumber": mcle_cloud_gcp::project_number(project),
+            "projectNumber": iam::register_project(&self.host, &ctx.sandbox, project),
             "metageneration": "1",
             "location": location,
             "locationType": location_type,
