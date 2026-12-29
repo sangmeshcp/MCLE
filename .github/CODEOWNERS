@@ -127,6 +127,7 @@
 /services/gcp/compute/ @mcle/gcp
 /services/gcp/container/ @mcle/gcp
 /services/gcp/datastore/ @mcle/gcp
+/services/gcp/discoveryengine/ @mcle/gcp
 /services/gcp/dns/ @mcle/gcp
 /services/gcp/eventarc/ @mcle/gcp
 /services/gcp/firestore/ @mcle/gcp

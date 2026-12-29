@@ -70,3 +70,10 @@ record store per service, every write under its lock, finished operations kept f
 - The initial user's password is stored apart from the cluster so that no read returns it.
 - `[VERIFY]` the default `databaseVersion` (POSTGRES_17) and the permission of
   `getConnectionInfo` (`alloydb.instances.connect` is used).
+
+## Vertex AI Search
+
+- L1. Search is left unimplemented rather than answered with a substring match, which would not
+  be an honest ranking.
+- The `global-`, `us-` and `eu-discoveryengine` hosts name the service.
+- `[VERIFY]` id rules of data stores, engines and documents.

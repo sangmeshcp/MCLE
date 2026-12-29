@@ -1351,6 +1351,7 @@ dependencies = [
  "mcle-svc-gcp-compute",
  "mcle-svc-gcp-container",
  "mcle-svc-gcp-datastore",
+ "mcle-svc-gcp-discoveryengine",
  "mcle-svc-gcp-dns",
  "mcle-svc-gcp-eventarc",
  "mcle-svc-gcp-firestore",
@@ -3954,6 +3955,19 @@ dependencies = [
  "serde",
  "serde_json",
  "time",
+]
+
+[[package]]
+name = "mcle-svc-gcp-discoveryengine"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-gcp",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
 ]
 
 [[package]]

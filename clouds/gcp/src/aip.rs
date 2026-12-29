@@ -58,6 +58,11 @@ pub trait Rules {
         Ok(())
     }
 
+    /// The part of a parent name that is a stored resource, where the rest always exists.
+    fn stored_parent<'a>(&self, parent: &'a str) -> &'a str {
+        parent
+    }
+
     /// Adds what is computed each time the resource is read.
     fn view(&self, _ctx: &RequestContext, _kind: &Kind, _body: &mut Value) {}
 }
@@ -234,7 +239,12 @@ impl Records {
         verb: &str,
         response: Value,
     ) -> Result<Value, CloudError> {
-        let location: Vec<&str> = target.split('/').take(4).collect();
+        // Operations sit under the location, or under its collection where there are several.
+        let depth = match target.split('/').nth(4) {
+            Some("collections") => 6,
+            _ => 4,
+        };
+        let location: Vec<&str> = target.split('/').take(depth).collect();
         let name = format!(
             "{}/operations/operation-{}",
             location.join("/"),
@@ -330,6 +340,7 @@ impl Records {
         let name = name_of(op, input);
         let parent_exists = |name: &str| -> Result<(), CloudError> {
             // `projects/p/locations/l` is not a stored resource; anything below it is.
+            let name = rules.stored_parent(name);
             match name.split('/').count() > 4 && !name.split('/').any(|s| s == "-") {
                 true => self.require(sb, name).map(drop),
                 false => Ok(()),
