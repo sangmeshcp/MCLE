@@ -269,6 +269,7 @@ impl Eventarc {
             input.param("locationsId").unwrap_or_default()
         );
         let name = format!("{parent}/googleChannelConfig");
+        let _config = engine.lock(&ctx.sandbox, CHANNEL_CONFIG, &name);
         let held = engine.get(&ctx.sandbox, CHANNEL_CONFIG, &name);
         if !op.ends_with("updateGoogleChannelConfig") {
             let body = held.map_or_else(|| json!({"name": name}), |r| r.body);

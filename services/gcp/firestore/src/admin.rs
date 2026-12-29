@@ -171,7 +171,7 @@ impl Firestore {
                 }
                 check_schedule(&merged)?;
                 merged["updateTime"] = json!(now);
-                self.crud.replace(sb, rec, merged)?.body
+                self.crud.rewrite(sb, rec, merged)?.body
             }
             ("backupSchedules", "delete") => {
                 get(SCHEDULE, &schedule)?;
@@ -200,7 +200,7 @@ impl Firestore {
                 }
                 merged["updateTime"] = json!(now);
                 merged["etag"] = json!(self.host.ids.hex(8));
-                let rec = self.crud.replace(sb, rec, merged)?;
+                let rec = self.crud.rewrite(sb, rec, merged)?;
                 self.done(&database, "Database", rec.body)
             }
             ("databases", "delete") => {

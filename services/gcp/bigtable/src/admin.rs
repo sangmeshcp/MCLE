@@ -295,7 +295,7 @@ impl Bigtable {
                         other => return Err(invalid(format!("cannot update {other:?}"))),
                     }
                 }
-                let record = self.records.0.replace(sb, rec, updated)?.body;
+                let record = self.records.0.rewrite(sb, rec, updated)?.body;
                 if partial {
                     let meta = json!({"requestTime": self.now(), "finishTime": self.now()});
                     self.operation(
@@ -404,7 +404,7 @@ impl Bigtable {
                 if body["clusterConfig"].is_object() {
                     updated["clusterConfig"] = body["clusterConfig"].clone();
                 }
-                let record = self.records.0.replace(sb, rec, updated)?.body;
+                let record = self.records.0.rewrite(sb, rec, updated)?.body;
                 let meta = json!({"requestTime": self.now(), "finishTime": self.now()});
                 let kind = if op.ends_with("partialUpdateCluster") {
                     "PartialUpdateClusterMetadata"
@@ -462,7 +462,7 @@ impl Bigtable {
                 let mut updated = rec.body.clone();
                 updated["deletionProtection"] =
                     json!(body["deletionProtection"].as_bool().unwrap_or(false));
-                let record = self.records.0.replace(sb, rec, updated)?.body;
+                let record = self.records.0.rewrite(sb, rec, updated)?.body;
                 let meta = json!({"name": table, "startTime": self.now(), "endTime": self.now()});
                 self.operation(
                     ctx,
@@ -667,7 +667,7 @@ impl Bigtable {
         let mut updated = rec.body.clone();
         updated["columnFamilies"] = Value::Object(families);
         Ok(OpOutput::json(
-            self.records.0.replace(sb, rec, updated)?.body,
+            self.records.0.rewrite(sb, rec, updated)?.body,
         ))
     }
 }

@@ -539,7 +539,7 @@ impl Spanner {
                         other => return Err(invalid(format!("cannot update {other:?}"))),
                     }
                 }
-                let record = self.records.0.replace(sb, rec, updated)?.body;
+                let record = self.records.0.rewrite(sb, rec, updated)?.body;
                 self.operation(
                     ctx,
                     &instance,
@@ -622,7 +622,7 @@ impl Spanner {
                 let sent = body.get("database").unwrap_or(body);
                 updated["enableDropProtection"] =
                     json!(sent["enableDropProtection"].as_bool().unwrap_or(false));
-                let record = self.records.0.replace(sb, record, updated)?.body;
+                let record = self.records.0.rewrite(sb, record, updated)?.body;
                 self.operation(
                     ctx,
                     &database,
@@ -837,9 +837,14 @@ impl Spanner {
                 failure = Some(status_error(code, &message.replace(&engine, database)));
             }
         }
-        statements.extend(added.iter().take(applied).cloned());
-        let updated = json!({ "statements": statements });
-        self.records.0.replace(sb, ddl, updated)?;
+        // Appended to what is stored now: others may have added theirs meanwhile.
+        self.records
+            .0
+            .update::<CloudError>(sb, DDL, &ddl.id, |ddl| {
+                let mut statements = strings(&ddl.body["statements"]);
+                statements.extend(added.iter().take(applied).cloned());
+                Ok(json!({ "statements": statements }))
+            })?;
         if let Some(e) = failure {
             return Err(e);
         }
