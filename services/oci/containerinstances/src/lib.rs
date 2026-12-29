@@ -258,16 +258,21 @@ impl ContainerInstances {
                 if !op.starts_with("Start") {
                     compute.delete(sb, &workload(id)).await;
                 }
-                if op.starts_with("Stop") {
+                let state = if op.starts_with("Stop") {
                     v["lifecycleState"] = json!("INACTIVE");
+                    "INACTIVE"
                 } else {
                     if !compute.available() {
                         return Err(Compute::unavailable());
                     }
                     v["lifecycleState"] = json!("ACTIVE");
                     self.start(sb, &v).await?;
-                }
-                let v = self.ocids.update(ctx, &INSTANCE, id, &v)?;
+                    "ACTIVE"
+                };
+                // Only the state: tags may have changed while the workload did.
+                let v = self
+                    .ocids
+                    .update(ctx, &INSTANCE, id, &json!({"lifecycleState": state}))?;
                 let wr = self.ocids.work_request(ctx, &INSTANCE, "UPDATED", &v)?;
                 Ok(OpOutput::empty(202).with_header(WORK_REQUEST, wr))
             }

@@ -414,6 +414,14 @@ impl ResourceController {
     }
 }
 
+// One change at a time: a handler reads records, changes them and writes them back.
+static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
+fn turn() -> std::sync::MutexGuard<'static, ()> {
+    TURN.lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner)
+}
+
 #[async_trait::async_trait]
 impl ServiceFacade for ResourceController {
     fn manifest(&self) -> &'static ServiceManifest {
@@ -437,8 +445,11 @@ impl ServiceFacade for ResourceController {
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
         match meta.name {
             "create_resource_instance" => {
-                self.migrate(ctx)?;
-                let inst = self.create_instance(ctx, &input)?;
+                let inst = {
+                    let _turn = turn();
+                    self.migrate(ctx)?;
+                    self.create_instance(ctx, &input)?
+                };
                 if let Err(e) = databases::ensure(self.records.host(), ctx, &inst).await {
                     let _ = self.records.delete(
                         ctx,
@@ -450,7 +461,10 @@ impl ServiceFacade for ResourceController {
                 Ok(OpOutput::json_status(201, inst))
             }
             "delete_resource_instance" => {
-                let out = self.handle(ctx, meta.name, &input)?;
+                let out = {
+                    let _turn = turn();
+                    self.handle(ctx, meta.name, &input)?
+                };
                 let id = crn_instance(input.param("id").unwrap_or_default());
                 if let Some(inst) = self.records.find(ctx, &INSTANCE, id) {
                     databases::release(self.records.host(), ctx, &inst).await;
@@ -458,8 +472,11 @@ impl ServiceFacade for ResourceController {
                 Ok(out)
             }
             "create_resource_key" => {
-                self.migrate(ctx)?;
-                let key = self.create_key(ctx, &input)?;
+                let key = {
+                    let _turn = turn();
+                    self.migrate(ctx)?;
+                    self.create_key(ctx, &input)?
+                };
                 let inst = self.records.get(
                     ctx,
                     &INSTANCE,
@@ -470,7 +487,10 @@ impl ServiceFacade for ResourceController {
                     self.database_key(ctx, &inst, key).await?,
                 ))
             }
-            name => self.handle(ctx, name, &input),
+            name => {
+                let _turn = turn();
+                self.handle(ctx, name, &input)
+            }
         }
     }
 }

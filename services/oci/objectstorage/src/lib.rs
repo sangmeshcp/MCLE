@@ -38,6 +38,22 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
     })
 }
 
+/// One change at a time to rules, policies and the namespace: each is read and written back.
+fn turn() -> std::sync::MutexGuard<'static, ()> {
+    static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
+    TURN.lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner)
+}
+
+fn etag_mismatch() -> CloudError {
+    CloudError::new(
+        ErrorKind::Conflict,
+        "The If-Match header does not match the bucket's etag.",
+    )
+    .with_code("NoEtagMatch")
+    .with_status(412)
+}
+
 #[async_trait::async_trait]
 impl ServiceFacade for ObjectStorage {
     fn manifest(&self) -> &'static ServiceManifest {
@@ -60,10 +76,10 @@ impl ServiceFacade for ObjectStorage {
                 mcle_cloud_oci::DEFAULT_NAMESPACE.into(),
             )));
         }
-        let name = gen::OPS
+        let meta = gen::OPS
             .get(op.0 as usize)
-            .ok_or_else(|| CloudError::internal("unknown op id"))?
-            .name;
+            .ok_or_else(|| CloudError::internal("unknown op id"))?;
+        let name = meta.name;
         let object_op = matches!(
             name,
             "PutObject"
@@ -84,6 +100,7 @@ impl ServiceFacade for ObjectStorage {
                 | "BatchDeleteObjects"
         );
         if name.ends_with("NamespaceMetadata") {
+            let _turn = turn();
             let v = self.objects.namespace_metadata(ctx, name, &input)?;
             return Ok(OpOutput::json(v));
         }
@@ -145,6 +162,7 @@ impl ServiceFacade for ObjectStorage {
             return Ok(OpOutput::empty(200).with_header("etag", etag));
         }
         if rule_op {
+            let _turn = turn();
             let v = self.objects.retention_op(ctx, name, &bucket, &input)?;
             return Ok(if v.is_null() {
                 OpOutput::empty(204)
@@ -162,12 +180,14 @@ impl ServiceFacade for ObjectStorage {
                 .as_str()
                 .unwrap_or_default();
             let (_, _, dest) = self.bucket(ctx, &input, Some(dest)).await?;
+            let _turn = turn();
             let v = self
                 .objects
                 .create_replication(ctx, &bucket, &dest, &input)?;
             return Ok(OpOutput::json(v));
         }
         if replication_op {
+            let _turn = turn();
             let v = self.objects.replication_op(ctx, name, &bucket, &input)?;
             return Ok(if v.is_null() {
                 OpOutput::empty(204)
@@ -189,6 +209,7 @@ impl ServiceFacade for ObjectStorage {
             return Ok(OpOutput::empty(202).with_header(mcle_cloud_oci::ocid::WORK_REQUEST, wr));
         }
         if policy_op {
+            let _turn = turn();
             let v = self.objects.serve_policy(ctx, name, &bucket, &input)?;
             return Ok(if v.is_null() {
                 OpOutput::empty(204)
@@ -201,12 +222,7 @@ impl ServiceFacade for ObjectStorage {
             .header("if-match")
             .is_some_and(|m| m.trim_matches('"') != etag)
         {
-            return Err(CloudError::new(
-                ErrorKind::Conflict,
-                "The If-Match header does not match the bucket's etag.",
-            )
-            .with_code("NoEtagMatch")
-            .with_status(412));
+            return Err(etag_mismatch());
         }
         if op == gen::op::GET_BUCKET {
             let unchanged = input
@@ -254,7 +270,17 @@ impl ServiceFacade for ObjectStorage {
                 )
                 .with_code("Conflict"));
             }
-            return self.generic.dispatch(ctx, op, input).await;
+            // The etag is checked again where the update cannot be overtaken.
+            let engine = self.generic.engine();
+            let id = format!("{}/{}", bucket.namespace, bucket.name);
+            let _record = engine.lock(&ctx.sandbox, "bucket", &id);
+            if let Some(expected) = input.header("if-match") {
+                let now = engine.get(&ctx.sandbox, "bucket", &id);
+                if now.is_some_and(|r| r.body["etag"] != expected.trim_matches('"')) {
+                    return Err(etag_mismatch());
+                }
+            }
+            return self.generic.serve_now(ctx, meta, input);
         }
         if self
             .objects

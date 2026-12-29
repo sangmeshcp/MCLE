@@ -325,6 +325,9 @@ fn fill(kind: &Kind, body: &mut Map<String, Value>) {
     ocid::defaults(body, extra);
 }
 
+// One change at a time: a handler reads records, changes them and writes them back.
+static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 #[async_trait::async_trait]
 impl ServiceFacade for Email {
     fn manifest(&self) -> &'static ServiceManifest {
@@ -346,6 +349,9 @@ impl ServiceFacade for Email {
         op: OpId,
         input: OpInput,
     ) -> Result<OpOutput, CloudError> {
+        let _turn = TURN
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
         match self.op_meta(op).name {
             "SubmitEmail" => self.submit_email(ctx, &input),
             "SubmitRawEmail" => self.submit_raw(ctx, &input),

@@ -251,8 +251,11 @@ impl CloudDatabases {
             "configuration": {},
             "users": {"database": {ADMIN: {}}},
         });
-        self.records.put(ctx, &STATE, guid, &s)?;
-        Ok(s)
+        // Another request may have created it just now.
+        match self.records.create(ctx, &STATE, guid, s) {
+            Ok(s) => Ok(s),
+            Err(_) => self.records.get(ctx, &STATE, guid),
+        }
     }
 
     fn update_state(
@@ -430,6 +433,9 @@ impl CloudDatabases {
                 }
                 let name = name.to_string();
                 self.update_state(ctx, &inst, kind, |s| {
+                    if s["users"][&ty].get(&name).is_some() {
+                        return Err(records::conflict(format!("User {name} already exists.")));
+                    }
                     s["users"][&ty][&name] = json!({});
                     Ok(())
                 })?;
