@@ -111,6 +111,11 @@ pub fn update(
     partitions: Option<usize>,
     settings: &[(String, Option<String>)],
 ) -> Result<(), TopicError> {
+    // Two increases at once must not both be added to the same count.
+    static CHANGES: std::sync::Mutex<()> = std::sync::Mutex::new(());
+    let _changes = CHANGES
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
     let current = get(logs, sb, name)?;
     let more = match partitions {
         Some(n) if n > MAX_PARTITIONS || n <= current.partitions => {
