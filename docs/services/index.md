@@ -26,7 +26,7 @@ differ only in each cloud's shapes and errors.
 | [DNS and load balancers](networking.md) | Route 53, Application Load Balancer | DNS, Private DNS | Cloud DNS | DNS | DNS Services, Internet Services |
 | [Virtual machines and disks](virtual-machines.md) | — | Virtual machines, managed disks (no machine runs) | — | — | — |
 | [Email and SMS](mail.md) | SES, SNS SMS | Communication Services Email | — | Email Delivery | — |
-| [Kubernetes](kubernetes.md) (`--kubernetes`) | EKS | AKS | GKE | OKE | IBM Cloud Kubernetes Service |
+| [Kubernetes](kubernetes.md) (`--kubernetes`) | EKS | AKS | GKE | OKE | IBM Cloud Kubernetes Service (OpenShift clusters are records) |
 | [Workflows](workflows.md) | Step Functions | — | Workflows | Data Flow (records only) | — |
 | [Event connectors](connectors.md) | EventBridge Scheduler and Pipes, Firehose | — | Eventarc | Connector Hub | — |
 | [User sign-up and sign-in](user-identity.md) | Cognito | Entra app registrations | Identity Platform | — | — |
