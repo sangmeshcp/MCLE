@@ -64,12 +64,12 @@ def test_cluster_lifecycle(mcle, tmp_path):
 
     # Changes to different settings of one cluster at once must all survive.
     changes = [dict(display_name="renamed"), dict(node_count=3), dict(node_memory_in_gbs=8.0),
-               dict(freeform_tags={"env": "p"}), dict(software_version="VALKEY_9_2")]
+               dict(freeform_tags={"env": "p"}), dict(software_version="VALKEY_7_2")]
     with ThreadPoolExecutor(len(changes)) as pool:
         list(pool.map(lambda c: client.update_redis_cluster(cluster.id, M.UpdateRedisClusterDetails(**c)), changes))
     got = client.get_redis_cluster(cluster.id).data
     assert (got.display_name, got.node_count, got.node_memory_in_gbs, got.software_version, got.freeform_tags) == (
-        "renamed", 3, 8.0, "VALKEY_9_2", {"env": "p"})
+        "renamed", 3, 8.0, "VALKEY_7_2", {"env": "p"})
 
     client.change_redis_cluster_compartment(cluster.id, M.ChangeRedisClusterCompartmentDetails(
         compartment_id="ocid1.compartment.oc1..moved"))
