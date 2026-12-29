@@ -807,7 +807,7 @@ impl Spanner {
                 return Err(exists("Operation", &name));
             }
         }
-        let mut statements = strings(&ddl.body["statements"]);
+        let statements = strings(&ddl.body["statements"]);
         if added.is_empty() || statements.len() + added.len() > MAX_STATEMENTS {
             return Err(invalid(
                 "statements must hold a reasonable number of statements.",
