@@ -275,8 +275,9 @@ impl ServiceFacade for ObjectStorage {
             let id = format!("{}/{}", bucket.namespace, bucket.name);
             let _record = engine.lock(&ctx.sandbox, "bucket", &id);
             if let Some(expected) = input.header("if-match") {
-                let now = engine.get(&ctx.sandbox, "bucket", &id);
-                if now.is_some_and(|r| r.body["etag"] != expected.trim_matches('"')) {
+                let get = &gen::OPS[gen::op::GET_BUCKET.0 as usize];
+                let now = self.generic.serve_now(ctx, get, input.clone())?;
+                if matches!(&now.body, Body::Json(v) if v["etag"] != expected.trim_matches('"')) {
                     return Err(etag_mismatch());
                 }
             }

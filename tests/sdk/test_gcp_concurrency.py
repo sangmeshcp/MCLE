@@ -6,6 +6,7 @@
 import uuid
 from concurrent.futures import ThreadPoolExecutor
 
+import pytest
 from google.api_core.client_options import ClientOptions
 from google.api_core.exceptions import Conflict
 from google.auth.credentials import AnonymousCredentials
@@ -15,8 +16,16 @@ from google.protobuf import field_mask_pb2
 from google.pubsub_v1.services.publisher import PublisherClient
 from google.pubsub_v1.types import Topic
 
+from conftest import start
+
 N = 16
 ROUNDS = 40
+
+
+@pytest.fixture(scope="module")
+def mcle():
+    # An emulator of its own: what these tests leave behind would show in others' listings.
+    yield from start()
 
 
 def rest(mcle):

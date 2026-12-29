@@ -17,10 +17,18 @@ import boto3
 import pytest
 from botocore.config import Config
 
+from conftest import start
+
 N = 16
 ROUNDS = 10
 # Long values make each rewrite of the record slow enough for requests to overlap.
 VALUE = "v" * 200
+
+
+@pytest.fixture(scope="module")
+def mcle():
+    # An emulator of its own: what these tests leave behind would show in others' listings.
+    yield from start()
 
 
 def client(mcle, service):

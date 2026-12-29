@@ -3,11 +3,20 @@
 import uuid
 from concurrent.futures import ThreadPoolExecutor
 
+import pytest
 from ibm_cloud_sdk_core.authenticators import IAMAuthenticator
 from ibm_platform_services import GlobalTaggingV1
 
+from conftest import start
+
 N = 16
 ROUNDS = 40
+
+
+@pytest.fixture(scope="module")
+def mcle():
+    # An emulator of its own: what these tests leave behind would show in others' listings.
+    yield from start()
 
 
 def at_once(change, items):

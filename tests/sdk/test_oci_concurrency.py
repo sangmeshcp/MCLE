@@ -9,12 +9,20 @@ import pytest
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import rsa
 
+from conftest import start
+
 FINGERPRINT = "aa:bb:cc:dd:ee:ff:00:11:22:33:44:55:66:77:88:99"
 TENANCY = "ocid1.tenancy.oc1..t"
 N = 16
 ROUNDS = 40
 # Many tags make each rewrite of a record slow enough for requests to overlap.
 PADDING = {f"k{i}": "v" * 100 for i in range(60)}
+
+
+@pytest.fixture(scope="module")
+def mcle():
+    # An emulator of its own: what these tests leave behind would show in others' listings.
+    yield from start()
 
 
 @pytest.fixture

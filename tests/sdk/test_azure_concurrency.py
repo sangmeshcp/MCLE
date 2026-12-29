@@ -4,9 +4,11 @@
 # verifies(L2): azure/appconfiguration: ConfigurationStores_Create, ConfigurationStores_Update, ConfigurationStores_Get
 """Clients change the parts of one resource at the same time; none of the changes may be lost."""
 import time
+import urllib.request
 import uuid
 from concurrent.futures import ThreadPoolExecutor
 
+import pytest
 from azure.core.credentials import AccessToken
 from azure.keyvault.keys import KeyClient
 from azure.mgmt.appconfiguration import AppConfigurationManagementClient
@@ -17,11 +19,25 @@ from azure.mgmt.resource.resources import ResourceManagementClient
 from azure.mgmt.storage import StorageManagementClient
 from azure.mgmt.storage import models as storage
 
+from conftest import start
 from test_azure_dns import SUB, _Bearer, _UnusedCredential
 
 N = 16
 ROUNDS = 10
 TENANT = "00000000-0000-0000-0000-000000000000"
+
+
+@pytest.fixture(scope="module")
+def mcle():
+    # An emulator of its own: what these tests leave behind would show in others' listings.
+    yield from start()
+
+
+@pytest.fixture(scope="module")
+def mcle_https(mcle, tmp_path_factory):
+    bundle = tmp_path_factory.mktemp("ca") / "bundle.pem"
+    bundle.write_bytes(urllib.request.urlopen(f"{mcle}/_mcle/ca.pem").read())
+    return mcle.replace("http://", "https://"), str(bundle)
 
 
 class _Token:
