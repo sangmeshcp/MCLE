@@ -1,0 +1,86 @@
+[service]
+cloud = "azure"
+name = "applicationgateway"
+display = "Azure Application Gateway (control plane)"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/azure"]
+facade = "custom"
+protocol = "arm"
+case_insensitive_paths = true
+known_gaps = [
+  "No traffic is routed; a gateway is its configuration",
+  "Backend health, private endpoint connections and the lists of available TLS options and WAF rule sets are not implemented",
+  "Certificate data and passwords are not kept, and certificates are not checked",
+  "References to resources outside the gateway other than subnets and public IP addresses (identities, Key Vault secrets, firewall policies) are not checked",
+]
+
+[service.api]
+source = "Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.Network 2025-07-01)"
+format = "openapi"
+spec = "specs/azure/api/applicationgateway.json"
+version = "2025-07-01"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[crud.resources.application_gateway]
+type = "Microsoft.Network/applicationGateways"
+defaults = '{"properties":{"provisioningState":"Succeeded","operationalState":"Running","enableHttp2":false}}'
+
+[crud.resources.waf_policy]
+type = "Microsoft.Network/ApplicationGatewayWebApplicationFirewallPolicies"
+defaults = '{"properties":{"provisioningState":"Succeeded","resourceState":"Enabled"}}'
+
+[ops.ApplicationGateways_CreateOrUpdate]
+crud = "application_gateway:upsert"
+level = "L2"
+
+[ops.ApplicationGateways_Get]
+crud = "application_gateway:read"
+level = "L2"
+
+[ops.ApplicationGateways_UpdateTags]
+crud = "application_gateway:update"
+level = "L2"
+
+[ops.ApplicationGateways_Delete]
+crud = "application_gateway:delete"
+level = "L2"
+
+[ops.ApplicationGateways_List]
+crud = "application_gateway:list"
+level = "L2"
+
+[ops.ApplicationGateways_ListAll]
+crud = "application_gateway:list"
+level = "L2"
+
+[ops.WebApplicationFirewallPolicies_CreateOrUpdate]
+crud = "waf_policy:upsert"
+level = "L2"
+
+[ops.WebApplicationFirewallPolicies_Get]
+crud = "waf_policy:read"
+level = "L2"
+
+[ops.WebApplicationFirewallPolicies_Delete]
+crud = "waf_policy:delete"
+level = "L2"
+
+[ops.WebApplicationFirewallPolicies_List]
+crud = "waf_policy:list"
+level = "L2"
+
+[ops.WebApplicationFirewallPolicies_ListAll]
+crud = "waf_policy:list"
+level = "L2"
+
+[ops.ApplicationGateways_Start]
+custom = true
+level = "L2"
+
+[ops.ApplicationGateways_Stop]
+custom = true
+level = "L2"

@@ -71,6 +71,7 @@
 /services/azure/appconfiguration/ @mcle/azure
 /services/azure/appinsights/ @mcle/azure
 /services/azure/appinsightsdata/ @mcle/azure
+/services/azure/applicationgateway/ @mcle/azure
 /services/azure/arm/ @mcle/azure
 /services/azure/authorization/ @mcle/azure
 /services/azure/blob/ @mcle/azure
@@ -83,6 +84,7 @@
 /services/azure/containerservice/ @mcle/azure
 /services/azure/cosmosdata/ @mcle/azure
 /services/azure/cosmosdb/ @mcle/azure
+/services/azure/datafactory/ @mcle/azure
 /services/azure/dns/ @mcle/azure
 /services/azure/emaildata/ @mcle/azure
 /services/azure/entra/ @mcle/azure
@@ -96,6 +98,7 @@
 /services/azure/loadbalancer/ @mcle/azure
 /services/azure/loganalytics/ @mcle/azure
 /services/azure/loganalyticsdata/ @mcle/azure
+/services/azure/logic/ @mcle/azure
 /services/azure/managedidentity/ @mcle/azure
 /services/azure/monitoringestion/ @mcle/azure
 /services/azure/msi/ @mcle/azure
@@ -105,17 +108,22 @@
 /services/azure/privatedns/ @mcle/azure
 /services/azure/queue/ @mcle/azure
 /services/azure/redis/ @mcle/azure
+/services/azure/search/ @mcle/azure
 /services/azure/servicebus/ @mcle/azure
+/services/azure/smsdata/ @mcle/azure
 /services/azure/sql/ @mcle/azure
 /services/azure/storage/ @mcle/azure
+/services/azure/synapse/ @mcle/azure
 /services/azure/tables/ @mcle/azure
 /services/azure/web/ @mcle/azure
 /services/gcp/aiplatform/ @mcle/gcp
+/services/gcp/alloydb/ @mcle/gcp
 /services/gcp/apigateway/ @mcle/gcp
 /services/gcp/apikeys/ @mcle/gcp
 /services/gcp/artifactregistry/ @mcle/gcp
 /services/gcp/bigquery/ @mcle/gcp
 /services/gcp/bigtable/ @mcle/gcp
+/services/gcp/certificatemanager/ @mcle/gcp
 /services/gcp/cloudfunctions/ @mcle/gcp
 /services/gcp/cloudkms/ @mcle/gcp
 /services/gcp/cloudresourcemanager/ @mcle/gcp
@@ -125,7 +133,9 @@
 /services/gcp/cloudtracev1/ @mcle/gcp
 /services/gcp/compute/ @mcle/gcp
 /services/gcp/container/ @mcle/gcp
+/services/gcp/dataflow/ @mcle/gcp
 /services/gcp/datastore/ @mcle/gcp
+/services/gcp/discoveryengine/ @mcle/gcp
 /services/gcp/dns/ @mcle/gcp
 /services/gcp/eventarc/ @mcle/gcp
 /services/gcp/firestore/ @mcle/gcp
@@ -134,6 +144,7 @@
 /services/gcp/iamv2/ @mcle/gcp
 /services/gcp/identitytoolkit/ @mcle/gcp
 /services/gcp/logging/ @mcle/gcp
+/services/gcp/managedkafka/ @mcle/gcp
 /services/gcp/metadata/ @mcle/gcp
 /services/gcp/monitoring/ @mcle/gcp
 /services/gcp/monitoringv1/ @mcle/gcp

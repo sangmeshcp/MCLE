@@ -146,3 +146,11 @@ The control plane behaves; **no traffic is forwarded** and no probe is sent.
 
 Not implemented: rule health, port mapping queries, IP-based migration and swapping public IPs.
 
+
+## Azure Application Gateway
+
+Application gateways and web application firewall policies are managed through the network
+API. A gateway's listeners, ports, pools, settings and rules get child ids, and a reference
+to a child, subnet or public IP address that does not exist is refused. `start` and `stop`
+change `operationalState`. No traffic is routed and backend health is not served. See
+[0090](../decisions/0090-azure-google-catalogue.md).

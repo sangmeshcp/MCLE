@@ -1,5 +1,6 @@
 #![forbid(unsafe_code)]
 
+pub mod aip;
 pub mod cel;
 pub mod emulator;
 pub mod hash;
@@ -305,6 +306,10 @@ pub fn api_host(head: &RequestHead) -> Option<&str> {
 /// or the `<region>-` prefix of regional endpoints (`us-central1-run`).
 fn service_label(label: &str) -> &str {
     let label = label.strip_prefix("content-").unwrap_or(label);
+    // Vertex AI Search names its multi-region in front: `global-discoveryengine`.
+    if let Some(("global" | "us" | "eu", "discoveryengine")) = label.split_once('-') {
+        return "discoveryengine";
+    }
     let mut parts = label.splitn(3, '-');
     match (parts.next(), parts.next(), parts.next()) {
         (Some(_), Some(zone), Some(service)) if zone.ends_with(|c: char| c.is_ascii_digit()) => {
@@ -960,6 +965,7 @@ mod tests {
             ("oauth2.googleapis.com", "oauth2"),
             ("us-central1-run.googleapis.com", "run"),
             ("content-storage.googleapis.com", "storage"),
+            ("global-discoveryengine.googleapis.com", "discoveryengine"),
             ("logging.us-central1.rep.googleapis.com", "logging"),
             ("storage.mtls.googleapis.com", "storage"),
         ] {

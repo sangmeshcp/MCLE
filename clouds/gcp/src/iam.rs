@@ -202,6 +202,19 @@ fn role_permissions(role: &str) -> Option<&'static [&'static str]> {
         "roles/viewer" => &["*.get", "*.list", "*.getIamPolicy"],
         "roles/aiplatform.admin" => &["aiplatform.*"],
         "roles/aiplatform.user" => &["aiplatform.endpoints.predict"],
+        "roles/certificatemanager.owner" => &["certificatemanager.*"],
+        "roles/certificatemanager.viewer" => {
+            &["certificatemanager.*.get", "certificatemanager.*.list"]
+        }
+        "roles/alloydb.admin" => &["alloydb.*"],
+        "roles/alloydb.client" => &["alloydb.instances.connect", "alloydb.instances.get"],
+        "roles/alloydb.viewer" => &["alloydb.*.get", "alloydb.*.list"],
+        "roles/dataflow.admin" | "roles/dataflow.developer" => &["dataflow.*"],
+        "roles/dataflow.viewer" => &["dataflow.*.get", "dataflow.*.list"],
+        "roles/discoveryengine.admin" => &["discoveryengine.*"],
+        "roles/discoveryengine.viewer" => &["discoveryengine.*.get", "discoveryengine.*.list"],
+        "roles/managedkafka.admin" => &["managedkafka.*"],
+        "roles/managedkafka.viewer" => &["managedkafka.*.get", "managedkafka.*.list"],
         "roles/secretmanager.admin" => &["secretmanager.*"],
         "roles/secretmanager.secretAccessor" => &["secretmanager.versions.access"],
         "roles/parametermanager.parameterAccessor" => &[

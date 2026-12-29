@@ -1,0 +1,114 @@
+[service]
+cloud = "gcp"
+name = "discoveryengine"
+display = "Vertex AI Search"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/gcp"]
+facade = "custom"
+known_gaps = [
+  "Nothing is indexed: search, answer, recommendations and conversations are refused",
+  "Documents are imported from inline sources only",
+  "Only the default collection is served, and not the paths that leave it out",
+  "Schemas, serving configs, site search and user events are not implemented",
+]
+
+[service.api]
+source = "googleapis/google-api-go-client@e0f566e061fdf8ff5063e01b4aee31e142d91ab1 (discoveryengine/v1)"
+format = "discovery"
+spec = "specs/gcp/api/discoveryengine.v1.json"
+version = "v1"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops."projects.locations.collections.dataStores.create"]
+iam_action = "discoveryengine.dataStores.create"
+custom = true
+level = "L1"
+
+[ops."projects.locations.collections.dataStores.get"]
+iam_action = "discoveryengine.dataStores.get"
+custom = true
+level = "L1"
+
+[ops."projects.locations.collections.dataStores.list"]
+iam_action = "discoveryengine.dataStores.list"
+custom = true
+level = "L1"
+
+[ops."projects.locations.collections.dataStores.patch"]
+iam_action = "discoveryengine.dataStores.update"
+custom = true
+level = "L1"
+
+[ops."projects.locations.collections.dataStores.delete"]
+iam_action = "discoveryengine.dataStores.delete"
+custom = true
+level = "L1"
+
+[ops."projects.locations.collections.engines.create"]
+iam_action = "discoveryengine.engines.create"
+custom = true
+level = "L1"
+
+[ops."projects.locations.collections.engines.get"]
+iam_action = "discoveryengine.engines.get"
+custom = true
+level = "L1"
+
+[ops."projects.locations.collections.engines.list"]
+iam_action = "discoveryengine.engines.list"
+custom = true
+level = "L1"
+
+[ops."projects.locations.collections.engines.patch"]
+iam_action = "discoveryengine.engines.update"
+custom = true
+level = "L1"
+
+[ops."projects.locations.collections.engines.delete"]
+iam_action = "discoveryengine.engines.delete"
+custom = true
+level = "L1"
+
+[ops."projects.locations.collections.dataStores.branches.documents.create"]
+iam_action = "discoveryengine.documents.create"
+custom = true
+level = "L1"
+
+[ops."projects.locations.collections.dataStores.branches.documents.get"]
+iam_action = "discoveryengine.documents.get"
+custom = true
+level = "L1"
+
+[ops."projects.locations.collections.dataStores.branches.documents.list"]
+iam_action = "discoveryengine.documents.list"
+custom = true
+level = "L1"
+
+[ops."projects.locations.collections.dataStores.branches.documents.patch"]
+iam_action = "discoveryengine.documents.update"
+custom = true
+level = "L1"
+
+[ops."projects.locations.collections.dataStores.branches.documents.delete"]
+iam_action = "discoveryengine.documents.delete"
+custom = true
+level = "L1"
+
+[ops."projects.locations.collections.dataStores.branches.documents.import"]
+iam_action = "discoveryengine.documents.import"
+custom = true
+level = "L1"
+
+[ops."projects.locations.collections.operations.get"]
+iam_action = "discoveryengine.operations.get"
+custom = true
+level = "L1"
+
+[ops."projects.locations.collections.operations.list"]
+iam_action = "discoveryengine.operations.list"
+custom = true
+level = "L1"

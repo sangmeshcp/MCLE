@@ -79,6 +79,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("azure", "appconfiguration", "azure-appconfiguration"),
     ("azure", "appinsights", "azure-appinsights"),
     ("azure", "appinsightsdata", "azure-appinsightsdata"),
+    ("azure", "applicationgateway", "azure-applicationgateway"),
     ("azure", "arm", "azure-arm"),
     ("azure", "authorization", "azure-authorization"),
     ("azure", "blob", "azure-blob"),
@@ -91,6 +92,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("azure", "containerservice", "azure-containerservice"),
     ("azure", "cosmosdata", "azure-cosmosdata"),
     ("azure", "cosmosdb", "azure-cosmosdb"),
+    ("azure", "datafactory", "azure-datafactory"),
     ("azure", "dns", "azure-dns"),
     ("azure", "emaildata", "azure-emaildata"),
     ("azure", "entra", "azure-entra"),
@@ -104,6 +106,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("azure", "loadbalancer", "azure-loadbalancer"),
     ("azure", "loganalytics", "azure-loganalytics"),
     ("azure", "loganalyticsdata", "azure-loganalyticsdata"),
+    ("azure", "logic", "azure-logic"),
     ("azure", "managedidentity", "azure-managedidentity"),
     ("azure", "monitoringestion", "azure-monitoringestion"),
     ("azure", "msi", "azure-msi"),
@@ -113,17 +116,22 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("azure", "privatedns", "azure-privatedns"),
     ("azure", "queue", "azure-queue"),
     ("azure", "redis", "azure-redis"),
+    ("azure", "search", "azure-search"),
     ("azure", "servicebus", "azure-servicebus"),
+    ("azure", "smsdata", "azure-smsdata"),
     ("azure", "sql", "azure-sql"),
     ("azure", "storage", "azure-storage"),
+    ("azure", "synapse", "azure-synapse"),
     ("azure", "tables", "azure-tables"),
     ("azure", "web", "azure-web"),
     ("gcp", "aiplatform", "gcp-aiplatform"),
+    ("gcp", "alloydb", "gcp-alloydb"),
     ("gcp", "apigateway", "gcp-apigateway"),
     ("gcp", "apikeys", "gcp-apikeys"),
     ("gcp", "artifactregistry", "gcp-artifactregistry"),
     ("gcp", "bigquery", "gcp-bigquery"),
     ("gcp", "bigtable", "gcp-bigtable"),
+    ("gcp", "certificatemanager", "gcp-certificatemanager"),
     ("gcp", "cloudfunctions", "gcp-cloudfunctions"),
     ("gcp", "cloudkms", "gcp-cloudkms"),
     ("gcp", "cloudresourcemanager", "gcp-cloudresourcemanager"),
@@ -133,7 +141,9 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("gcp", "cloudtracev1", "gcp-cloudtracev1"),
     ("gcp", "compute", "gcp-compute"),
     ("gcp", "container", "gcp-container"),
+    ("gcp", "dataflow", "gcp-dataflow"),
     ("gcp", "datastore", "gcp-datastore"),
+    ("gcp", "discoveryengine", "gcp-discoveryengine"),
     ("gcp", "dns", "gcp-dns"),
     ("gcp", "eventarc", "gcp-eventarc"),
     ("gcp", "firestore", "gcp-firestore"),
@@ -142,6 +152,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("gcp", "iamv2", "gcp-iamv2"),
     ("gcp", "identitytoolkit", "gcp-identitytoolkit"),
     ("gcp", "logging", "gcp-logging"),
+    ("gcp", "managedkafka", "gcp-managedkafka"),
     ("gcp", "metadata", "gcp-metadata"),
     ("gcp", "monitoring", "gcp-monitoring"),
     ("gcp", "monitoringv1", "gcp-monitoringv1"),
@@ -419,6 +430,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "azure-appinsightsdata")]
         p.services
             .push(mcle_svc_azure_appinsightsdata::facade(host, &*adapter));
+        #[cfg(feature = "azure-applicationgateway")]
+        p.services
+            .push(mcle_svc_azure_applicationgateway::facade(host, &*adapter));
         #[cfg(feature = "azure-arm")]
         p.services.push(mcle_svc_azure_arm::facade(host, &*adapter));
         #[cfg(feature = "azure-authorization")]
@@ -454,6 +468,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "azure-cosmosdb")]
         p.services
             .push(mcle_svc_azure_cosmosdb::facade(host, &*adapter));
+        #[cfg(feature = "azure-datafactory")]
+        p.services
+            .push(mcle_svc_azure_datafactory::facade(host, &*adapter));
         #[cfg(feature = "azure-dns")]
         p.services.push(mcle_svc_azure_dns::facade(host, &*adapter));
         #[cfg(feature = "azure-emaildata")]
@@ -492,6 +509,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "azure-loganalyticsdata")]
         p.services
             .push(mcle_svc_azure_loganalyticsdata::facade(host, &*adapter));
+        #[cfg(feature = "azure-logic")]
+        p.services
+            .push(mcle_svc_azure_logic::facade(host, &*adapter));
         #[cfg(feature = "azure-managedidentity")]
         p.services
             .push(mcle_svc_azure_managedidentity::facade(host, &*adapter));
@@ -518,14 +538,23 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "azure-redis")]
         p.services
             .push(mcle_svc_azure_redis::facade(host, &*adapter));
+        #[cfg(feature = "azure-search")]
+        p.services
+            .push(mcle_svc_azure_search::facade(host, &*adapter));
         #[cfg(feature = "azure-servicebus")]
         p.services
             .push(mcle_svc_azure_servicebus::facade(host, &*adapter));
+        #[cfg(feature = "azure-smsdata")]
+        p.services
+            .push(mcle_svc_azure_smsdata::facade(host, &*adapter));
         #[cfg(feature = "azure-sql")]
         p.services.push(mcle_svc_azure_sql::facade(host, &*adapter));
         #[cfg(feature = "azure-storage")]
         p.services
             .push(mcle_svc_azure_storage::facade(host, &*adapter));
+        #[cfg(feature = "azure-synapse")]
+        p.services
+            .push(mcle_svc_azure_synapse::facade(host, &*adapter));
         #[cfg(feature = "azure-tables")]
         p.services
             .push(mcle_svc_azure_tables::facade(host, &*adapter));
@@ -540,6 +569,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "gcp-aiplatform")]
         p.services
             .push(mcle_svc_gcp_aiplatform::facade(host, &*adapter));
+        #[cfg(feature = "gcp-alloydb")]
+        p.services
+            .push(mcle_svc_gcp_alloydb::facade(host, &*adapter));
         #[cfg(feature = "gcp-apigateway")]
         p.services
             .push(mcle_svc_gcp_apigateway::facade(host, &*adapter));
@@ -555,6 +587,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "gcp-bigtable")]
         p.services
             .push(mcle_svc_gcp_bigtable::facade(host, &*adapter));
+        #[cfg(feature = "gcp-certificatemanager")]
+        p.services
+            .push(mcle_svc_gcp_certificatemanager::facade(host, &*adapter));
         #[cfg(feature = "gcp-cloudfunctions")]
         p.services
             .push(mcle_svc_gcp_cloudfunctions::facade(host, &*adapter));
@@ -582,9 +617,15 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "gcp-container")]
         p.services
             .push(mcle_svc_gcp_container::facade(host, &*adapter));
+        #[cfg(feature = "gcp-dataflow")]
+        p.services
+            .push(mcle_svc_gcp_dataflow::facade(host, &*adapter));
         #[cfg(feature = "gcp-datastore")]
         p.services
             .push(mcle_svc_gcp_datastore::facade(host, &*adapter));
+        #[cfg(feature = "gcp-discoveryengine")]
+        p.services
+            .push(mcle_svc_gcp_discoveryengine::facade(host, &*adapter));
         #[cfg(feature = "gcp-dns")]
         p.services.push(mcle_svc_gcp_dns::facade(host, &*adapter));
         #[cfg(feature = "gcp-eventarc")]
@@ -606,6 +647,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "gcp-logging")]
         p.services
             .push(mcle_svc_gcp_logging::facade(host, &*adapter));
+        #[cfg(feature = "gcp-managedkafka")]
+        p.services
+            .push(mcle_svc_gcp_managedkafka::facade(host, &*adapter));
         #[cfg(feature = "gcp-metadata")]
         p.services
             .push(mcle_svc_gcp_metadata::facade(host, &*adapter));

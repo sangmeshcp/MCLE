@@ -1295,6 +1295,7 @@ dependencies = [
  "mcle-svc-azure-appconfiguration",
  "mcle-svc-azure-appinsights",
  "mcle-svc-azure-appinsightsdata",
+ "mcle-svc-azure-applicationgateway",
  "mcle-svc-azure-arm",
  "mcle-svc-azure-authorization",
  "mcle-svc-azure-blob",
@@ -1307,6 +1308,7 @@ dependencies = [
  "mcle-svc-azure-containerservice",
  "mcle-svc-azure-cosmosdata",
  "mcle-svc-azure-cosmosdb",
+ "mcle-svc-azure-datafactory",
  "mcle-svc-azure-dns",
  "mcle-svc-azure-emaildata",
  "mcle-svc-azure-entra",
@@ -1320,6 +1322,7 @@ dependencies = [
  "mcle-svc-azure-loadbalancer",
  "mcle-svc-azure-loganalytics",
  "mcle-svc-azure-loganalyticsdata",
+ "mcle-svc-azure-logic",
  "mcle-svc-azure-managedidentity",
  "mcle-svc-azure-monitoringestion",
  "mcle-svc-azure-msi",
@@ -1329,17 +1332,22 @@ dependencies = [
  "mcle-svc-azure-privatedns",
  "mcle-svc-azure-queue",
  "mcle-svc-azure-redis",
+ "mcle-svc-azure-search",
  "mcle-svc-azure-servicebus",
+ "mcle-svc-azure-smsdata",
  "mcle-svc-azure-sql",
  "mcle-svc-azure-storage",
+ "mcle-svc-azure-synapse",
  "mcle-svc-azure-tables",
  "mcle-svc-azure-web",
  "mcle-svc-gcp-aiplatform",
+ "mcle-svc-gcp-alloydb",
  "mcle-svc-gcp-apigateway",
  "mcle-svc-gcp-apikeys",
  "mcle-svc-gcp-artifactregistry",
  "mcle-svc-gcp-bigquery",
  "mcle-svc-gcp-bigtable",
+ "mcle-svc-gcp-certificatemanager",
  "mcle-svc-gcp-cloudfunctions",
  "mcle-svc-gcp-cloudkms",
  "mcle-svc-gcp-cloudresourcemanager",
@@ -1349,7 +1357,9 @@ dependencies = [
  "mcle-svc-gcp-cloudtracev1",
  "mcle-svc-gcp-compute",
  "mcle-svc-gcp-container",
+ "mcle-svc-gcp-dataflow",
  "mcle-svc-gcp-datastore",
+ "mcle-svc-gcp-discoveryengine",
  "mcle-svc-gcp-dns",
  "mcle-svc-gcp-eventarc",
  "mcle-svc-gcp-firestore",
@@ -1358,6 +1368,7 @@ dependencies = [
  "mcle-svc-gcp-iamv2",
  "mcle-svc-gcp-identitytoolkit",
  "mcle-svc-gcp-logging",
+ "mcle-svc-gcp-managedkafka",
  "mcle-svc-gcp-metadata",
  "mcle-svc-gcp-monitoring",
  "mcle-svc-gcp-monitoringv1",
@@ -1516,6 +1527,7 @@ dependencies = [
 name = "mcle-cloud-azure"
 version = "0.2.0"
 dependencies = [
+ "async-trait",
  "base64 0.22.1",
  "bytes",
  "mcle-core",
@@ -1530,6 +1542,7 @@ dependencies = [
  "serde",
  "serde_json",
  "time",
+ "tokio",
  "uuid",
 ]
 
@@ -3082,6 +3095,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-azure-applicationgateway"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-azure",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-azure-arm"
 version = "0.2.0"
 dependencies = [
@@ -3262,6 +3289,19 @@ dependencies = [
  "async-trait",
  "mcle-cloud-azure",
  "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-azure-datafactory"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-azure",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
@@ -3476,6 +3516,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-azure-logic"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-azure",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-azure-managedidentity"
 version = "0.2.0"
 dependencies = [
@@ -3610,6 +3664,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-azure-search"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-azure",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-azure-servicebus"
 version = "0.2.0"
 dependencies = [
@@ -3621,6 +3689,20 @@ dependencies = [
  "serde",
  "serde_json",
  "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-azure-smsdata"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-azure",
+ "mcle-engine-mail",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
  "tokio",
 ]
 
@@ -3655,6 +3737,19 @@ dependencies = [
  "serde",
  "serde_json",
  "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-azure-synapse"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-azure",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
  "tokio",
 ]
 
@@ -3698,6 +3793,20 @@ version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-engine-aigateway",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-gcp-alloydb"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-gcp",
+ "mcle-engine-dbserver",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
@@ -3783,6 +3892,22 @@ dependencies = [
  "time",
  "tokio",
  "tracing",
+]
+
+[[package]]
+name = "mcle-svc-gcp-certificatemanager"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "mcle-cloud-gcp",
+ "mcle-engine-dns",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
 ]
 
 [[package]]
@@ -3927,6 +4052,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-gcp-dataflow"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-gcp",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-gcp-datastore"
 version = "0.2.0"
 dependencies = [
@@ -3937,6 +4075,19 @@ dependencies = [
  "serde",
  "serde_json",
  "time",
+]
+
+[[package]]
+name = "mcle-svc-gcp-discoveryengine"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-gcp",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
 ]
 
 [[package]]
@@ -4060,6 +4211,21 @@ dependencies = [
  "serde",
  "serde_json",
  "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-gcp-managedkafka"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-gcp",
+ "mcle-engine-log",
+ "mcle-sdk",
+ "mcle-testkit",
+ "mcle-wire-kafka",
+ "serde",
+ "serde_json",
  "tokio",
 ]
 

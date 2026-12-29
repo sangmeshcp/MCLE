@@ -8,6 +8,7 @@ pub mod global_names;
 pub mod monitor;
 pub mod principal_ids;
 pub mod rbac;
+pub mod records;
 pub mod sas;
 pub mod shaper;
 pub mod storage_keys;
@@ -109,6 +110,10 @@ pub fn data_plane(head: &RequestHead) -> Option<&'static str> {
     let host = host.split(':').next().unwrap_or(host).to_ascii_lowercase();
     // Email has its own paths, so that an HMAC signature or a plain host reaches it.
     let email = head.path == "/emails:send" || head.path.starts_with("/emails/operations/");
+    // SMS shares the email hosts. Elsewhere `/sms` may be a bucket or a container.
+    let sms = (head.path == "/sms" || head.path.starts_with("/sms/"))
+        && head.method == "POST"
+        && head.query.split('&').any(|p| p.starts_with("api-version="));
     // Otherwise only App Configuration connection strings sign with HMAC.
     let hmac = head
         .header("authorization")
@@ -131,7 +136,11 @@ pub fn data_plane(head: &RequestHead) -> Option<&'static str> {
     DATA_PLANES
         .iter()
         .find(|(suffix, _)| host.ends_with(suffix))
-        .map(|(_, name)| *name)
+        .map(|(_, name)| match *name {
+            "emaildata" if sms => "smsdata",
+            name => name,
+        })
+        .or(sms.then_some("smsdata"))
         // Reached through a plain host or `*.cognitiveservices.azure.com`.
         .or(head
             .path
@@ -702,6 +711,18 @@ mod tests {
         assert_eq!(data_plane(&head("KV1.vault.azure.net:443")), Some("vault"));
         assert_eq!(data_plane(&head("management.azure.com")), None);
         assert_eq!(data_plane(&head("cfg.azconfig.io")), Some("appconfig"));
+        let sms = |host: &str, method: &str| {
+            data_plane(&RequestHead {
+                method: method.into(),
+                path: "/sms".into(),
+                query: "api-version=2026-01-23".into(),
+                ..head(host)
+            })
+        };
+        assert_eq!(sms("c.communication.azure.com", "POST"), Some("smsdata"));
+        assert_eq!(sms("localhost:4700", "POST"), Some("smsdata"));
+        assert_eq!(sms("a.blob.core.windows.net", "POST"), Some("blob"));
+        assert_eq!(sms("localhost:4700", "GET"), None);
         let with_query = |q: &str| RequestHead {
             headers: vec![("host".into(), "localhost:4700".into())],
             query: q.into(),

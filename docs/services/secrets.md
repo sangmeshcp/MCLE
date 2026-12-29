@@ -51,3 +51,12 @@ Manager and IBM App Configuration share a configuration engine with revisions, l
 ETag preconditions, locks and snapshots. `SecureString` parameters are sealed with the key
 engine, and `/aws/reference/secretsmanager/<id>` reads Secrets Manager. See
 [0029](../decisions/0029-config-engine.md).
+
+## Certificates
+
+Google Certificate Manager keeps certificates, certificate maps and their entries, DNS
+authorizations, trust configs and issuance configs. A self-managed certificate's expiry and
+DNS names are read from its PEM. Nothing is issued: a Google-managed certificate with DNS
+authorizations is `PROVISIONING` until their CNAME records are in a
+[Cloud DNS](networking.md) zone of the sandbox, then `ACTIVE`. See
+[0090](../decisions/0090-azure-google-catalogue.md).

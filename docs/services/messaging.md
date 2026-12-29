@@ -59,6 +59,11 @@ resolution; MCLE's own address serves the same paths. Under `--iam enforce` they
 Deleting records before an offset, quotas, the schema registry and consumer group operations
 are not implemented.
 
+Google's Managed Service for Apache Kafka serves clusters, topics and consumer groups. A
+cluster's `bootstrapAddress` is this broker's host and port, and every cluster of a sandbox
+lists the same topics and groups. See
+[0090](../decisions/0090-azure-google-catalogue.md).
+
 ## Event Hubs and Service Bus over AMQP
 
 `mcle start` serves AMQP 1.0 on port 5672, for the Event Hubs and Service Bus SDKs. Like Kafka, it uses a free

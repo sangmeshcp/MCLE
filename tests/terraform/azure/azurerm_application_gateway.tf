@@ -1,4 +1,5 @@
 # verifies(L1): azure/arm: Resources_CreateOrUpdate, Resources_Get, Resources_Delete
+# verifies(L2): azure/applicationgateway: ApplicationGateways_CreateOrUpdate, ApplicationGateways_Get, ApplicationGateways_Delete
 
 resource "azurerm_resource_group" "rg" {
   name     = "mcle-tf"

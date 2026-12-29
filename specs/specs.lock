@@ -3241,4 +3241,129 @@ format = "smithy"
 ref = "81e275e7532ce51dbbd1af7b0c15491dc4d39b16"
 license = "Apache-2.0"
 license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+
+[[spec]]
+path = "specs/gcp/api/certificatemanager.v1.json"
+source = "https://github.com/googleapis/google-api-go-client/blob/{ref}/certificatemanager/v1/certificatemanager-api.json"
+format = "discovery"
+ref = "e0f566e061fdf8ff5063e01b4aee31e142d91ab1"
+license = "BSD-3-Clause"
+license_file = "specs/LICENSES/google-api-go-client.BSD-3-Clause.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/api/managedkafka.v1.json"
+source = "https://github.com/googleapis/google-api-go-client/blob/{ref}/managedkafka/v1/managedkafka-api.json"
+format = "discovery"
+ref = "e0f566e061fdf8ff5063e01b4aee31e142d91ab1"
+license = "BSD-3-Clause"
+license_file = "specs/LICENSES/google-api-go-client.BSD-3-Clause.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/applicationgateway.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/network/resource-manager/Microsoft.Network/Network/stable/2025-07-01/applicationGateway.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/search.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/search/resource-manager/Microsoft.Search/Search/stable/2025-05-01/search.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/logic.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/logic/resource-manager/Microsoft.Logic/Logic/stable/2019-05-01/logic.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/datafactory.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/datafactory/resource-manager/Microsoft.DataFactory/DataFactory/stable/2018-06-01/openapi.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/synapse.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/synapse/resource-manager/Microsoft.Synapse/Synapse/stable/2021-06-01/workspace.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/synapse-sqlpool.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/synapse/resource-manager/Microsoft.Synapse/Synapse/stable/2021-06-01/sqlPool.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/synapse-bigdatapool.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/synapse/resource-manager/Microsoft.Synapse/Synapse/stable/2021-06-01/bigDataPool.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/synapse-firewallrule.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/synapse/resource-manager/Microsoft.Synapse/Synapse/stable/2021-06-01/firewallRule.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/smsdata.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/communication/data-plane/Sms/stable/2026-01-23/communicationservicessms.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/api/alloydb.v1.json"
+source = "https://github.com/googleapis/google-api-go-client/blob/{ref}/alloydb/v1/alloydb-api.json"
+format = "discovery"
+ref = "e0f566e061fdf8ff5063e01b4aee31e142d91ab1"
+license = "BSD-3-Clause"
+license_file = "specs/LICENSES/google-api-go-client.BSD-3-Clause.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/api/discoveryengine.v1.json"
+source = "https://github.com/googleapis/google-api-go-client/blob/{ref}/discoveryengine/v1/discoveryengine-api.json"
+format = "discovery"
+ref = "e0f566e061fdf8ff5063e01b4aee31e142d91ab1"
+license = "BSD-3-Clause"
+license_file = "specs/LICENSES/google-api-go-client.BSD-3-Clause.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/api/dataflow.v1b3.json"
+source = "https://github.com/googleapis/google-api-go-client/blob/{ref}/dataflow/v1b3/dataflow-api.json"
+format = "discovery"
+ref = "e0f566e061fdf8ff5063e01b4aee31e142d91ab1"
+license = "BSD-3-Clause"
+license_file = "specs/LICENSES/google-api-go-client.BSD-3-Clause.txt"
 status = "vendored"

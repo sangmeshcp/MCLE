@@ -1,0 +1,196 @@
+[service]
+cloud = "azure"
+name = "datafactory"
+display = "Azure Data Factory"
+tier = "T2"
+engines = ["crud"]
+owners = ["@mcle/azure"]
+facade = "custom"
+protocol = "arm"
+case_insensitive_paths = true
+known_gaps = [
+  "Nothing runs: pipelines cannot be run, and a started trigger never fires",
+  "References between linked services, datasets and pipelines are not checked",
+  "Managed virtual networks and private endpoints cannot be created",
+  "Secrets given in a linked service are returned as sent",
+]
+
+[service.api]
+source = "Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.DataFactory 2018-06-01)"
+format = "openapi"
+spec = "specs/azure/api/datafactory.json"
+version = "2018-06-01"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[crud.resources.factory]
+type = "Microsoft.DataFactory/factories"
+
+[crud.resources.pipeline]
+type = "Microsoft.DataFactory/factories/pipelines"
+no_location = 'true'
+no_tags = 'true'
+
+[crud.resources.linked_service]
+type = "Microsoft.DataFactory/factories/linkedservices"
+no_location = 'true'
+no_tags = 'true'
+
+[crud.resources.dataset]
+type = "Microsoft.DataFactory/factories/datasets"
+no_location = 'true'
+no_tags = 'true'
+
+[crud.resources.data_flow]
+type = "Microsoft.DataFactory/factories/dataflows"
+no_location = 'true'
+no_tags = 'true'
+
+[crud.resources.adf_trigger]
+type = "Microsoft.DataFactory/factories/triggers"
+no_location = 'true'
+no_tags = 'true'
+defaults = '{"properties": {"runtimeState": "Stopped"}}'
+
+[crud.resources.integration_runtime]
+type = "Microsoft.DataFactory/factories/integrationRuntimes"
+no_location = 'true'
+no_tags = 'true'
+
+[ops.Factories_CreateOrUpdate]
+crud = "factory:upsert"
+level = "L1"
+
+[ops.Factories_Get]
+crud = "factory:read"
+level = "L1"
+
+[ops.Factories_Update]
+crud = "factory:update"
+level = "L1"
+
+[ops.Factories_Delete]
+crud = "factory:delete"
+level = "L1"
+
+[ops.Factories_List]
+crud = "factory:list"
+level = "L1"
+
+[ops.Factories_ListByResourceGroup]
+crud = "factory:list"
+level = "L1"
+
+[ops.Pipelines_CreateOrUpdate]
+crud = "pipeline:upsert"
+level = "L1"
+
+[ops.Pipelines_Get]
+crud = "pipeline:read"
+level = "L1"
+
+[ops.Pipelines_Delete]
+crud = "pipeline:delete"
+level = "L1"
+
+[ops.Pipelines_ListByFactory]
+crud = "pipeline:list"
+level = "L1"
+
+[ops.LinkedServices_CreateOrUpdate]
+crud = "linked_service:upsert"
+level = "L1"
+
+[ops.LinkedServices_Get]
+crud = "linked_service:read"
+level = "L1"
+
+[ops.LinkedServices_Delete]
+crud = "linked_service:delete"
+level = "L1"
+
+[ops.LinkedServices_ListByFactory]
+crud = "linked_service:list"
+level = "L1"
+
+[ops.Datasets_CreateOrUpdate]
+crud = "dataset:upsert"
+level = "L1"
+
+[ops.Datasets_Get]
+crud = "dataset:read"
+level = "L1"
+
+[ops.Datasets_Delete]
+crud = "dataset:delete"
+level = "L1"
+
+[ops.Datasets_ListByFactory]
+crud = "dataset:list"
+level = "L1"
+
+[ops.DataFlows_CreateOrUpdate]
+crud = "data_flow:upsert"
+level = "L1"
+
+[ops.DataFlows_Get]
+crud = "data_flow:read"
+level = "L1"
+
+[ops.DataFlows_Delete]
+crud = "data_flow:delete"
+level = "L1"
+
+[ops.DataFlows_ListByFactory]
+crud = "data_flow:list"
+level = "L1"
+
+[ops.Triggers_CreateOrUpdate]
+crud = "adf_trigger:upsert"
+level = "L1"
+
+[ops.Triggers_Get]
+crud = "adf_trigger:read"
+level = "L1"
+
+[ops.Triggers_Delete]
+crud = "adf_trigger:delete"
+level = "L1"
+
+[ops.Triggers_ListByFactory]
+crud = "adf_trigger:list"
+level = "L1"
+
+[ops.IntegrationRuntimes_CreateOrUpdate]
+crud = "integration_runtime:upsert"
+level = "L1"
+
+[ops.IntegrationRuntimes_Get]
+crud = "integration_runtime:read"
+level = "L1"
+
+[ops.IntegrationRuntimes_Update]
+crud = "integration_runtime:update"
+level = "L1"
+
+[ops.IntegrationRuntimes_Delete]
+crud = "integration_runtime:delete"
+level = "L1"
+
+[ops.IntegrationRuntimes_ListByFactory]
+crud = "integration_runtime:list"
+level = "L1"
+
+[ops.Triggers_Start]
+custom = true
+level = "L1"
+
+[ops.Triggers_Stop]
+custom = true
+level = "L1"
+
+[ops.ManagedVirtualNetworks_ListByFactory]
+custom = true
+level = "L1"

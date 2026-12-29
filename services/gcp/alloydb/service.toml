@@ -1,0 +1,128 @@
+[service]
+cloud = "gcp"
+name = "alloydb"
+display = "AlloyDB for PostgreSQL"
+tier = "T1"
+engines = ["dbserver"]
+owners = ["@mcle/gcp"]
+facade = "custom"
+known_gaps = [
+  "A primary instance is backed by MCLE's PostgreSQL server (a sidecar or MCLE_EXTERNAL_POSTGRES_URL); without one it is a record with an address nothing listens on",
+  "Read pool instances share the primary's server; secondary clusters, backups, restores, failover, import and export are not implemented",
+  "Client certificates and the AlloyDB Auth Proxy are not supported; connect to the instance's address directly",
+]
+
+[service.api]
+source = "googleapis/google-api-go-client@e0f566e061fdf8ff5063e01b4aee31e142d91ab1 (alloydb/v1)"
+format = "discovery"
+spec = "specs/gcp/api/alloydb.v1.json"
+version = "v1"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops."projects.locations.clusters.create"]
+iam_action = "alloydb.clusters.create"
+custom = true
+level = "L2"
+
+[ops."projects.locations.clusters.get"]
+iam_action = "alloydb.clusters.get"
+custom = true
+level = "L2"
+
+[ops."projects.locations.clusters.list"]
+iam_action = "alloydb.clusters.list"
+custom = true
+level = "L2"
+
+[ops."projects.locations.clusters.patch"]
+iam_action = "alloydb.clusters.update"
+custom = true
+level = "L2"
+
+[ops."projects.locations.clusters.delete"]
+iam_action = "alloydb.clusters.delete"
+custom = true
+level = "L2"
+
+[ops."projects.locations.clusters.instances.create"]
+iam_action = "alloydb.instances.create"
+custom = true
+level = "L2"
+
+[ops."projects.locations.clusters.instances.get"]
+iam_action = "alloydb.instances.get"
+custom = true
+level = "L2"
+
+[ops."projects.locations.clusters.instances.list"]
+iam_action = "alloydb.instances.list"
+custom = true
+level = "L2"
+
+[ops."projects.locations.clusters.instances.patch"]
+iam_action = "alloydb.instances.update"
+custom = true
+level = "L2"
+
+[ops."projects.locations.clusters.instances.delete"]
+iam_action = "alloydb.instances.delete"
+custom = true
+level = "L2"
+
+[ops."projects.locations.clusters.instances.restart"]
+iam_action = "alloydb.instances.restart"
+custom = true
+level = "L2"
+
+[ops."projects.locations.clusters.users.create"]
+iam_action = "alloydb.users.create"
+custom = true
+level = "L2"
+
+[ops."projects.locations.clusters.users.get"]
+iam_action = "alloydb.users.get"
+custom = true
+level = "L2"
+
+[ops."projects.locations.clusters.users.list"]
+iam_action = "alloydb.users.list"
+custom = true
+level = "L2"
+
+[ops."projects.locations.clusters.users.patch"]
+iam_action = "alloydb.users.update"
+custom = true
+level = "L2"
+
+[ops."projects.locations.clusters.users.delete"]
+iam_action = "alloydb.users.delete"
+custom = true
+level = "L2"
+
+[ops."projects.locations.clusters.instances.getConnectionInfo"]
+iam_action = "alloydb.instances.connect"
+custom = true
+level = "L2"
+
+[ops."projects.locations.operations.get"]
+iam_action = "alloydb.operations.get"
+custom = true
+level = "L2"
+
+[ops."projects.locations.operations.list"]
+iam_action = "alloydb.operations.list"
+custom = true
+level = "L2"
+
+[ops."projects.locations.operations.cancel"]
+iam_action = "alloydb.operations.cancel"
+custom = true
+level = "L2"
+
+[ops."projects.locations.operations.delete"]
+iam_action = "alloydb.operations.delete"
+custom = true
+level = "L2"

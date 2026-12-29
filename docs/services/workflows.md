@@ -41,3 +41,20 @@ Applications and runs are records. **No Spark application is run:** a new run is
 stays so until it is canceled, so a caller that waits for it to finish times out (in Terraform,
 keep `oci_dataflow_invoke_run` asynchronous). Pools, private and SQL endpoints, run logs and
 statements are not implemented.
+
+## Azure Logic Apps
+
+`Microsoft.Logic/workflows` stores a definition and whether the workflow is enabled. Nothing
+runs: triggers do not fire, there are no runs and no callback URLs.
+
+## Azure Data Factory and Synapse
+
+Data Factory factories, pipelines, linked services, datasets, data flows, integration runtimes
+and triggers, and Synapse workspaces, SQL pools, Spark pools and firewall rules, are records.
+No pipeline, query or job runs. Starting or pausing a trigger or pool changes only its state.
+
+## Google Dataflow
+
+Jobs, and launches from classic and flex templates, are records. No pipeline runs: a job reports
+`JOB_STATE_RUNNING` until it is cancelled or drained, its metrics and messages are empty, and a
+template path is recorded without being read.
