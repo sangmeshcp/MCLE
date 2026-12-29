@@ -188,6 +188,39 @@ fn tags_of(body: &Value, into: &mut Vec<Value>) -> Result<(), CloudError> {
     Ok(())
 }
 
+/// Attaches the roles in `member` and sets the default, which must be one of the attached roles.
+fn attach_roles(cluster: &mut Value, body: &Value, member: &str) -> Result<(), CloudError> {
+    let mut roles = cluster["IamRoles"].as_array().cloned().unwrap_or_default();
+    for arn in list(body, member, "IamRoleArn") {
+        let valid = arn
+            .as_str()
+            .and_then(|a| a.strip_prefix("arn:"))
+            .is_some_and(|a| a.contains(":iam::") && a.contains(":role/"));
+        if !valid {
+            return Err(invalid(format!("{arn} is not the ARN of an IAM role.")));
+        }
+        if !roles.iter().any(|r| r["IamRoleArn"] == arn) {
+            roles.push(json!({"IamRoleArn": arn, "ApplyStatus": "in-sync"}));
+        }
+    }
+    if roles.len() > 50 {
+        return Err(invalid("A cluster can have at most 50 IAM roles."));
+    }
+    match text(body, "DefaultIamRoleArn") {
+        "" => {}
+        default if roles.iter().any(|r| r["IamRoleArn"] == default) => {
+            cluster["DefaultIamRoleArn"] = json!(default);
+        }
+        _ => {
+            return Err(invalid(
+                "The default IAM role must be associated with the cluster.",
+            ))
+        }
+    }
+    cluster["IamRoles"] = Value::Array(roles);
+    Ok(())
+}
+
 /// Records carry `Tags`; `TagKeys` and `TagValues` select those that have any of them.
 fn tagged_like(record: &Value, body: &Value) -> bool {
     let keys = list(body, "TagKeys", "TagKey");
@@ -234,6 +267,7 @@ fn item_name(key: &str) -> Option<&'static str> {
         "Parameters" => "Parameter",
         "TaggedResources" => "TaggedResource",
         "VpcSecurityGroups" => "VpcSecurityGroup",
+        "IamRoles" => "ClusterIamRole",
         _ => return None,
     })
 }
@@ -449,6 +483,7 @@ impl Redshift {
             "AvailabilityZone": zone,
             "NumberOfNodes": 1,
             "VpcSecurityGroups": [],
+            "IamRoles": [],
             "ClusterParameterGroups": [{
                 "ParameterGroupName": "default.redshift-2.0",
                 "ParameterApplyStatus": "in-sync",
@@ -465,6 +500,7 @@ impl Redshift {
         }
         self.apply_settings(ctx, &mut cluster, body)?;
         Self::size(&mut cluster, body)?;
+        attach_roles(&mut cluster, body, "IamRoles")?;
         if let Some(group) = body.get("ClusterSubnetGroupName").and_then(Value::as_str) {
             cluster["ClusterSubnetGroupName"] =
                 self.subnet_group(ctx, group)?["ClusterSubnetGroupName"].clone();
@@ -478,6 +514,8 @@ impl Redshift {
             body,
             &[
                 "ClusterIdentifier",
+                "IamRoles",
+                "DefaultIamRoleArn",
                 "DBName",
                 "ClusterType",
                 "NumberOfNodes",
@@ -549,6 +587,23 @@ impl Redshift {
             self.remove(ctx, CLUSTER, &id);
         }
         self.put(ctx, CLUSTER, &renamed, &cluster)?;
+        Ok(json!({ "Cluster": cluster }))
+    }
+
+    fn modify_roles(&self, ctx: &RequestContext, body: &Value) -> Result<Value, CloudError> {
+        let mut cluster = self.cluster(ctx, required(body, "ClusterIdentifier")?)?;
+        let gone = list(body, "RemoveIamRoles", "IamRoleArn");
+        if let Some(roles) = cluster["IamRoles"].as_array_mut() {
+            roles.retain(|r| !gone.contains(&r["IamRoleArn"]));
+        }
+        if gone.contains(&cluster["DefaultIamRoleArn"]) {
+            if let Some(c) = cluster.as_object_mut() {
+                c.remove("DefaultIamRoleArn");
+            }
+        }
+        attach_roles(&mut cluster, body, "AddIamRoles")?;
+        let id = text(&cluster, "ClusterIdentifier").to_string();
+        self.put(ctx, CLUSTER, &id, &cluster)?;
         Ok(json!({ "Cluster": cluster }))
     }
 
@@ -824,6 +879,18 @@ impl Redshift {
             "ModifyCluster" => self.modify_cluster(ctx, body),
             "DeleteCluster" => self.delete_cluster(ctx, body),
             "RebootCluster" => self.set_status(ctx, body, "available", "available"),
+            "ModifyClusterIamRoles" => {
+                only(
+                    body,
+                    &[
+                        "ClusterIdentifier",
+                        "AddIamRoles",
+                        "RemoveIamRoles",
+                        "DefaultIamRoleArn",
+                    ],
+                )?;
+                self.modify_roles(ctx, body)
+            }
             "PauseCluster" => self.set_status(ctx, body, "available", "paused"),
             "ResumeCluster" => self.set_status(ctx, body, "paused", "available"),
             "DescribeLoggingStatus" => {
@@ -1010,6 +1077,8 @@ impl Redshift {
                         "AvailabilityZone",
                         "Port",
                         "NumberOfNodes",
+                        "IamRoles",
+                        "DefaultIamRoleArn",
                     ],
                 )?;
                 let snapshot = self.find_snapshot(ctx, required(body, "SnapshotIdentifier")?)?;

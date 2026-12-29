@@ -1,4 +1,4 @@
-# verifies(L1): aws/redshift: CreateCluster, DescribeClusters, ModifyCluster, DeleteCluster, RebootCluster, PauseCluster, ResumeCluster, DescribeLoggingStatus
+# verifies(L1): aws/redshift: CreateCluster, DescribeClusters, ModifyCluster, ModifyClusterIamRoles, DeleteCluster, RebootCluster, PauseCluster, ResumeCluster, DescribeLoggingStatus
 # verifies(L1): aws/redshift: CreateClusterSubnetGroup, DescribeClusterSubnetGroups, ModifyClusterSubnetGroup, DeleteClusterSubnetGroup
 # verifies(L1): aws/redshift: CreateClusterParameterGroup, DescribeClusterParameterGroups, DescribeClusterParameters, ModifyClusterParameterGroup, ResetClusterParameterGroup, DeleteClusterParameterGroup
 # verifies(L1): aws/redshift: CreateClusterSnapshot, DescribeClusterSnapshots, DeleteClusterSnapshot, RestoreFromClusterSnapshot, CreateTags, DeleteTags, DescribeTags
@@ -33,7 +33,7 @@ def test_clusters_groups_and_snapshots(mcle):
     assert not r.describe_cluster_parameters(ParameterGroupName="pg", Source="user")["Parameters"]
 
     assert code(create, r=r, name="c1", ManageMasterPassword=True) == "UnsupportedOperation"
-    assert code(create, r=r, name="c1", IamRoles=["arn:aws:iam::000000000000:role/r"]) == "UnsupportedOperation"
+    assert code(create, r=r, name="c1", IamRoles=["r"]) == "InvalidParameterValue"
     assert create(r, "c1", ClusterSubnetGroupName="subs", ClusterParameterGroupName="pg",
                   Tags=[{"Key": "a", "Value": "1"}])["ClusterStatus"] == "creating"
     assert code(create, r=r, name="c1") == "ClusterAlreadyExists"
@@ -83,13 +83,33 @@ def test_clusters_groups_and_snapshots(mcle):
     assert not r.describe_cluster_subnet_groups()["ClusterSubnetGroups"]
 
 
+def test_cluster_roles(mcle):
+    r = client(mcle, "redshift")
+    roles = [f"arn:aws:iam::000000000000:role/r{i}" for i in range(3)]
+    attached = lambda c: [x["IamRoleArn"] for x in c.get("IamRoles", [])]  # noqa: E731
+    made = create(r, "roles", IamRoles=roles[:2], DefaultIamRoleArn=roles[0])
+    assert attached(made) == roles[:2] and made["DefaultIamRoleArn"] == roles[0]
+    changed = r.modify_cluster_iam_roles(ClusterIdentifier="roles", AddIamRoles=[roles[2]],
+                                         RemoveIamRoles=[roles[0]])["Cluster"]
+    assert attached(changed) == roles[1:] and "DefaultIamRoleArn" not in changed
+    assert code(r.modify_cluster_iam_roles, ClusterIdentifier="roles",
+                DefaultIamRoleArn=roles[0]) == "InvalidParameterValue"
+    assert attached(r.describe_clusters(ClusterIdentifier="roles")["Clusters"][0]) == roles[1:]
+    r.delete_cluster(ClusterIdentifier="roles", SkipFinalClusterSnapshot=True)
+
+
 def test_redshift_permissions_under_enforce():
     from conftest import start
 
     for url in start():
         prefix = "arn:aws:redshift:us-east-1:000000000000:"
         (r,) = enforce(url, ["redshift"],
-                       {"Effect": "Allow", "Action": "redshift:*", "Resource": prefix + "cluster:team-*"})
-        create(r, "team-a")
+                       {"Effect": "Allow", "Action": "redshift:*", "Resource": prefix + "cluster:team-*"},
+                       {"Effect": "Allow", "Action": "iam:PassRole", "Resource": "arn:aws:iam::000000000000:role/ok"})
+        ok, other = ("arn:aws:iam::000000000000:role/" + n for n in ("ok", "other"))
+        create(r, "team-a", IamRoles=[ok])
+        denied(create, r=r, name="team-b", IamRoles=[ok, other])
+        denied(r.modify_cluster_iam_roles, ClusterIdentifier="team-a", AddIamRoles=[other])
+        r.modify_cluster_iam_roles(ClusterIdentifier="team-a", RemoveIamRoles=[ok])
         denied(create, r=r, name="other")
         denied(r.create_cluster_subnet_group, ClusterSubnetGroupName="s", Description="d", SubnetIds=["subnet-1"])

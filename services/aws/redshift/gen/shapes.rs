@@ -1009,6 +1009,26 @@ pub struct LoggingStatus {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ModifyClusterIamRolesMessage {
+    #[serde(rename = "AddIamRoles", skip_serializing_if = "Option::is_none")]
+    pub add_iam_roles: Option<Vec<String>>,
+    #[serde(rename = "ClusterIdentifier", skip_serializing_if = "Option::is_none")]
+    pub cluster_identifier: Option<String>,
+    #[serde(rename = "DefaultIamRoleArn", skip_serializing_if = "Option::is_none")]
+    pub default_iam_role_arn: Option<String>,
+    #[serde(rename = "RemoveIamRoles", skip_serializing_if = "Option::is_none")]
+    pub remove_iam_roles: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ModifyClusterIamRolesResult {
+    #[serde(rename = "Cluster", skip_serializing_if = "Option::is_none")]
+    pub cluster: Option<Box<Cluster>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ModifyClusterMessage {
     #[serde(
         rename = "AllowVersionUpgrade",

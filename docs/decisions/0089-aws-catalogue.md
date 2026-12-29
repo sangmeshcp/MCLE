@@ -14,8 +14,7 @@ DESIGN.md §12.3 names these AWS services. Each is a new crate with a custom fac
 - **Athena speaks two protocols.** Its model moved to `restJson1`, while released SDKs and the
   Terraform provider still send `awsJson1_1`, so the older model is vendored next to the new one.
 - **Redshift** (L1) is the provisioned control plane. Redshift Serverless is not built.
-  `IamRoles` is refused: its list members have their own name on the wire, which a permission
-  template cannot address, so `iam:PassRole` could not be checked.
+  A cluster's IAM roles are recorded, and `iam:PassRole` is checked for each one attached.
 
 Tag calls in Glue, Athena and Redshift accept an ARN with an empty account id, which the
 Terraform provider sends when it is told to skip the account lookup.

@@ -261,6 +261,13 @@ fn wire<'a>(name: &'a str, member: &'a Value, protocol: &str) -> String {
     }
 }
 
+/// Whether `shape` is a list whose elements are called `name` in a query request.
+fn names_items(shapes: &Map<String, Value>, shape: &str, name: &str) -> bool {
+    shapes
+        .get(shape)
+        .is_some_and(|s| s["type"] == "list" && s["member"]["traits"]["smithy.api#xmlName"] == name)
+}
+
 fn path(shapes: &Map<String, Value>, input: &str, protocol: &str, key: &str) -> Result<(), String> {
     let mut shape = input;
     for (depth, segment) in key.split('.').enumerate() {
@@ -272,6 +279,12 @@ fn path(shapes: &Map<String, Value>, input: &str, protocol: &str, key: &str) -> 
                 .get(shape)
                 .and_then(|s| s["value"]["target"].as_str())
                 .ok_or_else(|| format!("`{key}`: `{name}` has no value shape"))?;
+        } else if !name.is_empty() && protocol == "awsQuery" && names_items(shapes, shape, name) {
+            // `Roles.RoleArn.1`: the list's elements carry a name of their own, and the markers
+            // after it step into the list.
+            if !markers.starts_with("[]") {
+                return Err(format!("`{key}`: `{name}` names the elements of a list"));
+            }
         } else if !name.is_empty() {
             let members = shapes
                 .get(shape)
@@ -364,6 +377,20 @@ mod tests {
         assert!(ok("Role").is_err() && ok("Targets.Arn").is_err());
         assert!(ok("Targets[].Nope").is_err() && ok("Count").is_err());
         assert!(path(shapes, "a#In", "awsJson1_1", "Role").is_ok());
+    }
+    #[test]
+    fn query_lists_with_named_elements() {
+        let shapes = json!({
+            "a#In": {"type": "structure", "members": {"Roles": {"target": "a#Roles"}}},
+            "a#Roles": {"type": "list", "member": {
+                "target": "smithy.api#String", "traits": {"smithy.api#xmlName": "RoleArn"}
+            }}
+        });
+        let shapes = shapes.as_object().unwrap();
+        let ok = |p| path(shapes, "a#In", "awsQuery", p);
+        assert!(ok("Roles.RoleArn[]").is_ok());
+        assert!(ok("Roles.RoleArn").is_err() && ok("Roles.Other[]").is_err());
+        assert!(path(shapes, "a#In", "awsJson1_1", "Roles.RoleArn[]").is_err());
     }
     #[test]
     fn discovery_paths_resolve_against_parameters_and_the_request() {

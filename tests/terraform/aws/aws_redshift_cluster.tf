@@ -16,6 +16,18 @@ resource "aws_redshift_parameter_group" "this" {
   }
 }
 
+resource "aws_iam_role" "this" {
+  name = "mcle-tf-redshift"
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect    = "Allow"
+      Action    = "sts:AssumeRole"
+      Principal = { Service = "redshift.amazonaws.com" }
+    }]
+  })
+}
+
 resource "aws_redshift_cluster" "this" {
   cluster_identifier           = "mcle-tf-cluster"
   database_name                = "app"
@@ -24,6 +36,7 @@ resource "aws_redshift_cluster" "this" {
   node_type                    = "ra3.xlplus"
   cluster_subnet_group_name    = aws_redshift_subnet_group.this.name
   cluster_parameter_group_name = aws_redshift_parameter_group.this.name
+  iam_roles                    = [aws_iam_role.this.arn]
   skip_final_snapshot          = true
   tags                         = { env = "test" }
 }

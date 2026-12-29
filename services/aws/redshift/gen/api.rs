@@ -806,8 +806,8 @@ pub trait Api: Send + Sync {
     async fn modify_cluster_iam_roles(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ModifyClusterIamRolesMessage>,
+    ) -> Result<ModifyClusterIamRolesResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn modify_cluster_maintenance(
@@ -1838,7 +1838,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::MODIFY_CLUSTER_IAM_ROLES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ModifyClusterIamRolesMessage = decode(&input.body)?;
             encode(
                 api.modify_cluster_iam_roles(ctx, Request { body, raw: input })
                     .await?,

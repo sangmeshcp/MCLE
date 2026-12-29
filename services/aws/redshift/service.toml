@@ -9,8 +9,8 @@ facade = "custom"
 known_gaps = [
   "No database: nothing listens at a cluster endpoint and the Redshift Data API is not served",
   "Cluster changes apply at once; clusters do not pass through resizing, rebooting or modifying",
-  "No automated snapshots, snapshot schedules or cross-region copy, audit logging, resize, IAM roles, managed passwords or security groups other than VPC ids",
-  "Subnet, security group and KMS key ids are not checked",
+  "No automated snapshots, snapshot schedules or cross-region copy, audit logging, resize, managed passwords or security groups other than VPC ids",
+  "Subnet, security group and KMS key ids are not checked, nor that an attached IAM role exists",
   "Parameter groups hold a subset of the parameters",
   "Redshift Serverless is not served",
 ]
@@ -29,6 +29,10 @@ plane = "control"
 custom = true
 level = "L1"
 resource = "template:arn:aws:redshift:{region}:{account}:cluster:{ClusterIdentifier}"
+permissions = [
+  { action = "redshift:CreateCluster" },
+  { action = "iam:PassRole", resource = "{IamRoles.IamRoleArn[]}", check = "if-sent", context = { "iam:PassedToService" = "redshift.amazonaws.com" } },
+]
 
 [ops.DescribeClusters]
 custom = true
@@ -39,6 +43,15 @@ resource = "template:arn:aws:redshift:{region}:{account}:cluster:{ClusterIdentif
 custom = true
 level = "L1"
 resource = "template:arn:aws:redshift:{region}:{account}:cluster:{ClusterIdentifier}"
+
+[ops.ModifyClusterIamRoles]
+custom = true
+level = "L1"
+resource = "template:arn:aws:redshift:{region}:{account}:cluster:{ClusterIdentifier}"
+permissions = [
+  { action = "redshift:ModifyClusterIamRoles" },
+  { action = "iam:PassRole", resource = "{AddIamRoles.IamRoleArn[]}", check = "if-sent", context = { "iam:PassedToService" = "redshift.amazonaws.com" } },
+]
 
 [ops.DeleteCluster]
 custom = true
@@ -134,6 +147,10 @@ resource = "template:arn:aws:redshift:{region}:{account}:snapshot:{SnapshotClust
 custom = true
 level = "L1"
 resource = "template:arn:aws:redshift:{region}:{account}:cluster:{ClusterIdentifier}"
+permissions = [
+  { action = "redshift:RestoreFromClusterSnapshot" },
+  { action = "iam:PassRole", resource = "{IamRoles.IamRoleArn[]}", check = "if-sent", context = { "iam:PassedToService" = "redshift.amazonaws.com" } },
+]
 
 [ops.CreateTags]
 custom = true

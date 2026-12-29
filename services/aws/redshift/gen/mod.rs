@@ -165,6 +165,50 @@ pub mod op {
     pub const UPDATE_PARTNER_STATUS: OpId = OpId(145);
 }
 
+const TEMPLATE_0B8E52F3EDB4A568: &str =
+    "arn:aws:redshift:{region}:{account}:cluster:{ClusterIdentifier}";
+const PERMISSIONS_0: &[Permission] = &[
+    Permission {
+        action: IamAction("redshift:CreateCluster"),
+        resource: TEMPLATE_0B8E52F3EDB4A568,
+        check: Check::Always,
+        context: &[],
+    },
+    Permission {
+        action: IamAction("iam:PassRole"),
+        resource: "{IamRoles.IamRoleArn[]}",
+        check: Check::IfSent,
+        context: &[("iam:PassedToService", "redshift.amazonaws.com")],
+    },
+];
+const PERMISSIONS_1: &[Permission] = &[
+    Permission {
+        action: IamAction("redshift:ModifyClusterIamRoles"),
+        resource: TEMPLATE_0B8E52F3EDB4A568,
+        check: Check::Always,
+        context: &[],
+    },
+    Permission {
+        action: IamAction("iam:PassRole"),
+        resource: "{AddIamRoles.IamRoleArn[]}",
+        check: Check::IfSent,
+        context: &[("iam:PassedToService", "redshift.amazonaws.com")],
+    },
+];
+const PERMISSIONS_2: &[Permission] = &[
+    Permission {
+        action: IamAction("redshift:RestoreFromClusterSnapshot"),
+        resource: TEMPLATE_0B8E52F3EDB4A568,
+        check: Check::Always,
+        context: &[],
+    },
+    Permission {
+        action: IamAction("iam:PassRole"),
+        resource: "{IamRoles.IamRoleArn[]}",
+        check: Check::IfSent,
+        context: &[("iam:PassedToService", "redshift.amazonaws.com")],
+    },
+];
 pub static OPS: [OpMeta; 146] = [
     OpMeta { name: "AcceptReservedNodeExchange", iam_action: IamAction("redshift:AcceptReservedNodeExchange"), resource: ResourceExtractor::Scope, level: FidelityLevel::L0, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "AddPartner", iam_action: IamAction("redshift:AddPartner"), resource: ResourceExtractor::Scope, level: FidelityLevel::L0, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
@@ -178,7 +222,7 @@ pub static OPS: [OpMeta; 146] = [
     OpMeta { name: "CancelResize", iam_action: IamAction("redshift:CancelResize"), resource: ResourceExtractor::Scope, level: FidelityLevel::L0, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "CopyClusterSnapshot", iam_action: IamAction("redshift:CopyClusterSnapshot"), resource: ResourceExtractor::Scope, level: FidelityLevel::L0, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "CreateAuthenticationProfile", iam_action: IamAction("redshift:CreateAuthenticationProfile"), resource: ResourceExtractor::Scope, level: FidelityLevel::L0, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
-    OpMeta { name: "CreateCluster", iam_action: IamAction("redshift:CreateCluster"), resource: ResourceExtractor::Template("arn:aws:redshift:{region}:{account}:cluster:{ClusterIdentifier}"), level: FidelityLevel::L1, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
+    OpMeta { name: "CreateCluster", iam_action: IamAction("redshift:CreateCluster"), resource: ResourceExtractor::Template(TEMPLATE_0B8E52F3EDB4A568), level: FidelityLevel::L1, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: PERMISSIONS_0 },
     OpMeta { name: "CreateClusterParameterGroup", iam_action: IamAction("redshift:CreateClusterParameterGroup"), resource: ResourceExtractor::Template("arn:aws:redshift:{region}:{account}:parametergroup:{ParameterGroupName}"), level: FidelityLevel::L1, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "CreateClusterSecurityGroup", iam_action: IamAction("redshift:CreateClusterSecurityGroup"), resource: ResourceExtractor::Scope, level: FidelityLevel::L0, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "CreateClusterSnapshot", iam_action: IamAction("redshift:CreateClusterSnapshot"), resource: ResourceExtractor::Template("arn:aws:redshift:{region}:{account}:snapshot:{ClusterIdentifier}/{SnapshotIdentifier}"), level: FidelityLevel::L1, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
@@ -198,7 +242,7 @@ pub static OPS: [OpMeta; 146] = [
     OpMeta { name: "CreateUsageLimit", iam_action: IamAction("redshift:CreateUsageLimit"), resource: ResourceExtractor::Scope, level: FidelityLevel::L0, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "DeauthorizeDataShare", iam_action: IamAction("redshift:DeauthorizeDataShare"), resource: ResourceExtractor::Scope, level: FidelityLevel::L0, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "DeleteAuthenticationProfile", iam_action: IamAction("redshift:DeleteAuthenticationProfile"), resource: ResourceExtractor::Scope, level: FidelityLevel::L0, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
-    OpMeta { name: "DeleteCluster", iam_action: IamAction("redshift:DeleteCluster"), resource: ResourceExtractor::Template("arn:aws:redshift:{region}:{account}:cluster:{ClusterIdentifier}"), level: FidelityLevel::L1, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
+    OpMeta { name: "DeleteCluster", iam_action: IamAction("redshift:DeleteCluster"), resource: ResourceExtractor::Template(TEMPLATE_0B8E52F3EDB4A568), level: FidelityLevel::L1, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "DeleteClusterParameterGroup", iam_action: IamAction("redshift:DeleteClusterParameterGroup"), resource: ResourceExtractor::Template("arn:aws:redshift:{region}:{account}:parametergroup:{ParameterGroupName}"), level: FidelityLevel::L1, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "DeleteClusterSecurityGroup", iam_action: IamAction("redshift:DeleteClusterSecurityGroup"), resource: ResourceExtractor::Scope, level: FidelityLevel::L0, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "DeleteClusterSnapshot", iam_action: IamAction("redshift:DeleteClusterSnapshot"), resource: ResourceExtractor::Template("arn:aws:redshift:{region}:{account}:snapshot:{SnapshotClusterIdentifier}/{SnapshotIdentifier}"), level: FidelityLevel::L1, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
@@ -229,7 +273,7 @@ pub static OPS: [OpMeta; 146] = [
     OpMeta { name: "DescribeClusterSubnetGroups", iam_action: IamAction("redshift:DescribeClusterSubnetGroups"), resource: ResourceExtractor::Template("arn:aws:redshift:{region}:{account}:subnetgroup:{ClusterSubnetGroupName}"), level: FidelityLevel::L1, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "DescribeClusterTracks", iam_action: IamAction("redshift:DescribeClusterTracks"), resource: ResourceExtractor::Scope, level: FidelityLevel::L0, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "DescribeClusterVersions", iam_action: IamAction("redshift:DescribeClusterVersions"), resource: ResourceExtractor::Scope, level: FidelityLevel::L0, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
-    OpMeta { name: "DescribeClusters", iam_action: IamAction("redshift:DescribeClusters"), resource: ResourceExtractor::Template("arn:aws:redshift:{region}:{account}:cluster:{ClusterIdentifier}"), level: FidelityLevel::L1, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
+    OpMeta { name: "DescribeClusters", iam_action: IamAction("redshift:DescribeClusters"), resource: ResourceExtractor::Template(TEMPLATE_0B8E52F3EDB4A568), level: FidelityLevel::L1, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "DescribeCustomDomainAssociations", iam_action: IamAction("redshift:DescribeCustomDomainAssociations"), resource: ResourceExtractor::Scope, level: FidelityLevel::L0, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "DescribeDataShares", iam_action: IamAction("redshift:DescribeDataShares"), resource: ResourceExtractor::Scope, level: FidelityLevel::L0, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "DescribeDataSharesForConsumer", iam_action: IamAction("redshift:DescribeDataSharesForConsumer"), resource: ResourceExtractor::Scope, level: FidelityLevel::L0, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
@@ -244,7 +288,7 @@ pub static OPS: [OpMeta; 146] = [
     OpMeta { name: "DescribeHsmConfigurations", iam_action: IamAction("redshift:DescribeHsmConfigurations"), resource: ResourceExtractor::Scope, level: FidelityLevel::L0, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "DescribeInboundIntegrations", iam_action: IamAction("redshift:DescribeInboundIntegrations"), resource: ResourceExtractor::Scope, level: FidelityLevel::L0, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "DescribeIntegrations", iam_action: IamAction("redshift:DescribeIntegrations"), resource: ResourceExtractor::Scope, level: FidelityLevel::L0, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
-    OpMeta { name: "DescribeLoggingStatus", iam_action: IamAction("redshift:DescribeLoggingStatus"), resource: ResourceExtractor::Template("arn:aws:redshift:{region}:{account}:cluster:{ClusterIdentifier}"), level: FidelityLevel::L1, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
+    OpMeta { name: "DescribeLoggingStatus", iam_action: IamAction("redshift:DescribeLoggingStatus"), resource: ResourceExtractor::Template(TEMPLATE_0B8E52F3EDB4A568), level: FidelityLevel::L1, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "DescribeNodeConfigurationOptions", iam_action: IamAction("redshift:DescribeNodeConfigurationOptions"), resource: ResourceExtractor::Scope, level: FidelityLevel::L0, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "DescribeOrderableClusterOptions", iam_action: IamAction("redshift:DescribeOrderableClusterOptions"), resource: ResourceExtractor::Scope, level: FidelityLevel::L0, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "DescribePartners", iam_action: IamAction("redshift:DescribePartners"), resource: ResourceExtractor::Scope, level: FidelityLevel::L0, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
@@ -277,9 +321,9 @@ pub static OPS: [OpMeta; 146] = [
     OpMeta { name: "ModifyAccountAttributes", iam_action: IamAction("redshift:ModifyAccountAttributes"), resource: ResourceExtractor::Scope, level: FidelityLevel::L0, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "ModifyAquaConfiguration", iam_action: IamAction("redshift:ModifyAquaConfiguration"), resource: ResourceExtractor::Scope, level: FidelityLevel::L0, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "ModifyAuthenticationProfile", iam_action: IamAction("redshift:ModifyAuthenticationProfile"), resource: ResourceExtractor::Scope, level: FidelityLevel::L0, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
-    OpMeta { name: "ModifyCluster", iam_action: IamAction("redshift:ModifyCluster"), resource: ResourceExtractor::Template("arn:aws:redshift:{region}:{account}:cluster:{ClusterIdentifier}"), level: FidelityLevel::L1, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
+    OpMeta { name: "ModifyCluster", iam_action: IamAction("redshift:ModifyCluster"), resource: ResourceExtractor::Template(TEMPLATE_0B8E52F3EDB4A568), level: FidelityLevel::L1, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "ModifyClusterDbRevision", iam_action: IamAction("redshift:ModifyClusterDbRevision"), resource: ResourceExtractor::Scope, level: FidelityLevel::L0, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
-    OpMeta { name: "ModifyClusterIamRoles", iam_action: IamAction("redshift:ModifyClusterIamRoles"), resource: ResourceExtractor::Scope, level: FidelityLevel::L0, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
+    OpMeta { name: "ModifyClusterIamRoles", iam_action: IamAction("redshift:ModifyClusterIamRoles"), resource: ResourceExtractor::Template(TEMPLATE_0B8E52F3EDB4A568), level: FidelityLevel::L1, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: PERMISSIONS_1 },
     OpMeta { name: "ModifyClusterMaintenance", iam_action: IamAction("redshift:ModifyClusterMaintenance"), resource: ResourceExtractor::Scope, level: FidelityLevel::L0, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "ModifyClusterParameterGroup", iam_action: IamAction("redshift:ModifyClusterParameterGroup"), resource: ResourceExtractor::Template("arn:aws:redshift:{region}:{account}:parametergroup:{ParameterGroupName}"), level: FidelityLevel::L1, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "ModifyClusterSnapshot", iam_action: IamAction("redshift:ModifyClusterSnapshot"), resource: ResourceExtractor::Scope, level: FidelityLevel::L0, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
@@ -296,17 +340,17 @@ pub static OPS: [OpMeta; 146] = [
     OpMeta { name: "ModifySnapshotCopyRetentionPeriod", iam_action: IamAction("redshift:ModifySnapshotCopyRetentionPeriod"), resource: ResourceExtractor::Scope, level: FidelityLevel::L0, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "ModifySnapshotSchedule", iam_action: IamAction("redshift:ModifySnapshotSchedule"), resource: ResourceExtractor::Scope, level: FidelityLevel::L0, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "ModifyUsageLimit", iam_action: IamAction("redshift:ModifyUsageLimit"), resource: ResourceExtractor::Scope, level: FidelityLevel::L0, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
-    OpMeta { name: "PauseCluster", iam_action: IamAction("redshift:PauseCluster"), resource: ResourceExtractor::Template("arn:aws:redshift:{region}:{account}:cluster:{ClusterIdentifier}"), level: FidelityLevel::L1, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
+    OpMeta { name: "PauseCluster", iam_action: IamAction("redshift:PauseCluster"), resource: ResourceExtractor::Template(TEMPLATE_0B8E52F3EDB4A568), level: FidelityLevel::L1, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "PurchaseReservedNodeOffering", iam_action: IamAction("redshift:PurchaseReservedNodeOffering"), resource: ResourceExtractor::Scope, level: FidelityLevel::L0, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "PutResourcePolicy", iam_action: IamAction("redshift:PutResourcePolicy"), resource: ResourceExtractor::Scope, level: FidelityLevel::L0, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
-    OpMeta { name: "RebootCluster", iam_action: IamAction("redshift:RebootCluster"), resource: ResourceExtractor::Template("arn:aws:redshift:{region}:{account}:cluster:{ClusterIdentifier}"), level: FidelityLevel::L1, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
+    OpMeta { name: "RebootCluster", iam_action: IamAction("redshift:RebootCluster"), resource: ResourceExtractor::Template(TEMPLATE_0B8E52F3EDB4A568), level: FidelityLevel::L1, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "RegisterNamespace", iam_action: IamAction("redshift:RegisterNamespace"), resource: ResourceExtractor::Scope, level: FidelityLevel::L0, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "RejectDataShare", iam_action: IamAction("redshift:RejectDataShare"), resource: ResourceExtractor::Scope, level: FidelityLevel::L0, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "ResetClusterParameterGroup", iam_action: IamAction("redshift:ResetClusterParameterGroup"), resource: ResourceExtractor::Template("arn:aws:redshift:{region}:{account}:parametergroup:{ParameterGroupName}"), level: FidelityLevel::L1, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "ResizeCluster", iam_action: IamAction("redshift:ResizeCluster"), resource: ResourceExtractor::Scope, level: FidelityLevel::L0, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
-    OpMeta { name: "RestoreFromClusterSnapshot", iam_action: IamAction("redshift:RestoreFromClusterSnapshot"), resource: ResourceExtractor::Template("arn:aws:redshift:{region}:{account}:cluster:{ClusterIdentifier}"), level: FidelityLevel::L1, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
+    OpMeta { name: "RestoreFromClusterSnapshot", iam_action: IamAction("redshift:RestoreFromClusterSnapshot"), resource: ResourceExtractor::Template(TEMPLATE_0B8E52F3EDB4A568), level: FidelityLevel::L1, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: PERMISSIONS_2 },
     OpMeta { name: "RestoreTableFromClusterSnapshot", iam_action: IamAction("redshift:RestoreTableFromClusterSnapshot"), resource: ResourceExtractor::Scope, level: FidelityLevel::L0, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
-    OpMeta { name: "ResumeCluster", iam_action: IamAction("redshift:ResumeCluster"), resource: ResourceExtractor::Template("arn:aws:redshift:{region}:{account}:cluster:{ClusterIdentifier}"), level: FidelityLevel::L1, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
+    OpMeta { name: "ResumeCluster", iam_action: IamAction("redshift:ResumeCluster"), resource: ResourceExtractor::Template(TEMPLATE_0B8E52F3EDB4A568), level: FidelityLevel::L1, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "RevokeClusterSecurityGroupIngress", iam_action: IamAction("redshift:RevokeClusterSecurityGroupIngress"), resource: ResourceExtractor::Scope, level: FidelityLevel::L0, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "RevokeEndpointAccess", iam_action: IamAction("redshift:RevokeEndpointAccess"), resource: ResourceExtractor::Scope, level: FidelityLevel::L0, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
     OpMeta { name: "RevokeSnapshotAccess", iam_action: IamAction("redshift:RevokeSnapshotAccess"), resource: ResourceExtractor::Scope, level: FidelityLevel::L0, lro: LroBehavior::None, emits: &[], idempotency: Idempotency::None, plane: Plane::Control, crud: None, permissions: &[] },
