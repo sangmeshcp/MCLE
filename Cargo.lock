@@ -1426,6 +1426,7 @@ dependencies = [
  "mcle-svc-oci-ons",
  "mcle-svc-oci-opensearch",
  "mcle-svc-oci-queue",
+ "mcle-svc-oci-redis",
  "mcle-svc-oci-secrets",
  "mcle-svc-oci-streaming",
  "mcle-svc-oci-vault",
@@ -5053,6 +5054,20 @@ dependencies = [
  "serde",
  "serde_json",
  "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-oci-redis"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-oci",
+ "mcle-engine-dbserver",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
  "tokio",
 ]
 

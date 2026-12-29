@@ -76,6 +76,7 @@ fn family_contains(family: &str, ty: &str) -> bool {
                 matches!(ty, "approved-senders" | "email-domains" | "suppressions")
             }
             "opensearch-family" => ty.starts_with("opensearch-"),
+            "redis-family" => ty.starts_with("redis-") || ty.starts_with("oci-cache-"),
             "object-family" => matches!(
                 ty,
                 "buckets" | "objects" | "objectstorage-namespaces" | "objectstorage-work-requests"
@@ -142,6 +143,7 @@ fn deny_reaches(resource: &str, ty: &str) -> bool {
         "dns" => ty.starts_with("dns"),
         "mysql-family" => ty.starts_with("mysql"),
         "opensearch-family" => ty.starts_with("opensearch"),
+        "redis-family" => has(&["redis", "oci-cache"]),
         "logging-family" => ty.starts_with("log"),
         family if family.ends_with("-family") => true,
         one => {

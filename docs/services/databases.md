@@ -180,7 +180,7 @@ them, and the report lists their calls under `rds`.
 ## Databases and caches
 
 RDS, ElastiCache, Azure Cache for Redis, Azure Database for PostgreSQL, Azure SQL, Memorystore
-for Redis, Cloud SQL, OCI MySQL HeatWave and IBM Cloud Databases keep their control plane in
+for Redis, Cloud SQL, OCI MySQL HeatWave, OCI Cache and IBM Cloud Databases keep their control plane in
 MCLE. When a server is
 created, MCLE can also give it a real endpoint that clients connect to. There are two ways
 to provide one. Without either, the control plane works as before and endpoints point
@@ -297,6 +297,19 @@ them. IBM Cloud Databases for Elasticsearch runs OpenSearch 2.19.9, with the sam
 as an Amazon `Elasticsearch_x.y` domain. IBM offers versions 8.x, whose Elastic clients refuse to
 connect: use an OpenSearch client. Connections are plain HTTP and any login is accepted. An
 external server (`MCLE_EXTERNAL_OPENSEARCH_URL`) serves one deployment.
+
+## OCI Cache
+
+Clusters are created, listed, updated, moved between compartments and deleted through the OCI
+API, SDKs and Terraform (`oci_redis_redis_cluster`), with their nodes and work requests. Without
+a data plane a cluster is `ACTIVE` at once with placeholder endpoints. With `--sidecars` each
+cluster is one Valkey node of its own, reached at `primaryFqdn`, `replicasFqdn` or
+`discoveryFqdn` on port 6379, without TLS or a password (OCI Cache itself requires TLS, so turn
+it off in the client). Node count, memory and shards are recorded and not applied; a sharded
+cluster serves every hash slot from the one node. With `MCLE_EXTERNAL_REDIS_URL` every cluster
+points at your server, and the port is part of the FQDN when it is not 6379. Backups, config
+sets, OCI Cache users and cross-region replication are not implemented. IAM policies name
+`redis-clusters` or the `redis-family`.
 
 ## Amazon MemoryDB
 

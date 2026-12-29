@@ -1,0 +1,150 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "OCI Cache API (excerpt)",
+  "version": "20220315"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: Oracle's published OCI Cache API spec has no open-source licence (docs/decisions/0003). Operation ids, paths and permission names follow the OCI API reference (docs.oracle.com/iaas/api/#/en/ocicache/20220315/) and the OCI SDK.",
+ "paths": {
+  "/20220315/redisClusters": {
+   "post": {
+    "operationId": "CreateRedisCluster",
+    "x-mcle-iam-action": "REDIS_CLUSTER_MANAGE"
+   },
+   "get": {
+    "operationId": "ListRedisClusters",
+    "x-mcle-iam-action": "REDIS_CLUSTER_INSPECT"
+   }
+  },
+  "/20220315/redisClusters/{redisClusterId}": {
+   "get": {
+    "operationId": "GetRedisCluster",
+    "x-mcle-iam-action": "REDIS_CLUSTER_READ",
+    "parameters": [
+     {
+      "name": "redisClusterId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "put": {
+    "operationId": "UpdateRedisCluster",
+    "x-mcle-iam-action": "REDIS_CLUSTER_USE",
+    "parameters": [
+     {
+      "name": "redisClusterId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "delete": {
+    "operationId": "DeleteRedisCluster",
+    "x-mcle-iam-action": "REDIS_CLUSTER_MANAGE",
+    "parameters": [
+     {
+      "name": "redisClusterId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/20220315/redisClusters/{redisClusterId}/actions/changeCompartment": {
+   "post": {
+    "operationId": "ChangeRedisClusterCompartment",
+    "x-mcle-iam-action": "REDIS_CLUSTER_USE",
+    "parameters": [
+     {
+      "name": "redisClusterId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/20220315/redisClusters/{redisClusterId}/nodes": {
+   "get": {
+    "operationId": "ListRedisClusterNodes",
+    "x-mcle-iam-action": "REDIS_CLUSTER_READ",
+    "parameters": [
+     {
+      "name": "redisClusterId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/20220315/workRequests": {
+   "get": {
+    "operationId": "ListWorkRequests",
+    "x-mcle-iam-action": "REDIS_WORK_REQUEST_INSPECT"
+   }
+  },
+  "/20220315/workRequests/{workRequestId}": {
+   "get": {
+    "operationId": "GetWorkRequest",
+    "x-mcle-iam-action": "REDIS_WORK_REQUEST_READ",
+    "parameters": [
+     {
+      "name": "workRequestId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/20220315/workRequests/{workRequestId}/errors": {
+   "get": {
+    "operationId": "ListWorkRequestErrors",
+    "x-mcle-iam-action": "REDIS_WORK_REQUEST_READ",
+    "parameters": [
+     {
+      "name": "workRequestId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/20220315/workRequests/{workRequestId}/logs": {
+   "get": {
+    "operationId": "ListWorkRequestLogs",
+    "x-mcle-iam-action": "REDIS_WORK_REQUEST_READ",
+    "parameters": [
+     {
+      "name": "workRequestId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  }
+ }
+}
