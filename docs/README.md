@@ -13,6 +13,7 @@ The documentation is also published at <https://sangmeshcp.github.io/MCLE/>.
 | [Permissions per operation](permissions.md) | Declaring every check an operation needs under `--iam enforce` |
 | [Testing and CI](testing.md) | `mcle run`, coverage reports, sandboxes, fault injection, state snapshots, GitHub Actions |
 | [Terraform](terraform.md) | `mcle tf`, supported providers and versions, the fixture suite |
+| [Pulumi](pulumi.md) | `mcle run --proxy -- pulumi up`, and what of it is tested |
 | [Recording a real cloud](record-and-parity.md) | `mcle record` and `mcle parity check` |
 | [Test libraries](test-libraries.md) | Python, Go, Java, .NET, Node.js and Rust helpers |
 | [Coding agents](agents.md) | Instructions to give a coding agent that tests with MCLE |

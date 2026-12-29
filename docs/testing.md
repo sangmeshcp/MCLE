@@ -130,10 +130,42 @@ curl -X POST http://localhost:4700/_mcle/faults -d '[
 | `cloud`, `service`, `op`, `resource`, `principal` | What to match. Each is optional and accepts `*` wildcards. |
 | `error` | Fail with this `code`, HTTP `status` (default `500`) and `message`, in the cloud's native error format. |
 | `latency_ms` | Delay the response. |
+| `reset` | `true` closes the connection without answering (HTTP/2 resets the one stream). |
+| `truncate_page` | `{"param": "<page-size parameter>", "size": 1}` lowers the page size a list request asks for, so it gets a short page and a continuation token. |
+| `lro_error` | The long-running operation the call starts ends `Failed` with this `code` and `message`. |
+| `function` | `"timeout"` or `"throttle"`: a function invocation fails this way without running. |
+| `broker_down` | `true`: the Kafka broker drops the connection. |
 | `times` | Apply the rule this many times, then stop. Without it, the rule applies to every matching request. |
 
 The first matching rule applies. `PUT /_mcle/faults` replaces all rules and `DELETE` clears
 them. `--faults <file>` loads rules at startup.
+
+### Short pages
+
+Name the parameter as the request spells it: `MaxResults`, `Limit`, `MaxItems` or `max-keys` on
+AWS, `pageSize` or `maxResults` on Google Cloud, `maxresults` or `$top` on Azure, `limit` on OCI
+and IBM Cloud. It works for operations that honour that parameter; others answer as usual.
+
+### Long-running operations
+
+`lro_error` applies to Azure Resource Manager operations that MCLE runs as long-running ones
+(create, update, delete and actions on many resource types). The resource is still stored, and
+resource types that report it show `provisioningState` `Failed`. Google Cloud, OCI and IBM Cloud
+operations are answered as finished, so there the rule has no effect.
+
+### Functions
+
+A `function` rule acts in the function runtime, so it also reaches invocations that come from a
+queue, stream or event trigger. It matches `op` `Invoke` and `resource` (the function's ARN or
+ID); leave `cloud`, `service` and `principal` out. `latency_ms` passes before the failure.
+A direct `Invoke` reports either failure as a function error. To get the API's own throttling
+response instead, use an `error` rule with status `429`.
+
+### Kafka
+
+`broker_down` rules match only Kafka requests: `op` is the Kafka API name (`Metadata`,
+`Produce`, `Fetch`, and so on) and `principal` the SASL user. Without `op`, every request fails,
+as when the broker is down. `resource` (a topic) is not matched.
 
 ## State snapshots
 
@@ -228,6 +260,13 @@ sh mcle-ci.sh stop
 | GitLab CI | [`integrations/gitlab/mcle.gitlab-ci.yml`](https://github.com/sangmeshcp/MCLE/blob/main/integrations/gitlab/mcle.gitlab-ci.yml): `include:` it and `extends:` `.mcle-service` or `.mcle-binary`. |
 | CircleCI | [`integrations/circleci`](https://github.com/sangmeshcp/MCLE/tree/main/integrations/circleci): orb source (paste it into your config; it is not in the orb registry) and a secondary-container example. |
 | Buildkite | [`integrations/buildkite`](https://github.com/sangmeshcp/MCLE/tree/main/integrations/buildkite): a plugin to vendor. Copy the directory to `.buildkite/plugins/mcle` and add `plugins: [{ ./.buildkite/plugins/mcle: { version: v0.2.0 } }]` to a command step. |
+| Jenkins | [`integrations/jenkins`](https://github.com/sangmeshcp/MCLE/tree/main/integrations/jenkins): a shared library with `withMcle { }`. Not yet run on a Jenkins controller. |
+| Tekton | [`integrations/tekton`](https://github.com/sangmeshcp/MCLE/tree/main/integrations/tekton): a `Task`. Not yet run on a Tekton cluster. |
+
+For build tools there is a [Gradle plugin](https://github.com/sangmeshcp/MCLE/tree/main/integrations/gradle),
+[Bazel rules](https://github.com/sangmeshcp/MCLE/tree/main/integrations/bazel) (not yet run) and
+[recipes](https://github.com/sangmeshcp/MCLE/tree/main/examples/build-tools) for Make, Just,
+Turborepo, Nx, Pants and Buck2.
 
 To run MCLE as a service container yourself, use the image with `--public-host` set to the
 service alias ([Installation](installation.md#container-image)). A job can fetch its client

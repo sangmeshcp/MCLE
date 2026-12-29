@@ -219,11 +219,16 @@ pub(crate) fn render(done: Done) -> Response<Full<Bytes>> {
         ctx,
         result,
     } = done;
+    let reset = result.as_ref().is_err_and(is_reset);
     let out = match result {
         Ok(o) => adapter.render_output(&ctx, &ctx.protocol, o),
         Err(e) => adapter.render_error(&ctx, &ctx.protocol, &e),
     };
-    to_response(out, adapter.request_id_header(), &ctx.request_id)
+    let mut response = to_response(out, adapter.request_id_header(), &ctx.request_id);
+    if reset {
+        response.extensions_mut().insert(ResetConnection);
+    }
+    response
 }
 
 pub(crate) struct Routed {
@@ -443,6 +448,7 @@ pub(crate) async fn invoke(
         via,
         upgrade,
     } = call;
+    let mut input = input;
     let meta = service.op_meta(op);
     let resource = resource_of(meta, &input, &ctx.scope);
     tracing::debug!(cloud = %ctx.cloud, service = %ctx.service, op = meta.name, sandbox = %ctx.sandbox, "dispatch");
@@ -454,18 +460,40 @@ pub(crate) async fn invoke(
         Some(e) => Err(e),
         None => {
             let mut injected = None;
+            let mut lro_error = None;
             if let Some(f) = check_fault(gw, ctx, meta, resource.as_deref()) {
                 fault_label = Some(f.label.clone());
                 if f.latency_ms > 0 {
                     tokio::time::sleep(std::time::Duration::from_millis(f.latency_ms)).await;
                 }
                 injected = f.error;
+                if f.reset {
+                    injected = Some(reset_error());
+                }
+                if let Some(t) = &f.truncate_page {
+                    truncate_page(&mut input, t);
+                }
+                lro_error = f.lro_error;
             }
             injected_error = injected.is_some();
             match injected {
                 Some(e) => Err(e),
                 None => {
-                    run_layers_and_dispatch(gw, ctx, meta, &**service, op, input, upgrade).await
+                    let run =
+                        run_layers_and_dispatch(gw, ctx, meta, &**service, op, input, upgrade);
+                    match lro_error {
+                        Some(e) => {
+                            let (result, used) = mcle_core::lro::failing(e, run).await;
+                            if !used && result.is_ok() {
+                                tracing::warn!(
+                                    op = meta.name,
+                                    "lro_error: the call started no long-running operation"
+                                );
+                            }
+                            result
+                        }
+                        None => run.await,
+                    }
                 }
             }
         }
@@ -597,6 +625,51 @@ fn checks_of(
     scope: &Scope,
 ) -> Option<Vec<permissions::Needed>> {
     permissions::needed(meta.permissions, input, scope).ok()
+}
+
+/// The detail that marks an error as "drop the connection" for the listener.
+const RESET: &str = "mcleReset";
+
+/// On a response the listener must not send.
+#[derive(Clone, Copy, Debug)]
+pub(crate) struct ResetConnection;
+
+pub(crate) fn is_reset(e: &CloudError) -> bool {
+    e.details.get(RESET).is_some()
+}
+
+fn reset_error() -> CloudError {
+    CloudError::new(
+        mcle_sdk::error::ErrorKind::Internal,
+        "MCLE injected connection reset",
+    )
+    .with_code("ConnectionReset")
+    .with_details(serde_json::json!({ RESET: true }))
+}
+
+fn truncate_page(input: &mut OpInput, t: &mcle_core::faults::TruncatePage) {
+    let asked = |v: &str| v.parse::<u32>().ok().filter(|n| *n <= t.size);
+    match input.query.iter_mut().find(|(k, _)| *k == t.param) {
+        Some((_, v)) if asked(v).is_some() => {}
+        Some((_, v)) => *v = t.size.to_string(),
+        None => input.query.push((t.param.clone(), t.size.to_string())),
+    }
+    let form = input
+        .header("content-type")
+        .is_some_and(|c| c.starts_with("application/x-www-form-urlencoded"));
+    if let Some(body) = input.body.as_object_mut() {
+        let smaller = body.get(&t.param).is_some_and(|v| {
+            v.as_u64().is_some_and(|n| n <= u64::from(t.size))
+                || v.as_str().and_then(asked).is_some()
+        });
+        if !smaller {
+            let size = match form {
+                true => t.size.to_string().into(),
+                false => t.size.into(),
+            };
+            body.insert(t.param.clone(), size);
+        }
+    }
 }
 
 pub(crate) fn check_fault(

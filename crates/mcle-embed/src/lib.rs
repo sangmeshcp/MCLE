@@ -28,10 +28,11 @@ pub use mcle_core::coverage::Strict as Level;
 pub use mcle_core::faults::{FaultError, FaultRule};
 pub use mcle_sdk::IamMode;
 
+use mcle_core::faults::{FaultKey, FunctionFault};
 use mcle_core::CoreOptions;
 use mcle_engine_dbserver::DbServers;
 use mcle_gateway::{Gateway, GatewayConfig, TlsSettings};
-use mcle_runtime::Functions;
+use mcle_runtime::{Functions, InvokeFault};
 use mcle_sdk::host::HostConfig;
 use std::net::{Ipv4Addr, SocketAddr};
 use std::ops::Deref;
@@ -198,6 +199,23 @@ async fn listen(cfg: Builder) -> Result<mcle_gateway::RunningGateway, String> {
         running.addr,
         &running.gateway.host().config().public_base_url,
     );
+    // `function` fault rules act in the runtime, so triggered invocations fail too.
+    let faulted = Arc::downgrade(&running.gateway);
+    Functions::of(running.gateway.host()).set_fault_hook(Box::new(move |inv| {
+        let key = FaultKey {
+            cloud: "",
+            service: "",
+            op: "Invoke",
+            resource: &inv.arn,
+            principal: "",
+        };
+        let rule = faulted.upgrade()?.faults().check_function(key)?;
+        let fault = match rule.function? {
+            FunctionFault::Timeout => InvokeFault::Timeout,
+            FunctionFault::Throttle => InvokeFault::Throttle,
+        };
+        Some((fault, std::time::Duration::from_millis(rule.latency_ms)))
+    }));
     Ok(running)
 }
 

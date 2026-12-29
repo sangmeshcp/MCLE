@@ -411,6 +411,7 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         p.services.push(mcle_svc_aws_xray::facade(host, &*adapter));
         p.evaluators.extend(mcle_cloud_aws::evaluators(host));
         p.adapters.push(adapter);
+        p.layers.extend(mcle_cloud_aws::signature_layer(host));
     }
     #[cfg(feature = "cloud-azure")]
     if on("azure") {
@@ -562,6 +563,7 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         p.services.push(mcle_svc_azure_web::facade(host, &*adapter));
         p.evaluators.extend(mcle_cloud_azure::evaluators(host));
         p.adapters.push(adapter);
+        p.layers.extend(mcle_cloud_azure::signature_layer(host));
     }
     #[cfg(feature = "cloud-gcp")]
     if on("gcp") {
@@ -704,6 +706,7 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
             .push(mcle_svc_gcp_workflows::facade(host, &*adapter));
         p.evaluators.extend(mcle_cloud_gcp::evaluators(host));
         p.adapters.push(adapter);
+        p.layers.extend(mcle_cloud_gcp::signature_layer(host));
     }
     #[cfg(feature = "cloud-ibm")]
     if on("ibm") {
@@ -797,6 +800,7 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
             .push(mcle_svc_ibm_watsonx::facade(host, &*adapter));
         p.evaluators.extend(mcle_cloud_ibm::evaluators(host));
         p.adapters.push(adapter);
+        p.layers.extend(mcle_cloud_ibm::signature_layer(host));
     }
     #[cfg(feature = "cloud-oci")]
     if on("oci") {
@@ -893,6 +897,7 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
             .push(mcle_svc_oci_workrequests::facade(host, &*adapter));
         p.evaluators.extend(mcle_cloud_oci::evaluators(host));
         p.adapters.push(adapter);
+        p.layers.extend(mcle_cloud_oci::signature_layer(host));
     }
     p
 }

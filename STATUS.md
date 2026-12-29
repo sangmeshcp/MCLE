@@ -17,6 +17,8 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [AppConfig](#aws-appconfig) | T0 | custom | 56 | 15 | 0 | 41 | 0 | 56/56 |
 | aws | [AppConfig Data](#aws-appconfigdata) | T0 | custom | 2 | 0 | 0 | 2 | 0 | 2/2 |
 | aws | [Application Auto Scaling](#aws-applicationautoscaling) | T1 | custom | 14 | 1 | 1 | 12 | 0 | 14/14 |
+| aws | [App Runner](#aws-apprunner) | T1 | custom | 37 | 12 | 0 | 25 | 0 | 37/37 |
+| aws | [Athena](#aws-athena) | T2 | custom | 76 | 47 | 29 | 0 | 0 | 76/76 |
 | aws | [Auto Scaling](#aws-autoscaling) | T1 | custom | 68 | 5 | 0 | 63 | 0 | 68/68 |
 | aws | [Bedrock](#aws-bedrock) | T1 | custom | 133 | 129 | 0 | 4 | 0 | 133/133 |
 | aws | [Bedrock Runtime](#aws-bedrockruntime) | T1 | custom | 11 | 6 | 0 | 5 | 0 | 11/11 |
@@ -37,8 +39,10 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [EventBridge](#aws-events) | T0 | custom | 58 | 24 | 0 | 34 | 0 | 58/58 |
 | aws | [API Gateway invoke URLs](#aws-executeapi) | T1 | custom | 14 | 0 | 0 | 14 | 0 | 14/14 |
 | aws | [Data Firehose](#aws-firehose) | T1 | custom | 12 | 2 | 0 | 10 | 0 | 12/12 |
+| aws | [Glue](#aws-glue) | T2 | custom | 318 | 273 | 45 | 0 | 0 | 318/318 |
 | aws | [Application Load Balancer and Lambda function URL endpoints](#aws-httpendpoints) | T1 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
 | aws | [IAM](#aws-iam) | T0 | custom | 211 | 67 | 0 | 144 | 0 | 211/211 |
+| aws | [IAM Identity Center identity store](#aws-identitystore) | T0 | custom | 22 | 1 | 0 | 21 | 0 | 22/22 |
 | aws | [EC2 Instance Metadata Service (IMDSv2)](#aws-imds) | T0 | custom | 8 | 0 | 0 | 8 | 0 | 8/8 |
 | aws | [Amazon MSK](#aws-kafka) | T1 | custom | 73 | 45 | 0 | 28 | 0 | 73/73 |
 | aws | [Kinesis Data Streams](#aws-kinesis) | T0 | custom | 57 | 23 | 0 | 34 | 0 | 57/57 |
@@ -51,6 +55,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [Organizations](#aws-organizations) | T0 | custom | 64 | 27 | 0 | 37 | 0 | 64/64 |
 | aws | [EventBridge Pipes](#aws-pipes) | T1 | custom | 10 | 0 | 0 | 10 | 0 | 10/10 |
 | aws | [RDS](#aws-rds) | T0 | custom | 193 | 142 | 0 | 51 | 0 | 193/193 |
+| aws | [Redshift](#aws-redshift) | T2 | custom | 146 | 120 | 26 | 0 | 0 | 146/146 |
 | aws | [Route 53](#aws-route53) | T0 | custom | 83 | 52 | 0 | 31 | 0 | 83/83 |
 | aws | [S3](#aws-s3) | T0 | custom | 115 | 26 | 6 | 83 | 0 | 115/115 |
 | aws | [S3 Control](#aws-s3control) | T1 | custom | 97 | 94 | 0 | 3 | 0 | 97/97 |
@@ -62,14 +67,17 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [Simple Notification Service](#aws-sns) | T0 | custom | 42 | 19 | 0 | 23 | 0 | 42/42 |
 | aws | [Simple Queue Service](#aws-sqs) | T0 | custom | 23 | 0 | 0 | 23 | 0 | 23/23 |
 | aws | [Systems Manager (Parameter Store)](#aws-ssm) | T0 | custom | 154 | 141 | 0 | 13 | 0 | 154/154 |
+| aws | [IAM Identity Center](#aws-ssoadmin) | T0 | custom | 79 | 43 | 0 | 36 | 0 | 79/79 |
 | aws | [Security Token Service](#aws-sts) | T0 | custom | 15 | 10 | 0 | 5 | 0 | 15/15 |
 | aws | [Resource Groups Tagging API](#aws-tagging) | T1 | custom | 9 | 4 | 0 | 5 | 0 | 9/9 |
 | aws | [WAF](#aws-wafv2) | T1 | custom | 64 | 31 | 0 | 33 | 0 | 64/64 |
+| aws | [X-Ray](#aws-xray) | T0 | custom | 38 | 17 | 0 | 21 | 0 | 38/38 |
 | azure | [API Management (control plane)](#azure-apimanagement) | T2 | custom | 59 | 21 | 0 | 38 | 0 | 59/59 |
 | azure | [App Configuration key-values, labels and snapshots (data plane)](#azure-appconfigdata) | T0 | custom | 21 | 0 | 0 | 21 | 0 | 21/21 |
 | azure | [App Configuration stores (control plane)](#azure-appconfiguration) | T0 | custom | 29 | 10 | 0 | 19 | 0 | 29/29 |
 | azure | [Application Insights components (control plane)](#azure-appinsights) | T0 | custom | 21 | 7 | 0 | 14 | 0 | 21/21 |
 | azure | [Application Insights telemetry ingestion (data plane)](#azure-appinsightsdata) | T0 | custom | 2 | 0 | 1 | 1 | 0 | 2/2 |
+| azure | [Azure Application Gateway (control plane)](#azure-applicationgateway) | T1 | custom | 29 | 16 | 0 | 13 | 0 | 29/29 |
 | azure | [Resource Manager (generic ARM)](#azure-arm) | T0 | custom | 103 | 72 | 1 | 30 | 0 | 103/103 |
 | azure | [Authorization (RBAC role assignments and definitions)](#azure-authorization) | T0 | custom | 33 | 8 | 0 | 25 | 0 | 33/33 |
 | azure | [Blob storage (data plane)](#azure-blob) | T0 | custom | 73 | 6 | 0 | 67 | 0 | 73/73 |
@@ -82,6 +90,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Azure Kubernetes Service clusters (control plane)](#azure-containerservice) | T1 | custom | 69 | 50 | 0 | 19 | 0 | 69/69 |
 | azure | [Cosmos DB for NoSQL (data plane)](#azure-cosmosdata) | T0 | custom | 17 | 0 | 0 | 17 | 0 | 17/17 |
 | azure | [Azure Cosmos DB accounts, SQL databases and containers (control plane)](#azure-cosmosdb) | T0 | custom | 124 | 28 | 0 | 96 | 0 | 124/124 |
+| azure | [Azure Data Factory](#azure-datafactory) | T2 | custom | 104 | 70 | 34 | 0 | 0 | 104/104 |
 | azure | [DNS zones and record sets](#azure-dns) | T0 | custom | 14 | 1 | 0 | 13 | 0 | 14/14 |
 | azure | [Communication Services Email (data plane)](#azure-emaildata) | T2 | custom | 2 | 0 | 0 | 2 | 0 | 2/2 |
 | azure | [Entra ID (tokens, discovery and sign-in)](#azure-entra) | T0 | custom | 13 | 0 | 0 | 13 | 0 | 13/13 |
@@ -95,6 +104,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Azure Load Balancer (control plane)](#azure-loadbalancer) | T1 | custom | 27 | 4 | 0 | 23 | 0 | 27/27 |
 | azure | [Log Analytics workspaces (control plane)](#azure-loganalytics) | T0 | custom | 84 | 49 | 0 | 35 | 0 | 84/84 |
 | azure | [Log Analytics query (data plane)](#azure-loganalyticsdata) | T0 | custom | 7 | 0 | 4 | 3 | 0 | 7/7 |
+| azure | [Azure Logic Apps (workflows)](#azure-logic) | T1 | custom | 106 | 98 | 8 | 0 | 0 | 106/106 |
 | azure | [Managed identity (IMDS and App Service)](#azure-managedidentity) | T0 | custom | 2 | 0 | 0 | 2 | 0 | 2/2 |
 | azure | [Azure Monitor Logs Ingestion (data plane)](#azure-monitoringestion) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
 | azure | [Managed identities (user-assigned identities, federated credentials)](#azure-msi) | T0 | custom | 12 | 2 | 0 | 10 | 0 | 12/12 |
@@ -104,17 +114,22 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Private DNS zones, record sets and virtual network links](#azure-privatedns) | T0 | custom | 17 | 0 | 0 | 17 | 0 | 17/17 |
 | azure | [Queue storage (data plane)](#azure-queue) | T0 | custom | 16 | 0 | 0 | 16 | 0 | 16/16 |
 | azure | [Azure Cache for Redis (control plane)](#azure-redis) | T0 | custom | 41 | 16 | 0 | 25 | 0 | 41/41 |
+| azure | [Azure AI Search (management)](#azure-search) | T1 | custom | 28 | 16 | 12 | 0 | 0 | 28/28 |
 | azure | [Service Bus (namespaces, queues, topics, subscriptions)](#azure-servicebus) | T0 | custom | 70 | 26 | 0 | 44 | 0 | 70/70 |
+| azure | [Communication Services SMS (data plane)](#azure-smsdata) | T2 | custom | 5 | 4 | 1 | 0 | 0 | 5/5 |
 | azure | [Azure SQL servers, databases and their policies](#azure-sql) | T0 | custom | 49 | 17 | 0 | 32 | 0 | 49/49 |
 | azure | [Storage accounts and blob containers (control plane)](#azure-storage) | T0 | custom | 116 | 67 | 0 | 49 | 0 | 116/116 |
+| azure | [Azure Synapse Analytics](#azure-synapse) | T2 | custom | 101 | 75 | 26 | 0 | 0 | 101/101 |
 | azure | [Table storage (data plane)](#azure-tables) | T0 | custom | 14 | 0 | 0 | 14 | 0 | 14/14 |
 | azure | [Azure App Service web and function apps (control plane)](#azure-web) | T1 | custom | 459 | 372 | 0 | 87 | 0 | 459/459 |
 | gcp | [Vertex AI (publisher models)](#gcp-aiplatform) | T1 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
+| gcp | [AlloyDB for PostgreSQL](#gcp-alloydb) | T1 | custom | 40 | 19 | 0 | 21 | 0 | 40/40 |
 | gcp | [API Gateway](#gcp-apigateway) | T1 | custom | 44 | 6 | 0 | 38 | 0 | 44/44 |
 | gcp | [API Keys](#gcp-apikeys) | T1 | custom | 9 | 2 | 0 | 7 | 0 | 9/9 |
 | gcp | [Artifact Registry](#gcp-artifactregistry) | T0 | custom | 76 | 47 | 0 | 29 | 0 | 76/76 |
 | gcp | [BigQuery](#gcp-bigquery) | T1 | custom | 50 | 18 | 0 | 32 | 0 | 50/50 |
 | gcp | [Bigtable](#gcp-bigtable) | T1 | custom | 90 | 39 | 0 | 51 | 0 | 90/90 |
+| gcp | [Certificate Manager](#gcp-certificatemanager) | T1 | custom | 36 | 2 | 0 | 34 | 0 | 36/36 |
 | gcp | [Cloud Functions](#gcp-cloudfunctions) | T0 | custom | 36 | 11 | 0 | 25 | 0 | 36/36 |
 | gcp | [Cloud KMS](#gcp-cloudkms) | T0 | custom | 87 | 52 | 0 | 35 | 0 | 87/87 |
 | gcp | [Resource Manager](#gcp-cloudresourcemanager) | T0 | custom | 78 | 34 | 0 | 44 | 0 | 78/78 |
@@ -124,7 +139,9 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Cloud Trace API v1](#gcp-cloudtracev1) | T0 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
 | gcp | [Compute Engine](#gcp-compute) | T1 | custom | 1025 | 793 | 0 | 232 | 0 | 1025/1025 |
 | gcp | [Google Kubernetes Engine](#gcp-container) | T1 | custom | 71 | 55 | 0 | 16 | 0 | 71/71 |
+| gcp | [Dataflow](#gcp-dataflow) | T2 | custom | 57 | 39 | 18 | 0 | 0 | 57/57 |
 | gcp | [Datastore (Firestore in Datastore mode)](#gcp-datastore) | T0 | custom | 18 | 10 | 0 | 8 | 0 | 18/18 |
+| gcp | [Vertex AI Search](#gcp-discoveryengine) | T1 | custom | 278 | 260 | 18 | 0 | 0 | 278/278 |
 | gcp | [Cloud DNS](#gcp-dns) | T0 | custom | 51 | 37 | 0 | 14 | 0 | 51/51 |
 | gcp | [Eventarc](#gcp-eventarc) | T1 | custom | 66 | 9 | 0 | 57 | 0 | 66/66 |
 | gcp | [Firestore (Native mode)](#gcp-firestore) | T0 | custom | 60 | 26 | 0 | 34 | 0 | 60/60 |
@@ -133,6 +150,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [IAM v2 (deny policies)](#gcp-iamv2) | T0 | custom | 6 | 0 | 0 | 6 | 0 | 6/6 |
 | gcp | [Identity Platform (Firebase Authentication)](#gcp-identitytoolkit) | T1 | custom | 45 | 27 | 0 | 18 | 0 | 45/45 |
 | gcp | [Cloud Logging](#gcp-logging) | T0 | custom | 254 | 70 | 0 | 184 | 0 | 254/254 |
+| gcp | [Managed Service for Apache Kafka](#gcp-managedkafka) | T0 | custom | 89 | 71 | 0 | 18 | 0 | 89/89 |
 | gcp | [Compute Engine metadata server](#gcp-metadata) | T0 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
 | gcp | [Cloud Monitoring](#gcp-monitoring) | T0 | custom | 56 | 14 | 0 | 42 | 0 | 56/56 |
 | gcp | [Cloud Monitoring dashboards (v1)](#gcp-monitoringv1) | T2 | custom | 18 | 13 | 0 | 5 | 0 | 18/18 |
@@ -165,6 +183,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [Cloud Object Storage Resource Configuration](#ibm-cosconfig) | T0 | custom | 2 | 0 | 0 | 2 | 0 | 2/2 |
 | ibm | [DNS Services](#ibm-dnssvcs) | T0 | custom | 46 | 0 | 0 | 46 | 0 | 46/46 |
 | ibm | [Event Notifications](#ibm-eventnotifications) | T0 | custom | 41 | 0 | 0 | 41 | 0 | 41/41 |
+| ibm | [Event Streams](#ibm-eventstreams) | T0 | custom | 7 | 1 | 6 | 0 | 0 | 7/7 |
 | ibm | [Global Catalog](#ibm-globalcatalog) | T1 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
 | ibm | [Global Search and Tagging](#ibm-globaltagging) | T1 | custom | 7 | 0 | 0 | 7 | 0 | 7/7 |
 | ibm | [IAM Access Groups](#ibm-iamaccessgroups) | T0 | custom | 14 | 0 | 0 | 14 | 0 | 14/14 |
@@ -185,10 +204,13 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | oci | [API Gateway](#oci-apigateway) | T1 | custom | 28 | 0 | 0 | 28 | 0 | 28/28 |
 | oci | [Artifacts and Container Registry](#oci-artifacts) | T0 | custom | 9 | 0 | 0 | 9 | 0 | 9/9 |
 | oci | [Auth Service (X.509 federation)](#oci-auth) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
+| oci | [Certificates](#oci-certificates) | T1 | custom | 34 | 0 | 0 | 34 | 0 | 34/34 |
+| oci | [Connector Hub](#oci-connectorhub) | T1 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
 | oci | [Kubernetes Engine](#oci-containerengine) | T1 | custom | 30 | 0 | 0 | 30 | 0 | 30/30 |
 | oci | [Container Instances](#oci-containerinstances) | T1 | custom | 16 | 0 | 0 | 16 | 0 | 16/16 |
 | oci | [Core Services (Networking, Compute, Block Volume)](#oci-core) | T1 | custom | 187 | 0 | 0 | 187 | 0 | 187/187 |
 | oci | [Database](#oci-database) | T0 | custom | 18 | 0 | 0 | 18 | 0 | 18/18 |
+| oci | [Data Flow](#oci-dataflow) | T2 | custom | 12 | 0 | 12 | 0 | 0 | 12/12 |
 | oci | [DNS](#oci-dns) | T0 | custom | 48 | 0 | 0 | 48 | 0 | 48/48 |
 | oci | [Email Delivery](#oci-email) | T2 | custom | 21 | 0 | 0 | 21 | 0 | 21/21 |
 | oci | [Events](#oci-events) | T0 | custom | 6 | 0 | 0 | 6 | 0 | 6/6 |
@@ -208,6 +230,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | oci | [Notifications](#oci-ons) | T0 | custom | 16 | 0 | 0 | 16 | 0 | 16/16 |
 | oci | [Search with OpenSearch](#oci-opensearch) | T2 | custom | 7 | 0 | 0 | 7 | 0 | 7/7 |
 | oci | [Queue](#oci-queue) | T0 | custom | 24 | 0 | 0 | 24 | 0 | 24/24 |
+| oci | [Cache](#oci-redis) | T0 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
 | oci | [Vault Secret Retrieval](#oci-secrets) | T0 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
 | oci | [Streaming](#oci-streaming) | T0 | custom | 28 | 0 | 0 | 28 | 0 | 28/28 |
 | oci | [Vault Secrets](#oci-vault) | T0 | custom | 13 | 0 | 0 | 13 | 0 | 13/13 |
@@ -626,6 +649,133 @@ Application Auto Scaling — `mcle-svc-aws-applicationautoscaling` — spec `spe
 | `RegisterScalableTarget` | L2 | ✔ | `application-autoscaling:RegisterScalableTarget` | custom | none | control |
 | `TagResource` | L2 | ✔ | `application-autoscaling:TagResource` | custom | none | control |
 | `UntagResource` | L2 | ✔ | `application-autoscaling:UntagResource` | custom | none | control |
+
+### aws-apprunner
+
+App Runner — `mcle-svc-aws-apprunner` — spec `specs/aws/api/apprunner.json` (smithy, aws/api-models-aws@81e275e7532ce51dbbd1af7b0c15491dc4d39b16 @ 2020-05-15), protocol `awsJson1_0`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `AssociateCustomDomain` | L0 | — | `apprunner:AssociateCustomDomain` | — | none | control |
+| `CreateAutoScalingConfiguration` | L2 | ✔ | `apprunner:CreateAutoScalingConfiguration` | custom | none | control |
+| `CreateConnection` | L2 | ✔ | `apprunner:CreateConnection` | custom | none | control |
+| `CreateObservabilityConfiguration` | L0 | — | `apprunner:CreateObservabilityConfiguration` | — | none | control |
+| `CreateService` | L2 | ✔ | `apprunner:CreateService` | custom | none | control |
+| `CreateVpcConnector` | L2 | ✔ | `apprunner:CreateVpcConnector` | custom | none | control |
+| `CreateVpcIngressConnection` | L0 | — | `apprunner:CreateVpcIngressConnection` | — | none | control |
+| `DeleteAutoScalingConfiguration` | L2 | ✔ | `apprunner:DeleteAutoScalingConfiguration` | custom | none | control |
+| `DeleteConnection` | L2 | ✔ | `apprunner:DeleteConnection` | custom | none | control |
+| `DeleteObservabilityConfiguration` | L0 | — | `apprunner:DeleteObservabilityConfiguration` | — | none | control |
+| `DeleteService` | L2 | ✔ | `apprunner:DeleteService` | custom | none | control |
+| `DeleteVpcConnector` | L2 | ✔ | `apprunner:DeleteVpcConnector` | custom | none | control |
+| `DeleteVpcIngressConnection` | L0 | — | `apprunner:DeleteVpcIngressConnection` | — | none | control |
+| `DescribeAutoScalingConfiguration` | L2 | ✔ | `apprunner:DescribeAutoScalingConfiguration` | custom | none | control |
+| `DescribeCustomDomains` | L0 | — | `apprunner:DescribeCustomDomains` | — | none | control |
+| `DescribeObservabilityConfiguration` | L0 | — | `apprunner:DescribeObservabilityConfiguration` | — | none | control |
+| `DescribeService` | L2 | ✔ | `apprunner:DescribeService` | custom | none | control |
+| `DescribeVpcConnector` | L2 | ✔ | `apprunner:DescribeVpcConnector` | custom | none | control |
+| `DescribeVpcIngressConnection` | L0 | — | `apprunner:DescribeVpcIngressConnection` | — | none | control |
+| `DisassociateCustomDomain` | L0 | — | `apprunner:DisassociateCustomDomain` | — | none | control |
+| `ListAutoScalingConfigurations` | L2 | ✔ | `apprunner:ListAutoScalingConfigurations` | custom | none | control |
+| `ListConnections` | L2 | ✔ | `apprunner:ListConnections` | custom | none | control |
+| `ListObservabilityConfigurations` | L0 | — | `apprunner:ListObservabilityConfigurations` | — | none | control |
+| `ListOperations` | L2 | ✔ | `apprunner:ListOperations` | custom | none | control |
+| `ListServices` | L2 | ✔ | `apprunner:ListServices` | custom | none | control |
+| `ListServicesForAutoScalingConfiguration` | L2 | ✔ | `apprunner:ListServicesForAutoScalingConfiguration` | custom | none | control |
+| `ListTagsForResource` | L2 | ✔ | `apprunner:ListTagsForResource` | custom | none | control |
+| `ListVpcConnectors` | L2 | ✔ | `apprunner:ListVpcConnectors` | custom | none | control |
+| `ListVpcIngressConnections` | L0 | — | `apprunner:ListVpcIngressConnections` | — | none | control |
+| `PauseService` | L2 | ✔ | `apprunner:PauseService` | custom | none | control |
+| `ResumeService` | L2 | ✔ | `apprunner:ResumeService` | custom | none | control |
+| `StartDeployment` | L2 | ✔ | `apprunner:StartDeployment` | custom | none | control |
+| `TagResource` | L2 | ✔ | `apprunner:TagResource` | custom | none | control |
+| `UntagResource` | L2 | ✔ | `apprunner:UntagResource` | custom | none | control |
+| `UpdateDefaultAutoScalingConfiguration` | L2 | ✔ | `apprunner:UpdateDefaultAutoScalingConfiguration` | custom | none | control |
+| `UpdateService` | L2 | ✔ | `apprunner:UpdateService` | custom | none | control |
+| `UpdateVpcIngressConnection` | L0 | — | `apprunner:UpdateVpcIngressConnection` | — | none | control |
+
+### aws-athena
+
+Athena — `mcle-svc-aws-athena` — spec `specs/aws/api/athena.json` (smithy, aws/api-models-aws@81e275e7532ce51dbbd1af7b0c15491dc4d39b16 @ 2017-05-18), protocol `restJson1`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `BatchGetNamedQuery` | L1 | ✔ | `athena:BatchGetNamedQuery` | custom | none | control |
+| `BatchGetPreparedStatement` | L1 | ✔ | `athena:BatchGetPreparedStatement` | custom | none | control |
+| `BatchGetQueryExecution` | L0 | — | `athena:BatchGetQueryExecution` | — | none | control |
+| `CancelCapacityReservation` | L0 | — | `athena:CancelCapacityReservation` | — | none | control |
+| `CreateCapacityReservation` | L0 | — | `athena:CreateCapacityReservation` | — | none | control |
+| `CreateDataCatalog` | L1 | ✔ | `athena:CreateDataCatalog` | custom | none | control |
+| `CreateNamedQuery` | L1 | ✔ | `athena:CreateNamedQuery` | custom | none | control |
+| `CreateNotebook` | L0 | — | `athena:CreateNotebook` | — | none | control |
+| `CreatePreparedStatement` | L1 | ✔ | `athena:CreatePreparedStatement` | custom | none | control |
+| `CreatePresignedNotebookUrl` | L0 | — | `athena:CreatePresignedNotebookUrl` | — | none | control |
+| `CreateSystemTableConfiguration` | L0 | — | `athena:CreateSystemTableConfiguration` | — | none | control |
+| `CreateWorkGroup` | L1 | ✔ | `athena:CreateWorkGroup` | custom | none | control |
+| `DeleteCapacityReservation` | L0 | — | `athena:DeleteCapacityReservation` | — | none | control |
+| `DeleteDataCatalog` | L1 | ✔ | `athena:DeleteDataCatalog` | custom | none | control |
+| `DeleteNamedQuery` | L1 | ✔ | `athena:DeleteNamedQuery` | custom | none | control |
+| `DeleteNotebook` | L0 | — | `athena:DeleteNotebook` | — | none | control |
+| `DeletePreparedStatement` | L1 | ✔ | `athena:DeletePreparedStatement` | custom | none | control |
+| `DeleteSystemTableConfiguration` | L0 | — | `athena:DeleteSystemTableConfiguration` | — | none | control |
+| `DeleteWorkGroup` | L1 | ✔ | `athena:DeleteWorkGroup` | custom | none | control |
+| `ExportNotebook` | L0 | — | `athena:ExportNotebook` | — | none | control |
+| `GetCalculationExecution` | L0 | — | `athena:GetCalculationExecution` | — | none | control |
+| `GetCalculationExecutionCode` | L0 | — | `athena:GetCalculationExecutionCode` | — | none | control |
+| `GetCalculationExecutionStatus` | L0 | — | `athena:GetCalculationExecutionStatus` | — | none | control |
+| `GetCapacityAssignmentConfiguration` | L0 | — | `athena:GetCapacityAssignmentConfiguration` | — | none | control |
+| `GetCapacityReservation` | L0 | — | `athena:GetCapacityReservation` | — | none | control |
+| `GetDataCatalog` | L1 | ✔ | `athena:GetDataCatalog` | custom | none | control |
+| `GetDatabase` | L1 | ✔ | `athena:GetDatabase` | custom | none | control |
+| `GetNamedQuery` | L1 | ✔ | `athena:GetNamedQuery` | custom | none | control |
+| `GetNotebookMetadata` | L0 | — | `athena:GetNotebookMetadata` | — | none | control |
+| `GetPreparedStatement` | L1 | ✔ | `athena:GetPreparedStatement` | custom | none | control |
+| `GetQueryExecution` | L0 | — | `athena:GetQueryExecution` | — | none | control |
+| `GetQueryResultStream` | L0 | — | `athena:GetQueryResultStream` | — | none | control |
+| `GetQueryResults` | L0 | — | `athena:GetQueryResults` | — | none | control |
+| `GetQueryRuntimeStatistics` | L0 | — | `athena:GetQueryRuntimeStatistics` | — | none | control |
+| `GetResourceDashboard` | L0 | — | `athena:GetResourceDashboard` | — | none | control |
+| `GetSession` | L0 | — | `athena:GetSession` | — | none | control |
+| `GetSessionEndpoint` | L0 | — | `athena:GetSessionEndpoint` | — | none | control |
+| `GetSessionStatus` | L0 | — | `athena:GetSessionStatus` | — | none | control |
+| `GetSystemTableConfiguration` | L0 | — | `athena:GetSystemTableConfiguration` | — | none | control |
+| `GetTableMetadata` | L1 | ✔ | `athena:GetTableMetadata` | custom | none | control |
+| `GetWorkGroup` | L1 | ✔ | `athena:GetWorkGroup` | custom | none | control |
+| `ImportNotebook` | L0 | — | `athena:ImportNotebook` | — | none | control |
+| `ListApplicationDPUSizes` | L0 | — | `athena:ListApplicationDPUSizes` | — | none | control |
+| `ListCalculationExecutions` | L0 | — | `athena:ListCalculationExecutions` | — | none | control |
+| `ListCapacityReservations` | L0 | — | `athena:ListCapacityReservations` | — | none | control |
+| `ListDataCatalogs` | L1 | ✔ | `athena:ListDataCatalogs` | custom | none | control |
+| `ListDatabases` | L1 | ✔ | `athena:ListDatabases` | custom | none | control |
+| `ListEngineVersions` | L0 | — | `athena:ListEngineVersions` | — | none | control |
+| `ListExecutors` | L0 | — | `athena:ListExecutors` | — | none | control |
+| `ListNamedQueries` | L1 | ✔ | `athena:ListNamedQueries` | custom | none | control |
+| `ListNotebookMetadata` | L0 | — | `athena:ListNotebookMetadata` | — | none | control |
+| `ListNotebookSessions` | L0 | — | `athena:ListNotebookSessions` | — | none | control |
+| `ListPreparedStatements` | L1 | ✔ | `athena:ListPreparedStatements` | custom | none | control |
+| `ListQueryExecutions` | L0 | — | `athena:ListQueryExecutions` | — | none | control |
+| `ListSessions` | L0 | — | `athena:ListSessions` | — | none | control |
+| `ListSystemTableStatuses` | L0 | — | `athena:ListSystemTableStatuses` | — | none | control |
+| `ListTableMetadata` | L1 | ✔ | `athena:ListTableMetadata` | custom | none | control |
+| `ListTagsForResource` | L1 | ✔ | `athena:ListTagsForResource` | custom | none | control |
+| `ListWorkGroups` | L1 | ✔ | `athena:ListWorkGroups` | custom | none | control |
+| `PutCapacityAssignmentConfiguration` | L0 | — | `athena:PutCapacityAssignmentConfiguration` | — | none | control |
+| `StartCalculationExecution` | L0 | — | `athena:StartCalculationExecution` | — | none | control |
+| `StartQueryExecution` | L0 | — | `athena:StartQueryExecution` | custom | none | control |
+| `StartSession` | L0 | — | `athena:StartSession` | — | none | control |
+| `StopCalculationExecution` | L0 | — | `athena:StopCalculationExecution` | — | none | control |
+| `StopQueryExecution` | L0 | — | `athena:StopQueryExecution` | — | none | control |
+| `TagResource` | L1 | ✔ | `athena:TagResource` | custom | none | control |
+| `TerminateSession` | L0 | — | `athena:TerminateSession` | — | none | control |
+| `UntagResource` | L1 | ✔ | `athena:UntagResource` | custom | none | control |
+| `UpdateCapacityReservation` | L0 | — | `athena:UpdateCapacityReservation` | — | none | control |
+| `UpdateDataCatalog` | L1 | ✔ | `athena:UpdateDataCatalog` | custom | none | control |
+| `UpdateNamedQuery` | L1 | ✔ | `athena:UpdateNamedQuery` | custom | none | control |
+| `UpdateNotebook` | L0 | — | `athena:UpdateNotebook` | — | none | control |
+| `UpdateNotebookMetadata` | L0 | — | `athena:UpdateNotebookMetadata` | — | none | control |
+| `UpdatePreparedStatement` | L1 | ✔ | `athena:UpdatePreparedStatement` | custom | none | control |
+| `UpdateSystemTableConfiguration` | L0 | — | `athena:UpdateSystemTableConfiguration` | — | none | control |
+| `UpdateWorkGroup` | L1 | ✔ | `athena:UpdateWorkGroup` | custom | none | control |
 
 ### aws-autoscaling
 
@@ -2882,6 +3032,331 @@ Data Firehose — `mcle-svc-aws-firehose` — spec `specs/aws/api/firehose.json`
 | `UntagDeliveryStream` | L2 | ✔ | `firehose:UntagDeliveryStream` | custom | none | control |
 | `UpdateDestination` | L2 | ✔ | `firehose:UpdateDestination` | custom | none | control |
 
+### aws-glue
+
+Glue — `mcle-svc-aws-glue` — spec `specs/aws/api/glue.json` (smithy, aws/api-models-aws@81e275e7532ce51dbbd1af7b0c15491dc4d39b16 @ 2017-03-31), protocol `awsJson1_1`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `AssociateGlossaryTerms` | L0 | — | `glue:AssociateGlossaryTerms` | — | none | control |
+| `BatchCreatePartition` | L1 | ✔ | `glue:BatchCreatePartition` | custom | none | control |
+| `BatchDeleteConnection` | L0 | — | `glue:BatchDeleteConnection` | — | none | control |
+| `BatchDeletePartition` | L1 | ✔ | `glue:BatchDeletePartition` | custom | none | control |
+| `BatchDeleteTable` | L1 | ✔ | `glue:BatchDeleteTable` | custom | none | control |
+| `BatchDeleteTableVersion` | L0 | — | `glue:BatchDeleteTableVersion` | — | none | control |
+| `BatchGetBlueprints` | L0 | — | `glue:BatchGetBlueprints` | — | none | control |
+| `BatchGetCrawlers` | L1 | ✔ | `glue:BatchGetCrawlers` | custom | none | control |
+| `BatchGetCustomEntityTypes` | L0 | — | `glue:BatchGetCustomEntityTypes` | — | none | control |
+| `BatchGetDataQualityResult` | L0 | — | `glue:BatchGetDataQualityResult` | — | none | control |
+| `BatchGetDataQualityResultV2` | L0 | — | `glue:BatchGetDataQualityResultV2` | — | none | control |
+| `BatchGetDataQualityRulesetEvaluationRun` | L0 | — | `glue:BatchGetDataQualityRulesetEvaluationRun` | — | none | control |
+| `BatchGetDevEndpoints` | L0 | — | `glue:BatchGetDevEndpoints` | — | none | control |
+| `BatchGetIterableForms` | L0 | — | `glue:BatchGetIterableForms` | — | none | control |
+| `BatchGetJobs` | L1 | ✔ | `glue:BatchGetJobs` | custom | none | control |
+| `BatchGetPartition` | L1 | ✔ | `glue:BatchGetPartition` | custom | none | control |
+| `BatchGetTableOptimizer` | L0 | — | `glue:BatchGetTableOptimizer` | — | none | control |
+| `BatchGetTriggers` | L0 | — | `glue:BatchGetTriggers` | — | none | control |
+| `BatchGetWorkflows` | L0 | — | `glue:BatchGetWorkflows` | — | none | control |
+| `BatchPutDataQualityStatisticAnnotation` | L0 | — | `glue:BatchPutDataQualityStatisticAnnotation` | — | none | control |
+| `BatchStopJobRun` | L0 | — | `glue:BatchStopJobRun` | — | none | control |
+| `BatchUpdatePartition` | L0 | — | `glue:BatchUpdatePartition` | — | none | control |
+| `CancelDataQualityRuleRecommendationRun` | L0 | — | `glue:CancelDataQualityRuleRecommendationRun` | — | none | control |
+| `CancelDataQualityRulesetEvaluationRun` | L0 | — | `glue:CancelDataQualityRulesetEvaluationRun` | — | none | control |
+| `CancelMLTaskRun` | L0 | — | `glue:CancelMLTaskRun` | — | none | control |
+| `CancelStatement` | L0 | — | `glue:CancelStatement` | — | none | control |
+| `CheckSchemaVersionValidity` | L0 | — | `glue:CheckSchemaVersionValidity` | — | none | control |
+| `CreateBlueprint` | L0 | — | `glue:CreateBlueprint` | — | none | control |
+| `CreateCatalog` | L0 | — | `glue:CreateCatalog` | — | none | control |
+| `CreateClassifier` | L0 | — | `glue:CreateClassifier` | — | none | control |
+| `CreateColumnStatisticsTaskSettings` | L0 | — | `glue:CreateColumnStatisticsTaskSettings` | — | none | control |
+| `CreateConnection` | L1 | ✔ | `glue:CreateConnection` | custom | none | control |
+| `CreateCrawler` | L1 | ✔ | `glue:CreateCrawler` | custom | none | control |
+| `CreateCustomEntityType` | L0 | — | `glue:CreateCustomEntityType` | — | none | control |
+| `CreateDataQualityEvaluationConfig` | L0 | — | `glue:CreateDataQualityEvaluationConfig` | — | none | control |
+| `CreateDataQualityRuleset` | L0 | — | `glue:CreateDataQualityRuleset` | — | none | control |
+| `CreateDatabase` | L1 | ✔ | `glue:CreateDatabase` | custom | none | control |
+| `CreateDevEndpoint` | L0 | — | `glue:CreateDevEndpoint` | — | none | control |
+| `CreateGlossary` | L0 | — | `glue:CreateGlossary` | — | none | control |
+| `CreateGlossaryTerm` | L0 | — | `glue:CreateGlossaryTerm` | — | none | control |
+| `CreateGlueIdentityCenterConfiguration` | L0 | — | `glue:CreateGlueIdentityCenterConfiguration` | — | none | control |
+| `CreateIntegration` | L0 | — | `glue:CreateIntegration` | — | none | control |
+| `CreateIntegrationResourceProperty` | L0 | — | `glue:CreateIntegrationResourceProperty` | — | none | control |
+| `CreateIntegrationTableProperties` | L0 | — | `glue:CreateIntegrationTableProperties` | — | none | control |
+| `CreateJob` | L1 | ✔ | `glue:CreateJob` | custom | none | control |
+| `CreateMLTransform` | L0 | — | `glue:CreateMLTransform` | — | none | control |
+| `CreatePartition` | L1 | ✔ | `glue:CreatePartition` | custom | none | control |
+| `CreatePartitionIndex` | L0 | — | `glue:CreatePartitionIndex` | — | none | control |
+| `CreateRegistry` | L0 | — | `glue:CreateRegistry` | — | none | control |
+| `CreateSchema` | L0 | — | `glue:CreateSchema` | — | none | control |
+| `CreateScript` | L0 | — | `glue:CreateScript` | — | none | control |
+| `CreateSecurityConfiguration` | L0 | — | `glue:CreateSecurityConfiguration` | — | none | control |
+| `CreateSession` | L0 | — | `glue:CreateSession` | — | none | control |
+| `CreateTable` | L1 | ✔ | `glue:CreateTable` | custom | none | control |
+| `CreateTableOptimizer` | L0 | — | `glue:CreateTableOptimizer` | — | none | control |
+| `CreateTrigger` | L0 | — | `glue:CreateTrigger` | — | none | control |
+| `CreateUsageProfile` | L0 | — | `glue:CreateUsageProfile` | — | none | control |
+| `CreateUserDefinedFunction` | L0 | — | `glue:CreateUserDefinedFunction` | — | none | control |
+| `CreateWorkflow` | L0 | — | `glue:CreateWorkflow` | — | none | control |
+| `DeleteAsset` | L0 | — | `glue:DeleteAsset` | — | none | control |
+| `DeleteAttachment` | L0 | — | `glue:DeleteAttachment` | — | none | control |
+| `DeleteBlueprint` | L0 | — | `glue:DeleteBlueprint` | — | none | control |
+| `DeleteCatalog` | L0 | — | `glue:DeleteCatalog` | — | none | control |
+| `DeleteClassifier` | L0 | — | `glue:DeleteClassifier` | — | none | control |
+| `DeleteColumnStatisticsForPartition` | L0 | — | `glue:DeleteColumnStatisticsForPartition` | — | none | control |
+| `DeleteColumnStatisticsForTable` | L0 | — | `glue:DeleteColumnStatisticsForTable` | — | none | control |
+| `DeleteColumnStatisticsTaskSettings` | L0 | — | `glue:DeleteColumnStatisticsTaskSettings` | — | none | control |
+| `DeleteConnection` | L1 | ✔ | `glue:DeleteConnection` | custom | none | control |
+| `DeleteConnectionType` | L0 | — | `glue:DeleteConnectionType` | — | none | control |
+| `DeleteCrawler` | L1 | ✔ | `glue:DeleteCrawler` | custom | none | control |
+| `DeleteCustomEntityType` | L0 | — | `glue:DeleteCustomEntityType` | — | none | control |
+| `DeleteDataQualityEvaluationConfig` | L0 | — | `glue:DeleteDataQualityEvaluationConfig` | — | none | control |
+| `DeleteDataQualityRuleset` | L0 | — | `glue:DeleteDataQualityRuleset` | — | none | control |
+| `DeleteDatabase` | L1 | ✔ | `glue:DeleteDatabase` | custom | none | control |
+| `DeleteDevEndpoint` | L0 | — | `glue:DeleteDevEndpoint` | — | none | control |
+| `DeleteFormType` | L0 | — | `glue:DeleteFormType` | — | none | control |
+| `DeleteGlossary` | L0 | — | `glue:DeleteGlossary` | — | none | control |
+| `DeleteGlossaryTerm` | L0 | — | `glue:DeleteGlossaryTerm` | — | none | control |
+| `DeleteGlueIdentityCenterConfiguration` | L0 | — | `glue:DeleteGlueIdentityCenterConfiguration` | — | none | control |
+| `DeleteIntegration` | L0 | — | `glue:DeleteIntegration` | — | none | control |
+| `DeleteIntegrationResourceProperty` | L0 | — | `glue:DeleteIntegrationResourceProperty` | — | none | control |
+| `DeleteIntegrationTableProperties` | L0 | — | `glue:DeleteIntegrationTableProperties` | — | none | control |
+| `DeleteJob` | L1 | ✔ | `glue:DeleteJob` | custom | none | control |
+| `DeleteMLTransform` | L0 | — | `glue:DeleteMLTransform` | — | none | control |
+| `DeletePartition` | L1 | ✔ | `glue:DeletePartition` | custom | none | control |
+| `DeletePartitionIndex` | L0 | — | `glue:DeletePartitionIndex` | — | none | control |
+| `DeleteRegistry` | L0 | — | `glue:DeleteRegistry` | — | none | control |
+| `DeleteResourcePolicy` | L0 | — | `glue:DeleteResourcePolicy` | — | none | control |
+| `DeleteSchema` | L0 | — | `glue:DeleteSchema` | — | none | control |
+| `DeleteSchemaVersions` | L0 | — | `glue:DeleteSchemaVersions` | — | none | control |
+| `DeleteSecurityConfiguration` | L0 | — | `glue:DeleteSecurityConfiguration` | — | none | control |
+| `DeleteSession` | L0 | — | `glue:DeleteSession` | — | none | control |
+| `DeleteTable` | L1 | ✔ | `glue:DeleteTable` | custom | none | control |
+| `DeleteTableOptimizer` | L0 | — | `glue:DeleteTableOptimizer` | — | none | control |
+| `DeleteTableVersion` | L0 | — | `glue:DeleteTableVersion` | — | none | control |
+| `DeleteTrigger` | L0 | — | `glue:DeleteTrigger` | — | none | control |
+| `DeleteUsageProfile` | L0 | — | `glue:DeleteUsageProfile` | — | none | control |
+| `DeleteUserDefinedFunction` | L0 | — | `glue:DeleteUserDefinedFunction` | — | none | control |
+| `DeleteWorkflow` | L0 | — | `glue:DeleteWorkflow` | — | none | control |
+| `DescribeConnectionType` | L0 | — | `glue:DescribeConnectionType` | — | none | control |
+| `DescribeEntity` | L0 | — | `glue:DescribeEntity` | — | none | control |
+| `DescribeInboundIntegrations` | L0 | — | `glue:DescribeInboundIntegrations` | — | none | control |
+| `DescribeIntegrations` | L0 | — | `glue:DescribeIntegrations` | — | none | control |
+| `DisassociateGlossaryTerms` | L0 | — | `glue:DisassociateGlossaryTerms` | — | none | control |
+| `GetAsset` | L0 | — | `glue:GetAsset` | — | none | control |
+| `GetAssetType` | L0 | — | `glue:GetAssetType` | — | none | control |
+| `GetBlueprint` | L0 | — | `glue:GetBlueprint` | — | none | control |
+| `GetBlueprintRun` | L0 | — | `glue:GetBlueprintRun` | — | none | control |
+| `GetBlueprintRuns` | L0 | — | `glue:GetBlueprintRuns` | — | none | control |
+| `GetCatalog` | L0 | — | `glue:GetCatalog` | — | none | control |
+| `GetCatalogDiscovery` | L0 | — | `glue:GetCatalogDiscovery` | — | none | control |
+| `GetCatalogImportStatus` | L0 | — | `glue:GetCatalogImportStatus` | — | none | control |
+| `GetCatalogs` | L0 | — | `glue:GetCatalogs` | — | none | control |
+| `GetClassifier` | L0 | — | `glue:GetClassifier` | — | none | control |
+| `GetClassifiers` | L0 | — | `glue:GetClassifiers` | — | none | control |
+| `GetColumnStatisticsForPartition` | L0 | — | `glue:GetColumnStatisticsForPartition` | — | none | control |
+| `GetColumnStatisticsForTable` | L0 | — | `glue:GetColumnStatisticsForTable` | — | none | control |
+| `GetColumnStatisticsTaskRun` | L0 | — | `glue:GetColumnStatisticsTaskRun` | — | none | control |
+| `GetColumnStatisticsTaskRuns` | L0 | — | `glue:GetColumnStatisticsTaskRuns` | — | none | control |
+| `GetColumnStatisticsTaskSettings` | L0 | — | `glue:GetColumnStatisticsTaskSettings` | — | none | control |
+| `GetConnection` | L1 | ✔ | `glue:GetConnection` | custom | none | control |
+| `GetConnections` | L1 | ✔ | `glue:GetConnections` | custom | none | control |
+| `GetCrawler` | L1 | ✔ | `glue:GetCrawler` | custom | none | control |
+| `GetCrawlerMetrics` | L0 | — | `glue:GetCrawlerMetrics` | — | none | control |
+| `GetCrawlers` | L1 | ✔ | `glue:GetCrawlers` | custom | none | control |
+| `GetCustomEntityType` | L0 | — | `glue:GetCustomEntityType` | — | none | control |
+| `GetDashboardUrl` | L0 | — | `glue:GetDashboardUrl` | — | none | control |
+| `GetDataCatalogEncryptionSettings` | L0 | — | `glue:GetDataCatalogEncryptionSettings` | — | none | control |
+| `GetDataCatalogExportConfiguration` | L0 | — | `glue:GetDataCatalogExportConfiguration` | — | none | control |
+| `GetDataQualityEvaluationConfig` | L0 | — | `glue:GetDataQualityEvaluationConfig` | — | none | control |
+| `GetDataQualityModel` | L0 | — | `glue:GetDataQualityModel` | — | none | control |
+| `GetDataQualityModelResult` | L0 | — | `glue:GetDataQualityModelResult` | — | none | control |
+| `GetDataQualityResult` | L0 | — | `glue:GetDataQualityResult` | — | none | control |
+| `GetDataQualityResultV2` | L0 | — | `glue:GetDataQualityResultV2` | — | none | control |
+| `GetDataQualityRuleRecommendationRun` | L0 | — | `glue:GetDataQualityRuleRecommendationRun` | — | none | control |
+| `GetDataQualityRuleset` | L0 | — | `glue:GetDataQualityRuleset` | — | none | control |
+| `GetDataQualityRulesetEvaluationRun` | L0 | — | `glue:GetDataQualityRulesetEvaluationRun` | — | none | control |
+| `GetDatabase` | L1 | ✔ | `glue:GetDatabase` | custom | none | control |
+| `GetDatabases` | L1 | ✔ | `glue:GetDatabases` | custom | none | control |
+| `GetDataflowGraph` | L0 | — | `glue:GetDataflowGraph` | — | none | control |
+| `GetDevEndpoint` | L0 | — | `glue:GetDevEndpoint` | — | none | control |
+| `GetDevEndpoints` | L0 | — | `glue:GetDevEndpoints` | — | none | control |
+| `GetEntityRecords` | L0 | — | `glue:GetEntityRecords` | — | none | control |
+| `GetFormType` | L0 | — | `glue:GetFormType` | — | none | control |
+| `GetGlossary` | L0 | — | `glue:GetGlossary` | — | none | control |
+| `GetGlossaryTerm` | L0 | — | `glue:GetGlossaryTerm` | — | none | control |
+| `GetGlueIdentityCenterConfiguration` | L0 | — | `glue:GetGlueIdentityCenterConfiguration` | — | none | control |
+| `GetIntegrationResourceProperty` | L0 | — | `glue:GetIntegrationResourceProperty` | — | none | control |
+| `GetIntegrationTableProperties` | L0 | — | `glue:GetIntegrationTableProperties` | — | none | control |
+| `GetJob` | L1 | ✔ | `glue:GetJob` | custom | none | control |
+| `GetJobBookmark` | L0 | — | `glue:GetJobBookmark` | — | none | control |
+| `GetJobRun` | L0 | — | `glue:GetJobRun` | — | none | control |
+| `GetJobRuns` | L0 | — | `glue:GetJobRuns` | — | none | control |
+| `GetJobUpgradeAnalysis` | L0 | — | `glue:GetJobUpgradeAnalysis` | — | none | control |
+| `GetJobs` | L1 | ✔ | `glue:GetJobs` | custom | none | control |
+| `GetLineageNode` | L0 | — | `glue:GetLineageNode` | — | none | control |
+| `GetMLTaskRun` | L0 | — | `glue:GetMLTaskRun` | — | none | control |
+| `GetMLTaskRuns` | L0 | — | `glue:GetMLTaskRuns` | — | none | control |
+| `GetMLTransform` | L0 | — | `glue:GetMLTransform` | — | none | control |
+| `GetMLTransforms` | L0 | — | `glue:GetMLTransforms` | — | none | control |
+| `GetMapping` | L0 | — | `glue:GetMapping` | — | none | control |
+| `GetMaterializedViewRefreshTaskRun` | L0 | — | `glue:GetMaterializedViewRefreshTaskRun` | — | none | control |
+| `GetPartition` | L1 | ✔ | `glue:GetPartition` | custom | none | control |
+| `GetPartitionIndexes` | L1 | ✔ | `glue:GetPartitionIndexes` | custom | none | control |
+| `GetPartitions` | L1 | ✔ | `glue:GetPartitions` | custom | none | control |
+| `GetPlan` | L0 | — | `glue:GetPlan` | — | none | control |
+| `GetRegistry` | L0 | — | `glue:GetRegistry` | — | none | control |
+| `GetResourcePolicies` | L0 | — | `glue:GetResourcePolicies` | — | none | control |
+| `GetResourcePolicy` | L0 | — | `glue:GetResourcePolicy` | — | none | control |
+| `GetSchema` | L0 | — | `glue:GetSchema` | — | none | control |
+| `GetSchemaByDefinition` | L0 | — | `glue:GetSchemaByDefinition` | — | none | control |
+| `GetSchemaVersion` | L0 | — | `glue:GetSchemaVersion` | — | none | control |
+| `GetSchemaVersionsDiff` | L0 | — | `glue:GetSchemaVersionsDiff` | — | none | control |
+| `GetSecurityConfiguration` | L0 | — | `glue:GetSecurityConfiguration` | — | none | control |
+| `GetSecurityConfigurations` | L0 | — | `glue:GetSecurityConfigurations` | — | none | control |
+| `GetSession` | L0 | — | `glue:GetSession` | — | none | control |
+| `GetSessionEndpoint` | L0 | — | `glue:GetSessionEndpoint` | — | none | control |
+| `GetStatement` | L0 | — | `glue:GetStatement` | — | none | control |
+| `GetSystemLogsForJobRun` | L0 | — | `glue:GetSystemLogsForJobRun` | — | none | control |
+| `GetSystemLogsForSession` | L0 | — | `glue:GetSystemLogsForSession` | — | none | control |
+| `GetSystemTable` | L0 | — | `glue:GetSystemTable` | — | none | control |
+| `GetTable` | L1 | ✔ | `glue:GetTable` | custom | none | control |
+| `GetTableOptimizer` | L0 | — | `glue:GetTableOptimizer` | — | none | control |
+| `GetTableVersion` | L1 | ✔ | `glue:GetTableVersion` | custom | none | control |
+| `GetTableVersions` | L1 | ✔ | `glue:GetTableVersions` | custom | none | control |
+| `GetTables` | L1 | ✔ | `glue:GetTables` | custom | none | control |
+| `GetTags` | L1 | ✔ | `glue:GetTags` | custom | none | control |
+| `GetTrigger` | L0 | — | `glue:GetTrigger` | — | none | control |
+| `GetTriggers` | L0 | — | `glue:GetTriggers` | — | none | control |
+| `GetUnfilteredPartitionMetadata` | L0 | — | `glue:GetUnfilteredPartitionMetadata` | — | none | control |
+| `GetUnfilteredPartitionsMetadata` | L0 | — | `glue:GetUnfilteredPartitionsMetadata` | — | none | control |
+| `GetUnfilteredTableMetadata` | L0 | — | `glue:GetUnfilteredTableMetadata` | — | none | control |
+| `GetUsageProfile` | L0 | — | `glue:GetUsageProfile` | — | none | control |
+| `GetUserDefinedFunction` | L0 | — | `glue:GetUserDefinedFunction` | — | none | control |
+| `GetUserDefinedFunctions` | L0 | — | `glue:GetUserDefinedFunctions` | — | none | control |
+| `GetWorkflow` | L0 | — | `glue:GetWorkflow` | — | none | control |
+| `GetWorkflowRun` | L0 | — | `glue:GetWorkflowRun` | — | none | control |
+| `GetWorkflowRunProperties` | L0 | — | `glue:GetWorkflowRunProperties` | — | none | control |
+| `GetWorkflowRuns` | L0 | — | `glue:GetWorkflowRuns` | — | none | control |
+| `ImportCatalogToGlue` | L0 | — | `glue:ImportCatalogToGlue` | — | none | control |
+| `ListAssetTypes` | L0 | — | `glue:ListAssetTypes` | — | none | control |
+| `ListBlueprints` | L0 | — | `glue:ListBlueprints` | — | none | control |
+| `ListColumnStatisticsTaskRuns` | L0 | — | `glue:ListColumnStatisticsTaskRuns` | — | none | control |
+| `ListConnectionTypes` | L0 | — | `glue:ListConnectionTypes` | — | none | control |
+| `ListCrawlers` | L1 | ✔ | `glue:ListCrawlers` | custom | none | control |
+| `ListCrawls` | L0 | — | `glue:ListCrawls` | — | none | control |
+| `ListCustomEntityTypes` | L0 | — | `glue:ListCustomEntityTypes` | — | none | control |
+| `ListDataQualityEvaluationConfigs` | L0 | — | `glue:ListDataQualityEvaluationConfigs` | — | none | control |
+| `ListDataQualityResults` | L0 | — | `glue:ListDataQualityResults` | — | none | control |
+| `ListDataQualityResultsV2` | L0 | — | `glue:ListDataQualityResultsV2` | — | none | control |
+| `ListDataQualityRuleRecommendationRuns` | L0 | — | `glue:ListDataQualityRuleRecommendationRuns` | — | none | control |
+| `ListDataQualityRulesetEvaluationRuns` | L0 | — | `glue:ListDataQualityRulesetEvaluationRuns` | — | none | control |
+| `ListDataQualityRulesets` | L0 | — | `glue:ListDataQualityRulesets` | — | none | control |
+| `ListDataQualityStatisticAnnotations` | L0 | — | `glue:ListDataQualityStatisticAnnotations` | — | none | control |
+| `ListDataQualityStatistics` | L0 | — | `glue:ListDataQualityStatistics` | — | none | control |
+| `ListDevEndpoints` | L0 | — | `glue:ListDevEndpoints` | — | none | control |
+| `ListEntities` | L0 | — | `glue:ListEntities` | — | none | control |
+| `ListFormTypes` | L0 | — | `glue:ListFormTypes` | — | none | control |
+| `ListGlossaries` | L0 | — | `glue:ListGlossaries` | — | none | control |
+| `ListGlossaryTerms` | L0 | — | `glue:ListGlossaryTerms` | — | none | control |
+| `ListIntegrationResourceProperties` | L0 | — | `glue:ListIntegrationResourceProperties` | — | none | control |
+| `ListIntegrationTableProperties` | L0 | — | `glue:ListIntegrationTableProperties` | — | none | control |
+| `ListIterableForms` | L0 | — | `glue:ListIterableForms` | — | none | control |
+| `ListJobs` | L1 | ✔ | `glue:ListJobs` | custom | none | control |
+| `ListMLTransforms` | L0 | — | `glue:ListMLTransforms` | — | none | control |
+| `ListMaterializedViewRefreshTaskRuns` | L0 | — | `glue:ListMaterializedViewRefreshTaskRuns` | — | none | control |
+| `ListRegistries` | L0 | — | `glue:ListRegistries` | — | none | control |
+| `ListSchemaVersions` | L0 | — | `glue:ListSchemaVersions` | — | none | control |
+| `ListSchemas` | L0 | — | `glue:ListSchemas` | — | none | control |
+| `ListSessions` | L0 | — | `glue:ListSessions` | — | none | control |
+| `ListStatements` | L0 | — | `glue:ListStatements` | — | none | control |
+| `ListTableOptimizerRuns` | L0 | — | `glue:ListTableOptimizerRuns` | — | none | control |
+| `ListTriggers` | L0 | — | `glue:ListTriggers` | — | none | control |
+| `ListUsageProfiles` | L0 | — | `glue:ListUsageProfiles` | — | none | control |
+| `ListWorkflows` | L0 | — | `glue:ListWorkflows` | — | none | control |
+| `ModifyIntegration` | L0 | — | `glue:ModifyIntegration` | — | none | control |
+| `PostLineageEvent` | L0 | — | `glue:PostLineageEvent` | — | none | control |
+| `PublishDataQualityResultV2` | L0 | — | `glue:PublishDataQualityResultV2` | — | none | control |
+| `PutAsset` | L0 | — | `glue:PutAsset` | — | none | control |
+| `PutAttachment` | L0 | — | `glue:PutAttachment` | — | none | control |
+| `PutCatalogDiscovery` | L0 | — | `glue:PutCatalogDiscovery` | — | none | control |
+| `PutDataCatalogEncryptionSettings` | L0 | — | `glue:PutDataCatalogEncryptionSettings` | — | none | control |
+| `PutDataCatalogExportConfiguration` | L0 | — | `glue:PutDataCatalogExportConfiguration` | — | none | control |
+| `PutDataQualityProfileAnnotation` | L0 | — | `glue:PutDataQualityProfileAnnotation` | — | none | control |
+| `PutFormType` | L0 | — | `glue:PutFormType` | — | none | control |
+| `PutResourcePolicy` | L0 | — | `glue:PutResourcePolicy` | — | none | control |
+| `PutSchemaVersionMetadata` | L0 | — | `glue:PutSchemaVersionMetadata` | — | none | control |
+| `PutWorkflowRunProperties` | L0 | — | `glue:PutWorkflowRunProperties` | — | none | control |
+| `QuerySchemaVersionMetadata` | L0 | — | `glue:QuerySchemaVersionMetadata` | — | none | control |
+| `RegisterConnectionType` | L0 | — | `glue:RegisterConnectionType` | — | none | control |
+| `RegisterSchemaVersion` | L0 | — | `glue:RegisterSchemaVersion` | — | none | control |
+| `RemoveSchemaVersionMetadata` | L0 | — | `glue:RemoveSchemaVersionMetadata` | — | none | control |
+| `ResetJobBookmark` | L0 | — | `glue:ResetJobBookmark` | — | none | control |
+| `ResumeWorkflowRun` | L0 | — | `glue:ResumeWorkflowRun` | — | none | control |
+| `RunStatement` | L0 | — | `glue:RunStatement` | — | none | control |
+| `SearchAssets` | L0 | — | `glue:SearchAssets` | — | none | control |
+| `SearchTables` | L0 | — | `glue:SearchTables` | — | none | control |
+| `StartBlueprintRun` | L0 | — | `glue:StartBlueprintRun` | — | none | control |
+| `StartColumnStatisticsTaskRun` | L0 | — | `glue:StartColumnStatisticsTaskRun` | — | none | control |
+| `StartColumnStatisticsTaskRunSchedule` | L0 | — | `glue:StartColumnStatisticsTaskRunSchedule` | — | none | control |
+| `StartCrawler` | L0 | — | `glue:StartCrawler` | custom | none | control |
+| `StartCrawlerSchedule` | L0 | — | `glue:StartCrawlerSchedule` | — | none | control |
+| `StartDataQualityRuleRecommendationRun` | L0 | — | `glue:StartDataQualityRuleRecommendationRun` | — | none | control |
+| `StartDataQualityRulesetEvaluationRun` | L0 | — | `glue:StartDataQualityRulesetEvaluationRun` | — | none | control |
+| `StartExportLabelsTaskRun` | L0 | — | `glue:StartExportLabelsTaskRun` | — | none | control |
+| `StartImportLabelsTaskRun` | L0 | — | `glue:StartImportLabelsTaskRun` | — | none | control |
+| `StartJobRun` | L0 | — | `glue:StartJobRun` | custom | none | control |
+| `StartJobUpgradeAnalysis` | L0 | — | `glue:StartJobUpgradeAnalysis` | — | none | control |
+| `StartMLEvaluationTaskRun` | L0 | — | `glue:StartMLEvaluationTaskRun` | — | none | control |
+| `StartMLLabelingSetGenerationTaskRun` | L0 | — | `glue:StartMLLabelingSetGenerationTaskRun` | — | none | control |
+| `StartMaterializedViewRefreshTaskRun` | L0 | — | `glue:StartMaterializedViewRefreshTaskRun` | — | none | control |
+| `StartTrigger` | L0 | — | `glue:StartTrigger` | — | none | control |
+| `StartWorkflowRun` | L0 | — | `glue:StartWorkflowRun` | — | none | control |
+| `StopColumnStatisticsTaskRun` | L0 | — | `glue:StopColumnStatisticsTaskRun` | — | none | control |
+| `StopColumnStatisticsTaskRunSchedule` | L0 | — | `glue:StopColumnStatisticsTaskRunSchedule` | — | none | control |
+| `StopCrawler` | L1 | ✔ | `glue:StopCrawler` | custom | none | control |
+| `StopCrawlerSchedule` | L0 | — | `glue:StopCrawlerSchedule` | — | none | control |
+| `StopJobUpgradeAnalysis` | L0 | — | `glue:StopJobUpgradeAnalysis` | — | none | control |
+| `StopMaterializedViewRefreshTaskRun` | L0 | — | `glue:StopMaterializedViewRefreshTaskRun` | — | none | control |
+| `StopSession` | L0 | — | `glue:StopSession` | — | none | control |
+| `StopTrigger` | L0 | — | `glue:StopTrigger` | — | none | control |
+| `StopWorkflowRun` | L0 | — | `glue:StopWorkflowRun` | — | none | control |
+| `TagResource` | L1 | ✔ | `glue:TagResource` | custom | none | control |
+| `TestConnection` | L0 | — | `glue:TestConnection` | — | none | control |
+| `UntagResource` | L1 | ✔ | `glue:UntagResource` | custom | none | control |
+| `UpdateAsset` | L0 | — | `glue:UpdateAsset` | — | none | control |
+| `UpdateBlueprint` | L0 | — | `glue:UpdateBlueprint` | — | none | control |
+| `UpdateCatalog` | L0 | — | `glue:UpdateCatalog` | — | none | control |
+| `UpdateClassifier` | L0 | — | `glue:UpdateClassifier` | — | none | control |
+| `UpdateColumnStatisticsForPartition` | L0 | — | `glue:UpdateColumnStatisticsForPartition` | — | none | control |
+| `UpdateColumnStatisticsForTable` | L0 | — | `glue:UpdateColumnStatisticsForTable` | — | none | control |
+| `UpdateColumnStatisticsTaskSettings` | L0 | — | `glue:UpdateColumnStatisticsTaskSettings` | — | none | control |
+| `UpdateConnection` | L1 | ✔ | `glue:UpdateConnection` | custom | none | control |
+| `UpdateCrawler` | L1 | ✔ | `glue:UpdateCrawler` | custom | none | control |
+| `UpdateCrawlerSchedule` | L0 | — | `glue:UpdateCrawlerSchedule` | — | none | control |
+| `UpdateDataQualityEvaluationConfig` | L0 | — | `glue:UpdateDataQualityEvaluationConfig` | — | none | control |
+| `UpdateDataQualityRuleset` | L0 | — | `glue:UpdateDataQualityRuleset` | — | none | control |
+| `UpdateDatabase` | L1 | ✔ | `glue:UpdateDatabase` | custom | none | control |
+| `UpdateDevEndpoint` | L0 | — | `glue:UpdateDevEndpoint` | — | none | control |
+| `UpdateGlossary` | L0 | — | `glue:UpdateGlossary` | — | none | control |
+| `UpdateGlossaryTerm` | L0 | — | `glue:UpdateGlossaryTerm` | — | none | control |
+| `UpdateGlueIdentityCenterConfiguration` | L0 | — | `glue:UpdateGlueIdentityCenterConfiguration` | — | none | control |
+| `UpdateIntegrationResourceProperty` | L0 | — | `glue:UpdateIntegrationResourceProperty` | — | none | control |
+| `UpdateIntegrationTableProperties` | L0 | — | `glue:UpdateIntegrationTableProperties` | — | none | control |
+| `UpdateJob` | L1 | ✔ | `glue:UpdateJob` | custom | none | control |
+| `UpdateJobFromSourceControl` | L0 | — | `glue:UpdateJobFromSourceControl` | — | none | control |
+| `UpdateMLTransform` | L0 | — | `glue:UpdateMLTransform` | — | none | control |
+| `UpdatePartition` | L1 | ✔ | `glue:UpdatePartition` | custom | none | control |
+| `UpdateRegistry` | L0 | — | `glue:UpdateRegistry` | — | none | control |
+| `UpdateSchema` | L0 | — | `glue:UpdateSchema` | — | none | control |
+| `UpdateSourceControlFromJob` | L0 | — | `glue:UpdateSourceControlFromJob` | — | none | control |
+| `UpdateSystemTable` | L0 | — | `glue:UpdateSystemTable` | — | none | control |
+| `UpdateTable` | L1 | ✔ | `glue:UpdateTable` | custom | none | control |
+| `UpdateTableOptimizer` | L0 | — | `glue:UpdateTableOptimizer` | — | none | control |
+| `UpdateTrigger` | L0 | — | `glue:UpdateTrigger` | — | none | control |
+| `UpdateUsageProfile` | L0 | — | `glue:UpdateUsageProfile` | — | none | control |
+| `UpdateUserDefinedFunction` | L0 | — | `glue:UpdateUserDefinedFunction` | — | none | control |
+| `UpdateWorkflow` | L0 | — | `glue:UpdateWorkflow` | — | none | control |
+
 ### aws-httpendpoints
 
 Application Load Balancer and Lambda function URL endpoints — `mcle-svc-aws-httpendpoints` — spec `specs/aws/api/httpendpoints.json` (openapi, MCLE-authored (ELB user guide: Lambda targets; Lambda developer guide: function URLs) @ latest), protocol `http`
@@ -3118,6 +3593,35 @@ IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-mo
 | `UploadSSHPublicKey` | L2 | ✔ | `iam:UploadSSHPublicKey` | custom | none | control |
 | `UploadServerCertificate` | L2 | ✔ | `iam:UploadServerCertificate` | custom | none | control |
 | `UploadSigningCertificate` | L2 | ✔ | `iam:UploadSigningCertificate` | custom | none | control |
+
+### aws-identitystore
+
+IAM Identity Center identity store — `mcle-svc-aws-identitystore` — spec `specs/aws/api/identitystore.json` (smithy, aws/api-models-aws@81e275e7532ce51dbbd1af7b0c15491dc4d39b16 @ 2020-06-15), protocol `awsJson1_1`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CreateGroup` | L2 | ✔ | `identitystore:CreateGroup` | custom | none | control |
+| `CreateGroupMembership` | L2 | ✔ | `identitystore:CreateGroupMembership` | custom | none | control |
+| `CreateUser` | L2 | ✔ | `identitystore:CreateUser` | custom | none | control |
+| `DeleteGroup` | L2 | ✔ | `identitystore:DeleteGroup` | custom | none | control |
+| `DeleteGroupMembership` | L2 | ✔ | `identitystore:DeleteGroupMembership` | custom | none | control |
+| `DeleteUser` | L2 | ✔ | `identitystore:DeleteUser` | custom | none | control |
+| `DescribeGroup` | L2 | ✔ | `identitystore:DescribeGroup` | custom | none | control |
+| `DescribeGroupMembership` | L2 | ✔ | `identitystore:DescribeGroupMembership` | custom | none | control |
+| `DescribeIdentityStore` | L2 | ✔ | `identitystore:DescribeIdentityStore` | custom | none | control |
+| `DescribeUser` | L2 | ✔ | `identitystore:DescribeUser` | custom | none | control |
+| `GetGroupId` | L2 | ✔ | `identitystore:GetGroupId` | custom | none | control |
+| `GetGroupMembershipId` | L2 | ✔ | `identitystore:GetGroupMembershipId` | custom | none | control |
+| `GetUserId` | L2 | ✔ | `identitystore:GetUserId` | custom | none | control |
+| `IsMemberInGroups` | L2 | ✔ | `identitystore:IsMemberInGroups` | custom | none | control |
+| `ListGroupMemberships` | L2 | ✔ | `identitystore:ListGroupMemberships` | custom | none | control |
+| `ListGroupMembershipsForMember` | L2 | ✔ | `identitystore:ListGroupMembershipsForMember` | custom | none | control |
+| `ListGroups` | L2 | ✔ | `identitystore:ListGroups` | custom | none | control |
+| `ListIdentityStores` | L2 | ✔ | `identitystore:ListIdentityStores` | custom | none | control |
+| `ListUsers` | L2 | ✔ | `identitystore:ListUsers` | custom | none | control |
+| `UpdateGroup` | L2 | ✔ | `identitystore:UpdateGroup` | custom | none | control |
+| `UpdateIdentityStore` | L0 | — | `identitystore:UpdateIdentityStore` | — | none | control |
+| `UpdateUser` | L2 | ✔ | `identitystore:UpdateUser` | custom | none | control |
 
 ### aws-imds
 
@@ -4044,6 +4548,159 @@ RDS — `mcle-svc-aws-rds` — spec `specs/aws/api/rds.json` (smithy, aws/api-mo
 | `SwitchoverGlobalCluster` | L0 | — | `rds:SwitchoverGlobalCluster` | — | none | control |
 | `SwitchoverReadReplica` | L0 | — | `rds:SwitchoverReadReplica` | — | none | control |
 
+### aws-redshift
+
+Redshift — `mcle-svc-aws-redshift` — spec `specs/aws/api/redshift.json` (smithy, aws/api-models-aws@81e275e7532ce51dbbd1af7b0c15491dc4d39b16 @ 2012-12-01), protocol `awsQuery`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `AcceptReservedNodeExchange` | L0 | — | `redshift:AcceptReservedNodeExchange` | — | none | control |
+| `AddPartner` | L0 | — | `redshift:AddPartner` | — | none | control |
+| `AssociateDataShareConsumer` | L0 | — | `redshift:AssociateDataShareConsumer` | — | none | control |
+| `AuthorizeClusterSecurityGroupIngress` | L0 | — | `redshift:AuthorizeClusterSecurityGroupIngress` | — | none | control |
+| `AuthorizeDataShare` | L0 | — | `redshift:AuthorizeDataShare` | — | none | control |
+| `AuthorizeEndpointAccess` | L0 | — | `redshift:AuthorizeEndpointAccess` | — | none | control |
+| `AuthorizeSnapshotAccess` | L0 | — | `redshift:AuthorizeSnapshotAccess` | — | none | control |
+| `BatchDeleteClusterSnapshots` | L0 | — | `redshift:BatchDeleteClusterSnapshots` | — | none | control |
+| `BatchModifyClusterSnapshots` | L0 | — | `redshift:BatchModifyClusterSnapshots` | — | none | control |
+| `CancelResize` | L0 | — | `redshift:CancelResize` | — | none | control |
+| `CopyClusterSnapshot` | L0 | — | `redshift:CopyClusterSnapshot` | — | none | control |
+| `CreateAuthenticationProfile` | L0 | — | `redshift:CreateAuthenticationProfile` | — | none | control |
+| `CreateCluster` | L1 | ✔ | `redshift:CreateCluster` | custom | none | control |
+| `CreateClusterParameterGroup` | L1 | ✔ | `redshift:CreateClusterParameterGroup` | custom | none | control |
+| `CreateClusterSecurityGroup` | L0 | — | `redshift:CreateClusterSecurityGroup` | — | none | control |
+| `CreateClusterSnapshot` | L1 | ✔ | `redshift:CreateClusterSnapshot` | custom | none | control |
+| `CreateClusterSubnetGroup` | L1 | ✔ | `redshift:CreateClusterSubnetGroup` | custom | none | control |
+| `CreateCustomDomainAssociation` | L0 | — | `redshift:CreateCustomDomainAssociation` | — | none | control |
+| `CreateEndpointAccess` | L0 | — | `redshift:CreateEndpointAccess` | — | none | control |
+| `CreateEventSubscription` | L0 | — | `redshift:CreateEventSubscription` | — | none | control |
+| `CreateHsmClientCertificate` | L0 | — | `redshift:CreateHsmClientCertificate` | — | none | control |
+| `CreateHsmConfiguration` | L0 | — | `redshift:CreateHsmConfiguration` | — | none | control |
+| `CreateIntegration` | L0 | — | `redshift:CreateIntegration` | — | none | control |
+| `CreateQev2IdcApplication` | L0 | — | `redshift:CreateQev2IdcApplication` | — | none | control |
+| `CreateRedshiftIdcApplication` | L0 | — | `redshift:CreateRedshiftIdcApplication` | — | none | control |
+| `CreateScheduledAction` | L0 | — | `redshift:CreateScheduledAction` | — | none | control |
+| `CreateSnapshotCopyGrant` | L0 | — | `redshift:CreateSnapshotCopyGrant` | — | none | control |
+| `CreateSnapshotSchedule` | L0 | — | `redshift:CreateSnapshotSchedule` | — | none | control |
+| `CreateTags` | L1 | ✔ | `redshift:CreateTags` | custom | none | control |
+| `CreateUsageLimit` | L0 | — | `redshift:CreateUsageLimit` | — | none | control |
+| `DeauthorizeDataShare` | L0 | — | `redshift:DeauthorizeDataShare` | — | none | control |
+| `DeleteAuthenticationProfile` | L0 | — | `redshift:DeleteAuthenticationProfile` | — | none | control |
+| `DeleteCluster` | L1 | ✔ | `redshift:DeleteCluster` | custom | none | control |
+| `DeleteClusterParameterGroup` | L1 | ✔ | `redshift:DeleteClusterParameterGroup` | custom | none | control |
+| `DeleteClusterSecurityGroup` | L0 | — | `redshift:DeleteClusterSecurityGroup` | — | none | control |
+| `DeleteClusterSnapshot` | L1 | ✔ | `redshift:DeleteClusterSnapshot` | custom | none | control |
+| `DeleteClusterSubnetGroup` | L1 | ✔ | `redshift:DeleteClusterSubnetGroup` | custom | none | control |
+| `DeleteCustomDomainAssociation` | L0 | — | `redshift:DeleteCustomDomainAssociation` | — | none | control |
+| `DeleteEndpointAccess` | L0 | — | `redshift:DeleteEndpointAccess` | — | none | control |
+| `DeleteEventSubscription` | L0 | — | `redshift:DeleteEventSubscription` | — | none | control |
+| `DeleteHsmClientCertificate` | L0 | — | `redshift:DeleteHsmClientCertificate` | — | none | control |
+| `DeleteHsmConfiguration` | L0 | — | `redshift:DeleteHsmConfiguration` | — | none | control |
+| `DeleteIntegration` | L0 | — | `redshift:DeleteIntegration` | — | none | control |
+| `DeletePartner` | L0 | — | `redshift:DeletePartner` | — | none | control |
+| `DeleteQev2IdcApplication` | L0 | — | `redshift:DeleteQev2IdcApplication` | — | none | control |
+| `DeleteRedshiftIdcApplication` | L0 | — | `redshift:DeleteRedshiftIdcApplication` | — | none | control |
+| `DeleteResourcePolicy` | L0 | — | `redshift:DeleteResourcePolicy` | — | none | control |
+| `DeleteScheduledAction` | L0 | — | `redshift:DeleteScheduledAction` | — | none | control |
+| `DeleteSnapshotCopyGrant` | L0 | — | `redshift:DeleteSnapshotCopyGrant` | — | none | control |
+| `DeleteSnapshotSchedule` | L0 | — | `redshift:DeleteSnapshotSchedule` | — | none | control |
+| `DeleteTags` | L1 | ✔ | `redshift:DeleteTags` | custom | none | control |
+| `DeleteUsageLimit` | L0 | — | `redshift:DeleteUsageLimit` | — | none | control |
+| `DeregisterNamespace` | L0 | — | `redshift:DeregisterNamespace` | — | none | control |
+| `DescribeAccountAttributes` | L0 | — | `redshift:DescribeAccountAttributes` | — | none | control |
+| `DescribeAuthenticationProfiles` | L0 | — | `redshift:DescribeAuthenticationProfiles` | — | none | control |
+| `DescribeClusterDbRevisions` | L0 | — | `redshift:DescribeClusterDbRevisions` | — | none | control |
+| `DescribeClusterParameterGroups` | L1 | ✔ | `redshift:DescribeClusterParameterGroups` | custom | none | control |
+| `DescribeClusterParameters` | L1 | ✔ | `redshift:DescribeClusterParameters` | custom | none | control |
+| `DescribeClusterSecurityGroups` | L0 | — | `redshift:DescribeClusterSecurityGroups` | — | none | control |
+| `DescribeClusterSnapshots` | L1 | ✔ | `redshift:DescribeClusterSnapshots` | custom | none | control |
+| `DescribeClusterSubnetGroups` | L1 | ✔ | `redshift:DescribeClusterSubnetGroups` | custom | none | control |
+| `DescribeClusterTracks` | L0 | — | `redshift:DescribeClusterTracks` | — | none | control |
+| `DescribeClusterVersions` | L0 | — | `redshift:DescribeClusterVersions` | — | none | control |
+| `DescribeClusters` | L1 | ✔ | `redshift:DescribeClusters` | custom | none | control |
+| `DescribeCustomDomainAssociations` | L0 | — | `redshift:DescribeCustomDomainAssociations` | — | none | control |
+| `DescribeDataShares` | L0 | — | `redshift:DescribeDataShares` | — | none | control |
+| `DescribeDataSharesForConsumer` | L0 | — | `redshift:DescribeDataSharesForConsumer` | — | none | control |
+| `DescribeDataSharesForProducer` | L0 | — | `redshift:DescribeDataSharesForProducer` | — | none | control |
+| `DescribeDefaultClusterParameters` | L0 | — | `redshift:DescribeDefaultClusterParameters` | — | none | control |
+| `DescribeEndpointAccess` | L0 | — | `redshift:DescribeEndpointAccess` | — | none | control |
+| `DescribeEndpointAuthorization` | L0 | — | `redshift:DescribeEndpointAuthorization` | — | none | control |
+| `DescribeEventCategories` | L0 | — | `redshift:DescribeEventCategories` | — | none | control |
+| `DescribeEventSubscriptions` | L0 | — | `redshift:DescribeEventSubscriptions` | — | none | control |
+| `DescribeEvents` | L0 | — | `redshift:DescribeEvents` | — | none | control |
+| `DescribeHsmClientCertificates` | L0 | — | `redshift:DescribeHsmClientCertificates` | — | none | control |
+| `DescribeHsmConfigurations` | L0 | — | `redshift:DescribeHsmConfigurations` | — | none | control |
+| `DescribeInboundIntegrations` | L0 | — | `redshift:DescribeInboundIntegrations` | — | none | control |
+| `DescribeIntegrations` | L0 | — | `redshift:DescribeIntegrations` | — | none | control |
+| `DescribeLoggingStatus` | L1 | ✔ | `redshift:DescribeLoggingStatus` | custom | none | control |
+| `DescribeNodeConfigurationOptions` | L0 | — | `redshift:DescribeNodeConfigurationOptions` | — | none | control |
+| `DescribeOrderableClusterOptions` | L0 | — | `redshift:DescribeOrderableClusterOptions` | — | none | control |
+| `DescribePartners` | L0 | — | `redshift:DescribePartners` | — | none | control |
+| `DescribeQev2IdcApplications` | L0 | — | `redshift:DescribeQev2IdcApplications` | — | none | control |
+| `DescribeRedshiftIdcApplications` | L0 | — | `redshift:DescribeRedshiftIdcApplications` | — | none | control |
+| `DescribeReservedNodeExchangeStatus` | L0 | — | `redshift:DescribeReservedNodeExchangeStatus` | — | none | control |
+| `DescribeReservedNodeOfferings` | L0 | — | `redshift:DescribeReservedNodeOfferings` | — | none | control |
+| `DescribeReservedNodes` | L0 | — | `redshift:DescribeReservedNodes` | — | none | control |
+| `DescribeResize` | L0 | — | `redshift:DescribeResize` | — | none | control |
+| `DescribeScheduledActions` | L0 | — | `redshift:DescribeScheduledActions` | — | none | control |
+| `DescribeSnapshotCopyGrants` | L0 | — | `redshift:DescribeSnapshotCopyGrants` | — | none | control |
+| `DescribeSnapshotSchedules` | L0 | — | `redshift:DescribeSnapshotSchedules` | — | none | control |
+| `DescribeStorage` | L0 | — | `redshift:DescribeStorage` | — | none | control |
+| `DescribeTableRestoreStatus` | L0 | — | `redshift:DescribeTableRestoreStatus` | — | none | control |
+| `DescribeTags` | L1 | ✔ | `redshift:DescribeTags` | custom | none | control |
+| `DescribeUsageLimits` | L0 | — | `redshift:DescribeUsageLimits` | — | none | control |
+| `DisableLogging` | L0 | — | `redshift:DisableLogging` | — | none | control |
+| `DisableSnapshotCopy` | L0 | — | `redshift:DisableSnapshotCopy` | — | none | control |
+| `DisassociateDataShareConsumer` | L0 | — | `redshift:DisassociateDataShareConsumer` | — | none | control |
+| `EnableLogging` | L0 | — | `redshift:EnableLogging` | — | none | control |
+| `EnableSnapshotCopy` | L0 | — | `redshift:EnableSnapshotCopy` | — | none | control |
+| `FailoverPrimaryCompute` | L0 | — | `redshift:FailoverPrimaryCompute` | — | none | control |
+| `GetClusterCredentials` | L0 | — | `redshift:GetClusterCredentials` | — | none | control |
+| `GetClusterCredentialsWithIAM` | L0 | — | `redshift:GetClusterCredentialsWithIAM` | — | none | control |
+| `GetIdentityCenterAuthToken` | L0 | — | `redshift:GetIdentityCenterAuthToken` | — | none | control |
+| `GetReservedNodeExchangeConfigurationOptions` | L0 | — | `redshift:GetReservedNodeExchangeConfigurationOptions` | — | none | control |
+| `GetReservedNodeExchangeOfferings` | L0 | — | `redshift:GetReservedNodeExchangeOfferings` | — | none | control |
+| `GetResourcePolicy` | L0 | — | `redshift:GetResourcePolicy` | — | none | control |
+| `ListRecommendations` | L0 | — | `redshift:ListRecommendations` | — | none | control |
+| `ModifyAccountAttributes` | L0 | — | `redshift:ModifyAccountAttributes` | — | none | control |
+| `ModifyAquaConfiguration` | L0 | — | `redshift:ModifyAquaConfiguration` | — | none | control |
+| `ModifyAuthenticationProfile` | L0 | — | `redshift:ModifyAuthenticationProfile` | — | none | control |
+| `ModifyCluster` | L1 | ✔ | `redshift:ModifyCluster` | custom | none | control |
+| `ModifyClusterDbRevision` | L0 | — | `redshift:ModifyClusterDbRevision` | — | none | control |
+| `ModifyClusterIamRoles` | L1 | ✔ | `redshift:ModifyClusterIamRoles` | custom | none | control |
+| `ModifyClusterMaintenance` | L0 | — | `redshift:ModifyClusterMaintenance` | — | none | control |
+| `ModifyClusterParameterGroup` | L1 | ✔ | `redshift:ModifyClusterParameterGroup` | custom | none | control |
+| `ModifyClusterSnapshot` | L0 | — | `redshift:ModifyClusterSnapshot` | — | none | control |
+| `ModifyClusterSnapshotSchedule` | L0 | — | `redshift:ModifyClusterSnapshotSchedule` | — | none | control |
+| `ModifyClusterSubnetGroup` | L1 | ✔ | `redshift:ModifyClusterSubnetGroup` | custom | none | control |
+| `ModifyCustomDomainAssociation` | L0 | — | `redshift:ModifyCustomDomainAssociation` | — | none | control |
+| `ModifyEndpointAccess` | L0 | — | `redshift:ModifyEndpointAccess` | — | none | control |
+| `ModifyEventSubscription` | L0 | — | `redshift:ModifyEventSubscription` | — | none | control |
+| `ModifyIntegration` | L0 | — | `redshift:ModifyIntegration` | — | none | control |
+| `ModifyLakehouseConfiguration` | L0 | — | `redshift:ModifyLakehouseConfiguration` | — | none | control |
+| `ModifyQev2IdcApplication` | L0 | — | `redshift:ModifyQev2IdcApplication` | — | none | control |
+| `ModifyRedshiftIdcApplication` | L0 | — | `redshift:ModifyRedshiftIdcApplication` | — | none | control |
+| `ModifyScheduledAction` | L0 | — | `redshift:ModifyScheduledAction` | — | none | control |
+| `ModifySnapshotCopyRetentionPeriod` | L0 | — | `redshift:ModifySnapshotCopyRetentionPeriod` | — | none | control |
+| `ModifySnapshotSchedule` | L0 | — | `redshift:ModifySnapshotSchedule` | — | none | control |
+| `ModifyUsageLimit` | L0 | — | `redshift:ModifyUsageLimit` | — | none | control |
+| `PauseCluster` | L1 | ✔ | `redshift:PauseCluster` | custom | none | control |
+| `PurchaseReservedNodeOffering` | L0 | — | `redshift:PurchaseReservedNodeOffering` | — | none | control |
+| `PutResourcePolicy` | L0 | — | `redshift:PutResourcePolicy` | — | none | control |
+| `RebootCluster` | L1 | ✔ | `redshift:RebootCluster` | custom | none | control |
+| `RegisterNamespace` | L0 | — | `redshift:RegisterNamespace` | — | none | control |
+| `RejectDataShare` | L0 | — | `redshift:RejectDataShare` | — | none | control |
+| `ResetClusterParameterGroup` | L1 | ✔ | `redshift:ResetClusterParameterGroup` | custom | none | control |
+| `ResizeCluster` | L0 | — | `redshift:ResizeCluster` | — | none | control |
+| `RestoreFromClusterSnapshot` | L1 | ✔ | `redshift:RestoreFromClusterSnapshot` | custom | none | control |
+| `RestoreTableFromClusterSnapshot` | L0 | — | `redshift:RestoreTableFromClusterSnapshot` | — | none | control |
+| `ResumeCluster` | L1 | ✔ | `redshift:ResumeCluster` | custom | none | control |
+| `RevokeClusterSecurityGroupIngress` | L0 | — | `redshift:RevokeClusterSecurityGroupIngress` | — | none | control |
+| `RevokeEndpointAccess` | L0 | — | `redshift:RevokeEndpointAccess` | — | none | control |
+| `RevokeSnapshotAccess` | L0 | — | `redshift:RevokeSnapshotAccess` | — | none | control |
+| `RotateEncryptionKey` | L0 | — | `redshift:RotateEncryptionKey` | — | none | control |
+| `UpdatePartnerStatus` | L0 | — | `redshift:UpdatePartnerStatus` | — | none | control |
+
 ### aws-route53
 
 Route 53 — `mcle-svc-aws-route53` — spec `specs/aws/api/route53.json` (smithy, aws/api-models-aws@94d1c4f606b1c030d04410d6615f4d2f3afff085 @ 2013-04-01), protocol `restXml`
@@ -4905,6 +5562,92 @@ Systems Manager (Parameter Store) — `mcle-svc-aws-ssm` — spec `specs/aws/api
 | `UpdateServiceSetting` | L0 | — | `ssm:UpdateServiceSetting` | — | none | control |
 | `ValidateCloudConnector` | L0 | — | `ssm:ValidateCloudConnector` | — | none | control |
 
+### aws-ssoadmin
+
+IAM Identity Center — `mcle-svc-aws-ssoadmin` — spec `specs/aws/api/ssoadmin.json` (smithy, aws/api-models-aws@81e275e7532ce51dbbd1af7b0c15491dc4d39b16 @ 2020-07-20), protocol `awsJson1_1`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `AddRegion` | L0 | — | `sso:AddRegion` | — | none | control |
+| `AttachCustomerManagedPolicyReferenceToPermissionSet` | L2 | ✔ | `sso:AttachCustomerManagedPolicyReferenceToPermissionSet` | custom | none | control |
+| `AttachManagedPolicyToPermissionSet` | L2 | ✔ | `sso:AttachManagedPolicyToPermissionSet` | custom | none | control |
+| `CreateAccountAssignment` | L2 | ✔ | `sso:CreateAccountAssignment` | custom | none | control |
+| `CreateApplication` | L0 | — | `sso:CreateApplication` | — | none | control |
+| `CreateApplicationAssignment` | L0 | — | `sso:CreateApplicationAssignment` | — | none | control |
+| `CreateInstance` | L0 | — | `sso:CreateInstance` | — | none | control |
+| `CreateInstanceAccessControlAttributeConfiguration` | L0 | — | `sso:CreateInstanceAccessControlAttributeConfiguration` | — | none | control |
+| `CreatePermissionSet` | L2 | ✔ | `sso:CreatePermissionSet` | custom | none | control |
+| `CreateTrustedTokenIssuer` | L0 | — | `sso:CreateTrustedTokenIssuer` | — | none | control |
+| `DeleteAccountAssignment` | L2 | ✔ | `sso:DeleteAccountAssignment` | custom | none | control |
+| `DeleteApplication` | L0 | — | `sso:DeleteApplication` | — | none | control |
+| `DeleteApplicationAccessScope` | L0 | — | `sso:DeleteApplicationAccessScope` | — | none | control |
+| `DeleteApplicationAssignment` | L0 | — | `sso:DeleteApplicationAssignment` | — | none | control |
+| `DeleteApplicationAuthenticationMethod` | L0 | — | `sso:DeleteApplicationAuthenticationMethod` | — | none | control |
+| `DeleteApplicationGrant` | L0 | — | `sso:DeleteApplicationGrant` | — | none | control |
+| `DeleteInlinePolicyFromPermissionSet` | L2 | ✔ | `sso:DeleteInlinePolicyFromPermissionSet` | custom | none | control |
+| `DeleteInstance` | L0 | — | `sso:DeleteInstance` | — | none | control |
+| `DeleteInstanceAccessControlAttributeConfiguration` | L0 | — | `sso:DeleteInstanceAccessControlAttributeConfiguration` | — | none | control |
+| `DeletePermissionSet` | L2 | ✔ | `sso:DeletePermissionSet` | custom | none | control |
+| `DeletePermissionsBoundaryFromPermissionSet` | L2 | ✔ | `sso:DeletePermissionsBoundaryFromPermissionSet` | custom | none | control |
+| `DeleteTrustedTokenIssuer` | L0 | — | `sso:DeleteTrustedTokenIssuer` | — | none | control |
+| `DescribeAccountAssignmentCreationStatus` | L2 | ✔ | `sso:DescribeAccountAssignmentCreationStatus` | custom | none | control |
+| `DescribeAccountAssignmentDeletionStatus` | L2 | ✔ | `sso:DescribeAccountAssignmentDeletionStatus` | custom | none | control |
+| `DescribeApplication` | L0 | — | `sso:DescribeApplication` | — | none | control |
+| `DescribeApplicationAssignment` | L0 | — | `sso:DescribeApplicationAssignment` | — | none | control |
+| `DescribeApplicationProvider` | L0 | — | `sso:DescribeApplicationProvider` | — | none | control |
+| `DescribeInstance` | L2 | ✔ | `sso:DescribeInstance` | custom | none | control |
+| `DescribeInstanceAccessControlAttributeConfiguration` | L0 | — | `sso:DescribeInstanceAccessControlAttributeConfiguration` | — | none | control |
+| `DescribePermissionSet` | L2 | ✔ | `sso:DescribePermissionSet` | custom | none | control |
+| `DescribePermissionSetProvisioningStatus` | L2 | ✔ | `sso:DescribePermissionSetProvisioningStatus` | custom | none | control |
+| `DescribeRegion` | L0 | — | `sso:DescribeRegion` | — | none | control |
+| `DescribeTrustedTokenIssuer` | L0 | — | `sso:DescribeTrustedTokenIssuer` | — | none | control |
+| `DetachCustomerManagedPolicyReferenceFromPermissionSet` | L2 | ✔ | `sso:DetachCustomerManagedPolicyReferenceFromPermissionSet` | custom | none | control |
+| `DetachManagedPolicyFromPermissionSet` | L2 | ✔ | `sso:DetachManagedPolicyFromPermissionSet` | custom | none | control |
+| `GetApplicationAccessScope` | L0 | — | `sso:GetApplicationAccessScope` | — | none | control |
+| `GetApplicationAssignmentConfiguration` | L0 | — | `sso:GetApplicationAssignmentConfiguration` | — | none | control |
+| `GetApplicationAuthenticationMethod` | L0 | — | `sso:GetApplicationAuthenticationMethod` | — | none | control |
+| `GetApplicationGrant` | L0 | — | `sso:GetApplicationGrant` | — | none | control |
+| `GetApplicationSessionConfiguration` | L0 | — | `sso:GetApplicationSessionConfiguration` | — | none | control |
+| `GetInlinePolicyForPermissionSet` | L2 | ✔ | `sso:GetInlinePolicyForPermissionSet` | custom | none | control |
+| `GetPermissionsBoundaryForPermissionSet` | L2 | ✔ | `sso:GetPermissionsBoundaryForPermissionSet` | custom | none | control |
+| `ListAccountAssignmentCreationStatus` | L2 | ✔ | `sso:ListAccountAssignmentCreationStatus` | custom | none | control |
+| `ListAccountAssignmentDeletionStatus` | L2 | ✔ | `sso:ListAccountAssignmentDeletionStatus` | custom | none | control |
+| `ListAccountAssignments` | L2 | ✔ | `sso:ListAccountAssignments` | custom | none | control |
+| `ListAccountAssignmentsForPrincipal` | L2 | ✔ | `sso:ListAccountAssignmentsForPrincipal` | custom | none | control |
+| `ListAccountsForProvisionedPermissionSet` | L2 | ✔ | `sso:ListAccountsForProvisionedPermissionSet` | custom | none | control |
+| `ListApplicationAccessScopes` | L0 | — | `sso:ListApplicationAccessScopes` | — | none | control |
+| `ListApplicationAssignments` | L0 | — | `sso:ListApplicationAssignments` | — | none | control |
+| `ListApplicationAssignmentsForPrincipal` | L0 | — | `sso:ListApplicationAssignmentsForPrincipal` | — | none | control |
+| `ListApplicationAuthenticationMethods` | L0 | — | `sso:ListApplicationAuthenticationMethods` | — | none | control |
+| `ListApplicationGrants` | L0 | — | `sso:ListApplicationGrants` | — | none | control |
+| `ListApplicationProviders` | L0 | — | `sso:ListApplicationProviders` | — | none | control |
+| `ListApplications` | L0 | — | `sso:ListApplications` | — | none | control |
+| `ListCustomerManagedPolicyReferencesInPermissionSet` | L2 | ✔ | `sso:ListCustomerManagedPolicyReferencesInPermissionSet` | custom | none | control |
+| `ListInstances` | L2 | ✔ | `sso:ListInstances` | custom | none | control |
+| `ListManagedPoliciesInPermissionSet` | L2 | ✔ | `sso:ListManagedPoliciesInPermissionSet` | custom | none | control |
+| `ListPermissionSetProvisioningStatus` | L2 | ✔ | `sso:ListPermissionSetProvisioningStatus` | custom | none | control |
+| `ListPermissionSets` | L2 | ✔ | `sso:ListPermissionSets` | custom | none | control |
+| `ListPermissionSetsProvisionedToAccount` | L2 | ✔ | `sso:ListPermissionSetsProvisionedToAccount` | custom | none | control |
+| `ListRegions` | L0 | — | `sso:ListRegions` | — | none | control |
+| `ListTagsForResource` | L2 | ✔ | `sso:ListTagsForResource` | custom | none | control |
+| `ListTrustedTokenIssuers` | L0 | — | `sso:ListTrustedTokenIssuers` | — | none | control |
+| `ProvisionPermissionSet` | L2 | ✔ | `sso:ProvisionPermissionSet` | custom | none | control |
+| `PutApplicationAccessScope` | L0 | — | `sso:PutApplicationAccessScope` | — | none | control |
+| `PutApplicationAssignmentConfiguration` | L0 | — | `sso:PutApplicationAssignmentConfiguration` | — | none | control |
+| `PutApplicationAuthenticationMethod` | L0 | — | `sso:PutApplicationAuthenticationMethod` | — | none | control |
+| `PutApplicationGrant` | L0 | — | `sso:PutApplicationGrant` | — | none | control |
+| `PutApplicationSessionConfiguration` | L0 | — | `sso:PutApplicationSessionConfiguration` | — | none | control |
+| `PutInlinePolicyToPermissionSet` | L2 | ✔ | `sso:PutInlinePolicyToPermissionSet` | custom | none | control |
+| `PutPermissionsBoundaryToPermissionSet` | L2 | ✔ | `sso:PutPermissionsBoundaryToPermissionSet` | custom | none | control |
+| `RemoveRegion` | L0 | — | `sso:RemoveRegion` | — | none | control |
+| `TagResource` | L2 | ✔ | `sso:TagResource` | custom | none | control |
+| `UntagResource` | L2 | ✔ | `sso:UntagResource` | custom | none | control |
+| `UpdateApplication` | L0 | — | `sso:UpdateApplication` | — | none | control |
+| `UpdateInstance` | L2 | ✔ | `sso:UpdateInstance` | custom | none | control |
+| `UpdateInstanceAccessControlAttributeConfiguration` | L0 | — | `sso:UpdateInstanceAccessControlAttributeConfiguration` | — | none | control |
+| `UpdatePermissionSet` | L2 | ✔ | `sso:UpdatePermissionSet` | custom | none | control |
+| `UpdateTrustedTokenIssuer` | L0 | — | `sso:UpdateTrustedTokenIssuer` | — | none | control |
+
 ### aws-sts
 
 Security Token Service — `mcle-svc-aws-sts` — spec `specs/aws/api/sts.json` (smithy, aws/api-models-aws@a9108237cbd60de04f78683a4b17bc8908a259d6 @ 2011-06-15), protocol `awsQuery`
@@ -5013,6 +5756,51 @@ WAF — `mcle-svc-aws-wafv2` — spec `specs/aws/api/wafv2.json` (smithy, aws/ap
 | `UpdateRegexPatternSet` | L2 | ✔ | `wafv2:UpdateRegexPatternSet` | custom | none | control |
 | `UpdateRuleGroup` | L2 | ✔ | `wafv2:UpdateRuleGroup` | custom | none | control |
 | `UpdateWebACL` | L2 | ✔ | `wafv2:UpdateWebACL` | custom | none | control |
+
+### aws-xray
+
+X-Ray — `mcle-svc-aws-xray` — spec `specs/aws/api/xray.json` (smithy, aws/api-models-aws@81e275e7532ce51dbbd1af7b0c15491dc4d39b16 @ 2016-04-12), protocol `restJson1`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `BatchGetTraces` | L2 | ✔ | `xray:BatchGetTraces` | custom | none | control |
+| `CancelTraceRetrieval` | L0 | — | `xray:CancelTraceRetrieval` | — | none | control |
+| `CreateGroup` | L2 | ✔ | `xray:CreateGroup` | custom | none | control |
+| `CreateSamplingRule` | L2 | ✔ | `xray:CreateSamplingRule` | custom | none | control |
+| `DeleteGroup` | L2 | ✔ | `xray:DeleteGroup` | custom | none | control |
+| `DeleteResourcePolicy` | L0 | — | `xray:DeleteResourcePolicy` | — | none | control |
+| `DeleteSamplingRule` | L2 | ✔ | `xray:DeleteSamplingRule` | custom | none | control |
+| `GetEncryptionConfig` | L2 | ✔ | `xray:GetEncryptionConfig` | custom | none | control |
+| `GetGroup` | L2 | ✔ | `xray:GetGroup` | custom | none | control |
+| `GetGroups` | L2 | ✔ | `xray:GetGroups` | custom | none | control |
+| `GetIndexingRules` | L0 | — | `xray:GetIndexingRules` | — | none | control |
+| `GetInsight` | L0 | — | `xray:GetInsight` | — | none | control |
+| `GetInsightEvents` | L0 | — | `xray:GetInsightEvents` | — | none | control |
+| `GetInsightImpactGraph` | L0 | — | `xray:GetInsightImpactGraph` | — | none | control |
+| `GetInsightSummaries` | L0 | — | `xray:GetInsightSummaries` | — | none | control |
+| `GetRetrievedTracesGraph` | L0 | — | `xray:GetRetrievedTracesGraph` | — | none | control |
+| `GetSamplingRules` | L2 | ✔ | `xray:GetSamplingRules` | custom | none | control |
+| `GetSamplingStatisticSummaries` | L0 | — | `xray:GetSamplingStatisticSummaries` | — | none | control |
+| `GetSamplingTargets` | L2 | ✔ | `xray:GetSamplingTargets` | custom | none | control |
+| `GetServiceGraph` | L2 | ✔ | `xray:GetServiceGraph` | custom | none | control |
+| `GetTimeSeriesServiceStatistics` | L0 | — | `xray:GetTimeSeriesServiceStatistics` | — | none | control |
+| `GetTraceGraph` | L2 | ✔ | `xray:GetTraceGraph` | custom | none | control |
+| `GetTraceSegmentDestination` | L0 | — | `xray:GetTraceSegmentDestination` | — | none | control |
+| `GetTraceSummaries` | L2 | ✔ | `xray:GetTraceSummaries` | custom | none | control |
+| `ListResourcePolicies` | L0 | — | `xray:ListResourcePolicies` | — | none | control |
+| `ListRetrievedTraces` | L0 | — | `xray:ListRetrievedTraces` | — | none | control |
+| `ListTagsForResource` | L2 | ✔ | `xray:ListTagsForResource` | custom | none | control |
+| `PutEncryptionConfig` | L2 | ✔ | `xray:PutEncryptionConfig` | custom | none | control |
+| `PutResourcePolicy` | L0 | — | `xray:PutResourcePolicy` | — | none | control |
+| `PutTelemetryRecords` | L2 | ✔ | `xray:PutTelemetryRecords` | custom | none | control |
+| `PutTraceSegments` | L2 | ✔ | `xray:PutTraceSegments` | custom | none | control |
+| `StartTraceRetrieval` | L0 | — | `xray:StartTraceRetrieval` | — | none | control |
+| `TagResource` | L2 | ✔ | `xray:TagResource` | custom | none | control |
+| `UntagResource` | L2 | ✔ | `xray:UntagResource` | custom | none | control |
+| `UpdateGroup` | L2 | ✔ | `xray:UpdateGroup` | custom | none | control |
+| `UpdateIndexingRule` | L0 | — | `xray:UpdateIndexingRule` | — | none | control |
+| `UpdateSamplingRule` | L2 | ✔ | `xray:UpdateSamplingRule` | custom | none | control |
+| `UpdateTraceSegmentDestination` | L0 | — | `xray:UpdateTraceSegmentDestination` | — | none | control |
 
 ### azure-apimanagement
 
@@ -5180,6 +5968,42 @@ Application Insights telemetry ingestion (data plane) — `mcle-svc-azure-appins
 |---|---|---|---|---|---|---|
 | `Track` | L2 | ✔ | `Microsoft.Insights/Telemetry/Write` | custom | none | data |
 | `Track_V2` | L1 | ✔ | `Microsoft.Insights/Telemetry/Write` | custom | none | data |
+
+### azure-applicationgateway
+
+Azure Application Gateway (control plane) — `mcle-svc-azure-applicationgateway` — spec `specs/azure/api/applicationgateway.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.Network 2025-07-01) @ 2025-07-01), protocol `arm`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `ApplicationGatewayPrivateEndpointConnections_Delete` | L0 | — | `Microsoft.Network/applicationGateways/privateEndpointConnections/delete` | — | delete | control |
+| `ApplicationGatewayPrivateEndpointConnections_Get` | L0 | — | `Microsoft.Network/applicationGateways/privateEndpointConnections/read` | — | none | control |
+| `ApplicationGatewayPrivateEndpointConnections_List` | L0 | — | `Microsoft.Network/applicationGateways/privateEndpointConnections/read` | — | none | control |
+| `ApplicationGatewayPrivateEndpointConnections_Update` | L0 | — | `Microsoft.Network/applicationGateways/privateEndpointConnections/write` | — | create | control |
+| `ApplicationGatewayPrivateLinkResources_List` | L0 | — | `Microsoft.Network/applicationGateways/privateLinkResources/read` | — | none | control |
+| `ApplicationGatewayWafDynamicManifestsDefault_Get` | L0 | — | `Microsoft.Network/locations/applicationGatewayWafDynamicManifests/read` | — | none | control |
+| `ApplicationGatewayWafDynamicManifests_Get` | L0 | — | `Microsoft.Network/locations/applicationGatewayWafDynamicManifests/read` | — | none | control |
+| `ApplicationGateways_BackendHealth` | L0 | — | `Microsoft.Network/applicationGateways/backendhealth/action` | — | action | control |
+| `ApplicationGateways_BackendHealthOnDemand` | L0 | — | `Microsoft.Network/applicationGateways/getBackendHealthOnDemand/action` | — | action | control |
+| `ApplicationGateways_CreateOrUpdate` | L2 | ✔ | `Microsoft.Network/applicationGateways/write` | application_gateway:Upsert | create | control |
+| `ApplicationGateways_Delete` | L2 | ✔ | `Microsoft.Network/applicationGateways/delete` | application_gateway:Delete | delete | control |
+| `ApplicationGateways_Get` | L2 | ✔ | `Microsoft.Network/applicationGateways/read` | application_gateway:Read | none | control |
+| `ApplicationGateways_GetSslPredefinedPolicy` | L0 | — | `Microsoft.Network/applicationGatewayAvailableSslOptions/predefinedPolicies/read` | — | none | control |
+| `ApplicationGateways_List` | L2 | ✔ | `Microsoft.Network/applicationGateways/read` | application_gateway:List | none | control |
+| `ApplicationGateways_ListAll` | L2 | ✔ | `Microsoft.Network/applicationGateways/read` | application_gateway:List | none | control |
+| `ApplicationGateways_ListAvailableRequestHeaders` | L0 | — | `Microsoft.Network/applicationGatewayAvailableRequestHeaders/read` | — | none | control |
+| `ApplicationGateways_ListAvailableResponseHeaders` | L0 | — | `Microsoft.Network/applicationGatewayAvailableResponseHeaders/read` | — | none | control |
+| `ApplicationGateways_ListAvailableServerVariables` | L0 | — | `Microsoft.Network/applicationGatewayAvailableServerVariables/read` | — | none | control |
+| `ApplicationGateways_ListAvailableSslOptions` | L0 | — | `Microsoft.Network/applicationGatewayAvailableSslOptions/read` | — | none | control |
+| `ApplicationGateways_ListAvailableSslPredefinedPolicies` | L0 | — | `Microsoft.Network/applicationGatewayAvailableSslOptions/predefinedPolicies/read` | — | none | control |
+| `ApplicationGateways_ListAvailableWafRuleSets` | L0 | — | `Microsoft.Network/applicationGatewayAvailableWafRuleSets/read` | — | none | control |
+| `ApplicationGateways_Start` | L2 | ✔ | `Microsoft.Network/applicationGateways/start/action` | custom | action | control |
+| `ApplicationGateways_Stop` | L2 | ✔ | `Microsoft.Network/applicationGateways/stop/action` | custom | action | control |
+| `ApplicationGateways_UpdateTags` | L2 | ✔ | `Microsoft.Network/applicationGateways/write` | application_gateway:Update | none | control |
+| `WebApplicationFirewallPolicies_CreateOrUpdate` | L2 | ✔ | `Microsoft.Network/ApplicationGatewayWebApplicationFirewallPolicies/write` | waf_policy:Upsert | none | control |
+| `WebApplicationFirewallPolicies_Delete` | L2 | ✔ | `Microsoft.Network/ApplicationGatewayWebApplicationFirewallPolicies/delete` | waf_policy:Delete | delete | control |
+| `WebApplicationFirewallPolicies_Get` | L2 | ✔ | `Microsoft.Network/ApplicationGatewayWebApplicationFirewallPolicies/read` | waf_policy:Read | none | control |
+| `WebApplicationFirewallPolicies_List` | L2 | ✔ | `Microsoft.Network/ApplicationGatewayWebApplicationFirewallPolicies/read` | waf_policy:List | none | control |
+| `WebApplicationFirewallPolicies_ListAll` | L2 | ✔ | `Microsoft.Network/ApplicationGatewayWebApplicationFirewallPolicies/read` | waf_policy:List | none | control |
 
 ### azure-arm
 
@@ -5940,6 +6764,117 @@ Azure Cosmos DB accounts, SQL databases and containers (control plane) — `mcle
 | `TableResources_MigrateTableToManualThroughput` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/tables/throughputSettings/migrateToManualThroughput/action` | custom | action | control |
 | `TableResources_UpdateTableThroughput` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/tables/throughputSettings/write` | custom | create | control |
 
+### azure-datafactory
+
+Azure Data Factory — `mcle-svc-azure-datafactory` — spec `specs/azure/api/datafactory.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.DataFactory 2018-06-01) @ 2018-06-01), protocol `arm`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `ActivityRuns_QueryByPipelineRun` | L0 | — | `Microsoft.DataFactory/factories/pipelineruns/queryActivityruns/action` | — | none | control |
+| `ChangeDataCapture_CreateOrUpdate` | L0 | — | `Microsoft.DataFactory/factories/adfcdcs/write` | — | none | control |
+| `ChangeDataCapture_Delete` | L0 | — | `Microsoft.DataFactory/factories/adfcdcs/delete` | — | none | control |
+| `ChangeDataCapture_Get` | L0 | — | `Microsoft.DataFactory/factories/adfcdcs/read` | — | none | control |
+| `ChangeDataCapture_ListByFactory` | L0 | — | `Microsoft.DataFactory/factories/adfcdcs/read` | — | none | control |
+| `ChangeDataCapture_Start` | L0 | — | `Microsoft.DataFactory/factories/adfcdcs/start/action` | — | none | control |
+| `ChangeDataCapture_Status` | L0 | — | `Microsoft.DataFactory/factories/adfcdcs/status/read` | — | none | control |
+| `ChangeDataCapture_Stop` | L0 | — | `Microsoft.DataFactory/factories/adfcdcs/stop/action` | — | none | control |
+| `CredentialOperations_CreateOrUpdate` | L0 | — | `Microsoft.DataFactory/factories/credentials/write` | — | none | control |
+| `CredentialOperations_Delete` | L0 | — | `Microsoft.DataFactory/factories/credentials/delete` | — | none | control |
+| `CredentialOperations_Get` | L0 | — | `Microsoft.DataFactory/factories/credentials/read` | — | none | control |
+| `CredentialOperations_ListByFactory` | L0 | — | `Microsoft.DataFactory/factories/credentials/read` | — | none | control |
+| `DataFlowDebugSession_AddDataFlow` | L0 | — | `Microsoft.DataFactory/factories/addDataFlowToDebugSession/action` | — | none | control |
+| `DataFlowDebugSession_Create` | L0 | — | `Microsoft.DataFactory/factories/createDataFlowDebugSession/action` | — | action | control |
+| `DataFlowDebugSession_Delete` | L0 | — | `Microsoft.DataFactory/factories/deleteDataFlowDebugSession/action` | — | none | control |
+| `DataFlowDebugSession_ExecuteCommand` | L0 | — | `Microsoft.DataFactory/factories/executeDataFlowDebugCommand/action` | — | action | control |
+| `DataFlowDebugSession_QueryByFactory` | L0 | — | `Microsoft.DataFactory/factories/queryDataFlowDebugSessions/action` | — | none | control |
+| `DataFlows_CreateOrUpdate` | L1 | ✔ | `Microsoft.DataFactory/factories/dataflows/write` | data_flow:Upsert | none | control |
+| `DataFlows_Delete` | L1 | ✔ | `Microsoft.DataFactory/factories/dataflows/delete` | data_flow:Delete | none | control |
+| `DataFlows_Get` | L1 | ✔ | `Microsoft.DataFactory/factories/dataflows/read` | data_flow:Read | none | control |
+| `DataFlows_ListByFactory` | L1 | ✔ | `Microsoft.DataFactory/factories/dataflows/read` | data_flow:List | none | control |
+| `Datasets_CreateOrUpdate` | L1 | ✔ | `Microsoft.DataFactory/factories/datasets/write` | dataset:Upsert | none | control |
+| `Datasets_Delete` | L1 | ✔ | `Microsoft.DataFactory/factories/datasets/delete` | dataset:Delete | none | control |
+| `Datasets_Get` | L1 | ✔ | `Microsoft.DataFactory/factories/datasets/read` | dataset:Read | none | control |
+| `Datasets_ListByFactory` | L1 | ✔ | `Microsoft.DataFactory/factories/datasets/read` | dataset:List | none | control |
+| `ExposureControl_GetFeatureValue` | L0 | — | `Microsoft.DataFactory/locations/getFeatureValue/action` | — | none | control |
+| `ExposureControl_GetFeatureValueByFactory` | L0 | — | `Microsoft.DataFactory/factories/getFeatureValue/action` | — | none | control |
+| `ExposureControl_QueryFeatureValuesByFactory` | L0 | — | `Microsoft.DataFactory/factories/queryFeaturesValue/action` | — | none | control |
+| `Factories_ConfigureFactoryRepo` | L0 | — | `Microsoft.DataFactory/locations/configureFactoryRepo/action` | — | none | control |
+| `Factories_CreateOrUpdate` | L1 | ✔ | `Microsoft.DataFactory/factories/write` | factory:Upsert | none | control |
+| `Factories_Delete` | L1 | ✔ | `Microsoft.DataFactory/factories/delete` | factory:Delete | none | control |
+| `Factories_Get` | L1 | ✔ | `Microsoft.DataFactory/factories/read` | factory:Read | none | control |
+| `Factories_GetDataPlaneAccess` | L0 | — | `Microsoft.DataFactory/factories/getDataPlaneAccess/action` | — | none | control |
+| `Factories_GetGitHubAccessToken` | L0 | — | `Microsoft.DataFactory/factories/getGitHubAccessToken/action` | — | none | control |
+| `Factories_List` | L1 | ✔ | `Microsoft.DataFactory/factories/read` | factory:List | none | control |
+| `Factories_ListByResourceGroup` | L1 | ✔ | `Microsoft.DataFactory/factories/read` | factory:List | none | control |
+| `Factories_Update` | L1 | ✔ | `Microsoft.DataFactory/factories/write` | factory:Update | none | control |
+| `GlobalParameters_CreateOrUpdate` | L0 | — | `Microsoft.DataFactory/factories/globalParameters/write` | — | none | control |
+| `GlobalParameters_Delete` | L0 | — | `Microsoft.DataFactory/factories/globalParameters/delete` | — | none | control |
+| `GlobalParameters_Get` | L0 | — | `Microsoft.DataFactory/factories/globalParameters/read` | — | none | control |
+| `GlobalParameters_ListByFactory` | L0 | — | `Microsoft.DataFactory/factories/globalParameters/read` | — | none | control |
+| `IntegrationRuntimeNodes_Delete` | L0 | — | `Microsoft.DataFactory/factories/integrationRuntimes/nodes/delete` | — | none | control |
+| `IntegrationRuntimeNodes_Get` | L0 | — | `Microsoft.DataFactory/factories/integrationRuntimes/nodes/read` | — | none | control |
+| `IntegrationRuntimeNodes_GetIpAddress` | L0 | — | `Microsoft.DataFactory/factories/integrationRuntimes/nodes/ipAddress/action` | — | none | control |
+| `IntegrationRuntimeNodes_Update` | L0 | — | `Microsoft.DataFactory/factories/integrationRuntimes/nodes/write` | — | none | control |
+| `IntegrationRuntimeObjectMetadata_Get` | L0 | — | `Microsoft.DataFactory/factories/integrationRuntimes/getObjectMetadata/action` | — | none | control |
+| `IntegrationRuntimeObjectMetadata_Refresh` | L0 | — | `Microsoft.DataFactory/factories/integrationRuntimes/refreshObjectMetadata/action` | — | action | control |
+| `IntegrationRuntime_DisableInteractiveQuery` | L0 | — | `Microsoft.DataFactory/factories/integrationRuntimes/disableInteractiveQuery/action` | — | action | control |
+| `IntegrationRuntime_EnableInteractiveQuery` | L0 | — | `Microsoft.DataFactory/factories/integrationRuntimes/enableInteractiveQuery/action` | — | action | control |
+| `IntegrationRuntimes_CreateLinkedIntegrationRuntime` | L0 | — | `Microsoft.DataFactory/factories/integrationRuntimes/linkedIntegrationRuntime/action` | — | none | control |
+| `IntegrationRuntimes_CreateOrUpdate` | L1 | ✔ | `Microsoft.DataFactory/factories/integrationRuntimes/write` | integration_runtime:Upsert | none | control |
+| `IntegrationRuntimes_Delete` | L1 | ✔ | `Microsoft.DataFactory/factories/integrationRuntimes/delete` | integration_runtime:Delete | none | control |
+| `IntegrationRuntimes_Get` | L1 | ✔ | `Microsoft.DataFactory/factories/integrationRuntimes/read` | integration_runtime:Read | none | control |
+| `IntegrationRuntimes_GetConnectionInfo` | L0 | — | `Microsoft.DataFactory/factories/integrationRuntimes/getConnectionInfo/action` | — | none | control |
+| `IntegrationRuntimes_GetMonitoringData` | L0 | — | `Microsoft.DataFactory/factories/integrationRuntimes/monitoringData/action` | — | none | control |
+| `IntegrationRuntimes_GetStatus` | L0 | — | `Microsoft.DataFactory/factories/integrationRuntimes/getStatus/action` | — | none | control |
+| `IntegrationRuntimes_ListAuthKeys` | L0 | — | `Microsoft.DataFactory/factories/integrationRuntimes/listAuthKeys/action` | — | none | control |
+| `IntegrationRuntimes_ListByFactory` | L1 | ✔ | `Microsoft.DataFactory/factories/integrationRuntimes/read` | integration_runtime:List | none | control |
+| `IntegrationRuntimes_ListOutboundNetworkDependenciesEndpoints` | L0 | — | `Microsoft.DataFactory/factories/integrationRuntimes/outboundNetworkDependenciesEndpoints/read` | — | none | control |
+| `IntegrationRuntimes_RegenerateAuthKey` | L0 | — | `Microsoft.DataFactory/factories/integrationRuntimes/regenerateAuthKey/action` | — | none | control |
+| `IntegrationRuntimes_RemoveLinks` | L0 | — | `Microsoft.DataFactory/factories/integrationRuntimes/removeLinks/action` | — | none | control |
+| `IntegrationRuntimes_Start` | L0 | — | `Microsoft.DataFactory/factories/integrationRuntimes/start/action` | — | action | control |
+| `IntegrationRuntimes_Stop` | L0 | — | `Microsoft.DataFactory/factories/integrationRuntimes/stop/action` | — | action | control |
+| `IntegrationRuntimes_SyncCredentials` | L0 | — | `Microsoft.DataFactory/factories/integrationRuntimes/syncCredentials/action` | — | none | control |
+| `IntegrationRuntimes_Update` | L1 | ✔ | `Microsoft.DataFactory/factories/integrationRuntimes/write` | integration_runtime:Update | none | control |
+| `IntegrationRuntimes_Upgrade` | L0 | — | `Microsoft.DataFactory/factories/integrationRuntimes/upgrade/action` | — | none | control |
+| `LinkedServices_CreateOrUpdate` | L1 | ✔ | `Microsoft.DataFactory/factories/linkedservices/write` | linked_service:Upsert | none | control |
+| `LinkedServices_Delete` | L1 | ✔ | `Microsoft.DataFactory/factories/linkedservices/delete` | linked_service:Delete | none | control |
+| `LinkedServices_Get` | L1 | ✔ | `Microsoft.DataFactory/factories/linkedservices/read` | linked_service:Read | none | control |
+| `LinkedServices_ListByFactory` | L1 | ✔ | `Microsoft.DataFactory/factories/linkedservices/read` | linked_service:List | none | control |
+| `ManagedPrivateEndpoints_CreateOrUpdate` | L0 | — | `Microsoft.DataFactory/factories/managedVirtualNetworks/managedPrivateEndpoints/write` | — | none | control |
+| `ManagedPrivateEndpoints_Delete` | L0 | — | `Microsoft.DataFactory/factories/managedVirtualNetworks/managedPrivateEndpoints/delete` | — | none | control |
+| `ManagedPrivateEndpoints_Get` | L0 | — | `Microsoft.DataFactory/factories/managedVirtualNetworks/managedPrivateEndpoints/read` | — | none | control |
+| `ManagedPrivateEndpoints_ListByFactory` | L0 | — | `Microsoft.DataFactory/factories/managedVirtualNetworks/managedPrivateEndpoints/read` | — | none | control |
+| `ManagedVirtualNetworks_CreateOrUpdate` | L0 | — | `Microsoft.DataFactory/factories/managedVirtualNetworks/write` | — | none | control |
+| `ManagedVirtualNetworks_Get` | L0 | — | `Microsoft.DataFactory/factories/managedVirtualNetworks/read` | — | none | control |
+| `ManagedVirtualNetworks_ListByFactory` | L1 | ✔ | `Microsoft.DataFactory/factories/managedVirtualNetworks/read` | custom | none | control |
+| `Operations_List` | L0 | — | `Microsoft.DataFactory/operations/read` | — | none | control |
+| `PipelineRuns_Cancel` | L0 | — | `Microsoft.DataFactory/factories/pipelineruns/cancel/action` | — | none | control |
+| `PipelineRuns_Get` | L0 | — | `Microsoft.DataFactory/factories/pipelineruns/read` | — | none | control |
+| `PipelineRuns_QueryByFactory` | L0 | — | `Microsoft.DataFactory/factories/queryPipelineRuns/action` | — | none | control |
+| `Pipelines_CreateOrUpdate` | L1 | ✔ | `Microsoft.DataFactory/factories/pipelines/write` | pipeline:Upsert | none | control |
+| `Pipelines_CreateRun` | L0 | — | `Microsoft.DataFactory/factories/pipelines/createRun/action` | — | none | control |
+| `Pipelines_Delete` | L1 | ✔ | `Microsoft.DataFactory/factories/pipelines/delete` | pipeline:Delete | none | control |
+| `Pipelines_Get` | L1 | ✔ | `Microsoft.DataFactory/factories/pipelines/read` | pipeline:Read | none | control |
+| `Pipelines_ListByFactory` | L1 | ✔ | `Microsoft.DataFactory/factories/pipelines/read` | pipeline:List | none | control |
+| `PrivateEndpointConnection_CreateOrUpdate` | L0 | — | `Microsoft.DataFactory/factories/privateEndpointConnections/write` | — | none | control |
+| `PrivateEndpointConnection_Delete` | L0 | — | `Microsoft.DataFactory/factories/privateEndpointConnections/delete` | — | none | control |
+| `PrivateEndpointConnection_Get` | L0 | — | `Microsoft.DataFactory/factories/privateEndpointConnections/read` | — | none | control |
+| `TriggerRuns_Cancel` | L0 | — | `Microsoft.DataFactory/factories/triggers/triggerRuns/cancel/action` | — | none | control |
+| `TriggerRuns_QueryByFactory` | L0 | — | `Microsoft.DataFactory/factories/queryTriggerRuns/action` | — | none | control |
+| `TriggerRuns_Rerun` | L0 | — | `Microsoft.DataFactory/factories/triggers/triggerRuns/rerun/action` | — | none | control |
+| `Triggers_CreateOrUpdate` | L1 | ✔ | `Microsoft.DataFactory/factories/triggers/write` | adf_trigger:Upsert | none | control |
+| `Triggers_Delete` | L1 | ✔ | `Microsoft.DataFactory/factories/triggers/delete` | adf_trigger:Delete | none | control |
+| `Triggers_Get` | L1 | ✔ | `Microsoft.DataFactory/factories/triggers/read` | adf_trigger:Read | none | control |
+| `Triggers_GetEventSubscriptionStatus` | L0 | — | `Microsoft.DataFactory/factories/triggers/getEventSubscriptionStatus/action` | — | none | control |
+| `Triggers_ListByFactory` | L1 | ✔ | `Microsoft.DataFactory/factories/triggers/read` | adf_trigger:List | none | control |
+| `Triggers_QueryByFactory` | L0 | — | `Microsoft.DataFactory/factories/querytriggers/action` | — | none | control |
+| `Triggers_Start` | L1 | ✔ | `Microsoft.DataFactory/factories/triggers/start/action` | custom | action | control |
+| `Triggers_Stop` | L1 | ✔ | `Microsoft.DataFactory/factories/triggers/stop/action` | custom | action | control |
+| `Triggers_SubscribeToEvents` | L0 | — | `Microsoft.DataFactory/factories/triggers/subscribeToEvents/action` | — | action | control |
+| `Triggers_UnsubscribeFromEvents` | L0 | — | `Microsoft.DataFactory/factories/triggers/unsubscribeFromEvents/action` | — | action | control |
+| `privateEndPointConnections_ListByFactory` | L0 | — | `Microsoft.DataFactory/factories/privateEndpointConnections/read` | — | none | control |
+| `privateLinkResources_Get` | L0 | — | `Microsoft.DataFactory/factories/privateLinkResources/read` | — | none | control |
+
 ### azure-dns
 
 DNS zones and record sets — `mcle-svc-azure-dns` — spec `specs/azure/api/dns.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.Network DNS 2018-05-01) @ 2018-05-01), protocol `arm`
@@ -6548,6 +7483,119 @@ Log Analytics query (data plane) — `mcle-svc-azure-loganalyticsdata` — spec 
 | `Query_Get` | L1 | ✔ | `Microsoft.OperationalInsights/workspaces/query/read` | custom | none | data |
 | `Query_GetWithResourceId` | L1 | ✔ | `Microsoft.OperationalInsights/workspaces/query/read` | custom | none | data |
 
+### azure-logic
+
+Azure Logic Apps (workflows) — `mcle-svc-azure-logic` — spec `specs/azure/api/logic.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.Logic 2019-05-01) @ 2019-05-01), protocol `arm`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `IntegrationAccountAgreements_CreateOrUpdate` | L0 | — | `Microsoft.Logic/integrationAccounts/agreements/write` | — | none | control |
+| `IntegrationAccountAgreements_Delete` | L0 | — | `Microsoft.Logic/integrationAccounts/agreements/delete` | — | none | control |
+| `IntegrationAccountAgreements_Get` | L0 | — | `Microsoft.Logic/integrationAccounts/agreements/read` | — | none | control |
+| `IntegrationAccountAgreements_List` | L0 | — | `Microsoft.Logic/integrationAccounts/agreements/read` | — | none | control |
+| `IntegrationAccountAgreements_ListContentCallbackUrl` | L0 | — | `Microsoft.Logic/integrationAccounts/agreements/listContentCallbackUrl/action` | — | none | control |
+| `IntegrationAccountAssemblies_CreateOrUpdate` | L0 | — | `Microsoft.Logic/integrationAccounts/assemblies/write` | — | none | control |
+| `IntegrationAccountAssemblies_Delete` | L0 | — | `Microsoft.Logic/integrationAccounts/assemblies/delete` | — | none | control |
+| `IntegrationAccountAssemblies_Get` | L0 | — | `Microsoft.Logic/integrationAccounts/assemblies/read` | — | none | control |
+| `IntegrationAccountAssemblies_List` | L0 | — | `Microsoft.Logic/integrationAccounts/assemblies/read` | — | none | control |
+| `IntegrationAccountAssemblies_ListContentCallbackUrl` | L0 | — | `Microsoft.Logic/integrationAccounts/assemblies/listContentCallbackUrl/action` | — | none | control |
+| `IntegrationAccountBatchConfigurations_CreateOrUpdate` | L0 | — | `Microsoft.Logic/integrationAccounts/batchConfigurations/write` | — | none | control |
+| `IntegrationAccountBatchConfigurations_Delete` | L0 | — | `Microsoft.Logic/integrationAccounts/batchConfigurations/delete` | — | none | control |
+| `IntegrationAccountBatchConfigurations_Get` | L0 | — | `Microsoft.Logic/integrationAccounts/batchConfigurations/read` | — | none | control |
+| `IntegrationAccountBatchConfigurations_List` | L0 | — | `Microsoft.Logic/integrationAccounts/batchConfigurations/read` | — | none | control |
+| `IntegrationAccountCertificates_CreateOrUpdate` | L0 | — | `Microsoft.Logic/integrationAccounts/certificates/write` | — | none | control |
+| `IntegrationAccountCertificates_Delete` | L0 | — | `Microsoft.Logic/integrationAccounts/certificates/delete` | — | none | control |
+| `IntegrationAccountCertificates_Get` | L0 | — | `Microsoft.Logic/integrationAccounts/certificates/read` | — | none | control |
+| `IntegrationAccountCertificates_List` | L0 | — | `Microsoft.Logic/integrationAccounts/certificates/read` | — | none | control |
+| `IntegrationAccountMaps_CreateOrUpdate` | L0 | — | `Microsoft.Logic/integrationAccounts/maps/write` | — | none | control |
+| `IntegrationAccountMaps_Delete` | L0 | — | `Microsoft.Logic/integrationAccounts/maps/delete` | — | none | control |
+| `IntegrationAccountMaps_Get` | L0 | — | `Microsoft.Logic/integrationAccounts/maps/read` | — | none | control |
+| `IntegrationAccountMaps_List` | L0 | — | `Microsoft.Logic/integrationAccounts/maps/read` | — | none | control |
+| `IntegrationAccountMaps_ListContentCallbackUrl` | L0 | — | `Microsoft.Logic/integrationAccounts/maps/listContentCallbackUrl/action` | — | none | control |
+| `IntegrationAccountPartners_CreateOrUpdate` | L0 | — | `Microsoft.Logic/integrationAccounts/partners/write` | — | none | control |
+| `IntegrationAccountPartners_Delete` | L0 | — | `Microsoft.Logic/integrationAccounts/partners/delete` | — | none | control |
+| `IntegrationAccountPartners_Get` | L0 | — | `Microsoft.Logic/integrationAccounts/partners/read` | — | none | control |
+| `IntegrationAccountPartners_List` | L0 | — | `Microsoft.Logic/integrationAccounts/partners/read` | — | none | control |
+| `IntegrationAccountPartners_ListContentCallbackUrl` | L0 | — | `Microsoft.Logic/integrationAccounts/partners/listContentCallbackUrl/action` | — | none | control |
+| `IntegrationAccountSchemas_CreateOrUpdate` | L0 | — | `Microsoft.Logic/integrationAccounts/schemas/write` | — | none | control |
+| `IntegrationAccountSchemas_Delete` | L0 | — | `Microsoft.Logic/integrationAccounts/schemas/delete` | — | none | control |
+| `IntegrationAccountSchemas_Get` | L0 | — | `Microsoft.Logic/integrationAccounts/schemas/read` | — | none | control |
+| `IntegrationAccountSchemas_List` | L0 | — | `Microsoft.Logic/integrationAccounts/schemas/read` | — | none | control |
+| `IntegrationAccountSchemas_ListContentCallbackUrl` | L0 | — | `Microsoft.Logic/integrationAccounts/schemas/listContentCallbackUrl/action` | — | none | control |
+| `IntegrationAccountSessions_CreateOrUpdate` | L0 | — | `Microsoft.Logic/integrationAccounts/sessions/write` | — | none | control |
+| `IntegrationAccountSessions_Delete` | L0 | — | `Microsoft.Logic/integrationAccounts/sessions/delete` | — | none | control |
+| `IntegrationAccountSessions_Get` | L0 | — | `Microsoft.Logic/integrationAccounts/sessions/read` | — | none | control |
+| `IntegrationAccountSessions_List` | L0 | — | `Microsoft.Logic/integrationAccounts/sessions/read` | — | none | control |
+| `IntegrationAccounts_CreateOrUpdate` | L0 | — | `Microsoft.Logic/integrationAccounts/write` | — | none | control |
+| `IntegrationAccounts_Delete` | L0 | — | `Microsoft.Logic/integrationAccounts/delete` | — | none | control |
+| `IntegrationAccounts_Get` | L0 | — | `Microsoft.Logic/integrationAccounts/read` | — | none | control |
+| `IntegrationAccounts_ListByResourceGroup` | L0 | — | `Microsoft.Logic/integrationAccounts/read` | — | none | control |
+| `IntegrationAccounts_ListBySubscription` | L0 | — | `Microsoft.Logic/integrationAccounts/read` | — | none | control |
+| `IntegrationAccounts_ListCallbackUrl` | L0 | — | `Microsoft.Logic/integrationAccounts/listCallbackUrl/action` | — | none | control |
+| `IntegrationAccounts_ListKeyVaultKeys` | L0 | — | `Microsoft.Logic/integrationAccounts/listKeyVaultKeys/action` | — | none | control |
+| `IntegrationAccounts_LogTrackingEvents` | L0 | — | `Microsoft.Logic/integrationAccounts/logTrackingEvents/action` | — | none | control |
+| `IntegrationAccounts_RegenerateAccessKey` | L0 | — | `Microsoft.Logic/integrationAccounts/regenerateAccessKey/action` | — | none | control |
+| `IntegrationAccounts_Update` | L0 | — | `Microsoft.Logic/integrationAccounts/write` | — | none | control |
+| `IntegrationServiceEnvironmentManagedApiOperations_List` | L0 | — | `Microsoft.Logic/integrationServiceEnvironments/managedApis/apiOperations/read` | — | none | control |
+| `IntegrationServiceEnvironmentManagedApis_Delete` | L0 | — | `Microsoft.Logic/integrationServiceEnvironments/managedApis/delete` | — | delete | control |
+| `IntegrationServiceEnvironmentManagedApis_Get` | L0 | — | `Microsoft.Logic/integrationServiceEnvironments/managedApis/read` | — | none | control |
+| `IntegrationServiceEnvironmentManagedApis_List` | L0 | — | `Microsoft.Logic/integrationServiceEnvironments/managedApis/read` | — | none | control |
+| `IntegrationServiceEnvironmentManagedApis_Put` | L0 | — | `Microsoft.Logic/integrationServiceEnvironments/managedApis/write` | — | create | control |
+| `IntegrationServiceEnvironmentNetworkHealth_Get` | L0 | — | `Microsoft.Logic/integrationServiceEnvironments/health/read` | — | none | control |
+| `IntegrationServiceEnvironmentSkus_List` | L0 | — | `Microsoft.Logic/integrationServiceEnvironments/skus/read` | — | none | control |
+| `IntegrationServiceEnvironments_CreateOrUpdate` | L0 | — | `Microsoft.Logic/integrationServiceEnvironments/write` | — | create | control |
+| `IntegrationServiceEnvironments_Delete` | L0 | — | `Microsoft.Logic/integrationServiceEnvironments/delete` | — | none | control |
+| `IntegrationServiceEnvironments_Get` | L0 | — | `Microsoft.Logic/integrationServiceEnvironments/read` | — | none | control |
+| `IntegrationServiceEnvironments_ListByResourceGroup` | L0 | — | `Microsoft.Logic/integrationServiceEnvironments/read` | — | none | control |
+| `IntegrationServiceEnvironments_ListBySubscription` | L0 | — | `Microsoft.Logic/integrationServiceEnvironments/read` | — | none | control |
+| `IntegrationServiceEnvironments_Restart` | L0 | — | `Microsoft.Logic/integrationServiceEnvironments/restart/action` | — | none | control |
+| `IntegrationServiceEnvironments_Update` | L0 | — | `Microsoft.Logic/integrationServiceEnvironments/write` | — | update | control |
+| `Operations_List` | L0 | — | `Microsoft.Logic/operations/read` | — | none | control |
+| `WorkflowRunActionRepetitionsRequestHistories_Get` | L0 | — | `Microsoft.Logic/workflows/runs/actions/repetitions/requestHistories/read` | — | none | control |
+| `WorkflowRunActionRepetitionsRequestHistories_List` | L0 | — | `Microsoft.Logic/workflows/runs/actions/repetitions/requestHistories/read` | — | none | control |
+| `WorkflowRunActionRepetitions_Get` | L0 | — | `Microsoft.Logic/workflows/runs/actions/repetitions/read` | — | none | control |
+| `WorkflowRunActionRepetitions_List` | L0 | — | `Microsoft.Logic/workflows/runs/actions/repetitions/read` | — | none | control |
+| `WorkflowRunActionRepetitions_ListExpressionTraces` | L0 | — | `Microsoft.Logic/workflows/runs/actions/repetitions/listExpressionTraces/action` | — | none | control |
+| `WorkflowRunActionRequestHistories_Get` | L0 | — | `Microsoft.Logic/workflows/runs/actions/requestHistories/read` | — | none | control |
+| `WorkflowRunActionRequestHistories_List` | L0 | — | `Microsoft.Logic/workflows/runs/actions/requestHistories/read` | — | none | control |
+| `WorkflowRunActionScopeRepetitions_Get` | L0 | — | `Microsoft.Logic/workflows/runs/actions/scopeRepetitions/read` | — | none | control |
+| `WorkflowRunActionScopeRepetitions_List` | L0 | — | `Microsoft.Logic/workflows/runs/actions/scopeRepetitions/read` | — | none | control |
+| `WorkflowRunActions_Get` | L0 | — | `Microsoft.Logic/workflows/runs/actions/read` | — | none | control |
+| `WorkflowRunActions_List` | L0 | — | `Microsoft.Logic/workflows/runs/actions/read` | — | none | control |
+| `WorkflowRunActions_ListExpressionTraces` | L0 | — | `Microsoft.Logic/workflows/runs/actions/listExpressionTraces/action` | — | none | control |
+| `WorkflowRunOperations_Get` | L0 | — | `Microsoft.Logic/workflows/runs/operations/read` | — | none | control |
+| `WorkflowRuns_Cancel` | L0 | — | `Microsoft.Logic/workflows/runs/cancel/action` | — | none | control |
+| `WorkflowRuns_Get` | L0 | — | `Microsoft.Logic/workflows/runs/read` | — | none | control |
+| `WorkflowRuns_List` | L0 | — | `Microsoft.Logic/workflows/runs/read` | — | none | control |
+| `WorkflowTriggerHistories_Get` | L0 | — | `Microsoft.Logic/workflows/triggers/histories/read` | — | none | control |
+| `WorkflowTriggerHistories_List` | L0 | — | `Microsoft.Logic/workflows/triggers/histories/read` | — | none | control |
+| `WorkflowTriggerHistories_Resubmit` | L0 | — | `Microsoft.Logic/workflows/triggers/histories/resubmit/action` | — | none | control |
+| `WorkflowTriggers_Get` | L0 | — | `Microsoft.Logic/workflows/triggers/read` | — | none | control |
+| `WorkflowTriggers_GetSchemaJson` | L0 | — | `Microsoft.Logic/workflows/triggers/schemas/read` | — | none | control |
+| `WorkflowTriggers_List` | L0 | — | `Microsoft.Logic/workflows/triggers/read` | — | none | control |
+| `WorkflowTriggers_ListCallbackUrl` | L0 | — | `Microsoft.Logic/workflows/triggers/listCallbackUrl/action` | — | none | control |
+| `WorkflowTriggers_Reset` | L0 | — | `Microsoft.Logic/workflows/triggers/reset/action` | — | none | control |
+| `WorkflowTriggers_Run` | L0 | — | `Microsoft.Logic/workflows/triggers/run/action` | — | none | control |
+| `WorkflowTriggers_SetState` | L0 | — | `Microsoft.Logic/workflows/triggers/setState/action` | — | none | control |
+| `WorkflowVersionTriggers_ListCallbackUrl` | L0 | — | `Microsoft.Logic/workflows/versions/triggers/listCallbackUrl/action` | — | none | control |
+| `WorkflowVersions_Get` | L0 | — | `Microsoft.Logic/workflows/versions/read` | — | none | control |
+| `WorkflowVersions_List` | L0 | — | `Microsoft.Logic/workflows/versions/read` | — | none | control |
+| `Workflows_CreateOrUpdate` | L1 | ✔ | `Microsoft.Logic/workflows/write` | workflow:Upsert | none | control |
+| `Workflows_Delete` | L1 | ✔ | `Microsoft.Logic/workflows/delete` | workflow:Delete | none | control |
+| `Workflows_Disable` | L1 | ✔ | `Microsoft.Logic/workflows/disable/action` | custom | none | control |
+| `Workflows_Enable` | L1 | ✔ | `Microsoft.Logic/workflows/enable/action` | custom | none | control |
+| `Workflows_GenerateUpgradedDefinition` | L0 | — | `Microsoft.Logic/workflows/generateUpgradedDefinition/action` | — | none | control |
+| `Workflows_Get` | L1 | ✔ | `Microsoft.Logic/workflows/read` | workflow:Read | none | control |
+| `Workflows_ListByResourceGroup` | L1 | ✔ | `Microsoft.Logic/workflows/read` | workflow:List | none | control |
+| `Workflows_ListBySubscription` | L1 | ✔ | `Microsoft.Logic/workflows/read` | workflow:List | none | control |
+| `Workflows_ListCallbackUrl` | L0 | — | `Microsoft.Logic/workflows/listCallbackUrl/action` | — | none | control |
+| `Workflows_ListSwagger` | L0 | — | `Microsoft.Logic/workflows/listSwagger/action` | — | none | control |
+| `Workflows_Move` | L0 | — | `Microsoft.Logic/workflows/move/action` | — | action | control |
+| `Workflows_RegenerateAccessKey` | L0 | — | `Microsoft.Logic/workflows/regenerateAccessKey/action` | — | none | control |
+| `Workflows_Update` | L1 | ✔ | `Microsoft.Logic/workflows/write` | workflow:Update | none | control |
+| `Workflows_ValidateByLocation` | L0 | — | `Microsoft.Logic/locations/workflows/validate/action` | — | none | control |
+| `Workflows_ValidateByResourceGroup` | L0 | — | `Microsoft.Logic/workflows/validate/action` | — | none | control |
+
 ### azure-managedidentity
 
 Managed identity (IMDS and App Service) — `mcle-svc-azure-managedidentity` — spec `specs/azure/api/managedidentity.json` (openapi, MCLE-authored @ 2.0), protocol `rest`
@@ -6844,6 +7892,41 @@ Azure Cache for Redis (control plane) — `mcle-svc-azure-redis` — spec `specs
 | `Redis_RegenerateKey` | L2 | ✔ | `Microsoft.Cache/redis/regenerateKey/action` | custom | none | control |
 | `Redis_Update` | L2 | ✔ | `Microsoft.Cache/redis/write` | redis:Update | update | control |
 
+### azure-search
+
+Azure AI Search (management) — `mcle-svc-azure-search` — spec `specs/azure/api/search.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.Search 2025-05-01) @ 2025-05-01), protocol `arm`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `AdminKeys_Get` | L1 | ✔ | `Microsoft.Search/searchServices/listAdminKeys/action` | custom | none | control |
+| `AdminKeys_Regenerate` | L1 | ✔ | `Microsoft.Search/searchServices/regenerateAdminKey/action` | custom | none | control |
+| `NetworkSecurityPerimeterConfigurations_Get` | L0 | — | `Microsoft.Search/searchServices/networkSecurityPerimeterConfigurations/read` | — | none | control |
+| `NetworkSecurityPerimeterConfigurations_ListByService` | L0 | — | `Microsoft.Search/searchServices/networkSecurityPerimeterConfigurations/read` | — | none | control |
+| `NetworkSecurityPerimeterConfigurations_Reconcile` | L0 | — | `Microsoft.Search/searchServices/networkSecurityPerimeterConfigurations/reconcile/action` | — | action | control |
+| `Operations_List` | L0 | — | `Microsoft.Search/operations/read` | — | none | control |
+| `PrivateEndpointConnections_Delete` | L0 | — | `Microsoft.Search/searchServices/privateEndpointConnections/delete` | — | none | control |
+| `PrivateEndpointConnections_Get` | L0 | — | `Microsoft.Search/searchServices/privateEndpointConnections/read` | — | none | control |
+| `PrivateEndpointConnections_ListByService` | L0 | — | `Microsoft.Search/searchServices/privateEndpointConnections/read` | — | none | control |
+| `PrivateEndpointConnections_Update` | L0 | — | `Microsoft.Search/searchServices/privateEndpointConnections/write` | — | none | control |
+| `PrivateLinkResources_ListSupported` | L0 | — | `Microsoft.Search/searchServices/privateLinkResources/read` | — | none | control |
+| `QueryKeys_Create` | L1 | ✔ | `Microsoft.Search/searchServices/createQueryKey/action` | custom | none | control |
+| `QueryKeys_Delete` | L1 | ✔ | `Microsoft.Search/searchServices/deleteQueryKey/delete` | custom | none | control |
+| `QueryKeys_ListBySearchService` | L1 | ✔ | `Microsoft.Search/searchServices/listQueryKeys/action` | custom | none | control |
+| `Services_CheckNameAvailability` | L1 | ✔ | `Microsoft.Search/checkNameAvailability/action` | custom | none | control |
+| `Services_CreateOrUpdate` | L1 | ✔ | `Microsoft.Search/searchServices/write` | search_service:Upsert | create | control |
+| `Services_Delete` | L1 | ✔ | `Microsoft.Search/searchServices/delete` | search_service:Delete | none | control |
+| `Services_Get` | L1 | ✔ | `Microsoft.Search/searchServices/read` | search_service:Read | none | control |
+| `Services_ListByResourceGroup` | L1 | ✔ | `Microsoft.Search/searchServices/read` | search_service:List | none | control |
+| `Services_ListBySubscription` | L1 | ✔ | `Microsoft.Search/searchServices/read` | search_service:List | none | control |
+| `Services_Update` | L1 | ✔ | `Microsoft.Search/searchServices/write` | search_service:Update | none | control |
+| `Services_Upgrade` | L0 | — | `Microsoft.Search/searchServices/upgrade/action` | — | action | control |
+| `SharedPrivateLinkResources_CreateOrUpdate` | L0 | — | `Microsoft.Search/searchServices/sharedPrivateLinkResources/write` | — | create | control |
+| `SharedPrivateLinkResources_Delete` | L0 | — | `Microsoft.Search/searchServices/sharedPrivateLinkResources/delete` | — | delete | control |
+| `SharedPrivateLinkResources_Get` | L0 | — | `Microsoft.Search/searchServices/sharedPrivateLinkResources/read` | — | none | control |
+| `SharedPrivateLinkResources_ListByService` | L0 | — | `Microsoft.Search/searchServices/sharedPrivateLinkResources/read` | — | none | control |
+| `UsageBySubscriptionSku` | L0 | — | `Microsoft.Search/locations/usages/read` | — | none | control |
+| `Usages_ListBySubscription` | L0 | — | `Microsoft.Search/locations/usages/read` | — | none | control |
+
 ### azure-servicebus
 
 Service Bus (namespaces, queues, topics, subscriptions) — `mcle-svc-azure-servicebus` — spec `specs/azure/api/servicebus.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.ServiceBus 2026-01-01) @ 2026-01-01), protocol `arm`
@@ -6920,6 +8003,18 @@ Service Bus (namespaces, queues, topics, subscriptions) — `mcle-svc-azure-serv
 | `Topics_ListByNamespace` | L2 | ✔ | `Microsoft.ServiceBus/namespaces/topics/read` | topic:List | none | control |
 | `Topics_ListKeys` | L2 | ✔ | `Microsoft.ServiceBus/namespaces/topics/authorizationRules/listKeys/action` | custom | none | control |
 | `Topics_RegenerateKeys` | L2 | ✔ | `Microsoft.ServiceBus/namespaces/topics/authorizationRules/regenerateKeys/action` | custom | none | control |
+
+### azure-smsdata
+
+Communication Services SMS (data plane) — `mcle-svc-azure-smsdata` — spec `specs/azure/api/smsdata.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Communication Services SMS 2026-01-23) @ 2026-01-23), protocol `rest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `DeliveryReports_Get` | L0 | — | `Microsoft.Communication/CommunicationServices/read` | — | none | data |
+| `OptOuts_Add` | L0 | — | `Microsoft.Communication/CommunicationServices/write` | — | none | data |
+| `OptOuts_Check` | L0 | — | `Microsoft.Communication/CommunicationServices/read` | — | none | data |
+| `OptOuts_Remove` | L0 | — | `Microsoft.Communication/CommunicationServices/write` | — | none | data |
+| `Sms_Send` | L1 | ✔ | `Microsoft.Communication/CommunicationServices/write` | custom | none | data |
 
 ### azure-sql
 
@@ -7099,6 +8194,114 @@ Storage accounts and blob containers (control plane) — `mcle-svc-azure-storage
 | `Table_List` | L2 | ✔ | `Microsoft.Storage/storageAccounts/tableServices/tables/read` | custom | none | control |
 | `Table_Update` | L2 | ✔ | `Microsoft.Storage/storageAccounts/tableServices/tables/write` | custom | none | control |
 | `Usages_ListByLocation` | L0 | — | `Microsoft.Storage/locations/usages/read` | — | none | control |
+
+### azure-synapse
+
+Azure Synapse Analytics — `mcle-svc-azure-synapse` — spec `specs/azure/api/synapse.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.Synapse 2021-06-01) @ 2021-06-01), protocol `arm`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `BigDataPools_CreateOrUpdate` | L1 | ✔ | `Microsoft.Synapse/workspaces/bigDataPools/write` | big_data_pool:Upsert | create | control |
+| `BigDataPools_Delete` | L1 | ✔ | `Microsoft.Synapse/workspaces/bigDataPools/delete` | big_data_pool:Delete | delete | control |
+| `BigDataPools_Get` | L1 | ✔ | `Microsoft.Synapse/workspaces/bigDataPools/read` | big_data_pool:Read | none | control |
+| `BigDataPools_ListByWorkspace` | L1 | ✔ | `Microsoft.Synapse/workspaces/bigDataPools/read` | big_data_pool:List | none | control |
+| `BigDataPools_Update` | L1 | ✔ | `Microsoft.Synapse/workspaces/bigDataPools/write` | big_data_pool:Update | none | control |
+| `DataMaskingPolicies_CreateOrUpdate` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/dataMaskingPolicies/write` | — | none | control |
+| `DataMaskingPolicies_Get` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/dataMaskingPolicies/read` | — | none | control |
+| `DataMaskingRules_CreateOrUpdate` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/dataMaskingPolicies/rules/write` | — | none | control |
+| `DataMaskingRules_Get` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/dataMaskingPolicies/rules/read` | — | none | control |
+| `DataMaskingRules_ListBySqlPool` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/dataMaskingPolicies/rules/read` | — | none | control |
+| `ExtendedSqlPoolBlobAuditingPolicies_CreateOrUpdate` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/extendedAuditingSettings/write` | — | none | control |
+| `ExtendedSqlPoolBlobAuditingPolicies_Get` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/extendedAuditingSettings/read` | — | none | control |
+| `ExtendedSqlPoolBlobAuditingPolicies_ListBySqlPool` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/extendedAuditingSettings/read` | — | none | control |
+| `IpFirewallRules_CreateOrUpdate` | L1 | ✔ | `Microsoft.Synapse/workspaces/firewallRules/write` | synapse_firewall_rule:Upsert | create | control |
+| `IpFirewallRules_Delete` | L1 | ✔ | `Microsoft.Synapse/workspaces/firewallRules/delete` | synapse_firewall_rule:Delete | delete | control |
+| `IpFirewallRules_Get` | L1 | ✔ | `Microsoft.Synapse/workspaces/firewallRules/read` | synapse_firewall_rule:Read | none | control |
+| `IpFirewallRules_ListByWorkspace` | L1 | ✔ | `Microsoft.Synapse/workspaces/firewallRules/read` | synapse_firewall_rule:List | none | control |
+| `IpFirewallRules_ReplaceAll` | L0 | — | `Microsoft.Synapse/workspaces/replaceAllIpFirewallRules/action` | — | action | control |
+| `RestorableDroppedSqlPools_Get` | L0 | — | `Microsoft.Synapse/workspaces/restorableDroppedSqlPools/read` | — | none | control |
+| `RestorableDroppedSqlPools_ListByWorkspace` | L0 | — | `Microsoft.Synapse/workspaces/restorableDroppedSqlPools/read` | — | none | control |
+| `SqlPoolBlobAuditingPolicies_CreateOrUpdate` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/auditingSettings/write` | — | none | control |
+| `SqlPoolBlobAuditingPolicies_Get` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/auditingSettings/read` | — | none | control |
+| `SqlPoolBlobAuditingPolicies_ListBySqlPool` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/auditingSettings/read` | — | none | control |
+| `SqlPoolColumns_Get` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/schemas/tables/columns/read` | — | none | control |
+| `SqlPoolConnectionPolicies_Get` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/connectionPolicies/read` | — | none | control |
+| `SqlPoolDataWarehouseUserActivities_Get` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/dataWarehouseUserActivities/read` | — | none | control |
+| `SqlPoolGeoBackupPolicies_CreateOrUpdate` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/geoBackupPolicies/write` | — | none | control |
+| `SqlPoolGeoBackupPolicies_Get` | L1 | ✔ | `Microsoft.Synapse/workspaces/sqlPools/geoBackupPolicies/read` | custom | none | control |
+| `SqlPoolGeoBackupPolicies_List` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/geoBackupPolicies/read` | — | none | control |
+| `SqlPoolMaintenanceWindowOptions_Get` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/maintenanceWindowOptions/read` | — | none | control |
+| `SqlPoolMaintenanceWindows_CreateOrUpdate` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/maintenancewindows/write` | — | none | control |
+| `SqlPoolMaintenanceWindows_Get` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/maintenancewindows/read` | — | none | control |
+| `SqlPoolOperationResults_GetLocationHeaderResult` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/operationResults/read` | — | action | control |
+| `SqlPoolOperations_List` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/operations/read` | — | none | control |
+| `SqlPoolRecommendedSensitivityLabels_Update` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/recommendedSensitivityLabels/write` | — | none | control |
+| `SqlPoolReplicationLinks_GetByName` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/replicationLinks/read` | — | none | control |
+| `SqlPoolReplicationLinks_List` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/replicationLinks/read` | — | none | control |
+| `SqlPoolRestorePoints_Create` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/restorePoints/action` | — | action | control |
+| `SqlPoolRestorePoints_Delete` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/restorePoints/delete` | — | none | control |
+| `SqlPoolRestorePoints_Get` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/restorePoints/read` | — | none | control |
+| `SqlPoolRestorePoints_List` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/restorePoints/read` | — | none | control |
+| `SqlPoolSchemas_Get` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/schemas/read` | — | none | control |
+| `SqlPoolSchemas_List` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/schemas/read` | — | none | control |
+| `SqlPoolSecurityAlertPolicies_CreateOrUpdate` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/securityAlertPolicies/write` | — | none | control |
+| `SqlPoolSecurityAlertPolicies_Get` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/securityAlertPolicies/read` | — | none | control |
+| `SqlPoolSecurityAlertPolicies_List` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/securityAlertPolicies/read` | — | none | control |
+| `SqlPoolSensitivityLabels_CreateOrUpdate` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/schemas/tables/columns/sensitivityLabels/write` | — | none | control |
+| `SqlPoolSensitivityLabels_Delete` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/schemas/tables/columns/sensitivityLabels/delete` | — | none | control |
+| `SqlPoolSensitivityLabels_DisableRecommendation` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/schemas/tables/columns/sensitivityLabels/disable/action` | — | none | control |
+| `SqlPoolSensitivityLabels_EnableRecommendation` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/schemas/tables/columns/sensitivityLabels/enable/action` | — | none | control |
+| `SqlPoolSensitivityLabels_Get` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/schemas/tables/columns/sensitivityLabels/read` | — | none | control |
+| `SqlPoolSensitivityLabels_ListCurrent` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/currentSensitivityLabels/read` | — | none | control |
+| `SqlPoolSensitivityLabels_ListRecommended` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/recommendedSensitivityLabels/read` | — | none | control |
+| `SqlPoolSensitivityLabels_Update` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/currentSensitivityLabels/write` | — | none | control |
+| `SqlPoolTableColumns_ListByTableName` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/schemas/tables/columns/read` | — | none | control |
+| `SqlPoolTables_Get` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/schemas/tables/read` | — | none | control |
+| `SqlPoolTables_ListBySchema` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/schemas/tables/read` | — | none | control |
+| `SqlPoolTransparentDataEncryptions_CreateOrUpdate` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/transparentDataEncryption/write` | — | none | control |
+| `SqlPoolTransparentDataEncryptions_Get` | L1 | ✔ | `Microsoft.Synapse/workspaces/sqlPools/transparentDataEncryption/read` | custom | none | control |
+| `SqlPoolTransparentDataEncryptions_List` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/transparentDataEncryption/read` | — | none | control |
+| `SqlPoolUsages_List` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/usages/read` | — | none | control |
+| `SqlPoolVulnerabilityAssessmentRuleBaselines_CreateOrUpdate` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/vulnerabilityAssessments/rules/baselines/write` | — | none | control |
+| `SqlPoolVulnerabilityAssessmentRuleBaselines_Delete` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/vulnerabilityAssessments/rules/baselines/delete` | — | none | control |
+| `SqlPoolVulnerabilityAssessmentRuleBaselines_Get` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/vulnerabilityAssessments/rules/baselines/read` | — | none | control |
+| `SqlPoolVulnerabilityAssessmentScans_Export` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/vulnerabilityAssessments/scans/export/action` | — | none | control |
+| `SqlPoolVulnerabilityAssessmentScans_Get` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/vulnerabilityAssessments/scans/read` | — | none | control |
+| `SqlPoolVulnerabilityAssessmentScans_InitiateScan` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/vulnerabilityAssessments/scans/initiateScan/action` | — | action | control |
+| `SqlPoolVulnerabilityAssessmentScans_List` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/vulnerabilityAssessments/scans/read` | — | none | control |
+| `SqlPoolVulnerabilityAssessments_CreateOrUpdate` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/vulnerabilityAssessments/write` | — | none | control |
+| `SqlPoolVulnerabilityAssessments_Delete` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/vulnerabilityAssessments/delete` | — | none | control |
+| `SqlPoolVulnerabilityAssessments_Get` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/vulnerabilityAssessments/read` | — | none | control |
+| `SqlPoolVulnerabilityAssessments_List` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/vulnerabilityAssessments/read` | — | none | control |
+| `SqlPoolWorkloadClassifier_CreateOrUpdate` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/workloadGroups/workloadClassifiers/write` | — | create | control |
+| `SqlPoolWorkloadClassifier_Delete` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/workloadGroups/workloadClassifiers/delete` | — | delete | control |
+| `SqlPoolWorkloadClassifier_Get` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/workloadGroups/workloadClassifiers/read` | — | none | control |
+| `SqlPoolWorkloadClassifier_List` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/workloadGroups/workloadClassifiers/read` | — | none | control |
+| `SqlPoolWorkloadGroup_CreateOrUpdate` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/workloadGroups/write` | — | create | control |
+| `SqlPoolWorkloadGroup_Delete` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/workloadGroups/delete` | — | delete | control |
+| `SqlPoolWorkloadGroup_Get` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/workloadGroups/read` | — | none | control |
+| `SqlPoolWorkloadGroup_List` | L0 | — | `Microsoft.Synapse/workspaces/sqlPools/workloadGroups/read` | — | none | control |
+| `SqlPools_Create` | L1 | ✔ | `Microsoft.Synapse/workspaces/sqlPools/write` | sql_pool:Upsert | create | control |
+| `SqlPools_Delete` | L1 | ✔ | `Microsoft.Synapse/workspaces/sqlPools/delete` | sql_pool:Delete | delete | control |
+| `SqlPools_Get` | L1 | ✔ | `Microsoft.Synapse/workspaces/sqlPools/read` | sql_pool:Read | none | control |
+| `SqlPools_ListByWorkspace` | L1 | ✔ | `Microsoft.Synapse/workspaces/sqlPools/read` | sql_pool:List | none | control |
+| `SqlPools_Pause` | L1 | ✔ | `Microsoft.Synapse/workspaces/sqlPools/pause/action` | custom | action | control |
+| `SqlPools_Resume` | L1 | ✔ | `Microsoft.Synapse/workspaces/sqlPools/resume/action` | custom | action | control |
+| `SqlPools_Update` | L1 | ✔ | `Microsoft.Synapse/workspaces/sqlPools/write` | sql_pool:Update | update | control |
+| `WorkspaceAadAdmins_CreateOrUpdate` | L0 | — | `Microsoft.Synapse/workspaces/administrators/write` | — | create | control |
+| `WorkspaceAadAdmins_Delete` | L0 | — | `Microsoft.Synapse/workspaces/administrators/delete` | — | delete | control |
+| `WorkspaceAadAdmins_Get` | L0 | — | `Microsoft.Synapse/workspaces/administrators/read` | — | none | control |
+| `WorkspaceManagedIdentitySqlControlSettings_CreateOrUpdate` | L1 | ✔ | `Microsoft.Synapse/workspaces/managedIdentitySqlControlSettings/write` | custom | create | control |
+| `WorkspaceManagedIdentitySqlControlSettings_Get` | L1 | ✔ | `Microsoft.Synapse/workspaces/managedIdentitySqlControlSettings/read` | custom | none | control |
+| `WorkspaceSqlAadAdmins_CreateOrUpdate` | L0 | — | `Microsoft.Synapse/workspaces/sqlAdministrators/write` | — | create | control |
+| `WorkspaceSqlAadAdmins_Delete` | L0 | — | `Microsoft.Synapse/workspaces/sqlAdministrators/delete` | — | delete | control |
+| `WorkspaceSqlAadAdmins_Get` | L0 | — | `Microsoft.Synapse/workspaces/sqlAdministrators/read` | — | none | control |
+| `Workspaces_CreateOrUpdate` | L1 | ✔ | `Microsoft.Synapse/workspaces/write` | synapse_workspace:Upsert | create | control |
+| `Workspaces_Delete` | L1 | ✔ | `Microsoft.Synapse/workspaces/delete` | synapse_workspace:Delete | delete | control |
+| `Workspaces_Get` | L1 | ✔ | `Microsoft.Synapse/workspaces/read` | synapse_workspace:Read | none | control |
+| `Workspaces_List` | L1 | ✔ | `Microsoft.Synapse/workspaces/read` | synapse_workspace:List | none | control |
+| `Workspaces_ListByResourceGroup` | L1 | ✔ | `Microsoft.Synapse/workspaces/read` | synapse_workspace:List | none | control |
+| `Workspaces_Update` | L1 | ✔ | `Microsoft.Synapse/workspaces/write` | synapse_workspace:Update | update | control |
 
 ### azure-tables
 
@@ -7598,6 +8801,53 @@ Vertex AI (publisher models) — `mcle-svc-gcp-aiplatform` — spec `specs/gcp/a
 | `projects.locations.publishers.models.predict` | L2 | ✔ | `aiplatform.endpoints.predict` | custom | none | data |
 | `projects.locations.publishers.models.streamGenerateContent` | L2 | ✔ | `aiplatform.endpoints.predict` | custom | none | data |
 
+### gcp-alloydb
+
+AlloyDB for PostgreSQL — `mcle-svc-gcp-alloydb` — spec `specs/gcp/api/alloydb.v1.json` (discovery, googleapis/google-api-go-client@e0f566e061fdf8ff5063e01b4aee31e142d91ab1 (alloydb/v1) @ v1), protocol `gcpRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `projects.locations.backups.create` | L0 | — | `alloydb.backups.create` | — | create | control |
+| `projects.locations.backups.delete` | L0 | — | `alloydb.backups.delete` | — | delete | control |
+| `projects.locations.backups.get` | L0 | — | `alloydb.backups.get` | — | none | control |
+| `projects.locations.backups.list` | L0 | — | `alloydb.backups.list` | — | none | control |
+| `projects.locations.backups.patch` | L0 | — | `alloydb.backups.update` | — | update | control |
+| `projects.locations.clusters.create` | L2 | ✔ | `alloydb.clusters.create` | custom | create | control |
+| `projects.locations.clusters.createsecondary` | L0 | — | `alloydb.clusters.createsecondary` | — | action | control |
+| `projects.locations.clusters.delete` | L2 | ✔ | `alloydb.clusters.delete` | custom | delete | control |
+| `projects.locations.clusters.export` | L0 | — | `alloydb.clusters.export` | — | action | control |
+| `projects.locations.clusters.get` | L2 | ✔ | `alloydb.clusters.get` | custom | none | control |
+| `projects.locations.clusters.import` | L0 | — | `alloydb.clusters.import` | — | action | control |
+| `projects.locations.clusters.instances.create` | L2 | ✔ | `alloydb.instances.create` | custom | create | control |
+| `projects.locations.clusters.instances.createsecondary` | L0 | — | `alloydb.instances.createsecondary` | — | action | control |
+| `projects.locations.clusters.instances.delete` | L2 | ✔ | `alloydb.instances.delete` | custom | delete | control |
+| `projects.locations.clusters.instances.failover` | L0 | — | `alloydb.instances.failover` | — | action | control |
+| `projects.locations.clusters.instances.get` | L2 | ✔ | `alloydb.instances.get` | custom | none | control |
+| `projects.locations.clusters.instances.getConnectionInfo` | L2 | ✔ | `alloydb.instances.connect` | custom | none | control |
+| `projects.locations.clusters.instances.injectFault` | L0 | — | `alloydb.instances.injectFault` | — | action | control |
+| `projects.locations.clusters.instances.list` | L2 | ✔ | `alloydb.instances.list` | custom | none | control |
+| `projects.locations.clusters.instances.patch` | L2 | ✔ | `alloydb.instances.update` | custom | update | control |
+| `projects.locations.clusters.instances.restart` | L2 | ✔ | `alloydb.instances.restart` | custom | action | control |
+| `projects.locations.clusters.list` | L2 | ✔ | `alloydb.clusters.list` | custom | none | control |
+| `projects.locations.clusters.patch` | L2 | ✔ | `alloydb.clusters.update` | custom | update | control |
+| `projects.locations.clusters.promote` | L0 | — | `alloydb.clusters.promote` | — | action | control |
+| `projects.locations.clusters.restore` | L0 | — | `alloydb.clusters.restore` | — | action | control |
+| `projects.locations.clusters.restoreFromCloudSQL` | L0 | — | `alloydb.clusters.restoreFromCloudSQL` | — | action | control |
+| `projects.locations.clusters.switchover` | L0 | — | `alloydb.clusters.switchover` | — | action | control |
+| `projects.locations.clusters.upgrade` | L0 | — | `alloydb.clusters.upgrade` | — | action | control |
+| `projects.locations.clusters.users.create` | L2 | ✔ | `alloydb.users.create` | custom | none | control |
+| `projects.locations.clusters.users.delete` | L2 | ✔ | `alloydb.users.delete` | custom | none | control |
+| `projects.locations.clusters.users.get` | L2 | ✔ | `alloydb.users.get` | custom | none | control |
+| `projects.locations.clusters.users.list` | L2 | ✔ | `alloydb.users.list` | custom | none | control |
+| `projects.locations.clusters.users.patch` | L2 | ✔ | `alloydb.users.update` | custom | none | control |
+| `projects.locations.get` | L0 | — | `alloydb.get` | — | none | control |
+| `projects.locations.list` | L0 | — | `alloydb.list` | — | none | control |
+| `projects.locations.operations.cancel` | L2 | ✔ | `alloydb.operations.cancel` | custom | none | control |
+| `projects.locations.operations.delete` | L2 | ✔ | `alloydb.operations.delete` | custom | none | control |
+| `projects.locations.operations.get` | L2 | ✔ | `alloydb.operations.get` | custom | action | control |
+| `projects.locations.operations.list` | L2 | ✔ | `alloydb.operations.list` | custom | none | control |
+| `projects.locations.supportedDatabaseFlags.list` | L0 | — | `alloydb.supportedDatabaseFlags.list` | — | none | control |
+
 ### gcp-apigateway
 
 API Gateway — `mcle-svc-gcp-apigateway` — spec `specs/gcp/api/apigateway.v1.json` (discovery, googleapis/google-api-go-client@1be593613920c8bef887e96e1a82e9a97398628c (apigateway/v1) @ v1), protocol `gcpRest`
@@ -7901,6 +9151,49 @@ Bigtable — `mcle-svc-gcp-bigtable` — spec `specs/gcp/api/bigtableadmin.v2.js
 | `projects.instances.testIamPermissions` | L2 | ✔ | `none:testIamPermissions` | custom | none | control |
 | `projects.instances.update` | L2 | ✔ | `bigtable.instances.update` | custom | none | control |
 | `projects.locations.list` | L2 | ✔ | `bigtable.locations.list` | custom | none | control |
+
+### gcp-certificatemanager
+
+Certificate Manager — `mcle-svc-gcp-certificatemanager` — spec `specs/gcp/api/certificatemanager.v1.json` (discovery, googleapis/google-api-go-client@e0f566e061fdf8ff5063e01b4aee31e142d91ab1 (certificatemanager/v1) @ v1), protocol `gcpRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `projects.locations.certificateIssuanceConfigs.create` | L2 | ✔ | `certificatemanager.certissuanceconfigs.create` | custom | create | control |
+| `projects.locations.certificateIssuanceConfigs.delete` | L2 | ✔ | `certificatemanager.certissuanceconfigs.delete` | custom | delete | control |
+| `projects.locations.certificateIssuanceConfigs.get` | L2 | ✔ | `certificatemanager.certissuanceconfigs.get` | custom | none | control |
+| `projects.locations.certificateIssuanceConfigs.list` | L2 | ✔ | `certificatemanager.certissuanceconfigs.list` | custom | none | control |
+| `projects.locations.certificateIssuanceConfigs.patch` | L2 | ✔ | `certificatemanager.certissuanceconfigs.update` | custom | update | control |
+| `projects.locations.certificateMaps.certificateMapEntries.create` | L2 | ✔ | `certificatemanager.certmapentries.create` | custom | create | control |
+| `projects.locations.certificateMaps.certificateMapEntries.delete` | L2 | ✔ | `certificatemanager.certmapentries.delete` | custom | delete | control |
+| `projects.locations.certificateMaps.certificateMapEntries.get` | L2 | ✔ | `certificatemanager.certmapentries.get` | custom | none | control |
+| `projects.locations.certificateMaps.certificateMapEntries.list` | L2 | ✔ | `certificatemanager.certmapentries.list` | custom | none | control |
+| `projects.locations.certificateMaps.certificateMapEntries.patch` | L2 | ✔ | `certificatemanager.certmapentries.update` | custom | update | control |
+| `projects.locations.certificateMaps.create` | L2 | ✔ | `certificatemanager.certmaps.create` | custom | create | control |
+| `projects.locations.certificateMaps.delete` | L2 | ✔ | `certificatemanager.certmaps.delete` | custom | delete | control |
+| `projects.locations.certificateMaps.get` | L2 | ✔ | `certificatemanager.certmaps.get` | custom | none | control |
+| `projects.locations.certificateMaps.list` | L2 | ✔ | `certificatemanager.certmaps.list` | custom | none | control |
+| `projects.locations.certificateMaps.patch` | L2 | ✔ | `certificatemanager.certmaps.update` | custom | update | control |
+| `projects.locations.certificates.create` | L2 | ✔ | `certificatemanager.certs.create` | custom | create | control |
+| `projects.locations.certificates.delete` | L2 | ✔ | `certificatemanager.certs.delete` | custom | delete | control |
+| `projects.locations.certificates.get` | L2 | ✔ | `certificatemanager.certs.get` | custom | none | control |
+| `projects.locations.certificates.list` | L2 | ✔ | `certificatemanager.certs.list` | custom | none | control |
+| `projects.locations.certificates.patch` | L2 | ✔ | `certificatemanager.certs.update` | custom | update | control |
+| `projects.locations.dnsAuthorizations.create` | L2 | ✔ | `certificatemanager.dnsauthorizations.create` | custom | create | control |
+| `projects.locations.dnsAuthorizations.delete` | L2 | ✔ | `certificatemanager.dnsauthorizations.delete` | custom | delete | control |
+| `projects.locations.dnsAuthorizations.get` | L2 | ✔ | `certificatemanager.dnsauthorizations.get` | custom | none | control |
+| `projects.locations.dnsAuthorizations.list` | L2 | ✔ | `certificatemanager.dnsauthorizations.list` | custom | none | control |
+| `projects.locations.dnsAuthorizations.patch` | L2 | ✔ | `certificatemanager.dnsauthorizations.update` | custom | update | control |
+| `projects.locations.get` | L0 | — | `certificatemanager.get` | — | none | control |
+| `projects.locations.list` | L0 | — | `certificatemanager.list` | — | none | control |
+| `projects.locations.operations.cancel` | L2 | ✔ | `certificatemanager.operations.cancel` | custom | none | control |
+| `projects.locations.operations.delete` | L2 | ✔ | `certificatemanager.operations.delete` | custom | none | control |
+| `projects.locations.operations.get` | L2 | ✔ | `certificatemanager.operations.get` | custom | action | control |
+| `projects.locations.operations.list` | L2 | ✔ | `certificatemanager.operations.list` | custom | none | control |
+| `projects.locations.trustConfigs.create` | L2 | ✔ | `certificatemanager.trustconfigs.create` | custom | create | control |
+| `projects.locations.trustConfigs.delete` | L2 | ✔ | `certificatemanager.trustconfigs.delete` | custom | delete | control |
+| `projects.locations.trustConfigs.get` | L2 | ✔ | `certificatemanager.trustconfigs.get` | custom | none | control |
+| `projects.locations.trustConfigs.list` | L2 | ✔ | `certificatemanager.trustconfigs.list` | custom | none | control |
+| `projects.locations.trustConfigs.patch` | L2 | ✔ | `certificatemanager.trustconfigs.update` | custom | update | control |
 
 ### gcp-cloudfunctions
 
@@ -9307,6 +10600,70 @@ Google Kubernetes Engine — `mcle-svc-gcp-container` — spec `specs/gcp/api/co
 | `projects.zones.operations.get` | L0 | — | `container.operations.get` | — | action | control |
 | `projects.zones.operations.list` | L0 | — | `container.operations.list` | — | none | control |
 
+### gcp-dataflow
+
+Dataflow — `mcle-svc-gcp-dataflow` — spec `specs/gcp/api/dataflow.v1b3.json` (discovery, googleapis/google-api-go-client@e0f566e061fdf8ff5063e01b4aee31e142d91ab1 (dataflow/v1b3) @ v1b3), protocol `gcpRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `folders.locations.configStoreSettings.create` | L0 | — | `dataflow.configStoreSettings.create` | — | none | control |
+| `folders.locations.configStoreSettings.delete` | L0 | — | `dataflow.configStoreSettings.delete` | — | none | control |
+| `folders.locations.configStoreSettings.get` | L0 | — | `dataflow.configStoreSettings.get` | — | none | control |
+| `folders.locations.configStoreSettings.list` | L0 | — | `dataflow.configStoreSettings.list` | — | none | control |
+| `folders.locations.configStoreSettings.resolve` | L0 | — | `dataflow.configStoreSettings.resolve` | — | none | control |
+| `organizations.locations.configStoreSettings.create` | L0 | — | `dataflow.configStoreSettings.create` | — | none | control |
+| `organizations.locations.configStoreSettings.delete` | L0 | — | `dataflow.configStoreSettings.delete` | — | none | control |
+| `organizations.locations.configStoreSettings.get` | L0 | — | `dataflow.configStoreSettings.get` | — | none | control |
+| `organizations.locations.configStoreSettings.list` | L0 | — | `dataflow.configStoreSettings.list` | — | none | control |
+| `organizations.locations.configStoreSettings.resolve` | L0 | — | `dataflow.configStoreSettings.resolve` | — | none | control |
+| `projects.deleteSnapshots` | L0 | — | `dataflow.deleteSnapshots` | — | none | control |
+| `projects.jobs.aggregated` | L1 | ✔ | `dataflow.jobs.list` | custom | none | control |
+| `projects.jobs.create` | L1 | ✔ | `dataflow.jobs.create` | custom | none | control |
+| `projects.jobs.debug.getConfig` | L0 | — | `dataflow.debug.getConfig` | — | none | control |
+| `projects.jobs.debug.sendCapture` | L0 | — | `dataflow.debug.sendCapture` | — | none | control |
+| `projects.jobs.get` | L1 | ✔ | `dataflow.jobs.get` | custom | none | control |
+| `projects.jobs.getMetrics` | L1 | ✔ | `dataflow.metrics.get` | custom | none | control |
+| `projects.jobs.list` | L1 | ✔ | `dataflow.jobs.list` | custom | none | control |
+| `projects.jobs.messages.list` | L1 | ✔ | `dataflow.messages.list` | custom | none | control |
+| `projects.jobs.snapshot` | L0 | — | `dataflow.jobs.snapshot` | — | none | control |
+| `projects.jobs.update` | L1 | ✔ | `dataflow.jobs.update` | custom | none | control |
+| `projects.jobs.workItems.lease` | L0 | — | `dataflow.workItems.lease` | — | none | control |
+| `projects.jobs.workItems.reportStatus` | L0 | — | `dataflow.workItems.reportStatus` | — | none | control |
+| `projects.locations.configStoreSettings.create` | L0 | — | `dataflow.configStoreSettings.create` | — | none | control |
+| `projects.locations.configStoreSettings.delete` | L0 | — | `dataflow.configStoreSettings.delete` | — | none | control |
+| `projects.locations.configStoreSettings.get` | L0 | — | `dataflow.configStoreSettings.get` | — | none | control |
+| `projects.locations.configStoreSettings.list` | L0 | — | `dataflow.configStoreSettings.list` | — | none | control |
+| `projects.locations.configStoreSettings.resolve` | L0 | — | `dataflow.configStoreSettings.resolve` | — | none | control |
+| `projects.locations.flexTemplates.launch` | L1 | ✔ | `dataflow.jobs.create` | custom | none | control |
+| `projects.locations.jobs.create` | L1 | ✔ | `dataflow.jobs.create` | custom | none | control |
+| `projects.locations.jobs.debug.getConfig` | L0 | — | `dataflow.debug.getConfig` | — | none | control |
+| `projects.locations.jobs.debug.getWorkerStacktraces` | L0 | — | `dataflow.debug.getWorkerStacktraces` | — | none | control |
+| `projects.locations.jobs.debug.sendCapture` | L0 | — | `dataflow.debug.sendCapture` | — | none | control |
+| `projects.locations.jobs.get` | L1 | ✔ | `dataflow.jobs.get` | custom | none | control |
+| `projects.locations.jobs.getExecutionDetails` | L0 | — | `dataflow.jobs.getExecutionDetails` | — | none | control |
+| `projects.locations.jobs.getMetrics` | L1 | ✔ | `dataflow.metrics.get` | custom | none | control |
+| `projects.locations.jobs.list` | L1 | ✔ | `dataflow.jobs.list` | custom | none | control |
+| `projects.locations.jobs.messages.list` | L1 | ✔ | `dataflow.messages.list` | custom | none | control |
+| `projects.locations.jobs.snapshot` | L0 | — | `dataflow.jobs.snapshot` | — | none | control |
+| `projects.locations.jobs.snapshots.list` | L0 | — | `dataflow.snapshots.list` | — | none | control |
+| `projects.locations.jobs.stages.getExecutionDetails` | L0 | — | `dataflow.stages.getExecutionDetails` | — | none | control |
+| `projects.locations.jobs.update` | L1 | ✔ | `dataflow.jobs.update` | custom | none | control |
+| `projects.locations.jobs.workItems.lease` | L0 | — | `dataflow.workItems.lease` | — | none | control |
+| `projects.locations.jobs.workItems.reportStatus` | L0 | — | `dataflow.workItems.reportStatus` | — | none | control |
+| `projects.locations.snapshots.delete` | L0 | — | `dataflow.snapshots.delete` | — | none | control |
+| `projects.locations.snapshots.get` | L0 | — | `dataflow.snapshots.get` | — | none | control |
+| `projects.locations.snapshots.list` | L0 | — | `dataflow.snapshots.list` | — | none | control |
+| `projects.locations.templates.create` | L1 | ✔ | `dataflow.jobs.create` | custom | none | control |
+| `projects.locations.templates.get` | L0 | — | `dataflow.templates.get` | — | none | control |
+| `projects.locations.templates.launch` | L1 | ✔ | `dataflow.jobs.create` | custom | none | control |
+| `projects.locations.workerMessages` | L0 | — | `dataflow.workerMessages` | — | none | control |
+| `projects.snapshots.get` | L0 | — | `dataflow.snapshots.get` | — | none | control |
+| `projects.snapshots.list` | L0 | — | `dataflow.snapshots.list` | — | none | control |
+| `projects.templates.create` | L1 | ✔ | `dataflow.jobs.create` | custom | none | control |
+| `projects.templates.get` | L0 | — | `dataflow.templates.get` | — | none | control |
+| `projects.templates.launch` | L1 | ✔ | `dataflow.jobs.create` | custom | none | control |
+| `projects.workerMessages` | L0 | — | `dataflow.workerMessages` | — | none | control |
+
 ### gcp-datastore
 
 Datastore (Firestore in Datastore mode) — `mcle-svc-gcp-datastore` — spec `specs/gcp/api/datastore.v1.json` (discovery, googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (datastore/v1) @ v1), protocol `gcpRest`
@@ -9331,6 +10688,291 @@ Datastore (Firestore in Datastore mode) — `mcle-svc-gcp-datastore` — spec `s
 | `projects.rollback` | L2 | ✔ | `datastore.databases.get` | custom | none | data |
 | `projects.runAggregationQuery` | L2 | ✔ | `datastore.entities.list` | custom | none | data |
 | `projects.runQuery` | L2 | ✔ | `datastore.entities.list` | custom | none | data |
+
+### gcp-discoveryengine
+
+Vertex AI Search — `mcle-svc-gcp-discoveryengine` — spec `specs/gcp/api/discoveryengine.v1.json` (discovery, googleapis/google-api-go-client@e0f566e061fdf8ff5063e01b4aee31e142d91ab1 (discoveryengine/v1) @ v1), protocol `gcpRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `billingAccounts.billingAccountLicenseConfigs.distributeLicenseConfig` | L0 | — | `discoveryengine.billingAccountLicenseConfigs.distributeLicenseConfig` | — | none | control |
+| `billingAccounts.billingAccountLicenseConfigs.retractLicenseConfig` | L0 | — | `discoveryengine.billingAccountLicenseConfigs.retractLicenseConfig` | — | none | control |
+| `projects.locations.cmekConfigs.delete` | L0 | — | `discoveryengine.cmekConfigs.delete` | — | none | control |
+| `projects.locations.cmekConfigs.get` | L0 | — | `discoveryengine.cmekConfigs.get` | — | none | control |
+| `projects.locations.cmekConfigs.list` | L0 | — | `discoveryengine.cmekConfigs.list` | — | none | control |
+| `projects.locations.cmekConfigs.patch` | L0 | — | `discoveryengine.cmekConfigs.update` | — | none | control |
+| `projects.locations.collections.dataConnector.mcp` | L0 | — | `discoveryengine.dataConnector.mcp` | — | none | control |
+| `projects.locations.collections.dataConnector.operations.get` | L0 | — | `discoveryengine.operations.get` | — | none | control |
+| `projects.locations.collections.dataConnector.operations.list` | L0 | — | `discoveryengine.operations.list` | — | none | control |
+| `projects.locations.collections.dataStores.branches.batchGetDocumentsMetadata` | L0 | — | `discoveryengine.branches.batchGetDocumentsMetadata` | — | none | control |
+| `projects.locations.collections.dataStores.branches.documents.create` | L1 | ✔ | `discoveryengine.documents.create` | custom | none | control |
+| `projects.locations.collections.dataStores.branches.documents.delete` | L1 | ✔ | `discoveryengine.documents.delete` | custom | none | control |
+| `projects.locations.collections.dataStores.branches.documents.get` | L1 | ✔ | `discoveryengine.documents.get` | custom | none | control |
+| `projects.locations.collections.dataStores.branches.documents.import` | L1 | ✔ | `discoveryengine.documents.import` | custom | none | control |
+| `projects.locations.collections.dataStores.branches.documents.list` | L1 | ✔ | `discoveryengine.documents.list` | custom | none | control |
+| `projects.locations.collections.dataStores.branches.documents.patch` | L1 | ✔ | `discoveryengine.documents.update` | custom | none | control |
+| `projects.locations.collections.dataStores.branches.documents.purge` | L0 | — | `discoveryengine.documents.purge` | — | none | control |
+| `projects.locations.collections.dataStores.branches.operations.cancel` | L0 | — | `discoveryengine.operations.cancel` | — | none | control |
+| `projects.locations.collections.dataStores.branches.operations.get` | L0 | — | `discoveryengine.operations.get` | — | none | control |
+| `projects.locations.collections.dataStores.branches.operations.list` | L0 | — | `discoveryengine.operations.list` | — | none | control |
+| `projects.locations.collections.dataStores.completeQuery` | L0 | — | `discoveryengine.dataStores.completeQuery` | — | none | control |
+| `projects.locations.collections.dataStores.completionConfig.completeQuery` | L0 | — | `discoveryengine.completionConfig.completeQuery` | — | none | control |
+| `projects.locations.collections.dataStores.completionSuggestions.import` | L0 | — | `discoveryengine.completionSuggestions.import` | — | none | control |
+| `projects.locations.collections.dataStores.completionSuggestions.purge` | L0 | — | `discoveryengine.completionSuggestions.purge` | — | none | control |
+| `projects.locations.collections.dataStores.controls.create` | L0 | — | `discoveryengine.controls.create` | — | none | control |
+| `projects.locations.collections.dataStores.controls.delete` | L0 | — | `discoveryengine.controls.delete` | — | none | control |
+| `projects.locations.collections.dataStores.controls.get` | L0 | — | `discoveryengine.controls.get` | — | none | control |
+| `projects.locations.collections.dataStores.controls.list` | L0 | — | `discoveryengine.controls.list` | — | none | control |
+| `projects.locations.collections.dataStores.controls.patch` | L0 | — | `discoveryengine.controls.update` | — | none | control |
+| `projects.locations.collections.dataStores.conversations.converse` | L0 | — | `discoveryengine.conversations.converse` | — | none | control |
+| `projects.locations.collections.dataStores.conversations.create` | L0 | — | `discoveryengine.conversations.create` | — | none | control |
+| `projects.locations.collections.dataStores.conversations.delete` | L0 | — | `discoveryengine.conversations.delete` | — | none | control |
+| `projects.locations.collections.dataStores.conversations.get` | L0 | — | `discoveryengine.conversations.get` | — | none | control |
+| `projects.locations.collections.dataStores.conversations.list` | L0 | — | `discoveryengine.conversations.list` | — | none | control |
+| `projects.locations.collections.dataStores.conversations.patch` | L0 | — | `discoveryengine.conversations.update` | — | none | control |
+| `projects.locations.collections.dataStores.create` | L1 | ✔ | `discoveryengine.dataStores.create` | custom | none | control |
+| `projects.locations.collections.dataStores.customModels.list` | L0 | — | `discoveryengine.customModels.list` | — | none | control |
+| `projects.locations.collections.dataStores.delete` | L1 | ✔ | `discoveryengine.dataStores.delete` | custom | none | control |
+| `projects.locations.collections.dataStores.get` | L1 | ✔ | `discoveryengine.dataStores.get` | custom | none | control |
+| `projects.locations.collections.dataStores.getIamPolicy` | L0 | — | `discoveryengine.dataStores.getIamPolicy` | — | none | control |
+| `projects.locations.collections.dataStores.getSiteSearchEngine` | L0 | — | `discoveryengine.dataStores.getSiteSearchEngine` | — | none | control |
+| `projects.locations.collections.dataStores.list` | L1 | ✔ | `discoveryengine.dataStores.list` | custom | none | control |
+| `projects.locations.collections.dataStores.models.operations.get` | L0 | — | `discoveryengine.operations.get` | — | none | control |
+| `projects.locations.collections.dataStores.models.operations.list` | L0 | — | `discoveryengine.operations.list` | — | none | control |
+| `projects.locations.collections.dataStores.operations.get` | L0 | — | `discoveryengine.operations.get` | — | none | control |
+| `projects.locations.collections.dataStores.operations.list` | L0 | — | `discoveryengine.operations.list` | — | none | control |
+| `projects.locations.collections.dataStores.patch` | L1 | ✔ | `discoveryengine.dataStores.update` | custom | none | control |
+| `projects.locations.collections.dataStores.schemas.create` | L0 | — | `discoveryengine.schemas.create` | — | none | control |
+| `projects.locations.collections.dataStores.schemas.delete` | L0 | — | `discoveryengine.schemas.delete` | — | none | control |
+| `projects.locations.collections.dataStores.schemas.get` | L0 | — | `discoveryengine.schemas.get` | — | none | control |
+| `projects.locations.collections.dataStores.schemas.list` | L0 | — | `discoveryengine.schemas.list` | — | none | control |
+| `projects.locations.collections.dataStores.schemas.operations.get` | L0 | — | `discoveryengine.operations.get` | — | none | control |
+| `projects.locations.collections.dataStores.schemas.operations.list` | L0 | — | `discoveryengine.operations.list` | — | none | control |
+| `projects.locations.collections.dataStores.schemas.patch` | L0 | — | `discoveryengine.schemas.update` | — | none | control |
+| `projects.locations.collections.dataStores.servingConfigs.answer` | L0 | — | `discoveryengine.servingConfigs.answer` | — | none | control |
+| `projects.locations.collections.dataStores.servingConfigs.create` | L0 | — | `discoveryengine.servingConfigs.create` | — | none | control |
+| `projects.locations.collections.dataStores.servingConfigs.delete` | L0 | — | `discoveryengine.servingConfigs.delete` | — | none | control |
+| `projects.locations.collections.dataStores.servingConfigs.get` | L0 | — | `discoveryengine.servingConfigs.get` | — | none | control |
+| `projects.locations.collections.dataStores.servingConfigs.list` | L0 | — | `discoveryengine.servingConfigs.list` | — | none | control |
+| `projects.locations.collections.dataStores.servingConfigs.patch` | L0 | — | `discoveryengine.servingConfigs.update` | — | none | control |
+| `projects.locations.collections.dataStores.servingConfigs.recommend` | L0 | — | `discoveryengine.servingConfigs.recommend` | — | none | control |
+| `projects.locations.collections.dataStores.servingConfigs.search` | L0 | — | `discoveryengine.servingConfigs.search` | — | none | control |
+| `projects.locations.collections.dataStores.servingConfigs.searchLite` | L0 | — | `discoveryengine.servingConfigs.searchLite` | — | none | control |
+| `projects.locations.collections.dataStores.servingConfigs.streamAnswer` | L0 | — | `discoveryengine.servingConfigs.streamAnswer` | — | none | control |
+| `projects.locations.collections.dataStores.sessions.answers.get` | L0 | — | `discoveryengine.answers.get` | — | none | control |
+| `projects.locations.collections.dataStores.sessions.create` | L0 | — | `discoveryengine.sessions.create` | — | none | control |
+| `projects.locations.collections.dataStores.sessions.delete` | L0 | — | `discoveryengine.sessions.delete` | — | none | control |
+| `projects.locations.collections.dataStores.sessions.get` | L0 | — | `discoveryengine.sessions.get` | — | none | control |
+| `projects.locations.collections.dataStores.sessions.list` | L0 | — | `discoveryengine.sessions.list` | — | none | control |
+| `projects.locations.collections.dataStores.sessions.patch` | L0 | — | `discoveryengine.sessions.update` | — | none | control |
+| `projects.locations.collections.dataStores.setIamPolicy` | L0 | — | `discoveryengine.dataStores.setIamPolicy` | — | none | control |
+| `projects.locations.collections.dataStores.siteSearchEngine.batchVerifyTargetSites` | L0 | — | `discoveryengine.siteSearchEngine.batchVerifyTargetSites` | — | none | control |
+| `projects.locations.collections.dataStores.siteSearchEngine.disableAdvancedSiteSearch` | L0 | — | `discoveryengine.siteSearchEngine.disableAdvancedSiteSearch` | — | none | control |
+| `projects.locations.collections.dataStores.siteSearchEngine.enableAdvancedSiteSearch` | L0 | — | `discoveryengine.siteSearchEngine.enableAdvancedSiteSearch` | — | none | control |
+| `projects.locations.collections.dataStores.siteSearchEngine.fetchDomainVerificationStatus` | L0 | — | `discoveryengine.siteSearchEngine.fetchDomainVerificationStatus` | — | none | control |
+| `projects.locations.collections.dataStores.siteSearchEngine.operations.get` | L0 | — | `discoveryengine.operations.get` | — | none | control |
+| `projects.locations.collections.dataStores.siteSearchEngine.operations.list` | L0 | — | `discoveryengine.operations.list` | — | none | control |
+| `projects.locations.collections.dataStores.siteSearchEngine.recrawlUris` | L0 | — | `discoveryengine.siteSearchEngine.recrawlUris` | — | none | control |
+| `projects.locations.collections.dataStores.siteSearchEngine.sitemaps.create` | L0 | — | `discoveryengine.sitemaps.create` | — | none | control |
+| `projects.locations.collections.dataStores.siteSearchEngine.sitemaps.delete` | L0 | — | `discoveryengine.sitemaps.delete` | — | none | control |
+| `projects.locations.collections.dataStores.siteSearchEngine.sitemaps.fetch` | L0 | — | `discoveryengine.sitemaps.fetch` | — | none | control |
+| `projects.locations.collections.dataStores.siteSearchEngine.targetSites.batchCreate` | L0 | — | `discoveryengine.targetSites.batchCreate` | — | none | control |
+| `projects.locations.collections.dataStores.siteSearchEngine.targetSites.create` | L0 | — | `discoveryengine.targetSites.create` | — | none | control |
+| `projects.locations.collections.dataStores.siteSearchEngine.targetSites.delete` | L0 | — | `discoveryengine.targetSites.delete` | — | none | control |
+| `projects.locations.collections.dataStores.siteSearchEngine.targetSites.get` | L0 | — | `discoveryengine.targetSites.get` | — | none | control |
+| `projects.locations.collections.dataStores.siteSearchEngine.targetSites.list` | L0 | — | `discoveryengine.targetSites.list` | — | none | control |
+| `projects.locations.collections.dataStores.siteSearchEngine.targetSites.operations.get` | L0 | — | `discoveryengine.operations.get` | — | none | control |
+| `projects.locations.collections.dataStores.siteSearchEngine.targetSites.operations.list` | L0 | — | `discoveryengine.operations.list` | — | none | control |
+| `projects.locations.collections.dataStores.siteSearchEngine.targetSites.patch` | L0 | — | `discoveryengine.targetSites.update` | — | none | control |
+| `projects.locations.collections.dataStores.suggestionDenyListEntries.import` | L0 | — | `discoveryengine.suggestionDenyListEntries.import` | — | none | control |
+| `projects.locations.collections.dataStores.suggestionDenyListEntries.purge` | L0 | — | `discoveryengine.suggestionDenyListEntries.purge` | — | none | control |
+| `projects.locations.collections.dataStores.trainCustomModel` | L0 | — | `discoveryengine.dataStores.trainCustomModel` | — | none | control |
+| `projects.locations.collections.dataStores.userEvents.collect` | L0 | — | `discoveryengine.userEvents.collect` | — | none | control |
+| `projects.locations.collections.dataStores.userEvents.import` | L0 | — | `discoveryengine.userEvents.import` | — | none | control |
+| `projects.locations.collections.dataStores.userEvents.purge` | L0 | — | `discoveryengine.userEvents.purge` | — | none | control |
+| `projects.locations.collections.dataStores.userEvents.write` | L0 | — | `discoveryengine.userEvents.write` | — | none | control |
+| `projects.locations.collections.dataStores.widgetConfigs.get` | L0 | — | `discoveryengine.widgetConfigs.get` | — | none | control |
+| `projects.locations.collections.dataStores.widgetConfigs.patch` | L0 | — | `discoveryengine.widgetConfigs.update` | — | none | control |
+| `projects.locations.collections.delete` | L0 | — | `discoveryengine.collections.delete` | — | none | control |
+| `projects.locations.collections.engines.assistants.agents.a2a.v1.getCard` | L0 | — | `discoveryengine.v1.getCard` | — | none | control |
+| `projects.locations.collections.engines.assistants.agents.a2a.v1.message.send` | L0 | — | `discoveryengine.message.send` | — | none | control |
+| `projects.locations.collections.engines.assistants.agents.a2a.v1.message.stream` | L0 | — | `discoveryengine.message.stream` | — | none | control |
+| `projects.locations.collections.engines.assistants.agents.a2a.v1.tasks.cancel` | L0 | — | `discoveryengine.tasks.cancel` | — | none | control |
+| `projects.locations.collections.engines.assistants.agents.a2a.v1.tasks.get` | L0 | — | `discoveryengine.tasks.get` | — | none | control |
+| `projects.locations.collections.engines.assistants.agents.a2a.v1.tasks.pushNotificationConfigs.create` | L0 | — | `discoveryengine.pushNotificationConfigs.create` | — | none | control |
+| `projects.locations.collections.engines.assistants.agents.a2a.v1.tasks.pushNotificationConfigs.delete` | L0 | — | `discoveryengine.pushNotificationConfigs.delete` | — | none | control |
+| `projects.locations.collections.engines.assistants.agents.a2a.v1.tasks.pushNotificationConfigs.get` | L0 | — | `discoveryengine.pushNotificationConfigs.get` | — | none | control |
+| `projects.locations.collections.engines.assistants.agents.a2a.v1.tasks.pushNotificationConfigs.list` | L0 | — | `discoveryengine.pushNotificationConfigs.list` | — | none | control |
+| `projects.locations.collections.engines.assistants.agents.a2a.v1.tasks.subscribe` | L0 | — | `discoveryengine.tasks.subscribe` | — | none | control |
+| `projects.locations.collections.engines.assistants.agents.operations.get` | L0 | — | `discoveryengine.operations.get` | — | none | control |
+| `projects.locations.collections.engines.assistants.create` | L0 | — | `discoveryengine.assistants.create` | — | none | control |
+| `projects.locations.collections.engines.assistants.delete` | L0 | — | `discoveryengine.assistants.delete` | — | none | control |
+| `projects.locations.collections.engines.assistants.get` | L0 | — | `discoveryengine.assistants.get` | — | none | control |
+| `projects.locations.collections.engines.assistants.list` | L0 | — | `discoveryengine.assistants.list` | — | none | control |
+| `projects.locations.collections.engines.assistants.patch` | L0 | — | `discoveryengine.assistants.update` | — | none | control |
+| `projects.locations.collections.engines.assistants.streamAssist` | L0 | — | `discoveryengine.assistants.streamAssist` | — | none | control |
+| `projects.locations.collections.engines.completionConfig.completeQuery` | L0 | — | `discoveryengine.completionConfig.completeQuery` | — | none | control |
+| `projects.locations.collections.engines.controls.create` | L0 | — | `discoveryengine.controls.create` | — | none | control |
+| `projects.locations.collections.engines.controls.delete` | L0 | — | `discoveryengine.controls.delete` | — | none | control |
+| `projects.locations.collections.engines.controls.get` | L0 | — | `discoveryengine.controls.get` | — | none | control |
+| `projects.locations.collections.engines.controls.list` | L0 | — | `discoveryengine.controls.list` | — | none | control |
+| `projects.locations.collections.engines.controls.patch` | L0 | — | `discoveryengine.controls.update` | — | none | control |
+| `projects.locations.collections.engines.conversations.converse` | L0 | — | `discoveryengine.conversations.converse` | — | none | control |
+| `projects.locations.collections.engines.conversations.create` | L0 | — | `discoveryengine.conversations.create` | — | none | control |
+| `projects.locations.collections.engines.conversations.delete` | L0 | — | `discoveryengine.conversations.delete` | — | none | control |
+| `projects.locations.collections.engines.conversations.get` | L0 | — | `discoveryengine.conversations.get` | — | none | control |
+| `projects.locations.collections.engines.conversations.list` | L0 | — | `discoveryengine.conversations.list` | — | none | control |
+| `projects.locations.collections.engines.conversations.patch` | L0 | — | `discoveryengine.conversations.update` | — | none | control |
+| `projects.locations.collections.engines.create` | L1 | ✔ | `discoveryengine.engines.create` | custom | none | control |
+| `projects.locations.collections.engines.delete` | L1 | ✔ | `discoveryengine.engines.delete` | custom | none | control |
+| `projects.locations.collections.engines.get` | L1 | ✔ | `discoveryengine.engines.get` | custom | none | control |
+| `projects.locations.collections.engines.getIamPolicy` | L0 | — | `discoveryengine.engines.getIamPolicy` | — | none | control |
+| `projects.locations.collections.engines.list` | L1 | ✔ | `discoveryengine.engines.list` | custom | none | control |
+| `projects.locations.collections.engines.operations.cancel` | L0 | — | `discoveryengine.operations.cancel` | — | none | control |
+| `projects.locations.collections.engines.operations.get` | L0 | — | `discoveryengine.operations.get` | — | none | control |
+| `projects.locations.collections.engines.operations.list` | L0 | — | `discoveryengine.operations.list` | — | none | control |
+| `projects.locations.collections.engines.patch` | L1 | ✔ | `discoveryengine.engines.update` | custom | none | control |
+| `projects.locations.collections.engines.servingConfigs.answer` | L0 | — | `discoveryengine.servingConfigs.answer` | — | none | control |
+| `projects.locations.collections.engines.servingConfigs.create` | L0 | — | `discoveryengine.servingConfigs.create` | — | none | control |
+| `projects.locations.collections.engines.servingConfigs.delete` | L0 | — | `discoveryengine.servingConfigs.delete` | — | none | control |
+| `projects.locations.collections.engines.servingConfigs.get` | L0 | — | `discoveryengine.servingConfigs.get` | — | none | control |
+| `projects.locations.collections.engines.servingConfigs.list` | L0 | — | `discoveryengine.servingConfigs.list` | — | none | control |
+| `projects.locations.collections.engines.servingConfigs.patch` | L0 | — | `discoveryengine.servingConfigs.update` | — | none | control |
+| `projects.locations.collections.engines.servingConfigs.recommend` | L0 | — | `discoveryengine.servingConfigs.recommend` | — | none | control |
+| `projects.locations.collections.engines.servingConfigs.search` | L0 | — | `discoveryengine.servingConfigs.search` | — | none | control |
+| `projects.locations.collections.engines.servingConfigs.searchLite` | L0 | — | `discoveryengine.servingConfigs.searchLite` | — | none | control |
+| `projects.locations.collections.engines.servingConfigs.streamAnswer` | L0 | — | `discoveryengine.servingConfigs.streamAnswer` | — | none | control |
+| `projects.locations.collections.engines.sessions.answers.get` | L0 | — | `discoveryengine.answers.get` | — | none | control |
+| `projects.locations.collections.engines.sessions.create` | L0 | — | `discoveryengine.sessions.create` | — | none | control |
+| `projects.locations.collections.engines.sessions.delete` | L0 | — | `discoveryengine.sessions.delete` | — | none | control |
+| `projects.locations.collections.engines.sessions.get` | L0 | — | `discoveryengine.sessions.get` | — | none | control |
+| `projects.locations.collections.engines.sessions.list` | L0 | — | `discoveryengine.sessions.list` | — | none | control |
+| `projects.locations.collections.engines.sessions.patch` | L0 | — | `discoveryengine.sessions.update` | — | none | control |
+| `projects.locations.collections.engines.setIamPolicy` | L0 | — | `discoveryengine.engines.setIamPolicy` | — | none | control |
+| `projects.locations.collections.engines.widgetConfigs.get` | L0 | — | `discoveryengine.widgetConfigs.get` | — | none | control |
+| `projects.locations.collections.engines.widgetConfigs.patch` | L0 | — | `discoveryengine.widgetConfigs.update` | — | none | control |
+| `projects.locations.collections.getDataConnector` | L0 | — | `discoveryengine.collections.getDataConnector` | — | none | control |
+| `projects.locations.collections.getIamPolicy` | L0 | — | `discoveryengine.collections.getIamPolicy` | — | none | control |
+| `projects.locations.collections.operations.get` | L1 | ✔ | `discoveryengine.operations.get` | custom | none | control |
+| `projects.locations.collections.operations.list` | L1 | ✔ | `discoveryengine.operations.list` | custom | none | control |
+| `projects.locations.collections.setIamPolicy` | L0 | — | `discoveryengine.collections.setIamPolicy` | — | none | control |
+| `projects.locations.collections.updateDataConnector` | L0 | — | `discoveryengine.collections.updateDataConnector` | — | none | control |
+| `projects.locations.dataStores.branches.batchGetDocumentsMetadata` | L0 | — | `discoveryengine.branches.batchGetDocumentsMetadata` | — | none | control |
+| `projects.locations.dataStores.branches.documents.create` | L0 | — | `discoveryengine.documents.create` | — | none | control |
+| `projects.locations.dataStores.branches.documents.delete` | L0 | — | `discoveryengine.documents.delete` | — | none | control |
+| `projects.locations.dataStores.branches.documents.get` | L0 | — | `discoveryengine.documents.get` | — | none | control |
+| `projects.locations.dataStores.branches.documents.import` | L0 | — | `discoveryengine.documents.import` | — | none | control |
+| `projects.locations.dataStores.branches.documents.list` | L0 | — | `discoveryengine.documents.list` | — | none | control |
+| `projects.locations.dataStores.branches.documents.patch` | L0 | — | `discoveryengine.documents.update` | — | none | control |
+| `projects.locations.dataStores.branches.documents.purge` | L0 | — | `discoveryengine.documents.purge` | — | none | control |
+| `projects.locations.dataStores.branches.operations.cancel` | L0 | — | `discoveryengine.operations.cancel` | — | none | control |
+| `projects.locations.dataStores.branches.operations.get` | L0 | — | `discoveryengine.operations.get` | — | none | control |
+| `projects.locations.dataStores.branches.operations.list` | L0 | — | `discoveryengine.operations.list` | — | none | control |
+| `projects.locations.dataStores.completeQuery` | L0 | — | `discoveryengine.dataStores.completeQuery` | — | none | control |
+| `projects.locations.dataStores.completionConfig.completeQuery` | L0 | — | `discoveryengine.completionConfig.completeQuery` | — | none | control |
+| `projects.locations.dataStores.completionSuggestions.import` | L0 | — | `discoveryengine.completionSuggestions.import` | — | none | control |
+| `projects.locations.dataStores.completionSuggestions.purge` | L0 | — | `discoveryengine.completionSuggestions.purge` | — | none | control |
+| `projects.locations.dataStores.controls.create` | L0 | — | `discoveryengine.controls.create` | — | none | control |
+| `projects.locations.dataStores.controls.delete` | L0 | — | `discoveryengine.controls.delete` | — | none | control |
+| `projects.locations.dataStores.controls.get` | L0 | — | `discoveryengine.controls.get` | — | none | control |
+| `projects.locations.dataStores.controls.list` | L0 | — | `discoveryengine.controls.list` | — | none | control |
+| `projects.locations.dataStores.controls.patch` | L0 | — | `discoveryengine.controls.update` | — | none | control |
+| `projects.locations.dataStores.conversations.converse` | L0 | — | `discoveryengine.conversations.converse` | — | none | control |
+| `projects.locations.dataStores.conversations.create` | L0 | — | `discoveryengine.conversations.create` | — | none | control |
+| `projects.locations.dataStores.conversations.delete` | L0 | — | `discoveryengine.conversations.delete` | — | none | control |
+| `projects.locations.dataStores.conversations.get` | L0 | — | `discoveryengine.conversations.get` | — | none | control |
+| `projects.locations.dataStores.conversations.list` | L0 | — | `discoveryengine.conversations.list` | — | none | control |
+| `projects.locations.dataStores.conversations.patch` | L0 | — | `discoveryengine.conversations.update` | — | none | control |
+| `projects.locations.dataStores.create` | L0 | — | `discoveryengine.dataStores.create` | — | none | control |
+| `projects.locations.dataStores.delete` | L0 | — | `discoveryengine.dataStores.delete` | — | none | control |
+| `projects.locations.dataStores.get` | L0 | — | `discoveryengine.dataStores.get` | — | none | control |
+| `projects.locations.dataStores.getIamPolicy` | L0 | — | `discoveryengine.dataStores.getIamPolicy` | — | none | control |
+| `projects.locations.dataStores.getSiteSearchEngine` | L0 | — | `discoveryengine.dataStores.getSiteSearchEngine` | — | none | control |
+| `projects.locations.dataStores.list` | L0 | — | `discoveryengine.dataStores.list` | — | none | control |
+| `projects.locations.dataStores.models.operations.get` | L0 | — | `discoveryengine.operations.get` | — | none | control |
+| `projects.locations.dataStores.models.operations.list` | L0 | — | `discoveryengine.operations.list` | — | none | control |
+| `projects.locations.dataStores.operations.get` | L0 | — | `discoveryengine.operations.get` | — | none | control |
+| `projects.locations.dataStores.operations.list` | L0 | — | `discoveryengine.operations.list` | — | none | control |
+| `projects.locations.dataStores.patch` | L0 | — | `discoveryengine.dataStores.update` | — | none | control |
+| `projects.locations.dataStores.schemas.create` | L0 | — | `discoveryengine.schemas.create` | — | none | control |
+| `projects.locations.dataStores.schemas.delete` | L0 | — | `discoveryengine.schemas.delete` | — | none | control |
+| `projects.locations.dataStores.schemas.get` | L0 | — | `discoveryengine.schemas.get` | — | none | control |
+| `projects.locations.dataStores.schemas.list` | L0 | — | `discoveryengine.schemas.list` | — | none | control |
+| `projects.locations.dataStores.schemas.patch` | L0 | — | `discoveryengine.schemas.update` | — | none | control |
+| `projects.locations.dataStores.servingConfigs.answer` | L0 | — | `discoveryengine.servingConfigs.answer` | — | none | control |
+| `projects.locations.dataStores.servingConfigs.create` | L0 | — | `discoveryengine.servingConfigs.create` | — | none | control |
+| `projects.locations.dataStores.servingConfigs.delete` | L0 | — | `discoveryengine.servingConfigs.delete` | — | none | control |
+| `projects.locations.dataStores.servingConfigs.get` | L0 | — | `discoveryengine.servingConfigs.get` | — | none | control |
+| `projects.locations.dataStores.servingConfigs.list` | L0 | — | `discoveryengine.servingConfigs.list` | — | none | control |
+| `projects.locations.dataStores.servingConfigs.patch` | L0 | — | `discoveryengine.servingConfigs.update` | — | none | control |
+| `projects.locations.dataStores.servingConfigs.recommend` | L0 | — | `discoveryengine.servingConfigs.recommend` | — | none | control |
+| `projects.locations.dataStores.servingConfigs.search` | L0 | — | `discoveryengine.servingConfigs.search` | — | none | control |
+| `projects.locations.dataStores.servingConfigs.searchLite` | L0 | — | `discoveryengine.servingConfigs.searchLite` | — | none | control |
+| `projects.locations.dataStores.servingConfigs.streamAnswer` | L0 | — | `discoveryengine.servingConfigs.streamAnswer` | — | none | control |
+| `projects.locations.dataStores.sessions.answers.get` | L0 | — | `discoveryengine.answers.get` | — | none | control |
+| `projects.locations.dataStores.sessions.create` | L0 | — | `discoveryengine.sessions.create` | — | none | control |
+| `projects.locations.dataStores.sessions.delete` | L0 | — | `discoveryengine.sessions.delete` | — | none | control |
+| `projects.locations.dataStores.sessions.get` | L0 | — | `discoveryengine.sessions.get` | — | none | control |
+| `projects.locations.dataStores.sessions.list` | L0 | — | `discoveryengine.sessions.list` | — | none | control |
+| `projects.locations.dataStores.sessions.patch` | L0 | — | `discoveryengine.sessions.update` | — | none | control |
+| `projects.locations.dataStores.setIamPolicy` | L0 | — | `discoveryengine.dataStores.setIamPolicy` | — | none | control |
+| `projects.locations.dataStores.siteSearchEngine.disableAdvancedSiteSearch` | L0 | — | `discoveryengine.siteSearchEngine.disableAdvancedSiteSearch` | — | none | control |
+| `projects.locations.dataStores.siteSearchEngine.enableAdvancedSiteSearch` | L0 | — | `discoveryengine.siteSearchEngine.enableAdvancedSiteSearch` | — | none | control |
+| `projects.locations.dataStores.siteSearchEngine.recrawlUris` | L0 | — | `discoveryengine.siteSearchEngine.recrawlUris` | — | none | control |
+| `projects.locations.dataStores.siteSearchEngine.sitemaps.create` | L0 | — | `discoveryengine.sitemaps.create` | — | none | control |
+| `projects.locations.dataStores.siteSearchEngine.sitemaps.delete` | L0 | — | `discoveryengine.sitemaps.delete` | — | none | control |
+| `projects.locations.dataStores.siteSearchEngine.sitemaps.fetch` | L0 | — | `discoveryengine.sitemaps.fetch` | — | none | control |
+| `projects.locations.dataStores.siteSearchEngine.targetSites.batchCreate` | L0 | — | `discoveryengine.targetSites.batchCreate` | — | none | control |
+| `projects.locations.dataStores.siteSearchEngine.targetSites.create` | L0 | — | `discoveryengine.targetSites.create` | — | none | control |
+| `projects.locations.dataStores.siteSearchEngine.targetSites.delete` | L0 | — | `discoveryengine.targetSites.delete` | — | none | control |
+| `projects.locations.dataStores.siteSearchEngine.targetSites.get` | L0 | — | `discoveryengine.targetSites.get` | — | none | control |
+| `projects.locations.dataStores.siteSearchEngine.targetSites.list` | L0 | — | `discoveryengine.targetSites.list` | — | none | control |
+| `projects.locations.dataStores.siteSearchEngine.targetSites.patch` | L0 | — | `discoveryengine.targetSites.update` | — | none | control |
+| `projects.locations.dataStores.suggestionDenyListEntries.import` | L0 | — | `discoveryengine.suggestionDenyListEntries.import` | — | none | control |
+| `projects.locations.dataStores.suggestionDenyListEntries.purge` | L0 | — | `discoveryengine.suggestionDenyListEntries.purge` | — | none | control |
+| `projects.locations.dataStores.userEvents.collect` | L0 | — | `discoveryengine.userEvents.collect` | — | none | control |
+| `projects.locations.dataStores.userEvents.import` | L0 | — | `discoveryengine.userEvents.import` | — | none | control |
+| `projects.locations.dataStores.userEvents.purge` | L0 | — | `discoveryengine.userEvents.purge` | — | none | control |
+| `projects.locations.dataStores.userEvents.write` | L0 | — | `discoveryengine.userEvents.write` | — | none | control |
+| `projects.locations.dataStores.widgetConfigs.get` | L0 | — | `discoveryengine.widgetConfigs.get` | — | none | control |
+| `projects.locations.dataStores.widgetConfigs.patch` | L0 | — | `discoveryengine.widgetConfigs.update` | — | none | control |
+| `projects.locations.getAclConfig` | L0 | — | `discoveryengine.getAclConfig` | — | none | control |
+| `projects.locations.getCmekConfig` | L0 | — | `discoveryengine.getCmekConfig` | — | none | control |
+| `projects.locations.groundingConfigs.check` | L0 | — | `discoveryengine.groundingConfigs.check` | — | none | control |
+| `projects.locations.identityMappingStores.create` | L0 | — | `discoveryengine.identityMappingStores.create` | — | none | control |
+| `projects.locations.identityMappingStores.delete` | L0 | — | `discoveryengine.identityMappingStores.delete` | — | none | control |
+| `projects.locations.identityMappingStores.get` | L0 | — | `discoveryengine.identityMappingStores.get` | — | none | control |
+| `projects.locations.identityMappingStores.importIdentityMappings` | L0 | — | `discoveryengine.identityMappingStores.importIdentityMappings` | — | none | control |
+| `projects.locations.identityMappingStores.list` | L0 | — | `discoveryengine.identityMappingStores.list` | — | none | control |
+| `projects.locations.identityMappingStores.listIdentityMappings` | L0 | — | `discoveryengine.identityMappingStores.listIdentityMappings` | — | none | control |
+| `projects.locations.identityMappingStores.operations.get` | L0 | — | `discoveryengine.operations.get` | — | none | control |
+| `projects.locations.identityMappingStores.operations.list` | L0 | — | `discoveryengine.operations.list` | — | none | control |
+| `projects.locations.identityMappingStores.purgeIdentityMappings` | L0 | — | `discoveryengine.identityMappingStores.purgeIdentityMappings` | — | none | control |
+| `projects.locations.licenseConfigs.create` | L0 | — | `discoveryengine.licenseConfigs.create` | — | none | control |
+| `projects.locations.licenseConfigs.get` | L0 | — | `discoveryengine.licenseConfigs.get` | — | none | control |
+| `projects.locations.licenseConfigs.list` | L0 | — | `discoveryengine.licenseConfigs.list` | — | none | control |
+| `projects.locations.licenseConfigs.patch` | L0 | — | `discoveryengine.licenseConfigs.update` | — | none | control |
+| `projects.locations.operations.get` | L0 | — | `discoveryengine.operations.get` | — | none | control |
+| `projects.locations.operations.list` | L0 | — | `discoveryengine.operations.list` | — | none | control |
+| `projects.locations.podcasts.operations.get` | L0 | — | `discoveryengine.operations.get` | — | none | control |
+| `projects.locations.provision` | L0 | — | `discoveryengine.provision` | — | none | control |
+| `projects.locations.rankingConfigs.rank` | L0 | — | `discoveryengine.rankingConfigs.rank` | — | none | control |
+| `projects.locations.setUpDataConnector` | L0 | — | `discoveryengine.setUpDataConnector` | — | none | control |
+| `projects.locations.setUpDataConnectorV2` | L0 | — | `discoveryengine.setUpDataConnectorV2` | — | none | control |
+| `projects.locations.updateAclConfig` | L0 | — | `discoveryengine.updateAclConfig` | — | none | control |
+| `projects.locations.updateCmekConfig` | L0 | — | `discoveryengine.updateCmekConfig` | — | none | control |
+| `projects.locations.userEvents.collect` | L0 | — | `discoveryengine.userEvents.collect` | — | none | control |
+| `projects.locations.userEvents.import` | L0 | — | `discoveryengine.userEvents.import` | — | none | control |
+| `projects.locations.userEvents.write` | L0 | — | `discoveryengine.userEvents.write` | — | none | control |
+| `projects.locations.userStores.batchUpdateUserLicenses` | L0 | — | `discoveryengine.userStores.batchUpdateUserLicenses` | — | none | control |
+| `projects.locations.userStores.get` | L0 | — | `discoveryengine.userStores.get` | — | none | control |
+| `projects.locations.userStores.licenseConfigsUsageStats.list` | L0 | — | `discoveryengine.licenseConfigsUsageStats.list` | — | none | control |
+| `projects.locations.userStores.patch` | L0 | — | `discoveryengine.userStores.update` | — | none | control |
+| `projects.locations.userStores.userLicenses.list` | L0 | — | `discoveryengine.userLicenses.list` | — | none | control |
+| `projects.operations.cancel` | L0 | — | `discoveryengine.operations.cancel` | — | none | control |
+| `projects.operations.get` | L0 | — | `discoveryengine.operations.get` | — | none | control |
+| `projects.operations.list` | L0 | — | `discoveryengine.operations.list` | — | none | control |
+| `projects.provision` | L0 | — | `discoveryengine.provision` | — | none | control |
 
 ### gcp-dns
 
@@ -10023,6 +11665,102 @@ Cloud Logging — `mcle-svc-gcp-logging` — spec `specs/gcp/api/logging.v2.json
 | `sinks.update` | L2 | ✔ | `logging.sinks.update` | custom | none | control |
 | `updateCmekSettings` | L0 | — | `logging.v2.updateCmekSettings` | — | none | control |
 | `updateSettings` | L0 | — | `logging.v2.updateSettings` | — | none | control |
+
+### gcp-managedkafka
+
+Managed Service for Apache Kafka — `mcle-svc-gcp-managedkafka` — spec `specs/gcp/api/managedkafka.v1.json` (discovery, googleapis/google-api-go-client@e0f566e061fdf8ff5063e01b4aee31e142d91ab1 (managedkafka/v1) @ v1), protocol `gcpRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `projects.locations.clusters.acls.addAclEntry` | L0 | — | `managedkafka.acls.addAclEntry` | — | none | control |
+| `projects.locations.clusters.acls.create` | L0 | — | `managedkafka.acls.create` | — | none | control |
+| `projects.locations.clusters.acls.delete` | L0 | — | `managedkafka.acls.delete` | — | none | control |
+| `projects.locations.clusters.acls.get` | L0 | — | `managedkafka.acls.get` | — | none | control |
+| `projects.locations.clusters.acls.list` | L0 | — | `managedkafka.acls.list` | — | none | control |
+| `projects.locations.clusters.acls.patch` | L0 | — | `managedkafka.acls.update` | — | none | control |
+| `projects.locations.clusters.acls.removeAclEntry` | L0 | — | `managedkafka.acls.removeAclEntry` | — | none | control |
+| `projects.locations.clusters.consumerGroups.delete` | L2 | ✔ | `managedkafka.consumerGroups.delete` | custom | none | control |
+| `projects.locations.clusters.consumerGroups.get` | L2 | ✔ | `managedkafka.consumerGroups.get` | custom | none | control |
+| `projects.locations.clusters.consumerGroups.list` | L2 | ✔ | `managedkafka.consumerGroups.list` | custom | none | control |
+| `projects.locations.clusters.consumerGroups.patch` | L2 | ✔ | `managedkafka.consumerGroups.update` | custom | none | control |
+| `projects.locations.clusters.create` | L2 | ✔ | `managedkafka.clusters.create` | custom | create | control |
+| `projects.locations.clusters.delete` | L2 | ✔ | `managedkafka.clusters.delete` | custom | delete | control |
+| `projects.locations.clusters.get` | L2 | ✔ | `managedkafka.clusters.get` | custom | none | control |
+| `projects.locations.clusters.list` | L2 | ✔ | `managedkafka.clusters.list` | custom | none | control |
+| `projects.locations.clusters.patch` | L2 | ✔ | `managedkafka.clusters.update` | custom | update | control |
+| `projects.locations.clusters.topics.create` | L2 | ✔ | `managedkafka.topics.create` | custom | none | control |
+| `projects.locations.clusters.topics.delete` | L2 | ✔ | `managedkafka.topics.delete` | custom | none | control |
+| `projects.locations.clusters.topics.get` | L2 | ✔ | `managedkafka.topics.get` | custom | none | control |
+| `projects.locations.clusters.topics.list` | L2 | ✔ | `managedkafka.topics.list` | custom | none | control |
+| `projects.locations.clusters.topics.patch` | L2 | ✔ | `managedkafka.topics.update` | custom | none | control |
+| `projects.locations.connectClusters.connectors.create` | L0 | — | `managedkafka.connectors.create` | — | none | control |
+| `projects.locations.connectClusters.connectors.delete` | L0 | — | `managedkafka.connectors.delete` | — | none | control |
+| `projects.locations.connectClusters.connectors.get` | L0 | — | `managedkafka.connectors.get` | — | none | control |
+| `projects.locations.connectClusters.connectors.list` | L0 | — | `managedkafka.connectors.list` | — | none | control |
+| `projects.locations.connectClusters.connectors.patch` | L0 | — | `managedkafka.connectors.update` | — | none | control |
+| `projects.locations.connectClusters.connectors.pause` | L0 | — | `managedkafka.connectors.pause` | — | none | control |
+| `projects.locations.connectClusters.connectors.restart` | L0 | — | `managedkafka.connectors.restart` | — | none | control |
+| `projects.locations.connectClusters.connectors.resume` | L0 | — | `managedkafka.connectors.resume` | — | none | control |
+| `projects.locations.connectClusters.connectors.stop` | L0 | — | `managedkafka.connectors.stop` | — | none | control |
+| `projects.locations.connectClusters.create` | L0 | — | `managedkafka.connectClusters.create` | — | create | control |
+| `projects.locations.connectClusters.delete` | L0 | — | `managedkafka.connectClusters.delete` | — | delete | control |
+| `projects.locations.connectClusters.get` | L0 | — | `managedkafka.connectClusters.get` | — | none | control |
+| `projects.locations.connectClusters.list` | L0 | — | `managedkafka.connectClusters.list` | — | none | control |
+| `projects.locations.connectClusters.patch` | L0 | — | `managedkafka.connectClusters.update` | — | update | control |
+| `projects.locations.get` | L0 | — | `managedkafka.get` | — | none | control |
+| `projects.locations.list` | L0 | — | `managedkafka.list` | — | none | control |
+| `projects.locations.operations.cancel` | L2 | ✔ | `managedkafka.operations.cancel` | custom | none | control |
+| `projects.locations.operations.delete` | L2 | ✔ | `managedkafka.operations.delete` | custom | none | control |
+| `projects.locations.operations.get` | L2 | ✔ | `managedkafka.operations.get` | custom | action | control |
+| `projects.locations.operations.list` | L2 | ✔ | `managedkafka.operations.list` | custom | none | control |
+| `projects.locations.schemaRegistries.compatibility.checkCompatibility` | L0 | — | `managedkafka.compatibility.checkCompatibility` | — | none | control |
+| `projects.locations.schemaRegistries.config.delete` | L0 | — | `managedkafka.config.delete` | — | none | control |
+| `projects.locations.schemaRegistries.config.get` | L0 | — | `managedkafka.config.get` | — | none | control |
+| `projects.locations.schemaRegistries.config.update` | L0 | — | `managedkafka.config.update` | — | none | control |
+| `projects.locations.schemaRegistries.contexts.compatibility.checkCompatibility` | L0 | — | `managedkafka.compatibility.checkCompatibility` | — | none | control |
+| `projects.locations.schemaRegistries.contexts.config.delete` | L0 | — | `managedkafka.config.delete` | — | none | control |
+| `projects.locations.schemaRegistries.contexts.config.get` | L0 | — | `managedkafka.config.get` | — | none | control |
+| `projects.locations.schemaRegistries.contexts.config.update` | L0 | — | `managedkafka.config.update` | — | none | control |
+| `projects.locations.schemaRegistries.contexts.get` | L0 | — | `managedkafka.contexts.get` | — | none | control |
+| `projects.locations.schemaRegistries.contexts.list` | L0 | — | `managedkafka.contexts.list` | — | none | control |
+| `projects.locations.schemaRegistries.contexts.mode.delete` | L0 | — | `managedkafka.mode.delete` | — | none | control |
+| `projects.locations.schemaRegistries.contexts.mode.get` | L0 | — | `managedkafka.mode.get` | — | none | control |
+| `projects.locations.schemaRegistries.contexts.mode.update` | L0 | — | `managedkafka.mode.update` | — | none | control |
+| `projects.locations.schemaRegistries.contexts.schemas.get` | L0 | — | `managedkafka.schemas.get` | — | none | control |
+| `projects.locations.schemaRegistries.contexts.schemas.getSchema` | L0 | — | `managedkafka.schemas.getSchema` | — | none | control |
+| `projects.locations.schemaRegistries.contexts.schemas.subjects.list` | L0 | — | `managedkafka.subjects.list` | — | none | control |
+| `projects.locations.schemaRegistries.contexts.schemas.types.list` | L0 | — | `managedkafka.types.list` | — | none | control |
+| `projects.locations.schemaRegistries.contexts.schemas.versions.list` | L0 | — | `managedkafka.versions.list` | — | none | control |
+| `projects.locations.schemaRegistries.contexts.subjects.delete` | L0 | — | `managedkafka.subjects.delete` | — | none | control |
+| `projects.locations.schemaRegistries.contexts.subjects.list` | L0 | — | `managedkafka.subjects.list` | — | none | control |
+| `projects.locations.schemaRegistries.contexts.subjects.lookupVersion` | L0 | — | `managedkafka.subjects.lookupVersion` | — | none | control |
+| `projects.locations.schemaRegistries.contexts.subjects.versions.create` | L0 | — | `managedkafka.versions.create` | — | none | control |
+| `projects.locations.schemaRegistries.contexts.subjects.versions.delete` | L0 | — | `managedkafka.versions.delete` | — | none | control |
+| `projects.locations.schemaRegistries.contexts.subjects.versions.get` | L0 | — | `managedkafka.versions.get` | — | none | control |
+| `projects.locations.schemaRegistries.contexts.subjects.versions.getSchema` | L0 | — | `managedkafka.versions.getSchema` | — | none | control |
+| `projects.locations.schemaRegistries.contexts.subjects.versions.list` | L0 | — | `managedkafka.versions.list` | — | none | control |
+| `projects.locations.schemaRegistries.contexts.subjects.versions.referencedby.list` | L0 | — | `managedkafka.referencedby.list` | — | none | control |
+| `projects.locations.schemaRegistries.create` | L0 | — | `managedkafka.schemaRegistries.create` | — | none | control |
+| `projects.locations.schemaRegistries.delete` | L0 | — | `managedkafka.schemaRegistries.delete` | — | none | control |
+| `projects.locations.schemaRegistries.get` | L0 | — | `managedkafka.schemaRegistries.get` | — | none | control |
+| `projects.locations.schemaRegistries.list` | L0 | — | `managedkafka.schemaRegistries.list` | — | none | control |
+| `projects.locations.schemaRegistries.mode.delete` | L0 | — | `managedkafka.mode.delete` | — | none | control |
+| `projects.locations.schemaRegistries.mode.get` | L0 | — | `managedkafka.mode.get` | — | none | control |
+| `projects.locations.schemaRegistries.mode.update` | L0 | — | `managedkafka.mode.update` | — | none | control |
+| `projects.locations.schemaRegistries.schemas.get` | L0 | — | `managedkafka.schemas.get` | — | none | control |
+| `projects.locations.schemaRegistries.schemas.getSchema` | L0 | — | `managedkafka.schemas.getSchema` | — | none | control |
+| `projects.locations.schemaRegistries.schemas.subjects.list` | L0 | — | `managedkafka.subjects.list` | — | none | control |
+| `projects.locations.schemaRegistries.schemas.types.list` | L0 | — | `managedkafka.types.list` | — | none | control |
+| `projects.locations.schemaRegistries.schemas.versions.list` | L0 | — | `managedkafka.versions.list` | — | none | control |
+| `projects.locations.schemaRegistries.subjects.delete` | L0 | — | `managedkafka.subjects.delete` | — | none | control |
+| `projects.locations.schemaRegistries.subjects.list` | L0 | — | `managedkafka.subjects.list` | — | none | control |
+| `projects.locations.schemaRegistries.subjects.lookupVersion` | L0 | — | `managedkafka.subjects.lookupVersion` | — | none | control |
+| `projects.locations.schemaRegistries.subjects.versions.create` | L0 | — | `managedkafka.versions.create` | — | none | control |
+| `projects.locations.schemaRegistries.subjects.versions.delete` | L0 | — | `managedkafka.versions.delete` | — | none | control |
+| `projects.locations.schemaRegistries.subjects.versions.get` | L0 | — | `managedkafka.versions.get` | — | none | control |
+| `projects.locations.schemaRegistries.subjects.versions.getSchema` | L0 | — | `managedkafka.versions.getSchema` | — | none | control |
+| `projects.locations.schemaRegistries.subjects.versions.list` | L0 | — | `managedkafka.versions.list` | — | none | control |
+| `projects.locations.schemaRegistries.subjects.versions.referencedby.list` | L0 | — | `managedkafka.referencedby.list` | — | none | control |
 
 ### gcp-metadata
 
@@ -11380,6 +13118,20 @@ Event Notifications — `mcle-svc-ibm-eventnotifications` — spec `specs/ibm/ap
 | `update_source` | L2 | ✔ | `event-notifications.sources.update` | custom | none | control |
 | `update_subscription` | L2 | ✔ | `event-notifications.subscriptions.update` | custom | none | control |
 
+### ibm-eventstreams
+
+Event Streams — `mcle-svc-ibm-eventstreams` — spec `specs/ibm/api/eventstreams.json` (openapi, MCLE-authored excerpt (IBM Event Streams admin REST API) @ 1), protocol `ibmRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `create_topic` | L1 | ✔ | `messagehub.topic.manage` | custom | none | control |
+| `delete_topic` | L1 | ✔ | `messagehub.topic.manage` | custom | none | control |
+| `delete_topic_records` | L0 | — | `messagehub.topic.manage` | — | none | control |
+| `get_topic` | L1 | ✔ | `messagehub.topic.read` | custom | none | control |
+| `list_topics` | L1 | ✔ | `messagehub.topic.read` | custom | none | control |
+| `produce_record` | L1 | ✔ | `messagehub.topic.write` | custom | none | data |
+| `update_topic` | L1 | ✔ | `messagehub.topic.manage` | custom | none | control |
+
 ### ibm-globalcatalog
 
 Global Catalog — `mcle-svc-ibm-globalcatalog` — spec `specs/ibm/api/globalcatalog.json` (openapi, MCLE-authored excerpt (IBM Cloud Global Catalog API v1) @ 1), protocol `ibmRest`
@@ -11972,6 +13724,66 @@ Auth Service (X.509 federation) — `mcle-svc-oci-auth` — spec `specs/oci/api/
 |---|---|---|---|---|---|---|
 | `FederateX509` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 
+### oci-certificates
+
+Certificates — `mcle-svc-oci-certificates` — spec `specs/oci/api/certificates.json` (openapi, MCLE-authored excerpt (OCI Certificates management and retrieval APIs 20210224) @ 20210224), protocol `ociRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CancelCertificateAuthorityDeletion` | L2 | ✔ | `CERTIFICATE_AUTHORITY_DELETE` | custom | none | control |
+| `CancelCertificateAuthorityVersionDeletion` | L2 | ✔ | `CERTIFICATE_AUTHORITY_VERSION_DELETE` | custom | none | control |
+| `CancelCertificateDeletion` | L2 | ✔ | `CERTIFICATE_DELETE` | custom | none | control |
+| `CancelCertificateVersionDeletion` | L2 | ✔ | `CERTIFICATE_VERSION_DELETE` | custom | none | control |
+| `ChangeCaBundleCompartment` | L2 | ✔ | `CABUNDLE_MOVE` | custom | none | control |
+| `ChangeCertificateAuthorityCompartment` | L2 | ✔ | `CERTIFICATE_AUTHORITY_MOVE` | custom | none | control |
+| `ChangeCertificateCompartment` | L2 | ✔ | `CERTIFICATE_MOVE` | custom | none | control |
+| `CreateCaBundle` | L2 | ✔ | `CABUNDLE_CREATE` | custom | none | control |
+| `CreateCertificate` | L2 | ✔ | `CERTIFICATE_CREATE` | custom | none | control |
+| `CreateCertificateAuthority` | L2 | ✔ | `CERTIFICATE_AUTHORITY_CREATE` | custom | none | control |
+| `DeleteCaBundle` | L2 | ✔ | `CABUNDLE_DELETE` | custom | none | control |
+| `GetCaBundle` | L2 | ✔ | `CABUNDLE_READ` | custom | none | control |
+| `GetCertificate` | L2 | ✔ | `CERTIFICATE_READ` | custom | none | control |
+| `GetCertificateAuthority` | L2 | ✔ | `CERTIFICATE_AUTHORITY_READ` | custom | none | control |
+| `GetCertificateAuthorityBundle` | L2 | ✔ | `CERTIFICATE_AUTHORITY_BUNDLE_READ` | custom | none | data |
+| `GetCertificateAuthorityVersion` | L2 | ✔ | `CERTIFICATE_AUTHORITY_VERSION_READ` | custom | none | control |
+| `GetCertificateBundle` | L2 | ✔ | `CERTIFICATE_BUNDLE_READ` | custom | none | data |
+| `GetCertificateVersion` | L2 | ✔ | `CERTIFICATE_VERSION_READ` | custom | none | control |
+| `ListCaBundles` | L2 | ✔ | `CABUNDLE_INSPECT` | custom | none | control |
+| `ListCertificateAuthorities` | L2 | ✔ | `CERTIFICATE_AUTHORITY_INSPECT` | custom | none | control |
+| `ListCertificateAuthorityBundleVersions` | L2 | ✔ | `CERTIFICATE_AUTHORITY_BUNDLE_INSPECT` | custom | none | data |
+| `ListCertificateAuthorityVersions` | L2 | ✔ | `CERTIFICATE_AUTHORITY_VERSION_INSPECT` | custom | none | control |
+| `ListCertificateBundleVersions` | L2 | ✔ | `CERTIFICATE_BUNDLE_INSPECT` | custom | none | data |
+| `ListCertificateVersions` | L2 | ✔ | `CERTIFICATE_VERSION_INSPECT` | custom | none | control |
+| `ListCertificates` | L2 | ✔ | `CERTIFICATE_INSPECT` | custom | none | control |
+| `RevokeCertificateAuthorityVersion` | L2 | ✔ | `CERTIFICATE_AUTHORITY_VERSION_REVOKE` | custom | none | control |
+| `RevokeCertificateVersion` | L2 | ✔ | `CERTIFICATE_VERSION_REVOKE` | custom | none | control |
+| `ScheduleCertificateAuthorityDeletion` | L2 | ✔ | `CERTIFICATE_AUTHORITY_DELETE` | custom | none | control |
+| `ScheduleCertificateAuthorityVersionDeletion` | L2 | ✔ | `CERTIFICATE_AUTHORITY_VERSION_DELETE` | custom | none | control |
+| `ScheduleCertificateDeletion` | L2 | ✔ | `CERTIFICATE_DELETE` | custom | none | control |
+| `ScheduleCertificateVersionDeletion` | L2 | ✔ | `CERTIFICATE_VERSION_DELETE` | custom | none | control |
+| `UpdateCaBundle` | L2 | ✔ | `CABUNDLE_UPDATE` | custom | none | control |
+| `UpdateCertificate` | L2 | ✔ | `CERTIFICATE_UPDATE` | custom | none | control |
+| `UpdateCertificateAuthority` | L2 | ✔ | `CERTIFICATE_AUTHORITY_UPDATE` | custom | none | control |
+
+### oci-connectorhub
+
+Connector Hub — `mcle-svc-oci-connectorhub` — spec `specs/oci/api/connectorhub.json` (openapi, MCLE-authored excerpt (OCI Connector Hub API 20200909) @ 20200909), protocol `ociRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `ActivateServiceConnector` | L2 | ✔ | `SERVICE_CONNECTOR_UPDATE` | custom | none | control |
+| `ChangeServiceConnectorCompartment` | L2 | ✔ | `SERVICE_CONNECTOR_MOVE` | custom | none | control |
+| `CreateServiceConnector` | L2 | ✔ | `SERVICE_CONNECTOR_CREATE` | custom | none | control |
+| `DeactivateServiceConnector` | L2 | ✔ | `SERVICE_CONNECTOR_UPDATE` | custom | none | control |
+| `DeleteServiceConnector` | L2 | ✔ | `SERVICE_CONNECTOR_DELETE` | custom | none | control |
+| `GetServiceConnector` | L2 | ✔ | `SERVICE_CONNECTOR_READ` | custom | none | control |
+| `GetWorkRequest` | L2 | ✔ | `SERVICE_CONNECTOR_INSPECT` | custom | none | control |
+| `ListServiceConnectors` | L2 | ✔ | `SERVICE_CONNECTOR_INSPECT` | custom | none | control |
+| `ListWorkRequestErrors` | L2 | ✔ | `SERVICE_CONNECTOR_INSPECT` | custom | none | control |
+| `ListWorkRequestLogs` | L2 | ✔ | `SERVICE_CONNECTOR_INSPECT` | custom | none | control |
+| `ListWorkRequests` | L2 | ✔ | `SERVICE_CONNECTOR_INSPECT` | custom | none | control |
+| `UpdateServiceConnector` | L2 | ✔ | `SERVICE_CONNECTOR_UPDATE` | custom | none | control |
+
 ### oci-containerengine
 
 Kubernetes Engine — `mcle-svc-oci-containerengine` — spec `specs/oci/api/containerengine.json` (openapi, MCLE-authored excerpt (OCI Container Engine for Kubernetes API 20180222) @ 20180222), protocol `ociRest`
@@ -12250,6 +14062,25 @@ Database — `mcle-svc-oci-database` — spec `specs/oci/api/database.json` (ope
 | `StopAutonomousDatabase` | L2 | ✔ | `AUTONOMOUS_DATABASE_UPDATE` | custom | none | control |
 | `UpdateAutonomousDatabase` | L2 | ✔ | `AUTONOMOUS_DATABASE_UPDATE` | custom | none | control |
 | `UpdateAutonomousDatabaseWallet` | L2 | ✔ | `AUTONOMOUS_DATABASE_UPDATE` | custom | none | control |
+
+### oci-dataflow
+
+Data Flow — `mcle-svc-oci-dataflow` — spec `specs/oci/api/dataflow.json` (openapi, MCLE-authored excerpt (OCI Data Flow API 20200129) @ 20200129), protocol `ociRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `ChangeApplicationCompartment` | L1 | ✔ | `DATAFLOW_APPLICATION_UPDATE` | custom | none | control |
+| `ChangeRunCompartment` | L1 | ✔ | `DATAFLOW_RUN_UPDATE` | custom | none | control |
+| `CreateApplication` | L1 | ✔ | `DATAFLOW_APPLICATION_CREATE` | custom | none | control |
+| `CreateRun` | L1 | ✔ | `DATAFLOW_RUN_CREATE` | custom | none | control |
+| `DeleteApplication` | L1 | ✔ | `DATAFLOW_APPLICATION_DELETE` | custom | none | control |
+| `DeleteRun` | L1 | ✔ | `DATAFLOW_RUN_DELETE` | custom | none | control |
+| `GetApplication` | L1 | ✔ | `DATAFLOW_APPLICATION_READ` | custom | none | control |
+| `GetRun` | L1 | ✔ | `DATAFLOW_RUN_READ` | custom | none | control |
+| `ListApplications` | L1 | ✔ | `DATAFLOW_APPLICATION_INSPECT` | custom | none | control |
+| `ListRuns` | L1 | ✔ | `DATAFLOW_RUN_INSPECT` | custom | none | control |
+| `UpdateApplication` | L1 | ✔ | `DATAFLOW_APPLICATION_UPDATE` | custom | none | control |
+| `UpdateRun` | L1 | ✔ | `DATAFLOW_RUN_UPDATE` | custom | none | control |
 
 ### oci-dns
 
@@ -12816,6 +14647,24 @@ Queue — `mcle-svc-oci-queue` — spec `specs/oci/api/queue.json` (openapi, MCL
 | `UpdateMessage` | L2 | ✔ | `QUEUE_CONSUME` | custom | none | data |
 | `UpdateMessages` | L2 | ✔ | `QUEUE_CONSUME` | custom | none | data |
 | `UpdateQueue` | L2 | ✔ | `QUEUE_UPDATE` | custom | none | control |
+
+### oci-redis
+
+Cache — `mcle-svc-oci-redis` — spec `specs/oci/api/redis.json` (openapi, MCLE-authored excerpt (OCI Cache API 20220315) @ 20220315), protocol `ociRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `ChangeRedisClusterCompartment` | L2 | ✔ | `REDIS_CLUSTER_USE` | custom | none | control |
+| `CreateRedisCluster` | L2 | ✔ | `REDIS_CLUSTER_MANAGE` | custom | none | control |
+| `DeleteRedisCluster` | L2 | ✔ | `REDIS_CLUSTER_MANAGE` | custom | none | control |
+| `GetRedisCluster` | L2 | ✔ | `REDIS_CLUSTER_READ` | custom | none | control |
+| `GetWorkRequest` | L2 | ✔ | `REDIS_WORK_REQUEST_READ` | custom | none | control |
+| `ListRedisClusterNodes` | L2 | ✔ | `REDIS_CLUSTER_READ` | custom | none | control |
+| `ListRedisClusters` | L2 | ✔ | `REDIS_CLUSTER_INSPECT` | custom | none | control |
+| `ListWorkRequestErrors` | L2 | ✔ | `REDIS_WORK_REQUEST_READ` | custom | none | control |
+| `ListWorkRequestLogs` | L2 | ✔ | `REDIS_WORK_REQUEST_READ` | custom | none | control |
+| `ListWorkRequests` | L2 | ✔ | `REDIS_WORK_REQUEST_INSPECT` | custom | none | control |
+| `UpdateRedisCluster` | L2 | ✔ | `REDIS_CLUSTER_USE` | custom | none | control |
 
 ### oci-secrets
 

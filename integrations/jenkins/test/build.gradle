@@ -1,0 +1,66 @@
+// Runs ../vars/withMcle.groovy with stand-ins for the pipeline steps it uses, so its shell
+// commands and order are checked without a Jenkins:
+//   MCLE_CI_BIN=/path/to/mcle gradle --offline -p integrations/jenkins/test check
+tasks.register('check') {
+    doLast {
+        def work = temporaryDir
+        def environment = [WORKSPACE: work.path, BUILD_NUMBER: '1']
+        def archived = []
+        def run = { String script ->
+            def builder = new ProcessBuilder('sh', '-c', script).directory(work).inheritIO()
+            builder.environment().putAll(environment.findAll { it.value })
+            builder.start().waitFor()
+        }
+        def steps = new Binding(
+            env: environment,
+            withEnv: { List variables, Closure body ->
+                def before = new LinkedHashMap(environment)
+                variables.each { environment[it.split('=', 2)[0]] = it.split('=', 2)[1] }
+                try {
+                    body()
+                } finally {
+                    environment.clear()
+                    environment.putAll(before)
+                }
+            },
+            sh: { command ->
+                if (command instanceof Map) {
+                    return run(command.script)
+                }
+                def status = run(command)
+                if (status != 0) {
+                    throw new GradleException("script returned exit code ${status}: ${command}")
+                }
+            },
+            readFile: { String path -> new File(path).text },
+            error: { String message -> throw new GradleException(message) },
+            archiveArtifacts: { Map what -> archived << what.artifacts })
+        def withMcle = new GroovyShell(steps).parse(file('../vars/withMcle.groovy'))
+        def script = file('../../mcle-ci.sh').toURI().toString()
+
+        def inside = false
+        withMcle.call(scriptUrl: script, strict: 'L1') {
+            assert environment.AWS_ENDPOINT_URL
+            assert run('curl -fsS "$MCLE_ENDPOINT/_mcle/ready" >/dev/null') == 0
+            environment.STARTED = environment.MCLE_CI_DIR
+            inside = true
+        }
+        assert inside && archived == ['mcle-report/*']
+        assert new File(work, 'mcle-report/report.xml').length() > 0
+
+        // A call MCLE does not emulate fails a strict build, and the instance still stops.
+        def failure = null
+        def pid = null
+        try {
+            withMcle.call(scriptUrl: script, strict: 'L1') {
+                pid = new File(environment.MCLE_CI_DIR, 'pid').text.trim()
+                run('curl -s -o /dev/null -H "X-Amz-Target: DynamoDB_20120810.NoSuchOp" -d "{}" "$MCLE_ENDPOINT/"')
+            }
+        } catch (GradleException e) {
+            failure = e.message
+        }
+        assert failure?.contains('exit code 10')
+        assert run("! kill -0 ${pid} 2>/dev/null") == 0
+        println 'withMcle: passed'
+    }
+}

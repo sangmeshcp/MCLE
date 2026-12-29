@@ -1,0 +1,7 @@
+{
+  "name": "mcle-nx-recipe",
+  "private": true,
+  "devDependencies": {
+    "nx": "^24.0.0"
+  }
+}

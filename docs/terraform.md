@@ -162,6 +162,48 @@ terraform {
 
 The same settings go in the `config` block of a `terraform_remote_state` data source.
 
+The `azurerm`, `gcs` and `oci` backends work the same way, and each refuses a second run
+while one holds the lock: `azurerm` leases the state blob, `gcs` creates a lock object with a
+generation precondition and `oci` creates one with `If-None-Match`. The storage must exist before
+`terraform init`, here too:
+
+```hcl
+terraform {
+  backend "azurerm" {
+    storage_account_name = "tfstateacct"   # account and container created beforehand
+    container_name       = "tfstate"
+    key                  = "app.tfstate"
+    access_key           = "bWNsZQ=="      # any base64 value
+  }
+}
+```
+
+```hcl
+terraform {
+  backend "gcs" {
+    bucket = "tf-state"
+    prefix = "app"
+  }
+}
+```
+
+```hcl
+terraform {
+  backend "oci" {
+    bucket    = "tf-state"
+    namespace = "<from `oci os ns get` against the emulator>"
+    key       = "app.tfstate"
+    region    = "us-ashburn-1"
+  }
+}
+```
+
+[`tests/terraform/backends.py`](https://github.com/sangmeshcp/MCLE/blob/main/tests/terraform/backends.py)
+checks all four with two concurrent applies. It passes credentials in the backend block
+(`access_token` for `gcs`, `auth = "APIKey"` with the key settings for `oci`, `access_key` for
+`azurerm`); Microsoft Entra ID authentication of the `azurerm` backend and the `oci` backend
+reading `OCI_CONFIG_FILE` are not tested.
+
 To run a configuration whose backend points at real cloud storage, add an override file in
 the CI job instead of editing the configuration. Terraform merges `*_override.tf` files over
 the rest, so this keeps state in a local file:
@@ -260,7 +302,9 @@ Provider-specific behavior is described in the decision records:
 Each tested resource type has a fixture at `tests/terraform/<cloud>/<type>.tf`. The fixture
 names the API operations it must exercise, and the runner fails it if any of them wasn't
 called. That check runs against the latest provider only. With `TF_PROVIDER_VERSION` set, an
-older provider may call different operations, so only `apply`, `plan` and `destroy` must pass:
+older provider may call different operations, so only `apply`, `plan` and `destroy` must pass.
+A fixture for a type that an older provider lacks says so (`# needs: hashicorp/aws >= 6.23.0`)
+and is then reported as N/A:
 
 ```sh
 cargo build -p mcle-cli

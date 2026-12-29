@@ -77,6 +77,11 @@ fn sign(claims: &serde_json::Value) -> String {
     signer().map(|k| k.sign(claims)).unwrap_or_default()
 }
 
+/// `false` only for a token that names this process's key and that it did not sign.
+pub fn accepts(token: &str) -> bool {
+    signer().is_none_or(|k| k.accepts(token))
+}
+
 /// The JWK set that verifies [`id_token`]s, served as `/oauth2/v3/certs`.
 pub fn jwks() -> serde_json::Value {
     signer().map_or_else(|| serde_json::json!({"keys": []}), |k| k.jwks())

@@ -111,7 +111,11 @@ fn files() -> Result<Vec<(std::path::PathBuf, String)>> {
             reg,
             "        p.evaluators.extend(mcle_cloud_{cc}::evaluators(host));"
         )?;
-        writeln!(reg, "        p.adapters.push(adapter);\n    }}")?;
+        writeln!(reg, "        p.adapters.push(adapter);")?;
+        writeln!(
+            reg,
+            "        p.layers.extend(mcle_cloud_{cc}::signature_layer(host));\n    }}"
+        )?;
     }
     writeln!(reg, "    p\n}}")?;
 

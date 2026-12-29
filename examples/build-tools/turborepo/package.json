@@ -1,0 +1,8 @@
+{
+  "name": "mcle-turborepo-recipe",
+  "private": true,
+  "packageManager": "npm@10.9.2",
+  "scripts": {
+    "test": "mcle run --port 0 --kafka-port 0 --strict=L1 -- ../check.sh"
+  }
+}

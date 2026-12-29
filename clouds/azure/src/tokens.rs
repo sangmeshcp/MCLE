@@ -75,6 +75,11 @@ pub fn jwks() -> Value {
     signer().map_or_else(|| json!({"keys": []}), |k| k.jwks())
 }
 
+/// `false` only for a token that names this process's key and that it did not sign.
+pub fn accepts(token: &str) -> bool {
+    signer().is_none_or(|k| k.accepts(token))
+}
+
 /// Claims of a token [`sign`] produced; expiry and audience are the caller's to check.
 pub fn verify(token: &str) -> Option<Value> {
     signer()?.verify(token)

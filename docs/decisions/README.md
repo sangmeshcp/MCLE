@@ -96,3 +96,4 @@ choice is not obvious from the code or DESIGN.md, or when a `[VERIFY]` item is c
 | [0089](0089-aws-catalogue.md) | X-Ray, IAM Identity Center, App Runner, Glue, Athena and Redshift |
 | [0090](0090-azure-google-catalogue.md) | Azure and Google Cloud services named in DESIGN §12.3 |
 | [0091](0091-oci-ibm-catalogue.md) | OCI and IBM services named in DESIGN §12.3; IBM Data Engine is withdrawn and not built |
+| [0092](0092-platform-items.md) | Platform items: state backends, faults, logs and node labels, signature checks, CI and build tools, Pulumi |

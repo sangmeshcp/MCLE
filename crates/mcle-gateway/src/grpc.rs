@@ -57,6 +57,7 @@ struct Reply {
     headers: HeaderMap,
     body: GrpcBody,
     request_id: Option<(&'static str, String)>,
+    reset: bool,
 }
 
 impl Reply {
@@ -79,6 +80,11 @@ impl Reply {
                 headers.insert(name, id);
             }
         }
+        if self.reset {
+            response
+                .extensions_mut()
+                .insert(crate::pipeline::ResetConnection);
+        }
         response
     }
 }
@@ -90,6 +96,7 @@ fn failed(api: Option<&Api>, status: &Status) -> Reply {
         None => mcle_grpc::status_response(status),
     };
     Reply {
+        reset: false,
         headers,
         body,
         request_id: None,
@@ -303,6 +310,7 @@ fn streaming(gw: &Arc<Gateway>, method: String, call: StreamCall, body: Incoming
         }
     });
     Reply {
+        reset: false,
         headers: HeaderMap::new(),
         body: GrpcBody::Stream(rx),
         request_id: Some(request_id),
@@ -421,6 +429,7 @@ async fn unary(
         }
         v => method.encode(v).map(|m| vec![m]),
     };
+    let reset = result.as_ref().is_err_and(crate::pipeline::is_reset);
     let response: Result<Vec<Vec<u8>>, Status> = match result {
         Ok(out) if out.status < 400 => match out.body {
             Body::Json(v) => encode_all(v),
@@ -442,6 +451,7 @@ async fn unary(
     };
     let mut reply = match response {
         Ok(messages) => Reply {
+            reset: false,
             headers: HeaderMap::new(),
             body: GrpcBody::messages(&messages),
             request_id: None,
@@ -449,6 +459,7 @@ async fn unary(
         Err(status) => failed(api, &status),
     };
     reply.request_id = Some((adapter.request_id_header(), ctx.request_id));
+    reply.reset = reset;
     reply
 }
 

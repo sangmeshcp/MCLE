@@ -82,6 +82,7 @@ nav:
       - Recording a real cloud: record-and-parity.md
       - Test libraries: test-libraries.md
       - Terraform: terraform.md
+      - Pulumi: pulumi.md
       - Reference apps: reference-apps.md
       - Coding agents: agents.md
       - Migrating from LocalStack: migrating-from-localstack.md

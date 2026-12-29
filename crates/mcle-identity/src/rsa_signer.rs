@@ -115,6 +115,11 @@ impl RsaSigner {
         serde_json::from_slice(&URL_SAFE_NO_PAD.decode(p).ok()?).ok()
     }
 
+    /// `false` only for a token that names this key and that it did not sign.
+    pub fn accepts(&self, token: &str) -> bool {
+        crate::verify::jwt_kid(token).as_deref() != Some(&self.kid) || self.verify(token).is_some()
+    }
+
     /// The public key as a JWK.
     pub fn jwk(&self) -> Value {
         json!({

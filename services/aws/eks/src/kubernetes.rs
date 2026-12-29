@@ -1,13 +1,15 @@
 //! Real clusters with `--kubernetes`: what DescribeCluster reports of them, and how the bearer
 //! tokens of `aws eks get-token` are judged.
 
-use crate::{account_region, parent, Eks, CLUSTER};
+use crate::{account_region, parent, Eks, CLUSTER, NODEGROUP};
 use base64::Engine as _;
-use mcle_engine_compute::cluster::{ClusterOwner, ClusterPhase, Gateway};
+use mcle_engine_compute::cluster::{ClusterOwner, ClusterPhase, Gateway, NodeLabels};
 use mcle_engine_compute::{Compute, ComputeEngine};
 use mcle_engine_crud::CrudEngine;
+use mcle_identity::verify;
 use mcle_sdk::{Host, RequestContext, SandboxId};
 use serde_json::{json, Value};
+use std::collections::BTreeMap;
 use std::sync::Arc;
 
 const PREFIX: &str = "aws|";
@@ -68,6 +70,7 @@ impl ClusterOwner for Owner {
             date.get(..8)?
         );
         let mut headers = vec![
+            (verify::REPLAY_HEADER, verify::replay_marker()),
             ("authorization", auth.as_str()),
             ("x-amz-date", date),
             ("x-mcle-sandbox", self.sandbox.0.as_str()),
@@ -100,7 +103,30 @@ fn start(host: &Host, sandbox: &SandboxId, parent: &str, name: &str) {
         name: name.into(),
     });
     let data = json!({"parent": parent, "name": name});
-    Compute::of(host).create_cluster(sandbox, &key(parent, name), data, owner);
+    let compute = Compute::of(host);
+    compute.create_cluster(sandbox, &key(parent, name), data, owner);
+    let labels = node_labels(host.clone(), sandbox.clone(), parent.into(), name.into());
+    compute.label_nodes(sandbox, &key(parent, name), labels);
+}
+
+/// MCLE's one node stands for every node group: it takes their labels, and the name of the
+/// first group.
+fn node_labels(host: Host, sb: SandboxId, parent: String, cluster: String) -> Arc<NodeLabels> {
+    Arc::new(move || {
+        let mut groups = CrudEngine::new(&host).list(&sb, NODEGROUP, &parent);
+        groups.retain(|g| g.parent == parent && g.body["clusterName"] == cluster.as_str());
+        groups.sort_by(|a, b| a.name.cmp(&b.name));
+        let mut labels = BTreeMap::new();
+        for g in &groups {
+            for (k, v) in g.body["labels"].as_object().into_iter().flatten() {
+                labels.insert(k.clone(), v.as_str().unwrap_or_default().to_string());
+            }
+        }
+        if let Some(first) = groups.first() {
+            labels.insert("eks.amazonaws.com/nodegroup".into(), first.name.clone());
+        }
+        labels
+    })
 }
 
 impl Eks {

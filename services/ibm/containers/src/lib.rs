@@ -11,7 +11,7 @@ mod pools;
 
 use mcle_cloud_ibm::records::{self, conflict, Kind, Records};
 use mcle_cloud_ibm::CLUSTER_KIND;
-use mcle_engine_compute::cluster::{ClusterOwner, ClusterPhase, Gateway};
+use mcle_engine_compute::cluster::{ClusterOwner, ClusterPhase, Gateway, NodeLabels};
 use mcle_engine_compute::{Compute, ComputeEngine};
 use mcle_sdk::error::ErrorKind;
 use mcle_sdk::{
@@ -85,7 +85,38 @@ fn start(host: &Host, sandbox: &SandboxId, id: &str) {
         sandbox: sandbox.clone(),
         id: id.into(),
     });
-    Compute::of(host).create_cluster(sandbox, &key(id), json!({"id": id}), owner);
+    let compute = Compute::of(host);
+    compute.create_cluster(sandbox, &key(id), json!({"id": id}), owner);
+    let labels = node_labels(host.clone(), sandbox.clone(), id.into());
+    compute.label_nodes(sandbox, &key(id), labels);
+}
+
+/// MCLE's one node stands for every worker pool: it takes their labels, and the name of the
+/// oldest pool.
+fn node_labels(host: Host, sb: SandboxId, cluster: String) -> Arc<NodeLabels> {
+    Arc::new(move || {
+        let store: Store<Value> = Store::new(host.state.clone(), records::NS);
+        let mut pools: Vec<Value> = store
+            .list(&sb, &format!("{}/", pools::POOL.key))
+            .into_iter()
+            .map(|(_, p)| p)
+            .filter(|p| p["clusterID"] == cluster.as_str())
+            .collect();
+        pools.sort_by(|a, b| a["createdDate"].as_str().cmp(&b["createdDate"].as_str()));
+        let mut labels = std::collections::BTreeMap::new();
+        for p in &pools {
+            for (k, v) in p["labels"].as_object().into_iter().flatten() {
+                labels.insert(k.clone(), v.as_str().unwrap_or_default().to_string());
+            }
+        }
+        if let Some(name) = pools.first().and_then(|p| p["poolName"].as_str()) {
+            labels.insert(
+                "ibm-cloud.kubernetes.io/worker-pool-name".into(),
+                name.into(),
+            );
+        }
+        labels
+    })
 }
 
 /// IBM's clients look for these words to tell a deleted resource from a failed call.

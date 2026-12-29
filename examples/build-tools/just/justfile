@@ -1,0 +1,5 @@
+mcle := env_var_or_default("MCLE", "mcle")
+
+# Free ports, so that parallel jobs do not collide.
+test:
+    {{mcle}} run --port 0 --kafka-port 0 --strict=L1 -- ../check.sh

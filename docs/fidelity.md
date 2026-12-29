@@ -15,11 +15,11 @@ There is no single score. It would need weights for operations and services, and
 
 | Cloud | Services | Modelled | Functional | | SDK-tested | L3 | Terraform types |
 |---|---|---|---|---|---|---|---|
-| AWS | 55 | 4408 | 1848 | 41% | 1848 | 0 | 191 |
-| Azure | 44 | 2265 | 1119 | 49% | 1119 | 0 | 66 |
-| Google Cloud | 43 | 3031 | 1283 | 42% | 1283 | 0 | 67 |
-| Oracle Cloud | 30 | 769 | 769 | 100% | 769 | 0 | 83 |
-| IBM Cloud | 30 | 784 | 770 | 98% | 770 | 0 | 81 |
+| AWS | 62 | 5124 | 1951 | 38% | 1951 | 0 | 203 |
+| Azure | 50 | 2638 | 1132 | 42% | 1132 | 0 | 70 |
+| Google Cloud | 48 | 3531 | 1356 | 38% | 1356 | 0 | 72 |
+| Oracle Cloud | 34 | 838 | 826 | 98% | 826 | 0 | 87 |
+| IBM Cloud | 31 | 791 | 770 | 97% | 770 | 0 | 82 |
 
 ## Speed and size
 
@@ -43,6 +43,8 @@ CI builds a release binary for every change and fails if one of these is missed,
 | AppConfig | 56 | 41 | 73% | 41 | 1 |
 | AppConfig Data | 2 | 2 | 100% | 2 | 0 |
 | Application Auto Scaling | 14 | 12 | 85% | 12 | 2 |
+| App Runner | 37 | 25 | 67% | 25 | 2 |
+| Athena | 76 | 0 | 0% | 0 | 1 |
 | Auto Scaling | 68 | 63 | 92% | 63 | 3 |
 | Bedrock | 133 | 4 | 3% | 4 | 1 |
 | Bedrock Runtime | 11 | 5 | 45% | 5 | 0 |
@@ -63,8 +65,10 @@ CI builds a release binary for every change and fails if one of these is missed,
 | EventBridge | 58 | 34 | 58% | 34 | 6 |
 | API Gateway invoke URLs | 14 | 14 | 100% | 14 | 0 |
 | Data Firehose | 12 | 10 | 83% | 10 | 1 |
+| Glue | 318 | 0 | 0% | 0 | 2 |
 | Application Load Balancer and Lambda function URL endpoints | 12 | 12 | 100% | 12 | 0 |
 | IAM | 211 | 144 | 68% | 144 | 24 |
+| IAM Identity Center identity store | 22 | 21 | 95% | 21 | 2 |
 | EC2 Instance Metadata Service (IMDSv2) | 8 | 8 | 100% | 8 | 0 |
 | Amazon MSK | 73 | 28 | 38% | 28 | 2 |
 | Kinesis Data Streams | 57 | 34 | 59% | 34 | 0 |
@@ -77,6 +81,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Organizations | 64 | 37 | 57% | 37 | 0 |
 | EventBridge Pipes | 10 | 10 | 100% | 10 | 1 |
 | RDS | 193 | 51 | 26% | 51 | 4 |
+| Redshift | 146 | 0 | 0% | 0 | 1 |
 | Route 53 | 83 | 31 | 37% | 31 | 3 |
 | S3 | 115 | 83 | 72% | 83 | 17 |
 | S3 Control | 97 | 3 | 3% | 3 | 0 |
@@ -88,9 +93,11 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Simple Notification Service | 42 | 23 | 54% | 23 | 3 |
 | Simple Queue Service | 23 | 23 | 100% | 23 | 5 |
 | Systems Manager (Parameter Store) | 154 | 13 | 8% | 13 | 1 |
+| IAM Identity Center | 79 | 36 | 45% | 36 | 2 |
 | Security Token Service | 15 | 5 | 33% | 5 | 0 |
 | Resource Groups Tagging API | 9 | 5 | 55% | 5 | 1 |
 | WAF | 64 | 33 | 51% | 33 | 5 |
+| X-Ray | 38 | 21 | 55% | 21 | 3 |
 
 ## Azure
 
@@ -101,6 +108,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | App Configuration stores (control plane) | 29 | 19 | 65% | 19 | 0 |
 | Application Insights components (control plane) | 21 | 14 | 66% | 14 | 2 |
 | Application Insights telemetry ingestion (data plane) | 2 | 1 | 50% | 1 | 0 |
+| Azure Application Gateway (control plane) | 29 | 13 | 44% | 13 | 1 |
 | Resource Manager (generic ARM) | 103 | 30 | 29% | 30 | 25 |
 | Authorization (RBAC role assignments and definitions) | 33 | 25 | 75% | 25 | 3 |
 | Blob storage (data plane) | 73 | 67 | 91% | 67 | 1 |
@@ -113,6 +121,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Azure Kubernetes Service clusters (control plane) | 69 | 19 | 27% | 19 | 1 |
 | Cosmos DB for NoSQL (data plane) | 17 | 17 | 100% | 17 | 0 |
 | Azure Cosmos DB accounts, SQL databases and containers (control plane) | 124 | 96 | 77% | 96 | 1 |
+| Azure Data Factory | 104 | 0 | 0% | 0 | 1 |
 | DNS zones and record sets | 14 | 13 | 92% | 13 | 2 |
 | Communication Services Email (data plane) | 2 | 2 | 100% | 2 | 0 |
 | Entra ID (tokens, discovery and sign-in) | 13 | 13 | 100% | 13 | 1 |
@@ -126,6 +135,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Azure Load Balancer (control plane) | 27 | 23 | 85% | 23 | 2 |
 | Log Analytics workspaces (control plane) | 84 | 35 | 41% | 35 | 2 |
 | Log Analytics query (data plane) | 7 | 3 | 42% | 3 | 0 |
+| Azure Logic Apps (workflows) | 106 | 0 | 0% | 0 | 1 |
 | Managed identity (IMDS and App Service) | 2 | 2 | 100% | 2 | 0 |
 | Azure Monitor Logs Ingestion (data plane) | 1 | 1 | 100% | 1 | 0 |
 | Managed identities (user-assigned identities, federated credentials) | 12 | 10 | 83% | 10 | 2 |
@@ -135,9 +145,12 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Private DNS zones, record sets and virtual network links | 17 | 17 | 100% | 17 | 2 |
 | Queue storage (data plane) | 16 | 16 | 100% | 16 | 0 |
 | Azure Cache for Redis (control plane) | 41 | 25 | 60% | 25 | 1 |
+| Azure AI Search (management) | 28 | 0 | 0% | 0 | 1 |
 | Service Bus (namespaces, queues, topics, subscriptions) | 70 | 44 | 62% | 44 | 4 |
+| Communication Services SMS (data plane) | 5 | 0 | 0% | 0 | 0 |
 | Azure SQL servers, databases and their policies | 49 | 32 | 65% | 32 | 2 |
 | Storage accounts and blob containers (control plane) | 116 | 49 | 42% | 49 | 5 |
+| Azure Synapse Analytics | 101 | 0 | 0% | 0 | 1 |
 | Table storage (data plane) | 14 | 14 | 100% | 14 | 0 |
 | Azure App Service web and function apps (control plane) | 459 | 87 | 18% | 87 | 2 |
 
@@ -146,11 +159,13 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Service | Modelled | Functional | | SDK-tested | Terraform types |
 |---|---|---|---|---|---|
 | Vertex AI (publisher models) | 4 | 4 | 100% | 4 | 0 |
+| AlloyDB for PostgreSQL | 40 | 21 | 52% | 21 | 1 |
 | API Gateway | 44 | 38 | 86% | 38 | 0 |
 | API Keys | 9 | 7 | 77% | 7 | 0 |
 | Artifact Registry | 76 | 29 | 38% | 29 | 1 |
 | BigQuery | 50 | 32 | 64% | 32 | 3 |
 | Bigtable | 90 | 51 | 56% | 51 | 2 |
+| Certificate Manager | 36 | 34 | 94% | 34 | 1 |
 | Cloud Functions | 36 | 25 | 69% | 25 | 1 |
 | Cloud KMS | 87 | 35 | 40% | 35 | 3 |
 | Resource Manager | 78 | 44 | 56% | 44 | 6 |
@@ -160,7 +175,9 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Cloud Trace API v1 | 3 | 3 | 100% | 3 | 0 |
 | Compute Engine | 1025 | 232 | 22% | 232 | 17 |
 | Google Kubernetes Engine | 71 | 16 | 22% | 16 | 2 |
+| Dataflow | 57 | 0 | 0% | 0 | 1 |
 | Datastore (Firestore in Datastore mode) | 18 | 8 | 44% | 8 | 0 |
+| Vertex AI Search | 278 | 0 | 0% | 0 | 1 |
 | Cloud DNS | 51 | 14 | 27% | 14 | 2 |
 | Eventarc | 66 | 57 | 86% | 57 | 1 |
 | Firestore (Native mode) | 60 | 34 | 56% | 34 | 1 |
@@ -169,6 +186,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | IAM v2 (deny policies) | 6 | 6 | 100% | 6 | 1 |
 | Identity Platform (Firebase Authentication) | 45 | 18 | 40% | 18 | 0 |
 | Cloud Logging | 254 | 184 | 72% | 184 | 2 |
+| Managed Service for Apache Kafka | 89 | 18 | 20% | 18 | 1 |
 | Compute Engine metadata server | 12 | 12 | 100% | 12 | 0 |
 | Cloud Monitoring | 56 | 42 | 75% | 42 | 3 |
 | Cloud Monitoring dashboards (v1) | 18 | 5 | 27% | 5 | 1 |
@@ -196,10 +214,13 @@ CI builds a release binary for every change and fails if one of these is missed,
 | API Gateway | 28 | 28 | 100% | 28 | 4 |
 | Artifacts and Container Registry | 9 | 9 | 100% | 9 | 1 |
 | Auth Service (X.509 federation) | 1 | 1 | 100% | 1 | 0 |
+| Certificates | 34 | 34 | 100% | 34 | 1 |
+| Connector Hub | 12 | 12 | 100% | 12 | 1 |
 | Kubernetes Engine | 30 | 30 | 100% | 30 | 4 |
 | Container Instances | 16 | 16 | 100% | 16 | 0 |
 | Core Services (Networking, Compute, Block Volume) | 187 | 187 | 100% | 187 | 41 |
 | Database | 18 | 18 | 100% | 18 | 2 |
+| Data Flow | 12 | 0 | 0% | 0 | 1 |
 | DNS | 48 | 48 | 100% | 48 | 6 |
 | Email Delivery | 21 | 21 | 100% | 21 | 3 |
 | Events | 6 | 6 | 100% | 6 | 1 |
@@ -219,6 +240,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Notifications | 16 | 16 | 100% | 16 | 4 |
 | Search with OpenSearch | 7 | 7 | 100% | 7 | 0 |
 | Queue | 24 | 24 | 100% | 24 | 1 |
+| Cache | 11 | 11 | 100% | 11 | 1 |
 | Vault Secret Retrieval | 3 | 3 | 100% | 3 | 0 |
 | Streaming | 28 | 28 | 100% | 28 | 3 |
 | Vault Secrets | 13 | 13 | 100% | 13 | 1 |
@@ -236,11 +258,12 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Cloud Databases | 27 | 25 | 92% | 25 | 1 |
 | Code Engine | 71 | 71 | 100% | 71 | 6 |
 | Container Registry | 21 | 21 | 100% | 21 | 2 |
-| Kubernetes Service | 22 | 19 | 86% | 19 | 2 |
+| Kubernetes Service | 22 | 19 | 86% | 19 | 3 |
 | Cloud Object Storage | 30 | 30 | 100% | 30 | 2 |
 | Cloud Object Storage Resource Configuration | 2 | 2 | 100% | 2 | 2 |
 | DNS Services | 46 | 46 | 100% | 46 | 5 |
 | Event Notifications | 41 | 41 | 100% | 41 | 3 |
+| Event Streams | 7 | 0 | 0% | 0 | 0 |
 | Global Catalog | 3 | 3 | 100% | 3 | 17 |
 | Global Search and Tagging | 7 | 7 | 100% | 7 | 37 |
 | IAM Access Groups | 14 | 14 | 100% | 14 | 3 |

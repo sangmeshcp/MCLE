@@ -1,0 +1,9 @@
+plugins {
+    id 'io.github.sangmeshcp.mcle'
+}
+
+// MCLE_BIN=/path/to/mcle gradle --offline -p integrations/gradle/sample check
+def smoke = tasks.register('check', Exec) {
+    commandLine 'sh', '-c', 'test -n "$AWS_ENDPOINT_URL" && curl -fsS --noproxy "*" "$AWS_ENDPOINT_URL/_mcle/ready" >/dev/null && echo "mcle-gradle: passed"'
+}
+smoke.configure { mcle.use(it) }

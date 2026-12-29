@@ -1,6 +1,7 @@
 #![forbid(unsafe_code)]
 
 pub mod abac;
+pub mod account_keys;
 pub mod apps;
 mod builtin_roles;
 pub mod dns;
@@ -14,6 +15,7 @@ pub mod shaper;
 pub mod storage_keys;
 pub mod storage_props;
 pub mod tokens;
+pub mod verify;
 
 use bytes::Bytes;
 use mcle_identity::{bearer, jwt_claims};
@@ -195,6 +197,8 @@ pub fn evaluators(host: &Host) -> Vec<Arc<dyn mcle_sdk::AuthzEvaluator>> {
     vec![Arc::new(rbac::AzureEvaluator::new(host))]
 }
 
+pub use verify::signature_layer;
+
 pub fn adapter(host: &Host) -> Arc<dyn CloudAdapter> {
     Arc::new(AzureAdapter { host: host.clone() })
 }
@@ -333,6 +337,11 @@ fn basic_user(authorization: &str) -> Option<String> {
 impl CloudAdapter for AzureAdapter {
     fn cloud(&self) -> CloudId {
         CloudId::AZURE
+    }
+
+    fn normalize_head(&self, mut head: RequestHead) -> RequestHead {
+        mcle_identity::verify::keep_target(&mut head.headers, &head.path, &head.query);
+        head
     }
 
     fn detection_rules(&self) -> &'static [DetectionRule] {

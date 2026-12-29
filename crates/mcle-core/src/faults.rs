@@ -34,12 +34,51 @@ pub struct FaultRule {
     pub latency_ms: u64,
     #[serde(default)]
     pub times: Option<u32>,
+    /// The long-running operation the call starts ends `Failed` with this error.
+    #[serde(default)]
+    pub lro_error: Option<FaultError>,
+    /// Close the connection without answering.
+    #[serde(default)]
+    pub reset: bool,
+    #[serde(default)]
+    pub truncate_page: Option<TruncatePage>,
+    /// The Kafka broker drops the connection; such a rule matches Kafka requests only.
+    #[serde(default)]
+    pub broker_down: bool,
+    /// Function invocations fail this way; such a rule matches the function runtime only.
+    #[serde(default)]
+    pub function: Option<FunctionFault>,
+}
+
+/// Lowers the page size a list request asks for, so the service returns a short page and its
+/// own continuation token.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct TruncatePage {
+    /// The request's page-size parameter, e.g. `MaxResults`, `max-keys` or `pageSize`.
+    pub param: String,
+    #[serde(default = "one")]
+    pub size: u32,
+}
+
+fn one() -> u32 {
+    1
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum FunctionFault {
+    Timeout,
+    Throttle,
 }
 
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct FaultAction {
     pub error: Option<CloudError>,
     pub latency_ms: u64,
+    pub lro_error: Option<CloudError>,
+    pub reset: bool,
+    pub truncate_page: Option<TruncatePage>,
+    pub function: Option<FunctionFault>,
     pub label: String,
 }
 
@@ -75,10 +114,26 @@ impl FaultSet {
     pub fn list(&self) -> Vec<FaultRule> {
         self.rules.read().map(|g| g.clone()).unwrap_or_default()
     }
+    /// The first rule for a request through the gateway.
     pub fn check(&self, k: FaultKey<'_>) -> Option<FaultAction> {
+        self.first(k, |r| !r.broker_down && r.function.is_none())
+    }
+
+    /// The first `broker_down` rule.
+    pub fn check_broker(&self, k: FaultKey<'_>) -> Option<FaultAction> {
+        self.first(k, |r| r.broker_down)
+    }
+
+    /// The first `function` rule.
+    pub fn check_function(&self, k: FaultKey<'_>) -> Option<FaultAction> {
+        self.first(k, |r| r.function.is_some())
+    }
+
+    fn first(&self, k: FaultKey<'_>, kind: fn(&FaultRule) -> bool) -> Option<FaultAction> {
         let mut g = self.rules.write().ok()?;
         let idx = g.iter().position(|r| {
-            r.times != Some(0)
+            kind(r)
+                && r.times != Some(0)
                 && m(&r.cloud, k.cloud)
                 && m(&r.service, k.service)
                 && m(&r.op, k.op)
@@ -90,25 +145,12 @@ impl FaultSet {
             *t -= 1;
         }
         Some(FaultAction {
-            error: r.error.as_ref().map(|e| {
-                let kind = match e.status {
-                    429 => mcle_sdk::error::ErrorKind::Throttled,
-                    403 => mcle_sdk::error::ErrorKind::AccessDenied,
-                    404 => mcle_sdk::error::ErrorKind::NotFound,
-                    400 => mcle_sdk::error::ErrorKind::InvalidArgument,
-                    409 => mcle_sdk::error::ErrorKind::Conflict,
-                    _ => mcle_sdk::error::ErrorKind::Internal,
-                };
-                let msg = if e.message.is_empty() {
-                    format!("MCLE injected fault: {}", e.code)
-                } else {
-                    e.message.clone()
-                };
-                CloudError::new(kind, msg)
-                    .with_code(e.code.clone())
-                    .with_status(e.status)
-            }),
+            error: r.error.as_ref().map(cloud_error),
             latency_ms: r.latency_ms,
+            lro_error: r.lro_error.as_ref().map(cloud_error),
+            reset: r.reset,
+            truncate_page: r.truncate_page.clone(),
+            function: r.function,
             label: format!(
                 "{}/{}/{}",
                 r.cloud.as_deref().unwrap_or("*"),
@@ -117,6 +159,25 @@ impl FaultSet {
             ),
         })
     }
+}
+
+fn cloud_error(e: &FaultError) -> CloudError {
+    let kind = match e.status {
+        429 => mcle_sdk::error::ErrorKind::Throttled,
+        403 => mcle_sdk::error::ErrorKind::AccessDenied,
+        404 => mcle_sdk::error::ErrorKind::NotFound,
+        400 => mcle_sdk::error::ErrorKind::InvalidArgument,
+        409 => mcle_sdk::error::ErrorKind::Conflict,
+        _ => mcle_sdk::error::ErrorKind::Internal,
+    };
+    let msg = if e.message.is_empty() {
+        format!("MCLE injected fault: {}", e.code)
+    } else {
+        e.message.clone()
+    };
+    CloudError::new(kind, msg)
+        .with_code(e.code.clone())
+        .with_status(e.status)
 }
 
 #[cfg(test)]
@@ -150,5 +211,33 @@ mod tests {
         assert!(f.check(k).is_none());
         let k2 = FaultKey { op: "PutX", ..k };
         assert!(f.check(k2).is_none());
+    }
+
+    #[test]
+    fn broker_and_function_rules_leave_requests_alone() {
+        let f = FaultSet::default();
+        f.set(vec![
+            FaultRule {
+                broker_down: true,
+                ..Default::default()
+            },
+            FaultRule {
+                function: Some(FunctionFault::Timeout),
+                ..Default::default()
+            },
+        ]);
+        let k = FaultKey {
+            cloud: "aws",
+            service: "s",
+            op: "Get",
+            resource: "",
+            principal: "",
+        };
+        assert!(f.check(k).is_none());
+        assert!(f.check_broker(k).is_some());
+        assert_eq!(
+            f.check_function(k).and_then(|a| a.function),
+            Some(FunctionFault::Timeout)
+        );
     }
 }

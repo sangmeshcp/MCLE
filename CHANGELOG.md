@@ -24,6 +24,19 @@ On the `main` branch and in no release yet: 0.2.0 has none of what is listed her
 - IBM Cloud: the Event Streams admin REST API and REST producer; Db2 instances and OpenShift clusters
   as records.
 
+### Testing and tools
+
+- Fault injection for failed long-running operations (Azure), short pages, connection resets,
+  unavailable Kafka brokers, and function timeouts and throttling
+  ([testing](docs/testing.md#fault-injection)).
+- `MCLE_VERIFY_SIGNATURES=1` refuses requests signed wrongly with a key MCLE knows. Unknown keys are
+  still accepted, and expiry is not checked ([identity](docs/identity.md#signature-verification)).
+- `mcle logs fn <name>` prints what a function wrote. `mcle run`, `start` and `tf` take `--functions`.
+- With `--kubernetes`, cluster nodes carry the labels of their node pools.
+- A Jenkins shared library and a Tekton task (neither has run on a real server yet), a Gradle plugin,
+  recipes for Make, Just, Turborepo, Nx, Pants and Buck2, and a Pulumi example.
+- Terraform state locking is tested on the `s3`, `azurerm`, `gcs` and `oci` backends.
+
 ### AWS: SAM, databases, networking and sign-in
 
 - CloudFormation deploys SAM templates (`AWS::Serverless-2016-10-31`), Lambda layers included. The

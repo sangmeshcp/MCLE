@@ -18,10 +18,11 @@ mod tf_check;
 use anyhow::{anyhow, Context, Result};
 use clap::{Args, Parser, Subcommand};
 use mcle_core::coverage::{render, violations, Strict};
+use mcle_core::faults::{FaultKey, FunctionFault};
 use mcle_core::CoreOptions;
 use mcle_engine_dbserver::DbServers;
 use mcle_gateway::{Gateway, GatewayConfig, RunningGateway, TlsSettings};
-use mcle_runtime::Functions;
+use mcle_runtime::{Functions, InvokeFault};
 use mcle_sdk::host::HostConfig;
 use mcle_sdk::{IamMode, SandboxId, WireServer};
 use serde_json::{json, Value};
@@ -48,6 +49,12 @@ struct Cli {
 }
 
 #[derive(Subcommand)]
+enum LogsCmd {
+    /// What a function wrote in its recent calls.
+    Fn(inspect::FnLogs),
+}
+
+#[derive(Subcommand)]
 enum Cmd {
     /// Run the emulator, in the foreground or with `-d` in the background.
     Start {
@@ -68,8 +75,11 @@ enum Cmd {
         #[arg(long)]
         json: bool,
     },
-    /// Print the log of a background instance.
+    /// Print the log of a background instance, or of a function.
+    #[command(args_conflicts_with_subcommands = true)]
     Logs {
+        #[command(subcommand)]
+        of: Option<LogsCmd>,
         #[arg(long, default_value = daemon::DEFAULT_NAME)]
         name: String,
         /// Keep printing until the instance exits.
@@ -283,6 +293,9 @@ struct ServerArgs {
     clock: String,
     #[arg(long, env = "MCLE_LRO_DELAY_MS", default_value = "0")]
     lro_delay_ms: u64,
+    /// How functions run: auto | container | process | mock (default: MCLE_FUNCTIONS, else auto).
+    #[arg(long, value_name = "MODE", value_parser = ["auto", "container", "process", "mock"])]
+    functions: Option<String>,
     /// Snapshot file to load at startup.
     #[arg(long, env = "MCLE_STATE_IMPORT")]
     state_import: Option<PathBuf>,
@@ -398,8 +411,26 @@ fn serve_wire(
     }
 }
 
+/// Fault rules with `broker_down`, for the Kafka listener.
+fn broker_outage(gw: &Arc<Gateway>) -> mcle_wire_kafka::Outage {
+    let gw = Arc::downgrade(gw);
+    Arc::new(move |api: &str, user: &str| {
+        let key = FaultKey {
+            cloud: "kafka",
+            service: "kafka",
+            op: api,
+            resource: "",
+            principal: user,
+        };
+        gw.upgrade()
+            .is_some_and(|gw| gw.faults().check_broker(key).is_some())
+    })
+}
+
 fn start_kafka(a: &ServerArgs, gw: &Arc<Gateway>, default_port: u16) -> Result<(), Failure> {
-    let mut server = mcle_wire_kafka::KafkaServer::new(gw.host()).with_resolver(resolver(gw));
+    let mut server = mcle_wire_kafka::KafkaServer::new(gw.host())
+        .with_resolver(resolver(gw))
+        .with_outage(broker_outage(gw));
     if let Some(t) = gw.tls_acceptor() {
         server = server.with_tls(t);
     }
@@ -488,6 +519,7 @@ async fn start_server(a: &ServerArgs, default_port: u16) -> Result<RunningGatewa
     );
     let functions = Functions::from_env(|k| match k {
         "MCLE_SIDECARS" => a.sidecars.clone(),
+        "MCLE_FUNCTIONS" if a.functions.is_some() => a.functions.clone(),
         "MCLE_KUBERNETES" => a.kubernetes.then(|| "1".to_string()),
         _ => std::env::var(k).ok(),
     })
@@ -569,6 +601,23 @@ async fn start_server(a: &ServerArgs, default_port: u16) -> Result<RunningGatewa
         .await
         .map_err(|e| Failure::Bind(format!("cannot bind {}:{port}: {e}", a.bind)))?;
     Functions::of(gw.host()).serving(running.addr, &gw.host().config().public_base_url);
+    // `function` fault rules act in the runtime, so triggered invocations fail too.
+    let faulted = Arc::downgrade(&gw);
+    Functions::of(gw.host()).set_fault_hook(Box::new(move |inv| {
+        let key = FaultKey {
+            cloud: "",
+            service: "",
+            op: "Invoke",
+            resource: &inv.arn,
+            principal: "",
+        };
+        let rule = faulted.upgrade()?.faults().check_function(key)?;
+        let fault = match rule.function? {
+            FunctionFault::Timeout => InvokeFault::Timeout,
+            FunctionFault::Throttle => InvokeFault::Throttle,
+        };
+        Some((fault, std::time::Duration::from_millis(rule.latency_ms)))
+    }));
     if !a.no_kafka {
         start_kafka(a, &gw, default_port)?;
     }
@@ -1118,7 +1167,15 @@ async fn main() -> ExitCode {
         }
         Cmd::Stop { name } => daemon::stop(&name),
         Cmd::Status { name, json } => daemon::status(&name, json).await,
-        Cmd::Logs { name, follow } => daemon::logs(&name, follow),
+        Cmd::Logs {
+            of: Some(LogsCmd::Fn(args)),
+            ..
+        } => inspect::fn_logs(args).await,
+        Cmd::Logs {
+            of: None,
+            name,
+            follow,
+        } => daemon::logs(&name, follow),
         Cmd::Exec { target, command } => daemon::exec(&target, &command).await,
         Cmd::Services { filter, json } => services::run(filter.as_deref(), json),
         Cmd::Doctor => doctor::run().await,

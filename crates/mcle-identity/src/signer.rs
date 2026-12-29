@@ -3,7 +3,10 @@
 use base64::engine::general_purpose::URL_SAFE_NO_PAD;
 use base64::Engine as _;
 use ring::rand::SystemRandom;
-use ring::signature::{EcdsaKeyPair, KeyPair, ECDSA_P256_SHA256_FIXED_SIGNING};
+use ring::signature::{
+    EcdsaKeyPair, KeyPair, UnparsedPublicKey, ECDSA_P256_SHA256_FIXED,
+    ECDSA_P256_SHA256_FIXED_SIGNING,
+};
 use serde_json::{json, Value};
 
 pub struct JwtSigner {
@@ -41,6 +44,21 @@ impl JwtSigner {
         format!("{input}.{sig}")
     }
 
+    /// `false` only for a token that names this key and that it did not sign.
+    pub fn accepts(&self, token: &str) -> bool {
+        if crate::verify::jwt_kid(token).as_deref() != Some(&self.kid) {
+            return true;
+        }
+        let Some((input, sig)) = token.rsplit_once('.') else {
+            return false;
+        };
+        URL_SAFE_NO_PAD.decode(sig).is_ok_and(|sig| {
+            UnparsedPublicKey::new(&ECDSA_P256_SHA256_FIXED, self.key.public_key().as_ref())
+                .verify(input.as_bytes(), &sig)
+                .is_ok()
+        })
+    }
+
     /// The public key as a JWK (`kty: EC`, `crv: P-256`).
     pub fn jwk(&self) -> Value {
         let point = self.key.public_key().as_ref();
@@ -60,7 +78,6 @@ impl JwtSigner {
 mod tests {
     #![allow(clippy::unwrap_used)]
     use super::*;
-    use ring::signature::{UnparsedPublicKey, ECDSA_P256_SHA256_FIXED};
 
     #[test]
     fn signs_verifiable_es256() {
@@ -76,5 +93,8 @@ mod tests {
         UnparsedPublicKey::new(&ECDSA_P256_SHA256_FIXED, point)
             .verify(input.as_bytes(), &URL_SAFE_NO_PAD.decode(sig).unwrap())
             .unwrap();
+        assert!(s.accepts(&tok));
+        assert!(!s.accepts(&format!("{input}.{}", URL_SAFE_NO_PAD.encode([0u8; 64]))));
+        assert!(JwtSigner::generate("k2").unwrap().accepts(&tok));
     }
 }

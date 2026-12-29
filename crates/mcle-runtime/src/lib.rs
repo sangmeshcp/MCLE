@@ -244,6 +244,16 @@ impl Outcome {
 /// the reference is whatever the kind names functions by (an ARN, a URL ID).
 pub type TargetResolver = dyn Fn(&RequestContext, &str, Bytes) -> Option<Invocation> + Send + Sync;
 
+/// How an injected fault ends an invocation, which then never runs.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum InvokeFault {
+    Timeout,
+    Throttle,
+}
+
+/// Asked before each invocation; the fault and the delay before it takes effect.
+pub type FaultHook = dyn Fn(&Invocation) -> Option<(InvokeFault, Duration)> + Send + Sync;
+
 /// The function host every compute facade of one instance invokes through.
 pub struct Functions {
     pub mode: FunctionsMode,
@@ -252,6 +262,7 @@ pub struct Functions {
     containers: Option<Containers>,
     targets: RwLock<HashMap<String, Arc<TargetResolver>>>,
     history: inspect::History,
+    faults: std::sync::OnceLock<Box<FaultHook>>,
 }
 
 fn mode_of(setting: Option<String>) -> FunctionsMode {
@@ -305,6 +316,7 @@ impl Functions {
             containers: None,
             targets: RwLock::default(),
             history: Default::default(),
+            faults: Default::default(),
         }
     }
 
@@ -375,7 +387,25 @@ impl Functions {
         }
     }
 
+    /// Sets who decides injected faults. Only the first call takes effect.
+    pub fn set_fault_hook(&self, hook: Box<FaultHook>) {
+        let _ = self.faults.set(hook);
+    }
+
     pub async fn invoke(&self, inv: &Invocation) -> Outcome {
+        if let Some((fault, delay)) = self.faults.get().and_then(|h| h(inv)) {
+            let start = Instant::now();
+            tokio::time::sleep(delay).await;
+            let error = match fault {
+                InvokeFault::Timeout => {
+                    let secs = inv.timeout.as_secs_f64();
+                    let msg = format!("Task timed out after {secs:.2} seconds");
+                    FnError::new("Sandbox.Timedout", msg)
+                }
+                InvokeFault::Throttle => FnError::new("TooManyRequestsException", "Rate Exceeded."),
+            };
+            return Outcome::failed(inv.request_id.clone(), error, String::new(), start);
+        }
         if self.mode == FunctionsMode::Mock {
             let spec = FunctionSpec {
                 name: inv.function.clone(),

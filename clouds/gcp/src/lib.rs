@@ -14,6 +14,7 @@ pub mod uploads;
 pub mod xml;
 
 pub mod flows;
+pub mod verify;
 
 use bytes::Bytes;
 use mcle_identity::{bearer, jwt_claims};
@@ -58,6 +59,8 @@ const MAX_INFLATED: usize = 64 << 20;
 pub fn evaluators(host: &Host) -> Vec<Arc<dyn mcle_sdk::AuthzEvaluator>> {
     vec![Arc::new(iam::GcpEvaluator::new(host))]
 }
+
+pub use verify::signature_layer;
 
 pub fn adapter(host: &Host) -> Arc<dyn CloudAdapter> {
     Arc::new(GcpAdapter { host: host.clone() })

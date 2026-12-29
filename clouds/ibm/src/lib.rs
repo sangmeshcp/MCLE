@@ -24,6 +24,7 @@ pub mod records;
 mod target;
 pub use target::CLUSTER_KIND;
 pub mod tokens;
+pub mod verify;
 pub mod xml;
 
 pub const DEFAULT_ACCOUNT: &str = "6d636c65000000000000000000000000";
@@ -38,6 +39,8 @@ pub struct IbmAdapter {
 pub fn evaluators(host: &Host) -> Vec<Arc<dyn mcle_sdk::AuthzEvaluator>> {
     vec![Arc::new(access::IbmEvaluator::new(host))]
 }
+
+pub use verify::signature_layer;
 
 pub fn adapter(host: &Host) -> Arc<dyn CloudAdapter> {
     Arc::new(IbmAdapter { host: host.clone() })

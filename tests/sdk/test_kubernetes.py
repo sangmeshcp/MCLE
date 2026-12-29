@@ -1,4 +1,4 @@
-# verifies(L2): aws/eks: CreateCluster, DescribeCluster, DeleteCluster
+# verifies(L2): aws/eks: CreateCluster, DescribeCluster, DeleteCluster, CreateNodegroup, DeleteNodegroup
 # verifies(L2): azure/containerservice: ManagedClusters_CreateOrUpdate, ManagedClusters_ListClusterAdminCredentials
 # verifies(L2): gcp/container: projects.locations.clusters.create, projects.locations.clusters.get, projects.locations.operations.get
 # verifies(L2): oci/containerengine: CreateCluster, GetCluster, CreateKubeconfig, GetWorkRequest
@@ -119,6 +119,22 @@ def test_eks_cluster_runs_until_deleted(mcle):
     waiter.wait(name=name, WaiterConfig={"Delay": 1, "MaxAttempts": 5})
     eks_client(mcle.url).delete_cluster(name=name)
     until(lambda: mcle.removed(), "the container to go")
+
+
+def test_node_group_names_and_labels_reach_the_node(mcle):
+    eks_create(mcle.url, "labelled")
+    eks_active(mcle.url, "labelled")
+    eks = eks_client(mcle.url)
+    eks.create_nodegroup(clusterName="labelled", nodegroupName="workers", subnets=["subnet-1"],
+                         nodeRole="arn:aws:iam::000000000000:role/node", labels={"team": "blue", "bad key": "x"})
+
+    def labelled(*want):
+        lines = [line for line in mcle.commands("exec ") if "kubectl label node --all --overwrite" in line]
+        return lines and lines[-1].split("--overwrite ")[1].split() == list(want) and lines
+
+    until(lambda: labelled("eks.amazonaws.com/nodegroup=workers", "team=blue"), "the node group's labels")
+    eks.delete_nodegroup(clusterName="labelled", nodegroupName="workers")
+    until(lambda: labelled("eks.amazonaws.com/nodegroup-", "team-"), "the labels' removal")
 
 
 def test_eks_tokens(mcle):

@@ -13,6 +13,9 @@ proxy that tunnels every host to it (HTTPS_PROXY for apply/plan/destroy; init do
 Each fixture `tests/terraform/<cloud>/<resource>.tf` runs in its own sandbox; the first fixture for
 each set of providers runs alone so the plugin cache is filled before the others run at once. Its
 `# verifies(L1): <cloud>/<service>: Op, …` markers must name operations the run actually called.
+A fixture for a resource type that older providers lack says so with
+`# needs: hashicorp/aws >= 6.23.0`; with TF_PROVIDER_VERSION set and an older provider installed,
+it is reported as N/A after init. Without TF_PROVIDER_VERSION the marker is ignored.
 Markers are checked against the latest provider only: with TF_PROVIDER_VERSION set, an older
 provider may call other operations, so only the apply/plan/destroy cycle is checked.
 """
@@ -125,6 +128,10 @@ def start_mcle():
         time.sleep(0.05)
     with open(port_file) as f:
         return proc, f"http://127.0.0.1:{json.load(f)['http']}", d
+
+
+class Skip(str):
+    """Why a fixture does not apply to the installed provider."""
 
 
 class Tunnel(socketserver.ThreadingMixIn, socketserver.TCPServer):
@@ -248,8 +255,33 @@ def outputs_only(d, env):
     return all(c["change"]["actions"] in (["no-op"], ["read"]) for c in changes)
 
 
-def cycle(url, d, sb_env, workdir):
-    """init, apply, an empty plan, destroy in `d`; returns the failed step's name, or None."""
+def version_tuple(v):
+    return tuple(int(x) for x in re.findall(r"\d+", v.split("-")[0]))
+
+
+def too_old(d, fixture):
+    """Why the installed provider predates the fixture's `# needs:` marker, or None."""
+    with open(os.path.join(d, ".terraform.lock.hcl")) as f:
+        lock = f.read()
+    for source, minimum in re.findall(r"^# needs: (\S+) >= ([\d.]+)\s*$", fixture, re.M):
+        m = re.search(rf'provider "[^"]*/{re.escape(source)}" \{{\s*version\s*=\s*"([^"]+)"', lock, re.I)
+        if not m:
+            raise RuntimeError(f"`# needs: {source}` names a provider the fixture does not use")
+        if version_tuple(m.group(1)) < version_tuple(minimum):
+            return f"needs {source} >= {minimum}, has {m.group(1)}"
+    return None
+
+
+def proxy_env(proxy):
+    """Sends a child through `proxy`. Both spellings: some SDKs prefer the lowercase ones."""
+    url = f"http://127.0.0.1:{proxy.server_address[1]}"
+    local = "127.0.0.1,localhost"
+    return {"HTTPS_PROXY": url, "https_proxy": url, "NO_PROXY": local, "no_proxy": local}
+
+
+def cycle(url, d, sb_env, workdir, after_init=None):
+    """init, apply, an empty plan, destroy in `d`; returns the failed step's name, or None.
+    `after_init` can stop the cycle after init; its non-None result is returned as `Skip`."""
     # Without a lock file Terraform ignores the plugin cache and downloads every provider again.
     env = {**os.environ, **sb_env, "AWS_ENDPOINT_URL": url, "TF_IN_AUTOMATION": "1", "CHECKPOINT_DISABLE": "1",
            "TF_PLUGIN_CACHE_DIR": os.environ.get("TF_PLUGIN_CACHE_DIR") or os.path.join(workdir, ".plugins"),
@@ -258,7 +290,7 @@ def cycle(url, d, sb_env, workdir):
     env["AWS_CA_BUNDLE"] = env["SSL_CERT_FILE"]
     os.makedirs(env["TF_PLUGIN_CACHE_DIR"], exist_ok=True)
     proxy = tunnel(url)
-    proxied = {**env, "HTTPS_PROXY": f"http://127.0.0.1:{proxy.server_address[1]}", "NO_PROXY": "127.0.0.1,localhost"}
+    proxied = {**env, **proxy_env(proxy)}
     steps = [
         ("init", ["init", "-input=false"]),
         ("apply", ["apply", "-auto-approve", "-input=false"]),
@@ -278,6 +310,8 @@ def cycle(url, d, sb_env, workdir):
                         with open(os.path.join(d, "cleanup.log"), "w") as cleanup_log:
                             tf(["destroy", "-auto-approve", "-input=false"], d, proxied, cleanup_log)
                     return name
+                if name == "init" and after_init and (reason := after_init()):
+                    return Skip(reason)
         return None
     finally:
         proxy.shutdown()
@@ -317,7 +351,12 @@ def run_fixture(url, cloud, resource, workdir):
     with open(os.path.join(d, "main.tf"), "w") as f:
         f.write(fixture)
     log_path = os.path.join(d, "terraform.log")
-    failed = cycle(url, d, sb["env"], workdir)
+    older = os.environ.get("TF_PROVIDER_VERSION")
+    check = (lambda: too_old(d, fixture)) if older else None
+    failed = cycle(url, d, sb["env"], workdir, check)
+    if isinstance(failed, Skip):
+        cleanup(d, keep_log=False)
+        return {"resource": resource, "ok": True, "skipped": str(failed), "log": log_path}
     if failed:
         cleanup(d, keep_log=True)
         return {"resource": resource, "ok": False, "failed": failed, "log": log_path}
@@ -381,6 +420,8 @@ def main():
             finally:
                 stop(proc)
         tag = ("XPASS " if r in xfail else "PASS ") if res["ok"] else ("XFAIL" if r in xfail else "FAIL") + f" ({res['failed']}) "
+        if "skipped" in res:
+            tag = f"N/A ({res['skipped']}) "
         with out_lock:
             print(tag + r + ("" if res["ok"] else f"  {res['log']}"), flush=True)
             if not res["ok"]:
@@ -406,7 +447,7 @@ def main():
         with open(out, "w") as f:
             json.dump({"cloud": cloud, "results": [{k: v for k, v in x.items() if k != "log"} for x in results]}, f, indent=2)
             f.write("\n")
-    sys.exit(0 if all(x["ok"] != (r in xfail) for r, x in zip(wanted, results)) else 1)
+    sys.exit(0 if all("skipped" in x or x["ok"] != (r in xfail) for r, x in zip(wanted, results)) else 1)
 
 
 if __name__ == "__main__":

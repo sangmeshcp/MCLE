@@ -4,11 +4,12 @@
 
 use crate::{ContainerService, CLUSTER};
 use base64::Engine as _;
-use mcle_engine_compute::cluster::{ClusterOwner, ClusterPhase, Gateway};
+use mcle_engine_compute::cluster::{ClusterOwner, ClusterPhase, Gateway, NodeLabels};
 use mcle_engine_compute::{Compute, ComputeEngine};
 use mcle_engine_crud::CrudEngine;
 use mcle_sdk::{CloudError, Host, OpOutput, RequestContext, SandboxId};
 use serde_json::{json, Value};
+use std::collections::BTreeMap;
 use std::sync::Arc;
 
 const PREFIX: &str = "azure|";
@@ -43,7 +44,32 @@ fn start(host: &Host, sandbox: &SandboxId, id: &str) {
         sandbox: sandbox.clone(),
         id: id.clone(),
     });
-    Compute::of(host).create_cluster(sandbox, &key(&id), json!({"id": id}), owner);
+    let compute = Compute::of(host);
+    compute.create_cluster(sandbox, &key(&id), json!({"id": id}), owner);
+    let labels = node_labels(host.clone(), sandbox.clone(), id.clone());
+    compute.label_nodes(sandbox, &key(&id), labels);
+}
+
+/// MCLE's one node stands for every agent pool: it takes their labels, and the name of the
+/// first pool.
+fn node_labels(host: Host, sb: SandboxId, id: String) -> Arc<NodeLabels> {
+    Arc::new(move || {
+        let Some(rec) = CrudEngine::new(&host).get(&sb, CLUSTER, &id) else {
+            return BTreeMap::new();
+        };
+        let mut labels = BTreeMap::new();
+        let pools = rec.body["properties"]["agentPoolProfiles"].as_array();
+        for p in pools.into_iter().flatten() {
+            for (k, v) in p["nodeLabels"].as_object().into_iter().flatten() {
+                labels.insert(k.clone(), v.as_str().unwrap_or_default().to_string());
+            }
+        }
+        if let Some(first) = pools.and_then(|p| p.first()?["name"].as_str()) {
+            labels.insert("agentpool".into(), first.into());
+            labels.insert("kubernetes.azure.com/agentpool".into(), first.into());
+        }
+        labels
+    })
 }
 
 impl ContainerService {

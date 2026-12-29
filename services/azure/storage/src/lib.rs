@@ -4,6 +4,7 @@ mod data_resources;
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+use mcle_cloud_azure::account_keys;
 use mcle_cloud_azure::global_names;
 use mcle_cloud_azure::sas::key;
 use mcle_cloud_azure::shaper::{arm_id, delete_descendants};
@@ -153,7 +154,14 @@ impl Storage {
             json!({"keyName": name, "permissions": "FULL", "creationTime": created,
                 "value": key(&format!("{}#{name}#{}", account.to_ascii_lowercase(), n[name].as_u64().unwrap_or(0)), slot)})
         };
-        json!({"keys": [k("key1", 1), k("key2", 2)]})
+        let keys = json!({"keys": [k("key1", 1), k("key2", 2)]});
+        let values: Vec<String> = [0, 1]
+            .iter()
+            .filter_map(|i| keys["keys"][i]["value"].as_str().map(str::to_string))
+            .collect();
+        let name = account.rsplit('/').next().unwrap_or(account);
+        account_keys::record(&self.host, sb, name, &values);
+        keys
     }
 
     fn regenerate(&self, sb: &SandboxId, account: &str, name: &str) -> Result<(), CloudError> {

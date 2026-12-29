@@ -3,7 +3,33 @@ use mcle_sdk::{
     StateStore, Store,
 };
 use serde_json::Value;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
+
+struct Injected {
+    error: CloudError,
+    used: AtomicBool,
+}
+
+tokio::task_local! {
+    static INJECTED: Injected;
+}
+
+/// Runs `call` so that a long-running operation it starts ends `Failed` with `error`.
+/// The flag says whether it started one.
+pub async fn failing<F: std::future::Future>(error: CloudError, call: F) -> (F::Output, bool) {
+    let injected = Injected {
+        error,
+        used: AtomicBool::new(false),
+    };
+    INJECTED
+        .scope(injected, async {
+            let out = call.await;
+            let used = INJECTED.with(|i| i.used.load(Ordering::Relaxed));
+            (out, used)
+        })
+        .await
+}
 
 pub struct Lros {
     store: Store<LroOperation>,
@@ -54,7 +80,7 @@ impl LroManager for Lros {
         result: Value,
     ) -> LroOperation {
         let now = self.clock.now();
-        let op = LroOperation {
+        let mut op = LroOperation {
             id: self.ids.uuid().to_string(),
             cloud,
             sandbox: sandbox.clone(),
@@ -70,6 +96,11 @@ impl LroManager for Lros {
             result,
             error: None,
         };
+        let _ = INJECTED.try_with(|i| {
+            i.used.store(true, Ordering::Relaxed);
+            op.state = LroState::Failed;
+            op.error = Some(i.error.clone());
+        });
         let _ = self.store.put(sandbox, &op.id, &op);
         op
     }
@@ -106,7 +137,11 @@ impl LroManager for Lros {
     }
 
     fn delay_ms(&self) -> u64 {
-        self.delay_ms
+        // Services skip the operation when there is no delay; an injected failure needs one.
+        match INJECTED.try_with(|_| ()) {
+            Ok(()) => self.delay_ms.max(1),
+            Err(_) => self.delay_ms,
+        }
     }
 }
 

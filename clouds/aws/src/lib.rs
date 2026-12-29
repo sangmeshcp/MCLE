@@ -27,6 +27,7 @@ pub mod shaper;
 pub mod streams;
 pub mod targets;
 pub mod template;
+pub mod verify;
 pub mod websocket;
 pub mod xml;
 
@@ -71,6 +72,8 @@ pub struct AwsAdapter {
 pub fn evaluators(host: &Host) -> Vec<Arc<dyn mcle_sdk::AuthzEvaluator>> {
     vec![Arc::new(authz::AwsEvaluator::new(host))]
 }
+
+pub use verify::signature_layer;
 
 pub fn adapter(host: &Host) -> Arc<dyn CloudAdapter> {
     Arc::new(AwsAdapter { host: host.clone() })
@@ -232,7 +235,8 @@ impl CloudAdapter for AwsAdapter {
         Ok(Value::Null)
     }
 
-    fn normalize_head(&self, head: RequestHead) -> RequestHead {
+    fn normalize_head(&self, mut head: RequestHead) -> RequestHead {
+        mcle_identity::verify::keep_target(&mut head.headers, &head.path, &head.query);
         let head = in_session_sandbox(&self.host, head);
         let head = match apigw::api_host(&head.host) {
             Some(host) => {

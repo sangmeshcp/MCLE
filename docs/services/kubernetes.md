@@ -61,6 +61,21 @@ nothing passes for OpenShift), and asking for its kubeconfig returns 501.
 `aws eks get-token` run by `kubectl` must reach MCLE too: keep `AWS_ENDPOINT_URL` (or
 `mcle env`) set in that shell.
 
+## Node pool names and labels
+
+The cluster's one node carries the labels of all its node groups or pools, set and removed as
+they change. The labels that name a pool hold the oldest or first one only:
+
+| Cloud | Labels on the node |
+|---|---|
+| EKS | each node group's `labels`, `eks.amazonaws.com/nodegroup` |
+| AKS | each agent pool's `nodeLabels`, `agentpool`, `kubernetes.azure.com/agentpool` |
+| GKE | each node pool's `config.labels`, `cloud.google.com/gke-nodepool` |
+| OKE | each node pool's `initialNodeLabels` (no label names the pool) |
+| IBM | each worker pool's `labels`, `ibm-cloud.kubernetes.io/worker-pool-name` |
+
+A key or value that is not valid Kubernetes syntax is left off the node. Taints are not applied.
+
 ## Who may do what
 
 The credential and describe calls are judged by each cloud's IAM, so `--iam enforce` applies to

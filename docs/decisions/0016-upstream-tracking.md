@@ -54,6 +54,10 @@ serves CBOR, JSON and query clients; OCI Functions serves `20181201` and `202603
 detection matches tenant-scoped Entra paths (`azure-identity` floor 1.25.0); a route that
 changes upstream stays served from the retained previous spec. Remaining:
 
+- A fixture whose resource type the previous provider major does not have carries
+  `# needs: <namespace>/<provider> >= <version>`, the release that added the type by the
+  provider's CHANGELOG. With `TF_PROVIDER_VERSION` set, `run.py` reports it as N/A after `init`
+  when the installed provider is older; without it (the latest provider) the fixture always runs.
 - Floor expected failures (`TF_XFAIL` in the canary), measured on 2026-12-04 against google
   7.46.2, oci 8.29.0 and ibm 1.89.0:
   - azurerm 4.x `azurerm_private_dns_zone_virtual_network_link`: the fixture uses the 5.x
