@@ -34,3 +34,14 @@ Workflows in YAML or JSON, run through the Workflow Executions API.
   implemented.
 
 See [known gaps](../known-gaps.md) and [STATUS.md](../../STATUS.md) for each operation.
+
+## Azure Logic Apps
+
+`Microsoft.Logic/workflows` stores a definition and whether the workflow is enabled. Nothing
+runs: triggers do not fire, there are no runs and no callback URLs.
+
+## Azure Data Factory and Synapse
+
+Data Factory factories, pipelines, linked services, datasets, data flows, integration runtimes
+and triggers, and Synapse workspaces, SQL pools, Spark pools and firewall rules, are records.
+No pipeline, query or job runs. Starting or pausing a trigger or pool changes only its state.

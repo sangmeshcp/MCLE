@@ -1,0 +1,61 @@
+[service]
+cloud = "azure"
+name = "logic"
+display = "Azure Logic Apps (workflows)"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/azure"]
+facade = "custom"
+protocol = "arm"
+case_insensitive_paths = true
+known_gaps = [
+  "Workflows do not run: triggers never fire, there are no runs, and callback URLs are not served",
+  "A definition is stored as given and not validated beyond being an object",
+  "Integration accounts and service environments are not implemented",
+]
+
+[service.api]
+source = "Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.Logic 2019-05-01)"
+format = "openapi"
+spec = "specs/azure/api/logic.json"
+version = "2019-05-01"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[crud.resources.workflow]
+type = "Microsoft.Logic/workflows"
+defaults = '{"properties": {"state": "Enabled", "version": "1.0"}}'
+
+[ops.Workflows_CreateOrUpdate]
+crud = "workflow:upsert"
+level = "L1"
+
+[ops.Workflows_Get]
+crud = "workflow:read"
+level = "L1"
+
+[ops.Workflows_Update]
+crud = "workflow:update"
+level = "L1"
+
+[ops.Workflows_Delete]
+crud = "workflow:delete"
+level = "L1"
+
+[ops.Workflows_ListBySubscription]
+crud = "workflow:list"
+level = "L1"
+
+[ops.Workflows_ListByResourceGroup]
+crud = "workflow:list"
+level = "L1"
+
+[ops.Workflows_Enable]
+custom = true
+level = "L1"
+
+[ops.Workflows_Disable]
+custom = true
+level = "L1"

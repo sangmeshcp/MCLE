@@ -8,6 +8,7 @@ pub mod global_names;
 pub mod monitor;
 pub mod principal_ids;
 pub mod rbac;
+pub mod records;
 pub mod sas;
 pub mod shaper;
 pub mod storage_keys;

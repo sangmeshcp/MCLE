@@ -17,7 +17,7 @@ differ only in each cloud's shapes and errors.
 | [Streams](messaging.md#streams) | Kinesis Data Streams | Event Hubs | Managed Kafka | Streaming | — |
 | [Functions](functions.md) | Lambda, function URLs | Azure Functions | Cloud Functions | Functions | Code Engine functions |
 | [Secrets, keys and configuration](secrets.md) | Secrets Manager, KMS, Parameter Store, AppConfig | Key Vault, App Configuration | Secret Manager, Cloud KMS, Parameter Manager | Vault secrets, Key Management | Secrets Manager, Key Protect, App Configuration |
-| [Databases](databases.md) | DynamoDB, RDS, ElastiCache, DAX, OpenSearch Service, MemoryDB | Cosmos DB, Table storage, Azure SQL, PostgreSQL, Cache for Redis, MySQL | Firestore, Datastore, Cloud SQL, Memorystore | NoSQL Database, MySQL HeatWave, Search with OpenSearch | Cloudant, Cloud Databases |
+| [Databases](databases.md) | DynamoDB, RDS, ElastiCache, DAX, OpenSearch Service, MemoryDB | Cosmos DB, Table storage, Azure SQL, PostgreSQL, Cache for Redis, MySQL, AI Search (management) | Firestore, Datastore, Cloud SQL, Memorystore | NoSQL Database, MySQL HeatWave, Search with OpenSearch | Cloudant, Cloud Databases |
 | [Containers](containers.md) | ECS | Container Apps, Container Instances | Cloud Run | Container Instances | Code Engine apps and jobs |
 | [Container registries](registry.md) | ECR | ACR (registry port only) | Artifact Registry | Container Registry | Container Registry |
 | [Logs, metrics and traces](telemetry.md) | CloudWatch, CloudWatch Logs | Azure Monitor, Log Analytics, Application Insights | Cloud Logging, Monitoring, Trace | Logging, Monitoring | Cloud Logs, Cloud Monitoring |
@@ -27,7 +27,7 @@ differ only in each cloud's shapes and errors.
 | [Virtual machines and disks](virtual-machines.md) | — | Virtual machines, managed disks (no machine runs) | — | — | — |
 | [Email and SMS](mail.md) | SES, SNS SMS | Communication Services Email | — | Email Delivery | — |
 | [Kubernetes](kubernetes.md) (`--kubernetes`) | EKS | AKS | GKE | OKE | IBM Cloud Kubernetes Service |
-| [Workflows](workflows.md) | Step Functions | — | Workflows | — | — |
+| [Workflows](workflows.md) | Step Functions | Logic Apps, Data Factory, Synapse (records only) | Workflows | — | — |
 | [Event connectors](connectors.md) | EventBridge Scheduler and Pipes, Firehose | — | Eventarc | — | — |
 | [User sign-up and sign-in](user-identity.md) | Cognito | Entra app registrations | Identity Platform | — | — |
 

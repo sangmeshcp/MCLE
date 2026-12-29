@@ -1301,6 +1301,7 @@ dependencies = [
  "mcle-svc-azure-containerservice",
  "mcle-svc-azure-cosmosdata",
  "mcle-svc-azure-cosmosdb",
+ "mcle-svc-azure-datafactory",
  "mcle-svc-azure-dns",
  "mcle-svc-azure-emaildata",
  "mcle-svc-azure-entra",
@@ -1314,6 +1315,7 @@ dependencies = [
  "mcle-svc-azure-loadbalancer",
  "mcle-svc-azure-loganalytics",
  "mcle-svc-azure-loganalyticsdata",
+ "mcle-svc-azure-logic",
  "mcle-svc-azure-managedidentity",
  "mcle-svc-azure-monitoringestion",
  "mcle-svc-azure-msi",
@@ -1323,9 +1325,11 @@ dependencies = [
  "mcle-svc-azure-privatedns",
  "mcle-svc-azure-queue",
  "mcle-svc-azure-redis",
+ "mcle-svc-azure-search",
  "mcle-svc-azure-servicebus",
  "mcle-svc-azure-sql",
  "mcle-svc-azure-storage",
+ "mcle-svc-azure-synapse",
  "mcle-svc-azure-tables",
  "mcle-svc-azure-web",
  "mcle-svc-gcp-aiplatform",
@@ -1507,6 +1511,7 @@ dependencies = [
 name = "mcle-cloud-azure"
 version = "0.2.0"
 dependencies = [
+ "async-trait",
  "base64 0.22.1",
  "bytes",
  "mcle-core",
@@ -1521,6 +1526,7 @@ dependencies = [
  "serde",
  "serde_json",
  "time",
+ "tokio",
  "uuid",
 ]
 
@@ -3181,6 +3187,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-azure-datafactory"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-azure",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-azure-dns"
 version = "0.2.0"
 dependencies = [
@@ -3387,6 +3406,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-azure-logic"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-azure",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-azure-managedidentity"
 version = "0.2.0"
 dependencies = [
@@ -3521,6 +3554,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-azure-search"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-azure",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-azure-servicebus"
 version = "0.2.0"
 dependencies = [
@@ -3566,6 +3613,19 @@ dependencies = [
  "serde",
  "serde_json",
  "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-azure-synapse"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-azure",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
  "tokio",
 ]
 

@@ -42,6 +42,16 @@ record store per service, every write under its lock, finished operations kept f
 - `applicationGateways` and WAF policies were already stored by the ARM facade's generic
   resources; the new facade adds child ids, reference checks, `start`/`stop` and typed routes.
   Public IP addresses and private endpoints stay generic ARM resources.
-- Records written by the generic facade before this change are not read by the new one (state
-  from an older MCLE).
+- Gateways the generic facade stored in older state move to the new one on first use.
 - `[VERIFY]` the error codes of a missing reference or required property.
+
+## Azure AI Search, Logic Apps, Data Factory and Synapse
+
+- They share `mcle_cloud_azure::records`: the generic ARM methods under one lock, parent checks
+  for nested resources, and a hook per service for validation, computed fields and actions.
+- All are L1: no official SDK for them is a test dependency. Tests use the resource management
+  SDK's generic resources and Terraform.
+- Search keys are stored apart from the service, so no read of the service returns them.
+- Data Factory and Synapse answer a few reads azurerm always makes with fixed defaults (managed
+  virtual networks, pool encryption and geo-backup).
+- `[VERIFY]` the error codes of rejected requests and the default values filled in.

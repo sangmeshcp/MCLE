@@ -393,3 +393,9 @@ engine: check results that matter against BigQuery. MCLE implements query jobs o
 copy or extract jobs or the Storage API. See [known gaps](../known-gaps.md) and decisions
 [0059](../decisions/0059-engine-image-licences.md) and
 [0063](../decisions/0063-google-data-engines.md).
+
+## Azure AI Search
+
+`Microsoft.Search/searchServices` is managed: services with their SKU, replica and partition
+counts, name availability, admin keys (read and regenerated) and query keys. There is no search
+data plane: no indexes or queries, and the keys open nothing.

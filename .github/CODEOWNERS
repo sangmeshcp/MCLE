@@ -77,6 +77,7 @@
 /services/azure/containerservice/ @mcle/azure
 /services/azure/cosmosdata/ @mcle/azure
 /services/azure/cosmosdb/ @mcle/azure
+/services/azure/datafactory/ @mcle/azure
 /services/azure/dns/ @mcle/azure
 /services/azure/emaildata/ @mcle/azure
 /services/azure/entra/ @mcle/azure
@@ -90,6 +91,7 @@
 /services/azure/loadbalancer/ @mcle/azure
 /services/azure/loganalytics/ @mcle/azure
 /services/azure/loganalyticsdata/ @mcle/azure
+/services/azure/logic/ @mcle/azure
 /services/azure/managedidentity/ @mcle/azure
 /services/azure/monitoringestion/ @mcle/azure
 /services/azure/msi/ @mcle/azure
@@ -99,9 +101,11 @@
 /services/azure/privatedns/ @mcle/azure
 /services/azure/queue/ @mcle/azure
 /services/azure/redis/ @mcle/azure
+/services/azure/search/ @mcle/azure
 /services/azure/servicebus/ @mcle/azure
 /services/azure/sql/ @mcle/azure
 /services/azure/storage/ @mcle/azure
+/services/azure/synapse/ @mcle/azure
 /services/azure/tables/ @mcle/azure
 /services/azure/web/ @mcle/azure
 /services/gcp/aiplatform/ @mcle/gcp

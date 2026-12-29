@@ -85,6 +85,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("azure", "containerservice", "azure-containerservice"),
     ("azure", "cosmosdata", "azure-cosmosdata"),
     ("azure", "cosmosdb", "azure-cosmosdb"),
+    ("azure", "datafactory", "azure-datafactory"),
     ("azure", "dns", "azure-dns"),
     ("azure", "emaildata", "azure-emaildata"),
     ("azure", "entra", "azure-entra"),
@@ -98,6 +99,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("azure", "loadbalancer", "azure-loadbalancer"),
     ("azure", "loganalytics", "azure-loganalytics"),
     ("azure", "loganalyticsdata", "azure-loganalyticsdata"),
+    ("azure", "logic", "azure-logic"),
     ("azure", "managedidentity", "azure-managedidentity"),
     ("azure", "monitoringestion", "azure-monitoringestion"),
     ("azure", "msi", "azure-msi"),
@@ -107,9 +109,11 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("azure", "privatedns", "azure-privatedns"),
     ("azure", "queue", "azure-queue"),
     ("azure", "redis", "azure-redis"),
+    ("azure", "search", "azure-search"),
     ("azure", "servicebus", "azure-servicebus"),
     ("azure", "sql", "azure-sql"),
     ("azure", "storage", "azure-storage"),
+    ("azure", "synapse", "azure-synapse"),
     ("azure", "tables", "azure-tables"),
     ("azure", "web", "azure-web"),
     ("gcp", "aiplatform", "gcp-aiplatform"),
@@ -429,6 +433,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "azure-cosmosdb")]
         p.services
             .push(mcle_svc_azure_cosmosdb::facade(host, &*adapter));
+        #[cfg(feature = "azure-datafactory")]
+        p.services
+            .push(mcle_svc_azure_datafactory::facade(host, &*adapter));
         #[cfg(feature = "azure-dns")]
         p.services.push(mcle_svc_azure_dns::facade(host, &*adapter));
         #[cfg(feature = "azure-emaildata")]
@@ -467,6 +474,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "azure-loganalyticsdata")]
         p.services
             .push(mcle_svc_azure_loganalyticsdata::facade(host, &*adapter));
+        #[cfg(feature = "azure-logic")]
+        p.services
+            .push(mcle_svc_azure_logic::facade(host, &*adapter));
         #[cfg(feature = "azure-managedidentity")]
         p.services
             .push(mcle_svc_azure_managedidentity::facade(host, &*adapter));
@@ -493,6 +503,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "azure-redis")]
         p.services
             .push(mcle_svc_azure_redis::facade(host, &*adapter));
+        #[cfg(feature = "azure-search")]
+        p.services
+            .push(mcle_svc_azure_search::facade(host, &*adapter));
         #[cfg(feature = "azure-servicebus")]
         p.services
             .push(mcle_svc_azure_servicebus::facade(host, &*adapter));
@@ -501,6 +514,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "azure-storage")]
         p.services
             .push(mcle_svc_azure_storage::facade(host, &*adapter));
+        #[cfg(feature = "azure-synapse")]
+        p.services
+            .push(mcle_svc_azure_synapse::facade(host, &*adapter));
         #[cfg(feature = "azure-tables")]
         p.services
             .push(mcle_svc_azure_tables::facade(host, &*adapter));
