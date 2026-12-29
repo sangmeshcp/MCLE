@@ -149,7 +149,9 @@ impl ManagedKafka {
                                     configs = Some(Self::configs(&input.body["configs"])?);
                                 }
                                 other => {
-                                    return Err(invalid(format!("Field '{other}' cannot be changed.")))
+                                    return Err(invalid(format!(
+                                        "Field '{other}' cannot be changed."
+                                    )))
                                 }
                             }
                         }
@@ -195,9 +197,8 @@ impl ManagedKafka {
                 json!({ "partitions": partitions }),
             );
         }
-        (!topics.is_empty()).then(
-            || json!({"name": format!("{cluster}/consumerGroups/{group}"), "topics": topics}),
-        )
+        (!topics.is_empty())
+            .then(|| json!({"name": format!("{cluster}/consumerGroups/{group}"), "topics": topics}))
     }
 
     /// Commits the offsets of a patch. Nothing is committed unless every one is valid.

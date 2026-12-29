@@ -27,8 +27,8 @@ pub mod op {
 pub static OPS: [OpMeta; 5] = [
     OpMeta {
         name: "DeliveryReports_Get",
-        iam_action: IamAction(""),
-        resource: ResourceExtractor::PathParam("outgoingMessageId"),
+        iam_action: IamAction("Microsoft.Communication/CommunicationServices/read"),
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -39,8 +39,8 @@ pub static OPS: [OpMeta; 5] = [
     },
     OpMeta {
         name: "OptOuts_Add",
-        iam_action: IamAction(""),
-        resource: ResourceExtractor::Scope,
+        iam_action: IamAction("Microsoft.Communication/CommunicationServices/write"),
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -51,8 +51,8 @@ pub static OPS: [OpMeta; 5] = [
     },
     OpMeta {
         name: "OptOuts_Check",
-        iam_action: IamAction(""),
-        resource: ResourceExtractor::Scope,
+        iam_action: IamAction("Microsoft.Communication/CommunicationServices/read"),
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -63,8 +63,8 @@ pub static OPS: [OpMeta; 5] = [
     },
     OpMeta {
         name: "OptOuts_Remove",
-        iam_action: IamAction(""),
-        resource: ResourceExtractor::Scope,
+        iam_action: IamAction("Microsoft.Communication/CommunicationServices/write"),
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],

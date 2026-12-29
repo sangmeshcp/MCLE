@@ -167,7 +167,9 @@ impl Rules for AlloyDb {
                 });
             }
             _ => {
-                let kind = body["userType"].as_str().unwrap_or("ALLOYDB_BUILT_IN")
+                let kind = body["userType"]
+                    .as_str()
+                    .unwrap_or("ALLOYDB_BUILT_IN")
                     .to_string();
                 if !["ALLOYDB_BUILT_IN", "ALLOYDB_IAM_USER"].contains(&kind.as_str()) {
                     return Err(invalid("Unsupported userType."));

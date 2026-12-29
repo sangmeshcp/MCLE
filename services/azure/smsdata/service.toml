@@ -29,3 +29,23 @@ custom = true
 level = "L1"
 resource = "template:{host}"
 iam_action = "Microsoft.Communication/CommunicationServices/write"
+
+[ops.DeliveryReports_Get]
+resource = "template:{host}"
+iam_action = "Microsoft.Communication/CommunicationServices/read"
+level = "L0"
+
+[ops.OptOuts_Add]
+resource = "template:{host}"
+iam_action = "Microsoft.Communication/CommunicationServices/write"
+level = "L0"
+
+[ops.OptOuts_Check]
+resource = "template:{host}"
+iam_action = "Microsoft.Communication/CommunicationServices/read"
+level = "L0"
+
+[ops.OptOuts_Remove]
+resource = "template:{host}"
+iam_action = "Microsoft.Communication/CommunicationServices/write"
+level = "L0"

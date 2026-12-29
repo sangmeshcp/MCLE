@@ -123,14 +123,21 @@ fn exists(engine: &CrudEngine, sb: &SandboxId, id: &str) -> bool {
             .as_array()
             .into_iter()
             .flatten()
-            .any(|s| s["name"].as_str().is_some_and(|n| n.eq_ignore_ascii_case(name)))
+            .any(|s| {
+                s["name"]
+                    .as_str()
+                    .is_some_and(|n| n.eq_ignore_ascii_case(name))
+            })
     })
 }
 
 fn validate(engine: &CrudEngine, sb: &SandboxId, id: &str, body: &Value) -> Result<(), CloudError> {
     let p = &body["properties"];
     if p["sku"]["name"].as_str().is_none_or(str::is_empty) {
-        return Err(invalid("ApplicationGatewayPropertyNotSet", "sku is required."));
+        return Err(invalid(
+            "ApplicationGatewayPropertyNotSet",
+            "sku is required.",
+        ));
     }
     for required in ["gatewayIPConfigurations", "frontendIPConfigurations"] {
         if items(body, required).is_empty() {

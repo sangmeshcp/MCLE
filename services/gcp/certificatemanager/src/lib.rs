@@ -136,7 +136,9 @@ impl CertificateManager {
             .as_str()
             .unwrap_or_default();
         if !key.contains("PRIVATE KEY-----") {
-            return Err(invalid("selfManaged.pemPrivateKey must be a PEM private key."));
+            return Err(invalid(
+                "selfManaged.pemPrivateKey must be a PEM private key.",
+            ));
         }
         let parsed = x509::parse(&pem).ok_or_else(|| {
             invalid("selfManaged.pemCertificate must be a PEM X.509 certificate.")
@@ -247,9 +249,7 @@ impl CertificateManager {
                 .and_then(x509::parse)
                 .is_none()
             {
-                return Err(invalid(
-                    "pemCertificate must be a PEM X.509 certificate.",
-                ));
+                return Err(invalid("pemCertificate must be a PEM X.509 certificate."));
             }
         }
         Ok(())
@@ -313,9 +313,12 @@ impl Rules for CertificateManager {
                     Some(other) => return Err(invalid(format!("Invalid type {other}."))),
                 };
                 let collection = format!("{}/dnsAuthorizations", location(name));
-                if self.records.list(sb, &collection).iter().any(|(_, a)| {
-                    a["domain"] == body["domain"] && a["type"] == body["type"]
-                }) {
+                if self
+                    .records
+                    .list(sb, &collection)
+                    .iter()
+                    .any(|(_, a)| a["domain"] == body["domain"] && a["type"] == body["type"])
+                {
                     return Err(exists(name));
                 }
                 if body["type"].is_null() {
@@ -344,7 +347,10 @@ impl Rules for CertificateManager {
                          is required.",
                     ));
                 }
-                if !matches!(body["keyAlgorithm"].as_str(), Some("RSA_2048" | "ECDSA_P256")) {
+                if !matches!(
+                    body["keyAlgorithm"].as_str(),
+                    Some("RSA_2048" | "ECDSA_P256")
+                ) {
                     return Err(invalid("keyAlgorithm must be RSA_2048 or ECDSA_P256."));
                 }
                 let window = body["rotationWindowPercentage"].as_i64();
@@ -410,9 +416,7 @@ impl Rules for CertificateManager {
                 .list(sb, &format!("{name}/certificateMapEntries"))
                 .is_empty(),
             "dnsAuthorizations" => self.certificates_using(ctx, "dnsAuthorizations", name),
-            "certificateIssuanceConfigs" => {
-                self.certificates_using(ctx, "issuanceConfig", name)
-            }
+            "certificateIssuanceConfigs" => self.certificates_using(ctx, "issuanceConfig", name),
             "trustConfigs" => {
                 aip::check_etag(&self.records.require(sb, name)?, input.query("etag"))?;
                 false
@@ -434,8 +438,8 @@ impl Rules for CertificateManager {
         let authorizations: Vec<Value> = references(&body["managed"]["dnsAuthorizations"])
             .filter_map(|r| self.records.get(&ctx.sandbox, r))
             .collect();
-        let active = !authorizations.is_empty()
-            && authorizations.iter().all(|a| self.published(ctx, a));
+        let active =
+            !authorizations.is_empty() && authorizations.iter().all(|a| self.published(ctx, a));
         body["managed"]["state"] = json!(if active { "ACTIVE" } else { "PROVISIONING" });
         let info: Vec<Value> = body["managed"]["domains"]
             .as_array()
@@ -483,4 +487,3 @@ impl ServiceFacade for CertificateManager {
         }
     }
 }
-

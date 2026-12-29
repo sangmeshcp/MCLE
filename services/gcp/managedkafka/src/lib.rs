@@ -76,7 +76,9 @@ fn check_cluster(body: &Value) -> Result<(), CloudError> {
     let access = &body["gcpConfig"]["accessConfig"];
     let networks = access["networkConfigs"].as_array();
     let subnets = networks.is_some_and(|n| {
-        !n.is_empty() && n.iter().all(|c| c["subnet"].as_str().is_some_and(|s| !s.is_empty()))
+        !n.is_empty()
+            && n.iter()
+                .all(|c| c["subnet"].as_str().is_some_and(|s| !s.is_empty()))
     });
     if !subnets {
         return Err(invalid(
