@@ -32,10 +32,10 @@ final class Aws {
     static void unemulated(McleClient mcle) {
         send(HttpRequest.newBuilder(URI.create(mcle.url() + "/"))
                 .header("authorization", "AWS4-HMAC-SHA256 Credential=" + mcle.accessKey()
-                        + "/20300101/us-east-1/athena/aws4_request, SignedHeaders=host, "
+                        + "/20300101/us-east-1/translate/aws4_request, SignedHeaders=host, "
                         + "Signature=0")
                 .header("content-type", "application/x-amz-json-1.1")
-                .header("x-amz-target", "AmazonAthena.ListWorkGroups")
+                .header("x-amz-target", "AWSShineFrontendService_20170701.ListTerminologies")
                 .POST(HttpRequest.BodyPublishers.ofString("{}")), 501);
     }
 

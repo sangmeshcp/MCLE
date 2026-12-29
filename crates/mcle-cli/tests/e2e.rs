@@ -158,7 +158,7 @@ async fn unmodelled_services_are_not_answered_by_a_neighbour() {
         .request(
             "GET",
             "/v1/projects/p/locations/us-central1/clusters",
-            &[("host", "managedkafka.googleapis.com")],
+            &[("host", "datastream.googleapis.com")],
             "",
         )
         .await;
@@ -167,7 +167,7 @@ async fn unmodelled_services_are_not_answered_by_a_neighbour() {
     assert_eq!(calls[0], "aws/appsync/<unknown> L0");
     assert_eq!(calls[1], "aws/elb/DescribeLoadBalancers L0");
     assert!(calls[2].starts_with("aws/elbv2/"));
-    assert_eq!(calls[3], "gcp/managedkafka/<unknown> L0");
+    assert_eq!(calls[3], "gcp/datastream/<unknown> L0");
 }
 
 #[tokio::test]
@@ -195,7 +195,7 @@ async fn grpc_is_unimplemented_in_the_callers_protocol() {
         let r = s
             .request(
                 "POST",
-                "/google.cloud.managedkafka.v1.ManagedKafka/ListClusters",
+                "/google.cloud.datastream.v1.ManagedKafka/ListClusters",
                 &[("content-type", ct), (header, "gl-python")],
                 vec![0u8, 0, 0, 0, 1, 10],
             )
@@ -206,7 +206,7 @@ async fn grpc_is_unimplemented_in_the_callers_protocol() {
     }
     assert_eq!(
         recorded(&s).await[0],
-        "gcp/google.cloud.managedkafka.v1.ManagedKafka/ListClusters L0"
+        "gcp/google.cloud.datastream.v1.ManagedKafka/ListClusters L0"
     );
 }
 

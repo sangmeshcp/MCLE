@@ -8,7 +8,7 @@ mod par;
 mod rules;
 
 use base64::{engine::general_purpose::STANDARD as B64, Engine as _};
-use mcle_engine_crud::{CrudEngine, GenericCrudFacade, NoShaper};
+use mcle_engine_crud::{GenericCrudFacade, NoShaper};
 use mcle_engine_pubsub::relay;
 use mcle_sdk::error::ErrorKind;
 use mcle_sdk::{
@@ -41,7 +41,6 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
     // Connector Hub writes objects through the bus, which belongs to the host the facade
     // holds, so the facade is held weakly.
     let handler = Arc::downgrade(&storage);
-    let crud = CrudEngine::new(host);
     relay::on(
         host,
         "objectstorage",
@@ -52,7 +51,9 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
             };
             let text = |k: &str| put[k].as_str().unwrap_or_default().to_string();
             let (namespace, name) = (text("namespace"), text("bucket"));
-            let Some(record) = crud
+            let Some(record) = storage
+                .generic
+                .engine()
                 .list(&ctx.sandbox, "bucket", "")
                 .into_iter()
                 .find(|r| r.name == name && r.body["namespace"] == namespace.as_str())

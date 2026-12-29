@@ -30,9 +30,9 @@ internal static class Clients
             Content = new StringContent("{}", Encoding.UTF8, "application/x-amz-json-1.1"),
         };
         request.Headers.TryAddWithoutValidation("authorization",
-            $"AWS4-HMAC-SHA256 Credential={mcle.AccessKey}/20300101/us-east-1/athena/aws4_request, "
+            $"AWS4-HMAC-SHA256 Credential={mcle.AccessKey}/20300101/us-east-1/translate/aws4_request, "
             + "SignedHeaders=host, Signature=0");
-        request.Headers.Add("x-amz-target", "AmazonAthena.ListWorkGroups");
+        request.Headers.Add("x-amz-target", "AWSShineFrontendService_20170701.ListTerminologies");
         using var response = await Http.SendAsync(request);
         Assert.Equal(HttpStatusCode.NotImplemented, response.StatusCode);
     }

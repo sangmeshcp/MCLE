@@ -159,11 +159,11 @@ async fn instances_do_not_share_state() {
 }
 
 #[tokio::test]
-#[should_panic(expected = "aws/athena/<unknown>: not implemented, 1 call(s)")]
+#[should_panic(expected = "aws/polly/<unknown>: not implemented, 1 call(s)")]
 async fn a_gap_is_named() {
     let mcle = Mcle::start().unwrap();
-    let headers = [signed(&mcle, "athena")];
-    let (status, _) = send(&mcle, "GET", "/workgroups", &headers, String::new()).await;
+    let headers = [signed(&mcle, "polly")];
+    let (status, _) = send(&mcle, "GET", "/v1/voices", &headers, String::new()).await;
     assert_eq!(status, 501);
     mcle.reset().await.unwrap();
     mcle.assert_no_gaps(Level::L1);
@@ -185,11 +185,11 @@ async fn sandboxes_are_judged_separately() {
     let two = mcle.sandbox().await.unwrap();
     create_queue(&one, "same").await;
     assert_eq!(queues(&two).await, 0);
-    let headers = [signed(&two, "athena")];
-    send(&two, "GET", "/workgroups", &headers, String::new()).await;
+    let headers = [signed(&two, "polly")];
+    send(&two, "GET", "/v1/voices", &headers, String::new()).await;
     // Neither the earlier default call nor the other sandbox's counts.
     one.assert_no_gaps(Level::L2);
-    assert_eq!(two.gaps(Level::L2)[0].service, "athena");
+    assert_eq!(two.gaps(Level::L2)[0].service, "polly");
     send(&mcle, "GET", "/v1/nothing", &gcp, String::new()).await;
     assert_eq!(one.gaps(Level::L2)[0].cloud, "gcp");
     assert_eq!(

@@ -163,7 +163,7 @@ class McleTest {
             assertTrue(sqs.listQueues().queueUrls().isEmpty());
             AssertionError error =
                     assertThrows(AssertionError.class, () -> mcle.assertNoGaps(Level.L1));
-            assertTrue(error.getMessage().contains("aws/athena/"), error.getMessage());
+            assertTrue(error.getMessage().contains("aws/translate/"), error.getMessage());
             assertTrue(error.getMessage().contains("not implemented, 1 call(s)"));
         }
     }

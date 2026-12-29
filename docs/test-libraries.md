@@ -30,7 +30,7 @@ something MCLE does not emulate:
 
 ```text
 AssertionError: MCLE did not emulate 1 operation(s) at L2:
-  aws/athena/<unknown>: not implemented, 1 call(s)
+  aws/translate/<unknown>: not implemented, 1 call(s)
 ```
 
 At `L1` a gap is a call to a service, operation or option that MCLE does not implement. `L2`

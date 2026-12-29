@@ -36,7 +36,7 @@ def gcp_buckets(url):
 
 def unemulated_call():
     with pytest.raises(ClientError):
-        boto3.client("athena").list_work_groups()
+        boto3.client("translate").list_terminologies()
 
 
 # Two tests sharing the default boto3 session must not share a sandbox.
@@ -57,18 +57,18 @@ def test_no_gaps_passes(mcle_sandbox):
 
 def test_gaps_name_the_operations(mcle_sandbox):
     unemulated_call()
-    with pytest.raises(AssertionError, match="aws/athena/.*not implemented, 1 call"):
+    with pytest.raises(AssertionError, match="aws/translate/.*not implemented, 1 call"):
         mcle_sandbox.assert_no_gaps("L1")
 
 
 def test_gaps_of_other_sandboxes_are_not_judged(mcle, mcle_sandbox):
     with mcle.sandbox() as other:
-        other_athena = boto3.client(
-            "athena", aws_access_key_id=other.access_key, aws_secret_access_key="test"
+        other_translate = boto3.client(
+            "translate", aws_access_key_id=other.access_key, aws_secret_access_key="test"
         )
         with pytest.raises(ClientError):
-            other_athena.list_work_groups()
-        assert [g.service for g in other.gaps()] == ["athena"]
+            other_translate.list_terminologies()
+        assert [g.service for g in other.gaps()] == ["translate"]
     boto3.client("s3").list_buckets()
     mcle_sandbox.assert_no_gaps()
 
@@ -99,7 +99,7 @@ def test_reset_does_not_forget_gaps(mcle_sandbox):
     boto3.client("s3").create_bucket(Bucket="gone")
     mcle_sandbox.reset()
     assert boto3.client("s3").list_buckets()["Buckets"] == []
-    assert [g.service for g in mcle_sandbox.gaps()] == ["athena"]
+    assert [g.service for g in mcle_sandbox.gaps()] == ["translate"]
 
 
 def test_level_is_checked(mcle_sandbox):
