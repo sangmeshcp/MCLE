@@ -9,6 +9,21 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 On the `main` branch and in no release yet: 0.2.0 has none of what is listed here.
 
+### New services on every cloud
+
+- AWS: X-Ray (traces are exported over OTLP too), IAM Identity Center, App Runner, Glue, Athena and
+  Redshift. App Runner, Glue, Athena and Redshift are definitions: no container, crawler, query or
+  warehouse runs ([0089](docs/decisions/0089-aws-catalogue.md)).
+- Azure: Application Gateway; AI Search, Logic Apps, Data Factory, Synapse and Communication Services
+  SMS as records at L1 ([0090](docs/decisions/0090-azure-google-catalogue.md)).
+- Google Cloud: Certificate Manager, Managed Service for Apache Kafka and AlloyDB; Vertex AI Search
+  and Dataflow at L1.
+- Oracle Cloud: OCI Cache, Certificates (which issues real X.509 certificates), Connector Hub, which
+  moves messages from a stream to a stream, topic, bucket or function, and Data Flow records
+  ([0091](docs/decisions/0091-oci-ibm-catalogue.md)).
+- IBM Cloud: the Event Streams admin REST API and REST producer; Db2 instances and OpenShift clusters
+  as records.
+
 ### AWS: SAM, databases, networking and sign-in
 
 - CloudFormation deploys SAM templates (`AWS::Serverless-2016-10-31`), Lambda layers included. The
@@ -144,6 +159,13 @@ On the `main` branch and in no release yet: 0.2.0 has none of what is listed her
 
 ### Changed
 
+- Writes to one service take turns, and an update that loses a race with a delete is answered with
+  "not found" ([0088](docs/decisions/0088-simultaneous-changes.md)). Of two Google Cloud
+  `setIamPolicy` calls with the same etag, only one succeeds.
+- Azure: application gateways are validated as Microsoft's are; they were stored unchecked.
+- IBM Cloud: a cluster with an `_openshift` version needs a Cloud Object Storage instance and two
+  workers, and has no kubeconfig. `Writer`, `Editor` and `Operator` can no longer manage Event
+  Streams topics.
 - **With `MCLE_IAM=enforce`, AWS** calls that passed before can now be refused: a role's trust policy now has to allow `sts:AssumeRole`, with
   its conditions (MFA, `sts:ExternalId`). It was not judged before, so a caller with an identity
   policy could assume any role in the account. `GetSessionToken` with an access key needs no
@@ -432,6 +454,8 @@ These are stricter under `--iam enforce`:
 
 ### Fixed
 
+- Simultaneous changes to one resource no longer overwrite each other, on all five clouds.
+- AWS: `TagResource` in KMS and ECR adds to the tags a resource has. It replaced them.
 - Amazon EC2: changes made at the same time, as Terraform makes them, no longer overwrite each other. A
   route table could lose an association, and a VPC could get default resources twice and then not be
   deletable.
