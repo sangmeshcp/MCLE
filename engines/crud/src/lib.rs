@@ -22,6 +22,32 @@ pub struct CrudEngine {
     locks: Arc<RecordLocks>,
 }
 
+/// Carries the difference between `read` and `new` over to `target`.
+fn apply_changes(target: &mut Value, read: &Value, new: Value) {
+    if *read == new {
+        return;
+    }
+    match (target.as_object_mut(), read.as_object(), new) {
+        (Some(target), Some(read), Value::Object(mut new)) => {
+            for k in read.keys() {
+                if !new.contains_key(k) {
+                    target.remove(k);
+                }
+            }
+            for (k, v) in std::mem::take(&mut new) {
+                match (target.get_mut(&k), read.get(&k)) {
+                    (Some(t), Some(r)) => apply_changes(t, r, v),
+                    (_, Some(r)) if *r == v => {}
+                    _ => {
+                        target.insert(k, v);
+                    }
+                }
+            }
+        }
+        (_, _, new) => *target = new,
+    }
+}
+
 fn key(resource_type: &str, id: &str) -> String {
     format!("{resource_type}|{id}")
 }
@@ -56,6 +82,23 @@ impl CrudEngine {
         };
         let body = change(&rec)?;
         Ok(Some(self.replace(sb, rec, body)?))
+    }
+
+    /// `replace` for a writer that could not hold the record since it read `read`, because it
+    /// waited for something: only what it changed is applied to the record as it is now.
+    /// Arrays count as one value. Not found if the record was deleted meanwhile.
+    pub fn rewrite(
+        &self,
+        sb: &SandboxId,
+        read: CrudRecord,
+        body: Value,
+    ) -> Result<CrudRecord, CloudError> {
+        self.update(sb, &read.resource_type, &read.id, |now| {
+            let mut merged = now.body.clone();
+            apply_changes(&mut merged, &read.body, body);
+            Ok::<_, CloudError>(merged)
+        })?
+        .ok_or_else(|| CloudError::not_found("the resource was deleted during the change"))
     }
 
     pub fn get(&self, sb: &SandboxId, ty: &str, id: &str) -> Option<CrudRecord> {
@@ -589,6 +632,39 @@ mod tests {
             read.recv().unwrap();
             assert!(engine.delete(&sb, "thing", "p/a").is_some());
         });
+        assert!(engine.get(&sb, "thing", "p/a").is_none());
+    }
+
+    #[test]
+    fn rewrite_keeps_what_others_wrote_meanwhile() {
+        let host = mcle_core::build_host(&Default::default()).unwrap();
+        let engine = CrudEngine::new(&host);
+        let sb = SandboxId::default();
+        let target = CrudTarget {
+            id: "p/a".into(),
+            name: "a".into(),
+            parent: "p".into(),
+        };
+        let body = json!({"p": {"state": "new", "size": 1, "gone": 1}});
+        let read = engine.create(&sb, "thing", &target, body).unwrap().unwrap();
+        engine
+            .update::<CloudError>(&sb, "thing", "p/a", |_| {
+                Ok(json!({"p": {"state": "new", "size": 2, "gone": 1}, "tags": {"a": "b"}}))
+            })
+            .unwrap();
+        let out = engine
+            .rewrite(
+                &sb,
+                read.clone(),
+                json!({"p": {"state": "ready", "size": 1}}),
+            )
+            .unwrap();
+        assert_eq!(
+            out.body,
+            json!({"p": {"state": "ready", "size": 2}, "tags": {"a": "b"}})
+        );
+        engine.delete(&sb, "thing", "p/a");
+        assert!(engine.rewrite(&sb, read, json!({})).is_err());
         assert!(engine.get(&sb, "thing", "p/a").is_none());
     }
 

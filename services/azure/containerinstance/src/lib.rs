@@ -250,7 +250,7 @@ impl ContainerInstance {
             body["properties"]["instanceView"] = Value::Null;
             self.start(sb, &key, &body).await?;
         }
-        engine.replace(sb, rec, body)?;
+        engine.rewrite(sb, rec, body)?;
         Ok(OpOutput::empty(204))
     }
 
@@ -367,7 +367,7 @@ impl ServiceFacade for Facade {
                 if let Some(rec) = engine.get(sb, GROUP, &key) {
                     let mut body = rec.body.clone();
                     shape(&mut body);
-                    let stored = engine.replace(sb, rec, body)?.body;
+                    let stored = engine.rewrite(sb, rec, body)?.body;
                     groups.start(sb, &key, &stored).await?;
                     out.body = Body::Json(groups.view(sb, stored));
                 }

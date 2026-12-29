@@ -151,7 +151,7 @@ impl ServiceFacade for Redis {
                         p["port"] = json!(ep.port);
                         p["sslPort"] = json!(ep.port);
                     }
-                    let rec = engine.replace(sb, rec, body)?;
+                    let rec = engine.rewrite(sb, rec, body)?;
                     out.body = Body::Json(rec.body);
                 }
             }

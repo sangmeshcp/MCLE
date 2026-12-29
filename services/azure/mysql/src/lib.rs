@@ -100,7 +100,7 @@ impl MySql {
             .ok_or_else(|| server_not_found(id))?;
         let mut body = rec.body.clone();
         body["properties"]["state"] = json!(state);
-        engine.replace(sb, rec, body)?;
+        engine.rewrite(sb, rec, body)?;
         Ok(())
     }
 
@@ -225,7 +225,7 @@ impl MySql {
                 self.watch(sb, &lower, key);
             }
         }
-        Ok(engine.replace(sb, rec, body)?.body)
+        Ok(engine.rewrite(sb, rec, body)?.body)
     }
 
     /// Stops the container when its server record goes away other than by a delete, as on reset.

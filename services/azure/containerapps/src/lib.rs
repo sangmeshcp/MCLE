@@ -360,7 +360,7 @@ impl ContainerApps {
                 if Compute::of(&self.host).available() {
                     self.apply(sb, &app_id.to_ascii_lowercase(), &body).await?;
                 }
-                let mut out = engine.replace(sb, rec, body)?.body;
+                let mut out = engine.rewrite(sb, rec, body)?.body;
                 redact(&mut out);
                 Ok(OpOutput::json(out))
             }
@@ -475,7 +475,7 @@ impl ServiceFacade for Facade {
                             .map(|r| r.body);
                         shape_app(&id, env.as_ref(), &mut body);
                     }
-                    let stored = engine.replace(sb, rec, body)?.body;
+                    let stored = engine.rewrite(sb, rec, body)?.body;
                     if ty == APP && compute.available() {
                         apps.apply(sb, &key, &stored).await?;
                     }
