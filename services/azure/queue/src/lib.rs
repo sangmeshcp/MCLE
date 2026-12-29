@@ -575,6 +575,8 @@ impl Queues {
     }
 }
 
+static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 #[async_trait::async_trait]
 impl ServiceFacade for Queues {
     fn manifest(&self) -> &'static ServiceManifest {
@@ -599,6 +601,11 @@ impl ServiceFacade for Queues {
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
+        // Writes read records and write them back, so they take turns; reads do not.
+        let _turn = (!matches!(input.method.as_str(), "GET" | "HEAD")).then(|| {
+            TURN.lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner)
+        });
         let mut out = self.handle(ctx, meta.name, &input)?;
         out.headers.push(("x-ms-version".into(), VERSION.into()));
         Ok(out)
