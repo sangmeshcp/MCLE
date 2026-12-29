@@ -249,6 +249,9 @@ impl Cbr {
     }
 }
 
+// One change at a time: a handler reads records, changes them and writes them back.
+static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 #[async_trait::async_trait]
 impl ServiceFacade for Cbr {
     fn manifest(&self) -> &'static ServiceManifest {
@@ -267,6 +270,9 @@ impl ServiceFacade for Cbr {
         op: OpId,
         input: OpInput,
     ) -> Result<OpOutput, CloudError> {
+        let _turn = TURN
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
         use gen::op::*;
         let (host, sb) = (&self.host, &ctx.sandbox);
         let zone_id = input.param("zone_id").unwrap_or_default().to_string();
