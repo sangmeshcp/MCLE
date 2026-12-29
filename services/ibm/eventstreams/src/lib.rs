@@ -162,12 +162,7 @@ impl EventStreams {
             .ok_or_else(|| not_found("Event Streams instance", guid))
     }
 
-    fn produce(
-        &self,
-        sb: &SandboxId,
-        name: &str,
-        body: &Value,
-    ) -> Result<OpOutput, CloudError> {
+    fn produce(&self, sb: &SandboxId, name: &str, body: &Value) -> Result<OpOutput, CloudError> {
         if body.to_string().len() > MAX_PAYLOAD {
             return Err(CloudError::invalid("The payload is larger than 64 KiB").with_status(413));
         }
@@ -212,9 +207,7 @@ impl EventStreams {
         let (offsets, time) = self
             .logs
             .append(sb, &log, partition, vec![record])
-            .map_err(|e| {
-                CloudError::new(ErrorKind::Internal, format!("cannot append: {e:?}"))
-            })?;
+            .map_err(|e| CloudError::new(ErrorKind::Internal, format!("cannot append: {e:?}")))?;
         Ok(OpOutput::json_status(
             202,
             json!({"metadata": {

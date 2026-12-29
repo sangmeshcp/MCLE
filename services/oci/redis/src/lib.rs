@@ -158,7 +158,9 @@ impl Cache {
         }
         let sharded = mode == "SHARDED";
         if sharded && body["shardCount"].is_null() {
-            return Err(ocid::invalid("shardCount is required for a sharded cluster"));
+            return Err(ocid::invalid(
+                "shardCount is required for a sharded cluster",
+            ));
         }
         validate(body, sharded)?;
 
@@ -194,7 +196,9 @@ impl Cache {
             );
         }
         let mut spec = Spec::new(Engine::Redis)
-            .version(engine_version(body["softwareVersion"].as_str().unwrap_or_default()))
+            .version(engine_version(
+                body["softwareVersion"].as_str().unwrap_or_default(),
+            ))
             .standard_port();
         if sharded {
             spec = spec.cluster_mode();
@@ -252,12 +256,10 @@ impl Cache {
         let cluster = self
             .ocids
             .update(ctx, &CLUSTER, id, &Value::Object(patch))?;
-        Ok(accepted(self.ocids.work_request(
-            ctx,
-            &CLUSTER,
-            "UPDATED",
-            &cluster,
-        )?))
+        Ok(accepted(
+            self.ocids
+                .work_request(ctx, &CLUSTER, "UPDATED", &cluster)?,
+        ))
     }
 
     fn change_compartment(
@@ -272,15 +274,12 @@ impl Cache {
         }
         let _guard = lock();
         self.live(ctx, id)?;
-        self.ocids
-            .change_compartment(ctx, &CLUSTER, id, target)?;
+        self.ocids.change_compartment(ctx, &CLUSTER, id, target)?;
         let cluster = self.get(ctx, id)?;
-        Ok(accepted(self.ocids.work_request(
-            ctx,
-            &CLUSTER,
-            "UPDATED",
-            &cluster,
-        )?))
+        Ok(accepted(
+            self.ocids
+                .work_request(ctx, &CLUSTER, "UPDATED", &cluster)?,
+        ))
     }
 
     async fn delete(&self, ctx: &RequestContext, id: &str) -> Result<OpOutput, CloudError> {
