@@ -1,0 +1,199 @@
+[service]
+cloud = "gcp"
+name = "certificatemanager"
+display = "Certificate Manager"
+tier = "T1"
+engines = ["dns"]
+owners = ["@mcle/gcp"]
+facade = "custom"
+known_gaps = [
+  "No certificate is issued: a Google-managed certificate with DNS authorizations is ACTIVE once their CNAME records are in a Cloud DNS zone of the sandbox, and one without them stays PROVISIONING",
+  "Nothing is served with these certificates or maps; a map lists no load balancer targets",
+  "A self-managed certificate's private key is not checked against it, and is not kept",
+]
+
+[service.api]
+source = "googleapis/google-api-go-client@e0f566e061fdf8ff5063e01b4aee31e142d91ab1 (certificatemanager/v1)"
+format = "discovery"
+spec = "specs/gcp/api/certificatemanager.v1.json"
+version = "v1"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops."projects.locations.certificates.create"]
+iam_action = "certificatemanager.certs.create"
+custom = true
+level = "L2"
+
+[ops."projects.locations.certificates.get"]
+iam_action = "certificatemanager.certs.get"
+custom = true
+level = "L2"
+
+[ops."projects.locations.certificates.list"]
+iam_action = "certificatemanager.certs.list"
+custom = true
+level = "L2"
+
+[ops."projects.locations.certificates.patch"]
+iam_action = "certificatemanager.certs.update"
+custom = true
+level = "L2"
+
+[ops."projects.locations.certificates.delete"]
+iam_action = "certificatemanager.certs.delete"
+custom = true
+level = "L2"
+
+[ops."projects.locations.certificateMaps.create"]
+iam_action = "certificatemanager.certmaps.create"
+custom = true
+level = "L2"
+
+[ops."projects.locations.certificateMaps.get"]
+iam_action = "certificatemanager.certmaps.get"
+custom = true
+level = "L2"
+
+[ops."projects.locations.certificateMaps.list"]
+iam_action = "certificatemanager.certmaps.list"
+custom = true
+level = "L2"
+
+[ops."projects.locations.certificateMaps.patch"]
+iam_action = "certificatemanager.certmaps.update"
+custom = true
+level = "L2"
+
+[ops."projects.locations.certificateMaps.delete"]
+iam_action = "certificatemanager.certmaps.delete"
+custom = true
+level = "L2"
+
+[ops."projects.locations.certificateMaps.certificateMapEntries.create"]
+iam_action = "certificatemanager.certmapentries.create"
+custom = true
+level = "L2"
+
+[ops."projects.locations.certificateMaps.certificateMapEntries.get"]
+iam_action = "certificatemanager.certmapentries.get"
+custom = true
+level = "L2"
+
+[ops."projects.locations.certificateMaps.certificateMapEntries.list"]
+iam_action = "certificatemanager.certmapentries.list"
+custom = true
+level = "L2"
+
+[ops."projects.locations.certificateMaps.certificateMapEntries.patch"]
+iam_action = "certificatemanager.certmapentries.update"
+custom = true
+level = "L2"
+
+[ops."projects.locations.certificateMaps.certificateMapEntries.delete"]
+iam_action = "certificatemanager.certmapentries.delete"
+custom = true
+level = "L2"
+
+[ops."projects.locations.dnsAuthorizations.create"]
+iam_action = "certificatemanager.dnsauthorizations.create"
+custom = true
+level = "L2"
+
+[ops."projects.locations.dnsAuthorizations.get"]
+iam_action = "certificatemanager.dnsauthorizations.get"
+custom = true
+level = "L2"
+
+[ops."projects.locations.dnsAuthorizations.list"]
+iam_action = "certificatemanager.dnsauthorizations.list"
+custom = true
+level = "L2"
+
+[ops."projects.locations.dnsAuthorizations.patch"]
+iam_action = "certificatemanager.dnsauthorizations.update"
+custom = true
+level = "L2"
+
+[ops."projects.locations.dnsAuthorizations.delete"]
+iam_action = "certificatemanager.dnsauthorizations.delete"
+custom = true
+level = "L2"
+
+[ops."projects.locations.trustConfigs.create"]
+iam_action = "certificatemanager.trustconfigs.create"
+custom = true
+level = "L2"
+
+[ops."projects.locations.trustConfigs.get"]
+iam_action = "certificatemanager.trustconfigs.get"
+custom = true
+level = "L2"
+
+[ops."projects.locations.trustConfigs.list"]
+iam_action = "certificatemanager.trustconfigs.list"
+custom = true
+level = "L2"
+
+[ops."projects.locations.trustConfigs.patch"]
+iam_action = "certificatemanager.trustconfigs.update"
+custom = true
+level = "L2"
+
+[ops."projects.locations.trustConfigs.delete"]
+iam_action = "certificatemanager.trustconfigs.delete"
+custom = true
+level = "L2"
+
+[ops."projects.locations.certificateIssuanceConfigs.create"]
+iam_action = "certificatemanager.certissuanceconfigs.create"
+custom = true
+level = "L2"
+
+[ops."projects.locations.certificateIssuanceConfigs.get"]
+iam_action = "certificatemanager.certissuanceconfigs.get"
+custom = true
+level = "L2"
+
+[ops."projects.locations.certificateIssuanceConfigs.list"]
+iam_action = "certificatemanager.certissuanceconfigs.list"
+custom = true
+level = "L2"
+
+[ops."projects.locations.certificateIssuanceConfigs.patch"]
+iam_action = "certificatemanager.certissuanceconfigs.update"
+custom = true
+level = "L2"
+
+[ops."projects.locations.certificateIssuanceConfigs.delete"]
+iam_action = "certificatemanager.certissuanceconfigs.delete"
+custom = true
+level = "L2"
+
+[ops."projects.locations.operations.get"]
+iam_action = "certificatemanager.operations.get"
+custom = true
+level = "L2"
+
+[ops."projects.locations.operations.list"]
+iam_action = "certificatemanager.operations.list"
+custom = true
+level = "L2"
+
+[ops."projects.locations.operations.cancel"]
+iam_action = "certificatemanager.operations.cancel"
+custom = true
+level = "L2"
+
+[ops."projects.locations.operations.delete"]
+iam_action = "certificatemanager.operations.delete"
+custom = true
+level = "L2"
+
+[ops."projects.locations.get"]
+crud = "none"
+
+[ops."projects.locations.list"]
+crud = "none"

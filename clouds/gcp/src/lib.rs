@@ -1,5 +1,6 @@
 #![forbid(unsafe_code)]
 
+pub mod aip;
 pub mod cel;
 pub mod emulator;
 pub mod hash;

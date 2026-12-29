@@ -202,6 +202,11 @@ fn role_permissions(role: &str) -> Option<&'static [&'static str]> {
         "roles/viewer" => &["*.get", "*.list", "*.getIamPolicy"],
         "roles/aiplatform.admin" => &["aiplatform.*"],
         "roles/aiplatform.user" => &["aiplatform.endpoints.predict"],
+        "roles/certificatemanager.owner" => &["certificatemanager.*"],
+        "roles/certificatemanager.viewer" => &[
+            "certificatemanager.*.get",
+            "certificatemanager.*.list",
+        ],
         "roles/secretmanager.admin" => &["secretmanager.*"],
         "roles/secretmanager.secretAccessor" => &["secretmanager.versions.access"],
         "roles/parametermanager.parameterAccessor" => &[
