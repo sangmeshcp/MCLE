@@ -186,6 +186,7 @@
 /services/oci/containerinstances/ @mcle/oci
 /services/oci/core/ @mcle/oci
 /services/oci/database/ @mcle/oci
+/services/oci/dataflow/ @mcle/oci
 /services/oci/dns/ @mcle/oci
 /services/oci/email/ @mcle/oci
 /services/oci/events/ @mcle/oci

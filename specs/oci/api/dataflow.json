@@ -1,0 +1,164 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "OCI Data Flow API (excerpt)",
+  "version": "20200129"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: Oracle's published OCI Data Flow API spec has no open-source licence (docs/decisions/0003). Operation ids, paths and permission names follow the OCI API reference (docs.oracle.com/iaas/api/#/en/data-flow/20200129/) and the OCI SDK.",
+ "paths": {
+  "/20200129/applications": {
+   "post": {
+    "operationId": "CreateApplication",
+    "x-mcle-iam-action": "DATAFLOW_APPLICATION_CREATE"
+   },
+   "get": {
+    "operationId": "ListApplications",
+    "x-mcle-iam-action": "DATAFLOW_APPLICATION_INSPECT"
+   }
+  },
+  "/20200129/applications/{applicationId}": {
+   "get": {
+    "operationId": "GetApplication",
+    "x-mcle-iam-action": "DATAFLOW_APPLICATION_READ",
+    "parameters": [
+     {
+      "name": "applicationId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "put": {
+    "operationId": "UpdateApplication",
+    "x-mcle-iam-action": "DATAFLOW_APPLICATION_UPDATE",
+    "parameters": [
+     {
+      "name": "applicationId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "delete": {
+    "operationId": "DeleteApplication",
+    "x-mcle-iam-action": "DATAFLOW_APPLICATION_DELETE",
+    "parameters": [
+     {
+      "name": "applicationId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/20200129/applications/{applicationId}/actions/changeCompartment": {
+   "post": {
+    "operationId": "ChangeApplicationCompartment",
+    "x-mcle-iam-action": "DATAFLOW_APPLICATION_UPDATE",
+    "parameters": [
+     {
+      "name": "applicationId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/20200129/runs": {
+   "post": {
+    "operationId": "CreateRun",
+    "x-mcle-iam-action": "DATAFLOW_RUN_CREATE",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "applicationId": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "operationId": "ListRuns",
+    "x-mcle-iam-action": "DATAFLOW_RUN_INSPECT"
+   }
+  },
+  "/20200129/runs/{runId}": {
+   "get": {
+    "operationId": "GetRun",
+    "x-mcle-iam-action": "DATAFLOW_RUN_READ",
+    "parameters": [
+     {
+      "name": "runId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "put": {
+    "operationId": "UpdateRun",
+    "x-mcle-iam-action": "DATAFLOW_RUN_UPDATE",
+    "parameters": [
+     {
+      "name": "runId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "delete": {
+    "operationId": "DeleteRun",
+    "x-mcle-iam-action": "DATAFLOW_RUN_DELETE",
+    "parameters": [
+     {
+      "name": "runId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/20200129/runs/{runId}/actions/changeCompartment": {
+   "post": {
+    "operationId": "ChangeRunCompartment",
+    "x-mcle-iam-action": "DATAFLOW_RUN_UPDATE",
+    "parameters": [
+     {
+      "name": "runId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  }
+ }
+}

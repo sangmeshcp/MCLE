@@ -65,6 +65,8 @@ pub fn permission_needs(permission: &str) -> (String, u8) {
         _ if permission == "CERTIFICATE_AUTHORITY_APPLY" => {
             "certificate-authority-delegates".to_string()
         }
+        "DATAFLOW_APPLICATION" => "dataflow-application".to_string(),
+        "DATAFLOW_RUN" => "dataflow-run".to_string(),
         "SERVICE_CONNECTOR" => "serviceconnectors".to_string(),
         "CERTIFICATE" => "leaf-certificates".to_string(),
         "CERTIFICATE_VERSION" => "leaf-certificate-versions".to_string(),
@@ -86,6 +88,7 @@ fn family_contains(family: &str, ty: &str) -> bool {
                 matches!(ty, "approved-senders" | "email-domains" | "suppressions")
             }
             "opensearch-family" => ty.starts_with("opensearch-"),
+            "dataflow-family" => ty.starts_with("dataflow-"),
             "leaf-certificate-family" => ty.starts_with("leaf-certificate") || ty == "cabundles",
             "certificate-authority-family" => {
                 ty.starts_with("certificate-authorit")
@@ -159,6 +162,7 @@ fn deny_reaches(resource: &str, ty: &str) -> bool {
         "dns" => ty.starts_with("dns"),
         "mysql-family" => ty.starts_with("mysql"),
         "opensearch-family" => ty.starts_with("opensearch"),
+        "dataflow-family" => ty.starts_with("dataflow"),
         "leaf-certificate-family" => has(&["leaf-certificate", "cabundle"]),
         "certificate-authority-family" => has(&["certificate", "cabundle"]),
         "redis-family" => has(&["redis", "oci-cache"]),

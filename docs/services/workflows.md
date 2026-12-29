@@ -34,3 +34,10 @@ Workflows in YAML or JSON, run through the Workflow Executions API.
   implemented.
 
 See [known gaps](../known-gaps.md) and [STATUS.md](../../STATUS.md) for each operation.
+
+## OCI Data Flow
+
+Applications and runs are records. **No Spark application is run:** a new run is `ACCEPTED` and
+stays so until it is canceled, so a caller that waits for it to finish times out (in Terraform,
+keep `oci_dataflow_invoke_run` asynchronous). Pools, private and SQL endpoints, run logs and
+statements are not implemented.
