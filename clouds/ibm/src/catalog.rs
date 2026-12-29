@@ -10,7 +10,7 @@ pub const REGIONS: [&str; 10] = [
 ];
 
 /// `(name, display name, plans, global)`: a global service deploys to `global` only.
-pub const SERVICES: [(&str, &str, &[&str], bool); 16] = [
+pub const SERVICES: [(&str, &str, &[&str], bool); 17] = [
     (
         "cloud-object-storage",
         "Cloud Object Storage",
@@ -64,6 +64,12 @@ pub const SERVICES: [(&str, &str, &[&str], bool); 16] = [
         "messages-for-rabbitmq",
         "Messages for RabbitMQ",
         &["standard"],
+        false,
+    ),
+    (
+        "dashdb-for-transactions",
+        "Db2",
+        &["free", "standard", "enterprise", "performance"],
         false,
     ),
     ("dns-svcs", "DNS Services", &["standard-dns"], true),

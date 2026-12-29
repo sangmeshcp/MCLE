@@ -220,6 +220,9 @@ mcle start --sidecars docker
 - RDS: standalone instances and Aurora clusters each get a server; instances in a cluster and
   read replicas share it, and there is no replication. Oracle and Db2 are control plane only.
   `DBName` (`DatabaseName` for clusters) is created on the server.
+- IBM Db2: a Db2 instance is a `dashdb-for-transactions` resource instance. It is a record with
+  no server, so resource keys for it are refused and the Db2 SaaS API (which the Terraform
+  `ibm_db2` resource also calls) is not served.
 - IBM Cloud Databases: PostgreSQL, MySQL, Redis and Elasticsearch (as
   [OpenSearch](#oci-search-with-opensearch)) instances get a server when the resource
   instance is created. The `admin` password is `parameters.admin_password`, else derived from the

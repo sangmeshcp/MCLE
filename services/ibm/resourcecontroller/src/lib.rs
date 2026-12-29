@@ -171,6 +171,11 @@ impl ResourceController {
                 source,
             ));
         }
+        if inst["resource_id"] == "dashdb-for-transactions" {
+            return Err(records::invalid(
+                "MCLE runs no Db2 server, so it cannot issue credentials for this instance",
+            ));
+        }
         let guid = self.records.uuid();
         let icrn = inst["crn"].as_str().unwrap_or_default();
         let crn = format!("{}:resource-key:{guid}", icrn.trim_end_matches(':'));
