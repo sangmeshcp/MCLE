@@ -351,6 +351,7 @@ impl Tasks {
             if !self.current(generation) {
                 return;
             }
+            let _turn = crate::turn();
             // The task may have been deleted while it ran.
             let Some(mut t) = self.tasks.get(sb, name) else {
                 return;

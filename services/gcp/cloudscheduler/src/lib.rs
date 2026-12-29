@@ -170,6 +170,14 @@ impl CloudScheduler {
     }
 }
 
+// One change at a time: a handler reads records, changes them and writes them back.
+static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
+fn turn() -> std::sync::MutexGuard<'static, ()> {
+    TURN.lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner)
+}
+
 #[async_trait::async_trait]
 impl ServiceFacade for CloudScheduler {
     fn manifest(&self) -> &'static ServiceManifest {
@@ -235,22 +243,24 @@ impl ServiceFacade for CloudScheduler {
                     .await?;
                 // The target may have changed the job, or deleted it.
                 let Some(now) = engine.get(&ctx.sandbox, ty, &name) else {
-                    return self.generic.serve(ctx, get, input).await;
+                    return self.generic.serve_now(ctx, get, input);
                 };
                 let ran = std::mem::replace(&mut body, now.body.clone());
                 body["lastAttemptTime"] = ran["lastAttemptTime"].clone();
                 body["status"] = ran["status"].clone();
                 rec = now;
             }
+            let _turn = turn();
             match action {
                 "pause" => body["state"] = json!("PAUSED"),
                 "resume" => body["state"] = json!("ENABLED"),
                 "run" => {}
                 _ => return Err(CloudError::not_implemented("cloudscheduler", meta.name)),
             }
-            engine.replace(&ctx.sandbox, rec, body)?;
-            return self.generic.serve(ctx, get, input).await;
+            engine.rewrite(&ctx.sandbox, rec, body)?;
+            return self.generic.serve_now(ctx, get, input);
         }
-        self.generic.serve(ctx, meta, input).await
+        let _turn = turn();
+        self.generic.serve_now(ctx, meta, input)
     }
 }

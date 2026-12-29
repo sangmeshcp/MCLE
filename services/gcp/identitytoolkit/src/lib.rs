@@ -74,6 +74,9 @@ impl IdentityToolkit {
     }
 }
 
+// One change at a time: a handler reads records, changes them and writes them back.
+static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 #[async_trait::async_trait]
 impl ServiceFacade for IdentityToolkit {
     fn manifest(&self) -> &'static ServiceManifest {
@@ -87,6 +90,9 @@ impl ServiceFacade for IdentityToolkit {
     }
 
     async fn dispatch(&self, ctx: &RequestContext, op: OpId, input: OpInput) -> Result<OpOutput> {
+        let _turn = TURN
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
         use gen::op::*;
         if op == JWKS {
             return Ok(OpOutput::json(tokens::jwks(&ctx.sandbox)));
