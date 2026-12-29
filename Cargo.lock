@@ -1350,6 +1350,7 @@ dependencies = [
  "mcle-svc-gcp-cloudtracev1",
  "mcle-svc-gcp-compute",
  "mcle-svc-gcp-container",
+ "mcle-svc-gcp-dataflow",
  "mcle-svc-gcp-datastore",
  "mcle-svc-gcp-discoveryengine",
  "mcle-svc-gcp-dns",
@@ -3937,6 +3938,19 @@ dependencies = [
  "mcle-cloud-gcp",
  "mcle-engine-compute",
  "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-gcp-dataflow"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-gcp",
  "mcle-sdk",
  "mcle-testkit",
  "serde",

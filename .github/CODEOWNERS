@@ -126,6 +126,7 @@
 /services/gcp/cloudtracev1/ @mcle/gcp
 /services/gcp/compute/ @mcle/gcp
 /services/gcp/container/ @mcle/gcp
+/services/gcp/dataflow/ @mcle/gcp
 /services/gcp/datastore/ @mcle/gcp
 /services/gcp/discoveryengine/ @mcle/gcp
 /services/gcp/dns/ @mcle/gcp

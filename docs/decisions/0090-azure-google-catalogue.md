@@ -77,3 +77,10 @@ record store per service, every write under its lock, finished operations kept f
   be an honest ranking.
 - The `global-`, `us-` and `eu-discoveryengine` hosts name the service.
 - `[VERIFY]` id rules of data stores, engines and documents.
+
+## Dataflow
+
+- L1 records. Jobs report `JOB_STATE_RUNNING` rather than staying queued, because clients wait
+  for a job to leave the pending states; the service and docs say that nothing runs.
+- `[VERIFY]` the job id format, the default job type of a template launch and the pipeline
+  options reported for it.

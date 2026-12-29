@@ -3241,3 +3241,12 @@ ref = "e0f566e061fdf8ff5063e01b4aee31e142d91ab1"
 license = "BSD-3-Clause"
 license_file = "specs/LICENSES/google-api-go-client.BSD-3-Clause.txt"
 status = "vendored"
+
+[[spec]]
+path = "specs/gcp/api/dataflow.v1b3.json"
+source = "https://github.com/googleapis/google-api-go-client/blob/{ref}/dataflow/v1b3/dataflow-api.json"
+format = "discovery"
+ref = "e0f566e061fdf8ff5063e01b4aee31e142d91ab1"
+license = "BSD-3-Clause"
+license_file = "specs/LICENSES/google-api-go-client.BSD-3-Clause.txt"
+status = "vendored"

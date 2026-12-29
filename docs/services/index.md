@@ -27,7 +27,7 @@ differ only in each cloud's shapes and errors.
 | [Virtual machines and disks](virtual-machines.md) | — | Virtual machines, managed disks (no machine runs) | — | — | — |
 | [Email and SMS](mail.md) | SES, SNS SMS | Communication Services Email and SMS | — | Email Delivery | — |
 | [Kubernetes](kubernetes.md) (`--kubernetes`) | EKS | AKS | GKE | OKE | IBM Cloud Kubernetes Service |
-| [Workflows](workflows.md) | Step Functions | Logic Apps, Data Factory, Synapse (records only) | Workflows | — | — |
+| [Workflows](workflows.md) | Step Functions | Logic Apps, Data Factory, Synapse (records only) | Workflows, Dataflow (records only) | — | — |
 | [Event connectors](connectors.md) | EventBridge Scheduler and Pipes, Firehose | — | Eventarc | — | — |
 | [User sign-up and sign-in](user-identity.md) | Cognito | Entra app registrations | Identity Platform | — | — |
 

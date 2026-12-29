@@ -209,6 +209,8 @@ fn role_permissions(role: &str) -> Option<&'static [&'static str]> {
         "roles/alloydb.admin" => &["alloydb.*"],
         "roles/alloydb.client" => &["alloydb.instances.connect", "alloydb.instances.get"],
         "roles/alloydb.viewer" => &["alloydb.*.get", "alloydb.*.list"],
+        "roles/dataflow.admin" | "roles/dataflow.developer" => &["dataflow.*"],
+        "roles/dataflow.viewer" => &["dataflow.*.get", "dataflow.*.list"],
         "roles/discoveryengine.admin" => &["discoveryengine.*"],
         "roles/discoveryengine.viewer" => &["discoveryengine.*.get", "discoveryengine.*.list"],
         "roles/managedkafka.admin" => &["managedkafka.*"],

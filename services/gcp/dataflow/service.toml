@@ -1,0 +1,113 @@
+[service]
+cloud = "gcp"
+name = "dataflow"
+display = "Dataflow"
+tier = "T2"
+engines = ["crud"]
+owners = ["@mcle/gcp"]
+facade = "custom"
+known_gaps = [
+  "Jobs do not run: no pipeline is executed and no data is read or written, although a job reports JOB_STATE_RUNNING until it is cancelled or drained",
+  "Templates are not read: a launch records its path and parameters without checking them",
+  "Metrics and messages are always empty; snapshots, debug and worker operations are not implemented",
+]
+
+[service.api]
+source = "googleapis/google-api-go-client@e0f566e061fdf8ff5063e01b4aee31e142d91ab1 (dataflow/v1b3)"
+format = "discovery"
+spec = "specs/gcp/api/dataflow.v1b3.json"
+version = "v1b3"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops."projects.jobs.create"]
+iam_action = "dataflow.jobs.create"
+custom = true
+level = "L1"
+
+[ops."projects.jobs.get"]
+iam_action = "dataflow.jobs.get"
+custom = true
+level = "L1"
+
+[ops."projects.jobs.list"]
+iam_action = "dataflow.jobs.list"
+custom = true
+level = "L1"
+
+[ops."projects.jobs.update"]
+iam_action = "dataflow.jobs.update"
+custom = true
+level = "L1"
+
+[ops."projects.jobs.getMetrics"]
+iam_action = "dataflow.metrics.get"
+custom = true
+level = "L1"
+
+[ops."projects.jobs.messages.list"]
+iam_action = "dataflow.messages.list"
+custom = true
+level = "L1"
+
+[ops."projects.locations.jobs.create"]
+iam_action = "dataflow.jobs.create"
+custom = true
+level = "L1"
+
+[ops."projects.locations.jobs.get"]
+iam_action = "dataflow.jobs.get"
+custom = true
+level = "L1"
+
+[ops."projects.locations.jobs.list"]
+iam_action = "dataflow.jobs.list"
+custom = true
+level = "L1"
+
+[ops."projects.locations.jobs.update"]
+iam_action = "dataflow.jobs.update"
+custom = true
+level = "L1"
+
+[ops."projects.locations.jobs.getMetrics"]
+iam_action = "dataflow.metrics.get"
+custom = true
+level = "L1"
+
+[ops."projects.locations.jobs.messages.list"]
+iam_action = "dataflow.messages.list"
+custom = true
+level = "L1"
+
+[ops."projects.jobs.aggregated"]
+iam_action = "dataflow.jobs.list"
+custom = true
+level = "L1"
+
+[ops."projects.templates.create"]
+iam_action = "dataflow.jobs.create"
+custom = true
+level = "L1"
+
+[ops."projects.templates.launch"]
+iam_action = "dataflow.jobs.create"
+custom = true
+level = "L1"
+
+[ops."projects.locations.templates.create"]
+iam_action = "dataflow.jobs.create"
+custom = true
+level = "L1"
+
+[ops."projects.locations.templates.launch"]
+iam_action = "dataflow.jobs.create"
+custom = true
+level = "L1"
+
+[ops."projects.locations.flexTemplates.launch"]
+iam_action = "dataflow.jobs.create"
+custom = true
+level = "L1"

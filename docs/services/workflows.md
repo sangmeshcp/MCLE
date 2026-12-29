@@ -45,3 +45,9 @@ runs: triggers do not fire, there are no runs and no callback URLs.
 Data Factory factories, pipelines, linked services, datasets, data flows, integration runtimes
 and triggers, and Synapse workspaces, SQL pools, Spark pools and firewall rules, are records.
 No pipeline, query or job runs. Starting or pausing a trigger or pool changes only its state.
+
+## Google Dataflow
+
+Jobs, and launches from classic and flex templates, are records. No pipeline runs: a job reports
+`JOB_STATE_RUNNING` until it is cancelled or drained, its metrics and messages are empty, and a
+template path is recorded without being read.
