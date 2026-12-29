@@ -28,7 +28,7 @@ differ only in each cloud's shapes and errors.
 | [Email and SMS](mail.md) | SES, SNS SMS | Communication Services Email | — | Email Delivery | — |
 | [Kubernetes](kubernetes.md) (`--kubernetes`) | EKS | AKS | GKE | OKE | IBM Cloud Kubernetes Service |
 | [Workflows](workflows.md) | Step Functions | — | Workflows | — | — |
-| [Event connectors](connectors.md) | EventBridge Scheduler and Pipes, Firehose | — | Eventarc | — | — |
+| [Event connectors](connectors.md) | EventBridge Scheduler and Pipes, Firehose | — | Eventarc | Connector Hub | — |
 | [User sign-up and sign-in](user-identity.md) | Cognito | Entra app registrations | Identity Platform | — | — |
 
 Events flow between services as they do in the cloud. An S3 upload can notify an SQS queue,

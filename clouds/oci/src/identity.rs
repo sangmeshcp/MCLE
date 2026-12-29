@@ -65,6 +65,7 @@ pub fn permission_needs(permission: &str) -> (String, u8) {
         _ if permission == "CERTIFICATE_AUTHORITY_APPLY" => {
             "certificate-authority-delegates".to_string()
         }
+        "SERVICE_CONNECTOR" => "serviceconnectors".to_string(),
         "CERTIFICATE" => "leaf-certificates".to_string(),
         "CERTIFICATE_VERSION" => "leaf-certificate-versions".to_string(),
         "CERTIFICATE_BUNDLE" => "leaf-certificate-bundles".to_string(),

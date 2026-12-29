@@ -1,0 +1,62 @@
+[service]
+cloud = "oci"
+name = "connectorhub"
+display = "Connector Hub"
+tier = "T1"
+engines = ["crud", "log"]
+owners = ["@mcle/oci"]
+facade = "custom"
+protocol = "ociRest"
+known_gaps = [
+  "Only Streaming sources are moved; Logging, Monitoring, Queue and plugin sources are refused",
+  "Function tasks, and Logging Analytics and Monitoring targets, are refused",
+  "Batches are moved as soon as they are read: batch size and time settings are recorded and do not hold data back",
+  "Delivery is handed to the target once: a target that fails does not stop the connector, and the batch is not retried until the source moves it again",
+  "The connector's own policies (request.principal.type='serviceconnector') are not checked when data moves",
+]
+
+[service.api]
+source = "MCLE-authored excerpt (OCI Connector Hub API 20200909)"
+format = "openapi"
+spec = "specs/oci/api/connectorhub.json"
+version = "20200909"
+
+[defaults]
+level = "L2"
+plane = "control"
+
+[ops.CreateServiceConnector]
+custom = true
+
+[ops.ListServiceConnectors]
+custom = true
+
+[ops.GetServiceConnector]
+custom = true
+
+[ops.UpdateServiceConnector]
+custom = true
+
+[ops.DeleteServiceConnector]
+custom = true
+
+[ops.ActivateServiceConnector]
+custom = true
+
+[ops.DeactivateServiceConnector]
+custom = true
+
+[ops.ChangeServiceConnectorCompartment]
+custom = true
+
+[ops.ListWorkRequests]
+custom = true
+
+[ops.GetWorkRequest]
+custom = true
+
+[ops.ListWorkRequestErrors]
+custom = true
+
+[ops.ListWorkRequestLogs]
+custom = true

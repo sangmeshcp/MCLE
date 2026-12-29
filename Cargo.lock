@@ -1405,6 +1405,7 @@ dependencies = [
  "mcle-svc-oci-artifacts",
  "mcle-svc-oci-auth",
  "mcle-svc-oci-certificates",
+ "mcle-svc-oci-connectorhub",
  "mcle-svc-oci-containerengine",
  "mcle-svc-oci-containerinstances",
  "mcle-svc-oci-core",
@@ -4758,6 +4759,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-oci-connectorhub"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "mcle-cloud-oci",
+ "mcle-engine-crud",
+ "mcle-engine-log",
+ "mcle-engine-pubsub",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-oci-containerengine"
 version = "0.2.0"
 dependencies = [
@@ -5128,6 +5147,7 @@ dependencies = [
  "base64 0.22.1",
  "mcle-cloud-oci",
  "mcle-engine-log",
+ "mcle-engine-pubsub",
  "mcle-sdk",
  "mcle-testkit",
  "serde",

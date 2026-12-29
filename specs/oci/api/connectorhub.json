@@ -1,0 +1,166 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "OCI Connector Hub API (excerpt)",
+  "version": "20200909"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: Oracle's published OCI Connector Hub API spec has no open-source licence (docs/decisions/0003). Operation ids, paths and permission names follow the OCI API reference (docs.oracle.com/iaas/api/#/en/serviceconnectors/20200909/) and the OCI SDK.",
+ "paths": {
+  "/20200909/serviceConnectors": {
+   "post": {
+    "operationId": "CreateServiceConnector",
+    "x-mcle-iam-action": "SERVICE_CONNECTOR_CREATE"
+   },
+   "get": {
+    "operationId": "ListServiceConnectors",
+    "x-mcle-iam-action": "SERVICE_CONNECTOR_INSPECT"
+   }
+  },
+  "/20200909/serviceConnectors/{serviceConnectorId}": {
+   "get": {
+    "operationId": "GetServiceConnector",
+    "x-mcle-iam-action": "SERVICE_CONNECTOR_READ",
+    "parameters": [
+     {
+      "name": "serviceConnectorId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "put": {
+    "operationId": "UpdateServiceConnector",
+    "x-mcle-iam-action": "SERVICE_CONNECTOR_UPDATE",
+    "parameters": [
+     {
+      "name": "serviceConnectorId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "delete": {
+    "operationId": "DeleteServiceConnector",
+    "x-mcle-iam-action": "SERVICE_CONNECTOR_DELETE",
+    "parameters": [
+     {
+      "name": "serviceConnectorId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/20200909/serviceConnectors/{serviceConnectorId}/actions/activate": {
+   "post": {
+    "operationId": "ActivateServiceConnector",
+    "x-mcle-iam-action": "SERVICE_CONNECTOR_UPDATE",
+    "parameters": [
+     {
+      "name": "serviceConnectorId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/20200909/serviceConnectors/{serviceConnectorId}/actions/deactivate": {
+   "post": {
+    "operationId": "DeactivateServiceConnector",
+    "x-mcle-iam-action": "SERVICE_CONNECTOR_UPDATE",
+    "parameters": [
+     {
+      "name": "serviceConnectorId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/20200909/serviceConnectors/{serviceConnectorId}/actions/changeCompartment": {
+   "post": {
+    "operationId": "ChangeServiceConnectorCompartment",
+    "x-mcle-iam-action": "SERVICE_CONNECTOR_MOVE",
+    "parameters": [
+     {
+      "name": "serviceConnectorId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/20200909/workRequests": {
+   "get": {
+    "operationId": "ListWorkRequests",
+    "x-mcle-iam-action": "SERVICE_CONNECTOR_INSPECT"
+   }
+  },
+  "/20200909/workRequests/{workRequestId}": {
+   "get": {
+    "operationId": "GetWorkRequest",
+    "x-mcle-iam-action": "SERVICE_CONNECTOR_INSPECT",
+    "parameters": [
+     {
+      "name": "workRequestId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/20200909/workRequests/{workRequestId}/errors": {
+   "get": {
+    "operationId": "ListWorkRequestErrors",
+    "x-mcle-iam-action": "SERVICE_CONNECTOR_INSPECT",
+    "parameters": [
+     {
+      "name": "workRequestId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/20200909/workRequests/{workRequestId}/logs": {
+   "get": {
+    "operationId": "ListWorkRequestLogs",
+    "x-mcle-iam-action": "SERVICE_CONNECTOR_INSPECT",
+    "parameters": [
+     {
+      "name": "workRequestId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  }
+ }
+}
