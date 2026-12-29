@@ -953,7 +953,7 @@ ref = "UNPINNED"
 license = "IBM docs terms (not redistributable)"
 status = "excerpt"
 tracks = "https://github.com/IBM/secrets-manager-go-sdk"
-tracks_ref = "v2.0.36"
+tracks_ref = "v2.0.37"
 
 [[spec]]
 path = "specs/ibm/api/codeengine.json"

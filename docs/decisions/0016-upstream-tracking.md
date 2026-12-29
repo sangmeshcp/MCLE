@@ -79,3 +79,11 @@ changes upstream stays served from the retained previous spec. Remaining:
   - platform-services-go-sdk v0.103.6, networking-go-sdk v0.56.3 and ibm-cos-sdk-go v1.15.2 only
     add operations; secrets-manager, code-engine, container-registry and cos-config changed
     only their version or doc comments.
+- 2026-12-29 ([0091](0091-oci-ibm-catalogue.md)): every operation of the OCI excerpts that was
+  in oci-go-sdk v65.132.0 is still in v65.134.1 with the same method and path (the four
+  pre-authenticated request URLs are not in the SDK). The same holds for code-engine-go-sdk
+  v6.0.37 to v6.0.47 (function invocation URLs are not in the SDK), networking-go-sdk v0.56.3
+  to v0.57.0 and secrets-manager-go-sdk v2.0.27 to v2.0.37; v2.0.36 to v2.0.37 changed only
+  the version and `go.mod`, and `tracks_ref` moved to it. azure-cosmos 4.17.2 was not compared
+  file by file; the Cosmos DB SDK tests pass with it.
+
