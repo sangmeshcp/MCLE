@@ -258,28 +258,30 @@ impl Ocids {
         id: &str,
         patch: &Value,
     ) -> Result<Value, CloudError> {
-        let rec = self
-            .record(ctx, kind, id)
-            .ok_or_else(|| not_found(kind.noun, id))?;
-        let mut body = rec.body.clone();
-        if let (Some(b), Some(p)) = (body.as_object_mut(), patch.as_object()) {
-            for (k, v) in p {
-                if k != "id" && !v.is_null() {
-                    b.insert(k.clone(), v.clone());
+        self.engine
+            .update::<CloudError>(&ctx.sandbox, &store_type(kind.ocid), id, |rec| {
+                let mut body = rec.body.clone();
+                if let (Some(b), Some(p)) = (body.as_object_mut(), patch.as_object()) {
+                    for (k, v) in p {
+                        if k != "id" && !v.is_null() {
+                            b.insert(k.clone(), v.clone());
+                        }
+                    }
                 }
-            }
-        }
-        self.put(ctx, rec, body)
+                Ok(body)
+            })?
+            .map(|r| r.body)
+            .ok_or_else(|| not_found(kind.noun, id))
     }
 
-    /// Replaces a stored resource's body.
+    /// Stores what `body` changes in `rec`, keeping what others wrote since it was read.
     pub fn put(
         &self,
         ctx: &RequestContext,
         rec: CrudRecord,
         body: Value,
     ) -> Result<Value, CloudError> {
-        Ok(self.engine.replace(&ctx.sandbox, rec, body)?.body)
+        Ok(self.engine.rewrite(&ctx.sandbox, rec, body)?.body)
     }
 
     /// Applies `change` to a record's body under a lock, so parallel changes to the same

@@ -65,6 +65,14 @@ fn paginate(out: &mut OpOutput, input: &OpInput, field: &str) {
     }
 }
 
+// One change at a time: a handler reads records, changes them and writes them back.
+static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
+pub(crate) fn turn() -> std::sync::MutexGuard<'static, ()> {
+    TURN.lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner)
+}
+
 #[async_trait::async_trait]
 impl ServiceFacade for CloudTasks {
     fn manifest(&self) -> &'static ServiceManifest {
@@ -87,6 +95,7 @@ impl ServiceFacade for CloudTasks {
         op: OpId,
         input: OpInput,
     ) -> Result<OpOutput, CloudError> {
+        let _turn = turn();
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
@@ -151,11 +160,11 @@ impl ServiceFacade for CloudTasks {
                 _ => return Err(CloudError::not_implemented("cloudtasks", meta.name)),
             }
             engine.replace(&ctx.sandbox, rec, body)?;
-            return self.generic.serve(ctx, get, input).await;
+            return self.generic.serve_now(ctx, get, input);
         }
         let name = iam::resource_name(&input);
         let page = input.clone();
-        let mut out = self.generic.serve(ctx, meta, input).await?;
+        let mut out = self.generic.serve_now(ctx, meta, input)?;
         if meta.name == "projects.locations.queues.list" {
             paginate(&mut out, &page, "queues");
         }

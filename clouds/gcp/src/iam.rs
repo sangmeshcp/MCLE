@@ -164,6 +164,11 @@ pub fn set_policy(
     resource: &str,
     mut policy: Value,
 ) -> Result<Value, CloudError> {
+    // Two writers holding the same etag must not both pass the check.
+    static WRITE: std::sync::Mutex<()> = std::sync::Mutex::new(());
+    let _write = WRITE
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
     let current = get_policy(host, sb, resource);
     if let Some(etag) = policy
         .get("etag")

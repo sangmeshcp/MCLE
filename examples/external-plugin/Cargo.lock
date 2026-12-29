@@ -1220,6 +1220,7 @@ dependencies = [
  "mcle-sdk",
  "serde",
  "serde_json",
+ "tokio",
 ]
 
 [[package]]
@@ -1716,6 +1717,7 @@ dependencies = [
  "serde",
  "serde_json",
  "time",
+ "tokio",
 ]
 
 [[package]]
@@ -2020,6 +2022,7 @@ dependencies = [
  "serde",
  "serde_json",
  "time",
+ "tokio",
 ]
 
 [[package]]

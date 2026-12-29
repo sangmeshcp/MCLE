@@ -39,6 +39,9 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
     })
 }
 
+// One change at a time: a handler reads records, changes them and writes them back.
+static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 #[async_trait::async_trait]
 impl ServiceFacade for Consumption {
     fn manifest(&self) -> &'static ServiceManifest {
@@ -57,6 +60,9 @@ impl ServiceFacade for Consumption {
         op: OpId,
         mut input: OpInput,
     ) -> Result<OpOutput, CloudError> {
+        let _turn = TURN
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
@@ -64,7 +70,7 @@ impl ServiceFacade for Consumption {
             .crud
             .ok_or_else(|| CloudError::not_implemented("consumption", meta.name))?;
         if binding.resource != BUDGET || binding.verb != CrudVerb::Upsert {
-            return self.generic.serve(ctx, meta, input).await;
+            return self.generic.serve_now(ctx, meta, input);
         }
         let engine = self.generic.engine();
         let sb = &ctx.sandbox;
@@ -82,7 +88,7 @@ impl ServiceFacade for Consumption {
             }
         }
         budgets::accept(&mut input.body, self.host.clock.now())?;
-        let mut out = self.generic.serve(ctx, meta, input).await?;
+        let mut out = self.generic.serve_now(ctx, meta, input)?;
         if let Some(rec) = engine.get(sb, BUDGET, &key) {
             let mut body = rec.body.clone();
             if let Some(o) = body.as_object_mut() {

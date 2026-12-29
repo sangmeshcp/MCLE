@@ -78,6 +78,9 @@ def test_tags(ecr):
     ecr.tag_resource(resourceArn=arn, tags=[{"Key": "env", "Value": "prod"}, {"Key": "team", "Value": "a"}])
     tags = {t["Key"]: t["Value"] for t in ecr.list_tags_for_resource(resourceArn=arn)["tags"]}
     assert tags == {"env": "prod", "team": "a"}
+    ecr.tag_resource(resourceArn=arn, tags=[{"Key": "team", "Value": "b"}])
+    tags = {t["Key"]: t["Value"] for t in ecr.list_tags_for_resource(resourceArn=arn)["tags"]}
+    assert tags == {"env": "prod", "team": "b"}
     missing = arn.replace("repository/app", "repository/nope")
     assert code(ecr.list_tags_for_resource, resourceArn=missing) == "RepositoryNotFoundException"
     assert code(ecr.tag_resource, resourceArn=missing, tags=[{"Key": "a", "Value": "b"}]) == "RepositoryNotFoundException"

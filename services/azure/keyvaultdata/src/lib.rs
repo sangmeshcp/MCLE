@@ -465,7 +465,7 @@ impl KeyVaultData {
         }
     }
 
-    async fn handle(
+    fn handle(
         &self,
         ctx: &RequestContext,
         op: &str,
@@ -782,6 +782,10 @@ impl KeyVaultData {
     }
 }
 
+// One change at a time: a handler reads records, changes them and writes them back.
+// Making a key can take a while: waiting for this one leaves the worker free.
+static TURN: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
+
 #[async_trait::async_trait]
 impl ServiceFacade for KeyVaultData {
     fn manifest(&self) -> &'static ServiceManifest {
@@ -800,6 +804,7 @@ impl ServiceFacade for KeyVaultData {
         op: OpId,
         input: OpInput,
     ) -> Result<OpOutput, CloudError> {
+        let _turn = TURN.lock().await;
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
@@ -821,6 +826,6 @@ impl ServiceFacade for KeyVaultData {
         if meta.name == "VaultEndpoint" {
             return Err(CloudError::not_found("Not found.").with_code("NotFound"));
         }
-        self.handle(ctx, meta.name, &input).await
+        self.handle(ctx, meta.name, &input)
     }
 }

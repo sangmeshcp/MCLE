@@ -119,6 +119,9 @@ fn parent(ctx: &RequestContext) -> String {
     }
 }
 
+// One change at a time: a handler reads records, changes them and writes them back.
+static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 #[async_trait::async_trait]
 impl ServiceFacade for CloudWatch {
     fn manifest(&self) -> &'static ServiceManifest {
@@ -137,6 +140,9 @@ impl ServiceFacade for CloudWatch {
         op: OpId,
         input: OpInput,
     ) -> Result<OpOutput, CloudError> {
+        let _turn = TURN
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
@@ -169,7 +175,7 @@ impl ServiceFacade for CloudWatch {
             },
             "PutMetricAlarm" => {
                 let name = b["AlarmName"].as_str().unwrap_or_default().to_string();
-                let out = self.generic.dispatch(ctx, op, input).await?;
+                let out = self.generic.serve_now(ctx, meta, input)?;
                 if let Some(id) = self
                     .generic
                     .engine()
@@ -229,7 +235,7 @@ impl ServiceFacade for CloudWatch {
                 }
                 Ok(OpOutput::json(json!({})))
             }
-            _ => self.generic.dispatch(ctx, op, input).await,
+            _ => self.generic.serve_now(ctx, meta, input),
         }
     }
 }

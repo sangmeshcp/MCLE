@@ -1486,7 +1486,14 @@ impl ElastiCache {
                 }
             }
         }
-        let value = match self.handle(ctx, op, b) {
+        let result = {
+            // One change at a time: a handler reads records, changes them and writes them back.
+            let _turn = TURN
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
+            self.handle(ctx, op, b)
+        };
+        let value = match result {
             Ok(v) => v,
             Err(e) => {
                 if let (Some((kind, id)), Some(_)) = (&target, &local) {
@@ -1567,6 +1574,8 @@ fn public(mut body: Value) -> Value {
     }
     body
 }
+
+static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
 
 #[async_trait::async_trait]
 impl ServiceFacade for ElastiCache {

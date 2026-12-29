@@ -43,6 +43,9 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
     })
 }
 
+// One change at a time: a handler reads records, changes them and writes them back.
+static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 #[async_trait::async_trait]
 impl ServiceFacade for SecretManager {
     fn manifest(&self) -> &'static ServiceManifest {
@@ -61,6 +64,9 @@ impl ServiceFacade for SecretManager {
         op: OpId,
         input: OpInput,
     ) -> Result<OpOutput, CloudError> {
+        let _turn = TURN
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
@@ -119,7 +125,7 @@ impl ServiceFacade for SecretManager {
             }
             _ => self.expire(&ctx.sandbox, &secret_name(&input)),
         }
-        let out = self.generic.serve(ctx, meta, input.clone()).await?;
+        let out = self.generic.serve_now(ctx, meta, input.clone())?;
         if deleting && out.status < 300 {
             let secret = secret_name(&input);
             self.migrate(&ctx.sandbox, &secret);

@@ -517,6 +517,10 @@ impl Kms {
     }
 }
 
+// One change at a time: a handler reads records, changes them and writes them back.
+// Making a key can take a while: waiting for this one leaves the worker free.
+static TURN: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
+
 #[async_trait::async_trait]
 impl ServiceFacade for Kms {
     fn manifest(&self) -> &'static ServiceManifest {
@@ -535,6 +539,7 @@ impl ServiceFacade for Kms {
         op: OpId,
         input: OpInput,
     ) -> Result<OpOutput, CloudError> {
+        let _turn = TURN.lock().await;
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;

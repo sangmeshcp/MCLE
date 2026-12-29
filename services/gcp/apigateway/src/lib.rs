@@ -230,6 +230,9 @@ fn render(v: &mut Value, full: bool) {
     }
 }
 
+// One change at a time: a handler reads records, changes them and writes them back.
+static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 #[async_trait]
 impl ServiceFacade for ApiGateway {
     fn manifest(&self) -> &'static ServiceManifest {
@@ -253,6 +256,9 @@ impl ServiceFacade for ApiGateway {
         if meta.name.starts_with("invoke.") {
             return Ok(self.invoke(ctx, &input).await);
         }
+        let _turn = TURN
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
         if meta.name.ends_with("IamPolicy") || meta.name.ends_with(".testIamPermissions") {
             let name = iam::resource_name(&input);
             let exists = ["api", "api_config", "gateway"]
@@ -269,7 +275,7 @@ impl ServiceFacade for ApiGateway {
         }
         self.prepare(ctx, meta.name, &mut input)?;
         let full = mcle_cloud_gcp::query(&input, "view") == Some("FULL");
-        let mut out = self.generic.serve(ctx, meta, input).await?;
+        let mut out = self.generic.serve_now(ctx, meta, input)?;
         if let Body::Json(v) = &mut out.body {
             if v.get("done").is_some() {
                 render(&mut v["response"], false);

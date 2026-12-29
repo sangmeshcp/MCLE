@@ -70,8 +70,11 @@ def test_symmetric_encryption_and_data_keys(mcle):
 
     assert kms.list_key_policies(KeyId=kid)["PolicyNames"] == ["default"]
     kms.tag_resource(KeyId=kid, Tags=[{"TagKey": "a", "TagValue": "1"}, {"TagKey": "b", "TagValue": "2"}])
-    kms.untag_resource(KeyId=kid, TagKeys=["a"])
-    assert kms.list_resource_tags(KeyId=kid)["Tags"] == [{"TagKey": "b", "TagValue": "2"}]
+    kms.tag_resource(KeyId=kid, Tags=[{"TagKey": "b", "TagValue": "3"}, {"TagKey": "c", "TagValue": "4"}])
+    tags = {t["TagKey"]: t["TagValue"] for t in kms.list_resource_tags(KeyId=kid)["Tags"]}
+    assert tags == {"a": "1", "b": "3", "c": "4"}
+    kms.untag_resource(KeyId=kid, TagKeys=["a", "c"])
+    assert kms.list_resource_tags(KeyId=kid)["Tags"] == [{"TagKey": "b", "TagValue": "3"}]
     assert [a["AliasName"] for a in kms.list_aliases(KeyId=arn)["Aliases"]] == ["alias/app"]
     kms.delete_alias(AliasName="alias/app")
     with pytest.raises(ClientError) as e:

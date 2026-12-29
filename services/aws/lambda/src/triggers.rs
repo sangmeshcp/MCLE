@@ -305,6 +305,7 @@ async fn poll(me: Weak<Lambda>, sb: SandboxId, id: String, generation: u64) {
 
 impl Lambda {
     fn record_result(&self, sb: &SandboxId, id: &str, result: &str) {
+        let _records = self.records.lock().unwrap_or_else(|e| e.into_inner());
         let Some(mut esm) = self.host.state.get(ESM_NS, sb, id) else {
             return;
         };

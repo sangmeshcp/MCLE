@@ -582,7 +582,14 @@ impl ServiceFacade for Facade {
             }
             _ => {}
         }
-        let out = engine.handle(&r, meta.name)?;
+        let out = {
+            // One change at a time: a handler reads records, changes them and writes them back.
+            static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
+            let _turn = TURN
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
+            engine.handle(&r, meta.name)?
+        };
         for (key, v) in gone {
             engine.remove_app(&ctx.sandbox, &key, &v).await;
         }

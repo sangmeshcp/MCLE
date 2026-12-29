@@ -546,6 +546,11 @@ impl ServiceFacade for Queues {
         if meta.plane == mcle_sdk::Plane::Data {
             self.data(ctx, meta.name, &input).await
         } else {
+            // One change at a time: a handler reads records, changes them and writes them back.
+            static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
+            let _turn = TURN
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
             self.admin(ctx, meta.name, &input)
         }
     }

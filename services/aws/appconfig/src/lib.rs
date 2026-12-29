@@ -933,6 +933,14 @@ impl AppConfig {
     }
 }
 
+// One change at a time: a handler reads records, changes them and writes them back.
+static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
+fn turn() -> std::sync::MutexGuard<'static, ()> {
+    TURN.lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner)
+}
+
 #[async_trait::async_trait]
 impl ServiceFacade for AppConfig {
     fn manifest(&self) -> &'static ServiceManifest {
@@ -955,7 +963,8 @@ impl ServiceFacade for AppConfig {
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
         if meta.crud.is_some() {
-            return self.generic.serve(ctx, meta, input).await;
+            let _turn = turn();
+            return self.generic.serve_now(ctx, meta, input);
         }
         match meta.name {
             "CreateHostedConfigurationVersion" => self.version_with_actions(ctx, input).await,
@@ -963,9 +972,13 @@ impl ServiceFacade for AppConfig {
             "CreateExtension" | "UpdateExtension" => {
                 self.check_extension_roles(ctx, &input.body["Actions"])
                     .await?;
+                let _turn = turn();
                 self.op(ctx, meta.name, &input)
             }
-            _ => self.op(ctx, meta.name, &input),
+            _ => {
+                let _turn = turn();
+                self.op(ctx, meta.name, &input)
+            }
         }
     }
 }

@@ -185,7 +185,7 @@ impl Sql {
         }
         let mut body = rec.body.clone();
         body["properties"]["status"] = json!(status);
-        Ok(engine.replace(&ctx.sandbox, rec, body)?.body)
+        Ok(engine.rewrite(&ctx.sandbox, rec, body)?.body)
     }
 }
 
@@ -291,7 +291,7 @@ impl ServiceFacade for Sql {
                 {
                     p["fullyQualifiedDomainName"] = json!(ep.host);
                 }
-                let rec = engine.replace(sb, rec, body)?;
+                let rec = engine.rewrite(sb, rec, body)?;
                 if matches!(out.body, Body::Json(_)) {
                     out.body = Body::Json(rec.body);
                 }
@@ -339,7 +339,7 @@ impl ServiceFacade for Sql {
                         .await
                         .map_err(CloudError::internal)?;
                 }
-                let rec = engine.replace(sb, rec, body)?;
+                let rec = engine.rewrite(sb, rec, body)?;
                 if previous.is_none() {
                     for (ty, suffix, policy) in policies::defaults(&location) {
                         seed_child(engine, sb, ty, &id, suffix, policy)?;

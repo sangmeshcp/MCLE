@@ -328,6 +328,7 @@ impl RegistryEngine {
 
     /// Removes a repository with its manifests and tags. Blobs stay, shared by digest.
     pub fn delete_repository(&self, sb: &SandboxId, name: &str) -> bool {
+        let _g = WRITE.lock();
         self.repos.delete(sb, name).is_some()
     }
 

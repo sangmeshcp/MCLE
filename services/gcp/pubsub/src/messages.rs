@@ -203,12 +203,17 @@ impl PubSub {
                 Ok(json!({}))
             }
             "projects.subscriptions.modifyPushConfig" => {
-                let mut body = sub.body.clone();
-                body["pushConfig"] = match &input.body["pushConfig"] {
+                let push = match &input.body["pushConfig"] {
                     Value::Null => json!({}),
                     p => p.clone(),
                 };
-                self.generic.engine().replace(sb, sub, body)?;
+                self.generic
+                    .engine()
+                    .update::<CloudError>(sb, "subscription", &sub.id, |sub| {
+                        let mut body = sub.body.clone();
+                        body["pushConfig"] = push;
+                        Ok(body)
+                    })?;
                 Ok(json!({}))
             }
             _ => Err(CloudError::not_implemented("pubsub", op)),

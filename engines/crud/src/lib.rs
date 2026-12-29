@@ -9,12 +9,43 @@ use mcle_sdk::{
 use serde_json::Value;
 use std::sync::Arc;
 
+mod locks;
+pub use locks::RecordGuard;
+use locks::RecordLocks;
+
 pub const NS: &str = "crud";
 
 #[derive(Clone)]
 pub struct CrudEngine {
     store: Store<CrudRecord>,
     host: Host,
+    locks: Arc<RecordLocks>,
+}
+
+/// Carries the difference between `read` and `new` over to `target`.
+fn apply_changes(target: &mut Value, read: &Value, new: Value) {
+    if *read == new {
+        return;
+    }
+    match (target.as_object_mut(), read.as_object(), new) {
+        (Some(target), Some(read), Value::Object(mut new)) => {
+            for k in read.keys() {
+                if !new.contains_key(k) {
+                    target.remove(k);
+                }
+            }
+            for (k, v) in std::mem::take(&mut new) {
+                match (target.get_mut(&k), read.get(&k)) {
+                    (Some(t), Some(r)) => apply_changes(t, r, v),
+                    (_, Some(r)) if *r == v => {}
+                    _ => {
+                        target.insert(k, v);
+                    }
+                }
+            }
+        }
+        (_, _, new) => *target = new,
+    }
 }
 
 fn key(resource_type: &str, id: &str) -> String {
@@ -26,7 +57,48 @@ impl CrudEngine {
         CrudEngine {
             store: Store::new(host.state.clone(), NS),
             host: host.clone(),
+            locks: host.extension(RecordLocks::default),
         }
+    }
+
+    /// Holds one record, against every engine of the same instance, until the guard is dropped.
+    /// Take it around any read of a record that decides what is written back. The same thread
+    /// may take it again. Do not call another service, or wait, while holding it.
+    pub fn lock(&self, sb: &SandboxId, ty: &str, id: &str) -> RecordGuard {
+        self.locks.lock(sb, key(ty, id))
+    }
+
+    /// Reads, changes and writes one record as one step. `None` if there is no such record.
+    pub fn update<E: From<CloudError>>(
+        &self,
+        sb: &SandboxId,
+        ty: &str,
+        id: &str,
+        change: impl FnOnce(&CrudRecord) -> Result<Value, E>,
+    ) -> Result<Option<CrudRecord>, E> {
+        let _record = self.lock(sb, ty, id);
+        let Some(rec) = self.get(sb, ty, id) else {
+            return Ok(None);
+        };
+        let body = change(&rec)?;
+        Ok(Some(self.replace(sb, rec, body)?))
+    }
+
+    /// `replace` for a writer that could not hold the record since it read `read`, because it
+    /// waited for something: only what it changed is applied to the record as it is now.
+    /// Arrays count as one value. Not found if the record was deleted meanwhile.
+    pub fn rewrite(
+        &self,
+        sb: &SandboxId,
+        read: CrudRecord,
+        body: Value,
+    ) -> Result<CrudRecord, CloudError> {
+        self.update(sb, &read.resource_type, &read.id, |now| {
+            let mut merged = now.body.clone();
+            apply_changes(&mut merged, &read.body, body);
+            Ok::<_, CloudError>(merged)
+        })?
+        .ok_or_else(|| CloudError::not_found("the resource was deleted during the change"))
     }
 
     pub fn get(&self, sb: &SandboxId, ty: &str, id: &str) -> Option<CrudRecord> {
@@ -66,12 +138,15 @@ impl CrudEngine {
         rec.body = body;
         rec.updated = self.host.clock.now();
         rec.generation += 1;
+        let _record = self.lock(sb, &rec.resource_type, &rec.id);
         self.store
             .put(sb, &key(&rec.resource_type, &rec.id), &rec)?;
         Ok(rec)
     }
 
     pub fn delete(&self, sb: &SandboxId, ty: &str, id: &str) -> Option<CrudRecord> {
+        // Waits for an update in progress, which would otherwise write the record back.
+        let _record = self.lock(sb, ty, id);
         self.store.delete(sb, &key(ty, id))
     }
 
@@ -172,6 +247,16 @@ impl GenericCrudFacade {
         meta: &OpMeta,
         input: OpInput,
     ) -> Result<OpOutput, CloudError> {
+        self.serve_now(ctx, meta, input)
+    }
+
+    /// `serve` for a caller that holds a lock across it, which it cannot do across an await.
+    pub fn serve_now(
+        &self,
+        ctx: &RequestContext,
+        meta: &OpMeta,
+        input: OpInput,
+    ) -> Result<OpOutput, CloudError> {
         let Some(binding) = meta.crud else {
             return Err(CloudError::not_implemented(self.manifest.name, meta.name));
         };
@@ -205,6 +290,7 @@ impl GenericCrudFacade {
                 )
             }
             CrudVerb::Upsert => {
+                let record = self.engine.lock(sb, ty, &target.id);
                 let (rec, created) = match self.engine.get(sb, ty, &target.id) {
                     Some(existing) => {
                         let body = sh.update_body(ctx, res, &existing, &input)?;
@@ -218,6 +304,7 @@ impl GenericCrudFacade {
                         }
                     }
                 };
+                drop(record);
                 self.emit(ctx, meta, &rec);
                 sh.render(
                     ctx,
@@ -245,12 +332,12 @@ impl GenericCrudFacade {
                 )
             }
             CrudVerb::Update => {
-                let existing = self
+                let rec = self
                     .engine
-                    .get(sb, ty, &target.id)
+                    .update(sb, ty, &target.id, |existing| {
+                        sh.update_body(ctx, res, existing, &input)
+                    })?
                     .ok_or_else(|| sh.not_found(res, &target))?;
-                let body = sh.update_body(ctx, res, &existing, &input)?;
-                let rec = self.engine.replace(sb, existing, body)?;
                 self.emit(ctx, meta, &rec);
                 sh.render(
                     ctx,
@@ -441,6 +528,154 @@ mod tests {
             body,
             ..Default::default()
         }
+    }
+
+    /// Appends the request's `v` to the record's list.
+    struct Appends;
+    impl CrudShaper for Appends {
+        fn target(
+            &self,
+            c: &RequestContext,
+            r: &CrudResource,
+            verb: CrudVerb,
+            i: &OpInput,
+        ) -> Result<CrudTarget, CloudError> {
+            Plain.target(c, r, verb, i)
+        }
+        fn create_body(
+            &self,
+            _c: &RequestContext,
+            _r: &CrudResource,
+            _t: &CrudTarget,
+            _i: &OpInput,
+        ) -> Result<Value, CloudError> {
+            Ok(json!({"list": []}))
+        }
+        fn update_body(
+            &self,
+            _c: &RequestContext,
+            _r: &CrudResource,
+            existing: &CrudRecord,
+            i: &OpInput,
+        ) -> Result<Value, CloudError> {
+            let mut body = existing.body.clone();
+            std::thread::sleep(std::time::Duration::from_millis(2));
+            if let Some(list) = body["list"].as_array_mut() {
+                list.push(i.body["v"].clone());
+            }
+            Ok(body)
+        }
+        fn render(
+            &self,
+            c: &RequestContext,
+            r: &CrudResource,
+            v: CrudVerb,
+            res: CrudResult<'_>,
+        ) -> Result<OpOutput, CloudError> {
+            Plain.render(c, r, v, res)
+        }
+    }
+
+    fn length(e: &CrudEngine, id: &str) -> Option<usize> {
+        let rec = e.get(&SandboxId::default(), "thing", id)?;
+        rec.body["list"].as_array().map(Vec::len)
+    }
+
+    #[test]
+    fn concurrent_updates_are_all_kept() {
+        let host = mcle_core::build_host(&Default::default()).unwrap();
+        // Two facades over one store, as two services of a cloud are.
+        let facades = [0, 1].map(|_| {
+            GenericCrudFacade::new(&host, &MANIFEST, &ROUTES, &OPS, &RES, Arc::new(Appends))
+        });
+        let c = ctx();
+        facades[0]
+            .serve_now(&c, &OPS[0], input(json!({"name": "a"})))
+            .unwrap();
+        std::thread::scope(|s| {
+            for n in 0..16 {
+                let (f, c) = (&facades[n % 2], &c);
+                s.spawn(move || {
+                    let i = input(json!({"name": "a", "v": n}));
+                    f.serve_now(c, &OPS[2], i).unwrap();
+                });
+            }
+        });
+        assert_eq!(length(facades[0].engine(), "p/a"), Some(16));
+    }
+
+    #[test]
+    fn update_racing_delete_does_not_bring_the_record_back() {
+        let host = mcle_core::build_host(&Default::default()).unwrap();
+        let engine = CrudEngine::new(&host);
+        let sb = SandboxId::default();
+        let target = CrudTarget {
+            id: "p/a".into(),
+            name: "a".into(),
+            parent: "p".into(),
+        };
+        engine
+            .create(&sb, "thing", &target, json!({"list": []}))
+            .unwrap();
+        let (reading, read) = std::sync::mpsc::channel();
+        std::thread::scope(|s| {
+            s.spawn(|| {
+                let other = CrudEngine::new(&host);
+                other
+                    .update::<CloudError>(&sb, "thing", "p/a", |r| {
+                        reading.send(()).unwrap();
+                        std::thread::sleep(std::time::Duration::from_millis(50));
+                        Ok(r.body.clone())
+                    })
+                    .unwrap();
+            });
+            read.recv().unwrap();
+            assert!(engine.delete(&sb, "thing", "p/a").is_some());
+        });
+        assert!(engine.get(&sb, "thing", "p/a").is_none());
+    }
+
+    #[test]
+    fn rewrite_keeps_what_others_wrote_meanwhile() {
+        let host = mcle_core::build_host(&Default::default()).unwrap();
+        let engine = CrudEngine::new(&host);
+        let sb = SandboxId::default();
+        let target = CrudTarget {
+            id: "p/a".into(),
+            name: "a".into(),
+            parent: "p".into(),
+        };
+        let body = json!({"p": {"state": "new", "size": 1, "gone": 1}});
+        let read = engine.create(&sb, "thing", &target, body).unwrap().unwrap();
+        engine
+            .update::<CloudError>(&sb, "thing", "p/a", |_| {
+                Ok(json!({"p": {"state": "new", "size": 2, "gone": 1}, "tags": {"a": "b"}}))
+            })
+            .unwrap();
+        let out = engine
+            .rewrite(
+                &sb,
+                read.clone(),
+                json!({"p": {"state": "ready", "size": 1}}),
+            )
+            .unwrap();
+        assert_eq!(
+            out.body,
+            json!({"p": {"state": "ready", "size": 2}, "tags": {"a": "b"}})
+        );
+        engine.delete(&sb, "thing", "p/a");
+        assert!(engine.rewrite(&sb, read, json!({})).is_err());
+        assert!(engine.get(&sb, "thing", "p/a").is_none());
+    }
+
+    #[test]
+    fn a_record_guard_may_be_taken_again() {
+        let host = mcle_core::build_host(&Default::default()).unwrap();
+        let engine = CrudEngine::new(&host);
+        let sb = SandboxId::default();
+        let _outer = engine.lock(&sb, "thing", "p/a");
+        let _inner = engine.lock(&sb, "thing", "p/a");
+        assert!(engine.delete(&sb, "thing", "p/a").is_none());
     }
 
     #[tokio::test]

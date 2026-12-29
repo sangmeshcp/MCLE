@@ -204,7 +204,7 @@ impl Ecs {
     }
 
     /// Deleting returns the cluster as it was, marked `INACTIVE`.
-    async fn delete_cluster(
+    fn delete_cluster(
         &self,
         ctx: &RequestContext,
         meta: &OpMeta,
@@ -218,7 +218,7 @@ impl Ecs {
         let name = name.rsplit('/').next().unwrap_or(name).to_string();
         let mut probe = input.clone();
         probe.body = json!({});
-        let all = self.generic.serve(ctx, describe, probe).await?;
+        let all = self.generic.serve_now(ctx, describe, probe)?;
         let before = match all.body {
             Body::Json(v) => v["clusters"].as_array().and_then(|a| {
                 a.iter()
@@ -227,7 +227,7 @@ impl Ecs {
             }),
             _ => None,
         };
-        let mut out = self.generic.serve(ctx, meta, input).await?;
+        let mut out = self.generic.serve_now(ctx, meta, input)?;
         if let Some(mut cluster) = before {
             cluster["status"] = json!("INACTIVE");
             out.body = Body::Json(json!({"cluster": cluster}));
@@ -235,7 +235,7 @@ impl Ecs {
         Ok(out)
     }
 
-    async fn describe_clusters(
+    fn describe_clusters(
         &self,
         ctx: &RequestContext,
         meta: &OpMeta,
@@ -250,7 +250,7 @@ impl Ecs {
                     .collect()
             })
             .unwrap_or_default();
-        let mut out = self.generic.serve(ctx, meta, input).await?;
+        let mut out = self.generic.serve_now(ctx, meta, input)?;
         if wanted.is_empty() {
             return Ok(out);
         }
@@ -271,6 +271,62 @@ impl Ecs {
         }
         Ok(out)
     }
+}
+
+impl Ecs {
+    /// The operations that only read and write records, one at a time.
+    fn stored(
+        &self,
+        ctx: &RequestContext,
+        meta: &'static OpMeta,
+        input: OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let _turn = turn();
+        match meta.name {
+            "DescribeClusters" => self.describe_clusters(ctx, meta, input),
+            "ListTagsForResource" | "TagResource" | "UntagResource" => self.tags(ctx, meta, input),
+            "ListClusters" => self.list_clusters(ctx, &input),
+            "UpdateCluster" | "UpdateClusterSettings" | "PutClusterCapacityProviders" => {
+                self.update_cluster(ctx, meta, input)
+            }
+            "CreateCapacityProvider" => self.create_provider(ctx, &input),
+            "DescribeCapacityProviders" => self.describe_providers(ctx, &input),
+            "UpdateCapacityProvider" => self.update_provider(ctx, &input),
+            "DeleteCapacityProvider" => self.delete_provider(ctx, &input),
+            "PutAccountSetting"
+            | "PutAccountSettingDefault"
+            | "DeleteAccountSetting"
+            | "ListAccountSettings" => self.account_settings(ctx, meta.name, &input),
+            "ListTaskDefinitionFamilies" => self.list_families(ctx, &input),
+            "DeleteTaskDefinitions" => self.delete_definitions(ctx, &input),
+            "DeleteCluster" => {
+                let cluster = input.body["cluster"].as_str().unwrap_or_default();
+                self.check_cluster_empty(ctx, cluster)?;
+                self.delete_cluster(ctx, meta, input)
+            }
+            "RegisterTaskDefinition" => self.register(ctx, &input),
+            "DescribeTaskDefinition" => {
+                let reference = input.body["taskDefinition"].as_str().unwrap_or_default();
+                Ok(OpOutput::json(view(&self.resolve(ctx, reference)?)))
+            }
+            "DeregisterTaskDefinition" => self.deregister(ctx, &input),
+            "ListTaskDefinitions" => Ok(self.list(ctx, &input)),
+            "StopTask" => self.stop_task(ctx, &input),
+            "DescribeTasks" => self.describe_tasks(ctx, &input),
+            "ListTasks" => self.list_tasks(ctx, &input),
+            "DescribeServices" => self.describe_services(ctx, &input),
+            "ListServices" => self.list_services(ctx, &input),
+            // The gateway has judged `iam:PassRole` by now.
+            "McleCheckPassRole" => Ok(OpOutput::json(json!({}))),
+            _ => self.generic.serve_now(ctx, meta, input),
+        }
+    }
+}
+
+pub(crate) fn turn() -> std::sync::MutexGuard<'static, ()> {
+    static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
+    TURN.lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner)
 }
 
 #[async_trait::async_trait]
@@ -302,48 +358,11 @@ impl ServiceFacade for Facade {
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
         match meta.name {
-            "DescribeClusters" => ecs.describe_clusters(ctx, meta, input).await,
-            "ListTagsForResource" | "TagResource" | "UntagResource" => {
-                ecs.tags(ctx, meta, input).await
-            }
-            "ListClusters" => ecs.list_clusters(ctx, &input).await,
-            "UpdateCluster" | "UpdateClusterSettings" | "PutClusterCapacityProviders" => {
-                ecs.update_cluster(ctx, meta, input).await
-            }
-            "CreateCapacityProvider" => ecs.create_provider(ctx, &input),
-            "DescribeCapacityProviders" => ecs.describe_providers(ctx, &input),
-            "UpdateCapacityProvider" => ecs.update_provider(ctx, &input),
-            "DeleteCapacityProvider" => ecs.delete_provider(ctx, &input).await,
-            "PutAccountSetting"
-            | "PutAccountSettingDefault"
-            | "DeleteAccountSetting"
-            | "ListAccountSettings" => ecs.account_settings(ctx, meta.name, &input),
-            "ListTaskDefinitionFamilies" => ecs.list_families(ctx, &input),
-            "DeleteTaskDefinitions" => ecs.delete_definitions(ctx, &input),
-            "DeleteCluster" => {
-                let cluster = input.body["cluster"].as_str().unwrap_or_default();
-                ecs.check_cluster_empty(ctx, cluster)?;
-                ecs.delete_cluster(ctx, meta, input).await
-            }
-            "RegisterTaskDefinition" => ecs.register(ctx, &input),
-            "DescribeTaskDefinition" => {
-                let reference = input.body["taskDefinition"].as_str().unwrap_or_default();
-                Ok(OpOutput::json(view(&ecs.resolve(ctx, reference)?)))
-            }
-            "DeregisterTaskDefinition" => ecs.deregister(ctx, &input),
-            "ListTaskDefinitions" => Ok(ecs.list(ctx, &input)),
             "RunTask" => ecs.run_task(ctx, &input).await,
-            "StopTask" => ecs.stop_task(ctx, &input),
-            "DescribeTasks" => ecs.describe_tasks(ctx, &input),
-            "ListTasks" => ecs.list_tasks(ctx, &input),
             "CreateService" => ecs.create_service(ctx, &input).await,
             "UpdateService" => ecs.update_service(ctx, &input).await,
             "DeleteService" => ecs.delete_service(ctx, &input).await,
-            "DescribeServices" => ecs.describe_services(ctx, &input),
-            "ListServices" => ecs.list_services(ctx, &input),
-            // The gateway has judged `iam:PassRole` by now.
-            "McleCheckPassRole" => Ok(OpOutput::json(json!({}))),
-            _ => ecs.generic.dispatch(ctx, op, input).await,
+            _ => ecs.stored(ctx, meta, input),
         }
     }
 }

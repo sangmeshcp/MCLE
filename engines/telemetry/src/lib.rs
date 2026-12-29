@@ -315,6 +315,7 @@ impl Telemetry {
     }
 
     pub fn delete_stream(&self, sb: &SandboxId, group: &str, name: &str) -> bool {
+        let _g = WRITE.lock();
         self.streams
             .delete(sb, &format!("{}{name}", sep(group)))
             .is_some()

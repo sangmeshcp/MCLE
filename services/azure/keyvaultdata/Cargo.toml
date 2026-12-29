@@ -21,6 +21,7 @@ rsa.workspace = true
 p256.workspace = true
 rcgen.workspace = true
 ring.workspace = true
+tokio.workspace = true
 
 [dev-dependencies]
 mcle-engine-crud.workspace = true

@@ -492,6 +492,9 @@ impl ArtifactRegistry {
     }
 }
 
+// One change at a time: a handler reads records, changes them and writes them back.
+static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 #[async_trait::async_trait]
 impl ServiceFacade for ArtifactRegistry {
     fn manifest(&self) -> &'static ServiceManifest {
@@ -510,6 +513,9 @@ impl ServiceFacade for ArtifactRegistry {
         op: OpId,
         input: OpInput,
     ) -> Result<OpOutput, CloudError> {
+        let _turn = TURN
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
@@ -554,7 +560,7 @@ impl ServiceFacade for ArtifactRegistry {
         }
         let paged = meta.name == "projects.locations.repositories.list";
         let query = input.clone();
-        let mut out = self.generic.serve(ctx, meta, input).await?;
+        let mut out = self.generic.serve_now(ctx, meta, input)?;
         if paged {
             if let mcle_sdk::io::Body::Json(v) = &mut out.body {
                 let all = v["repositories"].as_array().cloned().unwrap_or_default();

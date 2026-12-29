@@ -62,6 +62,17 @@ fn key_of(t: &Value) -> &str {
 
 impl S3Control {
     fn bucket(&self, ctx: &RequestContext, input: &OpInput) -> Result<CrudRecord, CloudError> {
+        let id = Self::bucket_id(ctx, input)?;
+        self.engine.get(&ctx.sandbox, "bucket", &id).ok_or_else(|| {
+            err(
+                ErrorKind::NotFound,
+                "NoSuchBucket",
+                "The specified bucket does not exist",
+            )
+        })
+    }
+
+    fn bucket_id(ctx: &RequestContext, input: &OpInput) -> Result<String, CloudError> {
         let arn = input
             .param("ResourceArn")
             .map(mcle_sdk::util::percent_decode)
@@ -82,19 +93,7 @@ impl S3Control {
             Scope::Aws { account, region } => (account.clone(), region.clone()),
             _ => ("000000000000".into(), "us-east-1".into()),
         };
-        self.engine
-            .get(
-                &ctx.sandbox,
-                "bucket",
-                &format!("{account}/{region}/{name}"),
-            )
-            .ok_or_else(|| {
-                err(
-                    ErrorKind::NotFound,
-                    "NoSuchBucket",
-                    "The specified bucket does not exist",
-                )
-            })
+        Ok(format!("{account}/{region}/{name}"))
     }
 
     fn save(
@@ -136,6 +135,10 @@ impl ServiceFacade for S3Control {
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
+        // S3 changes the same record when the bucket is configured.
+        let _record = self
+            .engine
+            .lock(&ctx.sandbox, "bucket", &Self::bucket_id(ctx, &input)?);
         match meta.name {
             "ListTagsForResource" => {
                 let rec = self.bucket(ctx, &input)?;

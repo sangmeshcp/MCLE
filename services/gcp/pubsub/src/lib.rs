@@ -87,6 +87,8 @@ fn paginate(out: &mut OpOutput, input: &OpInput, field: &str) {
     }
 }
 
+static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 #[async_trait::async_trait]
 impl ServiceFacade for PubSub {
     fn manifest(&self) -> &'static ServiceManifest {
@@ -154,29 +156,34 @@ impl ServiceFacade for PubSub {
             }
         }
         let name = iam::resource_name(&input);
-        if meta.name.starts_with("projects.schemas.") {
-            return self
-                .schema_op(ctx, meta.name, &name, &input)
-                .map(OpOutput::json);
-        }
-        if meta.name.starts_with("projects.snapshots.")
+        let schema = meta.name.starts_with("projects.schemas.");
+        let snapshot = meta.name.starts_with("projects.snapshots.")
             || meta.name.ends_with(".snapshots.list")
             || meta.name == "projects.topics.subscriptions.list"
-            || meta.name == "projects.subscriptions.detach"
-        {
-            return self
-                .snapshot_op(ctx, meta.name, &name, &input)
-                .map(OpOutput::json);
-        }
-        if meta.crud.is_none() {
+            || meta.name == "projects.subscriptions.detach";
+        // Messages wait for one another in their engines, and a pull waits for messages.
+        if meta.crud.is_none() && !schema && !snapshot {
             return self
                 .data_op(ctx, meta.name, &name, &input)
                 .await
                 .map(OpOutput::json);
         }
+        let _turn = TURN
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        if schema {
+            return self
+                .schema_op(ctx, meta.name, &name, &input)
+                .map(OpOutput::json);
+        }
+        if snapshot {
+            return self
+                .snapshot_op(ctx, meta.name, &name, &input)
+                .map(OpOutput::json);
+        }
         self.before_crud(ctx, meta.name, &input)?;
         let page = input.clone();
-        let mut out = self.generic.serve(ctx, meta, input).await?;
+        let mut out = self.generic.serve_now(ctx, meta, input)?;
         match meta.name {
             "projects.topics.list" => paginate(&mut out, &page, "topics"),
             "projects.subscriptions.list" => paginate(&mut out, &page, "subscriptions"),

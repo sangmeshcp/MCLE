@@ -174,7 +174,7 @@ impl CloudKms {
         Ok(version)
     }
 
-    async fn get(
+    fn get(
         &self,
         ctx: &RequestContext,
         op: &str,
@@ -186,10 +186,10 @@ impl CloudKms {
             input.path_params.push((k.to_string(), v.clone()));
         }
         input.body = Value::Null;
-        self.generic.serve(ctx, op_meta(op)?, input).await
+        self.generic.serve_now(ctx, op_meta(op)?, input)
     }
 
-    async fn create_key(
+    fn create_key(
         &self,
         ctx: &RequestContext,
         meta: &OpMeta,
@@ -224,7 +224,7 @@ impl CloudKms {
                 alg.as_str().unwrap_or_default()
             )));
         }
-        let out = self.generic.serve(ctx, meta, input.clone()).await?;
+        let out = self.generic.serve_now(ctx, meta, input.clone())?;
         let sb = &ctx.sandbox;
         let skip = input.query("skipInitialVersionCreation") == Some("true");
         let created = if skip {
@@ -253,10 +253,9 @@ impl CloudKms {
         }
         let id = input.query("cryptoKeyId").unwrap_or_default().to_string();
         self.get(ctx, &format!("{KEYS}.get"), input, &[("cryptoKeysId", id)])
-            .await
     }
 
-    async fn version_op(
+    fn version_op(
         &self,
         ctx: &RequestContext,
         op: &str,
@@ -547,11 +546,7 @@ impl CloudKms {
         })
     }
 
-    async fn update_primary(
-        &self,
-        ctx: &RequestContext,
-        input: OpInput,
-    ) -> Result<OpOutput, CloudError> {
+    fn update_primary(&self, ctx: &RequestContext, input: OpInput) -> Result<OpOutput, CloudError> {
         let key = key_name(&input);
         let rec = self.key(ctx, &key)?;
         if rec.body["purpose"] != json!("ENCRYPT_DECRYPT") {
@@ -583,14 +578,9 @@ impl CloudKms {
         self.generic.engine().replace(&ctx.sandbox, rec, body)?;
         let id = input.param("cryptoKeysId").unwrap_or_default().to_string();
         self.get(ctx, &format!("{KEYS}.get"), input, &[("cryptoKeysId", id)])
-            .await
     }
 
-    async fn add_version(
-        &self,
-        ctx: &RequestContext,
-        input: OpInput,
-    ) -> Result<OpOutput, CloudError> {
+    fn add_version(&self, ctx: &RequestContext, input: OpInput) -> Result<OpOutput, CloudError> {
         let key = key_name(&input);
         let rec = self.key(ctx, &key)?;
         let tmpl = &rec.body["versionTemplate"];
@@ -623,7 +613,7 @@ impl CloudKms {
         Ok(OpOutput::json(v))
     }
 
-    async fn create_job(
+    fn create_job(
         &self,
         ctx: &RequestContext,
         meta: &OpMeta,
@@ -658,7 +648,7 @@ impl CloudKms {
         input.body["publicKey"] = json!({ "pem": pem });
         input.body["generateTime"] = json!(mcle_cloud_gcp::ts(now));
         input.body["expireTime"] = json!(mcle_cloud_gcp::ts(now + time::Duration::days(3)));
-        let out = self.generic.serve(ctx, meta, input).await;
+        let out = self.generic.serve_now(ctx, meta, input);
         if out.is_err() {
             self.keys.delete(sb, &material(&name));
         }
@@ -666,7 +656,7 @@ impl CloudKms {
     }
 
     /// Imports wrapped material as a new version (or into the named one).
-    async fn import(&self, ctx: &RequestContext, input: OpInput) -> Result<OpOutput, CloudError> {
+    fn import(&self, ctx: &RequestContext, input: OpInput) -> Result<OpOutput, CloudError> {
         let key = key_name(&input);
         let rec = self.key(ctx, &key)?;
         let b = &input.body;
@@ -776,6 +766,10 @@ impl CloudKms {
     }
 }
 
+// One change at a time: a handler reads records, changes them and writes them back.
+// Making a key can take a while: waiting for this one leaves the worker free.
+static TURN: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
+
 #[async_trait::async_trait]
 impl ServiceFacade for CloudKms {
     fn manifest(&self) -> &'static ServiceManifest {
@@ -794,6 +788,7 @@ impl ServiceFacade for CloudKms {
         op: OpId,
         mut input: OpInput,
     ) -> Result<OpOutput, CloudError> {
+        let _turn = TURN.lock().await;
         crypto::enum_names(&mut input.body);
         let meta = gen::OPS
             .get(op.0 as usize)
@@ -831,16 +826,16 @@ impl ServiceFacade for CloudKms {
             ));
         }
         if meta.name == "projects.locations.keyRings.importJobs.create" {
-            return self.create_job(ctx, meta, input).await;
+            return self.create_job(ctx, meta, input);
         }
         match meta.name.strip_prefix(KEYS) {
-            Some(".create") => self.create_key(ctx, meta, input).await,
-            Some(".updatePrimaryVersion") => self.update_primary(ctx, input).await,
-            Some(".cryptoKeyVersions.create") => self.add_version(ctx, input).await,
-            Some(".cryptoKeyVersions.import") => self.import(ctx, input).await,
-            Some(".cryptoKeyVersions.destroy") => self.version_op(ctx, "destroy", input).await,
-            Some(".cryptoKeyVersions.restore") => self.version_op(ctx, "restore", input).await,
-            Some(".cryptoKeyVersions.patch") => self.version_op(ctx, "patch", input).await,
+            Some(".create") => self.create_key(ctx, meta, input),
+            Some(".updatePrimaryVersion") => self.update_primary(ctx, input),
+            Some(".cryptoKeyVersions.create") => self.add_version(ctx, input),
+            Some(".cryptoKeyVersions.import") => self.import(ctx, input),
+            Some(".cryptoKeyVersions.destroy") => self.version_op(ctx, "destroy", input),
+            Some(".cryptoKeyVersions.restore") => self.version_op(ctx, "restore", input),
+            Some(".cryptoKeyVersions.patch") => self.version_op(ctx, "patch", input),
             Some(
                 op @ (".encrypt"
                 | ".decrypt"
@@ -855,7 +850,7 @@ impl ServiceFacade for CloudKms {
             }
             Some(".get" | ".cryptoKeyVersions.get" | ".cryptoKeyVersions.list") => {
                 self.sync(ctx, &key_name(&input))?;
-                self.generic.serve(ctx, meta, input).await
+                self.generic.serve_now(ctx, meta, input)
             }
             Some(".list") => {
                 let ring = ring_name(&input);
@@ -869,9 +864,9 @@ impl ServiceFacade for CloudKms {
                 for k in keys {
                     self.sync(ctx, &k)?;
                 }
-                self.generic.serve(ctx, meta, input).await
+                self.generic.serve_now(ctx, meta, input)
             }
-            _ => self.generic.serve(ctx, meta, input).await,
+            _ => self.generic.serve_now(ctx, meta, input),
         }
     }
 }

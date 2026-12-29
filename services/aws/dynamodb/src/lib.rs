@@ -671,6 +671,8 @@ impl ServiceFacade for DynamoDb {
         if meta.crud.is_none() {
             return Ok(OpOutput::json(self.items_op(ctx, meta.name, &body)?));
         }
+        // Tags and settings of a table are changed through both paths below.
+        let _tables = self.tables.lock().unwrap_or_else(|e| e.into_inner());
         let table = body["TableName"].as_str().unwrap_or_default().to_string();
         let mut group = Vec::new();
         if meta.name == "CreateTable" {
@@ -689,7 +691,7 @@ impl ServiceFacade for DynamoDb {
             }
             group = replicas::regions(&t.record.body);
         }
-        let mut out = self.generic.serve(ctx, meta, input).await?;
+        let mut out = self.generic.serve_now(ctx, meta, input)?;
         match meta.name {
             "CreateTable" => {
                 self.after_create(ctx, &mut out)?;
@@ -730,7 +732,6 @@ impl ServiceFacade for DynamoDb {
             "DeleteTable" => {
                 let id = Self::table_id(ctx, &table);
                 if !group.is_empty() {
-                    let _tables = self.tables.lock().unwrap_or_else(|e| e.into_inner());
                     self.leave_group(ctx, &id, &group)?;
                 }
                 self.items.drop_container(&ctx.sandbox, &id);

@@ -187,25 +187,16 @@ impl Cognito {
     }
 }
 
-#[async_trait::async_trait]
-impl ServiceFacade for Cognito {
-    fn manifest(&self) -> &'static ServiceManifest {
-        &gen::MANIFEST
-    }
-    fn routes(&self) -> &'static RouteTable {
-        &gen::ROUTES
-    }
-    fn ops(&self) -> &'static [OpMeta] {
-        &gen::OPS
-    }
-
-    async fn dispatch(&self, ctx: &RequestContext, op: OpId, input: OpInput) -> Result<OpOutput> {
+impl Cognito {
+    /// The operations that only read and write the directory, one at a time. The others invoke
+    /// triggers, and a lock is never held across a call to another service.
+    fn stored(&self, ctx: &RequestContext, op: OpId, b: &Value) -> Result<Value> {
         use gen::op::*;
-        let b = &input.body;
-        let out: Value = match op {
-            JWKS | OPENID_CONFIGURATION | AUTHORIZE | TOKEN | USER_INFO | REVOKE | LOGIN_PAGE
-            | LOGIN | LOGOUT => return self.oauth(ctx, op, &input).await,
-
+        static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
+        let _turn = TURN
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        Ok(match op {
             CREATE_USER_POOL => self.create_pool(ctx, b)?,
             DESCRIBE_USER_POOL => self.describe_pool(ctx, b)?,
             UPDATE_USER_POOL => self.update_pool(ctx, b)?,
@@ -235,41 +226,25 @@ impl ServiceFacade for Cognito {
             ADMIN_ADD_USER_TO_GROUP => self.membership(ctx, b, true)?,
             ADMIN_REMOVE_USER_FROM_GROUP => self.membership(ctx, b, false)?,
             ADMIN_LIST_GROUPS_FOR_USER => self.groups_for_user(ctx, b)?,
-
-            ADMIN_CREATE_USER => self.admin_create_user(ctx, b).await?,
             ADMIN_GET_USER => self.admin_get_user(ctx, b)?,
             ADMIN_DELETE_USER => self.admin_delete_user(ctx, b)?,
             ADMIN_SET_USER_PASSWORD => self.admin_set_password(ctx, b)?,
-            ADMIN_CONFIRM_SIGN_UP => self.admin_confirm(ctx, b).await?,
             ADMIN_ENABLE_USER => self.admin_enable(ctx, b, true)?,
             ADMIN_DISABLE_USER => self.admin_enable(ctx, b, false)?,
-            ADMIN_RESET_USER_PASSWORD => self.admin_reset_password(ctx, b).await?,
             ADMIN_UPDATE_USER_ATTRIBUTES => self.admin_update_attributes(ctx, b)?,
             ADMIN_DELETE_USER_ATTRIBUTES => self.admin_delete_attributes(ctx, b)?,
             ADMIN_USER_GLOBAL_SIGN_OUT => self.admin_sign_out(ctx, b)?,
             ADMIN_SET_USER_MFA_PREFERENCE => self.admin_mfa_preference(ctx, b)?,
             LIST_USERS => self.list_users(ctx, b)?,
-
-            SIGN_UP => self.sign_up(ctx, b).await?,
-            CONFIRM_SIGN_UP => self.confirm_sign_up(ctx, b).await?,
-            RESEND_CONFIRMATION_CODE => self.resend_code(ctx, b).await?,
-            FORGOT_PASSWORD => self.forgot_password(ctx, b).await?,
-            CONFIRM_FORGOT_PASSWORD => self.confirm_forgot_password(ctx, b).await?,
             GET_USER => self.get_user(ctx, b)?,
             CHANGE_PASSWORD => self.change_password(ctx, b)?,
             UPDATE_USER_ATTRIBUTES => self.update_attributes(ctx, b)?,
             DELETE_USER => self.delete_user(ctx, b)?,
             GLOBAL_SIGN_OUT => self.global_sign_out(ctx, b)?,
             REVOKE_TOKEN => self.revoke_token(ctx, b)?,
-
-            INITIATE_AUTH => self.initiate_auth(ctx, b, false).await?,
-            ADMIN_INITIATE_AUTH => self.initiate_auth(ctx, b, true).await?,
-            RESPOND_TO_AUTH_CHALLENGE => self.respond(ctx, b, false).await?,
-            ADMIN_RESPOND_TO_AUTH_CHALLENGE => self.respond(ctx, b, true).await?,
             ASSOCIATE_SOFTWARE_TOKEN => self.associate_totp(ctx, b)?,
             VERIFY_SOFTWARE_TOKEN => self.verify_totp(ctx, b)?,
             SET_USER_MFA_PREFERENCE => self.mfa_preference(ctx, b)?,
-
             ADD_CUSTOM_ATTRIBUTES => self.add_custom_attributes(ctx, b)?,
             CONFIRM_DEVICE => self.device_op(ctx, b, false, "ConfirmDevice")?,
             GET_DEVICE => self.device_op(ctx, b, false, "GetDevice")?,
@@ -293,9 +268,44 @@ impl ServiceFacade for Cognito {
             TAG_RESOURCE => self.tags(ctx, b, "TagResource")?,
             UNTAG_RESOURCE => self.tags(ctx, b, "UntagResource")?,
             LIST_TAGS_FOR_RESOURCE => self.tags(ctx, b, "ListTagsForResource")?,
-            GET_USER_ATTRIBUTE_VERIFICATION_CODE => self.attribute_code(ctx, b).await?,
             VERIFY_USER_ATTRIBUTE => self.verify_attribute(ctx, b)?,
             _ => return Err(CloudError::not_implemented(&ctx.service, &ctx.op)),
+        })
+    }
+}
+
+#[async_trait::async_trait]
+impl ServiceFacade for Cognito {
+    fn manifest(&self) -> &'static ServiceManifest {
+        &gen::MANIFEST
+    }
+    fn routes(&self) -> &'static RouteTable {
+        &gen::ROUTES
+    }
+    fn ops(&self) -> &'static [OpMeta] {
+        &gen::OPS
+    }
+
+    async fn dispatch(&self, ctx: &RequestContext, op: OpId, input: OpInput) -> Result<OpOutput> {
+        use gen::op::*;
+        let b = &input.body;
+        let out: Value = match op {
+            JWKS | OPENID_CONFIGURATION | AUTHORIZE | TOKEN | USER_INFO | REVOKE | LOGIN_PAGE
+            | LOGIN | LOGOUT => return self.oauth(ctx, op, &input).await,
+            ADMIN_CREATE_USER => self.admin_create_user(ctx, b).await?,
+            ADMIN_CONFIRM_SIGN_UP => self.admin_confirm(ctx, b).await?,
+            ADMIN_RESET_USER_PASSWORD => self.admin_reset_password(ctx, b).await?,
+            SIGN_UP => self.sign_up(ctx, b).await?,
+            CONFIRM_SIGN_UP => self.confirm_sign_up(ctx, b).await?,
+            RESEND_CONFIRMATION_CODE => self.resend_code(ctx, b).await?,
+            FORGOT_PASSWORD => self.forgot_password(ctx, b).await?,
+            CONFIRM_FORGOT_PASSWORD => self.confirm_forgot_password(ctx, b).await?,
+            INITIATE_AUTH => self.initiate_auth(ctx, b, false).await?,
+            ADMIN_INITIATE_AUTH => self.initiate_auth(ctx, b, true).await?,
+            RESPOND_TO_AUTH_CHALLENGE => self.respond(ctx, b, false).await?,
+            ADMIN_RESPOND_TO_AUTH_CHALLENGE => self.respond(ctx, b, true).await?,
+            GET_USER_ATTRIBUTE_VERIFICATION_CODE => self.attribute_code(ctx, b).await?,
+            _ => self.stored(ctx, op, b)?,
         };
         Ok(OpOutput::json(match out {
             Value::Null => json!({}),
