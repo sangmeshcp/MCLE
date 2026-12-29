@@ -31,9 +31,11 @@ def start(env=None):
             time.sleep(0.02)
         with open(port_file) as f:
             url = f"http://localhost:{json.load(f)['http']}"
-        yield url
-        proc.terminate()
-        proc.wait(timeout=5)
+        try:
+            yield url
+        finally:
+            proc.terminate()
+            proc.wait(timeout=5)
 
 
 @pytest.fixture(scope="session")

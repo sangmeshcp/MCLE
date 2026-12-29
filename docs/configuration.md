@@ -342,7 +342,9 @@ listed in the [changelog](../CHANGELOG.md).
 
 Several Google Cloud services serve the same request paths, for example
 `GET /v1/projects/{p}/locations/{l}/operations/{name}`. All Google clients reach MCLE at one
-endpoint, so MCLE cannot tell which service a request is for. To pin a client to one service,
+endpoint, so MCLE cannot tell which service a request is for. Clusters and operations go to Google
+Kubernetes Engine; AlloyDB, Managed Service for Apache Kafka and Certificate Manager need the prefix
+below (or their own hostname, through `mcle run --proxy`). To pin a client to one service,
 add `/_gcp/<service>` to its endpoint, where `<service>` is the API hostname label such as
 `container` or `servicenetworking`.
 
