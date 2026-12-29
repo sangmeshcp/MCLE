@@ -110,6 +110,7 @@
 /services/azure/tables/ @mcle/azure
 /services/azure/web/ @mcle/azure
 /services/gcp/aiplatform/ @mcle/gcp
+/services/gcp/alloydb/ @mcle/gcp
 /services/gcp/apigateway/ @mcle/gcp
 /services/gcp/apikeys/ @mcle/gcp
 /services/gcp/artifactregistry/ @mcle/gcp

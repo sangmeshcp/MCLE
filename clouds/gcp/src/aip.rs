@@ -255,6 +255,12 @@ impl Records {
         Ok(op)
     }
 
+    /// Replaces a stored operation, for a response that was completed after the write.
+    pub fn put_operation(&self, sb: &SandboxId, operation: &Value) -> Result<(), CloudError> {
+        let name = operation["name"].as_str().unwrap_or_default();
+        self.operations.put(sb, name, operation)
+    }
+
     fn typed(&self, message: &str, mut body: Value) -> Value {
         if let Some(o) = body.as_object_mut() {
             o.insert(
@@ -458,9 +464,7 @@ impl Records {
     ) -> Result<OpOutput, CloudError> {
         let view = self.render(ctx, kind, rules, body);
         Ok(OpOutput::json(match kind.lro {
-            Some(message) => {
-                self.operation(&ctx.sandbox, name, verb, self.typed(message, view))?
-            }
+            Some(message) => self.operation(&ctx.sandbox, name, verb, self.typed(message, view))?,
             None => view,
         }))
     }

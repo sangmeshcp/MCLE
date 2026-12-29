@@ -62,3 +62,11 @@ record store per service, every write under its lock, finished operations kept f
   `communication.azure.com` host suffix routes to email.
 - Authorized as `Microsoft.Communication/CommunicationServices/write`.
 - `[VERIFY]` the message length limit (2048 characters) and the per-recipient error text.
+
+## AlloyDB
+
+- L2 on the database server engine, as Cloud SQL is: one PostgreSQL server per cluster, started
+  by the primary instance. The tests use an external server address; no container ran.
+- The initial user's password is stored apart from the cluster so that no read returns it.
+- `[VERIFY]` the default `databaseVersion` (POSTGRES_17) and the permission of
+  `getConnectionInfo` (`alloydb.instances.connect` is used).

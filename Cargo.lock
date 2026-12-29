@@ -1334,6 +1334,7 @@ dependencies = [
  "mcle-svc-azure-tables",
  "mcle-svc-azure-web",
  "mcle-svc-gcp-aiplatform",
+ "mcle-svc-gcp-alloydb",
  "mcle-svc-gcp-apigateway",
  "mcle-svc-gcp-apikeys",
  "mcle-svc-gcp-artifactregistry",
@@ -3684,6 +3685,20 @@ version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-engine-aigateway",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-gcp-alloydb"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-gcp",
+ "mcle-engine-dbserver",
  "mcle-sdk",
  "mcle-testkit",
  "serde",

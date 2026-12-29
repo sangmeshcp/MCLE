@@ -399,3 +399,11 @@ copy or extract jobs or the Storage API. See [known gaps](../known-gaps.md) and 
 `Microsoft.Search/searchServices` is managed: services with their SKU, replica and partition
 counts, name availability, admin keys (read and regenerated) and query keys. There is no search
 data plane: no indexes or queries, and the keys open nothing.
+
+## AlloyDB for PostgreSQL
+
+Clusters, primary and read pool instances, users and operations. Creating a primary instance
+starts the cluster's PostgreSQL server (a sidecar, or `MCLE_EXTERNAL_POSTGRES_URL`), and the
+instance's `ipAddress` is where to connect. Read pools share that server. Without a database
+server the instance is a record with an address nothing listens on. Secondary clusters,
+backups, failover and the Auth Proxy are not implemented.
