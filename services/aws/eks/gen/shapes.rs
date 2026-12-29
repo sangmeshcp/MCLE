@@ -201,6 +201,13 @@ pub struct AddonVersionInfo {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct AllowedValuesConstraint {
+    #[serde(rename = "allowedValues", skip_serializing_if = "Option::is_none")]
+    pub allowed_values: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct AssociateAccessPolicyRequest {
     #[serde(rename = "accessScope", skip_serializing_if = "Option::is_none")]
     pub access_scope: Option<Box<AccessScope>>,
@@ -379,6 +386,53 @@ pub struct ClusterIssue {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ClusterVersionInformation {
+    #[serde(rename = "clusterType", skip_serializing_if = "Option::is_none")]
+    pub cluster_type: Option<String>,
+    #[serde(rename = "clusterVersion", skip_serializing_if = "Option::is_none")]
+    pub cluster_version: Option<String>,
+    #[serde(
+        rename = "controlPlaneComponentConfig",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub control_plane_component_config: Option<Box<ControlPlaneConfigInfo>>,
+    #[serde(
+        rename = "controlPlaneScalingTiers",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub control_plane_scaling_tiers: Option<Vec<ControlPlaneScalingTierInfo>>,
+    #[serde(
+        rename = "defaultPlatformVersion",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub default_platform_version: Option<String>,
+    #[serde(rename = "defaultVersion", skip_serializing_if = "Option::is_none")]
+    pub default_version: Option<bool>,
+    #[serde(
+        rename = "endOfExtendedSupportDate",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub end_of_extended_support_date: Option<serde_json::Value>,
+    #[serde(
+        rename = "endOfStandardSupportDate",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub end_of_standard_support_date: Option<serde_json::Value>,
+    #[serde(
+        rename = "kubernetesPatchVersion",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub kubernetes_patch_version: Option<String>,
+    #[serde(rename = "releaseDate", skip_serializing_if = "Option::is_none")]
+    pub release_date: Option<serde_json::Value>,
+    #[serde(rename = "status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+    #[serde(rename = "versionStatus", skip_serializing_if = "Option::is_none")]
+    pub version_status: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Compatibility {
     #[serde(rename = "clusterVersion", skip_serializing_if = "Option::is_none")]
     pub cluster_version: Option<String>,
@@ -427,6 +481,26 @@ pub struct ConnectorConfigResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ControlPlaneConfigInfo {
+    #[serde(
+        rename = "kubeApiServerConfig",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub kube_api_server_config: Option<Box<KubeApiServerVersionConfig>>,
+    #[serde(
+        rename = "kubeControllerManagerConfig",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub kube_controller_manager_config: Option<Box<KubeControllerManagerVersionConfig>>,
+    #[serde(
+        rename = "kubeSchedulerConfig",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub kube_scheduler_config: Option<Box<KubeSchedulerVersionConfig>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ControlPlanePlacementRequest {
     #[serde(rename = "groupName", skip_serializing_if = "Option::is_none")]
     pub group_name: Option<String>,
@@ -448,6 +522,33 @@ pub struct ControlPlanePlacementResponse {
 pub struct ControlPlaneScalingConfig {
     #[serde(rename = "tier", skip_serializing_if = "Option::is_none")]
     pub tier: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ControlPlaneScalingTierInfo {
+    #[serde(
+        rename = "apiRequestConcurrency",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub api_request_concurrency: Option<i64>,
+    #[serde(
+        rename = "clusterDatabaseSizeGb",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub cluster_database_size_gb: Option<i64>,
+    #[serde(
+        rename = "controlPlaneComponentConfigOverrides",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub control_plane_component_config_overrides: Option<Box<ControlPlaneConfigInfo>>,
+    #[serde(
+        rename = "podSchedulingRatePerSecond",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub pod_scheduling_rate_per_second: Option<i64>,
+    #[serde(rename = "tierName", skip_serializing_if = "Option::is_none")]
+    pub tier_name: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -898,6 +999,36 @@ pub struct DescribeClusterResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DescribeClusterVersionsRequest {
+    #[serde(rename = "clusterType", skip_serializing_if = "Option::is_none")]
+    pub cluster_type: Option<String>,
+    #[serde(rename = "clusterVersions", skip_serializing_if = "Option::is_none")]
+    pub cluster_versions: Option<Vec<String>>,
+    #[serde(rename = "defaultOnly", skip_serializing_if = "Option::is_none")]
+    pub default_only: Option<bool>,
+    #[serde(rename = "includeAll", skip_serializing_if = "Option::is_none")]
+    pub include_all: Option<bool>,
+    #[serde(rename = "maxResults", skip_serializing_if = "Option::is_none")]
+    pub max_results: Option<i64>,
+    #[serde(rename = "nextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(rename = "status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+    #[serde(rename = "versionStatus", skip_serializing_if = "Option::is_none")]
+    pub version_status: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeClusterVersionsResponse {
+    #[serde(rename = "clusterVersions", skip_serializing_if = "Option::is_none")]
+    pub cluster_versions: Option<Vec<ClusterVersionInformation>>,
+    #[serde(rename = "nextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DescribeFargateProfileRequest {
     #[serde(rename = "clusterName", skip_serializing_if = "Option::is_none")]
     pub cluster_name: Option<String>,
@@ -980,6 +1111,24 @@ pub struct DisassociateAccessPolicyRequest {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct DisassociateAccessPolicyResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DurationConstraints {
+    #[serde(rename = "max", skip_serializing_if = "Option::is_none")]
+    pub max: Option<String>,
+    #[serde(rename = "min", skip_serializing_if = "Option::is_none")]
+    pub min: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DurationParameterConfig {
+    #[serde(rename = "constraints", skip_serializing_if = "Option::is_none")]
+    pub constraints: Option<Box<DurationConstraints>>,
+    #[serde(rename = "defaultValue", skip_serializing_if = "Option::is_none")]
+    pub default_value: Option<String>,
+}
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -1108,9 +1257,46 @@ pub struct HorizontalPodAutoscalerControllerConfigResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct HorizontalPodAutoscalerControllerVersionConfig {
+    #[serde(
+        rename = "horizontalPodAutoscalerSyncPeriod",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub horizontal_pod_autoscaler_sync_period: Option<Box<DurationParameterConfig>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Identity {
     #[serde(rename = "oidc", skip_serializing_if = "Option::is_none")]
     pub oidc: Option<Box<OIDC>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct IntegerConstraints {
+    #[serde(rename = "max", skip_serializing_if = "Option::is_none")]
+    pub max: Option<i64>,
+    #[serde(rename = "min", skip_serializing_if = "Option::is_none")]
+    pub min: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct IntegerParameterConfig {
+    #[serde(rename = "constraints", skip_serializing_if = "Option::is_none")]
+    pub constraints: Option<Box<IntegerConstraints>>,
+    #[serde(rename = "defaultValue", skip_serializing_if = "Option::is_none")]
+    pub default_value: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct IntegerRangeConstraint {
+    #[serde(rename = "max", skip_serializing_if = "Option::is_none")]
+    pub max: Option<i64>,
+    #[serde(rename = "min", skip_serializing_if = "Option::is_none")]
+    pub min: Option<i64>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1150,6 +1336,18 @@ pub struct KubeApiServerConfigResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct KubeApiServerVersionConfig {
+    #[serde(rename = "eventTtl", skip_serializing_if = "Option::is_none")]
+    pub event_ttl: Option<Box<DurationParameterConfig>>,
+    #[serde(
+        rename = "serviceNodePortRange",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub service_node_port_range: Option<Box<PortRangeParameterConfig>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct KubeControllerManagerConfigRequest {
     #[serde(
         rename = "horizontalPodAutoscalerControllerConfig",
@@ -1182,6 +1380,22 @@ pub struct KubeControllerManagerConfigResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct KubeControllerManagerVersionConfig {
+    #[serde(
+        rename = "horizontalPodAutoscalerControllerConfig",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub horizontal_pod_autoscaler_controller_config:
+        Option<Box<HorizontalPodAutoscalerControllerVersionConfig>>,
+    #[serde(
+        rename = "podGcControllerConfig",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub pod_gc_controller_config: Option<Box<PodGcControllerVersionConfig>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct KubeSchedulerConfigRequest {
     #[serde(rename = "nodeResourcesFit", skip_serializing_if = "Option::is_none")]
     pub node_resources_fit: Option<Box<NodeResourcesFitConfig>>,
@@ -1192,6 +1406,13 @@ pub struct KubeSchedulerConfigRequest {
 pub struct KubeSchedulerConfigResponse {
     #[serde(rename = "nodeResourcesFit", skip_serializing_if = "Option::is_none")]
     pub node_resources_fit: Option<Box<NodeResourcesFitConfig>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct KubeSchedulerVersionConfig {
+    #[serde(rename = "nodeResourcesFit", skip_serializing_if = "Option::is_none")]
+    pub node_resources_fit: Option<Box<NodeResourcesFitVersionConfig>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1542,6 +1763,13 @@ pub struct NodeResourcesFitConfig {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct NodeResourcesFitVersionConfig {
+    #[serde(rename = "scoringStrategy", skip_serializing_if = "Option::is_none")]
+    pub scoring_strategy: Option<Box<ScoringStrategyConfig>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Nodegroup {
     #[serde(rename = "amiType", skip_serializing_if = "Option::is_none")]
     pub ami_type: Option<String>,
@@ -1710,6 +1938,16 @@ pub struct PodGcControllerConfigResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct PodGcControllerVersionConfig {
+    #[serde(
+        rename = "terminatedPodGcThreshold",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub terminated_pod_gc_threshold: Option<Box<IntegerParameterConfig>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct PodIdentityAssociation {
     #[serde(rename = "associationArn", skip_serializing_if = "Option::is_none")]
     pub association_arn: Option<String>,
@@ -1765,6 +2003,24 @@ pub struct PodIdentityAssociationSummary {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct PortRangeConstraints {
+    #[serde(rename = "maxPort", skip_serializing_if = "Option::is_none")]
+    pub max_port: Option<Box<IntegerRangeConstraint>>,
+    #[serde(rename = "minPort", skip_serializing_if = "Option::is_none")]
+    pub min_port: Option<Box<IntegerRangeConstraint>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PortRangeParameterConfig {
+    #[serde(rename = "constraints", skip_serializing_if = "Option::is_none")]
+    pub constraints: Option<Box<PortRangeConstraints>>,
+    #[serde(rename = "defaultValue", skip_serializing_if = "Option::is_none")]
+    pub default_value: Option<Box<ServiceNodePortRange>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Provider {
     #[serde(rename = "keyArn", skip_serializing_if = "Option::is_none")]
     pub key_arn: Option<String>,
@@ -1816,6 +2072,15 @@ pub struct RemotePodNetwork {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ResourceConstraints {
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<Box<AllowedValuesConstraint>>,
+    #[serde(rename = "weight", skip_serializing_if = "Option::is_none")]
+    pub weight: Option<Box<IntegerRangeConstraint>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ResourceWeight {
     #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
@@ -1837,6 +2102,24 @@ pub struct ScoringStrategy {
     pub resources: Option<Vec<ResourceWeight>>,
     #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
     pub r#type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ScoringStrategyConfig {
+    #[serde(rename = "constraints", skip_serializing_if = "Option::is_none")]
+    pub constraints: Option<Box<ScoringStrategyConstraints>>,
+    #[serde(rename = "defaultValue", skip_serializing_if = "Option::is_none")]
+    pub default_value: Option<Box<ScoringStrategy>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ScoringStrategyConstraints {
+    #[serde(rename = "resources", skip_serializing_if = "Option::is_none")]
+    pub resources: Option<Box<ResourceConstraints>>,
+    #[serde(rename = "scoringStrategy", skip_serializing_if = "Option::is_none")]
+    pub scoring_strategy: Option<Box<AllowedValuesConstraint>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

@@ -220,6 +220,14 @@ impl Ocids {
         recs.into_iter().map(|r| r.body).collect()
     }
 
+    /// Every `kind` resource of a sandbox, for work that has no request scope.
+    pub fn list_in(&self, sandbox: &SandboxId, kind: &Kind) -> Vec<Value> {
+        let mut recs = self.engine.list(sandbox, &store_type(kind.ocid), "");
+        recs.retain(|r| kind.tombstone.is_empty() || r.body["lifecycleState"] != kind.tombstone);
+        recs.sort_by_key(|r| r.created);
+        recs.into_iter().map(|r| r.body).collect()
+    }
+
     /// `ListXs`: compartment plus any other query parameter that names a body field.
     pub fn list(&self, ctx: &RequestContext, kind: &Kind, input: &OpInput) -> Vec<Value> {
         let filters: Vec<(String, String)> = input

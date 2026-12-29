@@ -13,6 +13,7 @@ use std::sync::Arc;
 
 static TARGET: Kind = Kind::new("atracker.target", "Target");
 static ROUTE: Kind = Kind::new("atracker.route", "Route");
+static SETTINGS: Kind = Kind::new("atracker.settings", "Settings");
 
 /// Target types and the endpoint field each one configures.
 const TARGET_TYPES: [(&str, &str, &[&str]); 4] = [
@@ -139,6 +140,16 @@ impl Atracker {
         t["api_version"] = json!(2);
         self.records.create(ctx, &TARGET, &id, t.clone())?;
         Ok(OpOutput::json_status(201, t))
+    }
+
+    fn settings(&self, ctx: &RequestContext, region: &str) -> Value {
+        self.records
+            .find(ctx, &SETTINGS, "account")
+            .unwrap_or_else(|| {
+                json!({"default_targets": [], "permitted_target_regions": [],
+                    "metadata_region_primary": region, "private_api_endpoint_only": false,
+                    "api_version": 2})
+            })
     }
 
     fn route_body(&self, ctx: &RequestContext, body: &Value) -> Result<Value, CloudError> {
@@ -272,6 +283,37 @@ impl Atracker {
                     .delete(ctx, &ROUTE, &id)
                     .map_err(|_| not_found("Route", &id))?;
                 Ok(OpOutput::empty(204))
+            }
+            "get_settings" => Ok(OpOutput::json(self.settings(ctx, &region))),
+            "put_settings" => {
+                let mut s = self.settings(ctx, &region);
+                let primary = body["metadata_region_primary"]
+                    .as_str()
+                    .filter(|r| !r.is_empty())
+                    .ok_or_else(|| bad("metadata_region_primary is required"))?;
+                if body["private_api_endpoint_only"].as_bool().is_none() {
+                    return Err(bad("private_api_endpoint_only is required"));
+                }
+                for id in body["default_targets"].as_array().into_iter().flatten() {
+                    let id = id.as_str().unwrap_or_default();
+                    self.records.find(ctx, &TARGET, id).ok_or_else(|| {
+                        bad(format!("target {id} does not exist")).with_code("target_not_found")
+                    })?;
+                }
+                for k in [
+                    "default_targets",
+                    "permitted_target_regions",
+                    "metadata_region_backup",
+                    "private_api_endpoint_only",
+                ] {
+                    if let Some(v) = body.get(k).filter(|v| !v.is_null()) {
+                        s[k] = v.clone();
+                    }
+                }
+                s["metadata_region_primary"] = json!(primary);
+                s["updated_at"] = json!(self.records.now());
+                self.records.put(ctx, &SETTINGS, "account", &s)?;
+                Ok(OpOutput::json(s))
             }
             _ => Err(CloudError::not_implemented("atracker", op)),
         }

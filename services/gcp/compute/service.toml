@@ -6,6 +6,10 @@ tier = "T1"
 engines = ["crud"]
 owners = ["@mcle/gcp"]
 facade = "custom"
+known_gaps = [
+  "Resources are records: load balancers and routes carry no traffic, autoscalers never scale, and managed instance groups create no instances (managed instance listings are empty)",
+  "Backend health reports every instance group member as HEALTHY without probing; aggregatedList accepts only a name filter and is not served for machine, disk and accelerator types",
+]
 
 [service.api]
 source = "googleapis/google-api-go-client@d3f3dcb0b8fead0dd84a4eadcff7dd0491301314 (compute/v1)"
@@ -329,5 +333,699 @@ custom = true
 level = "L2"
 
 [ops."instanceGroupManagers.delete"]
+custom = true
+level = "L2"
+
+[ops."snapshots.insert"]
+iam_action = "compute.snapshots.create"
+custom = true
+level = "L2"
+
+[ops."snapshots.get"]
+custom = true
+level = "L2"
+
+[ops."snapshots.list"]
+custom = true
+level = "L2"
+
+[ops."snapshots.delete"]
+custom = true
+level = "L2"
+
+[ops."snapshots.setLabels"]
+custom = true
+level = "L2"
+
+[ops."images.insert"]
+iam_action = "compute.images.create"
+custom = true
+level = "L2"
+
+[ops."images.list"]
+custom = true
+level = "L2"
+
+[ops."images.patch"]
+custom = true
+level = "L2"
+
+[ops."images.delete"]
+custom = true
+level = "L2"
+
+[ops."images.setLabels"]
+custom = true
+level = "L2"
+
+[ops."healthChecks.insert"]
+iam_action = "compute.healthChecks.create"
+custom = true
+level = "L2"
+
+[ops."healthChecks.get"]
+custom = true
+level = "L2"
+
+[ops."healthChecks.list"]
+custom = true
+level = "L2"
+
+[ops."healthChecks.patch"]
+custom = true
+level = "L2"
+
+[ops."healthChecks.update"]
+custom = true
+level = "L2"
+
+[ops."healthChecks.delete"]
+custom = true
+level = "L2"
+
+[ops."regionHealthChecks.insert"]
+iam_action = "compute.regionHealthChecks.create"
+custom = true
+level = "L2"
+
+[ops."regionHealthChecks.get"]
+custom = true
+level = "L2"
+
+[ops."regionHealthChecks.list"]
+custom = true
+level = "L2"
+
+[ops."regionHealthChecks.patch"]
+custom = true
+level = "L2"
+
+[ops."regionHealthChecks.update"]
+custom = true
+level = "L2"
+
+[ops."regionHealthChecks.delete"]
+custom = true
+level = "L2"
+
+[ops."backendServices.insert"]
+iam_action = "compute.backendServices.create"
+custom = true
+level = "L2"
+
+[ops."backendServices.get"]
+custom = true
+level = "L2"
+
+[ops."backendServices.list"]
+custom = true
+level = "L2"
+
+[ops."backendServices.patch"]
+custom = true
+level = "L2"
+
+[ops."backendServices.update"]
+custom = true
+level = "L2"
+
+[ops."backendServices.delete"]
+custom = true
+level = "L2"
+
+[ops."regionBackendServices.insert"]
+iam_action = "compute.regionBackendServices.create"
+custom = true
+level = "L2"
+
+[ops."regionBackendServices.get"]
+custom = true
+level = "L2"
+
+[ops."regionBackendServices.list"]
+custom = true
+level = "L2"
+
+[ops."regionBackendServices.patch"]
+custom = true
+level = "L2"
+
+[ops."regionBackendServices.update"]
+custom = true
+level = "L2"
+
+[ops."regionBackendServices.delete"]
+custom = true
+level = "L2"
+
+[ops."urlMaps.insert"]
+iam_action = "compute.urlMaps.create"
+custom = true
+level = "L2"
+
+[ops."urlMaps.get"]
+custom = true
+level = "L2"
+
+[ops."urlMaps.list"]
+custom = true
+level = "L2"
+
+[ops."urlMaps.patch"]
+custom = true
+level = "L2"
+
+[ops."urlMaps.update"]
+custom = true
+level = "L2"
+
+[ops."urlMaps.delete"]
+custom = true
+level = "L2"
+
+[ops."urlMaps.invalidateCache"]
+custom = true
+level = "L2"
+
+[ops."targetHttpProxies.insert"]
+iam_action = "compute.targetHttpProxies.create"
+custom = true
+level = "L2"
+
+[ops."targetHttpProxies.get"]
+custom = true
+level = "L2"
+
+[ops."targetHttpProxies.list"]
+custom = true
+level = "L2"
+
+[ops."targetHttpProxies.patch"]
+custom = true
+level = "L2"
+
+[ops."targetHttpProxies.delete"]
+custom = true
+level = "L2"
+
+[ops."targetHttpProxies.setUrlMap"]
+custom = true
+level = "L2"
+
+[ops."targetHttpsProxies.insert"]
+iam_action = "compute.targetHttpsProxies.create"
+custom = true
+level = "L2"
+
+[ops."targetHttpsProxies.get"]
+custom = true
+level = "L2"
+
+[ops."targetHttpsProxies.list"]
+custom = true
+level = "L2"
+
+[ops."targetHttpsProxies.patch"]
+custom = true
+level = "L2"
+
+[ops."targetHttpsProxies.delete"]
+custom = true
+level = "L2"
+
+[ops."targetHttpsProxies.setUrlMap"]
+custom = true
+level = "L2"
+
+[ops."targetHttpsProxies.setSslCertificates"]
+custom = true
+level = "L2"
+
+[ops."sslCertificates.insert"]
+iam_action = "compute.sslCertificates.create"
+custom = true
+level = "L2"
+
+[ops."sslCertificates.get"]
+custom = true
+level = "L2"
+
+[ops."sslCertificates.list"]
+custom = true
+level = "L2"
+
+[ops."sslCertificates.delete"]
+custom = true
+level = "L2"
+
+[ops."globalForwardingRules.insert"]
+iam_action = "compute.globalForwardingRules.create"
+custom = true
+level = "L2"
+
+[ops."globalForwardingRules.get"]
+custom = true
+level = "L2"
+
+[ops."globalForwardingRules.list"]
+custom = true
+level = "L2"
+
+[ops."globalForwardingRules.patch"]
+custom = true
+level = "L2"
+
+[ops."globalForwardingRules.delete"]
+custom = true
+level = "L2"
+
+[ops."globalForwardingRules.setTarget"]
+custom = true
+level = "L2"
+
+[ops."globalForwardingRules.setLabels"]
+custom = true
+level = "L2"
+
+[ops."forwardingRules.insert"]
+iam_action = "compute.forwardingRules.create"
+custom = true
+level = "L2"
+
+[ops."forwardingRules.get"]
+custom = true
+level = "L2"
+
+[ops."forwardingRules.list"]
+custom = true
+level = "L2"
+
+[ops."forwardingRules.patch"]
+custom = true
+level = "L2"
+
+[ops."forwardingRules.delete"]
+custom = true
+level = "L2"
+
+[ops."forwardingRules.setTarget"]
+custom = true
+level = "L2"
+
+[ops."forwardingRules.setLabels"]
+custom = true
+level = "L2"
+
+[ops."routes.insert"]
+iam_action = "compute.routes.create"
+custom = true
+level = "L2"
+
+[ops."routes.get"]
+custom = true
+level = "L2"
+
+[ops."routes.list"]
+custom = true
+level = "L2"
+
+[ops."routes.delete"]
+custom = true
+level = "L2"
+
+[ops."instanceGroups.insert"]
+iam_action = "compute.instanceGroups.create"
+custom = true
+level = "L2"
+
+[ops."instanceGroups.get"]
+custom = true
+level = "L2"
+
+[ops."instanceGroups.list"]
+custom = true
+level = "L2"
+
+[ops."instanceGroups.delete"]
+custom = true
+level = "L2"
+
+[ops."instanceGroups.addInstances"]
+custom = true
+level = "L2"
+
+[ops."instanceGroups.removeInstances"]
+custom = true
+level = "L2"
+
+[ops."instanceGroups.listInstances"]
+custom = true
+level = "L2"
+
+[ops."instanceGroups.setNamedPorts"]
+custom = true
+level = "L2"
+
+[ops."autoscalers.insert"]
+iam_action = "compute.autoscalers.create"
+custom = true
+level = "L2"
+
+[ops."autoscalers.get"]
+custom = true
+level = "L2"
+
+[ops."autoscalers.list"]
+custom = true
+level = "L2"
+
+[ops."autoscalers.patch"]
+custom = true
+level = "L2"
+
+[ops."autoscalers.update"]
+custom = true
+level = "L2"
+
+[ops."autoscalers.delete"]
+custom = true
+level = "L2"
+
+[ops."disks.createSnapshot"]
+iam_action = "compute.disks.createSnapshot"
+custom = true
+level = "L2"
+
+[ops."instanceGroupManagers.resize"]
+iam_action = "compute.instanceGroupManagers.update"
+custom = true
+level = "L2"
+
+[ops."instanceGroupManagers.setInstanceTemplate"]
+iam_action = "compute.instanceGroupManagers.update"
+custom = true
+level = "L2"
+
+[ops."addresses.aggregatedList"]
+iam_action = "compute.addresses.list"
+custom = true
+level = "L2"
+
+[ops."addresses.testIamPermissions"]
+iam_action = "none:testIamPermissions"
+custom = true
+level = "L2"
+
+[ops."autoscalers.aggregatedList"]
+iam_action = "compute.autoscalers.list"
+custom = true
+level = "L2"
+
+[ops."autoscalers.testIamPermissions"]
+iam_action = "none:testIamPermissions"
+custom = true
+level = "L2"
+
+[ops."backendServices.aggregatedList"]
+iam_action = "compute.backendServices.list"
+custom = true
+level = "L2"
+
+[ops."backendServices.getIamPolicy"]
+custom = true
+level = "L2"
+
+[ops."backendServices.setIamPolicy"]
+custom = true
+level = "L2"
+
+[ops."backendServices.testIamPermissions"]
+iam_action = "none:testIamPermissions"
+custom = true
+level = "L2"
+
+[ops."disks.aggregatedList"]
+iam_action = "compute.disks.list"
+custom = true
+level = "L2"
+
+[ops."disks.getIamPolicy"]
+custom = true
+level = "L2"
+
+[ops."disks.setIamPolicy"]
+custom = true
+level = "L2"
+
+[ops."disks.testIamPermissions"]
+iam_action = "none:testIamPermissions"
+custom = true
+level = "L2"
+
+[ops."firewalls.testIamPermissions"]
+iam_action = "none:testIamPermissions"
+custom = true
+level = "L2"
+
+[ops."forwardingRules.aggregatedList"]
+iam_action = "compute.forwardingRules.list"
+custom = true
+level = "L2"
+
+[ops."globalAddresses.testIamPermissions"]
+iam_action = "none:testIamPermissions"
+custom = true
+level = "L2"
+
+[ops."healthChecks.aggregatedList"]
+iam_action = "compute.healthChecks.list"
+custom = true
+level = "L2"
+
+[ops."healthChecks.testIamPermissions"]
+iam_action = "none:testIamPermissions"
+custom = true
+level = "L2"
+
+[ops."images.getIamPolicy"]
+custom = true
+level = "L2"
+
+[ops."images.setIamPolicy"]
+custom = true
+level = "L2"
+
+[ops."images.testIamPermissions"]
+iam_action = "none:testIamPermissions"
+custom = true
+level = "L2"
+
+[ops."instanceGroupManagers.aggregatedList"]
+iam_action = "compute.instanceGroupManagers.list"
+custom = true
+level = "L2"
+
+[ops."instanceGroups.aggregatedList"]
+iam_action = "compute.instanceGroups.list"
+custom = true
+level = "L2"
+
+[ops."instanceGroups.testIamPermissions"]
+iam_action = "none:testIamPermissions"
+custom = true
+level = "L2"
+
+[ops."instanceTemplates.aggregatedList"]
+iam_action = "compute.instanceTemplates.list"
+custom = true
+level = "L2"
+
+[ops."instanceTemplates.getIamPolicy"]
+custom = true
+level = "L2"
+
+[ops."instanceTemplates.setIamPolicy"]
+custom = true
+level = "L2"
+
+[ops."instanceTemplates.testIamPermissions"]
+iam_action = "none:testIamPermissions"
+custom = true
+level = "L2"
+
+[ops."instances.aggregatedList"]
+iam_action = "compute.instances.list"
+custom = true
+level = "L2"
+
+[ops."instances.getIamPolicy"]
+custom = true
+level = "L2"
+
+[ops."instances.setIamPolicy"]
+custom = true
+level = "L2"
+
+[ops."instances.testIamPermissions"]
+iam_action = "none:testIamPermissions"
+custom = true
+level = "L2"
+
+[ops."regionBackendServices.getIamPolicy"]
+custom = true
+level = "L2"
+
+[ops."regionBackendServices.setIamPolicy"]
+custom = true
+level = "L2"
+
+[ops."regionBackendServices.testIamPermissions"]
+iam_action = "none:testIamPermissions"
+custom = true
+level = "L2"
+
+[ops."regionHealthChecks.testIamPermissions"]
+iam_action = "none:testIamPermissions"
+custom = true
+level = "L2"
+
+[ops."routers.aggregatedList"]
+iam_action = "compute.routers.list"
+custom = true
+level = "L2"
+
+[ops."routes.testIamPermissions"]
+iam_action = "none:testIamPermissions"
+custom = true
+level = "L2"
+
+[ops."snapshots.getIamPolicy"]
+custom = true
+level = "L2"
+
+[ops."snapshots.setIamPolicy"]
+custom = true
+level = "L2"
+
+[ops."snapshots.testIamPermissions"]
+iam_action = "none:testIamPermissions"
+custom = true
+level = "L2"
+
+[ops."sslCertificates.aggregatedList"]
+iam_action = "compute.sslCertificates.list"
+custom = true
+level = "L2"
+
+[ops."subnetworks.aggregatedList"]
+iam_action = "compute.subnetworks.list"
+custom = true
+level = "L2"
+
+[ops."subnetworks.getIamPolicy"]
+custom = true
+level = "L2"
+
+[ops."subnetworks.setIamPolicy"]
+custom = true
+level = "L2"
+
+[ops."subnetworks.testIamPermissions"]
+iam_action = "none:testIamPermissions"
+custom = true
+level = "L2"
+
+[ops."targetHttpProxies.aggregatedList"]
+iam_action = "compute.targetHttpProxies.list"
+custom = true
+level = "L2"
+
+[ops."targetHttpsProxies.aggregatedList"]
+iam_action = "compute.targetHttpsProxies.list"
+custom = true
+level = "L2"
+
+[ops."urlMaps.aggregatedList"]
+iam_action = "compute.urlMaps.list"
+custom = true
+level = "L2"
+
+[ops."urlMaps.testIamPermissions"]
+iam_action = "none:testIamPermissions"
+custom = true
+level = "L2"
+
+[ops."backendServices.getHealth"]
+iam_action = "compute.backendServices.get"
+custom = true
+level = "L2"
+
+[ops."regionBackendServices.getHealth"]
+iam_action = "compute.regionBackendServices.get"
+custom = true
+level = "L2"
+
+[ops."instanceGroupManagers.listManagedInstances"]
+iam_action = "compute.instanceGroupManagers.get"
+custom = true
+level = "L2"
+
+[ops."instanceGroupManagers.listErrors"]
+iam_action = "compute.instanceGroupManagers.get"
+custom = true
+level = "L2"
+
+[ops."instanceGroupManagers.listPerInstanceConfigs"]
+iam_action = "compute.instanceGroupManagers.get"
+custom = true
+level = "L2"
+
+[ops."regionInstanceGroupManagers.listManagedInstances"]
+iam_action = "compute.regionInstanceGroupManagers.get"
+custom = true
+level = "L2"
+
+[ops."regionInstanceGroupManagers.listErrors"]
+iam_action = "compute.regionInstanceGroupManagers.get"
+custom = true
+level = "L2"
+
+[ops."regionInstanceGroupManagers.listPerInstanceConfigs"]
+iam_action = "compute.regionInstanceGroupManagers.get"
+custom = true
+level = "L2"
+
+[ops."regionInstanceGroupManagers.insert"]
+iam_action = "compute.regionInstanceGroupManagers.create"
+custom = true
+level = "L2"
+
+[ops."regionInstanceGroupManagers.get"]
+iam_action = "compute.regionInstanceGroupManagers.get"
+custom = true
+level = "L2"
+
+[ops."regionInstanceGroupManagers.list"]
+iam_action = "compute.regionInstanceGroupManagers.list"
+custom = true
+level = "L2"
+
+[ops."regionInstanceGroupManagers.patch"]
+iam_action = "compute.regionInstanceGroupManagers.update"
+custom = true
+level = "L2"
+
+[ops."regionInstanceGroupManagers.delete"]
+iam_action = "compute.regionInstanceGroupManagers.delete"
+custom = true
+level = "L2"
+
+[ops."regionInstanceGroupManagers.resize"]
+iam_action = "compute.regionInstanceGroupManagers.update"
+custom = true
+level = "L2"
+
+[ops."regionInstanceGroupManagers.setInstanceTemplate"]
+iam_action = "compute.regionInstanceGroupManagers.update"
 custom = true
 level = "L2"

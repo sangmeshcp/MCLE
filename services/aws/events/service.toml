@@ -105,6 +105,10 @@ crud = "rule:update"
 level = "L2"
 [ops.PutEvents]
 resource = "template:event-bus/*"
+# One check per entry, on the bus it names; `clouds/aws` reads the parts back.
+permissions = [
+  { action = "events:PutEvents", resource = "{Entries[].EventBusName}|{Entries[].Source}|{Entries[].DetailType}" },
+]
 custom = true
 level = "L2"
 plane = "data"

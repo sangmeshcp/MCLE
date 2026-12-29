@@ -121,7 +121,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<BucketStorageLayout, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn buckets_insert(
@@ -142,7 +142,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Bucket, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn buckets_operations_advance_relocate_bucket(
@@ -163,14 +163,14 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<GoogleLongrunningOperation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn buckets_operations_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<GoogleLongrunningListOperationsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn buckets_patch(
@@ -191,7 +191,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Bucket, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn buckets_set_iam_policy(
@@ -226,35 +226,35 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ObjectAccessControl, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn default_object_access_controls_insert(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ObjectAccessControl>,
+    ) -> Result<ObjectAccessControl, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn default_object_access_controls_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ObjectAccessControls, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn default_object_access_controls_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ObjectAccessControl>,
+    ) -> Result<ObjectAccessControl, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn default_object_access_controls_update(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ObjectAccessControl>,
+    ) -> Result<ObjectAccessControl, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn folders_delete(
@@ -275,28 +275,28 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Folder, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn folders_insert(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<Folder>,
+    ) -> Result<Folder, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn folders_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Folders, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn folders_rename(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<GoogleLongrunningOperation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn grpc_delegate(
@@ -317,42 +317,42 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ManagedFolder, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn managed_folders_get_iam_policy(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn managed_folders_insert(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ManagedFolder>,
+    ) -> Result<ManagedFolder, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn managed_folders_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ManagedFolders, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn managed_folders_set_iam_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<Policy>,
+    ) -> Result<Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn managed_folders_test_iam_permissions(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<TestIamPermissionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn managed_folders_update(
@@ -401,42 +401,42 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ObjectAccessControl, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn object_access_controls_insert(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ObjectAccessControl>,
+    ) -> Result<ObjectAccessControl, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn object_access_controls_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ObjectAccessControls, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn object_access_controls_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ObjectAccessControl>,
+    ) -> Result<ObjectAccessControl, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn object_access_controls_update(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ObjectAccessControl>,
+    ) -> Result<ObjectAccessControl, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn objects_bulk_restore(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<BulkRestoreObjectsRequest>,
+    ) -> Result<GoogleLongrunningOperation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn objects_compose(
@@ -513,7 +513,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Object, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn objects_patch(
@@ -527,7 +527,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Object, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn objects_rewrite(
@@ -569,7 +569,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<HmacKey, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_hmac_keys_delete(
@@ -583,21 +583,21 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<HmacKeyMetadata, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_hmac_keys_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<HmacKeysMetadata, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_hmac_keys_update(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<HmacKeyMetadata>,
+    ) -> Result<HmacKeyMetadata, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_service_account_get(
@@ -875,7 +875,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DEFAULT_OBJECT_ACCESS_CONTROLS_INSERT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ObjectAccessControl = decode(&input.body)?;
             encode(
                 api.default_object_access_controls_insert(ctx, Request { body, raw: input })
                     .await?,
@@ -889,14 +889,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DEFAULT_OBJECT_ACCESS_CONTROLS_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ObjectAccessControl = decode(&input.body)?;
             encode(
                 api.default_object_access_controls_patch(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DEFAULT_OBJECT_ACCESS_CONTROLS_UPDATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ObjectAccessControl = decode(&input.body)?;
             encode(
                 api.default_object_access_controls_update(ctx, Request { body, raw: input })
                     .await?,
@@ -921,7 +921,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.folders_get(ctx, Request { body, raw: input }).await?)
         }
         super::op::FOLDERS_INSERT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: Folder = decode(&input.body)?;
             encode(
                 api.folders_insert(ctx, Request { body, raw: input })
                     .await?,
@@ -964,7 +964,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::MANAGED_FOLDERS_INSERT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ManagedFolder = decode(&input.body)?;
             encode(
                 api.managed_folders_insert(ctx, Request { body, raw: input })
                     .await?,
@@ -978,7 +978,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::MANAGED_FOLDERS_SET_IAM_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: Policy = decode(&input.body)?;
             encode(
                 api.managed_folders_set_iam_policy(ctx, Request { body, raw: input })
                     .await?,
@@ -1041,7 +1041,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::OBJECT_ACCESS_CONTROLS_INSERT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ObjectAccessControl = decode(&input.body)?;
             encode(
                 api.object_access_controls_insert(ctx, Request { body, raw: input })
                     .await?,
@@ -1055,21 +1055,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::OBJECT_ACCESS_CONTROLS_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ObjectAccessControl = decode(&input.body)?;
             encode(
                 api.object_access_controls_patch(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::OBJECT_ACCESS_CONTROLS_UPDATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ObjectAccessControl = decode(&input.body)?;
             encode(
                 api.object_access_controls_update(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::OBJECTS_BULK_RESTORE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: BulkRestoreObjectsRequest = decode(&input.body)?;
             encode(
                 api.objects_bulk_restore(ctx, Request { body, raw: input })
                     .await?,
@@ -1215,7 +1215,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_HMAC_KEYS_UPDATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: HmacKeyMetadata = decode(&input.body)?;
             encode(
                 api.projects_hmac_keys_update(ctx, Request { body, raw: input })
                     .await?,

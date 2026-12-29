@@ -1,5 +1,6 @@
 #![forbid(unsafe_code)]
 
+mod backups;
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
@@ -364,7 +365,8 @@ impl Sql {
                     ));
                 }
                 let key = rec.id.clone();
-                for ty in [DATABASE, USER] {
+                // Backup runs go with their instance; the project's backups stay.
+                for ty in [DATABASE, USER, "sql_backup_run"] {
                     for child in self.engine.list(sb, ty, &format!("{key}/")) {
                         self.engine.delete(sb, ty, &child.id);
                     }
@@ -525,7 +527,7 @@ impl Sql {
                 .collect();
                 json!({"kind": "sql#tiersList", "items": items})
             }
-            _ => return Err(CloudError::not_implemented("sql", op)),
+            _ => return self.backup_op(ctx, op, input),
         })
     }
 }

@@ -14,6 +14,10 @@
    "delete": {
     "operationId": "delete_tag_all",
     "x-mcle-iam-action": "global-search-tagging.tag.delete"
+   },
+   "post": {
+    "operationId": "create_tag",
+    "x-mcle-iam-action": "global-tagging.tag.create"
    }
   },
   "/v3/tags/attach": {

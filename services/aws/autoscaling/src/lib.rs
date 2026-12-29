@@ -3,6 +3,8 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod extra;
+
 use mcle_cloud_aws::query;
 use mcle_engine_crud::CrudEngine;
 use mcle_sdk::crud::{CrudRecord, CrudTarget};
@@ -10,7 +12,7 @@ use mcle_sdk::{
     error::ErrorKind, CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput,
     RequestContext, RouteTable, Scope, ServiceFacade, ServiceManifest,
 };
-use serde_json::{json, Map, Value};
+use serde_json::{json, Value};
 use std::sync::Arc;
 
 const NS: &str = "http://autoscaling.amazonaws.com/doc/2011-01-01/";
@@ -213,7 +215,9 @@ impl AutoScaling {
     /// Resizes the synthetic instance list to the desired capacity.
     fn reconcile(&self, body: &mut Value) {
         let desired = int_of(body, "DesiredCapacity").unwrap_or(0).max(0) as usize;
-        let mut instances = list(body, "Instances");
+        let (standby, mut instances): (Vec<Value>, Vec<Value>) = list(body, "Instances")
+            .into_iter()
+            .partition(|i| i["LifecycleState"] == "Standby");
         instances.truncate(desired);
         let zones = list(body, "AvailabilityZones");
         let template = body.get("LaunchTemplate").cloned();
@@ -237,6 +241,7 @@ impl AutoScaling {
             }
             instances.push(i);
         }
+        instances.extend(standby);
         body["Instances"] = json!(instances);
     }
 
@@ -808,7 +813,6 @@ impl AutoScaling {
                     let mut i = i.clone();
                     i["AutoScalingGroupName"] = json!(r.name);
                     i["HealthStatus"] = json!("HEALTHY");
-                    i["LifecycleState"] = json!("InService");
                     out.push(i);
                 }
             }
@@ -834,11 +838,6 @@ impl AutoScaling {
     }
 
     fn custom(&self, ctx: &RequestContext, op: &str, b: &Value) -> Result<Value, CloudError> {
-        let empty = |field: &str| {
-            let mut m = Map::new();
-            m.insert(field.to_string(), json!([]));
-            Ok(Value::Object(m))
-        };
         // One record is kept per instance, so the sizes a request may ask for are bounded.
         for k in ["MinSize", "MaxSize", "DesiredCapacity"] {
             if int_of(b, k).is_some_and(|n| n > MAX_INSTANCES) {
@@ -846,6 +845,9 @@ impl AutoScaling {
                     "{k} must be at most {MAX_INSTANCES} in this emulator."
                 )));
             }
+        }
+        if let Some(done) = self.extra(ctx, op, b) {
+            return done;
         }
         match op {
             "CreateAutoScalingGroup" => self.create_group(ctx, b),
@@ -892,14 +894,6 @@ impl AutoScaling {
             | "DeleteNotificationConfiguration"
             | "DescribeNotificationConfigurations" => self.notifications(ctx, op, b),
             "DescribeScalingActivities" => Ok(self.describe_activities(ctx, b)),
-            "DescribeInstanceRefreshes" => {
-                self.group(ctx, str_of(b, "AutoScalingGroupName"))?;
-                empty("InstanceRefreshes")
-            }
-            "DescribeWarmPool" => {
-                self.group(ctx, str_of(b, "AutoScalingGroupName"))?;
-                Ok(json!({ "Instances": [] }))
-            }
             other => Err(CloudError::not_implemented("autoscaling", other)),
         }
     }

@@ -70,11 +70,11 @@ async fn applications_and_functions() {
             Value::Null
         )
         .await,
-        json!([])
+        json!({"items": []})
     );
     assert_eq!(
         ok(&s, "GET", &format!("/workRequests/{wr}/logs"), Value::Null).await,
-        json!([])
+        json!({"items": []})
     );
     assert_eq!(
         call(

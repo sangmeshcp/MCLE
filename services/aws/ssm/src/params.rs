@@ -1,5 +1,6 @@
 use crate::Ssm;
 use base64::Engine as _;
+use mcle_cloud_aws::amis;
 use mcle_engine_config::{ConfigError, Item, Precondition, Put, Revision, Selector};
 use mcle_engine_kms::KeySpec;
 use mcle_sdk::error::ErrorKind;
@@ -331,6 +332,12 @@ impl Ssm {
             return self.secret_reference(ctx, full, id, decrypt);
         }
         let (name, sel) = split_selector(full);
+        if name.starts_with(amis::SSM_PATH) {
+            return public_images(ctx)
+                .into_iter()
+                .find(|p| p["Name"] == name && sel.is_none())
+                .ok_or_else(not_found);
+        }
         let item = self.item(ctx, name).ok_or_else(not_found)?;
         let rev = match sel {
             None => item.current(),
@@ -513,6 +520,22 @@ impl Ssm {
         };
         let filters = b["ParameterFilters"].clone();
         let (start, n) = page(input, 10, 10)?;
+        if base.starts_with(amis::SSM_PATH) {
+            if !filters.is_null() {
+                return Err(validation("MCLE does not filter public parameters."));
+            }
+            let all: Vec<Value> = public_images(ctx)
+                .into_iter()
+                .filter(|p| p["Name"].as_str().is_some_and(|x| x.starts_with(&base)))
+                .collect();
+            let more = all.len() > start + n;
+            let shown: Vec<Value> = all.into_iter().skip(start).take(n).collect();
+            let mut out = json!({ "Parameters": shown });
+            if more {
+                out["NextToken"] = json!((start + n).to_string());
+            }
+            return Ok(out);
+        }
         let mut out = Vec::new();
         for (name, item) in self.live(ctx) {
             let Some(rest) = name.strip_prefix(&base) else {
@@ -818,6 +841,24 @@ impl Ssm {
         };
         Ok(Some(out))
     }
+}
+
+/// The public parameters that name the Amazon Linux images.
+fn public_images(ctx: &RequestContext) -> Vec<Value> {
+    let region = match &ctx.scope {
+        Scope::Aws { region, .. } => region.as_str(),
+        _ => "us-east-1",
+    };
+    amis::parameters(region)
+        .into_iter()
+        .map(|(name, id)| {
+            let name = format!("{}{name}", amis::SSM_PATH);
+            json!({
+                "Name": name, "Type": "String", "Value": id, "Version": 1, "DataType": "text",
+                "ARN": format!("arn:aws:ssm:{region}::parameter{name}"), "LastModifiedDate": 1_781_049_600,
+            })
+        })
+        .collect()
 }
 
 #[cfg(test)]

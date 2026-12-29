@@ -347,6 +347,18 @@ impl<'a> Request<'a> {
 
     fn capabilities(&self, template: &Map<String, Value>) -> Result<(), CloudError> {
         let given: Vec<String> = list(&self.body["Capabilities"]).map(text).collect();
+        // A change set shows what a transform produced, so only a direct create or update has to
+        // acknowledge it.
+        if template.contains_key("Transform")
+            && str_of(&self.body, "ChangeSetName").is_none()
+            && !given.iter().any(|c| c == "CAPABILITY_AUTO_EXPAND")
+        {
+            return Err(coded(
+                "InsufficientCapabilitiesException",
+                "Requires capabilities : [CAPABILITY_AUTO_EXPAND]",
+                400,
+            ));
+        }
         let needed = needed_capability(template);
         let ok = match needed {
             None => true,
@@ -838,7 +850,15 @@ impl<'a> Request<'a> {
             Some(_) => self.change_set()?.1.source,
             None => self.named()?.source,
         };
-        let body = source["body"].as_str().unwrap_or("{}");
+        let mut body = source["body"].as_str().unwrap_or("{}").to_string();
+        if str_of(&self.body, "TemplateStage") != Some("Original") {
+            let parsed = template::parse(&body).map_err(stack_error)?;
+            if parsed.contains_key("Transform") {
+                let mut parsed = parsed;
+                parsed.remove("Transform");
+                body = Value::Object(parsed).to_string();
+            }
+        }
         Ok(json!({"TemplateBody": body, "StagesAvailable": ["Original", "Processed"]}))
     }
 
@@ -880,6 +900,15 @@ impl<'a> Request<'a> {
         if let Some(c) = needed_capability(&template) {
             out["Capabilities"] = json!([c]);
             out["CapabilitiesReason"] = json!("The template creates IAM resources");
+        }
+        if let Some(t) = template.get("Transform") {
+            let mut needed: Vec<&str> = needed_capability(&template).into_iter().collect();
+            needed.push("CAPABILITY_AUTO_EXPAND");
+            out["Capabilities"] = json!(needed);
+            out["DeclaredTransforms"] = match t {
+                Value::Array(a) => json!(a),
+                one => json!([one]),
+            };
         }
         if let Some(d) = template.get("Description") {
             out["Description"] = d.clone();

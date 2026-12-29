@@ -119,6 +119,7 @@ impl ServiceFacade for Monitoring {
         let required = match meta.name {
             "projects.alertPolicies.create" => Some("displayName"),
             "projects.notificationChannels.create" => Some("type"),
+            "projects.uptimeCheckConfigs.create" | "projects.groups.create" => Some("displayName"),
             _ => None,
         };
         if let Some(field) = required {
@@ -133,12 +134,37 @@ impl ServiceFacade for Monitoring {
                 .with_code("INVALID_ARGUMENT"));
             }
         }
+        if meta.name == "services.serviceLevelObjectives.create" {
+            let service = format!(
+                "projects/{}/services/{}",
+                input.param("projectsId").unwrap_or_default(),
+                input.param("servicesId").unwrap_or_default()
+            );
+            if self
+                .generic
+                .engine()
+                .get(&ctx.sandbox, "monitored_service", &service)
+                .is_none()
+            {
+                return Err(CloudError::new(
+                    ErrorKind::NotFound,
+                    format!("Resource '{service}' was not found"),
+                )
+                .with_code("NOT_FOUND"));
+            }
+        }
         let page = input.clone();
         let mut out = self.generic.serve(ctx, meta, input).await?;
         match meta.name {
             "projects.alertPolicies.list" => paginate(&mut out, &page, "alertPolicies"),
             "projects.notificationChannels.list" => {
                 paginate(&mut out, &page, "notificationChannels");
+            }
+            "projects.uptimeCheckConfigs.list" => paginate(&mut out, &page, "uptimeCheckConfigs"),
+            "projects.snoozes.list" => paginate(&mut out, &page, "snoozes"),
+            "services.list" => paginate(&mut out, &page, "services"),
+            "services.serviceLevelObjectives.list" => {
+                paginate(&mut out, &page, "serviceLevelObjectives")
             }
             _ => {}
         }

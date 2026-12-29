@@ -1,11 +1,13 @@
 #![forbid(unsafe_code)]
 
+mod admin;
 #[path = "../gen/mod.rs"]
 pub mod gen;
 mod stream;
 mod value;
 
 use base64::Engine as _;
+use mcle_engine_crud::CrudEngine;
 use mcle_engine_kvdoc::{Change, Key, KvdocEngine, Range, Record, Write, WriteError};
 use mcle_sdk::error::ErrorKind;
 use mcle_sdk::{
@@ -24,6 +26,7 @@ const B64: base64::engine::GeneralPurpose = base64::engine::general_purpose::STA
 /// its collection path (`users/u1/orders`) and its sort key its id.
 pub struct Firestore {
     kv: KvdocEngine,
+    crud: CrudEngine,
     host: Host,
     last: Mutex<OffsetDateTime>,
 }
@@ -31,6 +34,7 @@ pub struct Firestore {
 pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
     Arc::new(Firestore {
         kv: KvdocEngine::new(host),
+        crud: CrudEngine::new(host),
         host: host.clone(),
         last: Mutex::new(OffsetDateTime::UNIX_EPOCH),
     })
@@ -400,16 +404,71 @@ impl Firestore {
             .get(sb, &db.container, &Key::S(coll), Some(&Key::S(id))))
     }
 
+    /// Cursors that split a collection group query into about `partitionCount` parts, taken
+    /// from the documents it matches now.
+    fn partitions(
+        &self,
+        sb: &SandboxId,
+        db: &Db,
+        parent: &str,
+        b: &Value,
+    ) -> Result<Value, CloudError> {
+        let wanted = b["partitionCount"]
+            .as_u64()
+            .or_else(|| b["partitionCount"].as_str()?.parse().ok())
+            .filter(|n| *n > 0)
+            .ok_or_else(|| invalid("partitionCount must be positive."))?;
+        if b["structuredQuery"]["from"][0]["allDescendants"] != json!(true) {
+            return Err(invalid(
+                "Only collection group queries can be partitioned (allDescendants).",
+            ));
+        }
+        let rows = self.parent_op(
+            sb,
+            db,
+            "runQuery",
+            parent,
+            &json!({"structuredQuery": b["structuredQuery"]}),
+        )?;
+        let mut names: Vec<&str> = rows
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter_map(|r| r["document"]["name"].as_str())
+            .collect();
+        names.sort_unstable();
+        // `partitionCount` is the most cursors to return.
+        let parts = (wanted as usize).saturating_add(1).min(names.len());
+        let cursors: Vec<Value> = (1..parts)
+            .map(|i| {
+                let name = names[i * names.len() / parts];
+                json!({"values": [{"referenceValue": name}], "before": true})
+            })
+            .collect();
+        Ok(json!({"partitions": cursors}))
+    }
+
     fn handle(&self, ctx: &RequestContext, op: &str, input: &OpInput) -> Result<Value, CloudError> {
         let sb = &ctx.sandbox;
+        if op.starts_with("projects.databases.") && !op.contains(".documents.") {
+            return self.admin(ctx, op, input);
+        }
         let db = Db::new(input);
         let b = &input.body;
         let name = input.param("name").unwrap_or_default();
         let read_time = || timestamp(self.host.clock.now());
         // `{name+}` routes also catch `parent:runQuery` and friends, and list vs get.
-        for verb in ["runQuery", "runAggregationQuery", "listCollectionIds"] {
+        for verb in [
+            "runQuery",
+            "runAggregationQuery",
+            "partitionQuery",
+            "listCollectionIds",
+        ] {
             if let Some(parent) = name.strip_suffix(&format!(":{verb}")) {
                 let parent = format!("documents/{parent}");
+                if verb == "partitionQuery" {
+                    return self.partitions(sb, &db, &parent, b);
+                }
                 return self.parent_op(sb, &db, verb, &parent, b);
             }
         }
@@ -418,6 +477,7 @@ impl Firestore {
             "runQuery" | "runAggregationQuery" | "listCollectionIds" => {
                 return self.parent_op(sb, &db, op, name, b)
             }
+            "partitionQuery" => return self.partitions(sb, &db, name, b),
             "get" | "list" | "listDocuments" => {
                 if name.split('/').count().is_multiple_of(2) {
                     "get"

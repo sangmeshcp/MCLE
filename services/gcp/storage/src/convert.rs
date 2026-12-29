@@ -170,7 +170,7 @@ pub(crate) fn object_to_proto(o: &Value) -> Value {
 }
 
 /// The settable metadata of an `Object` message, under the JSON API's names.
-const OBJECT_SETTABLE: [&str; 10] = crate::objects::OBJECT_FIELDS;
+const OBJECT_SETTABLE: [&str; 11] = crate::objects::OBJECT_FIELDS;
 
 pub(crate) fn object_from_proto(o: &Value) -> Result<Map<String, Value>, CloudError> {
     refuse(

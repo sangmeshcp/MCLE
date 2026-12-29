@@ -45,6 +45,20 @@ pub mod op {
     pub const VALIDATE_RESOURCE_POLICY: OpId = OpId(25);
 }
 
+const PERMISSIONS_0: &[Permission] = &[
+    Permission {
+        action: IamAction("secretsmanager:BatchGetSecretValue"),
+        resource: "",
+        check: Check::Always,
+        context: &[],
+    },
+    Permission {
+        action: IamAction("secretsmanager:GetSecretValue"),
+        resource: "{SecretIdList[]}",
+        check: Check::IfSent,
+        context: &[],
+    },
+];
 pub static OPS: [OpMeta; 26] = [
     OpMeta {
         name: "AssociateCrossAccountReplica",
@@ -62,13 +76,13 @@ pub static OPS: [OpMeta; 26] = [
         name: "BatchGetSecretValue",
         iam_action: IamAction("secretsmanager:BatchGetSecretValue"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
-        plane: Plane::Control,
+        plane: Plane::Data,
         crud: None,
-        permissions: &[],
+        permissions: PERMISSIONS_0,
     },
     OpMeta {
         name: "CancelRotateSecret",
@@ -155,11 +169,11 @@ pub static OPS: [OpMeta; 26] = [
         name: "GetRandomPassword",
         iam_action: IamAction("secretsmanager:GetRandomPassword"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
-        plane: Plane::Control,
+        plane: Plane::Data,
         crud: None,
         permissions: &[],
     },

@@ -3,6 +3,8 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod account;
+
 use mcle_cloud_ibm::access::not_found;
 use mcle_cloud_ibm::records::{self, conflict, Kind, Records};
 use mcle_engine_registry::{Image, RegistryEngine, RegistryError};
@@ -342,6 +344,20 @@ impl ContainerRegistry {
         op: &str,
     ) -> Result<OpOutput, CloudError> {
         let (reg, region) = registry(input);
+        if matches!(
+            op,
+            "set_retention_policy"
+                | "get_retention_policy"
+                | "list_retention_policies"
+                | "get_quota"
+                | "update_quota"
+                | "get_settings"
+                | "update_settings"
+                | "get_plans"
+                | "update_plans"
+        ) {
+            return self.account_op(ctx, input, op, &reg);
+        }
         if op.contains("image") {
             return self.images_op(ctx, input, op, &reg);
         }

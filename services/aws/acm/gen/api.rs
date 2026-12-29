@@ -128,7 +128,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<GetAccountConfigurationResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_acme_external_account_binding_credentials(
@@ -239,14 +239,14 @@ pub trait Api: Send + Sync {
     async fn list_tags_for_resource(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListTagsForResourceRequest>,
+    ) -> Result<ListTagsForResourceResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_account_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<PutAccountConfigurationRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -351,14 +351,14 @@ pub trait Api: Send + Sync {
     async fn tag_resource(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<TagResourceRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn untag_resource(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<UntagResourceRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -649,14 +649,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_TAGS_FOR_RESOURCE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListTagsForResourceRequest = decode(&input.body)?;
             encode(
                 api.list_tags_for_resource(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PUT_ACCOUNT_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutAccountConfigurationRequest = decode(&input.body)?;
             encode(
                 api.put_account_configuration(ctx, Request { body, raw: input })
                     .await?,
@@ -761,11 +761,11 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::TAG_RESOURCE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TagResourceRequest = decode(&input.body)?;
             encode(api.tag_resource(ctx, Request { body, raw: input }).await?)
         }
         super::op::UNTAG_RESOURCE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UntagResourceRequest = decode(&input.body)?;
             encode(
                 api.untag_resource(ctx, Request { body, raw: input })
                     .await?,

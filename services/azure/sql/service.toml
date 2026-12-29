@@ -108,8 +108,10 @@ level = "L2"
 custom = true
 [ops.ReplicationLinks_ListByDatabase]
 crud = "replication_link:list"
+level = "L2"
 [ops.ReplicationLinks_Get]
 crud = "replication_link:read"
+level = "L2"
 [ops.LongTermRetentionPolicies_Get]
 level = "L2"
 crud = "long_term_retention_policy:read"

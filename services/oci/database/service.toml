@@ -7,6 +7,9 @@ engines = ["crud"]
 owners = ["@mcle/oci"]
 facade = "custom"
 protocol = "ociRest"
+known_gaps = [
+    "Autonomous Databases, their backups and wallets are records: no database engine runs, the wallet is an empty archive, and backups cannot be restored.",
+]
 
 [service.api]
 source = "MCLE-authored excerpt (OCI Database Service API 20160918)"
@@ -41,3 +44,43 @@ custom = true
 
 [ops.UpdateAutonomousDatabase]
 custom = true
+
+[ops.ChangeAutonomousDatabaseCompartment]
+custom = true
+level = "L2"
+
+[ops.RestartAutonomousDatabase]
+custom = true
+level = "L2"
+
+[ops.GetAutonomousDatabaseWallet]
+custom = true
+level = "L2"
+
+[ops.UpdateAutonomousDatabaseWallet]
+custom = true
+level = "L2"
+
+[ops.ListAutonomousDbVersions]
+custom = true
+level = "L2"
+
+[ops.ListAutonomousDatabaseCharacterSets]
+custom = true
+level = "L2"
+
+[ops.CreateAutonomousDatabaseBackup]
+custom = true
+level = "L2"
+
+[ops.ListAutonomousDatabaseBackups]
+custom = true
+level = "L2"
+
+[ops.GetAutonomousDatabaseBackup]
+custom = true
+level = "L2"
+
+[ops.DeleteAutonomousDatabaseBackup]
+custom = true
+level = "L2"

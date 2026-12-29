@@ -37,6 +37,59 @@ pub type ChatCompletionToolChoiceOption = serde_json::Value;
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct CompletionUsage {
+    #[serde(rename = "completion_tokens", skip_serializing_if = "Option::is_none")]
+    pub completion_tokens: Option<i64>,
+    #[serde(
+        rename = "completion_tokens_details",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub completion_tokens_details: Option<serde_json::Value>,
+    #[serde(rename = "prompt_tokens", skip_serializing_if = "Option::is_none")]
+    pub prompt_tokens: Option<i64>,
+    #[serde(rename = "total_tokens", skip_serializing_if = "Option::is_none")]
+    pub total_tokens: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ContentFilterDetectedResult {
+    #[serde(rename = "filtered", skip_serializing_if = "Option::is_none")]
+    pub filtered: Option<bool>,
+    #[serde(rename = "detected", skip_serializing_if = "Option::is_none")]
+    pub detected: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ContentFilterPromptResults {
+    #[serde(rename = "error", skip_serializing_if = "Option::is_none")]
+    pub error: Option<Box<ErrorBase>>,
+    #[serde(rename = "hate", skip_serializing_if = "Option::is_none")]
+    pub hate: Option<Box<ContentFilterSeverityResult>>,
+    #[serde(rename = "profanity", skip_serializing_if = "Option::is_none")]
+    pub profanity: Option<Box<ContentFilterDetectedResult>>,
+    #[serde(rename = "self_harm", skip_serializing_if = "Option::is_none")]
+    pub self_harm: Option<Box<ContentFilterSeverityResult>>,
+    #[serde(rename = "sexual", skip_serializing_if = "Option::is_none")]
+    pub sexual: Option<Box<ContentFilterSeverityResult>>,
+    #[serde(rename = "violence", skip_serializing_if = "Option::is_none")]
+    pub violence: Option<Box<ContentFilterSeverityResult>>,
+    #[serde(rename = "jailbreak", skip_serializing_if = "Option::is_none")]
+    pub jailbreak: Option<Box<ContentFilterDetectedResult>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ContentFilterSeverityResult {
+    #[serde(rename = "filtered", skip_serializing_if = "Option::is_none")]
+    pub filtered: Option<bool>,
+    #[serde(rename = "severity", skip_serializing_if = "Option::is_none")]
+    pub severity: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct CreateChatCompletionRequest {
     #[serde(rename = "frequency_penalty", skip_serializing_if = "Option::is_none")]
     pub frequency_penalty: Option<f64>,
@@ -92,6 +145,106 @@ pub struct CreateChatCompletionRequest {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct CreateCompletionRequest {
+    #[serde(rename = "best_of", skip_serializing_if = "Option::is_none")]
+    pub best_of: Option<i64>,
+    #[serde(rename = "echo", skip_serializing_if = "Option::is_none")]
+    pub echo: Option<bool>,
+    #[serde(rename = "frequency_penalty", skip_serializing_if = "Option::is_none")]
+    pub frequency_penalty: Option<f64>,
+    #[serde(rename = "logit_bias", skip_serializing_if = "Option::is_none")]
+    pub logit_bias: Option<std::collections::BTreeMap<String, i64>>,
+    #[serde(rename = "logprobs", skip_serializing_if = "Option::is_none")]
+    pub logprobs: Option<i64>,
+    #[serde(rename = "max_tokens", skip_serializing_if = "Option::is_none")]
+    pub max_tokens: Option<i64>,
+    #[serde(rename = "n", skip_serializing_if = "Option::is_none")]
+    pub n: Option<i64>,
+    #[serde(rename = "presence_penalty", skip_serializing_if = "Option::is_none")]
+    pub presence_penalty: Option<f64>,
+    #[serde(rename = "prompt", skip_serializing_if = "Option::is_none")]
+    pub prompt: Option<serde_json::Value>,
+    #[serde(rename = "seed", skip_serializing_if = "Option::is_none")]
+    pub seed: Option<i64>,
+    #[serde(rename = "stop", skip_serializing_if = "Option::is_none")]
+    pub stop: Option<serde_json::Value>,
+    #[serde(rename = "stream", skip_serializing_if = "Option::is_none")]
+    pub stream: Option<bool>,
+    #[serde(rename = "suffix", skip_serializing_if = "Option::is_none")]
+    pub suffix: Option<String>,
+    #[serde(rename = "temperature", skip_serializing_if = "Option::is_none")]
+    pub temperature: Option<f64>,
+    #[serde(rename = "top_p", skip_serializing_if = "Option::is_none")]
+    pub top_p: Option<f64>,
+    #[serde(rename = "user", skip_serializing_if = "Option::is_none")]
+    pub user: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateCompletionResponse {
+    #[serde(rename = "choices", skip_serializing_if = "Option::is_none")]
+    pub choices: Option<Vec<serde_json::Value>>,
+    #[serde(rename = "created", skip_serializing_if = "Option::is_none")]
+    pub created: Option<i64>,
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "model", skip_serializing_if = "Option::is_none")]
+    pub model: Option<String>,
+    #[serde(rename = "object", skip_serializing_if = "Option::is_none")]
+    pub object: Option<String>,
+    #[serde(
+        rename = "prompt_filter_results",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub prompt_filter_results: Option<Box<PromptFilterResults>>,
+    #[serde(rename = "system_fingerprint", skip_serializing_if = "Option::is_none")]
+    pub system_fingerprint: Option<String>,
+    #[serde(rename = "usage", skip_serializing_if = "Option::is_none")]
+    pub usage: Option<Box<CompletionUsage>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DalleContentFilterResults {
+    #[serde(rename = "hate", skip_serializing_if = "Option::is_none")]
+    pub hate: Option<Box<ContentFilterSeverityResult>>,
+    #[serde(rename = "self_harm", skip_serializing_if = "Option::is_none")]
+    pub self_harm: Option<Box<ContentFilterSeverityResult>>,
+    #[serde(rename = "sexual", skip_serializing_if = "Option::is_none")]
+    pub sexual: Option<Box<ContentFilterSeverityResult>>,
+    #[serde(rename = "violence", skip_serializing_if = "Option::is_none")]
+    pub violence: Option<Box<ContentFilterSeverityResult>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DalleFilterResults {
+    #[serde(rename = "hate", skip_serializing_if = "Option::is_none")]
+    pub hate: Option<Box<ContentFilterSeverityResult>>,
+    #[serde(rename = "self_harm", skip_serializing_if = "Option::is_none")]
+    pub self_harm: Option<Box<ContentFilterSeverityResult>>,
+    #[serde(rename = "sexual", skip_serializing_if = "Option::is_none")]
+    pub sexual: Option<Box<ContentFilterSeverityResult>>,
+    #[serde(rename = "violence", skip_serializing_if = "Option::is_none")]
+    pub violence: Option<Box<ContentFilterSeverityResult>>,
+    #[serde(rename = "jailbreak", skip_serializing_if = "Option::is_none")]
+    pub jailbreak: Option<Box<ContentFilterDetectedResult>>,
+    #[serde(rename = "profanity", skip_serializing_if = "Option::is_none")]
+    pub profanity: Option<Box<ContentFilterDetectedResult>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ErrorBase {
+    #[serde(rename = "code", skip_serializing_if = "Option::is_none")]
+    pub code: Option<String>,
+    #[serde(rename = "message", skip_serializing_if = "Option::is_none")]
+    pub message: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct FunctionObject {
     #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
@@ -105,4 +258,75 @@ pub struct FunctionObject {
 
 pub type FunctionParameters = serde_json::Value;
 
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GenerateImagesResponse {
+    #[serde(rename = "created", skip_serializing_if = "Option::is_none")]
+    pub created: Option<i64>,
+    #[serde(rename = "data", skip_serializing_if = "Option::is_none")]
+    pub data: Option<Vec<ImageResult>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ImageGenerationsRequest {
+    #[serde(rename = "n", skip_serializing_if = "Option::is_none")]
+    pub n: Option<i64>,
+    #[serde(rename = "prompt", skip_serializing_if = "Option::is_none")]
+    pub prompt: Option<String>,
+    #[serde(rename = "quality", skip_serializing_if = "Option::is_none")]
+    pub quality: Option<Box<ImageQuality>>,
+    #[serde(rename = "response_format", skip_serializing_if = "Option::is_none")]
+    pub response_format: Option<Box<ImagesResponseFormat>>,
+    #[serde(rename = "size", skip_serializing_if = "Option::is_none")]
+    pub size: Option<Box<ImageSize>>,
+    #[serde(rename = "style", skip_serializing_if = "Option::is_none")]
+    pub style: Option<Box<ImageStyle>>,
+    #[serde(rename = "user", skip_serializing_if = "Option::is_none")]
+    pub user: Option<String>,
+}
+
+pub type ImageQuality = String;
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ImageResult {
+    #[serde(rename = "b64_json", skip_serializing_if = "Option::is_none")]
+    pub b64_json: Option<String>,
+    #[serde(
+        rename = "content_filter_results",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub content_filter_results: Option<Box<DalleContentFilterResults>>,
+    #[serde(
+        rename = "prompt_filter_results",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub prompt_filter_results: Option<Box<DalleFilterResults>>,
+    #[serde(rename = "revised_prompt", skip_serializing_if = "Option::is_none")]
+    pub revised_prompt: Option<String>,
+    #[serde(rename = "url", skip_serializing_if = "Option::is_none")]
+    pub url: Option<String>,
+}
+
+pub type ImageSize = String;
+
+pub type ImageStyle = String;
+
+pub type ImagesResponseFormat = String;
+
 pub type ParallelToolCalls = bool;
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PromptFilterResult {
+    #[serde(
+        rename = "content_filter_results",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub content_filter_results: Option<Box<ContentFilterPromptResults>>,
+    #[serde(rename = "prompt_index", skip_serializing_if = "Option::is_none")]
+    pub prompt_index: Option<i64>,
+}
+
+pub type PromptFilterResults = Vec<PromptFilterResult>;

@@ -1,6 +1,8 @@
 #![forbid(unsafe_code)]
 
+pub mod amis;
 pub mod apigw;
+pub mod apigw_domains;
 mod arn;
 pub mod authz;
 pub mod bedrock;
@@ -8,12 +10,15 @@ pub mod cbor;
 pub mod egress;
 pub mod es;
 pub mod eventstream;
+pub mod grants;
 pub mod http_event;
 pub mod keys;
 pub mod managed;
 pub mod mfa;
 pub mod orgs;
 pub mod outbound;
+pub mod partiql;
+pub mod permission;
 pub mod query;
 pub mod sdkops;
 pub mod ses;
@@ -279,6 +284,7 @@ impl CloudAdapter for AwsAdapter {
                 let mut key_status = None;
                 let session = sessions::lookup(&self.host, &s.access_key).or_else(|| {
                     let k = keys::lookup(&self.host, &s.access_key)?;
+                    keys::record_use(&self.host, &s.access_key, &s.service, &s.region);
                     key_status = Some(k.status);
                     Some(sessions::Session {
                         access_key_id: k.access_key_id,

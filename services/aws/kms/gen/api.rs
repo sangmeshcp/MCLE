@@ -43,8 +43,8 @@ pub trait Api: Send + Sync {
     async fn create_grant(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateGrantRequest>,
+    ) -> Result<CreateGrantResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_key(
@@ -253,8 +253,8 @@ pub trait Api: Send + Sync {
     async fn list_grants(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListGrantsRequest>,
+    ) -> Result<ListGrantsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_key_policies(
@@ -288,8 +288,8 @@ pub trait Api: Send + Sync {
     async fn list_retirable_grants(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListRetirableGrantsRequest>,
+    ) -> Result<ListGrantsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_key_policy(
@@ -316,14 +316,14 @@ pub trait Api: Send + Sync {
     async fn retire_grant(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<RetireGrantRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn revoke_grant(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<RevokeGrantRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -454,7 +454,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_GRANT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateGrantRequest = decode(&input.body)?;
             encode(api.create_grant(ctx, Request { body, raw: input }).await?)
         }
         super::op::CREATE_KEY => {
@@ -628,7 +628,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.list_aliases(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_GRANTS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListGrantsRequest = decode(&input.body)?;
             encode(api.list_grants(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_KEY_POLICIES => {
@@ -657,7 +657,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_RETIRABLE_GRANTS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListRetirableGrantsRequest = decode(&input.body)?;
             encode(
                 api.list_retirable_grants(ctx, Request { body, raw: input })
                     .await?,
@@ -679,11 +679,11 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.replicate_key(ctx, Request { body, raw: input }).await?)
         }
         super::op::RETIRE_GRANT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RetireGrantRequest = decode(&input.body)?;
             encode(api.retire_grant(ctx, Request { body, raw: input }).await?)
         }
         super::op::REVOKE_GRANT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RevokeGrantRequest = decode(&input.body)?;
             encode(api.revoke_grant(ctx, Request { body, raw: input }).await?)
         }
         super::op::ROTATE_KEY_ON_DEMAND => {

@@ -275,3 +275,93 @@ custom = true
 level = "L2"
 iam_action = "apigateway:DELETE"
 resource = "template:arn:aws:apigateway:{region}::/apis/{ApiId}/routes/{RouteId}/routeresponses/{RouteResponseId}"
+
+[ops.CreateDomainName]
+custom = true
+level = "L2"
+iam_action = "apigateway:POST"
+resource = "template:arn:aws:apigateway:{region}::/domainnames"
+
+[ops.GetDomainName]
+custom = true
+level = "L2"
+iam_action = "apigateway:GET"
+resource = "template:arn:aws:apigateway:{region}::/domainnames/{DomainName}"
+
+[ops.GetDomainNames]
+custom = true
+level = "L2"
+iam_action = "apigateway:GET"
+resource = "template:arn:aws:apigateway:{region}::/domainnames"
+
+[ops.UpdateDomainName]
+custom = true
+level = "L2"
+iam_action = "apigateway:PATCH"
+resource = "template:arn:aws:apigateway:{region}::/domainnames/{DomainName}"
+
+[ops.DeleteDomainName]
+custom = true
+level = "L2"
+iam_action = "apigateway:DELETE"
+resource = "template:arn:aws:apigateway:{region}::/domainnames/{DomainName}"
+
+[ops.CreateApiMapping]
+custom = true
+level = "L2"
+iam_action = "apigateway:POST"
+resource = "template:arn:aws:apigateway:{region}::/domainnames/{DomainName}/apimappings"
+
+[ops.GetApiMapping]
+custom = true
+level = "L2"
+iam_action = "apigateway:GET"
+resource = "template:arn:aws:apigateway:{region}::/domainnames/{DomainName}/apimappings/{ApiMappingId}"
+
+[ops.GetApiMappings]
+custom = true
+level = "L2"
+iam_action = "apigateway:GET"
+resource = "template:arn:aws:apigateway:{region}::/domainnames/{DomainName}/apimappings"
+
+[ops.UpdateApiMapping]
+custom = true
+level = "L2"
+iam_action = "apigateway:PATCH"
+resource = "template:arn:aws:apigateway:{region}::/domainnames/{DomainName}/apimappings/{ApiMappingId}"
+
+[ops.DeleteApiMapping]
+custom = true
+level = "L2"
+iam_action = "apigateway:DELETE"
+resource = "template:arn:aws:apigateway:{region}::/domainnames/{DomainName}/apimappings/{ApiMappingId}"
+
+[ops.CreateVpcLink]
+custom = true
+level = "L2"
+iam_action = "apigateway:POST"
+resource = "template:arn:aws:apigateway:{region}::/vpclinks"
+
+[ops.GetVpcLink]
+custom = true
+level = "L2"
+iam_action = "apigateway:GET"
+resource = "template:arn:aws:apigateway:{region}::/vpclinks/{VpcLinkId}"
+
+[ops.GetVpcLinks]
+custom = true
+level = "L2"
+iam_action = "apigateway:GET"
+resource = "template:arn:aws:apigateway:{region}::/vpclinks"
+
+[ops.UpdateVpcLink]
+custom = true
+level = "L2"
+iam_action = "apigateway:PATCH"
+resource = "template:arn:aws:apigateway:{region}::/vpclinks/{VpcLinkId}"
+
+[ops.DeleteVpcLink]
+custom = true
+level = "L2"
+iam_action = "apigateway:DELETE"
+resource = "template:arn:aws:apigateway:{region}::/vpclinks/{VpcLinkId}"

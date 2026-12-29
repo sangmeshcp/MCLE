@@ -139,3 +139,107 @@ custom = true
 level = "L2"
 plane = "data"
 resource = "body:subscription"
+
+[ops."projects.schemas.create"]
+custom = true
+level = "L2"
+
+[ops."projects.schemas.get"]
+custom = true
+level = "L2"
+
+[ops."projects.schemas.list"]
+custom = true
+level = "L2"
+
+[ops."projects.schemas.commit"]
+custom = true
+level = "L2"
+
+[ops."projects.schemas.rollback"]
+custom = true
+level = "L2"
+
+[ops."projects.schemas.listRevisions"]
+custom = true
+level = "L2"
+
+[ops."projects.schemas.deleteRevision"]
+custom = true
+level = "L2"
+
+[ops."projects.schemas.delete"]
+custom = true
+level = "L2"
+
+[ops."projects.schemas.validate"]
+custom = true
+level = "L2"
+
+[ops."projects.schemas.validateMessage"]
+custom = true
+level = "L2"
+
+[ops."projects.schemas.getIamPolicy"]
+custom = true
+level = "L2"
+
+[ops."projects.schemas.setIamPolicy"]
+custom = true
+level = "L2"
+
+[ops."projects.schemas.testIamPermissions"]
+iam_action = "none:testIamPermissions"
+custom = true
+level = "L2"
+
+[ops."projects.snapshots.create"]
+custom = true
+level = "L2"
+
+[ops."projects.snapshots.get"]
+custom = true
+level = "L2"
+
+[ops."projects.snapshots.list"]
+custom = true
+level = "L2"
+
+[ops."projects.snapshots.patch"]
+custom = true
+level = "L2"
+
+[ops."projects.snapshots.delete"]
+custom = true
+level = "L2"
+
+[ops."projects.snapshots.getIamPolicy"]
+custom = true
+level = "L2"
+
+[ops."projects.snapshots.setIamPolicy"]
+custom = true
+level = "L2"
+
+[ops."projects.snapshots.testIamPermissions"]
+iam_action = "none:testIamPermissions"
+custom = true
+level = "L2"
+
+[ops."projects.topics.snapshots.list"]
+custom = true
+level = "L2"
+
+[ops."projects.topics.subscriptions.list"]
+custom = true
+level = "L2"
+
+[ops."projects.subscriptions.detach"]
+custom = true
+level = "L2"
+
+[ops."projects.subscriptions.seek"]
+iam_action = "pubsub.subscriptions.consume"
+custom = true
+level = "L2"
+plane = "data"

@@ -81,15 +81,7 @@ impl Logging {
             "entries.list" => self.list(ctx, b),
             "projects.logs.list" => {
                 let project = input.param("projectsId").unwrap_or_default().to_string();
-                let prefix = format!("projects/{project}{SCOPE}");
-                let mut logs: Vec<String> = self
-                    .telemetry
-                    .groups(&ctx.sandbox)
-                    .into_iter()
-                    .filter_map(|g| g.strip_prefix(&prefix).map(|l| log_name(&project, l)))
-                    .collect();
-                logs.sort();
-                logs.dedup();
+                let logs = self.log_names(ctx, &project);
                 let (size, _) = page(&Value::Null, input.query("pageSize"))?;
                 let at = offset(input.query("pageToken"))?;
                 let mut out =
@@ -114,6 +106,19 @@ impl Logging {
             }
             other => Err(CloudError::not_implemented("logging", other)),
         }
+    }
+
+    pub(crate) fn log_names(&self, ctx: &RequestContext, project: &str) -> Vec<String> {
+        let prefix = format!("projects/{project}{SCOPE}");
+        let mut logs: Vec<String> = self
+            .telemetry
+            .groups(&ctx.sandbox)
+            .into_iter()
+            .filter_map(|g| g.strip_prefix(&prefix).map(|l| log_name(project, l)))
+            .collect();
+        logs.sort();
+        logs.dedup();
+        logs
     }
 
     fn write(&self, ctx: &RequestContext, b: &Value) -> Result<Value, CloudError> {
@@ -170,6 +175,12 @@ impl Logging {
             return Ok(json!({}));
         }
         for (project, log, e) in prepared {
+            let time = e["timestamp"].as_str().and_then(ms_of).unwrap_or_default();
+            self.apply_metrics(ctx, &project, &e, time)?;
+            self.export(ctx, &project, &log, &e);
+            if self.dropped(ctx, &project, &e) {
+                continue;
+            }
             let message = e
                 .get("textPayload")
                 .and_then(Value::as_str)
@@ -195,7 +206,6 @@ impl Logging {
                     true,
                 )
                 .map_err(|e| CloudError::internal(format!("{e:?}")))?;
-            self.apply_metrics(ctx, &project, &e, time_ms)?;
         }
         Ok(json!({}))
     }

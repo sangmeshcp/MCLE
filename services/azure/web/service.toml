@@ -25,6 +25,11 @@ type = "Microsoft.Web/sites"
 create_status = "200"
 defaults = '{"kind":"app","properties":{"state":"Running","usageState":"Normal","availabilityState":"Normal","enabled":true,"httpsOnly":false,"clientAffinityEnabled":false,"clientCertEnabled":false,"clientCertMode":"Required","publicNetworkAccess":"Enabled","keyVaultReferenceIdentity":"SystemAssigned","vnetRouteAllEnabled":false,"vnetImagePullEnabled":false,"vnetContentShareEnabled":false,"storageAccountRequired":false,"redundancyMode":"None","containerSize":0,"dailyMemoryTimeQuota":0,"hostNamesDisabled":false,"reserved":false,"isXenon":false,"hyperV":false,"scmSiteAlsoStopped":false,"endToEndEncryptionEnabled":false}}'
 
+[crud.resources.slot]
+type = "Microsoft.Web/sites/slots"
+create_status = "200"
+defaults = '{"kind":"app","properties":{"state":"Running","usageState":"Normal","availabilityState":"Normal","enabled":true,"httpsOnly":false,"clientAffinityEnabled":false,"clientCertEnabled":false,"clientCertMode":"Required","publicNetworkAccess":"Enabled","keyVaultReferenceIdentity":"SystemAssigned","vnetRouteAllEnabled":false,"vnetImagePullEnabled":false,"vnetContentShareEnabled":false,"storageAccountRequired":false,"redundancyMode":"None","containerSize":0,"dailyMemoryTimeQuota":0,"hostNamesDisabled":false,"reserved":false,"isXenon":false,"hyperV":false,"scmSiteAlsoStopped":false,"endToEndEncryptionEnabled":false}}'
+
 [ops.WebApps_CreateOrUpdate]
 crud = "site:upsert"
 level = "L2"
@@ -147,4 +152,142 @@ custom = true
 level = "L2"
 [ops.WebApps_SyncFunctionTriggers]
 custom = true
+level = "L2"
+[ops.WebApps_GetConfigurationSlot]
+custom = true
+level = "L2"
+[ops.WebApps_CreateOrUpdateConfigurationSlot]
+custom = true
+level = "L2"
+[ops.WebApps_UpdateConfigurationSlot]
+custom = true
+level = "L2"
+[ops.WebApps_ListApplicationSettingsSlot]
+custom = true
+level = "L2"
+[ops.WebApps_UpdateApplicationSettingsSlot]
+custom = true
+level = "L2"
+[ops.WebApps_ListConnectionStringsSlot]
+custom = true
+level = "L2"
+[ops.WebApps_UpdateConnectionStringsSlot]
+custom = true
+level = "L2"
+[ops.WebApps_GetAuthSettingsSlot]
+custom = true
+level = "L2"
+[ops.WebApps_UpdateAuthSettingsSlot]
+custom = true
+level = "L2"
+[ops.WebApps_GetAuthSettingsV2Slot]
+custom = true
+level = "L2"
+[ops.WebApps_UpdateAuthSettingsV2Slot]
+custom = true
+level = "L2"
+[ops.WebApps_GetBackupConfigurationSlot]
+custom = true
+level = "L2"
+[ops.WebApps_UpdateBackupConfigurationSlot]
+custom = true
+level = "L2"
+[ops.WebApps_DeleteBackupConfigurationSlot]
+custom = true
+level = "L2"
+[ops.WebApps_GetDiagnosticLogsConfigurationSlot]
+custom = true
+level = "L2"
+[ops.WebApps_UpdateDiagnosticLogsConfigSlot]
+custom = true
+level = "L2"
+[ops.WebApps_ListAzureStorageAccountsSlot]
+custom = true
+level = "L2"
+[ops.WebApps_UpdateAzureStorageAccountsSlot]
+custom = true
+level = "L2"
+[ops.WebApps_GetFtpAllowedSlot]
+custom = true
+level = "L2"
+[ops.WebApps_UpdateFtpAllowedSlot]
+custom = true
+level = "L2"
+[ops.WebApps_GetScmAllowedSlot]
+custom = true
+level = "L2"
+[ops.WebApps_UpdateScmAllowedSlot]
+custom = true
+level = "L2"
+[ops.WebApps_StartSlot]
+custom = true
+level = "L2"
+[ops.WebApps_StopSlot]
+custom = true
+level = "L2"
+[ops.WebApps_RestartSlot]
+custom = true
+level = "L2"
+[ops.WebApps_ListPublishingCredentialsSlot]
+custom = true
+level = "L2"
+[ops.WebApps_ListHostKeysSlot]
+custom = true
+level = "L2"
+[ops.WebApps_ListFunctionKeysSlot]
+custom = true
+level = "L2"
+[ops.WebApps_SyncFunctionTriggersSlot]
+custom = true
+level = "L2"
+[ops.WebApps_ListFunctionSecrets]
+custom = true
+level = "L2"
+[ops.WebApps_CreateOrUpdateHostSecret]
+custom = true
+level = "L2"
+[ops.WebApps_DeleteHostSecret]
+custom = true
+level = "L2"
+[ops.WebApps_CreateOrUpdateFunctionSecret]
+custom = true
+level = "L2"
+[ops.WebApps_DeleteFunctionSecret]
+custom = true
+level = "L2"
+[ops.WebApps_ListFunctionSecretsSlot]
+custom = true
+level = "L2"
+[ops.WebApps_CreateOrUpdateHostSecretSlot]
+custom = true
+level = "L2"
+[ops.WebApps_DeleteHostSecretSlot]
+custom = true
+level = "L2"
+[ops.WebApps_CreateOrUpdateFunctionSecretSlot]
+custom = true
+level = "L2"
+[ops.WebApps_DeleteFunctionSecretSlot]
+custom = true
+level = "L2"
+[ops.WebApps_SwapSlotWithProduction]
+custom = true
+level = "L2"
+[ops.WebApps_SwapSlotSlot]
+custom = true
+level = "L2"
+[ops.WebApps_CreateOrUpdateSlot]
+crud = "slot:upsert"
+level = "L2"
+[ops.WebApps_GetSlot]
+crud = "slot:read"
+level = "L2"
+[ops.WebApps_UpdateSlot]
+crud = "slot:update"
+level = "L2"
+[ops.WebApps_DeleteSlot]
+crud = "slot:delete"
+level = "L2"
+[ops.WebApps_ListSlots]
+crud = "slot:list"
 level = "L2"

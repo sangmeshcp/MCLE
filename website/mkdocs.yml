@@ -115,3 +115,4 @@ nav:
       - Contributing: reference/contributing.md
       - Design: reference/design.md
       - Decision records: decisions/README.md
+      - Plugin interface review: sdk-1.0-review.md

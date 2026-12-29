@@ -232,8 +232,8 @@ pub trait Api: Send + Sync {
     async fn namespaces_regenerate_keys(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RegenerateAccessKeyParameters>,
+    ) -> Result<AccessKeys, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn namespaces_update(
@@ -372,8 +372,8 @@ pub trait Api: Send + Sync {
     async fn queues_regenerate_keys(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RegenerateAccessKeyParameters>,
+    ) -> Result<AccessKeys, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn rules_create_or_update(
@@ -498,8 +498,8 @@ pub trait Api: Send + Sync {
     async fn topics_regenerate_keys(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RegenerateAccessKeyParameters>,
+    ) -> Result<AccessKeys, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
 }
@@ -756,7 +756,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::NAMESPACES_REGENERATE_KEYS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RegenerateAccessKeyParameters = decode(&input.body)?;
             encode(
                 api.namespaces_regenerate_keys(ctx, Request { body, raw: input })
                     .await?,
@@ -902,7 +902,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::QUEUES_REGENERATE_KEYS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RegenerateAccessKeyParameters = decode(&input.body)?;
             encode(
                 api.queues_regenerate_keys(ctx, Request { body, raw: input })
                     .await?,
@@ -1016,7 +1016,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::TOPICS_REGENERATE_KEYS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RegenerateAccessKeyParameters = decode(&input.body)?;
             encode(
                 api.topics_regenerate_keys(ctx, Request { body, raw: input })
                     .await?,

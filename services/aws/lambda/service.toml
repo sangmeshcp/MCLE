@@ -6,6 +6,9 @@ tier = "T0"
 engines = ["crud", "object", "queue", "pubsub"]
 owners = ["@mcle/aws"]
 facade = "custom"
+known_gaps = [
+    "Layers are supported on python and nodejs runtimes, within one account; their files are laid out in the function's directory, not in /opt. Layer permissions are not implemented.",
+]
 
 [service.api]
 source = "aws/api-models-aws@94d1c4f606b1c030d04410d6615f4d2f3afff085"
@@ -48,6 +51,37 @@ returns = "record"
 not_found_code = "ResourceNotFoundException"
 exists_code = "ResourceConflictException"
 
+[ops.PublishLayerVersion]
+resource = "template:layer:{LayerName}"
+custom = true
+level = "L2"
+
+[ops.GetLayerVersion]
+resource = "template:layer:{LayerName}:{VersionNumber}"
+custom = true
+level = "L2"
+
+[ops.GetLayerVersionByArn]
+iam_action = "lambda:GetLayerVersion"
+resource = "template:{Arn}"
+custom = true
+level = "L2"
+
+[ops.DeleteLayerVersion]
+resource = "template:layer:{LayerName}:{VersionNumber}"
+custom = true
+level = "L2"
+
+[ops.ListLayerVersions]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.ListLayers]
+resource = "scope"
+custom = true
+level = "L2"
+
 [ops.CreateFunction]
 resource = "template:{FunctionName}"
 crud = "function:create"
@@ -55,6 +89,7 @@ level = "L2"
 permissions = [
   { action = "lambda:CreateFunction" },
   { action = "iam:PassRole", resource = "{Role}", check = "if-sent", context = { "iam:PassedToService" = "lambda.amazonaws.com" } },
+  { action = "lambda:GetLayerVersion", resource = "{Layers[]}", check = "if-sent" },
 ]
 
 [ops.GetFunction]
@@ -76,6 +111,7 @@ level = "L2"
 permissions = [
   { action = "lambda:UpdateFunctionConfiguration" },
   { action = "iam:PassRole", resource = "{Role}", check = "if-sent", context = { "iam:PassedToService" = "lambda.amazonaws.com" } },
+  { action = "lambda:GetLayerVersion", resource = "{Layers[]}", check = "if-sent" },
 ]
 
 [ops.DeleteFunction]

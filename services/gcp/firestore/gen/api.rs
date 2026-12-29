@@ -15,36 +15,36 @@ pub trait Api: Send + Sync {
     async fn projects_databases_backup_schedules_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GoogleFirestoreAdminV1BackupSchedule>,
+    ) -> Result<GoogleFirestoreAdminV1BackupSchedule, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_databases_backup_schedules_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Empty, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_databases_backup_schedules_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<GoogleFirestoreAdminV1BackupSchedule, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_databases_backup_schedules_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<GoogleFirestoreAdminV1ListBackupSchedulesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_databases_backup_schedules_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GoogleFirestoreAdminV1BackupSchedule>,
+    ) -> Result<GoogleFirestoreAdminV1BackupSchedule, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_databases_bulk_delete_documents(
@@ -93,63 +93,63 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<GoogleFirestoreAdminV1Field, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_databases_collection_groups_fields_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<GoogleFirestoreAdminV1ListFieldsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_databases_collection_groups_fields_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GoogleFirestoreAdminV1Field>,
+    ) -> Result<GoogleLongrunningOperation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_databases_collection_groups_indexes_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GoogleFirestoreAdminV1Index>,
+    ) -> Result<GoogleLongrunningOperation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_databases_collection_groups_indexes_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Empty, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_databases_collection_groups_indexes_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<GoogleFirestoreAdminV1Index, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_databases_collection_groups_indexes_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<GoogleFirestoreAdminV1ListIndexesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_databases_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GoogleFirestoreAdminV1Database>,
+    ) -> Result<GoogleLongrunningOperation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_databases_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<GoogleLongrunningOperation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_databases_documents_batch_get(
@@ -239,8 +239,8 @@ pub trait Api: Send + Sync {
     async fn projects_databases_documents_partition_query(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PartitionQueryRequest>,
+    ) -> Result<PartitionQueryResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_databases_documents_patch(
@@ -289,7 +289,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<GoogleFirestoreAdminV1Database, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_databases_import_documents(
@@ -303,7 +303,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<GoogleFirestoreAdminV1ListDatabasesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_databases_operations_cancel(
@@ -337,8 +337,8 @@ pub trait Api: Send + Sync {
     async fn projects_databases_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GoogleFirestoreAdminV1Database>,
+    ) -> Result<GoogleLongrunningOperation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_databases_restore(
@@ -457,7 +457,7 @@ pub async fn dispatch<A: Api + ?Sized>(
     }
     match op {
         super::op::PROJECTS_DATABASES_BACKUP_SCHEDULES_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GoogleFirestoreAdminV1BackupSchedule = decode(&input.body)?;
             encode(
                 api.projects_databases_backup_schedules_create(ctx, Request { body, raw: input })
                     .await?,
@@ -485,7 +485,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_DATABASES_BACKUP_SCHEDULES_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GoogleFirestoreAdminV1BackupSchedule = decode(&input.body)?;
             encode(
                 api.projects_databases_backup_schedules_patch(ctx, Request { body, raw: input })
                     .await?,
@@ -554,7 +554,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_DATABASES_COLLECTION_GROUPS_FIELDS_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GoogleFirestoreAdminV1Field = decode(&input.body)?;
             encode(
                 api.projects_databases_collection_groups_fields_patch(
                     ctx,
@@ -564,7 +564,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_DATABASES_COLLECTION_GROUPS_INDEXES_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GoogleFirestoreAdminV1Index = decode(&input.body)?;
             encode(
                 api.projects_databases_collection_groups_indexes_create(
                     ctx,
@@ -604,7 +604,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_DATABASES_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GoogleFirestoreAdminV1Database = decode(&input.body)?;
             encode(
                 api.projects_databases_create(ctx, Request { body, raw: input })
                     .await?,
@@ -711,7 +711,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_DATABASES_DOCUMENTS_PARTITION_QUERY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PartitionQueryRequest = decode(&input.body)?;
             encode(
                 api.projects_databases_documents_partition_query(ctx, Request { body, raw: input })
                     .await?,
@@ -812,7 +812,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_DATABASES_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GoogleFirestoreAdminV1Database = decode(&input.body)?;
             encode(
                 api.projects_databases_patch(ctx, Request { body, raw: input })
                     .await?,

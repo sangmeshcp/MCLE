@@ -132,6 +132,32 @@ pub struct CreateActivityOutput {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct CreateStateMachineAliasInput {
+    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(
+        rename = "routingConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub routing_configuration: Option<Vec<RoutingConfigurationListItem>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateStateMachineAliasOutput {
+    #[serde(rename = "creationDate", skip_serializing_if = "Option::is_none")]
+    pub creation_date: Option<serde_json::Value>,
+    #[serde(
+        rename = "stateMachineAliasArn",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub state_machine_alias_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct CreateStateMachineInput {
     #[serde(rename = "definition", skip_serializing_if = "Option::is_none")]
     pub definition: Option<String>,
@@ -188,6 +214,20 @@ pub struct DeleteActivityInput {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct DeleteActivityOutput {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteStateMachineAliasInput {
+    #[serde(
+        rename = "stateMachineAliasArn",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub state_machine_alias_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteStateMachineAliasOutput {}
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -298,6 +338,81 @@ pub struct DescribeExecutionOutput {
     pub stop_date: Option<serde_json::Value>,
     #[serde(rename = "traceHeader", skip_serializing_if = "Option::is_none")]
     pub trace_header: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeMapRunInput {
+    #[serde(rename = "mapRunArn", skip_serializing_if = "Option::is_none")]
+    pub map_run_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeMapRunOutput {
+    #[serde(rename = "executionArn", skip_serializing_if = "Option::is_none")]
+    pub execution_arn: Option<String>,
+    #[serde(rename = "executionCounts", skip_serializing_if = "Option::is_none")]
+    pub execution_counts: Option<Box<MapRunExecutionCounts>>,
+    #[serde(rename = "itemCounts", skip_serializing_if = "Option::is_none")]
+    pub item_counts: Option<Box<MapRunItemCounts>>,
+    #[serde(rename = "mapRunArn", skip_serializing_if = "Option::is_none")]
+    pub map_run_arn: Option<String>,
+    #[serde(rename = "maxConcurrency", skip_serializing_if = "Option::is_none")]
+    pub max_concurrency: Option<i64>,
+    #[serde(rename = "redriveCount", skip_serializing_if = "Option::is_none")]
+    pub redrive_count: Option<i64>,
+    #[serde(rename = "redriveDate", skip_serializing_if = "Option::is_none")]
+    pub redrive_date: Option<serde_json::Value>,
+    #[serde(rename = "startDate", skip_serializing_if = "Option::is_none")]
+    pub start_date: Option<serde_json::Value>,
+    #[serde(rename = "status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+    #[serde(rename = "stopDate", skip_serializing_if = "Option::is_none")]
+    pub stop_date: Option<serde_json::Value>,
+    #[serde(
+        rename = "toleratedFailureCount",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub tolerated_failure_count: Option<i64>,
+    #[serde(
+        rename = "toleratedFailurePercentage",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub tolerated_failure_percentage: Option<f64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeStateMachineAliasInput {
+    #[serde(
+        rename = "stateMachineAliasArn",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub state_machine_alias_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeStateMachineAliasOutput {
+    #[serde(rename = "creationDate", skip_serializing_if = "Option::is_none")]
+    pub creation_date: Option<serde_json::Value>,
+    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(
+        rename = "routingConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub routing_configuration: Option<Vec<RoutingConfigurationListItem>>,
+    #[serde(
+        rename = "stateMachineAliasArn",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub state_machine_alias_arn: Option<String>,
+    #[serde(rename = "updateDate", skip_serializing_if = "Option::is_none")]
+    pub update_date: Option<serde_json::Value>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -778,6 +893,100 @@ pub struct HistoryEventExecutionDataDetails {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct InspectionData {
+    #[serde(rename = "afterArguments", skip_serializing_if = "Option::is_none")]
+    pub after_arguments: Option<String>,
+    #[serde(rename = "afterInputPath", skip_serializing_if = "Option::is_none")]
+    pub after_input_path: Option<String>,
+    #[serde(rename = "afterItemBatcher", skip_serializing_if = "Option::is_none")]
+    pub after_item_batcher: Option<String>,
+    #[serde(rename = "afterItemSelector", skip_serializing_if = "Option::is_none")]
+    pub after_item_selector: Option<String>,
+    #[serde(rename = "afterItemsPath", skip_serializing_if = "Option::is_none")]
+    pub after_items_path: Option<String>,
+    #[serde(rename = "afterItemsPointer", skip_serializing_if = "Option::is_none")]
+    pub after_items_pointer: Option<String>,
+    #[serde(rename = "afterParameters", skip_serializing_if = "Option::is_none")]
+    pub after_parameters: Option<String>,
+    #[serde(rename = "afterResultPath", skip_serializing_if = "Option::is_none")]
+    pub after_result_path: Option<String>,
+    #[serde(
+        rename = "afterResultSelector",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub after_result_selector: Option<String>,
+    #[serde(rename = "errorDetails", skip_serializing_if = "Option::is_none")]
+    pub error_details: Option<Box<InspectionErrorDetails>>,
+    #[serde(rename = "input", skip_serializing_if = "Option::is_none")]
+    pub input: Option<String>,
+    #[serde(rename = "maxConcurrency", skip_serializing_if = "Option::is_none")]
+    pub max_concurrency: Option<i64>,
+    #[serde(rename = "request", skip_serializing_if = "Option::is_none")]
+    pub request: Option<Box<InspectionDataRequest>>,
+    #[serde(rename = "response", skip_serializing_if = "Option::is_none")]
+    pub response: Option<Box<InspectionDataResponse>>,
+    #[serde(rename = "result", skip_serializing_if = "Option::is_none")]
+    pub result: Option<String>,
+    #[serde(
+        rename = "toleratedFailureCount",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub tolerated_failure_count: Option<i64>,
+    #[serde(
+        rename = "toleratedFailurePercentage",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub tolerated_failure_percentage: Option<f64>,
+    #[serde(rename = "variables", skip_serializing_if = "Option::is_none")]
+    pub variables: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InspectionDataRequest {
+    #[serde(rename = "body", skip_serializing_if = "Option::is_none")]
+    pub body: Option<String>,
+    #[serde(rename = "headers", skip_serializing_if = "Option::is_none")]
+    pub headers: Option<String>,
+    #[serde(rename = "method", skip_serializing_if = "Option::is_none")]
+    pub method: Option<String>,
+    #[serde(rename = "protocol", skip_serializing_if = "Option::is_none")]
+    pub protocol: Option<String>,
+    #[serde(rename = "url", skip_serializing_if = "Option::is_none")]
+    pub url: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InspectionDataResponse {
+    #[serde(rename = "body", skip_serializing_if = "Option::is_none")]
+    pub body: Option<String>,
+    #[serde(rename = "headers", skip_serializing_if = "Option::is_none")]
+    pub headers: Option<String>,
+    #[serde(rename = "protocol", skip_serializing_if = "Option::is_none")]
+    pub protocol: Option<String>,
+    #[serde(rename = "statusCode", skip_serializing_if = "Option::is_none")]
+    pub status_code: Option<String>,
+    #[serde(rename = "statusMessage", skip_serializing_if = "Option::is_none")]
+    pub status_message: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InspectionErrorDetails {
+    #[serde(rename = "catchIndex", skip_serializing_if = "Option::is_none")]
+    pub catch_index: Option<i64>,
+    #[serde(
+        rename = "retryBackoffIntervalSeconds",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub retry_backoff_interval_seconds: Option<i64>,
+    #[serde(rename = "retryIndex", skip_serializing_if = "Option::is_none")]
+    pub retry_index: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct LambdaFunctionFailedEventDetails {
     #[serde(rename = "cause", skip_serializing_if = "Option::is_none")]
     pub cause: Option<String>,
@@ -882,6 +1091,49 @@ pub struct ListExecutionsOutput {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ListMapRunsInput {
+    #[serde(rename = "executionArn", skip_serializing_if = "Option::is_none")]
+    pub execution_arn: Option<String>,
+    #[serde(rename = "maxResults", skip_serializing_if = "Option::is_none")]
+    pub max_results: Option<i64>,
+    #[serde(rename = "nextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListMapRunsOutput {
+    #[serde(rename = "mapRuns", skip_serializing_if = "Option::is_none")]
+    pub map_runs: Option<Vec<MapRunListItem>>,
+    #[serde(rename = "nextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListStateMachineAliasesInput {
+    #[serde(rename = "maxResults", skip_serializing_if = "Option::is_none")]
+    pub max_results: Option<i64>,
+    #[serde(rename = "nextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(rename = "stateMachineArn", skip_serializing_if = "Option::is_none")]
+    pub state_machine_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListStateMachineAliasesOutput {
+    #[serde(rename = "nextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(
+        rename = "stateMachineAliases",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub state_machine_aliases: Option<Vec<StateMachineAliasListItem>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ListStateMachineVersionsInput {
     #[serde(rename = "maxResults", skip_serializing_if = "Option::is_none")]
     pub max_results: Option<i64>,
@@ -970,11 +1222,82 @@ pub struct MapIterationEventDetails {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct MapRunExecutionCounts {
+    #[serde(rename = "aborted", skip_serializing_if = "Option::is_none")]
+    pub aborted: Option<i64>,
+    #[serde(rename = "failed", skip_serializing_if = "Option::is_none")]
+    pub failed: Option<i64>,
+    #[serde(
+        rename = "failuresNotRedrivable",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub failures_not_redrivable: Option<i64>,
+    #[serde(rename = "pending", skip_serializing_if = "Option::is_none")]
+    pub pending: Option<i64>,
+    #[serde(rename = "pendingRedrive", skip_serializing_if = "Option::is_none")]
+    pub pending_redrive: Option<i64>,
+    #[serde(rename = "resultsWritten", skip_serializing_if = "Option::is_none")]
+    pub results_written: Option<i64>,
+    #[serde(rename = "running", skip_serializing_if = "Option::is_none")]
+    pub running: Option<i64>,
+    #[serde(rename = "succeeded", skip_serializing_if = "Option::is_none")]
+    pub succeeded: Option<i64>,
+    #[serde(rename = "timedOut", skip_serializing_if = "Option::is_none")]
+    pub timed_out: Option<i64>,
+    #[serde(rename = "total", skip_serializing_if = "Option::is_none")]
+    pub total: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct MapRunFailedEventDetails {
     #[serde(rename = "cause", skip_serializing_if = "Option::is_none")]
     pub cause: Option<String>,
     #[serde(rename = "error", skip_serializing_if = "Option::is_none")]
     pub error: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MapRunItemCounts {
+    #[serde(rename = "aborted", skip_serializing_if = "Option::is_none")]
+    pub aborted: Option<i64>,
+    #[serde(rename = "failed", skip_serializing_if = "Option::is_none")]
+    pub failed: Option<i64>,
+    #[serde(
+        rename = "failuresNotRedrivable",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub failures_not_redrivable: Option<i64>,
+    #[serde(rename = "pending", skip_serializing_if = "Option::is_none")]
+    pub pending: Option<i64>,
+    #[serde(rename = "pendingRedrive", skip_serializing_if = "Option::is_none")]
+    pub pending_redrive: Option<i64>,
+    #[serde(rename = "resultsWritten", skip_serializing_if = "Option::is_none")]
+    pub results_written: Option<i64>,
+    #[serde(rename = "running", skip_serializing_if = "Option::is_none")]
+    pub running: Option<i64>,
+    #[serde(rename = "succeeded", skip_serializing_if = "Option::is_none")]
+    pub succeeded: Option<i64>,
+    #[serde(rename = "timedOut", skip_serializing_if = "Option::is_none")]
+    pub timed_out: Option<i64>,
+    #[serde(rename = "total", skip_serializing_if = "Option::is_none")]
+    pub total: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MapRunListItem {
+    #[serde(rename = "executionArn", skip_serializing_if = "Option::is_none")]
+    pub execution_arn: Option<String>,
+    #[serde(rename = "mapRunArn", skip_serializing_if = "Option::is_none")]
+    pub map_run_arn: Option<String>,
+    #[serde(rename = "startDate", skip_serializing_if = "Option::is_none")]
+    pub start_date: Option<serde_json::Value>,
+    #[serde(rename = "stateMachineArn", skip_serializing_if = "Option::is_none")]
+    pub state_machine_arn: Option<String>,
+    #[serde(rename = "stopDate", skip_serializing_if = "Option::is_none")]
+    pub stop_date: Option<serde_json::Value>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1002,6 +1325,29 @@ pub struct MapStateStartedEventDetails {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct MockErrorOutput {
+    #[serde(rename = "cause", skip_serializing_if = "Option::is_none")]
+    pub cause: Option<String>,
+    #[serde(rename = "error", skip_serializing_if = "Option::is_none")]
+    pub error: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MockInput {
+    #[serde(rename = "errorOutput", skip_serializing_if = "Option::is_none")]
+    pub error_output: Option<Box<MockErrorOutput>>,
+    #[serde(
+        rename = "fieldValidationMode",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub field_validation_mode: Option<String>,
+    #[serde(rename = "result", skip_serializing_if = "Option::is_none")]
+    pub result: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct PublishStateMachineVersionInput {
     #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
@@ -1021,6 +1367,34 @@ pub struct PublishStateMachineVersionOutput {
         skip_serializing_if = "Option::is_none"
     )]
     pub state_machine_version_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RedriveExecutionInput {
+    #[serde(rename = "clientToken", skip_serializing_if = "Option::is_none")]
+    pub client_token: Option<String>,
+    #[serde(rename = "executionArn", skip_serializing_if = "Option::is_none")]
+    pub execution_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RedriveExecutionOutput {
+    #[serde(rename = "redriveDate", skip_serializing_if = "Option::is_none")]
+    pub redrive_date: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RoutingConfigurationListItem {
+    #[serde(
+        rename = "stateMachineVersionArn",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub state_machine_version_arn: Option<String>,
+    #[serde(rename = "weight", skip_serializing_if = "Option::is_none")]
+    pub weight: Option<i64>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1159,6 +1533,18 @@ pub struct StateExitedEventDetails {
     pub output: Option<String>,
     #[serde(rename = "outputDetails", skip_serializing_if = "Option::is_none")]
     pub output_details: Option<Box<HistoryEventExecutionDataDetails>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct StateMachineAliasListItem {
+    #[serde(rename = "creationDate", skip_serializing_if = "Option::is_none")]
+    pub creation_date: Option<serde_json::Value>,
+    #[serde(
+        rename = "stateMachineAliasArn",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub state_machine_alias_arn: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1341,6 +1727,64 @@ pub struct TaskTimedOutEventDetails {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct TestStateConfiguration {
+    #[serde(rename = "errorCausedByState", skip_serializing_if = "Option::is_none")]
+    pub error_caused_by_state: Option<String>,
+    #[serde(rename = "mapItemReaderData", skip_serializing_if = "Option::is_none")]
+    pub map_item_reader_data: Option<String>,
+    #[serde(
+        rename = "mapIterationFailureCount",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub map_iteration_failure_count: Option<i64>,
+    #[serde(rename = "retrierRetryCount", skip_serializing_if = "Option::is_none")]
+    pub retrier_retry_count: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct TestStateInput {
+    #[serde(rename = "context", skip_serializing_if = "Option::is_none")]
+    pub context: Option<String>,
+    #[serde(rename = "definition", skip_serializing_if = "Option::is_none")]
+    pub definition: Option<String>,
+    #[serde(rename = "input", skip_serializing_if = "Option::is_none")]
+    pub input: Option<String>,
+    #[serde(rename = "inspectionLevel", skip_serializing_if = "Option::is_none")]
+    pub inspection_level: Option<String>,
+    #[serde(rename = "mock", skip_serializing_if = "Option::is_none")]
+    pub mock: Option<Box<MockInput>>,
+    #[serde(rename = "revealSecrets", skip_serializing_if = "Option::is_none")]
+    pub reveal_secrets: Option<bool>,
+    #[serde(rename = "roleArn", skip_serializing_if = "Option::is_none")]
+    pub role_arn: Option<String>,
+    #[serde(rename = "stateConfiguration", skip_serializing_if = "Option::is_none")]
+    pub state_configuration: Option<Box<TestStateConfiguration>>,
+    #[serde(rename = "stateName", skip_serializing_if = "Option::is_none")]
+    pub state_name: Option<String>,
+    #[serde(rename = "variables", skip_serializing_if = "Option::is_none")]
+    pub variables: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct TestStateOutput {
+    #[serde(rename = "cause", skip_serializing_if = "Option::is_none")]
+    pub cause: Option<String>,
+    #[serde(rename = "error", skip_serializing_if = "Option::is_none")]
+    pub error: Option<String>,
+    #[serde(rename = "inspectionData", skip_serializing_if = "Option::is_none")]
+    pub inspection_data: Option<Box<InspectionData>>,
+    #[serde(rename = "nextState", skip_serializing_if = "Option::is_none")]
+    pub next_state: Option<String>,
+    #[serde(rename = "output", skip_serializing_if = "Option::is_none")]
+    pub output: Option<String>,
+    #[serde(rename = "status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct TracingConfiguration {
     #[serde(rename = "enabled", skip_serializing_if = "Option::is_none")]
     pub enabled: Option<bool>,
@@ -1358,6 +1802,53 @@ pub struct UntagResourceInput {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct UntagResourceOutput {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateMapRunInput {
+    #[serde(rename = "mapRunArn", skip_serializing_if = "Option::is_none")]
+    pub map_run_arn: Option<String>,
+    #[serde(rename = "maxConcurrency", skip_serializing_if = "Option::is_none")]
+    pub max_concurrency: Option<i64>,
+    #[serde(
+        rename = "toleratedFailureCount",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub tolerated_failure_count: Option<i64>,
+    #[serde(
+        rename = "toleratedFailurePercentage",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub tolerated_failure_percentage: Option<f64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateMapRunOutput {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateStateMachineAliasInput {
+    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(
+        rename = "routingConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub routing_configuration: Option<Vec<RoutingConfigurationListItem>>,
+    #[serde(
+        rename = "stateMachineAliasArn",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub state_machine_alias_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateStateMachineAliasOutput {
+    #[serde(rename = "updateDate", skip_serializing_if = "Option::is_none")]
+    pub update_date: Option<serde_json::Value>,
+}
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]

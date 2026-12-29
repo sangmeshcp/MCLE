@@ -12,6 +12,13 @@ pub struct Request<T> {
 
 #[async_trait::async_trait]
 pub trait Api: Send + Sync {
+    async fn change_rule_compartment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn create_rule(
         &self,
         ctx: &RequestContext,
@@ -71,6 +78,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             .map_err(|e| CloudError::internal(e.to_string()))
     }
     match op {
+        super::op::CHANGE_RULE_COMPARTMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.change_rule_compartment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::CREATE_RULE => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.create_rule(ctx, Request { body, raw: input }).await?)

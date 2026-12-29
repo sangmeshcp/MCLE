@@ -18,18 +18,21 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
 pub mod op {
     use mcle_sdk::OpId;
     pub const CANCEL_SECRET_DELETION: OpId = OpId(0);
-    pub const CANCEL_SECRET_VERSION_DELETION: OpId = OpId(1);
-    pub const CREATE_SECRET: OpId = OpId(2);
-    pub const GET_SECRET: OpId = OpId(3);
-    pub const GET_SECRET_VERSION: OpId = OpId(4);
-    pub const LIST_SECRET_VERSIONS: OpId = OpId(5);
-    pub const LIST_SECRETS: OpId = OpId(6);
-    pub const SCHEDULE_SECRET_DELETION: OpId = OpId(7);
-    pub const SCHEDULE_SECRET_VERSION_DELETION: OpId = OpId(8);
-    pub const UPDATE_SECRET: OpId = OpId(9);
+    pub const CANCEL_SECRET_ROTATION: OpId = OpId(1);
+    pub const CANCEL_SECRET_VERSION_DELETION: OpId = OpId(2);
+    pub const CHANGE_SECRET_COMPARTMENT: OpId = OpId(3);
+    pub const CREATE_SECRET: OpId = OpId(4);
+    pub const GET_SECRET: OpId = OpId(5);
+    pub const GET_SECRET_VERSION: OpId = OpId(6);
+    pub const LIST_SECRET_VERSIONS: OpId = OpId(7);
+    pub const LIST_SECRETS: OpId = OpId(8);
+    pub const ROTATE_SECRET: OpId = OpId(9);
+    pub const SCHEDULE_SECRET_DELETION: OpId = OpId(10);
+    pub const SCHEDULE_SECRET_VERSION_DELETION: OpId = OpId(11);
+    pub const UPDATE_SECRET: OpId = OpId(12);
 }
 
-pub static OPS: [OpMeta; 10] = [
+pub static OPS: [OpMeta; 13] = [
     OpMeta {
         name: "CancelSecretDeletion",
         iam_action: IamAction("SECRET_DELETE"),
@@ -43,9 +46,33 @@ pub static OPS: [OpMeta; 10] = [
         permissions: &[],
     },
     OpMeta {
+        name: "CancelSecretRotation",
+        iam_action: IamAction("SECRET_UPDATE"),
+        resource: ResourceExtractor::Template("{secretId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "CancelSecretVersionDeletion",
         iam_action: IamAction("SECRET_VERSION_DELETE"),
         resource: ResourceExtractor::Template("{secretId}/{secretVersionNumber}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "ChangeSecretCompartment",
+        iam_action: IamAction("SECRET_MOVE"),
+        resource: ResourceExtractor::Template("{secretId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -115,6 +142,18 @@ pub static OPS: [OpMeta; 10] = [
         permissions: &[],
     },
     OpMeta {
+        name: "RotateSecret",
+        iam_action: IamAction("SECRET_UPDATE"),
+        resource: ResourceExtractor::Template("{secretId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "ScheduleSecretDeletion",
         iam_action: IamAction("SECRET_DELETE"),
         resource: ResourceExtractor::Template("{secretId}"),
@@ -154,15 +193,18 @@ pub static OPS: [OpMeta; 10] = [
 
 pub static ROUTES: RouteTable = RouteTable { case_insensitive: false, routes: &[
     Route { op: OpId(0), matcher: RouteMatch::Rest { method: "POST", path: "/20180608/secrets/{secretId}/actions/cancelDeletion", query: &[] } },
-    Route { op: OpId(1), matcher: RouteMatch::Rest { method: "POST", path: "/20180608/secrets/{secretId}/version/{secretVersionNumber}/actions/cancelDeletion", query: &[] } },
-    Route { op: OpId(2), matcher: RouteMatch::Rest { method: "POST", path: "/20180608/secrets", query: &[] } },
-    Route { op: OpId(3), matcher: RouteMatch::Rest { method: "GET", path: "/20180608/secrets/{secretId}", query: &[] } },
-    Route { op: OpId(4), matcher: RouteMatch::Rest { method: "GET", path: "/20180608/secrets/{secretId}/version/{secretVersionNumber}", query: &[] } },
-    Route { op: OpId(5), matcher: RouteMatch::Rest { method: "GET", path: "/20180608/secrets/{secretId}/versions", query: &[] } },
-    Route { op: OpId(6), matcher: RouteMatch::Rest { method: "GET", path: "/20180608/secrets", query: &[] } },
-    Route { op: OpId(7), matcher: RouteMatch::Rest { method: "POST", path: "/20180608/secrets/{secretId}/actions/scheduleDeletion", query: &[] } },
-    Route { op: OpId(8), matcher: RouteMatch::Rest { method: "POST", path: "/20180608/secrets/{secretId}/version/{secretVersionNumber}/actions/scheduleDeletion", query: &[] } },
-    Route { op: OpId(9), matcher: RouteMatch::Rest { method: "PUT", path: "/20180608/secrets/{secretId}", query: &[] } },
+    Route { op: OpId(1), matcher: RouteMatch::Rest { method: "POST", path: "/20180608/secrets/{secretId}/actions/cancelRotation", query: &[] } },
+    Route { op: OpId(2), matcher: RouteMatch::Rest { method: "POST", path: "/20180608/secrets/{secretId}/version/{secretVersionNumber}/actions/cancelDeletion", query: &[] } },
+    Route { op: OpId(3), matcher: RouteMatch::Rest { method: "POST", path: "/20180608/secrets/{secretId}/actions/changeCompartment", query: &[] } },
+    Route { op: OpId(4), matcher: RouteMatch::Rest { method: "POST", path: "/20180608/secrets", query: &[] } },
+    Route { op: OpId(5), matcher: RouteMatch::Rest { method: "GET", path: "/20180608/secrets/{secretId}", query: &[] } },
+    Route { op: OpId(6), matcher: RouteMatch::Rest { method: "GET", path: "/20180608/secrets/{secretId}/version/{secretVersionNumber}", query: &[] } },
+    Route { op: OpId(7), matcher: RouteMatch::Rest { method: "GET", path: "/20180608/secrets/{secretId}/versions", query: &[] } },
+    Route { op: OpId(8), matcher: RouteMatch::Rest { method: "GET", path: "/20180608/secrets", query: &[] } },
+    Route { op: OpId(9), matcher: RouteMatch::Rest { method: "POST", path: "/20180608/secrets/{secretId}/actions/rotate", query: &[] } },
+    Route { op: OpId(10), matcher: RouteMatch::Rest { method: "POST", path: "/20180608/secrets/{secretId}/actions/scheduleDeletion", query: &[] } },
+    Route { op: OpId(11), matcher: RouteMatch::Rest { method: "POST", path: "/20180608/secrets/{secretId}/version/{secretVersionNumber}/actions/scheduleDeletion", query: &[] } },
+    Route { op: OpId(12), matcher: RouteMatch::Rest { method: "PUT", path: "/20180608/secrets/{secretId}", query: &[] } },
 ] };
 
 pub static CRUD_RESOURCES: [CrudResource; 0] = [];

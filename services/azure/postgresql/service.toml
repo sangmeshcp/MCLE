@@ -50,6 +50,21 @@ async = "true"
 no_tags = "true"
 no_location = "true"
 
+[crud.resources.backup]
+type = "Microsoft.DBforPostgreSQL/flexibleServers/backups"
+create_status = "200"
+async = "true"
+no_tags = "true"
+no_location = "true"
+defaults = '{"properties":{"backupType":"Customer On-Demand","source":"Customer On-Demand"}}'
+
+[crud.resources.virtual_endpoint]
+type = "Microsoft.DBforPostgreSQL/flexibleServers/virtualendpoints"
+create_status = "200"
+async = "true"
+no_tags = "true"
+no_location = "true"
+
 [ops.Servers_CreateOrUpdate]
 crud = "server:upsert"
 level = "L2"
@@ -132,4 +147,31 @@ level = "L2"
 
 [ops.NameAvailability_CheckWithLocation]
 custom = true
+level = "L2"
+[ops.BackupsAutomaticAndOnDemand_Create]
+crud = "backup:upsert"
+level = "L2"
+[ops.BackupsAutomaticAndOnDemand_Get]
+crud = "backup:read"
+level = "L2"
+[ops.BackupsAutomaticAndOnDemand_Delete]
+crud = "backup:delete"
+level = "L2"
+[ops.BackupsAutomaticAndOnDemand_ListByServer]
+crud = "backup:list"
+level = "L2"
+[ops.VirtualEndpoints_Create]
+crud = "virtual_endpoint:upsert"
+level = "L2"
+[ops.VirtualEndpoints_Get]
+crud = "virtual_endpoint:read"
+level = "L2"
+[ops.VirtualEndpoints_Update]
+crud = "virtual_endpoint:update"
+level = "L2"
+[ops.VirtualEndpoints_Delete]
+crud = "virtual_endpoint:delete"
+level = "L2"
+[ops.VirtualEndpoints_ListByServer]
+crud = "virtual_endpoint:list"
 level = "L2"

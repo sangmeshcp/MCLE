@@ -107,8 +107,8 @@ BAD = [
     ({"StartAt": "A", "States": {"A": {"Type": "Pass"}}}, "Next"),
     ({"StartAt": "A", "States": {"A": {"Type": "Pass", "Next": "B"}}}, "not a state"),
     ({"StartAt": "A", "States": {"A": {"Type": "Succeed"}, "B": {"Type": "Succeed"}}}, "not reachable"),
-    ({"QueryLanguage": "JSONata", "StartAt": "A", "States": {"A": {"Type": "Succeed"}}}, "JSONata"),
-    ({"StartAt": "A", "States": {"A": {"Type": "Succeed", "QueryLanguage": "JSONata"}}}, "JSONata"),
+    ({"QueryLanguage": "JSONata", "StartAt": "A", "States": {
+        "A": {"Type": "Succeed", "QueryLanguage": "JSONPath"}}}, "cannot use JSONPath"),
     ({"StartAt": "A", "States": {"A": {"Type": "Task", "End": True,
                                        "Resource": "arn:aws:states:::glue:startJobRun"}}}, "no integration"),
     ({"StartAt": "A", "States": {"A": {"Type": "Task", "End": True,

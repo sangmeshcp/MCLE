@@ -112,10 +112,12 @@ async fn dispatch(gw: &Gateway, call: InternalCall) -> Result<OpOutput, CloudErr
             .map(|(k, v)| format!("{}={}", percent_encode(k), percent_encode(v)))
             .collect::<Vec<_>>()
             .join("&"),
-        host: authority
-            .rsplit_once(':')
-            .map_or(authority, |(h, _)| h)
-            .to_string(),
+        // A call that names its host is routed by it, as a client's request is.
+        host: {
+            let named = headers.iter().find(|(k, _)| k == "host");
+            let named = named.map_or(authority, |(_, v)| v.as_str());
+            named.rsplit_once(':').map_or(named, |(h, _)| h).to_string()
+        },
         headers,
     };
 
@@ -143,7 +145,10 @@ async fn dispatch(gw: &Gateway, call: InternalCall) -> Result<OpOutput, CloudErr
             let routed = route(gw, &*adapter, &head, &call.body, &query)
                 .map_err(|m| CloudError::new(ErrorKind::NotImplemented, m))?;
             label = format!("{method} {path}");
-            hint = routed.hint.unwrap_or_else(|| "<unknown>".into());
+            hint = routed
+                .hint
+                .filter(|h| !h.is_empty())
+                .unwrap_or_else(|| "<unknown>".into());
             routed
                 .best
                 .map(|(s, hit)| (s, hit.op, hit.params, Some(head)))

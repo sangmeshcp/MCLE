@@ -18,27 +18,67 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
 pub mod op {
     use mcle_sdk::OpId;
     pub const CREATE_API_KEY: OpId = OpId(0);
-    pub const CREATE_PROFILE: OpId = OpId(1);
-    pub const CREATE_SERVICE_ID: OpId = OpId(2);
-    pub const DELETE_API_KEY: OpId = OpId(3);
-    pub const DELETE_PROFILE: OpId = OpId(4);
-    pub const DELETE_SERVICE_ID: OpId = OpId(5);
-    pub const GET_API_KEY: OpId = OpId(6);
-    pub const GET_PROFILE: OpId = OpId(7);
-    pub const GET_SERVICE_ID: OpId = OpId(8);
-    pub const GET_TOKEN: OpId = OpId(9);
-    pub const LIST_API_KEYS: OpId = OpId(10);
-    pub const LIST_PROFILES: OpId = OpId(11);
-    pub const LIST_SERVICE_IDS: OpId = OpId(12);
-    pub const UPDATE_PROFILE: OpId = OpId(13);
-    pub const UPDATE_SERVICE_ID: OpId = OpId(14);
+    pub const CREATE_CLAIM_RULE: OpId = OpId(1);
+    pub const CREATE_LINK: OpId = OpId(2);
+    pub const CREATE_PROFILE: OpId = OpId(3);
+    pub const CREATE_SERVICE_ID: OpId = OpId(4);
+    pub const DELETE_API_KEY: OpId = OpId(5);
+    pub const DELETE_CLAIM_RULE: OpId = OpId(6);
+    pub const DELETE_LINK: OpId = OpId(7);
+    pub const DELETE_PROFILE: OpId = OpId(8);
+    pub const DELETE_SERVICE_ID: OpId = OpId(9);
+    pub const GET_ACCOUNT_SETTINGS: OpId = OpId(10);
+    pub const GET_API_KEY: OpId = OpId(11);
+    pub const GET_CLAIM_RULE: OpId = OpId(12);
+    pub const GET_LINK: OpId = OpId(13);
+    pub const GET_PROFILE: OpId = OpId(14);
+    pub const GET_SERVICE_ID: OpId = OpId(15);
+    pub const GET_TOKEN: OpId = OpId(16);
+    pub const LIST_API_KEYS: OpId = OpId(17);
+    pub const LIST_CLAIM_RULES: OpId = OpId(18);
+    pub const LIST_LINKS: OpId = OpId(19);
+    pub const LIST_PROFILES: OpId = OpId(20);
+    pub const LIST_SERVICE_IDS: OpId = OpId(21);
+    pub const LOCK_API_KEY: OpId = OpId(22);
+    pub const LOCK_SERVICE_ID: OpId = OpId(23);
+    pub const UNLOCK_API_KEY: OpId = OpId(24);
+    pub const UNLOCK_SERVICE_ID: OpId = OpId(25);
+    pub const UPDATE_ACCOUNT_SETTINGS: OpId = OpId(26);
+    pub const UPDATE_API_KEY: OpId = OpId(27);
+    pub const UPDATE_CLAIM_RULE: OpId = OpId(28);
+    pub const UPDATE_PROFILE: OpId = OpId(29);
+    pub const UPDATE_SERVICE_ID: OpId = OpId(30);
 }
 
-pub static OPS: [OpMeta; 15] = [
+pub static OPS: [OpMeta; 31] = [
     OpMeta {
         name: "create_api_key",
         iam_action: IamAction("iam-identity.apikey.create"),
         resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "create_claim_rule",
+        iam_action: IamAction("iam-identity.profile.update"),
+        resource: ResourceExtractor::PathParam("profile_id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "create_link",
+        iam_action: IamAction("iam-identity.profile.create"),
+        resource: ResourceExtractor::PathParam("profile_id"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -84,6 +124,30 @@ pub static OPS: [OpMeta; 15] = [
         permissions: &[],
     },
     OpMeta {
+        name: "delete_claim_rule",
+        iam_action: IamAction("iam-identity.profile.update"),
+        resource: ResourceExtractor::PathParam("rule_id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "delete_link",
+        iam_action: IamAction("iam-identity.profile.delete"),
+        resource: ResourceExtractor::PathParam("link_id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "delete_profile",
         iam_action: IamAction("iam-identity.profile.delete"),
         resource: ResourceExtractor::PathParam("profile_id"),
@@ -108,9 +172,45 @@ pub static OPS: [OpMeta; 15] = [
         permissions: &[],
     },
     OpMeta {
+        name: "get_account_settings",
+        iam_action: IamAction("iam-identity.account.get"),
+        resource: ResourceExtractor::PathParam("account_id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "get_api_key",
         iam_action: IamAction("iam-identity.apikey.get"),
         resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "get_claim_rule",
+        iam_action: IamAction("iam-identity.profile.get"),
+        resource: ResourceExtractor::PathParam("rule_id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "get_link",
+        iam_action: IamAction("iam-identity.profile.get"),
+        resource: ResourceExtractor::PathParam("link_id"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -168,6 +268,30 @@ pub static OPS: [OpMeta; 15] = [
         permissions: &[],
     },
     OpMeta {
+        name: "list_claim_rules",
+        iam_action: IamAction("iam-identity.profile.get"),
+        resource: ResourceExtractor::PathParam("profile_id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "list_links",
+        iam_action: IamAction("iam-identity.profile.get"),
+        resource: ResourceExtractor::PathParam("profile_id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "list_profiles",
         iam_action: IamAction("iam-identity.profile.list"),
         resource: ResourceExtractor::Scope,
@@ -183,6 +307,90 @@ pub static OPS: [OpMeta; 15] = [
         name: "list_service_ids",
         iam_action: IamAction("iam-identity.serviceid.list"),
         resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "lock_api_key",
+        iam_action: IamAction("iam-identity.apikey.update"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "lock_service_id",
+        iam_action: IamAction("iam-identity.serviceid.update"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "unlock_api_key",
+        iam_action: IamAction("iam-identity.apikey.update"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "unlock_service_id",
+        iam_action: IamAction("iam-identity.serviceid.update"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "update_account_settings",
+        iam_action: IamAction("iam-identity.account.update"),
+        resource: ResourceExtractor::PathParam("account_id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "update_api_key",
+        iam_action: IamAction("iam-identity.apikey.update"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "update_claim_rule",
+        iam_action: IamAction("iam-identity.profile.update"),
+        resource: ResourceExtractor::PathParam("rule_id"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -232,7 +440,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(1),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/v1/profiles",
+                path: "/v1/profiles/{profile_id}/rules",
                 query: &[],
             },
         },
@@ -240,23 +448,23 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(2),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/v1/serviceids",
+                path: "/v1/profiles/{profile_id}/links",
                 query: &[],
             },
         },
         Route {
             op: OpId(3),
             matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/v1/apikeys/{id}",
+                method: "POST",
+                path: "/v1/profiles",
                 query: &[],
             },
         },
         Route {
             op: OpId(4),
             matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/v1/profiles/{profile_id}",
+                method: "POST",
+                path: "/v1/serviceids",
                 query: &[],
             },
         },
@@ -264,39 +472,39 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(5),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
-                path: "/v1/serviceids/{id}",
+                path: "/v1/apikeys/{id}",
                 query: &[],
             },
         },
         Route {
             op: OpId(6),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/apikeys/{id}",
+                method: "DELETE",
+                path: "/v1/profiles/{profile_id}/rules/{rule_id}",
                 query: &[],
             },
         },
         Route {
             op: OpId(7),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/profiles/{profile_id}",
+                method: "DELETE",
+                path: "/v1/profiles/{profile_id}/links/{link_id}",
                 query: &[],
             },
         },
         Route {
             op: OpId(8),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/serviceids/{id}",
+                method: "DELETE",
+                path: "/v1/profiles/{profile_id}",
                 query: &[],
             },
         },
         Route {
             op: OpId(9),
             matcher: RouteMatch::Rest {
-                method: "POST",
-                path: "/identity/token",
+                method: "DELETE",
+                path: "/v1/serviceids/{id}",
                 query: &[],
             },
         },
@@ -304,7 +512,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(10),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/v1/apikeys",
+                path: "/v1/accounts/{account_id}/settings/identity",
                 query: &[],
             },
         },
@@ -312,7 +520,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(11),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/v1/profiles",
+                path: "/v1/apikeys/{id}",
                 query: &[],
             },
         },
@@ -320,12 +528,140 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(12),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/v1/serviceids",
+                path: "/v1/profiles/{profile_id}/rules/{rule_id}",
                 query: &[],
             },
         },
         Route {
             op: OpId(13),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/v1/profiles/{profile_id}/links/{link_id}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(14),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/v1/profiles/{profile_id}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(15),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/v1/serviceids/{id}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(16),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/identity/token",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(17),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/v1/apikeys",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(18),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/v1/profiles/{profile_id}/rules",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(19),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/v1/profiles/{profile_id}/links",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(20),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/v1/profiles",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(21),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/v1/serviceids",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(22),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/v1/apikeys/{id}/lock",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(23),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/v1/serviceids/{id}/lock",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(24),
+            matcher: RouteMatch::Rest {
+                method: "DELETE",
+                path: "/v1/apikeys/{id}/lock",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(25),
+            matcher: RouteMatch::Rest {
+                method: "DELETE",
+                path: "/v1/serviceids/{id}/lock",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(26),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/v1/accounts/{account_id}/settings/identity",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(27),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/v1/apikeys/{id}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(28),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/v1/profiles/{profile_id}/rules/{rule_id}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(29),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/v1/profiles/{profile_id}",
@@ -333,7 +669,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(14),
+            op: OpId(30),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/v1/serviceids/{id}",

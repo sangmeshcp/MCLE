@@ -7,6 +7,9 @@ engines = ["crud", "dns"]
 owners = ["@mcle/oci"]
 facade = "custom"
 protocol = "ociRest"
+known_gaps = [
+    "Views, resolvers, resolver endpoints, steering policies and TSIG keys are records: the DNS server answers from zones and does not steer or forward.",
+]
 
 [service.api]
 source = "MCLE-authored excerpt (OCI DNS API 20180115)"
@@ -60,3 +63,147 @@ custom = true
 
 [ops.UpdateZoneRecords]
 custom = true
+
+[ops.CreateView]
+custom = true
+level = "L2"
+
+[ops.ListViews]
+custom = true
+level = "L2"
+
+[ops.GetView]
+custom = true
+level = "L2"
+
+[ops.UpdateView]
+custom = true
+level = "L2"
+
+[ops.DeleteView]
+custom = true
+level = "L2"
+
+[ops.CreateSteeringPolicy]
+custom = true
+level = "L2"
+
+[ops.ListSteeringPolicies]
+custom = true
+level = "L2"
+
+[ops.GetSteeringPolicy]
+custom = true
+level = "L2"
+
+[ops.UpdateSteeringPolicy]
+custom = true
+level = "L2"
+
+[ops.DeleteSteeringPolicy]
+custom = true
+level = "L2"
+
+[ops.CreateSteeringPolicyAttachment]
+custom = true
+level = "L2"
+
+[ops.ListSteeringPolicyAttachments]
+custom = true
+level = "L2"
+
+[ops.GetSteeringPolicyAttachment]
+custom = true
+level = "L2"
+
+[ops.UpdateSteeringPolicyAttachment]
+custom = true
+level = "L2"
+
+[ops.DeleteSteeringPolicyAttachment]
+custom = true
+level = "L2"
+
+[ops.CreateTsigKey]
+custom = true
+level = "L2"
+
+[ops.ListTsigKeys]
+custom = true
+level = "L2"
+
+[ops.GetTsigKey]
+custom = true
+level = "L2"
+
+[ops.UpdateTsigKey]
+custom = true
+level = "L2"
+
+[ops.DeleteTsigKey]
+custom = true
+level = "L2"
+
+[ops.ChangeViewCompartment]
+custom = true
+level = "L2"
+
+[ops.ChangeSteeringPolicyCompartment]
+custom = true
+level = "L2"
+
+[ops.ListResolvers]
+custom = true
+level = "L2"
+
+[ops.GetResolver]
+custom = true
+level = "L2"
+
+[ops.UpdateResolver]
+custom = true
+level = "L2"
+
+[ops.ChangeResolverCompartment]
+custom = true
+level = "L2"
+
+[ops.CreateResolverEndpoint]
+custom = true
+level = "L2"
+
+[ops.ListResolverEndpoints]
+custom = true
+level = "L2"
+
+[ops.GetResolverEndpoint]
+custom = true
+level = "L2"
+
+[ops.UpdateResolverEndpoint]
+custom = true
+level = "L2"
+
+[ops.DeleteResolverEndpoint]
+custom = true
+level = "L2"
+
+[ops.GetDomainRecords]
+custom = true
+level = "L2"
+
+[ops.UpdateDomainRecords]
+custom = true
+level = "L2"
+
+[ops.PatchDomainRecords]
+custom = true
+level = "L2"
+
+[ops.DeleteDomainRecords]
+custom = true
+level = "L2"
+
+[ops.ChangeZoneCompartment]
+custom = true
+level = "L2"

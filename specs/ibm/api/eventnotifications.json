@@ -113,6 +113,98 @@
     "operationId": "delete_subscription",
     "x-mcle-iam-action": "event-notifications.subscriptions.delete"
    }
+  },
+  "/event-notifications/v1/instances/{instance_id}/templates": {
+   "post": {
+    "operationId": "create_template",
+    "x-mcle-iam-action": "event-notifications.templates.create"
+   },
+   "get": {
+    "operationId": "list_templates",
+    "x-mcle-iam-action": "event-notifications.templates.list"
+   }
+  },
+  "/event-notifications/v1/instances/{instance_id}/templates/{id}": {
+   "get": {
+    "operationId": "get_template",
+    "x-mcle-iam-action": "event-notifications.templates.read"
+   },
+   "put": {
+    "operationId": "replace_template",
+    "x-mcle-iam-action": "event-notifications.templates.update"
+   },
+   "delete": {
+    "operationId": "delete_template",
+    "x-mcle-iam-action": "event-notifications.templates.delete"
+   }
+  },
+  "/event-notifications/v1/instances/{instance_id}/integrations": {
+   "post": {
+    "operationId": "create_integration",
+    "x-mcle-iam-action": "event-notifications.integrations.create"
+   },
+   "get": {
+    "operationId": "list_integrations",
+    "x-mcle-iam-action": "event-notifications.integrations.list"
+   }
+  },
+  "/event-notifications/v1/instances/{instance_id}/integrations/{id}": {
+   "get": {
+    "operationId": "get_integration",
+    "x-mcle-iam-action": "event-notifications.integrations.read"
+   },
+   "put": {
+    "operationId": "replace_integration",
+    "x-mcle-iam-action": "event-notifications.integrations.update"
+   }
+  },
+  "/event-notifications/v1/instances/{instance_id}/smtp/config": {
+   "post": {
+    "operationId": "create_smtp_configuration",
+    "x-mcle-iam-action": "event-notifications.smtp-configurations.create"
+   },
+   "get": {
+    "operationId": "list_smtp_configurations",
+    "x-mcle-iam-action": "event-notifications.smtp-configurations.list"
+   }
+  },
+  "/event-notifications/v1/instances/{instance_id}/smtp/config/{id}": {
+   "get": {
+    "operationId": "get_smtp_configuration",
+    "x-mcle-iam-action": "event-notifications.smtp-configurations.read"
+   },
+   "patch": {
+    "operationId": "update_smtp_configuration",
+    "x-mcle-iam-action": "event-notifications.smtp-configurations.update"
+   },
+   "delete": {
+    "operationId": "delete_smtp_configuration",
+    "x-mcle-iam-action": "event-notifications.smtp-configurations.delete"
+   }
+  },
+  "/event-notifications/v1/instances/{instance_id}/smtp/config/{id}/users": {
+   "post": {
+    "operationId": "create_smtp_user",
+    "x-mcle-iam-action": "event-notifications.smtp-users.create"
+   },
+   "get": {
+    "operationId": "list_smtp_users",
+    "x-mcle-iam-action": "event-notifications.smtp-users.list"
+   }
+  },
+  "/event-notifications/v1/instances/{instance_id}/smtp/config/{id}/users/{user_id}": {
+   "get": {
+    "operationId": "get_smtp_user",
+    "x-mcle-iam-action": "event-notifications.smtp-users.read"
+   },
+   "patch": {
+    "operationId": "update_smtp_user",
+    "x-mcle-iam-action": "event-notifications.smtp-users.update"
+   },
+   "delete": {
+    "operationId": "delete_smtp_user",
+    "x-mcle-iam-action": "event-notifications.smtp-users.delete"
+   }
   }
  }
 }

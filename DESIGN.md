@@ -192,7 +192,7 @@ mcle/
 > **As built.** The layout follows this, with these differences. Added crates: `mcle-grpc`, `mcle-s3`,
 > `mcle-parity` and `mcle-embed`. Engines `aigateway`, `compute`, `dbserver`, `directory`, `kvdoc`,
 > `schedule` and `upstream` were added. Test libraries are in `integrations/<language>`. Open:
-> `plugins-external/`, `tests/e2e/`, and the Jenkins, Tekton, Bazel and Gradle integrations. End-to-end tests of the CLI are in
+> `plugins-external/`, `tests/e2e/`, and the Jenkins, Tekton and Gradle integrations. End-to-end tests of the CLI are in
 > `crates/mcle-cli/tests/e2e.rs`.
 
 ---
@@ -820,9 +820,10 @@ WS-IAM, WS-Secrets, WS-Object, WS-Messaging first (most services depend on them)
 > **As built.** The project is in P2 (see [STATUS.md](STATUS.md)). Parts of P3 and P4 already exist:
 > CI connectors, `mcle tf`, faults, seeding, sandboxes, reference apps
 > ([0068](docs/decisions/0068-reference-apps.md)), the docs site, budgets and signed releases. Open for
-> the 1.0 gate: one of the IBM top-50 Terraform types (`ibm_function_namespace`, whose service IBM has
-> withdrawn, [0077](docs/decisions/0077-ibm-terraform-types.md)), `bazel test` and the Buildkite and
-> CircleCI runs of the reference apps, the external-plugin example (§6.6 is not built) and `mcle-sdk` 1.0.
+> the 1.0 gate: running the reference apps on Buildkite, CircleCI and under `bazel test` (written,
+> never run) and `mcle-sdk` 1.0 ([review](docs/sdk-1.0-review.md)). An out-of-tree service is shown in
+> `examples/external-plugin`; the plugin processes of §6.6 are not built
+> ([0083](docs/decisions/0083-release-gate-items.md)).
 
 ---
 

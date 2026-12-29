@@ -15,8 +15,8 @@ pub trait Api: Send + Sync {
     async fn add_custom_attributes(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<AddCustomAttributesRequest>,
+    ) -> Result<AddCustomAttributesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn add_user_pool_client_secret(
@@ -71,8 +71,8 @@ pub trait Api: Send + Sync {
     async fn admin_disable_provider_for_user(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<AdminDisableProviderForUserRequest>,
+    ) -> Result<AdminDisableProviderForUserResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn admin_disable_user(
@@ -92,15 +92,15 @@ pub trait Api: Send + Sync {
     async fn admin_forget_device(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<AdminForgetDeviceRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn admin_get_device(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<AdminGetDeviceRequest>,
+    ) -> Result<AdminGetDeviceResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn admin_get_user(
@@ -127,15 +127,15 @@ pub trait Api: Send + Sync {
     async fn admin_link_provider_for_user(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<AdminLinkProviderForUserRequest>,
+    ) -> Result<AdminLinkProviderForUserResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn admin_list_devices(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<AdminListDevicesRequest>,
+    ) -> Result<AdminListDevicesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn admin_list_groups_for_user(
@@ -218,8 +218,8 @@ pub trait Api: Send + Sync {
     async fn admin_update_device_status(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<AdminUpdateDeviceStatusRequest>,
+    ) -> Result<AdminUpdateDeviceStatusResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn admin_update_user_attributes(
@@ -288,8 +288,8 @@ pub trait Api: Send + Sync {
     async fn confirm_device(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ConfirmDeviceRequest>,
+    ) -> Result<ConfirmDeviceResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn confirm_forgot_password(
@@ -323,8 +323,8 @@ pub trait Api: Send + Sync {
     async fn create_identity_provider(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateIdentityProviderRequest>,
+    ) -> Result<CreateIdentityProviderResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_managed_login_branding(
@@ -400,7 +400,7 @@ pub trait Api: Send + Sync {
     async fn delete_identity_provider(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteIdentityProviderRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -491,8 +491,8 @@ pub trait Api: Send + Sync {
     async fn describe_identity_provider(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeIdentityProviderRequest>,
+    ) -> Result<DescribeIdentityProviderResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_managed_login_branding(
@@ -589,7 +589,7 @@ pub trait Api: Send + Sync {
     async fn forget_device(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<ForgetDeviceRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -624,8 +624,8 @@ pub trait Api: Send + Sync {
     async fn get_device(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetDeviceRequest>,
+    ) -> Result<GetDeviceResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_group(
@@ -638,8 +638,8 @@ pub trait Api: Send + Sync {
     async fn get_identity_provider_by_identifier(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetIdentityProviderByIdentifierRequest>,
+    ) -> Result<GetIdentityProviderByIdentifierResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_log_delivery_configuration(
@@ -673,8 +673,8 @@ pub trait Api: Send + Sync {
     async fn get_ui_customization(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetUICustomizationRequest>,
+    ) -> Result<GetUICustomizationResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_user(
@@ -687,8 +687,8 @@ pub trait Api: Send + Sync {
     async fn get_user_attribute_verification_code(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetUserAttributeVerificationCodeRequest>,
+    ) -> Result<GetUserAttributeVerificationCodeResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_user_auth_factors(
@@ -764,8 +764,8 @@ pub trait Api: Send + Sync {
     async fn list_devices(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListDevicesRequest>,
+    ) -> Result<ListDevicesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_groups(
@@ -778,8 +778,8 @@ pub trait Api: Send + Sync {
     async fn list_identity_providers(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListIdentityProvidersRequest>,
+    ) -> Result<ListIdentityProvidersResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_managed_login_branding_associations(
@@ -813,8 +813,8 @@ pub trait Api: Send + Sync {
     async fn list_tags_for_resource(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListTagsForResourceRequest>,
+    ) -> Result<ListTagsForResourceResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_terms(
@@ -974,8 +974,8 @@ pub trait Api: Send + Sync {
     async fn set_ui_customization(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SetUICustomizationRequest>,
+    ) -> Result<SetUICustomizationResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn set_user_mfa_preference(
@@ -1051,8 +1051,8 @@ pub trait Api: Send + Sync {
     async fn tag_resource(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TagResourceRequest>,
+    ) -> Result<TagResourceResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn token(
@@ -1065,8 +1065,8 @@ pub trait Api: Send + Sync {
     async fn untag_resource(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UntagResourceRequest>,
+    ) -> Result<UntagResourceResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_auth_event_feedback(
@@ -1093,8 +1093,8 @@ pub trait Api: Send + Sync {
     async fn update_device_status(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateDeviceStatusRequest>,
+    ) -> Result<UpdateDeviceStatusResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_group(
@@ -1107,8 +1107,8 @@ pub trait Api: Send + Sync {
     async fn update_identity_provider(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateIdentityProviderRequest>,
+    ) -> Result<UpdateIdentityProviderResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_managed_login_branding(
@@ -1191,8 +1191,8 @@ pub trait Api: Send + Sync {
     async fn verify_user_attribute(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<VerifyUserAttributeRequest>,
+    ) -> Result<VerifyUserAttributeResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
 }
@@ -1220,7 +1220,7 @@ pub async fn dispatch<A: Api + ?Sized>(
     }
     match op {
         super::op::ADD_CUSTOM_ATTRIBUTES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AddCustomAttributesRequest = decode(&input.body)?;
             encode(
                 api.add_custom_attributes(ctx, Request { body, raw: input })
                     .await?,
@@ -1276,7 +1276,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ADMIN_DISABLE_PROVIDER_FOR_USER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AdminDisableProviderForUserRequest = decode(&input.body)?;
             encode(
                 api.admin_disable_provider_for_user(ctx, Request { body, raw: input })
                     .await?,
@@ -1297,14 +1297,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ADMIN_FORGET_DEVICE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AdminForgetDeviceRequest = decode(&input.body)?;
             encode(
                 api.admin_forget_device(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::ADMIN_GET_DEVICE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AdminGetDeviceRequest = decode(&input.body)?;
             encode(
                 api.admin_get_device(ctx, Request { body, raw: input })
                     .await?,
@@ -1332,14 +1332,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ADMIN_LINK_PROVIDER_FOR_USER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AdminLinkProviderForUserRequest = decode(&input.body)?;
             encode(
                 api.admin_link_provider_for_user(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::ADMIN_LIST_DEVICES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AdminListDevicesRequest = decode(&input.body)?;
             encode(
                 api.admin_list_devices(ctx, Request { body, raw: input })
                     .await?,
@@ -1423,7 +1423,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ADMIN_UPDATE_DEVICE_STATUS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AdminUpdateDeviceStatusRequest = decode(&input.body)?;
             encode(
                 api.admin_update_device_status(ctx, Request { body, raw: input })
                     .await?,
@@ -1490,7 +1490,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CONFIRM_DEVICE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ConfirmDeviceRequest = decode(&input.body)?;
             encode(
                 api.confirm_device(ctx, Request { body, raw: input })
                     .await?,
@@ -1522,7 +1522,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.create_group(ctx, Request { body, raw: input }).await?)
         }
         super::op::CREATE_IDENTITY_PROVIDER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateIdentityProviderRequest = decode(&input.body)?;
             encode(
                 api.create_identity_provider(ctx, Request { body, raw: input })
                     .await?,
@@ -1593,7 +1593,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.delete_group(ctx, Request { body, raw: input }).await?)
         }
         super::op::DELETE_IDENTITY_PROVIDER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteIdentityProviderRequest = decode(&input.body)?;
             encode(
                 api.delete_identity_provider(ctx, Request { body, raw: input })
                     .await?,
@@ -1678,7 +1678,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_IDENTITY_PROVIDER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeIdentityProviderRequest = decode(&input.body)?;
             encode(
                 api.describe_identity_provider(ctx, Request { body, raw: input })
                     .await?,
@@ -1776,7 +1776,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::FORGET_DEVICE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ForgetDeviceRequest = decode(&input.body)?;
             encode(api.forget_device(ctx, Request { body, raw: input }).await?)
         }
         super::op::FORGOT_PASSWORD => {
@@ -1808,7 +1808,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_DEVICE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetDeviceRequest = decode(&input.body)?;
             encode(api.get_device(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_GROUP => {
@@ -1816,7 +1816,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.get_group(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_IDENTITY_PROVIDER_BY_IDENTIFIER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetIdentityProviderByIdentifierRequest = decode(&input.body)?;
             encode(
                 api.get_identity_provider_by_identifier(ctx, Request { body, raw: input })
                     .await?,
@@ -1851,7 +1851,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_UI_CUSTOMIZATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetUICustomizationRequest = decode(&input.body)?;
             encode(
                 api.get_ui_customization(ctx, Request { body, raw: input })
                     .await?,
@@ -1862,7 +1862,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.get_user(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_USER_ATTRIBUTE_VERIFICATION_CODE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetUserAttributeVerificationCodeRequest = decode(&input.body)?;
             encode(
                 api.get_user_attribute_verification_code(ctx, Request { body, raw: input })
                     .await?,
@@ -1933,7 +1933,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_DEVICES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListDevicesRequest = decode(&input.body)?;
             encode(api.list_devices(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_GROUPS => {
@@ -1941,7 +1941,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.list_groups(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_IDENTITY_PROVIDERS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListIdentityProvidersRequest = decode(&input.body)?;
             encode(
                 api.list_identity_providers(ctx, Request { body, raw: input })
                     .await?,
@@ -1976,7 +1976,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_TAGS_FOR_RESOURCE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListTagsForResourceRequest = decode(&input.body)?;
             encode(
                 api.list_tags_for_resource(ctx, Request { body, raw: input })
                     .await?,
@@ -2116,7 +2116,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::SET_UI_CUSTOMIZATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SetUICustomizationRequest = decode(&input.body)?;
             encode(
                 api.set_ui_customization(ctx, Request { body, raw: input })
                     .await?,
@@ -2190,7 +2190,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::TAG_RESOURCE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TagResourceRequest = decode(&input.body)?;
             encode(api.tag_resource(ctx, Request { body, raw: input }).await?)
         }
         super::op::TOKEN => {
@@ -2198,7 +2198,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.token(ctx, Request { body, raw: input }).await?)
         }
         super::op::UNTAG_RESOURCE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UntagResourceRequest = decode(&input.body)?;
             encode(
                 api.untag_resource(ctx, Request { body, raw: input })
                     .await?,
@@ -2226,7 +2226,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_DEVICE_STATUS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateDeviceStatusRequest = decode(&input.body)?;
             encode(
                 api.update_device_status(ctx, Request { body, raw: input })
                     .await?,
@@ -2237,7 +2237,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.update_group(ctx, Request { body, raw: input }).await?)
         }
         super::op::UPDATE_IDENTITY_PROVIDER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateIdentityProviderRequest = decode(&input.body)?;
             encode(
                 api.update_identity_provider(ctx, Request { body, raw: input })
                     .await?,
@@ -2315,7 +2315,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::VERIFY_USER_ATTRIBUTE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: VerifyUserAttributeRequest = decode(&input.body)?;
             encode(
                 api.verify_user_attribute(ctx, Request { body, raw: input })
                     .await?,

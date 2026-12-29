@@ -51,28 +51,10 @@ pub fn default_dir() -> Option<PathBuf> {
     std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".local/share/mcle/ca"))
 }
 
-fn write_private(path: &Path, data: &str) -> std::io::Result<()> {
-    #[cfg(unix)]
-    {
-        use std::io::Write;
-        use std::os::unix::fs::OpenOptionsExt;
-        let mut f = std::fs::OpenOptions::new()
-            .write(true)
-            .create(true)
-            .truncate(true)
-            .mode(0o600)
-            .open(path)?;
-        f.write_all(data.as_bytes())
-    }
-    #[cfg(not(unix))]
-    {
-        std::fs::write(path, data)
-    }
-}
-
 /// Replaces `path` in one step: instances share a CA directory, and their clients must never
-/// read half a file.
-fn replace(path: &Path, data: &str) -> std::io::Result<()> {
+/// read half a file. `private` creates the file readable by its owner only.
+fn replace(path: &Path, data: &str, private: bool) -> std::io::Result<()> {
+    use std::io::Write;
     static NEXT: AtomicU64 = AtomicU64::new(0);
     let mut name = path.as_os_str().to_owned();
     name.push(format!(
@@ -81,10 +63,34 @@ fn replace(path: &Path, data: &str) -> std::io::Result<()> {
         NEXT.fetch_add(1, Ordering::Relaxed)
     ));
     let staged = PathBuf::from(name);
-    std::fs::write(&staged, data)?;
-    std::fs::rename(&staged, path).inspect_err(|_| {
-        std::fs::remove_file(&staged).ok();
-    })
+    let mut options = std::fs::OpenOptions::new();
+    options.write(true).create(true).truncate(true);
+    #[cfg(unix)]
+    if private {
+        std::os::unix::fs::OpenOptionsExt::mode(&mut options, 0o600);
+    }
+    #[cfg(not(unix))]
+    let _ = private;
+    options
+        .open(&staged)
+        .and_then(|mut f| f.write_all(data.as_bytes()))
+        .and_then(|()| std::fs::rename(&staged, path))
+        .inspect_err(|_| {
+            std::fs::remove_file(&staged).ok();
+        })
+}
+
+/// Held while the CA is read or created, so that instances starting at once agree on one CA.
+/// `None` where the directory is read-only or its filesystem has no locks.
+fn lock(dir: &Path) -> Option<std::fs::File> {
+    let file = std::fs::OpenOptions::new()
+        .write(true)
+        .create(true)
+        .truncate(false)
+        .open(dir.join("ca.lock"))
+        .ok()?;
+    file.lock().ok()?;
+    Some(file)
 }
 
 impl LocalCa {
@@ -103,6 +109,8 @@ impl LocalCa {
 
     fn from_dir(dir: &Path) -> Result<Self, String> {
         let (cert_path, key_path) = (dir.join("ca.pem"), dir.join("ca.key"));
+        std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
+        let _lock = lock(dir);
         if key_path.exists() && cert_path.exists() {
             let key_pem = std::fs::read_to_string(&key_path).map_err(|e| e.to_string())?;
             let key = KeyPair::from_pem(&key_pem).map_err(|e| e.to_string())?;
@@ -116,11 +124,10 @@ impl LocalCa {
                 dir: Some(dir.to_path_buf()),
             });
         }
-        std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
         let key = KeyPair::generate().map_err(|e| e.to_string())?;
-        write_private(&key_path, &key.serialize_pem()).map_err(|e| e.to_string())?;
+        replace(&key_path, &key.serialize_pem(), true).map_err(|e| e.to_string())?;
         let ca = Self::build(key, Some(dir.to_path_buf()))?;
-        std::fs::write(&cert_path, &ca.cert_pem).map_err(|e| e.to_string())?;
+        replace(&cert_path, &ca.cert_pem, false).map_err(|e| e.to_string())?;
         Ok(ca)
     }
 
@@ -175,8 +182,8 @@ impl LocalCa {
         }
         out.push_str(&self.cert_pem);
         let path = dir.join("bundle.pem");
-        replace(&path, &out)?;
-        replace(&dir.join("ca.pem"), &self.cert_pem)?;
+        replace(&path, &out, false)?;
+        replace(&dir.join("ca.pem"), &self.cert_pem, false)?;
         Ok(path)
     }
 }
@@ -287,6 +294,36 @@ mod tests {
             }
         });
         std::fs::remove_dir_all(&dir).ok();
+    }
+
+    #[test]
+    fn instances_starting_at_once_share_one_ca() {
+        for round in 0..20 {
+            let dir =
+                std::env::temp_dir().join(format!("mcle-race-{}-{round}", std::process::id()));
+            let barrier = std::sync::Barrier::new(8);
+            let certs: Vec<String> = std::thread::scope(|s| {
+                let starts: Vec<_> = (0..8)
+                    .map(|_| {
+                        s.spawn(|| {
+                            barrier.wait();
+                            LocalCa::load_or_create(Some(&dir)).unwrap().cert_pem
+                        })
+                    })
+                    .collect();
+                starts.into_iter().map(|t| t.join().unwrap()).collect()
+            });
+            assert!(certs.iter().all(|c| c == &certs[0]), "round {round}");
+            let key = std::fs::read_to_string(dir.join("ca.key")).unwrap();
+            let pair = KeyPair::from_pem(&key).unwrap();
+            let public = rcgen::PublicKeyData::der_bytes(&pair);
+            let der = CertificateDer::from_pem_slice(certs[0].as_bytes()).unwrap();
+            assert!(
+                der.windows(public.len()).any(|w| w == public),
+                "round {round}"
+            );
+            std::fs::remove_dir_all(dir).ok();
+        }
     }
 
     #[test]

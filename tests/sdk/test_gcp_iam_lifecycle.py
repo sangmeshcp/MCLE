@@ -364,3 +364,23 @@ def test_workload_identity_pools_govern_token_exchange(url, tmp_path):
     assert status(pools.delete(name=pool)) == (400, "FAILED_PRECONDITION")
     pools.undelete(name=pool, body={}).execute()
     assert pools.get(name=pool).execute()["state"] == "ACTIVE"
+
+
+def test_public_key_data_of_a_generated_key(url):
+    sas = client(url).projects().serviceAccounts()
+    sa = sas.create(name="projects/p-keys", body={"accountId": "generated-keys"}).execute()
+    made = sas.keys().create(name=sa["name"], body={}).execute()
+    private = serialization.load_pem_private_key(
+        json.loads(base64.b64decode(made["privateKeyData"]))["private_key"].encode(), None)
+    numbers = private.public_key().public_numbers()
+
+    keys = sas.keys()
+    for kwargs in [{}, {"publicKeyType": "TYPE_NONE"}]:
+        assert "publicKeyData" not in keys.get(name=made["name"], **kwargs).execute()
+    pem = base64.b64decode(keys.get(name=made["name"], publicKeyType="TYPE_X509_PEM_FILE").execute()["publicKeyData"])
+    cert = x509.load_pem_x509_certificate(pem)
+    assert cert.public_key().public_numbers() == numbers
+    cert.verify_directly_issued_by(cert)
+    raw = base64.b64decode(keys.get(name=made["name"], publicKeyType="TYPE_RAW_PUBLIC_KEY").execute()["publicKeyData"])
+    assert serialization.load_pem_public_key(raw).public_numbers() == numbers
+    assert all("publicKeyData" not in k for k in keys.list(name=sa["name"]).execute()["keys"])

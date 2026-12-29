@@ -1,10 +1,13 @@
 #![forbid(unsafe_code)]
 
+mod acl;
 mod convert;
 mod events;
+mod extras;
 #[path = "../gen/mod.rs"]
 pub mod gen;
 mod grpc;
+mod guard;
 mod objects;
 
 use mcle_cloud_gcp::{iam, ts};
@@ -30,11 +33,29 @@ pub struct Storage {
 
 pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
     let _ = adapter;
-    Arc::new(Storage {
+    let facade = Arc::new(Storage {
         engine: CrudEngine::new(host),
         host: host.clone(),
         objects: objects::Objects::new(host),
-    })
+    });
+    // The bus belongs to the host the facade holds, so the facade is held weakly.
+    let handler = Arc::downgrade(&facade);
+    mcle_engine_pubsub::relay::on(
+        host,
+        "storage",
+        "gcp:storage:AppendLog",
+        move |ctx, input| {
+            let Some(storage) = handler.upgrade() else {
+                return Ok(());
+            };
+            let text = |k: &str| input[k].as_str().unwrap_or_default();
+            let bucket = storage.object_bucket(ctx, text("bucket"))?;
+            storage
+                .objects
+                .append_line(ctx, bucket, text("object"), text("line"))
+        },
+    );
+    facade
 }
 
 fn error(kind: ErrorKind, msg: impl Into<String>) -> CloudError {
@@ -79,7 +100,7 @@ impl Storage {
             "kind": "storage#bucket",
             "id": name,
             "selfLink": format!("{BASE}/b/{name}"),
-            "projectNumber": mcle_cloud_gcp::project_number(project),
+            "projectNumber": iam::register_project(&self.host, &ctx.sandbox, project),
             "metageneration": "1",
             "location": location,
             "locationType": location_type,
@@ -99,6 +120,22 @@ impl Storage {
             b.entry(k.clone()).or_insert(v.clone());
         }
         b.insert("etag".into(), json!(self.host.ids.hex(8)));
+        b.insert(
+            "generation".into(),
+            json!((self.host.clock.now().unix_timestamp_nanos() / 1000).to_string()),
+        );
+        if crate::flag(input, "enableObjectRetention") {
+            b.insert("objectRetention".into(), json!({"mode": "Enabled"}));
+        }
+        let number = b["projectNumber"].as_str().unwrap_or_default().to_string();
+        let enabled = b["iamConfiguration"]["uniformBucketLevelAccess"]["enabled"] == json!(true);
+        if let Some(default) = requested_default_acl(&input.body, input, enabled, &number)? {
+            b.insert("defaultObjectAcl".into(), json!(default));
+        }
+        if let Some(policy) = b.get_mut("retentionPolicy").filter(|p| p.is_object()) {
+            policy["effectiveTime"] = json!(now);
+            policy["isLocked"] = json!(false);
+        }
         let t = CrudTarget {
             id: name.clone(),
             name,
@@ -131,8 +168,30 @@ impl Storage {
     ) -> Result<Value, CloudError> {
         let rec = self.bucket(ctx, name)?;
         check_metageneration(input, &rec.body)?;
+        let locked = &rec.body["retentionPolicy"];
+        if locked["isLocked"] == json!(true) {
+            let new = input.body.get("retentionPolicy");
+            let shorter = new.is_some_and(|p| {
+                seconds_of(&p["retentionPeriod"]) < seconds_of(&locked["retentionPeriod"])
+            });
+            if shorter || (replace && new.is_none()) {
+                return Err(error(
+                    ErrorKind::AccessDenied,
+                    "A locked retention policy cannot be reduced or removed.",
+                ));
+            }
+        }
         let mut body = rec.body.clone();
-        let src = input.body.as_object().cloned().unwrap_or_default();
+        let mut src = input.body.as_object().cloned().unwrap_or_default();
+        let becomes_uniform = src
+            .get("iamConfiguration")
+            .is_some_and(|c| c["uniformBucketLevelAccess"]["enabled"] == json!(true))
+            || uniform(&rec.body);
+        if let Some(default) =
+            requested_default_acl(&input.body, input, becomes_uniform, &number_of(&rec.body))?
+        {
+            src.insert("defaultObjectAcl".into(), json!(default));
+        }
         if let Some(dst) = body.as_object_mut() {
             if replace {
                 for k in [
@@ -160,6 +219,13 @@ impl Storage {
                             labels[lk] = lv.clone();
                         }
                     }
+                } else if k == "retentionPolicy" {
+                    let mut policy = v;
+                    policy["effectiveTime"] = json!(self.now());
+                    policy["isLocked"] = dst
+                        .get("retentionPolicy")
+                        .map_or(json!(false), |p| p["isLocked"].clone());
+                    dst.insert(k, policy);
                 } else if !matches!(k.as_str(), "name" | "id" | "kind" | "projectNumber") {
                     dst.insert(k, v);
                 }
@@ -173,6 +239,98 @@ impl Storage {
             dst.insert("etag".into(), json!(self.host.ids.hex(8)));
         }
         Ok(self.engine.replace(&ctx.sandbox, rec, body)?.body)
+    }
+
+    /// A bucket as a response shows it: ACLs only in a full projection.
+    fn bucket_view(mut b: Value, full: bool) -> Value {
+        let show = full && !uniform(&b);
+        let default: Vec<Value> = default_object_acl(&b)
+            .iter()
+            .map(|e| acl::resource(e, &Default::default()))
+            .collect();
+        if let Some(o) = b.as_object_mut() {
+            o.remove("defaultObjectAcl");
+            if show {
+                o.insert("defaultObjectAcl".into(), json!(default));
+            } else {
+                o.remove("acl");
+            }
+        }
+        b
+    }
+
+    /// `defaultObjectAccessControls.*`.
+    fn default_access_controls(
+        &self,
+        ctx: &RequestContext,
+        op: &str,
+        bucket: &str,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let rec = self.bucket(ctx, bucket)?;
+        let verb = op.rsplit('.').next().unwrap_or_default();
+        acl::refuse_uniform(
+            uniform(&rec.body),
+            match verb {
+                "get" | "list" => "get",
+                "insert" => "insert",
+                "delete" => "delete",
+                _ => "update",
+            },
+        )?;
+        let mut list = default_object_acl(&rec.body);
+        let entity = input.param("entity").map(acl::entity).transpose()?;
+        let at = |list: &[Value]| {
+            list.iter()
+                .position(|e| e["entity"].as_str() == entity.as_deref())
+        };
+        let view = |e: &Value| acl::resource(e, &Default::default());
+        let changed = match verb {
+            "list" => {
+                check_metageneration(input, &rec.body)?;
+                let items: Vec<Value> = list.iter().map(view).collect();
+                return Ok(OpOutput::json(
+                    json!({"kind": "storage#objectAccessControls", "items": items}),
+                ));
+            }
+            "get" => {
+                let i = at(&list).ok_or_else(acl::not_found)?;
+                return Ok(OpOutput::json(view(&list[i])));
+            }
+            "insert" => {
+                let new = acl::entry(&input.body)?;
+                acl::put(&mut list, new.clone());
+                Some(new)
+            }
+            "patch" | "update" => {
+                let i = at(&list).ok_or_else(acl::not_found)?;
+                let mut new = list[i].clone();
+                if let Some(role) = input.body.get("role").filter(|r| !r.is_null()) {
+                    new["role"] = role.clone();
+                }
+                let new = acl::entry(&new)?;
+                list[i] = new.clone();
+                Some(new)
+            }
+            _ => {
+                list.remove(at(&list).ok_or_else(acl::not_found)?);
+                None
+            }
+        };
+        let mut body = rec.body.clone();
+        let generation = body["metageneration"]
+            .as_str()
+            .and_then(|g| g.parse::<u64>().ok())
+            .unwrap_or(1);
+        body["defaultObjectAcl"] = json!(list);
+        body["metageneration"] = json!((generation + 1).to_string());
+        body["updated"] = json!(self.now());
+        body["etag"] = json!(self.host.ids.hex(8));
+        self.engine.replace(&ctx.sandbox, rec, body)?;
+        Ok(match changed {
+            Some(e) => OpOutput::json(view(&e)),
+            None => OpOutput::empty(204),
+        })
     }
 
     fn object_bucket(
@@ -196,6 +354,14 @@ impl Storage {
                 .and_then(Value::as_array)
                 .cloned()
                 .unwrap_or_default(),
+            soft_delete_seconds: seconds_of(&b["softDeletePolicy"]["retentionDurationSeconds"])
+                .unwrap_or(0),
+            retention_seconds: seconds_of(&b["retentionPolicy"]["retentionPeriod"]),
+            default_event_based_hold: b["defaultEventBasedHold"] == json!(true),
+            object_retention: b.pointer("/objectRetention/mode") == Some(&json!("Enabled")),
+            uniform: uniform(&b),
+            project_number: number_of(&b),
+            default_object_acl: default_object_acl(&b),
         })
     }
 
@@ -299,23 +465,39 @@ impl Storage {
                 self.bucket(ctx, &bucket)?;
                 json!({"kind": "storage#anywhereCaches"})
             }
-            "buckets.insert" => self.insert_bucket(ctx, input)?,
+            "buckets.insert" => {
+                let b = self.insert_bucket(ctx, input)?;
+                let full = acl::full_projection(input, "defaultObjectAcl")
+                    || acl::full_projection(input, "acl");
+                Self::bucket_view(b, full)
+            }
+            "buckets.get" if crate::flag(input, "softDeleted") => {
+                let generation = input.query("generation").unwrap_or_default();
+                self.soft_bucket(ctx, &bucket, generation)?.body
+            }
             "buckets.get" => {
                 let rec = self.bucket(ctx, &bucket)?;
                 check_metageneration(input, &rec.body)?;
-                rec.body
+                Self::bucket_view(rec.body, input.query("projection") == Some("full"))
             }
-            "buckets.patch" => self.update_bucket(ctx, &bucket, input, false)?,
-            "buckets.update" => self.update_bucket(ctx, &bucket, input, true)?,
+            "buckets.patch" | "buckets.update" => {
+                let b = self.update_bucket(ctx, &bucket, input, op == "buckets.update")?;
+                let full = acl::full_projection(input, "defaultObjectAcl")
+                    || acl::full_projection(input, "acl");
+                Self::bucket_view(b, full)
+            }
             "buckets.list" => {
                 let project = input.query("project").unwrap_or_default();
                 let prefix = format!("projects/{project}/buckets/");
                 let name_prefix = input.query("prefix").unwrap_or_default();
+                let soft = crate::flag(input, "softDeleted");
+                let now = self.now();
                 let mut items: Vec<Value> = self
                     .engine
-                    .list(sb, BUCKET, &prefix)
+                    .list(sb, if soft { extras::SOFT_BUCKET } else { BUCKET }, &prefix)
                     .into_iter()
                     .map(|r| r.body)
+                    .filter(|b| !soft || b["hardDeleteTime"].as_str() > Some(now.as_str()))
                     .filter(|b| {
                         b["name"]
                             .as_str()
@@ -335,7 +517,12 @@ impl Storage {
                 });
                 let end = start.saturating_add(size).min(items.len());
                 let more = end < items.len();
-                let mut out = json!({"kind": "storage#buckets", "items": &items[start..end]});
+                let full = input.query("projection") == Some("full");
+                let shown: Vec<Value> = items[start..end]
+                    .iter()
+                    .map(|b| Self::bucket_view(b.clone(), full))
+                    .collect();
+                let mut out = json!({"kind": "storage#buckets", "items": shown});
                 if more {
                     out["nextPageToken"] = items[end - 1]["name"].clone();
                 }
@@ -352,6 +539,21 @@ impl Storage {
                     ));
                 }
                 self.engine.delete(sb, BUCKET, &rec.id);
+                if ob.soft_delete_seconds > 0 {
+                    let now = self.host.clock.now();
+                    let until = now.saturating_add(time::Duration::seconds(ob.soft_delete_seconds));
+                    let mut body = rec.body.clone();
+                    body["softDeleteTime"] = json!(ts(now));
+                    body["hardDeleteTime"] = json!(ts(until));
+                    let target = CrudTarget {
+                        id: format!("{bucket}/{}", body["generation"].as_str().unwrap_or("1")),
+                        name: bucket.clone(),
+                        parent: rec.parent.clone(),
+                    };
+                    self.engine.create(sb, extras::SOFT_BUCKET, &target, body)?;
+                } else {
+                    self.objects.purge_soft(ctx, &ob);
+                }
                 iam::remove_names(&self.host, sb, &format!("projects/_/buckets/{bucket}"));
                 self.objects.purge(ctx, &ob);
                 for n in self.engine.list(sb, NOTIFICATION, &format!("{bucket}/")) {
@@ -406,7 +608,14 @@ impl Storage {
             | "objects.delete"
             | "objects.list" => {
                 let b = self.object_bucket(ctx, &bucket)?;
-                return self.objects.serve(ctx, op, &b, input);
+                let out = self.objects.serve(ctx, op, &b, input)?;
+                if self.hierarchical(ctx, &bucket)? && op.starts_with("objects.insert") {
+                    if let mcle_sdk::Body::Json(object) = &out.body {
+                        let name = object["name"].as_str().unwrap_or_default();
+                        self.create_parents(ctx, &bucket, name)?;
+                    }
+                }
+                return Ok(out);
             }
             "objects.copy" | "objects.rewrite" => {
                 let src =
@@ -414,6 +623,13 @@ impl Storage {
                 let dst =
                     self.object_bucket(ctx, input.param("destinationBucket").unwrap_or_default())?;
                 return self.objects.copy(ctx, op, &src, &dst, input);
+            }
+            o if o.starts_with("objectAccessControls.") => {
+                let b = self.object_bucket(ctx, &bucket)?;
+                return self.objects.access_controls(ctx, op, &b, input);
+            }
+            o if o.starts_with("defaultObjectAccessControls.") => {
+                return self.default_access_controls(ctx, op, &bucket, input);
             }
             "objects.compose" => {
                 let b =
@@ -442,9 +658,47 @@ impl Storage {
                 self.engine.delete(sb, NOTIFICATION, &rec.id);
                 return Ok(OpOutput::empty(204));
             }
-            _ => return Err(CloudError::not_implemented("storage", op)),
+            _ => return self.extra(ctx, op, input),
         }))
     }
+}
+
+fn uniform(bucket: &Value) -> bool {
+    bucket.pointer("/iamConfiguration/uniformBucketLevelAccess/enabled") == Some(&json!(true))
+}
+
+fn number_of(bucket: &Value) -> String {
+    bucket["projectNumber"]
+        .as_str()
+        .unwrap_or_default()
+        .to_string()
+}
+
+fn default_object_acl(bucket: &Value) -> Vec<Value> {
+    bucket["defaultObjectAcl"]
+        .as_array()
+        .cloned()
+        .unwrap_or_else(|| acl::project_private(&number_of(bucket)))
+}
+
+/// The default object ACL a bucket write asks for, if it asks.
+fn requested_default_acl(
+    body: &Value,
+    input: &OpInput,
+    uniform: bool,
+    number: &str,
+) -> Result<Option<Vec<Value>>, CloudError> {
+    let explicit = body.get("defaultObjectAcl").filter(|a| !a.is_null());
+    let new = match (input.query("predefinedDefaultObjectAcl"), explicit) {
+        (Some(name), _) => acl::predefined(name, number)?,
+        (None, Some(a)) => acl::list(a)?,
+        (None, None) => return Ok(None),
+    };
+    // Turning uniform access on may send back an empty ACL.
+    if !new.is_empty() {
+        acl::refuse_uniform(uniform, "insert")?;
+    }
+    Ok(Some(new))
 }
 
 fn valid_bucket_name(name: &str) -> bool {
@@ -459,6 +713,18 @@ fn valid_bucket_name(name: &str) -> bool {
         && name.chars().all(ok_char)
         && name.starts_with(|c: char| c.is_ascii_lowercase() || c.is_ascii_digit())
         && name.ends_with(|c: char| c.is_ascii_lowercase() || c.is_ascii_digit())
+}
+
+/// A boolean query parameter; the Python client writes `True`.
+pub(crate) fn flag(input: &OpInput, name: &str) -> bool {
+    input
+        .query(name)
+        .is_some_and(|v| v.eq_ignore_ascii_case("true"))
+}
+
+/// An int64 field, which the API writes as a string.
+fn seconds_of(v: &Value) -> Option<i64> {
+    v.as_i64().or_else(|| v.as_str()?.parse().ok())
 }
 
 fn precondition_failed() -> CloudError {

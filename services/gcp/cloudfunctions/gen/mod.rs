@@ -21,39 +21,43 @@ pub mod op {
     pub const INVOKE_DELETE_ROOT: OpId = OpId(1);
     pub const INVOKE_GET: OpId = OpId(2);
     pub const INVOKE_GET_ROOT: OpId = OpId(3);
-    pub const INVOKE_PATCH: OpId = OpId(4);
-    pub const INVOKE_PATCH_ROOT: OpId = OpId(5);
-    pub const INVOKE_POST: OpId = OpId(6);
-    pub const INVOKE_POST_ROOT: OpId = OpId(7);
-    pub const INVOKE_PUT: OpId = OpId(8);
-    pub const INVOKE_PUT_ROOT: OpId = OpId(9);
-    pub const PROJECTS_LOCATIONS_FUNCTIONS_ABORT_FUNCTION_UPGRADE: OpId = OpId(10);
-    pub const PROJECTS_LOCATIONS_FUNCTIONS_COMMIT_FUNCTION_UPGRADE: OpId = OpId(11);
-    pub const PROJECTS_LOCATIONS_FUNCTIONS_COMMIT_FUNCTION_UPGRADE_AS_GEN2: OpId = OpId(12);
-    pub const PROJECTS_LOCATIONS_FUNCTIONS_CREATE: OpId = OpId(13);
-    pub const PROJECTS_LOCATIONS_FUNCTIONS_DELETE: OpId = OpId(14);
-    pub const PROJECTS_LOCATIONS_FUNCTIONS_DETACH_FUNCTION: OpId = OpId(15);
-    pub const PROJECTS_LOCATIONS_FUNCTIONS_GENERATE_DOWNLOAD_URL: OpId = OpId(16);
-    pub const PROJECTS_LOCATIONS_FUNCTIONS_GENERATE_UPLOAD_URL: OpId = OpId(17);
-    pub const PROJECTS_LOCATIONS_FUNCTIONS_GET: OpId = OpId(18);
-    pub const PROJECTS_LOCATIONS_FUNCTIONS_GET_IAM_POLICY: OpId = OpId(19);
-    pub const PROJECTS_LOCATIONS_FUNCTIONS_LIST: OpId = OpId(20);
-    pub const PROJECTS_LOCATIONS_FUNCTIONS_PATCH: OpId = OpId(21);
-    pub const PROJECTS_LOCATIONS_FUNCTIONS_REDIRECT_FUNCTION_UPGRADE_TRAFFIC: OpId = OpId(22);
-    pub const PROJECTS_LOCATIONS_FUNCTIONS_ROLLBACK_FUNCTION_UPGRADE_TRAFFIC: OpId = OpId(23);
-    pub const PROJECTS_LOCATIONS_FUNCTIONS_SET_IAM_POLICY: OpId = OpId(24);
-    pub const PROJECTS_LOCATIONS_FUNCTIONS_SETUP_FUNCTION_UPGRADE_CONFIG: OpId = OpId(25);
-    pub const PROJECTS_LOCATIONS_FUNCTIONS_TEST_IAM_PERMISSIONS: OpId = OpId(26);
-    pub const PROJECTS_LOCATIONS_FUNCTIONS_UPLOAD_SOURCE: OpId = OpId(27);
-    pub const PROJECTS_LOCATIONS_LIST: OpId = OpId(28);
-    pub const PROJECTS_LOCATIONS_OPERATIONS_GET: OpId = OpId(29);
-    pub const PROJECTS_LOCATIONS_OPERATIONS_LIST: OpId = OpId(30);
-    pub const PROJECTS_LOCATIONS_RUNTIMES_LIST: OpId = OpId(31);
+    pub const INVOKE_HEAD: OpId = OpId(4);
+    pub const INVOKE_HEAD_ROOT: OpId = OpId(5);
+    pub const INVOKE_OPTIONS: OpId = OpId(6);
+    pub const INVOKE_OPTIONS_ROOT: OpId = OpId(7);
+    pub const INVOKE_PATCH: OpId = OpId(8);
+    pub const INVOKE_PATCH_ROOT: OpId = OpId(9);
+    pub const INVOKE_POST: OpId = OpId(10);
+    pub const INVOKE_POST_ROOT: OpId = OpId(11);
+    pub const INVOKE_PUT: OpId = OpId(12);
+    pub const INVOKE_PUT_ROOT: OpId = OpId(13);
+    pub const PROJECTS_LOCATIONS_FUNCTIONS_ABORT_FUNCTION_UPGRADE: OpId = OpId(14);
+    pub const PROJECTS_LOCATIONS_FUNCTIONS_COMMIT_FUNCTION_UPGRADE: OpId = OpId(15);
+    pub const PROJECTS_LOCATIONS_FUNCTIONS_COMMIT_FUNCTION_UPGRADE_AS_GEN2: OpId = OpId(16);
+    pub const PROJECTS_LOCATIONS_FUNCTIONS_CREATE: OpId = OpId(17);
+    pub const PROJECTS_LOCATIONS_FUNCTIONS_DELETE: OpId = OpId(18);
+    pub const PROJECTS_LOCATIONS_FUNCTIONS_DETACH_FUNCTION: OpId = OpId(19);
+    pub const PROJECTS_LOCATIONS_FUNCTIONS_GENERATE_DOWNLOAD_URL: OpId = OpId(20);
+    pub const PROJECTS_LOCATIONS_FUNCTIONS_GENERATE_UPLOAD_URL: OpId = OpId(21);
+    pub const PROJECTS_LOCATIONS_FUNCTIONS_GET: OpId = OpId(22);
+    pub const PROJECTS_LOCATIONS_FUNCTIONS_GET_IAM_POLICY: OpId = OpId(23);
+    pub const PROJECTS_LOCATIONS_FUNCTIONS_LIST: OpId = OpId(24);
+    pub const PROJECTS_LOCATIONS_FUNCTIONS_PATCH: OpId = OpId(25);
+    pub const PROJECTS_LOCATIONS_FUNCTIONS_REDIRECT_FUNCTION_UPGRADE_TRAFFIC: OpId = OpId(26);
+    pub const PROJECTS_LOCATIONS_FUNCTIONS_ROLLBACK_FUNCTION_UPGRADE_TRAFFIC: OpId = OpId(27);
+    pub const PROJECTS_LOCATIONS_FUNCTIONS_SET_IAM_POLICY: OpId = OpId(28);
+    pub const PROJECTS_LOCATIONS_FUNCTIONS_SETUP_FUNCTION_UPGRADE_CONFIG: OpId = OpId(29);
+    pub const PROJECTS_LOCATIONS_FUNCTIONS_TEST_IAM_PERMISSIONS: OpId = OpId(30);
+    pub const PROJECTS_LOCATIONS_FUNCTIONS_UPLOAD_SOURCE: OpId = OpId(31);
+    pub const PROJECTS_LOCATIONS_LIST: OpId = OpId(32);
+    pub const PROJECTS_LOCATIONS_OPERATIONS_GET: OpId = OpId(33);
+    pub const PROJECTS_LOCATIONS_OPERATIONS_LIST: OpId = OpId(34);
+    pub const PROJECTS_LOCATIONS_RUNTIMES_LIST: OpId = OpId(35);
 }
 
 const NAME_0: &str = "projects/{projectsId}/locations/{locationsId}/functions/{functionsId}";
 const NAME_1: &str = "projects/{projectsId}/locations/{locationsId}/operations/{operationsId}";
-pub static OPS: [OpMeta; 32] = [
+pub static OPS: [OpMeta; 36] = [
     OpMeta {
         name: "invoke.delete",
         iam_action: IamAction("run.routes.invoke"),
@@ -98,6 +102,54 @@ pub static OPS: [OpMeta; 32] = [
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
+        plane: Plane::Data,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "invoke.head",
+        iam_action: IamAction("run.routes.invoke"),
+        resource: ResourceExtractor::Template("hosts/{host}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Data,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "invoke.headRoot",
+        iam_action: IamAction("run.routes.invoke"),
+        resource: ResourceExtractor::Template("hosts/{host}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Data,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "invoke.options",
+        iam_action: IamAction("run.routes.invoke"),
+        resource: ResourceExtractor::Template("hosts/{host}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Data,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "invoke.optionsRoot",
+        iam_action: IamAction("run.routes.invoke"),
+        resource: ResourceExtractor::Template("hosts/{host}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
         permissions: &[],
@@ -460,34 +512,38 @@ pub static ROUTES: RouteTable = RouteTable { case_insensitive: false, routes: &[
     Route { op: OpId(1), matcher: RouteMatch::Rest { method: "DELETE", path: "/", query: &["mcle.functionHost"] } },
     Route { op: OpId(2), matcher: RouteMatch::Rest { method: "GET", path: "/{path+}", query: &["mcle.functionHost"] } },
     Route { op: OpId(3), matcher: RouteMatch::Rest { method: "GET", path: "/", query: &["mcle.functionHost"] } },
-    Route { op: OpId(4), matcher: RouteMatch::Rest { method: "PATCH", path: "/{path+}", query: &["mcle.functionHost"] } },
-    Route { op: OpId(5), matcher: RouteMatch::Rest { method: "PATCH", path: "/", query: &["mcle.functionHost"] } },
-    Route { op: OpId(6), matcher: RouteMatch::Rest { method: "POST", path: "/{path+}", query: &["mcle.functionHost"] } },
-    Route { op: OpId(7), matcher: RouteMatch::Rest { method: "POST", path: "/", query: &["mcle.functionHost"] } },
-    Route { op: OpId(8), matcher: RouteMatch::Rest { method: "PUT", path: "/{path+}", query: &["mcle.functionHost"] } },
-    Route { op: OpId(9), matcher: RouteMatch::Rest { method: "PUT", path: "/", query: &["mcle.functionHost"] } },
-    Route { op: OpId(10), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/functions/{functionsId}:abortFunctionUpgrade", query: &[] } },
-    Route { op: OpId(11), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/functions/{functionsId}:commitFunctionUpgrade", query: &[] } },
-    Route { op: OpId(12), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/functions/{functionsId}:commitFunctionUpgradeAsGen2", query: &[] } },
-    Route { op: OpId(13), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/functions", query: &[] } },
-    Route { op: OpId(14), matcher: RouteMatch::Rest { method: "DELETE", path: "/v2/projects/{projectsId}/locations/{locationsId}/functions/{functionsId}", query: &[] } },
-    Route { op: OpId(15), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/functions/{functionsId}:detachFunction", query: &[] } },
-    Route { op: OpId(16), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/functions/{functionsId}:generateDownloadUrl", query: &[] } },
-    Route { op: OpId(17), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/functions:generateUploadUrl", query: &[] } },
-    Route { op: OpId(18), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/functions/{functionsId}", query: &[] } },
-    Route { op: OpId(19), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/functions/{functionsId}:getIamPolicy", query: &[] } },
-    Route { op: OpId(20), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/functions", query: &[] } },
-    Route { op: OpId(21), matcher: RouteMatch::Rest { method: "PATCH", path: "/v2/projects/{projectsId}/locations/{locationsId}/functions/{functionsId}", query: &[] } },
-    Route { op: OpId(22), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/functions/{functionsId}:redirectFunctionUpgradeTraffic", query: &[] } },
-    Route { op: OpId(23), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/functions/{functionsId}:rollbackFunctionUpgradeTraffic", query: &[] } },
-    Route { op: OpId(24), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/functions/{functionsId}:setIamPolicy", query: &[] } },
-    Route { op: OpId(25), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/functions/{functionsId}:setupFunctionUpgradeConfig", query: &[] } },
-    Route { op: OpId(26), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/functions/{functionsId}:testIamPermissions", query: &[] } },
-    Route { op: OpId(27), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/projects/{projectsId}/locations/{locationsId}/functions:uploadSource", query: &[] } },
-    Route { op: OpId(28), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations", query: &[] } },
-    Route { op: OpId(29), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/operations/{operationsId}", query: &[] } },
-    Route { op: OpId(30), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/operations", query: &[] } },
-    Route { op: OpId(31), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/runtimes", query: &[] } },
+    Route { op: OpId(4), matcher: RouteMatch::Rest { method: "HEAD", path: "/{path+}", query: &["mcle.functionHost"] } },
+    Route { op: OpId(5), matcher: RouteMatch::Rest { method: "HEAD", path: "/", query: &["mcle.functionHost"] } },
+    Route { op: OpId(6), matcher: RouteMatch::Rest { method: "OPTIONS", path: "/{path+}", query: &["mcle.functionHost"] } },
+    Route { op: OpId(7), matcher: RouteMatch::Rest { method: "OPTIONS", path: "/", query: &["mcle.functionHost"] } },
+    Route { op: OpId(8), matcher: RouteMatch::Rest { method: "PATCH", path: "/{path+}", query: &["mcle.functionHost"] } },
+    Route { op: OpId(9), matcher: RouteMatch::Rest { method: "PATCH", path: "/", query: &["mcle.functionHost"] } },
+    Route { op: OpId(10), matcher: RouteMatch::Rest { method: "POST", path: "/{path+}", query: &["mcle.functionHost"] } },
+    Route { op: OpId(11), matcher: RouteMatch::Rest { method: "POST", path: "/", query: &["mcle.functionHost"] } },
+    Route { op: OpId(12), matcher: RouteMatch::Rest { method: "PUT", path: "/{path+}", query: &["mcle.functionHost"] } },
+    Route { op: OpId(13), matcher: RouteMatch::Rest { method: "PUT", path: "/", query: &["mcle.functionHost"] } },
+    Route { op: OpId(14), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/functions/{functionsId}:abortFunctionUpgrade", query: &[] } },
+    Route { op: OpId(15), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/functions/{functionsId}:commitFunctionUpgrade", query: &[] } },
+    Route { op: OpId(16), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/functions/{functionsId}:commitFunctionUpgradeAsGen2", query: &[] } },
+    Route { op: OpId(17), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/functions", query: &[] } },
+    Route { op: OpId(18), matcher: RouteMatch::Rest { method: "DELETE", path: "/v2/projects/{projectsId}/locations/{locationsId}/functions/{functionsId}", query: &[] } },
+    Route { op: OpId(19), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/functions/{functionsId}:detachFunction", query: &[] } },
+    Route { op: OpId(20), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/functions/{functionsId}:generateDownloadUrl", query: &[] } },
+    Route { op: OpId(21), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/functions:generateUploadUrl", query: &[] } },
+    Route { op: OpId(22), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/functions/{functionsId}", query: &[] } },
+    Route { op: OpId(23), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/functions/{functionsId}:getIamPolicy", query: &[] } },
+    Route { op: OpId(24), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/functions", query: &[] } },
+    Route { op: OpId(25), matcher: RouteMatch::Rest { method: "PATCH", path: "/v2/projects/{projectsId}/locations/{locationsId}/functions/{functionsId}", query: &[] } },
+    Route { op: OpId(26), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/functions/{functionsId}:redirectFunctionUpgradeTraffic", query: &[] } },
+    Route { op: OpId(27), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/functions/{functionsId}:rollbackFunctionUpgradeTraffic", query: &[] } },
+    Route { op: OpId(28), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/functions/{functionsId}:setIamPolicy", query: &[] } },
+    Route { op: OpId(29), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/functions/{functionsId}:setupFunctionUpgradeConfig", query: &[] } },
+    Route { op: OpId(30), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/functions/{functionsId}:testIamPermissions", query: &[] } },
+    Route { op: OpId(31), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/projects/{projectsId}/locations/{locationsId}/functions:uploadSource", query: &[] } },
+    Route { op: OpId(32), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations", query: &[] } },
+    Route { op: OpId(33), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/operations/{operationsId}", query: &[] } },
+    Route { op: OpId(34), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/operations", query: &[] } },
+    Route { op: OpId(35), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/runtimes", query: &[] } },
 ] };
 
 pub static CRUD_RESOURCES: [CrudResource; 1] = [CrudResource {

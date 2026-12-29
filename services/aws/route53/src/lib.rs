@@ -3,6 +3,8 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod extra;
+
 use mcle_cloud_aws::query::xml_output;
 use mcle_cloud_aws::xml;
 use mcle_engine_dns::{DnsEngine, RecordSet};
@@ -270,6 +272,14 @@ impl Route53 {
                 ))
             })
             .collect();
+        let delegation = match req.get("DelegationSetId").and_then(Value::as_str) {
+            Some(d) => Some(self.delegation_of(ctx, d)?),
+            None => None,
+        };
+        let ns: Vec<Value> = match &delegation {
+            Some(d) => items(d.get("NameServers"), "NameServer"),
+            None => ns,
+        };
         let mut zone = json!({
             "HostedZone": {
                 "Id": format!("/hostedzone/{id}"),
@@ -283,6 +293,10 @@ impl Route53 {
             zone["VPCs"] = json!({ "VPC": [v] });
         } else {
             zone["DelegationSet"] = json!({ "NameServers": { "NameServer": ns } });
+        }
+        if let Some(d) = &delegation {
+            zone["DelegationSetId"] = d["Id"].clone();
+            zone["DelegationSet"]["Id"] = d["Id"].clone();
         }
         let soa = format!(
             "{} awsdns-hostmaster.amazon.com. 1 7200 900 1209600 86400",
@@ -465,14 +479,26 @@ impl Route53 {
     ) -> Result<OpOutput, CloudError> {
         let ty = input.param("ResourceType").unwrap_or_default().to_string();
         let id = input.param("ResourceId").unwrap_or_default().to_string();
-        if ty != "hostedzone" {
+        if !matches!(ty.as_str(), "hostedzone" | "healthcheck") {
             return Err(err(
                 ErrorKind::InvalidArgument,
                 "InvalidInput",
                 format!("Tagging resource type `{ty}` is not supported"),
             ));
         }
-        let mut zone = self.zone(ctx, &id)?;
+        let (checks, account) = self.owned(ctx, "aws-route53-healthchecks");
+        let check_key = format!("{account}{id}");
+        let health = ty == "healthcheck";
+        let mut zone = match health {
+            true => checks.get(&ctx.sandbox, &check_key).ok_or_else(|| {
+                err(
+                    ErrorKind::NotFound,
+                    "NoSuchHealthCheck",
+                    format!("No health check found with ID: {id}"),
+                )
+            })?,
+            false => self.zone(ctx, &id)?,
+        };
         let mut tags = zone["Tags"].as_array().cloned().unwrap_or_default();
         if change {
             let req = input
@@ -486,8 +512,12 @@ impl Route53 {
             });
             tags.extend(add);
             zone["Tags"] = json!(tags);
-            self.zones
-                .put(&ctx.sandbox, &Self::zone_key(ctx, &id), &zone)?;
+            match health {
+                true => checks.put(&ctx.sandbox, &check_key, &zone)?,
+                false => self
+                    .zones
+                    .put(&ctx.sandbox, &Self::zone_key(ctx, &id), &zone)?,
+            }
             return Ok(respond(200, "ChangeTagsForResourceResponse", &json!({})));
         }
         Ok(respond(
@@ -547,6 +577,9 @@ impl Route53 {
         id: &str,
         input: &OpInput,
     ) -> Result<OpOutput, CloudError> {
+        if let Some(done) = self.extra(ctx, name, input) {
+            return done;
+        }
         match name {
             "CreateHostedZone" => self.create_zone(ctx, input),
             "GetHostedZone" => {

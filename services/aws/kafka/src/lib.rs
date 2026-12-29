@@ -6,6 +6,8 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod extra;
+
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
     Scope, ServiceFacade, ServiceManifest, Store,
@@ -301,6 +303,9 @@ impl ServiceFacade for Kafka {
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
         let arn = input.param("ClusterArn").unwrap_or_default();
+        if let Some(done) = self.extra(ctx, meta.name, &input) {
+            return done.map(OpOutput::json);
+        }
         let out = match meta.name {
             "CreateCluster" => self.create(ctx, &input.body, false),
             "CreateClusterV2" => self.create(ctx, &input.body, true),

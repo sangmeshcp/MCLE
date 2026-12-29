@@ -4,7 +4,7 @@
     "title": "Object Storage Service API",
     "version": "20160918"
   },
-  "x-mcle-excerpt": "Excerpt of the OCI Object Storage Service API 20160918 (docs.oracle.com/en-us/iaas/api/specs, info.license: Oracle Corporation \u2014 not vendored). Operation ids and paths verified against the published spec on 2026-11-26.",
+  "x-mcle-excerpt": "Excerpt of the OCI Object Storage Service API 20160918 (docs.oracle.com/en-us/iaas/api/specs, info.license: Oracle Corporation — not vendored). Operation ids and paths verified against the published spec on 2026-11-26; retention, replication, copy and work request paths checked against the OCI SDK for Python 2.195.1 on 2026-12-28.",
   "paths": {
     "/n/": {
       "get": {
@@ -28,9 +28,6 @@
       },
       "delete": {
         "operationId": "DeleteBucket"
-      },
-      "head": {
-        "operationId": "HeadBucket"
       }
     },
     "/n/{namespaceName}/b/{bucketName}/o/{objectName+}": {
@@ -50,6 +47,9 @@
     "/n/{namespaceName}/b/{bucketName}/retentionRules": {
       "get": {
         "operationId": "ListRetentionRules"
+      },
+      "post": {
+        "operationId": "CreateRetentionRule"
       }
     },
     "/n/{namespaceName}/b/{bucketName}/o": {
@@ -98,6 +98,156 @@
       },
       "delete": {
         "operationId": "DeleteObjectLifecyclePolicy"
+      }
+    },
+    "/n/{namespaceName}/b/{bucketName}": {
+      "head": {
+        "operationId": "HeadBucket"
+      }
+    },
+    "/n/{namespaceName}/b/{bucketName}/retentionRules/{retentionRuleId}": {
+      "get": {
+        "operationId": "GetRetentionRule"
+      },
+      "put": {
+        "operationId": "UpdateRetentionRule"
+      },
+      "delete": {
+        "operationId": "DeleteRetentionRule"
+      }
+    },
+    "/n/{namespaceName}/b/{bucketName}/replicationPolicies": {
+      "post": {
+        "operationId": "CreateReplicationPolicy"
+      },
+      "get": {
+        "operationId": "ListReplicationPolicies"
+      }
+    },
+    "/n/{namespaceName}/b/{bucketName}/replicationPolicies/{replicationId}": {
+      "get": {
+        "operationId": "GetReplicationPolicy"
+      },
+      "delete": {
+        "operationId": "DeleteReplicationPolicy"
+      }
+    },
+    "/n/{namespaceName}/b/{bucketName}/replicationSources": {
+      "get": {
+        "operationId": "ListReplicationSources"
+      }
+    },
+    "/n/{namespaceName}/b/{bucketName}/actions/makeBucketWritable": {
+      "post": {
+        "operationId": "MakeBucketWritable"
+      }
+    },
+    "/n/{namespaceName}/b/{bucketName}/actions/copyObject": {
+      "post": {
+        "operationId": "CopyObject"
+      }
+    },
+    "/workRequests": {
+      "get": {
+        "operationId": "ListWorkRequests"
+      }
+    },
+    "/workRequests/{workRequestId}": {
+      "get": {
+        "operationId": "GetWorkRequest"
+      }
+    },
+    "/workRequests/{workRequestId}/errors": {
+      "get": {
+        "operationId": "ListWorkRequestErrors"
+      }
+    },
+    "/workRequests/{workRequestId}/logs": {
+      "get": {
+        "operationId": "ListWorkRequestLogs"
+      }
+    },
+    "/n/{namespaceName}/b/{bucketName}/p": {
+      "post": {
+        "operationId": "CreatePreauthenticatedRequest"
+      },
+      "get": {
+        "operationId": "ListPreauthenticatedRequests"
+      }
+    },
+    "/n/{namespaceName}/b/{bucketName}/p/{parId}": {
+      "get": {
+        "operationId": "GetPreauthenticatedRequest"
+      },
+      "delete": {
+        "operationId": "DeletePreauthenticatedRequest"
+      }
+    },
+    "/p/{parToken}/n/{namespaceName}/b/{bucketName}/o/{objectName+}": {
+      "get": {
+        "operationId": "GetObjectViaPar"
+      },
+      "head": {
+        "operationId": "HeadObjectViaPar"
+      },
+      "put": {
+        "operationId": "PutObjectViaPar"
+      }
+    },
+    "/p/{parToken}/n/{namespaceName}/b/{bucketName}/o": {
+      "get": {
+        "operationId": "ListObjectsViaPar"
+      }
+    },
+    "/n/{namespaceName}/b/{bucketName}/actions/updateObjectStorageTier": {
+      "post": {
+        "operationId": "UpdateObjectStorageTier"
+      }
+    },
+    "/n/{namespaceName}/b/{bucketName}/actions/restoreObjects": {
+      "post": {
+        "operationId": "RestoreObjects"
+      }
+    },
+    "/n/{namespaceName}/b/{bucketName}/actions/batchDeleteObjects": {
+      "post": {
+        "operationId": "BatchDeleteObjects",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "objects": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "objectName": {
+                          "type": "string"
+                        },
+                        "ifMatch": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "isSkipDeletedResult": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/n/{namespaceName}": {
+      "get": {
+        "operationId": "GetNamespaceMetadata"
+      },
+      "put": {
+        "operationId": "UpdateNamespaceMetadata"
       }
     }
   }

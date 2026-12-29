@@ -12,7 +12,84 @@ pub struct Request<T> {
 
 #[async_trait::async_trait]
 pub trait Api: Send + Sync {
+    async fn add_endpoint_gateway_ip(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn add_vpn_gateway_connections_local_cidr(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn add_vpn_gateway_connections_peer_cidr(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn check_vpn_gateway_connections_local_cidr(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn check_vpn_gateway_connections_peer_cidr(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_dedicated_host(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_dedicated_host_group(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_endpoint_gateway(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn create_floating_ip(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_flow_log_collector(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_ike_policy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_image(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -27,6 +104,55 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_instance_action(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_instance_group(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_instance_group_manager(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_instance_group_manager_action(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_instance_group_manager_policy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_instance_template(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_instance_volume_attachment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_ipsec_policy(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -48,6 +174,20 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_load_balancer_listener(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_load_balancer_listener_policy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_load_balancer_listener_policy_rule(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -82,6 +222,20 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn create_placement_group(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_public_address_range(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn create_public_gateway(
         &self,
         ctx: &RequestContext,
@@ -97,6 +251,20 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_security_group_rule(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_security_group_target_binding(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_snapshot(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -145,6 +313,41 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn create_vpn_gateway(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_vpn_gateway_connection(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_dedicated_host(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_dedicated_host_group(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_endpoint_gateway(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn delete_floating_ip(
         &self,
         ctx: &RequestContext,
@@ -152,7 +355,98 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn delete_flow_log_collector(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_ike_policy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_image(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn delete_instance(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_instance_group(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_instance_group_load_balancer(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_instance_group_manager(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_instance_group_manager_action(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_instance_group_manager_policy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_instance_group_membership(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_instance_group_memberships(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_instance_template(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_instance_volume_attachment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_ipsec_policy(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -174,6 +468,20 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_load_balancer_listener(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_load_balancer_listener_policy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_load_balancer_listener_policy_rule(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -208,6 +516,20 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn delete_placement_group(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_public_address_range(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn delete_public_gateway(
         &self,
         ctx: &RequestContext,
@@ -223,6 +545,20 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_security_group_rule(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_security_group_target_binding(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_snapshot(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -271,7 +607,70 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn delete_vpn_gateway(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_vpn_gateway_connection(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_dedicated_host(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_dedicated_host_group(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_dedicated_host_profile(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_endpoint_gateway(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_endpoint_gateway_ip(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn get_floating_ip(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_flow_log_collector(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_ike_policy(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -286,6 +685,41 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_instance(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_instance_group(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_instance_group_manager(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_instance_group_manager_action(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_instance_group_manager_policy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_instance_group_membership(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -313,7 +747,21 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn get_instance_template(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn get_instance_volume_attachment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_ipsec_policy(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -335,6 +783,20 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_load_balancer_listener(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_load_balancer_listener_policy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_load_balancer_listener_policy_rule(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -369,6 +831,20 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn get_placement_group(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_public_address_range(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn get_public_gateway(
         &self,
         ctx: &RequestContext,
@@ -391,6 +867,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_security_group_target(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_snapshot(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -460,6 +943,55 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn get_vpn_gateway(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_vpn_gateway_connection(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_dedicated_host_groups(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_dedicated_host_profiles(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_dedicated_hosts(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_endpoint_gateway_ips(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_endpoint_gateways(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn list_floating_ips(
         &self,
         ctx: &RequestContext,
@@ -467,7 +999,63 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn list_flow_log_collectors(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_ike_policies(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_ike_policy_connections(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn list_images(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_instance_group_manager_actions(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_instance_group_manager_policies(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_instance_group_managers(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_instance_group_memberships(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_instance_groups(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -488,6 +1076,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn list_instance_templates(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn list_instance_volume_attachments(
         &self,
         ctx: &RequestContext,
@@ -502,7 +1097,35 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn list_ipsec_policies(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_ipsec_policy_connections(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn list_keys(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_load_balancer_listener_policies(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_load_balancer_listener_policy_rules(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -558,6 +1181,20 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn list_placement_groups(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_public_address_ranges(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn list_public_gateways(
         &self,
         ctx: &RequestContext,
@@ -594,6 +1231,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_security_groups(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_snapshots(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -649,6 +1293,62 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn list_vpn_gateway_connections(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_vpn_gateway_connections_local_cidrs(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_vpn_gateway_connections_peer_cidrs(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_vpn_gateways(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn remove_endpoint_gateway_ip(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn remove_vpn_gateway_connections_local_cidr(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn remove_vpn_gateway_connections_peer_cidr(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn replace_load_balancer_pool_members(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn set_subnet_public_gateway(
         &self,
         ctx: &RequestContext,
@@ -663,6 +1363,27 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn update_dedicated_host(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_dedicated_host_group(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_endpoint_gateway(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn update_floating_ip(
         &self,
         ctx: &RequestContext,
@@ -670,7 +1391,84 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn update_flow_log_collector(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_ike_policy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_image(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn update_instance(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_instance_group(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_instance_group_manager(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_instance_group_manager_action(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_instance_group_manager_policy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_instance_group_membership(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_instance_template(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_instance_volume_attachment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_ipsec_policy(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -692,6 +1490,20 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_load_balancer_listener(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_load_balancer_listener_policy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_load_balancer_listener_policy_rule(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -726,6 +1538,20 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn update_placement_group(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_public_address_range(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn update_public_gateway(
         &self,
         ctx: &RequestContext,
@@ -741,6 +1567,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_security_group_rule(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_snapshot(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -782,6 +1615,20 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn update_vpn_gateway(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_vpn_gateway_connection(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
 }
 
 /// Decodes the JSON body into the op's input type, calls `api`, and encodes the output.
@@ -806,12 +1653,86 @@ pub async fn dispatch<A: Api + ?Sized>(
             .map_err(|e| CloudError::internal(e.to_string()))
     }
     match op {
+        super::op::ADD_ENDPOINT_GATEWAY_IP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.add_endpoint_gateway_ip(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::ADD_VPN_GATEWAY_CONNECTIONS_LOCAL_CIDR => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.add_vpn_gateway_connections_local_cidr(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::ADD_VPN_GATEWAY_CONNECTIONS_PEER_CIDR => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.add_vpn_gateway_connections_peer_cidr(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CHECK_VPN_GATEWAY_CONNECTIONS_LOCAL_CIDR => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.check_vpn_gateway_connections_local_cidr(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CHECK_VPN_GATEWAY_CONNECTIONS_PEER_CIDR => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.check_vpn_gateway_connections_peer_cidr(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_DEDICATED_HOST => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_dedicated_host(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_DEDICATED_HOST_GROUP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_dedicated_host_group(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_ENDPOINT_GATEWAY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_endpoint_gateway(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::CREATE_FLOATING_IP => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.create_floating_ip(ctx, Request { body, raw: input })
                     .await?,
             )
+        }
+        super::op::CREATE_FLOW_LOG_COLLECTOR => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_flow_log_collector(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_IKE_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_ike_policy(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_IMAGE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.create_image(ctx, Request { body, raw: input }).await?)
         }
         super::op::CREATE_INSTANCE => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -824,6 +1745,55 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.create_instance_action(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_INSTANCE_GROUP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_instance_group(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_INSTANCE_GROUP_MANAGER => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_instance_group_manager(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_INSTANCE_GROUP_MANAGER_ACTION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_instance_group_manager_action(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_INSTANCE_GROUP_MANAGER_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_instance_group_manager_policy(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_INSTANCE_TEMPLATE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_instance_template(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_INSTANCE_VOLUME_ATTACHMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_instance_volume_attachment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_IPSEC_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_ipsec_policy(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -842,6 +1812,20 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.create_load_balancer_listener(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_LOAD_BALANCER_LISTENER_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_load_balancer_listener_policy(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_LOAD_BALANCER_LISTENER_POLICY_RULE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_load_balancer_listener_policy_rule(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -873,6 +1857,20 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::CREATE_PLACEMENT_GROUP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_placement_group(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_PUBLIC_ADDRESS_RANGE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_public_address_range(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::CREATE_PUBLIC_GATEWAY => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -891,6 +1889,20 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.create_security_group_rule(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_SECURITY_GROUP_TARGET_BINDING => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_security_group_target_binding(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_SNAPSHOT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_snapshot(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -927,6 +1939,41 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::CREATE_VPN_GATEWAY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_vpn_gateway(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_VPN_GATEWAY_CONNECTION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_vpn_gateway_connection(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_DEDICATED_HOST => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_dedicated_host(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_DEDICATED_HOST_GROUP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_dedicated_host_group(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_ENDPOINT_GATEWAY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_endpoint_gateway(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::DELETE_FLOATING_IP => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -934,10 +1981,98 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::DELETE_FLOW_LOG_COLLECTOR => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_flow_log_collector(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_IKE_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_ike_policy(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_IMAGE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.delete_image(ctx, Request { body, raw: input }).await?)
+        }
         super::op::DELETE_INSTANCE => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.delete_instance(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_INSTANCE_GROUP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_instance_group(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_INSTANCE_GROUP_LOAD_BALANCER => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_instance_group_load_balancer(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_INSTANCE_GROUP_MANAGER => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_instance_group_manager(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_INSTANCE_GROUP_MANAGER_ACTION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_instance_group_manager_action(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_INSTANCE_GROUP_MANAGER_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_instance_group_manager_policy(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_INSTANCE_GROUP_MEMBERSHIP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_instance_group_membership(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_INSTANCE_GROUP_MEMBERSHIPS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_instance_group_memberships(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_INSTANCE_TEMPLATE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_instance_template(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_INSTANCE_VOLUME_ATTACHMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_instance_volume_attachment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_IPSEC_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_ipsec_policy(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -956,6 +2091,20 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.delete_load_balancer_listener(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_LOAD_BALANCER_LISTENER_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_load_balancer_listener_policy(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_LOAD_BALANCER_LISTENER_POLICY_RULE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_load_balancer_listener_policy_rule(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -987,6 +2136,20 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::DELETE_PLACEMENT_GROUP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_placement_group(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_PUBLIC_ADDRESS_RANGE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_public_address_range(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::DELETE_PUBLIC_GATEWAY => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -1005,6 +2168,20 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.delete_security_group_rule(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_SECURITY_GROUP_TARGET_BINDING => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_security_group_target_binding(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_SNAPSHOT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_snapshot(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -1041,10 +2218,73 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::DELETE_VPN_GATEWAY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_vpn_gateway(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_VPN_GATEWAY_CONNECTION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_vpn_gateway_connection(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_DEDICATED_HOST => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_dedicated_host(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_DEDICATED_HOST_GROUP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_dedicated_host_group(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_DEDICATED_HOST_PROFILE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_dedicated_host_profile(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_ENDPOINT_GATEWAY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_endpoint_gateway(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_ENDPOINT_GATEWAY_IP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_endpoint_gateway_ip(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::GET_FLOATING_IP => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.get_floating_ip(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_FLOW_LOG_COLLECTOR => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_flow_log_collector(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_IKE_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_ike_policy(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -1055,6 +2295,41 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::GET_INSTANCE => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.get_instance(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::GET_INSTANCE_GROUP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_instance_group(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_INSTANCE_GROUP_MANAGER => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_instance_group_manager(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_INSTANCE_GROUP_MANAGER_ACTION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_instance_group_manager_action(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_INSTANCE_GROUP_MANAGER_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_instance_group_manager_policy(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_INSTANCE_GROUP_MEMBERSHIP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_instance_group_membership(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::GET_INSTANCE_INITIALIZATION => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -1077,10 +2352,24 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::GET_INSTANCE_TEMPLATE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_instance_template(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::GET_INSTANCE_VOLUME_ATTACHMENT => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.get_instance_volume_attachment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_IPSEC_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_ipsec_policy(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -1099,6 +2388,20 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.get_load_balancer_listener(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_LOAD_BALANCER_LISTENER_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_load_balancer_listener_policy(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_LOAD_BALANCER_LISTENER_POLICY_RULE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_load_balancer_listener_policy_rule(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -1130,6 +2433,20 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::GET_PLACEMENT_GROUP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_placement_group(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_PUBLIC_ADDRESS_RANGE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_public_address_range(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::GET_PUBLIC_GATEWAY => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -1157,6 +2474,10 @@ pub async fn dispatch<A: Api + ?Sized>(
                 api.get_security_group_target(ctx, Request { body, raw: input })
                     .await?,
             )
+        }
+        super::op::GET_SNAPSHOT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.get_snapshot(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_SUBNET => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -1212,6 +2533,55 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::GET_VPN_GATEWAY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_vpn_gateway(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_VPN_GATEWAY_CONNECTION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_vpn_gateway_connection(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_DEDICATED_HOST_GROUPS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_dedicated_host_groups(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_DEDICATED_HOST_PROFILES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_dedicated_host_profiles(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_DEDICATED_HOSTS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_dedicated_hosts(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_ENDPOINT_GATEWAY_IPS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_endpoint_gateway_ips(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_ENDPOINT_GATEWAYS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_endpoint_gateways(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::LIST_FLOATING_IPS => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -1219,9 +2589,65 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::LIST_FLOW_LOG_COLLECTORS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_flow_log_collectors(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_IKE_POLICIES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_ike_policies(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_IKE_POLICY_CONNECTIONS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_ike_policy_connections(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::LIST_IMAGES => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.list_images(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::LIST_INSTANCE_GROUP_MANAGER_ACTIONS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_instance_group_manager_actions(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_INSTANCE_GROUP_MANAGER_POLICIES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_instance_group_manager_policies(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_INSTANCE_GROUP_MANAGERS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_instance_group_managers(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_INSTANCE_GROUP_MEMBERSHIPS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_instance_group_memberships(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_INSTANCE_GROUPS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_instance_groups(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::LIST_INSTANCE_NETWORK_INTERFACES => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -1234,6 +2660,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.list_instance_profiles(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_INSTANCE_TEMPLATES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_instance_templates(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -1251,9 +2684,37 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::LIST_IPSEC_POLICIES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_ipsec_policies(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_IPSEC_POLICY_CONNECTIONS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_ipsec_policy_connections(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::LIST_KEYS => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.list_keys(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::LIST_LOAD_BALANCER_LISTENER_POLICIES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_load_balancer_listener_policies(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_LOAD_BALANCER_LISTENER_POLICY_RULES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_load_balancer_listener_policy_rules(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::LIST_LOAD_BALANCER_LISTENERS => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -1304,6 +2765,20 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::LIST_PLACEMENT_GROUPS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_placement_groups(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_PUBLIC_ADDRESS_RANGES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_public_address_ranges(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::LIST_PUBLIC_GATEWAYS => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -1340,6 +2815,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.list_security_groups(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_SNAPSHOTS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_snapshots(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -1383,6 +2865,62 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.list_vpcs(ctx, Request { body, raw: input }).await?)
         }
+        super::op::LIST_VPN_GATEWAY_CONNECTIONS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_vpn_gateway_connections(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_VPN_GATEWAY_CONNECTIONS_LOCAL_CIDRS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_vpn_gateway_connections_local_cidrs(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_VPN_GATEWAY_CONNECTIONS_PEER_CIDRS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_vpn_gateway_connections_peer_cidrs(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_VPN_GATEWAYS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_vpn_gateways(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::REMOVE_ENDPOINT_GATEWAY_IP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.remove_endpoint_gateway_ip(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::REMOVE_VPN_GATEWAY_CONNECTIONS_LOCAL_CIDR => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.remove_vpn_gateway_connections_local_cidr(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::REMOVE_VPN_GATEWAY_CONNECTIONS_PEER_CIDR => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.remove_vpn_gateway_connections_peer_cidr(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::REPLACE_LOAD_BALANCER_POOL_MEMBERS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.replace_load_balancer_pool_members(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::SET_SUBNET_PUBLIC_GATEWAY => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -1397,6 +2935,27 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::UPDATE_DEDICATED_HOST => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_dedicated_host(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_DEDICATED_HOST_GROUP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_dedicated_host_group(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_ENDPOINT_GATEWAY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_endpoint_gateway(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::UPDATE_FLOATING_IP => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -1404,10 +2963,84 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::UPDATE_FLOW_LOG_COLLECTOR => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_flow_log_collector(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_IKE_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_ike_policy(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_IMAGE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.update_image(ctx, Request { body, raw: input }).await?)
+        }
         super::op::UPDATE_INSTANCE => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.update_instance(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_INSTANCE_GROUP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_instance_group(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_INSTANCE_GROUP_MANAGER => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_instance_group_manager(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_INSTANCE_GROUP_MANAGER_ACTION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_instance_group_manager_action(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_INSTANCE_GROUP_MANAGER_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_instance_group_manager_policy(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_INSTANCE_GROUP_MEMBERSHIP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_instance_group_membership(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_INSTANCE_TEMPLATE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_instance_template(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_INSTANCE_VOLUME_ATTACHMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_instance_volume_attachment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_IPSEC_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_ipsec_policy(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -1426,6 +3059,20 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.update_load_balancer_listener(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_LOAD_BALANCER_LISTENER_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_load_balancer_listener_policy(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_LOAD_BALANCER_LISTENER_POLICY_RULE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_load_balancer_listener_policy_rule(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -1457,6 +3104,20 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::UPDATE_PLACEMENT_GROUP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_placement_group(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_PUBLIC_ADDRESS_RANGE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_public_address_range(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::UPDATE_PUBLIC_GATEWAY => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -1475,6 +3136,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.update_security_group_rule(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_SNAPSHOT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_snapshot(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -1501,6 +3169,20 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.update_vpc_routing_table(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_VPN_GATEWAY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_vpn_gateway(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_VPN_GATEWAY_CONNECTION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_vpn_gateway_connection(ctx, Request { body, raw: input })
                     .await?,
             )
         }

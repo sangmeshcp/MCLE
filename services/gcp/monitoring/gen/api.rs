@@ -85,29 +85,29 @@ pub trait Api: Send + Sync {
     async fn projects_groups_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<Group>,
+    ) -> Result<Group, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_groups_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Empty, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_groups_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Group, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_groups_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListGroupsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_groups_members_list(
@@ -120,8 +120,8 @@ pub trait Api: Send + Sync {
     async fn projects_groups_update(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<Group>,
+    ) -> Result<Group, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_metric_descriptors_create(
@@ -239,29 +239,29 @@ pub trait Api: Send + Sync {
     async fn projects_snoozes_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<Snooze>,
+    ) -> Result<Snooze, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_snoozes_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Snooze, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_snoozes_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListSnoozesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_snoozes_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<Snooze>,
+    ) -> Result<Snooze, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_time_series_create(
@@ -295,106 +295,106 @@ pub trait Api: Send + Sync {
     async fn projects_uptime_check_configs_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UptimeCheckConfig>,
+    ) -> Result<UptimeCheckConfig, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_uptime_check_configs_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Empty, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_uptime_check_configs_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<UptimeCheckConfig, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_uptime_check_configs_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListUptimeCheckConfigsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_uptime_check_configs_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UptimeCheckConfig>,
+    ) -> Result<UptimeCheckConfig, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn services_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<Service>,
+    ) -> Result<Service, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn services_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Empty, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn services_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Service, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn services_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListServicesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn services_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<Service>,
+    ) -> Result<Service, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn services_service_level_objectives_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ServiceLevelObjective>,
+    ) -> Result<ServiceLevelObjective, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn services_service_level_objectives_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Empty, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn services_service_level_objectives_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ServiceLevelObjective, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn services_service_level_objectives_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListServiceLevelObjectivesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn services_service_level_objectives_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ServiceLevelObjective>,
+    ) -> Result<ServiceLevelObjective, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn uptime_check_ips_list(
@@ -499,7 +499,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_GROUPS_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: Group = decode(&input.body)?;
             encode(
                 api.projects_groups_create(ctx, Request { body, raw: input })
                     .await?,
@@ -534,7 +534,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_GROUPS_UPDATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: Group = decode(&input.body)?;
             encode(
                 api.projects_groups_update(ctx, Request { body, raw: input })
                     .await?,
@@ -665,7 +665,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_SNOOZES_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: Snooze = decode(&input.body)?;
             encode(
                 api.projects_snoozes_create(ctx, Request { body, raw: input })
                     .await?,
@@ -686,7 +686,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_SNOOZES_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: Snooze = decode(&input.body)?;
             encode(
                 api.projects_snoozes_patch(ctx, Request { body, raw: input })
                     .await?,
@@ -721,7 +721,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_UPTIME_CHECK_CONFIGS_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UptimeCheckConfig = decode(&input.body)?;
             encode(
                 api.projects_uptime_check_configs_create(ctx, Request { body, raw: input })
                     .await?,
@@ -749,14 +749,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_UPTIME_CHECK_CONFIGS_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UptimeCheckConfig = decode(&input.body)?;
             encode(
                 api.projects_uptime_check_configs_patch(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::SERVICES_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: Service = decode(&input.body)?;
             encode(
                 api.services_create(ctx, Request { body, raw: input })
                     .await?,
@@ -778,14 +778,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.services_list(ctx, Request { body, raw: input }).await?)
         }
         super::op::SERVICES_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: Service = decode(&input.body)?;
             encode(
                 api.services_patch(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::SERVICES_SERVICE_LEVEL_OBJECTIVES_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ServiceLevelObjective = decode(&input.body)?;
             encode(
                 api.services_service_level_objectives_create(ctx, Request { body, raw: input })
                     .await?,
@@ -813,7 +813,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::SERVICES_SERVICE_LEVEL_OBJECTIVES_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ServiceLevelObjective = decode(&input.body)?;
             encode(
                 api.services_service_level_objectives_patch(ctx, Request { body, raw: input })
                     .await?,

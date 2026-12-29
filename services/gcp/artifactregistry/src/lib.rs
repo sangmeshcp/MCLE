@@ -6,6 +6,7 @@ pub mod gen;
 use mcle_cloud_gcp::iam;
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
 use mcle_engine_registry::{Image, RegistryEngine, RegistryError};
+use mcle_sdk::crud::CrudTarget;
 use mcle_sdk::error::ErrorKind;
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
@@ -53,6 +54,45 @@ fn not_found(what: &str) -> CloudError {
 
 fn time(t: OffsetDateTime) -> String {
     t.format(&Rfc3339).unwrap_or_default()
+}
+
+const ANNOTATION: &str = "ar_annotation";
+
+/// The protobuf clients send enums as numbers.
+fn one_of(v: &Value, names: &[&str]) -> bool {
+    v.as_str().is_some_and(|s| names.contains(&s))
+        || v.as_u64()
+            .is_some_and(|n| n >= 1 && n <= names.len() as u64)
+}
+
+fn check_cleanup(policies: &Value) -> Result<(), CloudError> {
+    for (id, p) in policies.as_object().into_iter().flatten() {
+        let condition = p["condition"].is_object();
+        let recent = p["mostRecentVersions"].is_object();
+        let action = one_of(&p["action"], &["DELETE", "KEEP"]);
+        let deletes = p["action"] == json!("DELETE") || p["action"] == json!(1);
+        if !action || condition == recent || (recent && deletes) {
+            return Err(CloudError::invalid(format!(
+                "Cleanup policy {id} needs an action of DELETE or KEEP with a condition, or KEEP with mostRecentVersions."
+            ))
+            .with_code("INVALID_ARGUMENT"));
+        }
+    }
+    Ok(())
+}
+
+fn check_rule(rule: &Value, complete: bool) -> Result<(), CloudError> {
+    let action = &rule["action"];
+    let operation = &rule["operation"];
+    let bad = (complete || !action.is_null()) && !one_of(action, &["ALLOW", "DENY"])
+        || !operation.is_null() && !one_of(operation, &["DOWNLOAD"]);
+    if bad {
+        return Err(
+            CloudError::invalid("A rule has an action of ALLOW or DENY, on DOWNLOAD.")
+                .with_code("INVALID_ARGUMENT"),
+        );
+    }
+    Ok(())
 }
 
 /// The package id of an image name in resource names: slashes are escaped.
@@ -174,6 +214,40 @@ impl ArtifactRegistry {
         })
     }
 
+    fn annotate(&self, ctx: &RequestContext, name: &str, notes: &Value) -> Result<(), CloudError> {
+        let engine = self.generic.engine();
+        let sb = &ctx.sandbox;
+        if let Some(record) = engine.get(sb, ANNOTATION, name) {
+            engine.replace(sb, record, notes.clone())?;
+        } else {
+            let target = CrudTarget {
+                id: name.to_string(),
+                name: name.to_string(),
+                parent: String::new(),
+            };
+            engine.create(sb, ANNOTATION, &target, notes.clone())?;
+        }
+        Ok(())
+    }
+
+    /// Adds the annotations set on packages and versions to what is listed or read.
+    fn annotated(&self, ctx: &RequestContext, out: &mut Value) {
+        let add = |v: &mut Value| {
+            let name = v["name"].as_str().unwrap_or_default().to_string();
+            if let Some(r) = self.generic.engine().get(&ctx.sandbox, ANNOTATION, &name) {
+                v["annotations"] = r.body;
+            }
+        };
+        if out["name"].is_string() {
+            add(out);
+        }
+        for field in ["packages", "versions"] {
+            if let Some(items) = out.get_mut(field).and_then(Value::as_array_mut) {
+                items.iter_mut().for_each(add);
+            }
+        }
+    }
+
     fn version(base: &str, image: &str, i: &Image) -> Value {
         let pkg = format!("{base}/packages/{}", package_id(image));
         let name = format!("{pkg}/versions/{}", i.digest);
@@ -250,6 +324,50 @@ impl ArtifactRegistry {
                 Ok(
                     json!({"name": format!("{base}/packages/{}", package_id(&pkg)), "createTime": time(created), "updateTime": time(created)}),
                 )
+            }
+            "packages.patch" | "packages.versions.patch" => {
+                let version = op.contains(".versions.");
+                let digest = input.param("versionsId").unwrap_or_default();
+                let images = self.images.images(sb, &repo_of(&pkg)).map_err(reg)?;
+                let mut body = if version {
+                    let i = images
+                        .iter()
+                        .find(|i| i.digest == digest)
+                        .ok_or_else(|| not_found(digest))?;
+                    Self::version(&base, &pkg, i)
+                } else {
+                    json!({"name": format!("{base}/packages/{}", package_id(&pkg))})
+                };
+                let mask = input.query("updateMask").unwrap_or_default();
+                if mask.is_empty() || mask.split(',').any(|f| f.trim() != "annotations") {
+                    return Err(CloudError::invalid("Only annotations can be updated.")
+                        .with_code("INVALID_ARGUMENT"));
+                }
+                let name = body["name"].as_str().unwrap_or_default().to_string();
+                let notes = input.body["annotations"].clone();
+                self.annotate(ctx, &name, &notes)?;
+                body["annotations"] = notes;
+                Ok(body)
+            }
+            "packages.versions.batchDelete" => {
+                let images = self.images.images(sb, &repo_of(&pkg)).map_err(reg)?;
+                let mut digests = Vec::new();
+                for name in input.body["names"].as_array().into_iter().flatten() {
+                    let name = name.as_str().unwrap_or_default();
+                    let digest = name.rsplit('/').next().unwrap_or_default();
+                    if !images.iter().any(|i| i.digest == digest) {
+                        return Err(not_found(name));
+                    }
+                    digests.push(digest.to_string());
+                }
+                if input.body["validateOnly"] != json!(true) {
+                    for d in digests {
+                        self.images
+                            .delete_manifest(sb, &repo_of(&pkg), &d)
+                            .map_err(reg)?;
+                    }
+                }
+                Ok(done(&base))
             }
             "packages.delete" => {
                 if !self.images.delete_repository(sb, &repo_of(&pkg)) {
@@ -418,7 +536,21 @@ impl ServiceFacade for ArtifactRegistry {
             .iter()
             .any(|p| meta.name.contains(p))
         {
-            return Ok(OpOutput::json(self.images_op(ctx, meta.name, &input)?));
+            let mut out = self.images_op(ctx, meta.name, &input)?;
+            self.annotated(ctx, &mut out);
+            return Ok(OpOutput::json(out));
+        }
+        if meta.name.contains(".rules.") {
+            self.repository(ctx, &input)?;
+            if meta.name.ends_with(".create") || meta.name.ends_with(".patch") {
+                check_rule(&input.body, meta.name.ends_with(".create"))?;
+            }
+        }
+        if matches!(
+            meta.name,
+            "projects.locations.repositories.create" | "projects.locations.repositories.patch"
+        ) {
+            check_cleanup(&input.body["cleanupPolicies"])?;
         }
         let paged = meta.name == "projects.locations.repositories.list";
         let query = input.clone();

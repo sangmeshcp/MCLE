@@ -46,8 +46,8 @@ pub static OPS: [OpMeta; 23] = [
     OpMeta {
         name: "AddPermission",
         iam_action: IamAction("sqs:AddPermission"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("{QueueUrl}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -256,8 +256,8 @@ pub static OPS: [OpMeta; 23] = [
     OpMeta {
         name: "RemovePermission",
         iam_action: IamAction("sqs:RemovePermission"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("{QueueUrl}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,

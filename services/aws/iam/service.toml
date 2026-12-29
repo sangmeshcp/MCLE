@@ -453,7 +453,7 @@ custom = true
 level = "L2"
 [ops.GetAccessKeyLastUsed]
 custom = true
-level = "L1"
+level = "L2"
 [ops.UpdateRoleDescription]
 resource = "template:role/{RoleName}"
 custom = true

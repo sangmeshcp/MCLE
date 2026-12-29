@@ -131,6 +131,12 @@ const PERMISSIONS_0: &[Permission] = &[
         check: Check::IfSent,
         context: &[("iam:PassedToService", "lambda.amazonaws.com")],
     },
+    Permission {
+        action: IamAction("lambda:GetLayerVersion"),
+        resource: "{Layers[]}",
+        check: Check::IfSent,
+        context: &[],
+    },
 ];
 const PERMISSIONS_1: &[Permission] = &[
     Permission {
@@ -144,6 +150,12 @@ const PERMISSIONS_1: &[Permission] = &[
         resource: "{Role}",
         check: Check::IfSent,
         context: &[("iam:PassedToService", "lambda.amazonaws.com")],
+    },
+    Permission {
+        action: IamAction("lambda:GetLayerVersion"),
+        resource: "{Layers[]}",
+        check: Check::IfSent,
+        context: &[],
     },
 ];
 pub static OPS: [OpMeta; 99] = [
@@ -417,8 +429,8 @@ pub static OPS: [OpMeta; 99] = [
     OpMeta {
         name: "DeleteLayerVersion",
         iam_action: IamAction("lambda:DeleteLayerVersion"),
-        resource: ResourceExtractor::PathParam("VersionNumber"),
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("layer:{LayerName}:{VersionNumber}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -675,8 +687,8 @@ pub static OPS: [OpMeta; 99] = [
     OpMeta {
         name: "GetLayerVersion",
         iam_action: IamAction("lambda:GetLayerVersion"),
-        resource: ResourceExtractor::PathParam("VersionNumber"),
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("layer:{LayerName}:{VersionNumber}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -686,9 +698,9 @@ pub static OPS: [OpMeta; 99] = [
     },
     OpMeta {
         name: "GetLayerVersionByArn",
-        iam_action: IamAction("lambda:GetLayerVersionByArn"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        iam_action: IamAction("lambda:GetLayerVersion"),
+        resource: ResourceExtractor::Template("{Arn}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -933,8 +945,8 @@ pub static OPS: [OpMeta; 99] = [
     OpMeta {
         name: "ListLayerVersions",
         iam_action: IamAction("lambda:ListLayerVersions"),
-        resource: ResourceExtractor::PathParam("LayerName"),
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -946,7 +958,7 @@ pub static OPS: [OpMeta; 99] = [
         name: "ListLayers",
         iam_action: IamAction("lambda:ListLayers"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -1008,8 +1020,8 @@ pub static OPS: [OpMeta; 99] = [
     OpMeta {
         name: "PublishLayerVersion",
         iam_action: IamAction("lambda:PublishLayerVersion"),
-        resource: ResourceExtractor::PathParam("LayerName"),
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("layer:{LayerName}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,

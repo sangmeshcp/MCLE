@@ -9,6 +9,8 @@ require (
 	github.com/IBM/cloud-databases-go-sdk v0.8.3
 	github.com/IBM/go-sdk-core/v5 v5.25.4
 	github.com/IBM/ibm-cos-sdk-go-config/v2 v2.3.1
+	github.com/IBM/logs-go-sdk v0.5.0
+	github.com/IBM/platform-services-go-sdk v0.94.3
 )
 
 require (

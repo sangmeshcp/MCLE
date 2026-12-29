@@ -260,3 +260,7 @@ level = "L2"
 resource = "template:cluster/{clusterName}"
 custom = true
 level = "L2"
+
+[ops.DescribeClusterVersions]
+custom = true
+level = "L2"

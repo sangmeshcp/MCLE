@@ -3,6 +3,7 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod extras;
 mod kubernetes;
 
 use mcle_cloud_oci::ocid::{self, defaults, Kind, Ocids};
@@ -15,6 +16,8 @@ use std::sync::Arc;
 
 const CLUSTER: usize = 0;
 const POOL: usize = 1;
+const VIRTUAL_POOL: usize = 2;
+const ADDON: usize = 3;
 
 /// Kubernetes versions clusters and node pools may run.
 const VERSIONS: [&str; 3] = ["v1.31.10", "v1.32.1", "v1.33.1"];
@@ -23,7 +26,7 @@ const VERSIONS: [&str; 3] = ["v1.31.10", "v1.32.1", "v1.33.1"];
 static VCN: Kind = Kind::new("Vcn", "Vcns", "vcnId", "vcn", "AVAILABLE");
 static SUBNET: Kind = Kind::new("Subnet", "Subnets", "subnetId", "subnet", "AVAILABLE");
 
-static KINDS: [Kind; 2] = [
+static KINDS: [Kind; 4] = [
     Kind::new("Cluster", "Clusters", "clusterId", "cluster", "ACTIVE")
         .with_entity("cluster")
         .with_noun_first()
@@ -32,6 +35,17 @@ static KINDS: [Kind; 2] = [
         .with_entity("nodepool")
         .with_noun_first()
         .with_tombstone("DELETED"),
+    Kind::new(
+        "VirtualNodePool",
+        "VirtualNodePools",
+        "virtualNodePoolId",
+        "virtualnodepool",
+        "ACTIVE",
+    )
+    .with_entity("virtualnodepool")
+    .with_noun_first()
+    .with_tombstone("DELETED"),
+    Kind::new("Addon", "Addons", "addonId", "clusteraddon", "ACTIVE"),
 ];
 
 /// Kubernetes Engine: clusters and their node pools.
@@ -197,19 +211,33 @@ impl ContainerEngine {
         op: &str,
         input: &OpInput,
     ) -> Result<OpOutput, CloudError> {
+        if let Some(out) = self.extras(ctx, op, input) {
+            return out;
+        }
         if let Some(out) = self.ocids.serve_work_requests(ctx, op, input) {
             return out.map(|out| self.observe_work(ctx, op, input, out));
         }
         let mut input = input.clone();
         match op {
+            "CreateVirtualNodePool" => {
+                self.ocids.inherit(
+                    ctx,
+                    &KINDS[CLUSTER],
+                    &mut input.body,
+                    "clusterId",
+                    &["compartmentId", "kubernetesVersion"],
+                )?;
+            }
             "CreateCluster" => self.prepare_cluster(ctx, &mut input.body)?,
             "CreateNodePool" => self.prepare_pool(ctx, &mut input.body)?,
             "DeleteCluster" => {
                 let id = input.param("clusterId").unwrap_or_default();
-                for pool in self.ocids.all(ctx, &KINDS[POOL], None) {
-                    if pool["clusterId"] == id {
-                        let pid = pool["id"].as_str().unwrap_or_default();
-                        self.ocids.delete(ctx, &KINDS[POOL], pid)?;
+                for kind in [POOL, VIRTUAL_POOL, ADDON] {
+                    for child in self.ocids.all(ctx, &KINDS[kind], None) {
+                        if child["clusterId"] == id && child["lifecycleState"] != "DELETED" {
+                            let cid = child["id"].as_str().unwrap_or_default();
+                            self.ocids.delete(ctx, &KINDS[kind], cid)?;
+                        }
                     }
                 }
             }

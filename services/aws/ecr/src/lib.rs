@@ -78,6 +78,18 @@ impl Ecr {
     }
 
     /// The repository's name, after checking its record exists.
+    fn immutable(&self, ctx: &RequestContext, repo: &str) -> bool {
+        let (account, region) = scope(ctx);
+        self.generic
+            .engine()
+            .get(
+                &ctx.sandbox,
+                "repository",
+                &format!("{account}/{region}/{repo}"),
+            )
+            .is_some_and(|r| r.body["imageTagMutability"] == "IMMUTABLE")
+    }
+
     fn repo(&self, ctx: &RequestContext, body: &Value) -> Result<String, CloudError> {
         let name =
             text(body, "repositoryName").ok_or_else(|| invalid("repositoryName is required"))?;
@@ -366,6 +378,13 @@ impl Ecr {
                 let tag = text(b, "imageTag");
                 if let Some(t) = tag {
                     if let Ok((d, _)) = self.images.manifest(sb, &repo, t) {
+                        if d != digest && self.immutable(ctx, &repo) {
+                            return Err(err(
+                                ErrorKind::AlreadyExists,
+                                "ImageTagAlreadyExistsException",
+                                &format!("The image tag '{t}' already exists in the '{repo}' repository and cannot be overwritten because the repository is immutable."),
+                            ));
+                        }
                         if d == digest {
                             return Err(err(
                                 ErrorKind::AlreadyExists,
@@ -398,6 +417,31 @@ impl Ecr {
                     "imageManifest": manifest,
                     "imageManifestMediaType": m.media_type,
                 }}))
+            }
+            "PutImageTagMutability" | "PutImageScanningConfiguration" => {
+                let repo = self.repo(ctx, b)?;
+                let (field, value) = if op == "PutImageTagMutability" {
+                    let v = text(b, "imageTagMutability").unwrap_or_default();
+                    if !matches!(v, "MUTABLE" | "IMMUTABLE") {
+                        return Err(invalid("MCLE supports MUTABLE and IMMUTABLE tags"));
+                    }
+                    ("imageTagMutability", json!(v))
+                } else {
+                    let v = b["imageScanningConfiguration"].clone();
+                    if !v["scanOnPush"].is_boolean() {
+                        return Err(invalid("imageScanningConfiguration.scanOnPush is required"));
+                    }
+                    ("imageScanningConfiguration", v)
+                };
+                let (account, region) = scope(ctx);
+                let engine = self.generic.engine();
+                let rec = engine
+                    .get(sb, "repository", &format!("{account}/{region}/{repo}"))
+                    .ok_or_else(|| invalid("repository not found"))?;
+                let mut body = rec.body.clone();
+                body[field] = value.clone();
+                engine.replace(sb, rec, body)?;
+                Ok(json!({"registryId": registry, "repositoryName": repo, field: value}))
             }
             "BatchCheckLayerAvailability" => {
                 self.repo(ctx, b)?;

@@ -72,6 +72,15 @@ static RULES: &[DetectionRule] = &[
     DetectionRule::PathPrefix("/global/v1/clusters"),
 ];
 
+/// `PUT /{db}/{doc_id}/{attachment}`.
+fn is_attachment_put(head: &RequestHead) -> bool {
+    let seg: Vec<&str> = head.path.split('/').filter(|s| !s.is_empty()).collect();
+    head.method.as_str() == "PUT"
+        && seg.len() >= 3
+        && !seg[0].starts_with('_')
+        && !seg[1].starts_with('_')
+}
+
 /// The service a request's host names, e.g. `kms` for `us-south.kms.cloud.ibm.com` and
 /// `secrets-manager` for `<instance>.us-south.secrets-manager.appdomain.cloud`: the first label
 /// that is not a region, an instance id or a qualifier such as `api` or `private`.
@@ -230,6 +239,10 @@ impl CloudAdapter for IbmAdapter {
             return self.parse_body(&head, &Bytes::from(plain));
         }
         if raw.is_empty() || api_host(head) == Some("codeengine") && head_is_function(head) {
+            return Ok(Value::Null);
+        }
+        // Cloudant attachments are opaque whatever their content type.
+        if api_host(head) == Some("cloudantnosqldb") && is_attachment_put(head) {
             return Ok(Value::Null);
         }
         // S3 bodies are XML documents or object data, which services read from the raw bytes.

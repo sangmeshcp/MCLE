@@ -17,26 +17,65 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
 
 pub mod op {
     use mcle_sdk::OpId;
-    pub const CREATE_SECRET: OpId = OpId(0);
-    pub const CREATE_SECRET_GROUP: OpId = OpId(1);
-    pub const CREATE_SECRET_VERSION: OpId = OpId(2);
-    pub const DELETE_SECRET: OpId = OpId(3);
-    pub const DELETE_SECRET_GROUP: OpId = OpId(4);
-    pub const GET_SECRET: OpId = OpId(5);
-    pub const GET_SECRET_BY_NAME_TYPE: OpId = OpId(6);
-    pub const GET_SECRET_GROUP: OpId = OpId(7);
-    pub const GET_SECRET_METADATA: OpId = OpId(8);
-    pub const GET_SECRET_VERSION: OpId = OpId(9);
-    pub const GET_SECRET_VERSION_METADATA: OpId = OpId(10);
-    pub const LIST_SECRET_GROUPS: OpId = OpId(11);
-    pub const LIST_SECRET_VERSIONS: OpId = OpId(12);
-    pub const LIST_SECRETS: OpId = OpId(13);
-    pub const UPDATE_SECRET_GROUP: OpId = OpId(14);
-    pub const UPDATE_SECRET_METADATA: OpId = OpId(15);
-    pub const UPDATE_SECRET_VERSION_METADATA: OpId = OpId(16);
+    pub const CREATE_CONFIGURATION: OpId = OpId(0);
+    pub const CREATE_NOTIFICATIONS_REGISTRATION: OpId = OpId(1);
+    pub const CREATE_SECRET: OpId = OpId(2);
+    pub const CREATE_SECRET_GROUP: OpId = OpId(3);
+    pub const CREATE_SECRET_LOCKS_BULK: OpId = OpId(4);
+    pub const CREATE_SECRET_VERSION: OpId = OpId(5);
+    pub const CREATE_SECRET_VERSION_LOCKS_BULK: OpId = OpId(6);
+    pub const DELETE_CONFIGURATION: OpId = OpId(7);
+    pub const DELETE_NOTIFICATIONS_REGISTRATION: OpId = OpId(8);
+    pub const DELETE_SECRET: OpId = OpId(9);
+    pub const DELETE_SECRET_GROUP: OpId = OpId(10);
+    pub const DELETE_SECRET_LOCKS_BULK: OpId = OpId(11);
+    pub const DELETE_SECRET_VERSION_LOCKS_BULK: OpId = OpId(12);
+    pub const GET_CONFIGURATION: OpId = OpId(13);
+    pub const GET_NOTIFICATIONS_REGISTRATION: OpId = OpId(14);
+    pub const GET_SECRET: OpId = OpId(15);
+    pub const GET_SECRET_BY_NAME_TYPE: OpId = OpId(16);
+    pub const GET_SECRET_GROUP: OpId = OpId(17);
+    pub const GET_SECRET_METADATA: OpId = OpId(18);
+    pub const GET_SECRET_VERSION: OpId = OpId(19);
+    pub const GET_SECRET_VERSION_METADATA: OpId = OpId(20);
+    pub const LIST_CONFIGURATIONS: OpId = OpId(21);
+    pub const LIST_SECRET_GROUPS: OpId = OpId(22);
+    pub const LIST_SECRET_LOCKS: OpId = OpId(23);
+    pub const LIST_SECRET_VERSION_LOCKS: OpId = OpId(24);
+    pub const LIST_SECRET_VERSIONS: OpId = OpId(25);
+    pub const LIST_SECRETS: OpId = OpId(26);
+    pub const LIST_SECRETS_LOCKS: OpId = OpId(27);
+    pub const UPDATE_CONFIGURATION: OpId = OpId(28);
+    pub const UPDATE_SECRET_GROUP: OpId = OpId(29);
+    pub const UPDATE_SECRET_METADATA: OpId = OpId(30);
+    pub const UPDATE_SECRET_VERSION_METADATA: OpId = OpId(31);
 }
 
-pub static OPS: [OpMeta; 17] = [
+pub static OPS: [OpMeta; 32] = [
+    OpMeta {
+        name: "create_configuration",
+        iam_action: IamAction("secrets-manager.configuration.create"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "create_notifications_registration",
+        iam_action: IamAction("secrets-manager.notifications-registration.create"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
     OpMeta {
         name: "create_secret",
         iam_action: IamAction("secrets-manager.secret.create"),
@@ -62,6 +101,18 @@ pub static OPS: [OpMeta; 17] = [
         permissions: &[],
     },
     OpMeta {
+        name: "create_secret_locks_bulk",
+        iam_action: IamAction("secrets-manager.secret-locks.create"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "create_secret_version",
         iam_action: IamAction("secrets-manager.secret.rotate"),
         resource: ResourceExtractor::PathParam("secret_id"),
@@ -69,6 +120,42 @@ pub static OPS: [OpMeta; 17] = [
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "create_secret_version_locks_bulk",
+        iam_action: IamAction("secrets-manager.secret-version-locks.create"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "delete_configuration",
+        iam_action: IamAction("secrets-manager.configuration.delete"),
+        resource: ResourceExtractor::PathParam("name"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "delete_notifications_registration",
+        iam_action: IamAction("secrets-manager.notifications-registration.delete"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
         permissions: &[],
@@ -89,6 +176,54 @@ pub static OPS: [OpMeta; 17] = [
         name: "delete_secret_group",
         iam_action: IamAction("secrets-manager.secret-group.delete"),
         resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "delete_secret_locks_bulk",
+        iam_action: IamAction("secrets-manager.secret-locks.delete"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "delete_secret_version_locks_bulk",
+        iam_action: IamAction("secrets-manager.secret-version-locks.delete"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "get_configuration",
+        iam_action: IamAction("secrets-manager.configuration.read"),
+        resource: ResourceExtractor::PathParam("name"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "get_notifications_registration",
+        iam_action: IamAction("secrets-manager.notifications-registration.read"),
+        resource: ResourceExtractor::Scope,
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -170,9 +305,45 @@ pub static OPS: [OpMeta; 17] = [
         permissions: &[],
     },
     OpMeta {
+        name: "list_configurations",
+        iam_action: IamAction("secrets-manager.configurations.list"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "list_secret_groups",
         iam_action: IamAction("secrets-manager.secret-groups.list"),
         resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "list_secret_locks",
+        iam_action: IamAction("secrets-manager.secret-locks.list"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "list_secret_version_locks",
+        iam_action: IamAction("secrets-manager.secret-version-locks.list"),
+        resource: ResourceExtractor::PathParam("id"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -201,6 +372,30 @@ pub static OPS: [OpMeta; 17] = [
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "list_secrets_locks",
+        iam_action: IamAction("secrets-manager.secrets-locks.list"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "update_configuration",
+        iam_action: IamAction("secrets-manager.configuration.update"),
+        resource: ResourceExtractor::PathParam("name"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
         permissions: &[],
@@ -244,23 +439,38 @@ pub static OPS: [OpMeta; 17] = [
 ];
 
 pub static ROUTES: RouteTable = RouteTable { case_insensitive: false, routes: &[
-    Route { op: OpId(0), matcher: RouteMatch::Rest { method: "POST", path: "/api/v2/secrets", query: &[] } },
-    Route { op: OpId(1), matcher: RouteMatch::Rest { method: "POST", path: "/api/v2/secret_groups", query: &[] } },
-    Route { op: OpId(2), matcher: RouteMatch::Rest { method: "POST", path: "/api/v2/secrets/{secret_id}/versions", query: &[] } },
-    Route { op: OpId(3), matcher: RouteMatch::Rest { method: "DELETE", path: "/api/v2/secrets/{id}", query: &[] } },
-    Route { op: OpId(4), matcher: RouteMatch::Rest { method: "DELETE", path: "/api/v2/secret_groups/{id}", query: &[] } },
-    Route { op: OpId(5), matcher: RouteMatch::Rest { method: "GET", path: "/api/v2/secrets/{id}", query: &[] } },
-    Route { op: OpId(6), matcher: RouteMatch::Rest { method: "GET", path: "/api/v2/secret_groups/{secret_group_name}/secret_types/{secret_type}/secrets/{name}", query: &[] } },
-    Route { op: OpId(7), matcher: RouteMatch::Rest { method: "GET", path: "/api/v2/secret_groups/{id}", query: &[] } },
-    Route { op: OpId(8), matcher: RouteMatch::Rest { method: "GET", path: "/api/v2/secrets/{id}/metadata", query: &[] } },
-    Route { op: OpId(9), matcher: RouteMatch::Rest { method: "GET", path: "/api/v2/secrets/{secret_id}/versions/{id}", query: &[] } },
-    Route { op: OpId(10), matcher: RouteMatch::Rest { method: "GET", path: "/api/v2/secrets/{secret_id}/versions/{id}/metadata", query: &[] } },
-    Route { op: OpId(11), matcher: RouteMatch::Rest { method: "GET", path: "/api/v2/secret_groups", query: &[] } },
-    Route { op: OpId(12), matcher: RouteMatch::Rest { method: "GET", path: "/api/v2/secrets/{secret_id}/versions", query: &[] } },
-    Route { op: OpId(13), matcher: RouteMatch::Rest { method: "GET", path: "/api/v2/secrets", query: &[] } },
-    Route { op: OpId(14), matcher: RouteMatch::Rest { method: "PATCH", path: "/api/v2/secret_groups/{id}", query: &[] } },
-    Route { op: OpId(15), matcher: RouteMatch::Rest { method: "PATCH", path: "/api/v2/secrets/{id}/metadata", query: &[] } },
-    Route { op: OpId(16), matcher: RouteMatch::Rest { method: "PATCH", path: "/api/v2/secrets/{secret_id}/versions/{id}/metadata", query: &[] } },
+    Route { op: OpId(0), matcher: RouteMatch::Rest { method: "POST", path: "/api/v2/configurations", query: &[] } },
+    Route { op: OpId(1), matcher: RouteMatch::Rest { method: "POST", path: "/api/v2/notifications/registration", query: &[] } },
+    Route { op: OpId(2), matcher: RouteMatch::Rest { method: "POST", path: "/api/v2/secrets", query: &[] } },
+    Route { op: OpId(3), matcher: RouteMatch::Rest { method: "POST", path: "/api/v2/secret_groups", query: &[] } },
+    Route { op: OpId(4), matcher: RouteMatch::Rest { method: "POST", path: "/api/v2/secrets/{id}/locks_bulk", query: &[] } },
+    Route { op: OpId(5), matcher: RouteMatch::Rest { method: "POST", path: "/api/v2/secrets/{secret_id}/versions", query: &[] } },
+    Route { op: OpId(6), matcher: RouteMatch::Rest { method: "POST", path: "/api/v2/secrets/{secret_id}/versions/{id}/locks_bulk", query: &[] } },
+    Route { op: OpId(7), matcher: RouteMatch::Rest { method: "DELETE", path: "/api/v2/configurations/{name}", query: &[] } },
+    Route { op: OpId(8), matcher: RouteMatch::Rest { method: "DELETE", path: "/api/v2/notifications/registration", query: &[] } },
+    Route { op: OpId(9), matcher: RouteMatch::Rest { method: "DELETE", path: "/api/v2/secrets/{id}", query: &[] } },
+    Route { op: OpId(10), matcher: RouteMatch::Rest { method: "DELETE", path: "/api/v2/secret_groups/{id}", query: &[] } },
+    Route { op: OpId(11), matcher: RouteMatch::Rest { method: "DELETE", path: "/api/v2/secrets/{id}/locks_bulk", query: &[] } },
+    Route { op: OpId(12), matcher: RouteMatch::Rest { method: "DELETE", path: "/api/v2/secrets/{secret_id}/versions/{id}/locks_bulk", query: &[] } },
+    Route { op: OpId(13), matcher: RouteMatch::Rest { method: "GET", path: "/api/v2/configurations/{name}", query: &[] } },
+    Route { op: OpId(14), matcher: RouteMatch::Rest { method: "GET", path: "/api/v2/notifications/registration", query: &[] } },
+    Route { op: OpId(15), matcher: RouteMatch::Rest { method: "GET", path: "/api/v2/secrets/{id}", query: &[] } },
+    Route { op: OpId(16), matcher: RouteMatch::Rest { method: "GET", path: "/api/v2/secret_groups/{secret_group_name}/secret_types/{secret_type}/secrets/{name}", query: &[] } },
+    Route { op: OpId(17), matcher: RouteMatch::Rest { method: "GET", path: "/api/v2/secret_groups/{id}", query: &[] } },
+    Route { op: OpId(18), matcher: RouteMatch::Rest { method: "GET", path: "/api/v2/secrets/{id}/metadata", query: &[] } },
+    Route { op: OpId(19), matcher: RouteMatch::Rest { method: "GET", path: "/api/v2/secrets/{secret_id}/versions/{id}", query: &[] } },
+    Route { op: OpId(20), matcher: RouteMatch::Rest { method: "GET", path: "/api/v2/secrets/{secret_id}/versions/{id}/metadata", query: &[] } },
+    Route { op: OpId(21), matcher: RouteMatch::Rest { method: "GET", path: "/api/v2/configurations", query: &[] } },
+    Route { op: OpId(22), matcher: RouteMatch::Rest { method: "GET", path: "/api/v2/secret_groups", query: &[] } },
+    Route { op: OpId(23), matcher: RouteMatch::Rest { method: "GET", path: "/api/v2/secrets/{id}/locks", query: &[] } },
+    Route { op: OpId(24), matcher: RouteMatch::Rest { method: "GET", path: "/api/v2/secrets/{secret_id}/versions/{id}/locks", query: &[] } },
+    Route { op: OpId(25), matcher: RouteMatch::Rest { method: "GET", path: "/api/v2/secrets/{secret_id}/versions", query: &[] } },
+    Route { op: OpId(26), matcher: RouteMatch::Rest { method: "GET", path: "/api/v2/secrets", query: &[] } },
+    Route { op: OpId(27), matcher: RouteMatch::Rest { method: "GET", path: "/api/v2/secrets_locks", query: &[] } },
+    Route { op: OpId(28), matcher: RouteMatch::Rest { method: "PATCH", path: "/api/v2/configurations/{name}", query: &[] } },
+    Route { op: OpId(29), matcher: RouteMatch::Rest { method: "PATCH", path: "/api/v2/secret_groups/{id}", query: &[] } },
+    Route { op: OpId(30), matcher: RouteMatch::Rest { method: "PATCH", path: "/api/v2/secrets/{id}/metadata", query: &[] } },
+    Route { op: OpId(31), matcher: RouteMatch::Rest { method: "PATCH", path: "/api/v2/secrets/{secret_id}/versions/{id}/metadata", query: &[] } },
 ] };
 
 pub static CRUD_RESOURCES: [CrudResource; 0] = [];

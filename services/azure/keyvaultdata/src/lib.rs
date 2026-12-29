@@ -1,9 +1,12 @@
 #![forbid(unsafe_code)]
 
+mod backup;
+mod certificates;
 #[path = "../gen/mod.rs"]
 pub mod gen;
 mod keys;
 mod secrets;
+mod x509;
 
 use mcle_engine_crud::{CrudEngine, GenericCrudFacade, NoShaper};
 use mcle_engine_kms::KmsEngine;
@@ -19,6 +22,7 @@ use std::sync::Arc;
 const SECRET: &str = "kv_secret";
 const KEY: &str = "kv_key";
 const CONTACTS: &str = "kv_certificate_contacts";
+const CERTIFICATE: &str = "kv_certificate";
 const RETENTION_DAYS: i64 = 90;
 
 /// Key Vault secrets and keys, addressed by the vault's host (`<vault>.vault.azure.net`).
@@ -69,6 +73,13 @@ const KEYS: Kind = Kind {
     path: "keys",
     deleted_path: "deletedkeys",
     noun: "Key",
+};
+
+const CERTIFICATES: Kind = Kind {
+    ty: CERTIFICATE,
+    path: "certificates",
+    deleted_path: "deletedcertificates",
+    noun: "Certificate",
 };
 
 impl KeyVaultData {
@@ -191,6 +202,9 @@ impl KeyVaultData {
             .with_code("Conflict")),
             Some(r) => {
                 let mut body = r.body.clone();
+                if !body["versions"].is_array() {
+                    body["versions"] = json!([]);
+                }
                 body["versions"]
                     .as_array_mut()
                     .ok_or_else(|| CloudError::internal("corrupt record"))?
@@ -249,6 +263,18 @@ impl View<'_> {
                 out.insert(k.into(), v[k].clone());
             }
         }
+        // A certificate's secret names the key that shares its version.
+        if v["managed"] == true {
+            out.insert("managed".into(), json!(true));
+            out.insert(
+                "kid".into(),
+                json!(format!(
+                    "{}/keys/{}",
+                    self.base,
+                    v["kid"].as_str().unwrap_or_default()
+                )),
+            );
+        }
         Value::Object(out)
     }
 
@@ -268,8 +294,10 @@ impl View<'_> {
             v["version"].as_str().unwrap_or_default()
         ));
         let mut out = json!({"key": jwk, "attributes": v["attributes"]});
-        if !v["tags"].is_null() {
-            out["tags"] = v["tags"].clone();
+        for k in ["tags", "managed"] {
+            if !v[k].is_null() {
+                out[k] = v[k].clone();
+            }
         }
         out
     }
@@ -285,8 +313,10 @@ impl View<'_> {
             format!("{}/keys/{name}", self.base)
         };
         let mut out = json!({"kid": kid, "attributes": v["attributes"]});
-        if !v["tags"].is_null() {
-            out["tags"] = v["tags"].clone();
+        for k in ["tags", "managed"] {
+            if !v[k].is_null() {
+                out[k] = v[k].clone();
+            }
         }
         out
     }
@@ -314,6 +344,74 @@ impl View<'_> {
 }
 
 impl KeyVaultData {
+    /// A certificate's key and secret change through the certificate only.
+    fn refuse_managed(
+        &self,
+        ctx: &RequestContext,
+        op: &str,
+        input: &OpInput,
+        vault: &str,
+    ) -> Result<(), CloudError> {
+        let changes = [
+            "Set", "Create", "Import", "Rotate", "Update", "Delete", "Recover", "Purge",
+        ];
+        if !changes.iter().any(|c| op.starts_with(c)) || op.ends_with("RotationPolicy") {
+            return Ok(());
+        }
+        let (kind, param) = if op.contains("Secret") {
+            (SECRETS, "secret-name")
+        } else {
+            (KEYS, "key-name")
+        };
+        let managed = input
+            .param(param)
+            .and_then(|n| self.record(ctx, vault, kind, n))
+            .is_some_and(|r| r.body["managed"] == true);
+        if managed {
+            return Err(CloudError::new(
+                mcle_sdk::error::ErrorKind::AccessDenied,
+                "Operation is not allowed: the object is managed by a certificate.",
+            )
+            .with_code("Forbidden"));
+        }
+        Ok(())
+    }
+
+    /// What a restore answers with.
+    fn restored(
+        &self,
+        ctx: &RequestContext,
+        vault: &str,
+        kind: Kind,
+        name: &str,
+        view: &View,
+    ) -> Result<Value, CloudError> {
+        let r = self.live(ctx, vault, kind, name)?;
+        Ok(match kind.path {
+            "secrets" => {
+                let input = OpInput {
+                    method: "GET".into(),
+                    path: String::new(),
+                    query: Vec::new(),
+                    path_params: vec![("secret-name".into(), name.into())],
+                    headers: Vec::new(),
+                    body: Value::Null,
+                    raw: Default::default(),
+                };
+                let mut out = self.secret_op(ctx, "GetSecret", &input, vault, view)?;
+                if let Some(o) = out.as_object_mut() {
+                    o.remove("value");
+                }
+                out
+            }
+            "keys" => view.key(name, Self::version(&r, None).unwrap_or(&Value::Null)),
+            _ => {
+                let v = Self::version(&r, None).cloned().unwrap_or_default();
+                Self::bundle(view, name, &r, &v)
+            }
+        })
+    }
+
     /// The vault's certificate contacts: one record per vault, absent until set.
     fn contacts(
         &self,
@@ -385,6 +483,15 @@ impl KeyVaultData {
         if op.ends_with("CertificateContacts") {
             return self.contacts(ctx, op, &vault, &base, &input.body);
         }
+        if op.starts_with("Backup") || op.starts_with("Restore") {
+            return self
+                .backup_op(ctx, op, input, &vault, &view)
+                .map(OpOutput::json);
+        }
+        if op.contains("Certificate") {
+            return self.certificate_op(ctx, op, input, &vault, &view);
+        }
+        self.refuse_managed(ctx, op, input, &vault)?;
         if op.contains("Secret") {
             return Ok(match self.secret_op(ctx, op, input, &vault, &view)? {
                 Value::Null => OpOutput::empty(204),
@@ -500,7 +607,7 @@ impl KeyVaultData {
                     &self.keys,
                     sb,
                     op,
-                    &Self::material(&vault, &name, version),
+                    &Self::material_of(&vault, &name, v),
                     v,
                     &kid,
                     b,
@@ -623,13 +730,10 @@ impl KeyVaultData {
             "PurgeDeletedSecret" | "PurgeDeletedKey" => {
                 let r = self.deleted(ctx, &vault, kind, &name)?;
                 if kind.ty == KEY {
-                    for v in r.body["versions"].as_array().into_iter().flatten() {
-                        let version = v["version"].as_str().unwrap_or_default();
-                        self.keys
-                            .delete(sb, &Self::material(&vault, &name, version));
-                    }
+                    self.purge_key(ctx, &vault, &name, &r);
+                } else {
+                    engine.delete(sb, kind.ty, &r.id);
                 }
-                engine.delete(sb, kind.ty, &r.id);
                 return Ok(OpOutput::empty(204));
             }
             "RecoverDeletedSecret" | "RecoverDeletedKey" => {

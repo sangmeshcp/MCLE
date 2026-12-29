@@ -23,6 +23,30 @@ fn member_key(group: &str, iam_id: &str) -> String {
     format!("{group}/{iam_id}")
 }
 
+fn check_rule(body: &Value) -> Result<(), CloudError> {
+    let conditions = body["conditions"]
+        .as_array()
+        .map(Vec::as_slice)
+        .unwrap_or_default();
+    let complete = |c: &Value| {
+        ["claim", "operator", "value"]
+            .iter()
+            .all(|k| c[*k].as_str().is_some_and(|v| !v.is_empty()))
+    };
+    let ok = body["expiration"]
+        .as_u64()
+        .is_some_and(|e| (1..=24).contains(&e))
+        && body["realm_name"].as_str().is_some_and(|r| !r.is_empty())
+        && !conditions.is_empty()
+        && conditions.iter().all(complete);
+    ok.then_some(()).ok_or_else(|| {
+        CloudError::invalid(
+            "A rule needs a realm_name, an expiration of 1 to 24 hours and complete conditions.",
+        )
+        .with_code("invalid_body")
+    })
+}
+
 #[async_trait::async_trait]
 impl ServiceFacade for AccessGroups {
     fn manifest(&self) -> &'static ServiceManifest {
@@ -119,6 +143,13 @@ impl ServiceFacade for AccessGroups {
                         &member_key(&gid, m["iam_id"].as_str().unwrap_or_default()),
                     );
                 }
+                for r in access::all(h, sb, "group-rule")
+                    .into_iter()
+                    .filter(|r| r["access_group_id"] == gid.as_str())
+                {
+                    let id = r["id"].as_str().unwrap_or_default();
+                    access::delete(h, sb, "group-rule", id);
+                }
                 access::delete(h, sb, "group", &gid);
                 OpOutput::empty(204)
             }
@@ -162,6 +193,59 @@ impl ServiceFacade for AccessGroups {
                 };
                 found.ok_or_else(|| not_found("Member", iam_id))?;
                 OpOutput::empty(204)
+            }
+            "list_access_group_rules" => {
+                group()?;
+                let rules: Vec<Value> = access::all(h, sb, "group-rule")
+                    .into_iter()
+                    .filter(|r| r["access_group_id"] == gid.as_str())
+                    .collect();
+                OpOutput::json(json!({ "rules": rules }))
+            }
+            "add_access_group_rule"
+            | "get_access_group_rule"
+            | "replace_access_group_rule"
+            | "remove_access_group_rule" => {
+                group()?;
+                let rule_id = input.param("rule_id").unwrap_or_default();
+                let found = || {
+                    access::get(h, sb, "group-rule", rule_id)
+                        .filter(|r| r["access_group_id"] == gid.as_str())
+                        .ok_or_else(|| not_found("Rule", rule_id))
+                };
+                match meta.name {
+                    "get_access_group_rule" => OpOutput::json(found()?).with_header("etag", "1"),
+                    "remove_access_group_rule" => {
+                        found()?;
+                        access::delete(h, sb, "group-rule", rule_id);
+                        OpOutput::empty(204)
+                    }
+                    verb => {
+                        check_rule(&input.body)?;
+                        let now = access::now(h);
+                        let adding = verb == "add_access_group_rule";
+                        let mut rule = if adding {
+                            json!({
+                                "id": format!("ClaimRule-{}", h.ids.uuid()),
+                                "access_group_id": gid,
+                                "account_id": group()?["account_id"],
+                                "created_at": now,
+                                "created_by_id": ctx.principal.id,
+                            })
+                        } else {
+                            found()?
+                        };
+                        for k in ["name", "expiration", "realm_name", "conditions"] {
+                            rule[k] = input.body[k].clone();
+                        }
+                        rule["last_modified_at"] = json!(now);
+                        rule["last_modified_by_id"] = json!(ctx.principal.id);
+                        let id = rule["id"].as_str().unwrap_or_default().to_string();
+                        access::put(h, sb, "group-rule", &id, &rule)?;
+                        let status = if adding { 201 } else { 200 };
+                        OpOutput::json_status(status, rule).with_header("etag", "1")
+                    }
+                }
             }
             _ => return Err(CloudError::not_implemented(&ctx.service, &ctx.op)),
         })

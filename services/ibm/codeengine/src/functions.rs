@@ -218,6 +218,10 @@ impl CodeEngine {
             };
             (Bytes::new(), vec![(file.to_string(), Bytes::from(source))])
         };
+        let mut f = f.clone();
+        let store: mcle_sdk::Store<Value> =
+            mcle_sdk::Store::new(self.host.state.clone(), mcle_cloud_ibm::records::NS);
+        crate::stores::inject(&store, &ctx.sandbox, &mut f)?;
         let mut env: BTreeMap<String, String> = BTreeMap::new();
         for e in f["computed_env_variables"]
             .as_array()

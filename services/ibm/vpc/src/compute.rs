@@ -74,6 +74,23 @@ impl Vpc {
         if body.get("zone").is_none() {
             return Err(invalid("zone is required"));
         }
+        let mut body = body;
+        let Some(source) = body.remove("source_snapshot") else {
+            return self.volume(r, body, None);
+        };
+        let snapshot = self.resolve(r, &crate::SNAPSHOT, &source)?;
+        let least = snapshot["minimum_capacity"].as_u64().unwrap_or(10);
+        let capacity = body
+            .get("capacity")
+            .and_then(Value::as_u64)
+            .unwrap_or(least);
+        if capacity < least {
+            return Err(invalid(format!(
+                "capacity must be at least the snapshot's {least} GB"
+            )));
+        }
+        body.insert("capacity".into(), json!(capacity));
+        body.insert("source_snapshot".into(), self.reference(&snapshot));
         self.volume(r, body, None)
     }
 
@@ -212,7 +229,9 @@ impl Vpc {
             .and_then(id_of)
             .unwrap_or_default()
             .to_string();
-        let image = find_image(r, &image_id).ok_or_else(|| not_found("Image", &image_id))?;
+        let image = find_image(r, &image_id)
+            .or_else(|| self.find(r, &crate::IMAGE, &image_id))
+            .ok_or_else(|| not_found("Image", &image_id))?;
         let keys = body
             .get("keys")
             .and_then(Value::as_array)
@@ -401,7 +420,7 @@ impl Vpc {
     }
 
     /// Marks `vol` attached to the instance and returns the attachment.
-    fn attach(
+    pub(crate) fn attach(
         &self,
         r: &Req,
         vol: &Value,
@@ -467,6 +486,7 @@ impl Vpc {
             }
         }
         self.remove(r, &INSTANCE, v["id"].as_str().unwrap_or_default())?;
+        self.forget_member(r, v["id"].as_str().unwrap_or_default())?;
         Ok(())
     }
 
@@ -624,6 +644,14 @@ impl Vpc {
                 targets.push(self.reference(&lb));
             }
         }
+        for g in self.all(r, &crate::ENDPOINT_GATEWAY) {
+            if g["security_groups"]
+                .as_array()
+                .is_some_and(|gs| gs.iter().any(|g| g["id"] == gid))
+            {
+                targets.push(self.reference(&g));
+            }
+        }
         if op.starts_with("list") {
             return Ok(page(r, "targets", targets));
         }
@@ -633,5 +661,54 @@ impl Vpc {
             .find(|t| t["id"] == id)
             .map(OpOutput::json)
             .ok_or_else(|| not_found("Security group target", id))
+    }
+
+    /// Adds or removes a security group on a load balancer, endpoint gateway or network
+    /// interface.
+    pub(crate) fn target_binding(&self, r: &Req, op: &str) -> Result<OpOutput, CloudError> {
+        let gid = r.param("security_group_id").to_string();
+        let group = self.get(r, &SG, &gid)?;
+        let id = r.param("id").to_string();
+        let add = op.starts_with("create");
+        let entry = self.reference(&group);
+        let change = |v: &mut Value| {
+            let mut list = v["security_groups"].as_array().cloned().unwrap_or_default();
+            list.retain(|g| g["id"] != gid.as_str());
+            if add {
+                list.push(entry.clone());
+            }
+            v["security_groups"] = json!(list);
+        };
+        for kind in [&crate::LB, &crate::ENDPOINT_GATEWAY] {
+            if self.find(r, kind, &id).is_some() {
+                let (v, ()) = self.records.modify(r.ctx, &kind.store, &id, |v| {
+                    change(v);
+                    Ok(())
+                })?;
+                return Ok(match add {
+                    true => OpOutput::json_status(201, self.reference(&v)),
+                    false => OpOutput::empty(204),
+                });
+            }
+        }
+        for i in self.all(r, &INSTANCE) {
+            let mut nics = i["_nics"].as_array().cloned().unwrap_or_default();
+            let Some(n) = nics.iter_mut().find(|n| n["id"] == id.as_str()) else {
+                continue;
+            };
+            change(n);
+            let out = json!({"id": n["id"], "name": n["name"], "href": n["href"],
+                "resource_type": "network_interface"});
+            let iid = i["id"].as_str().unwrap_or_default();
+            self.records.modify(r.ctx, &INSTANCE.store, iid, |v| {
+                v["_nics"] = json!(nics);
+                Ok(())
+            })?;
+            return Ok(match add {
+                true => OpOutput::json_status(201, out),
+                false => OpOutput::empty(204),
+            });
+        }
+        Err(not_found("Security group target", &id))
     }
 }

@@ -7,8 +7,10 @@ engines = ["crud"]
 owners = ["@mcle/aws"]
 facade = "custom"
 known_gaps = [
-    "Volumes are records only: no data, no snapshots (a SnapshotId is reported missing), and attaching and modifying complete at once.",
-    "CreateKeyPair is not implemented (import a public key instead), and RunInstances does not check KeyName or create volumes from BlockDeviceMapping.",
+    "Flow logs are records: no traffic is logged. Network ACLs, peering connections and prefix lists carry no traffic either.",
+    "Public images are a small synthetic catalog (Amazon Linux, Ubuntu, Windows) with made-up ids. RunInstances accepts any ImageId, known or not. Registered images are not visible to other accounts, whatever their launch permissions say.",
+    "Volumes and snapshots are records only: they hold no data, and creating, attaching and modifying complete at once. CopySnapshot, CreateSnapshots and snapshot sharing are not implemented.",
+    "CreateKeyPair returns pem only. RunInstances creates the volumes of BlockDeviceMapping but holds no instance store (VirtualName).",
 ]
 
 [service.api]
@@ -63,6 +65,7 @@ generate = "OwnerId={account}"
 
 [crud.resources.network_acl]
 display = "EC2"
+xml_ops = "CreateNetworkAclEntry,ReplaceNetworkAclEntry,DeleteNetworkAclEntry,ReplaceNetworkAclAssociation"
 id_template = "acl-{rand17}"
 id_output = "NetworkAclId"
 id_field = "NetworkAclId"
@@ -72,7 +75,7 @@ name_output = ""
 returns = "record"
 list_field = "NetworkAcls"
 redact = "TagSpecification,DryRun,ClientToken"
-defaults = '{"IsDefault":false,"Entries":[],"Associations":[],"Tags":[]}'
+defaults = '{"IsDefault":false,"Entries":[{"RuleNumber":32767,"Protocol":"-1","RuleAction":"deny","Egress":false,"CidrBlock":"0.0.0.0/0"},{"RuleNumber":32767,"Protocol":"-1","RuleAction":"deny","Egress":true,"CidrBlock":"0.0.0.0/0"}],"Associations":[],"Tags":[]}'
 "copy.CreateNetworkAcl" = "Tags=TagSpecification.0.Tag"
 "wrap.CreateNetworkAcl" = "NetworkAcl"
 "returns.DeleteNetworkAcl" = "empty"
@@ -218,6 +221,7 @@ generate = "VpcOwnerId={account}"
 
 [crud.resources.network_interface]
 display = "EC2"
+xml_ops = "CreateNetworkInterface,DeleteNetworkInterface,AttachNetworkInterface,DetachNetworkInterface,ModifyNetworkInterfaceAttribute,DescribeNetworkInterfaceAttribute"
 id_template = "eni-{rand17}"
 id_output = "NetworkInterfaceId"
 id_field = "NetworkInterfaceId"
@@ -257,7 +261,7 @@ generate = "OwnerId={account}"
 
 [crud.resources.instance]
 display = "EC2"
-xml_ops = "RunInstances,DescribeInstances,TerminateInstances,DescribeInstanceAttribute,DescribeInstanceCreditSpecifications,DescribeInstanceTypes,DescribeAvailabilityZones"
+xml_ops = "RunInstances,DescribeInstances,TerminateInstances,DescribeInstanceAttribute,DescribeInstanceCreditSpecifications,DescribeInstanceTypes,DescribeAvailabilityZones,StartInstances,StopInstances,RebootInstances,DescribeInstanceStatus,ModifyInstanceAttribute,DescribeInstanceTypeOfferings"
 id_template = "i-{rand17}"
 id_output = "InstanceId"
 id_field = "InstanceId"
@@ -285,9 +289,23 @@ defaults = '{"Tags":[]}'
 not_found_code = "InvalidVolume.NotFound"
 
 
+[crud.resources.snapshot]
+display = "EC2"
+xml_ops = "CreateSnapshot,DescribeSnapshots,DeleteSnapshot"
+id_template = "snap-{rand17}"
+id_output = "SnapshotId"
+id_field = "SnapshotId"
+arn_template = "arn:{partition}:ec2:{region}::snapshot/{name}"
+arn_output = "_arn"
+name_output = ""
+returns = "record"
+list_field = "Snapshots"
+defaults = '{"Tags":[]}'
+not_found_code = "InvalidSnapshot.NotFound"
+
 [crud.resources.key_pair]
 display = "EC2"
-xml_ops = "ImportKeyPair,DescribeKeyPairs,DeleteKeyPair"
+xml_ops = "CreateKeyPair,ImportKeyPair,DescribeKeyPairs,DeleteKeyPair"
 id_template = "key-{rand17}"
 id_output = "KeyPairId"
 id_field = "KeyPairId"
@@ -328,6 +346,101 @@ returns = "record"
 list_field = "LaunchTemplates"
 defaults = '{"Tags":[]}'
 not_found_code = "InvalidLaunchTemplateId.NotFound"
+
+[crud.resources.image]
+display = "EC2"
+xml_ops = "DescribeImages,CreateImage,RegisterImage,DeregisterImage,CopyImage,ModifyImageAttribute,DescribeImageAttribute,EnableImageDeprecation,DisableImageDeprecation"
+id_template = "ami-{rand17}"
+id_output = "ImageId"
+id_field = "ImageId"
+arn_template = "arn:{partition}:ec2:{region}::image/{name}"
+arn_output = "_arn"
+name_output = ""
+returns = "record"
+list_field = "Images"
+not_found_code = "InvalidAMIID.NotFound"
+
+[crud.resources.dhcp_options]
+display = "EC2"
+xml_ops = "CreateDhcpOptions,DeleteDhcpOptions,AssociateDhcpOptions"
+id_template = "dopt-{rand17}"
+id_output = "DhcpOptionsId"
+id_field = "DhcpOptionsId"
+arn_template = "arn:{partition}:ec2:{region}:{account}:dhcp-options/{name}"
+arn_output = "_arn"
+name_output = ""
+returns = "record"
+list_field = "DhcpOptions"
+not_found_code = "InvalidDhcpOptionID.NotFound"
+"list_ids.DescribeDhcpOptions" = "DhcpOptionsId=DhcpOptionsId"
+
+[crud.resources.vpc_peering_connection]
+display = "EC2"
+xml_ops = "CreateVpcPeeringConnection,AcceptVpcPeeringConnection,RejectVpcPeeringConnection,DeleteVpcPeeringConnection,ModifyVpcPeeringConnectionOptions"
+id_template = "pcx-{rand17}"
+id_output = "VpcPeeringConnectionId"
+id_field = "VpcPeeringConnectionId"
+arn_template = "arn:{partition}:ec2:{region}:{account}:vpc-peering-connection/{name}"
+arn_output = "_arn"
+name_output = ""
+returns = "record"
+list_field = "VpcPeeringConnections"
+not_found_code = "InvalidVpcPeeringConnectionID.NotFound"
+"list_ids.DescribeVpcPeeringConnections" = "VpcPeeringConnectionId=VpcPeeringConnectionId"
+
+[crud.resources.flow_log]
+display = "EC2"
+xml_ops = "CreateFlowLogs,DeleteFlowLogs"
+id_template = "fl-{rand17}"
+id_output = "FlowLogId"
+id_field = "FlowLogId"
+arn_template = "arn:{partition}:ec2:{region}:{account}:flow-log/{name}"
+arn_output = "_arn"
+name_output = ""
+returns = "record"
+list_field = "FlowLogs"
+not_found_code = "InvalidFlowLogId.NotFound"
+"list_ids.DescribeFlowLogs" = "FlowLogId=FlowLogId"
+
+[crud.resources.egress_only_internet_gateway]
+display = "EC2"
+xml_ops = "CreateEgressOnlyInternetGateway,DeleteEgressOnlyInternetGateway"
+id_template = "eigw-{rand17}"
+id_output = "EgressOnlyInternetGatewayId"
+id_field = "EgressOnlyInternetGatewayId"
+arn_template = "arn:{partition}:ec2:{region}:{account}:egress-only-internet-gateway/{name}"
+arn_output = "_arn"
+name_output = ""
+returns = "record"
+list_field = "EgressOnlyInternetGateways"
+not_found_code = "InvalidGatewayID.NotFound"
+"list_ids.DescribeEgressOnlyInternetGateways" = "EgressOnlyInternetGatewayId=EgressOnlyInternetGatewayId"
+
+[crud.resources.prefix_list]
+display = "EC2"
+xml_ops = "DescribeManagedPrefixLists,GetManagedPrefixListEntries,CreateManagedPrefixList,ModifyManagedPrefixList,DeleteManagedPrefixList"
+id_template = "pl-{rand17}"
+id_output = "PrefixListId"
+id_field = "PrefixListId"
+arn_template = "arn:{partition}:ec2:{region}:{account}:prefix-list/{name}"
+arn_output = "_arn"
+name_output = ""
+returns = "record"
+list_field = "PrefixLists"
+not_found_code = "InvalidPrefixListID.NotFound"
+
+[crud.resources.account_attribute]
+display = "EC2"
+xml_ops = "DescribeRegions,DescribeAccountAttributes"
+id_template = "attr-{rand17}"
+id_output = "AttributeName"
+id_field = "AttributeName"
+arn_template = "arn:{partition}:ec2:{region}:{account}:account-attribute/{name}"
+arn_output = "_arn"
+name_output = ""
+returns = "record"
+list_field = "AccountAttributes"
+not_found_code = "InvalidParameterValue"
 
 [ops.CreateVpc]
 resource = "template:*"
@@ -753,6 +866,26 @@ resource = "scope"
 custom = true
 level = "L2"
 
+[ops.CreateKeyPair]
+resource = "template:key-pair/{KeyName}"
+custom = true
+level = "L2"
+
+[ops.CreateSnapshot]
+resource = "template:volume/{VolumeId}"
+custom = true
+level = "L2"
+
+[ops.DescribeSnapshots]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.DeleteSnapshot]
+resource = "template:snapshot/{SnapshotId}"
+custom = true
+level = "L2"
+
 [ops.ImportKeyPair]
 resource = "template:key-pair/{KeyName}"
 custom = true
@@ -765,5 +898,254 @@ level = "L2"
 
 [ops.DeleteKeyPair]
 resource = "template:key-pair/{KeyName}"
+custom = true
+level = "L2"
+
+[ops.DescribeImages]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.CreateImage]
+resource = "template:instance/{InstanceId}"
+custom = true
+level = "L2"
+
+[ops.RegisterImage]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.DeregisterImage]
+resource = "template:image/{ImageId}"
+custom = true
+level = "L2"
+
+[ops.CopyImage]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.ModifyImageAttribute]
+resource = "template:image/{ImageId}"
+custom = true
+level = "L2"
+
+[ops.DescribeImageAttribute]
+resource = "template:image/{ImageId}"
+custom = true
+level = "L2"
+
+[ops.EnableImageDeprecation]
+resource = "template:image/{ImageId}"
+custom = true
+level = "L2"
+
+[ops.DisableImageDeprecation]
+resource = "template:image/{ImageId}"
+custom = true
+level = "L2"
+
+[ops.StartInstances]
+resource = "template:instance/*"
+custom = true
+level = "L2"
+permissions = [
+  { action = "ec2:StartInstances", resource = "arn:aws:ec2:{region}:{account}:instance/{InstanceId[]}" },
+]
+
+[ops.StopInstances]
+resource = "template:instance/*"
+custom = true
+level = "L2"
+permissions = [
+  { action = "ec2:StopInstances", resource = "arn:aws:ec2:{region}:{account}:instance/{InstanceId[]}" },
+]
+
+[ops.RebootInstances]
+resource = "template:instance/*"
+custom = true
+level = "L2"
+permissions = [
+  { action = "ec2:RebootInstances", resource = "arn:aws:ec2:{region}:{account}:instance/{InstanceId[]}" },
+]
+
+[ops.ModifyInstanceAttribute]
+resource = "template:instance/{InstanceId}"
+custom = true
+level = "L2"
+
+[ops.DescribeInstanceStatus]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.DescribeInstanceTypeOfferings]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.DescribeDhcpOptions]
+crud = "dhcp_options:list"
+level = "L2"
+
+[ops.DescribeVpcPeeringConnections]
+crud = "vpc_peering_connection:list"
+level = "L2"
+
+[ops.DescribeFlowLogs]
+crud = "flow_log:list"
+level = "L2"
+
+[ops.DescribeEgressOnlyInternetGateways]
+crud = "egress_only_internet_gateway:list"
+level = "L2"
+
+[ops.CreateNetworkAclEntry]
+resource = "template:network-acl/{NetworkAclId}"
+custom = true
+level = "L2"
+
+[ops.ReplaceNetworkAclEntry]
+resource = "template:network-acl/{NetworkAclId}"
+custom = true
+level = "L2"
+
+[ops.DeleteNetworkAclEntry]
+resource = "template:network-acl/{NetworkAclId}"
+custom = true
+level = "L2"
+
+[ops.ReplaceNetworkAclAssociation]
+resource = "template:network-acl/{NetworkAclId}"
+custom = true
+level = "L2"
+
+[ops.CreateDhcpOptions]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.DeleteDhcpOptions]
+resource = "template:dhcp-options/{DhcpOptionsId}"
+custom = true
+level = "L2"
+
+[ops.AssociateDhcpOptions]
+resource = "template:vpc/{VpcId}"
+custom = true
+level = "L2"
+
+[ops.CreateVpcPeeringConnection]
+resource = "template:vpc/{VpcId}"
+custom = true
+level = "L2"
+
+[ops.AcceptVpcPeeringConnection]
+resource = "template:vpc-peering-connection/{VpcPeeringConnectionId}"
+custom = true
+level = "L2"
+
+[ops.RejectVpcPeeringConnection]
+resource = "template:vpc-peering-connection/{VpcPeeringConnectionId}"
+custom = true
+level = "L2"
+
+[ops.DeleteVpcPeeringConnection]
+resource = "template:vpc-peering-connection/{VpcPeeringConnectionId}"
+custom = true
+level = "L2"
+
+[ops.ModifyVpcPeeringConnectionOptions]
+resource = "template:vpc-peering-connection/{VpcPeeringConnectionId}"
+custom = true
+level = "L2"
+
+[ops.CreateFlowLogs]
+resource = "template:*"
+custom = true
+level = "L2"
+permissions = [
+  { action = "ec2:CreateFlowLogs" },
+  { action = "iam:PassRole", resource = "{DeliverLogsPermissionArn}", check = "if-sent", context = { "iam:PassedToService" = "vpc-flow-logs.amazonaws.com" } },
+]
+
+[ops.DeleteFlowLogs]
+resource = "template:vpc-flow-log/*"
+custom = true
+level = "L2"
+
+[ops.CreateEgressOnlyInternetGateway]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.DeleteEgressOnlyInternetGateway]
+resource = "template:egress-only-internet-gateway/{EgressOnlyInternetGatewayId}"
+custom = true
+level = "L2"
+
+[ops.DescribeRegions]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.DescribeAccountAttributes]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.CreateNetworkInterface]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.DeleteNetworkInterface]
+resource = "template:network-interface/{NetworkInterfaceId}"
+custom = true
+level = "L2"
+
+[ops.AttachNetworkInterface]
+resource = "template:network-interface/{NetworkInterfaceId}"
+custom = true
+level = "L2"
+
+[ops.DetachNetworkInterface]
+resource = "template:network-interface/*"
+custom = true
+level = "L2"
+
+[ops.ModifyNetworkInterfaceAttribute]
+resource = "template:network-interface/{NetworkInterfaceId}"
+custom = true
+level = "L2"
+
+[ops.DescribeNetworkInterfaceAttribute]
+resource = "template:network-interface/{NetworkInterfaceId}"
+custom = true
+level = "L2"
+
+[ops.DescribeManagedPrefixLists]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.GetManagedPrefixListEntries]
+resource = "template:prefix-list/{PrefixListId}"
+custom = true
+level = "L2"
+
+[ops.CreateManagedPrefixList]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.ModifyManagedPrefixList]
+resource = "template:prefix-list/{PrefixListId}"
+custom = true
+level = "L2"
+
+[ops.DeleteManagedPrefixList]
+resource = "template:prefix-list/{PrefixListId}"
 custom = true
 level = "L2"

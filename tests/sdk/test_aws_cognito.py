@@ -411,8 +411,8 @@ def test_control_plane_and_unsupported_options(idp):
                 dict(AnalyticsConfiguration={"ApplicationId": "a"}), dict(AccessTokenValidity=9999)]:
         assert error(idp.create_user_pool_client, UserPoolId=pool_id, ClientName="x", **bad) == \
             "InvalidParameterException", bad
-    for bad in [dict(LambdaConfig={"DefineAuthChallenge": arn("lambda", "function:x")}), dict(UserPoolAddOns={"AdvancedSecurityMode": "AUDIT"}),
-                dict(DeviceConfiguration={"ChallengeRequiredOnNewDevice": True})]:
+    for bad in [dict(LambdaConfig={"UserMigration": arn("lambda", "function:x")}),
+                dict(UserPoolAddOns={"AdvancedSecurityMode": "AUDIT"})]:
         assert error(idp.create_user_pool, PoolName="x", **bad) == "InvalidParameterException", bad
     assert error(idp.initiate_auth, ClientId=c["ClientId"], AuthFlow="CUSTOM_AUTH",
                  AuthParameters={}) == "InvalidParameterException"
@@ -624,8 +624,10 @@ def test_identity_pools(url, mcle, idp):
         CognitoIdentityProviders=[{"ProviderName": provider, "ClientId": c["ClientId"]}])["IdentityPoolId"]
     assert identity.describe_identity_pool(IdentityPoolId=ident)["IdentityPoolName"] == "i"
     assert ident in [p["IdentityPoolId"] for p in identity.list_identity_pools(MaxResults=60)["IdentityPools"]]
-    assert error(identity.create_identity_pool, IdentityPoolName="x", AllowUnauthenticatedIdentities=True,
-                 SupportedLoginProviders={"accounts.google.com": "a"}) == "InvalidParameterException"
+    social = identity.create_identity_pool(IdentityPoolName="x", AllowUnauthenticatedIdentities=True,
+                                           SupportedLoginProviders={"accounts.google.com": "a"})
+    assert error(identity.get_id, IdentityPoolId=social["IdentityPoolId"],
+                 Logins={"accounts.google.com": "t"}) == "InvalidParameterException"
 
     def role(name, amr, action):
         trust = {"Version": "2012-10-17", "Statement": [{

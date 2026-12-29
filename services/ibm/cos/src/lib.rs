@@ -160,6 +160,12 @@ fn no_bucket(name: &str) -> CloudError {
     )
 }
 
+/// `Days`, or `Years` of 365, of a `DefaultRetention` element.
+fn retention_days(v: &Value) -> Option<i64> {
+    let number = |k: &str| v[k].as_str().and_then(|d| d.parse::<i64>().ok());
+    number("Days").or_else(|| number("Years").map(|y| y.saturating_mul(365)))
+}
+
 /// The bucket name must be 3-63 lowercase letters, digits, `-` or `.`.
 fn valid_name(n: &str) -> bool {
     (3..=63).contains(&n.len())
@@ -317,6 +323,69 @@ impl Cos {
         xml::output(200, "ListAllMyBucketsResult", &body)
     }
 
+    /// Refuses a write that would remove an object a retention setting still protects: the
+    /// bucket's protection policy without versioning, or Object Lock's default retention for
+    /// a delete of one version.
+    fn retained(
+        &self,
+        ctx: &RequestContext,
+        op: &str,
+        name: &str,
+        key: &str,
+        input: &OpInput,
+    ) -> Result<(), CloudError> {
+        let Some(b) = self.records.find(ctx, &BUCKET, name) else {
+            return Ok(());
+        };
+        let version = input.query("versionId").filter(|v| !v.is_empty());
+        let days = if b["versioning"] != "Enabled" {
+            retention_days(&b["protection"]["DefaultRetention"])
+        } else if op == "DeleteObject" && version.is_some() {
+            retention_days(&b["object_lock"]["Rule"]["DefaultRetention"])
+        } else {
+            None
+        };
+        let Some(days) = days.filter(|d| *d > 0) else {
+            return Ok(());
+        };
+        let keys: Vec<String> = match op {
+            "PutObject" | "CopyObject" | "CompleteMultipartUpload" | "DeleteObject" => {
+                vec![key.to_string()]
+            }
+            "DeleteObjects" => {
+                let listed = &input.body["Delete"]["Object"];
+                let one = std::slice::from_ref(listed);
+                listed
+                    .as_array()
+                    .map_or(one, Vec::as_slice)
+                    .iter()
+                    .filter_map(|o| o["Key"].as_str().map(str::to_string))
+                    .collect()
+            }
+            _ => return Ok(()),
+        };
+        let bucket = self.objects.buckets().key(ctx, name)?;
+        let now = self.records.host().clock.now();
+        let kept = keys.iter().any(|k| {
+            self.objects
+                .engine()
+                .get(&ctx.sandbox, &bucket, k, version)
+                .is_ok_and(|v| {
+                    v.modified
+                        .checked_add(time::Duration::days(days.min(365_000)))
+                        .is_none_or(|until| now < until)
+                })
+        });
+        if kept {
+            return Err(s3(
+                403,
+                "AccessDenied",
+                "Access Denied because the object is protected by a retention policy.",
+            ));
+        }
+        Ok(())
+    }
+
     fn set(
         &self,
         ctx: &RequestContext,
@@ -342,6 +411,7 @@ impl Cos {
         let key = input.param("key").unwrap_or_default().to_string();
         let body = &input.body;
         if let Some(op) = s3_op(op, input) {
+            self.retained(ctx, op, &name, &key, input)?;
             return self.objects.serve(ctx, op, &name, &key, input);
         }
         match op {

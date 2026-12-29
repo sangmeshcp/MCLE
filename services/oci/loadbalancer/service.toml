@@ -7,6 +7,9 @@ engines = ["crud"]
 owners = ["@mcle/oci"]
 facade = "custom"
 protocol = "ociRest"
+known_gaps = [
+    "Routing policies, SSL cipher suites and ICMP settings are stored but do not change traffic; health is always OK.",
+]
 
 [service.api]
 source = "MCLE-authored excerpt (OCI Load Balancing API 20170115)"
@@ -146,3 +149,83 @@ custom = true
 
 [ops.UpdateRuleSet]
 custom = true
+
+[ops.ChangeLoadBalancerCompartment]
+custom = true
+level = "L2"
+
+[ops.CreateRoutingPolicy]
+custom = true
+level = "L2"
+
+[ops.ListRoutingPolicies]
+custom = true
+level = "L2"
+
+[ops.GetRoutingPolicy]
+custom = true
+level = "L2"
+
+[ops.UpdateRoutingPolicy]
+custom = true
+level = "L2"
+
+[ops.DeleteRoutingPolicy]
+custom = true
+level = "L2"
+
+[ops.CreateSSLCipherSuite]
+custom = true
+level = "L2"
+
+[ops.ListSSLCipherSuites]
+custom = true
+level = "L2"
+
+[ops.GetSSLCipherSuite]
+custom = true
+level = "L2"
+
+[ops.UpdateSSLCipherSuite]
+custom = true
+level = "L2"
+
+[ops.DeleteSSLCipherSuite]
+custom = true
+level = "L2"
+
+[ops.GetBackendHealth]
+custom = true
+level = "L2"
+
+[ops.GetHealthChecker]
+custom = true
+level = "L2"
+
+[ops.UpdateHealthChecker]
+custom = true
+level = "L2"
+
+[ops.ListListenerRules]
+custom = true
+level = "L2"
+
+[ops.ListLoadBalancerHealths]
+custom = true
+level = "L2"
+
+[ops.GetIcmpConfig]
+custom = true
+level = "L2"
+
+[ops.UpdateIcmpConfig]
+custom = true
+level = "L2"
+
+[ops.UpdateLoadBalancerShape]
+custom = true
+level = "L2"
+
+[ops.UpdateNetworkSecurityGroups]
+custom = true
+level = "L2"

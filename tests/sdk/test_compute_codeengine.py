@@ -137,3 +137,24 @@ def test_iam_grants_one_project_and_not_its_sibling(tmp_path):
         assert requests.get(f"{url}/v2/projects/{a}/job_runs/one", headers=headers).status_code == 200
         assert requests.get(f"{url}/v2/projects/{b}/job_runs", headers=headers).status_code == 403
         assert requests.delete(f"{url}/v2/projects/{b}/apps/web", headers=headers).status_code == 403
+
+
+def test_env_from_config_maps_and_secrets(mcle):
+    c, port = client(mcle.url), free_port()
+    pid = c.create_project(name="p").get_result()["id"]
+    c.create_config_map(project_id=pid, name="settings", data={"MODE": "from-map"})
+    c.create_secret(project_id=pid, name="keys", format="generic", data={"token": "from-secret"})
+    made = app(c, pid, "web", image_port=port, run_env_variables=[
+        {"type": "config_map_full_reference", "reference": "settings", "prefix": "CFG_"},
+        {"type": "secret_key_reference", "reference": "keys", "key": "token", "name": "TOKEN"}])
+    status, text = fetch(mcle.url, urllib.parse.urlparse(made["endpoint"]).netloc)
+    assert status == 200, text
+    env = json.loads(text)["env"]
+    assert (env["CFG_MODE"], env["TOKEN"]) == ("from-map", "from-secret")
+    # The app keeps the references, not the values.
+    stored = c.get_app(project_id=pid, name="web").get_result()["run_env_variables"]
+    assert stored[1]["type"] == "secret_key_reference" and "value" not in stored[1]
+    with pytest.raises(ApiException) as e:
+        app(c, pid, "bad", run_env_variables=[{"type": "secret_full_reference", "reference": "none"}])
+    assert e.value.code == 400
+    c.delete_app(project_id=pid, name="web")

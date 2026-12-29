@@ -3,9 +3,14 @@ cloud = "gcp"
 name = "logging"
 display = "Cloud Logging"
 tier = "T0"
-engines = ["crud", "telemetry"]
+engines = ["crud", "pubsub", "telemetry"]
 owners = ["@mcle/gcp"]
 facade = "custom"
+known_gaps = [
+  "Sinks export only their own project's entries (no aggregated sinks), without checking that the writer identity may write to the destination; Cloud Storage gets one object per log and hour as entries arrive, and BigQuery rows need a BigQuery emulator",
+  "Log buckets, views and links are records: entries are not routed into buckets or removed by retention, and a view does not filter what entries.list returns",
+  "No log scopes, saved or recent queries, CMEK or settings operations",
+]
 
 [service.api]
 source = "googleapis/google-api-go-client@85feeeb550c661cefcff29a6d8e8348e12e9240c (logging/v2)"
@@ -16,40 +21,6 @@ version = "v2"
 [defaults]
 level = "L0"
 plane = "control"
-
-[crud.resources.sink]
-parent_template = "projects/{projectsId}"
-collection = "sinks"
-id_body = "name"
-id_param = "sinksId"
-list_field = "sinks"
-short_name = "true"
-create_time = "createTime"
-defaults = '{"writerIdentity": "serviceAccount:service-org-0@gcp-sa-logging.iam.gserviceaccount.com", "outputVersionFormat": "V2"}'
-
-[ops."projects.sinks.create"]
-crud = "sink:create"
-level = "L2"
-
-[ops."projects.sinks.get"]
-crud = "sink:read"
-level = "L2"
-
-[ops."projects.sinks.list"]
-crud = "sink:list"
-level = "L2"
-
-[ops."projects.sinks.patch"]
-crud = "sink:update"
-level = "L2"
-
-[ops."projects.sinks.update"]
-crud = "sink:update"
-level = "L2"
-
-[ops."projects.sinks.delete"]
-crud = "sink:delete"
-level = "L2"
 
 [crud.resources.metric]
 parent_template = "projects/{projectsId}"
@@ -103,5 +74,709 @@ custom = true
 level = "L2"
 
 [ops."projects.logs.delete"]
+custom = true
+level = "L2"
+
+[ops."billingAccounts.exclusions.create"]
+custom = true
+level = "L2"
+
+[ops."billingAccounts.exclusions.delete"]
+custom = true
+level = "L2"
+
+[ops."billingAccounts.exclusions.get"]
+custom = true
+level = "L2"
+
+[ops."billingAccounts.exclusions.list"]
+custom = true
+level = "L2"
+
+[ops."billingAccounts.exclusions.patch"]
+custom = true
+level = "L2"
+
+[ops."billingAccounts.locations.buckets.create"]
+custom = true
+level = "L2"
+
+[ops."billingAccounts.locations.buckets.createAsync"]
+custom = true
+level = "L2"
+
+[ops."billingAccounts.locations.buckets.delete"]
+custom = true
+level = "L2"
+
+[ops."billingAccounts.locations.buckets.get"]
+custom = true
+level = "L2"
+
+[ops."billingAccounts.locations.buckets.links.create"]
+custom = true
+level = "L2"
+
+[ops."billingAccounts.locations.buckets.links.delete"]
+custom = true
+level = "L2"
+
+[ops."billingAccounts.locations.buckets.links.get"]
+custom = true
+level = "L2"
+
+[ops."billingAccounts.locations.buckets.links.list"]
+custom = true
+level = "L2"
+
+[ops."billingAccounts.locations.buckets.list"]
+custom = true
+level = "L2"
+
+[ops."billingAccounts.locations.buckets.patch"]
+custom = true
+level = "L2"
+
+[ops."billingAccounts.locations.buckets.undelete"]
+custom = true
+level = "L2"
+
+[ops."billingAccounts.locations.buckets.updateAsync"]
+custom = true
+level = "L2"
+
+[ops."billingAccounts.locations.buckets.views.create"]
+custom = true
+level = "L2"
+
+[ops."billingAccounts.locations.buckets.views.delete"]
+custom = true
+level = "L2"
+
+[ops."billingAccounts.locations.buckets.views.get"]
+custom = true
+level = "L2"
+
+[ops."billingAccounts.locations.buckets.views.list"]
+custom = true
+level = "L2"
+
+[ops."billingAccounts.locations.buckets.views.logs.list"]
+custom = true
+level = "L2"
+
+[ops."billingAccounts.locations.buckets.views.patch"]
+custom = true
+level = "L2"
+
+[ops."billingAccounts.locations.get"]
+custom = true
+level = "L2"
+
+[ops."billingAccounts.locations.list"]
+custom = true
+level = "L2"
+
+[ops."billingAccounts.locations.operations.cancel"]
+custom = true
+level = "L2"
+
+[ops."billingAccounts.locations.operations.get"]
+custom = true
+level = "L2"
+
+[ops."billingAccounts.locations.operations.list"]
+custom = true
+level = "L2"
+
+[ops."billingAccounts.sinks.create"]
+custom = true
+level = "L2"
+
+[ops."billingAccounts.sinks.delete"]
+custom = true
+level = "L2"
+
+[ops."billingAccounts.sinks.get"]
+custom = true
+level = "L2"
+
+[ops."billingAccounts.sinks.list"]
+custom = true
+level = "L2"
+
+[ops."billingAccounts.sinks.patch"]
+custom = true
+level = "L2"
+
+[ops."billingAccounts.sinks.update"]
+custom = true
+level = "L2"
+
+[ops."exclusions.create"]
+custom = true
+level = "L2"
+
+[ops."exclusions.delete"]
+custom = true
+level = "L2"
+
+[ops."exclusions.get"]
+custom = true
+level = "L2"
+
+[ops."exclusions.list"]
+custom = true
+level = "L2"
+
+[ops."exclusions.patch"]
+custom = true
+level = "L2"
+
+[ops."folders.exclusions.create"]
+custom = true
+level = "L2"
+
+[ops."folders.exclusions.delete"]
+custom = true
+level = "L2"
+
+[ops."folders.exclusions.get"]
+custom = true
+level = "L2"
+
+[ops."folders.exclusions.list"]
+custom = true
+level = "L2"
+
+[ops."folders.exclusions.patch"]
+custom = true
+level = "L2"
+
+[ops."folders.locations.buckets.create"]
+custom = true
+level = "L2"
+
+[ops."folders.locations.buckets.createAsync"]
+custom = true
+level = "L2"
+
+[ops."folders.locations.buckets.delete"]
+custom = true
+level = "L2"
+
+[ops."folders.locations.buckets.get"]
+custom = true
+level = "L2"
+
+[ops."folders.locations.buckets.links.create"]
+custom = true
+level = "L2"
+
+[ops."folders.locations.buckets.links.delete"]
+custom = true
+level = "L2"
+
+[ops."folders.locations.buckets.links.get"]
+custom = true
+level = "L2"
+
+[ops."folders.locations.buckets.links.list"]
+custom = true
+level = "L2"
+
+[ops."folders.locations.buckets.list"]
+custom = true
+level = "L2"
+
+[ops."folders.locations.buckets.patch"]
+custom = true
+level = "L2"
+
+[ops."folders.locations.buckets.undelete"]
+custom = true
+level = "L2"
+
+[ops."folders.locations.buckets.updateAsync"]
+custom = true
+level = "L2"
+
+[ops."folders.locations.buckets.views.create"]
+custom = true
+level = "L2"
+
+[ops."folders.locations.buckets.views.delete"]
+custom = true
+level = "L2"
+
+[ops."folders.locations.buckets.views.get"]
+custom = true
+level = "L2"
+
+[ops."folders.locations.buckets.views.getIamPolicy"]
+custom = true
+level = "L2"
+
+[ops."folders.locations.buckets.views.list"]
+custom = true
+level = "L2"
+
+[ops."folders.locations.buckets.views.logs.list"]
+custom = true
+level = "L2"
+
+[ops."folders.locations.buckets.views.patch"]
+custom = true
+level = "L2"
+
+[ops."folders.locations.buckets.views.setIamPolicy"]
+custom = true
+level = "L2"
+
+[ops."folders.locations.buckets.views.testIamPermissions"]
+iam_action = "none:testIamPermissions"
+custom = true
+level = "L2"
+
+[ops."folders.locations.get"]
+custom = true
+level = "L2"
+
+[ops."folders.locations.list"]
+custom = true
+level = "L2"
+
+[ops."folders.locations.operations.cancel"]
+custom = true
+level = "L2"
+
+[ops."folders.locations.operations.get"]
+custom = true
+level = "L2"
+
+[ops."folders.locations.operations.list"]
+custom = true
+level = "L2"
+
+[ops."folders.sinks.create"]
+custom = true
+level = "L2"
+
+[ops."folders.sinks.delete"]
+custom = true
+level = "L2"
+
+[ops."folders.sinks.get"]
+custom = true
+level = "L2"
+
+[ops."folders.sinks.list"]
+custom = true
+level = "L2"
+
+[ops."folders.sinks.patch"]
+custom = true
+level = "L2"
+
+[ops."folders.sinks.update"]
+custom = true
+level = "L2"
+
+[ops."locations.buckets.create"]
+custom = true
+level = "L2"
+
+[ops."locations.buckets.createAsync"]
+custom = true
+level = "L2"
+
+[ops."locations.buckets.delete"]
+custom = true
+level = "L2"
+
+[ops."locations.buckets.get"]
+custom = true
+level = "L2"
+
+[ops."locations.buckets.links.create"]
+custom = true
+level = "L2"
+
+[ops."locations.buckets.links.delete"]
+custom = true
+level = "L2"
+
+[ops."locations.buckets.links.get"]
+custom = true
+level = "L2"
+
+[ops."locations.buckets.links.list"]
+custom = true
+level = "L2"
+
+[ops."locations.buckets.list"]
+custom = true
+level = "L2"
+
+[ops."locations.buckets.patch"]
+custom = true
+level = "L2"
+
+[ops."locations.buckets.undelete"]
+custom = true
+level = "L2"
+
+[ops."locations.buckets.updateAsync"]
+custom = true
+level = "L2"
+
+[ops."locations.buckets.views.create"]
+custom = true
+level = "L2"
+
+[ops."locations.buckets.views.delete"]
+custom = true
+level = "L2"
+
+[ops."locations.buckets.views.get"]
+custom = true
+level = "L2"
+
+[ops."locations.buckets.views.getIamPolicy"]
+custom = true
+level = "L2"
+
+[ops."locations.buckets.views.list"]
+custom = true
+level = "L2"
+
+[ops."locations.buckets.views.patch"]
+custom = true
+level = "L2"
+
+[ops."locations.buckets.views.setIamPolicy"]
+custom = true
+level = "L2"
+
+[ops."locations.buckets.views.testIamPermissions"]
+iam_action = "none:testIamPermissions"
+custom = true
+level = "L2"
+
+[ops."locations.get"]
+custom = true
+level = "L2"
+
+[ops."locations.list"]
+custom = true
+level = "L2"
+
+[ops."locations.operations.cancel"]
+custom = true
+level = "L2"
+
+[ops."locations.operations.get"]
+custom = true
+level = "L2"
+
+[ops."locations.operations.list"]
+custom = true
+level = "L2"
+
+[ops."organizations.exclusions.create"]
+custom = true
+level = "L2"
+
+[ops."organizations.exclusions.delete"]
+custom = true
+level = "L2"
+
+[ops."organizations.exclusions.get"]
+custom = true
+level = "L2"
+
+[ops."organizations.exclusions.list"]
+custom = true
+level = "L2"
+
+[ops."organizations.exclusions.patch"]
+custom = true
+level = "L2"
+
+[ops."organizations.locations.buckets.create"]
+custom = true
+level = "L2"
+
+[ops."organizations.locations.buckets.createAsync"]
+custom = true
+level = "L2"
+
+[ops."organizations.locations.buckets.delete"]
+custom = true
+level = "L2"
+
+[ops."organizations.locations.buckets.get"]
+custom = true
+level = "L2"
+
+[ops."organizations.locations.buckets.links.create"]
+custom = true
+level = "L2"
+
+[ops."organizations.locations.buckets.links.delete"]
+custom = true
+level = "L2"
+
+[ops."organizations.locations.buckets.links.get"]
+custom = true
+level = "L2"
+
+[ops."organizations.locations.buckets.links.list"]
+custom = true
+level = "L2"
+
+[ops."organizations.locations.buckets.list"]
+custom = true
+level = "L2"
+
+[ops."organizations.locations.buckets.patch"]
+custom = true
+level = "L2"
+
+[ops."organizations.locations.buckets.undelete"]
+custom = true
+level = "L2"
+
+[ops."organizations.locations.buckets.updateAsync"]
+custom = true
+level = "L2"
+
+[ops."organizations.locations.buckets.views.create"]
+custom = true
+level = "L2"
+
+[ops."organizations.locations.buckets.views.delete"]
+custom = true
+level = "L2"
+
+[ops."organizations.locations.buckets.views.get"]
+custom = true
+level = "L2"
+
+[ops."organizations.locations.buckets.views.getIamPolicy"]
+custom = true
+level = "L2"
+
+[ops."organizations.locations.buckets.views.list"]
+custom = true
+level = "L2"
+
+[ops."organizations.locations.buckets.views.logs.list"]
+custom = true
+level = "L2"
+
+[ops."organizations.locations.buckets.views.patch"]
+custom = true
+level = "L2"
+
+[ops."organizations.locations.buckets.views.setIamPolicy"]
+custom = true
+level = "L2"
+
+[ops."organizations.locations.buckets.views.testIamPermissions"]
+iam_action = "none:testIamPermissions"
+custom = true
+level = "L2"
+
+[ops."organizations.locations.get"]
+custom = true
+level = "L2"
+
+[ops."organizations.locations.list"]
+custom = true
+level = "L2"
+
+[ops."organizations.locations.operations.cancel"]
+custom = true
+level = "L2"
+
+[ops."organizations.locations.operations.get"]
+custom = true
+level = "L2"
+
+[ops."organizations.locations.operations.list"]
+custom = true
+level = "L2"
+
+[ops."organizations.sinks.create"]
+custom = true
+level = "L2"
+
+[ops."organizations.sinks.delete"]
+custom = true
+level = "L2"
+
+[ops."organizations.sinks.get"]
+custom = true
+level = "L2"
+
+[ops."organizations.sinks.list"]
+custom = true
+level = "L2"
+
+[ops."organizations.sinks.patch"]
+custom = true
+level = "L2"
+
+[ops."organizations.sinks.update"]
+custom = true
+level = "L2"
+
+[ops."projects.exclusions.create"]
+custom = true
+level = "L2"
+
+[ops."projects.exclusions.delete"]
+custom = true
+level = "L2"
+
+[ops."projects.exclusions.get"]
+custom = true
+level = "L2"
+
+[ops."projects.exclusions.list"]
+custom = true
+level = "L2"
+
+[ops."projects.exclusions.patch"]
+custom = true
+level = "L2"
+
+[ops."projects.locations.buckets.create"]
+custom = true
+level = "L2"
+
+[ops."projects.locations.buckets.createAsync"]
+custom = true
+level = "L2"
+
+[ops."projects.locations.buckets.delete"]
+custom = true
+level = "L2"
+
+[ops."projects.locations.buckets.get"]
+custom = true
+level = "L2"
+
+[ops."projects.locations.buckets.links.create"]
+custom = true
+level = "L2"
+
+[ops."projects.locations.buckets.links.delete"]
+custom = true
+level = "L2"
+
+[ops."projects.locations.buckets.links.get"]
+custom = true
+level = "L2"
+
+[ops."projects.locations.buckets.links.list"]
+custom = true
+level = "L2"
+
+[ops."projects.locations.buckets.list"]
+custom = true
+level = "L2"
+
+[ops."projects.locations.buckets.patch"]
+custom = true
+level = "L2"
+
+[ops."projects.locations.buckets.undelete"]
+custom = true
+level = "L2"
+
+[ops."projects.locations.buckets.updateAsync"]
+custom = true
+level = "L2"
+
+[ops."projects.locations.buckets.views.create"]
+custom = true
+level = "L2"
+
+[ops."projects.locations.buckets.views.delete"]
+custom = true
+level = "L2"
+
+[ops."projects.locations.buckets.views.get"]
+custom = true
+level = "L2"
+
+[ops."projects.locations.buckets.views.getIamPolicy"]
+custom = true
+level = "L2"
+
+[ops."projects.locations.buckets.views.list"]
+custom = true
+level = "L2"
+
+[ops."projects.locations.buckets.views.logs.list"]
+custom = true
+level = "L2"
+
+[ops."projects.locations.buckets.views.patch"]
+custom = true
+level = "L2"
+
+[ops."projects.locations.buckets.views.setIamPolicy"]
+custom = true
+level = "L2"
+
+[ops."projects.locations.buckets.views.testIamPermissions"]
+iam_action = "none:testIamPermissions"
+custom = true
+level = "L2"
+
+[ops."projects.sinks.create"]
+custom = true
+level = "L2"
+
+[ops."projects.sinks.delete"]
+custom = true
+level = "L2"
+
+[ops."projects.sinks.get"]
+custom = true
+level = "L2"
+
+[ops."projects.sinks.list"]
+custom = true
+level = "L2"
+
+[ops."projects.sinks.patch"]
+custom = true
+level = "L2"
+
+[ops."projects.sinks.update"]
+custom = true
+level = "L2"
+
+[ops."sinks.create"]
+custom = true
+level = "L2"
+
+[ops."sinks.delete"]
+custom = true
+level = "L2"
+
+[ops."sinks.get"]
+custom = true
+level = "L2"
+
+[ops."sinks.list"]
+custom = true
+level = "L2"
+
+[ops."sinks.update"]
 custom = true
 level = "L2"

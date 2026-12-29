@@ -278,6 +278,125 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn v3_folders_create(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn v3_folders_delete(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn v3_folders_get(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn v3_folders_get_iam_policy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn v3_folders_list(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn v3_folders_move(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn v3_folders_patch(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn v3_folders_search(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn v3_folders_set_iam_policy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn v3_folders_test_iam_permissions(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn v3_folders_undelete(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn v3_operations_get(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn v3_organizations_get(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn v3_organizations_get_iam_policy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn v3_organizations_search(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn v3_organizations_set_iam_policy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn v3_organizations_test_iam_permissions(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn v3_projects_get(
         &self,
         ctx: &RequestContext,
@@ -300,6 +419,139 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn v3_projects_test_iam_permissions(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn v3_tag_bindings_create(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn v3_tag_bindings_delete(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn v3_tag_bindings_list(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn v3_tag_keys_create(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn v3_tag_keys_delete(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn v3_tag_keys_get(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn v3_tag_keys_get_iam_policy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn v3_tag_keys_list(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn v3_tag_keys_patch(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn v3_tag_keys_set_iam_policy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn v3_tag_keys_test_iam_permissions(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn v3_tag_values_create(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn v3_tag_values_delete(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn v3_tag_values_get(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn v3_tag_values_get_iam_policy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn v3_tag_values_list(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn v3_tag_values_patch(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn v3_tag_values_set_iam_policy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn v3_tag_values_test_iam_permissions(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -587,6 +839,125 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::V3_FOLDERS_CREATE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.v3_folders_create(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::V3_FOLDERS_DELETE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.v3_folders_delete(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::V3_FOLDERS_GET => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.v3_folders_get(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::V3_FOLDERS_GET_IAM_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.v3_folders_get_iam_policy(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::V3_FOLDERS_LIST => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.v3_folders_list(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::V3_FOLDERS_MOVE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.v3_folders_move(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::V3_FOLDERS_PATCH => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.v3_folders_patch(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::V3_FOLDERS_SEARCH => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.v3_folders_search(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::V3_FOLDERS_SET_IAM_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.v3_folders_set_iam_policy(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::V3_FOLDERS_TEST_IAM_PERMISSIONS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.v3_folders_test_iam_permissions(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::V3_FOLDERS_UNDELETE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.v3_folders_undelete(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::V3_OPERATIONS_GET => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.v3_operations_get(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::V3_ORGANIZATIONS_GET => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.v3_organizations_get(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::V3_ORGANIZATIONS_GET_IAM_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.v3_organizations_get_iam_policy(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::V3_ORGANIZATIONS_SEARCH => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.v3_organizations_search(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::V3_ORGANIZATIONS_SET_IAM_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.v3_organizations_set_iam_policy(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::V3_ORGANIZATIONS_TEST_IAM_PERMISSIONS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.v3_organizations_test_iam_permissions(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::V3_PROJECTS_GET => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -612,6 +983,139 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.v3_projects_test_iam_permissions(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::V3_TAG_BINDINGS_CREATE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.v3_tag_bindings_create(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::V3_TAG_BINDINGS_DELETE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.v3_tag_bindings_delete(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::V3_TAG_BINDINGS_LIST => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.v3_tag_bindings_list(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::V3_TAG_KEYS_CREATE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.v3_tag_keys_create(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::V3_TAG_KEYS_DELETE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.v3_tag_keys_delete(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::V3_TAG_KEYS_GET => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.v3_tag_keys_get(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::V3_TAG_KEYS_GET_IAM_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.v3_tag_keys_get_iam_policy(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::V3_TAG_KEYS_LIST => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.v3_tag_keys_list(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::V3_TAG_KEYS_PATCH => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.v3_tag_keys_patch(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::V3_TAG_KEYS_SET_IAM_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.v3_tag_keys_set_iam_policy(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::V3_TAG_KEYS_TEST_IAM_PERMISSIONS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.v3_tag_keys_test_iam_permissions(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::V3_TAG_VALUES_CREATE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.v3_tag_values_create(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::V3_TAG_VALUES_DELETE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.v3_tag_values_delete(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::V3_TAG_VALUES_GET => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.v3_tag_values_get(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::V3_TAG_VALUES_GET_IAM_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.v3_tag_values_get_iam_policy(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::V3_TAG_VALUES_LIST => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.v3_tag_values_list(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::V3_TAG_VALUES_PATCH => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.v3_tag_values_patch(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::V3_TAG_VALUES_SET_IAM_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.v3_tag_values_set_iam_policy(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::V3_TAG_VALUES_TEST_IAM_PERMISSIONS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.v3_tag_values_test_iam_permissions(ctx, Request { body, raw: input })
                     .await?,
             )
         }

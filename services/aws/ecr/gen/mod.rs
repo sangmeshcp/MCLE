@@ -613,8 +613,8 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "PutImageScanningConfiguration",
         iam_action: IamAction("ecr:PutImageScanningConfiguration"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("{repositoryName}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -625,8 +625,8 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "PutImageTagMutability",
         iam_action: IamAction("ecr:PutImageTagMutability"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("{repositoryName}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,

@@ -36,63 +36,65 @@ pub mod op {
     pub const GET_CERTIFICATE_POLICY: OpId = OpId(16);
     pub const GET_CERTIFICATE_VERSIONS: OpId = OpId(17);
     pub const GET_CERTIFICATES: OpId = OpId(18);
-    pub const GET_CURRENT_KEY: OpId = OpId(19);
-    pub const GET_CURRENT_SECRET: OpId = OpId(20);
-    pub const GET_DELETED_CERTIFICATE: OpId = OpId(21);
-    pub const GET_DELETED_CERTIFICATES: OpId = OpId(22);
-    pub const GET_DELETED_KEY: OpId = OpId(23);
-    pub const GET_DELETED_KEYS: OpId = OpId(24);
-    pub const GET_DELETED_SECRET: OpId = OpId(25);
-    pub const GET_DELETED_SECRETS: OpId = OpId(26);
-    pub const GET_KEY: OpId = OpId(27);
-    pub const GET_KEY_ROTATION_POLICY: OpId = OpId(28);
-    pub const GET_KEY_VERSIONS: OpId = OpId(29);
-    pub const GET_KEYS: OpId = OpId(30);
-    pub const GET_RANDOM_BYTES: OpId = OpId(31);
-    pub const GET_SECRET: OpId = OpId(32);
-    pub const GET_SECRET_VERSIONS: OpId = OpId(33);
-    pub const GET_SECRETS: OpId = OpId(34);
-    pub const IMPORT_CERTIFICATE: OpId = OpId(35);
-    pub const IMPORT_KEY: OpId = OpId(36);
-    pub const MERGE_CERTIFICATE: OpId = OpId(37);
-    pub const PURGE_DELETED_CERTIFICATE: OpId = OpId(38);
-    pub const PURGE_DELETED_KEY: OpId = OpId(39);
-    pub const PURGE_DELETED_SECRET: OpId = OpId(40);
-    pub const RECOVER_DELETED_CERTIFICATE: OpId = OpId(41);
-    pub const RECOVER_DELETED_KEY: OpId = OpId(42);
-    pub const RECOVER_DELETED_SECRET: OpId = OpId(43);
-    pub const RESTORE_CERTIFICATE: OpId = OpId(44);
-    pub const RESTORE_KEY: OpId = OpId(45);
-    pub const RESTORE_SECRET: OpId = OpId(46);
-    pub const ROTATE_KEY: OpId = OpId(47);
-    pub const SET_CERTIFICATE_CONTACTS: OpId = OpId(48);
-    pub const SET_CERTIFICATE_ISSUER: OpId = OpId(49);
-    pub const SET_SECRET: OpId = OpId(50);
-    pub const UPDATE_CERTIFICATE: OpId = OpId(51);
-    pub const UPDATE_CERTIFICATE_ISSUER: OpId = OpId(52);
-    pub const UPDATE_CERTIFICATE_OPERATION: OpId = OpId(53);
-    pub const UPDATE_CERTIFICATE_POLICY: OpId = OpId(54);
-    pub const UPDATE_CURRENT_KEY: OpId = OpId(55);
-    pub const UPDATE_CURRENT_SECRET: OpId = OpId(56);
-    pub const UPDATE_KEY: OpId = OpId(57);
-    pub const UPDATE_KEY_ROTATION_POLICY: OpId = OpId(58);
-    pub const UPDATE_SECRET: OpId = OpId(59);
-    pub const VAULT_ENDPOINT: OpId = OpId(60);
-    pub const DECRYPT: OpId = OpId(61);
-    pub const ENCRYPT: OpId = OpId(62);
-    pub const RELEASE: OpId = OpId(63);
-    pub const SIGN: OpId = OpId(64);
-    pub const UNWRAP_KEY: OpId = OpId(65);
-    pub const VERIFY: OpId = OpId(66);
-    pub const WRAP_KEY: OpId = OpId(67);
+    pub const GET_CURRENT_CERTIFICATE: OpId = OpId(19);
+    pub const GET_CURRENT_KEY: OpId = OpId(20);
+    pub const GET_CURRENT_SECRET: OpId = OpId(21);
+    pub const GET_DELETED_CERTIFICATE: OpId = OpId(22);
+    pub const GET_DELETED_CERTIFICATES: OpId = OpId(23);
+    pub const GET_DELETED_KEY: OpId = OpId(24);
+    pub const GET_DELETED_KEYS: OpId = OpId(25);
+    pub const GET_DELETED_SECRET: OpId = OpId(26);
+    pub const GET_DELETED_SECRETS: OpId = OpId(27);
+    pub const GET_KEY: OpId = OpId(28);
+    pub const GET_KEY_ROTATION_POLICY: OpId = OpId(29);
+    pub const GET_KEY_VERSIONS: OpId = OpId(30);
+    pub const GET_KEYS: OpId = OpId(31);
+    pub const GET_RANDOM_BYTES: OpId = OpId(32);
+    pub const GET_SECRET: OpId = OpId(33);
+    pub const GET_SECRET_VERSIONS: OpId = OpId(34);
+    pub const GET_SECRETS: OpId = OpId(35);
+    pub const IMPORT_CERTIFICATE: OpId = OpId(36);
+    pub const IMPORT_KEY: OpId = OpId(37);
+    pub const MERGE_CERTIFICATE: OpId = OpId(38);
+    pub const PURGE_DELETED_CERTIFICATE: OpId = OpId(39);
+    pub const PURGE_DELETED_KEY: OpId = OpId(40);
+    pub const PURGE_DELETED_SECRET: OpId = OpId(41);
+    pub const RECOVER_DELETED_CERTIFICATE: OpId = OpId(42);
+    pub const RECOVER_DELETED_KEY: OpId = OpId(43);
+    pub const RECOVER_DELETED_SECRET: OpId = OpId(44);
+    pub const RESTORE_CERTIFICATE: OpId = OpId(45);
+    pub const RESTORE_KEY: OpId = OpId(46);
+    pub const RESTORE_SECRET: OpId = OpId(47);
+    pub const ROTATE_KEY: OpId = OpId(48);
+    pub const SET_CERTIFICATE_CONTACTS: OpId = OpId(49);
+    pub const SET_CERTIFICATE_ISSUER: OpId = OpId(50);
+    pub const SET_SECRET: OpId = OpId(51);
+    pub const UPDATE_CERTIFICATE: OpId = OpId(52);
+    pub const UPDATE_CERTIFICATE_ISSUER: OpId = OpId(53);
+    pub const UPDATE_CERTIFICATE_OPERATION: OpId = OpId(54);
+    pub const UPDATE_CERTIFICATE_POLICY: OpId = OpId(55);
+    pub const UPDATE_CURRENT_CERTIFICATE: OpId = OpId(56);
+    pub const UPDATE_CURRENT_KEY: OpId = OpId(57);
+    pub const UPDATE_CURRENT_SECRET: OpId = OpId(58);
+    pub const UPDATE_KEY: OpId = OpId(59);
+    pub const UPDATE_KEY_ROTATION_POLICY: OpId = OpId(60);
+    pub const UPDATE_SECRET: OpId = OpId(61);
+    pub const VAULT_ENDPOINT: OpId = OpId(62);
+    pub const DECRYPT: OpId = OpId(63);
+    pub const ENCRYPT: OpId = OpId(64);
+    pub const RELEASE: OpId = OpId(65);
+    pub const SIGN: OpId = OpId(66);
+    pub const UNWRAP_KEY: OpId = OpId(67);
+    pub const VERIFY: OpId = OpId(68);
+    pub const WRAP_KEY: OpId = OpId(69);
 }
 
-pub static OPS: [OpMeta; 68] = [
+pub static OPS: [OpMeta; 70] = [
     OpMeta {
         name: "BackupCertificate",
         iam_action: IamAction("Microsoft.KeyVault/vaults/certificates/write"),
         resource: ResourceExtractor::Template("{host}/certificates/{certificate-name}"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -104,7 +106,7 @@ pub static OPS: [OpMeta; 68] = [
         name: "BackupKey",
         iam_action: IamAction("Microsoft.KeyVault/vaults/keys/backup/action"),
         resource: ResourceExtractor::Template("{host}/keys/{key-name}"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -116,7 +118,7 @@ pub static OPS: [OpMeta; 68] = [
         name: "BackupSecret",
         iam_action: IamAction("Microsoft.KeyVault/vaults/secrets/backup/action"),
         resource: ResourceExtractor::Template("{host}/secrets/{secret-name}"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -128,7 +130,7 @@ pub static OPS: [OpMeta; 68] = [
         name: "CreateCertificate",
         iam_action: IamAction("Microsoft.KeyVault/vaults/certificates/write"),
         resource: ResourceExtractor::Template("{host}/certificates/{certificate-name}"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -152,7 +154,7 @@ pub static OPS: [OpMeta; 68] = [
         name: "DeleteCertificate",
         iam_action: IamAction("Microsoft.KeyVault/vaults/certificates/delete"),
         resource: ResourceExtractor::Template("{host}/certificates/{certificate-name}"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -176,7 +178,7 @@ pub static OPS: [OpMeta; 68] = [
         name: "DeleteCertificateIssuer",
         iam_action: IamAction("Microsoft.KeyVault/vaults/certificatecas/delete"),
         resource: ResourceExtractor::Template("{host}"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -188,7 +190,7 @@ pub static OPS: [OpMeta; 68] = [
         name: "DeleteCertificateOperation",
         iam_action: IamAction("Microsoft.KeyVault/vaults/certificates/delete"),
         resource: ResourceExtractor::Template("{host}/certificates/{certificate-name}"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -224,7 +226,7 @@ pub static OPS: [OpMeta; 68] = [
         name: "GetCertificate",
         iam_action: IamAction("Microsoft.KeyVault/vaults/certificates/read"),
         resource: ResourceExtractor::Template("{host}/certificates/{certificate-name}"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -248,7 +250,7 @@ pub static OPS: [OpMeta; 68] = [
         name: "GetCertificateIssuer",
         iam_action: IamAction("Microsoft.KeyVault/vaults/certificatecas/read"),
         resource: ResourceExtractor::Template("{host}"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -260,7 +262,7 @@ pub static OPS: [OpMeta; 68] = [
         name: "GetCertificateIssuers",
         iam_action: IamAction("Microsoft.KeyVault/vaults/certificatecas/read"),
         resource: ResourceExtractor::Template("{host}"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -272,7 +274,7 @@ pub static OPS: [OpMeta; 68] = [
         name: "GetCertificateOperation",
         iam_action: IamAction("Microsoft.KeyVault/vaults/certificates/read"),
         resource: ResourceExtractor::Template("{host}/certificates/{certificate-name}"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -284,7 +286,7 @@ pub static OPS: [OpMeta; 68] = [
         name: "GetCertificatePolicy",
         iam_action: IamAction("Microsoft.KeyVault/vaults/certificates/read"),
         resource: ResourceExtractor::Template("{host}/certificates/{certificate-name}"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -296,7 +298,7 @@ pub static OPS: [OpMeta; 68] = [
         name: "GetCertificateVersions",
         iam_action: IamAction("Microsoft.KeyVault/vaults/certificates/read"),
         resource: ResourceExtractor::Template("{host}/certificates/{certificate-name}"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -308,7 +310,19 @@ pub static OPS: [OpMeta; 68] = [
         name: "GetCertificates",
         iam_action: IamAction("Microsoft.KeyVault/vaults/certificates/read"),
         resource: ResourceExtractor::Template("{host}"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Data,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "GetCurrentCertificate",
+        iam_action: IamAction("Microsoft.KeyVault/vaults/certificates/read"),
+        resource: ResourceExtractor::Template("{host}/certificates/{certificate-name}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -344,7 +358,7 @@ pub static OPS: [OpMeta; 68] = [
         name: "GetDeletedCertificate",
         iam_action: IamAction("Microsoft.KeyVault/vaults/certificates/read"),
         resource: ResourceExtractor::Template("{host}"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -356,7 +370,7 @@ pub static OPS: [OpMeta; 68] = [
         name: "GetDeletedCertificates",
         iam_action: IamAction("Microsoft.KeyVault/vaults/certificates/read"),
         resource: ResourceExtractor::Template("{host}"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -512,7 +526,7 @@ pub static OPS: [OpMeta; 68] = [
         name: "ImportCertificate",
         iam_action: IamAction("Microsoft.KeyVault/vaults/certificates/write"),
         resource: ResourceExtractor::Template("{host}/certificates/{certificate-name}"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -536,7 +550,7 @@ pub static OPS: [OpMeta; 68] = [
         name: "MergeCertificate",
         iam_action: IamAction("Microsoft.KeyVault/vaults/certificates/write"),
         resource: ResourceExtractor::Template("{host}/certificates/{certificate-name}"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -548,7 +562,7 @@ pub static OPS: [OpMeta; 68] = [
         name: "PurgeDeletedCertificate",
         iam_action: IamAction("Microsoft.KeyVault/vaults/certificates/delete"),
         resource: ResourceExtractor::Template("{host}"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -584,7 +598,7 @@ pub static OPS: [OpMeta; 68] = [
         name: "RecoverDeletedCertificate",
         iam_action: IamAction("Microsoft.KeyVault/vaults/certificates/write"),
         resource: ResourceExtractor::Template("{host}"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -620,7 +634,7 @@ pub static OPS: [OpMeta; 68] = [
         name: "RestoreCertificate",
         iam_action: IamAction("Microsoft.KeyVault/vaults/certificates/write"),
         resource: ResourceExtractor::Template("{host}"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -632,7 +646,7 @@ pub static OPS: [OpMeta; 68] = [
         name: "RestoreKey",
         iam_action: IamAction("Microsoft.KeyVault/vaults/keys/restore/action"),
         resource: ResourceExtractor::Template("{host}"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -644,7 +658,7 @@ pub static OPS: [OpMeta; 68] = [
         name: "RestoreSecret",
         iam_action: IamAction("Microsoft.KeyVault/vaults/secrets/restore/action"),
         resource: ResourceExtractor::Template("{host}"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -680,7 +694,7 @@ pub static OPS: [OpMeta; 68] = [
         name: "SetCertificateIssuer",
         iam_action: IamAction("Microsoft.KeyVault/vaults/certificatecas/write"),
         resource: ResourceExtractor::Template("{host}"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -704,7 +718,7 @@ pub static OPS: [OpMeta; 68] = [
         name: "UpdateCertificate",
         iam_action: IamAction("Microsoft.KeyVault/vaults/certificates/write"),
         resource: ResourceExtractor::Template("{host}/certificates/{certificate-name}"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -716,7 +730,7 @@ pub static OPS: [OpMeta; 68] = [
         name: "UpdateCertificateIssuer",
         iam_action: IamAction("Microsoft.KeyVault/vaults/certificatecas/write"),
         resource: ResourceExtractor::Template("{host}"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -728,7 +742,7 @@ pub static OPS: [OpMeta; 68] = [
         name: "UpdateCertificateOperation",
         iam_action: IamAction("Microsoft.KeyVault/vaults/certificates/write"),
         resource: ResourceExtractor::Template("{host}/certificates/{certificate-name}"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -740,7 +754,19 @@ pub static OPS: [OpMeta; 68] = [
         name: "UpdateCertificatePolicy",
         iam_action: IamAction("Microsoft.KeyVault/vaults/certificates/write"),
         resource: ResourceExtractor::Template("{host}/certificates/{certificate-name}"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Data,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "UpdateCurrentCertificate",
+        iam_action: IamAction("Microsoft.KeyVault/vaults/certificates/write"),
+        resource: ResourceExtractor::Template("{host}/certificates/{certificate-name}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1065,7 +1091,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(19),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/keys/{key-name}",
+                path: "/certificates/{certificate-name}",
                 query: &[],
             },
         },
@@ -1073,7 +1099,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(20),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/secrets/{secret-name}",
+                path: "/keys/{key-name}",
                 query: &[],
             },
         },
@@ -1081,7 +1107,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(21),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/deletedcertificates/{certificate-name}",
+                path: "/secrets/{secret-name}",
                 query: &[],
             },
         },
@@ -1089,7 +1115,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(22),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/deletedcertificates",
+                path: "/deletedcertificates/{certificate-name}",
                 query: &[],
             },
         },
@@ -1097,7 +1123,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(23),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/deletedkeys/{key-name}",
+                path: "/deletedcertificates",
                 query: &[],
             },
         },
@@ -1105,7 +1131,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(24),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/deletedkeys",
+                path: "/deletedkeys/{key-name}",
                 query: &[],
             },
         },
@@ -1113,7 +1139,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(25),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/deletedsecrets/{secret-name}",
+                path: "/deletedkeys",
                 query: &[],
             },
         },
@@ -1121,7 +1147,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(26),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/deletedsecrets",
+                path: "/deletedsecrets/{secret-name}",
                 query: &[],
             },
         },
@@ -1129,7 +1155,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(27),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/keys/{key-name}/{key-version}",
+                path: "/deletedsecrets",
                 query: &[],
             },
         },
@@ -1137,7 +1163,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(28),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/keys/{key-name}/rotationpolicy",
+                path: "/keys/{key-name}/{key-version}",
                 query: &[],
             },
         },
@@ -1145,7 +1171,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(29),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/keys/{key-name}/versions",
+                path: "/keys/{key-name}/rotationpolicy",
                 query: &[],
             },
         },
@@ -1153,12 +1179,20 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(30),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/keys",
+                path: "/keys/{key-name}/versions",
                 query: &[],
             },
         },
         Route {
             op: OpId(31),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/keys",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(32),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/rng",
@@ -1166,18 +1200,10 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(32),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/secrets/{secret-name}/{secret-version}",
-                query: &[],
-            },
-        },
-        Route {
             op: OpId(33),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/secrets/{secret-name}/versions",
+                path: "/secrets/{secret-name}/{secret-version}",
                 query: &[],
             },
         },
@@ -1185,12 +1211,20 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(34),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/secrets",
+                path: "/secrets/{secret-name}/versions",
                 query: &[],
             },
         },
         Route {
             op: OpId(35),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/secrets",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(36),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/certificates/{certificate-name}/import",
@@ -1198,7 +1232,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(36),
+            op: OpId(37),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/keys/{key-name}",
@@ -1206,7 +1240,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(37),
+            op: OpId(38),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/certificates/{certificate-name}/pending/merge",
@@ -1214,7 +1248,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(38),
+            op: OpId(39),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
                 path: "/deletedcertificates/{certificate-name}",
@@ -1222,7 +1256,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(39),
+            op: OpId(40),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
                 path: "/deletedkeys/{key-name}",
@@ -1230,7 +1264,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(40),
+            op: OpId(41),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
                 path: "/deletedsecrets/{secret-name}",
@@ -1238,7 +1272,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(41),
+            op: OpId(42),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/deletedcertificates/{certificate-name}/recover",
@@ -1246,7 +1280,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(42),
+            op: OpId(43),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/deletedkeys/{key-name}/recover",
@@ -1254,7 +1288,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(43),
+            op: OpId(44),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/deletedsecrets/{secret-name}/recover",
@@ -1262,7 +1296,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(44),
+            op: OpId(45),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/certificates/restore",
@@ -1270,7 +1304,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(45),
+            op: OpId(46),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/keys/restore",
@@ -1278,7 +1312,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(46),
+            op: OpId(47),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/secrets/restore",
@@ -1286,7 +1320,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(47),
+            op: OpId(48),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/keys/{key-name}/rotate",
@@ -1294,7 +1328,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(48),
+            op: OpId(49),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/certificates/contacts",
@@ -1302,7 +1336,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(49),
+            op: OpId(50),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/certificates/issuers/{issuer-name}",
@@ -1310,18 +1344,10 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(50),
+            op: OpId(51),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/secrets/{secret-name}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(51),
-            matcher: RouteMatch::Rest {
-                method: "PATCH",
-                path: "/certificates/{certificate-name}/{certificate-version}",
                 query: &[],
             },
         },
@@ -1329,7 +1355,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(52),
             matcher: RouteMatch::Rest {
                 method: "PATCH",
-                path: "/certificates/issuers/{issuer-name}",
+                path: "/certificates/{certificate-name}/{certificate-version}",
                 query: &[],
             },
         },
@@ -1337,7 +1363,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(53),
             matcher: RouteMatch::Rest {
                 method: "PATCH",
-                path: "/certificates/{certificate-name}/pending",
+                path: "/certificates/issuers/{issuer-name}",
                 query: &[],
             },
         },
@@ -1345,7 +1371,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(54),
             matcher: RouteMatch::Rest {
                 method: "PATCH",
-                path: "/certificates/{certificate-name}/policy",
+                path: "/certificates/{certificate-name}/pending",
                 query: &[],
             },
         },
@@ -1353,7 +1379,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(55),
             matcher: RouteMatch::Rest {
                 method: "PATCH",
-                path: "/keys/{key-name}",
+                path: "/certificates/{certificate-name}/policy",
                 query: &[],
             },
         },
@@ -1361,7 +1387,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(56),
             matcher: RouteMatch::Rest {
                 method: "PATCH",
-                path: "/secrets/{secret-name}",
+                path: "/certificates/{certificate-name}",
                 query: &[],
             },
         },
@@ -1369,15 +1395,15 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(57),
             matcher: RouteMatch::Rest {
                 method: "PATCH",
-                path: "/keys/{key-name}/{key-version}",
+                path: "/keys/{key-name}",
                 query: &[],
             },
         },
         Route {
             op: OpId(58),
             matcher: RouteMatch::Rest {
-                method: "PUT",
-                path: "/keys/{key-name}/rotationpolicy",
+                method: "PATCH",
+                path: "/secrets/{secret-name}",
                 query: &[],
             },
         },
@@ -1385,12 +1411,28 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(59),
             matcher: RouteMatch::Rest {
                 method: "PATCH",
-                path: "/secrets/{secret-name}/{secret-version}",
+                path: "/keys/{key-name}/{key-version}",
                 query: &[],
             },
         },
         Route {
             op: OpId(60),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/keys/{key-name}/rotationpolicy",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(61),
+            matcher: RouteMatch::Rest {
+                method: "PATCH",
+                path: "/secrets/{secret-name}/{secret-version}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(62),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/",
@@ -1398,7 +1440,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(61),
+            op: OpId(63),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/keys/{key-name}/{key-version}/decrypt",
@@ -1406,7 +1448,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(62),
+            op: OpId(64),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/keys/{key-name}/{key-version}/encrypt",
@@ -1414,7 +1456,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(63),
+            op: OpId(65),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/keys/{key-name}/{key-version}/release",
@@ -1422,7 +1464,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(64),
+            op: OpId(66),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/keys/{key-name}/{key-version}/sign",
@@ -1430,7 +1472,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(65),
+            op: OpId(67),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/keys/{key-name}/{key-version}/unwrapkey",
@@ -1438,7 +1480,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(66),
+            op: OpId(68),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/keys/{key-name}/{key-version}/verify",
@@ -1446,7 +1488,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(67),
+            op: OpId(69),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/keys/{key-name}/{key-version}/wrapkey",

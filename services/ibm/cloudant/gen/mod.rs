@@ -17,37 +17,84 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
 
 pub mod op {
     use mcle_sdk::OpId;
-    pub const DELETE_DATABASE: OpId = OpId(0);
-    pub const DELETE_DOCUMENT: OpId = OpId(1);
-    pub const DELETE_INDEX: OpId = OpId(2);
-    pub const GET_ALL_DBS: OpId = OpId(3);
-    pub const GET_ALL_DOCS: OpId = OpId(4);
-    pub const GET_CHANGES: OpId = OpId(5);
-    pub const GET_DATABASE_INFORMATION: OpId = OpId(6);
-    pub const GET_DOCUMENT: OpId = OpId(7);
-    pub const GET_INDEXES_INFORMATION: OpId = OpId(8);
-    pub const GET_SERVER_INFORMATION: OpId = OpId(9);
-    pub const GET_UUIDS: OpId = OpId(10);
-    pub const HEAD_DATABASE: OpId = OpId(11);
-    pub const HEAD_DOCUMENT: OpId = OpId(12);
-    pub const POST_ALL_DOCS: OpId = OpId(13);
-    pub const POST_BULK_DOCS: OpId = OpId(14);
-    pub const POST_BULK_GET: OpId = OpId(15);
-    pub const POST_CHANGES: OpId = OpId(16);
-    pub const POST_DBS_INFO: OpId = OpId(17);
-    pub const POST_DOCUMENT: OpId = OpId(18);
-    pub const POST_EXPLAIN: OpId = OpId(19);
-    pub const POST_FIND: OpId = OpId(20);
-    pub const POST_INDEX: OpId = OpId(21);
-    pub const PUT_DATABASE: OpId = OpId(22);
-    pub const PUT_DOCUMENT: OpId = OpId(23);
+    pub const DELETE_ATTACHMENT: OpId = OpId(0);
+    pub const DELETE_DATABASE: OpId = OpId(1);
+    pub const DELETE_DESIGN_DOCUMENT: OpId = OpId(2);
+    pub const DELETE_DOCUMENT: OpId = OpId(3);
+    pub const DELETE_INDEX: OpId = OpId(4);
+    pub const DELETE_LOCAL_DOCUMENT: OpId = OpId(5);
+    pub const GET_ALL_DBS: OpId = OpId(6);
+    pub const GET_ALL_DOCS: OpId = OpId(7);
+    pub const GET_ATTACHMENT: OpId = OpId(8);
+    pub const GET_CHANGES: OpId = OpId(9);
+    pub const GET_DATABASE_INFORMATION: OpId = OpId(10);
+    pub const GET_DESIGN_DOCUMENT: OpId = OpId(11);
+    pub const GET_DOCUMENT: OpId = OpId(12);
+    pub const GET_INDEXES_INFORMATION: OpId = OpId(13);
+    pub const GET_LOCAL_DOCUMENT: OpId = OpId(14);
+    pub const GET_PARTITION_INFORMATION: OpId = OpId(15);
+    pub const GET_SECURITY: OpId = OpId(16);
+    pub const GET_SERVER_INFORMATION: OpId = OpId(17);
+    pub const GET_UP_INFORMATION: OpId = OpId(18);
+    pub const GET_UUIDS: OpId = OpId(19);
+    pub const HEAD_ATTACHMENT: OpId = OpId(20);
+    pub const HEAD_DATABASE: OpId = OpId(21);
+    pub const HEAD_DESIGN_DOCUMENT: OpId = OpId(22);
+    pub const HEAD_DOCUMENT: OpId = OpId(23);
+    pub const HEAD_LOCAL_DOCUMENT: OpId = OpId(24);
+    pub const HEAD_UP_INFORMATION: OpId = OpId(25);
+    pub const POST_ALL_DOCS: OpId = OpId(26);
+    pub const POST_ALL_DOCS_QUERIES: OpId = OpId(27);
+    pub const POST_BULK_DOCS: OpId = OpId(28);
+    pub const POST_BULK_GET: OpId = OpId(29);
+    pub const POST_CHANGES: OpId = OpId(30);
+    pub const POST_DBS_INFO: OpId = OpId(31);
+    pub const POST_DESIGN_DOCS: OpId = OpId(32);
+    pub const POST_DOCUMENT: OpId = OpId(33);
+    pub const POST_EXPLAIN: OpId = OpId(34);
+    pub const POST_FIND: OpId = OpId(35);
+    pub const POST_INDEX: OpId = OpId(36);
+    pub const POST_PARTITION_ALL_DOCS: OpId = OpId(37);
+    pub const POST_PARTITION_EXPLAIN: OpId = OpId(38);
+    pub const POST_PARTITION_FIND: OpId = OpId(39);
+    pub const POST_REVS_DIFF: OpId = OpId(40);
+    pub const PUT_ATTACHMENT: OpId = OpId(41);
+    pub const PUT_DATABASE: OpId = OpId(42);
+    pub const PUT_DESIGN_DOCUMENT: OpId = OpId(43);
+    pub const PUT_DOCUMENT: OpId = OpId(44);
+    pub const PUT_LOCAL_DOCUMENT: OpId = OpId(45);
+    pub const PUT_SECURITY: OpId = OpId(46);
 }
 
-pub static OPS: [OpMeta; 24] = [
+pub static OPS: [OpMeta; 47] = [
+    OpMeta {
+        name: "delete_attachment",
+        iam_action: IamAction("cloudantnosqldb.any-document.delete"),
+        resource: ResourceExtractor::PathParam("attachment_name"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Data,
+        crud: None,
+        permissions: &[],
+    },
     OpMeta {
         name: "delete_database",
         iam_action: IamAction("cloudantnosqldb.database.delete"),
         resource: ResourceExtractor::PathParam("db"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Data,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "delete_design_document",
+        iam_action: IamAction("cloudantnosqldb.design-document.write"),
+        resource: ResourceExtractor::PathParam("ddoc"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -81,6 +128,18 @@ pub static OPS: [OpMeta; 24] = [
         permissions: &[],
     },
     OpMeta {
+        name: "delete_local_document",
+        iam_action: IamAction("cloudantnosqldb.local-document.write"),
+        resource: ResourceExtractor::PathParam("doc_id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Data,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "get_all_dbs",
         iam_action: IamAction("cloudantnosqldb.account-all-dbs.read"),
         resource: ResourceExtractor::Scope,
@@ -96,6 +155,18 @@ pub static OPS: [OpMeta; 24] = [
         name: "get_all_docs",
         iam_action: IamAction("cloudantnosqldb.database-all-docs.read"),
         resource: ResourceExtractor::PathParam("db"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Data,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "get_attachment",
+        iam_action: IamAction("cloudantnosqldb.any-document.read"),
+        resource: ResourceExtractor::PathParam("attachment_name"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -129,6 +200,18 @@ pub static OPS: [OpMeta; 24] = [
         permissions: &[],
     },
     OpMeta {
+        name: "get_design_document",
+        iam_action: IamAction("cloudantnosqldb.any-document.read"),
+        resource: ResourceExtractor::PathParam("ddoc"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Data,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "get_document",
         iam_action: IamAction("cloudantnosqldb.any-document.read"),
         resource: ResourceExtractor::PathParam("doc_id"),
@@ -153,7 +236,55 @@ pub static OPS: [OpMeta; 24] = [
         permissions: &[],
     },
     OpMeta {
+        name: "get_local_document",
+        iam_action: IamAction("cloudantnosqldb.local-document.read"),
+        resource: ResourceExtractor::PathParam("doc_id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Data,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "get_partition_information",
+        iam_action: IamAction("cloudantnosqldb.database-info.read"),
+        resource: ResourceExtractor::PathParam("partition_key"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Data,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "get_security",
+        iam_action: IamAction("cloudantnosqldb.database-security.read"),
+        resource: ResourceExtractor::PathParam("db"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Data,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "get_server_information",
+        iam_action: IamAction("cloudantnosqldb.server-information.read"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Data,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "get_up_information",
         iam_action: IamAction("cloudantnosqldb.server-information.read"),
         resource: ResourceExtractor::Scope,
         level: FidelityLevel::L2,
@@ -177,9 +308,33 @@ pub static OPS: [OpMeta; 24] = [
         permissions: &[],
     },
     OpMeta {
+        name: "head_attachment",
+        iam_action: IamAction("cloudantnosqldb.any-document.read"),
+        resource: ResourceExtractor::PathParam("attachment_name"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Data,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "head_database",
         iam_action: IamAction("cloudantnosqldb.database-info.read"),
         resource: ResourceExtractor::PathParam("db"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Data,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "head_design_document",
+        iam_action: IamAction("cloudantnosqldb.any-document.read"),
+        resource: ResourceExtractor::PathParam("ddoc"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -201,7 +356,43 @@ pub static OPS: [OpMeta; 24] = [
         permissions: &[],
     },
     OpMeta {
+        name: "head_local_document",
+        iam_action: IamAction("cloudantnosqldb.local-document.read"),
+        resource: ResourceExtractor::PathParam("doc_id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Data,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "head_up_information",
+        iam_action: IamAction("cloudantnosqldb.server-information.read"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Data,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "post_all_docs",
+        iam_action: IamAction("cloudantnosqldb.database-all-docs.read"),
+        resource: ResourceExtractor::PathParam("db"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Data,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "post_all_docs_queries",
         iam_action: IamAction("cloudantnosqldb.database-all-docs.read"),
         resource: ResourceExtractor::PathParam("db"),
         level: FidelityLevel::L2,
@@ -261,6 +452,18 @@ pub static OPS: [OpMeta; 24] = [
         permissions: &[],
     },
     OpMeta {
+        name: "post_design_docs",
+        iam_action: IamAction("cloudantnosqldb.database-all-docs.read"),
+        resource: ResourceExtractor::PathParam("db"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Data,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "post_document",
         iam_action: IamAction("cloudantnosqldb.any-document.write"),
         resource: ResourceExtractor::PathParam("db"),
@@ -309,9 +512,81 @@ pub static OPS: [OpMeta; 24] = [
         permissions: &[],
     },
     OpMeta {
+        name: "post_partition_all_docs",
+        iam_action: IamAction("cloudantnosqldb.database-all-docs.read"),
+        resource: ResourceExtractor::PathParam("partition_key"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Data,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "post_partition_explain",
+        iam_action: IamAction("cloudantnosqldb.database-query.read"),
+        resource: ResourceExtractor::PathParam("partition_key"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Data,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "post_partition_find",
+        iam_action: IamAction("cloudantnosqldb.database-query.read"),
+        resource: ResourceExtractor::PathParam("partition_key"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Data,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "post_revs_diff",
+        iam_action: IamAction("cloudantnosqldb.database-changes.read"),
+        resource: ResourceExtractor::PathParam("db"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Data,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "put_attachment",
+        iam_action: IamAction("cloudantnosqldb.any-document.write"),
+        resource: ResourceExtractor::PathParam("attachment_name"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Data,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "put_database",
         iam_action: IamAction("cloudantnosqldb.database.create"),
         resource: ResourceExtractor::PathParam("db"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Data,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "put_design_document",
+        iam_action: IamAction("cloudantnosqldb.design-document.write"),
+        resource: ResourceExtractor::PathParam("ddoc"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -332,6 +607,30 @@ pub static OPS: [OpMeta; 24] = [
         crud: None,
         permissions: &[],
     },
+    OpMeta {
+        name: "put_local_document",
+        iam_action: IamAction("cloudantnosqldb.local-document.write"),
+        resource: ResourceExtractor::PathParam("doc_id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Data,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "put_security",
+        iam_action: IamAction("cloudantnosqldb.database-security.write"),
+        resource: ResourceExtractor::PathParam("db"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Data,
+        crud: None,
+        permissions: &[],
+    },
 ];
 
 pub static ROUTES: RouteTable = RouteTable {
@@ -341,7 +640,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(0),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
-                path: "/{db}",
+                path: "/{db}/{doc_id}/{attachment_name}",
                 query: &[],
             },
         },
@@ -349,7 +648,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(1),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
-                path: "/{db}/{doc_id}",
+                path: "/{db}",
                 query: &[],
             },
         },
@@ -357,31 +656,31 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(2),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
-                path: "/{db}/_index/_design/{ddoc}/json/{index}",
+                path: "/{db}/_design/{ddoc}",
                 query: &[],
             },
         },
         Route {
             op: OpId(3),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/_all_dbs",
+                method: "DELETE",
+                path: "/{db}/{doc_id}",
                 query: &[],
             },
         },
         Route {
             op: OpId(4),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/{db}/_all_docs",
+                method: "DELETE",
+                path: "/{db}/_index/_design/{ddoc}/json/{index}",
                 query: &[],
             },
         },
         Route {
             op: OpId(5),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/{db}/_changes",
+                method: "DELETE",
+                path: "/{db}/_local/{doc_id}",
                 query: &[],
             },
         },
@@ -389,7 +688,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(6),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/{db}",
+                path: "/_all_dbs",
                 query: &[],
             },
         },
@@ -397,7 +696,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(7),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/{db}/{doc_id}",
+                path: "/{db}/_all_docs",
                 query: &[],
             },
         },
@@ -405,7 +704,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(8),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/{db}/_index",
+                path: "/{db}/{doc_id}/{attachment_name}",
                 query: &[],
             },
         },
@@ -413,7 +712,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(9),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/",
+                path: "/{db}/_changes",
                 query: &[],
             },
         },
@@ -421,22 +720,22 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(10),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/_uuids",
+                path: "/{db}",
                 query: &[],
             },
         },
         Route {
             op: OpId(11),
             matcher: RouteMatch::Rest {
-                method: "HEAD",
-                path: "/{db}",
+                method: "GET",
+                path: "/{db}/_design/{ddoc}",
                 query: &[],
             },
         },
         Route {
             op: OpId(12),
             matcher: RouteMatch::Rest {
-                method: "HEAD",
+                method: "GET",
                 path: "/{db}/{doc_id}",
                 query: &[],
             },
@@ -444,13 +743,125 @@ pub static ROUTES: RouteTable = RouteTable {
         Route {
             op: OpId(13),
             matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/{db}/_index",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(14),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/{db}/_local/{doc_id}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(15),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/{db}/_partition/{partition_key}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(16),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/{db}/_security",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(17),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(18),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/_up",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(19),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/_uuids",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(20),
+            matcher: RouteMatch::Rest {
+                method: "HEAD",
+                path: "/{db}/{doc_id}/{attachment_name}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(21),
+            matcher: RouteMatch::Rest {
+                method: "HEAD",
+                path: "/{db}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(22),
+            matcher: RouteMatch::Rest {
+                method: "HEAD",
+                path: "/{db}/_design/{ddoc}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(23),
+            matcher: RouteMatch::Rest {
+                method: "HEAD",
+                path: "/{db}/{doc_id}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(24),
+            matcher: RouteMatch::Rest {
+                method: "HEAD",
+                path: "/{db}/_local/{doc_id}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(25),
+            matcher: RouteMatch::Rest {
+                method: "HEAD",
+                path: "/_up",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(26),
+            matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/{db}/_all_docs",
                 query: &[],
             },
         },
         Route {
-            op: OpId(14),
+            op: OpId(27),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/{db}/_all_docs/queries",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(28),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/{db}/_bulk_docs",
@@ -458,7 +869,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(15),
+            op: OpId(29),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/{db}/_bulk_get",
@@ -466,7 +877,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(16),
+            op: OpId(30),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/{db}/_changes",
@@ -474,7 +885,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(17),
+            op: OpId(31),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/_dbs_info",
@@ -482,7 +893,15 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(18),
+            op: OpId(32),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/{db}/_design_docs",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(33),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/{db}",
@@ -490,7 +909,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(19),
+            op: OpId(34),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/{db}/_explain",
@@ -498,7 +917,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(20),
+            op: OpId(35),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/{db}/_find",
@@ -506,7 +925,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(21),
+            op: OpId(36),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/{db}/_index",
@@ -514,7 +933,47 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(22),
+            op: OpId(37),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/{db}/_partition/{partition_key}/_all_docs",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(38),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/{db}/_partition/{partition_key}/_explain",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(39),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/{db}/_partition/{partition_key}/_find",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(40),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/{db}/_revs_diff",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(41),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/{db}/{doc_id}/{attachment_name}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(42),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{db}",
@@ -522,10 +981,34 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(23),
+            op: OpId(43),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/{db}/_design/{ddoc}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(44),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{db}/{doc_id}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(45),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/{db}/_local/{doc_id}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(46),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/{db}/_security",
                 query: &[],
             },
         },

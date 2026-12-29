@@ -197,6 +197,52 @@ impl Sqs {
         self.ensure(ctx, url)
     }
 
+    fn permission(
+        &self,
+        ctx: &RequestContext,
+        op: &str,
+        input: &OpInput,
+    ) -> Result<(), CloudError> {
+        let (key, _) = self.queue(ctx, input)?;
+        let engine = self.generic.engine();
+        let rec = engine
+            .get(&ctx.sandbox, "queue", key.trim_start_matches("sqs/"))
+            .ok_or_else(no_queue)?;
+        let b = &input.body;
+        let label = b["Label"].as_str().unwrap_or_default();
+        let bad = |why: &str| {
+            invalid(
+                "InvalidParameterValue",
+                format!("Value {label} for parameter Label is invalid. Reason: {why}."),
+            )
+        };
+        let mut body = rec.body.clone();
+        let policy = body["Attributes"]["Policy"].as_str();
+        let changed = if op == "AddPermission" {
+            let (accounts, actions) = (strings(&b["AWSAccountIds"]), strings(&b["Actions"]));
+            if label.is_empty() || accounts.is_empty() || actions.is_empty() || actions.len() > 7 {
+                return Err(bad("A label, accounts and up to seven actions are needed"));
+            }
+            let arn = body["QueueArn"].as_str().unwrap_or_default().to_string();
+            let arn = if arn.is_empty() {
+                let p: Vec<&str> = key.split('/').collect();
+                format!("arn:aws:sqs:{}:{}:{}", p[2], p[1], p[3])
+            } else {
+                arn
+            };
+            let accounts: Vec<&str> = accounts.iter().map(String::as_str).collect();
+            let actions: Vec<&str> = actions.iter().map(String::as_str).collect();
+            mcle_cloud_aws::permission::add(policy, "sqs", &arn, label, &accounts, &actions)
+                .ok_or_else(|| bad("Already exists"))?
+        } else {
+            mcle_cloud_aws::permission::remove(policy, label)
+                .ok_or_else(|| bad("can't find label on existing policy"))?
+        };
+        body["Attributes"]["Policy"] = json!(changed);
+        engine.replace(&ctx.sandbox, rec, body)?;
+        Ok(())
+    }
+
     pub(crate) fn after_crud(
         &self,
         ctx: &RequestContext,
@@ -289,6 +335,10 @@ impl Sqs {
     ) -> Result<OpOutput, CloudError> {
         let sb = &ctx.sandbox;
         let out = match op {
+            "AddPermission" | "RemovePermission" => {
+                self.permission(ctx, op, input)?;
+                json!({})
+            }
             "SendMessage" => {
                 let (k, c) = self.queue(ctx, input)?;
                 self.send(ctx, &k, &c, &input.body)?

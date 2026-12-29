@@ -12,6 +12,48 @@ pub struct Request<T> {
 
 #[async_trait::async_trait]
 pub trait Api: Send + Sync {
+    async fn change_api_compartment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn change_certificate_compartment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn change_deployment_compartment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn change_gateway_compartment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_api(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_certificate(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn create_deployment(
         &self,
         ctx: &RequestContext,
@@ -26,6 +68,20 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn delete_api(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_certificate(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn delete_deployment(
         &self,
         ctx: &RequestContext,
@@ -34,6 +90,27 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_gateway(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_api(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_api_content(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_certificate(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -55,6 +132,20 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_work_request(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_apis(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_certificates(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -83,6 +174,20 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_work_request_logs(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_api(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_certificate(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -127,6 +232,45 @@ pub async fn dispatch<A: Api + ?Sized>(
             .map_err(|e| CloudError::internal(e.to_string()))
     }
     match op {
+        super::op::CHANGE_API_COMPARTMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.change_api_compartment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CHANGE_CERTIFICATE_COMPARTMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.change_certificate_compartment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CHANGE_DEPLOYMENT_COMPARTMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.change_deployment_compartment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CHANGE_GATEWAY_COMPARTMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.change_gateway_compartment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_API => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.create_api(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::CREATE_CERTIFICATE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_certificate(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::CREATE_DEPLOYMENT => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -141,6 +285,17 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::DELETE_API => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.delete_api(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::DELETE_CERTIFICATE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_certificate(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::DELETE_DEPLOYMENT => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -152,6 +307,24 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.delete_gateway(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_API => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.get_api(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::GET_API_CONTENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_api_content(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_CERTIFICATE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_certificate(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -170,6 +343,17 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.get_work_request(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_APIS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.list_apis(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::LIST_CERTIFICATES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_certificates(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -195,6 +379,17 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.list_work_request_logs(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_API => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.update_api(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::UPDATE_CERTIFICATE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_certificate(ctx, Request { body, raw: input })
                     .await?,
             )
         }

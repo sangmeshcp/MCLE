@@ -1,5 +1,6 @@
 //! Users: administration, self-service sign-up and recovery, and the messages with codes.
 
+use crate::extras::Extra;
 use crate::{
     bad_credentials, cognito_error, fail, invalid, no_such_user, not_authorized, only, pool_name,
     pools, required, srp, Cognito, Result,
@@ -35,7 +36,7 @@ pub const STANDARD: &[&str] = &[
 ];
 const VERIFIED: &[&str] = &["email_verified", "phone_number_verified"];
 const MAX_ATTRIBUTE_LEN: usize = 2048;
-const CONFIRM_TTL: i64 = 24 * 3600;
+pub const CONFIRM_TTL: i64 = 24 * 3600;
 const RESET_TTL: i64 = 3600;
 const DEFAULT_SENDER: &str = "no-reply@verificationemail.com";
 
@@ -304,7 +305,7 @@ impl Cognito {
     }
 
     /// Issues a code for `purpose` and captures the message carrying it.
-    async fn send_code(
+    pub(crate) async fn send_code(
         &self,
         ctx: &RequestContext,
         pool: &Pool,
@@ -533,9 +534,9 @@ impl Cognito {
     }
 
     pub(crate) fn admin_get_user(&self, ctx: &RequestContext, body: &Value) -> Result<Value> {
-        let (_, user) = self.admin_user(ctx, body)?;
+        let (pool, user) = self.admin_user(ctx, body)?;
         let mut out = user_view(&user, "UserAttributes");
-        mfa_settings(&user, &mut out);
+        mfa_settings(&user, &self.extra(ctx, &pool, &user), &mut out);
         Ok(out)
     }
 
@@ -967,7 +968,7 @@ impl Cognito {
     }
 
     pub(crate) fn get_user(&self, ctx: &RequestContext, body: &Value) -> Result<Value> {
-        let (_, user, claims) = self.token_user(ctx, body)?;
+        let (pool, user, claims) = self.token_user(ctx, body)?;
         let readable = claims["client_id"]
             .as_str()
             .and_then(|id| self.dir.client(&ctx.sandbox, id).ok())
@@ -980,7 +981,7 @@ impl Cognito {
             })
             .collect();
         let mut out = json!({"Username": user.username, "UserAttributes": attributes});
-        mfa_settings(&user, &mut out);
+        mfa_settings(&user, &self.extra(ctx, &pool, &user), &mut out);
         Ok(out)
     }
 
@@ -1060,9 +1061,13 @@ fn pairs(list: &Value) -> Value {
         .into()
 }
 
-fn mfa_settings(user: &User, out: &mut Value) {
-    if user.mfa_enabled && user.totp.as_ref().is_some_and(|t| t.verified) {
-        out["UserMFASettingList"] = json!(["SOFTWARE_TOKEN_MFA"]);
-        out["PreferredMfaSetting"] = json!("SOFTWARE_TOKEN_MFA");
+fn mfa_settings(user: &User, extra: &Extra, out: &mut Value) {
+    let enabled = crate::auth::enabled_factors(user, extra);
+    if let Some(first) = enabled.first() {
+        out["UserMFASettingList"] = json!(enabled);
+        let preferred = extra.preferred_mfa.as_deref();
+        if preferred.is_some() || enabled.len() == 1 {
+            out["PreferredMfaSetting"] = json!(preferred.unwrap_or(first));
+        }
     }
 }

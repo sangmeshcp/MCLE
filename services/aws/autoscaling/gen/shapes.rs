@@ -69,6 +69,22 @@ pub struct Activity {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ActivityType {
+    #[serde(rename = "Activities", skip_serializing_if = "Option::is_none")]
+    pub activities: Option<Vec<Activity>>,
+    #[serde(rename = "Activity", skip_serializing_if = "Option::is_none")]
+    pub activity: Option<Box<Activity>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AdjustmentType {
+    #[serde(rename = "AdjustmentType", skip_serializing_if = "Option::is_none")]
+    pub adjustment_type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Alarm {
     #[serde(rename = "AlarmARN", skip_serializing_if = "Option::is_none")]
     pub alarm_arn: Option<String>,
@@ -81,6 +97,18 @@ pub struct Alarm {
 pub struct AlarmSpecification {
     #[serde(rename = "Alarms", skip_serializing_if = "Option::is_none")]
     pub alarms: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AttachInstancesQuery {
+    #[serde(
+        rename = "AutoScalingGroupName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub auto_scaling_group_name: Option<String>,
+    #[serde(rename = "InstanceIds", skip_serializing_if = "Option::is_none")]
+    pub instance_ids: Option<Vec<String>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -401,6 +429,91 @@ pub struct BaselinePerformanceFactorsRequest {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct BatchDeleteScheduledActionAnswer {
+    #[serde(
+        rename = "FailedScheduledActions",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub failed_scheduled_actions: Option<Vec<FailedScheduledUpdateGroupActionRequest>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BatchDeleteScheduledActionType {
+    #[serde(
+        rename = "AutoScalingGroupName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub auto_scaling_group_name: Option<String>,
+    #[serde(
+        rename = "ScheduledActionNames",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub scheduled_action_names: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BatchPutScheduledUpdateGroupActionAnswer {
+    #[serde(
+        rename = "FailedScheduledUpdateGroupActions",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub failed_scheduled_update_group_actions: Option<Vec<FailedScheduledUpdateGroupActionRequest>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BatchPutScheduledUpdateGroupActionType {
+    #[serde(
+        rename = "AutoScalingGroupName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub auto_scaling_group_name: Option<String>,
+    #[serde(
+        rename = "ScheduledUpdateGroupActions",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub scheduled_update_group_actions: Option<Vec<ScheduledUpdateGroupActionRequest>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BlockDeviceMapping {
+    #[serde(rename = "DeviceName", skip_serializing_if = "Option::is_none")]
+    pub device_name: Option<String>,
+    #[serde(rename = "Ebs", skip_serializing_if = "Option::is_none")]
+    pub ebs: Option<Box<Ebs>>,
+    #[serde(rename = "NoDevice", skip_serializing_if = "Option::is_none")]
+    pub no_device: Option<bool>,
+    #[serde(rename = "VirtualName", skip_serializing_if = "Option::is_none")]
+    pub virtual_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CancelInstanceRefreshAnswer {
+    #[serde(rename = "InstanceRefreshId", skip_serializing_if = "Option::is_none")]
+    pub instance_refresh_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CancelInstanceRefreshType {
+    #[serde(
+        rename = "AutoScalingGroupName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub auto_scaling_group_name: Option<String>,
+    #[serde(
+        rename = "WaitForTransitioningInstances",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub wait_for_transitioning_instances: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct CapacityReservationSpecification {
     #[serde(
         rename = "CapacityReservationPreference",
@@ -427,6 +540,34 @@ pub struct CapacityReservationTarget {
         skip_serializing_if = "Option::is_none"
     )]
     pub capacity_reservation_resource_group_arns: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CompleteLifecycleActionAnswer {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CompleteLifecycleActionType {
+    #[serde(
+        rename = "AutoScalingGroupName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub auto_scaling_group_name: Option<String>,
+    #[serde(rename = "InstanceId", skip_serializing_if = "Option::is_none")]
+    pub instance_id: Option<String>,
+    #[serde(
+        rename = "LifecycleActionResult",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub lifecycle_action_result: Option<String>,
+    #[serde(
+        rename = "LifecycleActionToken",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub lifecycle_action_token: Option<String>,
+    #[serde(rename = "LifecycleHookName", skip_serializing_if = "Option::is_none")]
+    pub lifecycle_hook_name: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -569,6 +710,61 @@ pub struct CreateAutoScalingGroupType {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct CreateLaunchConfigurationType {
+    #[serde(
+        rename = "AssociatePublicIpAddress",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub associate_public_ip_address: Option<bool>,
+    #[serde(
+        rename = "BlockDeviceMappings",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub block_device_mappings: Option<Vec<BlockDeviceMapping>>,
+    #[serde(rename = "ClassicLinkVPCId", skip_serializing_if = "Option::is_none")]
+    pub classic_link_vpc_id: Option<String>,
+    #[serde(
+        rename = "ClassicLinkVPCSecurityGroups",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub classic_link_vpc_security_groups: Option<Vec<String>>,
+    #[serde(rename = "EbsOptimized", skip_serializing_if = "Option::is_none")]
+    pub ebs_optimized: Option<bool>,
+    #[serde(rename = "IamInstanceProfile", skip_serializing_if = "Option::is_none")]
+    pub iam_instance_profile: Option<String>,
+    #[serde(rename = "ImageId", skip_serializing_if = "Option::is_none")]
+    pub image_id: Option<String>,
+    #[serde(rename = "InstanceId", skip_serializing_if = "Option::is_none")]
+    pub instance_id: Option<String>,
+    #[serde(rename = "InstanceMonitoring", skip_serializing_if = "Option::is_none")]
+    pub instance_monitoring: Option<Box<InstanceMonitoring>>,
+    #[serde(rename = "InstanceType", skip_serializing_if = "Option::is_none")]
+    pub instance_type: Option<String>,
+    #[serde(rename = "KernelId", skip_serializing_if = "Option::is_none")]
+    pub kernel_id: Option<String>,
+    #[serde(rename = "KeyName", skip_serializing_if = "Option::is_none")]
+    pub key_name: Option<String>,
+    #[serde(
+        rename = "LaunchConfigurationName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub launch_configuration_name: Option<String>,
+    #[serde(rename = "MetadataOptions", skip_serializing_if = "Option::is_none")]
+    pub metadata_options: Option<Box<InstanceMetadataOptions>>,
+    #[serde(rename = "PlacementTenancy", skip_serializing_if = "Option::is_none")]
+    pub placement_tenancy: Option<String>,
+    #[serde(rename = "RamdiskId", skip_serializing_if = "Option::is_none")]
+    pub ramdisk_id: Option<String>,
+    #[serde(rename = "SecurityGroups", skip_serializing_if = "Option::is_none")]
+    pub security_groups: Option<Vec<String>>,
+    #[serde(rename = "SpotPrice", skip_serializing_if = "Option::is_none")]
+    pub spot_price: Option<String>,
+    #[serde(rename = "UserData", skip_serializing_if = "Option::is_none")]
+    pub user_data: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct CreateOrUpdateTagsType {
     #[serde(rename = "Tags", skip_serializing_if = "Option::is_none")]
     pub tags: Option<Vec<Tag>>,
@@ -669,6 +865,54 @@ pub struct DeleteTagsType {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DeleteWarmPoolAnswer {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteWarmPoolType {
+    #[serde(
+        rename = "AutoScalingGroupName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub auto_scaling_group_name: Option<String>,
+    #[serde(rename = "ForceDelete", skip_serializing_if = "Option::is_none")]
+    pub force_delete: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeAccountLimitsAnswer {
+    #[serde(
+        rename = "MaxNumberOfAutoScalingGroups",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_number_of_auto_scaling_groups: Option<i64>,
+    #[serde(
+        rename = "MaxNumberOfLaunchConfigurations",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_number_of_launch_configurations: Option<i64>,
+    #[serde(
+        rename = "NumberOfAutoScalingGroups",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub number_of_auto_scaling_groups: Option<i64>,
+    #[serde(
+        rename = "NumberOfLaunchConfigurations",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub number_of_launch_configurations: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeAdjustmentTypesAnswer {
+    #[serde(rename = "AdjustmentTypes", skip_serializing_if = "Option::is_none")]
+    pub adjustment_types: Option<Vec<AdjustmentType>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DescribeAutoScalingInstancesType {
     #[serde(
         rename = "IncludeManagedResources",
@@ -681,6 +925,16 @@ pub struct DescribeAutoScalingInstancesType {
     pub max_records: Option<i64>,
     #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
     pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeAutoScalingNotificationTypesAnswer {
+    #[serde(
+        rename = "AutoScalingNotificationTypes",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub auto_scaling_notification_types: Option<Vec<String>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -706,6 +960,13 @@ pub struct DescribeInstanceRefreshesType {
     pub max_records: Option<i64>,
     #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
     pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeLifecycleHookTypesAnswer {
+    #[serde(rename = "LifecycleHookTypes", skip_serializing_if = "Option::is_none")]
+    pub lifecycle_hook_types: Option<Vec<String>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -904,6 +1165,16 @@ pub struct DescribeTagsType {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DescribeTerminationPolicyTypesAnswer {
+    #[serde(
+        rename = "TerminationPolicyTypes",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub termination_policy_types: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DescribeTrafficSourcesRequest {
     #[serde(
         rename = "AutoScalingGroupName",
@@ -965,6 +1236,30 @@ pub struct DesiredConfiguration {
         skip_serializing_if = "Option::is_none"
     )]
     pub mixed_instances_policy: Option<Box<MixedInstancesPolicy>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DetachInstancesAnswer {
+    #[serde(rename = "Activities", skip_serializing_if = "Option::is_none")]
+    pub activities: Option<Vec<Activity>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DetachInstancesQuery {
+    #[serde(
+        rename = "AutoScalingGroupName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub auto_scaling_group_name: Option<String>,
+    #[serde(rename = "InstanceIds", skip_serializing_if = "Option::is_none")]
+    pub instance_ids: Option<Vec<String>>,
+    #[serde(
+        rename = "ShouldDecrementDesiredCapacity",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub should_decrement_desired_capacity: Option<bool>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1039,6 +1334,28 @@ pub struct DistributionSegment {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct Ebs {
+    #[serde(
+        rename = "DeleteOnTermination",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub delete_on_termination: Option<bool>,
+    #[serde(rename = "Encrypted", skip_serializing_if = "Option::is_none")]
+    pub encrypted: Option<bool>,
+    #[serde(rename = "Iops", skip_serializing_if = "Option::is_none")]
+    pub iops: Option<i64>,
+    #[serde(rename = "SnapshotId", skip_serializing_if = "Option::is_none")]
+    pub snapshot_id: Option<String>,
+    #[serde(rename = "Throughput", skip_serializing_if = "Option::is_none")]
+    pub throughput: Option<i64>,
+    #[serde(rename = "VolumeSize", skip_serializing_if = "Option::is_none")]
+    pub volume_size: Option<i64>,
+    #[serde(rename = "VolumeType", skip_serializing_if = "Option::is_none")]
+    pub volume_type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct EnableMetricsCollectionQuery {
     #[serde(
         rename = "AutoScalingGroupName",
@@ -1058,6 +1375,81 @@ pub struct EnabledMetric {
     pub granularity: Option<String>,
     #[serde(rename = "Metric", skip_serializing_if = "Option::is_none")]
     pub metric: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct EnterStandbyAnswer {
+    #[serde(rename = "Activities", skip_serializing_if = "Option::is_none")]
+    pub activities: Option<Vec<Activity>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct EnterStandbyQuery {
+    #[serde(
+        rename = "AutoScalingGroupName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub auto_scaling_group_name: Option<String>,
+    #[serde(rename = "InstanceIds", skip_serializing_if = "Option::is_none")]
+    pub instance_ids: Option<Vec<String>>,
+    #[serde(
+        rename = "ShouldDecrementDesiredCapacity",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub should_decrement_desired_capacity: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ExecutePolicyType {
+    #[serde(
+        rename = "AutoScalingGroupName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub auto_scaling_group_name: Option<String>,
+    #[serde(rename = "BreachThreshold", skip_serializing_if = "Option::is_none")]
+    pub breach_threshold: Option<f64>,
+    #[serde(rename = "HonorCooldown", skip_serializing_if = "Option::is_none")]
+    pub honor_cooldown: Option<bool>,
+    #[serde(rename = "MetricValue", skip_serializing_if = "Option::is_none")]
+    pub metric_value: Option<f64>,
+    #[serde(rename = "PolicyName", skip_serializing_if = "Option::is_none")]
+    pub policy_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ExitStandbyAnswer {
+    #[serde(rename = "Activities", skip_serializing_if = "Option::is_none")]
+    pub activities: Option<Vec<Activity>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ExitStandbyQuery {
+    #[serde(
+        rename = "AutoScalingGroupName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub auto_scaling_group_name: Option<String>,
+    #[serde(rename = "InstanceIds", skip_serializing_if = "Option::is_none")]
+    pub instance_ids: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct FailedScheduledUpdateGroupActionRequest {
+    #[serde(rename = "ErrorCode", skip_serializing_if = "Option::is_none")]
+    pub error_code: Option<String>,
+    #[serde(rename = "ErrorMessage", skip_serializing_if = "Option::is_none")]
+    pub error_message: Option<String>,
+    #[serde(
+        rename = "ScheduledActionName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub scheduled_action_name: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1122,6 +1514,27 @@ pub struct InstanceMaintenancePolicy {
         skip_serializing_if = "Option::is_none"
     )]
     pub min_healthy_percentage: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceMetadataOptions {
+    #[serde(rename = "HttpEndpoint", skip_serializing_if = "Option::is_none")]
+    pub http_endpoint: Option<String>,
+    #[serde(
+        rename = "HttpPutResponseHopLimit",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub http_put_response_hop_limit: Option<i64>,
+    #[serde(rename = "HttpTokens", skip_serializing_if = "Option::is_none")]
+    pub http_tokens: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceMonitoring {
+    #[serde(rename = "Enabled", skip_serializing_if = "Option::is_none")]
+    pub enabled: Option<bool>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1327,6 +1740,102 @@ pub struct InstancesDistribution {
     pub spot_instance_pools: Option<i64>,
     #[serde(rename = "SpotMaxPrice", skip_serializing_if = "Option::is_none")]
     pub spot_max_price: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct LaunchConfiguration {
+    #[serde(
+        rename = "AssociatePublicIpAddress",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub associate_public_ip_address: Option<bool>,
+    #[serde(
+        rename = "BlockDeviceMappings",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub block_device_mappings: Option<Vec<BlockDeviceMapping>>,
+    #[serde(rename = "ClassicLinkVPCId", skip_serializing_if = "Option::is_none")]
+    pub classic_link_vpc_id: Option<String>,
+    #[serde(
+        rename = "ClassicLinkVPCSecurityGroups",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub classic_link_vpc_security_groups: Option<Vec<String>>,
+    #[serde(rename = "CreatedTime", skip_serializing_if = "Option::is_none")]
+    pub created_time: Option<serde_json::Value>,
+    #[serde(rename = "EbsOptimized", skip_serializing_if = "Option::is_none")]
+    pub ebs_optimized: Option<bool>,
+    #[serde(rename = "IamInstanceProfile", skip_serializing_if = "Option::is_none")]
+    pub iam_instance_profile: Option<String>,
+    #[serde(rename = "ImageId", skip_serializing_if = "Option::is_none")]
+    pub image_id: Option<String>,
+    #[serde(rename = "InstanceMonitoring", skip_serializing_if = "Option::is_none")]
+    pub instance_monitoring: Option<Box<InstanceMonitoring>>,
+    #[serde(rename = "InstanceType", skip_serializing_if = "Option::is_none")]
+    pub instance_type: Option<String>,
+    #[serde(rename = "KernelId", skip_serializing_if = "Option::is_none")]
+    pub kernel_id: Option<String>,
+    #[serde(rename = "KeyName", skip_serializing_if = "Option::is_none")]
+    pub key_name: Option<String>,
+    #[serde(
+        rename = "LaunchConfigurationARN",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub launch_configuration_arn: Option<String>,
+    #[serde(
+        rename = "LaunchConfigurationName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub launch_configuration_name: Option<String>,
+    #[serde(rename = "MetadataOptions", skip_serializing_if = "Option::is_none")]
+    pub metadata_options: Option<Box<InstanceMetadataOptions>>,
+    #[serde(rename = "PlacementTenancy", skip_serializing_if = "Option::is_none")]
+    pub placement_tenancy: Option<String>,
+    #[serde(rename = "RamdiskId", skip_serializing_if = "Option::is_none")]
+    pub ramdisk_id: Option<String>,
+    #[serde(rename = "SecurityGroups", skip_serializing_if = "Option::is_none")]
+    pub security_groups: Option<Vec<String>>,
+    #[serde(rename = "SpotPrice", skip_serializing_if = "Option::is_none")]
+    pub spot_price: Option<String>,
+    #[serde(rename = "UserData", skip_serializing_if = "Option::is_none")]
+    pub user_data: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct LaunchConfigurationNameType {
+    #[serde(
+        rename = "LaunchConfigurationName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub launch_configuration_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct LaunchConfigurationNamesType {
+    #[serde(
+        rename = "LaunchConfigurationNames",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub launch_configuration_names: Option<Vec<String>>,
+    #[serde(rename = "MaxRecords", skip_serializing_if = "Option::is_none")]
+    pub max_records: Option<i64>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct LaunchConfigurationsType {
+    #[serde(
+        rename = "LaunchConfigurations",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub launch_configurations: Option<Vec<LaunchConfiguration>>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1732,6 +2241,20 @@ pub struct PredictiveScalingPredefinedScalingMetric {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ProcessType {
+    #[serde(rename = "ProcessName", skip_serializing_if = "Option::is_none")]
+    pub process_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ProcessesType {
+    #[serde(rename = "Processes", skip_serializing_if = "Option::is_none")]
+    pub processes: Option<Vec<ProcessType>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct PutLifecycleHookAnswer {}
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1865,6 +2388,57 @@ pub struct PutScheduledUpdateGroupActionType {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct PutWarmPoolAnswer {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PutWarmPoolType {
+    #[serde(
+        rename = "AutoScalingGroupName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub auto_scaling_group_name: Option<String>,
+    #[serde(
+        rename = "InstanceReusePolicy",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub instance_reuse_policy: Option<Box<InstanceReusePolicy>>,
+    #[serde(
+        rename = "MaxGroupPreparedCapacity",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_group_prepared_capacity: Option<i64>,
+    #[serde(rename = "MinSize", skip_serializing_if = "Option::is_none")]
+    pub min_size: Option<i64>,
+    #[serde(rename = "PoolState", skip_serializing_if = "Option::is_none")]
+    pub pool_state: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RecordLifecycleActionHeartbeatAnswer {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RecordLifecycleActionHeartbeatType {
+    #[serde(
+        rename = "AutoScalingGroupName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub auto_scaling_group_name: Option<String>,
+    #[serde(rename = "InstanceId", skip_serializing_if = "Option::is_none")]
+    pub instance_id: Option<String>,
+    #[serde(
+        rename = "LifecycleActionToken",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub lifecycle_action_token: Option<String>,
+    #[serde(rename = "LifecycleHookName", skip_serializing_if = "Option::is_none")]
+    pub lifecycle_hook_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct RefreshPreferences {
     #[serde(rename = "AlarmSpecification", skip_serializing_if = "Option::is_none")]
     pub alarm_specification: Option<Box<AlarmSpecification>>,
@@ -1934,6 +2508,23 @@ pub struct RollbackDetails {
     pub rollback_reason: Option<String>,
     #[serde(rename = "RollbackStartTime", skip_serializing_if = "Option::is_none")]
     pub rollback_start_time: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RollbackInstanceRefreshAnswer {
+    #[serde(rename = "InstanceRefreshId", skip_serializing_if = "Option::is_none")]
+    pub instance_refresh_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RollbackInstanceRefreshType {
+    #[serde(
+        rename = "AutoScalingGroupName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub auto_scaling_group_name: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -2050,6 +2641,30 @@ pub struct ScheduledUpdateGroupAction {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ScheduledUpdateGroupActionRequest {
+    #[serde(rename = "DesiredCapacity", skip_serializing_if = "Option::is_none")]
+    pub desired_capacity: Option<i64>,
+    #[serde(rename = "EndTime", skip_serializing_if = "Option::is_none")]
+    pub end_time: Option<serde_json::Value>,
+    #[serde(rename = "MaxSize", skip_serializing_if = "Option::is_none")]
+    pub max_size: Option<i64>,
+    #[serde(rename = "MinSize", skip_serializing_if = "Option::is_none")]
+    pub min_size: Option<i64>,
+    #[serde(rename = "Recurrence", skip_serializing_if = "Option::is_none")]
+    pub recurrence: Option<String>,
+    #[serde(
+        rename = "ScheduledActionName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub scheduled_action_name: Option<String>,
+    #[serde(rename = "StartTime", skip_serializing_if = "Option::is_none")]
+    pub start_time: Option<serde_json::Value>,
+    #[serde(rename = "TimeZone", skip_serializing_if = "Option::is_none")]
+    pub time_zone: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct SetDesiredCapacityType {
     #[serde(
         rename = "AutoScalingGroupName",
@@ -2060,6 +2675,20 @@ pub struct SetDesiredCapacityType {
     pub desired_capacity: Option<i64>,
     #[serde(rename = "HonorCooldown", skip_serializing_if = "Option::is_none")]
     pub honor_cooldown: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SetInstanceHealthQuery {
+    #[serde(rename = "HealthStatus", skip_serializing_if = "Option::is_none")]
+    pub health_status: Option<String>,
+    #[serde(rename = "InstanceId", skip_serializing_if = "Option::is_none")]
+    pub instance_id: Option<String>,
+    #[serde(
+        rename = "ShouldRespectGracePeriod",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub should_respect_grace_period: Option<bool>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -2081,6 +2710,32 @@ pub struct SetInstanceProtectionQuery {
         skip_serializing_if = "Option::is_none"
     )]
     pub protected_from_scale_in: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct StartInstanceRefreshAnswer {
+    #[serde(rename = "InstanceRefreshId", skip_serializing_if = "Option::is_none")]
+    pub instance_refresh_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct StartInstanceRefreshType {
+    #[serde(
+        rename = "AutoScalingGroupName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub auto_scaling_group_name: Option<String>,
+    #[serde(
+        rename = "DesiredConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub desired_configuration: Option<Box<DesiredConfiguration>>,
+    #[serde(rename = "Preferences", skip_serializing_if = "Option::is_none")]
+    pub preferences: Option<Box<RefreshPreferences>>,
+    #[serde(rename = "Strategy", skip_serializing_if = "Option::is_none")]
+    pub strategy: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -2195,6 +2850,25 @@ pub struct TargetTrackingMetricStat {
     pub stat: Option<String>,
     #[serde(rename = "Unit", skip_serializing_if = "Option::is_none")]
     pub unit: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct TerminateInstanceInAutoScalingGroupType {
+    #[serde(
+        rename = "AutoScalingGroupName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub auto_scaling_group_name: Option<String>,
+    #[serde(rename = "InstanceId", skip_serializing_if = "Option::is_none")]
+    pub instance_id: Option<String>,
+    #[serde(rename = "InstanceIds", skip_serializing_if = "Option::is_none")]
+    pub instance_ids: Option<Vec<String>>,
+    #[serde(
+        rename = "ShouldDecrementDesiredCapacity",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub should_decrement_desired_capacity: Option<bool>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

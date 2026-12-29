@@ -54,6 +54,10 @@
       "delete": {
         "operationId": "delete_api_key",
         "x-mcle-iam-action": "iam-identity.apikey.delete"
+      },
+      "put": {
+        "operationId": "update_api_key",
+        "x-mcle-iam-action": "iam-identity.apikey.update"
       }
     },
     "/v1/profiles": {
@@ -78,6 +82,80 @@
       "delete": {
         "operationId": "delete_profile",
         "x-mcle-iam-action": "iam-identity.profile.delete"
+      }
+    },
+    "/v1/apikeys/{id}/lock": {
+      "post": {
+        "operationId": "lock_api_key",
+        "x-mcle-iam-action": "iam-identity.apikey.update"
+      },
+      "delete": {
+        "operationId": "unlock_api_key",
+        "x-mcle-iam-action": "iam-identity.apikey.update"
+      }
+    },
+    "/v1/serviceids/{id}/lock": {
+      "post": {
+        "operationId": "lock_service_id",
+        "x-mcle-iam-action": "iam-identity.serviceid.update"
+      },
+      "delete": {
+        "operationId": "unlock_service_id",
+        "x-mcle-iam-action": "iam-identity.serviceid.update"
+      }
+    },
+    "/v1/profiles/{profile_id}/rules": {
+      "post": {
+        "operationId": "create_claim_rule",
+        "x-mcle-iam-action": "iam-identity.profile.update"
+      },
+      "get": {
+        "operationId": "list_claim_rules",
+        "x-mcle-iam-action": "iam-identity.profile.get"
+      }
+    },
+    "/v1/profiles/{profile_id}/rules/{rule_id}": {
+      "get": {
+        "operationId": "get_claim_rule",
+        "x-mcle-iam-action": "iam-identity.profile.get"
+      },
+      "put": {
+        "operationId": "update_claim_rule",
+        "x-mcle-iam-action": "iam-identity.profile.update"
+      },
+      "delete": {
+        "operationId": "delete_claim_rule",
+        "x-mcle-iam-action": "iam-identity.profile.update"
+      }
+    },
+    "/v1/profiles/{profile_id}/links": {
+      "post": {
+        "operationId": "create_link",
+        "x-mcle-iam-action": "iam-identity.profile.create"
+      },
+      "get": {
+        "operationId": "list_links",
+        "x-mcle-iam-action": "iam-identity.profile.get"
+      }
+    },
+    "/v1/profiles/{profile_id}/links/{link_id}": {
+      "get": {
+        "operationId": "get_link",
+        "x-mcle-iam-action": "iam-identity.profile.get"
+      },
+      "delete": {
+        "operationId": "delete_link",
+        "x-mcle-iam-action": "iam-identity.profile.delete"
+      }
+    },
+    "/v1/accounts/{account_id}/settings/identity": {
+      "get": {
+        "operationId": "get_account_settings",
+        "x-mcle-iam-action": "iam-identity.account.get"
+      },
+      "put": {
+        "operationId": "update_account_settings",
+        "x-mcle-iam-action": "iam-identity.account.update"
       }
     }
   }

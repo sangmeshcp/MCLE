@@ -1,5 +1,6 @@
 //! Sign-in flows, the tokens they end in, and TOTP.
 
+use crate::extras::Extra;
 use crate::{
     bad_credentials, cognito_error, fail, invalid, no_such_user, not_authorized, pool_name, pools,
     required, srp, users, Cognito, Result,
@@ -120,6 +121,19 @@ fn totp_at(secret: &str, step: i64) -> String {
     format!("{:06}", n % 1_000_000)
 }
 
+/// The second factors a user has switched on.
+pub fn enabled_factors(user: &User, extra: &Extra) -> Vec<&'static str> {
+    let totp = user.mfa_enabled && user.totp.as_ref().is_some_and(|t| t.verified);
+    [
+        (extra.sms_mfa, "SMS_MFA"),
+        (totp, "SOFTWARE_TOKEN_MFA"),
+        (extra.email_mfa, "EMAIL_OTP"),
+    ]
+    .into_iter()
+    .filter_map(|(on, name)| on.then_some(name))
+    .collect()
+}
+
 /// The step `code` belongs to, allowing one step of clock drift and never a used one.
 fn totp_step(totp: &Totp, code: &str, now: i64) -> Option<i64> {
     let current = now / TOTP_STEP;
@@ -127,6 +141,7 @@ fn totp_step(totp: &Totp, code: &str, now: i64) -> Option<i64> {
         .find(|s| *s > totp.last_step && secret_eq(&totp_at(&totp.secret, *s), code))
 }
 
+#[derive(Clone, Copy)]
 struct SignIn<'a> {
     pool: &'a Pool,
     client: &'a Client,
@@ -484,15 +499,29 @@ impl Cognito {
         let mfa = s.pool.settings["MfaConfiguration"]
             .as_str()
             .unwrap_or("OFF");
-        let enrolled = user.totp.as_ref().is_some_and(|t| t.verified);
         if !mfa_done && mfa != "OFF" {
-            if enrolled && (user.mfa_enabled || mfa == "ON") {
+            let extra = self.extra(ctx, s.pool, &user);
+            let mut factors = enabled_factors(&user, &extra);
+            // A required second factor includes an enrolled authenticator not marked enabled.
+            if factors.is_empty() && mfa == "ON" && user.totp.as_ref().is_some_and(|t| t.verified) {
+                factors.push("SOFTWARE_TOKEN_MFA");
+            }
+            let preferred = extra.preferred_mfa.as_deref();
+            let chosen = factors
+                .iter()
+                .find(|f| preferred == Some(**f))
+                .or_else(|| factors.first().filter(|_| factors.len() == 1));
+            if let Some(factor) = chosen {
+                return self.factor_challenge(ctx, &s, &user, factor).await;
+            }
+            if !factors.is_empty() {
                 return self.challenge(
                     ctx,
                     &s,
                     &user,
-                    "SOFTWARE_TOKEN_MFA",
-                    json!({"USER_ID_FOR_SRP": user.username}),
+                    "SELECT_MFA_TYPE",
+                    json!({"USER_ID_FOR_SRP": user.username,
+                        "MFAS_CAN_CHOOSE": json!(factors).to_string()}),
                 );
             }
             if mfa == "ON" {
@@ -514,10 +543,149 @@ impl Cognito {
         } else {
             "TokenGeneration_Authentication"
         };
-        let result = self
+        let mut result = self
             .start_session(ctx, s.pool, s.client, &user, token_source, API_SCOPE, None)
             .await?;
+        self.new_device(ctx, s.pool, &user, &mut result)?;
         Ok(json!({"AuthenticationResult": result, "ChallengeParameters": {}}))
+    }
+
+    /// Asks for one factor, sending its code.
+    async fn factor_challenge(
+        &self,
+        ctx: &RequestContext,
+        s: &SignIn<'_>,
+        user: &User,
+        factor: &str,
+    ) -> Result<Value> {
+        let attribute = match factor {
+            "SMS_MFA" => "phone_number",
+            "EMAIL_OTP" => "email",
+            _ => {
+                let parameters = json!({"USER_ID_FOR_SRP": user.username});
+                return self.challenge(ctx, s, user, factor, parameters);
+            }
+        };
+        let to = user
+            .attributes
+            .get(attribute)
+            .ok_or_else(|| invalid(format!("User has no {attribute}")))?;
+        let delivery = self
+            .send_code(
+                ctx,
+                s.pool,
+                &s.client.id,
+                user,
+                (attribute, to),
+                ("mfa", "CustomMessage_Authentication", 180),
+            )
+            .await?;
+        let parameters = json!({
+            "USER_ID_FOR_SRP": user.username,
+            "CODE_DELIVERY_DELIVERY_MEDIUM": delivery["DeliveryMedium"],
+            "CODE_DELIVERY_DESTINATION": delivery["Destination"],
+        });
+        self.challenge(ctx, s, user, factor, parameters)
+    }
+
+    /// The pool's next custom challenge, or what its Lambda decided instead.
+    async fn custom_step(
+        &self,
+        ctx: &RequestContext,
+        s: SignIn<'_>,
+        user: User,
+        history: Vec<Value>,
+    ) -> Result<Value> {
+        let lambda = |name: &'static str| -> Result<()> {
+            match s.pool.settings["LambdaConfig"][name].is_string() {
+                true => Ok(()),
+                false => Err(invalid(format!(
+                    "Custom auth lambda trigger is not configured for the user pool: {name}"
+                ))),
+            }
+        };
+        lambda("DefineAuthChallenge")?;
+        let request = json!({"session": history, "userNotFound": false});
+        let source = ("DefineAuthChallenge", "DefineAuthChallenge_Authentication");
+        let define = self
+            .trigger(ctx, s.pool, source, &s.client.id, &user, request)
+            .await?;
+        if define["failAuthentication"] == true {
+            return Err(bad_credentials());
+        }
+        if define["issueTokens"] == true {
+            return self.after_password(ctx, s, user, false, true).await;
+        }
+        let name = define["challengeName"].as_str().unwrap_or_default();
+        if name != "CUSTOM_CHALLENGE" {
+            return Err(invalid(format!(
+                "MCLE supports only CUSTOM_CHALLENGE in custom authentication, not {name}"
+            )));
+        }
+        if history.len() >= 20 {
+            return Err(bad_credentials());
+        }
+        lambda("CreateAuthChallenge")?;
+        let request = json!({"session": history, "challengeName": name});
+        let source = ("CreateAuthChallenge", "CreateAuthChallenge_Authentication");
+        let made = self
+            .trigger(ctx, s.pool, source, &s.client.id, &user, request)
+            .await?;
+        let minutes = s.client.settings["AuthSessionValidity"]
+            .as_i64()
+            .unwrap_or(3);
+        let session = self
+            .dir
+            .issue_grant(
+                &ctx.sandbox,
+                &s.pool.id,
+                "challenge",
+                &user.username,
+                json!({"client": s.client.id, "name": name, "history": history,
+                    "private": made["privateChallengeParameters"],
+                    "metadata": made["challengeMetadata"]}),
+                minutes * 60,
+            )
+            .map_err(cognito_error)?;
+        let mut parameters = match &made["publicChallengeParameters"] {
+            Value::Object(o) => Value::Object(o.clone()),
+            _ => json!({}),
+        };
+        parameters["USERNAME"] = json!(user.username);
+        Ok(json!({"ChallengeName": name, "Session": session, "ChallengeParameters": parameters}))
+    }
+
+    async fn custom_answer(
+        &self,
+        ctx: &RequestContext,
+        s: SignIn<'_>,
+        user: User,
+        data: &Value,
+        answer: &str,
+    ) -> Result<Value> {
+        if !s.pool.settings["LambdaConfig"]["VerifyAuthChallengeResponse"].is_string() {
+            return Err(invalid(
+                "Custom auth lambda trigger is not configured for the user pool: \
+                 VerifyAuthChallengeResponse",
+            ));
+        }
+        let request = json!({"privateChallengeParameters": data["private"],
+            "challengeAnswer": answer, "userNotFound": false});
+        let source = (
+            "VerifyAuthChallengeResponse",
+            "VerifyAuthChallengeResponse_Authentication",
+        );
+        let verdict = self
+            .trigger(ctx, s.pool, source, &s.client.id, &user, request)
+            .await?;
+        let mut history = data["history"].as_array().cloned().unwrap_or_default();
+        let mut entry = json!({"challengeName": "CUSTOM_CHALLENGE",
+            "challengeResult": verdict["answerCorrect"] == true});
+        if !data["metadata"].is_null() {
+            entry["challengeMetadata"] = data["metadata"].clone();
+        }
+        history.push(entry);
+        self.custom_step(ctx, s, user, history).await
     }
 
     async fn pre_authentication(
@@ -662,6 +830,25 @@ impl Cognito {
                 self.srp_start(ctx, s, username, required(p, "SRP_A")?)
                     .await
             }
+            "CUSTOM_AUTH" => {
+                enabled(&["ALLOW_CUSTOM_AUTH", "CUSTOM_AUTH_FLOW_ONLY"])?;
+                let username = required(p, "USERNAME")?;
+                check_secret_hash(&client, &[username], p["SECRET_HASH"].as_str())?;
+                if !p["CHALLENGE_NAME"].is_null() {
+                    return Err(invalid(
+                        "MCLE does not support SRP inside custom authentication",
+                    ));
+                }
+                let user = self.find_user(ctx, &pool, username).ok_or_else(|| {
+                    if users::hides_users(&client) {
+                        bad_credentials()
+                    } else {
+                        no_such_user()
+                    }
+                })?;
+                self.pre_authentication(ctx, &pool, &client, &user).await?;
+                self.custom_step(ctx, s, user, Vec::new()).await
+            }
             "REFRESH_TOKEN_AUTH" | "REFRESH_TOKEN" => {
                 // Clients created without a list of flows may always refresh.
                 if client.settings["ExplicitAuthFlows"]
@@ -780,6 +967,35 @@ impl Cognito {
                 })?;
                 self.save(ctx, &pool, &user)?;
                 self.after_password(ctx, s, user, false, true).await
+            }
+            "SMS_MFA" | "EMAIL_OTP" => {
+                let key = if name == "SMS_MFA" {
+                    "SMS_MFA_CODE"
+                } else {
+                    "EMAIL_OTP_CODE"
+                };
+                self.dir
+                    .redeem_code(
+                        &ctx.sandbox,
+                        &pool.id,
+                        &user.username,
+                        "mfa",
+                        required(r, key)?,
+                    )
+                    .map_err(cognito_error)?;
+                self.after_password(ctx, s, user, false, true).await
+            }
+            "SELECT_MFA_TYPE" => {
+                let answer = required(r, "ANSWER")?;
+                let extra = self.extra(ctx, &pool, &user);
+                if !enabled_factors(&user, &extra).contains(&answer) {
+                    return Err(invalid("Invalid MFA type"));
+                }
+                self.factor_challenge(ctx, &s, &user, answer).await
+            }
+            "CUSTOM_CHALLENGE" => {
+                let answer = required(r, "ANSWER")?;
+                self.custom_answer(ctx, s, user, &grant.data, answer).await
             }
             "MFA_SETUP" => {
                 if !user.totp.as_ref().is_some_and(|t| t.verified) {
@@ -911,18 +1127,48 @@ impl Cognito {
         mut user: User,
         body: &Value,
     ) -> Result<Value> {
-        let sms = &body["SMSMfaSettings"];
-        let email = &body["EmailMfaSettings"];
-        if sms["Enabled"] == true || email["Enabled"] == true {
-            return Err(invalid("MCLE supports only software token MFA"));
-        }
-        if let Some(enabled) = body["SoftwareTokenMfaSettings"]["Enabled"].as_bool() {
-            if enabled && !user.totp.as_ref().is_some_and(|t| t.verified) {
-                return Err(invalid("User has not verified software token mfa"));
+        let mut extra = self.extra(ctx, pool, &user);
+        let mut preferred = Vec::new();
+        for (key, name) in [
+            ("SMSMfaSettings", "SMS_MFA"),
+            ("SoftwareTokenMfaSettings", "SOFTWARE_TOKEN_MFA"),
+            ("EmailMfaSettings", "EMAIL_OTP"),
+        ] {
+            let settings = &body[key];
+            if settings.is_null() {
+                continue;
             }
-            user.mfa_enabled = enabled;
+            let enabled = settings["Enabled"] == true;
+            if enabled {
+                let has = |a: &str| user.attributes.contains_key(a);
+                if name == "SMS_MFA" && !has("phone_number") || name == "EMAIL_OTP" && !has("email")
+                {
+                    return Err(invalid(
+                        "User does not have delivery config set to turn on this MFA",
+                    ));
+                }
+                if name == "SOFTWARE_TOKEN_MFA" && !user.totp.as_ref().is_some_and(|t| t.verified) {
+                    return Err(invalid("User has not verified software token mfa"));
+                }
+            }
+            match name {
+                "SMS_MFA" => extra.sms_mfa = enabled,
+                "EMAIL_OTP" => extra.email_mfa = enabled,
+                _ => user.mfa_enabled = enabled,
+            }
+            if enabled && settings["PreferredMfa"] == true {
+                preferred.push(name);
+            } else if extra.preferred_mfa.as_deref() == Some(name) {
+                extra.preferred_mfa = None;
+            }
+        }
+        match preferred[..] {
+            [] => {}
+            [one] => extra.preferred_mfa = Some(one.to_string()),
+            _ => return Err(invalid("Only one factor can be preferred")),
         }
         self.save(ctx, pool, &user)?;
+        self.save_extra(ctx, pool, &user, &extra)?;
         Ok(json!({}))
     }
 

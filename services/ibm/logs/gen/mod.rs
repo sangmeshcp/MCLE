@@ -25,7 +25,7 @@ pub static OPS: [OpMeta; 2] = [
     OpMeta {
         name: "IngestSingles",
         iam_action: IamAction("logs.logs-data.write"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("logs-host/{host}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -37,8 +37,8 @@ pub static OPS: [OpMeta; 2] = [
     OpMeta {
         name: "Query",
         iam_action: IamAction("logs.logs-data.read"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L1,
+        resource: ResourceExtractor::Template("logs-host/{host}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,

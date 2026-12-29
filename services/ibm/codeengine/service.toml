@@ -174,3 +174,151 @@ level = "L2"
 [ops.delete_job_run]
 custom = true
 level = "L2"
+
+[ops.create_config_map]
+custom = true
+level = "L2"
+
+[ops.list_config_maps]
+custom = true
+level = "L2"
+
+[ops.get_config_map]
+custom = true
+level = "L2"
+
+[ops.replace_config_map]
+custom = true
+level = "L2"
+
+[ops.delete_config_map]
+custom = true
+level = "L2"
+
+[ops.create_secret]
+custom = true
+level = "L2"
+
+[ops.list_secrets]
+custom = true
+level = "L2"
+
+[ops.get_secret]
+custom = true
+level = "L2"
+
+[ops.replace_secret]
+custom = true
+level = "L2"
+
+[ops.delete_secret]
+custom = true
+level = "L2"
+
+[ops.create_build]
+custom = true
+level = "L2"
+
+[ops.list_builds]
+custom = true
+level = "L2"
+
+[ops.get_build]
+custom = true
+level = "L2"
+
+[ops.update_build]
+custom = true
+level = "L2"
+
+[ops.delete_build]
+custom = true
+level = "L2"
+
+[ops.create_build_run]
+custom = true
+level = "L2"
+
+[ops.list_build_runs]
+custom = true
+level = "L2"
+
+[ops.get_build_run]
+custom = true
+level = "L2"
+
+[ops.delete_build_run]
+custom = true
+level = "L2"
+
+[ops.create_binding]
+custom = true
+level = "L2"
+
+[ops.list_bindings]
+custom = true
+level = "L2"
+
+[ops.get_binding]
+custom = true
+level = "L2"
+
+[ops.delete_binding]
+custom = true
+level = "L2"
+
+[ops.create_domain_mapping]
+custom = true
+level = "L2"
+
+[ops.list_domain_mappings]
+custom = true
+level = "L2"
+
+[ops.get_domain_mapping]
+custom = true
+level = "L2"
+
+[ops.update_domain_mapping]
+custom = true
+level = "L2"
+
+[ops.delete_domain_mapping]
+custom = true
+level = "L2"
+
+[ops.create_persistent_data_store]
+custom = true
+level = "L2"
+
+[ops.list_persistent_data_stores]
+custom = true
+level = "L2"
+
+[ops.get_persistent_data_store]
+custom = true
+level = "L2"
+
+[ops.delete_persistent_data_store]
+custom = true
+level = "L2"
+
+[ops.create_allowed_outbound_destination]
+custom = true
+level = "L2"
+
+[ops.list_allowed_outbound_destinations]
+custom = true
+level = "L2"
+
+[ops.get_allowed_outbound_destination]
+custom = true
+level = "L2"
+
+[ops.update_allowed_outbound_destination]
+custom = true
+level = "L2"
+
+[ops.delete_allowed_outbound_destination]
+custom = true
+level = "L2"

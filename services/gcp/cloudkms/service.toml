@@ -192,3 +192,16 @@ level = "L2"
 [ops."projects.locations.keyRings.importJobs.list"]
 crud = "import_job:list"
 level = "L2"
+
+[ops."projects.locations.keyRings.importJobs.getIamPolicy"]
+custom = true
+level = "L2"
+
+[ops."projects.locations.keyRings.importJobs.setIamPolicy"]
+custom = true
+level = "L2"
+
+[ops."projects.locations.keyRings.importJobs.testIamPermissions"]
+iam_action = "none:testIamPermissions"
+custom = true
+level = "L2"

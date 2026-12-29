@@ -1,6 +1,6 @@
 # RFC 0013: Stack engine for CloudFormation and ARM deployments (W2.7)
 
-- Status: accepted; migration steps 1 to 5 implemented, the SAM transform is not
+- Status: accepted; migration steps 1 to 6 implemented (the SAM transform: docs/decisions/0078)
 - Author: Sangamesh patil
 - Affects: new `engines/stack`; new `services/aws/cloudformation`; `services/azure/arm`
   (deployments); `mcle-sdk` only through `Invoker` (RFC 0012). DESIGN §12.3, §17.6.
@@ -125,7 +125,7 @@ event source mapping, log group, SSM parameter, Secrets Manager secret, KMS key 
 EventBridge bus and rule, ECR repository.
 
 CDK needs the bootstrap stack (bucket, repository, roles, version parameter) to deploy through
-this same path. SAM needs the `AWS::Serverless-2016-10-31` transform: a later PR.
+this same path. SAM needs the `AWS::Serverless-2016-10-31` transform (step 6).
 
 ### ARM
 

@@ -47,6 +47,22 @@ plane = "data"
 custom = true
 level = "L2"
 
+[ops.GetRandomPassword]
+resource = "scope"
+plane = "data"
+custom = true
+level = "L2"
+
+[ops.BatchGetSecretValue]
+resource = "scope"
+plane = "data"
+custom = true
+level = "L2"
+permissions = [
+  { action = "secretsmanager:BatchGetSecretValue" },
+  { action = "secretsmanager:GetSecretValue", resource = "{SecretIdList[]}", check = "if-sent" },
+]
+
 [ops.PutSecretValue]
 resource = "template:{SecretId}"
 plane = "data"

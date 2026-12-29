@@ -56,3 +56,31 @@ custom = true
 
 [ops.UpdateLogGroup]
 custom = true
+
+[ops.ChangeLogGroupCompartment]
+custom = true
+level = "L2"
+
+[ops.ChangeLogLogGroup]
+custom = true
+level = "L2"
+
+[ops.CreateLogSavedSearch]
+custom = true
+level = "L2"
+
+[ops.ListLogSavedSearches]
+custom = true
+level = "L2"
+
+[ops.GetLogSavedSearch]
+custom = true
+level = "L2"
+
+[ops.UpdateLogSavedSearch]
+custom = true
+level = "L2"
+
+[ops.DeleteLogSavedSearch]
+custom = true
+level = "L2"

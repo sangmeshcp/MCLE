@@ -8,9 +8,9 @@ pub mod shapes;
 pub static MANIFEST: ServiceManifest = ServiceManifest {
     cloud: CloudId::GCP,
     name: "cloudresourcemanager",
-    display: "Resource Manager (projects and project IAM policy)",
+    display: "Resource Manager",
     tier: Tier::T0,
-    engines: &[],
+    engines: &["crud"],
     protocol: "gcpRest",
     signing_name: "cloudresourcemanager",
 };
@@ -55,13 +55,49 @@ pub mod op {
     pub const PROJECTS_TEST_IAM_PERMISSIONS: OpId = OpId(35);
     pub const PROJECTS_UNDELETE: OpId = OpId(36);
     pub const PROJECTS_UPDATE: OpId = OpId(37);
-    pub const V3_PROJECTS_GET: OpId = OpId(38);
-    pub const V3_PROJECTS_GET_IAM_POLICY: OpId = OpId(39);
-    pub const V3_PROJECTS_SET_IAM_POLICY: OpId = OpId(40);
-    pub const V3_PROJECTS_TEST_IAM_PERMISSIONS: OpId = OpId(41);
+    pub const V3_FOLDERS_CREATE: OpId = OpId(38);
+    pub const V3_FOLDERS_DELETE: OpId = OpId(39);
+    pub const V3_FOLDERS_GET: OpId = OpId(40);
+    pub const V3_FOLDERS_GET_IAM_POLICY: OpId = OpId(41);
+    pub const V3_FOLDERS_LIST: OpId = OpId(42);
+    pub const V3_FOLDERS_MOVE: OpId = OpId(43);
+    pub const V3_FOLDERS_PATCH: OpId = OpId(44);
+    pub const V3_FOLDERS_SEARCH: OpId = OpId(45);
+    pub const V3_FOLDERS_SET_IAM_POLICY: OpId = OpId(46);
+    pub const V3_FOLDERS_TEST_IAM_PERMISSIONS: OpId = OpId(47);
+    pub const V3_FOLDERS_UNDELETE: OpId = OpId(48);
+    pub const V3_OPERATIONS_GET: OpId = OpId(49);
+    pub const V3_ORGANIZATIONS_GET: OpId = OpId(50);
+    pub const V3_ORGANIZATIONS_GET_IAM_POLICY: OpId = OpId(51);
+    pub const V3_ORGANIZATIONS_SEARCH: OpId = OpId(52);
+    pub const V3_ORGANIZATIONS_SET_IAM_POLICY: OpId = OpId(53);
+    pub const V3_ORGANIZATIONS_TEST_IAM_PERMISSIONS: OpId = OpId(54);
+    pub const V3_PROJECTS_GET: OpId = OpId(55);
+    pub const V3_PROJECTS_GET_IAM_POLICY: OpId = OpId(56);
+    pub const V3_PROJECTS_SET_IAM_POLICY: OpId = OpId(57);
+    pub const V3_PROJECTS_TEST_IAM_PERMISSIONS: OpId = OpId(58);
+    pub const V3_TAG_BINDINGS_CREATE: OpId = OpId(59);
+    pub const V3_TAG_BINDINGS_DELETE: OpId = OpId(60);
+    pub const V3_TAG_BINDINGS_LIST: OpId = OpId(61);
+    pub const V3_TAG_KEYS_CREATE: OpId = OpId(62);
+    pub const V3_TAG_KEYS_DELETE: OpId = OpId(63);
+    pub const V3_TAG_KEYS_GET: OpId = OpId(64);
+    pub const V3_TAG_KEYS_GET_IAM_POLICY: OpId = OpId(65);
+    pub const V3_TAG_KEYS_LIST: OpId = OpId(66);
+    pub const V3_TAG_KEYS_PATCH: OpId = OpId(67);
+    pub const V3_TAG_KEYS_SET_IAM_POLICY: OpId = OpId(68);
+    pub const V3_TAG_KEYS_TEST_IAM_PERMISSIONS: OpId = OpId(69);
+    pub const V3_TAG_VALUES_CREATE: OpId = OpId(70);
+    pub const V3_TAG_VALUES_DELETE: OpId = OpId(71);
+    pub const V3_TAG_VALUES_GET: OpId = OpId(72);
+    pub const V3_TAG_VALUES_GET_IAM_POLICY: OpId = OpId(73);
+    pub const V3_TAG_VALUES_LIST: OpId = OpId(74);
+    pub const V3_TAG_VALUES_PATCH: OpId = OpId(75);
+    pub const V3_TAG_VALUES_SET_IAM_POLICY: OpId = OpId(76);
+    pub const V3_TAG_VALUES_TEST_IAM_PERMISSIONS: OpId = OpId(77);
 }
 
-pub static OPS: [OpMeta; 42] = [
+pub static OPS: [OpMeta; 78] = [
     OpMeta {
         name: "folders.clearOrgPolicy",
         iam_action: IamAction("cloudresourcemanager.clearOrgPolicy"),
@@ -519,6 +555,210 @@ pub static OPS: [OpMeta; 42] = [
         permissions: &[],
     },
     OpMeta {
+        name: "v3.folders.create",
+        iam_action: IamAction("resourcemanager.folders.create"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "v3.folders.delete",
+        iam_action: IamAction("resourcemanager.folders.delete"),
+        resource: ResourceExtractor::Template("folders/{foldersId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "v3.folders.get",
+        iam_action: IamAction("resourcemanager.folders.get"),
+        resource: ResourceExtractor::Template("folders/{foldersId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "v3.folders.getIamPolicy",
+        iam_action: IamAction("resourcemanager.folders.getIamPolicy"),
+        resource: ResourceExtractor::Template("folders/{foldersId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "v3.folders.list",
+        iam_action: IamAction("resourcemanager.folders.list"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "v3.folders.move",
+        iam_action: IamAction("resourcemanager.folders.move"),
+        resource: ResourceExtractor::Template("folders/{foldersId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "v3.folders.patch",
+        iam_action: IamAction("resourcemanager.folders.update"),
+        resource: ResourceExtractor::Template("folders/{foldersId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "v3.folders.search",
+        iam_action: IamAction("resourcemanager.folders.get"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "v3.folders.setIamPolicy",
+        iam_action: IamAction("resourcemanager.folders.setIamPolicy"),
+        resource: ResourceExtractor::Template("folders/{foldersId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "v3.folders.testIamPermissions",
+        iam_action: IamAction("none:testIamPermissions"),
+        resource: ResourceExtractor::Template("folders/{foldersId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "v3.folders.undelete",
+        iam_action: IamAction("resourcemanager.folders.undelete"),
+        resource: ResourceExtractor::Template("folders/{foldersId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "v3.operations.get",
+        iam_action: IamAction("none:operations.get"),
+        resource: ResourceExtractor::Template("{operationsId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "v3.organizations.get",
+        iam_action: IamAction("resourcemanager.organizations.get"),
+        resource: ResourceExtractor::Template("organizations/{organizationsId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "v3.organizations.getIamPolicy",
+        iam_action: IamAction("resourcemanager.organizations.getIamPolicy"),
+        resource: ResourceExtractor::Template("organizations/{organizationsId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "v3.organizations.search",
+        iam_action: IamAction("resourcemanager.organizations.get"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "v3.organizations.setIamPolicy",
+        iam_action: IamAction("resourcemanager.organizations.setIamPolicy"),
+        resource: ResourceExtractor::Template("organizations/{organizationsId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "v3.organizations.testIamPermissions",
+        iam_action: IamAction("none:testIamPermissions"),
+        resource: ResourceExtractor::Template("organizations/{organizationsId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "v3.projects.get",
         iam_action: IamAction("resourcemanager.projects.get"),
         resource: ResourceExtractor::Template("projects/{projectsId}"),
@@ -558,6 +798,234 @@ pub static OPS: [OpMeta; 42] = [
         name: "v3.projects.testIamPermissions",
         iam_action: IamAction("none:testIamPermissions"),
         resource: ResourceExtractor::Template("projects/{projectsId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "v3.tagBindings.create",
+        iam_action: IamAction("resourcemanager.tagValueBindings.create"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "v3.tagBindings.delete",
+        iam_action: IamAction("resourcemanager.tagValueBindings.delete"),
+        resource: ResourceExtractor::Template("{name}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "v3.tagBindings.list",
+        iam_action: IamAction("resourcemanager.hierarchyNodes.listTagBindings"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "v3.tagKeys.create",
+        iam_action: IamAction("resourcemanager.tagKeys.create"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "v3.tagKeys.delete",
+        iam_action: IamAction("resourcemanager.tagKeys.delete"),
+        resource: ResourceExtractor::Template("{tagKeysId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "v3.tagKeys.get",
+        iam_action: IamAction("resourcemanager.tagKeys.get"),
+        resource: ResourceExtractor::Template("{tagKeysId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "v3.tagKeys.getIamPolicy",
+        iam_action: IamAction("resourcemanager.tagKeys.getIamPolicy"),
+        resource: ResourceExtractor::Template("{tagKeysId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "v3.tagKeys.list",
+        iam_action: IamAction("resourcemanager.tagKeys.list"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "v3.tagKeys.patch",
+        iam_action: IamAction("resourcemanager.tagKeys.update"),
+        resource: ResourceExtractor::Template("{tagKeysId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "v3.tagKeys.setIamPolicy",
+        iam_action: IamAction("resourcemanager.tagKeys.setIamPolicy"),
+        resource: ResourceExtractor::Template("{tagKeysId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "v3.tagKeys.testIamPermissions",
+        iam_action: IamAction("none:testIamPermissions"),
+        resource: ResourceExtractor::Template("{tagKeysId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "v3.tagValues.create",
+        iam_action: IamAction("resourcemanager.tagValues.create"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "v3.tagValues.delete",
+        iam_action: IamAction("resourcemanager.tagValues.delete"),
+        resource: ResourceExtractor::Template("{tagValuesId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "v3.tagValues.get",
+        iam_action: IamAction("resourcemanager.tagValues.get"),
+        resource: ResourceExtractor::Template("{tagValuesId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "v3.tagValues.getIamPolicy",
+        iam_action: IamAction("resourcemanager.tagValues.getIamPolicy"),
+        resource: ResourceExtractor::Template("{tagValuesId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "v3.tagValues.list",
+        iam_action: IamAction("resourcemanager.tagValues.list"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "v3.tagValues.patch",
+        iam_action: IamAction("resourcemanager.tagValues.update"),
+        resource: ResourceExtractor::Template("{tagValuesId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "v3.tagValues.setIamPolicy",
+        iam_action: IamAction("resourcemanager.tagValues.setIamPolicy"),
+        resource: ResourceExtractor::Template("{tagValuesId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "v3.tagValues.testIamPermissions",
+        iam_action: IamAction("none:testIamPermissions"),
+        resource: ResourceExtractor::Template("{tagValuesId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -878,24 +1346,24 @@ pub static ROUTES: RouteTable = RouteTable {
         Route {
             op: OpId(38),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v3/projects/{projectsId}",
+                method: "POST",
+                path: "/v3/folders",
                 query: &[],
             },
         },
         Route {
             op: OpId(39),
             matcher: RouteMatch::Rest {
-                method: "POST",
-                path: "/v3/projects/{projectsId}:getIamPolicy",
+                method: "DELETE",
+                path: "/v3/folders/{foldersId}",
                 query: &[],
             },
         },
         Route {
             op: OpId(40),
             matcher: RouteMatch::Rest {
-                method: "POST",
-                path: "/v3/projects/{projectsId}:setIamPolicy",
+                method: "GET",
+                path: "/v3/folders/{foldersId}",
                 query: &[],
             },
         },
@@ -903,7 +1371,295 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(41),
             matcher: RouteMatch::Rest {
                 method: "POST",
+                path: "/v3/folders/{foldersId}:getIamPolicy",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(42),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/v3/folders",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(43),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/v3/folders/{foldersId}:move",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(44),
+            matcher: RouteMatch::Rest {
+                method: "PATCH",
+                path: "/v3/folders/{foldersId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(45),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/v3/folders:search",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(46),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/v3/folders/{foldersId}:setIamPolicy",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(47),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/v3/folders/{foldersId}:testIamPermissions",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(48),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/v3/folders/{foldersId}:undelete",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(49),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/v3/operations/{operationsId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(50),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/v3/organizations/{organizationsId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(51),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/v3/organizations/{organizationsId}:getIamPolicy",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(52),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/v3/organizations:search",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(53),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/v3/organizations/{organizationsId}:setIamPolicy",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(54),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/v3/organizations/{organizationsId}:testIamPermissions",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(55),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/v3/projects/{projectsId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(56),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/v3/projects/{projectsId}:getIamPolicy",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(57),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/v3/projects/{projectsId}:setIamPolicy",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(58),
+            matcher: RouteMatch::Rest {
+                method: "POST",
                 path: "/v3/projects/{projectsId}:testIamPermissions",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(59),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/v3/tagBindings",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(60),
+            matcher: RouteMatch::Rest {
+                method: "DELETE",
+                path: "/v3/tagBindings/{name+}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(61),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/v3/tagBindings",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(62),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/v3/tagKeys",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(63),
+            matcher: RouteMatch::Rest {
+                method: "DELETE",
+                path: "/v3/tagKeys/{tagKeysId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(64),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/v3/tagKeys/{tagKeysId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(65),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/v3/tagKeys/{tagKeysId}:getIamPolicy",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(66),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/v3/tagKeys",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(67),
+            matcher: RouteMatch::Rest {
+                method: "PATCH",
+                path: "/v3/tagKeys/{tagKeysId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(68),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/v3/tagKeys/{tagKeysId}:setIamPolicy",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(69),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/v3/tagKeys/{tagKeysId}:testIamPermissions",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(70),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/v3/tagValues",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(71),
+            matcher: RouteMatch::Rest {
+                method: "DELETE",
+                path: "/v3/tagValues/{tagValuesId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(72),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/v3/tagValues/{tagValuesId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(73),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/v3/tagValues/{tagValuesId}:getIamPolicy",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(74),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/v3/tagValues",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(75),
+            matcher: RouteMatch::Rest {
+                method: "PATCH",
+                path: "/v3/tagValues/{tagValuesId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(76),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/v3/tagValues/{tagValuesId}:setIamPolicy",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(77),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/v3/tagValues/{tagValuesId}:testIamPermissions",
                 query: &[],
             },
         },

@@ -15,148 +15,148 @@ pub trait Api: Send + Sync {
     async fn projects_schemas_commit(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CommitSchemaRequest>,
+    ) -> Result<Schema, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_schemas_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<Schema>,
+    ) -> Result<Schema, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_schemas_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Empty, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_schemas_delete_revision(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Schema, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_schemas_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Schema, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_schemas_get_iam_policy(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_schemas_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListSchemasResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_schemas_list_revisions(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListSchemaRevisionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_schemas_rollback(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RollbackSchemaRequest>,
+    ) -> Result<Schema, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_schemas_set_iam_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SetIamPolicyRequest>,
+    ) -> Result<Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_schemas_test_iam_permissions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TestIamPermissionsRequest>,
+    ) -> Result<TestIamPermissionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_schemas_validate(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ValidateSchemaRequest>,
+    ) -> Result<ValidateSchemaResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_schemas_validate_message(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ValidateMessageRequest>,
+    ) -> Result<ValidateMessageResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_snapshots_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateSnapshotRequest>,
+    ) -> Result<Snapshot, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_snapshots_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Empty, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_snapshots_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Snapshot, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_snapshots_get_iam_policy(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_snapshots_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListSnapshotsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_snapshots_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateSnapshotRequest>,
+    ) -> Result<Snapshot, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_snapshots_set_iam_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SetIamPolicyRequest>,
+    ) -> Result<Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_snapshots_test_iam_permissions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TestIamPermissionsRequest>,
+    ) -> Result<TestIamPermissionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_subscriptions_acknowledge(
@@ -184,7 +184,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<DetachSubscriptionResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_subscriptions_get(
@@ -239,8 +239,8 @@ pub trait Api: Send + Sync {
     async fn projects_subscriptions_seek(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SeekRequest>,
+    ) -> Result<SeekResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_subscriptions_set_iam_policy(
@@ -324,14 +324,14 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListTopicSnapshotsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_topics_subscriptions_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListTopicSubscriptionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_topics_test_iam_permissions(
@@ -366,14 +366,14 @@ pub async fn dispatch<A: Api + ?Sized>(
     }
     match op {
         super::op::PROJECTS_SCHEMAS_COMMIT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CommitSchemaRequest = decode(&input.body)?;
             encode(
                 api.projects_schemas_commit(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PROJECTS_SCHEMAS_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: Schema = decode(&input.body)?;
             encode(
                 api.projects_schemas_create(ctx, Request { body, raw: input })
                     .await?,
@@ -422,42 +422,42 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_SCHEMAS_ROLLBACK => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RollbackSchemaRequest = decode(&input.body)?;
             encode(
                 api.projects_schemas_rollback(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PROJECTS_SCHEMAS_SET_IAM_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SetIamPolicyRequest = decode(&input.body)?;
             encode(
                 api.projects_schemas_set_iam_policy(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PROJECTS_SCHEMAS_TEST_IAM_PERMISSIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TestIamPermissionsRequest = decode(&input.body)?;
             encode(
                 api.projects_schemas_test_iam_permissions(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PROJECTS_SCHEMAS_VALIDATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ValidateSchemaRequest = decode(&input.body)?;
             encode(
                 api.projects_schemas_validate(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PROJECTS_SCHEMAS_VALIDATE_MESSAGE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ValidateMessageRequest = decode(&input.body)?;
             encode(
                 api.projects_schemas_validate_message(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PROJECTS_SNAPSHOTS_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateSnapshotRequest = decode(&input.body)?;
             encode(
                 api.projects_snapshots_create(ctx, Request { body, raw: input })
                     .await?,
@@ -492,21 +492,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_SNAPSHOTS_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateSnapshotRequest = decode(&input.body)?;
             encode(
                 api.projects_snapshots_patch(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PROJECTS_SNAPSHOTS_SET_IAM_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SetIamPolicyRequest = decode(&input.body)?;
             encode(
                 api.projects_snapshots_set_iam_policy(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PROJECTS_SNAPSHOTS_TEST_IAM_PERMISSIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TestIamPermissionsRequest = decode(&input.body)?;
             encode(
                 api.projects_snapshots_test_iam_permissions(ctx, Request { body, raw: input })
                     .await?,
@@ -590,7 +590,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_SUBSCRIPTIONS_SEEK => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SeekRequest = decode(&input.body)?;
             encode(
                 api.projects_subscriptions_seek(ctx, Request { body, raw: input })
                     .await?,

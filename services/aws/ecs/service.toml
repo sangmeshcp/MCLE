@@ -226,3 +226,19 @@ level = "L2"
 resource = "template:capacity-provider/{capacityProvider}"
 custom = true
 level = "L2"
+
+[ops.PutAccountSetting]
+custom = true
+level = "L2"
+
+[ops.PutAccountSettingDefault]
+custom = true
+level = "L2"
+
+[ops.DeleteAccountSetting]
+custom = true
+level = "L2"
+
+[ops.ListAccountSettings]
+custom = true
+level = "L2"

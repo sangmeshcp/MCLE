@@ -12,9 +12,21 @@ pub fn resource_from_scope(scope: &str) -> String {
     first.strip_suffix("/.default").unwrap_or(first).to_string()
 }
 
-/// Stable object id for an application or managed identity.
+/// Stable object id for an application or managed identity, in the version 4 form Entra's
+/// ids have, which clients check.
 pub fn object_id(client_id: &str) -> String {
-    Uuid::new_v5(&Uuid::NAMESPACE_OID, client_id.as_bytes()).to_string()
+    let hashed = Uuid::new_v5(&Uuid::NAMESPACE_OID, client_id.as_bytes());
+    as_version_4(&hashed.to_string())
+}
+
+/// `id` with the version and variant bits of a random UUID; anything else unchanged.
+pub(crate) fn as_version_4(id: &str) -> String {
+    match Uuid::parse_str(id) {
+        Ok(u) => uuid::Builder::from_random_bytes(u.into_bytes())
+            .into_uuid()
+            .to_string(),
+        Err(_) => id.to_string(),
+    }
 }
 
 /// Mints an access token for `client_id` in `tenant` for `resource`; `extra` claims are
@@ -82,5 +94,8 @@ mod tests {
         assert_eq!(resource_from_scope("api://x/.default other"), "api://x");
         assert_eq!(object_id("c1"), object_id("c1"));
         assert_ne!(object_id("c1"), object_id("c2"));
+        let id = Uuid::parse_str(&object_id("c1")).unwrap();
+        assert_eq!(id.get_version_num(), 4);
+        assert_eq!(id.get_variant(), uuid::Variant::RFC4122);
     }
 }

@@ -18,22 +18,38 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
 pub mod op {
     use mcle_sdk::OpId;
     pub const CREATE_POLICY: OpId = OpId(0);
-    pub const CREATE_V2_POLICY: OpId = OpId(1);
-    pub const DELETE_POLICY: OpId = OpId(2);
-    pub const DELETE_V2_POLICY: OpId = OpId(3);
-    pub const GET_POLICY: OpId = OpId(4);
-    pub const GET_V2_POLICY: OpId = OpId(5);
-    pub const LIST_POLICIES: OpId = OpId(6);
-    pub const LIST_ROLES: OpId = OpId(7);
-    pub const LIST_V2_POLICIES: OpId = OpId(8);
-    pub const REPLACE_POLICY: OpId = OpId(9);
-    pub const REPLACE_V2_POLICY: OpId = OpId(10);
+    pub const CREATE_ROLE: OpId = OpId(1);
+    pub const CREATE_V2_POLICY: OpId = OpId(2);
+    pub const DELETE_POLICY: OpId = OpId(3);
+    pub const DELETE_ROLE: OpId = OpId(4);
+    pub const DELETE_V2_POLICY: OpId = OpId(5);
+    pub const GET_POLICY: OpId = OpId(6);
+    pub const GET_ROLE: OpId = OpId(7);
+    pub const GET_V2_POLICY: OpId = OpId(8);
+    pub const LIST_POLICIES: OpId = OpId(9);
+    pub const LIST_ROLES: OpId = OpId(10);
+    pub const LIST_V2_POLICIES: OpId = OpId(11);
+    pub const REPLACE_POLICY: OpId = OpId(12);
+    pub const REPLACE_ROLE: OpId = OpId(13);
+    pub const REPLACE_V2_POLICY: OpId = OpId(14);
 }
 
-pub static OPS: [OpMeta; 11] = [
+pub static OPS: [OpMeta; 15] = [
     OpMeta {
         name: "create_policy",
         iam_action: IamAction("iam.policy.create"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "create_role",
+        iam_action: IamAction("iam.role.create"),
         resource: ResourceExtractor::Scope,
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -68,6 +84,18 @@ pub static OPS: [OpMeta; 11] = [
         permissions: &[],
     },
     OpMeta {
+        name: "delete_role",
+        iam_action: IamAction("iam.role.delete"),
+        resource: ResourceExtractor::PathParam("role_id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "delete_v2_policy",
         iam_action: IamAction("iam.policy.delete"),
         resource: ResourceExtractor::PathParam("policy_id"),
@@ -83,6 +111,18 @@ pub static OPS: [OpMeta; 11] = [
         name: "get_policy",
         iam_action: IamAction("iam.policy.read"),
         resource: ResourceExtractor::PathParam("policy_id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "get_role",
+        iam_action: IamAction("iam.role.read"),
+        resource: ResourceExtractor::PathParam("role_id"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -119,7 +159,7 @@ pub static OPS: [OpMeta; 11] = [
         name: "list_roles",
         iam_action: IamAction("iam.role.list"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -143,6 +183,18 @@ pub static OPS: [OpMeta; 11] = [
         name: "replace_policy",
         iam_action: IamAction("iam.policy.update"),
         resource: ResourceExtractor::PathParam("policy_id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "replace_role",
+        iam_action: IamAction("iam.role.update"),
+        resource: ResourceExtractor::PathParam("role_id"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -180,15 +232,15 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(1),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/v2/policies",
+                path: "/v2/roles",
                 query: &[],
             },
         },
         Route {
             op: OpId(2),
             matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/v1/policies/{policy_id}",
+                method: "POST",
+                path: "/v2/policies",
                 query: &[],
             },
         },
@@ -196,22 +248,22 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(3),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
-                path: "/v2/policies/{policy_id}",
+                path: "/v1/policies/{policy_id}",
                 query: &[],
             },
         },
         Route {
             op: OpId(4),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v1/policies/{policy_id}",
+                method: "DELETE",
+                path: "/v2/roles/{role_id}",
                 query: &[],
             },
         },
         Route {
             op: OpId(5),
             matcher: RouteMatch::Rest {
-                method: "GET",
+                method: "DELETE",
                 path: "/v2/policies/{policy_id}",
                 query: &[],
             },
@@ -220,7 +272,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(6),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/v1/policies",
+                path: "/v1/policies/{policy_id}",
                 query: &[],
             },
         },
@@ -228,7 +280,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(7),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/v2/roles",
+                path: "/v2/roles/{role_id}",
                 query: &[],
             },
         },
@@ -236,12 +288,36 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(8),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/v2/policies",
+                path: "/v2/policies/{policy_id}",
                 query: &[],
             },
         },
         Route {
             op: OpId(9),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/v1/policies",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(10),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/v2/roles",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(11),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/v2/policies",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(12),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/v1/policies/{policy_id}",
@@ -249,7 +325,15 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(10),
+            op: OpId(13),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/v2/roles/{role_id}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(14),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/v2/policies/{policy_id}",

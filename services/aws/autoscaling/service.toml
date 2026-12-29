@@ -13,6 +13,11 @@ format = "smithy"
 spec = "specs/aws/api/autoscaling.json"
 version = "2011-01-01"
 
+known_gaps = [
+  "Instances are synthetic and reach InService at once: lifecycle hooks never pause them, so there is no lifecycle action to complete, and an instance refresh is complete as it starts",
+  "Scheduled actions and scaling policies do not fire on their own",
+]
+
 [defaults]
 level = "L0"
 plane = "control"
@@ -213,3 +218,128 @@ permissions = [
   { action = "autoscaling:UpdateAutoScalingGroup" },
   { action = "iam:PassRole", resource = "{ServiceLinkedRoleARN}", check = "if-sent", context = { "iam:PassedToService" = "autoscaling.amazonaws.com" } },
 ]
+
+[ops.AttachInstances]
+resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
+custom = true
+level = "L2"
+
+[ops.DetachInstances]
+resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
+custom = true
+level = "L2"
+
+[ops.EnterStandby]
+resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
+custom = true
+level = "L2"
+
+[ops.ExitStandby]
+resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
+custom = true
+level = "L2"
+
+[ops.StartInstanceRefresh]
+resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
+custom = true
+level = "L2"
+
+[ops.CancelInstanceRefresh]
+resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
+custom = true
+level = "L2"
+
+[ops.RollbackInstanceRefresh]
+resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
+custom = true
+level = "L2"
+
+[ops.PutWarmPool]
+resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
+custom = true
+level = "L2"
+
+[ops.DeleteWarmPool]
+resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
+custom = true
+level = "L2"
+
+[ops.ExecutePolicy]
+resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
+custom = true
+level = "L2"
+
+[ops.CompleteLifecycleAction]
+resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
+custom = true
+level = "L2"
+
+[ops.RecordLifecycleActionHeartbeat]
+resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
+custom = true
+level = "L2"
+
+[ops.BatchPutScheduledUpdateGroupAction]
+resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
+custom = true
+level = "L2"
+
+[ops.BatchDeleteScheduledAction]
+resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
+custom = true
+level = "L2"
+
+[ops.CreateLaunchConfiguration]
+resource = "template:launchConfiguration:*:launchConfigurationName/{LaunchConfigurationName}"
+custom = true
+level = "L2"
+
+[ops.DeleteLaunchConfiguration]
+resource = "template:launchConfiguration:*:launchConfigurationName/{LaunchConfigurationName}"
+custom = true
+level = "L2"
+
+[ops.DescribeLaunchConfigurations]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.TerminateInstanceInAutoScalingGroup]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.SetInstanceHealth]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.DescribeAccountLimits]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.DescribeAdjustmentTypes]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.DescribeTerminationPolicyTypes]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.DescribeScalingProcessTypes]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.DescribeLifecycleHookTypes]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.DescribeAutoScalingNotificationTypes]
+resource = "template:*"
+custom = true
+level = "L2"

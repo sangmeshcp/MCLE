@@ -110,7 +110,7 @@ pub static OPS: [OpMeta; 15] = [
         name: "GetAccessKeyInfo",
         iam_action: IamAction("sts:GetAccessKeyInfo"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,

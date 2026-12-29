@@ -157,6 +157,24 @@
     "operationId": "Verify",
     "x-mcle-iam-action": "KEY_VERIFY"
    }
+  },
+  "/20180608/vaults/{vaultId}/actions/changeCompartment": {
+   "post": {
+    "operationId": "ChangeVaultCompartment",
+    "x-mcle-iam-action": "VAULT_MOVE"
+   }
+  },
+  "/20180608/keys/{keyId}/actions/changeCompartment": {
+   "post": {
+    "operationId": "ChangeKeyCompartment",
+    "x-mcle-iam-action": "KEY_MOVE"
+   }
+  },
+  "/20180608/vaults/{vaultId}/usage": {
+   "get": {
+    "operationId": "GetVaultUsage",
+    "x-mcle-iam-action": "VAULT_INSPECT"
+   }
   }
  }
 }

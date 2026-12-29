@@ -17,18 +17,35 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
 
 pub mod op {
     use mcle_sdk::OpId;
-    pub const ADD_MEMBERS_TO_ACCESS_GROUP: OpId = OpId(0);
-    pub const CREATE_ACCESS_GROUP: OpId = OpId(1);
-    pub const DELETE_ACCESS_GROUP: OpId = OpId(2);
-    pub const GET_ACCESS_GROUP: OpId = OpId(3);
-    pub const IS_MEMBER_OF_ACCESS_GROUP: OpId = OpId(4);
-    pub const LIST_ACCESS_GROUP_MEMBERS: OpId = OpId(5);
-    pub const LIST_ACCESS_GROUPS: OpId = OpId(6);
-    pub const REMOVE_MEMBER_FROM_ACCESS_GROUP: OpId = OpId(7);
-    pub const UPDATE_ACCESS_GROUP: OpId = OpId(8);
+    pub const ADD_ACCESS_GROUP_RULE: OpId = OpId(0);
+    pub const ADD_MEMBERS_TO_ACCESS_GROUP: OpId = OpId(1);
+    pub const CREATE_ACCESS_GROUP: OpId = OpId(2);
+    pub const DELETE_ACCESS_GROUP: OpId = OpId(3);
+    pub const GET_ACCESS_GROUP: OpId = OpId(4);
+    pub const GET_ACCESS_GROUP_RULE: OpId = OpId(5);
+    pub const IS_MEMBER_OF_ACCESS_GROUP: OpId = OpId(6);
+    pub const LIST_ACCESS_GROUP_MEMBERS: OpId = OpId(7);
+    pub const LIST_ACCESS_GROUP_RULES: OpId = OpId(8);
+    pub const LIST_ACCESS_GROUPS: OpId = OpId(9);
+    pub const REMOVE_ACCESS_GROUP_RULE: OpId = OpId(10);
+    pub const REMOVE_MEMBER_FROM_ACCESS_GROUP: OpId = OpId(11);
+    pub const REPLACE_ACCESS_GROUP_RULE: OpId = OpId(12);
+    pub const UPDATE_ACCESS_GROUP: OpId = OpId(13);
 }
 
-pub static OPS: [OpMeta; 9] = [
+pub static OPS: [OpMeta; 14] = [
+    OpMeta {
+        name: "add_access_group_rule",
+        iam_action: IamAction("iam-groups.rules.create"),
+        resource: ResourceExtractor::PathParam("access_group_id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
     OpMeta {
         name: "add_members_to_access_group",
         iam_action: IamAction("iam-groups.members.add"),
@@ -78,6 +95,18 @@ pub static OPS: [OpMeta; 9] = [
         permissions: &[],
     },
     OpMeta {
+        name: "get_access_group_rule",
+        iam_action: IamAction("iam-groups.rules.read"),
+        resource: ResourceExtractor::PathParam("rule_id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "is_member_of_access_group",
         iam_action: IamAction("iam-groups.members.read"),
         resource: ResourceExtractor::PathParam("iam_id"),
@@ -102,6 +131,18 @@ pub static OPS: [OpMeta; 9] = [
         permissions: &[],
     },
     OpMeta {
+        name: "list_access_group_rules",
+        iam_action: IamAction("iam-groups.rules.list"),
+        resource: ResourceExtractor::PathParam("access_group_id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "list_access_groups",
         iam_action: IamAction("iam-groups.groups.list"),
         resource: ResourceExtractor::Scope,
@@ -114,9 +155,33 @@ pub static OPS: [OpMeta; 9] = [
         permissions: &[],
     },
     OpMeta {
+        name: "remove_access_group_rule",
+        iam_action: IamAction("iam-groups.rules.delete"),
+        resource: ResourceExtractor::PathParam("rule_id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "remove_member_from_access_group",
         iam_action: IamAction("iam-groups.members.remove"),
         resource: ResourceExtractor::PathParam("iam_id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "replace_access_group_rule",
+        iam_action: IamAction("iam-groups.rules.update"),
+        resource: ResourceExtractor::PathParam("rule_id"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -145,13 +210,21 @@ pub static ROUTES: RouteTable = RouteTable {
         Route {
             op: OpId(0),
             matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/v2/groups/{access_group_id}/rules",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(1),
+            matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/v2/groups/{access_group_id}/members",
                 query: &[],
             },
         },
         Route {
-            op: OpId(1),
+            op: OpId(2),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/v2/groups",
@@ -159,17 +232,9 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(2),
-            matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/v2/groups/{access_group_id}",
-                query: &[],
-            },
-        },
-        Route {
             op: OpId(3),
             matcher: RouteMatch::Rest {
-                method: "GET",
+                method: "DELETE",
                 path: "/v2/groups/{access_group_id}",
                 query: &[],
             },
@@ -177,8 +242,8 @@ pub static ROUTES: RouteTable = RouteTable {
         Route {
             op: OpId(4),
             matcher: RouteMatch::Rest {
-                method: "HEAD",
-                path: "/v2/groups/{access_group_id}/members/{iam_id}",
+                method: "GET",
+                path: "/v2/groups/{access_group_id}",
                 query: &[],
             },
         },
@@ -186,12 +251,36 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(5),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/v2/groups/{access_group_id}/members",
+                path: "/v2/groups/{access_group_id}/rules/{rule_id}",
                 query: &[],
             },
         },
         Route {
             op: OpId(6),
+            matcher: RouteMatch::Rest {
+                method: "HEAD",
+                path: "/v2/groups/{access_group_id}/members/{iam_id}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(7),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/v2/groups/{access_group_id}/members",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(8),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/v2/groups/{access_group_id}/rules",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(9),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/v2/groups",
@@ -199,7 +288,15 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(7),
+            op: OpId(10),
+            matcher: RouteMatch::Rest {
+                method: "DELETE",
+                path: "/v2/groups/{access_group_id}/rules/{rule_id}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(11),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
                 path: "/v2/groups/{access_group_id}/members/{iam_id}",
@@ -207,7 +304,15 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(8),
+            op: OpId(12),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/v2/groups/{access_group_id}/rules/{rule_id}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(13),
             matcher: RouteMatch::Rest {
                 method: "PATCH",
                 path: "/v2/groups/{access_group_id}",

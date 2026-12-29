@@ -6,7 +6,7 @@ pub mod gen;
 use mcle_cloud_ibm::access::{self, not_found};
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
-    ServiceFacade, ServiceManifest,
+    SandboxId, ServiceFacade, ServiceManifest,
 };
 use serde_json::{json, Value};
 use std::sync::Arc;
@@ -34,6 +34,15 @@ fn roles(service: &str) -> Value {
         "service_roles": service_roles,
         "system_roles": SYSTEM_ROLES.iter().map(|r| role("role", r)).collect::<Vec<_>>(),
     })
+}
+
+/// The custom roles defined for a service, as `GET /v2/roles` lists them.
+fn custom_roles(host: &Host, sb: &SandboxId, account: Option<&str>, service: &str) -> Vec<Value> {
+    access::all(host, sb, "role")
+        .into_iter()
+        .filter(|r| account.is_none_or(|a| r["account_id"] == a))
+        .filter(|r| service.is_empty() || r["service_name"] == service)
+        .collect()
 }
 
 fn attrs_v2(attrs: &Value) -> Value {
@@ -107,6 +116,84 @@ pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade
 }
 
 impl PolicyManagement {
+    fn custom_role(
+        &self,
+        ctx: &RequestContext,
+        name: &str,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let (h, sb) = (&self.host, &ctx.sandbox);
+        let id = input.param("role_id").unwrap_or_default();
+        let found = || access::get(h, sb, "role", id).ok_or_else(|| not_found("Role", id));
+        if name == "get_role" {
+            return Ok(OpOutput::json(found()?).with_header("etag", "1"));
+        }
+        if name == "delete_role" {
+            found()?;
+            access::delete(h, sb, "role", id);
+            return Ok(OpOutput::empty(204));
+        }
+        let body = &input.body;
+        let bad = |m: &str| CloudError::invalid(m.to_string()).with_code("invalid_body");
+        let text = |v: &Value, k: &str| v[k].as_str().is_some_and(|s| !s.is_empty());
+        let now = access::now(h);
+        let mut role = if name == "create_role" {
+            for k in ["name", "display_name", "account_id", "service_name"] {
+                if !text(body, k) {
+                    return Err(bad(
+                        "name, display_name, account_id and service_name are required",
+                    ));
+                }
+            }
+            let (account, short) = (
+                body["account_id"].as_str().unwrap_or_default(),
+                body["name"].as_str().unwrap_or_default(),
+            );
+            if !short.starts_with(|c: char| c.is_ascii_uppercase())
+                || !short.chars().all(|c| c.is_ascii_alphanumeric())
+                || short.len() > 30
+            {
+                return Err(bad(
+                    "name must start with a capital letter and be at most 30 letters and digits",
+                ));
+            }
+            if custom_roles(h, sb, Some(account), "")
+                .iter()
+                .any(|r| r["name"] == short && r["service_name"] == body["service_name"])
+            {
+                return Err(CloudError::new(
+                    mcle_sdk::error::ErrorKind::Conflict,
+                    "A role with this name already exists.",
+                )
+                .with_code("role_conflict_error"));
+            }
+            let id = h.ids.uuid().to_string();
+            json!({"id": id, "name": short, "account_id": account,
+                "service_name": body["service_name"], "description": "",
+                "crn": format!("crn:v1:bluemix:public:iam::a/{account}::customRole:{short}"),
+                "href": format!("{}/v2/roles/{id}", ctx.public_base_url),
+                "created_at": now, "created_by_id": ctx.principal.id})
+        } else {
+            found()?
+        };
+        for k in ["display_name", "description", "actions"] {
+            if !body[k].is_null() {
+                role[k] = body[k].clone();
+            }
+        }
+        if !role["actions"].as_array().is_some_and(|a| {
+            !a.is_empty() && a.iter().all(|x| x.as_str().is_some_and(|s| !s.is_empty()))
+        }) {
+            return Err(bad("actions must list at least one action"));
+        }
+        role["last_modified_at"] = json!(now);
+        role["last_modified_by_id"] = json!(ctx.principal.id);
+        let id = role["id"].as_str().unwrap_or_default().to_string();
+        access::put(h, sb, "role", &id, &role)?;
+        let status = if name == "create_role" { 201 } else { 200 };
+        Ok(OpOutput::json_status(status, role).with_header("etag", "1"))
+    }
+
     fn build(
         &self,
         ctx: &RequestContext,
@@ -236,7 +323,17 @@ impl ServiceFacade for PolicyManagement {
                 access::delete(h, sb, "policy", &id);
                 OpOutput::empty(204)
             }
-            "list_roles" => OpOutput::json(roles(input.query("service_name").unwrap_or_default())),
+            "list_roles" => {
+                let service = input.query("service_name").unwrap_or_default();
+                let mut out = roles(service);
+                if let Some(account) = input.query("account_id") {
+                    out["custom_roles"] = json!(custom_roles(h, sb, Some(account), service));
+                }
+                OpOutput::json(out)
+            }
+            n @ ("create_role" | "get_role" | "replace_role" | "delete_role") => {
+                return self.custom_role(ctx, n, &input)
+            }
             "delete_policy" => {
                 current()?;
                 access::delete(h, sb, "policy", &id);

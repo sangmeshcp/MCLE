@@ -45,6 +45,7 @@ level = "L2"
 
 [ops.GetWorkRequest]
 custom = true
+level = "L2"
 
 [ops.ListApplications]
 custom = true
@@ -56,9 +57,11 @@ level = "L2"
 
 [ops.ListWorkRequestErrors]
 custom = true
+level = "L2"
 
 [ops.ListWorkRequestLogs]
 custom = true
+level = "L2"
 
 [ops.UpdateApplication]
 custom = true
@@ -72,3 +75,11 @@ level = "L2"
 custom = true
 level = "L2"
 plane = "data"
+
+[ops.ListWorkRequests]
+custom = true
+level = "L2"
+
+[ops.ChangeApplicationCompartment]
+custom = true
+level = "L2"

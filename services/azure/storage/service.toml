@@ -35,6 +35,20 @@ type = "Microsoft.Storage/storageAccounts/managementPolicies"
 no_location = "true"
 no_tags = "true"
 
+[crud.resources.file_share]
+type = "Microsoft.Storage/storageAccounts/fileServices/shares"
+create_status = "200"
+no_tags = "true"
+no_location = "true"
+defaults = '{"properties":{"shareQuota":5120,"accessTier":"TransactionOptimized","enabledProtocols":"SMB","leaseState":"available","leaseStatus":"unlocked","metadata":{}}}'
+
+[crud.resources.encryption_scope]
+type = "Microsoft.Storage/storageAccounts/encryptionScopes"
+create_status = "200"
+no_tags = "true"
+no_location = "true"
+defaults = '{"properties":{"source":"Microsoft.Storage","state":"Enabled"}}'
+
 [ops.StorageAccounts_Create]
 crud = "account:upsert"
 level = "L2"
@@ -64,7 +78,7 @@ custom = true
 level = "L2"
 [ops.StorageAccounts_GetCustomerInitiatedMigration]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.BlobServices_GetServiceProperties]
 custom = true
@@ -160,4 +174,31 @@ level = "L2"
 
 [ops.ManagementPolicies_Delete]
 crud = "management_policy:delete"
+level = "L2"
+[ops.FileShares_Create]
+crud = "file_share:upsert"
+level = "L2"
+[ops.FileShares_Get]
+crud = "file_share:read"
+level = "L2"
+[ops.FileShares_Update]
+crud = "file_share:update"
+level = "L2"
+[ops.FileShares_Delete]
+crud = "file_share:delete"
+level = "L2"
+[ops.FileShares_List]
+crud = "file_share:list"
+level = "L2"
+[ops.EncryptionScopes_Put]
+crud = "encryption_scope:upsert"
+level = "L2"
+[ops.EncryptionScopes_Get]
+crud = "encryption_scope:read"
+level = "L2"
+[ops.EncryptionScopes_Patch]
+crud = "encryption_scope:update"
+level = "L2"
+[ops.EncryptionScopes_List]
+crud = "encryption_scope:list"
 level = "L2"

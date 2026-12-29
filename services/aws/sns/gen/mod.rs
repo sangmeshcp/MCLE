@@ -147,8 +147,8 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "AddPermission",
         iam_action: IamAction("sns:AddPermission"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("{TopicArn}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -543,8 +543,8 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "RemovePermission",
         iam_action: IamAction("sns:RemovePermission"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("{TopicArn}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,

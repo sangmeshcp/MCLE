@@ -87,6 +87,18 @@
     "operationId": "ListWorkRequestLogs",
     "x-mcle-iam-action": "WORK_REQUEST_READ"
    }
+  },
+  "/20260325/workRequests": {
+   "get": {
+    "operationId": "ListWorkRequests",
+    "x-mcle-iam-action": "WORK_REQUEST_INSPECT"
+   }
+  },
+  "/20260325/applications/{applicationId}/actions/changeCompartment": {
+   "post": {
+    "operationId": "ChangeApplicationCompartment",
+    "x-mcle-iam-action": "FN_APP_UPDATE"
+   }
   }
  }
 }

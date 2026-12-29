@@ -86,3 +86,63 @@ level = "L2"
 [ops.update_secret_version_metadata]
 custom = true
 level = "L2"
+
+[ops.list_secrets_locks]
+custom = true
+level = "L2"
+
+[ops.list_secret_locks]
+custom = true
+level = "L2"
+
+[ops.create_secret_locks_bulk]
+custom = true
+level = "L2"
+
+[ops.delete_secret_locks_bulk]
+custom = true
+level = "L2"
+
+[ops.list_secret_version_locks]
+custom = true
+level = "L2"
+
+[ops.create_secret_version_locks_bulk]
+custom = true
+level = "L2"
+
+[ops.delete_secret_version_locks_bulk]
+custom = true
+level = "L2"
+
+[ops.create_configuration]
+custom = true
+level = "L2"
+
+[ops.list_configurations]
+custom = true
+level = "L2"
+
+[ops.get_configuration]
+custom = true
+level = "L2"
+
+[ops.update_configuration]
+custom = true
+level = "L2"
+
+[ops.delete_configuration]
+custom = true
+level = "L2"
+
+[ops.create_notifications_registration]
+custom = true
+level = "L2"
+
+[ops.get_notifications_registration]
+custom = true
+level = "L2"
+
+[ops.delete_notifications_registration]
+custom = true
+level = "L2"

@@ -3,6 +3,7 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod extras;
 mod topics;
 
 use mcle_cloud_ibm::access::not_found;
@@ -181,6 +182,13 @@ impl EventNotifications {
                     202,
                     json!({"status": "accepted", "notification_id": id}),
                 ))
+            }
+            o if o.ends_with("_template")
+                || o.ends_with("_templates")
+                || o.contains("integration")
+                || o.contains("smtp") =>
+            {
+                self.extras(ctx, input, guid, op)
             }
             _ => self.messaging(ctx, input, guid, op),
         }

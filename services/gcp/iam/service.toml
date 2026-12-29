@@ -133,7 +133,7 @@ level = "L2"
 
 [ops."projects.locations.workloadIdentityPools.listAttestationRules"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."organizations.roles.create"]
 iam_action = "iam.roles.create"

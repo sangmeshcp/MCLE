@@ -19,53 +19,80 @@ pub mod op {
     use mcle_sdk::OpId;
     pub const ADD_USER_TO_GROUP: OpId = OpId(0);
     pub const CASCADE_DELETE_TAG_NAMESPACE: OpId = OpId(1);
-    pub const CREATE_COMPARTMENT: OpId = OpId(2);
-    pub const CREATE_DYNAMIC_GROUP: OpId = OpId(3);
-    pub const CREATE_GROUP: OpId = OpId(4);
-    pub const CREATE_POLICY: OpId = OpId(5);
-    pub const CREATE_TAG: OpId = OpId(6);
-    pub const CREATE_TAG_NAMESPACE: OpId = OpId(7);
-    pub const CREATE_USER: OpId = OpId(8);
-    pub const DELETE_COMPARTMENT: OpId = OpId(9);
-    pub const DELETE_DYNAMIC_GROUP: OpId = OpId(10);
-    pub const DELETE_GROUP: OpId = OpId(11);
-    pub const DELETE_POLICY: OpId = OpId(12);
-    pub const DELETE_TAG: OpId = OpId(13);
-    pub const DELETE_TAG_NAMESPACE: OpId = OpId(14);
-    pub const DELETE_USER: OpId = OpId(15);
-    pub const GET_COMPARTMENT: OpId = OpId(16);
-    pub const GET_DYNAMIC_GROUP: OpId = OpId(17);
-    pub const GET_GROUP: OpId = OpId(18);
-    pub const GET_POLICY: OpId = OpId(19);
-    pub const GET_TAG: OpId = OpId(20);
-    pub const GET_TAG_NAMESPACE: OpId = OpId(21);
-    pub const GET_TAGGING_WORK_REQUEST: OpId = OpId(22);
-    pub const GET_TENANCY: OpId = OpId(23);
-    pub const GET_USER: OpId = OpId(24);
-    pub const GET_USER_GROUP_MEMBERSHIP: OpId = OpId(25);
-    pub const LIST_AVAILABILITY_DOMAINS: OpId = OpId(26);
-    pub const LIST_COMPARTMENTS: OpId = OpId(27);
-    pub const LIST_DYNAMIC_GROUPS: OpId = OpId(28);
-    pub const LIST_FAULT_DOMAINS: OpId = OpId(29);
-    pub const LIST_GROUPS: OpId = OpId(30);
-    pub const LIST_POLICIES: OpId = OpId(31);
-    pub const LIST_REGION_SUBSCRIPTIONS: OpId = OpId(32);
-    pub const LIST_REGIONS: OpId = OpId(33);
-    pub const LIST_TAG_NAMESPACES: OpId = OpId(34);
-    pub const LIST_TAGS: OpId = OpId(35);
-    pub const LIST_USER_GROUP_MEMBERSHIPS: OpId = OpId(36);
-    pub const LIST_USERS: OpId = OpId(37);
-    pub const REMOVE_USER_FROM_GROUP: OpId = OpId(38);
-    pub const UPDATE_COMPARTMENT: OpId = OpId(39);
-    pub const UPDATE_DYNAMIC_GROUP: OpId = OpId(40);
-    pub const UPDATE_GROUP: OpId = OpId(41);
-    pub const UPDATE_POLICY: OpId = OpId(42);
-    pub const UPDATE_TAG: OpId = OpId(43);
-    pub const UPDATE_TAG_NAMESPACE: OpId = OpId(44);
-    pub const UPDATE_USER: OpId = OpId(45);
+    pub const CHANGE_TAG_NAMESPACE_COMPARTMENT: OpId = OpId(2);
+    pub const CREATE_AUTH_TOKEN: OpId = OpId(3);
+    pub const CREATE_COMPARTMENT: OpId = OpId(4);
+    pub const CREATE_CUSTOMER_SECRET_KEY: OpId = OpId(5);
+    pub const CREATE_DYNAMIC_GROUP: OpId = OpId(6);
+    pub const CREATE_GROUP: OpId = OpId(7);
+    pub const CREATE_NETWORK_SOURCE: OpId = OpId(8);
+    pub const CREATE_POLICY: OpId = OpId(9);
+    pub const CREATE_SMTP_CREDENTIAL: OpId = OpId(10);
+    pub const CREATE_TAG: OpId = OpId(11);
+    pub const CREATE_TAG_DEFAULT: OpId = OpId(12);
+    pub const CREATE_TAG_NAMESPACE: OpId = OpId(13);
+    pub const CREATE_USER: OpId = OpId(14);
+    pub const DELETE_API_KEY: OpId = OpId(15);
+    pub const DELETE_AUTH_TOKEN: OpId = OpId(16);
+    pub const DELETE_COMPARTMENT: OpId = OpId(17);
+    pub const DELETE_CUSTOMER_SECRET_KEY: OpId = OpId(18);
+    pub const DELETE_DYNAMIC_GROUP: OpId = OpId(19);
+    pub const DELETE_GROUP: OpId = OpId(20);
+    pub const DELETE_NETWORK_SOURCE: OpId = OpId(21);
+    pub const DELETE_POLICY: OpId = OpId(22);
+    pub const DELETE_SMTP_CREDENTIAL: OpId = OpId(23);
+    pub const DELETE_TAG: OpId = OpId(24);
+    pub const DELETE_TAG_DEFAULT: OpId = OpId(25);
+    pub const DELETE_TAG_NAMESPACE: OpId = OpId(26);
+    pub const DELETE_USER: OpId = OpId(27);
+    pub const GET_COMPARTMENT: OpId = OpId(28);
+    pub const GET_DYNAMIC_GROUP: OpId = OpId(29);
+    pub const GET_GROUP: OpId = OpId(30);
+    pub const GET_NETWORK_SOURCE: OpId = OpId(31);
+    pub const GET_POLICY: OpId = OpId(32);
+    pub const GET_TAG: OpId = OpId(33);
+    pub const GET_TAG_DEFAULT: OpId = OpId(34);
+    pub const GET_TAG_NAMESPACE: OpId = OpId(35);
+    pub const GET_TAGGING_WORK_REQUEST: OpId = OpId(36);
+    pub const GET_TENANCY: OpId = OpId(37);
+    pub const GET_USER: OpId = OpId(38);
+    pub const GET_USER_GROUP_MEMBERSHIP: OpId = OpId(39);
+    pub const LIST_API_KEYS: OpId = OpId(40);
+    pub const LIST_AUTH_TOKENS: OpId = OpId(41);
+    pub const LIST_AVAILABILITY_DOMAINS: OpId = OpId(42);
+    pub const LIST_COMPARTMENTS: OpId = OpId(43);
+    pub const LIST_CUSTOMER_SECRET_KEYS: OpId = OpId(44);
+    pub const LIST_DYNAMIC_GROUPS: OpId = OpId(45);
+    pub const LIST_FAULT_DOMAINS: OpId = OpId(46);
+    pub const LIST_GROUPS: OpId = OpId(47);
+    pub const LIST_NETWORK_SOURCES: OpId = OpId(48);
+    pub const LIST_POLICIES: OpId = OpId(49);
+    pub const LIST_REGION_SUBSCRIPTIONS: OpId = OpId(50);
+    pub const LIST_REGIONS: OpId = OpId(51);
+    pub const LIST_SMTP_CREDENTIALS: OpId = OpId(52);
+    pub const LIST_TAG_DEFAULTS: OpId = OpId(53);
+    pub const LIST_TAG_NAMESPACES: OpId = OpId(54);
+    pub const LIST_TAGS: OpId = OpId(55);
+    pub const LIST_USER_GROUP_MEMBERSHIPS: OpId = OpId(56);
+    pub const LIST_USERS: OpId = OpId(57);
+    pub const MOVE_COMPARTMENT: OpId = OpId(58);
+    pub const REMOVE_USER_FROM_GROUP: OpId = OpId(59);
+    pub const UPDATE_AUTH_TOKEN: OpId = OpId(60);
+    pub const UPDATE_COMPARTMENT: OpId = OpId(61);
+    pub const UPDATE_CUSTOMER_SECRET_KEY: OpId = OpId(62);
+    pub const UPDATE_DYNAMIC_GROUP: OpId = OpId(63);
+    pub const UPDATE_GROUP: OpId = OpId(64);
+    pub const UPDATE_NETWORK_SOURCE: OpId = OpId(65);
+    pub const UPDATE_POLICY: OpId = OpId(66);
+    pub const UPDATE_SMTP_CREDENTIAL: OpId = OpId(67);
+    pub const UPDATE_TAG: OpId = OpId(68);
+    pub const UPDATE_TAG_DEFAULT: OpId = OpId(69);
+    pub const UPDATE_TAG_NAMESPACE: OpId = OpId(70);
+    pub const UPDATE_USER: OpId = OpId(71);
+    pub const UPLOAD_API_KEY: OpId = OpId(72);
 }
 
-pub static OPS: [OpMeta; 46] = [
+pub static OPS: [OpMeta; 73] = [
     OpMeta {
         name: "AddUserToGroup",
         iam_action: IamAction("GROUP_MEMBERSHIP_CREATE"),
@@ -91,9 +118,45 @@ pub static OPS: [OpMeta; 46] = [
         permissions: &[],
     },
     OpMeta {
+        name: "ChangeTagNamespaceCompartment",
+        iam_action: IamAction("TAG_NAMESPACE_UPDATE"),
+        resource: ResourceExtractor::Template("{tagNamespaceId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "CreateAuthToken",
+        iam_action: IamAction("USER_AUTHTOKEN_ADD"),
+        resource: ResourceExtractor::Template("{userId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "CreateCompartment",
         iam_action: IamAction("COMPARTMENT_CREATE"),
         resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "CreateCustomerSecretKey",
+        iam_action: IamAction("USER_SECRETKEY_ADD"),
+        resource: ResourceExtractor::Template("{userId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -127,6 +190,18 @@ pub static OPS: [OpMeta; 46] = [
         permissions: &[],
     },
     OpMeta {
+        name: "CreateNetworkSource",
+        iam_action: IamAction("NETWORK_SOURCE_CREATE"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "CreatePolicy",
         iam_action: IamAction("POLICY_CREATE"),
         resource: ResourceExtractor::Scope,
@@ -139,9 +214,33 @@ pub static OPS: [OpMeta; 46] = [
         permissions: &[],
     },
     OpMeta {
+        name: "CreateSmtpCredential",
+        iam_action: IamAction("USER_SMTPCRED_ADD"),
+        resource: ResourceExtractor::Template("{userId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "CreateTag",
         iam_action: IamAction("TAG_NAMESPACE_USE"),
         resource: ResourceExtractor::Template("{tagNamespaceId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "CreateTagDefault",
+        iam_action: IamAction("TAG_DEFAULT_CREATE"),
+        resource: ResourceExtractor::Scope,
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -175,9 +274,45 @@ pub static OPS: [OpMeta; 46] = [
         permissions: &[],
     },
     OpMeta {
+        name: "DeleteApiKey",
+        iam_action: IamAction("USER_APIKEY_REMOVE"),
+        resource: ResourceExtractor::Template("{userId}/{fingerprint}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "DeleteAuthToken",
+        iam_action: IamAction("USER_AUTHTOKEN_REMOVE"),
+        resource: ResourceExtractor::Template("{userId}/{authTokenId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "DeleteCompartment",
         iam_action: IamAction("COMPARTMENT_DELETE"),
         resource: ResourceExtractor::Template("{compartmentId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "DeleteCustomerSecretKey",
+        iam_action: IamAction("USER_SECRETKEY_REMOVE"),
+        resource: ResourceExtractor::Template("{userId}/{customerSecretKeyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -211,6 +346,18 @@ pub static OPS: [OpMeta; 46] = [
         permissions: &[],
     },
     OpMeta {
+        name: "DeleteNetworkSource",
+        iam_action: IamAction("NETWORK_SOURCE_DELETE"),
+        resource: ResourceExtractor::Template("{networkSourceId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "DeletePolicy",
         iam_action: IamAction("POLICY_DELETE"),
         resource: ResourceExtractor::Template("{policyId}"),
@@ -223,9 +370,33 @@ pub static OPS: [OpMeta; 46] = [
         permissions: &[],
     },
     OpMeta {
+        name: "DeleteSmtpCredential",
+        iam_action: IamAction("USER_SMTPCRED_REMOVE"),
+        resource: ResourceExtractor::Template("{userId}/{smtpCredentialId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "DeleteTag",
         iam_action: IamAction("TAG_NAMESPACE_USE"),
         resource: ResourceExtractor::Template("{tagNamespaceId}/{tagName}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "DeleteTagDefault",
+        iam_action: IamAction("TAG_DEFAULT_DELETE"),
+        resource: ResourceExtractor::Template("{tagDefaultId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -295,6 +466,18 @@ pub static OPS: [OpMeta; 46] = [
         permissions: &[],
     },
     OpMeta {
+        name: "GetNetworkSource",
+        iam_action: IamAction("NETWORK_SOURCE_READ"),
+        resource: ResourceExtractor::Template("{networkSourceId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "GetPolicy",
         iam_action: IamAction("POLICY_READ"),
         resource: ResourceExtractor::Template("{policyId}"),
@@ -310,6 +493,18 @@ pub static OPS: [OpMeta; 46] = [
         name: "GetTag",
         iam_action: IamAction("TAG_NAMESPACE_INSPECT"),
         resource: ResourceExtractor::Template("{tagNamespaceId}/{tagName}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "GetTagDefault",
+        iam_action: IamAction("TAG_DEFAULT_READ"),
+        resource: ResourceExtractor::Template("{tagDefaultId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -379,6 +574,30 @@ pub static OPS: [OpMeta; 46] = [
         permissions: &[],
     },
     OpMeta {
+        name: "ListApiKeys",
+        iam_action: IamAction("USER_READ"),
+        resource: ResourceExtractor::Template("{userId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "ListAuthTokens",
+        iam_action: IamAction("USER_READ"),
+        resource: ResourceExtractor::Template("{userId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "ListAvailabilityDomains",
         iam_action: IamAction("AVAILABILITY_DOMAIN_INSPECT"),
         resource: ResourceExtractor::Scope,
@@ -394,6 +613,18 @@ pub static OPS: [OpMeta; 46] = [
         name: "ListCompartments",
         iam_action: IamAction("COMPARTMENT_INSPECT"),
         resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "ListCustomerSecretKeys",
+        iam_action: IamAction("USER_READ"),
+        resource: ResourceExtractor::Template("{userId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -439,6 +670,18 @@ pub static OPS: [OpMeta; 46] = [
         permissions: &[],
     },
     OpMeta {
+        name: "ListNetworkSources",
+        iam_action: IamAction("NETWORK_SOURCE_INSPECT"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "ListPolicies",
         iam_action: IamAction("POLICY_INSPECT"),
         resource: ResourceExtractor::Scope,
@@ -465,6 +708,30 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "ListRegions",
         iam_action: IamAction("TENANCY_INSPECT"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "ListSmtpCredentials",
+        iam_action: IamAction("USER_READ"),
+        resource: ResourceExtractor::Template("{userId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "ListTagDefaults",
+        iam_action: IamAction("TAG_DEFAULT_INSPECT"),
         resource: ResourceExtractor::Scope,
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -523,6 +790,18 @@ pub static OPS: [OpMeta; 46] = [
         permissions: &[],
     },
     OpMeta {
+        name: "MoveCompartment",
+        iam_action: IamAction("COMPARTMENT_UPDATE"),
+        resource: ResourceExtractor::Template("{compartmentId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "RemoveUserFromGroup",
         iam_action: IamAction("GROUP_MEMBERSHIP_DELETE"),
         resource: ResourceExtractor::Template("{userGroupMembershipId}"),
@@ -535,9 +814,33 @@ pub static OPS: [OpMeta; 46] = [
         permissions: &[],
     },
     OpMeta {
+        name: "UpdateAuthToken",
+        iam_action: IamAction("USER_AUTHTOKEN_UPDATE"),
+        resource: ResourceExtractor::Template("{userId}/{authTokenId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "UpdateCompartment",
         iam_action: IamAction("COMPARTMENT_UPDATE"),
         resource: ResourceExtractor::Template("{compartmentId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "UpdateCustomerSecretKey",
+        iam_action: IamAction("USER_SECRETKEY_UPDATE"),
+        resource: ResourceExtractor::Template("{userId}/{customerSecretKeyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -571,6 +874,18 @@ pub static OPS: [OpMeta; 46] = [
         permissions: &[],
     },
     OpMeta {
+        name: "UpdateNetworkSource",
+        iam_action: IamAction("NETWORK_SOURCE_UPDATE"),
+        resource: ResourceExtractor::Template("{networkSourceId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "UpdatePolicy",
         iam_action: IamAction("POLICY_UPDATE"),
         resource: ResourceExtractor::Template("{policyId}"),
@@ -583,9 +898,33 @@ pub static OPS: [OpMeta; 46] = [
         permissions: &[],
     },
     OpMeta {
+        name: "UpdateSmtpCredential",
+        iam_action: IamAction("USER_SMTPCRED_UPDATE"),
+        resource: ResourceExtractor::Template("{userId}/{smtpCredentialId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "UpdateTag",
         iam_action: IamAction("TAG_NAMESPACE_USE"),
         resource: ResourceExtractor::Template("{tagNamespaceId}/{tagName}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "UpdateTagDefault",
+        iam_action: IamAction("TAG_DEFAULT_UPDATE"),
+        resource: ResourceExtractor::Template("{tagDefaultId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -618,6 +957,18 @@ pub static OPS: [OpMeta; 46] = [
         crud: None,
         permissions: &[],
     },
+    OpMeta {
+        name: "UploadApiKey",
+        iam_action: IamAction("USER_APIKEY_ADD"),
+        resource: ResourceExtractor::Template("{userId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
 ];
 
 pub static ROUTES: RouteTable = RouteTable {
@@ -643,7 +994,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(2),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/20160918/compartments",
+                path: "/20160918/tagNamespaces/{tagNamespaceId}/actions/changeCompartment",
                 query: &[],
             },
         },
@@ -651,7 +1002,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(3),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/20160918/dynamicGroups",
+                path: "/20160918/users/{userId}/authTokens",
                 query: &[],
             },
         },
@@ -659,7 +1010,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(4),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/20160918/groups",
+                path: "/20160918/compartments",
                 query: &[],
             },
         },
@@ -667,7 +1018,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(5),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/20160918/policies",
+                path: "/20160918/users/{userId}/customerSecretKeys",
                 query: &[],
             },
         },
@@ -675,7 +1026,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(6),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/20160918/tagNamespaces/{tagNamespaceId}/tags",
+                path: "/20160918/dynamicGroups",
                 query: &[],
             },
         },
@@ -683,7 +1034,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(7),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/20160918/tagNamespaces",
+                path: "/20160918/groups",
                 query: &[],
             },
         },
@@ -691,55 +1042,55 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(8),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/20160918/users",
+                path: "/20160918/networkSources",
                 query: &[],
             },
         },
         Route {
             op: OpId(9),
             matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/20160918/compartments/{compartmentId}",
+                method: "POST",
+                path: "/20160918/policies",
                 query: &[],
             },
         },
         Route {
             op: OpId(10),
             matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/20160918/dynamicGroups/{dynamicGroupId}",
+                method: "POST",
+                path: "/20160918/users/{userId}/smtpCredentials",
                 query: &[],
             },
         },
         Route {
             op: OpId(11),
             matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/20160918/groups/{groupId}",
+                method: "POST",
+                path: "/20160918/tagNamespaces/{tagNamespaceId}/tags",
                 query: &[],
             },
         },
         Route {
             op: OpId(12),
             matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/20160918/policies/{policyId}",
+                method: "POST",
+                path: "/20160918/tagDefaults",
                 query: &[],
             },
         },
         Route {
             op: OpId(13),
             matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/20160918/tagNamespaces/{tagNamespaceId}/tags/{tagName}",
+                method: "POST",
+                path: "/20160918/tagNamespaces",
                 query: &[],
             },
         },
         Route {
             op: OpId(14),
             matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/20160918/tagNamespaces/{tagNamespaceId}",
+                method: "POST",
+                path: "/20160918/users",
                 query: &[],
             },
         },
@@ -747,103 +1098,103 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(15),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
-                path: "/20160918/users/{userId}",
+                path: "/20160918/users/{userId}/apiKeys/{fingerprint}",
                 query: &[],
             },
         },
         Route {
             op: OpId(16),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/20160918/compartments/{compartmentId}",
+                method: "DELETE",
+                path: "/20160918/users/{userId}/authTokens/{authTokenId}",
                 query: &[],
             },
         },
         Route {
             op: OpId(17),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/20160918/dynamicGroups/{dynamicGroupId}",
+                method: "DELETE",
+                path: "/20160918/compartments/{compartmentId}",
                 query: &[],
             },
         },
         Route {
             op: OpId(18),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/20160918/groups/{groupId}",
+                method: "DELETE",
+                path: "/20160918/users/{userId}/customerSecretKeys/{customerSecretKeyId}",
                 query: &[],
             },
         },
         Route {
             op: OpId(19),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/20160918/policies/{policyId}",
+                method: "DELETE",
+                path: "/20160918/dynamicGroups/{dynamicGroupId}",
                 query: &[],
             },
         },
         Route {
             op: OpId(20),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/20160918/tagNamespaces/{tagNamespaceId}/tags/{tagName}",
+                method: "DELETE",
+                path: "/20160918/groups/{groupId}",
                 query: &[],
             },
         },
         Route {
             op: OpId(21),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/20160918/tagNamespaces/{tagNamespaceId}",
+                method: "DELETE",
+                path: "/20160918/networkSources/{networkSourceId}",
                 query: &[],
             },
         },
         Route {
             op: OpId(22),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/20160918/taggingWorkRequests/{workRequestId}",
+                method: "DELETE",
+                path: "/20160918/policies/{policyId}",
                 query: &[],
             },
         },
         Route {
             op: OpId(23),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/20160918/tenancies/{tenancyId}",
+                method: "DELETE",
+                path: "/20160918/users/{userId}/smtpCredentials/{smtpCredentialId}",
                 query: &[],
             },
         },
         Route {
             op: OpId(24),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/20160918/users/{userId}",
+                method: "DELETE",
+                path: "/20160918/tagNamespaces/{tagNamespaceId}/tags/{tagName}",
                 query: &[],
             },
         },
         Route {
             op: OpId(25),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/20160918/userGroupMemberships/{userGroupMembershipId}",
+                method: "DELETE",
+                path: "/20160918/tagDefaults/{tagDefaultId}",
                 query: &[],
             },
         },
         Route {
             op: OpId(26),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/20160918/availabilityDomains",
+                method: "DELETE",
+                path: "/20160918/tagNamespaces/{tagNamespaceId}",
                 query: &[],
             },
         },
         Route {
             op: OpId(27),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/20160918/compartments",
+                method: "DELETE",
+                path: "/20160918/users/{userId}",
                 query: &[],
             },
         },
@@ -851,7 +1202,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(28),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/20160918/dynamicGroups",
+                path: "/20160918/compartments/{compartmentId}",
                 query: &[],
             },
         },
@@ -859,7 +1210,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(29),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/20160918/faultDomains",
+                path: "/20160918/dynamicGroups/{dynamicGroupId}",
                 query: &[],
             },
         },
@@ -867,7 +1218,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(30),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/20160918/groups",
+                path: "/20160918/groups/{groupId}",
                 query: &[],
             },
         },
@@ -875,7 +1226,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(31),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/20160918/policies",
+                path: "/20160918/networkSources/{networkSourceId}",
                 query: &[],
             },
         },
@@ -883,7 +1234,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(32),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/20160918/tenancies/{tenancyId}/regionSubscriptions",
+                path: "/20160918/policies/{policyId}",
                 query: &[],
             },
         },
@@ -891,7 +1242,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(33),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/20160918/regions",
+                path: "/20160918/tagNamespaces/{tagNamespaceId}/tags/{tagName}",
                 query: &[],
             },
         },
@@ -899,7 +1250,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(34),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/20160918/tagNamespaces",
+                path: "/20160918/tagDefaults/{tagDefaultId}",
                 query: &[],
             },
         },
@@ -907,7 +1258,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(35),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/20160918/tagNamespaces/{tagNamespaceId}/tags",
+                path: "/20160918/tagNamespaces/{tagNamespaceId}",
                 query: &[],
             },
         },
@@ -915,7 +1266,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(36),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/20160918/userGroupMemberships",
+                path: "/20160918/taggingWorkRequests/{workRequestId}",
                 query: &[],
             },
         },
@@ -923,12 +1274,180 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(37),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/20160918/users",
+                path: "/20160918/tenancies/{tenancyId}",
                 query: &[],
             },
         },
         Route {
             op: OpId(38),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20160918/users/{userId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(39),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20160918/userGroupMemberships/{userGroupMembershipId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(40),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20160918/users/{userId}/apiKeys",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(41),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20160918/users/{userId}/authTokens",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(42),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20160918/availabilityDomains",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(43),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20160918/compartments",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(44),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20160918/users/{userId}/customerSecretKeys",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(45),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20160918/dynamicGroups",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(46),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20160918/faultDomains",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(47),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20160918/groups",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(48),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20160918/networkSources",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(49),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20160918/policies",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(50),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20160918/tenancies/{tenancyId}/regionSubscriptions",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(51),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20160918/regions",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(52),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20160918/users/{userId}/smtpCredentials",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(53),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20160918/tagDefaults",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(54),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20160918/tagNamespaces",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(55),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20160918/tagNamespaces/{tagNamespaceId}/tags",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(56),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20160918/userGroupMemberships",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(57),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20160918/users",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(58),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/20160918/compartments/{compartmentId}/actions/moveCompartment",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(59),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
                 path: "/20160918/userGroupMemberships/{userGroupMembershipId}",
@@ -936,7 +1455,15 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(39),
+            op: OpId(60),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/20160918/users/{userId}/authTokens/{authTokenId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(61),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/20160918/compartments/{compartmentId}",
@@ -944,7 +1471,15 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(40),
+            op: OpId(62),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/20160918/users/{userId}/customerSecretKeys/{customerSecretKeyId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(63),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/20160918/dynamicGroups/{dynamicGroupId}",
@@ -952,7 +1487,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(41),
+            op: OpId(64),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/20160918/groups/{groupId}",
@@ -960,7 +1495,15 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(42),
+            op: OpId(65),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/20160918/networkSources/{networkSourceId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(66),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/20160918/policies/{policyId}",
@@ -968,7 +1511,15 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(43),
+            op: OpId(67),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/20160918/users/{userId}/smtpCredentials/{smtpCredentialId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(68),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/20160918/tagNamespaces/{tagNamespaceId}/tags/{tagName}",
@@ -976,7 +1527,15 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(44),
+            op: OpId(69),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/20160918/tagDefaults/{tagDefaultId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(70),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/20160918/tagNamespaces/{tagNamespaceId}",
@@ -984,10 +1543,18 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(45),
+            op: OpId(71),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/20160918/users/{userId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(72),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/20160918/users/{userId}/apiKeys",
                 query: &[],
             },
         },

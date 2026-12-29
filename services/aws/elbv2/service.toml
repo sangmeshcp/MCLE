@@ -13,6 +13,12 @@ format = "smithy"
 spec = "specs/aws/api/elbv2.json"
 version = "2015-12-01"
 
+known_gaps = [
+  "Load balancers do not carry traffic; targets always report healthy",
+  "Trust stores keep the certificate count of their bundle only; revocation lists and bundle downloads are not implemented, and no mutual TLS is terminated",
+  "SSL policies are listed with their protocols, without cipher suites",
+]
+
 [defaults]
 level = "L0"
 plane = "control"
@@ -212,5 +218,90 @@ level = "L2"
 
 [ops.DescribeTargetHealth]
 resource = "template:{TargetGroupArn}"
+custom = true
+level = "L2"
+
+[ops.ModifyListener]
+resource = "template:{ListenerArn}"
+custom = true
+level = "L2"
+
+[ops.ModifyTargetGroup]
+resource = "template:{TargetGroupArn}"
+custom = true
+level = "L2"
+
+[ops.ModifyRule]
+resource = "template:{RuleArn}"
+custom = true
+level = "L2"
+
+[ops.SetRulePriorities]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.SetSecurityGroups]
+resource = "template:{LoadBalancerArn}"
+custom = true
+level = "L2"
+
+[ops.SetSubnets]
+resource = "template:{LoadBalancerArn}"
+custom = true
+level = "L2"
+
+[ops.SetIpAddressType]
+resource = "template:{LoadBalancerArn}"
+custom = true
+level = "L2"
+
+[ops.AddListenerCertificates]
+resource = "template:{ListenerArn}"
+custom = true
+level = "L2"
+
+[ops.RemoveListenerCertificates]
+resource = "template:{ListenerArn}"
+custom = true
+level = "L2"
+
+[ops.DescribeListenerCertificates]
+resource = "template:{ListenerArn}"
+custom = true
+level = "L2"
+
+[ops.CreateTrustStore]
+resource = "template:truststore/{Name}/*"
+custom = true
+level = "L2"
+
+[ops.DescribeTrustStores]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.ModifyTrustStore]
+resource = "template:{TrustStoreArn}"
+custom = true
+level = "L2"
+
+[ops.DeleteTrustStore]
+resource = "template:{TrustStoreArn}"
+custom = true
+level = "L2"
+
+[ops.DescribeTrustStoreAssociations]
+resource = "template:{TrustStoreArn}"
+custom = true
+level = "L2"
+
+[ops.DescribeAccountLimits]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.DescribeSSLPolicies]
+resource = "template:*"
 custom = true
 level = "L2"

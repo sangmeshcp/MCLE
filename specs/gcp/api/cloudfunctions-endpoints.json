@@ -96,6 +96,34 @@
      "flatPath": "?mcle.functionHost",
      "path": "",
      "description": "Calls the function addressed by the request host at its root path."
+    },
+    "head": {
+     "id": "cloudfunctions.invoke.head",
+     "httpMethod": "HEAD",
+     "flatPath": "{path+}?mcle.functionHost",
+     "path": "{+path}",
+     "description": "Calls the function addressed by the request host."
+    },
+    "headRoot": {
+     "id": "cloudfunctions.invoke.headRoot",
+     "httpMethod": "HEAD",
+     "flatPath": "?mcle.functionHost",
+     "path": "",
+     "description": "Calls the function addressed by the request host at its root path."
+    },
+    "options": {
+     "id": "cloudfunctions.invoke.options",
+     "httpMethod": "OPTIONS",
+     "flatPath": "{path+}?mcle.functionHost",
+     "path": "{+path}",
+     "description": "Calls the function addressed by the request host."
+    },
+    "optionsRoot": {
+     "id": "cloudfunctions.invoke.optionsRoot",
+     "httpMethod": "OPTIONS",
+     "flatPath": "?mcle.functionHost",
+     "path": "",
+     "description": "Calls the function addressed by the request host at its root path."
     }
    }
   }

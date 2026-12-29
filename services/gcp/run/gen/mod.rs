@@ -21,72 +21,76 @@ pub mod op {
     pub const INVOKE_DELETE_ROOT: OpId = OpId(1);
     pub const INVOKE_GET: OpId = OpId(2);
     pub const INVOKE_GET_ROOT: OpId = OpId(3);
-    pub const INVOKE_PATCH: OpId = OpId(4);
-    pub const INVOKE_PATCH_ROOT: OpId = OpId(5);
-    pub const INVOKE_POST: OpId = OpId(6);
-    pub const INVOKE_POST_ROOT: OpId = OpId(7);
-    pub const INVOKE_PUT: OpId = OpId(8);
-    pub const INVOKE_PUT_ROOT: OpId = OpId(9);
-    pub const PROJECTS_LOCATIONS_BUILDS_SUBMIT: OpId = OpId(10);
-    pub const PROJECTS_LOCATIONS_EXPORT_IMAGE: OpId = OpId(11);
-    pub const PROJECTS_LOCATIONS_EXPORT_IMAGE_METADATA: OpId = OpId(12);
-    pub const PROJECTS_LOCATIONS_EXPORT_METADATA: OpId = OpId(13);
-    pub const PROJECTS_LOCATIONS_EXPORT_PROJECT_METADATA: OpId = OpId(14);
-    pub const PROJECTS_LOCATIONS_INSTANCES_CREATE: OpId = OpId(15);
-    pub const PROJECTS_LOCATIONS_INSTANCES_DELETE: OpId = OpId(16);
-    pub const PROJECTS_LOCATIONS_INSTANCES_GET: OpId = OpId(17);
-    pub const PROJECTS_LOCATIONS_INSTANCES_GET_IAM_POLICY: OpId = OpId(18);
-    pub const PROJECTS_LOCATIONS_INSTANCES_LIST: OpId = OpId(19);
-    pub const PROJECTS_LOCATIONS_INSTANCES_PATCH: OpId = OpId(20);
-    pub const PROJECTS_LOCATIONS_INSTANCES_SET_IAM_POLICY: OpId = OpId(21);
-    pub const PROJECTS_LOCATIONS_INSTANCES_START: OpId = OpId(22);
-    pub const PROJECTS_LOCATIONS_INSTANCES_STOP: OpId = OpId(23);
-    pub const PROJECTS_LOCATIONS_INSTANCES_TEST_IAM_PERMISSIONS: OpId = OpId(24);
-    pub const PROJECTS_LOCATIONS_JOBS_CREATE: OpId = OpId(25);
-    pub const PROJECTS_LOCATIONS_JOBS_DELETE: OpId = OpId(26);
-    pub const PROJECTS_LOCATIONS_JOBS_EXECUTIONS_CANCEL: OpId = OpId(27);
-    pub const PROJECTS_LOCATIONS_JOBS_EXECUTIONS_DELETE: OpId = OpId(28);
-    pub const PROJECTS_LOCATIONS_JOBS_EXECUTIONS_EXPORT_STATUS: OpId = OpId(29);
-    pub const PROJECTS_LOCATIONS_JOBS_EXECUTIONS_GET: OpId = OpId(30);
-    pub const PROJECTS_LOCATIONS_JOBS_EXECUTIONS_LIST: OpId = OpId(31);
-    pub const PROJECTS_LOCATIONS_JOBS_EXECUTIONS_TASKS_GET: OpId = OpId(32);
-    pub const PROJECTS_LOCATIONS_JOBS_EXECUTIONS_TASKS_LIST: OpId = OpId(33);
-    pub const PROJECTS_LOCATIONS_JOBS_GET: OpId = OpId(34);
-    pub const PROJECTS_LOCATIONS_JOBS_GET_IAM_POLICY: OpId = OpId(35);
-    pub const PROJECTS_LOCATIONS_JOBS_LIST: OpId = OpId(36);
-    pub const PROJECTS_LOCATIONS_JOBS_PATCH: OpId = OpId(37);
-    pub const PROJECTS_LOCATIONS_JOBS_RUN: OpId = OpId(38);
-    pub const PROJECTS_LOCATIONS_JOBS_SET_IAM_POLICY: OpId = OpId(39);
-    pub const PROJECTS_LOCATIONS_JOBS_TEST_IAM_PERMISSIONS: OpId = OpId(40);
-    pub const PROJECTS_LOCATIONS_OPERATIONS_DELETE: OpId = OpId(41);
-    pub const PROJECTS_LOCATIONS_OPERATIONS_GET: OpId = OpId(42);
-    pub const PROJECTS_LOCATIONS_OPERATIONS_LIST: OpId = OpId(43);
-    pub const PROJECTS_LOCATIONS_OPERATIONS_WAIT: OpId = OpId(44);
-    pub const PROJECTS_LOCATIONS_SERVICES_CREATE: OpId = OpId(45);
-    pub const PROJECTS_LOCATIONS_SERVICES_DELETE: OpId = OpId(46);
-    pub const PROJECTS_LOCATIONS_SERVICES_GET: OpId = OpId(47);
-    pub const PROJECTS_LOCATIONS_SERVICES_GET_IAM_POLICY: OpId = OpId(48);
-    pub const PROJECTS_LOCATIONS_SERVICES_LIST: OpId = OpId(49);
-    pub const PROJECTS_LOCATIONS_SERVICES_PATCH: OpId = OpId(50);
-    pub const PROJECTS_LOCATIONS_SERVICES_REVISIONS_DELETE: OpId = OpId(51);
-    pub const PROJECTS_LOCATIONS_SERVICES_REVISIONS_EXPORT_STATUS: OpId = OpId(52);
-    pub const PROJECTS_LOCATIONS_SERVICES_REVISIONS_GET: OpId = OpId(53);
-    pub const PROJECTS_LOCATIONS_SERVICES_REVISIONS_LIST: OpId = OpId(54);
-    pub const PROJECTS_LOCATIONS_SERVICES_SET_IAM_POLICY: OpId = OpId(55);
-    pub const PROJECTS_LOCATIONS_SERVICES_TEST_IAM_PERMISSIONS: OpId = OpId(56);
-    pub const PROJECTS_LOCATIONS_SOURCE_UPLOADS_UPLOAD: OpId = OpId(57);
-    pub const PROJECTS_LOCATIONS_SOURCE_UPLOADS_UPLOAD_MEDIA: OpId = OpId(58);
-    pub const PROJECTS_LOCATIONS_WORKER_POOLS_CREATE: OpId = OpId(59);
-    pub const PROJECTS_LOCATIONS_WORKER_POOLS_DELETE: OpId = OpId(60);
-    pub const PROJECTS_LOCATIONS_WORKER_POOLS_GET: OpId = OpId(61);
-    pub const PROJECTS_LOCATIONS_WORKER_POOLS_GET_IAM_POLICY: OpId = OpId(62);
-    pub const PROJECTS_LOCATIONS_WORKER_POOLS_LIST: OpId = OpId(63);
-    pub const PROJECTS_LOCATIONS_WORKER_POOLS_PATCH: OpId = OpId(64);
-    pub const PROJECTS_LOCATIONS_WORKER_POOLS_REVISIONS_DELETE: OpId = OpId(65);
-    pub const PROJECTS_LOCATIONS_WORKER_POOLS_REVISIONS_GET: OpId = OpId(66);
-    pub const PROJECTS_LOCATIONS_WORKER_POOLS_REVISIONS_LIST: OpId = OpId(67);
-    pub const PROJECTS_LOCATIONS_WORKER_POOLS_SET_IAM_POLICY: OpId = OpId(68);
-    pub const PROJECTS_LOCATIONS_WORKER_POOLS_TEST_IAM_PERMISSIONS: OpId = OpId(69);
+    pub const INVOKE_HEAD: OpId = OpId(4);
+    pub const INVOKE_HEAD_ROOT: OpId = OpId(5);
+    pub const INVOKE_OPTIONS: OpId = OpId(6);
+    pub const INVOKE_OPTIONS_ROOT: OpId = OpId(7);
+    pub const INVOKE_PATCH: OpId = OpId(8);
+    pub const INVOKE_PATCH_ROOT: OpId = OpId(9);
+    pub const INVOKE_POST: OpId = OpId(10);
+    pub const INVOKE_POST_ROOT: OpId = OpId(11);
+    pub const INVOKE_PUT: OpId = OpId(12);
+    pub const INVOKE_PUT_ROOT: OpId = OpId(13);
+    pub const PROJECTS_LOCATIONS_BUILDS_SUBMIT: OpId = OpId(14);
+    pub const PROJECTS_LOCATIONS_EXPORT_IMAGE: OpId = OpId(15);
+    pub const PROJECTS_LOCATIONS_EXPORT_IMAGE_METADATA: OpId = OpId(16);
+    pub const PROJECTS_LOCATIONS_EXPORT_METADATA: OpId = OpId(17);
+    pub const PROJECTS_LOCATIONS_EXPORT_PROJECT_METADATA: OpId = OpId(18);
+    pub const PROJECTS_LOCATIONS_INSTANCES_CREATE: OpId = OpId(19);
+    pub const PROJECTS_LOCATIONS_INSTANCES_DELETE: OpId = OpId(20);
+    pub const PROJECTS_LOCATIONS_INSTANCES_GET: OpId = OpId(21);
+    pub const PROJECTS_LOCATIONS_INSTANCES_GET_IAM_POLICY: OpId = OpId(22);
+    pub const PROJECTS_LOCATIONS_INSTANCES_LIST: OpId = OpId(23);
+    pub const PROJECTS_LOCATIONS_INSTANCES_PATCH: OpId = OpId(24);
+    pub const PROJECTS_LOCATIONS_INSTANCES_SET_IAM_POLICY: OpId = OpId(25);
+    pub const PROJECTS_LOCATIONS_INSTANCES_START: OpId = OpId(26);
+    pub const PROJECTS_LOCATIONS_INSTANCES_STOP: OpId = OpId(27);
+    pub const PROJECTS_LOCATIONS_INSTANCES_TEST_IAM_PERMISSIONS: OpId = OpId(28);
+    pub const PROJECTS_LOCATIONS_JOBS_CREATE: OpId = OpId(29);
+    pub const PROJECTS_LOCATIONS_JOBS_DELETE: OpId = OpId(30);
+    pub const PROJECTS_LOCATIONS_JOBS_EXECUTIONS_CANCEL: OpId = OpId(31);
+    pub const PROJECTS_LOCATIONS_JOBS_EXECUTIONS_DELETE: OpId = OpId(32);
+    pub const PROJECTS_LOCATIONS_JOBS_EXECUTIONS_EXPORT_STATUS: OpId = OpId(33);
+    pub const PROJECTS_LOCATIONS_JOBS_EXECUTIONS_GET: OpId = OpId(34);
+    pub const PROJECTS_LOCATIONS_JOBS_EXECUTIONS_LIST: OpId = OpId(35);
+    pub const PROJECTS_LOCATIONS_JOBS_EXECUTIONS_TASKS_GET: OpId = OpId(36);
+    pub const PROJECTS_LOCATIONS_JOBS_EXECUTIONS_TASKS_LIST: OpId = OpId(37);
+    pub const PROJECTS_LOCATIONS_JOBS_GET: OpId = OpId(38);
+    pub const PROJECTS_LOCATIONS_JOBS_GET_IAM_POLICY: OpId = OpId(39);
+    pub const PROJECTS_LOCATIONS_JOBS_LIST: OpId = OpId(40);
+    pub const PROJECTS_LOCATIONS_JOBS_PATCH: OpId = OpId(41);
+    pub const PROJECTS_LOCATIONS_JOBS_RUN: OpId = OpId(42);
+    pub const PROJECTS_LOCATIONS_JOBS_SET_IAM_POLICY: OpId = OpId(43);
+    pub const PROJECTS_LOCATIONS_JOBS_TEST_IAM_PERMISSIONS: OpId = OpId(44);
+    pub const PROJECTS_LOCATIONS_OPERATIONS_DELETE: OpId = OpId(45);
+    pub const PROJECTS_LOCATIONS_OPERATIONS_GET: OpId = OpId(46);
+    pub const PROJECTS_LOCATIONS_OPERATIONS_LIST: OpId = OpId(47);
+    pub const PROJECTS_LOCATIONS_OPERATIONS_WAIT: OpId = OpId(48);
+    pub const PROJECTS_LOCATIONS_SERVICES_CREATE: OpId = OpId(49);
+    pub const PROJECTS_LOCATIONS_SERVICES_DELETE: OpId = OpId(50);
+    pub const PROJECTS_LOCATIONS_SERVICES_GET: OpId = OpId(51);
+    pub const PROJECTS_LOCATIONS_SERVICES_GET_IAM_POLICY: OpId = OpId(52);
+    pub const PROJECTS_LOCATIONS_SERVICES_LIST: OpId = OpId(53);
+    pub const PROJECTS_LOCATIONS_SERVICES_PATCH: OpId = OpId(54);
+    pub const PROJECTS_LOCATIONS_SERVICES_REVISIONS_DELETE: OpId = OpId(55);
+    pub const PROJECTS_LOCATIONS_SERVICES_REVISIONS_EXPORT_STATUS: OpId = OpId(56);
+    pub const PROJECTS_LOCATIONS_SERVICES_REVISIONS_GET: OpId = OpId(57);
+    pub const PROJECTS_LOCATIONS_SERVICES_REVISIONS_LIST: OpId = OpId(58);
+    pub const PROJECTS_LOCATIONS_SERVICES_SET_IAM_POLICY: OpId = OpId(59);
+    pub const PROJECTS_LOCATIONS_SERVICES_TEST_IAM_PERMISSIONS: OpId = OpId(60);
+    pub const PROJECTS_LOCATIONS_SOURCE_UPLOADS_UPLOAD: OpId = OpId(61);
+    pub const PROJECTS_LOCATIONS_SOURCE_UPLOADS_UPLOAD_MEDIA: OpId = OpId(62);
+    pub const PROJECTS_LOCATIONS_WORKER_POOLS_CREATE: OpId = OpId(63);
+    pub const PROJECTS_LOCATIONS_WORKER_POOLS_DELETE: OpId = OpId(64);
+    pub const PROJECTS_LOCATIONS_WORKER_POOLS_GET: OpId = OpId(65);
+    pub const PROJECTS_LOCATIONS_WORKER_POOLS_GET_IAM_POLICY: OpId = OpId(66);
+    pub const PROJECTS_LOCATIONS_WORKER_POOLS_LIST: OpId = OpId(67);
+    pub const PROJECTS_LOCATIONS_WORKER_POOLS_PATCH: OpId = OpId(68);
+    pub const PROJECTS_LOCATIONS_WORKER_POOLS_REVISIONS_DELETE: OpId = OpId(69);
+    pub const PROJECTS_LOCATIONS_WORKER_POOLS_REVISIONS_GET: OpId = OpId(70);
+    pub const PROJECTS_LOCATIONS_WORKER_POOLS_REVISIONS_LIST: OpId = OpId(71);
+    pub const PROJECTS_LOCATIONS_WORKER_POOLS_SET_IAM_POLICY: OpId = OpId(72);
+    pub const PROJECTS_LOCATIONS_WORKER_POOLS_TEST_IAM_PERMISSIONS: OpId = OpId(73);
 }
 
 const NAME_0: &str = "projects/{projectsId}/locations/{locationsId}/{locationsId1}";
@@ -103,7 +107,7 @@ const NAME_8: &str =
 const NAME_9: &str = "projects/{projectsId}/locations/{locationsId}/services/{servicesId}/revisions/{revisionsId}/{revisionsId1}";
 const NAME_10: &str = "projects/{projectsId}/locations/{locationsId}/workerPools/{workerPoolsId}";
 const NAME_11: &str = "projects/{projectsId}/locations/{locationsId}/workerPools/{workerPoolsId}/revisions/{revisionsId}";
-pub static OPS: [OpMeta; 70] = [
+pub static OPS: [OpMeta; 74] = [
     OpMeta {
         name: "invoke.delete",
         iam_action: IamAction("run.routes.invoke"),
@@ -148,6 +152,54 @@ pub static OPS: [OpMeta; 70] = [
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
+        plane: Plane::Data,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "invoke.head",
+        iam_action: IamAction("run.routes.invoke"),
+        resource: ResourceExtractor::Template("hosts/{host}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Data,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "invoke.headRoot",
+        iam_action: IamAction("run.routes.invoke"),
+        resource: ResourceExtractor::Template("hosts/{host}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Data,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "invoke.options",
+        iam_action: IamAction("run.routes.invoke"),
+        resource: ResourceExtractor::Template("hosts/{host}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Data,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "invoke.optionsRoot",
+        iam_action: IamAction("run.routes.invoke"),
+        resource: ResourceExtractor::Template("hosts/{host}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
         permissions: &[],
@@ -981,72 +1033,76 @@ pub static ROUTES: RouteTable = RouteTable { case_insensitive: false, routes: &[
     Route { op: OpId(1), matcher: RouteMatch::Rest { method: "DELETE", path: "/", query: &["mcle.functionHost"] } },
     Route { op: OpId(2), matcher: RouteMatch::Rest { method: "GET", path: "/{path+}", query: &["mcle.functionHost"] } },
     Route { op: OpId(3), matcher: RouteMatch::Rest { method: "GET", path: "/", query: &["mcle.functionHost"] } },
-    Route { op: OpId(4), matcher: RouteMatch::Rest { method: "PATCH", path: "/{path+}", query: &["mcle.functionHost"] } },
-    Route { op: OpId(5), matcher: RouteMatch::Rest { method: "PATCH", path: "/", query: &["mcle.functionHost"] } },
-    Route { op: OpId(6), matcher: RouteMatch::Rest { method: "POST", path: "/{path+}", query: &["mcle.functionHost"] } },
-    Route { op: OpId(7), matcher: RouteMatch::Rest { method: "POST", path: "/", query: &["mcle.functionHost"] } },
-    Route { op: OpId(8), matcher: RouteMatch::Rest { method: "PUT", path: "/{path+}", query: &["mcle.functionHost"] } },
-    Route { op: OpId(9), matcher: RouteMatch::Rest { method: "PUT", path: "/", query: &["mcle.functionHost"] } },
-    Route { op: OpId(10), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/builds:submit", query: &[] } },
-    Route { op: OpId(11), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/{locationsId1}:exportImage", query: &[] } },
-    Route { op: OpId(12), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/{locationsId1}:exportImageMetadata", query: &[] } },
-    Route { op: OpId(13), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/{locationsId1}:exportMetadata", query: &[] } },
-    Route { op: OpId(14), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}:exportProjectMetadata", query: &[] } },
-    Route { op: OpId(15), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/instances", query: &[] } },
-    Route { op: OpId(16), matcher: RouteMatch::Rest { method: "DELETE", path: "/v2/projects/{projectsId}/locations/{locationsId}/instances/{instancesId}", query: &[] } },
-    Route { op: OpId(17), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/instances/{instancesId}", query: &[] } },
-    Route { op: OpId(18), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/instances/{instancesId}:getIamPolicy", query: &[] } },
-    Route { op: OpId(19), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/instances", query: &[] } },
-    Route { op: OpId(20), matcher: RouteMatch::Rest { method: "PATCH", path: "/v2/projects/{projectsId}/locations/{locationsId}/instances/{instancesId}", query: &[] } },
-    Route { op: OpId(21), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/instances/{instancesId}:setIamPolicy", query: &[] } },
-    Route { op: OpId(22), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/instances/{instancesId}:start", query: &[] } },
-    Route { op: OpId(23), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/instances/{instancesId}:stop", query: &[] } },
-    Route { op: OpId(24), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/instances/{instancesId}:testIamPermissions", query: &[] } },
-    Route { op: OpId(25), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/jobs", query: &[] } },
-    Route { op: OpId(26), matcher: RouteMatch::Rest { method: "DELETE", path: "/v2/projects/{projectsId}/locations/{locationsId}/jobs/{jobsId}", query: &[] } },
-    Route { op: OpId(27), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/jobs/{jobsId}/executions/{executionsId}:cancel", query: &[] } },
-    Route { op: OpId(28), matcher: RouteMatch::Rest { method: "DELETE", path: "/v2/projects/{projectsId}/locations/{locationsId}/jobs/{jobsId}/executions/{executionsId}", query: &[] } },
-    Route { op: OpId(29), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/jobs/{jobsId}/executions/{executionsId}/{executionsId1}:exportStatus", query: &[] } },
-    Route { op: OpId(30), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/jobs/{jobsId}/executions/{executionsId}", query: &[] } },
-    Route { op: OpId(31), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/jobs/{jobsId}/executions", query: &[] } },
-    Route { op: OpId(32), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/jobs/{jobsId}/executions/{executionsId}/tasks/{tasksId}", query: &[] } },
-    Route { op: OpId(33), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/jobs/{jobsId}/executions/{executionsId}/tasks", query: &[] } },
-    Route { op: OpId(34), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/jobs/{jobsId}", query: &[] } },
-    Route { op: OpId(35), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/jobs/{jobsId}:getIamPolicy", query: &[] } },
-    Route { op: OpId(36), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/jobs", query: &[] } },
-    Route { op: OpId(37), matcher: RouteMatch::Rest { method: "PATCH", path: "/v2/projects/{projectsId}/locations/{locationsId}/jobs/{jobsId}", query: &[] } },
-    Route { op: OpId(38), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/jobs/{jobsId}:run", query: &[] } },
-    Route { op: OpId(39), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/jobs/{jobsId}:setIamPolicy", query: &[] } },
-    Route { op: OpId(40), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/jobs/{jobsId}:testIamPermissions", query: &[] } },
-    Route { op: OpId(41), matcher: RouteMatch::Rest { method: "DELETE", path: "/v2/projects/{projectsId}/locations/{locationsId}/operations/{operationsId}", query: &[] } },
-    Route { op: OpId(42), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/operations/{operationsId}", query: &[] } },
-    Route { op: OpId(43), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/operations", query: &[] } },
-    Route { op: OpId(44), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/operations/{operationsId}:wait", query: &[] } },
-    Route { op: OpId(45), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/services", query: &[] } },
-    Route { op: OpId(46), matcher: RouteMatch::Rest { method: "DELETE", path: "/v2/projects/{projectsId}/locations/{locationsId}/services/{servicesId}", query: &[] } },
-    Route { op: OpId(47), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/services/{servicesId}", query: &[] } },
-    Route { op: OpId(48), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/services/{servicesId}:getIamPolicy", query: &[] } },
-    Route { op: OpId(49), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/services", query: &[] } },
-    Route { op: OpId(50), matcher: RouteMatch::Rest { method: "PATCH", path: "/v2/projects/{projectsId}/locations/{locationsId}/services/{servicesId}", query: &[] } },
-    Route { op: OpId(51), matcher: RouteMatch::Rest { method: "DELETE", path: "/v2/projects/{projectsId}/locations/{locationsId}/services/{servicesId}/revisions/{revisionsId}", query: &[] } },
-    Route { op: OpId(52), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/services/{servicesId}/revisions/{revisionsId}/{revisionsId1}:exportStatus", query: &[] } },
-    Route { op: OpId(53), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/services/{servicesId}/revisions/{revisionsId}", query: &[] } },
-    Route { op: OpId(54), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/services/{servicesId}/revisions", query: &[] } },
-    Route { op: OpId(55), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/services/{servicesId}:setIamPolicy", query: &[] } },
-    Route { op: OpId(56), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/services/{servicesId}:testIamPermissions", query: &[] } },
-    Route { op: OpId(57), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}:uploadSource", query: &[] } },
-    Route { op: OpId(58), matcher: RouteMatch::Rest { method: "POST", path: "/upload/v2/{+parent}:uploadSource", query: &[] } },
-    Route { op: OpId(59), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/workerPools", query: &[] } },
-    Route { op: OpId(60), matcher: RouteMatch::Rest { method: "DELETE", path: "/v2/projects/{projectsId}/locations/{locationsId}/workerPools/{workerPoolsId}", query: &[] } },
-    Route { op: OpId(61), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/workerPools/{workerPoolsId}", query: &[] } },
-    Route { op: OpId(62), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/workerPools/{workerPoolsId}:getIamPolicy", query: &[] } },
-    Route { op: OpId(63), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/workerPools", query: &[] } },
-    Route { op: OpId(64), matcher: RouteMatch::Rest { method: "PATCH", path: "/v2/projects/{projectsId}/locations/{locationsId}/workerPools/{workerPoolsId}", query: &[] } },
-    Route { op: OpId(65), matcher: RouteMatch::Rest { method: "DELETE", path: "/v2/projects/{projectsId}/locations/{locationsId}/workerPools/{workerPoolsId}/revisions/{revisionsId}", query: &[] } },
-    Route { op: OpId(66), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/workerPools/{workerPoolsId}/revisions/{revisionsId}", query: &[] } },
-    Route { op: OpId(67), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/workerPools/{workerPoolsId}/revisions", query: &[] } },
-    Route { op: OpId(68), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/workerPools/{workerPoolsId}:setIamPolicy", query: &[] } },
-    Route { op: OpId(69), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/workerPools/{workerPoolsId}:testIamPermissions", query: &[] } },
+    Route { op: OpId(4), matcher: RouteMatch::Rest { method: "HEAD", path: "/{path+}", query: &["mcle.functionHost"] } },
+    Route { op: OpId(5), matcher: RouteMatch::Rest { method: "HEAD", path: "/", query: &["mcle.functionHost"] } },
+    Route { op: OpId(6), matcher: RouteMatch::Rest { method: "OPTIONS", path: "/{path+}", query: &["mcle.functionHost"] } },
+    Route { op: OpId(7), matcher: RouteMatch::Rest { method: "OPTIONS", path: "/", query: &["mcle.functionHost"] } },
+    Route { op: OpId(8), matcher: RouteMatch::Rest { method: "PATCH", path: "/{path+}", query: &["mcle.functionHost"] } },
+    Route { op: OpId(9), matcher: RouteMatch::Rest { method: "PATCH", path: "/", query: &["mcle.functionHost"] } },
+    Route { op: OpId(10), matcher: RouteMatch::Rest { method: "POST", path: "/{path+}", query: &["mcle.functionHost"] } },
+    Route { op: OpId(11), matcher: RouteMatch::Rest { method: "POST", path: "/", query: &["mcle.functionHost"] } },
+    Route { op: OpId(12), matcher: RouteMatch::Rest { method: "PUT", path: "/{path+}", query: &["mcle.functionHost"] } },
+    Route { op: OpId(13), matcher: RouteMatch::Rest { method: "PUT", path: "/", query: &["mcle.functionHost"] } },
+    Route { op: OpId(14), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/builds:submit", query: &[] } },
+    Route { op: OpId(15), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/{locationsId1}:exportImage", query: &[] } },
+    Route { op: OpId(16), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/{locationsId1}:exportImageMetadata", query: &[] } },
+    Route { op: OpId(17), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/{locationsId1}:exportMetadata", query: &[] } },
+    Route { op: OpId(18), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}:exportProjectMetadata", query: &[] } },
+    Route { op: OpId(19), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/instances", query: &[] } },
+    Route { op: OpId(20), matcher: RouteMatch::Rest { method: "DELETE", path: "/v2/projects/{projectsId}/locations/{locationsId}/instances/{instancesId}", query: &[] } },
+    Route { op: OpId(21), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/instances/{instancesId}", query: &[] } },
+    Route { op: OpId(22), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/instances/{instancesId}:getIamPolicy", query: &[] } },
+    Route { op: OpId(23), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/instances", query: &[] } },
+    Route { op: OpId(24), matcher: RouteMatch::Rest { method: "PATCH", path: "/v2/projects/{projectsId}/locations/{locationsId}/instances/{instancesId}", query: &[] } },
+    Route { op: OpId(25), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/instances/{instancesId}:setIamPolicy", query: &[] } },
+    Route { op: OpId(26), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/instances/{instancesId}:start", query: &[] } },
+    Route { op: OpId(27), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/instances/{instancesId}:stop", query: &[] } },
+    Route { op: OpId(28), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/instances/{instancesId}:testIamPermissions", query: &[] } },
+    Route { op: OpId(29), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/jobs", query: &[] } },
+    Route { op: OpId(30), matcher: RouteMatch::Rest { method: "DELETE", path: "/v2/projects/{projectsId}/locations/{locationsId}/jobs/{jobsId}", query: &[] } },
+    Route { op: OpId(31), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/jobs/{jobsId}/executions/{executionsId}:cancel", query: &[] } },
+    Route { op: OpId(32), matcher: RouteMatch::Rest { method: "DELETE", path: "/v2/projects/{projectsId}/locations/{locationsId}/jobs/{jobsId}/executions/{executionsId}", query: &[] } },
+    Route { op: OpId(33), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/jobs/{jobsId}/executions/{executionsId}/{executionsId1}:exportStatus", query: &[] } },
+    Route { op: OpId(34), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/jobs/{jobsId}/executions/{executionsId}", query: &[] } },
+    Route { op: OpId(35), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/jobs/{jobsId}/executions", query: &[] } },
+    Route { op: OpId(36), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/jobs/{jobsId}/executions/{executionsId}/tasks/{tasksId}", query: &[] } },
+    Route { op: OpId(37), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/jobs/{jobsId}/executions/{executionsId}/tasks", query: &[] } },
+    Route { op: OpId(38), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/jobs/{jobsId}", query: &[] } },
+    Route { op: OpId(39), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/jobs/{jobsId}:getIamPolicy", query: &[] } },
+    Route { op: OpId(40), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/jobs", query: &[] } },
+    Route { op: OpId(41), matcher: RouteMatch::Rest { method: "PATCH", path: "/v2/projects/{projectsId}/locations/{locationsId}/jobs/{jobsId}", query: &[] } },
+    Route { op: OpId(42), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/jobs/{jobsId}:run", query: &[] } },
+    Route { op: OpId(43), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/jobs/{jobsId}:setIamPolicy", query: &[] } },
+    Route { op: OpId(44), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/jobs/{jobsId}:testIamPermissions", query: &[] } },
+    Route { op: OpId(45), matcher: RouteMatch::Rest { method: "DELETE", path: "/v2/projects/{projectsId}/locations/{locationsId}/operations/{operationsId}", query: &[] } },
+    Route { op: OpId(46), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/operations/{operationsId}", query: &[] } },
+    Route { op: OpId(47), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/operations", query: &[] } },
+    Route { op: OpId(48), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/operations/{operationsId}:wait", query: &[] } },
+    Route { op: OpId(49), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/services", query: &[] } },
+    Route { op: OpId(50), matcher: RouteMatch::Rest { method: "DELETE", path: "/v2/projects/{projectsId}/locations/{locationsId}/services/{servicesId}", query: &[] } },
+    Route { op: OpId(51), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/services/{servicesId}", query: &[] } },
+    Route { op: OpId(52), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/services/{servicesId}:getIamPolicy", query: &[] } },
+    Route { op: OpId(53), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/services", query: &[] } },
+    Route { op: OpId(54), matcher: RouteMatch::Rest { method: "PATCH", path: "/v2/projects/{projectsId}/locations/{locationsId}/services/{servicesId}", query: &[] } },
+    Route { op: OpId(55), matcher: RouteMatch::Rest { method: "DELETE", path: "/v2/projects/{projectsId}/locations/{locationsId}/services/{servicesId}/revisions/{revisionsId}", query: &[] } },
+    Route { op: OpId(56), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/services/{servicesId}/revisions/{revisionsId}/{revisionsId1}:exportStatus", query: &[] } },
+    Route { op: OpId(57), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/services/{servicesId}/revisions/{revisionsId}", query: &[] } },
+    Route { op: OpId(58), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/services/{servicesId}/revisions", query: &[] } },
+    Route { op: OpId(59), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/services/{servicesId}:setIamPolicy", query: &[] } },
+    Route { op: OpId(60), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/services/{servicesId}:testIamPermissions", query: &[] } },
+    Route { op: OpId(61), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}:uploadSource", query: &[] } },
+    Route { op: OpId(62), matcher: RouteMatch::Rest { method: "POST", path: "/upload/v2/{+parent}:uploadSource", query: &[] } },
+    Route { op: OpId(63), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/workerPools", query: &[] } },
+    Route { op: OpId(64), matcher: RouteMatch::Rest { method: "DELETE", path: "/v2/projects/{projectsId}/locations/{locationsId}/workerPools/{workerPoolsId}", query: &[] } },
+    Route { op: OpId(65), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/workerPools/{workerPoolsId}", query: &[] } },
+    Route { op: OpId(66), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/workerPools/{workerPoolsId}:getIamPolicy", query: &[] } },
+    Route { op: OpId(67), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/workerPools", query: &[] } },
+    Route { op: OpId(68), matcher: RouteMatch::Rest { method: "PATCH", path: "/v2/projects/{projectsId}/locations/{locationsId}/workerPools/{workerPoolsId}", query: &[] } },
+    Route { op: OpId(69), matcher: RouteMatch::Rest { method: "DELETE", path: "/v2/projects/{projectsId}/locations/{locationsId}/workerPools/{workerPoolsId}/revisions/{revisionsId}", query: &[] } },
+    Route { op: OpId(70), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/workerPools/{workerPoolsId}/revisions/{revisionsId}", query: &[] } },
+    Route { op: OpId(71), matcher: RouteMatch::Rest { method: "GET", path: "/v2/projects/{projectsId}/locations/{locationsId}/workerPools/{workerPoolsId}/revisions", query: &[] } },
+    Route { op: OpId(72), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/workerPools/{workerPoolsId}:setIamPolicy", query: &[] } },
+    Route { op: OpId(73), matcher: RouteMatch::Rest { method: "POST", path: "/v2/projects/{projectsId}/locations/{locationsId}/workerPools/{workerPoolsId}:testIamPermissions", query: &[] } },
 ] };
 
 pub static CRUD_RESOURCES: [CrudResource; 2] = [

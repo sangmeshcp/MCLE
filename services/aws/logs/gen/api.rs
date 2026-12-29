@@ -197,14 +197,14 @@ pub trait Api: Send + Sync {
     async fn delete_query_definition(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteQueryDefinitionRequest>,
+    ) -> Result<DeleteQueryDefinitionResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_resource_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteResourcePolicyRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -358,15 +358,15 @@ pub trait Api: Send + Sync {
     async fn describe_query_definitions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeQueryDefinitionsRequest>,
+    ) -> Result<DescribeQueryDefinitionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_resource_policies(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeResourcePoliciesRequest>,
+    ) -> Result<DescribeResourcePoliciesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_subscription_filters(
@@ -694,15 +694,15 @@ pub trait Api: Send + Sync {
     async fn put_query_definition(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutQueryDefinitionRequest>,
+    ) -> Result<PutQueryDefinitionResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_resource_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutResourcePolicyRequest>,
+    ) -> Result<PutResourcePolicyResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_retention_policy(
@@ -1045,14 +1045,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_QUERY_DEFINITION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteQueryDefinitionRequest = decode(&input.body)?;
             encode(
                 api.delete_query_definition(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_RESOURCE_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteResourcePolicyRequest = decode(&input.body)?;
             encode(
                 api.delete_resource_policy(ctx, Request { body, raw: input })
                     .await?,
@@ -1206,14 +1206,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_QUERY_DEFINITIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeQueryDefinitionsRequest = decode(&input.body)?;
             encode(
                 api.describe_query_definitions(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_RESOURCE_POLICIES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeResourcePoliciesRequest = decode(&input.body)?;
             encode(
                 api.describe_resource_policies(ctx, Request { body, raw: input })
                     .await?,
@@ -1542,14 +1542,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_QUERY_DEFINITION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutQueryDefinitionRequest = decode(&input.body)?;
             encode(
                 api.put_query_definition(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PUT_RESOURCE_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutResourcePolicyRequest = decode(&input.body)?;
             encode(
                 api.put_resource_policy(ctx, Request { body, raw: input })
                     .await?,

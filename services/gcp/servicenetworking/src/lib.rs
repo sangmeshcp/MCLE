@@ -14,6 +14,7 @@ use serde_json::{json, Value};
 use std::sync::Arc;
 
 const CONNECTION: &str = "servicenetworking_connection";
+const DOMAIN: &str = "servicenetworking_peered_domain";
 const OPERATION: &str = "servicenetworking_operation";
 
 /// Private service connections between a consumer VPC and a producer service. Connections
@@ -100,6 +101,71 @@ impl ServiceNetworking {
         Ok(body)
     }
 
+    fn peered_domain(
+        &self,
+        ctx: &RequestContext,
+        op: &str,
+        input: &OpInput,
+    ) -> Result<Value, CloudError> {
+        let sb = &ctx.sandbox;
+        let network = input.param("networksId").unwrap_or_default();
+        let parent = format!(
+            "services/{}/networks/{network}/peeredDnsDomains/",
+            Self::service(input)
+        );
+        if op.ends_with(".list") {
+            let domains: Vec<Value> = self
+                .engine
+                .list(sb, DOMAIN, &parent)
+                .into_iter()
+                .map(|r| r.body)
+                .collect();
+            return Ok(json!({"peeredDnsDomains": domains}));
+        }
+        let empty = json!({"@type": "type.googleapis.com/google.protobuf.Empty"});
+        if op.ends_with(".delete") {
+            let name = input.param("peeredDnsDomainsId").unwrap_or_default();
+            self.engine
+                .delete(sb, DOMAIN, &format!("{parent}{name}"))
+                .ok_or_else(|| {
+                    CloudError::not_found(format!("Peered DNS domain '{name}' was not found"))
+                        .with_code("NOT_FOUND")
+                })?;
+            return self.operation(ctx, empty);
+        }
+        let name = input.body["name"].as_str().unwrap_or_default();
+        let suffix = input.body["dnsSuffix"].as_str().unwrap_or_default();
+        if name.is_empty() || !suffix.ends_with('.') {
+            return Err(invalid(
+                "A peered DNS domain needs a name and a dnsSuffix ending in a dot.",
+            ));
+        }
+        if self.find(ctx, input, network).is_none() {
+            return Err(not_found(network));
+        }
+        let target = CrudTarget {
+            id: format!("{parent}{name}"),
+            name: name.to_string(),
+            parent: parent.clone(),
+        };
+        let body = json!({"name": name, "dnsSuffix": suffix});
+        if self
+            .engine
+            .create(sb, DOMAIN, &target, body.clone())?
+            .is_none()
+        {
+            return Err(CloudError::new(
+                ErrorKind::AlreadyExists,
+                format!("Peered DNS domain '{name}' already exists"),
+            )
+            .with_code("ALREADY_EXISTS"));
+        }
+        let mut response = body;
+        response["@type"] =
+            json!("type.googleapis.com/google.cloud.servicenetworking.v1.PeeredDnsDomain");
+        self.operation(ctx, response)
+    }
+
     fn handle(&self, ctx: &RequestContext, op: &str, input: &OpInput) -> Result<Value, CloudError> {
         let sb = &ctx.sandbox;
         Ok(match op {
@@ -177,6 +243,32 @@ impl ServiceNetworking {
                     ctx,
                     json!({"@type": "type.googleapis.com/google.protobuf.Empty"}),
                 )?
+            }
+            "services.projects.global.networks.peeredDnsDomains.create"
+            | "services.projects.global.networks.peeredDnsDomains.list"
+            | "services.projects.global.networks.peeredDnsDomains.delete" => {
+                self.peered_domain(ctx, op, input)?
+            }
+            "services.enableVpcServiceControls" | "services.disableVpcServiceControls" => {
+                let network = input.body["network"].as_str().unwrap_or_default();
+                let consumer = input.body["consumerNetwork"].as_str().unwrap_or(network);
+                let rec = self
+                    .find(ctx, input, consumer)
+                    .ok_or_else(|| not_found(consumer))?;
+                let mut body = rec.body.clone();
+                body["vpcServiceControls"] = json!(op.ends_with("enableVpcServiceControls"));
+                self.engine.replace(sb, rec, body)?;
+                self.operation(
+                    ctx,
+                    json!({"@type": "type.googleapis.com/google.protobuf.Empty"}),
+                )?
+            }
+            "services.projects.global.networks.getVpcServiceControls" => {
+                let network = input.param("networksId").unwrap_or_default();
+                let rec = self
+                    .find(ctx, input, network)
+                    .ok_or_else(|| not_found(network))?;
+                json!({"enabled": rec.body["vpcServiceControls"] == json!(true)})
             }
             "operations.get" => {
                 let name = format!(

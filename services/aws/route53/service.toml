@@ -13,6 +13,11 @@ format = "smithy"
 spec = "specs/aws/api/route53.json"
 version = "2013-04-01"
 
+known_gaps = [
+  "Health checks are not run, so they have no status; query logging configurations are recorded but no queries are logged",
+  "Traffic policies, DNSSEC, CIDR collections, VPC association authorizations and `TestDNSAnswer` are not implemented",
+]
+
 [defaults]
 level = "L0"
 plane = "control"
@@ -63,5 +68,110 @@ level = "L2"
 
 [ops.ListTagsForResource]
 resource = "template:{ResourceType}/{ResourceId}"
+custom = true
+level = "L2"
+
+[ops.ListHostedZonesByName]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.GetHostedZoneCount]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.ListHostedZonesByVPC]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.CreateHealthCheck]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.GetHealthCheck]
+resource = "template:healthcheck/{HealthCheckId}"
+custom = true
+level = "L2"
+
+[ops.ListHealthChecks]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.UpdateHealthCheck]
+resource = "template:healthcheck/{HealthCheckId}"
+custom = true
+level = "L2"
+
+[ops.DeleteHealthCheck]
+resource = "template:healthcheck/{HealthCheckId}"
+custom = true
+level = "L2"
+
+[ops.GetHealthCheckCount]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.CreateReusableDelegationSet]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.GetReusableDelegationSet]
+resource = "template:delegationset/{Id}"
+custom = true
+level = "L2"
+
+[ops.ListReusableDelegationSets]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.DeleteReusableDelegationSet]
+resource = "template:delegationset/{Id}"
+custom = true
+level = "L2"
+
+[ops.CreateQueryLoggingConfig]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.GetQueryLoggingConfig]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.ListQueryLoggingConfigs]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.DeleteQueryLoggingConfig]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.AssociateVPCWithHostedZone]
+resource = "template:hostedzone/{HostedZoneId}"
+custom = true
+level = "L2"
+
+[ops.DisassociateVPCFromHostedZone]
+resource = "template:hostedzone/{HostedZoneId}"
+custom = true
+level = "L2"
+
+[ops.GetAccountLimit]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.GetHostedZoneLimit]
+resource = "template:hostedzone/{HostedZoneId}"
 custom = true
 level = "L2"

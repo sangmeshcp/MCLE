@@ -62,6 +62,40 @@ pub struct Body {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct BulkEmailContent {
+    #[serde(rename = "Template", skip_serializing_if = "Option::is_none")]
+    pub template: Option<Box<Template>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BulkEmailEntry {
+    #[serde(rename = "Destination", skip_serializing_if = "Option::is_none")]
+    pub destination: Option<Box<Destination>>,
+    #[serde(
+        rename = "ReplacementEmailContent",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub replacement_email_content: Option<Box<ReplacementEmailContent>>,
+    #[serde(rename = "ReplacementHeaders", skip_serializing_if = "Option::is_none")]
+    pub replacement_headers: Option<Vec<MessageHeader>>,
+    #[serde(rename = "ReplacementTags", skip_serializing_if = "Option::is_none")]
+    pub replacement_tags: Option<Vec<MessageTag>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BulkEmailEntryResult {
+    #[serde(rename = "Error", skip_serializing_if = "Option::is_none")]
+    pub error: Option<String>,
+    #[serde(rename = "MessageId", skip_serializing_if = "Option::is_none")]
+    pub message_id: Option<String>,
+    #[serde(rename = "Status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct CloudWatchDestination {
     #[serde(
         rename = "DimensionConfigurations",
@@ -92,6 +126,75 @@ pub struct CloudWatchDimensionConfiguration {
 pub struct ConfigurationOverrides {
     #[serde(rename = "Tracking", skip_serializing_if = "Option::is_none")]
     pub tracking: Option<Box<TrackingConfigurationOverrides>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Contact {
+    #[serde(rename = "AttributesData", skip_serializing_if = "Option::is_none")]
+    pub attributes_data: Option<String>,
+    #[serde(rename = "ContactExpiryTime", skip_serializing_if = "Option::is_none")]
+    pub contact_expiry_time: Option<serde_json::Value>,
+    #[serde(
+        rename = "DefaultSubscriptionStatus",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub default_subscription_status: Option<String>,
+    #[serde(rename = "EmailAddress", skip_serializing_if = "Option::is_none")]
+    pub email_address: Option<String>,
+    #[serde(
+        rename = "LastUpdatedTimestamp",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub last_updated_timestamp: Option<serde_json::Value>,
+    #[serde(
+        rename = "TopicDefaultPreferences",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub topic_default_preferences: Option<Vec<TopicPreference>>,
+    #[serde(rename = "TopicPreferences", skip_serializing_if = "Option::is_none")]
+    pub topic_preferences: Option<Vec<TopicPreference>>,
+    #[serde(rename = "UnsubscribeAll", skip_serializing_if = "Option::is_none")]
+    pub unsubscribe_all: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ContactAttributeFilter {
+    #[serde(rename = "FilterGroups", skip_serializing_if = "Option::is_none")]
+    pub filter_groups: Option<Vec<ContactAttributeFilterGroup>>,
+    #[serde(rename = "LogicalOperator", skip_serializing_if = "Option::is_none")]
+    pub logical_operator: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ContactAttributeFilterGroup {
+    #[serde(rename = "Expressions", skip_serializing_if = "Option::is_none")]
+    pub expressions: Option<Vec<serde_json::Value>>,
+    #[serde(rename = "LogicalOperator", skip_serializing_if = "Option::is_none")]
+    pub logical_operator: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ContactAttributesSchemaDetail {
+    #[serde(rename = "Status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+    #[serde(rename = "Type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ContactList {
+    #[serde(rename = "ContactListName", skip_serializing_if = "Option::is_none")]
+    pub contact_list_name: Option<String>,
+    #[serde(
+        rename = "LastUpdatedTimestamp",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub last_updated_timestamp: Option<serde_json::Value>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -163,6 +266,64 @@ pub struct CreateConfigurationSetResponse {}
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct CreateContactListRequest {
+    #[serde(rename = "AttributesSchema", skip_serializing_if = "Option::is_none")]
+    pub attributes_schema: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "ContactListName", skip_serializing_if = "Option::is_none")]
+    pub contact_list_name: Option<String>,
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "Tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<Tag>>,
+    #[serde(rename = "Topics", skip_serializing_if = "Option::is_none")]
+    pub topics: Option<Vec<Topic>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateContactListResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateContactRequest {
+    #[serde(rename = "AttributesData", skip_serializing_if = "Option::is_none")]
+    pub attributes_data: Option<String>,
+    #[serde(rename = "ContactListName", skip_serializing_if = "Option::is_none")]
+    pub contact_list_name: Option<String>,
+    #[serde(
+        rename = "DefaultSubscriptionStatus",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub default_subscription_status: Option<String>,
+    #[serde(rename = "EmailAddress", skip_serializing_if = "Option::is_none")]
+    pub email_address: Option<String>,
+    #[serde(rename = "TopicPreferences", skip_serializing_if = "Option::is_none")]
+    pub topic_preferences: Option<Vec<TopicPreference>>,
+    #[serde(rename = "UnsubscribeAll", skip_serializing_if = "Option::is_none")]
+    pub unsubscribe_all: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateContactResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateDedicatedIpPoolRequest {
+    #[serde(rename = "PoolName", skip_serializing_if = "Option::is_none")]
+    pub pool_name: Option<String>,
+    #[serde(rename = "ScalingMode", skip_serializing_if = "Option::is_none")]
+    pub scaling_mode: Option<String>,
+    #[serde(rename = "Tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<Tag>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateDedicatedIpPoolResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct CreateEmailIdentityRequest {
     #[serde(
         rename = "ConfigurationSetName",
@@ -225,6 +386,15 @@ pub struct DashboardOptions {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DedicatedIpPool {
+    #[serde(rename = "PoolName", skip_serializing_if = "Option::is_none")]
+    pub pool_name: Option<String>,
+    #[serde(rename = "ScalingMode", skip_serializing_if = "Option::is_none")]
+    pub scaling_mode: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DeleteConfigurationSetEventDestinationRequest {
     #[serde(
         rename = "ConfigurationSetName",
@@ -255,6 +425,41 @@ pub struct DeleteConfigurationSetRequest {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct DeleteConfigurationSetResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteContactListRequest {
+    #[serde(rename = "ContactListName", skip_serializing_if = "Option::is_none")]
+    pub contact_list_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteContactListResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteContactRequest {
+    #[serde(rename = "ContactListName", skip_serializing_if = "Option::is_none")]
+    pub contact_list_name: Option<String>,
+    #[serde(rename = "EmailAddress", skip_serializing_if = "Option::is_none")]
+    pub email_address: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteContactResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteDedicatedIpPoolRequest {
+    #[serde(rename = "PoolName", skip_serializing_if = "Option::is_none")]
+    pub pool_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteDedicatedIpPoolResponse {}
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -588,6 +793,96 @@ pub struct GetConfigurationSetResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct GetContactListRequest {
+    #[serde(rename = "ContactListName", skip_serializing_if = "Option::is_none")]
+    pub contact_list_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetContactListResponse {
+    #[serde(
+        rename = "AttributesSchemaDetails",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub attributes_schema_details:
+        Option<std::collections::BTreeMap<String, ContactAttributesSchemaDetail>>,
+    #[serde(rename = "ContactListName", skip_serializing_if = "Option::is_none")]
+    pub contact_list_name: Option<String>,
+    #[serde(rename = "CreatedTimestamp", skip_serializing_if = "Option::is_none")]
+    pub created_timestamp: Option<serde_json::Value>,
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(
+        rename = "LastUpdatedTimestamp",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub last_updated_timestamp: Option<serde_json::Value>,
+    #[serde(rename = "Tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<Tag>>,
+    #[serde(rename = "Topics", skip_serializing_if = "Option::is_none")]
+    pub topics: Option<Vec<Topic>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetContactRequest {
+    #[serde(rename = "ContactListName", skip_serializing_if = "Option::is_none")]
+    pub contact_list_name: Option<String>,
+    #[serde(rename = "EmailAddress", skip_serializing_if = "Option::is_none")]
+    pub email_address: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetContactResponse {
+    #[serde(rename = "AttributesData", skip_serializing_if = "Option::is_none")]
+    pub attributes_data: Option<String>,
+    #[serde(rename = "ContactExpiryTime", skip_serializing_if = "Option::is_none")]
+    pub contact_expiry_time: Option<serde_json::Value>,
+    #[serde(rename = "ContactListName", skip_serializing_if = "Option::is_none")]
+    pub contact_list_name: Option<String>,
+    #[serde(rename = "CreatedTimestamp", skip_serializing_if = "Option::is_none")]
+    pub created_timestamp: Option<serde_json::Value>,
+    #[serde(
+        rename = "DefaultSubscriptionStatus",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub default_subscription_status: Option<String>,
+    #[serde(rename = "EmailAddress", skip_serializing_if = "Option::is_none")]
+    pub email_address: Option<String>,
+    #[serde(
+        rename = "LastUpdatedTimestamp",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub last_updated_timestamp: Option<serde_json::Value>,
+    #[serde(
+        rename = "TopicDefaultPreferences",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub topic_default_preferences: Option<Vec<TopicPreference>>,
+    #[serde(rename = "TopicPreferences", skip_serializing_if = "Option::is_none")]
+    pub topic_preferences: Option<Vec<TopicPreference>>,
+    #[serde(rename = "UnsubscribeAll", skip_serializing_if = "Option::is_none")]
+    pub unsubscribe_all: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetDedicatedIpPoolRequest {
+    #[serde(rename = "PoolName", skip_serializing_if = "Option::is_none")]
+    pub pool_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetDedicatedIpPoolResponse {
+    #[serde(rename = "DedicatedIpPool", skip_serializing_if = "Option::is_none")]
+    pub dedicated_ip_pool: Option<Box<DedicatedIpPool>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct GetEmailIdentityRequest {
     #[serde(rename = "EmailIdentity", skip_serializing_if = "Option::is_none")]
     pub email_identity: Option<String>,
@@ -724,6 +1019,77 @@ pub struct ListConfigurationSetsRequest {
 pub struct ListConfigurationSetsResponse {
     #[serde(rename = "ConfigurationSets", skip_serializing_if = "Option::is_none")]
     pub configuration_sets: Option<Vec<String>>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListContactListsRequest {
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(rename = "PageSize", skip_serializing_if = "Option::is_none")]
+    pub page_size: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListContactListsResponse {
+    #[serde(rename = "ContactLists", skip_serializing_if = "Option::is_none")]
+    pub contact_lists: Option<Vec<ContactList>>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListContactsFilter {
+    #[serde(rename = "AttributeFilter", skip_serializing_if = "Option::is_none")]
+    pub attribute_filter: Option<Box<ContactAttributeFilter>>,
+    #[serde(rename = "FilteredStatus", skip_serializing_if = "Option::is_none")]
+    pub filtered_status: Option<String>,
+    #[serde(rename = "TopicFilter", skip_serializing_if = "Option::is_none")]
+    pub topic_filter: Option<Box<TopicFilter>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListContactsRequest {
+    #[serde(rename = "AttributesToGet", skip_serializing_if = "Option::is_none")]
+    pub attributes_to_get: Option<Vec<String>>,
+    #[serde(rename = "ContactListName", skip_serializing_if = "Option::is_none")]
+    pub contact_list_name: Option<String>,
+    #[serde(rename = "Filter", skip_serializing_if = "Option::is_none")]
+    pub filter: Option<Box<ListContactsFilter>>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(rename = "PageSize", skip_serializing_if = "Option::is_none")]
+    pub page_size: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListContactsResponse {
+    #[serde(rename = "Contacts", skip_serializing_if = "Option::is_none")]
+    pub contacts: Option<Vec<Contact>>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListDedicatedIpPoolsRequest {
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(rename = "PageSize", skip_serializing_if = "Option::is_none")]
+    pub page_size: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListDedicatedIpPoolsResponse {
+    #[serde(rename = "DedicatedIpPools", skip_serializing_if = "Option::is_none")]
+    pub dedicated_ip_pools: Option<Vec<String>>,
     #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
     pub next_token: Option<String>,
 }
@@ -907,6 +1273,123 @@ pub struct PricingAttributes {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct PutConfigurationSetSendingOptionsRequest {
+    #[serde(
+        rename = "ConfigurationSetName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub configuration_set_name: Option<String>,
+    #[serde(rename = "SendingEnabled", skip_serializing_if = "Option::is_none")]
+    pub sending_enabled: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PutConfigurationSetSendingOptionsResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PutDedicatedIpPoolScalingAttributesRequest {
+    #[serde(rename = "PoolName", skip_serializing_if = "Option::is_none")]
+    pub pool_name: Option<String>,
+    #[serde(rename = "ScalingMode", skip_serializing_if = "Option::is_none")]
+    pub scaling_mode: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PutDedicatedIpPoolScalingAttributesResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PutEmailIdentityConfigurationSetAttributesRequest {
+    #[serde(
+        rename = "ConfigurationSetName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub configuration_set_name: Option<String>,
+    #[serde(rename = "EmailIdentity", skip_serializing_if = "Option::is_none")]
+    pub email_identity: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PutEmailIdentityConfigurationSetAttributesResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PutEmailIdentityDkimAttributesRequest {
+    #[serde(rename = "EmailIdentity", skip_serializing_if = "Option::is_none")]
+    pub email_identity: Option<String>,
+    #[serde(rename = "SigningEnabled", skip_serializing_if = "Option::is_none")]
+    pub signing_enabled: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PutEmailIdentityDkimAttributesResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PutEmailIdentityDkimSigningAttributesRequest {
+    #[serde(rename = "EmailIdentity", skip_serializing_if = "Option::is_none")]
+    pub email_identity: Option<String>,
+    #[serde(rename = "SigningAttributes", skip_serializing_if = "Option::is_none")]
+    pub signing_attributes: Option<Box<DkimSigningAttributes>>,
+    #[serde(
+        rename = "SigningAttributesOrigin",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub signing_attributes_origin: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PutEmailIdentityDkimSigningAttributesResponse {
+    #[serde(rename = "DkimStatus", skip_serializing_if = "Option::is_none")]
+    pub dkim_status: Option<String>,
+    #[serde(rename = "DkimTokens", skip_serializing_if = "Option::is_none")]
+    pub dkim_tokens: Option<Vec<String>>,
+    #[serde(rename = "SigningHostedZone", skip_serializing_if = "Option::is_none")]
+    pub signing_hosted_zone: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PutEmailIdentityFeedbackAttributesRequest {
+    #[serde(
+        rename = "EmailForwardingEnabled",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub email_forwarding_enabled: Option<bool>,
+    #[serde(rename = "EmailIdentity", skip_serializing_if = "Option::is_none")]
+    pub email_identity: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PutEmailIdentityFeedbackAttributesResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PutEmailIdentityMailFromAttributesRequest {
+    #[serde(
+        rename = "BehaviorOnMxFailure",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub behavior_on_mx_failure: Option<String>,
+    #[serde(rename = "EmailIdentity", skip_serializing_if = "Option::is_none")]
+    pub email_identity: Option<String>,
+    #[serde(rename = "MailFromDomain", skip_serializing_if = "Option::is_none")]
+    pub mail_from_domain: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PutEmailIdentityMailFromAttributesResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct PutSuppressedDestinationRequest {
     #[serde(rename = "EmailAddress", skip_serializing_if = "Option::is_none")]
     pub email_address: Option<String>,
@@ -925,6 +1408,26 @@ pub struct PutSuppressedDestinationResponse {}
 pub struct RawMessage {
     #[serde(rename = "Data", skip_serializing_if = "Option::is_none")]
     pub data: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ReplacementEmailContent {
+    #[serde(
+        rename = "ReplacementTemplate",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub replacement_template: Option<Box<ReplacementTemplate>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ReplacementTemplate {
+    #[serde(
+        rename = "ReplacementTemplateData",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub replacement_template_data: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -957,6 +1460,60 @@ pub struct SOARecord {
     pub primary_name_server: Option<String>,
     #[serde(rename = "SerialNumber", skip_serializing_if = "Option::is_none")]
     pub serial_number: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SendBulkEmailRequest {
+    #[serde(rename = "BulkEmailEntries", skip_serializing_if = "Option::is_none")]
+    pub bulk_email_entries: Option<Vec<BulkEmailEntry>>,
+    #[serde(
+        rename = "ConfigurationOverrides",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub configuration_overrides: Option<Box<ConfigurationOverrides>>,
+    #[serde(
+        rename = "ConfigurationSetName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub configuration_set_name: Option<String>,
+    #[serde(rename = "DefaultContent", skip_serializing_if = "Option::is_none")]
+    pub default_content: Option<Box<BulkEmailContent>>,
+    #[serde(rename = "DefaultEmailTags", skip_serializing_if = "Option::is_none")]
+    pub default_email_tags: Option<Vec<MessageTag>>,
+    #[serde(rename = "EndpointId", skip_serializing_if = "Option::is_none")]
+    pub endpoint_id: Option<String>,
+    #[serde(
+        rename = "FeedbackForwardingEmailAddress",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub feedback_forwarding_email_address: Option<String>,
+    #[serde(
+        rename = "FeedbackForwardingEmailAddressIdentityArn",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub feedback_forwarding_email_address_identity_arn: Option<String>,
+    #[serde(rename = "FromEmailAddress", skip_serializing_if = "Option::is_none")]
+    pub from_email_address: Option<String>,
+    #[serde(
+        rename = "FromEmailAddressIdentityArn",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub from_email_address_identity_arn: Option<String>,
+    #[serde(rename = "ReplyToAddresses", skip_serializing_if = "Option::is_none")]
+    pub reply_to_addresses: Option<Vec<String>>,
+    #[serde(rename = "TenantName", skip_serializing_if = "Option::is_none")]
+    pub tenant_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SendBulkEmailResponse {
+    #[serde(
+        rename = "BulkEmailEntryResults",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub bulk_email_entry_results: Option<Vec<BulkEmailEntryResult>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1194,6 +1751,48 @@ pub struct TestRenderEmailTemplateResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct Topic {
+    #[serde(
+        rename = "DefaultSubscriptionStatus",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub default_subscription_status: Option<String>,
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "DisplayName", skip_serializing_if = "Option::is_none")]
+    pub display_name: Option<String>,
+    #[serde(
+        rename = "SubscriptionManagement",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub subscription_management: Option<String>,
+    #[serde(rename = "TopicName", skip_serializing_if = "Option::is_none")]
+    pub topic_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct TopicFilter {
+    #[serde(rename = "TopicName", skip_serializing_if = "Option::is_none")]
+    pub topic_name: Option<String>,
+    #[serde(
+        rename = "UseDefaultIfPreferenceUnavailable",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub use_default_if_preference_unavailable: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct TopicPreference {
+    #[serde(rename = "SubscriptionStatus", skip_serializing_if = "Option::is_none")]
+    pub subscription_status: Option<String>,
+    #[serde(rename = "TopicName", skip_serializing_if = "Option::is_none")]
+    pub topic_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct TrackingConfigurationOverrides {
     #[serde(
         rename = "ClickTrackingEnabled",
@@ -1254,6 +1853,47 @@ pub struct UpdateConfigurationSetEventDestinationRequest {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct UpdateConfigurationSetEventDestinationResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateContactListRequest {
+    #[serde(rename = "AttributesSchema", skip_serializing_if = "Option::is_none")]
+    pub attributes_schema: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "ContactListName", skip_serializing_if = "Option::is_none")]
+    pub contact_list_name: Option<String>,
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "Topics", skip_serializing_if = "Option::is_none")]
+    pub topics: Option<Vec<Topic>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateContactListResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateContactRequest {
+    #[serde(rename = "AttributesData", skip_serializing_if = "Option::is_none")]
+    pub attributes_data: Option<String>,
+    #[serde(rename = "ContactListName", skip_serializing_if = "Option::is_none")]
+    pub contact_list_name: Option<String>,
+    #[serde(
+        rename = "DefaultSubscriptionStatus",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub default_subscription_status: Option<String>,
+    #[serde(rename = "EmailAddress", skip_serializing_if = "Option::is_none")]
+    pub email_address: Option<String>,
+    #[serde(rename = "TopicPreferences", skip_serializing_if = "Option::is_none")]
+    pub topic_preferences: Option<Vec<TopicPreference>>,
+    #[serde(rename = "UnsubscribeAll", skip_serializing_if = "Option::is_none")]
+    pub unsubscribe_all: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateContactResponse {}
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]

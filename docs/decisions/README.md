@@ -82,3 +82,13 @@ choice is not obvious from the code or DESIGN.md, or when a `[VERIFY]` item is c
 | [0075](0075-reach-proxy-parity-gcs.md) | `run --proxy`, parity scenarios for four clouds, the GCS XML API |
 | [0076](0076-gcp-identity-claims.md) | Google identity claims, project numbers and function catch-all routes |
 | [0077](0077-ibm-terraform-types.md) | The IBM Terraform types that had no fixture |
+| [0078](0078-aws-wave-8.md) | SAM transform, API Gateway domains, EC2 keys, images and networking, PartiQL, KMS grants, cross-account resource policies |
+| [0079](0079-azure-wave-8.md) | Azure: Blob and Key Vault data planes, and the most used control-plane gaps |
+| [0080](0080-gcp-wave-8.md) | Google Cloud: API Gateway, Scheduler delivery, Compute, Monitoring, Firestore admin |
+| [0081](0081-ibm-oci-wave-8.md) | IBM and Oracle: Code Engine, VPC, retention, replication, Functions work requests |
+| [0082](0082-jsonata.md) | A JSONata evaluator for Step Functions, without a dependency |
+| [0083](0083-release-gate-items.md) | Release gate: provider acceptance tests, a service built outside MCLE, the SDK 1.0 review, other CI systems |
+| [0084](0084-aws-tier-1.md) | AWS: Step Functions Map Runs and redrive, Cognito, ELBv2, Route 53, Auto Scaling, SES and others, and where they stop |
+| [0085](0085-gcp-wave-8-part-2.md) | Google Cloud: Pub/Sub schemas, Cloud Storage protection, Logging sinks, Compute lists |
+| [0086](0086-oci-wave-8-part-2.md) | Oracle Cloud: pre-authenticated requests, storage tiers and the most used control-plane gaps |
+| [0087](0087-ibm-wave-8-part-2.md) | IBM Cloud: the most used control-plane gaps |

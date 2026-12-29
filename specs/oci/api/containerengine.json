@@ -89,6 +89,78 @@
     "operationId": "CreateKubeconfig",
     "x-mcle-iam-action": "CLUSTER_USE"
    }
+  },
+  "/20180222/addonOptions": {
+   "get": {
+    "operationId": "ListAddonOptions",
+    "x-mcle-iam-action": "CLUSTER_INSPECT"
+   }
+  },
+  "/20180222/clusters/{clusterId}/addons": {
+   "post": {
+    "operationId": "InstallAddon",
+    "x-mcle-iam-action": "CLUSTER_UPDATE"
+   },
+   "get": {
+    "operationId": "ListAddons",
+    "x-mcle-iam-action": "CLUSTER_READ"
+   }
+  },
+  "/20180222/clusters/{clusterId}/addons/{addonName}": {
+   "get": {
+    "operationId": "GetAddon",
+    "x-mcle-iam-action": "CLUSTER_READ"
+   },
+   "put": {
+    "operationId": "UpdateAddon",
+    "x-mcle-iam-action": "CLUSTER_UPDATE"
+   },
+   "delete": {
+    "operationId": "DisableAddon",
+    "x-mcle-iam-action": "CLUSTER_UPDATE"
+   }
+  },
+  "/20180222/virtualNodePools": {
+   "post": {
+    "operationId": "CreateVirtualNodePool",
+    "x-mcle-iam-action": "CLUSTER_NODE_POOL_CREATE"
+   },
+   "get": {
+    "operationId": "ListVirtualNodePools",
+    "x-mcle-iam-action": "CLUSTER_NODE_POOL_INSPECT"
+   }
+  },
+  "/20180222/virtualNodePools/{virtualNodePoolId}": {
+   "get": {
+    "operationId": "GetVirtualNodePool",
+    "x-mcle-iam-action": "CLUSTER_NODE_POOL_READ"
+   },
+   "put": {
+    "operationId": "UpdateVirtualNodePool",
+    "x-mcle-iam-action": "CLUSTER_NODE_POOL_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteVirtualNodePool",
+    "x-mcle-iam-action": "CLUSTER_NODE_POOL_DELETE"
+   }
+  },
+  "/20180222/virtualNodePools/{virtualNodePoolId}/virtualNodes": {
+   "get": {
+    "operationId": "ListVirtualNodes",
+    "x-mcle-iam-action": "CLUSTER_NODE_POOL_READ"
+   }
+  },
+  "/20180222/nodePools/{nodePoolId}/node/{nodeId}": {
+   "delete": {
+    "operationId": "DeleteNode",
+    "x-mcle-iam-action": "CLUSTER_NODE_POOL_UPDATE"
+   }
+  },
+  "/20180222/workRequests": {
+   "get": {
+    "operationId": "ListWorkRequests",
+    "x-mcle-iam-action": "WORK_REQUEST_READ"
+   }
   }
  }
 }

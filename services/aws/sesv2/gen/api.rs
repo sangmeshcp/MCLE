@@ -50,15 +50,15 @@ pub trait Api: Send + Sync {
     async fn create_contact(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateContactRequest>,
+    ) -> Result<CreateContactResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_contact_list(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateContactListRequest>,
+    ) -> Result<CreateContactListResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_custom_verification_email_template(
@@ -71,8 +71,8 @@ pub trait Api: Send + Sync {
     async fn create_dedicated_ip_pool(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateDedicatedIpPoolRequest>,
+    ) -> Result<CreateDedicatedIpPoolResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_deliverability_test_report(
@@ -162,15 +162,15 @@ pub trait Api: Send + Sync {
     async fn delete_contact(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteContactRequest>,
+    ) -> Result<DeleteContactResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_contact_list(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteContactListRequest>,
+    ) -> Result<DeleteContactListResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_custom_verification_email_template(
@@ -183,8 +183,8 @@ pub trait Api: Send + Sync {
     async fn delete_dedicated_ip_pool(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteDedicatedIpPoolRequest>,
+    ) -> Result<DeleteDedicatedIpPoolResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_email_identity(
@@ -274,15 +274,15 @@ pub trait Api: Send + Sync {
     async fn get_contact(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetContactRequest>,
+    ) -> Result<GetContactResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_contact_list(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetContactListRequest>,
+    ) -> Result<GetContactListResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_custom_verification_email_template(
@@ -302,8 +302,8 @@ pub trait Api: Send + Sync {
     async fn get_dedicated_ip_pool(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetDedicatedIpPoolRequest>,
+    ) -> Result<GetDedicatedIpPoolResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_dedicated_ips(
@@ -449,15 +449,15 @@ pub trait Api: Send + Sync {
     async fn list_contact_lists(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListContactListsRequest>,
+    ) -> Result<ListContactListsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_contacts(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListContactsRequest>,
+    ) -> Result<ListContactsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_custom_verification_email_templates(
@@ -470,8 +470,8 @@ pub trait Api: Send + Sync {
     async fn list_dedicated_ip_pools(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListDedicatedIpPoolsRequest>,
+    ) -> Result<ListDedicatedIpPoolsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_deliverability_test_reports(
@@ -666,8 +666,8 @@ pub trait Api: Send + Sync {
     async fn put_configuration_set_sending_options(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutConfigurationSetSendingOptionsRequest>,
+    ) -> Result<PutConfigurationSetSendingOptionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_configuration_set_suppression_options(
@@ -701,8 +701,8 @@ pub trait Api: Send + Sync {
     async fn put_dedicated_ip_pool_scaling_attributes(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutDedicatedIpPoolScalingAttributesRequest>,
+    ) -> Result<PutDedicatedIpPoolScalingAttributesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_dedicated_ip_warmup_attributes(
@@ -722,36 +722,36 @@ pub trait Api: Send + Sync {
     async fn put_email_identity_configuration_set_attributes(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutEmailIdentityConfigurationSetAttributesRequest>,
+    ) -> Result<PutEmailIdentityConfigurationSetAttributesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_email_identity_dkim_attributes(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutEmailIdentityDkimAttributesRequest>,
+    ) -> Result<PutEmailIdentityDkimAttributesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_email_identity_dkim_signing_attributes(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutEmailIdentityDkimSigningAttributesRequest>,
+    ) -> Result<PutEmailIdentityDkimSigningAttributesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_email_identity_feedback_attributes(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutEmailIdentityFeedbackAttributesRequest>,
+    ) -> Result<PutEmailIdentityFeedbackAttributesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_email_identity_mail_from_attributes(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutEmailIdentityMailFromAttributesRequest>,
+    ) -> Result<PutEmailIdentityMailFromAttributesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_suppressed_destination(
@@ -771,8 +771,8 @@ pub trait Api: Send + Sync {
     async fn send_bulk_email(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SendBulkEmailRequest>,
+    ) -> Result<SendBulkEmailResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn send_custom_verification_email(
@@ -827,15 +827,15 @@ pub trait Api: Send + Sync {
     async fn update_contact(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateContactRequest>,
+    ) -> Result<UpdateContactResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_contact_list(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateContactListRequest>,
+    ) -> Result<UpdateContactListResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_custom_verification_email_template(
@@ -940,14 +940,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_CONTACT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateContactRequest = decode(&input.body)?;
             encode(
                 api.create_contact(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::CREATE_CONTACT_LIST => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateContactListRequest = decode(&input.body)?;
             encode(
                 api.create_contact_list(ctx, Request { body, raw: input })
                     .await?,
@@ -961,7 +961,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_DEDICATED_IP_POOL => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateDedicatedIpPoolRequest = decode(&input.body)?;
             encode(
                 api.create_dedicated_ip_pool(ctx, Request { body, raw: input })
                     .await?,
@@ -1049,14 +1049,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_CONTACT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteContactRequest = decode(&input.body)?;
             encode(
                 api.delete_contact(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_CONTACT_LIST => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteContactListRequest = decode(&input.body)?;
             encode(
                 api.delete_contact_list(ctx, Request { body, raw: input })
                     .await?,
@@ -1070,7 +1070,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_DEDICATED_IP_POOL => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteDedicatedIpPoolRequest = decode(&input.body)?;
             encode(
                 api.delete_dedicated_ip_pool(ctx, Request { body, raw: input })
                     .await?,
@@ -1155,11 +1155,11 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_CONTACT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetContactRequest = decode(&input.body)?;
             encode(api.get_contact(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_CONTACT_LIST => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetContactListRequest = decode(&input.body)?;
             encode(
                 api.get_contact_list(ctx, Request { body, raw: input })
                     .await?,
@@ -1180,7 +1180,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_DEDICATED_IP_POOL => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetDedicatedIpPoolRequest = decode(&input.body)?;
             encode(
                 api.get_dedicated_ip_pool(ctx, Request { body, raw: input })
                     .await?,
@@ -1321,14 +1321,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_CONTACT_LISTS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListContactListsRequest = decode(&input.body)?;
             encode(
                 api.list_contact_lists(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::LIST_CONTACTS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListContactsRequest = decode(&input.body)?;
             encode(api.list_contacts(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_CUSTOM_VERIFICATION_EMAIL_TEMPLATES => {
@@ -1339,7 +1339,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_DEDICATED_IP_POOLS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListDedicatedIpPoolsRequest = decode(&input.body)?;
             encode(
                 api.list_dedicated_ip_pools(ctx, Request { body, raw: input })
                     .await?,
@@ -1532,7 +1532,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_CONFIGURATION_SET_SENDING_OPTIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutConfigurationSetSendingOptionsRequest = decode(&input.body)?;
             encode(
                 api.put_configuration_set_sending_options(ctx, Request { body, raw: input })
                     .await?,
@@ -1567,7 +1567,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_DEDICATED_IP_POOL_SCALING_ATTRIBUTES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutDedicatedIpPoolScalingAttributesRequest = decode(&input.body)?;
             encode(
                 api.put_dedicated_ip_pool_scaling_attributes(ctx, Request { body, raw: input })
                     .await?,
@@ -1588,7 +1588,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_EMAIL_IDENTITY_CONFIGURATION_SET_ATTRIBUTES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutEmailIdentityConfigurationSetAttributesRequest = decode(&input.body)?;
             encode(
                 api.put_email_identity_configuration_set_attributes(
                     ctx,
@@ -1598,28 +1598,28 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_EMAIL_IDENTITY_DKIM_ATTRIBUTES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutEmailIdentityDkimAttributesRequest = decode(&input.body)?;
             encode(
                 api.put_email_identity_dkim_attributes(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PUT_EMAIL_IDENTITY_DKIM_SIGNING_ATTRIBUTES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutEmailIdentityDkimSigningAttributesRequest = decode(&input.body)?;
             encode(
                 api.put_email_identity_dkim_signing_attributes(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PUT_EMAIL_IDENTITY_FEEDBACK_ATTRIBUTES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutEmailIdentityFeedbackAttributesRequest = decode(&input.body)?;
             encode(
                 api.put_email_identity_feedback_attributes(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PUT_EMAIL_IDENTITY_MAIL_FROM_ATTRIBUTES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutEmailIdentityMailFromAttributesRequest = decode(&input.body)?;
             encode(
                 api.put_email_identity_mail_from_attributes(ctx, Request { body, raw: input })
                     .await?,
@@ -1640,7 +1640,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::SEND_BULK_EMAIL => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SendBulkEmailRequest = decode(&input.body)?;
             encode(
                 api.send_bulk_email(ctx, Request { body, raw: input })
                     .await?,
@@ -1690,14 +1690,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_CONTACT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateContactRequest = decode(&input.body)?;
             encode(
                 api.update_contact(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::UPDATE_CONTACT_LIST => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateContactListRequest = decode(&input.body)?;
             encode(
                 api.update_contact_list(ctx, Request { body, raw: input })
                     .await?,

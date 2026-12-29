@@ -4,7 +4,7 @@
 pub mod gen;
 
 use mcle_cloud_azure::global_names;
-use mcle_cloud_azure::sas::{list_keys, segment_after};
+use mcle_cloud_azure::sas::{current_keys, regenerate_keys, segment_after};
 use mcle_cloud_azure::shaper::{arm_id, delete_descendants, seed_child};
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
 use mcle_sdk::{
@@ -80,9 +80,14 @@ impl ServiceFacade for ServiceBus {
                 "nameAvailable": reason == "None", "reason": reason, "message": message,
             })));
         }
-        if meta.name.ends_with("_ListKeys") {
+        if meta.name.ends_with("_ListKeys") || meta.name.ends_with("_RegenerateKeys") {
             let rule_id = match id.rsplit_once('/') {
-                Some((head, tail)) if tail.eq_ignore_ascii_case("listkeys") => head,
+                Some((head, tail))
+                    if tail.eq_ignore_ascii_case("listkeys")
+                        || tail.eq_ignore_ascii_case("regeneratekeys") =>
+                {
+                    head
+                }
                 _ => id.as_str(),
             };
             if engine
@@ -95,7 +100,12 @@ impl ServiceFacade for ServiceBus {
                 ))
                 .with_code("NotFound"));
             }
-            return Ok(OpOutput::json(list_keys(rule_id, &["queues", "topics"])));
+            let keys = if meta.name.ends_with("_RegenerateKeys") {
+                regenerate_keys(engine, sb, rule_id, &["queues", "topics"], &input.body)?
+            } else {
+                current_keys(engine, sb, rule_id, &["queues", "topics"])
+            };
+            return Ok(OpOutput::json(keys));
         }
         let binding = meta
             .crud

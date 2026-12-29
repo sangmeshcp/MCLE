@@ -39,6 +39,33 @@ list_field = "MetricAlarms"
 "list_remove.UntagResource" = "Tags:Key:TagKeys"
 not_found_code = "ResourceNotFound"
 
+[ops.PutDashboard]
+iam_action = "cloudwatch:PutDashboard"
+resource = "template:dashboard/{DashboardName}"
+custom = true
+level = "L2"
+
+[ops.GetDashboard]
+iam_action = "cloudwatch:GetDashboard"
+resource = "template:dashboard/{DashboardName}"
+custom = true
+level = "L2"
+
+[ops.ListDashboards]
+iam_action = "cloudwatch:ListDashboards"
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.DeleteDashboards]
+iam_action = "cloudwatch:DeleteDashboards"
+resource = "template:dashboard/*"
+permissions = [
+  { action = "cloudwatch:DeleteDashboards", resource = "dashboard/{DashboardNames[]}" },
+]
+custom = true
+level = "L2"
+
 [ops.PutMetricAlarm]
 iam_action = "cloudwatch:PutMetricAlarm"
 resource = "template:alarm:{AlarmName}"

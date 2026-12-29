@@ -12,7 +12,77 @@ pub struct Request<T> {
 
 #[async_trait::async_trait]
 pub trait Api: Send + Sync {
+    async fn change_resolver_compartment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn change_steering_policy_compartment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn change_view_compartment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn change_zone_compartment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_resolver_endpoint(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_steering_policy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_steering_policy_attachment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_tsig_key(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_view(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn create_zone(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_domain_records(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -26,6 +96,41 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn delete_resolver_endpoint(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_steering_policy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_steering_policy_attachment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_tsig_key(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_view(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn delete_zone(
         &self,
         ctx: &RequestContext,
@@ -33,7 +138,56 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn get_domain_records(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn get_rr_set(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_resolver(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_resolver_endpoint(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_steering_policy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_steering_policy_attachment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_tsig_key(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_view(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -54,7 +208,56 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn list_resolver_endpoints(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_resolvers(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_steering_policies(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_steering_policy_attachments(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_tsig_keys(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_views(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn list_zones(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn patch_domain_records(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -75,7 +278,56 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn update_domain_records(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn update_rr_set(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_resolver(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_resolver_endpoint(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_steering_policy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_steering_policy_attachment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_tsig_key(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_view(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -120,21 +372,160 @@ pub async fn dispatch<A: Api + ?Sized>(
             .map_err(|e| CloudError::internal(e.to_string()))
     }
     match op {
+        super::op::CHANGE_RESOLVER_COMPARTMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.change_resolver_compartment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CHANGE_STEERING_POLICY_COMPARTMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.change_steering_policy_compartment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CHANGE_VIEW_COMPARTMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.change_view_compartment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CHANGE_ZONE_COMPARTMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.change_zone_compartment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_RESOLVER_ENDPOINT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_resolver_endpoint(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_STEERING_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_steering_policy(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_STEERING_POLICY_ATTACHMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_steering_policy_attachment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_TSIG_KEY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_tsig_key(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_VIEW => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.create_view(ctx, Request { body, raw: input }).await?)
+        }
         super::op::CREATE_ZONE => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.create_zone(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::DELETE_DOMAIN_RECORDS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_domain_records(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::DELETE_RR_SET => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.delete_rr_set(ctx, Request { body, raw: input }).await?)
         }
+        super::op::DELETE_RESOLVER_ENDPOINT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_resolver_endpoint(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_STEERING_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_steering_policy(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_STEERING_POLICY_ATTACHMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_steering_policy_attachment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_TSIG_KEY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_tsig_key(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_VIEW => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.delete_view(ctx, Request { body, raw: input }).await?)
+        }
         super::op::DELETE_ZONE => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.delete_zone(ctx, Request { body, raw: input }).await?)
         }
+        super::op::GET_DOMAIN_RECORDS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_domain_records(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::GET_RR_SET => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.get_rr_set(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::GET_RESOLVER => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.get_resolver(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::GET_RESOLVER_ENDPOINT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_resolver_endpoint(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_STEERING_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_steering_policy(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_STEERING_POLICY_ATTACHMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_steering_policy_attachment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_TSIG_KEY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.get_tsig_key(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::GET_VIEW => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.get_view(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_ZONE => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -147,9 +538,55 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::LIST_RESOLVER_ENDPOINTS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_resolver_endpoints(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_RESOLVERS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_resolvers(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_STEERING_POLICIES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_steering_policies(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_STEERING_POLICY_ATTACHMENTS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_steering_policy_attachments(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_TSIG_KEYS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_tsig_keys(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_VIEWS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.list_views(ctx, Request { body, raw: input }).await?)
+        }
         super::op::LIST_ZONES => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.list_zones(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::PATCH_DOMAIN_RECORDS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.patch_domain_records(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::PATCH_RR_SET => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -162,9 +599,55 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::UPDATE_DOMAIN_RECORDS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_domain_records(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::UPDATE_RR_SET => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.update_rr_set(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::UPDATE_RESOLVER => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_resolver(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_RESOLVER_ENDPOINT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_resolver_endpoint(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_STEERING_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_steering_policy(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_STEERING_POLICY_ATTACHMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_steering_policy_attachment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_TSIG_KEY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_tsig_key(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_VIEW => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.update_view(ctx, Request { body, raw: input }).await?)
         }
         super::op::UPDATE_ZONE => {
             let body: serde_json::Value = decode(&input.body)?;

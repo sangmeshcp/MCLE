@@ -19,7 +19,28 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn invite_users(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn list_users(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn remove_user(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_user_profile(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -57,9 +78,24 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::INVITE_USERS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.invite_users(ctx, Request { body, raw: input }).await?)
+        }
         super::op::LIST_USERS => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.list_users(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::REMOVE_USER => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.remove_user(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::UPDATE_USER_PROFILE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_user_profile(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         _ => Err(CloudError::internal("unknown op id")),
     }

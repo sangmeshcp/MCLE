@@ -18,30 +18,48 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
 pub mod op {
     use mcle_sdk::OpId;
     pub const CHANGE_QUEUE_COMPARTMENT: OpId = OpId(0);
-    pub const CREATE_QUEUE: OpId = OpId(1);
-    pub const DELETE_MESSAGE: OpId = OpId(2);
-    pub const DELETE_MESSAGES: OpId = OpId(3);
-    pub const DELETE_QUEUE: OpId = OpId(4);
-    pub const GET_MESSAGES: OpId = OpId(5);
-    pub const GET_QUEUE: OpId = OpId(6);
-    pub const GET_STATS: OpId = OpId(7);
-    pub const GET_WORK_REQUEST: OpId = OpId(8);
-    pub const LIST_QUEUES: OpId = OpId(9);
-    pub const LIST_WORK_REQUEST_ERRORS: OpId = OpId(10);
-    pub const LIST_WORK_REQUEST_LOGS: OpId = OpId(11);
-    pub const LIST_WORK_REQUESTS: OpId = OpId(12);
-    pub const PURGE_QUEUE: OpId = OpId(13);
-    pub const PUT_MESSAGES: OpId = OpId(14);
-    pub const UPDATE_MESSAGE: OpId = OpId(15);
-    pub const UPDATE_MESSAGES: OpId = OpId(16);
-    pub const UPDATE_QUEUE: OpId = OpId(17);
+    pub const CREATE_CONSUMER_GROUP: OpId = OpId(1);
+    pub const CREATE_QUEUE: OpId = OpId(2);
+    pub const DELETE_CONSUMER_GROUP: OpId = OpId(3);
+    pub const DELETE_MESSAGE: OpId = OpId(4);
+    pub const DELETE_MESSAGES: OpId = OpId(5);
+    pub const DELETE_QUEUE: OpId = OpId(6);
+    pub const GET_CONSUMER_GROUP: OpId = OpId(7);
+    pub const GET_MESSAGES: OpId = OpId(8);
+    pub const GET_QUEUE: OpId = OpId(9);
+    pub const GET_STATS: OpId = OpId(10);
+    pub const GET_WORK_REQUEST: OpId = OpId(11);
+    pub const LIST_CHANNELS: OpId = OpId(12);
+    pub const LIST_CONSUMER_GROUPS: OpId = OpId(13);
+    pub const LIST_QUEUES: OpId = OpId(14);
+    pub const LIST_WORK_REQUEST_ERRORS: OpId = OpId(15);
+    pub const LIST_WORK_REQUEST_LOGS: OpId = OpId(16);
+    pub const LIST_WORK_REQUESTS: OpId = OpId(17);
+    pub const PURGE_QUEUE: OpId = OpId(18);
+    pub const PUT_MESSAGES: OpId = OpId(19);
+    pub const UPDATE_CONSUMER_GROUP: OpId = OpId(20);
+    pub const UPDATE_MESSAGE: OpId = OpId(21);
+    pub const UPDATE_MESSAGES: OpId = OpId(22);
+    pub const UPDATE_QUEUE: OpId = OpId(23);
 }
 
-pub static OPS: [OpMeta; 18] = [
+pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "ChangeQueueCompartment",
         iam_action: IamAction("QUEUE_MOVE"),
         resource: ResourceExtractor::Template("{queueId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "CreateConsumerGroup",
+        iam_action: IamAction("QUEUE_UPDATE"),
+        resource: ResourceExtractor::Scope,
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -58,6 +76,18 @@ pub static OPS: [OpMeta; 18] = [
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "DeleteConsumerGroup",
+        iam_action: IamAction("QUEUE_UPDATE"),
+        resource: ResourceExtractor::Template("{consumerGroupId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
         permissions: &[],
@@ -90,6 +120,18 @@ pub static OPS: [OpMeta; 18] = [
         name: "DeleteQueue",
         iam_action: IamAction("QUEUE_DELETE"),
         resource: ResourceExtractor::Template("{queueId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "GetConsumerGroup",
+        iam_action: IamAction("QUEUE_READ"),
+        resource: ResourceExtractor::Template("{consumerGroupId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -138,6 +180,30 @@ pub static OPS: [OpMeta; 18] = [
         name: "GetWorkRequest",
         iam_action: IamAction("QUEUE_READ"),
         resource: ResourceExtractor::Template("{workRequestId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "ListChannels",
+        iam_action: IamAction("QUEUE_READ"),
+        resource: ResourceExtractor::Template("{queueId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Data,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "ListConsumerGroups",
+        iam_action: IamAction("QUEUE_INSPECT"),
+        resource: ResourceExtractor::Scope,
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -219,6 +285,18 @@ pub static OPS: [OpMeta; 18] = [
         permissions: &[],
     },
     OpMeta {
+        name: "UpdateConsumerGroup",
+        iam_action: IamAction("QUEUE_UPDATE"),
+        resource: ResourceExtractor::Template("{consumerGroupId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "UpdateMessage",
         iam_action: IamAction("QUEUE_CONSUME"),
         resource: ResourceExtractor::Template("{queueId}/{messageReceipt}"),
@@ -271,23 +349,23 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(1),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/20210201/queues",
+                path: "/20210201/consumerGroups",
                 query: &[],
             },
         },
         Route {
             op: OpId(2),
             matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/20210201/queues/{queueId}/messages/{messageReceipt}",
+                method: "POST",
+                path: "/20210201/queues",
                 query: &[],
             },
         },
         Route {
             op: OpId(3),
             matcher: RouteMatch::Rest {
-                method: "POST",
-                path: "/20210201/queues/{queueId}/messages/actions/deleteMessages",
+                method: "DELETE",
+                path: "/20210201/consumerGroups/{consumerGroupId}",
                 query: &[],
             },
         },
@@ -295,22 +373,22 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(4),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
-                path: "/20210201/queues/{queueId}",
+                path: "/20210201/queues/{queueId}/messages/{messageReceipt}",
                 query: &[],
             },
         },
         Route {
             op: OpId(5),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/20210201/queues/{queueId}/messages",
+                method: "POST",
+                path: "/20210201/queues/{queueId}/messages/actions/deleteMessages",
                 query: &[],
             },
         },
         Route {
             op: OpId(6),
             matcher: RouteMatch::Rest {
-                method: "GET",
+                method: "DELETE",
                 path: "/20210201/queues/{queueId}",
                 query: &[],
             },
@@ -319,7 +397,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(7),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/20210201/queues/{queueId}/stats",
+                path: "/20210201/consumerGroups/{consumerGroupId}",
                 query: &[],
             },
         },
@@ -327,7 +405,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(8),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/20210201/workRequests/{workRequestId}",
+                path: "/20210201/queues/{queueId}/messages",
                 query: &[],
             },
         },
@@ -335,7 +413,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(9),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/20210201/queues",
+                path: "/20210201/queues/{queueId}",
                 query: &[],
             },
         },
@@ -343,7 +421,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(10),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/20210201/workRequests/{workRequestId}/errors",
+                path: "/20210201/queues/{queueId}/stats",
                 query: &[],
             },
         },
@@ -351,7 +429,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(11),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/20210201/workRequests/{workRequestId}/logs",
+                path: "/20210201/workRequests/{workRequestId}",
                 query: &[],
             },
         },
@@ -359,12 +437,52 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(12),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/20210201/workRequests",
+                path: "/20210201/queues/{queueId}/channels",
                 query: &[],
             },
         },
         Route {
             op: OpId(13),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20210201/consumerGroups",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(14),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20210201/queues",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(15),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20210201/workRequests/{workRequestId}/errors",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(16),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20210201/workRequests/{workRequestId}/logs",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(17),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20210201/workRequests",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(18),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/20210201/queues/{queueId}/actions/purge",
@@ -372,7 +490,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(14),
+            op: OpId(19),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/20210201/queues/{queueId}/messages",
@@ -380,7 +498,15 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(15),
+            op: OpId(20),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/20210201/consumerGroups/{consumerGroupId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(21),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/20210201/queues/{queueId}/messages/{messageReceipt}",
@@ -388,7 +514,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(16),
+            op: OpId(22),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/20210201/queues/{queueId}/messages/actions/updateMessages",
@@ -396,7 +522,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(17),
+            op: OpId(23),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/20210201/queues/{queueId}",

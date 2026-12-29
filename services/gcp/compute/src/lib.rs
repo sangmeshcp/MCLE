@@ -3,6 +3,7 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+use mcle_cloud_gcp::iam;
 use mcle_cloud_gcp::{digits, ts};
 use mcle_engine_crud::CrudEngine;
 use mcle_sdk::crud::{CrudRecord, CrudTarget};
@@ -13,6 +14,8 @@ use mcle_sdk::{
 };
 use serde_json::{json, Map, Value};
 use std::sync::Arc;
+
+mod more;
 
 const BASE: &str = "https://www.googleapis.com/compute/v1/";
 const OPERATION: &str = "compute_operation";
@@ -104,6 +107,13 @@ const COLLS: &[Coll] = &[
         segment: "instanceTemplates",
         kind: "instanceTemplate",
     },
+    Coll {
+        api: "regionInstanceGroupManagers",
+        scope: Scope::Region,
+        param: "instanceGroupManager",
+        segment: "instanceGroupManagers",
+        kind: "instanceGroupManager",
+    },
 ];
 
 /// Fields the service owns; inserts and updates never take them from the client.
@@ -167,6 +177,14 @@ fn full_url(project: &str, scope: &str, segment: &str, value: &str) -> String {
 
 fn set(body: &mut Map<String, Value>, k: &str, v: Value) {
     body.entry(k).or_insert(v);
+}
+
+/// A record without the fields MCLE keeps for itself.
+fn public(mut body: Value) -> Value {
+    if let Some(o) = body.as_object_mut() {
+        o.retain(|k, _| !k.starts_with('_'));
+    }
+    body
 }
 
 fn last(url: &str) -> &str {
@@ -689,6 +707,10 @@ impl Compute {
             body.remove(k);
         }
         self.defaults(ctx, coll, project, loc, &mut body)?;
+        if more::COLLS.iter().any(|c| c.api == coll.api) {
+            self.more_defaults(ctx, coll, project, loc, &mut body)?;
+            self.resolve_references(ctx, project, loc, &mut body)?;
+        }
         let id = digits(&self.host, 19);
         body.insert("kind".into(), json!(format!("compute#{}", coll.kind)));
         body.insert("id".into(), json!(id));
@@ -713,7 +735,10 @@ impl Compute {
                 json!(format!("{BASE}projects/{project}/zones/{z}")),
             );
         }
-        if coll.kind != "instance" && coll.kind != "disk" && coll.kind != "address" {
+        if !matches!(
+            coll.kind,
+            "instance" | "disk" | "address" | "snapshot" | "image" | "autoscaler"
+        ) {
             body.entry("status").or_insert(Value::Null);
             if body.get("status") == Some(&Value::Null) {
                 body.remove("status");
@@ -846,6 +871,22 @@ impl Compute {
         let sb = &ctx.sandbox;
         let project = input.param("project").unwrap_or_default().to_string();
         let loc = location(input, coll.scope);
+        if method == "aggregatedList" {
+            return self.aggregated(ctx, coll, &project, input);
+        }
+        if method.ends_with("IamPolicy") || method == "testIamPermissions" {
+            let name = input.param("resource").unwrap_or_default();
+            let key = format!("projects/{project}/{loc}/{}/{name}", coll.segment);
+            let key = self.get(ctx, coll, &key)?.id;
+            let op = format!("{}.{method}", coll.api);
+            return match iam::serve_policy_op(&self.host, ctx, &op, &key, input) {
+                Some(out) => match out?.body {
+                    mcle_sdk::io::Body::Json(v) => Ok(v),
+                    _ => Ok(json!({})),
+                },
+                None => Err(CloudError::not_implemented("compute", &op)),
+            };
+        }
         if method == "insert" {
             let body = input.body.as_object().cloned().unwrap_or_default();
             let created = self.insert(ctx, coll, &project, &loc, body)?;
@@ -870,23 +911,29 @@ impl Compute {
                 .list(sb, coll.kind, &prefix)
                 .into_iter()
                 .filter(|r| r.parent == prefix)
-                .map(|r| r.body)
+                .map(|r| public(r.body))
                 .collect();
             return Ok(
                 json!({"kind": format!("compute#{}List", coll.kind), "id": prefix, "items": items, "selfLink": format!("{BASE}{}", prefix.trim_end_matches('/'))}),
             );
         }
+        // `autoscalers.patch` and `update` name the resource in the query or the body.
         let name = input
             .param(coll.param)
             .or_else(|| input.param("resource"))
+            .or_else(|| input.query(coll.param))
+            .or_else(|| input.body["name"].as_str())
             .unwrap_or_default();
         let key = format!("projects/{project}/{loc}/{}/{name}", coll.segment);
+        if let Some(out) = self.more_methods(ctx, coll, method, input, &key) {
+            return out;
+        }
         let rec = self.get(ctx, coll, &key)?;
         let key = rec.id.clone();
         let id = rec.body["id"].as_str().unwrap_or_default().to_string();
         let body = &input.body;
         let op_kind = match method {
-            "get" => return Ok(rec.body),
+            "get" => return Ok(public(rec.body)),
             "getRouterStatus" => {
                 return Ok(
                     json!({"kind": "compute#routerStatusResponse", "result": {"network": rec.body["network"], "natStatus": rec.body["nats"].as_array().into_iter().flatten().map(|n| json!({"name": n["name"]})).collect::<Vec<_>>()}}),
@@ -948,11 +995,28 @@ impl Compute {
                 if coll.kind == "subnetwork" {
                     self.link_subnetwork(ctx, &rec.body, false)?;
                 }
+                if more::COLLS.iter().any(|c| c.api == coll.api) || coll.kind == "instanceGroup" {
+                    let link = rec.body["selfLink"].as_str().unwrap_or_default();
+                    if let Some(user) = self.user_of(ctx, &project, link) {
+                        return Err(error(
+                            ErrorKind::InvalidArgument,
+                            "resourceInUseByAnotherResource",
+                            format!(
+                                "The {} resource '{key}' is already being used by '{user}'",
+                                coll.kind
+                            ),
+                        ));
+                    }
+                }
                 self.engine.delete(sb, coll.kind, &key);
                 "delete"
             }
             "patch" | "update" => {
                 let replace = method == "update";
+                let mut change = body.as_object().cloned().unwrap_or_default();
+                if more::COLLS.iter().any(|c| c.api == coll.api) {
+                    self.resolve_references(ctx, &project, &loc, &mut change)?;
+                }
                 self.mutate(ctx, rec, |b| {
                     let Some(o) = b.as_object_mut() else {
                         return;
@@ -962,8 +1026,8 @@ impl Compute {
                             OWNED.contains(&k.as_str()) || k == "name" || k == "selfLinkWithId"
                         });
                     }
-                    if let Some(src) = body.as_object() {
-                        for (k, v) in src {
+                    {
+                        for (k, v) in &change {
                             if OWNED.contains(&k.as_str()) || k == "name" || k == "selfLinkWithId" {
                                 continue;
                             }
@@ -1113,6 +1177,22 @@ impl Compute {
                 })?;
                 method
             }
+            "resize" if coll.kind == "instanceGroupManager" => {
+                let size = input
+                    .query("size")
+                    .and_then(|s| s.parse::<u64>().ok())
+                    .ok_or_else(|| invalid_field("size", "A target size is required."))?;
+                self.mutate(ctx, rec, |b| b["targetSize"] = json!(size))?;
+                "resize"
+            }
+            "createSnapshot" => {
+                let mut snapshot = body.as_object().cloned().unwrap_or_default();
+                snapshot.insert("sourceDisk".into(), rec.body["selfLink"].clone());
+                let coll = more::COLLS.iter().find(|c| c.api == "snapshots");
+                let coll = coll.ok_or_else(|| CloudError::internal("snapshots"))?;
+                self.insert(ctx, coll, &project, "global", snapshot)?;
+                "createSnapshot"
+            }
             "resize" => {
                 let size = body["sizeGb"]
                     .as_str()
@@ -1162,7 +1242,23 @@ impl Compute {
 
     fn handle(&self, ctx: &RequestContext, op: &str, input: &OpInput) -> Result<Value, CloudError> {
         let (api, method) = op.split_once('.').unwrap_or((op, ""));
-        if let Some(coll) = COLLS.iter().find(|c| c.api == api) {
+        // Public images are not records: a read of one MCLE does not hold is synthesized.
+        let public_image = api == "images"
+            && matches!(method, "get" | "getFromFamily")
+            && self
+                .engine
+                .get(
+                    &ctx.sandbox,
+                    "image",
+                    &format!(
+                        "projects/{}/global/images/{}",
+                        input.param("project").unwrap_or_default(),
+                        input.param("image").unwrap_or_default()
+                    ),
+                )
+                .is_none();
+        let mut colls = COLLS.iter().chain(more::COLLS);
+        if let Some(coll) = colls.find(|c| c.api == api && !public_image) {
             return self.collection(ctx, coll, method, input);
         }
         let project = input.param("project").unwrap_or_default();
@@ -1187,6 +1283,19 @@ impl Compute {
                     .body
             }
             "images" => {
+                let held = self
+                    .engine
+                    .list(
+                        &ctx.sandbox,
+                        "image",
+                        &format!("projects/{project}/global/images/"),
+                    )
+                    .into_iter()
+                    .filter(|r| method == "getFromFamily" && r.body["family"] == p("family"))
+                    .max_by_key(|r| r.created);
+                if let Some(newest) = held {
+                    return Ok(newest.body);
+                }
                 let (name, family) = if method == "getFromFamily" {
                     let f = p("family");
                     (format!("{f}-v20260101"), f.to_string())
@@ -1309,8 +1418,14 @@ impl ServiceFacade for Compute {
         &self,
         ctx: &RequestContext,
         op: OpId,
-        input: OpInput,
+        mut input: OpInput,
     ) -> Result<OpOutput, CloudError> {
+        // A project addressed by its number is the same project.
+        for (name, value) in &mut input.path_params {
+            if name == "project" {
+                *value = iam::project_id(&self.host, &ctx.sandbox, value);
+            }
+        }
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;

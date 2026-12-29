@@ -18,6 +18,7 @@ const SECTIONS: &[&str] = &[
     "Mappings",
     "Conditions",
     "Rules",
+    "Transform",
     "Resources",
     "Outputs",
 ];
@@ -67,13 +68,14 @@ pub fn parse(body: &str) -> Result<Map<String, Value>, StackError> {
     if nests_deeper(&v, MAX_VALUE_DEPTH) {
         return Err(format("the template is nested too deeply"));
     }
-    let Value::Object(o) = v else {
+    let Value::Object(mut o) = v else {
         return Err(format("the template must be an object"));
     };
-    if o.contains_key("Transform") {
-        return Err(format("MCLE does not support template transforms"));
-    }
-    if let Some(k) = o.keys().find(|k| !SECTIONS.contains(&k.as_str())) {
+    let serverless = crate::sam::declared(&o)?;
+    if let Some(k) = o
+        .keys()
+        .find(|k| !SECTIONS.contains(&k.as_str()) && !(serverless && *k == "Globals"))
+    {
         return Err(format(format_args!(
             "Invalid template property or properties [{k}]"
         )));
@@ -83,6 +85,9 @@ pub fn parse(body: &str) -> Result<Map<String, Value>, StackError> {
         .is_none_or(Map::is_empty)
     {
         return Err(format("At least one Resources member must be defined."));
+    }
+    if serverless {
+        crate::sam::transform(&mut o)?;
     }
     Ok(o)
 }

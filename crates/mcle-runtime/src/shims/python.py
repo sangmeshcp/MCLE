@@ -89,6 +89,9 @@ class Headers(dict):
 
 
 class Args(dict):
+    def to_dict(self, flat=True):
+        return dict(self) if flat else {k: self.getlist(k) for k in self}
+
     def getlist(self, k):
         v = self.get(k)
         return [] if v is None else [v]

@@ -50,7 +50,7 @@ pub static OPS: [OpMeta; 14] = [
         name: "Service_GetStatistics",
         iam_action: IamAction("Microsoft.Storage/storageAccounts/tableServices/read"),
         resource: ResourceExtractor::Template("{host}"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,

@@ -78,8 +78,8 @@ pub trait Api: Send + Sync {
     async fn accept_vpc_peering_connection(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<AcceptVpcPeeringConnectionRequest>,
+    ) -> Result<AcceptVpcPeeringConnectionResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn advertise_byoip_cidr(
@@ -169,7 +169,7 @@ pub trait Api: Send + Sync {
     async fn associate_dhcp_options(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<AssociateDhcpOptionsRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -316,8 +316,8 @@ pub trait Api: Send + Sync {
     async fn attach_network_interface(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<AttachNetworkInterfaceRequest>,
+    ) -> Result<AttachNetworkInterfaceResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn attach_verified_access_trust_provider(
@@ -470,8 +470,8 @@ pub trait Api: Send + Sync {
     async fn copy_image(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CopyImageRequest>,
+    ) -> Result<CopyImageResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn copy_snapshot(
@@ -603,15 +603,15 @@ pub trait Api: Send + Sync {
     async fn create_dhcp_options(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateDhcpOptionsRequest>,
+    ) -> Result<CreateDhcpOptionsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_egress_only_internet_gateway(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateEgressOnlyInternetGatewayRequest>,
+    ) -> Result<CreateEgressOnlyInternetGatewayResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_fleet(
@@ -624,8 +624,8 @@ pub trait Api: Send + Sync {
     async fn create_flow_logs(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateFlowLogsRequest>,
+    ) -> Result<CreateFlowLogsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_fpga_image(
@@ -638,8 +638,8 @@ pub trait Api: Send + Sync {
     async fn create_image(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateImageRequest>,
+    ) -> Result<CreateImageResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_image_usage_report(
@@ -757,8 +757,8 @@ pub trait Api: Send + Sync {
     async fn create_key_pair(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateKeyPairRequest>,
+    ) -> Result<KeyPair, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_launch_template(
@@ -827,8 +827,8 @@ pub trait Api: Send + Sync {
     async fn create_managed_prefix_list(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateManagedPrefixListRequest>,
+    ) -> Result<CreateManagedPrefixListResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_metric_category(
@@ -855,7 +855,7 @@ pub trait Api: Send + Sync {
     async fn create_network_acl_entry(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<CreateNetworkAclEntryRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -876,8 +876,8 @@ pub trait Api: Send + Sync {
     async fn create_network_interface(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateNetworkInterfaceRequest>,
+    ) -> Result<CreateNetworkInterfaceResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_network_interface_permission(
@@ -1009,8 +1009,8 @@ pub trait Api: Send + Sync {
     async fn create_snapshot(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateSnapshotRequest>,
+    ) -> Result<Snapshot, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_snapshots(
@@ -1310,8 +1310,8 @@ pub trait Api: Send + Sync {
     async fn create_vpc_peering_connection(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateVpcPeeringConnectionRequest>,
+    ) -> Result<CreateVpcPeeringConnectionResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_vpn_concentrator(
@@ -1408,15 +1408,15 @@ pub trait Api: Send + Sync {
     async fn delete_dhcp_options(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteDhcpOptionsRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_egress_only_internet_gateway(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteEgressOnlyInternetGatewayRequest>,
+    ) -> Result<DeleteEgressOnlyInternetGatewayResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_fleets(
@@ -1429,8 +1429,8 @@ pub trait Api: Send + Sync {
     async fn delete_flow_logs(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteFlowLogsRequest>,
+    ) -> Result<DeleteFlowLogsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_fpga_image(
@@ -1604,8 +1604,8 @@ pub trait Api: Send + Sync {
     async fn delete_managed_prefix_list(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteManagedPrefixListRequest>,
+    ) -> Result<DeleteManagedPrefixListResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_metric_category(
@@ -1632,7 +1632,7 @@ pub trait Api: Send + Sync {
     async fn delete_network_acl_entry(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteNetworkAclEntryRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -1667,7 +1667,7 @@ pub trait Api: Send + Sync {
     async fn delete_network_interface(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteNetworkInterfaceRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -1786,7 +1786,7 @@ pub trait Api: Send + Sync {
     async fn delete_snapshot(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteSnapshotRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -2080,8 +2080,8 @@ pub trait Api: Send + Sync {
     async fn delete_vpc_peering_connection(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteVpcPeeringConnectionRequest>,
+    ) -> Result<DeleteVpcPeeringConnectionResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_vpn_concentrator(
@@ -2143,8 +2143,8 @@ pub trait Api: Send + Sync {
     async fn deregister_image(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeregisterImageRequest>,
+    ) -> Result<DeregisterImageResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn deregister_instance_event_notification_attributes(
@@ -2171,8 +2171,8 @@ pub trait Api: Send + Sync {
     async fn describe_account_attributes(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeAccountAttributesRequest>,
+    ) -> Result<DescribeAccountAttributesResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_account_vpc_encryption_control(
@@ -2423,15 +2423,15 @@ pub trait Api: Send + Sync {
     async fn describe_dhcp_options(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeDhcpOptionsRequest>,
+    ) -> Result<DescribeDhcpOptionsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_egress_only_internet_gateways(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeEgressOnlyInternetGatewaysRequest>,
+    ) -> Result<DescribeEgressOnlyInternetGatewaysResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_elastic_gpus(
@@ -2493,8 +2493,8 @@ pub trait Api: Send + Sync {
     async fn describe_flow_logs(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeFlowLogsRequest>,
+    ) -> Result<DescribeFlowLogsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_fpga_image_attribute(
@@ -2556,8 +2556,8 @@ pub trait Api: Send + Sync {
     async fn describe_image_attribute(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeImageAttributeRequest>,
+    ) -> Result<ImageAttribute, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_image_references(
@@ -2584,8 +2584,8 @@ pub trait Api: Send + Sync {
     async fn describe_images(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeImagesRequest>,
+    ) -> Result<DescribeImagesResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_import_image_tasks(
@@ -2661,8 +2661,8 @@ pub trait Api: Send + Sync {
     async fn describe_instance_status(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeInstanceStatusRequest>,
+    ) -> Result<DescribeInstanceStatusResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_instance_topology(
@@ -2675,8 +2675,8 @@ pub trait Api: Send + Sync {
     async fn describe_instance_type_offerings(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeInstanceTypeOfferingsRequest>,
+    ) -> Result<DescribeInstanceTypeOfferingsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_instance_types(
@@ -2878,8 +2878,8 @@ pub trait Api: Send + Sync {
     async fn describe_managed_prefix_lists(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeManagedPrefixListsRequest>,
+    ) -> Result<DescribeManagedPrefixListsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_metric_categories(
@@ -2941,8 +2941,8 @@ pub trait Api: Send + Sync {
     async fn describe_network_interface_attribute(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeNetworkInterfaceAttributeRequest>,
+    ) -> Result<DescribeNetworkInterfaceAttributeResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_network_interface_permissions(
@@ -3011,8 +3011,8 @@ pub trait Api: Send + Sync {
     async fn describe_regions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeRegionsRequest>,
+    ) -> Result<DescribeRegionsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_replace_root_volume_tasks(
@@ -3186,8 +3186,8 @@ pub trait Api: Send + Sync {
     async fn describe_snapshots(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeSnapshotsRequest>,
+    ) -> Result<DescribeSnapshotsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_spot_datafeed_subscription(
@@ -3592,8 +3592,8 @@ pub trait Api: Send + Sync {
     async fn describe_vpc_peering_connections(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeVpcPeeringConnectionsRequest>,
+    ) -> Result<DescribeVpcPeeringConnectionsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_vpcs(
@@ -3648,7 +3648,7 @@ pub trait Api: Send + Sync {
     async fn detach_network_interface(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DetachNetworkInterfaceRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -3760,8 +3760,8 @@ pub trait Api: Send + Sync {
     async fn disable_image_deprecation(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DisableImageDeprecationRequest>,
+    ) -> Result<DisableImageDeprecationResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn disable_image_deregistration_protection(
@@ -4075,8 +4075,8 @@ pub trait Api: Send + Sync {
     async fn enable_image_deprecation(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<EnableImageDeprecationRequest>,
+    ) -> Result<EnableImageDeprecationResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn enable_image_deregistration_protection(
@@ -4586,8 +4586,8 @@ pub trait Api: Send + Sync {
     async fn get_managed_prefix_list_entries(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetManagedPrefixListEntriesRequest>,
+    ) -> Result<GetManagedPrefixListEntriesResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_managed_resource_visibility(
@@ -4978,14 +4978,14 @@ pub trait Api: Send + Sync {
     async fn modify_image_attribute(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<ModifyImageAttributeRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn modify_instance_attribute(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<ModifyInstanceAttributeRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -5153,8 +5153,8 @@ pub trait Api: Send + Sync {
     async fn modify_managed_prefix_list(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ModifyManagedPrefixListRequest>,
+    ) -> Result<ModifyManagedPrefixListResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn modify_managed_resource_visibility(
@@ -5174,7 +5174,7 @@ pub trait Api: Send + Sync {
     async fn modify_network_interface_attribute(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<ModifyNetworkInterfaceAttributeRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -5468,8 +5468,8 @@ pub trait Api: Send + Sync {
     async fn modify_vpc_peering_connection_options(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ModifyVpcPeeringConnectionOptionsRequest>,
+    ) -> Result<ModifyVpcPeeringConnectionOptionsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn modify_vpc_tenancy(
@@ -5601,15 +5601,15 @@ pub trait Api: Send + Sync {
     async fn reboot_instances(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<RebootInstancesRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn register_image(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RegisterImageRequest>,
+    ) -> Result<RegisterImageResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn register_instance_event_notification_attributes(
@@ -5685,8 +5685,8 @@ pub trait Api: Send + Sync {
     async fn reject_vpc_peering_connection(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RejectVpcPeeringConnectionRequest>,
+    ) -> Result<RejectVpcPeeringConnectionResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn release_address(
@@ -5734,14 +5734,14 @@ pub trait Api: Send + Sync {
     async fn replace_network_acl_association(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ReplaceNetworkAclAssociationRequest>,
+    ) -> Result<ReplaceNetworkAclAssociationResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn replace_network_acl_entry(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<ReplaceNetworkAclEntryRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -5965,8 +5965,8 @@ pub trait Api: Send + Sync {
     async fn start_instances(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<StartInstancesRequest>,
+    ) -> Result<StartInstancesResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn start_network_insights_access_scope_analysis(
@@ -5993,8 +5993,8 @@ pub trait Api: Send + Sync {
     async fn stop_instances(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<StopInstancesRequest>,
+    ) -> Result<StopInstancesResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn terminate_client_vpn_connections(
@@ -6192,7 +6192,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ACCEPT_VPC_PEERING_CONNECTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AcceptVpcPeeringConnectionRequest = decode(&input.body)?;
             encode(
                 api.accept_vpc_peering_connection(ctx, Request { body, raw: input })
                     .await?,
@@ -6286,7 +6286,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ASSOCIATE_DHCP_OPTIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AssociateDhcpOptionsRequest = decode(&input.body)?;
             encode(
                 api.associate_dhcp_options(ctx, Request { body, raw: input })
                     .await?,
@@ -6436,7 +6436,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ATTACH_NETWORK_INTERFACE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AttachNetworkInterfaceRequest = decode(&input.body)?;
             encode(
                 api.attach_network_interface(ctx, Request { body, raw: input })
                     .await?,
@@ -6590,7 +6590,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::COPY_IMAGE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CopyImageRequest = decode(&input.body)?;
             encode(api.copy_image(ctx, Request { body, raw: input }).await?)
         }
         super::op::COPY_SNAPSHOT => {
@@ -6720,14 +6720,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_DHCP_OPTIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateDhcpOptionsRequest = decode(&input.body)?;
             encode(
                 api.create_dhcp_options(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::CREATE_EGRESS_ONLY_INTERNET_GATEWAY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateEgressOnlyInternetGatewayRequest = decode(&input.body)?;
             encode(
                 api.create_egress_only_internet_gateway(ctx, Request { body, raw: input })
                     .await?,
@@ -6738,7 +6738,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.create_fleet(ctx, Request { body, raw: input }).await?)
         }
         super::op::CREATE_FLOW_LOGS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateFlowLogsRequest = decode(&input.body)?;
             encode(
                 api.create_flow_logs(ctx, Request { body, raw: input })
                     .await?,
@@ -6752,7 +6752,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_IMAGE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateImageRequest = decode(&input.body)?;
             encode(api.create_image(ctx, Request { body, raw: input }).await?)
         }
         super::op::CREATE_IMAGE_USAGE_REPORT => {
@@ -6871,7 +6871,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_KEY_PAIR => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateKeyPairRequest = decode(&input.body)?;
             encode(
                 api.create_key_pair(ctx, Request { body, raw: input })
                     .await?,
@@ -6950,7 +6950,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_MANAGED_PREFIX_LIST => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateManagedPrefixListRequest = decode(&input.body)?;
             encode(
                 api.create_managed_prefix_list(ctx, Request { body, raw: input })
                     .await?,
@@ -6978,7 +6978,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_NETWORK_ACL_ENTRY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateNetworkAclEntryRequest = decode(&input.body)?;
             encode(
                 api.create_network_acl_entry(ctx, Request { body, raw: input })
                     .await?,
@@ -6999,7 +6999,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_NETWORK_INTERFACE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateNetworkInterfaceRequest = decode(&input.body)?;
             encode(
                 api.create_network_interface(ctx, Request { body, raw: input })
                     .await?,
@@ -7132,7 +7132,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_SNAPSHOT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateSnapshotRequest = decode(&input.body)?;
             encode(
                 api.create_snapshot(ctx, Request { body, raw: input })
                     .await?,
@@ -7439,7 +7439,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_VPC_PEERING_CONNECTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateVpcPeeringConnectionRequest = decode(&input.body)?;
             encode(
                 api.create_vpc_peering_connection(ctx, Request { body, raw: input })
                     .await?,
@@ -7540,14 +7540,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_DHCP_OPTIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteDhcpOptionsRequest = decode(&input.body)?;
             encode(
                 api.delete_dhcp_options(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_EGRESS_ONLY_INTERNET_GATEWAY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteEgressOnlyInternetGatewayRequest = decode(&input.body)?;
             encode(
                 api.delete_egress_only_internet_gateway(ctx, Request { body, raw: input })
                     .await?,
@@ -7558,7 +7558,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.delete_fleets(ctx, Request { body, raw: input }).await?)
         }
         super::op::DELETE_FLOW_LOGS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteFlowLogsRequest = decode(&input.body)?;
             encode(
                 api.delete_flow_logs(ctx, Request { body, raw: input })
                     .await?,
@@ -7739,7 +7739,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_MANAGED_PREFIX_LIST => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteManagedPrefixListRequest = decode(&input.body)?;
             encode(
                 api.delete_managed_prefix_list(ctx, Request { body, raw: input })
                     .await?,
@@ -7767,7 +7767,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_NETWORK_ACL_ENTRY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteNetworkAclEntryRequest = decode(&input.body)?;
             encode(
                 api.delete_network_acl_entry(ctx, Request { body, raw: input })
                     .await?,
@@ -7805,7 +7805,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_NETWORK_INTERFACE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteNetworkInterfaceRequest = decode(&input.body)?;
             encode(
                 api.delete_network_interface(ctx, Request { body, raw: input })
                     .await?,
@@ -7924,7 +7924,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_SNAPSHOT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteSnapshotRequest = decode(&input.body)?;
             encode(
                 api.delete_snapshot(ctx, Request { body, raw: input })
                     .await?,
@@ -8224,7 +8224,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_VPC_PEERING_CONNECTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteVpcPeeringConnectionRequest = decode(&input.body)?;
             encode(
                 api.delete_vpc_peering_connection(ctx, Request { body, raw: input })
                     .await?,
@@ -8287,7 +8287,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DEREGISTER_IMAGE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeregisterImageRequest = decode(&input.body)?;
             encode(
                 api.deregister_image(ctx, Request { body, raw: input })
                     .await?,
@@ -8324,7 +8324,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_ACCOUNT_ATTRIBUTES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeAccountAttributesRequest = decode(&input.body)?;
             encode(
                 api.describe_account_attributes(ctx, Request { body, raw: input })
                     .await?,
@@ -8591,14 +8591,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_DHCP_OPTIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeDhcpOptionsRequest = decode(&input.body)?;
             encode(
                 api.describe_dhcp_options(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_EGRESS_ONLY_INTERNET_GATEWAYS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeEgressOnlyInternetGatewaysRequest = decode(&input.body)?;
             encode(
                 api.describe_egress_only_internet_gateways(ctx, Request { body, raw: input })
                     .await?,
@@ -8661,7 +8661,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_FLOW_LOGS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeFlowLogsRequest = decode(&input.body)?;
             encode(
                 api.describe_flow_logs(ctx, Request { body, raw: input })
                     .await?,
@@ -8724,7 +8724,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_IMAGE_ATTRIBUTE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeImageAttributeRequest = decode(&input.body)?;
             encode(
                 api.describe_image_attribute(ctx, Request { body, raw: input })
                     .await?,
@@ -8752,7 +8752,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_IMAGES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeImagesRequest = decode(&input.body)?;
             encode(
                 api.describe_images(ctx, Request { body, raw: input })
                     .await?,
@@ -8832,7 +8832,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_INSTANCE_STATUS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeInstanceStatusRequest = decode(&input.body)?;
             encode(
                 api.describe_instance_status(ctx, Request { body, raw: input })
                     .await?,
@@ -8846,7 +8846,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_INSTANCE_TYPE_OFFERINGS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeInstanceTypeOfferingsRequest = decode(&input.body)?;
             encode(
                 api.describe_instance_type_offerings(ctx, Request { body, raw: input })
                     .await?,
@@ -9064,7 +9064,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_MANAGED_PREFIX_LISTS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeManagedPrefixListsRequest = decode(&input.body)?;
             encode(
                 api.describe_managed_prefix_lists(ctx, Request { body, raw: input })
                     .await?,
@@ -9130,7 +9130,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_NETWORK_INTERFACE_ATTRIBUTE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeNetworkInterfaceAttributeRequest = decode(&input.body)?;
             encode(
                 api.describe_network_interface_attribute(ctx, Request { body, raw: input })
                     .await?,
@@ -9206,7 +9206,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_REGIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeRegionsRequest = decode(&input.body)?;
             encode(
                 api.describe_regions(ctx, Request { body, raw: input })
                     .await?,
@@ -9381,7 +9381,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_SNAPSHOTS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeSnapshotsRequest = decode(&input.body)?;
             encode(
                 api.describe_snapshots(ctx, Request { body, raw: input })
                     .await?,
@@ -9814,7 +9814,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_VPC_PEERING_CONNECTIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeVpcPeeringConnectionsRequest = decode(&input.body)?;
             encode(
                 api.describe_vpc_peering_connections(ctx, Request { body, raw: input })
                     .await?,
@@ -9867,7 +9867,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DETACH_NETWORK_INTERFACE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DetachNetworkInterfaceRequest = decode(&input.body)?;
             encode(
                 api.detach_network_interface(ctx, Request { body, raw: input })
                     .await?,
@@ -9976,7 +9976,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DISABLE_IMAGE_DEPRECATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DisableImageDeprecationRequest = decode(&input.body)?;
             encode(
                 api.disable_image_deprecation(ctx, Request { body, raw: input })
                     .await?,
@@ -10303,7 +10303,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ENABLE_IMAGE_DEPRECATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: EnableImageDeprecationRequest = decode(&input.body)?;
             encode(
                 api.enable_image_deprecation(ctx, Request { body, raw: input })
                     .await?,
@@ -10829,7 +10829,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_MANAGED_PREFIX_LIST_ENTRIES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetManagedPrefixListEntriesRequest = decode(&input.body)?;
             encode(
                 api.get_managed_prefix_list_entries(ctx, Request { body, raw: input })
                     .await?,
@@ -11233,14 +11233,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::MODIFY_IMAGE_ATTRIBUTE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ModifyImageAttributeRequest = decode(&input.body)?;
             encode(
                 api.modify_image_attribute(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::MODIFY_INSTANCE_ATTRIBUTE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ModifyInstanceAttributeRequest = decode(&input.body)?;
             encode(
                 api.modify_instance_attribute(ctx, Request { body, raw: input })
                     .await?,
@@ -11408,7 +11408,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::MODIFY_MANAGED_PREFIX_LIST => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ModifyManagedPrefixListRequest = decode(&input.body)?;
             encode(
                 api.modify_managed_prefix_list(ctx, Request { body, raw: input })
                     .await?,
@@ -11429,7 +11429,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::MODIFY_NETWORK_INTERFACE_ATTRIBUTE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ModifyNetworkInterfaceAttributeRequest = decode(&input.body)?;
             encode(
                 api.modify_network_interface_attribute(ctx, Request { body, raw: input })
                     .await?,
@@ -11738,7 +11738,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::MODIFY_VPC_PEERING_CONNECTION_OPTIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ModifyVpcPeeringConnectionOptionsRequest = decode(&input.body)?;
             encode(
                 api.modify_vpc_peering_connection_options(ctx, Request { body, raw: input })
                     .await?,
@@ -11871,14 +11871,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::REBOOT_INSTANCES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RebootInstancesRequest = decode(&input.body)?;
             encode(
                 api.reboot_instances(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::REGISTER_IMAGE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RegisterImageRequest = decode(&input.body)?;
             encode(
                 api.register_image(ctx, Request { body, raw: input })
                     .await?,
@@ -11973,7 +11973,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::REJECT_VPC_PEERING_CONNECTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RejectVpcPeeringConnectionRequest = decode(&input.body)?;
             encode(
                 api.reject_vpc_peering_connection(ctx, Request { body, raw: input })
                     .await?,
@@ -12022,14 +12022,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::REPLACE_NETWORK_ACL_ASSOCIATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ReplaceNetworkAclAssociationRequest = decode(&input.body)?;
             encode(
                 api.replace_network_acl_association(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::REPLACE_NETWORK_ACL_ENTRY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ReplaceNetworkAclEntryRequest = decode(&input.body)?;
             encode(
                 api.replace_network_acl_entry(ctx, Request { body, raw: input })
                     .await?,
@@ -12247,7 +12247,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::START_INSTANCES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: StartInstancesRequest = decode(&input.body)?;
             encode(
                 api.start_instances(ctx, Request { body, raw: input })
                     .await?,
@@ -12278,7 +12278,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::STOP_INSTANCES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: StopInstancesRequest = decode(&input.body)?;
             encode(
                 api.stop_instances(ctx, Request { body, raw: input })
                     .await?,

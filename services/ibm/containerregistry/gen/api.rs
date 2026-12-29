@@ -54,6 +54,34 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn get_plans(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_quota(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_retention_policy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_settings(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn inspect_image(
         &self,
         ctx: &RequestContext,
@@ -89,7 +117,42 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn list_retention_policies(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn set_retention_policy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn tag_image(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_plans(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_quota(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_settings(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -159,6 +222,25 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::GET_PLANS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.get_plans(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::GET_QUOTA => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.get_quota(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::GET_RETENTION_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_retention_policy(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_SETTINGS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.get_settings(ctx, Request { body, raw: input }).await?)
+        }
         super::op::INSPECT_IMAGE => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.inspect_image(ctx, Request { body, raw: input }).await?)
@@ -188,9 +270,38 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::LIST_RETENTION_POLICIES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_retention_policies(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::SET_RETENTION_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.set_retention_policy(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::TAG_IMAGE => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.tag_image(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::UPDATE_PLANS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.update_plans(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::UPDATE_QUOTA => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.update_quota(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::UPDATE_SETTINGS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_settings(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         _ => Err(CloudError::internal("unknown op id")),
     }

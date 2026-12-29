@@ -3,7 +3,9 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod extras;
 mod functions;
+mod stores;
 mod workloads;
 
 use mcle_cloud_ibm::access::not_found;
@@ -192,6 +194,12 @@ impl CodeEngine {
 
     fn delete_project(&self, r: &Req, id: &str) -> Result<OpOutput, CloudError> {
         self.project(r, id)?;
+        for k in [&stores::CONFIG_MAP, &stores::SECRET] {
+            for x in self.records.children(r.ctx, k, "project_id", id) {
+                let name = x["name"].as_str().unwrap_or_default();
+                self.records.delete(r.ctx, k, &format!("{id}/{name}"))?;
+            }
+        }
         for w in [&APPS, &JOBS, &FUNCS] {
             for x in self.records.children(r.ctx, w.kind, "project_id", id) {
                 self.records.delete(
@@ -199,6 +207,17 @@ impl CodeEngine {
                     w.kind,
                     &format!("{id}/{}", x["name"].as_str().unwrap_or_default()),
                 )?;
+            }
+        }
+        for k in extras::kinds() {
+            for x in self.records.children(r.ctx, k, "project_id", id) {
+                let name = if std::ptr::eq(k, &extras::BINDING) {
+                    &x["id"]
+                } else {
+                    &x["name"]
+                };
+                let key = format!("{id}/{}", name.as_str().unwrap_or_default());
+                self.records.delete(r.ctx, k, &key)?;
             }
         }
         self.records.delete(r.ctx, &PROJECT, id)?;
@@ -411,7 +430,54 @@ impl CodeEngine {
             }
             "get_project" => Ok(OpOutput::json(self.project(r, &id)?)),
             "delete_project" => self.delete_project(r, &id),
+            "create_config_map" => self.stored(r, &stores::CONFIG_MAP, "create"),
+            "list_config_maps" => self.stored(r, &stores::CONFIG_MAP, "list"),
+            "get_config_map" => self.stored(r, &stores::CONFIG_MAP, "get"),
+            "replace_config_map" => self.stored(r, &stores::CONFIG_MAP, "replace"),
+            "delete_config_map" => self.stored(r, &stores::CONFIG_MAP, "delete"),
+            "create_secret" => self.stored(r, &stores::SECRET, "create"),
+            "list_secrets" => self.stored(r, &stores::SECRET, "list"),
+            "get_secret" => self.stored(r, &stores::SECRET, "get"),
+            "replace_secret" => self.stored(r, &stores::SECRET, "replace"),
+            "delete_secret" => self.stored(r, &stores::SECRET, "delete"),
             "list_function_runtimes" => Ok(functions::runtimes()),
+            "create_build" => self.extra(r, "builds", "create"),
+            "list_builds" => self.extra(r, "builds", "list"),
+            "get_build" => self.extra(r, "builds", "get"),
+            "update_build" => self.extra(r, "builds", "update"),
+            "delete_build" => self.extra(r, "builds", "delete"),
+            "create_build_run" => self.extra(r, "build_runs", "create"),
+            "list_build_runs" => self.extra(r, "build_runs", "list"),
+            "get_build_run" => self.extra(r, "build_runs", "get"),
+            "delete_build_run" => self.extra(r, "build_runs", "delete"),
+            "create_binding" => self.extra(r, "bindings", "create"),
+            "list_bindings" => self.extra(r, "bindings", "list"),
+            "get_binding" => self.extra(r, "bindings", "get"),
+            "delete_binding" => self.extra(r, "bindings", "delete"),
+            "create_domain_mapping" => self.extra(r, "domain_mappings", "create"),
+            "list_domain_mappings" => self.extra(r, "domain_mappings", "list"),
+            "get_domain_mapping" => self.extra(r, "domain_mappings", "get"),
+            "update_domain_mapping" => self.extra(r, "domain_mappings", "update"),
+            "delete_domain_mapping" => self.extra(r, "domain_mappings", "delete"),
+            "create_persistent_data_store" => self.extra(r, "persistent_data_stores", "create"),
+            "list_persistent_data_stores" => self.extra(r, "persistent_data_stores", "list"),
+            "get_persistent_data_store" => self.extra(r, "persistent_data_stores", "get"),
+            "delete_persistent_data_store" => self.extra(r, "persistent_data_stores", "delete"),
+            "create_allowed_outbound_destination" => {
+                self.extra(r, "allowed_outbound_destinations", "create")
+            }
+            "list_allowed_outbound_destinations" => {
+                self.extra(r, "allowed_outbound_destinations", "list")
+            }
+            "get_allowed_outbound_destination" => {
+                self.extra(r, "allowed_outbound_destinations", "get")
+            }
+            "update_allowed_outbound_destination" => {
+                self.extra(r, "allowed_outbound_destinations", "update")
+            }
+            "delete_allowed_outbound_destination" => {
+                self.extra(r, "allowed_outbound_destinations", "delete")
+            }
             _ => {
                 let (verb, noun) = op.split_once('_').unwrap_or((op, ""));
                 let w = if noun.starts_with("app") {

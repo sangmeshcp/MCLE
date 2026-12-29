@@ -4,7 +4,7 @@
 mod compile;
 mod dialect;
 pub mod expr;
-mod yaml;
+pub mod yaml;
 
 pub use compile::{compile, CONNECTORS, HTTP_CALLS};
 pub use dialect::{http_error, Dialect};

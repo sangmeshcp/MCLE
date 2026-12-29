@@ -22,8 +22,8 @@ pub trait Api: Send + Sync {
     async fn batch_get_secret_value(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<BatchGetSecretValueRequest>,
+    ) -> Result<BatchGetSecretValueResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn cancel_rotate_secret(
@@ -71,8 +71,8 @@ pub trait Api: Send + Sync {
     async fn get_random_password(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetRandomPasswordRequest>,
+    ) -> Result<GetRandomPasswordResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_resource_policy(
@@ -226,7 +226,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::BATCH_GET_SECRET_VALUE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: BatchGetSecretValueRequest = decode(&input.body)?;
             encode(
                 api.batch_get_secret_value(ctx, Request { body, raw: input })
                     .await?,
@@ -269,7 +269,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_RANDOM_PASSWORD => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetRandomPasswordRequest = decode(&input.body)?;
             encode(
                 api.get_random_password(ctx, Request { body, raw: input })
                     .await?,

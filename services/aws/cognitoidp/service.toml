@@ -9,7 +9,9 @@ facade = "custom"
 known_gaps = [
   "Tokens are signed with keys generated per run; they stop verifying after a restart",
   "Issuers are on MCLE's own base URL unless `MCLE_EXACT_ISSUERS=1`",
-  "MFA is TOTP only; SMS and email MFA, devices, passkeys, custom authentication and external identity providers are rejected",
+  "Passkeys and user import are not implemented; custom authentication supports CUSTOM_CHALLENGE only (no SRP inside it)",
+  "External identity providers are records: sign-in through SAML, OIDC or social providers does not happen",
+  "Devices are tracked, but device SRP sign-in is never asked for and a remembered device does not skip MFA",
   "Lambda triggers are invoked as the account, so the function's resource-based permission for `cognito-idp.amazonaws.com` is not checked",
   "There is no sign-in lockout or rate limit",
   "Messages are captured for `/_mcle/mailbox`; nothing is delivered",
@@ -411,6 +413,131 @@ level = "L2"
 iam_action = "none:access-token"
 
 [ops.SetUserMFAPreference]
+custom = true
+level = "L2"
+iam_action = "none:access-token"
+
+[ops.AddCustomAttributes]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.AdminGetDevice]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.AdminListDevices]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.AdminForgetDevice]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.AdminUpdateDeviceStatus]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.CreateIdentityProvider]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.UpdateIdentityProvider]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.DescribeIdentityProvider]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.DeleteIdentityProvider]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.ListIdentityProviders]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.GetIdentityProviderByIdentifier]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.AdminLinkProviderForUser]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.AdminDisableProviderForUser]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.SetUICustomization]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.GetUICustomization]
+custom = true
+level = "L2"
+resource = "template:arn:aws:cognito-idp:{region}:{account}:userpool/{UserPoolId}"
+
+[ops.TagResource]
+custom = true
+level = "L2"
+resource = "body:ResourceArn"
+
+[ops.UntagResource]
+custom = true
+level = "L2"
+resource = "body:ResourceArn"
+
+[ops.ListTagsForResource]
+custom = true
+level = "L2"
+resource = "body:ResourceArn"
+
+[ops.ConfirmDevice]
+custom = true
+level = "L2"
+iam_action = "none:access-token"
+
+[ops.GetDevice]
+custom = true
+level = "L2"
+iam_action = "none:access-token"
+
+[ops.ListDevices]
+custom = true
+level = "L2"
+iam_action = "none:access-token"
+
+[ops.ForgetDevice]
+custom = true
+level = "L2"
+iam_action = "none:access-token"
+
+[ops.UpdateDeviceStatus]
+custom = true
+level = "L2"
+iam_action = "none:access-token"
+
+[ops.GetUserAttributeVerificationCode]
+custom = true
+level = "L2"
+iam_action = "none:access-token"
+
+[ops.VerifyUserAttribute]
 custom = true
 level = "L2"
 iam_action = "none:access-token"

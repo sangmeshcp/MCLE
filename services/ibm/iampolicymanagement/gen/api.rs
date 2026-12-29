@@ -19,6 +19,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn create_role(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn create_v2_policy(
         &self,
         ctx: &RequestContext,
@@ -33,6 +40,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn delete_role(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn delete_v2_policy(
         &self,
         ctx: &RequestContext,
@@ -41,6 +55,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_policy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_role(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -82,6 +103,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn replace_role(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn replace_v2_policy(
         &self,
         ctx: &RequestContext,
@@ -117,6 +145,10 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.create_policy(ctx, Request { body, raw: input }).await?)
         }
+        super::op::CREATE_ROLE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.create_role(ctx, Request { body, raw: input }).await?)
+        }
         super::op::CREATE_V2_POLICY => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -128,6 +160,10 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.delete_policy(ctx, Request { body, raw: input }).await?)
         }
+        super::op::DELETE_ROLE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.delete_role(ctx, Request { body, raw: input }).await?)
+        }
         super::op::DELETE_V2_POLICY => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -138,6 +174,10 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::GET_POLICY => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.get_policy(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::GET_ROLE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.get_role(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_V2_POLICY => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -164,6 +204,10 @@ pub async fn dispatch<A: Api + ?Sized>(
                 api.replace_policy(ctx, Request { body, raw: input })
                     .await?,
             )
+        }
+        super::op::REPLACE_ROLE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.replace_role(ctx, Request { body, raw: input }).await?)
         }
         super::op::REPLACE_V2_POLICY => {
             let body: serde_json::Value = decode(&input.body)?;

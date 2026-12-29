@@ -56,6 +56,20 @@ pub struct Binding {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct BufferTaskRequest {
+    #[serde(rename = "body", skip_serializing_if = "Option::is_none")]
+    pub body: Option<Box<HttpBody>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BufferTaskResponse {
+    #[serde(rename = "task", skip_serializing_if = "Option::is_none")]
+    pub task: Option<Box<Task>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct CreateTaskRequest {
     #[serde(rename = "parent", skip_serializing_if = "Option::is_none")]
     pub parent: Option<String>,
@@ -113,6 +127,17 @@ pub struct Header {
 pub struct HeaderOverride {
     #[serde(rename = "header", skip_serializing_if = "Option::is_none")]
     pub header: Option<Box<Header>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct HttpBody {
+    #[serde(rename = "contentType", skip_serializing_if = "Option::is_none")]
+    pub content_type: Option<String>,
+    #[serde(rename = "data", skip_serializing_if = "Option::is_none")]
+    pub data: Option<String>,
+    #[serde(rename = "extensions", skip_serializing_if = "Option::is_none")]
+    pub extensions: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

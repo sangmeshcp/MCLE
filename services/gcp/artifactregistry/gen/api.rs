@@ -337,8 +337,8 @@ pub trait Api: Send + Sync {
     async fn projects_locations_repositories_packages_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<Package>,
+    ) -> Result<Package, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_repositories_packages_tags_create(
@@ -379,8 +379,8 @@ pub trait Api: Send + Sync {
     async fn projects_locations_repositories_packages_versions_batch_delete(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<BatchDeleteVersionsRequest>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_repositories_packages_versions_delete(
@@ -407,8 +407,8 @@ pub trait Api: Send + Sync {
     async fn projects_locations_repositories_packages_versions_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<Version>,
+    ) -> Result<Version, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_repositories_patch(
@@ -456,36 +456,36 @@ pub trait Api: Send + Sync {
     async fn projects_locations_repositories_rules_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GoogleDevtoolsArtifactregistryV1Rule>,
+    ) -> Result<GoogleDevtoolsArtifactregistryV1Rule, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_repositories_rules_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Empty, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_repositories_rules_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<GoogleDevtoolsArtifactregistryV1Rule, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_repositories_rules_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListRulesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_repositories_rules_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GoogleDevtoolsArtifactregistryV1Rule>,
+    ) -> Result<GoogleDevtoolsArtifactregistryV1Rule, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_repositories_set_iam_policy(
@@ -978,7 +978,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_LOCATIONS_REPOSITORIES_PACKAGES_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: Package = decode(&input.body)?;
             encode(
                 api.projects_locations_repositories_packages_patch(
                     ctx,
@@ -1038,7 +1038,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_LOCATIONS_REPOSITORIES_PACKAGES_VERSIONS_BATCH_DELETE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: BatchDeleteVersionsRequest = decode(&input.body)?;
             encode(
                 api.projects_locations_repositories_packages_versions_batch_delete(
                     ctx,
@@ -1078,7 +1078,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_LOCATIONS_REPOSITORIES_PACKAGES_VERSIONS_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: Version = decode(&input.body)?;
             encode(
                 api.projects_locations_repositories_packages_versions_patch(
                     ctx,
@@ -1145,7 +1145,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_LOCATIONS_REPOSITORIES_RULES_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GoogleDevtoolsArtifactregistryV1Rule = decode(&input.body)?;
             encode(
                 api.projects_locations_repositories_rules_create(ctx, Request { body, raw: input })
                     .await?,
@@ -1173,7 +1173,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_LOCATIONS_REPOSITORIES_RULES_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GoogleDevtoolsArtifactregistryV1Rule = decode(&input.body)?;
             encode(
                 api.projects_locations_repositories_rules_patch(ctx, Request { body, raw: input })
                     .await?,

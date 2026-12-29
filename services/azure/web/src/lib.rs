@@ -18,6 +18,7 @@ use serde_json::{json, Map, Value};
 use std::sync::Arc;
 
 const SITE: &str = "site";
+const SLOT: &str = "slot";
 const SETTING: &str = "site_setting";
 
 #[derive(Clone, Copy, PartialEq)]
@@ -225,12 +226,26 @@ fn setting_type(path: &str) -> &'static str {
     }
 }
 
-/// The site id that `id` (a site, or a path under one) belongs to.
+/// The site or deployment slot that `id` (one of them, or a path under one) belongs to.
 fn site_of(id: &str) -> String {
     let segs: Vec<&str> = id.split('/').collect();
     match segs.iter().position(|s| s.eq_ignore_ascii_case("sites")) {
-        Some(i) => segs[..(i + 2).min(segs.len())].join("/"),
+        Some(i) => {
+            let slot = segs
+                .get(i + 2)
+                .is_some_and(|s| s.eq_ignore_ascii_case("slots"))
+                && segs.len() > i + 3;
+            segs[..(i + if slot { 4 } else { 2 }).min(segs.len())].join("/")
+        }
         None => id.to_string(),
+    }
+}
+
+fn kind_of(site: &str) -> &'static str {
+    if site.to_ascii_lowercase().contains("/slots/") {
+        SLOT
+    } else {
+        SITE
     }
 }
 
@@ -332,7 +347,7 @@ impl Web {
     fn site_body(&self, ctx: &RequestContext, site: &str) -> Result<Value, CloudError> {
         self.generic
             .engine()
-            .get(&ctx.sandbox, SITE, &site.to_ascii_lowercase())
+            .get(&ctx.sandbox, kind_of(site), &site.to_ascii_lowercase())
             .map(|r| r.body)
             .ok_or_else(|| {
                 not_found(&format!(
@@ -388,7 +403,7 @@ impl Web {
         web: &Value,
     ) -> Result<(), CloudError> {
         let engine = self.generic.engine();
-        if let Some(rec) = engine.get(&ctx.sandbox, SITE, &site.to_ascii_lowercase()) {
+        if let Some(rec) = engine.get(&ctx.sandbox, kind_of(site), &site.to_ascii_lowercase()) {
             let mut b = rec.body.clone();
             let mut sc = web.clone();
             if let Some(o) = sc.as_object_mut() {
@@ -408,6 +423,14 @@ impl Web {
         id: &str,
         input: &OpInput,
     ) -> Result<OpOutput, CloudError> {
+        if name == "WebApps_SwapSlotWithProduction" || name == "WebApps_SwapSlotSlot" {
+            return self.swap(ctx, &site_of(id), &input.body);
+        }
+        // Every operation on a site has a twin for its deployment slots.
+        let name = match name.strip_suffix("Slot") {
+            Some(base) if kind_of(&site_of(id)) == SLOT => base,
+            _ => name,
+        };
         if let Some((_, path, action)) = SETTINGS.iter().find(|(op, _, _)| *op == name) {
             return self.setting(ctx, path, *action, &site_of(id), input);
         }
@@ -447,11 +470,89 @@ impl Web {
             _ => return Err(CloudError::not_implemented("web", name)),
         };
         let engine = self.generic.engine();
-        if let Some(rec) = engine.get(&ctx.sandbox, SITE, &site.to_ascii_lowercase()) {
+        if let Some(rec) = engine.get(&ctx.sandbox, kind_of(&site), &site.to_ascii_lowercase()) {
             let mut b = body;
             b["properties"]["state"] = json!(state);
             engine.replace(&ctx.sandbox, rec, b)?;
         }
+        Ok(OpOutput::empty(200))
+    }
+
+    /// Exchanges what a slot and its target run: configuration, and the app settings and
+    /// connection strings that are not marked as staying with their slot.
+    fn swap(
+        &self,
+        ctx: &RequestContext,
+        source: &str,
+        request: &Value,
+    ) -> Result<OpOutput, CloudError> {
+        let target = request["targetSlot"].as_str().unwrap_or_default();
+        if target.is_empty() {
+            return Err(CloudError::invalid("targetSlot is required.").with_code("BadRequest"));
+        }
+        let app = match kind_of(source) {
+            SLOT => source.rsplitn(3, '/').nth(2).unwrap_or_default(),
+            _ => source,
+        };
+        let target = if target.eq_ignore_ascii_case("production") {
+            app.to_string()
+        } else {
+            format!("{app}/slots/{target}")
+        };
+        if target.eq_ignore_ascii_case(source) {
+            return Err(CloudError::invalid("A slot cannot be swapped with itself.")
+                .with_code("BadRequest"));
+        }
+        self.site_body(ctx, source)?;
+        self.site_body(ctx, &target)?;
+        let settings = |site| Settings {
+            engine: self.generic.engine(),
+            sb: &ctx.sandbox,
+            site,
+        };
+        let (from, to) = (settings(source), settings(&target));
+        let sticky = settings(app)
+            .get("config/slotConfigNames")
+            .map(|v| v["properties"].clone())
+            .unwrap_or_default();
+        let properties = |s: &Settings, path: &str| {
+            s.get(path)
+                .map(|v| v["properties"].clone())
+                .unwrap_or_default()
+        };
+        for (path, list) in [
+            ("config/appsettings", "appSettingNames"),
+            ("config/connectionstrings", "connectionStringNames"),
+        ] {
+            let stays = |name: &str| {
+                sticky[list]
+                    .as_array()
+                    .is_some_and(|a| a.iter().any(|n| n == name))
+            };
+            let (a, b) = (properties(&from, path), properties(&to, path));
+            let mix = |kept: &Value, moved: &Value| {
+                let mut out = Map::new();
+                for (values, keep) in [(kept, true), (moved, false)] {
+                    for (name, value) in values.as_object().into_iter().flatten() {
+                        if stays(name) == keep {
+                            out.insert(name.clone(), value.clone());
+                        }
+                    }
+                }
+                Value::Object(out)
+            };
+            from.put(path, mix(&a, &b))?;
+            to.put(path, mix(&b, &a))?;
+        }
+        let (a, b) = (
+            properties(&from, "config/web"),
+            properties(&to, "config/web"),
+        );
+        from.put("config/web", b.clone())?;
+        to.put("config/web", a.clone())?;
+        self.mirror_site_config(ctx, source, &b)?;
+        self.mirror_site_config(ctx, &target, &a)?;
+        functions::swap(&self.host, ctx, source, &target)?;
         Ok(OpOutput::empty(200))
     }
 
@@ -464,7 +565,7 @@ impl Web {
     ) -> Result<Option<Value>, CloudError> {
         let engine = self.generic.engine();
         let sb = &ctx.sandbox;
-        let Some(rec) = engine.get(sb, SITE, &id.to_ascii_lowercase()) else {
+        let Some(rec) = engine.get(sb, kind_of(id), &id.to_ascii_lowercase()) else {
             return Ok(None);
         };
         let display = rec.body["id"].as_str().unwrap_or(id).to_string();
@@ -474,10 +575,20 @@ impl Web {
             site: &display,
         };
         let mut web = s.absorb(site_config)?;
-        let name = display.rsplit('/').next().unwrap_or_default().to_string();
-        let host = format!("{name}.azurewebsites.net");
-        let scm = format!("{name}.scm.azurewebsites.net");
+        let mut segments = display.rsplit('/');
+        let mut name = segments.next().unwrap_or_default().to_string();
+        let mut label = name.clone();
+        if kind_of(&display) == SLOT {
+            let app = segments.nth(1).unwrap_or_default();
+            label = format!("{app}-{name}");
+            name = format!("{app}/{name}");
+        }
+        let host = format!("{label}.azurewebsites.net");
+        let scm = format!("{label}.scm.azurewebsites.net");
         let mut body = rec.body.clone();
+        if kind_of(&display) == SLOT {
+            body["name"] = json!(name);
+        }
         let linux = body["kind"].as_str().is_some_and(|k| k.contains("linux"));
         if let Some(o) = web.as_object_mut() {
             o.remove("appSettings");
@@ -489,7 +600,7 @@ impl Web {
         p["defaultHostName"] = json!(host);
         p["hostNames"] = json!([host]);
         p["enabledHostNames"] = json!([host, scm]);
-        p["repositorySiteName"] = json!(name);
+        p["repositorySiteName"] = json!(name.split('/').next());
         p["reserved"] = json!(linux);
         p["hostNameSslStates"] = json!([
             {"name": host, "sslState": "Disabled", "hostType": "Standard"},

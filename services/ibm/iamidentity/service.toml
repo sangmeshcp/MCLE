@@ -63,3 +63,57 @@ custom = true
 
 [ops.delete_profile]
 custom = true
+
+[ops.update_api_key]
+custom = true
+
+[ops.lock_api_key]
+custom = true
+
+[ops.unlock_api_key]
+custom = true
+
+[ops.lock_service_id]
+custom = true
+
+[ops.unlock_service_id]
+custom = true
+
+[ops.create_claim_rule]
+custom = true
+
+[ops.list_claim_rules]
+custom = true
+
+[ops.get_claim_rule]
+custom = true
+
+[ops.update_claim_rule]
+custom = true
+
+[ops.delete_claim_rule]
+custom = true
+
+[ops.create_link]
+custom = true
+level = "L2"
+
+[ops.list_links]
+custom = true
+level = "L2"
+
+[ops.get_link]
+custom = true
+level = "L2"
+
+[ops.delete_link]
+custom = true
+level = "L2"
+
+[ops.get_account_settings]
+custom = true
+level = "L2"
+
+[ops.update_account_settings]
+custom = true
+level = "L2"

@@ -129,7 +129,7 @@ pub static OPS: [OpMeta; 9] = [
         name: "UpdateContainerRepository",
         iam_action: IamAction("REPOSITORY_UPDATE"),
         resource: ResourceExtractor::Template("{repositoryId}"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,

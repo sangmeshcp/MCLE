@@ -8,6 +8,11 @@ const CODE: &[Prop] = &[
     p("S3ObjectVersion", Kind::Str),
     p("ImageUri", Kind::Str),
 ];
+const LAYER_CONTENT: &[Prop] = &[
+    p("S3Bucket", Kind::Str).req(),
+    p("S3Key", Kind::Str).req(),
+    p("S3ObjectVersion", Kind::Str),
+];
 const ENVIRONMENT: &[Prop] = &[p("Variables", Kind::Json)];
 const DEAD_LETTER: &[Prop] = &[p("TargetArn", Kind::Str)];
 const TRACING: &[Prop] = &[p("Mode", Kind::Enum(&["Active", "PassThrough"]))];
@@ -353,6 +358,69 @@ impl Handler for Permission {
     }
 }
 
+pub static LAYER_VERSION: TypeDef = TypeDef {
+    name: "AWS::Lambda::LayerVersion",
+    props: &[
+        p("Content", Kind::Struct(LAYER_CONTENT)).req().fixed(),
+        p("LayerName", Kind::Str).fixed(),
+        p("Description", Kind::Str).fixed(),
+        p("LicenseInfo", Kind::Str).fixed(),
+        p("CompatibleRuntimes", Kind::List(&Kind::Str)).fixed(),
+        p("CompatibleArchitectures", Kind::List(&Kind::Str)).fixed(),
+    ],
+    attributes: &["LayerVersionArn"],
+    handler: &LayerVersion,
+};
+
+struct LayerVersion;
+
+#[async_trait::async_trait]
+impl Handler for LayerVersion {
+    async fn create(&self, api: &Api<'_>, props: &Value) -> Result<Physical, StackError> {
+        let mut body = props.as_object().cloned().unwrap_or_default();
+        let name = body
+            .remove("LayerName")
+            .map(|n| text(&n))
+            .filter(|n| !n.is_empty())
+            .unwrap_or_else(|| api.name(140));
+        let out = api
+            .rest(
+                "lambda",
+                "PublishLayerVersion",
+                &[("LayerName", &name)],
+                Value::Object(body),
+            )
+            .await
+            .map_err(fail)?;
+        Ok(Physical {
+            id: text(&out["LayerVersionArn"]),
+            attributes: json!({"LayerVersionArn": out["LayerVersionArn"]}),
+            data: json!({"name": name, "version": out["Version"]}),
+        })
+    }
+    async fn update(
+        &self,
+        _: &Api<'_>,
+        current: &Physical,
+        _: &Value,
+        _: &Value,
+    ) -> Result<Physical, StackError> {
+        Ok(current.clone())
+    }
+    async fn delete(&self, api: &Api<'_>, current: &Physical, _: &Value) -> Result<(), StackError> {
+        let params = [
+            ("LayerName", text(&current.data["name"])),
+            ("VersionNumber", text(&current.data["version"])),
+        ];
+        let params: Vec<(&str, &str)> = params.iter().map(|(k, v)| (*k, v.as_str())).collect();
+        gone(
+            "Lambda",
+            api.rest("lambda", "DeleteLayerVersion", &params, Value::Null)
+                .await,
+        )
+    }
+}
+
 pub static VERSION: TypeDef = TypeDef {
     name: "AWS::Lambda::Version",
     props: &[
@@ -511,6 +579,7 @@ pub static EVENT_SOURCE_MAPPING: TypeDef = TypeDef {
     props: &[
         p("FunctionName", Kind::Str).req(),
         p("EventSourceArn", Kind::Str).req().fixed(),
+        p("StartingPosition", Kind::Enum(&["LATEST", "TRIM_HORIZON"])).fixed(),
         p("BatchSize", Kind::Num),
         p("Enabled", Kind::Bool),
         p("MaximumBatchingWindowInSeconds", Kind::Num),
@@ -537,7 +606,10 @@ fn mapping_value(k: &str, v: &Value) -> Value {
 impl Handler for Mapping {
     async fn create(&self, api: &Api<'_>, props: &Value) -> Result<Physical, StackError> {
         let mut body = Map::new();
-        for k in ["FunctionName", "EventSourceArn"].iter().chain(MAPPING) {
+        for k in ["FunctionName", "EventSourceArn", "StartingPosition"]
+            .iter()
+            .chain(MAPPING)
+        {
             if !props[*k].is_null() {
                 body.insert((*k).into(), mapping_value(k, &props[*k]));
             }

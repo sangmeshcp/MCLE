@@ -50,8 +50,8 @@ pub trait Api: Send + Sync {
     async fn delete_dashboards(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteDashboardsInput>,
+    ) -> Result<DeleteDashboardsOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_insight_rules(
@@ -169,8 +169,8 @@ pub trait Api: Send + Sync {
     async fn get_dashboard(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetDashboardInput>,
+    ) -> Result<GetDashboardOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_dataset(
@@ -246,8 +246,8 @@ pub trait Api: Send + Sync {
     async fn list_dashboards(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListDashboardsInput>,
+    ) -> Result<ListDashboardsOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_managed_insight_rules(
@@ -309,8 +309,8 @@ pub trait Api: Send + Sync {
     async fn put_dashboard(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutDashboardInput>,
+    ) -> Result<PutDashboardOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_insight_rule(
@@ -482,7 +482,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_DASHBOARDS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteDashboardsInput = decode(&input.body)?;
             encode(
                 api.delete_dashboards(ctx, Request { body, raw: input })
                     .await?,
@@ -601,7 +601,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_DASHBOARD => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetDashboardInput = decode(&input.body)?;
             encode(api.get_dashboard(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_DATASET => {
@@ -672,7 +672,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_DASHBOARDS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListDashboardsInput = decode(&input.body)?;
             encode(
                 api.list_dashboards(ctx, Request { body, raw: input })
                     .await?,
@@ -732,7 +732,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_DASHBOARD => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutDashboardInput = decode(&input.body)?;
             encode(api.put_dashboard(ctx, Request { body, raw: input }).await?)
         }
         super::op::PUT_INSIGHT_RULE => {

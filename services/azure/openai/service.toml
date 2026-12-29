@@ -12,7 +12,7 @@ known_gaps = [
   "Token counts are estimates from the length of the text",
   "Streams are built in full before the first byte is sent, so their timing is not incremental",
   "Any `api-key` is accepted and passes `--iam enforce`; only Entra ID tokens are judged against role assignments",
-  "Only chat completions and embeddings; images, audio, files, assistants, batches, the v1 and Responses APIs and content filter results are not implemented",
+  "Images are a 1x1 placeholder and transcriptions a stub, whatever is sent; speech, files, assistants, batches, the v1 and Responses APIs and content filter results are not implemented",
   "A request to a host that names no Cognitive Services account takes the deployment name as the model",
 ]
 
@@ -41,21 +41,29 @@ iam_action = "Microsoft.CognitiveServices/accounts/OpenAI/deployments/embeddings
 resource = "template:{host}/deployments/{deployment-id}"
 
 [ops.Completions_Create]
+custom = true
+level = "L2"
 path = "/openai/deployments/{deployment-id}/completions"
 iam_action = "Microsoft.CognitiveServices/accounts/OpenAI/deployments/completions/action"
 resource = "template:{host}/deployments/{deployment-id}"
 
 [ops.ImageGenerations_Create]
+custom = true
+level = "L2"
 path = "/openai/deployments/{deployment-id}/images/generations"
 iam_action = "Microsoft.CognitiveServices/accounts/OpenAI/images/generations/action"
 resource = "template:{host}/deployments/{deployment-id}"
 
 [ops.Transcriptions_Create]
+custom = true
+level = "L2"
 path = "/openai/deployments/{deployment-id}/audio/transcriptions"
 iam_action = "Microsoft.CognitiveServices/accounts/OpenAI/deployments/audio/action"
 resource = "template:{host}/deployments/{deployment-id}"
 
 [ops.Translations_Create]
+custom = true
+level = "L2"
 path = "/openai/deployments/{deployment-id}/audio/translations"
 iam_action = "Microsoft.CognitiveServices/accounts/OpenAI/deployments/audio/action"
 resource = "template:{host}/deployments/{deployment-id}"

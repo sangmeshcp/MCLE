@@ -6,6 +6,7 @@ tier = "T0"
 engines = ["crud", "registry"]
 owners = ["@mcle/gcp"]
 facade = "custom"
+known_gaps = ["Cleanup policies and rules are stored: nothing is cleaned up and downloads are not refused by a rule; files, attachments, language package listings and project settings are not implemented"]
 
 [service.api]
 source = "googleapis/google-api-go-client@630c9a7a1cf641faa51c4fc59c4117752d54ef04 (artifactregistry/v1)"
@@ -28,6 +29,13 @@ lro = "create,delete"
 lro_type = "type.googleapis.com/google.devtools.artifactregistry.v1.Repository"
 lro_metadata_type = "type.googleapis.com/google.devtools.artifactregistry.v1.OperationMetadata"
 defaults = '{"mode": "STANDARD_REPOSITORY", "sizeBytes": "0", "satisfiesPzi": true}'
+
+[crud.resources.rule]
+parent_template = "projects/{projectsId}/locations/{locationsId}/repositories/{repositoriesId}"
+collection = "rules"
+id_query = "ruleId"
+id_param = "rulesId"
+list_field = "rules"
 
 [ops."projects.locations.repositories.create"]
 crud = "repository:create"
@@ -114,4 +122,36 @@ level = "L2"
 
 [ops."projects.locations.repositories.packages.tags.delete"]
 custom = true
+level = "L2"
+
+[ops."projects.locations.repositories.packages.patch"]
+custom = true
+level = "L2"
+
+[ops."projects.locations.repositories.packages.versions.patch"]
+custom = true
+level = "L2"
+
+[ops."projects.locations.repositories.packages.versions.batchDelete"]
+custom = true
+level = "L2"
+
+[ops."projects.locations.repositories.rules.create"]
+crud = "rule:create"
+level = "L2"
+
+[ops."projects.locations.repositories.rules.get"]
+crud = "rule:read"
+level = "L2"
+
+[ops."projects.locations.repositories.rules.list"]
+crud = "rule:list"
+level = "L2"
+
+[ops."projects.locations.repositories.rules.patch"]
+crud = "rule:update"
+level = "L2"
+
+[ops."projects.locations.repositories.rules.delete"]
+crud = "rule:delete"
 level = "L2"

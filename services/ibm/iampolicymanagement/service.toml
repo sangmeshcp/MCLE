@@ -36,7 +36,7 @@ custom = true
 
 [ops.list_roles]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.create_v2_policy]
 custom = true
@@ -55,5 +55,21 @@ custom = true
 level = "L2"
 
 [ops.delete_v2_policy]
+custom = true
+level = "L2"
+
+[ops.create_role]
+custom = true
+level = "L2"
+
+[ops.get_role]
+custom = true
+level = "L2"
+
+[ops.replace_role]
+custom = true
+level = "L2"
+
+[ops.delete_role]
 custom = true
 level = "L2"

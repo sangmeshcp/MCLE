@@ -33,6 +33,20 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn change_key_compartment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn change_vault_compartment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn create_key(
         &self,
         ctx: &RequestContext,
@@ -104,6 +118,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_vault(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_vault_usage(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -246,6 +267,20 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::CHANGE_KEY_COMPARTMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.change_key_compartment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CHANGE_VAULT_COMPARTMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.change_vault_compartment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::CREATE_KEY => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.create_key(ctx, Request { body, raw: input }).await?)
@@ -298,6 +333,13 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::GET_VAULT => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.get_vault(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::GET_VAULT_USAGE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_vault_usage(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::GET_WRAPPING_KEY => {
             let body: serde_json::Value = decode(&input.body)?;

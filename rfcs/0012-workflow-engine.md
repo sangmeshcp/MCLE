@@ -1,6 +1,6 @@
 # RFC 0012: Workflow engine and internal calls (W2.4)
 
-- Status: accepted and implemented, except JSONata (migration step 5); see "As implemented"
+- Status: accepted and implemented; see "As implemented"
 - Author: Sangamesh patil
 - Affects: new `engines/workflow`; `mcle-sdk` (`Invoker`, `Host`), `mcle-core` (host wiring,
   `CoverageEntry`), `mcle-gateway` (pipeline split); new `services/aws/sfn`,
@@ -200,7 +200,8 @@ mode. IAM allow and deny under `--iam enforce`. Terraform: `aws_sfn_state_machin
 3. Step Functions with JSONPath and Lambda, SQS, SNS, DynamoDB tasks. *Accept:* boto3 tests and
    `aws_sfn_state_machine` apply and destroy.
 4. Parallel, Map, `.sync`, callback tokens, Express `StartSyncExecution`.
-5. JSONata (see question 1). *Not done:* no crate is approved; it is refused at creation.
+5. JSONata (see question 1). *Done* without a crate: an evaluator in the facade
+   (docs/decisions/0082).
 6. GCP Workflows and Executions. *Accept:* a workflow publishes to Pub/Sub under `enforce`.
 
 ## Open questions

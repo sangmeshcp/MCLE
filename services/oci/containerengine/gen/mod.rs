@@ -20,22 +20,36 @@ pub mod op {
     pub const CREATE_CLUSTER: OpId = OpId(0);
     pub const CREATE_KUBECONFIG: OpId = OpId(1);
     pub const CREATE_NODE_POOL: OpId = OpId(2);
-    pub const DELETE_CLUSTER: OpId = OpId(3);
-    pub const DELETE_NODE_POOL: OpId = OpId(4);
-    pub const GET_CLUSTER: OpId = OpId(5);
-    pub const GET_CLUSTER_OPTIONS: OpId = OpId(6);
-    pub const GET_NODE_POOL: OpId = OpId(7);
-    pub const GET_NODE_POOL_OPTIONS: OpId = OpId(8);
-    pub const GET_WORK_REQUEST: OpId = OpId(9);
-    pub const LIST_CLUSTERS: OpId = OpId(10);
-    pub const LIST_NODE_POOLS: OpId = OpId(11);
-    pub const LIST_WORK_REQUEST_ERRORS: OpId = OpId(12);
-    pub const LIST_WORK_REQUEST_LOGS: OpId = OpId(13);
-    pub const UPDATE_CLUSTER: OpId = OpId(14);
-    pub const UPDATE_NODE_POOL: OpId = OpId(15);
+    pub const CREATE_VIRTUAL_NODE_POOL: OpId = OpId(3);
+    pub const DELETE_CLUSTER: OpId = OpId(4);
+    pub const DELETE_NODE: OpId = OpId(5);
+    pub const DELETE_NODE_POOL: OpId = OpId(6);
+    pub const DELETE_VIRTUAL_NODE_POOL: OpId = OpId(7);
+    pub const DISABLE_ADDON: OpId = OpId(8);
+    pub const GET_ADDON: OpId = OpId(9);
+    pub const GET_CLUSTER: OpId = OpId(10);
+    pub const GET_CLUSTER_OPTIONS: OpId = OpId(11);
+    pub const GET_NODE_POOL: OpId = OpId(12);
+    pub const GET_NODE_POOL_OPTIONS: OpId = OpId(13);
+    pub const GET_VIRTUAL_NODE_POOL: OpId = OpId(14);
+    pub const GET_WORK_REQUEST: OpId = OpId(15);
+    pub const INSTALL_ADDON: OpId = OpId(16);
+    pub const LIST_ADDON_OPTIONS: OpId = OpId(17);
+    pub const LIST_ADDONS: OpId = OpId(18);
+    pub const LIST_CLUSTERS: OpId = OpId(19);
+    pub const LIST_NODE_POOLS: OpId = OpId(20);
+    pub const LIST_VIRTUAL_NODE_POOLS: OpId = OpId(21);
+    pub const LIST_VIRTUAL_NODES: OpId = OpId(22);
+    pub const LIST_WORK_REQUEST_ERRORS: OpId = OpId(23);
+    pub const LIST_WORK_REQUEST_LOGS: OpId = OpId(24);
+    pub const LIST_WORK_REQUESTS: OpId = OpId(25);
+    pub const UPDATE_ADDON: OpId = OpId(26);
+    pub const UPDATE_CLUSTER: OpId = OpId(27);
+    pub const UPDATE_NODE_POOL: OpId = OpId(28);
+    pub const UPDATE_VIRTUAL_NODE_POOL: OpId = OpId(29);
 }
 
-pub static OPS: [OpMeta; 16] = [
+pub static OPS: [OpMeta; 30] = [
     OpMeta {
         name: "CreateCluster",
         iam_action: IamAction("CLUSTER_CREATE"),
@@ -73,6 +87,18 @@ pub static OPS: [OpMeta; 16] = [
         permissions: &[],
     },
     OpMeta {
+        name: "CreateVirtualNodePool",
+        iam_action: IamAction("CLUSTER_NODE_POOL_CREATE"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "DeleteCluster",
         iam_action: IamAction("CLUSTER_DELETE"),
         resource: ResourceExtractor::Template("{clusterId}"),
@@ -85,9 +111,57 @@ pub static OPS: [OpMeta; 16] = [
         permissions: &[],
     },
     OpMeta {
+        name: "DeleteNode",
+        iam_action: IamAction("CLUSTER_NODE_POOL_UPDATE"),
+        resource: ResourceExtractor::Template("{nodePoolId}/{nodeId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "DeleteNodePool",
         iam_action: IamAction("CLUSTER_NODE_POOL_DELETE"),
         resource: ResourceExtractor::Template("{nodePoolId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "DeleteVirtualNodePool",
+        iam_action: IamAction("CLUSTER_NODE_POOL_DELETE"),
+        resource: ResourceExtractor::Template("{virtualNodePoolId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "DisableAddon",
+        iam_action: IamAction("CLUSTER_UPDATE"),
+        resource: ResourceExtractor::Template("{clusterId}/{addonName}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "GetAddon",
+        iam_action: IamAction("CLUSTER_READ"),
+        resource: ResourceExtractor::Template("{clusterId}/{addonName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -145,9 +219,57 @@ pub static OPS: [OpMeta; 16] = [
         permissions: &[],
     },
     OpMeta {
+        name: "GetVirtualNodePool",
+        iam_action: IamAction("CLUSTER_NODE_POOL_READ"),
+        resource: ResourceExtractor::Template("{virtualNodePoolId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "GetWorkRequest",
         iam_action: IamAction("WORK_REQUEST_READ"),
         resource: ResourceExtractor::Template("{workRequestId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "InstallAddon",
+        iam_action: IamAction("CLUSTER_UPDATE"),
+        resource: ResourceExtractor::Template("{clusterId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "ListAddonOptions",
+        iam_action: IamAction("CLUSTER_INSPECT"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "ListAddons",
+        iam_action: IamAction("CLUSTER_READ"),
+        resource: ResourceExtractor::Template("{clusterId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -181,6 +303,30 @@ pub static OPS: [OpMeta; 16] = [
         permissions: &[],
     },
     OpMeta {
+        name: "ListVirtualNodePools",
+        iam_action: IamAction("CLUSTER_NODE_POOL_INSPECT"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "ListVirtualNodes",
+        iam_action: IamAction("CLUSTER_NODE_POOL_READ"),
+        resource: ResourceExtractor::Template("{virtualNodePoolId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "ListWorkRequestErrors",
         iam_action: IamAction("WORK_REQUEST_READ"),
         resource: ResourceExtractor::Template("{workRequestId}"),
@@ -205,6 +351,30 @@ pub static OPS: [OpMeta; 16] = [
         permissions: &[],
     },
     OpMeta {
+        name: "ListWorkRequests",
+        iam_action: IamAction("WORK_REQUEST_READ"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "UpdateAddon",
+        iam_action: IamAction("CLUSTER_UPDATE"),
+        resource: ResourceExtractor::Template("{clusterId}/{addonName}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "UpdateCluster",
         iam_action: IamAction("CLUSTER_UPDATE"),
         resource: ResourceExtractor::Template("{clusterId}"),
@@ -220,6 +390,18 @@ pub static OPS: [OpMeta; 16] = [
         name: "UpdateNodePool",
         iam_action: IamAction("CLUSTER_NODE_POOL_UPDATE"),
         resource: ResourceExtractor::Template("{nodePoolId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "UpdateVirtualNodePool",
+        iam_action: IamAction("CLUSTER_NODE_POOL_UPDATE"),
+        resource: ResourceExtractor::Template("{virtualNodePoolId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -260,8 +442,8 @@ pub static ROUTES: RouteTable = RouteTable {
         Route {
             op: OpId(3),
             matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/20180222/clusters/{clusterId}",
+                method: "POST",
+                path: "/20180222/virtualNodePools",
                 query: &[],
             },
         },
@@ -269,39 +451,39 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(4),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
-                path: "/20180222/nodePools/{nodePoolId}",
+                path: "/20180222/clusters/{clusterId}",
                 query: &[],
             },
         },
         Route {
             op: OpId(5),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/20180222/clusters/{clusterId}",
+                method: "DELETE",
+                path: "/20180222/nodePools/{nodePoolId}/node/{nodeId}",
                 query: &[],
             },
         },
         Route {
             op: OpId(6),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/20180222/clusterOptions/{clusterOptionId}",
+                method: "DELETE",
+                path: "/20180222/nodePools/{nodePoolId}",
                 query: &[],
             },
         },
         Route {
             op: OpId(7),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/20180222/nodePools/{nodePoolId}",
+                method: "DELETE",
+                path: "/20180222/virtualNodePools/{virtualNodePoolId}",
                 query: &[],
             },
         },
         Route {
             op: OpId(8),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/20180222/nodePoolOptions/{nodePoolOptionId}",
+                method: "DELETE",
+                path: "/20180222/clusters/{clusterId}/addons/{addonName}",
                 query: &[],
             },
         },
@@ -309,7 +491,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(9),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/20180222/workRequests/{workRequestId}",
+                path: "/20180222/clusters/{clusterId}/addons/{addonName}",
                 query: &[],
             },
         },
@@ -317,7 +499,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(10),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/20180222/clusters",
+                path: "/20180222/clusters/{clusterId}",
                 query: &[],
             },
         },
@@ -325,7 +507,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(11),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/20180222/nodePools",
+                path: "/20180222/clusterOptions/{clusterOptionId}",
                 query: &[],
             },
         },
@@ -333,7 +515,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(12),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/20180222/workRequests/{workRequestId}/errors",
+                path: "/20180222/nodePools/{nodePoolId}",
                 query: &[],
             },
         },
@@ -341,12 +523,116 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(13),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/20180222/workRequests/{workRequestId}/logs",
+                path: "/20180222/nodePoolOptions/{nodePoolOptionId}",
                 query: &[],
             },
         },
         Route {
             op: OpId(14),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20180222/virtualNodePools/{virtualNodePoolId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(15),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20180222/workRequests/{workRequestId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(16),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/20180222/clusters/{clusterId}/addons",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(17),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20180222/addonOptions",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(18),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20180222/clusters/{clusterId}/addons",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(19),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20180222/clusters",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(20),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20180222/nodePools",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(21),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20180222/virtualNodePools",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(22),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20180222/virtualNodePools/{virtualNodePoolId}/virtualNodes",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(23),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20180222/workRequests/{workRequestId}/errors",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(24),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20180222/workRequests/{workRequestId}/logs",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(25),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20180222/workRequests",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(26),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/20180222/clusters/{clusterId}/addons/{addonName}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(27),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/20180222/clusters/{clusterId}",
@@ -354,10 +640,18 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(15),
+            op: OpId(28),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/20180222/nodePools/{nodePoolId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(29),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/20180222/virtualNodePools/{virtualNodePoolId}",
                 query: &[],
             },
         },

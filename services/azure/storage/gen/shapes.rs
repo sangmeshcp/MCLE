@@ -2,6 +2,17 @@
 #![allow(clippy::all, non_camel_case_types, dead_code, unused_imports)]
 use serde::{Deserialize, Serialize};
 
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AccessPolicy {
+    #[serde(rename = "expiryTime", skip_serializing_if = "Option::is_none")]
+    pub expiry_time: Option<String>,
+    #[serde(rename = "permission", skip_serializing_if = "Option::is_none")]
+    pub permission: Option<String>,
+    #[serde(rename = "startTime", skip_serializing_if = "Option::is_none")]
+    pub start_time: Option<String>,
+}
+
 pub type AccessTier = String;
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -362,6 +373,8 @@ pub struct DualStackEndpointPreference {
     pub publish_ipv6_endpoint: Option<bool>,
 }
 
+pub type EnabledProtocols = String;
+
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Encryption {
@@ -401,6 +414,63 @@ pub struct EncryptionInTransit {
     #[serde(rename = "required", skip_serializing_if = "Option::is_none")]
     pub required: Option<bool>,
 }
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct EncryptionScope {
+    #[serde(rename = "properties", skip_serializing_if = "Option::is_none")]
+    pub properties: Option<Box<EncryptionScopeProperties>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct EncryptionScopeKeyVaultProperties {
+    #[serde(
+        rename = "currentVersionedKeyIdentifier",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub current_versioned_key_identifier: Option<String>,
+    #[serde(rename = "keyUri", skip_serializing_if = "Option::is_none")]
+    pub key_uri: Option<String>,
+    #[serde(
+        rename = "lastKeyRotationTimestamp",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub last_key_rotation_timestamp: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct EncryptionScopeListResult {
+    #[serde(rename = "nextLink", skip_serializing_if = "Option::is_none")]
+    pub next_link: Option<String>,
+    #[serde(rename = "value", skip_serializing_if = "Option::is_none")]
+    pub value: Option<Vec<EncryptionScope>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct EncryptionScopeProperties {
+    #[serde(rename = "creationTime", skip_serializing_if = "Option::is_none")]
+    pub creation_time: Option<String>,
+    #[serde(rename = "keyVaultProperties", skip_serializing_if = "Option::is_none")]
+    pub key_vault_properties: Option<Box<EncryptionScopeKeyVaultProperties>>,
+    #[serde(rename = "lastModifiedTime", skip_serializing_if = "Option::is_none")]
+    pub last_modified_time: Option<String>,
+    #[serde(
+        rename = "requireInfrastructureEncryption",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub require_infrastructure_encryption: Option<bool>,
+    #[serde(rename = "source", skip_serializing_if = "Option::is_none")]
+    pub source: Option<Box<EncryptionScopeSource>>,
+    #[serde(rename = "state", skip_serializing_if = "Option::is_none")]
+    pub state: Option<Box<EncryptionScopeState>>,
+}
+
+pub type EncryptionScopeSource = String;
+
+pub type EncryptionScopeState = String;
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -488,6 +558,134 @@ pub struct FileServicePropertiesProperties {
         skip_serializing_if = "Option::is_none"
     )]
     pub share_delete_retention_policy: Option<Box<DeleteRetentionPolicy>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct FileShare {
+    #[serde(rename = "etag", skip_serializing_if = "Option::is_none")]
+    pub etag: Option<String>,
+    #[serde(rename = "properties", skip_serializing_if = "Option::is_none")]
+    pub properties: Option<Box<FileShareProperties>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct FileShareItem {
+    #[serde(rename = "etag", skip_serializing_if = "Option::is_none")]
+    pub etag: Option<String>,
+    #[serde(rename = "properties", skip_serializing_if = "Option::is_none")]
+    pub properties: Option<Box<FileShareProperties>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct FileShareItems {
+    #[serde(rename = "nextLink", skip_serializing_if = "Option::is_none")]
+    pub next_link: Option<String>,
+    #[serde(rename = "value", skip_serializing_if = "Option::is_none")]
+    pub value: Option<Vec<FileShareItem>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct FileShareProperties {
+    #[serde(rename = "accessTier", skip_serializing_if = "Option::is_none")]
+    pub access_tier: Option<Box<ShareAccessTier>>,
+    #[serde(
+        rename = "accessTierChangeTime",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub access_tier_change_time: Option<String>,
+    #[serde(rename = "accessTierStatus", skip_serializing_if = "Option::is_none")]
+    pub access_tier_status: Option<String>,
+    #[serde(rename = "deleted", skip_serializing_if = "Option::is_none")]
+    pub deleted: Option<bool>,
+    #[serde(rename = "deletedTime", skip_serializing_if = "Option::is_none")]
+    pub deleted_time: Option<String>,
+    #[serde(rename = "enabledProtocols", skip_serializing_if = "Option::is_none")]
+    pub enabled_protocols: Option<Box<EnabledProtocols>>,
+    #[serde(
+        rename = "fileSharePaidBursting",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub file_share_paid_bursting: Option<Box<FileSharePropertiesFileSharePaidBursting>>,
+    #[serde(rename = "includedBurstIops", skip_serializing_if = "Option::is_none")]
+    pub included_burst_iops: Option<i64>,
+    #[serde(rename = "lastModifiedTime", skip_serializing_if = "Option::is_none")]
+    pub last_modified_time: Option<String>,
+    #[serde(rename = "leaseDuration", skip_serializing_if = "Option::is_none")]
+    pub lease_duration: Option<Box<LeaseDuration>>,
+    #[serde(rename = "leaseState", skip_serializing_if = "Option::is_none")]
+    pub lease_state: Option<Box<LeaseState>>,
+    #[serde(rename = "leaseStatus", skip_serializing_if = "Option::is_none")]
+    pub lease_status: Option<Box<LeaseStatus>>,
+    #[serde(
+        rename = "maxBurstCreditsForIops",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_burst_credits_for_iops: Option<i64>,
+    #[serde(rename = "metadata", skip_serializing_if = "Option::is_none")]
+    pub metadata: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(
+        rename = "nextAllowedProvisionedBandwidthDowngradeTime",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub next_allowed_provisioned_bandwidth_downgrade_time: Option<String>,
+    #[serde(
+        rename = "nextAllowedProvisionedIopsDowngradeTime",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub next_allowed_provisioned_iops_downgrade_time: Option<String>,
+    #[serde(
+        rename = "nextAllowedQuotaDowngradeTime",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub next_allowed_quota_downgrade_time: Option<String>,
+    #[serde(
+        rename = "provisionedBandwidthMibps",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub provisioned_bandwidth_mibps: Option<i64>,
+    #[serde(rename = "provisionedIops", skip_serializing_if = "Option::is_none")]
+    pub provisioned_iops: Option<i64>,
+    #[serde(
+        rename = "remainingRetentionDays",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub remaining_retention_days: Option<i64>,
+    #[serde(rename = "rootSquash", skip_serializing_if = "Option::is_none")]
+    pub root_squash: Option<Box<RootSquashType>>,
+    #[serde(rename = "shareQuota", skip_serializing_if = "Option::is_none")]
+    pub share_quota: Option<i64>,
+    #[serde(rename = "shareUsageBytes", skip_serializing_if = "Option::is_none")]
+    pub share_usage_bytes: Option<i64>,
+    #[serde(rename = "signedIdentifiers", skip_serializing_if = "Option::is_none")]
+    pub signed_identifiers: Option<Vec<SignedIdentifier>>,
+    #[serde(rename = "snapshotTime", skip_serializing_if = "Option::is_none")]
+    pub snapshot_time: Option<String>,
+    #[serde(rename = "version", skip_serializing_if = "Option::is_none")]
+    pub version: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct FileSharePropertiesFileSharePaidBursting {
+    #[serde(
+        rename = "paidBurstingEnabled",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub paid_bursting_enabled: Option<bool>,
+    #[serde(
+        rename = "paidBurstingMaxBandwidthMibps",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub paid_bursting_max_bandwidth_mibps: Option<i64>,
+    #[serde(
+        rename = "paidBurstingMaxIops",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub paid_bursting_max_iops: Option<i64>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1058,6 +1256,8 @@ pub struct RestorePolicyProperties {
     pub min_restore_time: Option<String>,
 }
 
+pub type RootSquashType = String;
+
 pub type RoutingChoice = String;
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1096,6 +1296,17 @@ pub struct SasPolicy {
 pub struct ServiceSharedKeyAccessProperties {
     #[serde(rename = "enabled", skip_serializing_if = "Option::is_none")]
     pub enabled: Option<bool>,
+}
+
+pub type ShareAccessTier = String;
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SignedIdentifier {
+    #[serde(rename = "accessPolicy", skip_serializing_if = "Option::is_none")]
+    pub access_policy: Option<Box<AccessPolicy>>,
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

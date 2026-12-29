@@ -9,6 +9,96 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 On the `main` branch and in no release yet: 0.2.0 has none of what is listed here.
 
+### AWS: SAM, databases, networking and sign-in
+
+- CloudFormation deploys SAM templates (`AWS::Serverless-2016-10-31`), Lambda layers included. The
+  parts that are refused are listed in [0078](docs/decisions/0078-aws-wave-8.md).
+- Step Functions: `QueryLanguage: JSONata`, `TestState`, state machine aliases, distributed Map with
+  Map Runs, S3 item readers, batching and result writers, and `RedriveExecution`.
+- DynamoDB: backups and restore, table resource policies, PartiQL.
+- API Gateway: custom domains and mappings, models, request validators. VPC links are records only.
+- EC2: `CreateKeyPair`, EBS snapshots, volumes from block device mappings; machine images with a
+  synthetic public catalog, so `data "aws_ami"` works, and matching SSM public parameters; start, stop
+  and reboot, instance status and attributes; network ACL entries, DHCP options, VPC peering, flow
+  logs, network interfaces, prefix lists, egress-only gateways and regions.
+- IAM: EventBridge bus policies, KMS grants, access shared between accounts, access key last use.
+- Cognito: custom authentication, SMS and email MFA, devices, identity providers, developer
+  identities, role mappings.
+- ELBv2 listener certificates and trust stores; Route 53 health checks, delegation sets and query
+  logging; Auto Scaling launch configurations, instance refresh and warm pools; SES receipt rules,
+  contact lists and IP pools; CloudFront key groups; MSK configurations and cluster updates;
+  AppConfig extensions; CloudWatch dashboards; smaller additions to ACM, ECR, ECS, EKS, Logs, RDS,
+  Secrets Manager, SNS, SQS and WAF.
+
+### Azure: Blob, Key Vault and control planes
+
+- Blob Storage: leases, snapshots, append and page blobs, copy, tags, tiers, soft delete, batch.
+- Key Vault: certificates, issuers, backup and restore.
+- Cosmos DB: MongoDB, Gremlin, Cassandra and Table resources, server-side scripts, throughput.
+- App Service: deployment slots, slot swap, settable host and function keys.
+- Event Grid: domains, domain topics, event subscriptions by scope.
+- Azure OpenAI: completions, and placeholder images and transcriptions.
+- Role definitions and assignments at tenant scope, and 47 more built-in roles, `Log Analytics
+  Reader` among them. Consumption budgets are validated and at L2.
+- Key regeneration for Service Bus, Event Hubs and Redis; Redis access policies; file shares and
+  encryption scopes; Log Analytics workspace resources; PostgreSQL on-demand backups and virtual
+  endpoints.
+
+### Google Cloud: storage, messaging, logging and compute
+
+- New services: API Gateway and API Keys.
+- Pub/Sub: snapshots, seek, and schemas with message validation.
+- Cloud Storage: soft delete and restore, retention, holds, HMAC keys, folders and managed folders,
+  anywhere caches.
+- Cloud Storage object and default object ACLs. They are kept and returned, and grant no access.
+- Cloud Logging: sinks deliver to Pub/Sub, Cloud Storage and BigQuery (with a BigQuery emulator);
+  exclusions, log buckets, views and links.
+- Cloud Scheduler: `jobs.run` calls its HTTP or Pub/Sub target.
+- Compute: snapshots, images, instance groups, autoscalers, load balancing, aggregated lists,
+  resource IAM policies, backend health.
+- Monitoring uptime checks, groups, snoozes and SLOs; Firestore databases, indexes, backup
+  schedules and partition queries; Cloud SQL backups and clones; Resource Manager folders and tags;
+  BigQuery routines; Artifact Registry rules; Cloud Tasks `buffer`; Eventarc channels and Service
+  Networking peered DNS domains as records.
+
+### Oracle Cloud: storage, networking and operations
+
+- Object Storage: pre-authenticated requests, storage tiers, `RestoreObjects`, bulk delete,
+  retention rules, replication, `CopyObject`.
+- Load Balancing: ICMP health checks (`icmpConfig`), routing policies, cipher suites.
+- DNS steering policies, views, resolvers and TSIG keys; Core images, instance pools and
+  configurations, private IPs and volume backups; Queue consumer groups; Streaming connect
+  harnesses; Vault secret rotation; Identity user credentials, tag defaults and network sources;
+  Kubernetes Engine add-ons and virtual node pools; Monitoring alarm suppressions; Functions work
+  requests. Autonomous Database backups are records only.
+
+### IBM Cloud: identity, VPC and Code Engine
+
+- Code Engine config maps and secrets; access group and claim rules; locks on API keys and service
+  IDs; user invitations.
+- VPC snapshots, flow logs, instance templates, volume attachments, instance groups, VPN gateways,
+  load balancer listener policies, endpoint gateways, public address ranges, dedicated hosts,
+  placement groups and custom images. VPN connections stay `down`: no traffic is modelled.
+- Code Engine builds (a run fails and says that MCLE builds no images), bindings, domain mappings,
+  data stores and outbound destinations.
+- Secrets Manager locks, automatic rotation and configurations; Cloudant attachments, design and
+  local documents, security and partitions; Event Notifications templates, integrations and SMTP;
+  DNS Services custom resolvers with cache clearing, forwarding rules and load balancers.
+- IAM account settings, trusted profile links and custom roles; Key Protect aliases and policies;
+  Container Registry retention and quotas; Global Tagging `create_tag`.
+- Cloud Logs queries, Activity Tracker Event Routing and Logs Routing are L2, tested with IBM's Go
+  clients.
+- The 50 most-used Terraform types all run. `ibm_code_engine_function` takes the place of
+  `ibm_function_namespace` in that list: IBM has withdrawn Cloud Functions.
+
+### Building on MCLE
+
+- `examples/external-plugin`: a service built outside MCLE, and `TestServer::start_plugins` in
+  `mcle-testkit` to test one. `mcle-sdk` has no stability promise yet
+  ([review](docs/sdk-1.0-review.md)).
+- Google's and Microsoft's own Terraform provider tests run nightly against MCLE, report-only.
+- CircleCI, Buildkite and Bazel files for the reference apps. They have not yet run on those systems.
+
 ### IBM Cloud: more of the Terraform provider
 
 - Seven more of the most-used `IBM-Cloud/ibm` types run unmodified (tested with provider 1.x):
@@ -58,6 +148,33 @@ On the `main` branch and in no release yet: 0.2.0 has none of what is listed her
   its conditions (MFA, `sts:ExternalId`). It was not judged before, so a caller with an identity
   policy could assume any role in the account. `GetSessionToken` with an access key needs no
   permission.
+- **With `MCLE_IAM=enforce`, AWS**: `PutEvents` is judged per event bus; the queue URL of another account is judged
+  against its owner; a resource policy that names an account grants that account's callers what their
+  own policies allow; Lambda permissions are kept per version and alias.
+- AWS: `RunInstances` refuses an unknown `KeyName`; API Gateway request validators are enforced, and
+  `DeleteRestApi` is refused while a custom domain maps to the API; immutable ECR tags are enforced on
+  `PutImage`; deleting a state machine version that an alias names is refused;
+  an instance with `disableApiTermination`, a network ACL in use and a snapshot an image uses cannot be
+  removed; new network ACLs carry the default deny entries;
+  `DescribeAutoScalingInstances` reports the real lifecycle state. In Step Functions, `Assign`
+  variable names are validated and `Output` in a JSONPath `Catch` is refused.
+- Azure: leased and immutable blobs refuse writes, blob headers MCLE does not implement are refused
+  instead of ignored, and the key and secret of a Key Vault certificate cannot be changed on their own.
+- Azure: the object ids of applications and managed identities are version 4 UUIDs, as Entra's are.
+  Saved state is upgraded when it is loaded; ids copied elsewhere no longer match. `Contributor`, `Key
+  Vault Administrator` and five data roles now allow exactly what Microsoft's do, which for
+  `Contributor` and the Storage data roles is less than before. Invalid budgets are refused,
+  one without a `timePeriod` among them. `Storage Blob Data Contributor` no longer reads blob tags.
+- Google Cloud: deleted and replaced Cloud Storage objects are kept for 7 days (soft delete), and
+  holds and retention block deletes. Existing Logging sinks now deliver. Topics with a schema reject
+  messages that do not match it. `images.get` and `images.list` return your own images.
+- Oracle Cloud: archived objects must be restored before they are read, an unknown storage tier is
+  refused, replication destinations are read-only, and retention rules block writes. `volume-family`
+  in a policy grants its resource types.
+- IBM Cloud: bucket protection and Object Lock default retention are enforced in Cloud Object Storage.
+  A partitioned Cloudant database needs `partition:id` document ids, and a Cloud Logs query sees only the
+  records of its own instance.
+- The certificate directory holds a `ca.lock` file, and building MCLE needs Rust 1.90 or newer.
 - IBM Cloud: creating a Kubernetes Service cluster needs a VPC, a subnet and at least one worker.
 - `iam:ListPolicies` returns AWS managed policies too, as AWS does; pass `Scope=Local` for your own.
 - Pausing or resuming an Azure SQL database that is not a data warehouse is refused.
@@ -315,6 +432,16 @@ These are stricter under `--iam enforce`:
 
 ### Fixed
 
+- Amazon EC2: changes made at the same time, as Terraform makes them, no longer overwrite each other. A
+  route table could lose an association, and a VPC could get default resources twice and then not be
+  deletable.
+- Google Cloud: a project looked up by its number returns its id, and service account keys return
+  `publicKeyData` as `publicKeyType` asks.
+- Azure: provider paths at tenant scope no longer reach Blob storage.
+- Two instances starting at once could create a certificate that did not match its key.
+- An Azure MySQL or PostgreSQL server loaded from a snapshot gets its container when its password is
+  set again.
+- Cloud Run and Cloud Functions receive `HEAD` and `OPTIONS` requests.
 - S3 objects report their encryption: `AES256`, or what the request or the bucket asks for.
   `HeadBucket` returns the bucket's region.
 - Index, time-to-live and backup changes made to one DynamoDB table at the same time no longer

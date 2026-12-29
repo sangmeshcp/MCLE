@@ -49,6 +49,30 @@
         "operationId": "remove_member_from_access_group",
         "x-mcle-iam-action": "iam-groups.members.remove"
       }
+    },
+    "/v2/groups/{access_group_id}/rules": {
+      "post": {
+        "operationId": "add_access_group_rule",
+        "x-mcle-iam-action": "iam-groups.rules.create"
+      },
+      "get": {
+        "operationId": "list_access_group_rules",
+        "x-mcle-iam-action": "iam-groups.rules.list"
+      }
+    },
+    "/v2/groups/{access_group_id}/rules/{rule_id}": {
+      "get": {
+        "operationId": "get_access_group_rule",
+        "x-mcle-iam-action": "iam-groups.rules.read"
+      },
+      "put": {
+        "operationId": "replace_access_group_rule",
+        "x-mcle-iam-action": "iam-groups.rules.update"
+      },
+      "delete": {
+        "operationId": "remove_access_group_rule",
+        "x-mcle-iam-action": "iam-groups.rules.delete"
+      }
     }
   }
 }

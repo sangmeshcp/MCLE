@@ -47,6 +47,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn get_settings(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn get_target(
         &self,
         ctx: &RequestContext,
@@ -62,6 +69,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_targets(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn put_settings(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -126,6 +140,10 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.get_route(ctx, Request { body, raw: input }).await?)
         }
+        super::op::GET_SETTINGS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.get_settings(ctx, Request { body, raw: input }).await?)
+        }
         super::op::GET_TARGET => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.get_target(ctx, Request { body, raw: input }).await?)
@@ -137,6 +155,10 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::LIST_TARGETS => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.list_targets(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::PUT_SETTINGS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.put_settings(ctx, Request { body, raw: input }).await?)
         }
         super::op::REPLACE_ROUTE => {
             let body: serde_json::Value = decode(&input.body)?;

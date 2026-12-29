@@ -70,3 +70,15 @@ def test_tags_delete_only_unused(clients):
     tags.detach_tag(resources=res(CRN_C, CRN_D), tag_names=["x:1"])
     assert tags.delete_tag("x:1").get_result()["results"] == [{"tag_name": "x:1", "is_error": False}]
     assert names(tags.list_tags(attached_to=CRN_C)) == ["y:2"]
+
+
+# verifies(L2): ibm/globaltagging: create_tag
+def test_create_tag(mcle):
+    c = GlobalTaggingV1(authenticator=IAMAuthenticator("any-api-key", url=mcle))
+    c.set_service_url(mcle)
+    c.set_default_headers({"Host": "tags.global-search-tagging.cloud.ibm.com"})
+    made = c.create_tag(["env:Prod"], tag_type="access").get_result()["results"]
+    assert made == [{"tag_name": "env:prod", "is_error": False}]
+    assert "env:prod" in [t["name"] for t in c.list_tags(tag_type="access").get_result()["items"]]
+    c.delete_tag("env:prod", tag_type="access")
+    assert "env:prod" not in [t["name"] for t in c.list_tags(tag_type="access").get_result()["items"]]

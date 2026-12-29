@@ -73,7 +73,7 @@ resources = [
   "ibm_is_volume", "ibm_is_ssh_key", "ibm_is_lb", "ibm_is_lb_listener", "ibm_is_lb_pool",
   "ibm_is_vpc_routing_table", "ibm_is_network_acl", "ibm_container_vpc_cluster", "ibm_container_vpc_worker_pool", "ibm_cr_namespace",
   "ibm_sm_secret_group", "ibm_sm_arbitrary_secret", "ibm_sm_username_password_secret", "ibm_kms_key", "ibm_kms_key_rings",
-  "ibm_event_streams_topic", "ibm_code_engine_project", "ibm_code_engine_app", "ibm_code_engine_job", "ibm_function_namespace",
+  "ibm_event_streams_topic", "ibm_code_engine_project", "ibm_code_engine_app", "ibm_code_engine_job", "ibm_code_engine_function",
   "ibm_database", "ibm_dns_zone", "ibm_dns_resource_record", "ibm_cis_domain", "ibm_cis_dns_record",
   "ibm_atracker_target", "ibm_atracker_route", "ibm_logs_router_target", "ibm_en_destination_webhook", "ibm_tg_gateway",
 ]

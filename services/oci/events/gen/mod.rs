@@ -17,14 +17,27 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
 
 pub mod op {
     use mcle_sdk::OpId;
-    pub const CREATE_RULE: OpId = OpId(0);
-    pub const DELETE_RULE: OpId = OpId(1);
-    pub const GET_RULE: OpId = OpId(2);
-    pub const LIST_RULES: OpId = OpId(3);
-    pub const UPDATE_RULE: OpId = OpId(4);
+    pub const CHANGE_RULE_COMPARTMENT: OpId = OpId(0);
+    pub const CREATE_RULE: OpId = OpId(1);
+    pub const DELETE_RULE: OpId = OpId(2);
+    pub const GET_RULE: OpId = OpId(3);
+    pub const LIST_RULES: OpId = OpId(4);
+    pub const UPDATE_RULE: OpId = OpId(5);
 }
 
-pub static OPS: [OpMeta; 5] = [
+pub static OPS: [OpMeta; 6] = [
+    OpMeta {
+        name: "ChangeRuleCompartment",
+        iam_action: IamAction("CLOUD_EVENTS_RULE_UPDATE"),
+        resource: ResourceExtractor::Template("{ruleId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
     OpMeta {
         name: "CreateRule",
         iam_action: IamAction("CLOUD_EVENTS_RULE_CREATE"),
@@ -94,22 +107,22 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(0),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/20181201/rules",
+                path: "/20181201/rules/{ruleId}/actions/changeCompartment",
                 query: &[],
             },
         },
         Route {
             op: OpId(1),
             matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/20181201/rules/{ruleId}",
+                method: "POST",
+                path: "/20181201/rules",
                 query: &[],
             },
         },
         Route {
             op: OpId(2),
             matcher: RouteMatch::Rest {
-                method: "GET",
+                method: "DELETE",
                 path: "/20181201/rules/{ruleId}",
                 query: &[],
             },
@@ -118,12 +131,20 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(3),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/20181201/rules",
+                path: "/20181201/rules/{ruleId}",
                 query: &[],
             },
         },
         Route {
             op: OpId(4),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20181201/rules",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(5),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/20181201/rules/{ruleId}",

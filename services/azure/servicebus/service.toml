@@ -188,3 +188,12 @@ level = "L0"
 [ops.Namespaces_CheckNameAvailability]
 custom = true
 level = "L2"
+[ops.Namespaces_RegenerateKeys]
+custom = true
+level = "L2"
+[ops.Queues_RegenerateKeys]
+custom = true
+level = "L2"
+[ops.Topics_RegenerateKeys]
+custom = true
+level = "L2"

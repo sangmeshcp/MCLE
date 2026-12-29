@@ -6,6 +6,9 @@ tier = "T0"
 engines = ["crud", "registry"]
 owners = ["@mcle/aws"]
 facade = "custom"
+known_gaps = [
+    "Images are not scanned, whatever scanOnPush says. Immutable tags are enforced on PutImage, not on pushes through the registry protocol.",
+]
 
 [service.api]
 source = "aws/api-models-aws@55c751ae4746cb336ca88feed4c6bbeb5553527e"
@@ -55,6 +58,16 @@ list_field = "repositories"
 "missing.GetRepositoryPolicy" = "RepositoryPolicyNotFoundException"
 not_found_code = "RepositoryNotFoundException"
 exists_code = "RepositoryAlreadyExistsException"
+
+[ops.PutImageTagMutability]
+resource = "template:{repositoryName}"
+custom = true
+level = "L2"
+
+[ops.PutImageScanningConfiguration]
+resource = "template:{repositoryName}"
+custom = true
+level = "L2"
 
 [ops.CreateRepository]
 resource = "template:{repositoryName}"

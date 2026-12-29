@@ -1,0 +1,11 @@
+# The reference apps on Buildkite (DESIGN.md §19.3, docs/decisions/0083). Agents need Docker
+# with Compose v2. Not yet run on Buildkite.
+steps:
+  - label: ":package: reference app {{matrix}}"
+    matrix: [aws, azure, gcp, oci, ibm]
+    timeout_in_minutes: 60
+    command: |
+      compose="docker compose -p mcle-$$BUILDKITE_JOB_ID -f examples/reference-app/ci/compose.yml"
+      trap '$$compose down -v' EXIT
+      $$compose up -d --wait postgres mysql
+      $$compose run --rm job sh -c 'apt-get update -qq && apt-get install -y -qq python3-venv >/dev/null && examples/reference-app/ci/run.sh {{matrix}}'

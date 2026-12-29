@@ -18,34 +18,89 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
 pub mod op {
     use mcle_sdk::OpId;
     pub const CREATE_DESTINATION: OpId = OpId(0);
-    pub const CREATE_SOURCES: OpId = OpId(1);
-    pub const CREATE_SUBSCRIPTION: OpId = OpId(2);
-    pub const CREATE_TOPIC: OpId = OpId(3);
-    pub const DELETE_DESTINATION: OpId = OpId(4);
-    pub const DELETE_SOURCE: OpId = OpId(5);
-    pub const DELETE_SUBSCRIPTION: OpId = OpId(6);
-    pub const DELETE_TOPIC: OpId = OpId(7);
-    pub const GET_DESTINATION: OpId = OpId(8);
-    pub const GET_SOURCE: OpId = OpId(9);
-    pub const GET_SUBSCRIPTION: OpId = OpId(10);
-    pub const GET_TOPIC: OpId = OpId(11);
-    pub const LIST_DESTINATIONS: OpId = OpId(12);
-    pub const LIST_SOURCES: OpId = OpId(13);
-    pub const LIST_SUBSCRIPTIONS: OpId = OpId(14);
-    pub const LIST_TOPICS: OpId = OpId(15);
-    pub const REPLACE_TOPIC: OpId = OpId(16);
-    pub const SEND_NOTIFICATIONS: OpId = OpId(17);
-    pub const TEST_DESTINATION: OpId = OpId(18);
-    pub const UPDATE_DESTINATION: OpId = OpId(19);
-    pub const UPDATE_SOURCE: OpId = OpId(20);
-    pub const UPDATE_SUBSCRIPTION: OpId = OpId(21);
+    pub const CREATE_INTEGRATION: OpId = OpId(1);
+    pub const CREATE_SMTP_CONFIGURATION: OpId = OpId(2);
+    pub const CREATE_SMTP_USER: OpId = OpId(3);
+    pub const CREATE_SOURCES: OpId = OpId(4);
+    pub const CREATE_SUBSCRIPTION: OpId = OpId(5);
+    pub const CREATE_TEMPLATE: OpId = OpId(6);
+    pub const CREATE_TOPIC: OpId = OpId(7);
+    pub const DELETE_DESTINATION: OpId = OpId(8);
+    pub const DELETE_SMTP_CONFIGURATION: OpId = OpId(9);
+    pub const DELETE_SMTP_USER: OpId = OpId(10);
+    pub const DELETE_SOURCE: OpId = OpId(11);
+    pub const DELETE_SUBSCRIPTION: OpId = OpId(12);
+    pub const DELETE_TEMPLATE: OpId = OpId(13);
+    pub const DELETE_TOPIC: OpId = OpId(14);
+    pub const GET_DESTINATION: OpId = OpId(15);
+    pub const GET_INTEGRATION: OpId = OpId(16);
+    pub const GET_SMTP_CONFIGURATION: OpId = OpId(17);
+    pub const GET_SMTP_USER: OpId = OpId(18);
+    pub const GET_SOURCE: OpId = OpId(19);
+    pub const GET_SUBSCRIPTION: OpId = OpId(20);
+    pub const GET_TEMPLATE: OpId = OpId(21);
+    pub const GET_TOPIC: OpId = OpId(22);
+    pub const LIST_DESTINATIONS: OpId = OpId(23);
+    pub const LIST_INTEGRATIONS: OpId = OpId(24);
+    pub const LIST_SMTP_CONFIGURATIONS: OpId = OpId(25);
+    pub const LIST_SMTP_USERS: OpId = OpId(26);
+    pub const LIST_SOURCES: OpId = OpId(27);
+    pub const LIST_SUBSCRIPTIONS: OpId = OpId(28);
+    pub const LIST_TEMPLATES: OpId = OpId(29);
+    pub const LIST_TOPICS: OpId = OpId(30);
+    pub const REPLACE_INTEGRATION: OpId = OpId(31);
+    pub const REPLACE_TEMPLATE: OpId = OpId(32);
+    pub const REPLACE_TOPIC: OpId = OpId(33);
+    pub const SEND_NOTIFICATIONS: OpId = OpId(34);
+    pub const TEST_DESTINATION: OpId = OpId(35);
+    pub const UPDATE_DESTINATION: OpId = OpId(36);
+    pub const UPDATE_SMTP_CONFIGURATION: OpId = OpId(37);
+    pub const UPDATE_SMTP_USER: OpId = OpId(38);
+    pub const UPDATE_SOURCE: OpId = OpId(39);
+    pub const UPDATE_SUBSCRIPTION: OpId = OpId(40);
 }
 
-pub static OPS: [OpMeta; 22] = [
+pub static OPS: [OpMeta; 41] = [
     OpMeta {
         name: "create_destination",
         iam_action: IamAction("event-notifications.destinations.create"),
         resource: ResourceExtractor::Template("instances/{instance_id}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "create_integration",
+        iam_action: IamAction("event-notifications.integrations.create"),
+        resource: ResourceExtractor::Template("instances/{instance_id}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "create_smtp_configuration",
+        iam_action: IamAction("event-notifications.smtp-configurations.create"),
+        resource: ResourceExtractor::Template("instances/{instance_id}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "create_smtp_user",
+        iam_action: IamAction("event-notifications.smtp-users.create"),
+        resource: ResourceExtractor::Template("instances/{instance_id}/smtp/config/{id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -69,6 +124,18 @@ pub static OPS: [OpMeta; 22] = [
     OpMeta {
         name: "create_subscription",
         iam_action: IamAction("event-notifications.subscriptions.create"),
+        resource: ResourceExtractor::Template("instances/{instance_id}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "create_template",
+        iam_action: IamAction("event-notifications.templates.create"),
         resource: ResourceExtractor::Template("instances/{instance_id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -103,6 +170,32 @@ pub static OPS: [OpMeta; 22] = [
         permissions: &[],
     },
     OpMeta {
+        name: "delete_smtp_configuration",
+        iam_action: IamAction("event-notifications.smtp-configurations.delete"),
+        resource: ResourceExtractor::Template("instances/{instance_id}/smtp/config/{id}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "delete_smtp_user",
+        iam_action: IamAction("event-notifications.smtp-users.delete"),
+        resource: ResourceExtractor::Template(
+            "instances/{instance_id}/smtp/config/{id}/users/{user_id}",
+        ),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "delete_source",
         iam_action: IamAction("event-notifications.sources.delete"),
         resource: ResourceExtractor::Template("instances/{instance_id}/sources/{id}"),
@@ -118,6 +211,18 @@ pub static OPS: [OpMeta; 22] = [
         name: "delete_subscription",
         iam_action: IamAction("event-notifications.subscriptions.delete"),
         resource: ResourceExtractor::Template("instances/{instance_id}/subscriptions/{id}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "delete_template",
+        iam_action: IamAction("event-notifications.templates.delete"),
+        resource: ResourceExtractor::Template("instances/{instance_id}/templates/{id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -151,6 +256,44 @@ pub static OPS: [OpMeta; 22] = [
         permissions: &[],
     },
     OpMeta {
+        name: "get_integration",
+        iam_action: IamAction("event-notifications.integrations.read"),
+        resource: ResourceExtractor::Template("instances/{instance_id}/integrations/{id}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "get_smtp_configuration",
+        iam_action: IamAction("event-notifications.smtp-configurations.read"),
+        resource: ResourceExtractor::Template("instances/{instance_id}/smtp/config/{id}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "get_smtp_user",
+        iam_action: IamAction("event-notifications.smtp-users.read"),
+        resource: ResourceExtractor::Template(
+            "instances/{instance_id}/smtp/config/{id}/users/{user_id}",
+        ),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "get_source",
         iam_action: IamAction("event-notifications.sources.read"),
         resource: ResourceExtractor::Template("instances/{instance_id}/sources/{id}"),
@@ -166,6 +309,18 @@ pub static OPS: [OpMeta; 22] = [
         name: "get_subscription",
         iam_action: IamAction("event-notifications.subscriptions.read"),
         resource: ResourceExtractor::Template("instances/{instance_id}/subscriptions/{id}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "get_template",
+        iam_action: IamAction("event-notifications.templates.read"),
+        resource: ResourceExtractor::Template("instances/{instance_id}/templates/{id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -199,6 +354,42 @@ pub static OPS: [OpMeta; 22] = [
         permissions: &[],
     },
     OpMeta {
+        name: "list_integrations",
+        iam_action: IamAction("event-notifications.integrations.list"),
+        resource: ResourceExtractor::Template("instances/{instance_id}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "list_smtp_configurations",
+        iam_action: IamAction("event-notifications.smtp-configurations.list"),
+        resource: ResourceExtractor::Template("instances/{instance_id}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "list_smtp_users",
+        iam_action: IamAction("event-notifications.smtp-users.list"),
+        resource: ResourceExtractor::Template("instances/{instance_id}/smtp/config/{id}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "list_sources",
         iam_action: IamAction("event-notifications.sources.list"),
         resource: ResourceExtractor::Template("instances/{instance_id}"),
@@ -223,9 +414,45 @@ pub static OPS: [OpMeta; 22] = [
         permissions: &[],
     },
     OpMeta {
+        name: "list_templates",
+        iam_action: IamAction("event-notifications.templates.list"),
+        resource: ResourceExtractor::Template("instances/{instance_id}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "list_topics",
         iam_action: IamAction("event-notifications.topics.list"),
         resource: ResourceExtractor::Template("instances/{instance_id}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "replace_integration",
+        iam_action: IamAction("event-notifications.integrations.update"),
+        resource: ResourceExtractor::Template("instances/{instance_id}/integrations/{id}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "replace_template",
+        iam_action: IamAction("event-notifications.templates.update"),
+        resource: ResourceExtractor::Template("instances/{instance_id}/templates/{id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -283,6 +510,32 @@ pub static OPS: [OpMeta; 22] = [
         permissions: &[],
     },
     OpMeta {
+        name: "update_smtp_configuration",
+        iam_action: IamAction("event-notifications.smtp-configurations.update"),
+        resource: ResourceExtractor::Template("instances/{instance_id}/smtp/config/{id}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "update_smtp_user",
+        iam_action: IamAction("event-notifications.smtp-users.update"),
+        resource: ResourceExtractor::Template(
+            "instances/{instance_id}/smtp/config/{id}/users/{user_id}",
+        ),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "update_source",
         iam_action: IamAction("event-notifications.sources.update"),
         resource: ResourceExtractor::Template("instances/{instance_id}/sources/{id}"),
@@ -308,186 +561,48 @@ pub static OPS: [OpMeta; 22] = [
     },
 ];
 
-pub static ROUTES: RouteTable = RouteTable {
-    case_insensitive: false,
-    routes: &[
-        Route {
-            op: OpId(0),
-            matcher: RouteMatch::Rest {
-                method: "POST",
-                path: "/event-notifications/v1/instances/{instance_id}/destinations",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(1),
-            matcher: RouteMatch::Rest {
-                method: "POST",
-                path: "/event-notifications/v1/instances/{instance_id}/sources",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(2),
-            matcher: RouteMatch::Rest {
-                method: "POST",
-                path: "/event-notifications/v1/instances/{instance_id}/subscriptions",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(3),
-            matcher: RouteMatch::Rest {
-                method: "POST",
-                path: "/event-notifications/v1/instances/{instance_id}/topics",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(4),
-            matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/event-notifications/v1/instances/{instance_id}/destinations/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(5),
-            matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/event-notifications/v1/instances/{instance_id}/sources/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(6),
-            matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/event-notifications/v1/instances/{instance_id}/subscriptions/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(7),
-            matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/event-notifications/v1/instances/{instance_id}/topics/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(8),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/event-notifications/v1/instances/{instance_id}/destinations/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(9),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/event-notifications/v1/instances/{instance_id}/sources/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(10),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/event-notifications/v1/instances/{instance_id}/subscriptions/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(11),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/event-notifications/v1/instances/{instance_id}/topics/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(12),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/event-notifications/v1/instances/{instance_id}/destinations",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(13),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/event-notifications/v1/instances/{instance_id}/sources",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(14),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/event-notifications/v1/instances/{instance_id}/subscriptions",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(15),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/event-notifications/v1/instances/{instance_id}/topics",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(16),
-            matcher: RouteMatch::Rest {
-                method: "PUT",
-                path: "/event-notifications/v1/instances/{instance_id}/topics/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(17),
-            matcher: RouteMatch::Rest {
-                method: "POST",
-                path: "/event-notifications/v1/instances/{instance_id}/notifications",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(18),
-            matcher: RouteMatch::Rest {
-                method: "POST",
-                path: "/event-notifications/v1/instances/{instance_id}/destinations/{id}/test",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(19),
-            matcher: RouteMatch::Rest {
-                method: "PATCH",
-                path: "/event-notifications/v1/instances/{instance_id}/destinations/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(20),
-            matcher: RouteMatch::Rest {
-                method: "PATCH",
-                path: "/event-notifications/v1/instances/{instance_id}/sources/{id}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(21),
-            matcher: RouteMatch::Rest {
-                method: "PATCH",
-                path: "/event-notifications/v1/instances/{instance_id}/subscriptions/{id}",
-                query: &[],
-            },
-        },
-    ],
-};
+pub static ROUTES: RouteTable = RouteTable { case_insensitive: false, routes: &[
+    Route { op: OpId(0), matcher: RouteMatch::Rest { method: "POST", path: "/event-notifications/v1/instances/{instance_id}/destinations", query: &[] } },
+    Route { op: OpId(1), matcher: RouteMatch::Rest { method: "POST", path: "/event-notifications/v1/instances/{instance_id}/integrations", query: &[] } },
+    Route { op: OpId(2), matcher: RouteMatch::Rest { method: "POST", path: "/event-notifications/v1/instances/{instance_id}/smtp/config", query: &[] } },
+    Route { op: OpId(3), matcher: RouteMatch::Rest { method: "POST", path: "/event-notifications/v1/instances/{instance_id}/smtp/config/{id}/users", query: &[] } },
+    Route { op: OpId(4), matcher: RouteMatch::Rest { method: "POST", path: "/event-notifications/v1/instances/{instance_id}/sources", query: &[] } },
+    Route { op: OpId(5), matcher: RouteMatch::Rest { method: "POST", path: "/event-notifications/v1/instances/{instance_id}/subscriptions", query: &[] } },
+    Route { op: OpId(6), matcher: RouteMatch::Rest { method: "POST", path: "/event-notifications/v1/instances/{instance_id}/templates", query: &[] } },
+    Route { op: OpId(7), matcher: RouteMatch::Rest { method: "POST", path: "/event-notifications/v1/instances/{instance_id}/topics", query: &[] } },
+    Route { op: OpId(8), matcher: RouteMatch::Rest { method: "DELETE", path: "/event-notifications/v1/instances/{instance_id}/destinations/{id}", query: &[] } },
+    Route { op: OpId(9), matcher: RouteMatch::Rest { method: "DELETE", path: "/event-notifications/v1/instances/{instance_id}/smtp/config/{id}", query: &[] } },
+    Route { op: OpId(10), matcher: RouteMatch::Rest { method: "DELETE", path: "/event-notifications/v1/instances/{instance_id}/smtp/config/{id}/users/{user_id}", query: &[] } },
+    Route { op: OpId(11), matcher: RouteMatch::Rest { method: "DELETE", path: "/event-notifications/v1/instances/{instance_id}/sources/{id}", query: &[] } },
+    Route { op: OpId(12), matcher: RouteMatch::Rest { method: "DELETE", path: "/event-notifications/v1/instances/{instance_id}/subscriptions/{id}", query: &[] } },
+    Route { op: OpId(13), matcher: RouteMatch::Rest { method: "DELETE", path: "/event-notifications/v1/instances/{instance_id}/templates/{id}", query: &[] } },
+    Route { op: OpId(14), matcher: RouteMatch::Rest { method: "DELETE", path: "/event-notifications/v1/instances/{instance_id}/topics/{id}", query: &[] } },
+    Route { op: OpId(15), matcher: RouteMatch::Rest { method: "GET", path: "/event-notifications/v1/instances/{instance_id}/destinations/{id}", query: &[] } },
+    Route { op: OpId(16), matcher: RouteMatch::Rest { method: "GET", path: "/event-notifications/v1/instances/{instance_id}/integrations/{id}", query: &[] } },
+    Route { op: OpId(17), matcher: RouteMatch::Rest { method: "GET", path: "/event-notifications/v1/instances/{instance_id}/smtp/config/{id}", query: &[] } },
+    Route { op: OpId(18), matcher: RouteMatch::Rest { method: "GET", path: "/event-notifications/v1/instances/{instance_id}/smtp/config/{id}/users/{user_id}", query: &[] } },
+    Route { op: OpId(19), matcher: RouteMatch::Rest { method: "GET", path: "/event-notifications/v1/instances/{instance_id}/sources/{id}", query: &[] } },
+    Route { op: OpId(20), matcher: RouteMatch::Rest { method: "GET", path: "/event-notifications/v1/instances/{instance_id}/subscriptions/{id}", query: &[] } },
+    Route { op: OpId(21), matcher: RouteMatch::Rest { method: "GET", path: "/event-notifications/v1/instances/{instance_id}/templates/{id}", query: &[] } },
+    Route { op: OpId(22), matcher: RouteMatch::Rest { method: "GET", path: "/event-notifications/v1/instances/{instance_id}/topics/{id}", query: &[] } },
+    Route { op: OpId(23), matcher: RouteMatch::Rest { method: "GET", path: "/event-notifications/v1/instances/{instance_id}/destinations", query: &[] } },
+    Route { op: OpId(24), matcher: RouteMatch::Rest { method: "GET", path: "/event-notifications/v1/instances/{instance_id}/integrations", query: &[] } },
+    Route { op: OpId(25), matcher: RouteMatch::Rest { method: "GET", path: "/event-notifications/v1/instances/{instance_id}/smtp/config", query: &[] } },
+    Route { op: OpId(26), matcher: RouteMatch::Rest { method: "GET", path: "/event-notifications/v1/instances/{instance_id}/smtp/config/{id}/users", query: &[] } },
+    Route { op: OpId(27), matcher: RouteMatch::Rest { method: "GET", path: "/event-notifications/v1/instances/{instance_id}/sources", query: &[] } },
+    Route { op: OpId(28), matcher: RouteMatch::Rest { method: "GET", path: "/event-notifications/v1/instances/{instance_id}/subscriptions", query: &[] } },
+    Route { op: OpId(29), matcher: RouteMatch::Rest { method: "GET", path: "/event-notifications/v1/instances/{instance_id}/templates", query: &[] } },
+    Route { op: OpId(30), matcher: RouteMatch::Rest { method: "GET", path: "/event-notifications/v1/instances/{instance_id}/topics", query: &[] } },
+    Route { op: OpId(31), matcher: RouteMatch::Rest { method: "PUT", path: "/event-notifications/v1/instances/{instance_id}/integrations/{id}", query: &[] } },
+    Route { op: OpId(32), matcher: RouteMatch::Rest { method: "PUT", path: "/event-notifications/v1/instances/{instance_id}/templates/{id}", query: &[] } },
+    Route { op: OpId(33), matcher: RouteMatch::Rest { method: "PUT", path: "/event-notifications/v1/instances/{instance_id}/topics/{id}", query: &[] } },
+    Route { op: OpId(34), matcher: RouteMatch::Rest { method: "POST", path: "/event-notifications/v1/instances/{instance_id}/notifications", query: &[] } },
+    Route { op: OpId(35), matcher: RouteMatch::Rest { method: "POST", path: "/event-notifications/v1/instances/{instance_id}/destinations/{id}/test", query: &[] } },
+    Route { op: OpId(36), matcher: RouteMatch::Rest { method: "PATCH", path: "/event-notifications/v1/instances/{instance_id}/destinations/{id}", query: &[] } },
+    Route { op: OpId(37), matcher: RouteMatch::Rest { method: "PATCH", path: "/event-notifications/v1/instances/{instance_id}/smtp/config/{id}", query: &[] } },
+    Route { op: OpId(38), matcher: RouteMatch::Rest { method: "PATCH", path: "/event-notifications/v1/instances/{instance_id}/smtp/config/{id}/users/{user_id}", query: &[] } },
+    Route { op: OpId(39), matcher: RouteMatch::Rest { method: "PATCH", path: "/event-notifications/v1/instances/{instance_id}/sources/{id}", query: &[] } },
+    Route { op: OpId(40), matcher: RouteMatch::Rest { method: "PATCH", path: "/event-notifications/v1/instances/{instance_id}/subscriptions/{id}", query: &[] } },
+] };
 
 pub static CRUD_RESOURCES: [CrudResource; 0] = [];

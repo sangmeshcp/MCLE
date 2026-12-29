@@ -42,6 +42,46 @@ pub struct CreateAliasRequest {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct CreateGrantRequest {
+    #[serde(rename = "Constraints", skip_serializing_if = "Option::is_none")]
+    pub constraints: Option<Box<GrantConstraints>>,
+    #[serde(rename = "DryRun", skip_serializing_if = "Option::is_none")]
+    pub dry_run: Option<bool>,
+    #[serde(rename = "GrantTokens", skip_serializing_if = "Option::is_none")]
+    pub grant_tokens: Option<Vec<String>>,
+    #[serde(rename = "GranteePrincipal", skip_serializing_if = "Option::is_none")]
+    pub grantee_principal: Option<String>,
+    #[serde(
+        rename = "GranteeServicePrincipal",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub grantee_service_principal: Option<String>,
+    #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
+    pub key_id: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "Operations", skip_serializing_if = "Option::is_none")]
+    pub operations: Option<Vec<String>>,
+    #[serde(rename = "RetiringPrincipal", skip_serializing_if = "Option::is_none")]
+    pub retiring_principal: Option<String>,
+    #[serde(
+        rename = "RetiringServicePrincipal",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub retiring_service_principal: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateGrantResponse {
+    #[serde(rename = "GrantId", skip_serializing_if = "Option::is_none")]
+    pub grant_id: Option<String>,
+    #[serde(rename = "GrantToken", skip_serializing_if = "Option::is_none")]
+    pub grant_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct CreateKeyRequest {
     #[serde(
         rename = "BypassPolicyLockoutSafetyCheck",
@@ -541,6 +581,56 @@ pub struct GetPublicKeyResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct GrantConstraints {
+    #[serde(
+        rename = "EncryptionContextEquals",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub encryption_context_equals: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(
+        rename = "EncryptionContextSubset",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub encryption_context_subset: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "SourceArn", skip_serializing_if = "Option::is_none")]
+    pub source_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GrantListEntry {
+    #[serde(rename = "Constraints", skip_serializing_if = "Option::is_none")]
+    pub constraints: Option<Box<GrantConstraints>>,
+    #[serde(rename = "CreationDate", skip_serializing_if = "Option::is_none")]
+    pub creation_date: Option<serde_json::Value>,
+    #[serde(rename = "GrantId", skip_serializing_if = "Option::is_none")]
+    pub grant_id: Option<String>,
+    #[serde(rename = "GranteePrincipal", skip_serializing_if = "Option::is_none")]
+    pub grantee_principal: Option<String>,
+    #[serde(
+        rename = "GranteeServicePrincipal",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub grantee_service_principal: Option<String>,
+    #[serde(rename = "IssuingAccount", skip_serializing_if = "Option::is_none")]
+    pub issuing_account: Option<String>,
+    #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
+    pub key_id: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "Operations", skip_serializing_if = "Option::is_none")]
+    pub operations: Option<Vec<String>>,
+    #[serde(rename = "RetiringPrincipal", skip_serializing_if = "Option::is_none")]
+    pub retiring_principal: Option<String>,
+    #[serde(
+        rename = "RetiringServicePrincipal",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub retiring_service_principal: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ImportKeyMaterialRequest {
     #[serde(
         rename = "EncryptedKeyMaterial",
@@ -691,6 +781,37 @@ pub struct ListAliasesResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ListGrantsRequest {
+    #[serde(rename = "GrantId", skip_serializing_if = "Option::is_none")]
+    pub grant_id: Option<String>,
+    #[serde(rename = "GranteePrincipal", skip_serializing_if = "Option::is_none")]
+    pub grantee_principal: Option<String>,
+    #[serde(
+        rename = "GranteeServicePrincipal",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub grantee_service_principal: Option<String>,
+    #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
+    pub key_id: Option<String>,
+    #[serde(rename = "Limit", skip_serializing_if = "Option::is_none")]
+    pub limit: Option<i64>,
+    #[serde(rename = "Marker", skip_serializing_if = "Option::is_none")]
+    pub marker: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListGrantsResponse {
+    #[serde(rename = "Grants", skip_serializing_if = "Option::is_none")]
+    pub grants: Option<Vec<GrantListEntry>>,
+    #[serde(rename = "NextMarker", skip_serializing_if = "Option::is_none")]
+    pub next_marker: Option<String>,
+    #[serde(rename = "Truncated", skip_serializing_if = "Option::is_none")]
+    pub truncated: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ListKeyPoliciesRequest {
     #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
     pub key_id: Option<String>,
@@ -777,6 +898,22 @@ pub struct ListResourceTagsResponse {
     pub tags: Option<Vec<Tag>>,
     #[serde(rename = "Truncated", skip_serializing_if = "Option::is_none")]
     pub truncated: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListRetirableGrantsRequest {
+    #[serde(rename = "Limit", skip_serializing_if = "Option::is_none")]
+    pub limit: Option<i64>,
+    #[serde(rename = "Marker", skip_serializing_if = "Option::is_none")]
+    pub marker: Option<String>,
+    #[serde(rename = "RetiringPrincipal", skip_serializing_if = "Option::is_none")]
+    pub retiring_principal: Option<String>,
+    #[serde(
+        rename = "RetiringServicePrincipal",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub retiring_service_principal: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -896,6 +1033,30 @@ pub struct RecipientInfo {
         skip_serializing_if = "Option::is_none"
     )]
     pub key_encryption_algorithm: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RetireGrantRequest {
+    #[serde(rename = "DryRun", skip_serializing_if = "Option::is_none")]
+    pub dry_run: Option<bool>,
+    #[serde(rename = "GrantId", skip_serializing_if = "Option::is_none")]
+    pub grant_id: Option<String>,
+    #[serde(rename = "GrantToken", skip_serializing_if = "Option::is_none")]
+    pub grant_token: Option<String>,
+    #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
+    pub key_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RevokeGrantRequest {
+    #[serde(rename = "DryRun", skip_serializing_if = "Option::is_none")]
+    pub dry_run: Option<bool>,
+    #[serde(rename = "GrantId", skip_serializing_if = "Option::is_none")]
+    pub grant_id: Option<String>,
+    #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
+    pub key_id: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

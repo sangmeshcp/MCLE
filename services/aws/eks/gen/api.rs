@@ -232,8 +232,8 @@ pub trait Api: Send + Sync {
     async fn describe_cluster_versions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeClusterVersionsRequest>,
+    ) -> Result<DescribeClusterVersionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_eks_anywhere_subscription(
@@ -735,7 +735,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_CLUSTER_VERSIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeClusterVersionsRequest = decode(&input.body)?;
             encode(
                 api.describe_cluster_versions(ctx, Request { body, raw: input })
                     .await?,

@@ -19,6 +19,20 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn add_vcn_cidr(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn attach_instance_pool_instance(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn attach_vnic(
         &self,
         ctx: &RequestContext,
@@ -33,7 +47,168 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn capture_console_history(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn change_boot_volume_backup_compartment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn change_boot_volume_compartment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn change_dhcp_options_compartment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn change_drg_compartment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn change_image_compartment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn change_instance_compartment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn change_instance_configuration_compartment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn change_instance_pool_compartment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn change_internet_gateway_compartment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn change_local_peering_gateway_compartment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn change_nat_gateway_compartment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn change_network_security_group_compartment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn change_public_ip_compartment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn change_remote_peering_connection_compartment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn change_route_table_compartment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn change_security_list_compartment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn change_service_gateway_compartment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn change_subnet_compartment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn change_vcn_compartment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn change_volume_backup_compartment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn change_volume_compartment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn connect_local_peering_gateways(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_boot_volume_backup(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -55,6 +230,27 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_drg_attachment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_image(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_instance_configuration(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_instance_pool(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -83,6 +279,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_network_security_group(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_private_ip(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -145,6 +348,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn create_volume_backup(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn create_volume_backup_policy_assignment(
         &self,
         ctx: &RequestContext,
@@ -153,6 +363,20 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_boot_volume(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_boot_volume_backup(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_console_history(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -174,6 +398,20 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_drg_attachment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_image(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_instance_configuration(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -202,6 +440,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_network_security_group(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_private_ip(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -264,7 +509,21 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn delete_volume_backup(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn delete_volume_backup_policy_assignment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn detach_instance_pool_instance(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -293,6 +552,27 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_boot_volume_attachment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_boot_volume_backup(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_console_history(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_console_history_content(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -335,6 +615,27 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_instance(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_instance_configuration(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_instance_pool(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_instance_pool_instance(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -467,6 +768,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn get_volume_backup(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn get_volume_backup_policy(
         &self,
         ctx: &RequestContext,
@@ -502,6 +810,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn launch_instance_configuration(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn list_boot_volume_attachments(
         &self,
         ctx: &RequestContext,
@@ -509,7 +824,21 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn list_boot_volume_backups(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn list_boot_volumes(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_console_histories(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -538,6 +867,27 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_images(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_instance_configurations(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_instance_pool_instances(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_instance_pools(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -580,6 +930,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_network_security_group_security_rules(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_network_security_group_vnics(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -684,7 +1041,21 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn list_volume_backups(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn list_volumes(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn modify_vcn_cidr(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -705,6 +1076,48 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn remove_vcn_cidr(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn reset_instance_pool(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn softreset_instance_pool(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn softstop_instance_pool(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn start_instance_pool(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn stop_instance_pool(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn terminate_instance(
         &self,
         ctx: &RequestContext,
@@ -712,7 +1125,28 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn terminate_instance_pool(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn update_boot_volume(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_boot_volume_backup(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_console_history(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -740,7 +1174,28 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn update_image(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn update_instance(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_instance_configuration(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_instance_pool(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -852,6 +1307,20 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn update_volume_attachment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_volume_backup(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
 }
 
 /// Decodes the JSON body into the op's input type, calls `api`, and encodes the output.
@@ -883,6 +1352,17 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::ADD_VCN_CIDR => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.add_vcn_cidr(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::ATTACH_INSTANCE_POOL_INSTANCE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.attach_instance_pool_instance(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::ATTACH_VNIC => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.attach_vnic(ctx, Request { body, raw: input }).await?)
@@ -891,10 +1371,171 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.attach_volume(ctx, Request { body, raw: input }).await?)
         }
+        super::op::CAPTURE_CONSOLE_HISTORY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.capture_console_history(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CHANGE_BOOT_VOLUME_BACKUP_COMPARTMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.change_boot_volume_backup_compartment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CHANGE_BOOT_VOLUME_COMPARTMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.change_boot_volume_compartment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CHANGE_DHCP_OPTIONS_COMPARTMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.change_dhcp_options_compartment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CHANGE_DRG_COMPARTMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.change_drg_compartment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CHANGE_IMAGE_COMPARTMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.change_image_compartment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CHANGE_INSTANCE_COMPARTMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.change_instance_compartment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CHANGE_INSTANCE_CONFIGURATION_COMPARTMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.change_instance_configuration_compartment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CHANGE_INSTANCE_POOL_COMPARTMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.change_instance_pool_compartment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CHANGE_INTERNET_GATEWAY_COMPARTMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.change_internet_gateway_compartment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CHANGE_LOCAL_PEERING_GATEWAY_COMPARTMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.change_local_peering_gateway_compartment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CHANGE_NAT_GATEWAY_COMPARTMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.change_nat_gateway_compartment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CHANGE_NETWORK_SECURITY_GROUP_COMPARTMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.change_network_security_group_compartment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CHANGE_PUBLIC_IP_COMPARTMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.change_public_ip_compartment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CHANGE_REMOTE_PEERING_CONNECTION_COMPARTMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.change_remote_peering_connection_compartment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CHANGE_ROUTE_TABLE_COMPARTMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.change_route_table_compartment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CHANGE_SECURITY_LIST_COMPARTMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.change_security_list_compartment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CHANGE_SERVICE_GATEWAY_COMPARTMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.change_service_gateway_compartment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CHANGE_SUBNET_COMPARTMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.change_subnet_compartment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CHANGE_VCN_COMPARTMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.change_vcn_compartment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CHANGE_VOLUME_BACKUP_COMPARTMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.change_volume_backup_compartment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CHANGE_VOLUME_COMPARTMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.change_volume_compartment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::CONNECT_LOCAL_PEERING_GATEWAYS => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.connect_local_peering_gateways(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_BOOT_VOLUME_BACKUP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_boot_volume_backup(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -913,6 +1554,24 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.create_drg_attachment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_IMAGE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.create_image(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::CREATE_INSTANCE_CONFIGURATION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_instance_configuration(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_INSTANCE_POOL => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_instance_pool(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -941,6 +1600,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.create_network_security_group(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_PRIVATE_IP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_private_ip(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -991,6 +1657,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.create_volume(ctx, Request { body, raw: input }).await?)
         }
+        super::op::CREATE_VOLUME_BACKUP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_volume_backup(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::CREATE_VOLUME_BACKUP_POLICY_ASSIGNMENT => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -1002,6 +1675,20 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.delete_boot_volume(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_BOOT_VOLUME_BACKUP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_boot_volume_backup(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_CONSOLE_HISTORY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_console_history(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -1020,6 +1707,17 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.delete_drg_attachment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_IMAGE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.delete_image(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::DELETE_INSTANCE_CONFIGURATION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_instance_configuration(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -1048,6 +1746,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.delete_network_security_group(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_PRIVATE_IP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_private_ip(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -1098,10 +1803,24 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.delete_volume(ctx, Request { body, raw: input }).await?)
         }
+        super::op::DELETE_VOLUME_BACKUP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_volume_backup(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::DELETE_VOLUME_BACKUP_POLICY_ASSIGNMENT => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.delete_volume_backup_policy_assignment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DETACH_INSTANCE_POOL_INSTANCE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.detach_instance_pool_instance(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -1124,6 +1843,27 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.get_boot_volume_attachment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_BOOT_VOLUME_BACKUP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_boot_volume_backup(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_CONSOLE_HISTORY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_console_history(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_CONSOLE_HISTORY_CONTENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_console_history_content(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -1159,6 +1899,27 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::GET_INSTANCE => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.get_instance(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::GET_INSTANCE_CONFIGURATION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_instance_configuration(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_INSTANCE_POOL => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_instance_pool(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_INSTANCE_POOL_INSTANCE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_instance_pool_instance(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::GET_INTERNET_GATEWAY => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -1268,6 +2029,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::GET_VOLUME_BACKUP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_volume_backup(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::GET_VOLUME_BACKUP_POLICY => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -1303,6 +2071,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::LAUNCH_INSTANCE_CONFIGURATION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.launch_instance_configuration(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::LIST_BOOT_VOLUME_ATTACHMENTS => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -1310,10 +2085,24 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::LIST_BOOT_VOLUME_BACKUPS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_boot_volume_backups(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::LIST_BOOT_VOLUMES => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.list_boot_volumes(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_CONSOLE_HISTORIES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_console_histories(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -1338,6 +2127,27 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::LIST_IMAGES => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.list_images(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::LIST_INSTANCE_CONFIGURATIONS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_instance_configurations(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_INSTANCE_POOL_INSTANCES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_instance_pool_instances(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_INSTANCE_POOLS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_instance_pools(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::LIST_INSTANCES => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -1375,6 +2185,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.list_network_security_group_security_rules(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_NETWORK_SECURITY_GROUP_VNICS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_network_security_group_vnics(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -1464,9 +2281,23 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::LIST_VOLUME_BACKUPS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_volume_backups(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::LIST_VOLUMES => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.list_volumes(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::MODIFY_VCN_CIDR => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.modify_vcn_cidr(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::REMOVE_EXPORT_DRG_ROUTE_DISTRIBUTION => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -1482,6 +2313,48 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::REMOVE_VCN_CIDR => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.remove_vcn_cidr(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::RESET_INSTANCE_POOL => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.reset_instance_pool(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::SOFTRESET_INSTANCE_POOL => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.softreset_instance_pool(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::SOFTSTOP_INSTANCE_POOL => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.softstop_instance_pool(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::START_INSTANCE_POOL => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.start_instance_pool(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::STOP_INSTANCE_POOL => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.stop_instance_pool(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::TERMINATE_INSTANCE => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -1489,10 +2362,31 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::TERMINATE_INSTANCE_POOL => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.terminate_instance_pool(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::UPDATE_BOOT_VOLUME => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.update_boot_volume(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_BOOT_VOLUME_BACKUP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_boot_volume_backup(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_CONSOLE_HISTORY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_console_history(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -1514,10 +2408,28 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::UPDATE_IMAGE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.update_image(ctx, Request { body, raw: input }).await?)
+        }
         super::op::UPDATE_INSTANCE => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.update_instance(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_INSTANCE_CONFIGURATION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_instance_configuration(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_INSTANCE_POOL => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_instance_pool(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -1613,6 +2525,20 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::UPDATE_VOLUME => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.update_volume(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::UPDATE_VOLUME_ATTACHMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_volume_attachment(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_VOLUME_BACKUP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_volume_backup(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         _ => Err(CloudError::internal("unknown op id")),
     }

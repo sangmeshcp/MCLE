@@ -98,7 +98,7 @@ impl Vpc {
         Ok(OpOutput::json(view(&v)))
     }
 
-    fn member_target(&self, r: &Req, t: &Value) -> Result<Value, CloudError> {
+    pub(crate) fn member_target(&self, r: &Req, t: &Value) -> Result<Value, CloudError> {
         if let Some(a) = t["address"].as_str() {
             if a.parse::<std::net::Ipv4Addr>().is_err() {
                 return Err(invalid(format!(

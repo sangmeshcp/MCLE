@@ -98,3 +98,15 @@ custom = true
 
 [ops.Verify]
 custom = true
+
+[ops.ChangeVaultCompartment]
+custom = true
+level = "L2"
+
+[ops.ChangeKeyCompartment]
+custom = true
+level = "L2"
+
+[ops.GetVaultUsage]
+custom = true
+level = "L2"

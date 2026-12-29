@@ -7,6 +7,9 @@ engines = ["crud"]
 owners = ["@mcle/oci"]
 facade = "custom"
 protocol = "ociRest"
+known_gaps = [
+    "Instance pools, instance configurations, custom images and console histories are records; load balancers cannot be attached to a pool.",
+]
 
 [service.api]
 source = "MCLE-authored excerpt (OCI Core Services API 20160918)"
@@ -498,3 +501,271 @@ level = "L2"
 custom = true
 level = "L2"
 
+
+[ops.CreateVolumeBackup]
+custom = true
+level = "L2"
+
+[ops.GetVolumeBackup]
+custom = true
+level = "L2"
+
+[ops.UpdateVolumeBackup]
+custom = true
+level = "L2"
+
+[ops.DeleteVolumeBackup]
+custom = true
+level = "L2"
+
+[ops.ListVolumeBackups]
+custom = true
+level = "L2"
+
+[ops.CreateBootVolumeBackup]
+custom = true
+level = "L2"
+
+[ops.GetBootVolumeBackup]
+custom = true
+level = "L2"
+
+[ops.UpdateBootVolumeBackup]
+custom = true
+level = "L2"
+
+[ops.DeleteBootVolumeBackup]
+custom = true
+level = "L2"
+
+[ops.ListBootVolumeBackups]
+custom = true
+level = "L2"
+
+[ops.CreateImage]
+custom = true
+level = "L2"
+
+[ops.UpdateImage]
+custom = true
+level = "L2"
+
+[ops.DeleteImage]
+custom = true
+level = "L2"
+
+[ops.CaptureConsoleHistory]
+custom = true
+level = "L2"
+
+[ops.ListConsoleHistories]
+custom = true
+level = "L2"
+
+[ops.GetConsoleHistory]
+custom = true
+level = "L2"
+
+[ops.UpdateConsoleHistory]
+custom = true
+level = "L2"
+
+[ops.DeleteConsoleHistory]
+custom = true
+level = "L2"
+
+[ops.GetConsoleHistoryContent]
+custom = true
+level = "L2"
+
+[ops.UpdateVolumeAttachment]
+custom = true
+level = "L2"
+
+[ops.CreatePrivateIp]
+custom = true
+level = "L2"
+
+[ops.DeletePrivateIp]
+custom = true
+level = "L2"
+
+[ops.ListNetworkSecurityGroupVnics]
+custom = true
+level = "L2"
+
+[ops.AddVcnCidr]
+custom = true
+level = "L2"
+
+[ops.RemoveVcnCidr]
+custom = true
+level = "L2"
+
+[ops.ModifyVcnCidr]
+custom = true
+level = "L2"
+
+[ops.CreateInstanceConfiguration]
+custom = true
+level = "L2"
+
+[ops.ListInstanceConfigurations]
+custom = true
+level = "L2"
+
+[ops.GetInstanceConfiguration]
+custom = true
+level = "L2"
+
+[ops.UpdateInstanceConfiguration]
+custom = true
+level = "L2"
+
+[ops.DeleteInstanceConfiguration]
+custom = true
+level = "L2"
+
+[ops.LaunchInstanceConfiguration]
+custom = true
+level = "L2"
+
+[ops.CreateInstancePool]
+custom = true
+level = "L2"
+
+[ops.ListInstancePools]
+custom = true
+level = "L2"
+
+[ops.GetInstancePool]
+custom = true
+level = "L2"
+
+[ops.UpdateInstancePool]
+custom = true
+level = "L2"
+
+[ops.TerminateInstancePool]
+custom = true
+level = "L2"
+
+[ops.StartInstancePool]
+custom = true
+level = "L2"
+
+[ops.StopInstancePool]
+custom = true
+level = "L2"
+
+[ops.ResetInstancePool]
+custom = true
+level = "L2"
+
+[ops.SoftresetInstancePool]
+custom = true
+level = "L2"
+
+[ops.SoftstopInstancePool]
+custom = true
+level = "L2"
+
+[ops.ListInstancePoolInstances]
+custom = true
+level = "L2"
+
+[ops.AttachInstancePoolInstance]
+custom = true
+level = "L2"
+
+[ops.GetInstancePoolInstance]
+custom = true
+level = "L2"
+
+[ops.DetachInstancePoolInstance]
+custom = true
+level = "L2"
+
+[ops.ChangeVcnCompartment]
+custom = true
+level = "L2"
+
+[ops.ChangeSubnetCompartment]
+custom = true
+level = "L2"
+
+[ops.ChangeInternetGatewayCompartment]
+custom = true
+level = "L2"
+
+[ops.ChangeNatGatewayCompartment]
+custom = true
+level = "L2"
+
+[ops.ChangeServiceGatewayCompartment]
+custom = true
+level = "L2"
+
+[ops.ChangeRouteTableCompartment]
+custom = true
+level = "L2"
+
+[ops.ChangeSecurityListCompartment]
+custom = true
+level = "L2"
+
+[ops.ChangeNetworkSecurityGroupCompartment]
+custom = true
+level = "L2"
+
+[ops.ChangeDhcpOptionsCompartment]
+custom = true
+level = "L2"
+
+[ops.ChangeDrgCompartment]
+custom = true
+level = "L2"
+
+[ops.ChangeLocalPeeringGatewayCompartment]
+custom = true
+level = "L2"
+
+[ops.ChangePublicIpCompartment]
+custom = true
+level = "L2"
+
+[ops.ChangeRemotePeeringConnectionCompartment]
+custom = true
+level = "L2"
+
+[ops.ChangeInstanceCompartment]
+custom = true
+level = "L2"
+
+[ops.ChangeImageCompartment]
+custom = true
+level = "L2"
+
+[ops.ChangeVolumeCompartment]
+custom = true
+level = "L2"
+
+[ops.ChangeBootVolumeCompartment]
+custom = true
+level = "L2"
+
+[ops.ChangeVolumeBackupCompartment]
+custom = true
+level = "L2"
+
+[ops.ChangeBootVolumeBackupCompartment]
+custom = true
+level = "L2"
+
+[ops.ChangeInstanceConfigurationCompartment]
+custom = true
+level = "L2"
+
+[ops.ChangeInstancePoolCompartment]
+custom = true
+level = "L2"

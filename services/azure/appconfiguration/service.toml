@@ -35,10 +35,10 @@ level = "L2"
 # Stores are not soft-deleted here: there is never one to recover, and a deletion is already a purge.
 [ops.ConfigurationStores_PurgeDeleted]
 custom = true
-level = "L1"
+level = "L2"
 [ops.ConfigurationStores_GetDeleted]
 custom = true
-level = "L1"
+level = "L2"
 [ops.ConfigurationStores_Get]
 crud = "store:read"
 level = "L2"

@@ -129,6 +129,122 @@
     "operationId": "get_changes",
     "x-mcle-iam-action": "cloudantnosqldb.database-changes.read"
    }
+  },
+  "/{db}/_design/{ddoc}": {
+   "get": {
+    "operationId": "get_design_document",
+    "x-mcle-iam-action": "cloudantnosqldb.any-document.read"
+   },
+   "head": {
+    "operationId": "head_design_document",
+    "x-mcle-iam-action": "cloudantnosqldb.any-document.read"
+   },
+   "put": {
+    "operationId": "put_design_document",
+    "x-mcle-iam-action": "cloudantnosqldb.design-document.write"
+   },
+   "delete": {
+    "operationId": "delete_design_document",
+    "x-mcle-iam-action": "cloudantnosqldb.design-document.write"
+   }
+  },
+  "/{db}/{doc_id}/{attachment_name}": {
+   "get": {
+    "operationId": "get_attachment",
+    "x-mcle-iam-action": "cloudantnosqldb.any-document.read"
+   },
+   "head": {
+    "operationId": "head_attachment",
+    "x-mcle-iam-action": "cloudantnosqldb.any-document.read"
+   },
+   "put": {
+    "operationId": "put_attachment",
+    "x-mcle-iam-action": "cloudantnosqldb.any-document.write"
+   },
+   "delete": {
+    "operationId": "delete_attachment",
+    "x-mcle-iam-action": "cloudantnosqldb.any-document.delete"
+   }
+  },
+  "/{db}/_local/{doc_id}": {
+   "get": {
+    "operationId": "get_local_document",
+    "x-mcle-iam-action": "cloudantnosqldb.local-document.read"
+   },
+   "head": {
+    "operationId": "head_local_document",
+    "x-mcle-iam-action": "cloudantnosqldb.local-document.read"
+   },
+   "put": {
+    "operationId": "put_local_document",
+    "x-mcle-iam-action": "cloudantnosqldb.local-document.write"
+   },
+   "delete": {
+    "operationId": "delete_local_document",
+    "x-mcle-iam-action": "cloudantnosqldb.local-document.write"
+   }
+  },
+  "/{db}/_security": {
+   "get": {
+    "operationId": "get_security",
+    "x-mcle-iam-action": "cloudantnosqldb.database-security.read"
+   },
+   "put": {
+    "operationId": "put_security",
+    "x-mcle-iam-action": "cloudantnosqldb.database-security.write"
+   }
+  },
+  "/{db}/_design_docs": {
+   "post": {
+    "operationId": "post_design_docs",
+    "x-mcle-iam-action": "cloudantnosqldb.database-all-docs.read"
+   }
+  },
+  "/{db}/_all_docs/queries": {
+   "post": {
+    "operationId": "post_all_docs_queries",
+    "x-mcle-iam-action": "cloudantnosqldb.database-all-docs.read"
+   }
+  },
+  "/{db}/_partition/{partition_key}": {
+   "get": {
+    "operationId": "get_partition_information",
+    "x-mcle-iam-action": "cloudantnosqldb.database-info.read"
+   }
+  },
+  "/{db}/_partition/{partition_key}/_all_docs": {
+   "post": {
+    "operationId": "post_partition_all_docs",
+    "x-mcle-iam-action": "cloudantnosqldb.database-all-docs.read"
+   }
+  },
+  "/{db}/_partition/{partition_key}/_find": {
+   "post": {
+    "operationId": "post_partition_find",
+    "x-mcle-iam-action": "cloudantnosqldb.database-query.read"
+   }
+  },
+  "/{db}/_partition/{partition_key}/_explain": {
+   "post": {
+    "operationId": "post_partition_explain",
+    "x-mcle-iam-action": "cloudantnosqldb.database-query.read"
+   }
+  },
+  "/{db}/_revs_diff": {
+   "post": {
+    "operationId": "post_revs_diff",
+    "x-mcle-iam-action": "cloudantnosqldb.database-changes.read"
+   }
+  },
+  "/_up": {
+   "get": {
+    "operationId": "get_up_information",
+    "x-mcle-iam-action": "cloudantnosqldb.server-information.read"
+   },
+   "head": {
+    "operationId": "head_up_information",
+    "x-mcle-iam-action": "cloudantnosqldb.server-information.read"
+   }
   }
  }
 }

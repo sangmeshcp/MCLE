@@ -165,6 +165,8 @@ pub struct Identity {
 
 pub type IpAddressType = String;
 
+pub type KeyType = String;
+
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct KeyVaultProperties {
@@ -322,6 +324,15 @@ pub struct PrivateEndpointConnectionProperties {
 }
 
 pub type PrivateLinkConnectionStatus = String;
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RegenerateAccessKeyParameters {
+    #[serde(rename = "key", skip_serializing_if = "Option::is_none")]
+    pub key: Option<String>,
+    #[serde(rename = "keyType", skip_serializing_if = "Option::is_none")]
+    pub key_type: Option<Box<KeyType>>,
+}
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]

@@ -16,7 +16,7 @@ use mcle_sdk::{CloudId, Inspector, SandboxId};
 use serde_json::{json, Map, Value};
 use std::sync::Arc;
 
-pub(crate) static KINDS: [Kind; 2] = [
+pub(crate) static KINDS: [Kind; 3] = [
     Kind::new("Stream", "Streams", "streamId", "stream", "ACTIVE"),
     Kind::new(
         "StreamPool",
@@ -26,6 +26,14 @@ pub(crate) static KINDS: [Kind; 2] = [
         "ACTIVE",
     )
     .with_entity("stream_pool"),
+    Kind::new(
+        "ConnectHarness",
+        "ConnectHarnesses",
+        "connectHarnessId",
+        "connectharness",
+        "ACTIVE",
+    )
+    .with_entity("connect_harness"),
 ];
 
 /// Streaming: stream pools and the streams in them.
@@ -53,6 +61,7 @@ fn fill(kind: &Kind, b: &mut Map<String, Value>) -> Result<(), CloudError> {
             }
             defaults(b, json!({"partitions": 1, "retentionInHours": 24}))
         }
+        "ConnectHarness" => defaults(b, json!({"lifecycleStateDetails": null})),
         "StreamPool" => defaults(
             b,
             json!({"isPrivate": false, "privateEndpointSettings": null, "customEncryptionKey": {"keyState": "NONE", "kmsKeyId": null}, "kafkaSettings": {"autoCreateTopicsEnable": false, "logRetentionHours": 24, "numPartitions": 1, "bootstrapServers": null}}),
@@ -92,7 +101,11 @@ impl Streaming {
         input: &OpInput,
     ) -> Result<OpOutput, CloudError> {
         if let Some(out) = self.ocids.serve_work_requests(ctx, op, input) {
-            return out;
+            // Streaming wraps work request errors in a collection.
+            return match op {
+                "ListWorkRequestErrors" => out.map(|_| OpOutput::json(json!({"items": []}))),
+                _ => out,
+            };
         }
         if matches!(
             op,
@@ -128,6 +141,15 @@ impl Streaming {
                 input.body["messagesEndpoint"] = json!(format!(
                     "https://cell-1.streaming.{region}.oci.oraclecloud.com"
                 ));
+            }
+            "CreateConnectHarness" => {
+                self.ocids.refuse_duplicate(
+                    ctx,
+                    &KINDS[2],
+                    &input.body,
+                    "name",
+                    "compartmentId",
+                )?;
             }
             "CreateStreamPool" => {
                 self.ocids.refuse_duplicate(

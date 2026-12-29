@@ -5,12 +5,18 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod aliases;
 pub mod asl;
 mod expr;
 mod history;
 mod intrinsics;
+pub mod jsonata;
 mod jsonpath;
+mod map;
+mod map_api;
+mod states;
 mod tasks;
+mod test_state;
 
 use asl::Diagnostic;
 use history::seconds;
@@ -57,6 +63,8 @@ struct Machine {
     tags: BTreeMap<String, String>,
     versions: BTreeMap<u32, Snapshot>,
     last_version: u32,
+    #[serde(default)]
+    aliases: BTreeMap<String, aliases::Alias>,
 }
 
 #[derive(Clone, Serialize, Deserialize)]
@@ -72,22 +80,43 @@ pub struct StepFunctions {
     machines: Store<Machine>,
     activities: Store<Activity>,
     engine: WorkflowEngine,
+    runs: map::MapRuns,
+    /// The runner's way back to the engine; emptied on drop to break the cycle.
+    runner_engine: map::Engine,
     iam: CrudEngine,
 }
 
+impl Drop for StepFunctions {
+    fn drop(&mut self) {
+        if let Ok(mut slot) = self.runner_engine.lock() {
+            slot.take();
+        }
+    }
+}
+
 pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
+    let runner_engine = map::Engine::default();
     let engine = WorkflowEngine::new(
         host,
         "sfn",
         Arc::new(expr::Asl),
-        Arc::new(tasks::Runner { host: host.clone() }),
+        Arc::new(tasks::Runner {
+            host: host.clone(),
+            runs: map::MapRuns::new(host),
+            engine: runner_engine.clone(),
+        }),
         Limits::default(),
     );
+    if let Ok(mut slot) = runner_engine.lock() {
+        *slot = Some(engine.clone());
+    }
     Arc::new(StepFunctions {
         host: host.clone(),
         machines: Store::new(host.state.clone(), "sfn-machines"),
         activities: Store::new(host.state.clone(), "sfn-activities"),
         engine,
+        runs: map::MapRuns::new(host),
+        runner_engine,
         iam: CrudEngine::new(host),
     })
 }
@@ -127,9 +156,15 @@ impl ServiceFacade for StepFunctions {
             "ListStateMachines" => self.list_machines(ctx, body),
             "DescribeStateMachineForExecution" => self.machine_for(ctx, body),
             "ValidateStateMachineDefinition" => validate(body),
+            "TestState" => self.test_state(ctx, &input).await,
             "PublishStateMachineVersion" => self.publish(ctx, body),
             "ListStateMachineVersions" => self.list_versions(ctx, body),
             "DeleteStateMachineVersion" => self.delete_version(ctx, body),
+            "CreateStateMachineAlias" => self.create_alias(ctx, body),
+            "DescribeStateMachineAlias" => self.describe_alias(ctx, body),
+            "UpdateStateMachineAlias" => self.update_alias(ctx, body),
+            "DeleteStateMachineAlias" => self.delete_alias(ctx, body),
+            "ListStateMachineAliases" => self.list_aliases(ctx, body),
             "CreateActivity" => self.create_activity(ctx, body),
             "DescribeActivity" => self.activity(ctx, body).map(|a| {
                 json!({ "activityArn": a.arn, "name": a.name, "creationDate": seconds(a.created_ms),
@@ -150,6 +185,10 @@ impl ServiceFacade for StepFunctions {
             "DescribeExecution" => self.execution(ctx, body).map(|x| describe(&x)),
             "ListExecutions" => self.list_executions(ctx, body),
             "GetExecutionHistory" => self.execution_history(ctx, body),
+            "RedriveExecution" => self.redrive(ctx, body),
+            "DescribeMapRun" => self.describe_map_run(ctx, body),
+            "ListMapRuns" => self.list_map_runs(ctx, body),
+            "UpdateMapRun" => self.update_map_run(ctx, body),
             "SendTaskSuccess" => {
                 let output = required(body, "output")?;
                 let output = serde_json::from_str(output).map_err(|_| {
@@ -292,9 +331,19 @@ fn describe(x: &Execution) -> Value {
         "startDate": seconds(x.info.start_ms),
         "input": x.info.input.to_string(),
         "inputDetails": { "included": true },
-        "redriveCount": 0,
-        "redriveStatus": "NOT_REDRIVABLE",
+        "redriveCount": x.info.meta["redriveCount"].as_u64().unwrap_or(0),
     });
+    let (redrivable, why) = map_api::redrivable(x);
+    o["redriveStatus"] = json!(redrivable);
+    if let Some(why) = why {
+        o["redriveStatusReason"] = json!(why);
+    }
+    if let Some(at) = x.info.meta["redriveMs"].as_i64() {
+        o["redriveDate"] = seconds(at);
+    }
+    if let Some(run) = x.info.meta["mapRunArn"].as_str() {
+        o["mapRunArn"] = json!(run);
+    }
     if let Some(stop) = x.stop_ms {
         o["stopDate"] = seconds(stop);
     }
@@ -308,6 +357,9 @@ fn describe(x: &Execution) -> Value {
     }
     if let Some(v) = x.info.meta["versionArn"].as_str() {
         o["stateMachineVersionArn"] = json!(v);
+    }
+    if let Some(v) = x.info.meta["aliasArn"].as_str() {
+        o["stateMachineAliasArn"] = json!(v);
     }
     o
 }
@@ -415,6 +467,7 @@ impl StepFunctions {
             tags: tag_map(&body["tags"]),
             versions: BTreeMap::new(),
             last_version: 0,
+            aliases: BTreeMap::new(),
         };
         if publish {
             m.last_version = 1;
@@ -606,6 +659,12 @@ impl StepFunctions {
         let Some(v) = version else {
             return Err(error("ValidationException", "a version ARN is required"));
         };
+        if m.aliases.values().any(|a| a.uses(v)) {
+            return Err(error(
+                "ConflictException",
+                "Version to be deleted must not be referenced by an alias",
+            ));
+        }
         m.versions.remove(&v);
         self.machines.put(&ctx.sandbox, &m.arn, &m)?;
         Ok(json!({}))
@@ -680,7 +739,22 @@ impl StepFunctions {
     ) -> Result<Execution, CloudError> {
         let body = &input.body;
         let arn_given = required(body, "stateMachineArn")?;
-        let (m, version) = self.machine(&ctx.sandbox, arn_given)?;
+        // An alias picks one of its versions.
+        let alias = aliases::split(arn_given);
+        let (m, version) = match &alias {
+            Some((base, name)) => {
+                let (m, _) = self.machine(&ctx.sandbox, base)?;
+                let chosen = m.aliases.get(name).ok_or_else(|| {
+                    error(
+                        "StateMachineDoesNotExist",
+                        format!("State Machine Does Not Exist: '{arn_given}'"),
+                    )
+                })?;
+                let version = chosen.choose(self.host.ids.uuid().as_u128());
+                (m, Some(version))
+            }
+            None => self.machine(&ctx.sandbox, arn_given)?,
+        };
         if sync && !m.express {
             return Err(error(
                 "StateMachineTypeNotSupported",
@@ -743,6 +817,7 @@ impl StepFunctions {
             "updated_ms": snapshot.date_ms,
             "express": m.express,
             "versionArn": version.map(|v| format!("{}:{v}", m.arn)),
+            "aliasArn": alias.map(|_| arn_given),
         });
         let request = StartRequest {
             id: id.clone(),
@@ -790,6 +865,7 @@ impl StepFunctions {
         if let Some(o) = o.as_object_mut() {
             o.remove("redriveCount");
             o.remove("redriveStatus");
+            o.remove("redriveStatusReason");
         }
         let ran = x.stop_ms.unwrap_or(x.info.start_ms) - x.info.start_ms;
         o["billingDetails"] = json!({
@@ -817,6 +893,7 @@ impl StepFunctions {
         let text = |k: &str| body[k].as_str().unwrap_or_default().to_string();
         let why = WorkflowError::new(text("error"), text("cause"));
         self.engine.stop(&ctx.sandbox, &x.info.id, why);
+        self.abort_map_runs(ctx, &x.info.id);
         let stopped = self.engine.get(&ctx.sandbox, &x.info.id);
         let at = stopped
             .and_then(|x| x.stop_ms)
@@ -825,7 +902,13 @@ impl StepFunctions {
     }
 
     fn list_executions(&self, ctx: &RequestContext, body: &Value) -> Result<Value, CloudError> {
-        let (m, version) = self.machine(&ctx.sandbox, required(body, "stateMachineArn")?)?;
+        if let Some(run) = body["mapRunArn"].as_str() {
+            return self.list_children(ctx, run, body);
+        }
+        let given = required(body, "stateMachineArn")?;
+        let alias = aliases::split(given);
+        let base = alias.as_ref().map_or(given, |a| a.0.as_str());
+        let (m, version) = self.machine(&ctx.sandbox, base)?;
         if m.express {
             return Err(error(
                 "StateMachineTypeNotSupported",
@@ -837,9 +920,13 @@ impl StepFunctions {
         let mut all = self.engine.list(&ctx.sandbox);
         all.retain(|x| {
             x.info.meta["stateMachineArn"] == m.arn.as_str()
+                && x.info.meta["mapRunArn"].is_null()
                 && version
                     .as_ref()
                     .is_none_or(|v| x.info.meta["versionArn"] == v.as_str())
+                && alias
+                    .as_ref()
+                    .is_none_or(|_| x.info.meta["aliasArn"] == given)
                 && filter.is_none_or(|f| status_name(x.status) == f)
         });
         all.sort_by(|a, b| (b.info.start_ms, &b.info.id).cmp(&(a.info.start_ms, &a.info.id)));
@@ -849,7 +936,7 @@ impl StepFunctions {
                 let mut o = json!({
                     "executionArn": x.info.id, "stateMachineArn": m.arn, "name": x.info.name,
                     "status": status_name(x.status), "startDate": seconds(x.info.start_ms),
-                    "redriveCount": 0,
+                    "redriveCount": x.info.meta["redriveCount"].as_u64().unwrap_or(0),
                 });
                 if let Some(stop) = x.stop_ms {
                     o["stopDate"] = seconds(stop);

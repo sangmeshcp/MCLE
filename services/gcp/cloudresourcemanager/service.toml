@@ -1,9 +1,10 @@
 [service]
 cloud = "gcp"
 name = "cloudresourcemanager"
-display = "Resource Manager (projects and project IAM policy)"
+display = "Resource Manager"
 tier = "T0"
-engines = []
+engines = ["crud"]
+known_gaps = ["Organizations are synthesized; folders and tags are records that no project is nested in, and no org policy, lien or effective tag is evaluated"]
 owners = ["@mcle/gcp"]
 facade = "custom"
 
@@ -62,5 +63,329 @@ level = "L2"
 custom = true
 level = "L2"
 [ops."v3.projects.testIamPermissions"]
+custom = true
+level = "L2"
+
+[extra_ops."v3.organizations.get"]
+method = "GET"
+path = "/v3/organizations/{organizationsId}"
+iam_action = "resourcemanager.organizations.get"
+
+[ops."v3.organizations.get"]
+custom = true
+level = "L2"
+
+[extra_ops."v3.organizations.search"]
+method = "GET"
+path = "/v3/organizations:search"
+iam_action = "resourcemanager.organizations.get"
+
+[ops."v3.organizations.search"]
+custom = true
+level = "L2"
+
+[extra_ops."v3.organizations.getIamPolicy"]
+method = "POST"
+path = "/v3/organizations/{organizationsId}:getIamPolicy"
+iam_action = "resourcemanager.organizations.getIamPolicy"
+
+[ops."v3.organizations.getIamPolicy"]
+custom = true
+level = "L2"
+
+[extra_ops."v3.organizations.setIamPolicy"]
+method = "POST"
+path = "/v3/organizations/{organizationsId}:setIamPolicy"
+iam_action = "resourcemanager.organizations.setIamPolicy"
+
+[ops."v3.organizations.setIamPolicy"]
+custom = true
+level = "L2"
+
+[extra_ops."v3.organizations.testIamPermissions"]
+method = "POST"
+path = "/v3/organizations/{organizationsId}:testIamPermissions"
+iam_action = "none:testIamPermissions"
+
+[ops."v3.organizations.testIamPermissions"]
+custom = true
+level = "L2"
+
+[extra_ops."v3.folders.create"]
+method = "POST"
+path = "/v3/folders"
+iam_action = "resourcemanager.folders.create"
+
+[ops."v3.folders.create"]
+custom = true
+level = "L2"
+
+[extra_ops."v3.folders.get"]
+method = "GET"
+path = "/v3/folders/{foldersId}"
+iam_action = "resourcemanager.folders.get"
+
+[ops."v3.folders.get"]
+custom = true
+level = "L2"
+
+[extra_ops."v3.folders.list"]
+method = "GET"
+path = "/v3/folders"
+iam_action = "resourcemanager.folders.list"
+
+[ops."v3.folders.list"]
+custom = true
+level = "L2"
+
+[extra_ops."v3.folders.search"]
+method = "GET"
+path = "/v3/folders:search"
+iam_action = "resourcemanager.folders.get"
+
+[ops."v3.folders.search"]
+custom = true
+level = "L2"
+
+[extra_ops."v3.folders.patch"]
+method = "PATCH"
+path = "/v3/folders/{foldersId}"
+iam_action = "resourcemanager.folders.update"
+
+[ops."v3.folders.patch"]
+custom = true
+level = "L2"
+
+[extra_ops."v3.folders.delete"]
+method = "DELETE"
+path = "/v3/folders/{foldersId}"
+iam_action = "resourcemanager.folders.delete"
+
+[ops."v3.folders.delete"]
+custom = true
+level = "L2"
+
+[extra_ops."v3.folders.undelete"]
+method = "POST"
+path = "/v3/folders/{foldersId}:undelete"
+iam_action = "resourcemanager.folders.undelete"
+
+[ops."v3.folders.undelete"]
+custom = true
+level = "L2"
+
+[extra_ops."v3.folders.move"]
+method = "POST"
+path = "/v3/folders/{foldersId}:move"
+iam_action = "resourcemanager.folders.move"
+
+[ops."v3.folders.move"]
+custom = true
+level = "L2"
+
+[extra_ops."v3.folders.getIamPolicy"]
+method = "POST"
+path = "/v3/folders/{foldersId}:getIamPolicy"
+iam_action = "resourcemanager.folders.getIamPolicy"
+
+[ops."v3.folders.getIamPolicy"]
+custom = true
+level = "L2"
+
+[extra_ops."v3.folders.setIamPolicy"]
+method = "POST"
+path = "/v3/folders/{foldersId}:setIamPolicy"
+iam_action = "resourcemanager.folders.setIamPolicy"
+
+[ops."v3.folders.setIamPolicy"]
+custom = true
+level = "L2"
+
+[extra_ops."v3.folders.testIamPermissions"]
+method = "POST"
+path = "/v3/folders/{foldersId}:testIamPermissions"
+iam_action = "none:testIamPermissions"
+
+[ops."v3.folders.testIamPermissions"]
+custom = true
+level = "L2"
+
+[extra_ops."v3.tagKeys.create"]
+method = "POST"
+path = "/v3/tagKeys"
+iam_action = "resourcemanager.tagKeys.create"
+
+[ops."v3.tagKeys.create"]
+custom = true
+level = "L2"
+
+[extra_ops."v3.tagKeys.get"]
+method = "GET"
+path = "/v3/tagKeys/{tagKeysId}"
+iam_action = "resourcemanager.tagKeys.get"
+
+[ops."v3.tagKeys.get"]
+custom = true
+level = "L2"
+
+[extra_ops."v3.tagKeys.list"]
+method = "GET"
+path = "/v3/tagKeys"
+iam_action = "resourcemanager.tagKeys.list"
+
+[ops."v3.tagKeys.list"]
+custom = true
+level = "L2"
+
+[extra_ops."v3.tagKeys.patch"]
+method = "PATCH"
+path = "/v3/tagKeys/{tagKeysId}"
+iam_action = "resourcemanager.tagKeys.update"
+
+[ops."v3.tagKeys.patch"]
+custom = true
+level = "L2"
+
+[extra_ops."v3.tagKeys.delete"]
+method = "DELETE"
+path = "/v3/tagKeys/{tagKeysId}"
+iam_action = "resourcemanager.tagKeys.delete"
+
+[ops."v3.tagKeys.delete"]
+custom = true
+level = "L2"
+
+[extra_ops."v3.tagKeys.getIamPolicy"]
+method = "POST"
+path = "/v3/tagKeys/{tagKeysId}:getIamPolicy"
+iam_action = "resourcemanager.tagKeys.getIamPolicy"
+
+[ops."v3.tagKeys.getIamPolicy"]
+custom = true
+level = "L2"
+
+[extra_ops."v3.tagKeys.setIamPolicy"]
+method = "POST"
+path = "/v3/tagKeys/{tagKeysId}:setIamPolicy"
+iam_action = "resourcemanager.tagKeys.setIamPolicy"
+
+[ops."v3.tagKeys.setIamPolicy"]
+custom = true
+level = "L2"
+
+[extra_ops."v3.tagKeys.testIamPermissions"]
+method = "POST"
+path = "/v3/tagKeys/{tagKeysId}:testIamPermissions"
+iam_action = "none:testIamPermissions"
+
+[ops."v3.tagKeys.testIamPermissions"]
+custom = true
+level = "L2"
+
+[extra_ops."v3.tagValues.create"]
+method = "POST"
+path = "/v3/tagValues"
+iam_action = "resourcemanager.tagValues.create"
+
+[ops."v3.tagValues.create"]
+custom = true
+level = "L2"
+
+[extra_ops."v3.tagValues.get"]
+method = "GET"
+path = "/v3/tagValues/{tagValuesId}"
+iam_action = "resourcemanager.tagValues.get"
+
+[ops."v3.tagValues.get"]
+custom = true
+level = "L2"
+
+[extra_ops."v3.tagValues.list"]
+method = "GET"
+path = "/v3/tagValues"
+iam_action = "resourcemanager.tagValues.list"
+
+[ops."v3.tagValues.list"]
+custom = true
+level = "L2"
+
+[extra_ops."v3.tagValues.patch"]
+method = "PATCH"
+path = "/v3/tagValues/{tagValuesId}"
+iam_action = "resourcemanager.tagValues.update"
+
+[ops."v3.tagValues.patch"]
+custom = true
+level = "L2"
+
+[extra_ops."v3.tagValues.delete"]
+method = "DELETE"
+path = "/v3/tagValues/{tagValuesId}"
+iam_action = "resourcemanager.tagValues.delete"
+
+[ops."v3.tagValues.delete"]
+custom = true
+level = "L2"
+
+[extra_ops."v3.tagValues.getIamPolicy"]
+method = "POST"
+path = "/v3/tagValues/{tagValuesId}:getIamPolicy"
+iam_action = "resourcemanager.tagValues.getIamPolicy"
+
+[ops."v3.tagValues.getIamPolicy"]
+custom = true
+level = "L2"
+
+[extra_ops."v3.tagValues.setIamPolicy"]
+method = "POST"
+path = "/v3/tagValues/{tagValuesId}:setIamPolicy"
+iam_action = "resourcemanager.tagValues.setIamPolicy"
+
+[ops."v3.tagValues.setIamPolicy"]
+custom = true
+level = "L2"
+
+[extra_ops."v3.tagValues.testIamPermissions"]
+method = "POST"
+path = "/v3/tagValues/{tagValuesId}:testIamPermissions"
+iam_action = "none:testIamPermissions"
+
+[ops."v3.tagValues.testIamPermissions"]
+custom = true
+level = "L2"
+
+[extra_ops."v3.tagBindings.create"]
+method = "POST"
+path = "/v3/tagBindings"
+iam_action = "resourcemanager.tagValueBindings.create"
+
+[ops."v3.tagBindings.create"]
+custom = true
+level = "L2"
+
+[extra_ops."v3.tagBindings.list"]
+method = "GET"
+path = "/v3/tagBindings"
+iam_action = "resourcemanager.hierarchyNodes.listTagBindings"
+
+[ops."v3.tagBindings.list"]
+custom = true
+level = "L2"
+
+[extra_ops."v3.tagBindings.delete"]
+method = "DELETE"
+path = "/v3/tagBindings/{name+}"
+iam_action = "resourcemanager.tagValueBindings.delete"
+
+[ops."v3.tagBindings.delete"]
+custom = true
+level = "L2"
+
+[extra_ops."v3.operations.get"]
+method = "GET"
+path = "/v3/operations/{operationsId}"
+iam_action = "none:operations.get"
+
+[ops."v3.operations.get"]
 custom = true
 level = "L2"

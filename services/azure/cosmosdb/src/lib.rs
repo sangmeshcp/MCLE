@@ -5,7 +5,7 @@ pub mod gen;
 
 use mcle_cloud_azure::global_names;
 use mcle_cloud_azure::sas::key;
-use mcle_cloud_azure::shaper::{arm_id, delete_descendants};
+use mcle_cloud_azure::shaper::{arm_id, arm_type, delete_descendants};
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
 use mcle_sdk::crud::CrudTarget;
 use mcle_sdk::{
@@ -17,6 +17,19 @@ use std::sync::Arc;
 
 const ACCOUNT: &str = "account";
 const ROTATION: &str = "key_rotation";
+const THROUGHPUT: &str = "throughput";
+/// Resources that can hold provisioned throughput.
+const PROVISIONED: [&str; 9] = [
+    "sql_database",
+    "sql_container",
+    "mongo_database",
+    "mongo_collection",
+    "gremlin_database",
+    "gremlin_graph",
+    "cassandra_keyspace",
+    "cassandra_table",
+    "table",
+];
 const KINDS: [&str; 4] = [
     "primary",
     "secondary",
@@ -24,7 +37,7 @@ const KINDS: [&str; 4] = [
     "secondaryReadonly",
 ];
 
-/// Generic ARM CRUD for Cosmos DB accounts, SQL databases and containers. An account gets
+/// Generic ARM CRUD for Cosmos DB accounts and the resources of each API. An account gets
 /// its endpoints and regional locations, a globally unique name, and regenerable keys.
 pub struct CosmosDb {
     generic: GenericCrudFacade,
@@ -104,7 +117,127 @@ fn system_properties(body: &mut Value, name: &str) {
     ));
 }
 
+/// The requested throughput, as `throughput` or `autoscaleSettings.maxThroughput`.
+fn requested(options: &Value) -> Result<Option<Value>, CloudError> {
+    let invalid = |m: &str| CloudError::invalid(m.to_string()).with_code("BadRequest");
+    let manual = options["throughput"].as_u64();
+    let max = options["autoscaleSettings"]["maxThroughput"].as_u64();
+    Ok(match (manual, max) {
+        (Some(_), Some(_)) => {
+            return Err(invalid(
+                "Set either throughput or autoscaleSettings, not both.",
+            ))
+        }
+        (Some(n), None) if n >= 400 && n % 100 == 0 => Some(throughput(n, None)),
+        (Some(_), None) => {
+            return Err(invalid(
+                "The offer throughput must be at least 400 RU/s, in steps of 100.",
+            ))
+        }
+        (None, Some(n)) if n >= 1000 && n % 1000 == 0 => Some(throughput(n / 10, Some(n))),
+        (None, Some(_)) => {
+            return Err(invalid(
+                "The autoscale maximum must be at least 1000 RU/s, in steps of 1000.",
+            ))
+        }
+        (None, None) => None,
+    })
+}
+
+fn throughput(current: u64, max: Option<u64>) -> Value {
+    let mut r =
+        json!({"throughput": current, "minimumThroughput": "400", "offerReplacePending": "false"});
+    if let Some(max) = max {
+        r["autoscaleSettings"] = json!({"maxThroughput": max});
+    }
+    r
+}
+
 impl CosmosDb {
+    fn store_throughput(
+        &self,
+        ctx: &RequestContext,
+        owner: &str,
+        resource: Value,
+    ) -> Result<Value, CloudError> {
+        let engine = self.generic.engine();
+        let sb = &ctx.sandbox;
+        let path = format!("{owner}/throughputSettings/default");
+        let id = path.to_ascii_lowercase();
+        let kind = arm_type(&path);
+        let body = json!({"id": path, "name": "default", "type": kind,
+            "properties": {"resource": resource}});
+        match engine.get(sb, THROUGHPUT, &id) {
+            Some(rec) => Ok(engine.replace(sb, rec, body)?.body),
+            None => {
+                let target = CrudTarget {
+                    id,
+                    name: "default".into(),
+                    parent: format!("{}/", owner.to_ascii_lowercase()),
+                };
+                engine
+                    .create(sb, THROUGHPUT, &target, body)?
+                    .map(|r| r.body)
+                    .ok_or_else(|| CloudError::internal("throughput was created twice"))
+            }
+        }
+    }
+
+    /// Get, update and migrate of `{resource}/throughputSettings/default`.
+    fn throughput_op(
+        &self,
+        ctx: &RequestContext,
+        name: &str,
+        id: &str,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let (owner, _) = id
+            .to_ascii_lowercase()
+            .find("/throughputsettings/")
+            .map(|i| id.split_at(i))
+            .unwrap_or((id, ""));
+        let engine = self.generic.engine();
+        let lower = owner.to_ascii_lowercase();
+        let missing = || {
+            CloudError::not_found("The requested resource or its throughput was not found.")
+                .with_code("NotFound")
+        };
+        if !PROVISIONED
+            .iter()
+            .any(|kind| engine.get(&ctx.sandbox, kind, &lower).is_some())
+        {
+            return Err(missing());
+        }
+        let current = engine
+            .get(
+                &ctx.sandbox,
+                THROUGHPUT,
+                &format!("{lower}/throughputsettings/default"),
+            )
+            .ok_or_else(missing)?
+            .body;
+        if name.contains("_Get") {
+            return Ok(OpOutput::json(current));
+        }
+        let now = &current["properties"]["resource"];
+        let max = now["autoscaleSettings"]["maxThroughput"].as_u64();
+        let next = if name.ends_with("ToAutoscale") {
+            let manual = now["throughput"].as_u64().unwrap_or(400);
+            let max = max.unwrap_or_else(|| manual.div_ceil(1000).max(1) * 1000);
+            throughput(max / 10, Some(max))
+        } else if name.ends_with("ToManualThroughput") {
+            throughput(
+                max.unwrap_or(now["throughput"].as_u64().unwrap_or(400)),
+                None,
+            )
+        } else {
+            requested(&input.body["properties"]["resource"])?.ok_or_else(|| {
+                CloudError::invalid("No throughput was given.").with_code("BadRequest")
+            })?
+        };
+        Ok(OpOutput::json(self.store_throughput(ctx, owner, next)?))
+    }
+
     fn account(&self, ctx: &RequestContext, id: &str) -> Result<(), CloudError> {
         match self
             .generic
@@ -195,6 +328,9 @@ impl CosmosDb {
             );
             return Ok(OpOutput::empty(if taken { 200 } else { 404 }));
         }
+        if name.contains("Throughput") || name.contains("Autoscale") {
+            return self.throughput_op(ctx, name, id, input);
+        }
         let acct = id.rsplit_once('/').map(|(a, _)| a).unwrap_or_default();
         self.account(ctx, acct)?;
         let keys = self.keys(ctx, acct);
@@ -259,6 +395,18 @@ impl ServiceFacade for CosmosDb {
         };
         let engine = self.generic.engine();
         let sb = &ctx.sandbox;
+        // Throughput given with a new database or container becomes its offer.
+        let offer = match binding.verb {
+            CrudVerb::Upsert
+                if PROVISIONED.contains(&binding.resource)
+                    && engine
+                        .get(sb, binding.resource, &id.to_ascii_lowercase())
+                        .is_none() =>
+            {
+                requested(&input.body["properties"]["options"])?
+            }
+            _ => None,
+        };
         let mut out = self.generic.serve(ctx, meta, input).await?;
         match (binding.resource, binding.verb) {
             (ty, CrudVerb::Upsert | CrudVerb::Update) => {
@@ -270,8 +418,14 @@ impl ServiceFacade for CosmosDb {
                     } else {
                         system_properties(&mut body, &name);
                     }
+                    if let Some(p) = body["properties"].as_object_mut() {
+                        p.remove("options");
+                    }
                     let rec = engine.replace(sb, rec, body)?;
                     out.body = Body::Json(rec.body);
+                    if let Some(offer) = offer {
+                        self.store_throughput(ctx, &id, offer)?;
+                    }
                 }
             }
             (_, CrudVerb::Delete) => delete_descendants(engine, sb, &id),

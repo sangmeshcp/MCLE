@@ -17,19 +17,37 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
 
 pub mod op {
     use mcle_sdk::OpId;
-    pub const CREATE_ALARM: OpId = OpId(0);
-    pub const DELETE_ALARM: OpId = OpId(1);
-    pub const GET_ALARM: OpId = OpId(2);
-    pub const GET_ALARM_HISTORY: OpId = OpId(3);
-    pub const LIST_ALARMS: OpId = OpId(4);
-    pub const LIST_ALARMS_STATUS: OpId = OpId(5);
-    pub const LIST_METRICS: OpId = OpId(6);
-    pub const POST_METRIC_DATA: OpId = OpId(7);
-    pub const SUMMARIZE_METRICS_DATA: OpId = OpId(8);
-    pub const UPDATE_ALARM: OpId = OpId(9);
+    pub const CHANGE_ALARM_COMPARTMENT: OpId = OpId(0);
+    pub const CREATE_ALARM: OpId = OpId(1);
+    pub const CREATE_ALARM_SUPPRESSION: OpId = OpId(2);
+    pub const DELETE_ALARM: OpId = OpId(3);
+    pub const DELETE_ALARM_SUPPRESSION: OpId = OpId(4);
+    pub const GET_ALARM: OpId = OpId(5);
+    pub const GET_ALARM_HISTORY: OpId = OpId(6);
+    pub const GET_ALARM_SUPPRESSION: OpId = OpId(7);
+    pub const LIST_ALARM_SUPPRESSIONS: OpId = OpId(8);
+    pub const LIST_ALARMS: OpId = OpId(9);
+    pub const LIST_ALARMS_STATUS: OpId = OpId(10);
+    pub const LIST_METRICS: OpId = OpId(11);
+    pub const POST_METRIC_DATA: OpId = OpId(12);
+    pub const REMOVE_ALARM_SUPPRESSION: OpId = OpId(13);
+    pub const SUMMARIZE_METRICS_DATA: OpId = OpId(14);
+    pub const UPDATE_ALARM: OpId = OpId(15);
 }
 
-pub static OPS: [OpMeta; 10] = [
+pub static OPS: [OpMeta; 16] = [
+    OpMeta {
+        name: "ChangeAlarmCompartment",
+        iam_action: IamAction("ALARM_UPDATE"),
+        resource: ResourceExtractor::Template("{alarmId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
     OpMeta {
         name: "CreateAlarm",
         iam_action: IamAction("ALARM_CREATE"),
@@ -43,9 +61,33 @@ pub static OPS: [OpMeta; 10] = [
         permissions: &[],
     },
     OpMeta {
+        name: "CreateAlarmSuppression",
+        iam_action: IamAction("ALARM_UPDATE"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "DeleteAlarm",
         iam_action: IamAction("ALARM_DELETE"),
         resource: ResourceExtractor::Template("{alarmId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "DeleteAlarmSuppression",
+        iam_action: IamAction("ALARM_UPDATE"),
+        resource: ResourceExtractor::Template("{alarmSuppressionId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -70,6 +112,30 @@ pub static OPS: [OpMeta; 10] = [
         name: "GetAlarmHistory",
         iam_action: IamAction("ALARM_READ"),
         resource: ResourceExtractor::Template("{alarmId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "GetAlarmSuppression",
+        iam_action: IamAction("ALARM_READ"),
+        resource: ResourceExtractor::Template("{alarmSuppressionId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "ListAlarmSuppressions",
+        iam_action: IamAction("ALARM_INSPECT"),
+        resource: ResourceExtractor::Scope,
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -127,6 +193,18 @@ pub static OPS: [OpMeta; 10] = [
         permissions: &[],
     },
     OpMeta {
+        name: "RemoveAlarmSuppression",
+        iam_action: IamAction("ALARM_UPDATE"),
+        resource: ResourceExtractor::Template("{alarmId}"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "SummarizeMetricsData",
         iam_action: IamAction("METRIC_READ"),
         resource: ResourceExtractor::Scope,
@@ -159,12 +237,28 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(0),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/20180401/alarms",
+                path: "/20180401/alarms/{alarmId}/actions/changeCompartment",
                 query: &[],
             },
         },
         Route {
             op: OpId(1),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/20180401/alarms",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(2),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/20180401/alarmSuppressions",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(3),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
                 path: "/20180401/alarms/{alarmId}",
@@ -172,26 +266,10 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(2),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/20180401/alarms/{alarmId}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(3),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/20180401/alarms/{alarmId}/history",
-                query: &[],
-            },
-        },
-        Route {
             op: OpId(4),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/20180401/alarms",
+                method: "DELETE",
+                path: "/20180401/alarmSuppressions/{alarmSuppressionId}",
                 query: &[],
             },
         },
@@ -199,12 +277,52 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(5),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/20180401/alarms/status",
+                path: "/20180401/alarms/{alarmId}",
                 query: &[],
             },
         },
         Route {
             op: OpId(6),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20180401/alarms/{alarmId}/history",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(7),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20180401/alarmSuppressions/{alarmSuppressionId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(8),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20180401/alarmSuppressions",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(9),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20180401/alarms",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(10),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20180401/alarms/status",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(11),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/20180401/metrics/actions/listMetrics",
@@ -212,7 +330,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(7),
+            op: OpId(12),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/20180401/metrics",
@@ -220,7 +338,15 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(8),
+            op: OpId(13),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/20180401/alarms/{alarmId}/actions/removeSuppression",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(14),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/20180401/metrics/actions/summarizeMetricsData",
@@ -228,7 +354,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(9),
+            op: OpId(15),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/20180401/alarms/{alarmId}",

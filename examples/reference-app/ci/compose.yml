@@ -1,0 +1,32 @@
+# The job and its database servers for Buildkite, sharing one network namespace: the servers
+# are on localhost as in the other CI systems, and jobs on one agent do not clash over ports.
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: mcle
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres"]
+      interval: 2s
+      retries: 60
+  mysql:
+    image: mysql:8.4
+    network_mode: "service:postgres"
+    environment:
+      MYSQL_ROOT_PASSWORD: mcle
+      MYSQL_DATABASE: orders
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -pmcle"]
+      interval: 2s
+      retries: 60
+  job:
+    image: rust:1.90-bookworm
+    network_mode: "service:postgres"
+    working_dir: /repo
+    volumes:
+      - ../../..:/repo
+    environment:
+      CI: "true"
+      CARGO_TARGET_DIR: /tmp/target
+      MCLE_EXTERNAL_POSTGRES_URL: postgres://postgres:mcle@127.0.0.1:5432/postgres
+      MCLE_EXTERNAL_MYSQL_URL: mysql://root:mcle@127.0.0.1:3306/orders

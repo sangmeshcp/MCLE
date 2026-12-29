@@ -107,3 +107,79 @@ level = "L2"
 [ops.delete_subscription]
 custom = true
 level = "L2"
+
+[ops.create_template]
+custom = true
+level = "L2"
+
+[ops.list_templates]
+custom = true
+level = "L2"
+
+[ops.get_template]
+custom = true
+level = "L2"
+
+[ops.replace_template]
+custom = true
+level = "L2"
+
+[ops.delete_template]
+custom = true
+level = "L2"
+
+[ops.create_integration]
+custom = true
+level = "L2"
+
+[ops.list_integrations]
+custom = true
+level = "L2"
+
+[ops.get_integration]
+custom = true
+level = "L2"
+
+[ops.replace_integration]
+custom = true
+level = "L2"
+
+[ops.create_smtp_configuration]
+custom = true
+level = "L2"
+
+[ops.list_smtp_configurations]
+custom = true
+level = "L2"
+
+[ops.get_smtp_configuration]
+custom = true
+level = "L2"
+
+[ops.update_smtp_configuration]
+custom = true
+level = "L2"
+
+[ops.delete_smtp_configuration]
+custom = true
+level = "L2"
+
+[ops.create_smtp_user]
+custom = true
+level = "L2"
+
+[ops.list_smtp_users]
+custom = true
+level = "L2"
+
+[ops.get_smtp_user]
+custom = true
+level = "L2"
+
+[ops.update_smtp_user]
+custom = true
+level = "L2"
+
+[ops.delete_smtp_user]
+custom = true
+level = "L2"
