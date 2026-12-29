@@ -432,6 +432,9 @@ These are stricter under `--iam enforce`:
 
 ### Fixed
 
+- Amazon EC2: changes made at the same time, as Terraform makes them, no longer overwrite each other. A
+  route table could lose an association, and a VPC could get default resources twice and then not be
+  deletable.
 - Google Cloud: a project looked up by its number returns its id, and service account keys return
   `publicKeyData` as `publicKeyType` asks.
 - Azure: provider paths at tenant scope no longer reach Blob storage.

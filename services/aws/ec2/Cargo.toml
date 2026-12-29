@@ -17,6 +17,7 @@ mcle-identity.workspace = true
 ring.workspace = true
 mcle-sdk.workspace = true
 async-trait.workspace = true
+tokio.workspace = true
 
 
 [dev-dependencies]

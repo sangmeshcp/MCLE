@@ -31,6 +31,9 @@ pub struct Ec2 {
     generic: GenericCrudFacade,
     shaper: Arc<dyn CrudShaper>,
     host: Host,
+    /// Held for a whole operation: most read records, change them and write them back, and
+    /// Terraform changes the parts of one VPC at the same time.
+    turn: tokio::sync::Mutex<()>,
 }
 
 pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
@@ -48,6 +51,7 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
         ),
         shaper,
         host: host.clone(),
+        turn: tokio::sync::Mutex::new(()),
     })
 }
 
@@ -1461,6 +1465,7 @@ impl ServiceFacade for Ec2 {
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
+        let _turn = self.turn.lock().await;
         let Some(binding) = meta.crud else {
             return self.custom(ctx, meta.name, &input);
         };
