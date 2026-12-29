@@ -7,6 +7,7 @@ mod messages;
 
 use mcle_cloud_oci::ocid::{defaults, Kind, Ocids};
 use mcle_engine_log::LogEngine;
+use mcle_engine_pubsub::relay;
 use mcle_sdk::inspect::{Container, ContainerKind, InspectedMessage};
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
@@ -43,10 +44,37 @@ pub struct Streaming {
 }
 
 pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
-    Arc::new(Streaming {
+    let streaming = Arc::new(Streaming {
         ocids: Ocids::new(host),
         logs: LogEngine::new(host),
-    })
+    });
+    // Connector Hub writes to a stream through the bus, which belongs to the host the facade
+    // holds, so the facade is held weakly.
+    let handler = Arc::downgrade(&streaming);
+    relay::on(
+        host,
+        "streaming",
+        "oci:streaming:PutMessages",
+        move |ctx, put| {
+            let Some(streaming) = handler.upgrade() else {
+                return Ok(());
+            };
+            let input = OpInput {
+                method: "POST".into(),
+                path: String::new(),
+                query: Vec::new(),
+                path_params: vec![(
+                    "streamId".into(),
+                    put["streamId"].as_str().unwrap_or_default().into(),
+                )],
+                headers: Vec::new(),
+                body: json!({"messages": put["messages"]}),
+                raw: Default::default(),
+            };
+            streaming.messages(ctx, "PutMessages", &input).map(|_| ())
+        },
+    );
+    streaming
 }
 
 fn fill(kind: &Kind, b: &mut Map<String, Value>) -> Result<(), CloudError> {

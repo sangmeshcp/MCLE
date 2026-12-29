@@ -953,7 +953,7 @@ ref = "UNPINNED"
 license = "IBM docs terms (not redistributable)"
 status = "excerpt"
 tracks = "https://github.com/IBM/secrets-manager-go-sdk"
-tracks_ref = "v2.0.36"
+tracks_ref = "v2.0.37"
 
 [[spec]]
 path = "specs/ibm/api/codeengine.json"
@@ -3124,3 +3124,48 @@ format = "openapi"
 ref = "UNPINNED"
 license = "IBM docs terms (not redistributable)"
 status = "excerpt"
+
+[[spec]]
+path = "specs/oci/api/redis.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+tracks = "https://github.com/oracle/oci-go-sdk"
+tracks_ref = "v65.134.1"
+
+[[spec]]
+path = "specs/ibm/api/eventstreams.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+tracks = "https://github.com/IBM/eventstreams-go-sdk"
+tracks_ref = "v1.4.1"
+
+[[spec]]
+path = "specs/oci/api/certificates.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+tracks = "https://github.com/oracle/oci-go-sdk"
+tracks_ref = "v65.134.1"
+
+[[spec]]
+path = "specs/oci/api/connectorhub.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+tracks = "https://github.com/oracle/oci-go-sdk"
+tracks_ref = "v65.134.1"
+
+[[spec]]
+path = "specs/oci/api/dataflow.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+tracks = "https://github.com/oracle/oci-go-sdk"
+tracks_ref = "v65.134.1"

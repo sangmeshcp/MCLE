@@ -46,7 +46,6 @@ fn event_streams(host: &Host, inst: &Value) -> Option<Value> {
         .map(|l| l.address)
         .into_iter()
         .collect();
-    // The admin REST API at this address is not served: see the service's known gaps.
     let admin = format!("https://{guid}.svc01.{region}.eventstreams.cloud.ibm.com");
     Some(json!({"kafka_brokers_sasl": brokers, "kafka_http_url": admin}))
 }
@@ -170,6 +169,11 @@ impl ResourceController {
             return Err(mcle_cloud_ibm::access::not_found(
                 "Resource instance",
                 source,
+            ));
+        }
+        if inst["resource_id"] == "dashdb-for-transactions" {
+            return Err(records::invalid(
+                "MCLE runs no Db2 server, so it cannot issue credentials for this instance",
             ));
         }
         let guid = self.records.uuid();

@@ -178,6 +178,44 @@ impl Containers {
             "privateServiceEndpointURL": ""});
     }
 
+    /// What Red Hat OpenShift on VPC asks for beyond a Kubernetes cluster.
+    fn check_openshift(
+        &self,
+        ctx: &RequestContext,
+        body: &Value,
+        version: &str,
+    ) -> Result<(), CloudError> {
+        let number = version.trim_end_matches("_openshift");
+        if !number.starts_with("4.")
+            || !number
+                .split('.')
+                .all(|p| !p.is_empty() && p.bytes().all(|b| b.is_ascii_digit()))
+        {
+            return Err(records::invalid(format!(
+                "Unsupported OpenShift version `{version}`."
+            )));
+        }
+        let cos = body["cosInstanceCRN"].as_str().unwrap_or_default();
+        if self
+            .records
+            .instance(ctx, "cloud-object-storage", cos)
+            .is_none()
+        {
+            return Err(records::invalid(
+                "An OpenShift cluster needs the CRN of a Cloud Object Storage instance in \
+                 cosInstanceCRN.",
+            ));
+        }
+        let zones = body["workerPool"]["zones"].as_array().map_or(0, Vec::len);
+        let per_zone = body["workerPool"]["workerCount"].as_u64().unwrap_or(0);
+        if per_zone * (zones as u64) < 2 {
+            return Err(records::invalid(
+                "An OpenShift cluster needs at least two workers.",
+            ));
+        }
+        Ok(())
+    }
+
     fn create(&self, ctx: &RequestContext, input: &OpInput) -> Result<Value, CloudError> {
         let b = &input.body;
         let name = b["name"].as_str().unwrap_or_default();
@@ -203,6 +241,10 @@ impl Containers {
             .as_str()
             .filter(|v| !v.is_empty())
             .unwrap_or(VERSION);
+        let openshift = version.ends_with("_openshift");
+        if openshift {
+            self.check_openshift(ctx, b, version)?;
+        }
         let crn =
             format!("crn:v1:bluemix:public:containers-kubernetes:{region}:a/{account}:{id}::");
         if b["workerPool"]["workerCount"].as_u64() == Some(0) {
@@ -221,7 +263,7 @@ impl Containers {
             "id": id,
             "name": name,
             "crn": crn,
-            "type": "kubernetes",
+            "type": if openshift { "openshift" } else { "kubernetes" },
             "provider": b["provider"].as_str().filter(|p| !p.is_empty()).unwrap_or("vpc-gen2"),
             "region": region,
             "location": region,
@@ -244,7 +286,10 @@ impl Containers {
         });
         self.records.create(ctx, &CLUSTER, &id, cluster)?;
         self.store_pool(ctx, &pool)?;
-        start(&self.host, &ctx.sandbox, &id);
+        // k3s is not OpenShift, so an OpenShift cluster stays a record with `--kubernetes` too.
+        if !openshift {
+            start(&self.host, &ctx.sandbox, &id);
+        }
         Ok(json!({"clusterID": id}))
     }
 

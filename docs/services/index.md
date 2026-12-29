@@ -14,10 +14,10 @@ differ only in each cloud's shapes and errors.
 |---|---|---|---|---|---|
 | [Object storage](storage.md) | S3 | Blob storage | Cloud Storage | Object Storage | Cloud Object Storage |
 | [Queues and topics](messaging.md) | SQS, SNS, EventBridge | Queue storage, Service Bus, Event Grid | Pub/Sub, Cloud Tasks | Queue, Notifications, Events | Event Notifications |
-| [Streams](messaging.md#streams) | Kinesis Data Streams | Event Hubs | — | Streaming | — |
+| [Streams](messaging.md#streams) | Kinesis Data Streams | Event Hubs | — | Streaming | Event Streams |
 | [Functions](functions.md) | Lambda, function URLs | Azure Functions | Cloud Functions | Functions | Code Engine functions |
-| [Secrets, keys and configuration](secrets.md) | Secrets Manager, KMS, Parameter Store, AppConfig | Key Vault, App Configuration | Secret Manager, Cloud KMS, Parameter Manager | Vault secrets, Key Management | Secrets Manager, Key Protect, App Configuration |
-| [Databases](databases.md) | DynamoDB, RDS, ElastiCache, DAX, OpenSearch Service, MemoryDB | Cosmos DB, Table storage, Azure SQL, PostgreSQL, Cache for Redis, MySQL | Firestore, Datastore, Cloud SQL, Memorystore | NoSQL Database, MySQL HeatWave, Search with OpenSearch | Cloudant, Cloud Databases |
+| [Secrets, keys and configuration](secrets.md) | Secrets Manager, KMS, Parameter Store, AppConfig | Key Vault, App Configuration | Secret Manager, Cloud KMS, Parameter Manager | Vault secrets, Key Management, Certificates | Secrets Manager, Key Protect, App Configuration |
+| [Databases](databases.md) | DynamoDB, RDS, ElastiCache, DAX, OpenSearch Service, MemoryDB | Cosmos DB, Table storage, Azure SQL, PostgreSQL, Cache for Redis, MySQL | Firestore, Datastore, Cloud SQL, Memorystore | NoSQL Database, MySQL HeatWave, Cache, Search with OpenSearch | Cloudant, Cloud Databases |
 | [Containers](containers.md) | ECS | Container Apps, Container Instances | Cloud Run | Container Instances | Code Engine apps and jobs |
 | [Container registries](registry.md) | ECR | ACR (registry port only) | Artifact Registry | Container Registry | Container Registry |
 | [Logs, metrics and traces](telemetry.md) | CloudWatch, CloudWatch Logs | Azure Monitor, Log Analytics, Application Insights | Cloud Logging, Monitoring, Trace | Logging, Monitoring | Cloud Logs, Cloud Monitoring |
@@ -26,9 +26,9 @@ differ only in each cloud's shapes and errors.
 | [DNS and load balancers](networking.md) | Route 53, Application Load Balancer | DNS, Private DNS | Cloud DNS | DNS | DNS Services, Internet Services |
 | [Virtual machines and disks](virtual-machines.md) | — | Virtual machines, managed disks (no machine runs) | — | — | — |
 | [Email and SMS](mail.md) | SES, SNS SMS | Communication Services Email | — | Email Delivery | — |
-| [Kubernetes](kubernetes.md) (`--kubernetes`) | EKS | AKS | GKE | OKE | IBM Cloud Kubernetes Service |
-| [Workflows](workflows.md) | Step Functions | — | Workflows | — | — |
-| [Event connectors](connectors.md) | EventBridge Scheduler and Pipes, Firehose | — | Eventarc | — | — |
+| [Kubernetes](kubernetes.md) (`--kubernetes`) | EKS | AKS | GKE | OKE | IBM Cloud Kubernetes Service (OpenShift clusters are records) |
+| [Workflows](workflows.md) | Step Functions | — | Workflows | Data Flow (records only) | — |
+| [Event connectors](connectors.md) | EventBridge Scheduler and Pipes, Firehose | — | Eventarc | Connector Hub | — |
 | [User sign-up and sign-in](user-identity.md) | Cognito | Entra app registrations | Identity Platform | — | — |
 
 Events flow between services as they do in the cloud. An S3 upload can notify an SQS queue,

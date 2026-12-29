@@ -16,6 +16,12 @@ impl Containers {
         let cluster = self.cluster(ctx, input.body["cluster"].as_str().unwrap_or_default())?;
         let id = cluster["id"].as_str().unwrap_or_default();
         let name = cluster["name"].as_str().unwrap_or_default();
+        if cluster["type"] == "openshift" {
+            return Err(CloudError::not_implemented(
+                "containers",
+                "MCLE runs no OpenShift, so an OpenShift cluster has no kubeconfig",
+            ));
+        }
         let compute = Compute::of(&self.host);
         if compute.cluster_status(&ctx.sandbox, &key(id)).is_none() {
             return Err(CloudError::not_implemented(

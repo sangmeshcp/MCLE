@@ -3,6 +3,7 @@
 mod admin;
 mod check;
 mod group;
+pub mod topics;
 
 use bytes::{Bytes, BytesMut};
 use group::{Coordinator, JoinRequest};

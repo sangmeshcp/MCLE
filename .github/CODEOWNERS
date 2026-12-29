@@ -159,6 +159,7 @@
 /services/ibm/cosconfig/ @mcle/ibm
 /services/ibm/dnssvcs/ @mcle/ibm
 /services/ibm/eventnotifications/ @mcle/ibm
+/services/ibm/eventstreams/ @mcle/ibm
 /services/ibm/globalcatalog/ @mcle/ibm
 /services/ibm/globaltagging/ @mcle/ibm
 /services/ibm/iamaccessgroups/ @mcle/ibm
@@ -179,10 +180,13 @@
 /services/oci/apigateway/ @mcle/oci
 /services/oci/artifacts/ @mcle/oci
 /services/oci/auth/ @mcle/oci
+/services/oci/certificates/ @mcle/oci
+/services/oci/connectorhub/ @mcle/oci
 /services/oci/containerengine/ @mcle/oci
 /services/oci/containerinstances/ @mcle/oci
 /services/oci/core/ @mcle/oci
 /services/oci/database/ @mcle/oci
+/services/oci/dataflow/ @mcle/oci
 /services/oci/dns/ @mcle/oci
 /services/oci/email/ @mcle/oci
 /services/oci/events/ @mcle/oci
@@ -202,6 +206,7 @@
 /services/oci/ons/ @mcle/oci
 /services/oci/opensearch/ @mcle/oci
 /services/oci/queue/ @mcle/oci
+/services/oci/redis/ @mcle/oci
 /services/oci/secrets/ @mcle/oci
 /services/oci/streaming/ @mcle/oci
 /services/oci/vault/ @mcle/oci

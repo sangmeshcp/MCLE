@@ -9,7 +9,7 @@ facade = "custom"
 signing_name = "resource-controller"
 protocol = "ibmRest"
 known_gaps = [
-    "Event Streams instances have no service of their own: topics are served over the Kafka protocol only, and the admin REST API at `kafka_http_url` is not served",
+  "Db2 instances are records: no Db2 server runs, resource keys for them are refused, and the Db2 SaaS API (users, allow list, settings, autoscaling), which the Terraform ibm_db2 resource also calls, is not served",
     "All Event Streams instances share one Kafka broker and one set of topics, in the default sandbox; the broker does not check the token or enforce IAM",
 ]
 

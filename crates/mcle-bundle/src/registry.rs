@@ -167,6 +167,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("ibm", "cosconfig", "ibm-cosconfig"),
     ("ibm", "dnssvcs", "ibm-dnssvcs"),
     ("ibm", "eventnotifications", "ibm-eventnotifications"),
+    ("ibm", "eventstreams", "ibm-eventstreams"),
     ("ibm", "globalcatalog", "ibm-globalcatalog"),
     ("ibm", "globaltagging", "ibm-globaltagging"),
     ("ibm", "iamaccessgroups", "ibm-iamaccessgroups"),
@@ -187,10 +188,13 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("oci", "apigateway", "oci-apigateway"),
     ("oci", "artifacts", "oci-artifacts"),
     ("oci", "auth", "oci-auth"),
+    ("oci", "certificates", "oci-certificates"),
+    ("oci", "connectorhub", "oci-connectorhub"),
     ("oci", "containerengine", "oci-containerengine"),
     ("oci", "containerinstances", "oci-containerinstances"),
     ("oci", "core", "oci-core"),
     ("oci", "database", "oci-database"),
+    ("oci", "dataflow", "oci-dataflow"),
     ("oci", "dns", "oci-dns"),
     ("oci", "email", "oci-email"),
     ("oci", "events", "oci-events"),
@@ -210,6 +214,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("oci", "ons", "oci-ons"),
     ("oci", "opensearch", "oci-opensearch"),
     ("oci", "queue", "oci-queue"),
+    ("oci", "redis", "oci-redis"),
     ("oci", "secrets", "oci-secrets"),
     ("oci", "streaming", "oci-streaming"),
     ("oci", "vault", "oci-vault"),
@@ -669,6 +674,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "ibm-eventnotifications")]
         p.services
             .push(mcle_svc_ibm_eventnotifications::facade(host, &*adapter));
+        #[cfg(feature = "ibm-eventstreams")]
+        p.services
+            .push(mcle_svc_ibm_eventstreams::facade(host, &*adapter));
         #[cfg(feature = "ibm-globalcatalog")]
         p.services
             .push(mcle_svc_ibm_globalcatalog::facade(host, &*adapter));
@@ -731,6 +739,12 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
             .push(mcle_svc_oci_artifacts::facade(host, &*adapter));
         #[cfg(feature = "oci-auth")]
         p.services.push(mcle_svc_oci_auth::facade(host, &*adapter));
+        #[cfg(feature = "oci-certificates")]
+        p.services
+            .push(mcle_svc_oci_certificates::facade(host, &*adapter));
+        #[cfg(feature = "oci-connectorhub")]
+        p.services
+            .push(mcle_svc_oci_connectorhub::facade(host, &*adapter));
         #[cfg(feature = "oci-containerengine")]
         p.services
             .push(mcle_svc_oci_containerengine::facade(host, &*adapter));
@@ -742,6 +756,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "oci-database")]
         p.services
             .push(mcle_svc_oci_database::facade(host, &*adapter));
+        #[cfg(feature = "oci-dataflow")]
+        p.services
+            .push(mcle_svc_oci_dataflow::facade(host, &*adapter));
         #[cfg(feature = "oci-dns")]
         p.services.push(mcle_svc_oci_dns::facade(host, &*adapter));
         #[cfg(feature = "oci-email")]
@@ -791,6 +808,8 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
             .push(mcle_svc_oci_opensearch::facade(host, &*adapter));
         #[cfg(feature = "oci-queue")]
         p.services.push(mcle_svc_oci_queue::facade(host, &*adapter));
+        #[cfg(feature = "oci-redis")]
+        p.services.push(mcle_svc_oci_redis::facade(host, &*adapter));
         #[cfg(feature = "oci-secrets")]
         p.services
             .push(mcle_svc_oci_secrets::facade(host, &*adapter));

@@ -92,6 +92,30 @@ pub fn of(host: &Host, sb: &SandboxId, req: &AuthzRequest) -> Target {
             }
         }
     }
+    // `{host}/topics/{name}`: an Event Streams instance's own host starts with its id.
+    if service == "messagehub" {
+        if let Some((host, topic)) = req.resource.as_deref().map(|r| {
+            r.split_once("/topics/")
+                .map_or((r, None), |(host, topic)| (host, Some(topic)))
+        }) {
+            t.instance = host
+                .split('.')
+                .next()
+                .filter(|l| l.len() == 36 && l.matches('-').count() == 4)
+                .map(str::to_string);
+            t.resource_type = topic.map(|_| "topic".to_string());
+            t.resource = topic.map(str::to_string);
+            if let Some(i) = t
+                .instance
+                .as_deref()
+                .and_then(|i| record(records::RESOURCE_INSTANCE.key, i))
+            {
+                t.resource_group = text(&i, "resource_group_id");
+                t.region = text(&i, "region_id");
+            }
+            return t;
+        }
+    }
     let scope = req.scope.to_string();
     match req.resource.as_deref().filter(|r| *r != scope) {
         // A new resource goes where the request says.

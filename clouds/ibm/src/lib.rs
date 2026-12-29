@@ -50,6 +50,8 @@ static RULES: &[DetectionRule] = &[
     DetectionRule::HostContains("icr.io"),
     DetectionRule::HostContains(".cloudant.com"),
     DetectionRule::PathPrefix("/v2/resource_instances"),
+    DetectionRule::PathPrefix("/admin/topics"),
+    DetectionRule::PathPrefix("/v2/topics/"),
     DetectionRule::PathPrefix("/v5/ibm/"),
     DetectionRule::PathPrefix("/v2/resource_keys"),
     DetectionRule::PathPrefix("/v1/serviceids"),
@@ -99,6 +101,10 @@ pub fn api_host(head: &RequestHead) -> Option<&str> {
     }
     if host.ends_with(".cloudantnosqldb.appdomain.cloud") || host.ends_with(".cloudant.com") {
         return Some("cloudantnosqldb");
+    }
+    // The first label is the instance.
+    if host.ends_with(".eventstreams.cloud.ibm.com") {
+        return Some("eventstreams");
     }
     let host = host
         .strip_suffix(".cloud.ibm.com")
