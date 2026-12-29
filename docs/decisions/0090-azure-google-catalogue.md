@@ -55,3 +55,10 @@ record store per service, every write under its lock, finished operations kept f
 - Data Factory and Synapse answer a few reads azurerm always makes with fixed defaults (managed
   virtual networks, pool encryption and geo-backup).
 - `[VERIFY]` the error codes of rejected requests and the default values filled in.
+
+## Azure Communication Services SMS
+
+- A new `smsdata` facade; `/sms` paths are routed to it before the shared
+  `communication.azure.com` host suffix routes to email.
+- Authorized as `Microsoft.Communication/CommunicationServices/write`.
+- `[VERIFY]` the message length limit (2048 characters) and the per-recipient error text.

@@ -111,6 +111,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("azure", "redis", "azure-redis"),
     ("azure", "search", "azure-search"),
     ("azure", "servicebus", "azure-servicebus"),
+    ("azure", "smsdata", "azure-smsdata"),
     ("azure", "sql", "azure-sql"),
     ("azure", "storage", "azure-storage"),
     ("azure", "synapse", "azure-synapse"),
@@ -509,6 +510,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "azure-servicebus")]
         p.services
             .push(mcle_svc_azure_servicebus::facade(host, &*adapter));
+        #[cfg(feature = "azure-smsdata")]
+        p.services
+            .push(mcle_svc_azure_smsdata::facade(host, &*adapter));
         #[cfg(feature = "azure-sql")]
         p.services.push(mcle_svc_azure_sql::facade(host, &*adapter));
         #[cfg(feature = "azure-storage")]

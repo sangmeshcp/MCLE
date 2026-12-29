@@ -1327,6 +1327,7 @@ dependencies = [
  "mcle-svc-azure-redis",
  "mcle-svc-azure-search",
  "mcle-svc-azure-servicebus",
+ "mcle-svc-azure-smsdata",
  "mcle-svc-azure-sql",
  "mcle-svc-azure-storage",
  "mcle-svc-azure-synapse",
@@ -3579,6 +3580,20 @@ dependencies = [
  "serde",
  "serde_json",
  "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-azure-smsdata"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-azure",
+ "mcle-engine-mail",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
  "tokio",
 ]
 

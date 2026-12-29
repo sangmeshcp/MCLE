@@ -58,3 +58,9 @@ compartment in the request. Suppressed addresses are returned in `suppressedReci
 There is no SMTP endpoint.
 
 See [known gaps](../known-gaps.md) for what differs.
+
+## Azure Communication Services SMS
+
+`POST /sms` captures one message per recipient in `/_mcle/mailbox` with channel `sms`, honouring
+repeatability request ids. No sender number is checked and nothing is delivered; opt-outs and
+delivery reports are not served.

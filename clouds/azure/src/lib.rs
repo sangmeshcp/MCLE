@@ -110,6 +110,10 @@ pub fn data_plane(head: &RequestHead) -> Option<&'static str> {
     let host = host.split(':').next().unwrap_or(host).to_ascii_lowercase();
     // Email has its own paths, so that an HMAC signature or a plain host reaches it.
     let email = head.path == "/emails:send" || head.path.starts_with("/emails/operations/");
+    // SMS shares the email hosts, so its paths decide first.
+    if head.path == "/sms" || head.path.starts_with("/sms/") {
+        return Some("smsdata");
+    }
     // Otherwise only App Configuration connection strings sign with HMAC.
     let hmac = head
         .header("authorization")
@@ -224,6 +228,7 @@ static RULES: &[DetectionRule] = &[
     DetectionRule::PathPrefix("//providers/Microsoft."),
     DetectionRule::PathPrefix("/tenants"),
     DetectionRule::PathPrefix("/emails"),
+    DetectionRule::PathPattern("/sms"),
     DetectionRule::PathPrefix("/v2.1/track"),
     DetectionRule::PathPrefix("/v2/track"),
     // Tenant-scoped Entra paths that azure-identity < 1.26 calls without any Azure header.
