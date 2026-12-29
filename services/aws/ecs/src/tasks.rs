@@ -234,6 +234,7 @@ impl Observer for Watch {
 
     async fn stopped(&self, status: &InstanceStatus) {
         let Some(key) = &self.record else { return };
+        let _turn = crate::turn();
         if let Some(mut r) = self.state.get(TASKS, &self.place.sb, key) {
             r["final"] = outcome(status);
             r["desired"] = json!("STOPPED");
@@ -951,9 +952,18 @@ impl Ecs {
         if Compute::of(&self.host).available() {
             self.apply_service(&place, &record).await?;
         }
-        self.host
-            .state
-            .put(SERVICES, &place.sb, &key, record.clone());
+        {
+            let _turn = crate::turn();
+            if self.service(&place, &cluster, &b["serviceName"]).is_ok() {
+                return Err(error(
+                    "InvalidParameterException",
+                    "Creation of service was not idempotent.",
+                ));
+            }
+            self.host
+                .state
+                .put(SERVICES, &place.sb, &key, record.clone());
+        }
         Ok(OpOutput::json(
             json!({"service": self.service_view(&place, &record)}),
         ))
@@ -1007,6 +1017,7 @@ impl Ecs {
         let place = Place::of(ctx);
         let cluster = self.cluster(&place, &b["cluster"])?;
         let (key, mut record) = self.service(&place, &cluster, &b["service"])?;
+        let read = record.clone();
         let mut redeploy = b["forceNewDeployment"] == true;
         if !b["desiredCount"].is_null() {
             record["desired"] = json!(Self::check_replicas(&b["desiredCount"])?);
@@ -1050,9 +1061,26 @@ impl Ecs {
         } else if record["desired"].as_u64().unwrap_or(0) > 0 {
             return Err(Compute::unavailable());
         }
-        self.host
-            .state
-            .put(SERVICES, &place.sb, &key, record.clone());
+        {
+            let _turn = crate::turn();
+            let (_, mut current) = self.service(&place, &cluster, &b["service"])?;
+            // Only what this request changed, over what others wrote meanwhile.
+            if let (Some(now), Some(new), Some(old)) = (
+                current.as_object_mut(),
+                record.as_object(),
+                read.as_object(),
+            ) {
+                for (k, v) in new {
+                    if old.get(k) != Some(v) {
+                        now.insert(k.clone(), v.clone());
+                    }
+                }
+            }
+            record = current;
+            self.host
+                .state
+                .put(SERVICES, &place.sb, &key, record.clone());
+        }
         Ok(OpOutput::json(
             json!({"service": self.service_view(&place, &record)}),
         ))
@@ -1077,11 +1105,15 @@ impl Ecs {
         Compute::of(&self.host)
             .delete(&place.sb, &place.service_workload(&cluster, &name))
             .await;
-        record["status"] = json!("INACTIVE");
-        record["desired"] = json!(0);
-        self.host
-            .state
-            .put(SERVICES, &place.sb, &key, record.clone());
+        {
+            let _turn = crate::turn();
+            record = self.service(&place, &cluster, &b["service"])?.1;
+            record["status"] = json!("INACTIVE");
+            record["desired"] = json!(0);
+            self.host
+                .state
+                .put(SERVICES, &place.sb, &key, record.clone());
+        }
         Ok(OpOutput::json(
             json!({"service": self.service_view(&place, &record)}),
         ))

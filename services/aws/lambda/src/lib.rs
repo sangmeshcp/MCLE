@@ -1187,25 +1187,28 @@ impl ServiceFacade for Facade {
         let lam = &self.0;
         lam.ensure_pollers(&ctx.sandbox);
         if meta.name.contains("EventSourceMapping") {
+            let _records = lam.records.lock().unwrap_or_else(|e| e.into_inner());
             return lam.esm_op(ctx, meta.name, &input);
         }
         if meta.name.contains("Layer") {
+            let _records = lam.records.lock().unwrap_or_else(|e| e.into_inner());
             return lam.layer_op(ctx, meta.name, &input);
         }
         if meta.crud.is_none() {
             return lam.custom(ctx, meta.name, &input).await;
         }
-        lam.crud(ctx, meta, input).await
+        lam.crud(ctx, meta, input)
     }
 }
 
 impl Lambda {
-    async fn crud(
+    fn crud(
         &self,
         ctx: &RequestContext,
         meta: &'static OpMeta,
         mut input: OpInput,
     ) -> Result<OpOutput, CloudError> {
+        let _records = self.records.lock().unwrap_or_else(|e| e.into_inner());
         match meta.name {
             "CreateFunction" => {
                 let code = input.body["Code"].clone();
@@ -1225,7 +1228,7 @@ impl Lambda {
                 self.apply_layers(ctx, &mut input.body, &runtime)?;
                 let publish = input.body["Publish"] == true;
                 let name = input.body["FunctionName"].as_str().map(|n| parse_name(n).0);
-                let out = self.generic.serve(ctx, meta, input).await?;
+                let out = self.generic.serve_now(ctx, meta, input)?;
                 if let (true, Some(name)) = (publish, name) {
                     let rec = self.record(ctx, &name)?;
                     return Ok(OpOutput::json_status(
@@ -1247,7 +1250,7 @@ impl Lambda {
                     };
                     self.apply_layers(ctx, &mut input.body, &runtime)?;
                 }
-                let out = self.generic.serve(ctx, meta, input).await?;
+                let out = self.generic.serve_now(ctx, meta, input)?;
                 if let Some(name) = name {
                     if let Ok(rec) = self.record(ctx, &name) {
                         Functions::of(&self.host).evict(&self.pool_prefix(ctx, &rec));
@@ -1271,7 +1274,7 @@ impl Lambda {
                 cfg["FunctionArn"] = arn;
                 Ok(OpOutput::json(cfg))
             }
-            _ => self.generic.serve(ctx, meta, input).await,
+            _ => self.generic.serve_now(ctx, meta, input),
         }
     }
 }

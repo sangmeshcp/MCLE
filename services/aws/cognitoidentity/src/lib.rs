@@ -430,6 +430,9 @@ impl Identities {
     }
 }
 
+// One change at a time: a handler reads records, changes them and writes them back.
+static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 #[async_trait::async_trait]
 impl ServiceFacade for Identities {
     fn manifest(&self) -> &'static ServiceManifest {
@@ -443,6 +446,9 @@ impl ServiceFacade for Identities {
     }
 
     async fn dispatch(&self, ctx: &RequestContext, op: OpId, input: OpInput) -> Result<OpOutput> {
+        let _turn = TURN
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
         use gen::op::*;
         let b = &input.body;
         let out = match op {

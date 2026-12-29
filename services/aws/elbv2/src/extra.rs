@@ -1,5 +1,6 @@
 //! Modifications, listener certificates, trust stores and the static account data.
 
+use crate::turn;
 use crate::{parent, Elbv2};
 use mcle_cloud_aws::targets::{self, Call};
 use mcle_sdk::crud::CrudResult;
@@ -416,7 +417,7 @@ impl Elbv2 {
         out
     }
 
-    async fn trust(
+    pub(crate) async fn trust(
         &self,
         ctx: &RequestContext,
         op: &str,
@@ -449,12 +450,17 @@ impl Elbv2 {
         if op == "CreateTrustStore" {
             let name = text(input, "Name");
             if all.iter().any(|s| s["Name"] == name) {
-                return Err(err(
-                    "DuplicateTrustStoreName",
-                    "A trust store with the same name already exists",
-                ));
+                return Err(duplicate_store());
             }
             let count = self.bundle(ctx, input).await?;
+            let _turn = turn();
+            if store
+                .list(&ctx.sandbox, &format!("{region}/"))
+                .iter()
+                .any(|(_, s)| s["Name"] == name)
+            {
+                return Err(duplicate_store());
+            }
             let arn = self.trust_arn(ctx, name);
             let made = json!({"Name": name, "TrustStoreArn": arn, "Status": "ACTIVE",
                 "NumberOfCaCertificates": count, "TotalRevokedEntries": 0, "_Tags": list(input, "Tags")});
@@ -463,15 +469,19 @@ impl Elbv2 {
         }
         let arn = text(input, "TrustStoreArn");
         let key = format!("{region}/{arn}");
-        let mut found = store.get(&ctx.sandbox, &key).ok_or_else(|| {
+        let missing = || {
             err(
                 "TrustStoreNotFound",
                 "The specified trust store does not exist",
             )
-        })?;
+        };
+        let found = store.get(&ctx.sandbox, &key).ok_or_else(missing)?;
         match op {
             "ModifyTrustStore" => {
-                found["NumberOfCaCertificates"] = json!(self.bundle(ctx, input).await?);
+                let count = self.bundle(ctx, input).await?;
+                let _turn = turn();
+                let mut found = store.get(&ctx.sandbox, &key).ok_or_else(missing)?;
+                found["NumberOfCaCertificates"] = json!(count);
                 store.put(&ctx.sandbox, &key, &found)?;
                 Ok(self.render(ctx, &json!({"TrustStores": [self.trust_view(ctx, &found)]})))
             }
@@ -480,6 +490,7 @@ impl Elbv2 {
                 &json!({"TrustStoreAssociations": self.associations(ctx, &found["TrustStoreArn"])}),
             )),
             _ => {
+                let _turn = turn();
                 if !self.associations(ctx, &found["TrustStoreArn"]).is_empty() {
                     return Err(err(
                         "TrustStoreInUse",
@@ -493,7 +504,7 @@ impl Elbv2 {
     }
 
     /// `None` when `op` is not one of these.
-    pub(crate) async fn extra(
+    pub(crate) fn extra(
         &self,
         ctx: &RequestContext,
         op: &str,
@@ -509,11 +520,6 @@ impl Elbv2 {
             "AddListenerCertificates"
             | "RemoveListenerCertificates"
             | "DescribeListenerCertificates" => self.certificates(ctx, op, body),
-            "CreateTrustStore"
-            | "DescribeTrustStores"
-            | "ModifyTrustStore"
-            | "DeleteTrustStore"
-            | "DescribeTrustStoreAssociations" => self.trust(ctx, op, body).await,
             "DescribeAccountLimits" => Ok(self.render(
                 ctx,
                 &json!({"Limits": LIMITS.map(|(n, m)| json!({"Name": n, "Max": m}))}),
@@ -540,4 +546,11 @@ impl Elbv2 {
             _ => return None,
         })
     }
+}
+
+fn duplicate_store() -> CloudError {
+    err(
+        "DuplicateTrustStoreName",
+        "A trust store with the same name already exists",
+    )
 }

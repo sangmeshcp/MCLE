@@ -121,34 +121,20 @@ pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade
     })
 }
 
-#[async_trait::async_trait]
-impl ServiceFacade for StepFunctions {
-    fn manifest(&self) -> &'static ServiceManifest {
-        &gen::MANIFEST
-    }
-    fn routes(&self) -> &'static RouteTable {
-        &gen::ROUTES
-    }
-    fn ops(&self) -> &'static [OpMeta] {
-        &gen::OPS
-    }
-
-    fn restored(&self, sandboxes: &[SandboxId]) {
-        self.engine.restart(sandboxes);
-    }
-
-    async fn dispatch(
+impl StepFunctions {
+    /// The operations that only read and write what is stored, one at a time.
+    fn stored(
         &self,
         ctx: &RequestContext,
-        op: OpId,
-        input: OpInput,
-    ) -> Result<OpOutput, CloudError> {
-        let meta = gen::OPS
-            .get(op.0 as usize)
-            .ok_or_else(|| CloudError::internal("unknown op id"))?;
-        self.engine.watch(&ctx.sandbox);
+        name: &str,
+        input: &OpInput,
+    ) -> Result<Value, CloudError> {
+        static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
+        let _turn = TURN
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
         let body = &input.body;
-        let out = match meta.name {
+        match name {
             "CreateStateMachine" => self.create_machine(ctx, body),
             "UpdateStateMachine" => self.update_machine(ctx, body),
             "DescribeStateMachine" => self.describe_machine(ctx, body),
@@ -156,7 +142,6 @@ impl ServiceFacade for StepFunctions {
             "ListStateMachines" => self.list_machines(ctx, body),
             "DescribeStateMachineForExecution" => self.machine_for(ctx, body),
             "ValidateStateMachineDefinition" => validate(body),
-            "TestState" => self.test_state(ctx, &input).await,
             "PublishStateMachineVersion" => self.publish(ctx, body),
             "ListStateMachineVersions" => self.list_versions(ctx, body),
             "DeleteStateMachineVersion" => self.delete_version(ctx, body),
@@ -176,11 +161,9 @@ impl ServiceFacade for StepFunctions {
                 Ok(json!({}))
             }
             "ListActivities" => self.list_activities(ctx, body),
-            "GetActivityTask" => self.activity_task(ctx, body).await,
-            "StartExecution" => self.start(ctx, &input, false).map(
+            "StartExecution" => self.start(ctx, input, false).map(
                 |x| json!({ "executionArn": x.info.id, "startDate": seconds(x.info.start_ms) }),
             ),
-            "StartSyncExecution" => self.start_sync(ctx, &input).await,
             "StopExecution" => self.stop(ctx, body),
             "DescribeExecution" => self.execution(ctx, body).map(|x| describe(&x)),
             "ListExecutions" => self.list_executions(ctx, body),
@@ -208,10 +191,43 @@ impl ServiceFacade for StepFunctions {
             "SendTaskHeartbeat" => {
                 self.task_call(body, |token| self.engine.heartbeat(&ctx.sandbox, token))
             }
-            "TagResource" | "UntagResource" | "ListTagsForResource" => {
-                self.tags(ctx, meta.name, body)
-            }
-            _ => Err(CloudError::not_implemented("sfn", meta.name)),
+            "TagResource" | "UntagResource" | "ListTagsForResource" => self.tags(ctx, name, body),
+            _ => Err(CloudError::not_implemented("sfn", name)),
+        }
+    }
+}
+
+#[async_trait::async_trait]
+impl ServiceFacade for StepFunctions {
+    fn manifest(&self) -> &'static ServiceManifest {
+        &gen::MANIFEST
+    }
+    fn routes(&self) -> &'static RouteTable {
+        &gen::ROUTES
+    }
+    fn ops(&self) -> &'static [OpMeta] {
+        &gen::OPS
+    }
+
+    fn restored(&self, sandboxes: &[SandboxId]) {
+        self.engine.restart(sandboxes);
+    }
+
+    async fn dispatch(
+        &self,
+        ctx: &RequestContext,
+        op: OpId,
+        input: OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let meta = gen::OPS
+            .get(op.0 as usize)
+            .ok_or_else(|| CloudError::internal("unknown op id"))?;
+        self.engine.watch(&ctx.sandbox);
+        let out = match meta.name {
+            "TestState" => self.test_state(ctx, &input).await,
+            "GetActivityTask" => self.activity_task(ctx, &input.body).await,
+            "StartSyncExecution" => self.start_sync(ctx, &input).await,
+            name => self.stored(ctx, name, &input),
         }?;
         Ok(OpOutput::json(out))
     }

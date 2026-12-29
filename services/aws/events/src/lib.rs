@@ -54,6 +54,9 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
     f
 }
 
+// One change at a time: a handler reads records, changes them and writes them back.
+static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 #[async_trait::async_trait]
 impl ServiceFacade for Events {
     fn manifest(&self) -> &'static ServiceManifest {
@@ -82,13 +85,16 @@ impl ServiceFacade for Events {
                 .await
                 .map(OpOutput::json);
         }
+        let _turn = TURN
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
         if buses::handles(meta.name, &input) {
             return self.bus_op(ctx, meta.name, &input).map(OpOutput::json);
         }
         let mut input = input;
         self.qualify(ctx, meta.name, &mut input)?;
         if matches!(meta.name, "ListRules" | "EnableRule" | "DisableRule") {
-            return self.rule_op(ctx, meta, input).await.map(OpOutput::json);
+            return self.rule_op(ctx, meta, input).map(OpOutput::json);
         }
         if meta.crud.is_none() {
             return self.custom(ctx, meta.name, &input).map(OpOutput::json);
@@ -100,27 +106,27 @@ impl ServiceFacade for Events {
         }
         if meta.name == "PutRule" {
             let name = input.body_str("Name").unwrap_or_default().to_string();
-            let mut out = self.generic.serve(ctx, meta, input).await?;
+            let mut out = self.generic.serve_now(ctx, meta, input)?;
             if let Body::Json(v) = &mut out.body {
                 v["RuleArn"] = bus::rule_arn(ctx, &name).into();
             }
             return Ok(out);
         }
         match meta.name {
-            "TagResource" => self.tag_resource(ctx, meta, input).await,
+            "TagResource" => self.tag_resource(ctx, meta, input),
             "DescribeRule" => {
-                let mut out = self.generic.serve(ctx, meta, input).await?;
+                let mut out = self.generic.serve_now(ctx, meta, input)?;
                 Self::unqualify(&mut out);
                 Ok(out)
             }
-            _ => self.generic.serve(ctx, meta, input).await,
+            _ => self.generic.serve_now(ctx, meta, input),
         }
     }
 }
 
 impl Events {
     /// Merges the new tags into the rule's existing ones by key.
-    async fn tag_resource(
+    fn tag_resource(
         &self,
         ctx: &RequestContext,
         meta: &'static OpMeta,
@@ -130,7 +136,7 @@ impl Events {
             .iter()
             .find(|m| m.name == "ListTagsForResource")
             .ok_or_else(|| CloudError::internal("ListTagsForResource missing"))?;
-        let current = self.generic.serve(ctx, list, input.clone()).await?;
+        let current = self.generic.serve_now(ctx, list, input.clone())?;
         let mut merged: Vec<Value> = match &current.body {
             Body::Json(v) => v["Tags"].as_array().cloned().unwrap_or_default(),
             _ => Vec::new(),
@@ -142,6 +148,6 @@ impl Events {
             }
         }
         input.body["Tags"] = Value::Array(merged);
-        self.generic.serve(ctx, meta, input).await
+        self.generic.serve_now(ctx, meta, input)
     }
 }

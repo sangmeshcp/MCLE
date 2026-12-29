@@ -494,6 +494,7 @@ impl AppConfig {
                     .into();
             }
         }
+        let _turn = crate::turn();
         self.op(ctx, "CreateHostedConfigurationVersion", &input)
     }
 
@@ -512,6 +513,7 @@ impl AppConfig {
             .unwrap_or_default()
             .to_string();
         let Some(profile) = resolve(self.crud(), ctx, PROFILE, &app.id, pid) else {
+            let _turn = crate::turn();
             return self.start_deployment(ctx, &input, None);
         };
         let resources = Self::resource_arns(ctx, &app.name, Some(&env.name), &profile.name);
@@ -526,7 +528,10 @@ impl AppConfig {
                     .await?,
             );
         }
-        let out = self.start_deployment(ctx, &input, changed)?;
+        let out = {
+            let _turn = crate::turn();
+            self.start_deployment(ctx, &input, changed)?
+        };
         for point in [ON_START, ON_COMPLETE] {
             for (action, parameters) in self.actions_at(ctx, &resources, point) {
                 // A notification: the deployment has happened whatever the function says.

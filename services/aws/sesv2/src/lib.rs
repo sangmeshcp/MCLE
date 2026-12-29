@@ -623,6 +623,9 @@ impl SesV2 {
     }
 }
 
+// One change at a time: a handler reads records, changes them and writes them back.
+static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 #[async_trait::async_trait]
 impl ServiceFacade for SesV2 {
     fn manifest(&self) -> &'static ServiceManifest {
@@ -644,6 +647,9 @@ impl ServiceFacade for SesV2 {
         op: OpId,
         input: OpInput,
     ) -> Result<OpOutput, CloudError> {
+        let _turn = TURN
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
         self.run(ctx, self.op_meta(op).name, &input)
             .map(OpOutput::json)
     }

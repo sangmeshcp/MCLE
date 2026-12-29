@@ -33,8 +33,6 @@ pub struct S3 {
     generic: GenericCrudFacade,
     objects: S3Objects,
     buckets: Arc<S3Buckets>,
-    /// Serializes read-modify-write of sub-resources stored on the bucket record.
-    bucket_writes: tokio::sync::Mutex<()>,
 }
 
 pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
@@ -62,7 +60,6 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
         ),
         objects: S3Objects::new(host, buckets.clone()),
         buckets,
-        bucket_writes: tokio::sync::Mutex::new(()),
     })
 }
 
@@ -265,7 +262,7 @@ fn valid_bucket_name(name: &str) -> bool {
 
 impl S3 {
     /// Validates the name and keeps the requested location so `GetBucketLocation` can echo it.
-    async fn create_bucket(
+    fn create_bucket(
         &self,
         ctx: &RequestContext,
         meta: &OpMeta,
@@ -290,7 +287,7 @@ impl S3 {
             .header("x-amz-bucket-object-lock-enabled")
             .is_some_and(|v| v.eq_ignore_ascii_case("true"));
         let id = record_id(ctx, &bucket);
-        let out = self.generic.serve(ctx, meta, input).await?;
+        let out = self.generic.serve_now(ctx, meta, input)?;
         let location = requested.or_else(|| Some(scope(ctx).1).filter(|r| r != "us-east-1"));
         if location.is_some() || object_lock {
             let engine = self.generic.engine();
@@ -384,7 +381,7 @@ impl S3 {
 
     /// Lifecycle rules go through the generic facade; the transition size default is a header,
     /// kept on the bucket and echoed on every lifecycle response.
-    async fn lifecycle(
+    fn lifecycle(
         &self,
         ctx: &RequestContext,
         meta: &OpMeta,
@@ -393,7 +390,7 @@ impl S3 {
         const HEADER: &str = "x-amz-transition-default-minimum-object-size";
         let id = record_id(ctx, input.param("Bucket").unwrap_or_default());
         let requested = input.header(HEADER).map(str::to_string);
-        let out = self.generic.serve(ctx, meta, input).await?;
+        let out = self.generic.serve_now(ctx, meta, input)?;
         let engine = self.generic.engine();
         let rec = engine.get(&ctx.sandbox, "bucket", &id);
         let size = match (requested, rec) {
@@ -415,36 +412,19 @@ impl S3 {
     }
 }
 
-#[async_trait::async_trait]
-impl ServiceFacade for S3 {
-    fn manifest(&self) -> &'static ServiceManifest {
-        &gen::MANIFEST
-    }
-    fn routes(&self) -> &'static RouteTable {
-        &gen::ROUTES
-    }
-    fn ops(&self) -> &'static [OpMeta] {
-        &gen::OPS
-    }
-
-    async fn dispatch(
+impl S3 {
+    /// Answers the operations on buckets; an operation on objects gets its input back.
+    fn bucket_op(
         &self,
         ctx: &RequestContext,
-        op: OpId,
+        meta: &'static OpMeta,
         input: OpInput,
-    ) -> Result<OpOutput, CloudError> {
-        let meta = gen::OPS
-            .get(op.0 as usize)
-            .ok_or_else(|| CloudError::internal("unknown op id"))?;
-        let bucket_write = input.param("Key").is_none()
-            && ["Put", "Delete", "Create", "Update"]
-                .iter()
-                .any(|verb| meta.name.starts_with(verb))
-            && meta.name != "CreateBucket";
-        let _guard = match bucket_write {
-            true => Some(self.bucket_writes.lock().await),
-            false => None,
-        };
+    ) -> Result<Result<OpOutput, OpInput>, CloudError> {
+        // The bucket's record holds its configuration and tags, which arrive one at a time.
+        let _record = input.param("Key").is_none().then(|| {
+            let id = record_id(ctx, input.param("Bucket").unwrap_or_default());
+            self.generic.engine().lock(&ctx.sandbox, "bucket", &id)
+        });
         if meta.name == "GetBucketLocation" {
             let bucket = input.param("Bucket").unwrap_or_default();
             let rec = self
@@ -454,7 +434,7 @@ impl ServiceFacade for S3 {
                 .ok_or_else(no_such_bucket)?;
             let location =
                 mcle_s3::escape(rec.body["LocationConstraint"].as_str().unwrap_or_default());
-            return Ok(OpOutput {
+            return Ok(Ok(OpOutput {
                 status: 200,
                 headers: vec![],
                 body: Body::Text {
@@ -463,25 +443,25 @@ impl ServiceFacade for S3 {
                         "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<LocationConstraint xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\">{location}</LocationConstraint>"
                     ),
                 },
-            });
+            }));
         }
         if meta.name == "CreateBucket" {
-            return self.create_bucket(ctx, meta, input).await;
+            return self.create_bucket(ctx, meta, input).map(Ok);
         }
         if meta.name == "ListBuckets" {
-            return self.list_buckets(ctx, &input);
+            return self.list_buckets(ctx, &input).map(Ok);
         }
         if meta.name == "HeadBucket" {
             let region = scope(ctx).1;
-            let out = self.generic.serve(ctx, meta, input).await?;
-            return Ok(out.with_header("x-amz-bucket-region", region));
+            let out = self.generic.serve_now(ctx, meta, input)?;
+            return Ok(Ok(out.with_header("x-amz-bucket-region", region)));
         }
         if meta.name == "DeleteBucket" {
             let bucket = input.param("Bucket").unwrap_or_default().to_string();
             let engine = self.objects.engine();
             let key = match self.objects.buckets().key(ctx, &bucket) {
                 Ok(k) => k,
-                Err(_) => return self.generic.serve(ctx, meta, input).await,
+                Err(_) => return self.generic.serve_now(ctx, meta, input).map(Ok),
             };
             if !engine.is_empty(&ctx.sandbox, &key) {
                 return Err(err(
@@ -491,15 +471,15 @@ impl ServiceFacade for S3 {
                 )
                 .with_status(409));
             }
-            let out = self.generic.serve(ctx, meta, input).await?;
+            let out = self.generic.serve_now(ctx, meta, input)?;
             engine.purge(&ctx.sandbox, &key);
-            return Ok(out);
+            return Ok(Ok(out));
         }
         if matches!(
             meta.name,
             "PutBucketLifecycleConfiguration" | "GetBucketLifecycleConfiguration"
         ) {
-            return self.lifecycle(ctx, meta, input).await;
+            return self.lifecycle(ctx, meta, input).map(Ok);
         }
         if configs::handles(meta.name) {
             let id = record_id(ctx, input.param("Bucket").unwrap_or_default());
@@ -516,7 +496,7 @@ impl ServiceFacade for S3 {
             if let Some(body) = body {
                 engine.replace(&ctx.sandbox, rec, body)?;
             }
-            return Ok(out);
+            return Ok(Ok(out));
         }
         if metadata::handles(meta.name) {
             let bucket = input.param("Bucket").unwrap_or_default().to_string();
@@ -530,7 +510,7 @@ impl ServiceFacade for S3 {
             if let Some(body) = body {
                 engine.replace(&ctx.sandbox, rec, body)?;
             }
-            return Ok(out);
+            return Ok(Ok(out));
         }
         if matches!(meta.name, "PutBucketTagging" | "DeleteBucketTagging") {
             let id = record_id(ctx, input.param("Bucket").unwrap_or_default());
@@ -548,20 +528,20 @@ impl ServiceFacade for S3 {
             let id = record_id(ctx, input.param("Bucket").unwrap_or_default());
             let body = input.body.get("AccessControlPolicy").cloned();
             let policy = acl::policy(&input, body.as_ref().or(Some(&input.body)));
-            let out = self.generic.serve(ctx, meta, input).await?;
+            let out = self.generic.serve_now(ctx, meta, input)?;
             let engine = self.generic.engine();
             if let Some(rec) = engine.get(&ctx.sandbox, "bucket", &id) {
                 let mut b = rec.body.clone();
                 b["AccessControlPolicy"] = policy;
                 engine.replace(&ctx.sandbox, rec, b)?;
             }
-            return Ok(out);
+            return Ok(Ok(out));
         }
         if meta.name == "PutBucketNotificationConfiguration" {
             let bucket = input.param("Bucket").unwrap_or_default().to_string();
-            let out = self.generic.serve(ctx, meta, input).await?;
+            let out = self.generic.serve_now(ctx, meta, input)?;
             self.buckets.test_event(ctx, &bucket);
-            return Ok(out);
+            return Ok(Ok(out));
         }
         if meta.name == "PutBucketLogging" {
             let status = input.body.get("BucketLoggingStatus").unwrap_or(&input.body);
@@ -609,8 +589,37 @@ impl ServiceFacade for S3 {
             }
         }
         if meta.crud.is_some() {
-            return self.generic.serve(ctx, meta, input).await;
+            return self.generic.serve_now(ctx, meta, input).map(Ok);
         }
+        Ok(Err(input))
+    }
+}
+
+#[async_trait::async_trait]
+impl ServiceFacade for S3 {
+    fn manifest(&self) -> &'static ServiceManifest {
+        &gen::MANIFEST
+    }
+    fn routes(&self) -> &'static RouteTable {
+        &gen::ROUTES
+    }
+    fn ops(&self) -> &'static [OpMeta] {
+        &gen::OPS
+    }
+
+    async fn dispatch(
+        &self,
+        ctx: &RequestContext,
+        op: OpId,
+        input: OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let meta = gen::OPS
+            .get(op.0 as usize)
+            .ok_or_else(|| CloudError::internal("unknown op id"))?;
+        let input = match self.bucket_op(ctx, meta, input)? {
+            Ok(out) => return Ok(out),
+            Err(input) => input,
+        };
         let bucket = input.param("Bucket").unwrap_or_default();
         let key = input.param("Key").unwrap_or_default();
         self.objects

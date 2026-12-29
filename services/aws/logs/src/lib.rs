@@ -193,6 +193,9 @@ impl Logs {
     }
 }
 
+// One change at a time: a handler reads records, changes them and writes them back.
+static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 #[async_trait::async_trait]
 impl ServiceFacade for Logs {
     fn manifest(&self) -> &'static ServiceManifest {
@@ -211,6 +214,9 @@ impl ServiceFacade for Logs {
         op: OpId,
         input: OpInput,
     ) -> Result<OpOutput, CloudError> {
+        let _turn = TURN
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
@@ -262,7 +268,7 @@ impl ServiceFacade for Logs {
             "PutRetentionPolicy" | "DeleteRetentionPolicy" => {
                 let group = str_of(b, "logGroupName").to_string();
                 let days = b.get("retentionInDays").and_then(Value::as_i64);
-                let out = self.generic.serve(ctx, meta, input).await?;
+                let out = self.generic.serve_now(ctx, meta, input)?;
                 let keep = if meta.name == "PutRetentionPolicy" {
                     days.map(|d| d * 86_400_000)
                 } else {
@@ -274,7 +280,7 @@ impl ServiceFacade for Logs {
             }
             "DeleteLogGroup" => {
                 let group = str_of(b, "logGroupName").to_string();
-                let out = self.generic.serve(ctx, meta, input).await?;
+                let out = self.generic.serve_now(ctx, meta, input)?;
                 self.telemetry
                     .delete_group(&ctx.sandbox, &Self::scoped(ctx, &group));
                 for ty in [METRIC_FILTER, SUBSCRIPTION_FILTER] {
@@ -286,7 +292,7 @@ impl ServiceFacade for Logs {
                 }
                 Ok(out)
             }
-            _ => self.generic.serve(ctx, meta, input).await,
+            _ => self.generic.serve_now(ctx, meta, input),
         }
     }
 }

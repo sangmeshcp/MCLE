@@ -674,6 +674,7 @@ impl ObjectEngine {
     }
 
     pub fn abort_upload(&self, sb: &SandboxId, bucket: &str, id: &str) -> Result<(), ObjectError> {
+        let _g = WRITE.lock();
         self.uploads
             .delete(sb, &store_key(bucket, id))
             .map(|_| ())
@@ -720,6 +721,7 @@ impl ObjectEngine {
             id: None,
         };
         let v = self.put(sb, bucket, &up.key, obj, versioning, &Conditions::default())?;
+        let _g = WRITE.lock();
         self.uploads.delete(sb, &store_key(bucket, id));
         Ok(v)
     }

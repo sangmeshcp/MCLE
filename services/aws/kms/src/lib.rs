@@ -682,6 +682,9 @@ impl Kms {
     }
 }
 
+// One change at a time: a handler reads records, changes them and writes them back.
+static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 #[async_trait::async_trait]
 impl ServiceFacade for Kms {
     fn manifest(&self) -> &'static ServiceManifest {
@@ -700,6 +703,9 @@ impl ServiceFacade for Kms {
         op: OpId,
         input: OpInput,
     ) -> Result<OpOutput, CloudError> {
+        let _turn = TURN
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
@@ -715,7 +721,7 @@ impl ServiceFacade for Kms {
         let mut input = input;
         self.normalize(ctx, meta.name, &mut input)?;
         let keep = input.clone();
-        let mut out = self.generic.serve(ctx, meta, input).await?;
+        let mut out = self.generic.serve_now(ctx, meta, input)?;
         if meta.name == "CreateKey" {
             let Body::Json(v) = &out.body else {
                 return Ok(out);

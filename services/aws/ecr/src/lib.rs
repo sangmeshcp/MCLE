@@ -159,7 +159,7 @@ impl Ecr {
             if !token.is_null() {
                 page.body["nextToken"] = token;
             }
-            let out = self.generic.serve(ctx, meta, page).await?;
+            let out = self.generic.serve_now(ctx, meta, page)?;
             let mcle_sdk::io::Body::Json(v) = out.body else {
                 break;
             };
@@ -631,6 +631,9 @@ fn token(key: &str) -> String {
     base64::engine::general_purpose::STANDARD.encode(format!("AWS:{key}"))
 }
 
+// One change at a time: a handler reads records, changes them and writes them back.
+static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 #[async_trait::async_trait]
 impl ServiceFacade for Ecr {
     fn manifest(&self) -> &'static ServiceManifest {
@@ -653,13 +656,17 @@ impl ServiceFacade for Ecr {
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
         let body = input.body.clone();
+        if meta.name == "DescribeRepositories" && !body["repositoryNames"].is_null() {
+            self.precheck(ctx, meta.name, &body)?;
+            return self.describe_named(ctx, meta, input).await;
+        }
+        let _turn = TURN
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
         if meta.crud.is_none() {
             return Ok(OpOutput::json(self.images_op(ctx, meta.name, &body)?));
         }
         self.precheck(ctx, meta.name, &body)?;
-        if meta.name == "DescribeRepositories" && !body["repositoryNames"].is_null() {
-            return self.describe_named(ctx, meta, input).await;
-        }
         let policy_field = match meta.name {
             "PutLifecyclePolicy" | "GetLifecyclePolicy" | "DeleteLifecyclePolicy" => {
                 Some("lifecyclePolicyText")
@@ -679,7 +686,7 @@ impl ServiceFacade for Ecr {
                             body: body.clone(),
                             ..input.clone()
                         };
-                        Some(self.generic.serve(ctx, gm, gin).await?)
+                        Some(self.generic.serve_now(ctx, gm, gin)?)
                     }
                     None => None,
                 }
@@ -706,7 +713,7 @@ impl ServiceFacade for Ecr {
                     return Err(err(ErrorKind::NotFound, code, what));
                 }
             }
-            let out = self.generic.serve(ctx, meta, input).await?;
+            let out = self.generic.serve_now(ctx, meta, input)?;
             let text = match meta.name {
                 "PutLifecyclePolicy" | "SetRepositoryPolicy" => body.get(field).cloned(),
                 n if n.starts_with("Delete") => prior.as_ref().and_then(read),
@@ -725,7 +732,7 @@ impl ServiceFacade for Ecr {
             }
             return Ok(OpOutput::json(v));
         }
-        let out = self.generic.serve(ctx, meta, input).await?;
+        let out = self.generic.serve_now(ctx, meta, input)?;
         self.decorate(ctx, meta.name, &body, out)
     }
 }
