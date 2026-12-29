@@ -1,0 +1,120 @@
+[service]
+cloud = "gcp"
+name = "managedkafka"
+display = "Managed Service for Apache Kafka"
+tier = "T0"
+engines = ["log"]
+owners = ["@mcle/gcp"]
+facade = "custom"
+known_gaps = [
+  "Every cluster of a sandbox is MCLE's one Kafka listener: they list the same topics and consumer groups",
+  "Deleting a cluster deletes the topics created through its API, not those Kafka clients created",
+  "The bootstrap address is the listener's host and port, not a cloud.goog name, and capacity, networks and replication are only recorded",
+  "ACLs, Connect clusters and the schema registry are not implemented",
+]
+
+[service.api]
+source = "googleapis/google-api-go-client@e0f566e061fdf8ff5063e01b4aee31e142d91ab1 (managedkafka/v1)"
+format = "discovery"
+spec = "specs/gcp/api/managedkafka.v1.json"
+version = "v1"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops."projects.locations.clusters.create"]
+iam_action = "managedkafka.clusters.create"
+custom = true
+level = "L2"
+
+[ops."projects.locations.clusters.topics.create"]
+iam_action = "managedkafka.topics.create"
+custom = true
+level = "L2"
+
+[ops."projects.locations.clusters.get"]
+iam_action = "managedkafka.clusters.get"
+custom = true
+level = "L2"
+
+[ops."projects.locations.clusters.topics.get"]
+iam_action = "managedkafka.topics.get"
+custom = true
+level = "L2"
+
+[ops."projects.locations.clusters.list"]
+iam_action = "managedkafka.clusters.list"
+custom = true
+level = "L2"
+
+[ops."projects.locations.clusters.topics.list"]
+iam_action = "managedkafka.topics.list"
+custom = true
+level = "L2"
+
+[ops."projects.locations.clusters.patch"]
+iam_action = "managedkafka.clusters.update"
+custom = true
+level = "L2"
+
+[ops."projects.locations.clusters.topics.patch"]
+iam_action = "managedkafka.topics.update"
+custom = true
+level = "L2"
+
+[ops."projects.locations.clusters.delete"]
+iam_action = "managedkafka.clusters.delete"
+custom = true
+level = "L2"
+
+[ops."projects.locations.clusters.topics.delete"]
+iam_action = "managedkafka.topics.delete"
+custom = true
+level = "L2"
+
+[ops."projects.locations.clusters.consumerGroups.get"]
+iam_action = "managedkafka.consumerGroups.get"
+custom = true
+level = "L2"
+
+[ops."projects.locations.clusters.consumerGroups.list"]
+iam_action = "managedkafka.consumerGroups.list"
+custom = true
+level = "L2"
+
+[ops."projects.locations.clusters.consumerGroups.patch"]
+iam_action = "managedkafka.consumerGroups.update"
+custom = true
+level = "L2"
+
+[ops."projects.locations.clusters.consumerGroups.delete"]
+iam_action = "managedkafka.consumerGroups.delete"
+custom = true
+level = "L2"
+
+[ops."projects.locations.operations.get"]
+iam_action = "managedkafka.operations.get"
+custom = true
+level = "L2"
+
+[ops."projects.locations.operations.list"]
+iam_action = "managedkafka.operations.list"
+custom = true
+level = "L2"
+
+[ops."projects.locations.operations.cancel"]
+iam_action = "managedkafka.operations.cancel"
+custom = true
+level = "L2"
+
+[ops."projects.locations.operations.delete"]
+iam_action = "managedkafka.operations.delete"
+custom = true
+level = "L2"
+
+[ops."projects.locations.get"]
+crud = "none"
+
+[ops."projects.locations.list"]
+crud = "none"

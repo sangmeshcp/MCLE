@@ -207,6 +207,8 @@ fn role_permissions(role: &str) -> Option<&'static [&'static str]> {
             "certificatemanager.*.get",
             "certificatemanager.*.list",
         ],
+        "roles/managedkafka.admin" => &["managedkafka.*"],
+        "roles/managedkafka.viewer" => &["managedkafka.*.get", "managedkafka.*.list"],
         "roles/secretmanager.admin" => &["secretmanager.*"],
         "roles/secretmanager.secretAccessor" => &["secretmanager.versions.access"],
         "roles/parametermanager.parameterAccessor" => &[

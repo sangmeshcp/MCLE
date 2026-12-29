@@ -62,6 +62,15 @@ pub(crate) fn config(set: Map<String, Value>) -> Config {
     }
 }
 
+/// [`config`], refusing what `AlterConfigs` would refuse.
+pub(crate) fn checked(configs: &Map<String, Value>) -> Result<Config, String> {
+    let mut set = Map::new();
+    for (name, value) in configs {
+        apply(&mut set, name, SET, value.as_str()).map_err(|(_, why)| why)?;
+    }
+    Ok(config(set))
+}
+
 fn overrides(c: &Config) -> Map<String, Value> {
     c.meta["configs"].as_object().cloned().unwrap_or_default()
 }

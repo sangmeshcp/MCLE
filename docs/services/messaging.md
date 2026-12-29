@@ -51,6 +51,11 @@ with `token` and the API key as the login, so a client set up for Event Streams 
 unchanged (with the local CA). All instances share the broker's topics, IAM is not enforced on
 them, and the admin REST API at `kafka_http_url` is not served.
 
+Google's Managed Service for Apache Kafka serves clusters, topics and consumer groups. A
+cluster's `bootstrapAddress` is this broker's host and port, and every cluster of a sandbox
+lists the same topics and groups. See
+[0090](../decisions/0090-azure-google-catalogue.md).
+
 ## Event Hubs and Service Bus over AMQP
 
 `mcle start` serves AMQP 1.0 on port 5672, for the Event Hubs and Service Bus SDKs. Like Kafka, it uses a free

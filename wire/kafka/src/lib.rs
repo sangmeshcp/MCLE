@@ -23,7 +23,8 @@ use tokio::net::TcpStream;
 use tokio::sync::Notify;
 use tokio::time::Instant;
 
-const PREFIX: &str = "kafka/";
+/// The prefix of a topic's log in the log engine.
+pub const PREFIX: &str = "kafka/";
 const MAX_FRAME: i32 = 100 * 1024 * 1024;
 const DEFAULT_RETENTION_SECS: u64 = 7 * 86400;
 const TOPIC_OPERATIONS: i32 = 0b1101_1111_1000;
@@ -213,7 +214,17 @@ fn key(t: &str) -> String {
     format!("{PREFIX}{t}")
 }
 
-fn valid_topic(t: &str) -> bool {
+/// The log of the topic `t`.
+pub fn topic_log(t: &str) -> String {
+    key(t)
+}
+
+/// A topic's stored configuration, for control planes that manage topics of the listener.
+pub fn topic_config(configs: &Map<String, Value>) -> Result<Config, String> {
+    admin::checked(configs)
+}
+
+pub fn valid_topic(t: &str) -> bool {
     !t.is_empty()
         && t.len() <= 249
         && t != "."

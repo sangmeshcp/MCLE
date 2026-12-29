@@ -128,6 +128,7 @@
 /services/gcp/iamv2/ @mcle/gcp
 /services/gcp/identitytoolkit/ @mcle/gcp
 /services/gcp/logging/ @mcle/gcp
+/services/gcp/managedkafka/ @mcle/gcp
 /services/gcp/metadata/ @mcle/gcp
 /services/gcp/monitoring/ @mcle/gcp
 /services/gcp/monitoringv1/ @mcle/gcp

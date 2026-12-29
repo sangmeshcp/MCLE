@@ -136,6 +136,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("gcp", "iamv2", "gcp-iamv2"),
     ("gcp", "identitytoolkit", "gcp-identitytoolkit"),
     ("gcp", "logging", "gcp-logging"),
+    ("gcp", "managedkafka", "gcp-managedkafka"),
     ("gcp", "metadata", "gcp-metadata"),
     ("gcp", "monitoring", "gcp-monitoring"),
     ("gcp", "monitoringv1", "gcp-monitoringv1"),
@@ -579,6 +580,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "gcp-logging")]
         p.services
             .push(mcle_svc_gcp_logging::facade(host, &*adapter));
+        #[cfg(feature = "gcp-managedkafka")]
+        p.services
+            .push(mcle_svc_gcp_managedkafka::facade(host, &*adapter));
         #[cfg(feature = "gcp-metadata")]
         p.services
             .push(mcle_svc_gcp_metadata::facade(host, &*adapter));

@@ -24,3 +24,15 @@ record store per service, every write under its lock, finished operations kept f
   config used by a certificate cannot be deleted. `[VERIFY]` the real error status
   (`FAILED_PRECONDITION` is used).
 - `orderBy` is refused; `filter` supports the subset of `mcle_cloud_gcp::lists`.
+
+## Managed Service for Apache Kafka
+
+- A cluster is a record. Its `bootstrapAddress` is the Kafka listener's `host:port`; the real
+  address has no port, which would not reach a listener on a free port.
+- Topics and consumer groups are the listener's (log engine `kafka/`), so all clusters of a
+  sandbox list the same ones. A cluster delete removes the topics created through its API.
+- Consumer groups are built from committed offsets; a group that has committed none is not
+  listed. `replicationFactor` is only recorded.
+- ACLs, Connect clusters and the schema registry are L0.
+- `[VERIFY]` the default `kafkaVersion` (3.7.1) and the capacity limits (at least 3 vCPU, 1 to
+  8 GiB per vCPU).
