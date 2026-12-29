@@ -1,0 +1,582 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "OCI Certificates management and retrieval APIs (excerpt)",
+  "version": "20210224"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: Oracle's published OCI Certificates management and retrieval API spec has no open-source licence (docs/decisions/0003). Operation ids, paths and permission names follow the OCI API reference (docs.oracle.com/iaas/api/#/en/certificatesmgmt/20210224/) and the OCI SDK.",
+ "paths": {
+  "/20210224/certificateAuthorities": {
+   "post": {
+    "operationId": "CreateCertificateAuthority",
+    "x-mcle-iam-action": "CERTIFICATE_AUTHORITY_CREATE",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "certificateAuthorityConfig": {
+          "type": "object",
+          "properties": {
+           "issuerCertificateAuthorityId": {
+            "type": "string"
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "operationId": "ListCertificateAuthorities",
+    "x-mcle-iam-action": "CERTIFICATE_AUTHORITY_INSPECT"
+   }
+  },
+  "/20210224/certificateAuthorities/{certificateAuthorityId}": {
+   "get": {
+    "operationId": "GetCertificateAuthority",
+    "x-mcle-iam-action": "CERTIFICATE_AUTHORITY_READ",
+    "parameters": [
+     {
+      "name": "certificateAuthorityId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "put": {
+    "operationId": "UpdateCertificateAuthority",
+    "x-mcle-iam-action": "CERTIFICATE_AUTHORITY_UPDATE",
+    "parameters": [
+     {
+      "name": "certificateAuthorityId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/20210224/certificateAuthorities/{certificateAuthorityId}/actions/changeCompartment": {
+   "post": {
+    "operationId": "ChangeCertificateAuthorityCompartment",
+    "x-mcle-iam-action": "CERTIFICATE_AUTHORITY_MOVE",
+    "parameters": [
+     {
+      "name": "certificateAuthorityId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/20210224/certificateAuthorities/{certificateAuthorityId}/actions/scheduleDeletion": {
+   "post": {
+    "operationId": "ScheduleCertificateAuthorityDeletion",
+    "x-mcle-iam-action": "CERTIFICATE_AUTHORITY_DELETE",
+    "parameters": [
+     {
+      "name": "certificateAuthorityId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/20210224/certificateAuthorities/{certificateAuthorityId}/actions/cancelDeletion": {
+   "post": {
+    "operationId": "CancelCertificateAuthorityDeletion",
+    "x-mcle-iam-action": "CERTIFICATE_AUTHORITY_DELETE",
+    "parameters": [
+     {
+      "name": "certificateAuthorityId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/20210224/certificateAuthorities/{certificateAuthorityId}/versions": {
+   "get": {
+    "operationId": "ListCertificateAuthorityVersions",
+    "x-mcle-iam-action": "CERTIFICATE_AUTHORITY_VERSION_INSPECT",
+    "parameters": [
+     {
+      "name": "certificateAuthorityId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/20210224/certificateAuthorities/{certificateAuthorityId}/version/{certificateAuthorityVersionNumber}": {
+   "get": {
+    "operationId": "GetCertificateAuthorityVersion",
+    "x-mcle-iam-action": "CERTIFICATE_AUTHORITY_VERSION_READ",
+    "parameters": [
+     {
+      "name": "certificateAuthorityId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "certificateAuthorityVersionNumber",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/20210224/certificateAuthorities/{certificateAuthorityId}/version/{certificateAuthorityVersionNumber}/actions/scheduleDeletion": {
+   "post": {
+    "operationId": "ScheduleCertificateAuthorityVersionDeletion",
+    "x-mcle-iam-action": "CERTIFICATE_AUTHORITY_VERSION_DELETE",
+    "parameters": [
+     {
+      "name": "certificateAuthorityId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "certificateAuthorityVersionNumber",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/20210224/certificateAuthorities/{certificateAuthorityId}/version/{certificateAuthorityVersionNumber}/actions/cancelDeletion": {
+   "post": {
+    "operationId": "CancelCertificateAuthorityVersionDeletion",
+    "x-mcle-iam-action": "CERTIFICATE_AUTHORITY_VERSION_DELETE",
+    "parameters": [
+     {
+      "name": "certificateAuthorityId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "certificateAuthorityVersionNumber",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/20210224/certificateAuthorities/{certificateAuthorityId}/version/{certificateAuthorityVersionNumber}/actions/revoke": {
+   "post": {
+    "operationId": "RevokeCertificateAuthorityVersion",
+    "x-mcle-iam-action": "CERTIFICATE_AUTHORITY_VERSION_REVOKE",
+    "parameters": [
+     {
+      "name": "certificateAuthorityId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "certificateAuthorityVersionNumber",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/20210224/certificates": {
+   "post": {
+    "operationId": "CreateCertificate",
+    "x-mcle-iam-action": "CERTIFICATE_CREATE",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "certificateConfig": {
+          "type": "object",
+          "properties": {
+           "issuerCertificateAuthorityId": {
+            "type": "string"
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "operationId": "ListCertificates",
+    "x-mcle-iam-action": "CERTIFICATE_INSPECT"
+   }
+  },
+  "/20210224/certificates/{certificateId}": {
+   "get": {
+    "operationId": "GetCertificate",
+    "x-mcle-iam-action": "CERTIFICATE_READ",
+    "parameters": [
+     {
+      "name": "certificateId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "put": {
+    "operationId": "UpdateCertificate",
+    "x-mcle-iam-action": "CERTIFICATE_UPDATE",
+    "parameters": [
+     {
+      "name": "certificateId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/20210224/certificates/{certificateId}/actions/changeCompartment": {
+   "post": {
+    "operationId": "ChangeCertificateCompartment",
+    "x-mcle-iam-action": "CERTIFICATE_MOVE",
+    "parameters": [
+     {
+      "name": "certificateId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/20210224/certificates/{certificateId}/actions/scheduleDeletion": {
+   "post": {
+    "operationId": "ScheduleCertificateDeletion",
+    "x-mcle-iam-action": "CERTIFICATE_DELETE",
+    "parameters": [
+     {
+      "name": "certificateId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/20210224/certificates/{certificateId}/actions/cancelDeletion": {
+   "post": {
+    "operationId": "CancelCertificateDeletion",
+    "x-mcle-iam-action": "CERTIFICATE_DELETE",
+    "parameters": [
+     {
+      "name": "certificateId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/20210224/certificates/{certificateId}/versions": {
+   "get": {
+    "operationId": "ListCertificateVersions",
+    "x-mcle-iam-action": "CERTIFICATE_VERSION_INSPECT",
+    "parameters": [
+     {
+      "name": "certificateId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/20210224/certificates/{certificateId}/version/{certificateVersionNumber}": {
+   "get": {
+    "operationId": "GetCertificateVersion",
+    "x-mcle-iam-action": "CERTIFICATE_VERSION_READ",
+    "parameters": [
+     {
+      "name": "certificateId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "certificateVersionNumber",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/20210224/certificates/{certificateId}/version/{certificateVersionNumber}/actions/scheduleDeletion": {
+   "post": {
+    "operationId": "ScheduleCertificateVersionDeletion",
+    "x-mcle-iam-action": "CERTIFICATE_VERSION_DELETE",
+    "parameters": [
+     {
+      "name": "certificateId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "certificateVersionNumber",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/20210224/certificates/{certificateId}/version/{certificateVersionNumber}/actions/cancelDeletion": {
+   "post": {
+    "operationId": "CancelCertificateVersionDeletion",
+    "x-mcle-iam-action": "CERTIFICATE_VERSION_DELETE",
+    "parameters": [
+     {
+      "name": "certificateId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "certificateVersionNumber",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/20210224/certificates/{certificateId}/version/{certificateVersionNumber}/actions/revoke": {
+   "post": {
+    "operationId": "RevokeCertificateVersion",
+    "x-mcle-iam-action": "CERTIFICATE_VERSION_REVOKE",
+    "parameters": [
+     {
+      "name": "certificateId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "certificateVersionNumber",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/20210224/caBundles": {
+   "post": {
+    "operationId": "CreateCaBundle",
+    "x-mcle-iam-action": "CABUNDLE_CREATE"
+   },
+   "get": {
+    "operationId": "ListCaBundles",
+    "x-mcle-iam-action": "CABUNDLE_INSPECT"
+   }
+  },
+  "/20210224/caBundles/{caBundleId}": {
+   "get": {
+    "operationId": "GetCaBundle",
+    "x-mcle-iam-action": "CABUNDLE_READ",
+    "parameters": [
+     {
+      "name": "caBundleId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "put": {
+    "operationId": "UpdateCaBundle",
+    "x-mcle-iam-action": "CABUNDLE_UPDATE",
+    "parameters": [
+     {
+      "name": "caBundleId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "delete": {
+    "operationId": "DeleteCaBundle",
+    "x-mcle-iam-action": "CABUNDLE_DELETE",
+    "parameters": [
+     {
+      "name": "caBundleId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/20210224/caBundles/{caBundleId}/actions/changeCompartment": {
+   "post": {
+    "operationId": "ChangeCaBundleCompartment",
+    "x-mcle-iam-action": "CABUNDLE_MOVE",
+    "parameters": [
+     {
+      "name": "caBundleId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/20210224/certificateBundles/{certificateId}": {
+   "get": {
+    "operationId": "GetCertificateBundle",
+    "x-mcle-iam-action": "CERTIFICATE_BUNDLE_READ",
+    "parameters": [
+     {
+      "name": "certificateId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/20210224/certificateBundles/{certificateId}/versions": {
+   "get": {
+    "operationId": "ListCertificateBundleVersions",
+    "x-mcle-iam-action": "CERTIFICATE_BUNDLE_INSPECT",
+    "parameters": [
+     {
+      "name": "certificateId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/20210224/certificateAuthorityBundles/{certificateAuthorityId}": {
+   "get": {
+    "operationId": "GetCertificateAuthorityBundle",
+    "x-mcle-iam-action": "CERTIFICATE_AUTHORITY_BUNDLE_READ",
+    "parameters": [
+     {
+      "name": "certificateAuthorityId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/20210224/certificateAuthorityBundles/{certificateAuthorityId}/versions": {
+   "get": {
+    "operationId": "ListCertificateAuthorityBundleVersions",
+    "x-mcle-iam-action": "CERTIFICATE_AUTHORITY_BUNDLE_INSPECT",
+    "parameters": [
+     {
+      "name": "certificateAuthorityId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  }
+ }
+}

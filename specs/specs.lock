@@ -3142,3 +3142,12 @@ ref = "UNPINNED"
 status = "excerpt"
 tracks = "https://github.com/IBM/eventstreams-go-sdk"
 tracks_ref = "v1.4.1"
+
+[[spec]]
+path = "specs/oci/api/certificates.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+tracks = "https://github.com/oracle/oci-go-sdk"
+tracks_ref = "v65.134.1"

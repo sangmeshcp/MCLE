@@ -49,6 +49,7 @@ pub fn permission_needs(permission: &str) -> (String, u8) {
         "INSPECT" => 1,
         "READ" => 2,
         "UPDATE" | "OVERWRITE" | "USE" | "ATTACH" | "DETACH" => 3,
+        "APPLY" if permission == "CERTIFICATE_AUTHORITY_APPLY" => 3,
         _ => 4,
     };
     let ty = match noun {
@@ -60,6 +61,14 @@ pub fn permission_needs(permission: &str) -> (String, u8) {
         // Pre-authenticated requests are managed with the bucket.
         "PAR" => "buckets".to_string(),
         "OBJECTSTORAGE_NAMESPACE" => "objectstorage-namespaces".to_string(),
+        // Issuing from an authority takes a permission of its delegates resource type.
+        _ if permission == "CERTIFICATE_AUTHORITY_APPLY" => {
+            "certificate-authority-delegates".to_string()
+        }
+        "CERTIFICATE" => "leaf-certificates".to_string(),
+        "CERTIFICATE_VERSION" => "leaf-certificate-versions".to_string(),
+        "CERTIFICATE_BUNDLE" => "leaf-certificate-bundles".to_string(),
+        "CERTIFICATE_AUTHORITY" => "certificate-authorities".to_string(),
         // OCI's resource types whose names are not the noun made plural.
         "LOG_CONTENT" => "log-content".to_string(),
         "NOSQL_ROWS" => "nosql-rows".to_string(),
@@ -76,6 +85,12 @@ fn family_contains(family: &str, ty: &str) -> bool {
                 matches!(ty, "approved-senders" | "email-domains" | "suppressions")
             }
             "opensearch-family" => ty.starts_with("opensearch-"),
+            "leaf-certificate-family" => ty.starts_with("leaf-certificate") || ty == "cabundles",
+            "certificate-authority-family" => {
+                ty.starts_with("certificate-authorit")
+                    || ty.starts_with("leaf-certificate")
+                    || ty == "cabundles"
+            }
             "redis-family" => ty.starts_with("redis-") || ty.starts_with("oci-cache-"),
             "object-family" => matches!(
                 ty,
@@ -143,6 +158,8 @@ fn deny_reaches(resource: &str, ty: &str) -> bool {
         "dns" => ty.starts_with("dns"),
         "mysql-family" => ty.starts_with("mysql"),
         "opensearch-family" => ty.starts_with("opensearch"),
+        "leaf-certificate-family" => has(&["leaf-certificate", "cabundle"]),
+        "certificate-authority-family" => has(&["certificate", "cabundle"]),
         "redis-family" => has(&["redis", "oci-cache"]),
         "logging-family" => ty.starts_with("log"),
         family if family.ends_with("-family") => true,
