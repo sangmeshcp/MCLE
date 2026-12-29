@@ -1,0 +1,57 @@
+[service]
+cloud = "ibm"
+name = "eventstreams"
+display = "Event Streams"
+tier = "T0"
+engines = ["log"]
+owners = ["@mcle/ibm"]
+facade = "custom"
+signing_name = "eventstreams"
+protocol = "ibmRest"
+known_gaps = [
+  "Topics are those of MCLE's one Kafka broker, so every instance of a sandbox shares them; the Kafka protocol side does not check IAM",
+  "The REST API answers on the instance's `kafka_http_url` host (through `mcle run --proxy` or your own name resolution) and on MCLE's own address",
+  "Deleting records before an offset, quotas, schema registry, consumer group and mirroring operations are not implemented",
+  "The REST producer refuses Avro values and schemas",
+]
+
+[service.api]
+source = "MCLE-authored excerpt (IBM Event Streams admin REST API)"
+format = "openapi"
+spec = "specs/ibm/api/eventstreams.json"
+version = "1"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.create_topic]
+custom = true
+level = "L1"
+resource = "template:{host}/topics/{name}"
+
+[ops.list_topics]
+custom = true
+level = "L1"
+resource = "template:{host}"
+
+[ops.get_topic]
+custom = true
+level = "L1"
+resource = "template:{host}/topics/{topic_name}"
+
+[ops.update_topic]
+custom = true
+level = "L1"
+resource = "template:{host}/topics/{topic_name}"
+
+[ops.delete_topic]
+custom = true
+level = "L1"
+resource = "template:{host}/topics/{topic_name}"
+
+[ops.produce_record]
+custom = true
+level = "L1"
+plane = "data"
+resource = "template:{host}/topics/{topic_name}"

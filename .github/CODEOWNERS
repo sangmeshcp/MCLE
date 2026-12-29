@@ -159,6 +159,7 @@
 /services/ibm/cosconfig/ @mcle/ibm
 /services/ibm/dnssvcs/ @mcle/ibm
 /services/ibm/eventnotifications/ @mcle/ibm
+/services/ibm/eventstreams/ @mcle/ibm
 /services/ibm/globalcatalog/ @mcle/ibm
 /services/ibm/globaltagging/ @mcle/ibm
 /services/ibm/iamaccessgroups/ @mcle/ibm

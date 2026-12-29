@@ -22,13 +22,13 @@ const TOPIC: i8 = 2;
 const BROKER: i8 = 4;
 const DYNAMIC_TOPIC_CONFIG: i8 = 1;
 const DEFAULT_CONFIG: i8 = 5;
-const SET: i8 = 0;
-const DELETE: i8 = 1;
+pub(crate) const SET: i8 = 0;
+pub(crate) const DELETE: i8 = 1;
 const MAX_PARTITIONS: i32 = 10_000;
 const MAX_VALUE: usize = 1024;
 
 /// The topic settings MCLE keeps, with Kafka's defaults.
-const DEFAULTS: [(&str, &str); 11] = [
+pub(crate) const DEFAULTS: [(&str, &str); 11] = [
     ("cleanup.policy", "delete"),
     ("compression.type", "producer"),
     ("max.message.bytes", "1048588"),
@@ -62,12 +62,12 @@ pub(crate) fn config(set: Map<String, Value>) -> Config {
     }
 }
 
-fn overrides(c: &Config) -> Map<String, Value> {
+pub(crate) fn overrides(c: &Config) -> Map<String, Value> {
     c.meta["configs"].as_object().cloned().unwrap_or_default()
 }
 
 /// Applies one change to the stored settings; `Err` names what was wrong.
-fn apply(
+pub(crate) fn apply(
     set: &mut Map<String, Value>,
     name: &str,
     operation: i8,

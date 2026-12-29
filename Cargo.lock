@@ -1383,6 +1383,7 @@ dependencies = [
  "mcle-svc-ibm-cosconfig",
  "mcle-svc-ibm-dnssvcs",
  "mcle-svc-ibm-eventnotifications",
+ "mcle-svc-ibm-eventstreams",
  "mcle-svc-ibm-globalcatalog",
  "mcle-svc-ibm-globaltagging",
  "mcle-svc-ibm-iamaccessgroups",
@@ -4445,6 +4446,22 @@ dependencies = [
  "mcle-engine-pubsub",
  "mcle-sdk",
  "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-ibm-eventstreams"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "mcle-cloud-ibm",
+ "mcle-engine-log",
+ "mcle-sdk",
+ "mcle-testkit",
+ "mcle-wire-kafka",
  "serde",
  "serde_json",
  "tokio",

@@ -14,7 +14,7 @@ differ only in each cloud's shapes and errors.
 |---|---|---|---|---|---|
 | [Object storage](storage.md) | S3 | Blob storage | Cloud Storage | Object Storage | Cloud Object Storage |
 | [Queues and topics](messaging.md) | SQS, SNS, EventBridge | Queue storage, Service Bus, Event Grid | Pub/Sub, Cloud Tasks | Queue, Notifications, Events | Event Notifications |
-| [Streams](messaging.md#streams) | Kinesis Data Streams | Event Hubs | — | Streaming | — |
+| [Streams](messaging.md#streams) | Kinesis Data Streams | Event Hubs | — | Streaming | Event Streams |
 | [Functions](functions.md) | Lambda, function URLs | Azure Functions | Cloud Functions | Functions | Code Engine functions |
 | [Secrets, keys and configuration](secrets.md) | Secrets Manager, KMS, Parameter Store, AppConfig | Key Vault, App Configuration | Secret Manager, Cloud KMS, Parameter Manager | Vault secrets, Key Management | Secrets Manager, Key Protect, App Configuration |
 | [Databases](databases.md) | DynamoDB, RDS, ElastiCache, DAX, OpenSearch Service, MemoryDB | Cosmos DB, Table storage, Azure SQL, PostgreSQL, Cache for Redis, MySQL | Firestore, Datastore, Cloud SQL, Memorystore | NoSQL Database, MySQL HeatWave, Cache, Search with OpenSearch | Cloudant, Cloud Databases |

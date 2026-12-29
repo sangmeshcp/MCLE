@@ -167,6 +167,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("ibm", "cosconfig", "ibm-cosconfig"),
     ("ibm", "dnssvcs", "ibm-dnssvcs"),
     ("ibm", "eventnotifications", "ibm-eventnotifications"),
+    ("ibm", "eventstreams", "ibm-eventstreams"),
     ("ibm", "globalcatalog", "ibm-globalcatalog"),
     ("ibm", "globaltagging", "ibm-globaltagging"),
     ("ibm", "iamaccessgroups", "ibm-iamaccessgroups"),
@@ -670,6 +671,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "ibm-eventnotifications")]
         p.services
             .push(mcle_svc_ibm_eventnotifications::facade(host, &*adapter));
+        #[cfg(feature = "ibm-eventstreams")]
+        p.services
+            .push(mcle_svc_ibm_eventstreams::facade(host, &*adapter));
         #[cfg(feature = "ibm-globalcatalog")]
         p.services
             .push(mcle_svc_ibm_globalcatalog::facade(host, &*adapter));
