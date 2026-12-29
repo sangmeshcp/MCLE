@@ -1288,6 +1288,7 @@ dependencies = [
  "mcle-svc-azure-appconfiguration",
  "mcle-svc-azure-appinsights",
  "mcle-svc-azure-appinsightsdata",
+ "mcle-svc-azure-applicationgateway",
  "mcle-svc-azure-arm",
  "mcle-svc-azure-authorization",
  "mcle-svc-azure-blob",
@@ -2975,6 +2976,20 @@ dependencies = [
  "serde_json",
  "tokio",
  "uuid",
+]
+
+[[package]]
+name = "mcle-svc-azure-applicationgateway"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-azure",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
 ]
 
 [[package]]

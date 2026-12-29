@@ -72,6 +72,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("azure", "appconfiguration", "azure-appconfiguration"),
     ("azure", "appinsights", "azure-appinsights"),
     ("azure", "appinsightsdata", "azure-appinsightsdata"),
+    ("azure", "applicationgateway", "azure-applicationgateway"),
     ("azure", "arm", "azure-arm"),
     ("azure", "authorization", "azure-authorization"),
     ("azure", "blob", "azure-blob"),
@@ -390,6 +391,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "azure-appinsightsdata")]
         p.services
             .push(mcle_svc_azure_appinsightsdata::facade(host, &*adapter));
+        #[cfg(feature = "azure-applicationgateway")]
+        p.services
+            .push(mcle_svc_azure_applicationgateway::facade(host, &*adapter));
         #[cfg(feature = "azure-arm")]
         p.services.push(mcle_svc_azure_arm::facade(host, &*adapter));
         #[cfg(feature = "azure-authorization")]

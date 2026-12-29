@@ -36,3 +36,12 @@ record store per service, every write under its lock, finished operations kept f
 - ACLs, Connect clusters and the schema registry are L0.
 - `[VERIFY]` the default `kafkaVersion` (3.7.1) and the capacity limits (at least 3 vCPU, 1 to
   8 GiB per vCPU).
+
+## Azure Application Gateway
+
+- `applicationGateways` and WAF policies were already stored by the ARM facade's generic
+  resources; the new facade adds child ids, reference checks, `start`/`stop` and typed routes.
+  Public IP addresses and private endpoints stay generic ARM resources.
+- Records written by the generic facade before this change are not read by the new one (state
+  from an older MCLE).
+- `[VERIFY]` the error codes of a missing reference or required property.
