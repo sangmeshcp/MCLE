@@ -1,0 +1,161 @@
+[service]
+cloud = "aws"
+name = "apprunner"
+display = "App Runner"
+tier = "T1"
+engines = []
+owners = ["@mcle/aws"]
+facade = "custom"
+signing_name = "apprunner"
+known_gaps = [
+  "No container is built or run: a service URL does not answer, and health checks, deployments and scaling are only recorded",
+  "An operation finishes when the service is next read; no operation fails or rolls back",
+  "A connection is available without the console handshake, and its repository is never contacted",
+  "Custom domains, observability configurations and VPC ingress connections are not implemented",
+  "The subnets and security groups of a VPC connector are not checked against EC2",
+]
+
+[service.api]
+source = "aws/api-models-aws@81e275e7532ce51dbbd1af7b0c15491dc4d39b16"
+format = "smithy"
+spec = "specs/aws/api/apprunner.json"
+version = "2020-05-15"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreateService]
+custom = true
+level = "L2"
+resource = "template:arn:aws:apprunner:{region}:{account}:service/{ServiceName}/*"
+permissions = [
+  { action = "apprunner:CreateService" },
+  { action = "iam:PassRole", resource = "{SourceConfiguration.AuthenticationConfiguration.AccessRoleArn}", check = "if-sent", context = { "iam:PassedToService" = "build.apprunner.amazonaws.com" } },
+  { action = "iam:PassRole", resource = "{InstanceConfiguration.InstanceRoleArn}", check = "if-sent", context = { "iam:PassedToService" = "tasks.apprunner.amazonaws.com" } },
+]
+
+[ops.UpdateService]
+custom = true
+level = "L2"
+resource = "body:ServiceArn"
+permissions = [
+  { action = "apprunner:UpdateService" },
+  { action = "iam:PassRole", resource = "{SourceConfiguration.AuthenticationConfiguration.AccessRoleArn}", check = "if-sent", context = { "iam:PassedToService" = "build.apprunner.amazonaws.com" } },
+  { action = "iam:PassRole", resource = "{InstanceConfiguration.InstanceRoleArn}", check = "if-sent", context = { "iam:PassedToService" = "tasks.apprunner.amazonaws.com" } },
+]
+
+[ops.DescribeService]
+custom = true
+level = "L2"
+resource = "body:ServiceArn"
+
+[ops.PauseService]
+custom = true
+level = "L2"
+resource = "body:ServiceArn"
+
+[ops.ResumeService]
+custom = true
+level = "L2"
+resource = "body:ServiceArn"
+
+[ops.DeleteService]
+custom = true
+level = "L2"
+resource = "body:ServiceArn"
+
+[ops.StartDeployment]
+custom = true
+level = "L2"
+resource = "body:ServiceArn"
+
+[ops.ListOperations]
+custom = true
+level = "L2"
+resource = "body:ServiceArn"
+
+[ops.ListServices]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListConnections]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListAutoScalingConfigurations]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListVpcConnectors]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.CreateConnection]
+custom = true
+level = "L2"
+resource = "template:arn:aws:apprunner:{region}:{account}:connection/{ConnectionName}/*"
+
+[ops.DeleteConnection]
+custom = true
+level = "L2"
+resource = "body:ConnectionArn"
+
+[ops.CreateAutoScalingConfiguration]
+custom = true
+level = "L2"
+resource = "template:arn:aws:apprunner:{region}:{account}:autoscalingconfiguration/{AutoScalingConfigurationName}/*"
+
+[ops.DescribeAutoScalingConfiguration]
+custom = true
+level = "L2"
+resource = "body:AutoScalingConfigurationArn"
+
+[ops.DeleteAutoScalingConfiguration]
+custom = true
+level = "L2"
+resource = "body:AutoScalingConfigurationArn"
+
+[ops.UpdateDefaultAutoScalingConfiguration]
+custom = true
+level = "L2"
+resource = "body:AutoScalingConfigurationArn"
+
+[ops.ListServicesForAutoScalingConfiguration]
+custom = true
+level = "L2"
+resource = "body:AutoScalingConfigurationArn"
+
+[ops.CreateVpcConnector]
+custom = true
+level = "L2"
+resource = "template:arn:aws:apprunner:{region}:{account}:vpcconnector/{VpcConnectorName}/*"
+
+[ops.DescribeVpcConnector]
+custom = true
+level = "L2"
+resource = "body:VpcConnectorArn"
+
+[ops.DeleteVpcConnector]
+custom = true
+level = "L2"
+resource = "body:VpcConnectorArn"
+
+[ops.TagResource]
+custom = true
+level = "L2"
+resource = "body:ResourceArn"
+
+[ops.UntagResource]
+custom = true
+level = "L2"
+resource = "body:ResourceArn"
+
+[ops.ListTagsForResource]
+custom = true
+level = "L2"
+resource = "body:ResourceArn"

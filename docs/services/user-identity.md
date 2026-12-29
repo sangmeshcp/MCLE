@@ -139,3 +139,15 @@ RBAC, a sandbox in which no Graph permission has been assigned to anyone is not 
 first assignment can be made; from then on only what is assigned is allowed. Delegated (user)
 tokens are refused for these calls, except `/me`.
 
+
+## AWS IAM Identity Center
+
+`sso-admin` and `identitystore` manage the workforce side: one instance per account (already
+enabled), permission sets with AWS managed, customer managed and inline policies and a
+permissions boundary, account assignments, provisioning, and the identity store's users, groups
+and memberships. An assignment or provisioning request answers `IN_PROGRESS` and its status call
+then reports `SUCCEEDED`, or `FAILED` when the principal does not exist.
+
+This is a control plane only. There is no access portal or SSO OIDC sign-in, assignments grant
+no credentials, and no `AWSReservedSSO_` role appears in IAM. Applications and trusted token
+issuers are not implemented.

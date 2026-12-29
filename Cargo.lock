@@ -1235,6 +1235,8 @@ dependencies = [
  "mcle-svc-aws-appconfig",
  "mcle-svc-aws-appconfigdata",
  "mcle-svc-aws-applicationautoscaling",
+ "mcle-svc-aws-apprunner",
+ "mcle-svc-aws-athena",
  "mcle-svc-aws-autoscaling",
  "mcle-svc-aws-bedrock",
  "mcle-svc-aws-bedrockruntime",
@@ -1255,8 +1257,10 @@ dependencies = [
  "mcle-svc-aws-events",
  "mcle-svc-aws-executeapi",
  "mcle-svc-aws-firehose",
+ "mcle-svc-aws-glue",
  "mcle-svc-aws-httpendpoints",
  "mcle-svc-aws-iam",
+ "mcle-svc-aws-identitystore",
  "mcle-svc-aws-imds",
  "mcle-svc-aws-kafka",
  "mcle-svc-aws-kinesis",
@@ -1269,6 +1273,7 @@ dependencies = [
  "mcle-svc-aws-organizations",
  "mcle-svc-aws-pipes",
  "mcle-svc-aws-rds",
+ "mcle-svc-aws-redshift",
  "mcle-svc-aws-route53",
  "mcle-svc-aws-s3",
  "mcle-svc-aws-s3control",
@@ -1280,9 +1285,11 @@ dependencies = [
  "mcle-svc-aws-sns",
  "mcle-svc-aws-sqs",
  "mcle-svc-aws-ssm",
+ "mcle-svc-aws-ssoadmin",
  "mcle-svc-aws-sts",
  "mcle-svc-aws-tagging",
  "mcle-svc-aws-wafv2",
+ "mcle-svc-aws-xray",
  "mcle-svc-azure-apimanagement",
  "mcle-svc-azure-appconfigdata",
  "mcle-svc-azure-appconfiguration",
@@ -2122,6 +2129,32 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-aws-apprunner"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-athena"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-aws-autoscaling"
 version = "0.2.0"
 dependencies = [
@@ -2452,6 +2485,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-aws-glue"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-aws-httpendpoints"
 version = "0.2.0"
 dependencies = [
@@ -2482,6 +2528,20 @@ dependencies = [
  "serde",
  "serde_json",
  "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-identitystore"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
  "tokio",
 ]
 
@@ -2681,6 +2741,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-aws-redshift"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-aws-route53"
 version = "0.2.0"
 dependencies = [
@@ -2866,6 +2939,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-aws-ssoadmin"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-aws-sts"
 version = "0.2.0"
 dependencies = [
@@ -2897,6 +2984,20 @@ dependencies = [
  "async-trait",
  "mcle-cloud-aws",
  "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-xray"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-engine-telemetry",
  "mcle-sdk",
  "mcle-testkit",
  "serde",

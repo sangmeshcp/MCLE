@@ -11,6 +11,8 @@
 /services/aws/appconfig/ @mcle/aws
 /services/aws/appconfigdata/ @mcle/aws
 /services/aws/applicationautoscaling/ @mcle/aws
+/services/aws/apprunner/ @mcle/aws
+/services/aws/athena/ @mcle/aws
 /services/aws/autoscaling/ @mcle/aws
 /services/aws/bedrock/ @mcle/aws
 /services/aws/bedrockruntime/ @mcle/aws
@@ -31,8 +33,10 @@
 /services/aws/events/ @mcle/aws
 /services/aws/executeapi/ @mcle/aws
 /services/aws/firehose/ @mcle/aws
+/services/aws/glue/ @mcle/aws
 /services/aws/httpendpoints/ @mcle/aws
 /services/aws/iam/ @mcle/aws
+/services/aws/identitystore/ @mcle/aws
 /services/aws/imds/ @mcle/aws
 /services/aws/kafka/ @mcle/aws
 /services/aws/kinesis/ @mcle/aws
@@ -45,6 +49,7 @@
 /services/aws/organizations/ @mcle/aws
 /services/aws/pipes/ @mcle/aws
 /services/aws/rds/ @mcle/aws
+/services/aws/redshift/ @mcle/aws
 /services/aws/route53/ @mcle/aws
 /services/aws/s3/ @mcle/aws
 /services/aws/s3control/ @mcle/aws
@@ -56,9 +61,11 @@
 /services/aws/sns/ @mcle/aws
 /services/aws/sqs/ @mcle/aws
 /services/aws/ssm/ @mcle/aws
+/services/aws/ssoadmin/ @mcle/aws
 /services/aws/sts/ @mcle/aws
 /services/aws/tagging/ @mcle/aws
 /services/aws/wafv2/ @mcle/aws
+/services/aws/xray/ @mcle/aws
 /services/azure/apimanagement/ @mcle/azure
 /services/azure/appconfigdata/ @mcle/azure
 /services/azure/appconfiguration/ @mcle/azure

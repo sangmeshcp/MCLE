@@ -1,0 +1,182 @@
+[service]
+cloud = "aws"
+name = "identitystore"
+display = "IAM Identity Center identity store"
+tier = "T0"
+engines = []
+owners = ["@mcle/aws"]
+facade = "custom"
+signing_name = "identitystore"
+known_gaps = [
+  "External identity providers, SCIM, external ids, user extensions and passwords are not supported",
+  "Deleting a user or group does not remove its account assignments",
+]
+
+[service.api]
+source = "aws/api-models-aws@81e275e7532ce51dbbd1af7b0c15491dc4d39b16"
+format = "smithy"
+spec = "specs/aws/api/identitystore.json"
+version = "2020-06-15"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.ListIdentityStores]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DescribeIdentityStore]
+custom = true
+level = "L2"
+resource = "template:arn:aws:identitystore::{account}:identitystore/{IdentityStoreId}"
+
+[ops.CreateUser]
+custom = true
+level = "L2"
+resource = "template:arn:aws:identitystore::{account}:identitystore/{IdentityStoreId}"
+
+[ops.ListUsers]
+custom = true
+level = "L2"
+resource = "template:arn:aws:identitystore::{account}:identitystore/{IdentityStoreId}"
+
+[ops.GetUserId]
+custom = true
+level = "L2"
+resource = "template:arn:aws:identitystore::{account}:identitystore/{IdentityStoreId}"
+
+[ops.CreateGroup]
+custom = true
+level = "L2"
+resource = "template:arn:aws:identitystore::{account}:identitystore/{IdentityStoreId}"
+
+[ops.ListGroups]
+custom = true
+level = "L2"
+resource = "template:arn:aws:identitystore::{account}:identitystore/{IdentityStoreId}"
+
+[ops.GetGroupId]
+custom = true
+level = "L2"
+resource = "template:arn:aws:identitystore::{account}:identitystore/{IdentityStoreId}"
+
+[ops.DescribeUser]
+custom = true
+level = "L2"
+resource = "template:arn:aws:identitystore:::user/{UserId}"
+permissions = [
+  { action = "identitystore:DescribeUser", resource = "arn:aws:identitystore::{account}:identitystore/{IdentityStoreId}" },
+  { action = "identitystore:DescribeUser", resource = "arn:aws:identitystore:::user/{UserId}" },
+]
+
+[ops.UpdateUser]
+custom = true
+level = "L2"
+resource = "template:arn:aws:identitystore:::user/{UserId}"
+permissions = [
+  { action = "identitystore:UpdateUser", resource = "arn:aws:identitystore::{account}:identitystore/{IdentityStoreId}" },
+  { action = "identitystore:UpdateUser", resource = "arn:aws:identitystore:::user/{UserId}" },
+]
+
+[ops.DeleteUser]
+custom = true
+level = "L2"
+resource = "template:arn:aws:identitystore:::user/{UserId}"
+permissions = [
+  { action = "identitystore:DeleteUser", resource = "arn:aws:identitystore::{account}:identitystore/{IdentityStoreId}" },
+  { action = "identitystore:DeleteUser", resource = "arn:aws:identitystore:::user/{UserId}" },
+]
+
+[ops.DescribeGroup]
+custom = true
+level = "L2"
+resource = "template:arn:aws:identitystore:::group/{GroupId}"
+permissions = [
+  { action = "identitystore:DescribeGroup", resource = "arn:aws:identitystore::{account}:identitystore/{IdentityStoreId}" },
+  { action = "identitystore:DescribeGroup", resource = "arn:aws:identitystore:::group/{GroupId}" },
+]
+
+[ops.UpdateGroup]
+custom = true
+level = "L2"
+resource = "template:arn:aws:identitystore:::group/{GroupId}"
+permissions = [
+  { action = "identitystore:UpdateGroup", resource = "arn:aws:identitystore::{account}:identitystore/{IdentityStoreId}" },
+  { action = "identitystore:UpdateGroup", resource = "arn:aws:identitystore:::group/{GroupId}" },
+]
+
+[ops.DeleteGroup]
+custom = true
+level = "L2"
+resource = "template:arn:aws:identitystore:::group/{GroupId}"
+permissions = [
+  { action = "identitystore:DeleteGroup", resource = "arn:aws:identitystore::{account}:identitystore/{IdentityStoreId}" },
+  { action = "identitystore:DeleteGroup", resource = "arn:aws:identitystore:::group/{GroupId}" },
+]
+
+[ops.ListGroupMemberships]
+custom = true
+level = "L2"
+resource = "template:arn:aws:identitystore:::group/{GroupId}"
+permissions = [
+  { action = "identitystore:ListGroupMemberships", resource = "arn:aws:identitystore::{account}:identitystore/{IdentityStoreId}" },
+  { action = "identitystore:ListGroupMemberships", resource = "arn:aws:identitystore:::group/{GroupId}" },
+]
+
+[ops.CreateGroupMembership]
+custom = true
+level = "L2"
+resource = "template:arn:aws:identitystore:::group/{GroupId}"
+permissions = [
+  { action = "identitystore:CreateGroupMembership", resource = "arn:aws:identitystore::{account}:identitystore/{IdentityStoreId}" },
+  { action = "identitystore:CreateGroupMembership", resource = "arn:aws:identitystore:::group/{GroupId}" },
+  { action = "identitystore:CreateGroupMembership", resource = "arn:aws:identitystore:::user/{MemberId.UserId}" },
+]
+
+[ops.GetGroupMembershipId]
+custom = true
+level = "L2"
+resource = "template:arn:aws:identitystore:::group/{GroupId}"
+permissions = [
+  { action = "identitystore:GetGroupMembershipId", resource = "arn:aws:identitystore::{account}:identitystore/{IdentityStoreId}" },
+  { action = "identitystore:GetGroupMembershipId", resource = "arn:aws:identitystore:::group/{GroupId}" },
+  { action = "identitystore:GetGroupMembershipId", resource = "arn:aws:identitystore:::user/{MemberId.UserId}" },
+]
+
+[ops.DescribeGroupMembership]
+custom = true
+level = "L2"
+resource = "template:arn:aws:identitystore:::membership/{MembershipId}"
+permissions = [
+  { action = "identitystore:DescribeGroupMembership", resource = "arn:aws:identitystore::{account}:identitystore/{IdentityStoreId}" },
+  { action = "identitystore:DescribeGroupMembership", resource = "arn:aws:identitystore:::membership/{MembershipId}" },
+]
+
+[ops.DeleteGroupMembership]
+custom = true
+level = "L2"
+resource = "template:arn:aws:identitystore:::membership/{MembershipId}"
+permissions = [
+  { action = "identitystore:DeleteGroupMembership", resource = "arn:aws:identitystore::{account}:identitystore/{IdentityStoreId}" },
+  { action = "identitystore:DeleteGroupMembership", resource = "arn:aws:identitystore:::membership/{MembershipId}" },
+]
+
+[ops.ListGroupMembershipsForMember]
+custom = true
+level = "L2"
+resource = "template:arn:aws:identitystore:::user/{MemberId.UserId}"
+permissions = [
+  { action = "identitystore:ListGroupMembershipsForMember", resource = "arn:aws:identitystore::{account}:identitystore/{IdentityStoreId}" },
+  { action = "identitystore:ListGroupMembershipsForMember", resource = "arn:aws:identitystore:::user/{MemberId.UserId}" },
+]
+
+[ops.IsMemberInGroups]
+custom = true
+level = "L2"
+resource = "template:arn:aws:identitystore:::user/{MemberId.UserId}"
+permissions = [
+  { action = "identitystore:IsMemberInGroups", resource = "arn:aws:identitystore::{account}:identitystore/{IdentityStoreId}" },
+  { action = "identitystore:IsMemberInGroups", resource = "arn:aws:identitystore:::user/{MemberId.UserId}" },
+]

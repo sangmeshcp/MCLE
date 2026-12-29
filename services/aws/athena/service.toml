@@ -1,0 +1,185 @@
+[service]
+cloud = "aws"
+name = "athena"
+display = "Athena"
+tier = "T2"
+engines = []
+owners = ["@mcle/aws"]
+facade = "custom"
+signing_name = "athena"
+known_gaps = [
+  "There is no query engine: StartQueryExecution is refused with a not-implemented error, and query executions, results, notebooks, sessions and capacity reservations are not implemented",
+  "Data catalogs are recorded; metadata is read only from Glue catalogs, and federated connectors are not run",
+  "A named query is addressed by id, so under --iam enforce it is judged on all resources, not on its workgroup",
+  "aws_athena_database and other resources that run SQL cannot be applied",
+]
+
+[service.api]
+source = "aws/api-models-aws@81e275e7532ce51dbbd1af7b0c15491dc4d39b16"
+format = "smithy"
+spec = "specs/aws/api/athena.json"
+# The older protocol, which released SDKs still speak.
+extra_specs = ["specs/aws/api/athena-awsjson.json"]
+version = "2017-05-18"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreateWorkGroup]
+custom = true
+level = "L1"
+resource = "template:arn:aws:athena:{region}:{account}:workgroup/{Name}"
+permissions = [
+  { action = "athena:CreateWorkGroup" },
+  { action = "iam:PassRole", resource = "{Configuration.ExecutionRole}", check = "if-sent", context = { "iam:PassedToService" = "athena.amazonaws.com" } },
+]
+
+[ops.UpdateWorkGroup]
+custom = true
+level = "L1"
+resource = "template:arn:aws:athena:{region}:{account}:workgroup/{WorkGroup}"
+permissions = [
+  { action = "athena:UpdateWorkGroup" },
+  { action = "iam:PassRole", resource = "{ConfigurationUpdates.ExecutionRole}", check = "if-sent", context = { "iam:PassedToService" = "athena.amazonaws.com" } },
+]
+
+[ops.GetWorkGroup]
+custom = true
+level = "L1"
+resource = "template:arn:aws:athena:{region}:{account}:workgroup/{WorkGroup}"
+
+[ops.DeleteWorkGroup]
+custom = true
+level = "L1"
+resource = "template:arn:aws:athena:{region}:{account}:workgroup/{WorkGroup}"
+
+[ops.CreateNamedQuery]
+custom = true
+level = "L1"
+resource = "template:arn:aws:athena:{region}:{account}:workgroup/{WorkGroup}"
+
+[ops.ListNamedQueries]
+custom = true
+level = "L1"
+resource = "template:arn:aws:athena:{region}:{account}:workgroup/{WorkGroup}"
+
+[ops.CreatePreparedStatement]
+custom = true
+level = "L1"
+resource = "template:arn:aws:athena:{region}:{account}:workgroup/{WorkGroup}"
+
+[ops.GetPreparedStatement]
+custom = true
+level = "L1"
+resource = "template:arn:aws:athena:{region}:{account}:workgroup/{WorkGroup}"
+
+[ops.BatchGetPreparedStatement]
+custom = true
+level = "L1"
+resource = "template:arn:aws:athena:{region}:{account}:workgroup/{WorkGroup}"
+
+[ops.ListPreparedStatements]
+custom = true
+level = "L1"
+resource = "template:arn:aws:athena:{region}:{account}:workgroup/{WorkGroup}"
+
+[ops.UpdatePreparedStatement]
+custom = true
+level = "L1"
+resource = "template:arn:aws:athena:{region}:{account}:workgroup/{WorkGroup}"
+
+[ops.DeletePreparedStatement]
+custom = true
+level = "L1"
+resource = "template:arn:aws:athena:{region}:{account}:workgroup/{WorkGroup}"
+
+[ops.CreateDataCatalog]
+custom = true
+level = "L1"
+resource = "template:arn:aws:athena:{region}:{account}:datacatalog/{Name}"
+
+[ops.GetDataCatalog]
+custom = true
+level = "L1"
+resource = "template:arn:aws:athena:{region}:{account}:datacatalog/{Name}"
+
+[ops.UpdateDataCatalog]
+custom = true
+level = "L1"
+resource = "template:arn:aws:athena:{region}:{account}:datacatalog/{Name}"
+
+[ops.DeleteDataCatalog]
+custom = true
+level = "L1"
+resource = "template:arn:aws:athena:{region}:{account}:datacatalog/{Name}"
+
+[ops.GetDatabase]
+custom = true
+level = "L1"
+resource = "template:arn:aws:athena:{region}:{account}:datacatalog/{CatalogName}"
+
+[ops.ListDatabases]
+custom = true
+level = "L1"
+resource = "template:arn:aws:athena:{region}:{account}:datacatalog/{CatalogName}"
+
+[ops.GetTableMetadata]
+custom = true
+level = "L1"
+resource = "template:arn:aws:athena:{region}:{account}:datacatalog/{CatalogName}"
+
+[ops.ListTableMetadata]
+custom = true
+level = "L1"
+resource = "template:arn:aws:athena:{region}:{account}:datacatalog/{CatalogName}"
+
+[ops.ListWorkGroups]
+custom = true
+level = "L1"
+resource = "scope"
+
+[ops.ListDataCatalogs]
+custom = true
+level = "L1"
+resource = "scope"
+
+[ops.GetNamedQuery]
+custom = true
+level = "L1"
+resource = "scope"
+
+[ops.BatchGetNamedQuery]
+custom = true
+level = "L1"
+resource = "scope"
+
+[ops.UpdateNamedQuery]
+custom = true
+level = "L1"
+resource = "scope"
+
+[ops.DeleteNamedQuery]
+custom = true
+level = "L1"
+resource = "scope"
+
+[ops.TagResource]
+custom = true
+level = "L1"
+resource = "body:ResourceARN"
+
+[ops.UntagResource]
+custom = true
+level = "L1"
+resource = "body:ResourceARN"
+
+[ops.ListTagsForResource]
+custom = true
+level = "L1"
+resource = "body:ResourceARN"
+
+[ops.StartQueryExecution]
+custom = true
+level = "L0"
+resource = "template:arn:aws:athena:{region}:{account}:workgroup/{WorkGroup}"
