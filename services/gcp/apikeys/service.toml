@@ -12,7 +12,7 @@ known_gaps = [
 ]
 
 [service.api]
-source = "googleapis/google-api-go-client@1be593613920c8bef887e96e1a82e9a97398628c (apikeys/v2)"
+source = "googleapis/google-api-go-client@a5326bf20360a5360177851704aa3bced6e87985 (apikeys/v2)"
 format = "discovery"
 spec = "specs/gcp/api/apikeys.v2.json"
 version = "v2"
