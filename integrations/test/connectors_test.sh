@@ -76,16 +76,21 @@ python3 - "$root/integrations/tekton/mcle-task.yaml" >"$tmp/tekton.sh" <<'PY'
 import sys, yaml
 print(yaml.safe_load(open(sys.argv[1]))["spec"]["steps"][0]["script"])
 PY
-(
-  mkdir -p "$tmp/tekton" && cd "$tmp/tekton"
-  unset MCLE_CI_DIR
-  export TMPDIR="$tmp/tekton" MCLE_CI_VERSION="$tag" MCLE_CI_REF=main MCLE_CI_ARGS= MCLE_CI_STRICT=L1
-  export MCLE_CI_SCRIPT_URL="file://$root/integrations/mcle-ci.sh" MCLE_CI_INSTALLER="$root/install.sh"
-  MCLE_SCRIPT='curl -fsS "$MCLE_ENDPOINT/_mcle/ready" >/dev/null' sh "$tmp/tekton.sh"
-  status=0
-  MCLE_SCRIPT='curl -s -o /dev/null -H "X-Amz-Target: DynamoDB_20120810.NoSuchOp" -d "{}" "$MCLE_ENDPOINT/"' \
-    sh "$tmp/tekton.sh" || status=$?
-  [[ $status == 10 ]] || fail "tekton step exit was $status, expected 10"
-  [[ -s mcle-report/report.xml ]] || fail "no tekton report"
-)
+mkdir -p "$tmp/tekton"
+tekton() {
+  (
+    cd "$tmp/tekton"
+    env -u MCLE_CI_DIR TMPDIR="$tmp/tekton" MCLE_CI_VERSION="$tag" MCLE_CI_REF=main \
+      MCLE_CI_ARGS='' MCLE_CI_STRICT=L1 MCLE_CI_SCRIPT_URL="file://$root/integrations/mcle-ci.sh" \
+      MCLE_CI_INSTALLER="$root/install.sh" MCLE_SCRIPT="$1" sh "$tmp/tekton.sh"
+  )
+}
+# shellcheck disable=SC2016
+tekton 'curl -fsS "$MCLE_ENDPOINT/_mcle/ready" >/dev/null'
+status=0
+# shellcheck disable=SC2016
+tekton 'curl -s -o /dev/null -H "X-Amz-Target: DynamoDB_20120810.NoSuchOp" -d "{}" "$MCLE_ENDPOINT/"' ||
+  status=$?
+[[ $status == 10 ]] || fail "tekton step exit was $status, expected 10"
+[[ -s "$tmp/tekton/mcle-report/report.xml" ]] || fail "no tekton report"
 echo "connectors_test: passed"

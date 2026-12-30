@@ -220,10 +220,11 @@ jobs:
         run: mvn -B -ntp -f integrations/java/pom.xml verify
       - name: Make recipe
         run: PATH="$PWD/target/debug:$PATH" make -C examples/build-tools/make test
+      # Gradle needs Java 17; the plugin and the libraries are built for 11.
       - name: Gradle plugin
-        run: gradle -p integrations/gradle/sample check
+        run: JAVA_HOME="$JAVA_HOME_17_X64" gradle -p integrations/gradle/sample check
       - name: Jenkins shared library step
-        run: MCLE_CI_BIN="$MCLE_BIN" gradle -p integrations/jenkins/test check
+        run: JAVA_HOME="$JAVA_HOME_17_X64" MCLE_CI_BIN="$MCLE_BIN" gradle -p integrations/jenkins/test check
       - name: .NET tests
         run: |
           dotnet restore --locked-mode integrations/dotnet/Mcle.Testing.Tests
