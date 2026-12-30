@@ -13,7 +13,7 @@ known_gaps = [
 ]
 
 [service.api]
-source = "googleapis/google-api-go-client@1be593613920c8bef887e96e1a82e9a97398628c (apigateway/v1)"
+source = "googleapis/google-api-go-client@a5326bf20360a5360177851704aa3bced6e87985 (apigateway/v1)"
 format = "discovery"
 spec = "specs/gcp/api/apigateway.v1.json"
 extra_specs = ["specs/gcp/api/apigateway-endpoints.json"]

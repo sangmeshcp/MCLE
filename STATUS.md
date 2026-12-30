@@ -7600,7 +7600,7 @@ Vertex AI (publisher models) — `mcle-svc-gcp-aiplatform` — spec `specs/gcp/a
 
 ### gcp-apigateway
 
-API Gateway — `mcle-svc-gcp-apigateway` — spec `specs/gcp/api/apigateway.v1.json` (discovery, googleapis/google-api-go-client@1be593613920c8bef887e96e1a82e9a97398628c (apigateway/v1) @ v1), protocol `gcpRest`
+API Gateway — `mcle-svc-gcp-apigateway` — spec `specs/gcp/api/apigateway.v1.json` (discovery, googleapis/google-api-go-client@a5326bf20360a5360177851704aa3bced6e87985 (apigateway/v1) @ v1), protocol `gcpRest`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -7651,7 +7651,7 @@ API Gateway — `mcle-svc-gcp-apigateway` — spec `specs/gcp/api/apigateway.v1.
 
 ### gcp-apikeys
 
-API Keys — `mcle-svc-gcp-apikeys` — spec `specs/gcp/api/apikeys.v2.json` (discovery, googleapis/google-api-go-client@1be593613920c8bef887e96e1a82e9a97398628c (apikeys/v2) @ v2), protocol `gcpRest`
+API Keys — `mcle-svc-gcp-apikeys` — spec `specs/gcp/api/apikeys.v2.json` (discovery, googleapis/google-api-go-client@a5326bf20360a5360177851704aa3bced6e87985 (apikeys/v2) @ v2), protocol `gcpRest`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
