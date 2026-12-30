@@ -411,9 +411,7 @@ impl Watch {
             task.abort();
         }
         if let Some(id) = r.container.take() {
-            if self.host.take(&id) {
-                container::remove(self.host.backend().cli(), &[id]).await;
-            }
+            self.host.remove(&[id]).await;
         }
         if let Some(dir) = r.scratch.take() {
             let _ = std::fs::remove_dir_all(dir);

@@ -9,7 +9,7 @@ use mcle_sdk::SandboxId;
 use std::collections::HashMap;
 use std::net::{IpAddr, Ipv4Addr, SocketAddr};
 use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex, RwLock};
 use std::time::Duration;
 use tokio::net::{TcpListener, TcpStream};
@@ -48,7 +48,8 @@ pub struct ContainerHost {
     net: tokio::sync::Mutex<Option<Net>>,
     state: Arc<State>,
     closed: AtomicBool,
-    starting: std::sync::atomic::AtomicUsize,
+    starting: AtomicUsize,
+    removing: Arc<AtomicUsize>,
 }
 
 /// Held while containers are being started, so that a stop waits to remove them.
@@ -57,6 +58,31 @@ pub struct Starting<'a>(&'a ContainerHost);
 impl Drop for Starting<'_> {
     fn drop(&mut self) {
         self.0.starting.fetch_sub(1, Ordering::SeqCst);
+    }
+}
+
+/// Held while containers that are off the list are being removed. Taken before they leave it,
+/// so that a stop sees them in one place or the other.
+struct Removing(Arc<AtomicUsize>);
+
+impl Removing {
+    fn new(count: &Arc<AtomicUsize>) -> Removing {
+        count.fetch_add(1, Ordering::SeqCst);
+        Removing(count.clone())
+    }
+}
+
+impl Drop for Removing {
+    fn drop(&mut self) {
+        self.0.fetch_sub(1, Ordering::SeqCst);
+    }
+}
+
+/// Bounded: a daemon that hangs must not keep MCLE from stopping.
+async fn until_none(count: &AtomicUsize, most: Duration) {
+    let end = tokio::time::Instant::now() + most;
+    while count.load(Ordering::SeqCst) != 0 && tokio::time::Instant::now() < end {
+        tokio::time::sleep(Duration::from_millis(10)).await;
     }
 }
 
@@ -77,6 +103,7 @@ impl ContainerHost {
             state: Default::default(),
             closed: AtomicBool::new(false),
             starting: Default::default(),
+            removing: Default::default(),
         }
     }
 
@@ -128,9 +155,14 @@ impl ContainerHost {
         lock(&self.state.live).contains_key(id)
     }
 
-    /// Takes a container off the list; false if a reset or a stop already has it.
-    pub fn take(&self, id: &str) -> bool {
-        self.state.take(id)
+    /// Removes those of the containers that no reset or stop is removing already.
+    pub async fn remove(&self, ids: &[String]) {
+        let _removing = Removing::new(&self.removing);
+        let mut ids = ids.to_vec();
+        ids.retain(|id| self.state.take(id));
+        if !ids.is_empty() {
+            container::remove(self.backend.cli(), &ids).await;
+        }
     }
 
     pub fn serving(&self, gateway: SocketAddr, public_base_url: &str) {
@@ -150,6 +182,7 @@ impl ContainerHost {
     /// Removes the containers of a sandbox, or all of them.
     pub fn forget(&self, sandbox: Option<&SandboxId>) {
         let prefix = sandbox.map(|s| format!("{}|", s.0));
+        let removing = Removing::new(&self.removing);
         let ids: Vec<String> = {
             let mut live = lock(&self.state.live);
             let ids: Vec<String> = live
@@ -167,23 +200,21 @@ impl ContainerHost {
         }
         let cli = self.backend.cli().to_path_buf();
         if let Ok(rt) = tokio::runtime::Handle::try_current() {
-            rt.spawn(async move { container::remove(&cli, &ids).await });
+            rt.spawn(async move {
+                container::remove(&cli, &ids).await;
+                drop(removing);
+            });
         }
     }
 
     pub async fn shutdown(&self) {
         self.closed.store(true, Ordering::SeqCst);
-        // Bounded: a daemon that hangs must not keep MCLE from stopping.
-        for _ in 0..300 {
-            if self.starting.load(Ordering::SeqCst) == 0 {
-                break;
-            }
-            tokio::time::sleep(std::time::Duration::from_millis(10)).await;
-        }
+        until_none(&self.starting, Duration::from_secs(3)).await;
         let ids: Vec<String> = lock(&self.state.live).drain().map(|(id, _)| id).collect();
         if !ids.is_empty() {
             container::remove(self.backend.cli(), &ids).await;
         }
+        until_none(&self.removing, Duration::from_secs(10)).await;
         if let Some(net) = self.net.lock().await.take() {
             if let Some(task) = &net.task {
                 task.abort();

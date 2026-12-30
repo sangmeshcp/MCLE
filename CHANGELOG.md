@@ -517,6 +517,8 @@ These are stricter under `--iam enforce`:
   history, warm workers, function URL and trigger targets, or database sidecars (RFC 0016).
   Stopping an instance stops its workers, removes its sidecar containers and frees its memory.
 - `mcle stop` no longer needs the `kill` command, so it works in minimal images.
+- Stopping MCLE waits for containers it is already removing. One could be left running, with its
+  network, when a workload was deleted just before.
 - Deleting an Azure blob container, storage account or resource group through the control plane
   now deletes its blobs, which used to reappear in a container of the same name.
 - SNS answers `AuthorizationError`, not `AccessDenied`, when IAM denies a request.
