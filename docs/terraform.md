@@ -140,6 +140,86 @@ shows changes), 1 for leftover state, or 10 for a `--strict` violation in an oth
 Unlike the other `mcle tf` commands, `check` does not load the `--state` file: the emulator starts
 empty unless `--state-import` or a seed is given.
 
+## Terratest
+
+The Go package `integrations/go/mcletf` gives a test its own emulator and the values that go into
+Terratest's `terraform.Options`. It does not depend on Terratest.
+
+```go
+import (
+	"github.com/sangmeshcp/MCLE/integrations/go/mcletest"
+	"github.com/sangmeshcp/MCLE/integrations/go/mcletf"
+)
+
+func TestInfra(t *testing.T) {
+	ctx := t.Context()
+	sandbox := mcletf.Start(t) // stopped when the test ends
+	opts := &terraform.Options{
+		TerraformDir:    "../infra",
+		TerraformBinary: sandbox.Terraform,
+		EnvVars:         sandbox.EnvVars,
+	}
+	defer terraform.DestroyContext(t, ctx, opts)
+	terraform.InitAndApplyContext(t, ctx, opts)
+
+	sandbox.Client(t).AssertNoGaps(mcletest.L2)
+}
+```
+
+This snippet, with a plan assertion added, was run once with Terratest 1.0.1, Terraform 1.17 and
+the `aws` provider. CI does not build it, and it was not run with other providers.
+
+`Start` runs `mcle run --proxy` ([Testing and CI](testing.md#sdks-and-clis-with-their-default-endpoints)),
+so provider blocks stay as written, and the emulator keeps running between `apply` and `destroy`.
+The test can inspect it in between: `sandbox.Client(t)` is an [mcletest](test-libraries.md#go)
+client, and `sandbox.URL()` is the endpoint. Each sandbox is a separate process, so tests can use
+`t.Parallel()`. `MCLE_ENDPOINT` is not used, because the proxy belongs to the process that
+`Start` runs.
+
+`mcle` comes from `MCLE_BIN` or `PATH`, and Terraform from `TERRAFORM` or `PATH` (or
+`mcletf.WithTerraform("tofu")`). `mcletf.WithArgs` adds `mcle run` flags; with `--strict=L2` the
+test fails if the run relied on an operation that is only partly emulated. The package needs MCLE
+0.3.0 or later and a POSIX shell, so it does not run on Windows. On macOS, trust the MCLE CA as
+above and set `MCLE_CA_DIR` to its directory.
+
+## Module upgrades
+
+A module upgrade test applies the old version, takes a snapshot, plans the new version and
+compares the plan with the changes you expect. It catches a release that replaces or deletes a
+resource by accident.
+
+```go
+mcletf.ModuleUpgrade{
+	Root: "testdata/root", // calls the module with source = "./module", local state
+	From: "testdata/v1",
+	To:   "../modules/app",
+	Want: mcletf.Changes{
+		"module.app.aws_sqs_queue.jobs":     mcletf.Update,
+		"module.app.aws_sns_topic.events":   mcletf.Replace,
+		"module.app.aws_ssm_parameter.mode": mcletf.Delete,
+		"module.app.aws_sqs_queue.failed":   mcletf.Create,
+	},
+}.Run(t)
+```
+
+`Run` does these steps:
+
+1. Applies `From` and checks that a second plan is empty.
+2. Saves the emulator state (`mcle state export`) and `terraform.tfstate`.
+3. Restores both into a new emulator, then plans `To` with `-out` and reads it with
+   `terraform show -json`.
+4. Fails if any resource address has a different action than `Want`, or changes without being
+   listed.
+5. Applies `To` and checks that a second plan is empty.
+
+The steps are also methods of a sandbox (`Run`, `Save`, `Load`, `Plan`), for example to keep a
+snapshot of the released version and plan each change against it. A snapshot holds whatever
+secrets the state holds. `mcletf.ParsePlan` reads plan JSON from any source, such as Terratest's
+`InitAndPlanAndShowContext`.
+
+[`examples/module-upgrade`](https://github.com/sangmeshcp/MCLE/tree/main/examples/module-upgrade)
+has a module in two versions for each cloud.
+
 ## State backends
 
 Terraform state can be kept in the emulator's S3 with `backend "s3"`, and read back with
