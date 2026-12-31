@@ -41,6 +41,12 @@ fn proposals(kind: &Kind) -> &'static [(&'static str, &'static str)] {
 /// Fills in whichever of the single field and the list a request leaves out.
 fn policy_proposals(kind: &Kind, body: &mut Map<String, Value>) -> Result<(), CloudError> {
     for (one, many) in proposals(kind) {
+        // Null means "unchanged" in a patch, and "absent" when creating.
+        for key in [*one, *many] {
+            if body.get(key).is_some_and(Value::is_null) {
+                body.remove(key);
+            }
+        }
         match (body.get(*one).cloned(), body.get(*many).cloned()) {
             (Some(_), Some(_)) => {
                 return Err(invalid(format!("Specify only one of {one} and {many}")));
@@ -50,6 +56,9 @@ fn policy_proposals(kind: &Kind, body: &mut Map<String, Value>) -> Result<(), Cl
             }
             (None, Some(list)) => {
                 let single = match list.as_array().map(Vec::as_slice) {
+                    Some(items) if items.iter().any(Value::is_null) => {
+                        return Err(invalid(format!("{many} must not contain null")));
+                    }
                     Some([v]) => v.clone(),
                     Some([_, ..]) if *one == "dh_group" => json!(65535),
                     Some([_, ..]) => json!("multiple"),

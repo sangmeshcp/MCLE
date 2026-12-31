@@ -210,10 +210,10 @@ On the `main` branch and in no release yet: 0.2.0 has none of what is listed her
   refused, replication destinations are read-only, and retention rules block writes. `volume-family`
   in a policy grants its resource types.
 - IBM Cloud: bucket protection and Object Lock default retention are enforced in Cloud Object Storage.
-- IBM Cloud: VPC IKE and IPsec policies take the list-valued proposal fields that the current
-  Terraform provider sends.
   A partitioned Cloudant database needs `partition:id` document ids, and a Cloud Logs query sees only the
   records of its own instance.
+- IBM Cloud: VPC IKE and IPsec policies take the list-valued proposal fields that the current
+  Terraform provider sends.
 - The certificate directory holds a `ca.lock` file, and building MCLE needs Rust 1.90 or newer.
 - IBM Cloud: creating a Kubernetes Service cluster needs a VPC, a subnet and at least one worker.
 - `iam:ListPolicies` returns AWS managed policies too, as AWS does; pass `Scope=Local` for your own.

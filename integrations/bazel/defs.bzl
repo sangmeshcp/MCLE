@@ -108,7 +108,8 @@ _COPY_MODULE = """copy() {
 }"""
 
 def _under(ctx, directory):
-    parts = [p for p in [ctx.label.package, directory.strip("/")] if p]
+    repo = "../" + ctx.label.repo_name if ctx.label.repo_name else ""
+    parts = [p for p in [repo, ctx.label.package, directory.strip("/")] if p]
     return "/".join(parts) + "/" if parts else ""
 
 def _relative(file, prefix):

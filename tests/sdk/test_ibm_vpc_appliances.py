@@ -163,6 +163,9 @@ def test_vpn(world):  # noqa: F811
     # The lists replace the single fields, which then say that there are several.
     changed = v.update_ike_policy(ike["id"], {"dh_groups": [19, 14], "encryption_algorithms": ["aes192"]}).get_result()
     assert (changed["dh_groups"], changed["dh_group"]) == ([19, 14], 65535)
+    same = v.update_ike_policy(ike["id"], {"dh_group": None, "encryption_algorithms": None}).get_result()
+    assert (same["dh_groups"], same["encryption_algorithms"]) == ([19, 14], ["aes192"])
+    assert status(v.update_ike_policy, ike["id"], {"dh_groups": [None]}) == 400
     assert (changed["encryption_algorithms"], changed["encryption_algorithm"]) == (["aes192"], "aes192")
     assert status(v.update_ike_policy, ike["id"], {"ike_version": 1}) == 400
     changed = v.update_ipsec_policy(ipsec["id"], {"pfs_groups": ["group_14", "group_19"]}).get_result()
