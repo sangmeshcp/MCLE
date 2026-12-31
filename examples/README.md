@@ -19,6 +19,9 @@ only partly emulates. CI runs all of them.
 [module-upgrade](module-upgrade) tests that upgrading a Terraform module changes only what it
 should, on all five clouds ([guide](../docs/terraform.md#module-upgrades)).
 
+[crossplane](crossplane) has manifests that point Crossplane's AWS provider at MCLE. They have not
+been run against a cluster.
+
 [pulumi](pulumi) is a Pulumi program applied to MCLE ([guide](../docs/pulumi.md)).
 
 [external-plugin](external-plugin) is a service built outside MCLE's workspace and added to it.

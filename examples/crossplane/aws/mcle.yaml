@@ -1,0 +1,38 @@
+# The emulator, in the cluster. --public-host is the name that URLs it returns use.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: mcle-system
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mcle
+  namespace: mcle-system
+spec:
+  replicas: 1 # state is in memory, so never more than one
+  selector:
+    matchLabels: { app: mcle }
+  template:
+    metadata:
+      labels: { app: mcle }
+    spec:
+      containers:
+        - name: mcle
+          image: ghcr.io/sangmeshcp/mcle:0.2.0
+          args: ["start", "--public-host", "mcle.mcle-system.svc.cluster.local"]
+          ports:
+            - containerPort: 4700
+          readinessProbe:
+            httpGet: { path: /_mcle/ready, port: 4700 }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mcle
+  namespace: mcle-system
+spec:
+  selector: { app: mcle }
+  ports:
+    - port: 4700
+      targetPort: 4700

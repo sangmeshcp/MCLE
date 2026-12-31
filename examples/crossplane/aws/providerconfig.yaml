@@ -1,0 +1,35 @@
+# Apply after the providers are healthy: they install the ClusterProviderConfig kind.
+apiVersion: v1
+kind: Secret
+metadata:
+  name: mcle-aws-creds
+  namespace: mcle-system
+stringData:
+  # MCLE accepts any credentials.
+  creds: |
+    [default]
+    aws_access_key_id = test
+    aws_secret_access_key = test
+---
+apiVersion: aws.m.upbound.io/v1beta1
+kind: ClusterProviderConfig
+metadata:
+  name: mcle
+spec:
+  credentials:
+    source: Secret
+    secretRef:
+      namespace: mcle-system
+      name: mcle-aws-creds
+      key: creds
+  endpoint:
+    # Every service your resources use must be listed; an unlisted one can reach real AWS.
+    services: [sqs, s3, sts]
+    hostnameImmutable: true
+    url:
+      type: Static
+      static: http://mcle.mcle-system.svc.cluster.local:4700
+  s3_use_path_style: true
+  skip_credentials_validation: true
+  skip_metadata_api_check: true
+  skip_requesting_account_id: true

@@ -1,0 +1,25 @@
+apiVersion: sqs.aws.m.upbound.io/v1beta1
+kind: Queue
+metadata:
+  name: orders
+  namespace: mcle-system
+spec:
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: mcle
+  forProvider:
+    region: us-east-1
+    name: orders
+    visibilityTimeoutSeconds: 60
+---
+apiVersion: s3.aws.m.upbound.io/v1beta1
+kind: Bucket
+metadata:
+  name: orders-archive
+  namespace: mcle-system
+spec:
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: mcle
+  forProvider:
+    region: us-east-1
