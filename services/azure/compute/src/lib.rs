@@ -296,7 +296,7 @@ impl Compute {
         Ok(OpOutput::json(body["properties"]["storageProfile"].clone()))
     }
 
-    async fn crud(
+    fn crud(
         &self,
         ctx: &RequestContext,
         meta: &'static OpMeta,
@@ -360,7 +360,7 @@ impl Compute {
         let view = input
             .query("$expand")
             .is_some_and(|v| v.eq_ignore_ascii_case("instanceView"));
-        let mut out = self.generic.serve(ctx, meta, input).await?;
+        let mut out = self.generic.serve_now(ctx, meta, input)?;
         match (binding.resource, binding.verb) {
             (VM, CrudVerb::Upsert | CrudVerb::Update) => {
                 let power = self.power(ctx, id);
@@ -397,6 +397,9 @@ impl Compute {
     }
 }
 
+// One change at a time: a handler reads records, changes them and writes them back.
+static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 #[async_trait::async_trait]
 impl ServiceFacade for Compute {
     fn manifest(&self) -> &'static ServiceManifest {
@@ -415,6 +418,9 @@ impl ServiceFacade for Compute {
         op: OpId,
         input: OpInput,
     ) -> Result<OpOutput, CloudError> {
+        let _turn = TURN
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
@@ -434,7 +440,7 @@ impl ServiceFacade for Compute {
             "VirtualMachines_ListAvailableSizes" => self.sizes(ctx, parent),
             "VirtualMachines_ListByLocation" => self.by_location(ctx, &input),
             "VirtualMachines_AttachDetachDataDisks" => self.attach_detach(ctx, parent, &input),
-            _ => self.crud(ctx, meta, &id, input).await,
+            _ => self.crud(ctx, meta, &id, input),
         }
     }
 }

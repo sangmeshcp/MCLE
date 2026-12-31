@@ -50,9 +50,9 @@ export async function unemulated (mcle) {
   const status = await send(`${mcle.url}/`, {
     method: 'POST',
     headers: {
-      authorization: `AWS4-HMAC-SHA256 Credential=${mcle.accessKey}/20300101/us-east-1/athena/aws4_request, SignedHeaders=host, Signature=0`,
+      authorization: `AWS4-HMAC-SHA256 Credential=${mcle.accessKey}/20300101/us-east-1/translate/aws4_request, SignedHeaders=host, Signature=0`,
       'content-type': 'application/x-amz-json-1.1',
-      'x-amz-target': 'AmazonAthena.ListWorkGroups'
+      'x-amz-target': 'AWSShineFrontendService_20170701.ListTerminologies'
     },
     body: '{}'
   })

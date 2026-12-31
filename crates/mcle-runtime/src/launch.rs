@@ -197,10 +197,7 @@ struct Running {
 
 impl Running {
     async fn remove(&mut self) {
-        // Not listed means a reset or a stop is already removing it.
-        if self.host.take(&self.id) {
-            container::remove(self.host.backend().cli(), std::slice::from_ref(&self.id)).await;
-        }
+        self.host.remove(std::slice::from_ref(&self.id)).await;
         if let Some(mut logs) = self.logs.take() {
             let _ = logs.kill().await;
         }

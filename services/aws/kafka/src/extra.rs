@@ -64,6 +64,7 @@ impl Kafka {
         op: &str,
         input: &OpInput,
     ) -> Result<Value, CloudError> {
+        let _guard = self.lock.lock().unwrap_or_else(|p| p.into_inner());
         let body = &input.body;
         let properties = || {
             body["serverProperties"]

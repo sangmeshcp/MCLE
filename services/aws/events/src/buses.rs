@@ -146,7 +146,7 @@ impl Events {
     }
 
     /// `EnableRule`, `DisableRule` and `ListRules`, after `qualify`.
-    pub(crate) async fn rule_op(
+    pub(crate) fn rule_op(
         &self,
         ctx: &RequestContext,
         meta: &'static OpMeta,
@@ -169,7 +169,7 @@ impl Events {
                 }
                 let mut one = input.clone();
                 one.body = json!({"Name": r.name});
-                let mut out = self.generic.serve(ctx, describe, one).await?;
+                let mut out = self.generic.serve_now(ctx, describe, one)?;
                 Self::unqualify(&mut out);
                 if let Body::Json(mut v) = out.body {
                     if let Some(o) = v.as_object_mut() {

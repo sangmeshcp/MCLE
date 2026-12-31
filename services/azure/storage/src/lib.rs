@@ -4,6 +4,7 @@ mod data_resources;
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+use mcle_cloud_azure::account_keys;
 use mcle_cloud_azure::global_names;
 use mcle_cloud_azure::sas::key;
 use mcle_cloud_azure::shaper::{arm_id, delete_descendants};
@@ -153,7 +154,14 @@ impl Storage {
             json!({"keyName": name, "permissions": "FULL", "creationTime": created,
                 "value": key(&format!("{}#{name}#{}", account.to_ascii_lowercase(), n[name].as_u64().unwrap_or(0)), slot)})
         };
-        json!({"keys": [k("key1", 1), k("key2", 2)]})
+        let keys = json!({"keys": [k("key1", 1), k("key2", 2)]});
+        let values: Vec<String> = [0, 1]
+            .iter()
+            .filter_map(|i| keys["keys"][i]["value"].as_str().map(str::to_string))
+            .collect();
+        let name = account.rsplit('/').next().unwrap_or(account);
+        account_keys::record(&self.host, sb, name, &values);
+        keys
     }
 
     fn regenerate(&self, sb: &SandboxId, account: &str, name: &str) -> Result<(), CloudError> {
@@ -352,6 +360,9 @@ impl Storage {
     }
 }
 
+// One change at a time: a handler reads records, changes them and writes them back.
+static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 #[async_trait::async_trait]
 impl ServiceFacade for Storage {
     fn manifest(&self) -> &'static ServiceManifest {
@@ -370,6 +381,9 @@ impl ServiceFacade for Storage {
         op: OpId,
         input: OpInput,
     ) -> Result<OpOutput, CloudError> {
+        let _turn = TURN
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
@@ -426,7 +440,7 @@ impl ServiceFacade for Storage {
                 .with_code("InvalidResourceName"));
             }
         }
-        let mut out = self.generic.serve(ctx, meta, input).await?;
+        let mut out = self.generic.serve_now(ctx, meta, input)?;
         match (binding.resource, binding.verb) {
             (ACCOUNT, CrudVerb::Upsert | CrudVerb::Update) => {
                 if let Some(rec) = engine.get(sb, ACCOUNT, &id.to_ascii_lowercase()) {

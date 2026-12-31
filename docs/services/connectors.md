@@ -118,3 +118,18 @@ need only the `tag:` permission. Resources of other services are not listed, and
 one of them is an error. `TagResources` and `UntagResources` also need the service's tagging
 permission and report failures per resource. An ARN has to be the resource's own: one of another
 account or region, or of another shape, is refused.
+
+## OCI Connector Hub
+
+A service connector moves messages from a Streaming stream to another stream, a Notifications
+topic, an Object Storage bucket (gzipped, one JSON record per line, under
+`{prefix}/{connectorId}/`) or a function (a JSON list of records). It reads from `LATEST` or
+`TRIM_HORIZON`, and a deactivated connector carries on where it stopped when activated again.
+
+- Only Streaming sources are moved. Other sources, function tasks, and Logging Analytics and
+  Monitoring targets are refused.
+- Batches are moved as soon as they are read. Batch size and time settings are recorded and do
+  not hold data back.
+- A target that fails does not stop the connector.
+- The connector's own policies (`request.principal.type='serviceconnector'`) are not checked
+  when data moves.

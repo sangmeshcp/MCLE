@@ -64,7 +64,7 @@ fn merged(mut current: Vec<Value>, add: &[Value], remove: &[Value]) -> Vec<Value
 
 impl Ecs {
     /// Every cluster, as `DescribeClusters` shows it.
-    pub(crate) async fn clusters(
+    pub(crate) fn clusters(
         &self,
         ctx: &RequestContext,
         input: &OpInput,
@@ -75,20 +75,19 @@ impl Ecs {
             .ok_or_else(|| CloudError::internal("DescribeClusters missing"))?;
         let mut probe = input.clone();
         probe.body = json!({});
-        Ok(match self.generic.serve(ctx, describe, probe).await?.body {
+        Ok(match self.generic.serve_now(ctx, describe, probe)?.body {
             Body::Json(v) => list_of(&v["clusters"]),
             _ => vec![],
         })
     }
 
-    async fn cluster_named(
+    fn cluster_named(
         &self,
         ctx: &RequestContext,
         input: &OpInput,
         reference: &str,
     ) -> Result<Value, CloudError> {
-        self.clusters(ctx, input)
-            .await?
+        self.clusters(ctx, input)?
             .into_iter()
             .find(|c| c["clusterName"] == short(reference))
             .ok_or_else(|| {
@@ -96,14 +95,13 @@ impl Ecs {
             })
     }
 
-    pub(crate) async fn list_clusters(
+    pub(crate) fn list_clusters(
         &self,
         ctx: &RequestContext,
         input: &OpInput,
     ) -> Result<OpOutput, CloudError> {
         let arns = self
-            .clusters(ctx, input)
-            .await?
+            .clusters(ctx, input)?
             .into_iter()
             .map(|c| c["clusterArn"].clone())
             .collect();
@@ -392,7 +390,7 @@ impl Ecs {
         Ok(OpOutput::json(json!({"capacityProvider": body})))
     }
 
-    pub(crate) async fn delete_provider(
+    pub(crate) fn delete_provider(
         &self,
         ctx: &RequestContext,
         input: &OpInput,
@@ -403,8 +401,7 @@ impl Ecs {
         )?;
         let name = rec.name.clone();
         let used = self
-            .clusters(ctx, input)
-            .await?
+            .clusters(ctx, input)?
             .iter()
             .any(|c| list_of(&c["capacityProviders"]).contains(&json!(name)));
         if used {
@@ -421,14 +418,14 @@ impl Ecs {
 
     /// `UpdateCluster`, `UpdateClusterSettings` and `PutClusterCapacityProviders` change the
     /// stored cluster once what they ask for is allowed.
-    pub(crate) async fn update_cluster(
+    pub(crate) fn update_cluster(
         &self,
         ctx: &RequestContext,
         meta: &OpMeta,
         input: OpInput,
     ) -> Result<OpOutput, CloudError> {
         let cluster = input.body["cluster"].as_str().unwrap_or_default();
-        self.cluster_named(ctx, &input, cluster).await?;
+        self.cluster_named(ctx, &input, cluster)?;
         for s in list_of(&input.body["settings"]) {
             let value = s["value"].as_str().unwrap_or_default();
             if s["name"] != "containerInsights"
@@ -462,12 +459,12 @@ impl Ecs {
                 ));
             }
         }
-        self.generic.serve(ctx, meta, input).await
+        self.generic.serve_now(ctx, meta, input)
     }
 
     /// `ListTagsForResource`, `TagResource` and `UntagResource` for clusters, task
     /// definitions, services and capacity providers.
-    pub(crate) async fn tags(
+    pub(crate) fn tags(
         &self,
         ctx: &RequestContext,
         meta: &OpMeta,
@@ -522,7 +519,7 @@ impl Ecs {
             }
             return Ok(answer(tags));
         }
-        let cluster = self.cluster_named(ctx, &input, &arn).await?;
+        let cluster = self.cluster_named(ctx, &input, &arn)?;
         if cluster["clusterArn"] != arn.as_str() {
             return Err(
                 CloudError::not_found("Cluster not found.").with_code("ClusterNotFoundException")
@@ -541,7 +538,7 @@ impl Ecs {
         let mut probe = input.clone();
         probe.body = json!({"resourceArn": arn});
         let (list_ctx, list) = find("ListTagsForResource")?;
-        let current = match self.generic.serve(&list_ctx, list, probe).await?.body {
+        let current = match self.generic.serve_now(&list_ctx, list, probe)?.body {
             Body::Json(v) => list_of(&v["tags"]),
             _ => vec![],
         };
@@ -550,7 +547,7 @@ impl Ecs {
         if write {
             input.body = json!({"resourceArn": arn, "tags": tags});
             let (write_ctx, tag) = find("TagResource")?;
-            self.generic.serve(&write_ctx, tag, input).await?;
+            self.generic.serve_now(&write_ctx, tag, input)?;
         }
         Ok(answer(tags))
     }

@@ -449,6 +449,12 @@ impl Storage {
         op: &str,
         input: &OpInput,
     ) -> Result<OpOutput, CloudError> {
+        // Writes read records and write them back, so they take turns; reads do not.
+        static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
+        let _turn = (!matches!(input.method.as_str(), "GET" | "HEAD")).then(|| {
+            TURN.lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner)
+        });
         let bucket = input.param("bucket").unwrap_or_default().to_string();
         let sb = &ctx.sandbox;
         Ok(OpOutput::json(match op {

@@ -11,7 +11,7 @@ mod pools;
 
 use mcle_cloud_ibm::records::{self, conflict, Kind, Records};
 use mcle_cloud_ibm::CLUSTER_KIND;
-use mcle_engine_compute::cluster::{ClusterOwner, ClusterPhase, Gateway};
+use mcle_engine_compute::cluster::{ClusterOwner, ClusterPhase, Gateway, NodeLabels};
 use mcle_engine_compute::{Compute, ComputeEngine};
 use mcle_sdk::error::ErrorKind;
 use mcle_sdk::{
@@ -85,7 +85,38 @@ fn start(host: &Host, sandbox: &SandboxId, id: &str) {
         sandbox: sandbox.clone(),
         id: id.into(),
     });
-    Compute::of(host).create_cluster(sandbox, &key(id), json!({"id": id}), owner);
+    let compute = Compute::of(host);
+    compute.create_cluster(sandbox, &key(id), json!({"id": id}), owner);
+    let labels = node_labels(host.clone(), sandbox.clone(), id.into());
+    compute.label_nodes(sandbox, &key(id), labels);
+}
+
+/// MCLE's one node stands for every worker pool: it takes their labels, and the name of the
+/// oldest pool.
+fn node_labels(host: Host, sb: SandboxId, cluster: String) -> Arc<NodeLabels> {
+    Arc::new(move || {
+        let store: Store<Value> = Store::new(host.state.clone(), records::NS);
+        let mut pools: Vec<Value> = store
+            .list(&sb, &format!("{}/", pools::POOL.key))
+            .into_iter()
+            .map(|(_, p)| p)
+            .filter(|p| p["clusterID"] == cluster.as_str())
+            .collect();
+        pools.sort_by(|a, b| a["createdDate"].as_str().cmp(&b["createdDate"].as_str()));
+        let mut labels = std::collections::BTreeMap::new();
+        for p in &pools {
+            for (k, v) in p["labels"].as_object().into_iter().flatten() {
+                labels.insert(k.clone(), v.as_str().unwrap_or_default().to_string());
+            }
+        }
+        if let Some(name) = pools.first().and_then(|p| p["poolName"].as_str()) {
+            labels.insert(
+                "ibm-cloud.kubernetes.io/worker-pool-name".into(),
+                name.into(),
+            );
+        }
+        labels
+    })
 }
 
 /// IBM's clients look for these words to tell a deleted resource from a failed call.
@@ -178,6 +209,44 @@ impl Containers {
             "privateServiceEndpointURL": ""});
     }
 
+    /// What Red Hat OpenShift on VPC asks for beyond a Kubernetes cluster.
+    fn check_openshift(
+        &self,
+        ctx: &RequestContext,
+        body: &Value,
+        version: &str,
+    ) -> Result<(), CloudError> {
+        let number = version.trim_end_matches("_openshift");
+        if !number.starts_with("4.")
+            || !number
+                .split('.')
+                .all(|p| !p.is_empty() && p.bytes().all(|b| b.is_ascii_digit()))
+        {
+            return Err(records::invalid(format!(
+                "Unsupported OpenShift version `{version}`."
+            )));
+        }
+        let cos = body["cosInstanceCRN"].as_str().unwrap_or_default();
+        if self
+            .records
+            .instance(ctx, "cloud-object-storage", cos)
+            .is_none()
+        {
+            return Err(records::invalid(
+                "An OpenShift cluster needs the CRN of a Cloud Object Storage instance in \
+                 cosInstanceCRN.",
+            ));
+        }
+        let zones = body["workerPool"]["zones"].as_array().map_or(0, Vec::len);
+        let per_zone = body["workerPool"]["workerCount"].as_u64().unwrap_or(0);
+        if per_zone * (zones as u64) < 2 {
+            return Err(records::invalid(
+                "An OpenShift cluster needs at least two workers.",
+            ));
+        }
+        Ok(())
+    }
+
     fn create(&self, ctx: &RequestContext, input: &OpInput) -> Result<Value, CloudError> {
         let b = &input.body;
         let name = b["name"].as_str().unwrap_or_default();
@@ -203,6 +272,10 @@ impl Containers {
             .as_str()
             .filter(|v| !v.is_empty())
             .unwrap_or(VERSION);
+        let openshift = version.ends_with("_openshift");
+        if openshift {
+            self.check_openshift(ctx, b, version)?;
+        }
         let crn =
             format!("crn:v1:bluemix:public:containers-kubernetes:{region}:a/{account}:{id}::");
         if b["workerPool"]["workerCount"].as_u64() == Some(0) {
@@ -221,7 +294,7 @@ impl Containers {
             "id": id,
             "name": name,
             "crn": crn,
-            "type": "kubernetes",
+            "type": if openshift { "openshift" } else { "kubernetes" },
             "provider": b["provider"].as_str().filter(|p| !p.is_empty()).unwrap_or("vpc-gen2"),
             "region": region,
             "location": region,
@@ -244,7 +317,10 @@ impl Containers {
         });
         self.records.create(ctx, &CLUSTER, &id, cluster)?;
         self.store_pool(ctx, &pool)?;
-        start(&self.host, &ctx.sandbox, &id);
+        // k3s is not OpenShift, so an OpenShift cluster stays a record with `--kubernetes` too.
+        if !openshift {
+            start(&self.host, &ctx.sandbox, &id);
+        }
         Ok(json!({"clusterID": id}))
     }
 
@@ -348,6 +424,9 @@ impl Containers {
     }
 }
 
+// One change at a time: a handler reads records, changes them and writes them back.
+static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 #[async_trait::async_trait]
 impl ServiceFacade for Containers {
     fn manifest(&self) -> &'static ServiceManifest {
@@ -370,6 +449,9 @@ impl ServiceFacade for Containers {
         op: OpId,
         input: OpInput,
     ) -> Result<OpOutput, CloudError> {
+        let _turn = TURN
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;

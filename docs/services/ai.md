@@ -175,3 +175,9 @@ restrictions on `pm-20` apply. The action names are MCLE's own.
 Images, documents, audio and video; guardrails, knowledge bases, agents, batch and asynchronous
 jobs; reasoning and caching settings. They are refused, not ignored. Streams are built in full
 before the first byte is sent. See [known gaps](../known-gaps.md).
+
+## Vertex AI Search
+
+Data stores, engines and documents of the default collection, with inline document import.
+They are records: nothing is indexed, and `search`, `answer`, recommendations and
+conversations are refused.

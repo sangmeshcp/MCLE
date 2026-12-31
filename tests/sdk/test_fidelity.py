@@ -27,8 +27,8 @@ SUB = "00000000-0000-0000-0000-000000000000"
 # (boto3 service, operation, arguments, service the report names)
 UNMODELLED = [
     ("appsync", "list_graphql_apis", {}, "appsync"),
-    ("glue", "get_databases", {}, "glue"),
-    ("athena", "list_work_groups", {}, "athena"),
+    ("polly", "describe_voices", {}, "polly"),
+    ("translate", "list_terminologies", {}, "translate"),
     ("rekognition", "list_collections", {}, "rekognition"),
     ("efs", "describe_file_systems", {}, "elasticfilesystem"),
     ("elb", "describe_load_balancers", {}, "elb"),
@@ -57,12 +57,12 @@ def test_unmodelled_service_is_not_implemented(mcle, service, op, args, named):
 
 def test_unmodelled_google_host_is_not_implemented(mcle):
     req = urllib.request.Request(f"{mcle}/v1/projects/p/locations/us-central1/clusters",
-                                 headers={"Host": "managedkafka.googleapis.com"})
+                                 headers={"Host": "datastream.googleapis.com"})
     with pytest.raises(urllib.error.HTTPError) as e:
         urllib.request.urlopen(req)
     assert e.value.code == 501
     assert json.load(e.value)["error"]["status"] == "UNIMPLEMENTED"
-    assert any(c["service"] == "managedkafka" and c["level"] == "L0" for c in report(mcle)["entries"])
+    assert any(c["service"] == "datastream" and c["level"] == "L0" for c in report(mcle)["entries"])
 
 
 def test_document_databases_still_answer_as_rds(mcle):
@@ -73,7 +73,7 @@ def test_document_databases_still_answer_as_rds(mcle):
 STRICT_SCRIPT = """
 import os, urllib.error, urllib.request
 import boto3
-for service, op in [("glue", "get_databases"), ("elb", "describe_load_balancers")]:
+for service, op in [("polly", "describe_voices"), ("elb", "describe_load_balancers")]:
     try:
         getattr(boto3.client(service), op)()
     except Exception as e:
@@ -81,7 +81,7 @@ for service, op in [("glue", "get_databases"), ("elb", "describe_load_balancers"
 try:
     urllib.request.urlopen(urllib.request.Request(
         os.environ["MCLE_ENDPOINT"] + "/v1/projects/p/locations/us-central1/clusters",
-        headers={"Host": "managedkafka.googleapis.com"}))
+        headers={"Host": "datastream.googleapis.com"}))
 except urllib.error.HTTPError as e:
     print(e)
 """
@@ -93,7 +93,7 @@ def test_strict_run_fails_on_unmodelled_services(tmp_path):
                           sys.executable, "-c", STRICT_SCRIPT], env=env, capture_output=True, text=True, timeout=120)
     assert run.returncode == 10, run.stdout + run.stderr
     violations = json.loads((tmp_path / "report.json").read_text())["violations"]
-    assert [v.split("/")[1] for v in violations] == ["elb", "glue", "managedkafka"]
+    assert [v.split("/")[1] for v in violations] == ["elb", "polly", "datastream"]
 
 
 def test_an_unserved_grpc_method_raises_unimplemented(mcle):

@@ -1,5 +1,6 @@
 #![forbid(unsafe_code)]
 
+pub mod aip;
 pub mod cel;
 pub mod emulator;
 pub mod hash;
@@ -13,6 +14,7 @@ pub mod uploads;
 pub mod xml;
 
 pub mod flows;
+pub mod verify;
 
 use bytes::Bytes;
 use mcle_identity::{bearer, jwt_claims};
@@ -57,6 +59,8 @@ const MAX_INFLATED: usize = 64 << 20;
 pub fn evaluators(host: &Host) -> Vec<Arc<dyn mcle_sdk::AuthzEvaluator>> {
     vec![Arc::new(iam::GcpEvaluator::new(host))]
 }
+
+pub use verify::signature_layer;
 
 pub fn adapter(host: &Host) -> Arc<dyn CloudAdapter> {
     Arc::new(GcpAdapter { host: host.clone() })
@@ -301,10 +305,28 @@ pub fn api_host(head: &RequestHead) -> Option<&str> {
         .filter(|h| !matches!(*h, "www" | "content" | "private" | "restricted"))
 }
 
+/// The service a path means when nothing else in the request names one. Several services serve
+/// these paths; the others need their own host or `/_gcp/<service>`.
+fn shared_path(path: &str) -> Option<&'static str> {
+    let rest = path.strip_prefix("/v1/projects/")?;
+    let segments: Vec<&str> = rest.trim_end_matches('/').split('/').collect();
+    match segments.as_slice() {
+        [_, "locations"] => Some("parametermanager"),
+        [_, "locations", location] if !location.contains(':') => Some("parametermanager"),
+        [_, "locations", _, "clusters" | "operations"]
+        | [_, "locations", _, "clusters" | "operations", _] => Some("container"),
+        _ => None,
+    }
+}
+
 /// The service in a `googleapis.com` label, without the `content-` prefix of browser clients
 /// or the `<region>-` prefix of regional endpoints (`us-central1-run`).
 fn service_label(label: &str) -> &str {
     let label = label.strip_prefix("content-").unwrap_or(label);
+    // Vertex AI Search names its multi-region in front: `global-discoveryengine`.
+    if let Some(("global" | "us" | "eu", "discoveryengine")) = label.split_once('-') {
+        return "discoveryengine";
+    }
     let mut parts = label.splitn(3, '-');
     match (parts.next(), parts.next(), parts.next()) {
         (Some(_), Some(zone), Some(service)) if zone.ends_with(|c: char| c.is_ascii_digit()) => {
@@ -359,7 +381,7 @@ impl CloudAdapter for GcpAdapter {
                 .collect(),
             target: None,
             action: None,
-            service_hint: api_host(head),
+            service_hint: api_host(head).or_else(|| shared_path(&head.path)),
         }
     }
 
@@ -960,6 +982,7 @@ mod tests {
             ("oauth2.googleapis.com", "oauth2"),
             ("us-central1-run.googleapis.com", "run"),
             ("content-storage.googleapis.com", "storage"),
+            ("global-discoveryengine.googleapis.com", "discoveryengine"),
             ("logging.us-central1.rep.googleapis.com", "logging"),
             ("storage.mtls.googleapis.com", "storage"),
         ] {
@@ -972,6 +995,21 @@ mod tests {
             "localhost",
         ] {
             assert_eq!(hint(host), None, "{host}");
+        }
+    }
+
+    #[test]
+    fn shared_paths_keep_their_service() {
+        for (path, service) in [
+            ("/v1/projects/p/locations", Some("parametermanager")),
+            ("/v1/projects/p/locations/l", Some("parametermanager")),
+            ("/v1/projects/p/locations/l:generateRandomBytes", None),
+            ("/v1/projects/p/locations/l/clusters", Some("container")),
+            ("/v1/projects/p/locations/l/clusters/c", Some("container")),
+            ("/v1/projects/p/locations/l/operations/o", Some("container")),
+            ("/v1/projects/p/locations/l/clusters/c/topics", None),
+        ] {
+            assert_eq!(shared_path(path), service, "{path}");
         }
     }
 

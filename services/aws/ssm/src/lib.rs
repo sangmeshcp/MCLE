@@ -44,6 +44,10 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
     })
 }
 
+// One change at a time: a handler reads records, changes them and writes them back.
+// Making a key can take a while: waiting for this one leaves the worker free.
+static TURN: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
+
 #[async_trait::async_trait]
 impl ServiceFacade for Ssm {
     fn manifest(&self) -> &'static ServiceManifest {
@@ -62,12 +66,13 @@ impl ServiceFacade for Ssm {
         op: OpId,
         input: OpInput,
     ) -> Result<OpOutput, CloudError> {
+        let _turn = TURN.lock().await;
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
         if let Some(out) = self.parameter_op(ctx, meta.name, &input)? {
             return Ok(OpOutput::json(out));
         }
-        self.generic.serve(ctx, meta, input).await
+        self.generic.serve_now(ctx, meta, input)
     }
 }

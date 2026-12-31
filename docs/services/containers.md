@@ -84,3 +84,13 @@ These work with or without `--sidecars`:
   Code Engine: no secret or config map references and no job run logs. OCI: no hostnames.
 - Logs of container groups and container instances are kept in memory: 2,000 lines a container.
 - Kubernetes clusters (EKS, GKE, AKS, IKS, OKE) are separate: see [Kubernetes](kubernetes.md).
+
+## AWS App Runner
+
+Services, connections, auto scaling configurations, VPC connectors, tags, pause and resume,
+deployments and `ListOperations` are served as a control plane. No container is built or run and
+the service URL does not answer. A call that starts an operation answers
+`OPERATION_IN_PROGRESS`, and the next read of the service finds it `RUNNING`, `PAUSED` or
+`DELETED`; a call made before that read gets `InvalidStateException`. A connection needs no
+console handshake. Custom domains, observability configurations and VPC ingress connections are
+not implemented.

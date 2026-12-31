@@ -69,3 +69,19 @@ With `--otlp-endpoint http://collector:4318`, everything ingested is also posted
 `/v1/metrics` and `/v1/traces` in OTLP JSON. The log group or metric namespace is the
 `service.name` and the account and region are `cloud.scope`. Export is best effort: a full
 queue drops data and the first failure is logged.
+
+## AWS X-Ray
+
+`PutTraceSegments` stores segment and subsegment documents as spans in the telemetry engine, so
+with `--otlp-endpoint` they also reach a local Jaeger or Grafana. Summaries, `BatchGetTraces`,
+the service graph and the trace graph are computed from the stored documents.
+
+- `GetTraceSummaries` filter expressions: `ok`, `error`, `fault`, `throttle`, `partial`,
+  `responsetime`, `duration`, `http.status`, `http.url`, `http.method`, `http.useragent`,
+  `http.clientip`, `user`, `annotation.<key>` and `annotation[<key>]`, `service("name") { … }`
+  and `edge("a", "b")`, joined with `AND`, `OR`, `NOT` and parentheses. Anything else is
+  rejected with `InvalidRequestException`.
+- Sampling rules (with the built-in `Default` rule), `GetSamplingTargets`, groups, tags and the
+  encryption configuration are supported.
+- No other service records segments by itself, and the daemon's UDP protocol is not served:
+  send segments from the application, or run the X-Ray daemon with `--endpoint` pointing at MCLE.

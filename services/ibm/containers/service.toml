@@ -7,6 +7,7 @@ engines = ["compute"]
 owners = ["@mcle/ibm"]
 facade = "custom"
 known_gaps = [
+  "Red Hat OpenShift clusters are records with and without `--kubernetes`: no OpenShift runs, they have no kubeconfig, and their routes, console and registry are not there",
   "With `--kubernetes`, clusters run k3s 1.37 whatever version was asked for, without node pools of their own, and their contents are not kept across state export and import",
   "Worker pools and workers are records: no VPC server stands behind a worker, and a VPC or subnet a cluster uses can still be deleted",
   "No add-ons, classic clusters or pool autoscaling; the list of a cluster's ALBs is always empty",

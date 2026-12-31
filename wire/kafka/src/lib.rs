@@ -3,6 +3,7 @@
 mod admin;
 mod check;
 mod group;
+pub mod topics;
 
 use bytes::{Bytes, BytesMut};
 use group::{Coordinator, JoinRequest};
@@ -23,7 +24,8 @@ use tokio::net::TcpStream;
 use tokio::sync::Notify;
 use tokio::time::Instant;
 
-const PREFIX: &str = "kafka/";
+/// The prefix of a topic's log in the log engine.
+pub const PREFIX: &str = "kafka/";
 const MAX_FRAME: i32 = 100 * 1024 * 1024;
 const DEFAULT_RETENTION_SECS: u64 = 7 * 86400;
 const TOPIC_OPERATIONS: i32 = 0b1101_1111_1000;
@@ -78,7 +80,11 @@ pub struct KafkaServer {
     resolve: Option<Resolver>,
     tls: Option<tokio_rustls::TlsAcceptor>,
     advertised: Option<String>,
+    outage: Option<Outage>,
 }
+
+/// Whether the broker is down for a request: `(API name, SASL user)`.
+pub type Outage = Arc<dyn Fn(&str, &str) -> bool + Send + Sync>;
 
 impl KafkaServer {
     pub fn new(host: &Host) -> Self {
@@ -87,11 +93,18 @@ impl KafkaServer {
             resolve: None,
             tls: None,
             advertised: None,
+            outage: None,
         }
     }
 
     pub fn with_resolver(mut self, r: Resolver) -> Self {
         self.resolve = Some(r);
+        self
+    }
+
+    /// Drops the connection of each request `outage` answers true to.
+    pub fn with_outage(mut self, outage: Outage) -> Self {
+        self.outage = Some(outage);
         self
     }
 
@@ -163,6 +176,7 @@ impl WireServer for KafkaServer {
             resolve: self.resolve.clone(),
             tls: self.tls.clone(),
             advertised: self.advertised.clone(),
+            outage: self.outage.clone(),
         });
         loop {
             match l.accept().await {
@@ -191,6 +205,7 @@ struct Broker {
     resolve: Option<Resolver>,
     tls: Option<tokio_rustls::TlsAcceptor>,
     advertised: Option<String>,
+    outage: Option<Outage>,
 }
 
 struct Session {
@@ -199,6 +214,8 @@ struct Session {
     port: i32,
     mechanism: Option<String>,
     raw_sasl: bool,
+    /// The SASL user, empty before authentication.
+    user: String,
 }
 
 fn s(v: &str) -> StrBytes {
@@ -213,7 +230,17 @@ fn key(t: &str) -> String {
     format!("{PREFIX}{t}")
 }
 
-fn valid_topic(t: &str) -> bool {
+/// The log of the topic `t`.
+pub fn topic_log(t: &str) -> String {
+    key(t)
+}
+
+/// A topic's stored configuration, for control planes that manage topics of the listener.
+pub fn topic_config(configs: &Map<String, Value>) -> Result<Config, String> {
+    admin::checked(configs)
+}
+
+pub fn valid_topic(t: &str) -> bool {
     !t.is_empty()
         && t.len() <= 249
         && t != "."
@@ -309,6 +336,7 @@ impl Broker {
             port: i32::from(local.port()),
             mechanism: None,
             raw_sasl: false,
+            user: String::new(),
         };
         let mut first = [0u8; 1];
         if s.peek(&mut first).await? == 1 && first[0] == 0x16 {
@@ -367,6 +395,16 @@ impl Broker {
         let version = i16::from_be_bytes([b[2], b[3]]);
         let corr = i32::from_be_bytes([b[4], b[5], b[6], b[7]]);
         let k = ApiKey::try_from(raw_key).map_err(|_| bad())?;
+        if self
+            .outage
+            .as_ref()
+            .is_some_and(|down| down(&format!("{k:?}"), &sess.user))
+        {
+            return Err(std::io::Error::new(
+                std::io::ErrorKind::ConnectionReset,
+                "injected broker outage",
+            ));
+        }
         let Some((min, max)) = supported(k) else {
             return Err(bad());
         };
@@ -560,6 +598,7 @@ impl Broker {
                     return Err("malformed PLAIN token".into());
                 }
                 let user = String::from_utf8_lossy(parts[1]).to_string();
+                sess.user.clone_from(&user);
                 let authz = String::from_utf8_lossy(parts[0]).to_string();
                 if let Some(r) = &self.resolve {
                     if let Some(sb) = r(&user).or_else(|| r(&authz)) {

@@ -103,7 +103,7 @@ impl PostgreSql {
             .ok_or_else(|| server_not_found(server))?;
         let mut body = rec.body.clone();
         body["properties"]["state"] = json!(state);
-        engine.replace(&ctx.sandbox, rec, body)?;
+        engine.rewrite(&ctx.sandbox, rec, body)?;
         Ok(())
     }
 
@@ -219,7 +219,7 @@ impl ServiceFacade for PostgreSql {
                     let mut body = rec.body.clone();
                     body["properties"]["objectId"] =
                         json!(id.rsplit('/').next().unwrap_or_default());
-                    let rec = engine.replace(sb, rec, body)?;
+                    let rec = engine.rewrite(sb, rec, body)?;
                     if matches!(out.body, Body::Json(_)) {
                         out.body = Body::Json(rec.body);
                     }
@@ -265,7 +265,7 @@ impl ServiceFacade for PostgreSql {
                             }
                         }
                     }
-                    let rec = engine.replace(sb, rec, body)?;
+                    let rec = engine.rewrite(sb, rec, body)?;
                     if matches!(out.body, Body::Json(_)) {
                         out.body = Body::Json(rec.body);
                     }

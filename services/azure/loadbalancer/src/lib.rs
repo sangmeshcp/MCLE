@@ -370,7 +370,7 @@ impl LoadBalancer {
         Ok(OpOutput::json(json!({ "value": value })))
     }
 
-    async fn crud(
+    fn crud(
         &self,
         ctx: &RequestContext,
         meta: &'static OpMeta,
@@ -415,7 +415,7 @@ impl LoadBalancer {
             CrudVerb::Delete => check_etag(&input, previous.as_ref())?,
             _ => {}
         }
-        let mut out = self.generic.serve(ctx, meta, input).await?;
+        let mut out = self.generic.serve_now(ctx, meta, input)?;
         match binding.verb {
             CrudVerb::Upsert | CrudVerb::Update => {
                 if let Some(rec) = engine.get(sb, LB, &id.to_ascii_lowercase()) {
@@ -446,6 +446,9 @@ impl LoadBalancer {
     }
 }
 
+// One change at a time: a handler reads records, changes them and writes them back.
+static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 #[async_trait::async_trait]
 impl ServiceFacade for LoadBalancer {
     fn manifest(&self) -> &'static ServiceManifest {
@@ -464,6 +467,9 @@ impl ServiceFacade for LoadBalancer {
         op: OpId,
         input: OpInput,
     ) -> Result<OpOutput, CloudError> {
+        let _turn = TURN
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
@@ -472,7 +478,7 @@ impl ServiceFacade for LoadBalancer {
             return self.network_interfaces(ctx, &id);
         }
         if meta.crud.is_some() {
-            return self.crud(ctx, meta, &id, input).await;
+            return self.crud(ctx, meta, &id, input);
         }
         let verb = match meta.name.rsplit('_').next() {
             Some("CreateOrUpdate") => "put",

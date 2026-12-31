@@ -105,6 +105,7 @@ pub fn regenerate_keys(
         }
     };
     let id = rotated_id(rule_id);
+    let _keys = engine.lock(sb, ROTATED, &id);
     let stored = engine.get(sb, ROTATED, &id);
     let mut body = stored
         .as_ref()

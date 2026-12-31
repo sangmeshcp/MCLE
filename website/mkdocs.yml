@@ -82,6 +82,7 @@ nav:
       - Recording a real cloud: record-and-parity.md
       - Test libraries: test-libraries.md
       - Terraform: terraform.md
+      - Pulumi: pulumi.md
       - Reference apps: reference-apps.md
       - Coding agents: agents.md
       - Migrating from LocalStack: migrating-from-localstack.md
@@ -91,6 +92,7 @@ nav:
       - Messaging and streaming: services/messaging.md
       - Event connectors: services/connectors.md
       - Workflows: services/workflows.md
+      - Analytics: services/analytics.md
       - Email and SMS: services/mail.md
       - User sign-up and sign-in: services/user-identity.md
       - Functions: services/functions.md

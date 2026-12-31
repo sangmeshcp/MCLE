@@ -7,7 +7,9 @@ mod objects;
 mod par;
 mod rules;
 
+use base64::{engine::general_purpose::STANDARD as B64, Engine as _};
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
+use mcle_engine_pubsub::relay;
 use mcle_sdk::error::ErrorKind;
 use mcle_sdk::{
     Body, CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext,
@@ -25,7 +27,7 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
     let shaper = adapter
         .crud_shaper(gen::MANIFEST.protocol)
         .unwrap_or_else(|| Arc::new(NoShaper));
-    Arc::new(ObjectStorage {
+    let storage = Arc::new(ObjectStorage {
         generic: GenericCrudFacade::new(
             host,
             &gen::MANIFEST,
@@ -35,7 +37,80 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
             shaper,
         ),
         objects: objects::Objects::new(host),
-    })
+    });
+    // Connector Hub writes objects through the bus, which belongs to the host the facade
+    // holds, so the facade is held weakly.
+    let handler = Arc::downgrade(&storage);
+    relay::on(
+        host,
+        "objectstorage",
+        "oci:objectstorage:PutObject",
+        move |ctx, put| {
+            let Some(storage) = handler.upgrade() else {
+                return Ok(());
+            };
+            let text = |k: &str| put[k].as_str().unwrap_or_default().to_string();
+            let (namespace, name) = (text("namespace"), text("bucket"));
+            let Some(record) = storage
+                .generic
+                .engine()
+                .list(&ctx.sandbox, "bucket", "")
+                .into_iter()
+                .find(|r| r.name == name && r.body["namespace"] == namespace.as_str())
+            else {
+                return Ok(());
+            };
+            let bucket = bucket_of(&namespace, &name, &record.body);
+            let input = OpInput {
+                method: "PUT".into(),
+                path: String::new(),
+                query: Vec::new(),
+                path_params: vec![("objectName".into(), text("name"))],
+                headers: Vec::new(),
+                body: Value::Null,
+                raw: B64.decode(text("data")).unwrap_or_default().into(),
+            };
+            storage
+                .objects
+                .serve(ctx, "PutObject", &bucket, &input)
+                .map(|_| ())
+        },
+    );
+    storage
+}
+
+fn bucket_of(namespace: &str, name: &str, record: &Value) -> objects::Bucket {
+    objects::Bucket {
+        namespace: namespace.to_string(),
+        name: name.to_string(),
+        versioning: objects::Bucket::versioning(record["versioning"].as_str()),
+        id: record["id"].as_str().unwrap_or_default().to_string(),
+        compartment: record["compartmentId"]
+            .as_str()
+            .unwrap_or_default()
+            .to_string(),
+        events: record["objectEventsEnabled"] == true,
+        tier: record["storageTier"]
+            .as_str()
+            .unwrap_or("Standard")
+            .to_string(),
+    }
+}
+
+/// One change at a time to rules, policies and the namespace: each is read and written back.
+fn turn() -> std::sync::MutexGuard<'static, ()> {
+    static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
+    TURN.lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner)
+}
+
+fn etag_mismatch() -> CloudError {
+    CloudError::new(
+        ErrorKind::Conflict,
+        "The If-Match header does not match the bucket's etag.",
+    )
+    .with_code("NoEtagMatch")
+    .with_status(412)
 }
 
 #[async_trait::async_trait]
@@ -60,10 +135,10 @@ impl ServiceFacade for ObjectStorage {
                 mcle_cloud_oci::DEFAULT_NAMESPACE.into(),
             )));
         }
-        let name = gen::OPS
+        let meta = gen::OPS
             .get(op.0 as usize)
-            .ok_or_else(|| CloudError::internal("unknown op id"))?
-            .name;
+            .ok_or_else(|| CloudError::internal("unknown op id"))?;
+        let name = meta.name;
         let object_op = matches!(
             name,
             "PutObject"
@@ -84,6 +159,7 @@ impl ServiceFacade for ObjectStorage {
                 | "BatchDeleteObjects"
         );
         if name.ends_with("NamespaceMetadata") {
+            let _turn = turn();
             let v = self.objects.namespace_metadata(ctx, name, &input)?;
             return Ok(OpOutput::json(v));
         }
@@ -145,6 +221,7 @@ impl ServiceFacade for ObjectStorage {
             return Ok(OpOutput::empty(200).with_header("etag", etag));
         }
         if rule_op {
+            let _turn = turn();
             let v = self.objects.retention_op(ctx, name, &bucket, &input)?;
             return Ok(if v.is_null() {
                 OpOutput::empty(204)
@@ -162,12 +239,14 @@ impl ServiceFacade for ObjectStorage {
                 .as_str()
                 .unwrap_or_default();
             let (_, _, dest) = self.bucket(ctx, &input, Some(dest)).await?;
+            let _turn = turn();
             let v = self
                 .objects
                 .create_replication(ctx, &bucket, &dest, &input)?;
             return Ok(OpOutput::json(v));
         }
         if replication_op {
+            let _turn = turn();
             let v = self.objects.replication_op(ctx, name, &bucket, &input)?;
             return Ok(if v.is_null() {
                 OpOutput::empty(204)
@@ -189,6 +268,7 @@ impl ServiceFacade for ObjectStorage {
             return Ok(OpOutput::empty(202).with_header(mcle_cloud_oci::ocid::WORK_REQUEST, wr));
         }
         if policy_op {
+            let _turn = turn();
             let v = self.objects.serve_policy(ctx, name, &bucket, &input)?;
             return Ok(if v.is_null() {
                 OpOutput::empty(204)
@@ -201,12 +281,7 @@ impl ServiceFacade for ObjectStorage {
             .header("if-match")
             .is_some_and(|m| m.trim_matches('"') != etag)
         {
-            return Err(CloudError::new(
-                ErrorKind::Conflict,
-                "The If-Match header does not match the bucket's etag.",
-            )
-            .with_code("NoEtagMatch")
-            .with_status(412));
+            return Err(etag_mismatch());
         }
         if op == gen::op::GET_BUCKET {
             let unchanged = input
@@ -254,7 +329,18 @@ impl ServiceFacade for ObjectStorage {
                 )
                 .with_code("Conflict"));
             }
-            return self.generic.dispatch(ctx, op, input).await;
+            // The etag is checked again where the update cannot be overtaken.
+            let engine = self.generic.engine();
+            let id = format!("{}/{}", bucket.namespace, bucket.name);
+            let _record = engine.lock(&ctx.sandbox, "bucket", &id);
+            if let Some(expected) = input.header("if-match") {
+                let get = &gen::OPS[gen::op::GET_BUCKET.0 as usize];
+                let now = self.generic.serve_now(ctx, get, input.clone())?;
+                if matches!(&now.body, Body::Json(v) if v["etag"] != expected.trim_matches('"')) {
+                    return Err(etag_mismatch());
+                }
+            }
+            return self.generic.serve_now(ctx, meta, input);
         }
         if self
             .objects
@@ -305,21 +391,11 @@ impl ObjectStorage {
             Body::Json(v) => v.clone(),
             _ => Value::Null,
         };
-        let bucket = objects::Bucket {
-            namespace: input.param("namespaceName").unwrap_or_default().to_string(),
-            name: input.param("bucketName").unwrap_or_default().to_string(),
-            versioning: objects::Bucket::versioning(record["versioning"].as_str()),
-            id: record["id"].as_str().unwrap_or_default().to_string(),
-            compartment: record["compartmentId"]
-                .as_str()
-                .unwrap_or_default()
-                .to_string(),
-            events: record["objectEventsEnabled"] == true,
-            tier: record["storageTier"]
-                .as_str()
-                .unwrap_or("Standard")
-                .to_string(),
-        };
+        let bucket = bucket_of(
+            input.param("namespaceName").unwrap_or_default(),
+            input.param("bucketName").unwrap_or_default(),
+            &record,
+        );
         Ok((found, record, bucket))
     }
 

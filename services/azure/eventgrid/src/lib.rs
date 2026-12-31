@@ -169,6 +169,9 @@ impl EventGrid {
     }
 }
 
+// One change at a time: a handler reads records, changes them and writes them back.
+static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 #[async_trait::async_trait]
 impl ServiceFacade for EventGrid {
     fn manifest(&self) -> &'static ServiceManifest {
@@ -187,6 +190,9 @@ impl ServiceFacade for EventGrid {
         op: OpId,
         input: OpInput,
     ) -> Result<OpOutput, CloudError> {
+        let _turn = TURN
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
@@ -217,7 +223,7 @@ impl ServiceFacade for EventGrid {
         if sub_update && input.method.eq_ignore_ascii_case("PATCH") {
             input.body = json!({"properties": input.body});
         }
-        let mut out = self.generic.serve(ctx, meta, input).await?;
+        let mut out = self.generic.serve_now(ctx, meta, input)?;
         if verb == CrudVerb::Delete {
             delete_descendants(engine, sb, &id);
             return Ok(out);

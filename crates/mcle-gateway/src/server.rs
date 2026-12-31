@@ -1,3 +1,4 @@
+use crate::pipeline::ResetConnection;
 use bytes::Bytes;
 use http::{Request, Response};
 use http_body_util::{BodyExt, Either, Full};
@@ -16,11 +17,15 @@ use mcle_sdk::{
 };
 use serde_json::Value;
 use std::collections::{BTreeMap, BTreeSet};
+use std::io::IoSlice;
 use std::net::SocketAddr;
+use std::pin::Pin;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
+use std::task::{Context, Poll};
 use std::time::Duration;
-use tokio::net::TcpListener;
+use tokio::io::{AsyncRead, AsyncWrite, ReadBuf};
+use tokio::net::{TcpListener, TcpStream};
 use tokio::sync::watch;
 
 #[derive(Clone, Debug, Default)]
@@ -84,6 +89,73 @@ pub struct Gateway {
     /// Becomes true when the listener stops, so open streams can end.
     pub(crate) stopping: watch::Sender<bool>,
     pub(crate) sessions: crate::upgrade::Sessions,
+}
+
+/// A connection that can be torn down with a TCP reset instead of an orderly close.
+struct Resettable {
+    tcp: TcpStream,
+    flag: Arc<AtomicBool>,
+}
+
+impl Resettable {
+    fn new(tcp: TcpStream) -> Self {
+        Resettable {
+            tcp,
+            flag: Arc::default(),
+        }
+    }
+}
+
+impl Drop for Resettable {
+    fn drop(&mut self) {
+        if self.flag.load(Ordering::SeqCst) {
+            let _ = self.tcp.set_zero_linger();
+        }
+    }
+}
+
+impl AsyncRead for Resettable {
+    fn poll_read(
+        mut self: Pin<&mut Self>,
+        cx: &mut Context<'_>,
+        buf: &mut ReadBuf<'_>,
+    ) -> Poll<std::io::Result<()>> {
+        Pin::new(&mut self.tcp).poll_read(cx, buf)
+    }
+}
+
+impl AsyncWrite for Resettable {
+    fn poll_write(
+        mut self: Pin<&mut Self>,
+        cx: &mut Context<'_>,
+        buf: &[u8],
+    ) -> Poll<std::io::Result<usize>> {
+        Pin::new(&mut self.tcp).poll_write(cx, buf)
+    }
+
+    fn poll_write_vectored(
+        mut self: Pin<&mut Self>,
+        cx: &mut Context<'_>,
+        bufs: &[IoSlice<'_>],
+    ) -> Poll<std::io::Result<usize>> {
+        Pin::new(&mut self.tcp).poll_write_vectored(cx, bufs)
+    }
+
+    fn is_write_vectored(&self) -> bool {
+        self.tcp.is_write_vectored()
+    }
+
+    fn poll_flush(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<std::io::Result<()>> {
+        Pin::new(&mut self.tcp).poll_flush(cx)
+    }
+
+    fn poll_shutdown(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<std::io::Result<()>> {
+        // An orderly shutdown would send FIN ahead of the reset.
+        if self.flag.load(Ordering::SeqCst) {
+            return Poll::Ready(Ok(()));
+        }
+        Pin::new(&mut self.tcp).poll_shutdown(cx)
+    }
 }
 
 /// Streams one HTTP/2 connection may have open at once.
@@ -392,12 +464,27 @@ impl Gateway {
                         let watcher = graceful.watcher();
                         // Small gRPC frames and trailers otherwise wait out a delayed ACK.
                         let _ = stream.set_nodelay(true);
+                        let stream = Resettable::new(stream);
                         tokio::spawn(async move {
+                            let reset = stream.flag.clone();
                             let svc = |secure: bool| {
                                 let gw = gw.clone();
-                                service_fn(move |req| {
+                                let reset = reset.clone();
+                                service_fn(move |req: Request<Incoming>| {
                                     let gw = gw.clone();
-                                    async move { Ok::<_, std::convert::Infallible>(gw.handle(req, secure, peer.ip()).await) }
+                                    let reset = reset.clone();
+                                    // HTTP/2 resets one stream; HTTP/1 has only the connection.
+                                    let http1 = req.version() < http::Version::HTTP_2;
+                                    async move {
+                                        let response = gw.handle(req, secure, peer.ip()).await;
+                                        if response.extensions().get::<ResetConnection>().is_none() {
+                                            return Ok(response);
+                                        }
+                                        if http1 {
+                                            reset.store(true, Ordering::SeqCst);
+                                        }
+                                        Err(std::io::Error::from(std::io::ErrorKind::ConnectionReset))
+                                    }
                                 })
                             };
                             let mut builder = Builder::new(TokioExecutor::new());
@@ -406,7 +493,7 @@ impl Gateway {
                             let mut first = [0u8; 1];
                             let acceptor = gw.tls.as_ref().map(|(_, a)| a.clone());
                             let result = match acceptor {
-                                Some(acceptor) if matches!(stream.peek(&mut first).await, Ok(1) if first[0] == 0x16) => {
+                                Some(acceptor) if matches!(stream.tcp.peek(&mut first).await, Ok(1) if first[0] == 0x16) => {
                                     match acceptor.accept(stream).await {
                                         Ok(tls) => {
                                             watcher

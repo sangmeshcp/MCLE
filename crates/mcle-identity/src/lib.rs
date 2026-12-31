@@ -4,6 +4,7 @@ pub mod oidc;
 mod rsa_signer;
 mod signer;
 mod ssh;
+pub mod verify;
 
 pub use oidc::federated_claims;
 pub use rsa_signer::{shared_signer, verify_rs256, RsaSigner};

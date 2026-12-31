@@ -1,4 +1,5 @@
 # verifies(L1): aws/s3: CreateBucketMetadataConfiguration, GetBucketMetadataConfiguration, DeleteBucketMetadataConfiguration
+# needs: hashicorp/aws >= 6.5.0
 
 resource "aws_s3_bucket" "b" {
   bucket = "mcle-tf-metadata"

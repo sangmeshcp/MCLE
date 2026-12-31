@@ -282,6 +282,9 @@ impl Authorization {
     }
 }
 
+// One change at a time: a handler reads records, changes them and writes them back.
+static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 #[async_trait::async_trait]
 impl ServiceFacade for Authorization {
     fn manifest(&self) -> &'static ServiceManifest {
@@ -300,6 +303,9 @@ impl ServiceFacade for Authorization {
         op: OpId,
         input: OpInput,
     ) -> Result<OpOutput, CloudError> {
+        let _turn = TURN
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
         use gen::op::*;
         let scope = scope_of(&input);
         let sb = &ctx.sandbox;

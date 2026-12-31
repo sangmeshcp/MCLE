@@ -48,7 +48,10 @@ fn role_grants(role_crn: &str, action: &str) -> bool {
     match role {
         "Administrator" | "Manager" => true,
         "Editor" | "Operator" | "Writer" => {
-            read || !(action.starts_with("iam-") || action.starts_with("iam."))
+            // Only the Manager role administers Event Streams topics.
+            read || !(action.starts_with("iam-")
+                || action.starts_with("iam.")
+                || action == "messagehub.topic.manage")
         }
         "Viewer" | "Reader" => read,
         _ => false,

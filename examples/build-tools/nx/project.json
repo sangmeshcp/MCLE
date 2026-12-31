@@ -1,0 +1,13 @@
+{
+  "name": "recipe",
+  "targets": {
+    "test": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "options": {
+        "cwd": "{projectRoot}",
+        "command": "mcle run --port 0 --kafka-port 0 --strict=L1 -- ../check.sh"
+      }
+    }
+  }
+}

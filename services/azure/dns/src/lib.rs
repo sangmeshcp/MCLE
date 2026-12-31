@@ -83,6 +83,9 @@ fn with_fqdn(mut v: Value) -> Value {
     v
 }
 
+// One change at a time: a handler reads records, changes them and writes them back.
+static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 #[async_trait::async_trait]
 impl ServiceFacade for Dns {
     fn manifest(&self) -> &'static ServiceManifest {
@@ -101,6 +104,9 @@ impl ServiceFacade for Dns {
         op: OpId,
         input: OpInput,
     ) -> Result<OpOutput, CloudError> {
+        let _turn = TURN
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
@@ -117,7 +123,7 @@ impl ServiceFacade for Dns {
                 "The SOA record set cannot be deleted; it is removed with its zone.",
             ));
         }
-        let mut out = self.generic.serve(ctx, meta, input).await?;
+        let mut out = self.generic.serve_now(ctx, meta, input)?;
         match (binding.resource, binding.verb) {
             ("zone", CrudVerb::Upsert) if out.status == 201 => {
                 let zone = id.rsplit('/').next().unwrap_or_default();

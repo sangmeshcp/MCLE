@@ -71,11 +71,23 @@ pub fn access_token(
     (sign(&claims), iat, exp)
 }
 
-/// Signs IAM tokens: the IBM Terraform provider rejects `alg: none`. The key lives for the process.
-pub fn sign(claims: &Value) -> String {
+/// The IAM signing key. It lives for the process.
+fn signer() -> Option<&'static JwtSigner> {
     static SIGNER: OnceLock<Option<JwtSigner>> = OnceLock::new();
-    match SIGNER.get_or_init(|| JwtSigner::generate("mcle-iam")) {
+    SIGNER
+        .get_or_init(|| JwtSigner::generate("mcle-iam"))
+        .as_ref()
+}
+
+/// Signs IAM tokens: the IBM Terraform provider rejects `alg: none`.
+pub fn sign(claims: &Value) -> String {
+    match signer() {
         Some(s) => s.sign(claims),
         None => mcle_identity::issue_unsigned_jwt(claims),
     }
+}
+
+/// `false` only for a token that names [`signer`]'s key and that it did not sign.
+pub fn accepts(token: &str) -> bool {
+    signer().is_none_or(|k| k.accepts(token))
 }

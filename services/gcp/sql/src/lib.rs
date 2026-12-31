@@ -564,7 +564,14 @@ impl ServiceFacade for Sql {
             Self::project(&input)
         );
         let servers = DbServers::of(&self.host);
-        let out = self.handle(ctx, meta.name, &input)?;
+        let out = {
+            // One change at a time: a handler reads records, changes them and writes them back.
+            static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
+            let _turn = TURN
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
+            self.handle(ctx, meta.name, &input)?
+        };
         match op {
             "instances.insert" => {
                 let version = input.body["databaseVersion"]
@@ -589,7 +596,7 @@ impl ServiceFacade for Sql {
                         if let Some(rec) = self.engine.get(&ctx.sandbox, INSTANCE, &id) {
                             let mut body = rec.body.clone();
                             body["ipAddresses"][0]["ipAddress"] = json!(ep.host);
-                            self.engine.replace(&ctx.sandbox, rec, body)?;
+                            self.engine.rewrite(&ctx.sandbox, rec, body)?;
                         }
                     }
                     Ok(None) => {}

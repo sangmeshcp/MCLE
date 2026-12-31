@@ -36,6 +36,9 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
     })
 }
 
+// One change at a time: a handler reads records, changes them and writes them back.
+static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 #[async_trait::async_trait]
 impl ServiceFacade for Msi {
     fn manifest(&self) -> &'static ServiceManifest {
@@ -57,6 +60,9 @@ impl ServiceFacade for Msi {
         op: OpId,
         input: OpInput,
     ) -> Result<OpOutput, CloudError> {
+        let _turn = TURN
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
@@ -67,7 +73,7 @@ impl ServiceFacade for Msi {
         let engine = self.generic.engine();
         let sb = &ctx.sandbox;
         let previous = engine.get(sb, binding.resource, &id.to_ascii_lowercase());
-        let mut out = self.generic.serve(ctx, meta, input).await?;
+        let mut out = self.generic.serve_now(ctx, meta, input)?;
         match (binding.resource, binding.verb) {
             ("user_assigned_identity", CrudVerb::Upsert | CrudVerb::Update) => {
                 // Ids are fixed at creation; a replacing PUT keeps them.

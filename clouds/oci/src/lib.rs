@@ -21,6 +21,7 @@ pub mod ocid;
 pub mod principals;
 pub mod secrets;
 pub mod statement;
+pub mod verify;
 
 pub const DEFAULT_TENANCY: &str = "ocid1.tenancy.oc1..mcle";
 pub const DEFAULT_REGION: &str = "us-ashburn-1";
@@ -34,6 +35,8 @@ pub struct OciAdapter {
 pub fn evaluators(host: &Host) -> Vec<Arc<dyn mcle_sdk::AuthzEvaluator>> {
     vec![Arc::new(identity::OciEvaluator::new(host))]
 }
+
+pub use verify::signature_layer;
 
 pub fn adapter(host: &Host) -> Arc<dyn CloudAdapter> {
     Arc::new(OciAdapter { host: host.clone() })
@@ -95,6 +98,11 @@ fn metric_compartment(body: &Value) -> Option<String> {
 impl CloudAdapter for OciAdapter {
     fn cloud(&self) -> CloudId {
         CloudId::OCI
+    }
+
+    fn normalize_head(&self, mut head: RequestHead) -> RequestHead {
+        mcle_identity::verify::keep_target(&mut head.headers, &head.path, &head.query);
+        head
     }
 
     fn detection_rules(&self) -> &'static [DetectionRule] {

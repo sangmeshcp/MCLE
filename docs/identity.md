@@ -63,6 +63,41 @@ issuer's keys, and be unexpired.
   or `MCLE_OIDC_JWKS`. SAML and X.509 providers can be created but exchange nothing.
 - Exchanges naming a pool MCLE does not have are accepted as before.
 
+## Signature verification
+
+By default MCLE reads who signed a request and does not check the signature. Start it with
+`MCLE_VERIFY_SIGNATURES=1` to have wrong signatures refused, as the cloud would. It catches a
+client that signs with a stale or mistyped secret, or a proxy that changes a signed request. It
+is a test aid, not a security boundary: a request signed with a key MCLE does not know is
+accepted, and so is an unsigned one.
+
+| Cloud | Checked | Refusal |
+|---|---|---|
+| AWS | SigV4, in the `Authorization` header or a presigned URL, for access keys made with `iam:CreateAccessKey` and temporary credentials from STS or IMDS | `SignatureDoesNotMatch`, or `InvalidSignatureException` from JSON services; `XAmzContentSHA256Mismatch` for an S3 body |
+| Azure | Storage Shared Key and Shared Key Lite, and service and account SAS, for accounts whose keys `listKeys` or `regenerateKey` has returned | 403 `AuthenticationFailed` |
+| Azure | Bearer tokens that name this process's signing key | 401 `InvalidAuthenticationToken` |
+| OCI | Request signatures of API keys uploaded with `UploadApiKey`, including `x-content-sha256` when sent | 401 `NotAuthenticated` |
+| Google Cloud | JWTs, such as metadata identity tokens, that name this process's signing key | 401 `UNAUTHENTICATED` |
+| IBM Cloud | IAM tokens that name this process's signing key | 401 |
+
+Keys and tokens MCLE does not know are accepted: the usual dummy credentials (`test`), storage
+accounts whose keys were never listed, tokens from before a restart or from other issuers, and
+opaque Google access tokens.
+
+Not checked:
+
+- Expiry and clock skew, of signatures, presigned URLs and SAS. This setting adds no time checks.
+- AWS: SigV2, SigV4A, presigned POST forms, the per-chunk signatures of streaming uploads, and the
+  session token itself.
+- Azure: user delegation SAS, Service Bus and Event Hubs SAS, and keys of other services.
+- OCI: session and instance-principal tokens, and S3-compatible (customer secret key) requests.
+- Google Cloud: XML API HMAC signatures and signed URLs.
+- IBM Cloud: Cloud Object Storage HMAC signatures.
+- Kubernetes bearer tokens for EKS and OKE clusters, which MCLE replays on another request.
+- gRPC and message protocols (Kafka, AMQP), except bearer tokens on gRPC calls.
+
+No secret or signature is logged.
+
 ## Access control
 
 How these identities are authorized is covered in [Configuration: IAM](configuration.md#iam).

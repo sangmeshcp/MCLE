@@ -191,8 +191,11 @@ mcle/
 
 > **As built.** The layout follows this, with these differences. Added crates: `mcle-grpc`, `mcle-s3`,
 > `mcle-parity` and `mcle-embed`. Engines `aigateway`, `compute`, `dbserver`, `directory`, `kvdoc`,
-> `schedule` and `upstream` were added. Test libraries are in `integrations/<language>`. Open:
-> `plugins-external/`, `tests/e2e/`, and the Jenkins, Tekton and Gradle integrations. End-to-end tests of the CLI are in
+> `schedule` and `upstream` were added. Test libraries are in `integrations/<language>`. The Jenkins,
+> Tekton and Gradle integrations are in `integrations/`, recipes for other build tools in
+> `examples/build-tools/` ([0092](docs/decisions/0092-platform-items.md)); Jenkins and Tekton have not
+> run on a server, and there is no Rust Testcontainers module (it would need a new dependency).
+> Open: `plugins-external/` and `tests/e2e/`. End-to-end tests of the CLI are in
 > `crates/mcle-cli/tests/e2e.rs`.
 
 ---
@@ -425,7 +428,9 @@ pub trait AuthzEvaluator: Send + Sync {
 > **As built.** The evaluators, including the "Later" column, are in place
 > ([0025](docs/decisions/0025-iam-enforce.md), [0026](docs/decisions/0026-iam-guardrails.md)), and an
 > operation can require several permissions ([RFC 0018](rfcs/0018-several-permissions-per-operation.md)).
-> Open: `MCLE_VERIFY_SIGNATURES`; signatures are not checked.
+> `MCLE_VERIFY_SIGNATURES=1` is a per-cloud pipeline layer: SigV4, Azure Storage Shared Key and SAS,
+> OCI API keys, and tokens MCLE signed ([Identity](docs/identity.md#signature-verification),
+> [0092](docs/decisions/0092-platform-items.md)). Unknown keys are accepted and expiry is not checked.
 
 ---
 
@@ -581,8 +586,9 @@ Covers: Lambda event source mappings (SQS, Kinesis, DynamoDB Streams, Kafka/MSK)
 > [0064](docs/decisions/0064-function-containers.md), [0065](docs/decisions/0065-container-workloads.md),
 > [0066](docs/decisions/0066-kubernetes.md)). Containers and clusters need `--sidecars` (clusters also
 > `--kubernetes`) and are off by default, so "container by default when Docker is available" was not
-> adopted. Node pools are not reflected as k3s node labels. `mcle logs fn` is not built; use
-> `mcle inspect invocations`.
+> adopted. Node pool names and labels are labels of the cluster's one k3s node
+> ([Kubernetes](docs/services/kubernetes.md#node-pool-names-and-labels)). `mcle logs fn` shows the
+> calls kept for `/_mcle/invocations`.
 
 ---
 
@@ -674,12 +680,14 @@ Static musl binaries (linux x86_64/arm64), macOS universal (no Windows until req
 | Testcontainers | Go, Java, Python, Node, Rust, .NET modules |
 Each has an e2e workflow in its own CI. Marketplace mirrors as required `[VERIFY publishing rules]`.
 
-> **As built.** `mcle run` has no `--functions` flag; `MCLE_FUNCTIONS` sets the mode. Faults inject
-> errors and latency ([fault injection](docs/testing.md#fault-injection)); the other kinds in §15.5 are
-> open. A seed file creates AWS buckets, secrets, parameters, queues and topics, and sends other
+> **As built.** `--functions` and `MCLE_FUNCTIONS` set the mode. Every kind of
+> fault in §15.5 is built ([fault injection](docs/testing.md#fault-injection)); long-running
+> operation failure reaches Azure only, the one cloud whose services report unfinished operations.
+> A seed file creates AWS buckets, secrets, parameters, queues and topics, and sends other
 > requests as written. Of §15.8, the GitHub action, Buildkite plugin, CircleCI orb source, GitLab
-> template, Compose file, Helm chart and test libraries exist; Jenkins, Tekton and a Rust Testcontainers
-> module are open.
+> template, Compose file, Helm chart, test libraries, Jenkins shared library and Tekton Task exist. The
+> last two have not run on a server, and the Task has no sidecar. A Rust Testcontainers module is
+> open: it would need a new dependency.
 
 ---
 
@@ -698,8 +706,9 @@ Each has an e2e workflow in its own CI. Marketplace mirrors as required `[VERIFY
 Gradle plugin + JUnit 5 extension; Maven/Testcontainers; Pants, Buck2, Nx/Turborepo, Make/Just via `mcle run` recipes in `examples/`.
 
 > **As built.** Of §16, the JUnit 5 extension and a Testcontainers module for Java exist
-> ([test libraries](docs/test-libraries.md#java)). The Bazel rules, the Gradle plugin and recipes for
-> the other tools are not built; `mcle run` is the way to use MCLE from them.
+> ([test libraries](docs/test-libraries.md#java)), as do a Gradle plugin and `mcle run` recipes
+> ([build tools](examples/build-tools)). The Bazel rules are `mcle_test` and `mcle_script_test` only,
+> not the rest of §16.1, and have not run with Bazel.
 
 ---
 

@@ -177,6 +177,9 @@ impl EmailData {
     }
 }
 
+// One change at a time: a handler reads records, changes them and writes them back.
+static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 #[async_trait::async_trait]
 impl ServiceFacade for EmailData {
     fn manifest(&self) -> &'static ServiceManifest {
@@ -198,6 +201,9 @@ impl ServiceFacade for EmailData {
         op: OpId,
         input: OpInput,
     ) -> Result<OpOutput, CloudError> {
+        let _turn = TURN
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
         match self.op_meta(op).name {
             "Email_Send" => self.send(ctx, &input),
             "Email_GetSendResult" => {

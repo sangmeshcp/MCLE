@@ -1,0 +1,25 @@
+plugins {
+    id 'java-gradle-plugin'
+}
+
+group = 'io.github.sangmeshcp'
+version = '0.1.0'
+
+// The process handling is mcle-testing's, compiled in so the plugin has no dependencies.
+sourceSets.main.java {
+    srcDir '../java/mcle-testing/src/main/java'
+    exclude '**/McleExtension.java'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 11
+}
+
+gradlePlugin {
+    plugins {
+        mcle {
+            id = 'io.github.sangmeshcp.mcle'
+            implementationClass = 'io.github.sangmeshcp.mcle.gradle.McleGradlePlugin'
+        }
+    }
+}

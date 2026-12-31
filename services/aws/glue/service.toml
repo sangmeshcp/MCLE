@@ -1,0 +1,390 @@
+[service]
+cloud = "aws"
+name = "glue"
+display = "Glue"
+tier = "T2"
+engines = []
+owners = ["@mcle/aws"]
+facade = "custom"
+signing_name = "glue"
+known_gaps = [
+  "No crawler or job runs: StartCrawler and StartJobRun are refused with a not-implemented error",
+  "Triggers, workflows, classifiers, the schema registry, data quality, partition indexes, column statistics, open table formats and transactions are not implemented",
+  "GetPartitions expressions compare partition keys with literals, joined with AND, OR and parentheses; IN, BETWEEN, LIKE and arithmetic are rejected",
+  "GetTables Expression takes names with * and |, not other regular expressions",
+  "Connection passwords are stored as sent and connections are never tested",
+  "Under --iam enforce a crawler Role given by name, not ARN, is judged as that name",
+  "Crawler schedules are recorded and do not fire",
+]
+
+[service.api]
+source = "aws/api-models-aws@81e275e7532ce51dbbd1af7b0c15491dc4d39b16"
+format = "smithy"
+spec = "specs/aws/api/glue.json"
+version = "2017-03-31"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreateDatabase]
+custom = true
+level = "L1"
+resource = "template:arn:aws:glue:{region}:{account}:database/{DatabaseInput.Name}"
+permissions = [
+  { action = "glue:CreateDatabase", resource = "arn:aws:glue:{region}:{account}:catalog" },
+  { action = "glue:CreateDatabase", resource = "arn:aws:glue:{region}:{account}:database/{DatabaseInput.Name}" },
+]
+
+[ops.GetDatabase]
+custom = true
+level = "L1"
+resource = "template:arn:aws:glue:{region}:{account}:database/{Name}"
+permissions = [
+  { action = "glue:GetDatabase", resource = "arn:aws:glue:{region}:{account}:catalog" },
+  { action = "glue:GetDatabase", resource = "arn:aws:glue:{region}:{account}:database/{Name}" },
+]
+
+[ops.UpdateDatabase]
+custom = true
+level = "L1"
+resource = "template:arn:aws:glue:{region}:{account}:database/{Name}"
+permissions = [
+  { action = "glue:UpdateDatabase", resource = "arn:aws:glue:{region}:{account}:catalog" },
+  { action = "glue:UpdateDatabase", resource = "arn:aws:glue:{region}:{account}:database/{Name}" },
+]
+
+[ops.DeleteDatabase]
+custom = true
+level = "L1"
+resource = "template:arn:aws:glue:{region}:{account}:database/{Name}"
+permissions = [
+  { action = "glue:DeleteDatabase", resource = "arn:aws:glue:{region}:{account}:catalog" },
+  { action = "glue:DeleteDatabase", resource = "arn:aws:glue:{region}:{account}:database/{Name}" },
+]
+
+[ops.GetDatabases]
+custom = true
+level = "L1"
+resource = "template:arn:aws:glue:{region}:{account}:catalog"
+
+[ops.CreateTable]
+custom = true
+level = "L1"
+resource = "template:arn:aws:glue:{region}:{account}:table/{DatabaseName}/{TableInput.Name}"
+permissions = [
+  { action = "glue:CreateTable", resource = "arn:aws:glue:{region}:{account}:catalog" },
+  { action = "glue:CreateTable", resource = "arn:aws:glue:{region}:{account}:database/{DatabaseName}" },
+  { action = "glue:CreateTable", resource = "arn:aws:glue:{region}:{account}:table/{DatabaseName}/{TableInput.Name}" },
+]
+
+[ops.UpdateTable]
+custom = true
+level = "L1"
+resource = "template:arn:aws:glue:{region}:{account}:table/{DatabaseName}/{TableInput.Name}"
+permissions = [
+  { action = "glue:UpdateTable", resource = "arn:aws:glue:{region}:{account}:catalog" },
+  { action = "glue:UpdateTable", resource = "arn:aws:glue:{region}:{account}:database/{DatabaseName}" },
+  { action = "glue:UpdateTable", resource = "arn:aws:glue:{region}:{account}:table/{DatabaseName}/{TableInput.Name}" },
+]
+
+[ops.GetTable]
+custom = true
+level = "L1"
+resource = "template:arn:aws:glue:{region}:{account}:table/{DatabaseName}/{Name}"
+permissions = [
+  { action = "glue:GetTable", resource = "arn:aws:glue:{region}:{account}:catalog" },
+  { action = "glue:GetTable", resource = "arn:aws:glue:{region}:{account}:database/{DatabaseName}" },
+  { action = "glue:GetTable", resource = "arn:aws:glue:{region}:{account}:table/{DatabaseName}/{Name}" },
+]
+
+[ops.DeleteTable]
+custom = true
+level = "L1"
+resource = "template:arn:aws:glue:{region}:{account}:table/{DatabaseName}/{Name}"
+permissions = [
+  { action = "glue:DeleteTable", resource = "arn:aws:glue:{region}:{account}:catalog" },
+  { action = "glue:DeleteTable", resource = "arn:aws:glue:{region}:{account}:database/{DatabaseName}" },
+  { action = "glue:DeleteTable", resource = "arn:aws:glue:{region}:{account}:table/{DatabaseName}/{Name}" },
+]
+
+[ops.GetTables]
+custom = true
+level = "L1"
+resource = "template:arn:aws:glue:{region}:{account}:database/{DatabaseName}"
+permissions = [
+  { action = "glue:GetTables", resource = "arn:aws:glue:{region}:{account}:catalog" },
+  { action = "glue:GetTables", resource = "arn:aws:glue:{region}:{account}:database/{DatabaseName}" },
+]
+
+[ops.BatchDeleteTable]
+custom = true
+level = "L1"
+resource = "template:arn:aws:glue:{region}:{account}:database/{DatabaseName}"
+permissions = [
+  { action = "glue:BatchDeleteTable", resource = "arn:aws:glue:{region}:{account}:catalog" },
+  { action = "glue:BatchDeleteTable", resource = "arn:aws:glue:{region}:{account}:database/{DatabaseName}" },
+  { action = "glue:BatchDeleteTable", resource = "arn:aws:glue:{region}:{account}:table/{DatabaseName}/{TablesToDelete[]}" },
+]
+
+[ops.GetTableVersions]
+custom = true
+level = "L1"
+resource = "template:arn:aws:glue:{region}:{account}:table/{DatabaseName}/{TableName}"
+permissions = [
+  { action = "glue:GetTableVersions", resource = "arn:aws:glue:{region}:{account}:catalog" },
+  { action = "glue:GetTableVersions", resource = "arn:aws:glue:{region}:{account}:database/{DatabaseName}" },
+  { action = "glue:GetTableVersions", resource = "arn:aws:glue:{region}:{account}:table/{DatabaseName}/{TableName}" },
+]
+
+[ops.GetTableVersion]
+custom = true
+level = "L1"
+resource = "template:arn:aws:glue:{region}:{account}:table/{DatabaseName}/{TableName}"
+permissions = [
+  { action = "glue:GetTableVersion", resource = "arn:aws:glue:{region}:{account}:catalog" },
+  { action = "glue:GetTableVersion", resource = "arn:aws:glue:{region}:{account}:database/{DatabaseName}" },
+  { action = "glue:GetTableVersion", resource = "arn:aws:glue:{region}:{account}:table/{DatabaseName}/{TableName}" },
+]
+
+[ops.CreatePartition]
+custom = true
+level = "L1"
+resource = "template:arn:aws:glue:{region}:{account}:table/{DatabaseName}/{TableName}"
+permissions = [
+  { action = "glue:CreatePartition", resource = "arn:aws:glue:{region}:{account}:catalog" },
+  { action = "glue:CreatePartition", resource = "arn:aws:glue:{region}:{account}:database/{DatabaseName}" },
+  { action = "glue:CreatePartition", resource = "arn:aws:glue:{region}:{account}:table/{DatabaseName}/{TableName}" },
+]
+
+[ops.BatchCreatePartition]
+custom = true
+level = "L1"
+resource = "template:arn:aws:glue:{region}:{account}:table/{DatabaseName}/{TableName}"
+permissions = [
+  { action = "glue:BatchCreatePartition", resource = "arn:aws:glue:{region}:{account}:catalog" },
+  { action = "glue:BatchCreatePartition", resource = "arn:aws:glue:{region}:{account}:database/{DatabaseName}" },
+  { action = "glue:BatchCreatePartition", resource = "arn:aws:glue:{region}:{account}:table/{DatabaseName}/{TableName}" },
+]
+
+[ops.GetPartition]
+custom = true
+level = "L1"
+resource = "template:arn:aws:glue:{region}:{account}:table/{DatabaseName}/{TableName}"
+permissions = [
+  { action = "glue:GetPartition", resource = "arn:aws:glue:{region}:{account}:catalog" },
+  { action = "glue:GetPartition", resource = "arn:aws:glue:{region}:{account}:database/{DatabaseName}" },
+  { action = "glue:GetPartition", resource = "arn:aws:glue:{region}:{account}:table/{DatabaseName}/{TableName}" },
+]
+
+[ops.GetPartitions]
+custom = true
+level = "L1"
+resource = "template:arn:aws:glue:{region}:{account}:table/{DatabaseName}/{TableName}"
+permissions = [
+  { action = "glue:GetPartitions", resource = "arn:aws:glue:{region}:{account}:catalog" },
+  { action = "glue:GetPartitions", resource = "arn:aws:glue:{region}:{account}:database/{DatabaseName}" },
+  { action = "glue:GetPartitions", resource = "arn:aws:glue:{region}:{account}:table/{DatabaseName}/{TableName}" },
+]
+
+[ops.BatchGetPartition]
+custom = true
+level = "L1"
+resource = "template:arn:aws:glue:{region}:{account}:table/{DatabaseName}/{TableName}"
+permissions = [
+  { action = "glue:BatchGetPartition", resource = "arn:aws:glue:{region}:{account}:catalog" },
+  { action = "glue:BatchGetPartition", resource = "arn:aws:glue:{region}:{account}:database/{DatabaseName}" },
+  { action = "glue:BatchGetPartition", resource = "arn:aws:glue:{region}:{account}:table/{DatabaseName}/{TableName}" },
+]
+
+[ops.UpdatePartition]
+custom = true
+level = "L1"
+resource = "template:arn:aws:glue:{region}:{account}:table/{DatabaseName}/{TableName}"
+permissions = [
+  { action = "glue:UpdatePartition", resource = "arn:aws:glue:{region}:{account}:catalog" },
+  { action = "glue:UpdatePartition", resource = "arn:aws:glue:{region}:{account}:database/{DatabaseName}" },
+  { action = "glue:UpdatePartition", resource = "arn:aws:glue:{region}:{account}:table/{DatabaseName}/{TableName}" },
+]
+
+[ops.DeletePartition]
+custom = true
+level = "L1"
+resource = "template:arn:aws:glue:{region}:{account}:table/{DatabaseName}/{TableName}"
+permissions = [
+  { action = "glue:DeletePartition", resource = "arn:aws:glue:{region}:{account}:catalog" },
+  { action = "glue:DeletePartition", resource = "arn:aws:glue:{region}:{account}:database/{DatabaseName}" },
+  { action = "glue:DeletePartition", resource = "arn:aws:glue:{region}:{account}:table/{DatabaseName}/{TableName}" },
+]
+
+[ops.BatchDeletePartition]
+custom = true
+level = "L1"
+resource = "template:arn:aws:glue:{region}:{account}:table/{DatabaseName}/{TableName}"
+permissions = [
+  { action = "glue:BatchDeletePartition", resource = "arn:aws:glue:{region}:{account}:catalog" },
+  { action = "glue:BatchDeletePartition", resource = "arn:aws:glue:{region}:{account}:database/{DatabaseName}" },
+  { action = "glue:BatchDeletePartition", resource = "arn:aws:glue:{region}:{account}:table/{DatabaseName}/{TableName}" },
+]
+
+[ops.CreateCrawler]
+custom = true
+level = "L1"
+resource = "template:arn:aws:glue:{region}:{account}:crawler/{Name}"
+permissions = [
+  { action = "glue:CreateCrawler" },
+  { action = "iam:PassRole", resource = "{Role}", check = "if-sent", context = { "iam:PassedToService" = "glue.amazonaws.com" } },
+]
+
+[ops.UpdateCrawler]
+custom = true
+level = "L1"
+resource = "template:arn:aws:glue:{region}:{account}:crawler/{Name}"
+permissions = [
+  { action = "glue:UpdateCrawler" },
+  { action = "iam:PassRole", resource = "{Role}", check = "if-sent", context = { "iam:PassedToService" = "glue.amazonaws.com" } },
+]
+
+[ops.GetCrawler]
+custom = true
+level = "L1"
+resource = "template:arn:aws:glue:{region}:{account}:crawler/{Name}"
+
+[ops.DeleteCrawler]
+custom = true
+level = "L1"
+resource = "template:arn:aws:glue:{region}:{account}:crawler/{Name}"
+
+[ops.StartCrawler]
+custom = true
+level = "L0"
+resource = "template:arn:aws:glue:{region}:{account}:crawler/{Name}"
+
+[ops.StopCrawler]
+custom = true
+level = "L1"
+resource = "template:arn:aws:glue:{region}:{account}:crawler/{Name}"
+
+[ops.GetCrawlers]
+custom = true
+level = "L1"
+resource = "scope"
+
+[ops.ListCrawlers]
+custom = true
+level = "L1"
+resource = "scope"
+
+[ops.BatchGetCrawlers]
+custom = true
+level = "L1"
+resource = "scope"
+
+[ops.GetJobs]
+custom = true
+level = "L1"
+resource = "scope"
+
+[ops.ListJobs]
+custom = true
+level = "L1"
+resource = "scope"
+
+[ops.BatchGetJobs]
+custom = true
+level = "L1"
+resource = "scope"
+
+[ops.CreateJob]
+custom = true
+level = "L1"
+resource = "template:arn:aws:glue:{region}:{account}:job/{Name}"
+permissions = [
+  { action = "glue:CreateJob" },
+  { action = "iam:PassRole", resource = "{Role}", check = "if-sent", context = { "iam:PassedToService" = "glue.amazonaws.com" } },
+]
+
+[ops.UpdateJob]
+custom = true
+level = "L1"
+resource = "template:arn:aws:glue:{region}:{account}:job/{JobName}"
+permissions = [
+  { action = "glue:UpdateJob" },
+  { action = "iam:PassRole", resource = "{JobUpdate.Role}", check = "if-sent", context = { "iam:PassedToService" = "glue.amazonaws.com" } },
+]
+
+[ops.GetJob]
+custom = true
+level = "L1"
+resource = "template:arn:aws:glue:{region}:{account}:job/{JobName}"
+
+[ops.DeleteJob]
+custom = true
+level = "L1"
+resource = "template:arn:aws:glue:{region}:{account}:job/{JobName}"
+
+[ops.StartJobRun]
+custom = true
+level = "L0"
+resource = "template:arn:aws:glue:{region}:{account}:job/{JobName}"
+
+[ops.CreateConnection]
+custom = true
+level = "L1"
+resource = "template:arn:aws:glue:{region}:{account}:connection/{ConnectionInput.Name}"
+permissions = [
+  { action = "glue:CreateConnection", resource = "arn:aws:glue:{region}:{account}:catalog" },
+  { action = "glue:CreateConnection", resource = "arn:aws:glue:{region}:{account}:connection/{ConnectionInput.Name}" },
+]
+
+[ops.GetConnection]
+custom = true
+level = "L1"
+resource = "template:arn:aws:glue:{region}:{account}:connection/{Name}"
+permissions = [
+  { action = "glue:GetConnection", resource = "arn:aws:glue:{region}:{account}:catalog" },
+  { action = "glue:GetConnection", resource = "arn:aws:glue:{region}:{account}:connection/{Name}" },
+]
+
+[ops.UpdateConnection]
+custom = true
+level = "L1"
+resource = "template:arn:aws:glue:{region}:{account}:connection/{Name}"
+permissions = [
+  { action = "glue:UpdateConnection", resource = "arn:aws:glue:{region}:{account}:catalog" },
+  { action = "glue:UpdateConnection", resource = "arn:aws:glue:{region}:{account}:connection/{Name}" },
+]
+
+[ops.DeleteConnection]
+custom = true
+level = "L1"
+resource = "template:arn:aws:glue:{region}:{account}:connection/{ConnectionName}"
+permissions = [
+  { action = "glue:DeleteConnection", resource = "arn:aws:glue:{region}:{account}:catalog" },
+  { action = "glue:DeleteConnection", resource = "arn:aws:glue:{region}:{account}:connection/{ConnectionName}" },
+]
+
+[ops.GetConnections]
+custom = true
+level = "L1"
+resource = "template:arn:aws:glue:{region}:{account}:catalog"
+
+[ops.TagResource]
+custom = true
+level = "L1"
+resource = "body:ResourceArn"
+
+[ops.UntagResource]
+custom = true
+level = "L1"
+resource = "body:ResourceArn"
+
+[ops.GetTags]
+custom = true
+level = "L1"
+resource = "body:ResourceArn"
+
+[ops.GetPartitionIndexes]
+custom = true
+level = "L1"
+resource = "template:arn:aws:glue:{region}:{account}:table/{DatabaseName}/{TableName}"

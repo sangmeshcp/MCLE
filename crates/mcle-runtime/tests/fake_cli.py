@@ -152,9 +152,11 @@ def cli(args):
     elif command == "ps":
         print(read("ps"), end="")
     elif command == "rm":
+        time.sleep(float(read("slow-rm", "0")))
         for cid in args[3:]:
             if alive(cid):
                 os.killpg(int(read(cid + ".pid")), signal.SIGKILL)
+        record({"removed": args[3:]})
 
 
 def fetch(url, method="GET", body=None):

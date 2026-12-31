@@ -51,8 +51,30 @@ tainted, spread over zones and removed, but not the last one, and each worker is
 zone's subnet must be in the pool's VPC. Workers are records: no VPC server is created for them,
 and with `--kubernetes` the pools add no nodes.
 
+### Red Hat OpenShift on IBM Cloud
+
+A cluster with a `4.x_openshift` version is an OpenShift cluster. It needs at least two workers
+and a Cloud Object Storage instance in `cosInstanceCRN`, as on IBM Cloud. **No OpenShift
+runs:** the cluster is a record with and without `--kubernetes` (k3s is not used, so that
+nothing passes for OpenShift), and asking for its kubeconfig returns 501.
+
 `aws eks get-token` run by `kubectl` must reach MCLE too: keep `AWS_ENDPOINT_URL` (or
 `mcle env`) set in that shell.
+
+## Node pool names and labels
+
+The cluster's one node carries the labels of all its node groups or pools, set and removed as
+they change. The labels that name a pool hold the oldest or first one only:
+
+| Cloud | Labels on the node |
+|---|---|
+| EKS | each node group's `labels`, `eks.amazonaws.com/nodegroup` |
+| AKS | each agent pool's `nodeLabels`, `agentpool`, `kubernetes.azure.com/agentpool` |
+| GKE | each node pool's `config.labels`, `cloud.google.com/gke-nodepool` |
+| OKE | each node pool's `initialNodeLabels` (no label names the pool) |
+| IBM | each worker pool's `labels`, `ibm-cloud.kubernetes.io/worker-pool-name` |
+
+A key or value that is not valid Kubernetes syntax is left off the node. Taints are not applied.
 
 ## Who may do what
 

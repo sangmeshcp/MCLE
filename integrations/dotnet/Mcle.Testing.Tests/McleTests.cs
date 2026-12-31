@@ -152,7 +152,7 @@ public class McleTests : IClassFixture<OwnedFixture>
         Assert.Empty((await sqs.ListQueuesAsync(new ListQueuesRequest())).QueueUrls ?? new());
         var error = await Assert.ThrowsAsync<McleAssertionException>(
             () => mcle.AssertNoGapsAsync(Level.L1));
-        Assert.Contains("aws/athena/", error.Message);
+        Assert.Contains("aws/translate/", error.Message);
         Assert.Contains("not implemented, 1 call(s)", error.Message);
         await Assert.ThrowsAsync<ArgumentOutOfRangeException>(() => mcle.GapsAsync((Level)3));
     }

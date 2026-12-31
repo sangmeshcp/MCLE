@@ -58,6 +58,9 @@ impl ApiKeys {
     }
 }
 
+// One change at a time: a handler reads records, changes them and writes them back.
+static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 #[async_trait]
 impl ServiceFacade for ApiKeys {
     fn manifest(&self) -> &'static ServiceManifest {
@@ -75,6 +78,9 @@ impl ServiceFacade for ApiKeys {
         op: OpId,
         mut input: OpInput,
     ) -> Result<OpOutput, CloudError> {
+        let _turn = TURN
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
@@ -91,21 +97,21 @@ impl ServiceFacade for ApiKeys {
                 input.body["keyString"] = json!(format!("AIzaSy{}", self.host.ids.hex(17)));
                 input.body["uid"] = json!(self.host.ids.uuid().to_string());
                 input.body["updateTime"] = json!(mcle_cloud_gcp::ts(self.host.clock.now()));
-                self.generic.serve(ctx, meta, input).await
+                self.generic.serve_now(ctx, meta, input)
             }
             "projects.locations.keys.patch" => {
                 check_restrictions(&input.body)?;
                 if let Some(o) = input.body.as_object_mut() {
                     o.remove("keyString");
                 }
-                let mut out = self.generic.serve(ctx, meta, input).await?;
+                let mut out = self.generic.serve_now(ctx, meta, input)?;
                 if let mcle_sdk::Body::Json(v) = &mut out.body {
                     hide(&mut v["response"]);
                 }
                 Ok(out)
             }
             "projects.locations.keys.get" | "projects.locations.keys.list" => {
-                let mut out = self.generic.serve(ctx, meta, input).await?;
+                let mut out = self.generic.serve_now(ctx, meta, input)?;
                 if let mcle_sdk::Body::Json(v) = &mut out.body {
                     hide(v);
                     v["keys"]
@@ -143,7 +149,7 @@ impl ServiceFacade for ApiKeys {
                 let parent = rec.id.split("/keys/").next().unwrap_or_default();
                 Ok(OpOutput::json(json!({"name": rec.id, "parent": parent})))
             }
-            _ => self.generic.serve(ctx, meta, input).await,
+            _ => self.generic.serve_now(ctx, meta, input),
         }
     }
 }

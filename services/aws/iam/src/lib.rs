@@ -168,7 +168,6 @@ impl Iam {
     }
 
     fn custom(&self, ctx: &RequestContext, op: &str, input: &OpInput) -> Result<Value, CloudError> {
-        let _records = self.records.lock().unwrap_or_else(|e| e.into_inner());
         let (kind, name_field) = principal_kind(op);
         Ok(match op {
             "AttachRolePolicy" | "AttachGroupPolicy" | "AttachUserPolicy" | "DetachRolePolicy"
@@ -540,10 +539,11 @@ impl ServiceFacade for Iam {
         let managed = input
             .body_str("PolicyArn")
             .is_some_and(|a| a.contains(":iam::aws:policy/"));
+        // The generic and the custom operations change the same records.
+        let _records = self.records.lock().unwrap_or_else(|e| e.into_inner());
         if meta.crud.is_some() && !(meta.name == "GetPolicy" && managed) {
             let mut input = input;
             if meta.name == "DeleteUser" {
-                let _records = self.records.lock().unwrap_or_else(|e| e.into_inner());
                 self.user_deletable(ctx, required(&input, "UserName")?)?;
             }
             if meta.name == "CreateOpenIDConnectProvider" {
@@ -560,7 +560,7 @@ impl ServiceFacade for Iam {
                     input.body["PermissionsBoundary"] = self.boundary(ctx, &arn)?;
                 }
             }
-            return self.generic.serve(ctx, meta, input).await;
+            return self.generic.serve_now(ctx, meta, input);
         }
         let value = match meta.name {
             "GetPolicy" => self.get_managed_policy(ctx, required(&input, "PolicyArn")?)?,

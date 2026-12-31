@@ -224,6 +224,11 @@ impl BigQuery {
         op: &str,
         input: &OpInput,
     ) -> Result<OpOutput, CloudError> {
+        // One change at a time: a handler reads records, changes them and writes them back.
+        static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
+        let _turn = TURN
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
         let sb = &ctx.sandbox;
         let project = input.param("projectsId").unwrap_or_default();
         let ds = input.param("datasetsId").unwrap_or_default();

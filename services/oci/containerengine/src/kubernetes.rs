@@ -4,8 +4,10 @@
 use crate::{ContainerEngine, CLUSTER, KINDS};
 use base64::Engine as _;
 use mcle_cloud_oci::ocid::Ocids;
-use mcle_engine_compute::cluster::{ClusterOwner, ClusterPhase, Gateway};
+use mcle_engine_compute::cluster::{ClusterOwner, ClusterPhase, Gateway, NodeLabels};
 use mcle_engine_compute::{Compute, ComputeEngine};
+use mcle_engine_crud::CrudEngine;
+use mcle_identity::verify;
 use mcle_sdk::{Body, CloudError, Host, OpInput, OpOutput, RequestContext, SandboxId};
 use serde_json::{json, Value};
 use std::sync::Arc;
@@ -51,6 +53,7 @@ impl ClusterOwner for Owner {
         }
         let region = self.id.split('.').nth(3)?;
         let headers = [
+            (verify::REPLAY_HEADER, verify::replay_marker()),
             ("authorization", authorization),
             ("date", date),
             ("x-mcle-sandbox", self.sandbox.0.as_str()),
@@ -78,7 +81,30 @@ fn start(host: &Host, sandbox: &SandboxId, id: &str) {
         sandbox: sandbox.clone(),
         id: id.into(),
     });
-    Compute::of(host).create_cluster(sandbox, &key(id), json!({"id": id}), owner);
+    let compute = Compute::of(host);
+    compute.create_cluster(sandbox, &key(id), json!({"id": id}), owner);
+    let labels = node_labels(host.clone(), sandbox.clone(), id.into());
+    compute.label_nodes(sandbox, &key(id), labels);
+}
+
+/// MCLE's one node stands for every node pool: it takes their initial labels.
+fn node_labels(host: Host, sb: SandboxId, cluster: String) -> Arc<NodeLabels> {
+    Arc::new(move || {
+        let mut pools = CrudEngine::new(&host).list(&sb, "oci.nodepool", "");
+        pools.retain(|p| {
+            p.body["clusterId"] == cluster.as_str() && p.body["lifecycleState"] != "DELETED"
+        });
+        pools.sort_by_key(|p| p.created);
+        let initial = pools
+            .iter()
+            .flat_map(|p| p.body["initialNodeLabels"].as_array().into_iter().flatten());
+        initial
+            .filter_map(|l| {
+                let value = l["value"].as_str().unwrap_or_default();
+                Some((l["key"].as_str()?.to_string(), value.to_string()))
+            })
+            .collect()
+    })
 }
 
 impl ContainerEngine {

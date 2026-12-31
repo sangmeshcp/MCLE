@@ -1,0 +1,64 @@
+[service]
+cloud = "oci"
+name = "dataflow"
+display = "Data Flow"
+tier = "T2"
+engines = ["crud"]
+owners = ["@mcle/oci"]
+facade = "custom"
+protocol = "ociRest"
+known_gaps = [
+  "Spark applications are not run: a run stays ACCEPTED until it is canceled, so a caller that waits for it to finish waits until it times out",
+  "Pools, private endpoints, SQL endpoints, run logs and statements are not implemented",
+]
+
+[service.api]
+source = "MCLE-authored excerpt (OCI Data Flow API 20200129)"
+format = "openapi"
+spec = "specs/oci/api/dataflow.json"
+version = "20200129"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[ops.CreateApplication]
+custom = true
+
+[ops.ListApplications]
+custom = true
+
+[ops.GetApplication]
+custom = true
+
+[ops.UpdateApplication]
+custom = true
+
+[ops.DeleteApplication]
+custom = true
+
+[ops.ChangeApplicationCompartment]
+custom = true
+
+[ops.CreateRun]
+custom = true
+resource = "scope"
+permissions = [
+  { action = "DATAFLOW_RUN_CREATE" },
+  { action = "DATAFLOW_APPLICATION_READ", resource = "{applicationId}", check = "if-sent" },
+]
+
+[ops.ListRuns]
+custom = true
+
+[ops.GetRun]
+custom = true
+
+[ops.UpdateRun]
+custom = true
+
+[ops.DeleteRun]
+custom = true
+
+[ops.ChangeRunCompartment]
+custom = true

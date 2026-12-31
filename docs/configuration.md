@@ -16,9 +16,11 @@ described with each service under [Services](services/index.md).
 | `--public-host` | `MCLE_PUBLIC_HOST` | `localhost` | Hostname used in URLs MCLE generates, such as a Compose or CI service alias. |
 | `--clouds` | `MCLE_CLOUDS` | all compiled in | Comma-separated clouds to enable: `aws,azure,gcp,oci,ibm`. |
 | `--iam` | `MCLE_IAM` | `audit` | Access control mode: `off`, `audit` or `enforce` (see [IAM](#iam)). |
+| | `MCLE_VERIFY_SIGNATURES` | off | `1` refuses wrong signatures made with keys MCLE knows (see [Identity](identity.md#signature-verification)). |
 | `--seed` | `MCLE_SEED` | `0` | Seed for generated IDs. The same seed and the same calls give the same IDs. |
 | `--clock` | `MCLE_CLOCK` | `real` | `real`, or `fixed:<RFC 3339 time>` to freeze time. |
 | `--lro-delay-ms` | `MCLE_LRO_DELAY_MS` | `0` | How long long-running operations stay in progress, to exercise client polling. |
+| `--functions` | `MCLE_FUNCTIONS` | `auto` | How functions run: `auto`, `container`, `process` or `mock`. |
 | `--state-import` | `MCLE_STATE_IMPORT` | — | Load a state snapshot at startup (see [State snapshots](testing.md#state-snapshots)). |
 | `--state-dir` | `MCLE_STATE_DIR` | — | Keep state in this directory across restarts (see [Persistence](#persistence)). |
 | `--state-interval-ms` | `MCLE_STATE_INTERVAL_MS` | `5000` | Pause between saves to `--state-dir`. Minimum `10`. |
@@ -333,7 +335,12 @@ receives them. Credentials in a message or request body are not detected. `name`
 ```sh
 mcle inspect messages --service sqs --resource jobs
 mcle inspect invocations --json
+mcle logs fn my-function            # what it wrote, per call; --follow keeps watching
 ```
+
+`mcle logs fn` takes a function's name, ARN or ID, and `--cloud` when two clouds have the same
+name. It reads the calls the running instance keeps: the newest 200 across all functions, at most
+64 KiB of log each, listed when each call ends.
 
 The management API is stable in shape but may gain fields before 1.0. Breaking changes are
 listed in the [changelog](../CHANGELOG.md).
@@ -342,7 +349,9 @@ listed in the [changelog](../CHANGELOG.md).
 
 Several Google Cloud services serve the same request paths, for example
 `GET /v1/projects/{p}/locations/{l}/operations/{name}`. All Google clients reach MCLE at one
-endpoint, so MCLE cannot tell which service a request is for. To pin a client to one service,
+endpoint, so MCLE cannot tell which service a request is for. Clusters and operations go to Google
+Kubernetes Engine; AlloyDB, Managed Service for Apache Kafka and Certificate Manager need the prefix
+below (or their own hostname, through `mcle run --proxy`). To pin a client to one service,
 add `/_gcp/<service>` to its endpoint, where `<service>` is the API hostname label such as
 `container` or `servicenetworking`.
 

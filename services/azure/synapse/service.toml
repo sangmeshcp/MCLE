@@ -1,0 +1,145 @@
+[service]
+cloud = "azure"
+name = "synapse"
+display = "Azure Synapse Analytics"
+tier = "T2"
+engines = ["crud"]
+owners = ["@mcle/azure"]
+facade = "custom"
+protocol = "arm"
+case_insensitive_paths = true
+known_gaps = [
+  "No SQL or Spark pool runs, and the workspace development endpoint (pipelines, notebooks, linked services) is not served",
+  "Administrators, auditing and encryption settings are not implemented; the managed identity SQL control setting is only recorded",
+  "The Data Lake account and file system a workspace names are not checked",
+]
+
+[service.api]
+source = "Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.Synapse 2021-06-01)"
+format = "openapi"
+spec = "specs/azure/api/synapse.json"
+extra_specs = ["specs/azure/api/synapse-sqlpool.json", "specs/azure/api/synapse-bigdatapool.json", "specs/azure/api/synapse-firewallrule.json"]
+version = "2021-06-01"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[crud.resources.synapse_workspace]
+type = "Microsoft.Synapse/workspaces"
+
+[crud.resources.sql_pool]
+type = "Microsoft.Synapse/workspaces/sqlPools"
+defaults = '{"properties": {"status": "Online"}}'
+
+[crud.resources.big_data_pool]
+type = "Microsoft.Synapse/workspaces/bigDataPools"
+
+[crud.resources.synapse_firewall_rule]
+type = "Microsoft.Synapse/workspaces/firewallRules"
+no_location = 'true'
+no_tags = 'true'
+
+[ops.Workspaces_CreateOrUpdate]
+crud = "synapse_workspace:upsert"
+level = "L1"
+
+[ops.Workspaces_Get]
+crud = "synapse_workspace:read"
+level = "L1"
+
+[ops.Workspaces_Update]
+crud = "synapse_workspace:update"
+level = "L1"
+
+[ops.Workspaces_Delete]
+crud = "synapse_workspace:delete"
+level = "L1"
+
+[ops.Workspaces_List]
+crud = "synapse_workspace:list"
+level = "L1"
+
+[ops.Workspaces_ListByResourceGroup]
+crud = "synapse_workspace:list"
+level = "L1"
+
+[ops.SqlPools_Get]
+crud = "sql_pool:read"
+level = "L1"
+
+[ops.SqlPools_Update]
+crud = "sql_pool:update"
+level = "L1"
+
+[ops.SqlPools_Delete]
+crud = "sql_pool:delete"
+level = "L1"
+
+[ops.SqlPools_Create]
+crud = "sql_pool:upsert"
+level = "L1"
+
+[ops.SqlPools_ListByWorkspace]
+crud = "sql_pool:list"
+level = "L1"
+
+[ops.BigDataPools_CreateOrUpdate]
+crud = "big_data_pool:upsert"
+level = "L1"
+
+[ops.BigDataPools_Get]
+crud = "big_data_pool:read"
+level = "L1"
+
+[ops.BigDataPools_Update]
+crud = "big_data_pool:update"
+level = "L1"
+
+[ops.BigDataPools_Delete]
+crud = "big_data_pool:delete"
+level = "L1"
+
+[ops.BigDataPools_ListByWorkspace]
+crud = "big_data_pool:list"
+level = "L1"
+
+[ops.IpFirewallRules_CreateOrUpdate]
+crud = "synapse_firewall_rule:upsert"
+level = "L1"
+
+[ops.IpFirewallRules_Get]
+crud = "synapse_firewall_rule:read"
+level = "L1"
+
+[ops.IpFirewallRules_Delete]
+crud = "synapse_firewall_rule:delete"
+level = "L1"
+
+[ops.IpFirewallRules_ListByWorkspace]
+crud = "synapse_firewall_rule:list"
+level = "L1"
+
+[ops.SqlPools_Pause]
+custom = true
+level = "L1"
+
+[ops.SqlPools_Resume]
+custom = true
+level = "L1"
+
+[ops.WorkspaceManagedIdentitySqlControlSettings_Get]
+custom = true
+level = "L1"
+
+[ops.WorkspaceManagedIdentitySqlControlSettings_CreateOrUpdate]
+custom = true
+level = "L1"
+
+[ops.SqlPoolTransparentDataEncryptions_Get]
+custom = true
+level = "L1"
+
+[ops.SqlPoolGeoBackupPolicies_Get]
+custom = true
+level = "L1"

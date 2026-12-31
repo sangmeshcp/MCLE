@@ -1,0 +1,58 @@
+[service]
+cloud = "oci"
+name = "redis"
+display = "Cache"
+tier = "T0"
+engines = ["crud", "dbserver"]
+owners = ["@mcle/oci"]
+facade = "custom"
+protocol = "ociRest"
+known_gaps = [
+  "Without a data plane (`--sidecars` or `MCLE_EXTERNAL_REDIS_URL`) a cluster has no server and its endpoints are placeholders",
+  "With one, a cluster is a single Valkey node without TLS or AUTH, on the standard port: node count, memory and shards are recorded and not applied, and a sharded cluster serves every hash slot from that node",
+  "An external Redis server is shared by every cluster that uses it",
+  "Backups, config sets, OCI Cache users, imports and cross-region replication are not implemented; requests that name them are refused",
+]
+
+[service.api]
+source = "MCLE-authored excerpt (OCI Cache API 20220315)"
+format = "openapi"
+spec = "specs/oci/api/redis.json"
+version = "20220315"
+
+[defaults]
+level = "L2"
+plane = "control"
+
+[ops.CreateRedisCluster]
+custom = true
+
+[ops.ListRedisClusters]
+custom = true
+
+[ops.GetRedisCluster]
+custom = true
+
+[ops.UpdateRedisCluster]
+custom = true
+
+[ops.DeleteRedisCluster]
+custom = true
+
+[ops.ChangeRedisClusterCompartment]
+custom = true
+
+[ops.ListRedisClusterNodes]
+custom = true
+
+[ops.ListWorkRequests]
+custom = true
+
+[ops.GetWorkRequest]
+custom = true
+
+[ops.ListWorkRequestErrors]
+custom = true
+
+[ops.ListWorkRequestLogs]
+custom = true

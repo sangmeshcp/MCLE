@@ -194,6 +194,8 @@ impl QueueEngine {
 
     /// Removes the queue and its messages.
     pub fn remove(&self, sb: &SandboxId, key: &str) -> bool {
+        // A send in progress would write the queue back.
+        let _g = WRITE.lock();
         self.queues.delete(sb, key).is_some()
     }
 

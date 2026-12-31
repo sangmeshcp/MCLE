@@ -347,6 +347,8 @@ pub(crate) fn md5(data: &[u8]) -> [u8; 16] {
     out
 }
 
+static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 #[async_trait::async_trait]
 impl ServiceFacade for Blob {
     fn manifest(&self) -> &'static ServiceManifest {
@@ -371,6 +373,11 @@ impl ServiceFacade for Blob {
         if matches!(meta.name, "Service_SubmitBatch" | "Container_SubmitBatch") {
             return self.batch(ctx, &input).await;
         }
+        // Writes read records and write them back, so they take turns; reads do not.
+        let _turn = (!matches!(input.method.as_str(), "GET" | "HEAD")).then(|| {
+            TURN.lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner)
+        });
         self.handle(ctx, meta.name, &input)
     }
 }

@@ -378,6 +378,11 @@ impl ServiceFacade for Facade {
         if meta.name.starts_with("invoke.") {
             return Err(CloudError::not_implemented("gcp", &input.path));
         }
+        // One change at a time: a handler reads records, changes them and writes them back.
+        static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
+        let _turn = TURN
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
         let parent = || {
             format!(
                 "projects/{}/locations/{}",
@@ -479,7 +484,7 @@ impl ServiceFacade for Facade {
                 return out;
             }
         }
-        cf.generic.serve(ctx, meta, input).await
+        cf.generic.serve_now(ctx, meta, input)
     }
 }
 

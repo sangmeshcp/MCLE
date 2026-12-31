@@ -1,0 +1,153 @@
+[service]
+cloud = "aws"
+name = "xray"
+display = "X-Ray"
+tier = "T0"
+engines = ["telemetry"]
+owners = ["@mcle/aws"]
+facade = "custom"
+signing_name = "xray"
+known_gaps = [
+  "Lambda, API Gateway and the other services do not record segments of their own: only what an application or the X-Ray daemon sends is stored",
+  "The X-Ray daemon's UDP protocol is not served; point its --endpoint at MCLE",
+  "Filter expressions cover ok, error, fault, throttle, partial, responsetime, duration, http.*, user, annotations, service() and edge(); group, rootcause, id() and the rest are rejected, as are expressions over 4096 bytes",
+  "Sampling and SamplingStrategy are accepted and every matching trace is returned; traces are never expired",
+  "GetSamplingTargets gives each client the whole reservoir and does not record statistics",
+  "Insights, resource policies, indexing rules, trace retrieval, the trace segment destination, sampling boost and time series statistics are not implemented",
+  "PutEncryptionConfig is recorded; traces are not encrypted",
+]
+
+[service.api]
+source = "aws/api-models-aws@81e275e7532ce51dbbd1af7b0c15491dc4d39b16"
+format = "smithy"
+spec = "specs/aws/api/xray.json"
+version = "2016-04-12"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.PutTraceSegments]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.PutTelemetryRecords]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GetTraceSummaries]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.BatchGetTraces]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GetServiceGraph]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GetTraceGraph]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GetSamplingRules]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GetSamplingTargets]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GetGroups]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GetEncryptionConfig]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.PutEncryptionConfig]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.CreateSamplingRule]
+custom = true
+level = "L2"
+resource = "template:arn:aws:xray:{region}:{account}:sampling-rule/{SamplingRule.RuleName}"
+
+[ops.UpdateSamplingRule]
+custom = true
+level = "L2"
+resource = "template:arn:aws:xray:{region}:{account}:sampling-rule/{SamplingRuleUpdate.RuleName}"
+permissions = [
+  { action = "xray:UpdateSamplingRule", resource = "arn:aws:xray:{region}:{account}:sampling-rule/{SamplingRuleUpdate.RuleName}", check = "if-sent" },
+  { action = "xray:UpdateSamplingRule", resource = "{SamplingRuleUpdate.RuleARN}", check = "if-sent" },
+]
+
+[ops.DeleteSamplingRule]
+custom = true
+level = "L2"
+resource = "template:arn:aws:xray:{region}:{account}:sampling-rule/{RuleName}"
+permissions = [
+  { action = "xray:DeleteSamplingRule", resource = "arn:aws:xray:{region}:{account}:sampling-rule/{RuleName}", check = "if-sent" },
+  { action = "xray:DeleteSamplingRule", resource = "{RuleARN}", check = "if-sent" },
+]
+
+[ops.CreateGroup]
+custom = true
+level = "L2"
+resource = "template:arn:aws:xray:{region}:{account}:group/{GroupName}/*"
+
+[ops.GetGroup]
+custom = true
+level = "L2"
+resource = "template:arn:aws:xray:{region}:{account}:group/{GroupName}/*"
+permissions = [
+  { action = "xray:GetGroup", resource = "arn:aws:xray:{region}:{account}:group/{GroupName}/*", check = "if-sent" },
+  { action = "xray:GetGroup", resource = "{GroupARN}", check = "if-sent" },
+]
+
+[ops.UpdateGroup]
+custom = true
+level = "L2"
+resource = "template:arn:aws:xray:{region}:{account}:group/{GroupName}/*"
+permissions = [
+  { action = "xray:UpdateGroup", resource = "arn:aws:xray:{region}:{account}:group/{GroupName}/*", check = "if-sent" },
+  { action = "xray:UpdateGroup", resource = "{GroupARN}", check = "if-sent" },
+]
+
+[ops.DeleteGroup]
+custom = true
+level = "L2"
+resource = "template:arn:aws:xray:{region}:{account}:group/{GroupName}/*"
+permissions = [
+  { action = "xray:DeleteGroup", resource = "arn:aws:xray:{region}:{account}:group/{GroupName}/*", check = "if-sent" },
+  { action = "xray:DeleteGroup", resource = "{GroupARN}", check = "if-sent" },
+]
+
+[ops.TagResource]
+custom = true
+level = "L2"
+resource = "body:ResourceARN"
+
+[ops.UntagResource]
+custom = true
+level = "L2"
+resource = "body:ResourceARN"
+
+[ops.ListTagsForResource]
+custom = true
+level = "L2"
+resource = "body:ResourceARN"

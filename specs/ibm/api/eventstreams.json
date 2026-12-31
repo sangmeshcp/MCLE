@@ -1,0 +1,96 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "IBM Event Streams admin REST and REST producer APIs (excerpt)",
+  "version": "1"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: IBM publishes no redistributable OpenAPI. Operation ids, paths and fields follow IBM's eventstreams-go-sdk (adminrestv1) and the Event Streams 'Using the REST producer API' documentation. IAM action names are IBM's messagehub.topic actions.",
+ "paths": {
+  "/admin/topics": {
+   "post": {
+    "operationId": "create_topic",
+    "x-mcle-iam-action": "messagehub.topic.manage"
+   },
+   "get": {
+    "operationId": "list_topics",
+    "x-mcle-iam-action": "messagehub.topic.read"
+   }
+  },
+  "/admin/topics/{topic_name}": {
+   "get": {
+    "operationId": "get_topic",
+    "x-mcle-iam-action": "messagehub.topic.read",
+    "parameters": [
+     {
+      "name": "topic_name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "patch": {
+    "operationId": "update_topic",
+    "x-mcle-iam-action": "messagehub.topic.manage",
+    "parameters": [
+     {
+      "name": "topic_name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "delete": {
+    "operationId": "delete_topic",
+    "x-mcle-iam-action": "messagehub.topic.manage",
+    "parameters": [
+     {
+      "name": "topic_name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/admin/topics/{topic_name}/records": {
+   "delete": {
+    "operationId": "delete_topic_records",
+    "x-mcle-iam-action": "messagehub.topic.manage",
+    "parameters": [
+     {
+      "name": "topic_name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/v2/topics/{topic_name}/records": {
+   "post": {
+    "operationId": "produce_record",
+    "x-mcle-iam-action": "messagehub.topic.write",
+    "parameters": [
+     {
+      "name": "topic_name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  }
+ }
+}

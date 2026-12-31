@@ -132,7 +132,7 @@ describe('mcle-testing', () => {
     await mcle.reset()
     assert.deepEqual(await queues(client), [])
     await assert.rejects(mcle.assertNoGaps('L1'),
-      { name: 'AssertionError', message: /aws\/athena\/.*not implemented, 1 call\(s\)/ })
+      { name: 'AssertionError', message: /aws\/translate\/.*not implemented, 1 call\(s\)/ })
     await assert.rejects(mcle.gaps('L3'), RangeError)
   }))
 

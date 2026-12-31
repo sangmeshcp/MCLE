@@ -91,6 +91,83 @@ pub enum InspectCmd {
     },
 }
 
+#[derive(Args, Clone)]
+pub struct FnLogs {
+    /// Function name, or its ARN or ID.
+    function: String,
+    #[command(flatten)]
+    common: Common,
+    /// Only calls of this cloud's function.
+    #[arg(long)]
+    cloud: Option<String>,
+    /// Keep printing new calls until the instance stops.
+    #[arg(short, long)]
+    follow: bool,
+}
+
+/// The newest calls `/_mcle/invocations` keeps.
+const HISTORY: usize = 200;
+
+async fn fn_logs_inner(args: FnLogs) -> Result<()> {
+    let filter = Filter {
+        cloud: args.cloud,
+        service: None,
+        resource: Some(args.function.clone()),
+    };
+    let path = filter.path("invocations", HISTORY);
+    let mut seen = std::collections::HashSet::new();
+    let mut first = true;
+    loop {
+        let body = match fetch(&args.common, &path).await {
+            Ok(body) => body,
+            Err(_) if !first => return Ok(()),
+            Err(e) => return Err(e),
+        };
+        let rows: Vec<Value> = serde_json::from_str(&body).context("reading the response")?;
+        if rows.is_empty() && first {
+            eprintln!("mcle: no calls of `{}` are recorded", args.function);
+        }
+        for r in rows {
+            if !seen.insert(text(&r, "request_id").to_string()) {
+                continue;
+            }
+            if args.common.json {
+                println!("{r}");
+                continue;
+            }
+            println!(
+                "== {}  {}/{} {}  {}  {}  {}ms",
+                text(&r, "time"),
+                text(&r, "cloud"),
+                text(&r, "service"),
+                text(&r, "name"),
+                text(&r, "request_id"),
+                r["error"].as_str().unwrap_or("ok"),
+                r["duration_ms"],
+            );
+            let logs = r["logs"].as_str().unwrap_or_default();
+            if !logs.is_empty() {
+                println!("{}", logs.trim_end());
+            }
+        }
+        first = false;
+        if !args.follow {
+            return Ok(());
+        }
+        tokio::time::sleep(std::time::Duration::from_millis(500)).await;
+    }
+}
+
+pub async fn fn_logs(args: FnLogs) -> ExitCode {
+    match fn_logs_inner(args).await {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(e) => {
+            eprintln!("mcle: {e:#}");
+            ExitCode::FAILURE
+        }
+    }
+}
+
 fn encode(v: &str) -> String {
     v.bytes()
         .map(|b| {

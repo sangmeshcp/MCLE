@@ -363,6 +363,32 @@ async fn timeouts_resets_and_reaping_remove_only_their_own() {
 }
 
 #[tokio::test]
+async fn a_stop_waits_for_removals_that_are_under_way() {
+    let fake = Fake::new();
+    let functions = fake.functions(&[]);
+    ok(&functions.invoke(&image("f", "img:1")).await);
+    fake.set("slow-rm", "0.5");
+    functions.forget_history(&mcle_sdk::CloudId::AWS, "lambda", None);
+    functions.shutdown().await;
+    assert_eq!(fake.records("removed").len(), 1);
+
+    let fake = Fake::new();
+    let functions = fake.functions(&[]);
+    ok(&functions.invoke(&image("f", "img:1")).await);
+    fake.set("slow-rm", "0.5");
+    let host = functions.containers().unwrap().host().clone();
+    let run = fake.dir.read_dir().unwrap().filter_map(|e| {
+        let name = e.ok()?.file_name().into_string().ok()?;
+        name.strip_suffix(".pid").map(String::from)
+    });
+    let ids: Vec<String> = run.collect();
+    tokio::spawn(async move { host.remove(&ids).await });
+    fake.wait_calls("rm -f -v", 1).await;
+    functions.shutdown().await;
+    assert_eq!(fake.records("removed").len(), 1);
+}
+
+#[tokio::test]
 async fn fn_images_are_called_over_their_socket() {
     let fake = Fake::new();
     let functions = fake.functions(&[]);

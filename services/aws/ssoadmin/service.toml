@@ -1,0 +1,288 @@
+[service]
+cloud = "aws"
+name = "ssoadmin"
+display = "IAM Identity Center"
+tier = "T0"
+engines = []
+owners = ["@mcle/aws"]
+facade = "custom"
+signing_name = "sso"
+known_gaps = [
+  "Nobody can sign in: there is no access portal, SSO OIDC or account credentials from an assignment, and no AWSReservedSSO_ role is created in the account",
+  "Every account has one instance, already enabled; CreateInstance and DeleteInstance are not implemented",
+  "Applications, trusted token issuers, access control attributes and additional regions are not implemented",
+  "An assignment or provisioning is applied at once and reports IN_PROGRESS only in the response that starts it",
+]
+
+[service.api]
+source = "aws/api-models-aws@81e275e7532ce51dbbd1af7b0c15491dc4d39b16"
+format = "smithy"
+spec = "specs/aws/api/ssoadmin.json"
+version = "2020-07-20"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.ListInstances]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DescribeInstance]
+custom = true
+level = "L2"
+resource = "body:InstanceArn"
+
+[ops.UpdateInstance]
+custom = true
+level = "L2"
+resource = "body:InstanceArn"
+
+[ops.CreatePermissionSet]
+custom = true
+level = "L2"
+resource = "body:InstanceArn"
+
+[ops.ListPermissionSets]
+custom = true
+level = "L2"
+resource = "body:InstanceArn"
+
+[ops.DescribeAccountAssignmentCreationStatus]
+custom = true
+level = "L2"
+resource = "body:InstanceArn"
+
+[ops.DescribeAccountAssignmentDeletionStatus]
+custom = true
+level = "L2"
+resource = "body:InstanceArn"
+
+[ops.ListAccountAssignmentCreationStatus]
+custom = true
+level = "L2"
+resource = "body:InstanceArn"
+
+[ops.ListAccountAssignmentDeletionStatus]
+custom = true
+level = "L2"
+resource = "body:InstanceArn"
+
+[ops.DescribePermissionSetProvisioningStatus]
+custom = true
+level = "L2"
+resource = "body:InstanceArn"
+
+[ops.ListPermissionSetProvisioningStatus]
+custom = true
+level = "L2"
+resource = "body:InstanceArn"
+
+[ops.ListAccountAssignmentsForPrincipal]
+custom = true
+level = "L2"
+resource = "body:InstanceArn"
+
+[ops.ListPermissionSetsProvisionedToAccount]
+custom = true
+level = "L2"
+resource = "body:InstanceArn"
+
+[ops.DescribePermissionSet]
+custom = true
+level = "L2"
+resource = "body:PermissionSetArn"
+permissions = [
+  { action = "sso:DescribePermissionSet", resource = "{InstanceArn}" },
+  { action = "sso:DescribePermissionSet", resource = "{PermissionSetArn}" },
+]
+
+[ops.UpdatePermissionSet]
+custom = true
+level = "L2"
+resource = "body:PermissionSetArn"
+permissions = [
+  { action = "sso:UpdatePermissionSet", resource = "{InstanceArn}" },
+  { action = "sso:UpdatePermissionSet", resource = "{PermissionSetArn}" },
+]
+
+[ops.DeletePermissionSet]
+custom = true
+level = "L2"
+resource = "body:PermissionSetArn"
+permissions = [
+  { action = "sso:DeletePermissionSet", resource = "{InstanceArn}" },
+  { action = "sso:DeletePermissionSet", resource = "{PermissionSetArn}" },
+]
+
+[ops.AttachManagedPolicyToPermissionSet]
+custom = true
+level = "L2"
+resource = "body:PermissionSetArn"
+permissions = [
+  { action = "sso:AttachManagedPolicyToPermissionSet", resource = "{InstanceArn}" },
+  { action = "sso:AttachManagedPolicyToPermissionSet", resource = "{PermissionSetArn}" },
+]
+
+[ops.DetachManagedPolicyFromPermissionSet]
+custom = true
+level = "L2"
+resource = "body:PermissionSetArn"
+permissions = [
+  { action = "sso:DetachManagedPolicyFromPermissionSet", resource = "{InstanceArn}" },
+  { action = "sso:DetachManagedPolicyFromPermissionSet", resource = "{PermissionSetArn}" },
+]
+
+[ops.ListManagedPoliciesInPermissionSet]
+custom = true
+level = "L2"
+resource = "body:PermissionSetArn"
+permissions = [
+  { action = "sso:ListManagedPoliciesInPermissionSet", resource = "{InstanceArn}" },
+  { action = "sso:ListManagedPoliciesInPermissionSet", resource = "{PermissionSetArn}" },
+]
+
+[ops.AttachCustomerManagedPolicyReferenceToPermissionSet]
+custom = true
+level = "L2"
+resource = "body:PermissionSetArn"
+permissions = [
+  { action = "sso:AttachCustomerManagedPolicyReferenceToPermissionSet", resource = "{InstanceArn}" },
+  { action = "sso:AttachCustomerManagedPolicyReferenceToPermissionSet", resource = "{PermissionSetArn}" },
+]
+
+[ops.DetachCustomerManagedPolicyReferenceFromPermissionSet]
+custom = true
+level = "L2"
+resource = "body:PermissionSetArn"
+permissions = [
+  { action = "sso:DetachCustomerManagedPolicyReferenceFromPermissionSet", resource = "{InstanceArn}" },
+  { action = "sso:DetachCustomerManagedPolicyReferenceFromPermissionSet", resource = "{PermissionSetArn}" },
+]
+
+[ops.ListCustomerManagedPolicyReferencesInPermissionSet]
+custom = true
+level = "L2"
+resource = "body:PermissionSetArn"
+permissions = [
+  { action = "sso:ListCustomerManagedPolicyReferencesInPermissionSet", resource = "{InstanceArn}" },
+  { action = "sso:ListCustomerManagedPolicyReferencesInPermissionSet", resource = "{PermissionSetArn}" },
+]
+
+[ops.PutInlinePolicyToPermissionSet]
+custom = true
+level = "L2"
+resource = "body:PermissionSetArn"
+permissions = [
+  { action = "sso:PutInlinePolicyToPermissionSet", resource = "{InstanceArn}" },
+  { action = "sso:PutInlinePolicyToPermissionSet", resource = "{PermissionSetArn}" },
+]
+
+[ops.GetInlinePolicyForPermissionSet]
+custom = true
+level = "L2"
+resource = "body:PermissionSetArn"
+permissions = [
+  { action = "sso:GetInlinePolicyForPermissionSet", resource = "{InstanceArn}" },
+  { action = "sso:GetInlinePolicyForPermissionSet", resource = "{PermissionSetArn}" },
+]
+
+[ops.DeleteInlinePolicyFromPermissionSet]
+custom = true
+level = "L2"
+resource = "body:PermissionSetArn"
+permissions = [
+  { action = "sso:DeleteInlinePolicyFromPermissionSet", resource = "{InstanceArn}" },
+  { action = "sso:DeleteInlinePolicyFromPermissionSet", resource = "{PermissionSetArn}" },
+]
+
+[ops.PutPermissionsBoundaryToPermissionSet]
+custom = true
+level = "L2"
+resource = "body:PermissionSetArn"
+permissions = [
+  { action = "sso:PutPermissionsBoundaryToPermissionSet", resource = "{InstanceArn}" },
+  { action = "sso:PutPermissionsBoundaryToPermissionSet", resource = "{PermissionSetArn}" },
+]
+
+[ops.GetPermissionsBoundaryForPermissionSet]
+custom = true
+level = "L2"
+resource = "body:PermissionSetArn"
+permissions = [
+  { action = "sso:GetPermissionsBoundaryForPermissionSet", resource = "{InstanceArn}" },
+  { action = "sso:GetPermissionsBoundaryForPermissionSet", resource = "{PermissionSetArn}" },
+]
+
+[ops.DeletePermissionsBoundaryFromPermissionSet]
+custom = true
+level = "L2"
+resource = "body:PermissionSetArn"
+permissions = [
+  { action = "sso:DeletePermissionsBoundaryFromPermissionSet", resource = "{InstanceArn}" },
+  { action = "sso:DeletePermissionsBoundaryFromPermissionSet", resource = "{PermissionSetArn}" },
+]
+
+[ops.ListAccountsForProvisionedPermissionSet]
+custom = true
+level = "L2"
+resource = "body:PermissionSetArn"
+permissions = [
+  { action = "sso:ListAccountsForProvisionedPermissionSet", resource = "{InstanceArn}" },
+  { action = "sso:ListAccountsForProvisionedPermissionSet", resource = "{PermissionSetArn}" },
+]
+
+[ops.CreateAccountAssignment]
+custom = true
+level = "L2"
+resource = "body:PermissionSetArn"
+permissions = [
+  { action = "sso:CreateAccountAssignment", resource = "{InstanceArn}" },
+  { action = "sso:CreateAccountAssignment", resource = "{PermissionSetArn}" },
+  { action = "sso:CreateAccountAssignment", resource = "arn:aws:sso:::account/{TargetId}" },
+]
+
+[ops.DeleteAccountAssignment]
+custom = true
+level = "L2"
+resource = "body:PermissionSetArn"
+permissions = [
+  { action = "sso:DeleteAccountAssignment", resource = "{InstanceArn}" },
+  { action = "sso:DeleteAccountAssignment", resource = "{PermissionSetArn}" },
+  { action = "sso:DeleteAccountAssignment", resource = "arn:aws:sso:::account/{TargetId}" },
+]
+
+[ops.ProvisionPermissionSet]
+custom = true
+level = "L2"
+resource = "body:PermissionSetArn"
+permissions = [
+  { action = "sso:ProvisionPermissionSet", resource = "{InstanceArn}" },
+  { action = "sso:ProvisionPermissionSet", resource = "{PermissionSetArn}" },
+]
+
+[ops.ListAccountAssignments]
+custom = true
+level = "L2"
+resource = "body:PermissionSetArn"
+permissions = [
+  { action = "sso:ListAccountAssignments", resource = "{InstanceArn}" },
+  { action = "sso:ListAccountAssignments", resource = "{PermissionSetArn}" },
+  { action = "sso:ListAccountAssignments", resource = "arn:aws:sso:::account/{AccountId}" },
+]
+
+[ops.TagResource]
+custom = true
+level = "L2"
+resource = "body:ResourceArn"
+
+[ops.UntagResource]
+custom = true
+level = "L2"
+resource = "body:ResourceArn"
+
+[ops.ListTagsForResource]
+custom = true
+level = "L2"
+resource = "body:ResourceArn"

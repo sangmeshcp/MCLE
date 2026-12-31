@@ -11,6 +11,7 @@ use mcle_sdk::error::ErrorKind;
 use mcle_sdk::traits::{ContainerSpec, ImageRef, Limits, Mount, Network};
 use mcle_sdk::{CloudError, SandboxId};
 use serde_json::{json, Value};
+use std::collections::BTreeMap;
 use std::net::{IpAddr, Ipv4Addr, SocketAddr};
 use std::path::PathBuf;
 use std::sync::atomic::Ordering;
@@ -51,6 +52,9 @@ plugins:
       enforce: baseline
       enforce-version: latest
 ";
+
+/// The labels a cluster's node should carry, read again while the cluster runs.
+pub type NodeLabels = dyn Fn() -> BTreeMap<String, String> + Send + Sync;
 
 /// What the engine asks of the facade that owns a cluster.
 #[async_trait::async_trait]
@@ -161,6 +165,7 @@ pub(crate) struct Cluster {
     credentials: Option<Credentials>,
     /// The container, once it runs.
     container: Option<String>,
+    labels: Option<Arc<NodeLabels>>,
     cancel: watch::Sender<bool>,
 }
 
@@ -175,6 +180,14 @@ impl Compute {
     pub fn kubernetes(&self) -> bool {
         let host = self.shared.containers.as_ref();
         host.is_some_and(|h| h.kubernetes())
+    }
+
+    /// Keeps the node of the cluster `key` labelled as `labels` answers. Labels that are not
+    /// valid Kubernetes labels are left out.
+    pub fn label_nodes(&self, sb: &SandboxId, key: &str, labels: Arc<NodeLabels>) {
+        if let Some(c) = lock(&self.shared.clusters).get_mut(&key_of(sb, key)) {
+            c.labels = Some(labels);
+        }
     }
 
     /// The clusters that stored state wants, with the data each was created with, for a facade
@@ -233,6 +246,7 @@ pub(crate) fn create(
             phase,
             credentials: None,
             container: None,
+            labels: None,
             cancel,
         },
     );
@@ -357,6 +371,32 @@ impl Watch {
         true
     }
 
+    /// Brings the node's labels in line with what the facade answers, if they changed.
+    async fn label(&self, id: &str, applied: &mut BTreeMap<String, String>) {
+        let source = {
+            let clusters = lock(&self.shared.clusters);
+            let c = clusters
+                .get(&self.key)
+                .filter(|c| c.generation == self.generation && c.phase == ClusterPhase::Ready);
+            c.and_then(|c| c.labels.clone())
+        };
+        let Some(mut wanted) = source.map(|f| f()) else {
+            return;
+        };
+        wanted.retain(|k, v| valid_label(k, v));
+        if wanted == *applied {
+            return;
+        }
+        use mcle_sdk::traits::ExecutionBackend as _;
+        let backend = self.host.backend();
+        match backend.exec(id, &label_command(applied, &wanted)).await {
+            // The node registers a moment after the API server answers.
+            Ok(out) if out.trim().is_empty() => {}
+            Ok(_) => *applied = wanted,
+            Err(e) => tracing::warn!("cannot label a cluster's node: {e}"),
+        }
+    }
+
     fn set_container(&self, id: &str) {
         if let Some(c) = lock(&self.shared.clusters)
             .get_mut(&self.key)
@@ -371,9 +411,7 @@ impl Watch {
             task.abort();
         }
         if let Some(id) = r.container.take() {
-            if self.host.take(&id) {
-                container::remove(self.host.backend().cli(), &[id]).await;
-            }
+            self.host.remove(&[id]).await;
         }
         if let Some(dir) = r.scratch.take() {
             let _ = std::fs::remove_dir_all(dir);
@@ -412,6 +450,7 @@ async fn run(mut w: Watch) {
         }
     }
     let mut ticks = 0u32;
+    let mut applied = BTreeMap::new();
     loop {
         while !w.gone() && r.container.as_ref().is_none_or(|id| w.host.holds(id)) {
             tokio::select! {
@@ -424,6 +463,8 @@ async fn run(mut w: Watch) {
                     let why = w.exit_reason(&id).await;
                     w.set(ClusterPhase::Failed(why), None);
                     w.release(&mut r).await;
+                } else {
+                    w.label(&id, &mut applied).await;
                 }
             }
         }
@@ -432,6 +473,35 @@ async fn run(mut w: Watch) {
         }
     }
     w.release(&mut r).await;
+}
+
+/// Kubernetes label syntax; it also keeps a value from reading as an option.
+fn valid_label(key: &str, value: &str) -> bool {
+    let part = |s: &str| {
+        s.len() <= 63
+            && s.starts_with(|c: char| c.is_ascii_alphanumeric())
+            && s.ends_with(|c: char| c.is_ascii_alphanumeric())
+            && s.bytes()
+                .all(|c| c.is_ascii_alphanumeric() || b"-_.".contains(&c))
+    };
+    let name = match key.split_once('/') {
+        Some((prefix, name)) => {
+            let dns = prefix.len() <= 253 && prefix.split('.').all(part);
+            dns.then_some(name)
+        }
+        None => Some(key),
+    };
+    name.is_some_and(part) && (value.is_empty() || part(value))
+}
+
+fn label_command(old: &BTreeMap<String, String>, new: &BTreeMap<String, String>) -> Vec<String> {
+    let mut command: Vec<String> = ["kubectl", "label", "node", "--all", "--overwrite"]
+        .map(String::from)
+        .into();
+    command.extend(new.iter().map(|(k, v)| format!("{k}={v}")));
+    let removed = old.keys().filter(|k| !new.contains_key(*k));
+    command.extend(removed.map(|k| format!("{k}-")));
+    command
 }
 
 /// `Ok(None)` when the cluster stopped being wanted while it started.
@@ -726,6 +796,24 @@ mod tests {
             "https://127.0.0.1:4000"
         );
         assert!(parse_credentials("client-key-data: a b", 1).is_none());
+    }
+
+    #[test]
+    fn only_valid_labels_reach_kubectl() {
+        assert!(valid_label("eks.amazonaws.com/nodegroup", "ng-1"));
+        assert!(valid_label("team", ""));
+        for (k, v) in [
+            ("-x", "a"),
+            ("a b", "c"),
+            ("a", "b c"),
+            ("a/b/c", "d"),
+            ("", "v"),
+        ] {
+            assert!(!valid_label(k, v), "{k}={v}");
+        }
+        let old = BTreeMap::from([("a".into(), "1".into()), ("b".into(), "2".into())]);
+        let new = BTreeMap::from([("a".into(), "3".into())]);
+        assert_eq!(label_command(&old, &new)[5..], ["a=3", "b-"]);
     }
 
     #[tokio::test]

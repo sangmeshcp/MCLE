@@ -218,6 +218,13 @@ jobs:
       - run: cargo build -p mcle-cli
       - name: Java tests
         run: mvn -B -ntp -f integrations/java/pom.xml verify
+      - name: Make recipe
+        run: PATH="$PWD/target/debug:$PATH" make -C examples/build-tools/make test
+      # Gradle needs Java 17; the plugin and the libraries are built for 11.
+      - name: Gradle plugin
+        run: JAVA_HOME="$JAVA_HOME_17_X64" gradle -p integrations/gradle/sample check
+      - name: Jenkins shared library step
+        run: JAVA_HOME="$JAVA_HOME_17_X64" MCLE_CI_BIN="$MCLE_BIN" gradle -p integrations/jenkins/test check
       - name: .NET tests
         run: |
           dotnet restore --locked-mode integrations/dotnet/Mcle.Testing.Tests
@@ -356,6 +363,8 @@ jobs:
         env:
           TF_PLUGIN_CACHE_DIR: ${{ runner.temp }}/tf-plugins
           TF_JOBS: ${{ matrix.jobs }}
+      - if: matrix.cloud == 'aws'
+        run: python3 tests/terraform/backends.py
       - name: Fixture logs
         if: failure()
         run: find /tmp -name terraform.log -path '*tmp*' -exec sh -c 'echo "== $1"; tail -40 "$1"' _ {} \;

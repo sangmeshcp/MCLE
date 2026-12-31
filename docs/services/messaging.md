@@ -48,8 +48,21 @@ settings. Only `retention.ms` changes what a topic does; the others are stored.
 
 An IBM Event Streams instance's service credentials name this broker in `kafka_brokers_sasl`,
 with `token` and the API key as the login, so a client set up for Event Streams connects
-unchanged (with the local CA). All instances share the broker's topics, IAM is not enforced on
-them, and the admin REST API at `kafka_http_url` is not served.
+unchanged (with the local CA). All instances share the broker's topics, and the Kafka protocol
+does not check IAM.
+
+The admin REST API (`/admin/topics`: list, create, get, update, delete) and the REST producer
+(`POST /v2/topics/{topic}/records`) answer at `kafka_http_url`, the `kafka_admin_url` of the
+service credentials. That host reaches MCLE under `mcle run --proxy` or with your own name
+resolution; MCLE's own address serves the same paths. Under `--iam enforce` they check
+`messagehub.topic.read`, `.write` and `.manage` on the instance and topic named by a policy.
+Deleting records before an offset, quotas, the schema registry and consumer group operations
+are not implemented.
+
+Google's Managed Service for Apache Kafka serves clusters, topics and consumer groups. A
+cluster's `bootstrapAddress` is this broker's host and port, and every cluster of a sandbox
+lists the same topics and groups. See
+[0090](../decisions/0090-azure-google-catalogue.md).
 
 ## Event Hubs and Service Bus over AMQP
 

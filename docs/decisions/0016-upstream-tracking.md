@@ -54,6 +54,10 @@ serves CBOR, JSON and query clients; OCI Functions serves `20181201` and `202603
 detection matches tenant-scoped Entra paths (`azure-identity` floor 1.25.0); a route that
 changes upstream stays served from the retained previous spec. Remaining:
 
+- A fixture whose resource type the previous provider major does not have carries
+  `# needs: <namespace>/<provider> >= <version>`, the release that added the type by the
+  provider's CHANGELOG. With `TF_PROVIDER_VERSION` set, `run.py` reports it as N/A after `init`
+  when the installed provider is older; without it (the latest provider) the fixture always runs.
 - Floor expected failures (`TF_XFAIL` in the canary), measured on 2026-12-04 against google
   7.46.2, oci 8.29.0 and ibm 1.89.0:
   - azurerm 4.x `azurerm_private_dns_zone_virtual_network_link`: the fixture uses the 5.x
@@ -79,3 +83,11 @@ changes upstream stays served from the retained previous spec. Remaining:
   - platform-services-go-sdk v0.103.6, networking-go-sdk v0.56.3 and ibm-cos-sdk-go v1.15.2 only
     add operations; secrets-manager, code-engine, container-registry and cos-config changed
     only their version or doc comments.
+- 2026-12-29 ([0091](0091-oci-ibm-catalogue.md)): every operation of the OCI excerpts that was
+  in oci-go-sdk v65.132.0 is still in v65.134.1 with the same method and path (the four
+  pre-authenticated request URLs are not in the SDK). The same holds for code-engine-go-sdk
+  v6.0.37 to v6.0.47 (function invocation URLs are not in the SDK), networking-go-sdk v0.56.3
+  to v0.57.0 and secrets-manager-go-sdk v2.0.27 to v2.0.37; v2.0.36 to v2.0.37 changed only
+  the version and `go.mod`, and `tracks_ref` moved to it. azure-cosmos 4.17.2 was not compared
+  file by file; the Cosmos DB SDK tests pass with it.
+

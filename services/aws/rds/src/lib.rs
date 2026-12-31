@@ -1594,10 +1594,17 @@ impl Rds {
                 ));
             }
         }
-        let result = self.handle(ctx, op, b, local.as_ref());
-        if let Ok(value) = &result {
-            self.note(ctx, op, value);
-        }
+        let result = {
+            // One change at a time: a handler reads records, changes them and writes them back.
+            let _turn = TURN
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
+            let result = self.handle(ctx, op, b, local.as_ref());
+            if let Ok(value) = &result {
+                self.note(ctx, op, value);
+            }
+            result
+        };
         match (&result, &target) {
             (Err(_), _) => {
                 if let Some(key) = started {
@@ -1619,6 +1626,8 @@ fn field_arn(field: &str) -> &'static str {
         _ => "DBInstanceArn",
     }
 }
+
+static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
 
 #[async_trait::async_trait]
 impl ServiceFacade for Rds {

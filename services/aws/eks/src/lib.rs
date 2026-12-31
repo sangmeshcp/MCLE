@@ -1086,6 +1086,9 @@ fn access_policies() -> Value {
     json!({ "accessPolicies": names.iter().map(|n| json!({"name": n, "arn": format!("arn:aws:eks::aws:cluster-access-policy/{n}")})).collect::<Vec<_>>() })
 }
 
+// One change at a time: a handler reads records, changes them and writes them back.
+static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 #[async_trait::async_trait]
 impl ServiceFacade for Eks {
     fn manifest(&self) -> &'static ServiceManifest {
@@ -1107,6 +1110,9 @@ impl ServiceFacade for Eks {
         op: OpId,
         input: OpInput,
     ) -> Result<OpOutput, CloudError> {
+        let _turn = TURN
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;

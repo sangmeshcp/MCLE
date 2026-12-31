@@ -9,6 +9,34 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 On the `main` branch and in no release yet: 0.2.0 has none of what is listed here.
 
+### New services on every cloud
+
+- AWS: X-Ray (traces are exported over OTLP too), IAM Identity Center, App Runner, Glue, Athena and
+  Redshift. App Runner, Glue, Athena and Redshift are definitions: no container, crawler, query or
+  warehouse runs ([0089](docs/decisions/0089-aws-catalogue.md)).
+- Azure: Application Gateway; AI Search, Logic Apps, Data Factory, Synapse and Communication Services
+  SMS as records at L1 ([0090](docs/decisions/0090-azure-google-catalogue.md)).
+- Google Cloud: Certificate Manager, Managed Service for Apache Kafka and AlloyDB; Vertex AI Search
+  and Dataflow at L1.
+- Oracle Cloud: OCI Cache, Certificates (which issues real X.509 certificates), Connector Hub, which
+  moves messages from a stream to a stream, topic, bucket or function, and Data Flow records
+  ([0091](docs/decisions/0091-oci-ibm-catalogue.md)).
+- IBM Cloud: the Event Streams admin REST API and REST producer; Db2 instances and OpenShift clusters
+  as records.
+
+### Testing and tools
+
+- Fault injection for failed long-running operations (Azure), short pages, connection resets,
+  unavailable Kafka brokers, and function timeouts and throttling
+  ([testing](docs/testing.md#fault-injection)).
+- `MCLE_VERIFY_SIGNATURES=1` refuses requests signed wrongly with a key MCLE knows. Unknown keys are
+  still accepted, and expiry is not checked ([identity](docs/identity.md#signature-verification)).
+- `mcle logs fn <name>` prints what a function wrote. `mcle run`, `start` and `tf` take `--functions`.
+- With `--kubernetes`, cluster nodes carry the labels of their node pools.
+- A Jenkins shared library and a Tekton task (neither has run on a real server yet), a Gradle plugin,
+  recipes for Make, Just, Turborepo, Nx, Pants and Buck2, and a Pulumi example.
+- Terraform state locking is tested on the `s3`, `azurerm`, `gcs` and `oci` backends.
+
 ### AWS: SAM, databases, networking and sign-in
 
 - CloudFormation deploys SAM templates (`AWS::Serverless-2016-10-31`), Lambda layers included. The
@@ -144,6 +172,13 @@ On the `main` branch and in no release yet: 0.2.0 has none of what is listed her
 
 ### Changed
 
+- Writes to one service take turns, and an update that loses a race with a delete is answered with
+  "not found" ([0088](docs/decisions/0088-simultaneous-changes.md)). Of two Google Cloud
+  `setIamPolicy` calls with the same etag, only one succeeds.
+- Azure: application gateways are validated as Microsoft's are; they were stored unchecked.
+- IBM Cloud: a cluster with an `_openshift` version needs a Cloud Object Storage instance and two
+  workers, and has no kubeconfig. `Writer`, `Editor` and `Operator` can no longer manage Event
+  Streams topics.
 - **With `MCLE_IAM=enforce`, AWS** calls that passed before can now be refused: a role's trust policy now has to allow `sts:AssumeRole`, with
   its conditions (MFA, `sts:ExternalId`). It was not judged before, so a caller with an identity
   policy could assume any role in the account. `GetSessionToken` with an access key needs no
@@ -432,6 +467,8 @@ These are stricter under `--iam enforce`:
 
 ### Fixed
 
+- Simultaneous changes to one resource no longer overwrite each other, on all five clouds.
+- AWS: `TagResource` in KMS and ECR adds to the tags a resource has. It replaced them.
 - Amazon EC2: changes made at the same time, as Terraform makes them, no longer overwrite each other. A
   route table could lose an association, and a VPC could get default resources twice and then not be
   deletable.
@@ -480,6 +517,8 @@ These are stricter under `--iam enforce`:
   history, warm workers, function URL and trigger targets, or database sidecars (RFC 0016).
   Stopping an instance stops its workers, removes its sidecar containers and frees its memory.
 - `mcle stop` no longer needs the `kill` command, so it works in minimal images.
+- Stopping MCLE waits for containers it is already removing. One could be left running, with its
+  network, when a workload was deleted just before.
 - Deleting an Azure blob container, storage account or resource group through the control plane
   now deletes its blobs, which used to reappear in a container of the same name.
 - SNS answers `AuthorizationError`, not `AccessDenied`, when IAM denies a request.

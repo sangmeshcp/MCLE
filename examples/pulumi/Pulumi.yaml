@@ -1,0 +1,3 @@
+name: mcle-pulumi-example
+description: A Pulumi program applied to MCLE.
+runtime: python

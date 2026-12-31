@@ -1,0 +1,51 @@
+[service]
+cloud = "azure"
+name = "smsdata"
+display = "Communication Services SMS (data plane)"
+tier = "T2"
+engines = ["mail"]
+owners = ["@mcle/azure"]
+facade = "custom"
+signing_name = "smsdata"
+known_gaps = [
+  "No SMS is ever delivered: messages are captured for `/_mcle/mailbox`",
+  "The access key and request signature are not checked",
+  "Any sender number or alphanumeric id is accepted; the resource's phone numbers are not modelled",
+  "Opt-out lists, delivery reports and their Event Grid events are not implemented",
+]
+
+[service.api]
+source = "Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Communication Services SMS 2026-01-23)"
+format = "openapi"
+spec = "specs/azure/api/smsdata.json"
+version = "2026-01-23"
+
+[defaults]
+level = "L0"
+plane = "data"
+
+[ops.Sms_Send]
+custom = true
+level = "L1"
+resource = "template:{host}"
+iam_action = "Microsoft.Communication/CommunicationServices/write"
+
+[ops.DeliveryReports_Get]
+resource = "template:{host}"
+iam_action = "Microsoft.Communication/CommunicationServices/read"
+level = "L0"
+
+[ops.OptOuts_Add]
+resource = "template:{host}"
+iam_action = "Microsoft.Communication/CommunicationServices/write"
+level = "L0"
+
+[ops.OptOuts_Check]
+resource = "template:{host}"
+iam_action = "Microsoft.Communication/CommunicationServices/read"
+level = "L0"
+
+[ops.OptOuts_Remove]
+resource = "template:{host}"
+iam_action = "Microsoft.Communication/CommunicationServices/write"
+level = "L0"

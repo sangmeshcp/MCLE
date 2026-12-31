@@ -1402,6 +1402,9 @@ impl Compute {
     }
 }
 
+// One change at a time: a handler reads records, changes them and writes them back.
+static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 #[async_trait::async_trait]
 impl ServiceFacade for Compute {
     fn manifest(&self) -> &'static ServiceManifest {
@@ -1420,6 +1423,9 @@ impl ServiceFacade for Compute {
         op: OpId,
         mut input: OpInput,
     ) -> Result<OpOutput, CloudError> {
+        let _turn = TURN
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
         // A project addressed by its number is the same project.
         for (name, value) in &mut input.path_params {
             if name == "project" {

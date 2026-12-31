@@ -1,0 +1,7 @@
+# `buck2 run //:test`
+genrule(
+    name = "test",
+    out = "test.sh",
+    cmd = "printf '#!/bin/sh\\nexec mcle run --port 0 --kafka-port 0 --strict=L1 -- \"$@\"\\n' > $OUT && chmod +x $OUT",
+    executable = True,
+)

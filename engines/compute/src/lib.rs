@@ -771,10 +771,7 @@ async fn instance(
     for task in &mut logs {
         let _ = tokio::time::timeout(Duration::from_secs(2), task).await;
     }
-    let ids: Vec<String> = started.into_iter().filter(|c| host.take(c)).collect();
-    if !ids.is_empty() {
-        container::remove(host.backend().cli(), &ids).await;
-    }
+    host.remove(&started).await;
     for task in helpers.into_iter().chain(logs) {
         task.abort();
     }

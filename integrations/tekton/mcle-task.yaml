@@ -1,0 +1,63 @@
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: mcle
+  labels:
+    app.kubernetes.io/version: "0.2"
+spec:
+  description: Runs a script against a private MCLE, a local multi-cloud emulator.
+  params:
+    - name: image
+      type: string
+      description: Image the script runs in. It needs sh, curl, tar and the test's own tools.
+    - name: script
+      type: string
+      description: Commands to run with the client settings of `mcle env`.
+    - name: version
+      type: string
+      default: latest
+      description: MCLE release tag.
+    - name: args
+      type: string
+      default: ""
+      description: Extra `mcle start` flags.
+    - name: strict
+      type: string
+      default: ""
+      description: L1 or L2 fails the task when the script relied on operations below that level.
+    - name: ref
+      type: string
+      default: main
+      description: Git ref of the MCLE repository the CI script is downloaded from.
+  workspaces:
+    - name: source
+      description: Checked-out sources; the report is written to mcle-report/ here.
+  steps:
+    - name: test
+      image: $(params.image)
+      workingDir: $(workspaces.source.path)
+      env:
+        - name: MCLE_SCRIPT
+          value: $(params.script)
+        - name: MCLE_CI_VERSION
+          value: $(params.version)
+        - name: MCLE_CI_ARGS
+          value: $(params.args)
+        - name: MCLE_CI_STRICT
+          value: $(params.strict)
+        - name: MCLE_CI_REF
+          value: $(params.ref)
+      script: |
+        #!/bin/sh
+        set -eu
+        export MCLE_CI_DIR="$(mktemp -d)"
+        curl -fsSL -o "$MCLE_CI_DIR/mcle-ci.sh" "${MCLE_CI_SCRIPT_URL:-https://raw.githubusercontent.com/sangmeshcp/MCLE/$MCLE_CI_REF/integrations/mcle-ci.sh}"
+        sh "$MCLE_CI_DIR/mcle-ci.sh" start
+        trap 'sh "$MCLE_CI_DIR/mcle-ci.sh" stop' EXIT
+        . "$MCLE_CI_DIR/env.sh"
+        status=0
+        sh -ec "$MCLE_SCRIPT" || status=$?
+        report=0
+        sh "$MCLE_CI_DIR/mcle-ci.sh" report mcle-report || report=$?
+        [ "$status" -ne 0 ] || status=$report
+        exit "$status"

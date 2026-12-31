@@ -62,7 +62,7 @@ func listQueues(t testing.TB, c *Client) string {
 
 func unemulated(t testing.TB, c *Client) {
 	t.Helper()
-	status, body := aws(t, c, "athena", "AmazonAthena.ListWorkGroups", `{}`)
+	status, body := aws(t, c, "translate", "AWSShineFrontendService_20170701.ListTerminologies", `{}`)
 	if status != 501 {
 		t.Fatalf("expected 501, got %d %s", status, body)
 	}
@@ -154,7 +154,7 @@ func TestAssertNoGaps(t *testing.T) {
 	c.Reset()
 	r.errors = nil
 	c.AssertNoGaps(L1)
-	if len(r.errors) != 1 || !strings.Contains(r.errors[0], "aws/athena/") ||
+	if len(r.errors) != 1 || !strings.Contains(r.errors[0], "aws/translate/") ||
 		!strings.Contains(r.errors[0], "not implemented, 1 call") {
 		t.Fatalf("gap: %q", r.errors)
 	}

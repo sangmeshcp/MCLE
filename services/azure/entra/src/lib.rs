@@ -125,6 +125,9 @@ fn authority(ctx: &RequestContext, input: &OpInput) -> String {
     }
 }
 
+// One change at a time: a handler reads records, changes them and writes them back.
+static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 #[async_trait::async_trait]
 impl ServiceFacade for Entra {
     fn manifest(&self) -> &'static ServiceManifest {
@@ -143,6 +146,9 @@ impl ServiceFacade for Entra {
         op: OpId,
         input: OpInput,
     ) -> Result<OpOutput, CloudError> {
+        let _turn = TURN
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
         use gen::op::*;
         let base = &authority(ctx, &input);
         if op == TOKEN || op == TOKEN_V1 {

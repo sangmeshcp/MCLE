@@ -138,8 +138,8 @@ with code `NotImplementedException`), and `--strict` exits `10`. Among them:
 
 - **Compute and integration:** SWF, Batch, AppSync, Elastic Beanstalk, classic Elastic Load
   Balancing.
-- **Data:** Athena, Glue, Redshift, Amazon MQ, EFS.
-- **Everything else:** Transcribe, Config, CodeBuild, X-Ray, Route 53 Resolver.
+- **Data:** Amazon MQ, EFS.
+- **Everything else:** Transcribe, Config, CodeBuild, Route 53 Resolver.
 
 0.2.0 also lacks EventBridge Scheduler and Pipes, Firehose, MSK, OpenSearch, Cognito, Bedrock
 and Resource Groups Tagging, which are in [Unreleased](../CHANGELOG.md#unreleased).
@@ -158,6 +158,8 @@ and fails on anything else, so check a CDK, SAM or Serverless Framework app agai
 | ECS, EKS, EC2 | EC2 instances never run. ECS tasks run only with `--sidecars` and EKS clusters only with `--kubernetes`, neither in 0.2.0 ([Containers](services/containers.md), [Kubernetes](services/kubernetes.md)). |
 | RDS, ElastiCache | A database or cache server runs only with `--sidecars` ([Databases](services/databases.md)). |
 | API Gateway | HTTP, REST and WebSocket APIs, on their own hostnames. No VTL templates or `_user_request_` paths ([Networking](services/networking.md)). |
+| Athena, Glue, Redshift | Definitions only: no query, crawl or job runs, and no database listens at a Redshift endpoint ([Analytics](services/analytics.md)). |
+| X-Ray, IAM Identity Center, App Runner | X-Ray stores and summarizes segments ([Logs, metrics and traces](services/telemetry.md)). Identity Center has no sign-in portal ([User sign-up and sign-in](services/user-identity.md)). App Runner runs no containers ([Containers](services/containers.md)). |
 | Email and SMS | SES (v1 and v2) and SNS SMS are captured, never sent, and read from `/_mcle/mailbox`, not LocalStack's `/_aws/ses`. No SMTP ([Email and SMS](services/mail.md)). |
 | Web console | None. |
 | Testcontainers module | No drop-in for LocalStack's. MCLE has its own [test libraries](test-libraries.md), some of which start it in a container. |

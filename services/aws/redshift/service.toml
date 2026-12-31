@@ -1,0 +1,168 @@
+[service]
+cloud = "aws"
+name = "redshift"
+display = "Redshift"
+tier = "T2"
+engines = []
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+  "No database: nothing listens at a cluster endpoint and the Redshift Data API is not served",
+  "Cluster changes apply at once; clusters do not pass through resizing, rebooting or modifying",
+  "No automated snapshots, snapshot schedules or cross-region copy, audit logging, resize, managed passwords or security groups other than VPC ids",
+  "Subnet, security group and KMS key ids are not checked, nor that an attached IAM role exists",
+  "Parameter groups hold a subset of the parameters",
+  "Redshift Serverless is not served",
+]
+
+[service.api]
+source = "aws/api-models-aws@81e275e7532ce51dbbd1af7b0c15491dc4d39b16"
+format = "smithy"
+spec = "specs/aws/api/redshift.json"
+version = "2012-12-01"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreateCluster]
+custom = true
+level = "L1"
+resource = "template:arn:aws:redshift:{region}:{account}:cluster:{ClusterIdentifier}"
+permissions = [
+  { action = "redshift:CreateCluster" },
+  { action = "iam:PassRole", resource = "{IamRoles.IamRoleArn[]}", check = "if-sent", context = { "iam:PassedToService" = "redshift.amazonaws.com" } },
+]
+
+[ops.DescribeClusters]
+custom = true
+level = "L1"
+resource = "template:arn:aws:redshift:{region}:{account}:cluster:{ClusterIdentifier}"
+
+[ops.ModifyCluster]
+custom = true
+level = "L1"
+resource = "template:arn:aws:redshift:{region}:{account}:cluster:{ClusterIdentifier}"
+
+[ops.ModifyClusterIamRoles]
+custom = true
+level = "L1"
+resource = "template:arn:aws:redshift:{region}:{account}:cluster:{ClusterIdentifier}"
+permissions = [
+  { action = "redshift:ModifyClusterIamRoles" },
+  { action = "iam:PassRole", resource = "{AddIamRoles.IamRoleArn[]}", check = "if-sent", context = { "iam:PassedToService" = "redshift.amazonaws.com" } },
+]
+
+[ops.DeleteCluster]
+custom = true
+level = "L1"
+resource = "template:arn:aws:redshift:{region}:{account}:cluster:{ClusterIdentifier}"
+
+[ops.RebootCluster]
+custom = true
+level = "L1"
+resource = "template:arn:aws:redshift:{region}:{account}:cluster:{ClusterIdentifier}"
+
+[ops.PauseCluster]
+custom = true
+level = "L1"
+resource = "template:arn:aws:redshift:{region}:{account}:cluster:{ClusterIdentifier}"
+
+[ops.ResumeCluster]
+custom = true
+level = "L1"
+resource = "template:arn:aws:redshift:{region}:{account}:cluster:{ClusterIdentifier}"
+
+[ops.DescribeLoggingStatus]
+custom = true
+level = "L1"
+resource = "template:arn:aws:redshift:{region}:{account}:cluster:{ClusterIdentifier}"
+
+[ops.CreateClusterSubnetGroup]
+custom = true
+level = "L1"
+resource = "template:arn:aws:redshift:{region}:{account}:subnetgroup:{ClusterSubnetGroupName}"
+
+[ops.ModifyClusterSubnetGroup]
+custom = true
+level = "L1"
+resource = "template:arn:aws:redshift:{region}:{account}:subnetgroup:{ClusterSubnetGroupName}"
+
+[ops.DescribeClusterSubnetGroups]
+custom = true
+level = "L1"
+resource = "template:arn:aws:redshift:{region}:{account}:subnetgroup:{ClusterSubnetGroupName}"
+
+[ops.DeleteClusterSubnetGroup]
+custom = true
+level = "L1"
+resource = "template:arn:aws:redshift:{region}:{account}:subnetgroup:{ClusterSubnetGroupName}"
+
+[ops.CreateClusterParameterGroup]
+custom = true
+level = "L1"
+resource = "template:arn:aws:redshift:{region}:{account}:parametergroup:{ParameterGroupName}"
+
+[ops.DescribeClusterParameterGroups]
+custom = true
+level = "L1"
+resource = "template:arn:aws:redshift:{region}:{account}:parametergroup:{ParameterGroupName}"
+
+[ops.DescribeClusterParameters]
+custom = true
+level = "L1"
+resource = "template:arn:aws:redshift:{region}:{account}:parametergroup:{ParameterGroupName}"
+
+[ops.ModifyClusterParameterGroup]
+custom = true
+level = "L1"
+resource = "template:arn:aws:redshift:{region}:{account}:parametergroup:{ParameterGroupName}"
+
+[ops.ResetClusterParameterGroup]
+custom = true
+level = "L1"
+resource = "template:arn:aws:redshift:{region}:{account}:parametergroup:{ParameterGroupName}"
+
+[ops.DeleteClusterParameterGroup]
+custom = true
+level = "L1"
+resource = "template:arn:aws:redshift:{region}:{account}:parametergroup:{ParameterGroupName}"
+
+[ops.CreateClusterSnapshot]
+custom = true
+level = "L1"
+resource = "template:arn:aws:redshift:{region}:{account}:snapshot:{ClusterIdentifier}/{SnapshotIdentifier}"
+
+[ops.DescribeClusterSnapshots]
+custom = true
+level = "L1"
+resource = "template:arn:aws:redshift:{region}:{account}:snapshot:{ClusterIdentifier}/{SnapshotIdentifier}"
+
+[ops.DeleteClusterSnapshot]
+custom = true
+level = "L1"
+resource = "template:arn:aws:redshift:{region}:{account}:snapshot:{SnapshotClusterIdentifier}/{SnapshotIdentifier}"
+
+[ops.RestoreFromClusterSnapshot]
+custom = true
+level = "L1"
+resource = "template:arn:aws:redshift:{region}:{account}:cluster:{ClusterIdentifier}"
+permissions = [
+  { action = "redshift:RestoreFromClusterSnapshot" },
+  { action = "iam:PassRole", resource = "{IamRoles.IamRoleArn[]}", check = "if-sent", context = { "iam:PassedToService" = "redshift.amazonaws.com" } },
+]
+
+[ops.CreateTags]
+custom = true
+level = "L1"
+resource = "template:{ResourceName}"
+
+[ops.DeleteTags]
+custom = true
+level = "L1"
+resource = "template:{ResourceName}"
+
+[ops.DescribeTags]
+custom = true
+level = "L1"
+resource = "template:{ResourceName}"

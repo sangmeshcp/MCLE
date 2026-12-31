@@ -265,6 +265,14 @@ impl Elbv2 {
     }
 }
 
+// One change at a time: a handler reads records, changes them and writes them back.
+static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
+fn turn() -> std::sync::MutexGuard<'static, ()> {
+    TURN.lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner)
+}
+
 #[async_trait::async_trait]
 impl ServiceFacade for Elbv2 {
     fn manifest(&self) -> &'static ServiceManifest {
@@ -286,7 +294,12 @@ impl ServiceFacade for Elbv2 {
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
-        if let Some(done) = self.extra(ctx, meta.name, &input).await {
+        // Reads the certificates from S3, so it takes its turn after that.
+        if meta.name.contains("TrustStore") {
+            return self.trust(ctx, meta.name, &input.body).await;
+        }
+        let _turn = turn();
+        if let Some(done) = self.extra(ctx, meta.name, &input) {
             return done;
         }
         let Some(binding) = meta.crud else {
@@ -395,7 +408,7 @@ impl ServiceFacade for Elbv2 {
                 o.insert("LoadBalancerArn".into(), lb);
             }
         }
-        let out = self.generic.serve(ctx, meta, input.clone()).await?;
+        let out = self.generic.serve_now(ctx, meta, input.clone())?;
         if meta.name == "DeleteListener" {
             self.drop_rules(ctx, &input.body["ListenerArn"]);
         }

@@ -12,6 +12,10 @@ only partly emulates. CI runs all of them.
 | Oracle Cloud | Queue → Functions → Object Storage | [oci/python](oci/python) | — | — |
 | IBM Cloud | Object Storage → Code Engine function → Object Storage | [ibm/python](ibm/python) | — | — |
 
+[build-tools](build-tools) has recipes for Make, Just, Turborepo, Nx, Pants and Buck2.
+
+[pulumi](pulumi) is a Pulumi program applied to MCLE ([guide](../docs/pulumi.md)).
+
 [external-plugin](external-plugin) is a service built outside MCLE's workspace and added to it.
 
 ## Run one
