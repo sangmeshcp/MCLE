@@ -15,7 +15,7 @@ known_gaps = [
 ]
 
 [service.api]
-source = "aws/api-models-aws@81e275e7532ce51dbbd1af7b0c15491dc4d39b16"
+source = "aws/api-models-aws@88ab1a994561feb7bb5b19a15c159646b392e552"
 format = "smithy"
 spec = "specs/aws/api/athena.json"
 # The older protocol, which released SDKs still speak.
