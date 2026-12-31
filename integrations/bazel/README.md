@@ -29,7 +29,8 @@ mcle_test(
 )
 ```
 
-[`example`](example) uses every rule except `mcle_script_test`, and CI runs it.
+[`example`](example) uses every rule except `mcle_script_test`, and CI runs the
+targets that do not need Terraform.
 
 | Rule | What it does |
 |---|---|

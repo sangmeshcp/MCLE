@@ -707,8 +707,8 @@ Gradle plugin + JUnit 5 extension; Maven/Testcontainers; Pants, Buck2, Nx/Turbor
 
 > **As built.** Of §16, the JUnit 5 extension and a Testcontainers module for Java exist
 > ([test libraries](docs/test-libraries.md#java)), as do a Gradle plugin and `mcle run` recipes
-> ([build tools](examples/build-tools)) and the [Bazel rules](integrations/bazel) of §16.1, which CI
-> runs. They are not in the Bazel Central Registry, Terraform is a label or `$TERRAFORM` rather than a
+> ([build tools](examples/build-tools)) and the [Bazel rules](integrations/bazel) of §16.1. CI
+> runs them, except those that need Terraform. They are not in the Bazel Central Registry, Terraform is a label or `$TERRAFORM` rather than a
 > toolchain, seed and clock are not fixed by default, and neither remote execution nor
 > `block-network` was tried.
 
