@@ -40,7 +40,7 @@ described with each service under [Services](services/index.md).
 | `--otlp-endpoint` | `MCLE_OTLP_ENDPOINT` | — | Export ingested logs, metrics and traces over OTLP/HTTP (JSON) to this `http://` collector (see [Logs, metrics and alarms](services/telemetry.md#logs-metrics-and-alarms)). |
 | `--sidecars` | `MCLE_SIDECARS` | off | Container CLI that runs database servers, and in [Unreleased](../CHANGELOG.md#unreleased) also functions and containers (see [Databases](services/databases.md#databases-and-caches)). |
 | `--kubernetes` | `MCLE_KUBERNETES` | off | Real clusters as privileged containers; needs `--sidecars`. Not in 0.2.0 (see [Kubernetes](services/kubernetes.md)). |
-| `--seed-file` | `MCLE_SEED_FILE` | — | Create the resources of a seed file at startup (see [Seeding](#seeding-and-resetting)). |
+| `--seed-file` | `MCLE_SEED_FILE` | — | Create the resources of a seed file at startup (see [Seed files](seeding.md)). |
 | `--init-dir` | `MCLE_INIT_DIR` | — | Run the files of a directory, in sorted order, once listening (see [Init hooks](migrating-from-localstack.md#init-hooks)). |
 | — | `MCLE_AI_URL` | — | Local OpenAI-compatible server for model calls, with `MCLE_AI_MODEL_MAP`, `MCLE_AI_API_KEY`, `MCLE_AI_ALLOW_REMOTE` and `MCLE_AI_CAPTURE` (see [Model APIs](services/ai.md#a-local-server)). |
 
@@ -281,8 +281,8 @@ on the default sandbox ([Sandboxes](testing.md#sandboxes)).
 
 ### Seeding and resetting
 
-`POST /_mcle/seed` takes the same document as `--seed-file`. It rejects unknown keys, and its
-`requests` cannot call `/_mcle`:
+`POST /_mcle/seed` takes the same document as `--seed-file` ([Seed files](seeding.md)). It cannot
+name local files, and its `requests` cannot call `/_mcle`:
 
 ```sh
 curl --data-binary @mcle.seed.yaml http://localhost:4700/_mcle/seed

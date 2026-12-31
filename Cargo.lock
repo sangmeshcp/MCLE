@@ -1487,6 +1487,7 @@ dependencies = [
  "mcle-wire-oci-distribution",
  "rsa",
  "rustix",
+ "saphyr-parser",
  "serde",
  "serde_json",
  "time",

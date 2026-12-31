@@ -80,6 +80,7 @@ nav:
       - Identity: identity.md
       - Testing and CI: testing.md
       - Recording a real cloud: record-and-parity.md
+      - Seed files: seeding.md
       - Test libraries: test-libraries.md
       - Terraform: terraform.md
       - Pulumi: pulumi.md

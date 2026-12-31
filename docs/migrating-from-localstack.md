@@ -81,9 +81,8 @@ Other files, including `*.py`, are ignored. There are no `boot`, `start` or `shu
 stages. A failing script stops MCLE. A script that calls `awslocal` needs it installed and
 MCLE on port `4566`; `aws` alone works on any port.
 
-A seed file creates AWS buckets (with objects), secrets, parameters, queues and topics, and
-can send any other HTTP request. Write lists in block style (`- name`), not inline
-(`[name]`):
+A [seed file](seeding.md) creates storage, secrets, queues, topics, IAM and functions, and can
+send any other HTTP request:
 
 ```yaml
 aws:

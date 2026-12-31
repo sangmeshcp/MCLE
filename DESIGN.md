@@ -664,6 +664,9 @@ Start → ready → inject env → exec child → forward signals → artifacts 
 ### 15.6 Seeding & cached state
 `mcle.seed.yaml` (declarative resources incl. IAM, functions from local dirs, topics, secrets), `--init-dir`, `mcle state export/import` (versioned format) for CI caching keyed by infra hash.
 
+> **As built.** Seeds cover the five clouds ([seed files](docs/seeding.md),
+> [0093](docs/decisions/0093-seeds-and-module-tests.md)).
+
 ### 15.7 Distribution
 Static musl binaries (linux x86_64/arm64), macOS universal (no Windows until requested, §22.10); distroless multi-arch image; SHA256SUMS, cosign, SLSA provenance; Homebrew; `cargo binstall`. Docs always pin versions.
 
@@ -727,6 +730,8 @@ Runs terraform with `HTTPS_PROXY` at a built-in CONNECT proxy: cloud hosts (the 
 
 ### 17.4 Frameworks
 `terraform test` / `tofu test`; Terratest helpers; module-upgrade tests (apply vN → snapshot → plan vN+1 → assert expected diff).
+
+> **As built.** `integrations/go/mcletf` has both ([Terraform](docs/terraform.md#terratest)).
 
 ### 17.5 Resource-type coverage
 `coverage/terraform/<provider>.json` (generated): resource type → ops → level. `--strict` reports e.g. `azurerm_key_vault → Microsoft.KeyVault/vaults PUT: L1 (CRUD only)`. Stretch: provider acceptance-test subsets (`TF_ACC=1`) as parity suite.

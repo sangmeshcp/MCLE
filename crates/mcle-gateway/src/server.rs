@@ -77,6 +77,7 @@ pub struct Gateway {
     pub(crate) requests: crate::requests::RequestLog,
     pub(crate) provisioner: std::sync::OnceLock<Arc<dyn crate::Provisioner>>,
     snapshot_hooks: std::sync::OnceLock<Arc<dyn crate::SnapshotHooks>>,
+    pub(crate) owner_key: std::sync::OnceLock<String>,
     pub(crate) sandboxes: SandboxRegistry,
     pub(crate) config: GatewayConfig,
     pub(crate) ready: AtomicBool,
@@ -200,6 +201,7 @@ impl Gateway {
             requests: Default::default(),
             provisioner: Default::default(),
             snapshot_hooks: Default::default(),
+            owner_key: Default::default(),
             sandboxes: SandboxRegistry::default(),
             config,
             ready: AtomicBool::new(false),
@@ -245,6 +247,12 @@ impl Gateway {
     /// Enables seeding through the management API. Only the first call takes effect.
     pub fn set_provisioner(&self, p: Arc<dyn crate::Provisioner>) {
         let _ = self.provisioner.set(p);
+    }
+
+    /// Requests that carry `key` in [`crate::OWNER_HEADER`] skip IAM, so the host can create
+    /// resources whatever the policies say. Only the first call takes effect.
+    pub fn set_owner_key(&self, key: String) {
+        let _ = self.owner_key.set(key);
     }
 
     /// Connections held open after an upgrade.

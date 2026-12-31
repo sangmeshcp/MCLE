@@ -630,33 +630,36 @@ async fn start_server(a: &ServerArgs, default_port: u16) -> Result<RunningGatewa
     if !a.no_dns {
         start_dns(a, &gw, default_port)?;
     }
-    gw.set_provisioner(Arc::new(provision::StartupHooks {
+    let owner = uuid::Uuid::new_v4().simple().to_string();
+    gw.set_owner_key(owner.clone());
+    let hooks = Arc::new(provision::StartupHooks {
         gateway: Arc::downgrade(&gw),
+        owner,
         base_url: format!("http://{}", loopback(running.addr)),
         env: env_pairs_in(&gw, a.temporary_ca.as_deref()),
         state_import: a.state_import.clone(),
         seed_file: a.seed_file.clone(),
         init_dir: a.init_dir.clone(),
         running: Default::default(),
-    }));
+    });
+    gw.set_provisioner(hooks.clone());
     if let Some(pf) = &a.port_file {
         let doc = ports_doc(&running);
         std::fs::write(pf, doc.to_string())
             .map_err(|e| Failure::Config(format!("port file: {e}")))?;
     }
     if !skip && (a.seed_file.is_some() || a.init_dir.is_some()) {
-        let base_url = format!("http://{}", loopback(running.addr));
         if let Some(p) = &a.seed_file {
-            if let Err(e) = seed::apply_seed_file(&base_url, p, None).await {
+            if let Err(e) = seed::apply_file(hooks.target(None), p).await {
                 stop(running).await;
-                return Err(Failure::Config(format!("--seed-file: {e}")));
+                return Err(Failure::Config(format!("--seed-file: {e:#}")));
             }
         }
         if let Some(dir) = &a.init_dir {
-            let env = env_pairs_in(&running.gateway, a.temporary_ca.as_deref());
-            if let Err(e) = seed::run_init_dir(&running.gateway, &base_url, &env, dir).await {
+            let run = seed::run_init_dir(&running.gateway, hooks.target(None), &hooks.env, dir);
+            if let Err(e) = run.await {
                 stop(running).await;
-                return Err(Failure::Config(format!("--init-dir: {e}")));
+                return Err(Failure::Config(format!("--init-dir: {e:#}")));
             }
         }
     }

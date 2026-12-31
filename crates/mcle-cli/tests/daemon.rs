@@ -301,7 +301,10 @@ fn seed_and_reset_with_init() {
     assert_eq!(status, 200, "{body}");
     assert_eq!(queues("one"), ["posted"]);
     assert_eq!(queues("default"), startup);
-    assert_eq!(post("/_mcle/seed", "one", r#"{"gcp": {}}"#).0, 400);
+    assert_eq!(
+        post("/_mcle/seed", "one", r#"{"gcp": {"tables": []}}"#).0,
+        400
+    );
 
     // One sandbox: declarative seeds only, scripts reported as skipped.
     let (status, body) = post("/_mcle/reset?init=1", "one", "");

@@ -12,6 +12,8 @@ only partly emulates. CI runs all of them.
 | Oracle Cloud | Queue → Functions → Object Storage | [oci/python](oci/python) | — | — |
 | IBM Cloud | Object Storage → Code Engine function → Object Storage | [ibm/python](ibm/python) | — | — |
 
+[seed](seed) is a seed file for all five clouds ([guide](../docs/seeding.md)).
+
 [build-tools](build-tools) has recipes for Make, Just, Turborepo, Nx, Pants and Buck2.
 
 [pulumi](pulumi) is a Pulumi program applied to MCLE ([guide](../docs/pulumi.md)).
