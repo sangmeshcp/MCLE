@@ -42,12 +42,14 @@ result. With `CI` set it is an error instead.
 ## In other CI systems
 
 GitHub Actions runs them on every change (`.github/workflows/ci.yml`). There are also files for
-[CircleCI](../../.circleci/config.yml), [Buildkite](../../.buildkite/pipeline.yml) (both through
-[ci/run.sh](ci/run.sh)) and `bazel test`, **none of which has been run on that system yet**:
+[CircleCI](../../.circleci/config.yml) and [Buildkite](../../.buildkite/pipeline.yml), both through
+[ci/run.sh](ci/run.sh); **neither has been run on that system yet**.
+
+They pass under `bazel test` too, which is not part of CI:
 
 ```sh
 cd examples/reference-app
-bazel test //:aws --test_env=MCLE_BIN=$PWD/../../target/debug/mcle --test_env=PATH \
+MCLE_BIN=$PWD/../../target/debug/mcle bazel test //:aws --test_env=PATH \
     --test_env=MCLE_EXTERNAL_POSTGRES_URL
 ```
 

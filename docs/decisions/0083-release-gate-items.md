@@ -98,7 +98,9 @@ That needs configuration, a protocol and a callback API, and remains unbuilt.
 - Checked instead: the YAML and Starlark parse; `ci/run.sh aws` passed with a local PostgreSQL,
   downloading Terraform itself; and the launcher that `defs.bzl` writes, produced by evaluating it
   with stand-ins for Bazel's objects, ran the AWS app from a tree of links (database step skipped).
-- Release gate 5 stays open until the three have run.
+- **Bazel has run since** (2026-12-31, Bazel 9.4.0 from conda-forge, with the registry's GitHub
+  repository in place of `bcr.bazel.build`): all five apps passed `bazel test` with real databases.
+- Release gate 5 stays open until CircleCI and Buildkite have run.
 
 ## Smaller fixes
 
@@ -117,7 +119,6 @@ That needs configuration, a protocol and a callback API, and remains unbuilt.
 **[VERIFY]**
 
 - The image tags `cimg/rust:1.90` and `rust:1.90-bookworm`, and that the second has `python3`.
-- That the Bazel rules load and run with a current Bazel.
 - That the container tests pass with the Docker Hub images (no Docker here; the tags exist).
 - That `TYPE_RAW_PUBLIC_KEY` is a `BEGIN PUBLIC KEY` PEM block, as MCLE returns it.
 - That any member of an Azure tenant may read role definitions at tenant scope, as MCLE allows under

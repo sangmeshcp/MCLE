@@ -2,3 +2,6 @@ module(
     name = "mcle",
     version = "0.2.0",
 )
+
+mcle = use_extension("//:extensions.bzl", "mcle")
+use_repo(mcle, "mcle_bin")

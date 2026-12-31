@@ -1,0 +1,2 @@
+[{"cloud": "aws", "service": "secretsmanager", "op": "GetSecretValue", "times": 1,
+  "error": {"code": "ThrottlingException", "status": 400, "message": "Rate exceeded"}}]

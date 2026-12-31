@@ -13,7 +13,8 @@ the package registries. [Decision 0005](decisions/0005-release-pipeline.md) expl
    (`v0.2.0`). A stable tag fails at once if it does not.
 3. Move the `CHANGELOG.md` entries under the version.
 
-After the release is out, raise `DOC_RELEASE` in `xtask/src/pins.rs` and the pins it reports.
+After the release is out, raise `DOC_RELEASE` in `xtask/src/pins.rs` and the pins it reports,
+and put the new archives' checksums (`SHA256SUMS`) in `integrations/bazel/extensions.bzl`.
 
 ## What goes where
 

@@ -1,0 +1,63 @@
+load("@mcle//:defs.bzl", "mcle_function", "mcle_state", "mcle_terraform_test", "mcle_test")
+
+mcle_state(
+    name = "orders_state",
+    seed = "mcle.seed.yaml",
+)
+
+mcle_test(
+    name = "state_test",
+    size = "small",
+    clouds = ["aws"],
+    state = ":orders_state",
+    strict = "L2",
+    test = "state_test.sh",
+)
+
+mcle_test(
+    name = "faults_test",
+    size = "small",
+    faults = "faults.json",
+    seed = "mcle.seed.yaml",
+    test = "faults_test.sh",
+)
+
+mcle_function(
+    name = "hello",
+    srcs = ["function/app.py"],
+    handler = "app.handler",
+    runtime = "python3.13",
+    strip_prefix = "function",
+)
+
+mcle_test(
+    name = "function_test",
+    size = "small",
+    data = [":hello"],
+    strict = "L2",
+    test = "function_test.sh",
+)
+
+# Terraform and its providers are not managed by Bazel: see ../README.md.
+mcle_terraform_test(
+    name = "infra_test",
+    size = "medium",
+    srcs = ["infra/main.tf"],
+    module_dir = "infra",
+    tags = ["requires-network"],
+)
+
+mcle_state(
+    name = "infra_state",
+    srcs = ["infra/main.tf"],
+    module_dir = "infra",
+    tags = ["manual"],
+)
+
+mcle_test(
+    name = "infra_state_test",
+    size = "small",
+    state = ":infra_state",
+    tags = ["manual"],
+    test = "state_test.sh",
+)
