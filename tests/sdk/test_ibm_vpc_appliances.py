@@ -126,6 +126,8 @@ def test_vpn(world):  # noqa: F811
 
     ike = v.create_ike_policy(authentication_algorithm="sha256", dh_group=14, encryption_algorithm="aes256",
                               ike_version=2, name="ike").get_result()
+    assert (ike["authentication_algorithms"], ike["encryption_algorithms"], ike["dh_groups"]) == (
+        ["sha256"], ["aes256"], [14])
     ipsec = v.create_ipsec_policy(authentication_algorithm="sha256", encryption_algorithm="aes256",
                                   pfs="group_14", name="ipsec").get_result()
     conn = v.create_vpn_gateway_connection(gid, {
@@ -157,6 +159,15 @@ def test_vpn(world):  # noqa: F811
         used = getattr(v, f"list_{noun}_policy_connections")(p["id"]).get_result()["connections"]
         assert [x["id"] for x in used] == [cid]
         assert status(getattr(v, f"delete_{noun}_policy"), p["id"]) == 409
+
+    # The lists replace the single fields, which then say that there are several.
+    changed = v.update_ike_policy(ike["id"], {"dh_groups": [19, 14], "encryption_algorithms": ["aes192"]}).get_result()
+    assert (changed["dh_groups"], changed["dh_group"]) == ([19, 14], 65535)
+    assert (changed["encryption_algorithms"], changed["encryption_algorithm"]) == (["aes192"], "aes192")
+    assert status(v.update_ike_policy, ike["id"], {"ike_version": 1}) == 400
+    changed = v.update_ipsec_policy(ipsec["id"], {"pfs_groups": ["group_14", "group_19"]}).get_result()
+    assert (changed["pfs"], changed["authentication_algorithms"]) == ("multiple", ["sha256"])
+    assert status(v.update_ipsec_policy, ipsec["id"], {"pfs": "group_14", "pfs_groups": ["group_14"]}) == 400
 
     other = vpc_client(world, world.user)
     with enforcing(world.url):

@@ -8,7 +8,7 @@ use crate::{
     RESERVED_IP, SUBNET, VOLUME, VPC, VPN_CONNECTION, VPN_GATEWAY,
 };
 use mcle_cloud_ibm::access::not_found;
-use mcle_cloud_ibm::records::conflict;
+use mcle_cloud_ibm::records::{self, conflict};
 use mcle_sdk::{CloudError, OpOutput};
 use serde_json::{json, Map, Value};
 
@@ -20,6 +20,64 @@ const HOST_PROFILES: [(&str, u64, u64, &str); 3] = [
 ];
 
 const PLACEMENT_STRATEGIES: [&str; 2] = ["host_spread", "power_spread"];
+
+/// The deprecated single field of each proposal of a VPN policy, and the list that replaced it.
+fn proposals(kind: &Kind) -> &'static [(&'static str, &'static str)] {
+    if std::ptr::eq(kind, &IKE) {
+        &[
+            ("authentication_algorithm", "authentication_algorithms"),
+            ("encryption_algorithm", "encryption_algorithms"),
+            ("dh_group", "dh_groups"),
+        ]
+    } else {
+        &[
+            ("authentication_algorithm", "authentication_algorithms"),
+            ("encryption_algorithm", "encryption_algorithms"),
+            ("pfs", "pfs_groups"),
+        ]
+    }
+}
+
+/// Fills in whichever of the single field and the list a request leaves out.
+fn policy_proposals(kind: &Kind, body: &mut Map<String, Value>) -> Result<(), CloudError> {
+    for (one, many) in proposals(kind) {
+        match (body.get(*one).cloned(), body.get(*many).cloned()) {
+            (Some(_), Some(_)) => {
+                return Err(invalid(format!("Specify only one of {one} and {many}")));
+            }
+            (Some(v), None) => {
+                body.insert((*many).into(), json!([v]));
+            }
+            (None, Some(list)) => {
+                let single = match list.as_array().map(Vec::as_slice) {
+                    Some([v]) => v.clone(),
+                    Some([_, ..]) if *one == "dh_group" => json!(65535),
+                    Some([_, ..]) => json!("multiple"),
+                    _ => return Err(invalid(format!("{many} must not be empty"))),
+                };
+                body.insert((*one).into(), single);
+            }
+            (None, None) => {}
+        }
+    }
+    Ok(())
+}
+
+/// Version 1 of IKE negotiates one of each.
+fn check_ike_version(policy: &Map<String, Value>) -> Result<(), CloudError> {
+    if policy.get("ike_version") != Some(&json!(1)) {
+        return Ok(());
+    }
+    for (_, many) in proposals(&IKE) {
+        let list = policy.get(*many).and_then(Value::as_array);
+        if list.is_some_and(|l| l.len() > 1) {
+            return Err(invalid(format!(
+                "{many} must have exactly one item when ike_version is 1"
+            )));
+        }
+    }
+    Ok(())
+}
 
 impl Vpc {
     pub(crate) fn create_vpn_gateway(
@@ -199,6 +257,20 @@ impl Vpc {
         Ok(OpOutput::empty(204))
     }
 
+    pub(crate) fn update_security_policy(
+        &self,
+        r: &Req,
+        kind: &'static Kind,
+        id: &str,
+    ) -> Result<OpOutput, CloudError> {
+        let mut patch = r.input.body.as_object().cloned().unwrap_or_default();
+        policy_proposals(kind, &mut patch)?;
+        let mut after = self.owned(r, kind, id)?;
+        records::merge(&mut after, &Value::Object(patch.clone()));
+        check_ike_version(after.as_object().unwrap_or(&Map::new()))?;
+        self.update_with(r, kind, id, patch)
+    }
+
     pub(crate) fn create_security_policy(
         &self,
         r: &Req,
@@ -206,21 +278,16 @@ impl Vpc {
         mut body: Map<String, Value>,
     ) -> Result<Value, CloudError> {
         let ike = std::ptr::eq(kind, &IKE);
-        let fields: &[&str] = if ike {
-            &[
-                "authentication_algorithm",
-                "encryption_algorithm",
-                "dh_group",
-                "ike_version",
-            ]
-        } else {
-            &["authentication_algorithm", "encryption_algorithm", "pfs"]
-        };
-        for f in fields {
-            if !body.contains_key(*f) {
-                return Err(invalid(format!("{f} is required")));
+        if ike && !body.contains_key("ike_version") {
+            return Err(invalid("ike_version is required"));
+        }
+        policy_proposals(kind, &mut body)?;
+        for (one, many) in proposals(kind) {
+            if !body.contains_key(*one) {
+                return Err(invalid(format!("{many} is required")));
             }
         }
+        check_ike_version(&body)?;
         body.entry("key_lifetime")
             .or_insert(json!(if ike { 28800 } else { 3600 }));
         if ike {
