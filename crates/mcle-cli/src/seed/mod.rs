@@ -199,7 +199,7 @@ impl Document {
         for (i, r) in self.requests.iter().enumerate() {
             let path = format!("/{}", r.path.strip_prefix('/').unwrap_or(&r.path));
             let what = format!("request #{i} ({} {path})", r.method);
-            let mut call = seeder.call(what, &r.method, path).as_caller();
+            let mut call = seeder.call(what, &r.method, path).judged();
             for (k, v) in &r.headers {
                 call = call.header(k, v);
             }
@@ -396,7 +396,7 @@ impl Call<'_> {
     }
 
     /// Leaves the request to IAM, as the caller its headers name.
-    fn as_caller(mut self) -> Self {
+    fn judged(mut self) -> Self {
         self.as_owner = false;
         self
     }
