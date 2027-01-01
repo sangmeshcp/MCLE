@@ -432,3 +432,9 @@ starts the cluster's PostgreSQL server (a sidecar, or `MCLE_EXTERNAL_POSTGRES_UR
 instance's `ipAddress` is where to connect. Read pools share that server. Without a database
 server the instance is a record with an address nothing listens on. Secondary clusters,
 backups, failover and the Auth Proxy are not implemented.
+
+## DynamoDB streaming to Kinesis and 2017 global tables
+
+A Kinesis streaming destination receives each change as part of the request that made it. The
+2017.11.29 global tables (`CreateGlobalTable`) join empty tables with streams, alongside the
+current version made with `ReplicaUpdates`. Contributor insights settings are kept only.

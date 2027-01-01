@@ -96,6 +96,10 @@ fn one(service: &str, account: &str, region: &str, named: &str) -> String {
             None => one(service, account, region, &format!("model/{model}")),
         };
     }
+    // A bucket name holds no colon, so this is an access point or bucket ARN given whole.
+    if service == "s3" && named.starts_with("arn:aws:s3:") {
+        return named.to_string();
+    }
     if service == "ecs" {
         if let Some(arn) = ecs(account, region, named) {
             return arn;
@@ -130,6 +134,10 @@ fn one(service: &str, account: &str, region: &str, named: &str) -> String {
             Some(id) => format!("arn:aws:bedrock:{region}::foundation-model/{id}"),
             None => regional(name.to_string()),
         },
+        // A 2017 global table belongs to no region.
+        "dynamodb" if name.starts_with("global-table/") => {
+            format!("arn:aws:dynamodb::{account}:{name}")
+        }
         "dynamodb" => regional(format!("table/{name}")),
         "kinesis" => regional(format!("stream/{name}")),
         "ecr" => regional(format!("repository/{name}")),

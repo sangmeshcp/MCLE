@@ -157,6 +157,93 @@ impl Lambda {
                 let record = self.layer_version(ctx, layer, version)?;
                 OpOutput::json(self.layer_content(ctx, &record))
             }
+            "AddLayerVersionPermission"
+            | "RemoveLayerVersionPermission"
+            | "GetLayerVersionPolicy" => {
+                let mut record = self.layer_version(ctx, &name, version)?;
+                let mut statements = record["_policy"].as_array().cloned().unwrap_or_default();
+                let revision = record["_revision"].as_str().map(str::to_string);
+                let given = input
+                    .body_str("RevisionId")
+                    .or_else(|| input.query("RevisionId"));
+                if op != "GetLayerVersionPolicy"
+                    && given.is_some_and(|r| revision.as_deref() != Some(r))
+                {
+                    return Err(CloudError::new(
+                        mcle_sdk::error::ErrorKind::Conflict,
+                        "The Revision Id provided does not match the latest Revision Id.",
+                    )
+                    .with_code("PreconditionFailedException")
+                    .with_status(412));
+                }
+                let none = || not_found("No policy is associated with the given resource.".into());
+                if op == "GetLayerVersionPolicy" {
+                    if statements.is_empty() {
+                        return Err(none());
+                    }
+                    let doc =
+                        json!({"Version": "2012-10-17", "Id": "default", "Statement": statements});
+                    return Ok(OpOutput::json(
+                        json!({"Policy": doc.to_string(), "RevisionId": revision}),
+                    ));
+                }
+                let next = self.host.ids.uuid().to_string();
+                let out = if op == "AddLayerVersionPermission" {
+                    let sid = input.body_str("StatementId").unwrap_or_default();
+                    let principal = input.body_str("Principal").unwrap_or_default();
+                    let organization = input.body_str("OrganizationId");
+                    if input.body_str("Action") != Some("lambda:GetLayerVersion") {
+                        return Err(invalid("Action must be lambda:GetLayerVersion"));
+                    }
+                    let account =
+                        principal.len() == 12 && principal.bytes().all(|b| b.is_ascii_digit());
+                    if sid.is_empty() || !(account || principal == "*") {
+                        return Err(invalid(
+                            "A StatementId and a Principal of an account ID or * are required",
+                        ));
+                    }
+                    if organization.is_some() && principal != "*" {
+                        return Err(invalid("With OrganizationId, Principal must be *"));
+                    }
+                    if statements.iter().any(|s| s["Sid"] == sid) {
+                        return Err(crate::conflict(format!(
+                            "The statement id ({sid}) provided already exists."
+                        )));
+                    }
+                    let mut statement = json!({
+                        "Sid": sid,
+                        "Effect": "Allow",
+                        "Principal": if account { json!({"AWS": format!("arn:aws:iam::{principal}:root")}) } else { json!("*") },
+                        "Action": "lambda:GetLayerVersion",
+                        "Resource": record["LayerVersionArn"],
+                    });
+                    if let Some(o) = organization {
+                        statement["Condition"] = json!({"StringEquals": {"aws:PrincipalOrgID": o}});
+                    }
+                    statements.push(statement.clone());
+                    OpOutput::json_status(
+                        201,
+                        json!({"Statement": statement.to_string(), "RevisionId": next}),
+                    )
+                } else {
+                    let sid = input.param("StatementId").unwrap_or_default();
+                    let before = statements.len();
+                    statements.retain(|s| s["Sid"] != sid);
+                    if statements.len() == before {
+                        return Err(not_found(format!(
+                            "Statement {sid} is not found in resource policy."
+                        )));
+                    }
+                    OpOutput::empty(204)
+                };
+                record["_policy"] = json!(statements);
+                record["_revision"] = json!(next);
+                let key = format!("{}/{version:010}", layer_key(ctx, &name)?);
+                self.layer_store()
+                    .put(&ctx.sandbox, &key, &record)
+                    .map_err(|e| CloudError::internal(e.to_string()))?;
+                out
+            }
             "DeleteLayerVersion" => {
                 let key = format!("{}/{version:010}", layer_key(ctx, &name)?);
                 self.layer_store().delete(&ctx.sandbox, &key);

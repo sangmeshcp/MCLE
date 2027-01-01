@@ -78,8 +78,8 @@ pub trait Api: Send + Sync {
     async fn get_federation_token(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetFederationTokenRequest>,
+    ) -> Result<GetFederationTokenResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_scoped_credentials(
@@ -199,7 +199,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_FEDERATION_TOKEN => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetFederationTokenRequest = decode(&input.body)?;
             encode(
                 api.get_federation_token(ctx, Request { body, raw: input })
                     .await?,

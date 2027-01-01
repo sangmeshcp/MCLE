@@ -12,6 +12,7 @@ known_gaps = [
     "UploadServerCertificate and UploadSigningCertificate do not check signatures, chains or that the private key matches (no KeyPairMismatch).",
     "Deleting a server certificate that a load balancer uses is not refused.",
     "SAML providers are stored; there is no AssumeRoleWithSAML.",
+    "Service-specific credentials do not expire, and no service accepts them; outbound web identity federation is not implemented.",
 ]
 
 [service.api]
@@ -304,10 +305,6 @@ resource = "template:user/{UserName}"
 custom = true
 level = "L2"
 [ops.ListSSHPublicKeys]
-resource = "template:user/{UserName}"
-custom = true
-level = "L2"
-[ops.ListServiceSpecificCredentials]
 resource = "template:user/{UserName}"
 custom = true
 level = "L2"
@@ -710,3 +707,35 @@ iam_action = "iam:PassRole"
 level = "L2"
 custom = true
 resource = "body:RoleArn"
+[ops.ChangePassword]
+custom = true
+level = "L2"
+[ops.CreateServiceSpecificCredential]
+resource = "template:user/{UserName}"
+custom = true
+level = "L2"
+[ops.DeleteServiceSpecificCredential]
+resource = "template:user/{UserName}"
+custom = true
+level = "L2"
+[ops.ResetServiceSpecificCredential]
+resource = "template:user/{UserName}"
+custom = true
+level = "L2"
+[ops.UpdateServiceSpecificCredential]
+resource = "template:user/{UserName}"
+custom = true
+level = "L2"
+[ops.ListServiceSpecificCredentials]
+resource = "template:user/{UserName}"
+custom = true
+level = "L2"
+[ops.GenerateCredentialReport]
+custom = true
+level = "L2"
+[ops.GetCredentialReport]
+custom = true
+level = "L2"
+[ops.GetAccountAuthorizationDetails]
+custom = true
+level = "L2"

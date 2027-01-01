@@ -427,6 +427,8 @@ impl SesV1 {
             "DeleteConfigurationSet" => {
                 let set = self.config_set(ctx, body)?;
                 self.ses.delete_config_set(ctx, &set.name);
+                let (store, prefix) = self.store(ctx);
+                store.delete(&ctx.sandbox, &format!("{prefix}reputation/{}", set.name));
                 json!({})
             }
             "ListConfigurationSets" => {
@@ -460,9 +462,24 @@ impl SesV1 {
                     out["EventDestinations"] = json!(all);
                 }
                 if wanted.iter().any(|w| w == "reputationOptions") {
-                    out["ReputationOptions"] = json!({"SendingEnabled": !set.sending_disabled, "ReputationMetricsEnabled": false});
+                    let (store, prefix) = self.store(ctx);
+                    let metrics = store
+                        .get(&ctx.sandbox, &format!("{prefix}reputation/{}", set.name))
+                        .is_some();
+                    out["ReputationOptions"] = json!({"SendingEnabled": !set.sending_disabled, "ReputationMetricsEnabled": metrics});
                 }
                 out
+            }
+            "UpdateConfigurationSetReputationMetricsEnabled" => {
+                let set = self.config_set(ctx, body)?;
+                let (store, prefix) = self.store(ctx);
+                let key = format!("{prefix}reputation/{}", set.name);
+                if flag(&body["Enabled"]) {
+                    store.put(&ctx.sandbox, &key, &json!(true))?;
+                } else {
+                    store.delete(&ctx.sandbox, &key);
+                }
+                json!({})
             }
             "UpdateConfigurationSetSendingEnabled" => {
                 let mut set = self.config_set(ctx, body)?;

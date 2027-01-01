@@ -82,11 +82,15 @@ the stage's deployment.
 | Integrations | `AWS_PROXY` to Lambda, `HTTP_PROXY` (request parameter mappings and literals) and `MOCK`. |
 | Templates | Literal text only, without `$` or `#`: enough for the usual `MOCK` CORS preflight. |
 | Authorizers | Lambda `TOKEN` and `REQUEST`, answering with an IAM policy. |
-| API keys | `apiKeyRequired` methods accept an enabled key from a usage plan that lists the stage. |
+| API keys | `apiKeyRequired` methods accept an enabled key from a usage plan that lists the stage. `GetUsage` counts the requests; `ImportApiKeys` reads CSV. |
+| OpenAPI | `ImportRestApi`, `PutRestApi` (`merge` or `overwrite`) and `GetExport` for OpenAPI 2.0 and 3.x; import takes JSON or YAML, export writes JSON. Extensions MCLE would not apply are refused. |
+| Gateway responses | Status, static headers and `application/json` templates with `$context.error.*`, applied from the deployed snapshot to refusals and integration failures. |
+| Test invoke | `TestInvokeMethod` runs the method as configured now, skipping authorization and API keys. The log is a summary, not AWS's execution log. |
+| Documentation, certificates | Documentation parts and versions, and self-signed client certificates, are stored; certificates are not presented to backends. |
 
 Also rejected on REST APIs: private endpoints, `AWS` and `HTTP` non-proxy integrations,
-`AWS_IAM` and Cognito authorization, models and request validators, usage plan quotas and
-throttling, stage caching, canaries and tracing.
+`AWS_IAM` and Cognito authorization, usage plan quotas and throttling, stage caching,
+canaries and tracing.
 
 ### WebSocket APIs
 
@@ -132,7 +136,8 @@ closes the sandbox's connections, and connections do not survive a restart. Gaps
 - Authorizer results are not cached.
 - Rejected with an error on HTTP APIs: VPC links, TLS settings, parameter mappings, mapping
   templates, AWS service integrations, API keys, route throttling and access logs.
-- Not implemented (501): import and export, models, custom domain names and VPC link calls.
+- HTTP APIs import and export OpenAPI 3.0 (`ImportApi`, `ReimportApi`, `ExportApi`). Custom domain
+  names, API mappings, routing rules and VPC links are records only; models are not implemented.
 - Requests that carry neither a sandbox header nor a sandbox key use the default sandbox.
 
 ## Azure Load Balancer

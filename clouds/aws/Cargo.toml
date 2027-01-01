@@ -24,6 +24,7 @@ mcle-sdk.workspace = true
 mcle-s3.workspace = true
 base64.workspace = true
 ring.workspace = true
+saphyr-parser.workspace = true
 time.workspace = true
 uuid.workspace = true
 

@@ -477,15 +477,15 @@ pub trait Api: Send + Sync {
     async fn update_connectivity(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateConnectivityRequest>,
+    ) -> Result<UpdateConnectivityResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_monitoring(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateMonitoringRequest>,
+    ) -> Result<UpdateMonitoringResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_rebalancing(
@@ -505,15 +505,15 @@ pub trait Api: Send + Sync {
     async fn update_security(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateSecurityRequest>,
+    ) -> Result<UpdateSecurityResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_storage(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateStorageRequest>,
+    ) -> Result<UpdateStorageResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_topic(
@@ -986,14 +986,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_CONNECTIVITY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateConnectivityRequest = decode(&input.body)?;
             encode(
                 api.update_connectivity(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::UPDATE_MONITORING => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateMonitoringRequest = decode(&input.body)?;
             encode(
                 api.update_monitoring(ctx, Request { body, raw: input })
                     .await?,
@@ -1014,14 +1014,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_SECURITY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateSecurityRequest = decode(&input.body)?;
             encode(
                 api.update_security(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::UPDATE_STORAGE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateStorageRequest = decode(&input.body)?;
             encode(
                 api.update_storage(ctx, Request { body, raw: input })
                     .await?,

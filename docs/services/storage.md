@@ -24,6 +24,21 @@ rules apply. See [0023](../decisions/0023-object-engine.md).
   the management plane lists. Anonymous public access, encryption scopes and container leases
   are refused.
 
+## S3 object lock, archives and access points
+
+- Object lock: retention (governance and compliance), legal holds and the bucket's default
+  retention protect versions from permanent deletion, also by lifecycle rules. Bypassing
+  governance retention needs `s3:BypassGovernanceRetention`.
+- `GLACIER` and `DEEP_ARCHIVE` objects answer `InvalidObjectState` until restored; a restore
+  completes at once.
+- Object ACLs are stored and returned. They grant no access.
+- Access points and multi-region access points: S3 requests naming their ARN or alias reach the
+  bucket, judged by the access point's policy and any explicit deny of the bucket's. A VPC
+  access point denies every request. A multi-region access point does not replicate.
+- Storage Lens configurations are stored; no metrics are computed.
+- `RenameObject` works on directory buckets with S3 Express session authentication off
+  (`disable_s3_express_session_auth`). `SelectObjectContent` is not implemented.
+
 ## Cloud Storage over gRPC
 
 `google.storage.v2.Storage` is served on the same port, over the same buckets, objects,

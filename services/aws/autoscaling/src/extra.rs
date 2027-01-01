@@ -512,6 +512,34 @@ impl AutoScaling {
                     "NumberOfAutoScalingGroups": count(GROUP), "NumberOfLaunchConfigurations": count(LAUNCH_CONFIG)}),
                 )
             }
+            "DescribeMetricCollectionTypes" => {
+                let metrics: Vec<Value> = [
+                    "GroupMinSize",
+                    "GroupMaxSize",
+                    "GroupDesiredCapacity",
+                    "GroupInServiceInstances",
+                    "GroupPendingInstances",
+                    "GroupStandbyInstances",
+                    "GroupTerminatingInstances",
+                    "GroupTotalInstances",
+                    "GroupInServiceCapacity",
+                    "GroupPendingCapacity",
+                    "GroupStandbyCapacity",
+                    "GroupTerminatingCapacity",
+                    "GroupTotalCapacity",
+                    "WarmPoolDesiredCapacity",
+                    "WarmPoolWarmedCapacity",
+                    "WarmPoolPendingCapacity",
+                    "WarmPoolTerminatingCapacity",
+                    "WarmPoolTotalCapacity",
+                    "GroupAndWarmPoolDesiredCapacity",
+                    "GroupAndWarmPoolTotalCapacity",
+                ]
+                .iter()
+                .map(|m| json!({"Metric": m}))
+                .collect();
+                Ok(json!({"Metrics": metrics, "Granularities": [{"Granularity": "1Minute"}]}))
+            }
             "DescribeAdjustmentTypes" => {
                 let types: Vec<Value> = [
                     "ChangeInCapacity",

@@ -6,6 +6,7 @@ pub mod gen;
 mod attr;
 mod backups;
 mod expr;
+mod extras;
 mod items;
 mod partiql;
 mod replicas;
@@ -27,6 +28,8 @@ pub struct DynamoDb {
     host: Host,
     /// Held while a table's settings are read, changed and written back.
     tables: std::sync::Mutex<()>,
+    /// Held while changes are sent to Kinesis, so that they arrive in order.
+    delivering: tokio::sync::Mutex<()>,
 }
 
 pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
@@ -45,6 +48,7 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
         items: KvdocEngine::new(host),
         host: host.clone(),
         tables: Default::default(),
+        delivering: Default::default(),
     })
 }
 
@@ -308,9 +312,19 @@ impl DynamoDb {
         arn: &str,
         body: &mut Value,
     ) -> Result<(), CloudError> {
+        // Off and on again, so that the stream starts here even if changes were already
+        // captured for a Kinesis destination.
         self.items
+            .set_stream(&ctx.sandbox, container, false)
+            .map_err(|e| invalid(e.message))?;
+        let first = self
+            .items
             .set_stream(&ctx.sandbox, container, true)
             .map_err(|e| invalid(e.message))?;
+        body["_StreamStart"] = json!(first - 1);
+        if let Some(o) = body.as_object_mut() {
+            o.remove("_StreamEnd");
+        }
         let label = self.stream_label();
         body["LatestStreamArn"] = json!(format!("{arn}/stream/{label}"));
         body["LatestStreamLabel"] = json!(label);
@@ -327,6 +341,11 @@ impl DynamoDb {
             ));
         }
         if let Some(updates) = body["ReplicaUpdates"].as_array() {
+            if Self::old_global(&self.table(ctx, name)?.record.body) {
+                return Err(invalid(
+                    "This table belongs to a 2017.11.29 global table; use UpdateGlobalTable",
+                ));
+            }
             // One kind of change per call; refused before anything is applied.
             const OTHERS: &[&str] = &[
                 "AttributeDefinitions",
@@ -398,9 +417,15 @@ impl DynamoDb {
             if on {
                 self.start_stream(ctx, &t.container, &t.arn, &mut b)?;
             } else {
-                self.items
-                    .set_stream(&ctx.sandbox, &t.container, false)
-                    .map_err(|e| invalid(e.message))?;
+                b["_StreamEnd"] = json!(self
+                    .items
+                    .stream_bounds(&ctx.sandbox, &t.container)
+                    .map_or(0, |(_, last)| last));
+                if !self.streams_out(&ctx.sandbox, &t.container) {
+                    self.items
+                        .set_stream(&ctx.sandbox, &t.container, false)
+                        .map_err(|e| invalid(e.message))?;
+                }
             }
             b["StreamSpecification"] = spec.clone();
         }
@@ -638,11 +663,36 @@ impl ServiceFacade for DynamoDb {
         op: OpId,
         input: OpInput,
     ) -> Result<OpOutput, CloudError> {
+        let out = self.serve_op(ctx, op, input).await;
+        self.deliver_changes(&ctx.sandbox).await;
+        out
+    }
+}
+
+impl DynamoDb {
+    async fn serve_op(
+        &self,
+        ctx: &RequestContext,
+        op: OpId,
+        input: OpInput,
+    ) -> Result<OpOutput, CloudError> {
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
         let body = input.body.clone();
         match meta.name {
+            n if n.ends_with("KinesisStreamingDestination") => {
+                return Ok(OpOutput::json(self.kinesis_op(ctx, n, &body).await?))
+            }
+            n if n.contains("GlobalTable") => {
+                return Ok(OpOutput::json(self.global_table_op(ctx, n, &body)?))
+            }
+            n @ ("DescribeLimits" | "DescribeEndpoints") => {
+                return Ok(OpOutput::json(self.account_op(ctx, n, &body)?))
+            }
+            n if n.ends_with("ContributorInsights") => {
+                return Ok(OpOutput::json(self.account_op(ctx, n, &body)?))
+            }
             "UpdateTable" => return Ok(OpOutput::json(self.update_table(ctx, &body)?)),
             "UpdateTimeToLive" | "DescribeTimeToLive" => {
                 return Ok(OpOutput::json(self.time_to_live(ctx, meta.name, &body)?))
@@ -735,6 +785,7 @@ impl ServiceFacade for DynamoDb {
                     self.leave_group(ctx, &id, &group)?;
                 }
                 self.items.drop_container(&ctx.sandbox, &id);
+                self.forget_table(&ctx.sandbox, &id);
                 if let mcle_sdk::io::Body::Json(v) = &mut out.body {
                     v["TableDescription"]["TableStatus"] = json!("DELETING");
                 }

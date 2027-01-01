@@ -1080,6 +1080,19 @@ pub struct DeleteResourceServerRequest {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DeleteUserAttributesRequest {
+    #[serde(rename = "AccessToken", skip_serializing_if = "Option::is_none")]
+    pub access_token: Option<String>,
+    #[serde(rename = "UserAttributeNames", skip_serializing_if = "Option::is_none")]
+    pub user_attribute_names: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteUserAttributesResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DeleteUserPoolClientRequest {
     #[serde(rename = "ClientId", skip_serializing_if = "Option::is_none")]
     pub client_id: Option<String>,
@@ -1424,6 +1437,31 @@ pub struct GetIdentityProviderByIdentifierRequest {
 pub struct GetIdentityProviderByIdentifierResponse {
     #[serde(rename = "IdentityProvider", skip_serializing_if = "Option::is_none")]
     pub identity_provider: Option<Box<IdentityProviderType>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetTokensFromRefreshTokenRequest {
+    #[serde(rename = "ClientId", skip_serializing_if = "Option::is_none")]
+    pub client_id: Option<String>,
+    #[serde(rename = "ClientMetadata", skip_serializing_if = "Option::is_none")]
+    pub client_metadata: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "ClientSecret", skip_serializing_if = "Option::is_none")]
+    pub client_secret: Option<String>,
+    #[serde(rename = "DeviceKey", skip_serializing_if = "Option::is_none")]
+    pub device_key: Option<String>,
+    #[serde(rename = "RefreshToken", skip_serializing_if = "Option::is_none")]
+    pub refresh_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetTokensFromRefreshTokenResponse {
+    #[serde(
+        rename = "AuthenticationResult",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub authentication_result: Option<Box<AuthenticationResultType>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

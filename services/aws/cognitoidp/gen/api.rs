@@ -435,8 +435,8 @@ pub trait Api: Send + Sync {
     async fn delete_user_attributes(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteUserAttributesRequest>,
+    ) -> Result<DeleteUserAttributesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_user_pool(
@@ -666,8 +666,8 @@ pub trait Api: Send + Sync {
     async fn get_tokens_from_refresh_token(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetTokensFromRefreshTokenRequest>,
+    ) -> Result<GetTokensFromRefreshTokenResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_ui_customization(
@@ -1622,7 +1622,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.delete_user(ctx, Request { body, raw: input }).await?)
         }
         super::op::DELETE_USER_ATTRIBUTES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteUserAttributesRequest = decode(&input.body)?;
             encode(
                 api.delete_user_attributes(ctx, Request { body, raw: input })
                     .await?,
@@ -1844,7 +1844,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_TOKENS_FROM_REFRESH_TOKEN => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetTokensFromRefreshTokenRequest = decode(&input.body)?;
             encode(
                 api.get_tokens_from_refresh_token(ctx, Request { body, raw: input })
                     .await?,

@@ -1519,6 +1519,7 @@ dependencies = [
  "mcle-sdk",
  "quick-xml",
  "ring",
+ "saphyr-parser",
  "serde",
  "serde_json",
  "time",
@@ -2070,8 +2071,10 @@ dependencies = [
  "async-trait",
  "mcle-cloud-aws",
  "mcle-sdk",
+ "rcgen",
  "serde",
  "serde_json",
+ "time",
 ]
 
 [[package]]
@@ -2566,6 +2569,7 @@ dependencies = [
  "mcle-testkit",
  "serde",
  "serde_json",
+ "sha2 0.10.9",
  "time",
  "tokio",
 ]
@@ -2837,10 +2841,12 @@ dependencies = [
  "async-trait",
  "mcle-cloud-aws",
  "mcle-engine-crud",
+ "mcle-s3",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
  "serde_json",
+ "time",
  "tokio",
 ]
 

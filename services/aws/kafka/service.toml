@@ -161,3 +161,23 @@ resource = "path:ClusterOperationArn"
 custom = true
 level = "L2"
 resource = "path:ClusterOperationArn"
+
+[ops.UpdateStorage]
+custom = true
+level = "L2"
+resource = "path:ClusterArn"
+
+[ops.UpdateMonitoring]
+custom = true
+level = "L2"
+resource = "path:ClusterArn"
+
+[ops.UpdateSecurity]
+custom = true
+level = "L2"
+resource = "path:ClusterArn"
+
+[ops.UpdateConnectivity]
+custom = true
+level = "L2"
+resource = "path:ClusterArn"

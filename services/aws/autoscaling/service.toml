@@ -343,3 +343,8 @@ level = "L2"
 resource = "template:*"
 custom = true
 level = "L2"
+
+[ops.DescribeMetricCollectionTypes]
+resource = "template:*"
+custom = true
+level = "L2"

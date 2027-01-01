@@ -7,6 +7,8 @@ engines = ["crud", "kvdoc"]
 owners = ["@mcle/aws"]
 facade = "custom"
 known_gaps = [
+    "Changes reach a Kinesis destination as part of the request that made them; a stream that refuses them is retried after the next DynamoDB request.",
+    "Contributor insights settings are kept; no CloudWatch rules or metrics are made.",
     "PartiQL covers SELECT, INSERT, UPDATE and DELETE; EXISTS, IS NULL and the set functions of UPDATE are not supported.",
     "Point-in-time restore gives the table as it is now (UseLatestRestorableTime); no history is kept, and backups complete at once.",
     "Global tables (2019.11.21) replicate at once, so replicas never lag and never conflict; multi-Region strong consistency and witnesses are refused, and there is no replica auto scaling.",
@@ -35,7 +37,7 @@ name_output = "TableName"
 generate = "TableId={uuid}"
 defaults = '{"TableStatus":"ACTIVE","ItemCount":0,"TableSizeBytes":0,"DeletionProtectionEnabled":false,"BillingMode":"PROVISIONED","Tags":[],"TableClassSummary":{"TableClass":"STANDARD"}}'
 "copy.CreateTable" = "BillingModeSummary.BillingMode=BillingMode"
-redact = "ResourcePolicy"
+redact = "ResourcePolicy,_StreamStart,_StreamEnd"
 created_field = "CreationDateTime"
 wrap = "Table"
 "wrap.CreateTable" = "TableDescription"
@@ -254,3 +256,69 @@ level = "L2"
 resource = "template:{TableName}"
 custom = true
 level = "L2"
+
+[ops.EnableKinesisStreamingDestination]
+resource = "template:table/{TableName}"
+custom = true
+level = "L2"
+permissions = [
+  { action = "dynamodb:EnableKinesisStreamingDestination" },
+  { action = "kinesis:PutRecord", resource = "{StreamArn}" },
+  { action = "kinesis:DescribeStream", resource = "{StreamArn}" },
+]
+
+[ops.DisableKinesisStreamingDestination]
+resource = "template:table/{TableName}"
+custom = true
+level = "L2"
+
+[ops.DescribeKinesisStreamingDestination]
+resource = "template:table/{TableName}"
+custom = true
+level = "L2"
+
+[ops.UpdateKinesisStreamingDestination]
+resource = "template:table/{TableName}"
+custom = true
+level = "L2"
+
+[ops.DescribeLimits]
+custom = true
+level = "L2"
+
+[ops.DescribeEndpoints]
+custom = true
+level = "L2"
+
+[ops.ListGlobalTables]
+custom = true
+level = "L2"
+
+[ops.ListContributorInsights]
+custom = true
+level = "L1"
+
+[ops.CreateGlobalTable]
+resource = "template:global-table/{GlobalTableName}"
+custom = true
+level = "L2"
+
+[ops.DescribeGlobalTable]
+resource = "template:global-table/{GlobalTableName}"
+custom = true
+level = "L2"
+
+[ops.UpdateGlobalTable]
+resource = "template:global-table/{GlobalTableName}"
+custom = true
+level = "L2"
+
+[ops.UpdateContributorInsights]
+resource = "template:table/{TableName}"
+custom = true
+level = "L1"
+
+[ops.DescribeContributorInsights]
+resource = "template:table/{TableName}"
+custom = true
+level = "L1"

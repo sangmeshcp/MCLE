@@ -40,6 +40,27 @@ pub struct AppSyncParameters {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct Archive {
+    #[serde(rename = "ArchiveName", skip_serializing_if = "Option::is_none")]
+    pub archive_name: Option<String>,
+    #[serde(rename = "CreationTime", skip_serializing_if = "Option::is_none")]
+    pub creation_time: Option<serde_json::Value>,
+    #[serde(rename = "EventCount", skip_serializing_if = "Option::is_none")]
+    pub event_count: Option<i64>,
+    #[serde(rename = "EventSourceArn", skip_serializing_if = "Option::is_none")]
+    pub event_source_arn: Option<String>,
+    #[serde(rename = "RetentionDays", skip_serializing_if = "Option::is_none")]
+    pub retention_days: Option<i64>,
+    #[serde(rename = "SizeBytes", skip_serializing_if = "Option::is_none")]
+    pub size_bytes: Option<i64>,
+    #[serde(rename = "State", skip_serializing_if = "Option::is_none")]
+    pub state: Option<String>,
+    #[serde(rename = "StateReason", skip_serializing_if = "Option::is_none")]
+    pub state_reason: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct AwsVpcConfiguration {
     #[serde(rename = "AssignPublicIp", skip_serializing_if = "Option::is_none")]
     pub assign_public_ip: Option<String>,
@@ -74,6 +95,24 @@ pub struct BatchParameters {
 pub struct BatchRetryStrategy {
     #[serde(rename = "Attempts", skip_serializing_if = "Option::is_none")]
     pub attempts: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CancelReplayRequest {
+    #[serde(rename = "ReplayName", skip_serializing_if = "Option::is_none")]
+    pub replay_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CancelReplayResponse {
+    #[serde(rename = "ReplayArn", skip_serializing_if = "Option::is_none")]
+    pub replay_arn: Option<String>,
+    #[serde(rename = "State", skip_serializing_if = "Option::is_none")]
+    pub state: Option<String>,
+    #[serde(rename = "StateReason", skip_serializing_if = "Option::is_none")]
+    pub state_reason: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -288,6 +327,36 @@ pub struct CreateApiDestinationResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct CreateArchiveRequest {
+    #[serde(rename = "ArchiveName", skip_serializing_if = "Option::is_none")]
+    pub archive_name: Option<String>,
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "EventPattern", skip_serializing_if = "Option::is_none")]
+    pub event_pattern: Option<String>,
+    #[serde(rename = "EventSourceArn", skip_serializing_if = "Option::is_none")]
+    pub event_source_arn: Option<String>,
+    #[serde(rename = "KmsKeyIdentifier", skip_serializing_if = "Option::is_none")]
+    pub kms_key_identifier: Option<String>,
+    #[serde(rename = "RetentionDays", skip_serializing_if = "Option::is_none")]
+    pub retention_days: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateArchiveResponse {
+    #[serde(rename = "ArchiveArn", skip_serializing_if = "Option::is_none")]
+    pub archive_arn: Option<String>,
+    #[serde(rename = "CreationTime", skip_serializing_if = "Option::is_none")]
+    pub creation_time: Option<serde_json::Value>,
+    #[serde(rename = "State", skip_serializing_if = "Option::is_none")]
+    pub state: Option<String>,
+    #[serde(rename = "StateReason", skip_serializing_if = "Option::is_none")]
+    pub state_reason: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct CreateConnectionApiKeyAuthRequestParameters {
     #[serde(rename = "ApiKeyName", skip_serializing_if = "Option::is_none")]
     pub api_key_name: Option<String>,
@@ -468,6 +537,17 @@ pub struct DeleteApiDestinationResponse {}
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DeleteArchiveRequest {
+    #[serde(rename = "ArchiveName", skip_serializing_if = "Option::is_none")]
+    pub archive_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteArchiveResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DeleteConnectionRequest {
     #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
@@ -542,6 +622,42 @@ pub struct DescribeApiDestinationResponse {
     pub last_modified_time: Option<serde_json::Value>,
     #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeArchiveRequest {
+    #[serde(rename = "ArchiveName", skip_serializing_if = "Option::is_none")]
+    pub archive_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeArchiveResponse {
+    #[serde(rename = "ArchiveArn", skip_serializing_if = "Option::is_none")]
+    pub archive_arn: Option<String>,
+    #[serde(rename = "ArchiveName", skip_serializing_if = "Option::is_none")]
+    pub archive_name: Option<String>,
+    #[serde(rename = "CreationTime", skip_serializing_if = "Option::is_none")]
+    pub creation_time: Option<serde_json::Value>,
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "EventCount", skip_serializing_if = "Option::is_none")]
+    pub event_count: Option<i64>,
+    #[serde(rename = "EventPattern", skip_serializing_if = "Option::is_none")]
+    pub event_pattern: Option<String>,
+    #[serde(rename = "EventSourceArn", skip_serializing_if = "Option::is_none")]
+    pub event_source_arn: Option<String>,
+    #[serde(rename = "KmsKeyIdentifier", skip_serializing_if = "Option::is_none")]
+    pub kms_key_identifier: Option<String>,
+    #[serde(rename = "RetentionDays", skip_serializing_if = "Option::is_none")]
+    pub retention_days: Option<i64>,
+    #[serde(rename = "SizeBytes", skip_serializing_if = "Option::is_none")]
+    pub size_bytes: Option<i64>,
+    #[serde(rename = "State", skip_serializing_if = "Option::is_none")]
+    pub state: Option<String>,
+    #[serde(rename = "StateReason", skip_serializing_if = "Option::is_none")]
+    pub state_reason: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -637,6 +753,45 @@ pub struct DescribeEventBusResponse {
     pub name: Option<String>,
     #[serde(rename = "Policy", skip_serializing_if = "Option::is_none")]
     pub policy: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeReplayRequest {
+    #[serde(rename = "ReplayName", skip_serializing_if = "Option::is_none")]
+    pub replay_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeReplayResponse {
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "Destination", skip_serializing_if = "Option::is_none")]
+    pub destination: Option<Box<ReplayDestination>>,
+    #[serde(rename = "EventEndTime", skip_serializing_if = "Option::is_none")]
+    pub event_end_time: Option<serde_json::Value>,
+    #[serde(
+        rename = "EventLastReplayedTime",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub event_last_replayed_time: Option<serde_json::Value>,
+    #[serde(rename = "EventSourceArn", skip_serializing_if = "Option::is_none")]
+    pub event_source_arn: Option<String>,
+    #[serde(rename = "EventStartTime", skip_serializing_if = "Option::is_none")]
+    pub event_start_time: Option<serde_json::Value>,
+    #[serde(rename = "ReplayArn", skip_serializing_if = "Option::is_none")]
+    pub replay_arn: Option<String>,
+    #[serde(rename = "ReplayEndTime", skip_serializing_if = "Option::is_none")]
+    pub replay_end_time: Option<serde_json::Value>,
+    #[serde(rename = "ReplayName", skip_serializing_if = "Option::is_none")]
+    pub replay_name: Option<String>,
+    #[serde(rename = "ReplayStartTime", skip_serializing_if = "Option::is_none")]
+    pub replay_start_time: Option<serde_json::Value>,
+    #[serde(rename = "State", skip_serializing_if = "Option::is_none")]
+    pub state: Option<String>,
+    #[serde(rename = "StateReason", skip_serializing_if = "Option::is_none")]
+    pub state_reason: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -815,6 +970,30 @@ pub struct ListApiDestinationsResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ListArchivesRequest {
+    #[serde(rename = "EventSourceArn", skip_serializing_if = "Option::is_none")]
+    pub event_source_arn: Option<String>,
+    #[serde(rename = "Limit", skip_serializing_if = "Option::is_none")]
+    pub limit: Option<i64>,
+    #[serde(rename = "NamePrefix", skip_serializing_if = "Option::is_none")]
+    pub name_prefix: Option<String>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(rename = "State", skip_serializing_if = "Option::is_none")]
+    pub state: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListArchivesResponse {
+    #[serde(rename = "Archives", skip_serializing_if = "Option::is_none")]
+    pub archives: Option<Vec<Archive>>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ListConnectionsRequest {
     #[serde(rename = "ConnectionState", skip_serializing_if = "Option::is_none")]
     pub connection_state: Option<String>,
@@ -853,6 +1032,30 @@ pub struct ListEventBusesResponse {
     pub event_buses: Option<Vec<EventBus>>,
     #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
     pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListReplaysRequest {
+    #[serde(rename = "EventSourceArn", skip_serializing_if = "Option::is_none")]
+    pub event_source_arn: Option<String>,
+    #[serde(rename = "Limit", skip_serializing_if = "Option::is_none")]
+    pub limit: Option<i64>,
+    #[serde(rename = "NamePrefix", skip_serializing_if = "Option::is_none")]
+    pub name_prefix: Option<String>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(rename = "State", skip_serializing_if = "Option::is_none")]
+    pub state: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListReplaysResponse {
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(rename = "Replays", skip_serializing_if = "Option::is_none")]
+    pub replays: Option<Vec<Replay>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1164,6 +1367,41 @@ pub struct RemoveTargetsResultEntry {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct Replay {
+    #[serde(rename = "EventEndTime", skip_serializing_if = "Option::is_none")]
+    pub event_end_time: Option<serde_json::Value>,
+    #[serde(
+        rename = "EventLastReplayedTime",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub event_last_replayed_time: Option<serde_json::Value>,
+    #[serde(rename = "EventSourceArn", skip_serializing_if = "Option::is_none")]
+    pub event_source_arn: Option<String>,
+    #[serde(rename = "EventStartTime", skip_serializing_if = "Option::is_none")]
+    pub event_start_time: Option<serde_json::Value>,
+    #[serde(rename = "ReplayEndTime", skip_serializing_if = "Option::is_none")]
+    pub replay_end_time: Option<serde_json::Value>,
+    #[serde(rename = "ReplayName", skip_serializing_if = "Option::is_none")]
+    pub replay_name: Option<String>,
+    #[serde(rename = "ReplayStartTime", skip_serializing_if = "Option::is_none")]
+    pub replay_start_time: Option<serde_json::Value>,
+    #[serde(rename = "State", skip_serializing_if = "Option::is_none")]
+    pub state: Option<String>,
+    #[serde(rename = "StateReason", skip_serializing_if = "Option::is_none")]
+    pub state_reason: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ReplayDestination {
+    #[serde(rename = "Arn", skip_serializing_if = "Option::is_none")]
+    pub arn: Option<String>,
+    #[serde(rename = "FilterArns", skip_serializing_if = "Option::is_none")]
+    pub filter_arns: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct RetryPolicy {
     #[serde(
         rename = "MaximumEventAgeInSeconds",
@@ -1240,6 +1478,36 @@ pub struct SageMakerPipelineParameters {
 pub struct SqsParameters {
     #[serde(rename = "MessageGroupId", skip_serializing_if = "Option::is_none")]
     pub message_group_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct StartReplayRequest {
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "Destination", skip_serializing_if = "Option::is_none")]
+    pub destination: Option<Box<ReplayDestination>>,
+    #[serde(rename = "EventEndTime", skip_serializing_if = "Option::is_none")]
+    pub event_end_time: Option<serde_json::Value>,
+    #[serde(rename = "EventSourceArn", skip_serializing_if = "Option::is_none")]
+    pub event_source_arn: Option<String>,
+    #[serde(rename = "EventStartTime", skip_serializing_if = "Option::is_none")]
+    pub event_start_time: Option<serde_json::Value>,
+    #[serde(rename = "ReplayName", skip_serializing_if = "Option::is_none")]
+    pub replay_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct StartReplayResponse {
+    #[serde(rename = "ReplayArn", skip_serializing_if = "Option::is_none")]
+    pub replay_arn: Option<String>,
+    #[serde(rename = "ReplayStartTime", skip_serializing_if = "Option::is_none")]
+    pub replay_start_time: Option<serde_json::Value>,
+    #[serde(rename = "State", skip_serializing_if = "Option::is_none")]
+    pub state: Option<String>,
+    #[serde(rename = "StateReason", skip_serializing_if = "Option::is_none")]
+    pub state_reason: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1375,6 +1643,34 @@ pub struct UpdateApiDestinationResponse {
     pub creation_time: Option<serde_json::Value>,
     #[serde(rename = "LastModifiedTime", skip_serializing_if = "Option::is_none")]
     pub last_modified_time: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateArchiveRequest {
+    #[serde(rename = "ArchiveName", skip_serializing_if = "Option::is_none")]
+    pub archive_name: Option<String>,
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "EventPattern", skip_serializing_if = "Option::is_none")]
+    pub event_pattern: Option<String>,
+    #[serde(rename = "KmsKeyIdentifier", skip_serializing_if = "Option::is_none")]
+    pub kms_key_identifier: Option<String>,
+    #[serde(rename = "RetentionDays", skip_serializing_if = "Option::is_none")]
+    pub retention_days: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateArchiveResponse {
+    #[serde(rename = "ArchiveArn", skip_serializing_if = "Option::is_none")]
+    pub archive_arn: Option<String>,
+    #[serde(rename = "CreationTime", skip_serializing_if = "Option::is_none")]
+    pub creation_time: Option<serde_json::Value>,
+    #[serde(rename = "State", skip_serializing_if = "Option::is_none")]
+    pub state: Option<String>,
+    #[serde(rename = "StateReason", skip_serializing_if = "Option::is_none")]
+    pub state_reason: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

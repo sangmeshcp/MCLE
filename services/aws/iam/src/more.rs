@@ -154,7 +154,7 @@ impl Iam {
         Store::new(self.host.state.clone(), "aws-iam-account")
     }
 
-    fn setting(&self, ctx: &RequestContext, name: &str) -> Option<Value> {
+    pub(crate) fn setting(&self, ctx: &RequestContext, name: &str) -> Option<Value> {
         self.account_settings()
             .get(&ctx.sandbox, &format!("{}/{name}", account(ctx)))
     }
@@ -724,7 +724,10 @@ impl Iam {
                 if op == "GetLoginProfile" {
                     return Ok(json!({ "LoginProfile": profile }));
                 }
-                // There is no console to sign in to, so the password itself is not kept.
+                // There is no console to sign in to; only a digest is kept, for ChangePassword.
+                if let Some(password) = input.body_str("Password") {
+                    body["_password"] = json!(crate::remainders::digest(name, password));
+                }
                 if create {
                     required(input, "Password")?;
                     profile = json!({
@@ -946,6 +949,11 @@ impl Iam {
                 self.simulate(ctx, input, Some(arn))?
             }
             "SimulateCustomPolicy" => self.simulate(ctx, input, None)?,
+            "ChangePassword"
+            | "GenerateCredentialReport"
+            | "GetCredentialReport"
+            | "GetAccountAuthorizationDetails" => return self.remainder(ctx, op, input),
+            _ if op.contains("ServiceSpecific") => return self.remainder(ctx, op, input),
             _ => return self.credentials(ctx, op, input),
         })
     }

@@ -64,15 +64,15 @@ pub trait Api: Send + Sync {
     async fn start_delivery_stream_encryption(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<StartDeliveryStreamEncryptionInput>,
+    ) -> Result<StartDeliveryStreamEncryptionOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn stop_delivery_stream_encryption(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<StopDeliveryStreamEncryptionInput>,
+    ) -> Result<StopDeliveryStreamEncryptionOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn tag_delivery_stream(
@@ -167,14 +167,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::START_DELIVERY_STREAM_ENCRYPTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: StartDeliveryStreamEncryptionInput = decode(&input.body)?;
             encode(
                 api.start_delivery_stream_encryption(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::STOP_DELIVERY_STREAM_ENCRYPTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: StopDeliveryStreamEncryptionInput = decode(&input.body)?;
             encode(
                 api.stop_delivery_stream_encryption(ctx, Request { body, raw: input })
                     .await?,

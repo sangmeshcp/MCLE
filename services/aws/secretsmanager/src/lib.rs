@@ -2,6 +2,8 @@
 
 #[path = "../gen/mod.rs"]
 pub mod gen;
+mod replicas;
+mod rotation;
 
 use mcle_cloud_aws::template;
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
@@ -25,13 +27,15 @@ pub struct SecretsManager {
     generic: GenericCrudFacade,
     versions: SecretsEngine,
     host: Host,
+    /// For the task a rotation runs on.
+    me: std::sync::OnceLock<std::sync::Weak<SecretsManager>>,
 }
 
 pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
     let shaper = adapter
         .crud_shaper(gen::MANIFEST.protocol)
         .unwrap_or_else(|| Arc::new(NoShaper));
-    Arc::new(SecretsManager {
+    let f = Arc::new(SecretsManager {
         generic: GenericCrudFacade::new(
             host,
             &gen::MANIFEST,
@@ -42,7 +46,11 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
         ),
         versions: SecretsEngine::new(host),
         host: host.clone(),
-    })
+        me: Default::default(),
+    });
+    // Set once, here.
+    let _ = f.me.set(Arc::downgrade(&f));
+    f
 }
 
 const CURRENT: &str = "AWSCURRENT";
@@ -359,8 +367,14 @@ impl SecretsManager {
                 }
                 json!({"SecretValues": values, "Errors": errors})
             }
+            "RotateSecret" => self.rotate_secret(ctx, input)?,
+            "CancelRotateSecret" => self.cancel_rotation(ctx, input)?,
+            "ValidateResourcePolicy" => self.validate_policy(ctx, input)?,
+            "ReplicateSecretToRegions"
+            | "RemoveRegionsFromReplication"
+            | "StopReplicationToReplica" => self.replication_op(ctx, op, input)?,
             "PutSecretValue" => {
-                let rec = self.live(ctx, &secret_id)?;
+                let rec = self.primary(ctx, &secret_id)?;
                 let stages = match input.body.get("VersionStages").and_then(Value::as_array) {
                     Some(s) => s
                         .iter()
@@ -369,14 +383,23 @@ impl SecretsManager {
                     None => vec![CURRENT.into()],
                 };
                 let v = self.put_version(ctx, &rec, input, stages)?;
+                // The rotation's version now exists.
+                if rec.body["_pending"] == v.id.as_str() {
+                    let mut body = rec.body.clone();
+                    if let Some(o) = body.as_object_mut() {
+                        o.remove("_pending");
+                    }
+                    self.replace(ctx, rec.clone(), body)?;
+                }
                 let mut out = ident(&rec);
                 out["VersionId"] = json!(v.id);
                 out["VersionStages"] = json!(v.labels);
                 out
             }
             "GetSecretValue" => {
+                self.rotate_if_due(ctx, &secret_id);
                 let rec = self.live(ctx, &secret_id)?;
-                let s = self.versions.get(sb, &rec.id);
+                let s = self.versions.get(sb, &self.versions_key(ctx, &rec));
                 let by_id = input.body_str("VersionId");
                 let stage = input.body_str("VersionStage");
                 let v = match (by_id, stage) {
@@ -409,18 +432,23 @@ impl SecretsManager {
                 let rec = self.record(ctx, &secret_id)?;
                 let deprecated = input.body["IncludeDeprecated"].as_bool().unwrap_or(false);
                 let mut out = ident(&rec);
-                out["Versions"] = self
+                let mut versions: Vec<Value> = self
                     .versions
-                    .get(sb, &rec.id)
+                    .get(sb, &self.versions_key(ctx, &rec))
                     .versions
                     .iter()
                     .filter(|v| deprecated || !v.labels.is_empty())
                     .map(version_json)
                     .collect();
+                if let Some(pending) = rec.body["_pending"].as_str() {
+                    versions
+                        .push(json!({"VersionId": pending, "VersionStages": [rotation::PENDING]}));
+                }
+                out["Versions"] = json!(versions);
                 out
             }
             "UpdateSecretVersionStage" => {
-                let rec = self.live(ctx, &secret_id)?;
+                let rec = self.primary(ctx, &secret_id)?;
                 let stage = input.body_str("VersionStage").unwrap_or_default();
                 let from = input.body_str("RemoveFromVersionId");
                 let to = input.body_str("MoveToVersionId");
@@ -429,13 +457,38 @@ impl SecretsManager {
                         "You must specify MoveToVersionId or RemoveFromVersionId.",
                     ));
                 }
-                self.versions
-                    .move_label(sb, &rec.id, stage, from, to, Some(ROTATION))
-                    .map_err(engine_error)?;
+                // Taking AWSPENDING off a rotation that stored nothing abandons it.
+                let abandons = stage == rotation::PENDING
+                    && to.is_none()
+                    && from.is_some_and(|f| rec.body["_pending"] == f);
+                if abandons {
+                    let mut body = rec.body.clone();
+                    if let Some(o) = body.as_object_mut() {
+                        o.remove("_pending");
+                    }
+                    self.replace(ctx, rec.clone(), body)?;
+                } else {
+                    self.versions
+                        .move_label(sb, &rec.id, stage, from, to, Some(ROTATION))
+                        .map_err(engine_error)?;
+                }
                 ident(&rec)
             }
             "DeleteSecret" => {
                 let rec = self.record(ctx, &secret_id)?;
+                if self.is_replica(ctx, &rec) {
+                    return Err(invalid_request(
+                        "You can't delete a replica secret; stop replication first.",
+                    ));
+                }
+                if rec.body["ReplicationStatus"]
+                    .as_array()
+                    .is_some_and(|all| all.iter().any(|s| s["Status"] == "InSync"))
+                {
+                    return Err(invalid_parameter(
+                        "You can't delete a primary secret that is replicated to other Regions. Remove the replicas first.",
+                    ));
+                }
                 let force = input.body["ForceDeleteWithoutRecovery"]
                     .as_bool()
                     .unwrap_or(false);
@@ -499,33 +552,49 @@ impl SecretsManager {
                     }
                 }
             }
-            "PutResourcePolicy"
-                if !input
-                    .body_str("ResourcePolicy")
-                    .and_then(|p| serde_json::from_str::<Value>(p).ok())
-                    .is_some_and(|d| d["Statement"].is_array() || d["Statement"].is_object()) =>
-            {
-                return Err(
-                    CloudError::invalid("This resource policy contains a syntax error.")
-                        .with_code("MalformedPolicyDocumentException"),
-                );
-            }
             "UpdateSecret"
             | "TagResource"
             | "UntagResource"
             | "PutResourcePolicy"
             | "DeleteResourcePolicy" => {
                 let id = input.body_str("SecretId").unwrap_or_default();
+                if op == "PutResourcePolicy" {
+                    let policy = input.body_str("ResourcePolicy").unwrap_or_default();
+                    let document = replicas::policy_document(policy)?;
+                    let public = replicas::policy_problems(&document)
+                        .iter()
+                        .any(|(check, _)| *check == "BlockPublicAccess");
+                    if public && input.body["BlockPublicPolicy"] == true {
+                        return Err(CloudError::invalid(
+                            "You can't attach a resource-based policy that grants broad access to the secret.",
+                        )
+                        .with_code("PublicPolicyException"));
+                    }
+                }
                 if self.find(ctx, id).is_some() {
-                    self.live(ctx, id)?;
+                    self.primary(ctx, id)?;
                 }
             }
             "DescribeSecret" | "GetResourcePolicy" => {
-                self.find(ctx, input.body_str("SecretId").unwrap_or_default());
+                let id = input.body_str("SecretId").unwrap_or_default();
+                self.rotate_if_due(ctx, id);
             }
             _ => {}
         }
         Ok(())
+    }
+
+    fn replicate_new(
+        &self,
+        ctx: &RequestContext,
+        input: &OpInput,
+        name: &str,
+    ) -> Result<Value, CloudError> {
+        let overwrite = input.body["ForceOverwriteReplicaSecret"]
+            .as_bool()
+            .unwrap_or(false);
+        let rec = self.record(ctx, name)?;
+        self.replicate(ctx, rec, &input.body["AddReplicaRegions"], overwrite)
     }
 
     /// Adds version details to generic responses and hides deleted secrets from listings.
@@ -546,10 +615,29 @@ impl SecretsManager {
                 let rec = self.record(ctx, &key)?;
                 let version = self.put_version(ctx, &rec, input, vec![CURRENT.into()])?;
                 v["VersionId"] = json!(version.id);
+                self.sync(ctx, &rec.id)?;
+                if op == "CreateSecret" && !input.body["AddReplicaRegions"].is_null() {
+                    v["ReplicationStatus"] = self.replicate_new(ctx, input, &key)?;
+                }
+            }
+            "CreateSecret" if !input.body["AddReplicaRegions"].is_null() => {
+                let key = v["Name"].as_str().unwrap_or_default().to_string();
+                v["ReplicationStatus"] = self.replicate_new(ctx, input, &key)?;
+            }
+            "UpdateSecret"
+            | "TagResource"
+            | "UntagResource"
+            | "PutResourcePolicy"
+            | "DeleteResourcePolicy" => {
+                let id = input.body_str("SecretId").unwrap_or_default();
+                self.sync(ctx, &Self::record_id(ctx, id))?;
             }
             "DescribeSecret" => {
                 let rec = self.record(ctx, v["Name"].as_str().unwrap_or_default())?;
-                let map = stages_map(&self.versions.get(sb, &rec.id));
+                let mut map = stages_map(&self.versions.get(sb, &self.versions_key(ctx, &rec)));
+                if let Some(pending) = rec.body["_pending"].as_str() {
+                    map.insert(pending.into(), json!([rotation::PENDING]));
+                }
                 if !map.is_empty() {
                     v["VersionIdsToStages"] = Value::Object(map);
                 }
@@ -591,7 +679,7 @@ impl SecretsManager {
 }
 
 // One change at a time: a handler reads records, changes them and writes them back.
-static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
+pub(crate) static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
 
 #[async_trait::async_trait]
 impl ServiceFacade for SecretsManager {

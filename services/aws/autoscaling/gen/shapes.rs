@@ -1039,6 +1039,15 @@ pub struct DescribeLoadBalancersResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DescribeMetricCollectionTypesAnswer {
+    #[serde(rename = "Granularities", skip_serializing_if = "Option::is_none")]
+    pub granularities: Option<Vec<MetricGranularityType>>,
+    #[serde(rename = "Metrics", skip_serializing_if = "Option::is_none")]
+    pub metrics: Option<Vec<MetricCollectionType>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DescribeNotificationConfigurationsAnswer {
     #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
     pub next_token: Option<String>,
@@ -1997,6 +2006,13 @@ pub struct Metric {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct MetricCollectionType {
+    #[serde(rename = "Metric", skip_serializing_if = "Option::is_none")]
+    pub metric: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct MetricDataQuery {
     #[serde(rename = "Expression", skip_serializing_if = "Option::is_none")]
     pub expression: Option<String>,
@@ -2017,6 +2033,13 @@ pub struct MetricDimension {
     pub name: Option<String>,
     #[serde(rename = "Value", skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MetricGranularityType {
+    #[serde(rename = "Granularity", skip_serializing_if = "Option::is_none")]
+    pub granularity: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

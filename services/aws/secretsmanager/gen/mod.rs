@@ -59,6 +59,20 @@ const PERMISSIONS_0: &[Permission] = &[
         context: &[],
     },
 ];
+const PERMISSIONS_1: &[Permission] = &[
+    Permission {
+        action: IamAction("secretsmanager:RotateSecret"),
+        resource: "{SecretId}",
+        check: Check::Always,
+        context: &[],
+    },
+    Permission {
+        action: IamAction("lambda:InvokeFunction"),
+        resource: "{RotationLambdaARN}",
+        check: Check::IfSent,
+        context: &[],
+    },
+];
 pub static OPS: [OpMeta; 26] = [
     OpMeta {
         name: "AssociateCrossAccountReplica",
@@ -87,8 +101,8 @@ pub static OPS: [OpMeta; 26] = [
     OpMeta {
         name: "CancelRotateSecret",
         iam_action: IamAction("secretsmanager:CancelRotateSecret"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("{SecretId}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -273,8 +287,8 @@ pub static OPS: [OpMeta; 26] = [
     OpMeta {
         name: "RemoveRegionsFromReplication",
         iam_action: IamAction("secretsmanager:RemoveRegionsFromReplication"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("{SecretId}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -285,8 +299,8 @@ pub static OPS: [OpMeta; 26] = [
     OpMeta {
         name: "ReplicateSecretToRegions",
         iam_action: IamAction("secretsmanager:ReplicateSecretToRegions"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("{SecretId}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -309,20 +323,20 @@ pub static OPS: [OpMeta; 26] = [
     OpMeta {
         name: "RotateSecret",
         iam_action: IamAction("secretsmanager:RotateSecret"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("{SecretId}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Token("ClientRequestToken"),
         plane: Plane::Control,
         crud: None,
-        permissions: &[],
+        permissions: PERMISSIONS_1,
     },
     OpMeta {
         name: "StopReplicationToReplica",
         iam_action: IamAction("secretsmanager:StopReplicationToReplica"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("{SecretId}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -390,8 +404,8 @@ pub static OPS: [OpMeta; 26] = [
     OpMeta {
         name: "ValidateResourcePolicy",
         iam_action: IamAction("secretsmanager:ValidateResourcePolicy"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("{SecretId}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -511,35 +525,6 @@ pub static ROUTES: RouteTable = RouteTable {
     ],
 };
 
-pub static CRUD_RESOURCES: [CrudResource; 1] = [CrudResource {
-    type_name: "secret",
-    hints: &[
-        ("arn_output", "ARN"),
-        (
-            "arn_template",
-            "arn:{partition}:secretsmanager:{region}:{account}:secret:{name}-{rand6}",
-        ),
-        ("created_field", "CreatedDate"),
-        ("default.GetResourcePolicy", "{}"),
-        ("deleted_field", "DeletionDate"),
-        ("display", "Secrets Manager"),
-        ("field.DeleteResourcePolicy", "ResourcePolicy"),
-        ("field.GetResourcePolicy", "ResourcePolicy"),
-        ("field.PutResourcePolicy", "ResourcePolicy"),
-        ("id_field", "SecretId"),
-        ("list_field", "SecretList"),
-        ("list_remove.UntagResource", "Tags:Key:TagKeys"),
-        ("list_upsert.TagResource", "Tags:Key"),
-        ("name_field", "Name"),
-        ("name_output", "Name"),
-        ("out.GetResourcePolicy", "ResourcePolicy"),
-        (
-            "redact",
-            "SecretString,SecretBinary,ClientRequestToken,ForceOverwriteReplicaSecret",
-        ),
-        ("returns.TagResource", "empty"),
-        ("returns.UntagResource", "empty"),
-        ("unset.DeleteResourcePolicy", "1"),
-        ("updated_field", "LastChangedDate"),
-    ],
-}];
+pub static CRUD_RESOURCES: [CrudResource; 1] = [
+    CrudResource { type_name: "secret", hints: &[("arn_output", "ARN"), ("arn_template", "arn:{partition}:secretsmanager:{region}:{account}:secret:{name}-{rand6}"), ("created_field", "CreatedDate"), ("default.GetResourcePolicy", "{}"), ("deleted_field", "DeletionDate"), ("display", "Secrets Manager"), ("field.DeleteResourcePolicy", "ResourcePolicy"), ("field.GetResourcePolicy", "ResourcePolicy"), ("field.PutResourcePolicy", "ResourcePolicy"), ("id_field", "SecretId"), ("list_field", "SecretList"), ("list_remove.UntagResource", "Tags:Key:TagKeys"), ("list_upsert.TagResource", "Tags:Key"), ("name_field", "Name"), ("name_output", "Name"), ("out.GetResourcePolicy", "ResourcePolicy"), ("redact", "SecretString,SecretBinary,ClientRequestToken,ForceOverwriteReplicaSecret,AddReplicaRegions,BlockPublicPolicy,_pending"), ("returns.TagResource", "empty"), ("returns.UntagResource", "empty"), ("unset.DeleteResourcePolicy", "1"), ("updated_field", "LastChangedDate")] },
+];

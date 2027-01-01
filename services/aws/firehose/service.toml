@@ -74,3 +74,13 @@ resource = "template:deliverystream/{DeliveryStreamName}"
 custom = true
 level = "L2"
 resource = "template:deliverystream/{DeliveryStreamName}"
+
+[ops.StartDeliveryStreamEncryption]
+custom = true
+level = "L2"
+resource = "template:deliverystream/{DeliveryStreamName}"
+
+[ops.StopDeliveryStreamEncryption]
+custom = true
+level = "L2"
+resource = "template:deliverystream/{DeliveryStreamName}"

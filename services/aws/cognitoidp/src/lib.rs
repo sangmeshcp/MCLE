@@ -240,6 +240,7 @@ impl Cognito {
             CHANGE_PASSWORD => self.change_password(ctx, b)?,
             UPDATE_USER_ATTRIBUTES => self.update_attributes(ctx, b)?,
             DELETE_USER => self.delete_user(ctx, b)?,
+            DELETE_USER_ATTRIBUTES => self.delete_attributes(ctx, b)?,
             GLOBAL_SIGN_OUT => self.global_sign_out(ctx, b)?,
             REVOKE_TOKEN => self.revoke_token(ctx, b)?,
             ASSOCIATE_SOFTWARE_TOKEN => self.associate_totp(ctx, b)?,
@@ -305,6 +306,7 @@ impl ServiceFacade for Cognito {
             RESPOND_TO_AUTH_CHALLENGE => self.respond(ctx, b, false).await?,
             ADMIN_RESPOND_TO_AUTH_CHALLENGE => self.respond(ctx, b, true).await?,
             GET_USER_ATTRIBUTE_VERIFICATION_CODE => self.attribute_code(ctx, b).await?,
+            GET_TOKENS_FROM_REFRESH_TOKEN => self.tokens_from_refresh_token(ctx, b).await?,
             _ => self.stored(ctx, op, b)?,
         };
         Ok(OpOutput::json(match out {

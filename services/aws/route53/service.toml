@@ -175,3 +175,8 @@ level = "L2"
 resource = "template:hostedzone/{HostedZoneId}"
 custom = true
 level = "L2"
+
+[ops.ListTagsForResources]
+resource = "template:{ResourceType}/*"
+custom = true
+level = "L2"

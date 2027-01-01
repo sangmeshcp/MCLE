@@ -20,7 +20,17 @@ A queue engine and a pub/sub engine back every cloud's queues and topics. See
 - **Delivery.** Topics deliver to queues, functions and other topics inside MCLE, and push to
   `http://` endpoints, retrying failures three times.
 
+An EventBridge archive keeps the events its bus receives that match its pattern, and a replay
+sends those of a time window through the bus's rules again, marked with `replay-name`.
+
+SNS mobile push has platform applications and device endpoints; notifications are kept for
+`GET /_mcle/mailbox` (`channel` `push`) and never sent.
+
 ## Streams
+
+Kinesis `SubscribeToShard` returns the records there are and ends the event stream, waiting up
+to a second for one; a consumer subscribes again from the continuation sequence number, as it
+does when AWS ends a subscription.
 
 Kinesis Data Streams, Event Hubs, OCI Streaming and Kafka topics are logs with partitions,
 offsets, retention and consumer groups in one log engine. Kinesis shard iterators,

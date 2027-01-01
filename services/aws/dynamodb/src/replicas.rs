@@ -109,6 +109,9 @@ impl DynamoDb {
         ctx: &RequestContext,
         rec: &CrudRecord,
     ) -> Result<(), CloudError> {
+        if Self::old_global(&rec.body) {
+            return Ok(());
+        }
         for region in regions(&rec.body) {
             let id = id_in(&rec.id, &region);
             let Some(other) = self.record_at(ctx, &id).filter(|_| id != rec.id) else {
@@ -132,7 +135,7 @@ impl DynamoDb {
     }
 
     /// Removes `region` from the group `group` lists, rewriting every member's list.
-    fn set_regions(
+    pub(crate) fn set_regions(
         &self,
         ctx: &RequestContext,
         id: &str,
@@ -143,9 +146,9 @@ impl DynamoDb {
                 continue;
             };
             let mut b = rec.body.clone();
-            if group.len() > 1 {
+            if group.len() > 1 || Self::old_global(&b) {
                 b["_Replicas"] = json!(group);
-                b["GlobalTableVersion"] = json!(VERSION);
+                b["GlobalTableVersion"] = json!(Self::group_version(&b));
             } else if let Some(o) = b.as_object_mut() {
                 o.remove("_Replicas");
                 o.remove("GlobalTableVersion");

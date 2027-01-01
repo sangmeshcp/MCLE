@@ -1,5 +1,6 @@
 #![forbid(unsafe_code)]
 
+mod extras;
 #[path = "../gen/mod.rs"]
 pub mod gen;
 mod layers;
@@ -363,7 +364,7 @@ impl Lambda {
             o.retain(|k, _| {
                 !matches!(
                     k.as_str(),
-                    "_versions" | "_aliases" | "_policy" | "_next_version"
+                    "_versions" | "_aliases" | "_policy" | "_next_version" | "_Provisioned"
                 )
             });
         }
@@ -764,6 +765,10 @@ impl Lambda {
                         return Err(CloudError::new(ErrorKind::Conflict, "The Revision Id provided does not match the latest Revision Id. Call the GetFunction/GetAlias API to retrieve the latest Revision Id".to_string()).with_code("PreconditionFailedException").with_status(412));
                     }
                 }
+                let config = rec.body["_CodeSigningConfig"]["CodeSigningConfigArn"]
+                    .as_str()
+                    .unwrap_or_default();
+                self.check_signing(ctx, config, false)?;
                 let mut fields = Map::new();
                 self.apply_code(ctx, b, &mut fields)?;
                 if fields.is_empty() {
@@ -843,6 +848,9 @@ impl Lambda {
                         }
                         let mut body = rec.body.clone();
                         body["_versions"] = json!(versions);
+                        if let Some(o) = body["_Provisioned"].as_object_mut() {
+                            o.remove(v);
+                        }
                         self.save(ctx, rec, body)?;
                     }
                 }
@@ -919,6 +927,9 @@ impl Lambda {
                 if let Some(o) = body["_aliases"].as_object_mut() {
                     o.remove(name);
                 }
+                if let Some(o) = body["_Provisioned"].as_object_mut() {
+                    o.remove(name);
+                }
                 self.save(ctx, rec, body)?;
                 OpOutput::empty(204)
             }
@@ -941,6 +952,11 @@ impl Lambda {
                     .ok_or_else(|| invalid("ReservedConcurrentExecutions is required"))?;
                 if n > 900 {
                     return Err(invalid("Specified ReservedConcurrentExecutions for function decreases account's UnreservedConcurrentExecution below its minimum value of [100]."));
+                }
+                if extras::provisioned_total(&rec.body, "") > n {
+                    return Err(invalid(
+                        "ReservedConcurrentExecutions is below the function's provisioned concurrency",
+                    ));
                 }
                 let mut body = rec.body.clone();
                 body["_Concurrency"] = json!({"ReservedConcurrentExecutions": n});
@@ -1190,6 +1206,23 @@ impl ServiceFacade for Facade {
             let _records = lam.records.lock().unwrap_or_else(|e| e.into_inner());
             return lam.esm_op(ctx, meta.name, &input);
         }
+        let resource = input.param("Resource").unwrap_or_default();
+        if resource.contains(":code-signing-config:") {
+            let arn = mcle_sdk::util::percent_decode(resource);
+            return lam.signing_tags(ctx, meta.name, &arn, &input);
+        }
+        if meta.name.contains("CodeSigningConfig") {
+            let _records = lam.records.lock().unwrap_or_else(|e| e.into_inner());
+            return lam.signing_op(ctx, meta.name, &input);
+        }
+        if meta.name.contains("ProvisionedConcurrency") {
+            let _records = lam.records.lock().unwrap_or_else(|e| e.into_inner());
+            return lam.provisioned_op(ctx, meta.name, &input);
+        }
+        if meta.name.ends_with("ResourcePolicy") {
+            let _records = lam.records.lock().unwrap_or_else(|e| e.into_inner());
+            return lam.resource_policy_op(ctx, meta.name, &input);
+        }
         if meta.name.contains("Layer") {
             let _records = lam.records.lock().unwrap_or_else(|e| e.into_inner());
             return lam.layer_op(ctx, meta.name, &input);
@@ -1216,10 +1249,21 @@ impl Lambda {
                 if !image && (input.body["Runtime"].is_null() || input.body["Handler"].is_null()) {
                     return Err(invalid("Runtime and Handler are mandatory parameters for functions created with deployment packages."));
                 }
+                let signing = input.body["CodeSigningConfigArn"]
+                    .as_str()
+                    .unwrap_or_default()
+                    .to_string();
+                self.check_signing(ctx, &signing, image)?;
                 let mut fields = Map::new();
                 self.apply_code(ctx, &code, &mut fields)?;
                 if let Some(o) = input.body.as_object_mut() {
                     o.extend(fields);
+                    if o.remove("CodeSigningConfigArn").is_some() {
+                        o.insert(
+                            "_CodeSigningConfig".into(),
+                            json!({"CodeSigningConfigArn": signing}),
+                        );
+                    }
                 }
                 let runtime = input.body["Runtime"]
                     .as_str()

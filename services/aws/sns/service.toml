@@ -7,6 +7,8 @@ engines = ["crud", "mail", "pubsub", "queue"]
 owners = ["@mcle/aws"]
 facade = "custom"
 known_gaps = [
+  "Mobile push notifications are captured for `/_mcle/mailbox` and never sent; platform credentials are not checked with the push services, and delivery status logs are refused",
+  "Data protection policies accept only Audit operations without a findings destination; no message content is inspected",
   "Text messages are captured for `/_mcle/mailbox` and never sent; there are no delivery status logs or spend limits",
   "No number ever opts out by itself, so CheckIfPhoneNumberIsOptedOut is always false",
 ]
@@ -180,3 +182,66 @@ level = "L2"
 [ops.OptInPhoneNumber]
 custom = true
 level = "L2"
+
+[ops.CreatePlatformApplication]
+resource = "template:app/{Platform}/{Name}"
+custom = true
+level = "L2"
+
+[ops.GetPlatformApplicationAttributes]
+resource = "template:{PlatformApplicationArn}"
+custom = true
+level = "L2"
+
+[ops.SetPlatformApplicationAttributes]
+resource = "template:{PlatformApplicationArn}"
+custom = true
+level = "L2"
+
+[ops.DeletePlatformApplication]
+resource = "template:{PlatformApplicationArn}"
+custom = true
+level = "L2"
+
+[ops.ListPlatformApplications]
+custom = true
+level = "L2"
+
+[ops.CreatePlatformEndpoint]
+resource = "template:{PlatformApplicationArn}"
+custom = true
+level = "L2"
+
+[ops.GetEndpointAttributes]
+resource = "template:{EndpointArn}"
+custom = true
+level = "L2"
+
+[ops.SetEndpointAttributes]
+resource = "template:{EndpointArn}"
+custom = true
+level = "L2"
+
+[ops.DeleteEndpoint]
+resource = "template:{EndpointArn}"
+custom = true
+level = "L2"
+
+[ops.ListEndpointsByPlatformApplication]
+resource = "template:{PlatformApplicationArn}"
+custom = true
+level = "L2"
+
+[ops.ListPhoneNumbersOptedOut]
+custom = true
+level = "L2"
+
+[ops.PutDataProtectionPolicy]
+resource = "template:{ResourceArn}"
+custom = true
+level = "L1"
+
+[ops.GetDataProtectionPolicy]
+resource = "template:{ResourceArn}"
+custom = true
+level = "L1"

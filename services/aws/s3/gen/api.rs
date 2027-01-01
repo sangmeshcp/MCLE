@@ -19,6 +19,27 @@ pub trait Api: Send + Sync {
     ) -> Result<AbortMultipartUploadOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn check_bypass_governance(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn check_put_object_legal_hold(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn check_put_object_retention(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn complete_multipart_upload(
         &self,
         ctx: &RequestContext,
@@ -337,8 +358,8 @@ pub trait Api: Send + Sync {
     async fn get_bucket_policy_status(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetBucketPolicyStatusRequest>,
+    ) -> Result<GetBucketPolicyStatusOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_bucket_replication(
@@ -386,8 +407,8 @@ pub trait Api: Send + Sync {
     async fn get_object_acl(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetObjectAclRequest>,
+    ) -> Result<GetObjectAclOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_object_annotation(
@@ -400,15 +421,15 @@ pub trait Api: Send + Sync {
     async fn get_object_attributes(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetObjectAttributesRequest>,
+    ) -> Result<GetObjectAttributesOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_object_legal_hold(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetObjectLegalHoldRequest>,
+    ) -> Result<GetObjectLegalHoldOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_object_lock_configuration(
@@ -421,8 +442,8 @@ pub trait Api: Send + Sync {
     async fn get_object_retention(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetObjectRetentionRequest>,
+    ) -> Result<GetObjectRetentionOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_object_tagging(
@@ -701,8 +722,8 @@ pub trait Api: Send + Sync {
     async fn put_object_acl(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutObjectAclRequest>,
+    ) -> Result<PutObjectAclOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_object_annotation(
@@ -715,8 +736,8 @@ pub trait Api: Send + Sync {
     async fn put_object_legal_hold(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutObjectLegalHoldRequest>,
+    ) -> Result<PutObjectLegalHoldOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_object_lock_configuration(
@@ -729,8 +750,8 @@ pub trait Api: Send + Sync {
     async fn put_object_retention(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutObjectRetentionRequest>,
+    ) -> Result<PutObjectRetentionOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_object_tagging(
@@ -750,15 +771,15 @@ pub trait Api: Send + Sync {
     async fn rename_object(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RenameObjectRequest>,
+    ) -> Result<RenameObjectOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn restore_object(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RestoreObjectRequest>,
+    ) -> Result<RestoreObjectOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn select_object_content(
@@ -845,6 +866,27 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: AbortMultipartUploadRequest = decode(&input.body)?;
             encode(
                 api.abort_multipart_upload(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CHECK_BYPASS_GOVERNANCE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.check_bypass_governance(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CHECK_PUT_OBJECT_LEGAL_HOLD => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.check_put_object_legal_hold(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CHECK_PUT_OBJECT_RETENTION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.check_put_object_retention(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -1155,7 +1197,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_BUCKET_POLICY_STATUS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetBucketPolicyStatusRequest = decode(&input.body)?;
             encode(
                 api.get_bucket_policy_status(ctx, Request { body, raw: input })
                     .await?,
@@ -1201,7 +1243,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.get_object(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_OBJECT_ACL => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetObjectAclRequest = decode(&input.body)?;
             encode(
                 api.get_object_acl(ctx, Request { body, raw: input })
                     .await?,
@@ -1215,14 +1257,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_OBJECT_ATTRIBUTES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetObjectAttributesRequest = decode(&input.body)?;
             encode(
                 api.get_object_attributes(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_OBJECT_LEGAL_HOLD => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetObjectLegalHoldRequest = decode(&input.body)?;
             encode(
                 api.get_object_legal_hold(ctx, Request { body, raw: input })
                     .await?,
@@ -1236,7 +1278,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_OBJECT_RETENTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetObjectRetentionRequest = decode(&input.body)?;
             encode(
                 api.get_object_retention(ctx, Request { body, raw: input })
                     .await?,
@@ -1498,7 +1540,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.put_object(ctx, Request { body, raw: input }).await?)
         }
         super::op::PUT_OBJECT_ACL => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutObjectAclRequest = decode(&input.body)?;
             encode(
                 api.put_object_acl(ctx, Request { body, raw: input })
                     .await?,
@@ -1512,7 +1554,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_OBJECT_LEGAL_HOLD => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutObjectLegalHoldRequest = decode(&input.body)?;
             encode(
                 api.put_object_legal_hold(ctx, Request { body, raw: input })
                     .await?,
@@ -1526,7 +1568,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_OBJECT_RETENTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutObjectRetentionRequest = decode(&input.body)?;
             encode(
                 api.put_object_retention(ctx, Request { body, raw: input })
                     .await?,
@@ -1547,11 +1589,11 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::RENAME_OBJECT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RenameObjectRequest = decode(&input.body)?;
             encode(api.rename_object(ctx, Request { body, raw: input }).await?)
         }
         super::op::RESTORE_OBJECT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RestoreObjectRequest = decode(&input.body)?;
             encode(
                 api.restore_object(ctx, Request { body, raw: input })
                     .await?,

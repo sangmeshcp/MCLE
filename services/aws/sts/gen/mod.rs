@@ -158,7 +158,7 @@ pub static OPS: [OpMeta; 15] = [
         name: "GetFederationToken",
         iam_action: IamAction("sts:GetFederationToken"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,

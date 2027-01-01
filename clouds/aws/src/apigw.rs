@@ -16,6 +16,8 @@ pub const NS: &str = "apigw";
 /// API keys and usage plans of REST APIs, keyed `{account}/{region}/{id}`.
 pub const KEYS_NS: &str = "apigw-keys";
 pub const PLANS_NS: &str = "apigw-plans";
+/// Requests counted per usage plan, key and day.
+pub const USAGE_NS: &str = "apigw-usage";
 /// Manifest name of the facade serving invoke URLs.
 pub const DATA_SERVICE: &str = "executeapi";
 /// Query parameters [`management_head`] adds, naming the API and stage a management request

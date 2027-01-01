@@ -8,6 +8,14 @@ owners = ["@mcle/aws"]
 facade = "custom"
 signing_name = "apigateway"
 
+known_gaps = [
+  "Usage plan quotas and throttling are not enforced, so they are refused",
+  "OpenAPI export writes JSON only; import refuses extensions MCLE would not apply",
+  "Gateway response templates expand only $context.error variables, and parameters set static headers only",
+  "TestInvokeMethod returns a summary log, and refuses nothing that authorization would",
+  "Client certificates are generated but not presented to backends",
+]
+
 [service.api]
 source = "aws/api-models-aws@79d181d32e98412be91ee2ce97236ea94581ca07"
 format = "smithy"
@@ -523,3 +531,177 @@ custom = true
 level = "L2"
 iam_action = "apigateway:DELETE"
 resource = "template:arn:aws:apigateway:{region}::/restapis/{restApiId}/requestvalidators/{requestValidatorId}"
+
+[ops.ImportRestApi]
+custom = true
+level = "L2"
+iam_action = "apigateway:POST"
+resource = "template:arn:aws:apigateway:{region}::/restapis"
+
+[ops.PutRestApi]
+custom = true
+level = "L2"
+iam_action = "apigateway:PUT"
+resource = "template:arn:aws:apigateway:{region}::/restapis/{restApiId}"
+
+[ops.GetExport]
+custom = true
+level = "L2"
+iam_action = "apigateway:GET"
+resource = "template:arn:aws:apigateway:{region}::/restapis/{restApiId}/stages/{stageName}/exports/{exportType}"
+
+[ops.TestInvokeMethod]
+custom = true
+level = "L2"
+iam_action = "apigateway:POST"
+resource = "template:arn:aws:apigateway:{region}::/restapis/{restApiId}/resources/{resourceId}/methods/{httpMethod}"
+
+[ops.CreateDocumentationPart]
+custom = true
+level = "L2"
+iam_action = "apigateway:POST"
+resource = "template:arn:aws:apigateway:{region}::/restapis/{restApiId}/documentation/parts"
+
+[ops.GetDocumentationPart]
+custom = true
+level = "L2"
+iam_action = "apigateway:GET"
+resource = "template:arn:aws:apigateway:{region}::/restapis/{restApiId}/documentation/parts/{documentationPartId}"
+
+[ops.GetDocumentationParts]
+custom = true
+level = "L2"
+iam_action = "apigateway:GET"
+resource = "template:arn:aws:apigateway:{region}::/restapis/{restApiId}/documentation/parts"
+
+[ops.UpdateDocumentationPart]
+custom = true
+level = "L2"
+iam_action = "apigateway:PATCH"
+resource = "template:arn:aws:apigateway:{region}::/restapis/{restApiId}/documentation/parts/{documentationPartId}"
+
+[ops.DeleteDocumentationPart]
+custom = true
+level = "L2"
+iam_action = "apigateway:DELETE"
+resource = "template:arn:aws:apigateway:{region}::/restapis/{restApiId}/documentation/parts/{documentationPartId}"
+
+[ops.ImportDocumentationParts]
+custom = true
+level = "L2"
+iam_action = "apigateway:PUT"
+resource = "template:arn:aws:apigateway:{region}::/restapis/{restApiId}/documentation/parts"
+
+[ops.CreateDocumentationVersion]
+custom = true
+level = "L2"
+iam_action = "apigateway:POST"
+resource = "template:arn:aws:apigateway:{region}::/restapis/{restApiId}/documentation/versions"
+
+[ops.GetDocumentationVersion]
+custom = true
+level = "L2"
+iam_action = "apigateway:GET"
+resource = "template:arn:aws:apigateway:{region}::/restapis/{restApiId}/documentation/versions/{documentationVersion}"
+
+[ops.GetDocumentationVersions]
+custom = true
+level = "L2"
+iam_action = "apigateway:GET"
+resource = "template:arn:aws:apigateway:{region}::/restapis/{restApiId}/documentation/versions"
+
+[ops.UpdateDocumentationVersion]
+custom = true
+level = "L2"
+iam_action = "apigateway:PATCH"
+resource = "template:arn:aws:apigateway:{region}::/restapis/{restApiId}/documentation/versions/{documentationVersion}"
+
+[ops.DeleteDocumentationVersion]
+custom = true
+level = "L2"
+iam_action = "apigateway:DELETE"
+resource = "template:arn:aws:apigateway:{region}::/restapis/{restApiId}/documentation/versions/{documentationVersion}"
+
+[ops.PutGatewayResponse]
+custom = true
+level = "L2"
+iam_action = "apigateway:PUT"
+resource = "template:arn:aws:apigateway:{region}::/restapis/{restApiId}/gatewayresponses/{responseType}"
+
+[ops.GetGatewayResponse]
+custom = true
+level = "L2"
+iam_action = "apigateway:GET"
+resource = "template:arn:aws:apigateway:{region}::/restapis/{restApiId}/gatewayresponses/{responseType}"
+
+[ops.GetGatewayResponses]
+custom = true
+level = "L2"
+iam_action = "apigateway:GET"
+resource = "template:arn:aws:apigateway:{region}::/restapis/{restApiId}/gatewayresponses"
+
+[ops.UpdateGatewayResponse]
+custom = true
+level = "L2"
+iam_action = "apigateway:PATCH"
+resource = "template:arn:aws:apigateway:{region}::/restapis/{restApiId}/gatewayresponses/{responseType}"
+
+[ops.DeleteGatewayResponse]
+custom = true
+level = "L2"
+iam_action = "apigateway:DELETE"
+resource = "template:arn:aws:apigateway:{region}::/restapis/{restApiId}/gatewayresponses/{responseType}"
+
+[ops.GenerateClientCertificate]
+custom = true
+level = "L2"
+iam_action = "apigateway:POST"
+resource = "template:arn:aws:apigateway:{region}::/clientcertificates"
+
+[ops.GetClientCertificate]
+custom = true
+level = "L2"
+iam_action = "apigateway:GET"
+resource = "template:arn:aws:apigateway:{region}::/clientcertificates/{clientCertificateId}"
+
+[ops.GetClientCertificates]
+custom = true
+level = "L2"
+iam_action = "apigateway:GET"
+resource = "template:arn:aws:apigateway:{region}::/clientcertificates"
+
+[ops.UpdateClientCertificate]
+custom = true
+level = "L2"
+iam_action = "apigateway:PATCH"
+resource = "template:arn:aws:apigateway:{region}::/clientcertificates/{clientCertificateId}"
+
+[ops.DeleteClientCertificate]
+custom = true
+level = "L2"
+iam_action = "apigateway:DELETE"
+resource = "template:arn:aws:apigateway:{region}::/clientcertificates/{clientCertificateId}"
+
+[ops.GetAccount]
+custom = true
+level = "L2"
+iam_action = "apigateway:GET"
+resource = "template:arn:aws:apigateway:{region}::/account"
+
+[ops.UpdateAccount]
+custom = true
+level = "L2"
+iam_action = "apigateway:PATCH"
+resource = "template:arn:aws:apigateway:{region}::/account"
+
+[ops.GetUsage]
+custom = true
+level = "L2"
+iam_action = "apigateway:GET"
+resource = "template:arn:aws:apigateway:{region}::/usageplans/{usagePlanId}/usage"
+
+[ops.ImportApiKeys]
+custom = true
+level = "L2"
+iam_action = "apigateway:POST"
+resource = "template:arn:aws:apigateway:{region}::/apikeys"

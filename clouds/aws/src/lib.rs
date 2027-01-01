@@ -3,6 +3,7 @@
 pub mod amis;
 pub mod apigw;
 pub mod apigw_domains;
+pub mod appconfig;
 mod arn;
 pub mod authz;
 pub mod bedrock;
@@ -16,6 +17,7 @@ pub mod http_event;
 pub mod keys;
 pub mod managed;
 pub mod mfa;
+pub mod openapi;
 pub mod orgs;
 pub mod outbound;
 pub mod partiql;
@@ -313,6 +315,7 @@ impl CloudAdapter for AwsAdapter {
                         policy_arns: vec![],
                         tags: vec![],
                         sandbox: None,
+                        parent: None,
                         role_arn: None,
                         mfa_at: None,
                     })
@@ -597,6 +600,8 @@ fn signing_service(head: &RequestHead) -> Option<&str> {
             cred.split("%2F").nth(3)
         })
         .filter(|s| !s.is_empty() && !s.contains('%'))
+        // Directory buckets sign their S3 requests for the zonal service.
+        .map(|s| if s == "s3express" { "s3" } else { s })
 }
 
 /// An access key id of exactly 12 digits names the account it acts in.

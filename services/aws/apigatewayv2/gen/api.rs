@@ -113,8 +113,8 @@ pub trait Api: Send + Sync {
     async fn create_routing_rule(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateRoutingRuleRequest>,
+    ) -> Result<CreateRoutingRuleResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_stage(
@@ -267,7 +267,7 @@ pub trait Api: Send + Sync {
     async fn delete_routing_rule(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteRoutingRuleRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -295,8 +295,8 @@ pub trait Api: Send + Sync {
     async fn export_api(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ExportApiRequest>,
+    ) -> Result<ExportApiResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_api(
@@ -484,8 +484,8 @@ pub trait Api: Send + Sync {
     async fn get_routing_rule(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetRoutingRuleRequest>,
+    ) -> Result<GetRoutingRuleResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_stage(
@@ -526,8 +526,8 @@ pub trait Api: Send + Sync {
     async fn import_api(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ImportApiRequest>,
+    ) -> Result<ImportApiResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_portal_products(
@@ -561,8 +561,8 @@ pub trait Api: Send + Sync {
     async fn list_routing_rules(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListRoutingRulesRequest>,
+    ) -> Result<ListRoutingRulesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn preview_portal(
@@ -589,15 +589,15 @@ pub trait Api: Send + Sync {
     async fn put_routing_rule(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutRoutingRuleRequest>,
+    ) -> Result<PutRoutingRuleResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn reimport_api(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ReimportApiRequest>,
+    ) -> Result<ReimportApiResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn reset_authorizers_cache(
@@ -844,7 +844,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_ROUTING_RULE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateRoutingRuleRequest = decode(&input.body)?;
             encode(
                 api.create_routing_rule(ctx, Request { body, raw: input })
                     .await?,
@@ -983,7 +983,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_ROUTING_RULE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteRoutingRuleRequest = decode(&input.body)?;
             encode(
                 api.delete_routing_rule(ctx, Request { body, raw: input })
                     .await?,
@@ -1008,7 +1008,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::EXPORT_API => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ExportApiRequest = decode(&input.body)?;
             encode(api.export_api(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_API => {
@@ -1173,7 +1173,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.get_routes(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_ROUTING_RULE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetRoutingRuleRequest = decode(&input.body)?;
             encode(
                 api.get_routing_rule(ctx, Request { body, raw: input })
                     .await?,
@@ -1200,7 +1200,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.get_vpc_links(ctx, Request { body, raw: input }).await?)
         }
         super::op::IMPORT_API => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ImportApiRequest = decode(&input.body)?;
             encode(api.import_api(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_PORTAL_PRODUCTS => {
@@ -1229,7 +1229,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_ROUTING_RULES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListRoutingRulesRequest = decode(&input.body)?;
             encode(
                 api.list_routing_rules(ctx, Request { body, raw: input })
                     .await?,
@@ -1257,14 +1257,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_ROUTING_RULE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutRoutingRuleRequest = decode(&input.body)?;
             encode(
                 api.put_routing_rule(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::REIMPORT_API => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ReimportApiRequest = decode(&input.body)?;
             encode(api.reimport_api(ctx, Request { body, raw: input }).await?)
         }
         super::op::RESET_AUTHORIZERS_CACHE => {

@@ -355,12 +355,14 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "GetConfiguration",
         iam_action: IamAction("appconfig:GetConfiguration"),
-        resource: ResourceExtractor::PathParam("Configuration"),
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template(
+            "application/{Application}/environment/{Environment}/configuration/{Configuration}",
+        ),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
-        plane: Plane::Control,
+        plane: Plane::Data,
         crud: None,
         permissions: &[],
     },

@@ -8,6 +8,11 @@ owners = ["@mcle/aws"]
 facade = "custom"
 known_gaps = [
     "S3 Metadata configurations are stored and validated; no tables, journal or inventory rows are produced.",
+    "Object ACLs are stored and returned; they grant no access. IAM and bucket and access point policies decide.",
+    "GetObjectAttributes returns no Checksum, and no part list for objects with checksums: object checksums are not stored.",
+    "RestoreObject completes at once; select restores are refused.",
+    "Directory buckets have no CreateSession: rename needs a client with S3 Express session authentication off.",
+    "SelectObjectContent is not implemented.",
     "ABAC judges aws:ResourceTag and s3:BucketTag from the bucket's tags; object tags are not judged.",
 ]
 
@@ -596,3 +601,95 @@ level = "L1"
 iam_action = "s3:UpdateBucketMetadataAnnotationTableConfiguration"
 custom = true
 level = "L1"
+
+# Not S3 APIs: the further permission checks object lock asks for. Only internal calls reach them.
+
+[extra_ops.CheckBypassGovernance]
+method = "POST"
+path = "/_mcle/s3/bypass-governance"
+iam_action = "s3:BypassGovernanceRetention"
+
+[ops.CheckBypassGovernance]
+level = "L2"
+custom = true
+resource = "template:{Bucket}/{Key}"
+
+[extra_ops.CheckPutObjectRetention]
+method = "POST"
+path = "/_mcle/s3/put-object-retention"
+iam_action = "s3:PutObjectRetention"
+
+[ops.CheckPutObjectRetention]
+level = "L2"
+custom = true
+resource = "template:{Bucket}/{Key}"
+
+[extra_ops.CheckPutObjectLegalHold]
+method = "POST"
+path = "/_mcle/s3/put-object-legal-hold"
+iam_action = "s3:PutObjectLegalHold"
+
+[ops.CheckPutObjectLegalHold]
+level = "L2"
+custom = true
+resource = "template:{Bucket}/{Key}"
+
+[ops.GetObjectAcl]
+resource = "template:{Bucket}/{Key}"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.PutObjectAcl]
+resource = "template:{Bucket}/{Key}"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.GetObjectRetention]
+resource = "template:{Bucket}/{Key}"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.PutObjectRetention]
+resource = "template:{Bucket}/{Key}"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.GetObjectLegalHold]
+resource = "template:{Bucket}/{Key}"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.PutObjectLegalHold]
+resource = "template:{Bucket}/{Key}"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.RestoreObject]
+resource = "template:{Bucket}/{Key}"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.GetObjectAttributes]
+resource = "template:{Bucket}/{Key}"
+iam_action = "s3:GetObject"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.RenameObject]
+resource = "template:{Bucket}/{Key}"
+iam_action = "s3:RenameObject"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.GetBucketPolicyStatus]
+custom = true
+level = "L2"
