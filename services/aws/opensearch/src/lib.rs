@@ -3,6 +3,7 @@
 //! a server backend (`--sidecars` or `MCLE_EXTERNAL_OPENSEARCH_URL`) each domain gets an
 //! OpenSearch server, reached through the domain's endpoint (the `opensearchdata` service).
 
+mod elasticsearch;
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
@@ -71,6 +72,9 @@ const SETTINGS: [&str; 13] = [
 const MAX_TAGS: usize = 50;
 /// The size AWS allows a domain access policy.
 const MAX_POLICY: usize = 102_400;
+/// Serialises changes to records, which the start of a server also writes. Shared because the
+/// `es` service builds its own instance over the same records.
+static CHANGES: Mutex<()> = Mutex::new(());
 
 fn error(kind: ErrorKind, code: &str, status: u16, msg: impl Into<String>) -> CloudError {
     CloudError::new(kind, msg)
@@ -203,8 +207,6 @@ fn config(body: &Value) -> Value {
 struct Domains {
     host: Host,
     crud: CrudEngine,
-    /// Serialises changes to records, which the start of a server also writes.
-    changes: Mutex<()>,
 }
 
 pub struct OpenSearch(Arc<Domains>);
@@ -213,13 +215,12 @@ pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade
     Arc::new(OpenSearch(Arc::new(Domains {
         host: host.clone(),
         crud: CrudEngine::new(host),
-        changes: Mutex::new(()),
     })))
 }
 
 impl Domains {
     fn lock(&self) -> MutexGuard<'_, ()> {
-        self.changes.lock().unwrap_or_else(|e| e.into_inner())
+        CHANGES.lock().unwrap_or_else(|e| e.into_inner())
     }
 
     fn now(&self) -> f64 {
@@ -601,7 +602,18 @@ impl ServiceFacade for OpenSearch {
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
-        Ok(OpOutput::json(self.0.serve(ctx, meta.name, &input).await?))
+        let name = elasticsearch::target(meta.name);
+        let older = name != meta.name;
+        let mut input = input;
+        if older && matches!(name, "CreateDomain" | "UpdateDomainConfig") {
+            input.body = elasticsearch::request(name, &input.body)?;
+        }
+        let out = self.0.serve(ctx, name, &input).await?;
+        Ok(OpOutput::json(if older {
+            elasticsearch::response(name, out)
+        } else {
+            out
+        }))
     }
 
     fn restored(&self, sandboxes: &[SandboxId]) {

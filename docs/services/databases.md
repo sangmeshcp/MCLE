@@ -288,6 +288,11 @@ curl http://localhost:4700/_aws-es/us-east-1/logs/_cluster/health
 
 See [0067](../decisions/0067-engine-databases.md).
 
+The older Elasticsearch Service API (2015-01-01), which `aws es` and
+`aws_elasticsearch_domain` use, is served over the same domains. A domain created without
+`ElasticsearchVersion` is 7.10, not AWS's 1.5, and options that domains do not keep, such as
+`AutoTuneOptions`, are refused.
+
 ## OCI Search with OpenSearch
 
 Clusters are created, listed, updated and deleted through the OCI API and SDKs, with work

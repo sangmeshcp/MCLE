@@ -19,6 +19,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn accept_inbound_cross_cluster_search_connection(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn add_data_source(
         &self,
         ctx: &RequestContext,
@@ -82,6 +89,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn cancel_elasticsearch_service_software_update(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn cancel_ingestion_job(
         &self,
         ctx: &RequestContext,
@@ -117,6 +131,13 @@ pub trait Api: Send + Sync {
     ) -> Result<CreateDomainResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn create_elasticsearch_domain(
+        &self,
+        ctx: &RequestContext,
+        req: Request<CreateElasticsearchDomainRequest>,
+    ) -> Result<CreateElasticsearchDomainResponse, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn create_index(
         &self,
         ctx: &RequestContext,
@@ -139,6 +160,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_outbound_connection(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_outbound_cross_cluster_search_connection(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -187,7 +215,28 @@ pub trait Api: Send + Sync {
     ) -> Result<DeleteDomainResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn delete_elasticsearch_domain(
+        &self,
+        ctx: &RequestContext,
+        req: Request<DeleteElasticsearchDomainRequest>,
+    ) -> Result<DeleteElasticsearchDomainResponse, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_elasticsearch_service_role(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn delete_inbound_connection(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_inbound_cross_cluster_search_connection(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -209,6 +258,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_outbound_connection(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_outbound_cross_cluster_search_connection(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -306,7 +362,42 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn describe_elasticsearch_domain(
+        &self,
+        ctx: &RequestContext,
+        req: Request<DescribeElasticsearchDomainRequest>,
+    ) -> Result<DescribeElasticsearchDomainResponse, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn describe_elasticsearch_domain_config(
+        &self,
+        ctx: &RequestContext,
+        req: Request<DescribeElasticsearchDomainConfigRequest>,
+    ) -> Result<DescribeElasticsearchDomainConfigResponse, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn describe_elasticsearch_domains(
+        &self,
+        ctx: &RequestContext,
+        req: Request<DescribeElasticsearchDomainsRequest>,
+    ) -> Result<DescribeElasticsearchDomainsResponse, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn describe_elasticsearch_instance_type_limits(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn describe_inbound_connections(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn describe_inbound_cross_cluster_search_connections(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -334,7 +425,28 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn describe_outbound_cross_cluster_search_connections(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn describe_packages(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn describe_reserved_elasticsearch_instance_offerings(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn describe_reserved_elasticsearch_instances(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -402,6 +514,13 @@ pub trait Api: Send + Sync {
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
     ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_compatible_elasticsearch_versions(
+        &self,
+        ctx: &RequestContext,
+        req: Request<GetCompatibleElasticsearchVersionsRequest>,
+    ) -> Result<GetCompatibleElasticsearchVersionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_compatible_versions(
@@ -544,6 +663,20 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn list_elasticsearch_instance_types(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_elasticsearch_versions(
+        &self,
+        ctx: &RequestContext,
+        req: Request<ListElasticsearchVersionsRequest>,
+    ) -> Result<ListElasticsearchVersionsResponse, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn list_ingestion_jobs(
         &self,
         ctx: &RequestContext,
@@ -628,6 +761,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn purchase_reserved_elasticsearch_instance_offering(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn purchase_reserved_instance_offering(
         &self,
         ctx: &RequestContext,
@@ -650,6 +790,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn reject_inbound_connection(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn reject_inbound_cross_cluster_search_connection(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -685,6 +832,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn start_domain_maintenance(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn start_elasticsearch_service_software_update(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -747,6 +901,13 @@ pub trait Api: Send + Sync {
     ) -> Result<UpdateDomainConfigResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn update_elasticsearch_domain_config(
+        &self,
+        ctx: &RequestContext,
+        req: Request<UpdateElasticsearchDomainConfigRequest>,
+    ) -> Result<UpdateElasticsearchDomainConfigResponse, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn update_index(
         &self,
         ctx: &RequestContext,
@@ -789,6 +950,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn upgrade_elasticsearch_domain(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
 }
 
 /// Decodes the JSON body into the op's input type, calls `api`, and encodes the output.
@@ -818,6 +986,16 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(
                 api.accept_inbound_connection(ctx, Request { body, raw: input })
                     .await?,
+            )
+        }
+        super::op::ACCEPT_INBOUND_CROSS_CLUSTER_SEARCH_CONNECTION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.accept_inbound_cross_cluster_search_connection(
+                    ctx,
+                    Request { body, raw: input },
+                )
+                .await?,
             )
         }
         super::op::ADD_DATA_SOURCE => {
@@ -880,6 +1058,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::CANCEL_ELASTICSEARCH_SERVICE_SOFTWARE_UPDATE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.cancel_elasticsearch_service_software_update(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::CANCEL_INGESTION_JOB => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -912,6 +1097,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: CreateDomainRequest = decode(&input.body)?;
             encode(api.create_domain(ctx, Request { body, raw: input }).await?)
         }
+        super::op::CREATE_ELASTICSEARCH_DOMAIN => {
+            let body: CreateElasticsearchDomainRequest = decode(&input.body)?;
+            encode(
+                api.create_elasticsearch_domain(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::CREATE_INDEX => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.create_index(ctx, Request { body, raw: input }).await?)
@@ -935,6 +1127,16 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(
                 api.create_outbound_connection(ctx, Request { body, raw: input })
                     .await?,
+            )
+        }
+        super::op::CREATE_OUTBOUND_CROSS_CLUSTER_SEARCH_CONNECTION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_outbound_cross_cluster_search_connection(
+                    ctx,
+                    Request { body, raw: input },
+                )
+                .await?,
             )
         }
         super::op::CREATE_PACKAGE => {
@@ -976,11 +1178,35 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: DeleteDomainRequest = decode(&input.body)?;
             encode(api.delete_domain(ctx, Request { body, raw: input }).await?)
         }
+        super::op::DELETE_ELASTICSEARCH_DOMAIN => {
+            let body: DeleteElasticsearchDomainRequest = decode(&input.body)?;
+            encode(
+                api.delete_elasticsearch_domain(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_ELASTICSEARCH_SERVICE_ROLE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_elasticsearch_service_role(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::DELETE_INBOUND_CONNECTION => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.delete_inbound_connection(ctx, Request { body, raw: input })
                     .await?,
+            )
+        }
+        super::op::DELETE_INBOUND_CROSS_CLUSTER_SEARCH_CONNECTION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_inbound_cross_cluster_search_connection(
+                    ctx,
+                    Request { body, raw: input },
+                )
+                .await?,
             )
         }
         super::op::DELETE_INDEX => {
@@ -999,6 +1225,16 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(
                 api.delete_outbound_connection(ctx, Request { body, raw: input })
                     .await?,
+            )
+        }
+        super::op::DELETE_OUTBOUND_CROSS_CLUSTER_SEARCH_CONNECTION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_outbound_cross_cluster_search_connection(
+                    ctx,
+                    Request { body, raw: input },
+                )
+                .await?,
             )
         }
         super::op::DELETE_PACKAGE => {
@@ -1092,11 +1328,49 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::DESCRIBE_ELASTICSEARCH_DOMAIN => {
+            let body: DescribeElasticsearchDomainRequest = decode(&input.body)?;
+            encode(
+                api.describe_elasticsearch_domain(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DESCRIBE_ELASTICSEARCH_DOMAIN_CONFIG => {
+            let body: DescribeElasticsearchDomainConfigRequest = decode(&input.body)?;
+            encode(
+                api.describe_elasticsearch_domain_config(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DESCRIBE_ELASTICSEARCH_DOMAINS => {
+            let body: DescribeElasticsearchDomainsRequest = decode(&input.body)?;
+            encode(
+                api.describe_elasticsearch_domains(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DESCRIBE_ELASTICSEARCH_INSTANCE_TYPE_LIMITS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.describe_elasticsearch_instance_type_limits(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::DESCRIBE_INBOUND_CONNECTIONS => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.describe_inbound_connections(ctx, Request { body, raw: input })
                     .await?,
+            )
+        }
+        super::op::DESCRIBE_INBOUND_CROSS_CLUSTER_SEARCH_CONNECTIONS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.describe_inbound_cross_cluster_search_connections(
+                    ctx,
+                    Request { body, raw: input },
+                )
+                .await?,
             )
         }
         super::op::DESCRIBE_INSIGHT_DETAILS => {
@@ -1120,10 +1394,37 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::DESCRIBE_OUTBOUND_CROSS_CLUSTER_SEARCH_CONNECTIONS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.describe_outbound_cross_cluster_search_connections(
+                    ctx,
+                    Request { body, raw: input },
+                )
+                .await?,
+            )
+        }
         super::op::DESCRIBE_PACKAGES => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.describe_packages(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DESCRIBE_RESERVED_ELASTICSEARCH_INSTANCE_OFFERINGS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.describe_reserved_elasticsearch_instance_offerings(
+                    ctx,
+                    Request { body, raw: input },
+                )
+                .await?,
+            )
+        }
+        super::op::DESCRIBE_RESERVED_ELASTICSEARCH_INSTANCES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.describe_reserved_elasticsearch_instances(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -1187,6 +1488,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.get_capability(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_COMPATIBLE_ELASTICSEARCH_VERSIONS => {
+            let body: GetCompatibleElasticsearchVersionsRequest = decode(&input.body)?;
+            encode(
+                api.get_compatible_elasticsearch_versions(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -1324,6 +1632,20 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::LIST_ELASTICSEARCH_INSTANCE_TYPES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_elasticsearch_instance_types(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_ELASTICSEARCH_VERSIONS => {
+            let body: ListElasticsearchVersionsRequest = decode(&input.body)?;
+            encode(
+                api.list_elasticsearch_versions(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::LIST_INGESTION_JOBS => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -1399,6 +1721,16 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::PURCHASE_RESERVED_ELASTICSEARCH_INSTANCE_OFFERING => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.purchase_reserved_elasticsearch_instance_offering(
+                    ctx,
+                    Request { body, raw: input },
+                )
+                .await?,
+            )
+        }
         super::op::PURCHASE_RESERVED_INSTANCE_OFFERING => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -1425,6 +1757,16 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(
                 api.reject_inbound_connection(ctx, Request { body, raw: input })
                     .await?,
+            )
+        }
+        super::op::REJECT_INBOUND_CROSS_CLUSTER_SEARCH_CONNECTION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.reject_inbound_cross_cluster_search_connection(
+                    ctx,
+                    Request { body, raw: input },
+                )
+                .await?,
             )
         }
         super::op::REMOVE_REPLICATION_PEER => {
@@ -1456,6 +1798,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.start_domain_maintenance(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::START_ELASTICSEARCH_SERVICE_SOFTWARE_UPDATE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.start_elasticsearch_service_software_update(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -1512,6 +1861,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::UPDATE_ELASTICSEARCH_DOMAIN_CONFIG => {
+            let body: UpdateElasticsearchDomainConfigRequest = decode(&input.body)?;
+            encode(
+                api.update_elasticsearch_domain_config(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::UPDATE_INDEX => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.update_index(ctx, Request { body, raw: input }).await?)
@@ -1548,6 +1904,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.upgrade_domain(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPGRADE_ELASTICSEARCH_DOMAIN => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.upgrade_elasticsearch_domain(ctx, Request { body, raw: input })
                     .await?,
             )
         }

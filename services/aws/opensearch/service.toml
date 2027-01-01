@@ -13,6 +13,7 @@ known_gaps = [
   "OpenSearch 1.x domains get no server: their endpoint answers UNIMPLEMENTED",
   "The access policy and identity policies judge the request's path: indices named only in a request body are not judged, and the IpAddress condition operators grant nothing",
   "The server listens on a loopback port that any local process can reach without MCLE",
+  "Elasticsearch Service API: CreateElasticsearchDomain without ElasticsearchVersion makes a 7.10 domain, where AWS makes 1.5, which MCLE does not serve; AutoTuneOptions, CatalogOptions and other options domains do not keep are refused",
   "UpgradeDomain, packages, VPC endpoints, cross-cluster connections, data sources and snapshots are not implemented",
 ]
 
@@ -20,6 +21,8 @@ known_gaps = [
 source = "aws/api-models-aws@2db75858fb106a3570a7f936172e785c7b2f12c1"
 format = "smithy"
 spec = "specs/aws/api/opensearch.json"
+# The older Elasticsearch Service API, over the same domains.
+extra_specs = ["specs/aws/api/es.json"]
 version = "2021-01-01"
 
 [defaults]
@@ -90,5 +93,53 @@ custom = true
 level = "L2"
 
 [ops.GetCompatibleVersions]
+custom = true
+level = "L2"
+
+[ops.CreateElasticsearchDomain]
+custom = true
+level = "L2"
+resource = "template:arn:aws:es:{region}:{account}:domain/{DomainName}"
+permissions = [
+  { action = "es:CreateElasticsearchDomain" },
+  { action = "iam:PassRole", resource = "{CognitoOptions.RoleArn}", check = "if-sent", context = { "iam:PassedToService" = "es.amazonaws.com" } },
+]
+
+[ops.DescribeElasticsearchDomain]
+custom = true
+level = "L2"
+resource = "template:arn:aws:es:{region}:{account}:domain/{DomainName}"
+
+[ops.DescribeElasticsearchDomains]
+custom = true
+level = "L2"
+permissions = [
+  { action = "es:DescribeElasticsearchDomains", resource = "arn:aws:es:{region}:{account}:domain/{DomainNames[]}" },
+]
+
+[ops.DescribeElasticsearchDomainConfig]
+custom = true
+level = "L2"
+resource = "template:arn:aws:es:{region}:{account}:domain/{DomainName}"
+
+[ops.UpdateElasticsearchDomainConfig]
+custom = true
+level = "L2"
+resource = "template:arn:aws:es:{region}:{account}:domain/{DomainName}"
+permissions = [
+  { action = "es:UpdateElasticsearchDomainConfig" },
+  { action = "iam:PassRole", resource = "{CognitoOptions.RoleArn}", check = "if-sent", context = { "iam:PassedToService" = "es.amazonaws.com" } },
+]
+
+[ops.DeleteElasticsearchDomain]
+custom = true
+level = "L2"
+resource = "template:arn:aws:es:{region}:{account}:domain/{DomainName}"
+
+[ops.ListElasticsearchVersions]
+custom = true
+level = "L2"
+
+[ops.GetCompatibleElasticsearchVersions]
 custom = true
 level = "L2"
