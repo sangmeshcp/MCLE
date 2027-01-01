@@ -9,6 +9,7 @@ facade = "custom"
 known_gaps = [
     "Resource policies are stored and returned; no request is judged against them.",
     "Logs Insights runs the CWLI commands fields, display, filter, stats, sort, limit, parse and dedup when the query is started, so a query is never seen running and StopQuery always finds it finished. Other commands, SOURCE, and the SQL and PPL languages are refused. Regular expressions are a subset: no lookaround or backreferences.",
+    "Logs Insights `sort` without asc or desc sorts in descending order; AWS's default has not been confirmed.",
     "A KMS key associated with a log group is recorded; events are not encrypted with it.",
     "Data protection policies are stored and returned; nothing is masked.",
     "Destinations are records: subscription filters that name one deliver nothing through it.",

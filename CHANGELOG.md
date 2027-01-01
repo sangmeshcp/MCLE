@@ -13,6 +13,22 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
   between them, resources managed twice, missing dependencies, and dependencies that the configuration
   no longer declares ([Terraform](docs/terraform.md#check-dependencies-between-states)).
 
+### AWS
+
+- RDS: proxies, option groups, global clusters, cluster endpoints, event subscriptions, IAM roles and
+  certificates.
+- CloudWatch Logs: Logs Insights queries, `ListLogGroups`, KMS key association, destinations and data
+  protection policies (stored; nothing is masked). `DescribeLogGroups` now applies its name, class and
+  `limit` filters.
+- CloudFormation: stack sets and stack instances that deploy stacks, and the type registry (stored).
+- Glue: partition indexes, user-defined functions, column statistics, the schema registry (AVRO and
+  JSON), classifiers, security configurations, triggers and workflows.
+- Redshift: security groups, snapshot copy and grants, audit logging settings, default parameters and
+  temporary credentials. `DescribeClusterSnapshots` refuses filters it does not support.
+- Athena: work group, data catalog, named query and prepared statement inputs are validated.
+- The Elasticsearch Service API (2015-01-01) works on OpenSearch Service domains. A domain created
+  without a version is 7.10, not 1.5.
+
 ## [0.3.0] - 2027-01-01
 
 ### New services on every cloud
