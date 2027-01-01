@@ -380,7 +380,9 @@ impl Glue {
 
     fn create_table(&self, ctx: &RequestContext, body: &Value) -> Result<Value, CloudError> {
         for unsupported in ["OpenTableFormatInput", "TransactionId", "PartitionIndexes"] {
-            if !body[unsupported].is_null() {
+            // Older Terraform providers send an empty list of indexes.
+            let empty = body[unsupported].as_array().is_some_and(Vec::is_empty);
+            if !body[unsupported].is_null() && !empty {
                 return Err(invalid(format!("MCLE does not support {unsupported}.")));
             }
         }
